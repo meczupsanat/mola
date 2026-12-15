@@ -243,6 +243,16 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'On altıncı yüzyıldan kalan küçük mahalle mescidi, Antep\'in en eski ibadet yerlerinden biridir. '
   'Bugün de ibadete açıktır.',
   (2,2,2,1,1),None),
+ ('hisvahan','Hışvahan','tarihiAlan',37.065129,37.383094,
+  'Kalenin karşısında, yaklaşık 500 yıllık bir han; bugün lokanta ve küçük otel.',
+  'Han, Lala Mustafa Paşa\'nın yaptırdığı anlatılan yapılardandır ve bir dönem koza toplama yeri olarak kullanıldı. '
+  '2015\'te belediye tarafından onarıldı; taş odaları ve avlusuyla bugün lokanta ve butik otel olarak yaşıyor.',
+  (2,1,2,2,1),None,'bizevdeyokuz.com; Wanderlog'),
+ ('kebapci-halil-usta','Kebapçı Halil Usta','molaNoktasi',37.077388,37.385435,
+  '1972\'den beri küşlemesiyle bilinen, Zeugma Müzesi\'nin arkasındaki kebapçı.',
+  'Antep\'in kuzuya özgü küşleme ustalarından biri. 1972\'den beri aynı işi yapan dükkân, simit kebabı ve geldiğinizde masaya konan sumaklı salatasıyla tanınır. '
+  'Öğleden sonra erken kapanır.',
+  (2,1,2,2,1),'Pazar kapalı; akşamüstü erken kapanır.','bizevdeyokuz.com; Wanderlog'),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),
