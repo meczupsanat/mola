@@ -89,11 +89,11 @@ void main() {
     }
   }
 
-  Future<void> uygulama(WidgetTester t) async {
+  Future<void> uygulama(WidgetTester t, {LatLng konum = _kale}) async {
     telefon(t);
     await t.pumpWidget(
       MolaUygulamasi(
-        konumKaynagi: SabitKonumKaynagi(_kale),
+        konumKaynagi: SabitKonumKaynagi(konum),
         karoGoster: false,
         saat: () => DateTime(2026, 12, 15, 21),
       ),
@@ -214,5 +214,26 @@ void main() {
     await t.tap(find.byKey(const ValueKey('yaricap-5000')));
     await t.pumpAndSettle();
     await cek(t, '8_cevre_5km');
+  });
+
+  // Büyükçekmece: çevrede MOLA yeri yok; harita boş kalır.
+  testWidgets('9 çevrede yer yok', (t) async {
+    await uygulama(t, konum: const LatLng(41.0201, 28.5853));
+    await t.pumpAndSettle();
+    await cek(t, '9_cevrede_yer_yok');
+  });
+
+  testWidgets('10 elle nokta seçimi', (t) async {
+    await uygulama(t, konum: const LatLng(41.0201, 28.5853));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('bolge-sec')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('bolge-gaziantep')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('bolge-sec')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('elle-konum')));
+    await t.pumpAndSettle();
+    await cek(t, '10_elle_nokta');
   });
 }

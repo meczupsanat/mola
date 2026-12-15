@@ -280,6 +280,41 @@ void main() {
     expect(pin('gaziantep-kalesi'), findsNothing);
   });
 
+  testWidgets(
+    'İstanbul\'dayken haritada elle nokta seçilince çit oraya kurulur',
+    (tester) async {
+      await ac(tester, const LatLng(41.0201, 28.5853));
+      await tester.tap(find.byKey(const ValueKey('bolge-sec')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('bolge-sec')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('elle-konum')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('nokta-sec-bilgi')), findsOneWidget);
+      expect(find.byKey(const ValueKey('nisangah')), findsOneWidget);
+      // Haritayı biraz kaydırıp nişangâhın altındaki yeri seçer.
+      await tester.dragFrom(const Offset(1000, 1400), const Offset(0, -100));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('noktayi-sec')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('elle-nokta')), findsOneWidget);
+      expect(find.text('Seçtiğin nokta'), findsOneWidget);
+      expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('yaricap-1000')));
+      await tester.pumpAndSettle();
+      expect(find.byType(MolaPini), findsWidgets);
+      expect(haritada('gaziantep-kalesi'), isTrue);
+      // Konum düğmesi gerçek konuma döner; orada yer yok.
+      await tester.tap(find.byTooltip('Konumuma dön'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('elle-nokta')), findsNothing);
+      expect(find.byType(MolaPini), findsNothing);
+      expect(find.text('Çevrem'), findsOneWidget);
+    },
+  );
+
   testWidgets('İstanbul seçilince Gaziantep yerleri gizlenir', (tester) async {
     await ac(tester, null);
     expect(find.text('Gaziantep · Kültür Yolu ve çevresi'), findsOneWidget);

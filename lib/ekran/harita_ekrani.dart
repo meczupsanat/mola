@@ -124,7 +124,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Konum yoksa ya da kullanıcı bir şehre göz atıyorsa çit yoktur; o
   /// şehrin yerleri görünür.
-  bool get _uzaktan => _konum == null || _gozAtilan != null;
+  bool get _uzaktan => _merkez == null || _gozAtilan != null;
+
+  /// Kullanıcının haritada elle seçtiği nokta; çit oraya kurulur.
+  LatLng? _elleNokta;
+
+  /// Kullanıcı haritada bir nokta seçmek üzere mi.
+  bool _noktaSeciliyor = false;
+
+  /// Çitin merkezi: elle seçilen nokta, yoksa gerçek konum.
+  LatLng? get _merkez => _elleNokta ?? _konum;
 
   bool get _aramaVar => _arama.text.trim().isNotEmpty;
 
@@ -185,10 +194,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   List<YakinMekan> get _gorunenler {
-    if (_konum == null || _gozAtilan != null) {
+    if (_uzaktan) {
       return _suzulenler.map((m) => YakinMekan(m, -1)).toList();
     }
-    return yakindakiler(_konum!, _suzulenler, yaricapMetre: _etkinYaricap);
+    return yakindakiler(_merkez!, _suzulenler, yaricapMetre: _etkinYaricap);
   }
 
   /// Bir noktadan sonra yürünebilecek en yakın nokta, mola bitince önerilir.
@@ -267,7 +276,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _cevreyeYaklas() {
-    final k = _konum;
+    final k = _merkez;
     if (k == null) return;
     final z = cevreYakinligi(_yaricap);
     _harita.move(k, z);
@@ -275,6 +284,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _konumumaDon() {
+    setState(() {
+      _elleNokta = null;
+      _noktaSeciliyor = false;
+    });
     if (_konum == null) {
       _harita.move(_bolge.merkez, _bolge.yakinlik);
       return;
@@ -292,8 +305,26 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (!_uzaktan) _cevreyeYaklas();
   }
 
+  void _noktaSecmeyeBasla() {
+    setState(() => _noktaSeciliyor = true);
+  }
+
+  /// Haritanın ortasındaki nişangâhın gösterdiği yeri konum sayar.
+  void _noktayiSec() {
+    final p = _harita.camera.center;
+    setState(() {
+      _elleNokta = p;
+      _gozAtilan = null;
+      _noktaSeciliyor = false;
+      _rotaHedefi = null;
+      _seciliId = null;
+    });
+    _cevreyeYaklas();
+  }
+
   void _bolgeSec(PilotBolge b) {
     setState(() {
+      _elleNokta = null;
       _gozAtilan = b;
       _rotaHedefi = null;
       _seciliId = null;
@@ -322,6 +353,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 style: TextStyle(color: MolaRenk.metinIkincil),
               ),
               const SizedBox(height: 12),
+              ListTile(
+                key: const ValueKey('elle-konum'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.push_pin, color: MolaRenk.altin),
+                title: const Text('Haritada bir nokta seç'),
+                subtitle: const Text(
+                  'Seçtiğin yer konumun sayılır; çit oraya kurulur.',
+                ),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  _noktaSecmeyeBasla();
+                },
+              ),
               for (final b in _bolgeler)
                 ListTile(
                   key: ValueKey('bolge-${b.id}'),
@@ -453,7 +497,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   Future<void> _pineDokunuldu(YakinMekan y) async {
     setState(() => _seciliId = y.mekan.id);
-    final metre = _konum == null ? null : metreArasi(_konum!, y.mekan.konum);
+    final metre = _merkez == null ? null : metreArasi(_merkez!, y.mekan.konum);
     await mekanPaneliAc(
       context,
       mekan: y.mekan,
@@ -480,7 +524,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   Widget build(BuildContext context) {
     final gorunenler = _gorunenler;
     final rota = _rotaHedefi;
-    final rotaBaslangici = _konum ?? _bolge.merkez;
+    final rotaBaslangici = _merkez ?? _bolge.merkez;
     final bolgeBos =
         _uzaktan && !_istenenler.any((m) => _bolge.iceriyorMu(m.konum));
     final cevreBos = !_uzaktan && !_aramaVar && gorunenler.isEmpty;
@@ -523,11 +567,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       ),
                     ],
                   ),
-                if (_konum != null && _etkinYaricap != null)
+                if (_merkez != null && _etkinYaricap != null)
                   CircleLayer(
                     circles: [
                       CircleMarker(
-                        point: _konum!,
+                        point: _merkez!,
                         radius: _etkinYaricap!,
                         useRadiusInMeter: true,
                         color: MolaRenk.zumrut.withValues(alpha: 0.08),
@@ -574,6 +618,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         width: 60,
                         height: 60,
                         child: NabizNokta(canli: widget.canli),
+                      ),
+                    if (_elleNokta != null)
+                      Marker(
+                        point: _elleNokta!,
+                        width: 40,
+                        height: 40,
+                        alignment: Alignment.topCenter,
+                        child: const Icon(
+                          Icons.push_pin,
+                          key: ValueKey('elle-nokta'),
+                          size: 34,
+                          color: MolaRenk.bakir,
+                        ),
                       ),
                   ],
                 ),
@@ -632,6 +689,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               ),
             ),
           ),
+          if (_noktaSeciliyor)
+            const Positioned.fill(
+              child: IgnorePointer(
+                child: Center(
+                  child: Icon(
+                    Icons.add_circle_outline,
+                    key: ValueKey('nisangah'),
+                    size: 44,
+                    color: MolaRenk.bakir,
+                  ),
+                ),
+              ),
+            ),
           // Üst: amblem, arama, kategoriler ve menzil.
           Positioned(
             top: ust + 8,
@@ -649,6 +719,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 const SizedBox(height: 10),
                 _BolgeDugmesi(
                   bolge: _uzaktan ? _bolge : null,
+                  elleMi: !_uzaktan && _elleNokta != null,
                   onTap: _bolgeleriGoster,
                 ),
                 const SizedBox(height: 8),
@@ -718,7 +789,40 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ],
                   ),
                 ],
-                if (bolgeBos)
+                if (_noktaSeciliyor)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: CamKutu(
+                      key: const ValueKey('nokta-sec-bilgi'),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.touch_app,
+                            size: 18,
+                            color: MolaRenk.altin,
+                          ),
+                          const SizedBox(width: 8),
+                          const Expanded(
+                            child: Text(
+                              'Haritayı kaydır, nişangâhı istediğin yere '
+                              'getir.',
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () =>
+                                setState(() => _noktaSeciliyor = false),
+                            child: const Text('Vazgeç'),
+                          ),
+                          FilledButton(
+                            key: const ValueKey('noktayi-sec'),
+                            onPressed: _noktayiSec,
+                            child: const Text('Burayı seç'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else if (bolgeBos)
                   const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: CamKutu(
@@ -968,7 +1072,14 @@ class _RotaKarti extends StatelessWidget {
 
 /// Seçili pilot bölgeyi gösteren ve dokununca bölge listesini açan düğme.
 class _BolgeDugmesi extends StatelessWidget {
-  const _BolgeDugmesi({required this.bolge, required this.onTap});
+  const _BolgeDugmesi({
+    required this.bolge,
+    required this.elleMi,
+    required this.onTap,
+  });
+
+  /// Çit elle seçilen bir noktada mı.
+  final bool elleMi;
 
   /// Uzaktan bakılan şehir; boşsa çit kullanıcının çevresindedir.
   final PilotBolge? bolge;
@@ -990,15 +1101,21 @@ class _BolgeDugmesi extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  bolge == null ? Icons.my_location : Icons.travel_explore,
+                  bolge != null
+                      ? Icons.travel_explore
+                      : elleMi
+                      ? Icons.push_pin
+                      : Icons.my_location,
                   size: 18,
                   color: MolaRenk.altin,
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  bolge == null
-                      ? 'Çevrem'
-                      : '${bolge!.ad} · ${bolge!.aciklama}',
+                  bolge != null
+                      ? '${bolge!.ad} · ${bolge!.aciklama}'
+                      : elleMi
+                      ? 'Seçtiğin nokta'
+                      : 'Çevrem',
                   style: const TextStyle(
                     color: MolaRenk.metin,
                     fontWeight: FontWeight.w600,
