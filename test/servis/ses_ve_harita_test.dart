@@ -4,8 +4,13 @@ import 'package:mola/servis/ses_kontrol.dart';
 
 void main() {
   test('metin cümlelere bölünür', () {
-    expect(metniParcala('Bir. İki! Üç? Dört…  Beş'),
-        ['Bir.', 'İki!', 'Üç?', 'Dört…', 'Beş']);
+    expect(metniParcala('Bir. İki! Üç? Dört…  Beş'), [
+      'Bir.',
+      'İki!',
+      'Üç?',
+      'Dört…',
+      'Beş',
+    ]);
     expect(metniParcala('  '), isEmpty);
   });
 

@@ -1,0 +1,181 @@
+// Arayüzün ekran görüntülerini üretir (CI'da çalışmaz):
+//   flutter test tool/ekran_goruntusu --update-goldens
+// Harita karoları bu ortamda indirilemediği için zemin düz koyu görünür.
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mola/durum/mola_kontrol.dart';
+import 'package:mola/ekran/mola_modu.dart';
+import 'package:mola/ekran/sesli_kapsul.dart';
+import 'package:mola/main.dart';
+import 'package:mola/servis/konum_kaynagi.dart';
+import 'package:mola/servis/ses_kontrol.dart';
+import 'package:mola/tema.dart';
+import 'package:mola/veri/ornek_mekanlar.dart';
+
+Future<void> yaziYukle(String aile, List<String> yollar) async {
+  final y = FontLoader(aile);
+  for (final p in yollar) {
+    y.addFont(
+      Future.value(
+        ByteData.view(Uint8List.fromList(File(p).readAsBytesSync()).buffer),
+      ),
+    );
+  }
+  await y.load();
+}
+
+class CalanSes extends SesKontrol {
+  CalanSes(super.metin) {
+    guncelle(durum: SesDurumu.caliyor, okunanParca: 1);
+  }
+  @override
+  bool get ileriGeriVar => false;
+  @override
+  String get kaynakYazisi => 'Cihazın sesiyle okunuyor; ses kaydı yakında';
+  @override
+  Future<void> oynat() async {}
+  @override
+  Future<void> duraklat() async {}
+}
+
+const _kale = LatLng(37.0662, 37.3832);
+
+void main() {
+  setUpAll(() async {
+    const k = '/opt/flutter/bin/cache/artifacts/material_fonts';
+    await yaziYukle('Roboto', [
+      '$k/Roboto-Regular.ttf',
+      '$k/Roboto-Medium.ttf',
+      '$k/Roboto-Bold.ttf',
+    ]);
+    await yaziYukle('MaterialIcons', ['$k/MaterialIcons-Regular.otf']);
+    await yaziYukle('Cormorant', ['assets/fonts/CormorantGaramond.ttf']);
+  });
+
+  void telefon(WidgetTester t) {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 2.625;
+    t.view.padding = const FakeViewPadding(top: 63);
+    addTearDown(t.view.reset);
+  }
+
+  // Testlerde gölgeler siyah çerçeve olarak çizilir; çekerken gerçek gölge
+  // çizilsin, sonra test kuralı gereği eski hâline dönsün.
+  Future<void> yenidenBoya(WidgetTester t) async {
+    void isaretle(Element e) {
+      e.renderObject?.markNeedsPaint();
+      e.visitChildren(isaretle);
+    }
+
+    t.binding.rootElement?.visitChildren(isaretle);
+    await t.pump();
+  }
+
+  Future<void> cek(WidgetTester t, String ad) async {
+    debugDisableShadows = false;
+    await yenidenBoya(t);
+    try {
+      await expectLater(
+        find.byType(MaterialApp).first,
+        matchesGoldenFile('cikti/$ad.png'),
+      );
+    } finally {
+      debugDisableShadows = true;
+      await yenidenBoya(t);
+    }
+  }
+
+  Future<void> uygulama(WidgetTester t) async {
+    telefon(t);
+    await t.pumpWidget(
+      MolaUygulamasi(
+        konumKaynagi: SabitKonumKaynagi(_kale),
+        karoGoster: false,
+        saat: () => DateTime(2026, 12, 15, 21),
+      ),
+    );
+    await t.pump();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('1 harita', (t) async {
+    await uygulama(t);
+    await t.tap(find.byKey(const ValueKey('yaricap-500')));
+    await t.pump(const Duration(milliseconds: 400));
+    await cek(t, '1_harita');
+  });
+
+  testWidgets('2 panel', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yaricap-500')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('pin-gaziantep-kalesi')));
+    await t.pumpAndSettle();
+    await cek(t, '2_onizleme_karti');
+  });
+
+  testWidgets('3 rota', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yaricap-500')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('pin-emine-gogus-mutfak-muzesi')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Beni oraya götür'));
+    await t.pumpAndSettle();
+    await cek(t, '3_rota');
+  });
+
+  testWidgets('4 detay', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('pin-gaziantep-kalesi')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Detayları gör'));
+    await t.pumpAndSettle();
+    await cek(t, '4_detay');
+  });
+
+  testWidgets('5 sesli kapsül', (t) async {
+    telefon(t);
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: molaTemasi(),
+        home: SesliKapsulEkrani(
+          mekan: ornekMekanlar.first,
+          kurucu: (m) => CalanSes(m.hikaye),
+        ),
+      ),
+    );
+    await t.pump(const Duration(seconds: 1));
+    await cek(t, '5_sesli_kapsul');
+  });
+
+  testWidgets('6 mola modu', (t) async {
+    telefon(t);
+    var simdi = DateTime(2026, 12, 15, 21);
+    final mola = MolaKontrol(saat: () => simdi)
+      ..baslat(mekanAdi: 'Emine Göğüş Mutfak Müzesi');
+    simdi = simdi.add(const Duration(minutes: 12, seconds: 48));
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: molaTemasi(),
+        home: MolaModuEkrani(mola: mola),
+      ),
+    );
+    await t.pump(const Duration(seconds: 1));
+    await cek(t, '6_mola_modu');
+    mola.dispose();
+  });
+}

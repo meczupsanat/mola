@@ -52,6 +52,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
         listelerim: _listelerim,
         mola: _mola,
         karoGoster: widget.karoGoster,
+        canli: widget.karoGoster,
       ),
     );
   }

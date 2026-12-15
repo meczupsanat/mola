@@ -5,9 +5,11 @@ import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 import 'mekan_detay.dart';
+import 'sesli_kapsul.dart';
 
-/// Pine dokununca alttan açılan, sürüklenebilir panel.
+/// Pine dokununca alttan açılan, sürüklenebilir önizleme kartı.
 Future<void> mekanPaneliAc(
   BuildContext context, {
   required Mekan mekan,
@@ -22,12 +24,13 @@ Future<void> mekanPaneliAc(
     isScrollControlled: true,
     builder: (_) => DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.38,
-      minChildSize: 0.2,
+      initialChildSize: 0.46,
+      minChildSize: 0.25,
       maxChildSize: 0.9,
       builder: (ctx, kaydirma) => MekanPaneli(
         mekan: mekan,
         metre: metre,
+        listelerim: listelerim,
         kaydirma: kaydirma,
         detay: () {
           Navigator.of(ctx).pop();
@@ -39,6 +42,14 @@ Future<void> mekanPaneliAc(
                 mola: mola,
                 sonrakiOneri: sonrakiOneri,
               ),
+            ),
+          );
+        },
+        dinle: () {
+          Navigator.of(ctx).pop();
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => SesliKapsulEkrani(mekan: mekan),
             ),
           );
         },
@@ -61,83 +72,158 @@ class MekanPaneli extends StatelessWidget {
     super.key,
     required this.mekan,
     required this.metre,
+    required this.listelerim,
     required this.detay,
+    required this.dinle,
     required this.kapat,
     required this.kesfet,
-    this.gizle,
+    required this.gizle,
     this.kaydirma,
   });
 
   final Mekan mekan;
   final double? metre;
+  final Listelerim listelerim;
   final VoidCallback detay;
+  final VoidCallback dinle;
   final VoidCallback kapat;
+
+  /// "Beni oraya götür": haritada yürüme rotasını açar.
   final VoidCallback kesfet;
 
   /// "Gitmek istemiyorum": noktayı haritadan kaldırır.
-  final VoidCallback? gizle;
+  final VoidCallback gizle;
   final ScrollController? kaydirma;
 
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    return ListView(
-      controller: kaydirma,
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-      children: [
-        Text(mekan.ad, style: yazi.titleLarge),
-        const SizedBox(height: 4),
-        Text(
-          metre == null
-              ? mekan.tur.etiket
-              : '${mekan.tur.etiket} · ${mesafeYazisi(metre!)}',
-          style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
-        ),
-        const SizedBox(height: 12),
-        Text(mekan.ozet, style: yazi.bodyLarge),
-        if (mekan.not != null) ...[
-          const SizedBox(height: 8),
-          Text(mekan.not!,
-              style: yazi.bodySmall?.copyWith(color: MolaRenk.altin)),
-        ],
-        const SizedBox(height: 20),
-        Row(
+    final renk = turRengi(mekan.tur);
+    final m = metre;
+    return ListenableBuilder(
+      listenable: listelerim,
+      builder: (context, _) {
+        final radar = listelerim.radardaMi(mekan.id);
+        return ListView(
+          controller: kaydirma,
+          padding: const EdgeInsets.fromLTRB(22, 0, 22, 28),
           children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: kapat,
-                child: const Text('Kapat'),
-              ),
+            Row(
+              children: [
+                Icon(turIkonu(mekan.tur), size: 18, color: renk),
+                const SizedBox(width: 6),
+                Text(
+                  buyukHarf(mekan.tur.etiket),
+                  style: TextStyle(
+                    color: renk,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.6,
+                    fontSize: 12,
+                  ),
+                ),
+                const Spacer(),
+                IconButton(
+                  tooltip: 'Kapat',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: kapat,
+                  icon: const Icon(Icons.close, color: MolaRenk.metinIkincil),
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton(
-                onPressed: detay,
-                child: const Text('Detayları gör'),
-              ),
+            Text(mekan.ad, style: yazi.headlineMedium?.copyWith(height: 1.05)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 10,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (m != null)
+                  Text(
+                    '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk yürüme',
+                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                  ),
+                if (mekan.puan != null) PuanRozeti(puan: mekan.puan!.toplam),
+              ],
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: FilledButton(
-                onPressed: kesfet,
-                child: const Text('Keşfet'),
+            const SizedBox(height: 14),
+            Text(mekan.ozet, style: yazi.bodyLarge?.copyWith(height: 1.45)),
+            if (mekan.not != null) ...[
+              const SizedBox(height: 10),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.info_outline,
+                    size: 16,
+                    color: MolaRenk.altin,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      mekan.not!,
+                      style: yazi.bodySmall?.copyWith(color: MolaRenk.altin),
+                    ),
+                  ),
+                ],
               ),
+            ],
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: kesfet,
+              icon: const Icon(Icons.directions_walk),
+              label: const Text('Beni oraya götür'),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: dinle,
+                    icon: const Icon(Icons.headphones, color: MolaRenk.altin),
+                    label: const Text('Dinle'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: detay,
+                    child: const Text('Detayları gör'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                TextButton.icon(
+                  key: const ValueKey('panel-radar'),
+                  onPressed: () => listelerim.radarDegistir(mekan.id),
+                  icon: Icon(
+                    radar ? Icons.radar : Icons.add_location_alt,
+                    size: 18,
+                  ),
+                  label: Text(radar ? 'Radarımda' : 'Radarıma ekle'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: radar
+                        ? MolaRenk.zumrut
+                        : MolaRenk.metinIkincil,
+                  ),
+                ),
+                const Spacer(),
+                TextButton.icon(
+                  key: const ValueKey('gitmek-istemiyorum'),
+                  onPressed: gizle,
+                  icon: const Icon(Icons.block, size: 18),
+                  label: const Text('Gitmek istemiyorum'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: MolaRenk.metinIkincil,
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
-        if (gizle != null)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              key: const ValueKey('gitmek-istemiyorum'),
-              onPressed: gizle,
-              icon: const Icon(Icons.block, size: 18),
-              label: const Text('Gitmek istemiyorum'),
-              style: TextButton.styleFrom(
-                  foregroundColor: MolaRenk.metinIkincil),
-            ),
-          ),
-      ],
+        );
+      },
     );
   }
 }

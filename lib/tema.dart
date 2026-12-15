@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Sunumdaki koyu zümrüt estetik.
+/// Sunumdaki koyu zümrüt estetik: gece yeşili zemin, zümrüt vurgu,
+/// eski kitap altını.
 class MolaRenk {
   static const zemin = Color(0xFF071A15);
   static const yuzey = Color(0xFF0E2A22);
@@ -8,30 +9,120 @@ class MolaRenk {
   static const zumrut = Color(0xFF10B981);
   static const zumrutKoyu = Color(0xFF047857);
   static const altin = Color(0xFFD4AF37);
+  static const altinSoluk = Color(0xFFB8A16A);
+  static const mercan = Color(0xFFE07A5F);
   static const metin = Color(0xFFE8F5EF);
   static const metinIkincil = Color(0xFF9CC5B6);
 }
 
+/// Türkçe büyük harf: i → İ (Dart'ın toUpperCase'i noktasız I verir).
+String buyukHarf(String s) => s.replaceAll('i', 'İ').toUpperCase();
+
+/// Başlıklarda kullanılan zarif, tırnaklı yazı (Cormorant Garamond).
+const molaBaslikYazisi = 'Cormorant';
+
+/// Harita karolarını gece zümrüdüne boyar: gri koyu harita yeşile,
+/// beyaz yazılar nane rengine döner.
+const ColorFilter zumrutFiltresi = ColorFilter.matrix(<double>[
+  0.45, 0, 0, 0, 0, //
+  0, 0.90, 0, 0, 12, //
+  0, 0, 0.75, 0, 6, //
+  0, 0, 0, 1, 0, //
+]);
+
 ThemeData molaTemasi() {
-  final renkler = ColorScheme.fromSeed(
-    seedColor: MolaRenk.zumrut,
-    brightness: Brightness.dark,
-  ).copyWith(
-    primary: MolaRenk.zumrut,
-    secondary: MolaRenk.altin,
-    surface: MolaRenk.yuzey,
-    onSurface: MolaRenk.metin,
-  );
-  return ThemeData(
-    colorScheme: renkler,
+  final renkler =
+      ColorScheme.fromSeed(
+        seedColor: MolaRenk.zumrut,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: MolaRenk.zumrut,
+        onPrimary: MolaRenk.zemin,
+        secondary: MolaRenk.altin,
+        onSecondary: MolaRenk.zemin,
+        surface: MolaRenk.yuzey,
+        onSurface: MolaRenk.metin,
+        surfaceContainerHighest: MolaRenk.yuzeyAcik,
+      );
+  final temel = ThemeData(colorScheme: renkler, brightness: Brightness.dark);
+  TextStyle? baslik(TextStyle? s, {FontWeight agirlik = FontWeight.w600}) =>
+      s?.copyWith(
+        fontFamily: molaBaslikYazisi,
+        fontWeight: agirlik,
+        color: MolaRenk.metin,
+      );
+  final yazi = temel.textTheme;
+  final sekil = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
+  return temel.copyWith(
     scaffoldBackgroundColor: MolaRenk.zemin,
-    appBarTheme: const AppBarTheme(
+    textTheme: yazi.copyWith(
+      displayLarge: baslik(yazi.displayLarge),
+      displayMedium: baslik(yazi.displayMedium),
+      displaySmall: baslik(yazi.displaySmall),
+      headlineLarge: baslik(yazi.headlineLarge),
+      headlineMedium: baslik(yazi.headlineMedium),
+      headlineSmall: baslik(yazi.headlineSmall),
+      titleLarge: baslik(yazi.titleLarge, agirlik: FontWeight.w700),
+    ),
+    appBarTheme: AppBarTheme(
       backgroundColor: MolaRenk.zemin,
       foregroundColor: MolaRenk.metin,
+      centerTitle: false,
+      titleTextStyle: baslik(
+        yazi.titleLarge,
+        agirlik: FontWeight.w700,
+      )?.copyWith(fontSize: 26),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: MolaRenk.yuzey,
       showDragHandle: true,
+      dragHandleColor: MolaRenk.altinSoluk,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: MolaRenk.yuzey.withValues(alpha: 0.92),
+      selectedColor: MolaRenk.zumrutKoyu,
+      side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.35)),
+      labelStyle: yazi.labelLarge?.copyWith(color: MolaRenk.metin),
+      shape: const StadiumBorder(),
+      showCheckmark: false,
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: MolaRenk.zumrut,
+        foregroundColor: MolaRenk.zemin,
+        shape: sekil,
+        minimumSize: const Size(0, 52),
+        textStyle: yazi.labelLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          fontSize: 15,
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: MolaRenk.metin,
+        side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.5)),
+        shape: sekil,
+        minimumSize: const Size(0, 48),
+      ),
+    ),
+    cardTheme: CardThemeData(
+      color: MolaRenk.yuzeyAcik,
+      shape: sekil,
+      elevation: 6,
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: MolaRenk.yuzeyAcik,
+      contentTextStyle: yazi.bodyMedium?.copyWith(
+        color: MolaRenk.metin,
+        fontSize: 15,
+      ),
+      actionTextColor: MolaRenk.altin,
+      behavior: SnackBarBehavior.floating,
+      shape: sekil,
     ),
   );
 }

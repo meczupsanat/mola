@@ -13,6 +13,7 @@ import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../tema.dart';
 import '../veri/ornek_mekanlar.dart';
+import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'sesli_kapsul.dart';
@@ -24,6 +25,22 @@ const List<double?> yaricapSecenekleri = [50, 100, 500, 1000, null];
 /// ve tüm noktalar gösterilir (ör. evden deneme).
 const double sehirYaricapiMetre = 30000;
 
+/// Üstteki kategori çipleri. Boş tür: hepsi.
+enum Kategori {
+  tumu('Tümü', null),
+  miras('Miras', MekanTuru.tarihiAlan),
+  muze('Müze', MekanTuru.muze),
+  mola('Mola', MekanTuru.molaNoktasi);
+
+  const Kategori(this.etiket, this.tur);
+  final String etiket;
+  final MekanTuru? tur;
+}
+
+/// Türkçe harfleri gözeterek küçük harfe çevirir (İ → i, I → ı).
+String aramaBicimi(String s) =>
+    s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase().trim();
+
 class HaritaEkrani extends StatefulWidget {
   const HaritaEkrani({
     super.key,
@@ -32,6 +49,7 @@ class HaritaEkrani extends StatefulWidget {
     required this.listelerim,
     required this.mola,
     this.karoGoster = true,
+    this.canli = true,
   });
 
   final List<Mekan> mekanlar;
@@ -42,6 +60,9 @@ class HaritaEkrani extends StatefulWidget {
   /// Testlerde internetten harita karosu indirilmesin diye kapatılır.
   final bool karoGoster;
 
+  /// Sürekli dönen süslemeler (konum nabzı); testlerde kapalı.
+  final bool canli;
+
   @override
   State<HaritaEkrani> createState() => _HaritaEkraniState();
 }
@@ -50,35 +71,51 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   final _harita = MapController();
   final _karo = HaritaKaynagi.sec();
   final _tetik = SesliTetik();
+  final _arama = TextEditingController();
   StreamSubscription<LatLng>? _akis;
 
   LatLng? _konum;
   double? _yaricap = 50;
+  Kategori _kategori = Kategori.tumu;
   Mekan? _rotaHedefi;
+  String? _seciliId;
 
   bool get _sehirde =>
       _konum != null &&
       metreArasi(_konum!, gaziantepMerkez) <= sehirYaricapiMetre;
 
-  /// Şehir dışındayken mesafe filtresi uygulanmaz.
-  double? get _etkinYaricap => _sehirde ? _yaricap : null;
+  bool get _aramaVar => _arama.text.trim().isNotEmpty;
+
+  /// Şehir dışındayken ya da arama yapılırken mesafe filtresi uygulanmaz.
+  double? get _etkinYaricap => _sehirde && !_aramaVar ? _yaricap : null;
 
   /// "Gitmek istemiyorum" denen yerler hiçbir yerde görünmez.
   List<Mekan> get _istenenler => widget.mekanlar
       .where((m) => !widget.listelerim.istenmiyorMu(m.id))
       .toList();
 
+  List<Mekan> get _suzulenler {
+    final aranan = aramaBicimi(_arama.text);
+    final tur = _kategori.tur;
+    return _istenenler
+        .where((m) => tur == null || m.tur == tur)
+        .where((m) => aranan.isEmpty || aramaBicimi(m.ad).contains(aranan))
+        .toList();
+  }
+
   List<YakinMekan> get _gorunenler {
     if (_konum == null) {
-      return _istenenler.map((m) => YakinMekan(m, -1)).toList();
+      return _suzulenler.map((m) => YakinMekan(m, -1)).toList();
     }
-    return yakindakiler(_konum!, _istenenler, yaricapMetre: _etkinYaricap);
+    return yakindakiler(_konum!, _suzulenler, yaricapMetre: _etkinYaricap);
   }
 
   /// Bir noktadan sonra yürünebilecek en yakın nokta, mola bitince önerilir.
   String? _sonrakiOneri(Mekan m) {
-    final digerleri =
-        yakindakiler(m.konum, _istenenler).where((y) => y.mekan.id != m.id);
+    final digerleri = yakindakiler(
+      m.konum,
+      _istenenler,
+    ).where((y) => y.mekan.id != m.id);
     if (digerleri.isEmpty) return null;
     final y = digerleri.first;
     return '${y.mekan.ad}, yaklaşık ${yuruyusDakikasi(y.metre)} dk yürüme';
@@ -116,25 +153,37 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
     if (girilen.isNotEmpty && mounted) _geldinBildir(girilen.first);
   }
 
+  void _konumumaDon() {
+    final k = _konum;
+    _harita.move(k != null && _sehirde ? k : gaziantepMerkez, 17);
+  }
+
   void _geldinBildir(Mekan m) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${m.ad} yanındasın. Hikâyesini dinlemek ister misin?'),
         action: SnackBarAction(label: 'Dinle', onPressed: () => _dinle(m)),
+        // Düğmeli bildirimler kendiliğinden kapanmaz; haritayı kapatmasın.
+        persist: false,
+        duration: const Duration(seconds: 6),
       ),
     );
   }
 
   void _dinle(Mekan m) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => SesliKapsulEkrani(mekan: m, kendiliginBasla: true),
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SesliKapsulEkrani(mekan: m, kendiliginBasla: true),
+      ),
+    );
   }
 
   void _molaModunuAc() {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => MolaModuEkrani(mola: widget.mola),
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MolaModuEkrani(mola: widget.mola),
+      ),
+    );
   }
 
   void _gizlenenleriGoster() {
@@ -148,13 +197,23 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
               .toList();
           return ListView(
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
             children: [
-              const ListTile(title: Text('Gitmek istemediklerim')),
+              ListTile(
+                title: Text(
+                  'Gitmek istemediklerim',
+                  style: Theme.of(ctx).textTheme.titleLarge,
+                ),
+                subtitle: const Text(
+                  'Bu yerler haritada görünmez ve '
+                  'yanlarından geçerken ses çalmaz.',
+                ),
+              ),
               if (gizli.isEmpty)
                 const ListTile(title: Text('Haritadan kaldırdığın yer yok.')),
               for (final m in gizli)
                 ListTile(
+                  leading: Icon(turIkonu(m.tur), color: turRengi(m.tur)),
                   title: Text(m.ad),
                   subtitle: Text(m.tur.etiket),
                   trailing: TextButton(
@@ -170,16 +229,19 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
     );
   }
 
-  void _pineDokunuldu(YakinMekan y) {
-    mekanPaneliAc(
+  Future<void> _pineDokunuldu(YakinMekan y) async {
+    setState(() => _seciliId = y.mekan.id);
+    final metre = _konum == null ? null : metreArasi(_konum!, y.mekan.konum);
+    await mekanPaneliAc(
       context,
       mekan: y.mekan,
-      metre: y.metre < 0 ? null : y.metre,
+      metre: metre,
       listelerim: widget.listelerim,
       mola: widget.mola,
       sonrakiOneri: _sonrakiOneri(y.mekan),
       kesfet: () => setState(() => _rotaHedefi = y.mekan),
     );
+    if (mounted) setState(() => _seciliId = null);
   }
 
   @override
@@ -187,144 +249,225 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_listelerDegisti);
     _akis?.cancel();
+    _arama.dispose();
     super.dispose();
   }
-
-  Color _pinRengi(MekanTuru t) => switch (t) {
-        MekanTuru.tarihiAlan => MolaRenk.zumrut,
-        MekanTuru.muze => MolaRenk.altin,
-        MekanTuru.molaNoktasi => const Color(0xFFE07A5F),
-      };
 
   @override
   Widget build(BuildContext context) {
     final gorunenler = _gorunenler;
     final rota = _rotaHedefi;
     final rotaBaslangici = _konum ?? gaziantepMerkez;
+    final ust = MediaQuery.paddingOf(context).top;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('MOLA'),
-        actions: [
-          if (widget.listelerim.istenmeyenler.isNotEmpty)
-            IconButton(
-              key: const ValueKey('gizlenenler'),
-              tooltip: 'Gitmek istemediklerim',
-              onPressed: _gizlenenleriGoster,
-              icon: Badge.count(
-                count: widget.listelerim.istenmeyenler.length,
-                child: const Icon(Icons.visibility_off_outlined),
-              ),
-            ),
-          TextButton.icon(
-            key: const ValueKey('mola-sayaci'),
-            onPressed: _molaModunuAc,
-            icon: Icon(widget.mola.calisiyor
-                ? Icons.hourglass_bottom
-                : Icons.timer_outlined),
-            label: Text('Mola ${widget.mola.kalanYazisi}'),
-          ),
-        ],
-      ),
       body: Stack(
         children: [
-          FlutterMap(
-            mapController: _harita,
-            options: const MapOptions(
-              initialCenter: gaziantepMerkez,
-              initialZoom: 15,
-              backgroundColor: MolaRenk.zemin,
-            ),
-            children: [
-              if (widget.karoGoster)
-                TileLayer(
-                  urlTemplate: _karo.adres,
-                  subdomains: _karo.altAlanlar,
-                  userAgentPackageName: 'com.meczupsanat.mola',
-                  retinaMode: !_karo.mapboxMu &&
-                      RetinaMode.isHighDensity(context),
-                ),
-              if (rota != null)
-                PolylineLayer(polylines: [
-                  Polyline(
-                    points: [rotaBaslangici, rota.konum],
-                    color: MolaRenk.altin,
-                    strokeWidth: 4,
-                    pattern: StrokePattern.dashed(segments: const [10, 8]),
+          Positioned.fill(
+            child: FlutterMap(
+              mapController: _harita,
+              options: const MapOptions(
+                initialCenter: gaziantepMerkez,
+                initialZoom: 15,
+                backgroundColor: MolaRenk.zemin,
+              ),
+              children: [
+                if (widget.karoGoster)
+                  TileLayer(
+                    urlTemplate: _karo.adres,
+                    subdomains: _karo.altAlanlar,
+                    userAgentPackageName: 'com.meczupsanat.mola',
+                    retinaMode:
+                        !_karo.mapboxMu && RetinaMode.isHighDensity(context),
+                    tileBuilder: (context, karo, _) =>
+                        ColorFiltered(colorFilter: zumrutFiltresi, child: karo),
                   ),
-                ]),
-              if (_konum != null && _sehirde && _etkinYaricap != null)
-                CircleLayer(circles: [
-                  CircleMarker(
-                    point: _konum!,
-                    radius: _etkinYaricap!,
-                    useRadiusInMeter: true,
-                    color: MolaRenk.zumrut.withValues(alpha: 0.10),
-                    borderColor: MolaRenk.zumrut.withValues(alpha: 0.6),
-                    borderStrokeWidth: 1.5,
-                  ),
-                ]),
-              MarkerLayer(markers: [
-                for (final y in gorunenler)
-                  Marker(
-                    point: y.mekan.konum,
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.topCenter,
-                    child: GestureDetector(
-                      key: ValueKey('pin-${y.mekan.id}'),
-                      onTap: () => _pineDokunuldu(y),
-                      child: Icon(Icons.location_on,
-                          size: 44, color: _pinRengi(y.mekan.tur)),
-                    ),
-                  ),
-                if (_konum != null)
-                  Marker(
-                    point: _konum!,
-                    width: 18,
-                    height: 18,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.lightBlueAccent,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
+                if (rota != null)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: [rotaBaslangici, rota.konum],
+                        color: MolaRenk.altin,
+                        strokeWidth: 4,
+                        pattern: StrokePattern.dashed(segments: const [10, 8]),
                       ),
-                    ),
+                    ],
                   ),
-              ]),
-              if (widget.karoGoster)
-                SimpleAttributionLayer.singleLink(text: _karo.atif),
-            ],
+                if (_konum != null && _sehirde && _etkinYaricap != null)
+                  CircleLayer(
+                    circles: [
+                      CircleMarker(
+                        point: _konum!,
+                        radius: _etkinYaricap!,
+                        useRadiusInMeter: true,
+                        color: MolaRenk.zumrut.withValues(alpha: 0.08),
+                        borderColor: MolaRenk.altin.withValues(alpha: 0.55),
+                        borderStrokeWidth: 1.2,
+                      ),
+                    ],
+                  ),
+                MarkerLayer(
+                  markers: [
+                    for (final y in gorunenler)
+                      Marker(
+                        point: y.mekan.konum,
+                        width: 56,
+                        height: 60,
+                        alignment: Alignment.topCenter,
+                        child: GestureDetector(
+                          key: ValueKey('pin-${y.mekan.id}'),
+                          onTap: () => _pineDokunuldu(y),
+                          child: MolaPini(
+                            tur: y.mekan.tur,
+                            secili: _seciliId == y.mekan.id,
+                          ),
+                        ),
+                      ),
+                    if (_konum != null)
+                      Marker(
+                        point: _konum!,
+                        width: 60,
+                        height: 60,
+                        child: NabizNokta(canli: widget.canli),
+                      ),
+                  ],
+                ),
+                if (widget.karoGoster)
+                  SimpleAttributionLayer.singleLink(text: _karo.atif),
+              ],
+            ),
           ),
+          // Üst: amblem, arama, kategoriler ve menzil.
           Positioned(
-            top: 8,
-            left: 8,
-            right: 8,
+            top: ust + 8,
+            left: 12,
+            right: 12,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _YaricapSecici(
-                  secili: _yaricap,
-                  degisti: (y) => setState(() => _yaricap = y),
+                _UstSerit(
+                  mola: widget.mola,
+                  gizliSayisi: widget.listelerim.istenmeyenler.length,
+                  molaAc: _molaModunuAc,
+                  gizlenenler: _gizlenenleriGoster,
                 ),
+                const SizedBox(height: 10),
+                CamKutu(
+                  dolgu: const EdgeInsets.symmetric(horizontal: 6),
+                  child: TextField(
+                    key: const ValueKey('arama'),
+                    controller: _arama,
+                    onChanged: (_) => setState(() {}),
+                    style: const TextStyle(color: MolaRenk.metin),
+                    decoration: InputDecoration(
+                      hintText: "Gaziantep'te bir yer ara",
+                      hintStyle: const TextStyle(color: MolaRenk.metinIkincil),
+                      border: InputBorder.none,
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: MolaRenk.altin,
+                      ),
+                      suffixIcon: _aramaVar
+                          ? IconButton(
+                              tooltip: 'Aramayı temizle',
+                              icon: const Icon(Icons.close),
+                              onPressed: () => setState(() => _arama.clear()),
+                            )
+                          : null,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _CipSirasi(
+                  children: [
+                    for (final k in Kategori.values)
+                      ChoiceChip(
+                        key: ValueKey('kategori-${k.name}'),
+                        avatar: k.tur == null
+                            ? null
+                            : Icon(
+                                turIkonu(k.tur!),
+                                size: 16,
+                                color: turRengi(k.tur!),
+                              ),
+                        label: Text(k.etiket),
+                        selected: _kategori == k,
+                        onSelected: (_) => setState(() => _kategori = k),
+                      ),
+                  ],
+                ),
+                if (_sehirde && !_aramaVar) ...[
+                  const SizedBox(height: 6),
+                  _CipSirasi(
+                    children: [
+                      for (final y in yaricapSecenekleri)
+                        ChoiceChip(
+                          key: ValueKey('yaricap-${y?.round() ?? 'tumu'}'),
+                          visualDensity: VisualDensity.compact,
+                          avatar: y == yaricapSecenekleri.first
+                              ? const Icon(
+                                  Icons.radar,
+                                  size: 16,
+                                  color: MolaRenk.altin,
+                                )
+                              : null,
+                          label: Text(
+                            y == null ? 'Tüm şehir' : mesafeYazisi(y),
+                          ),
+                          selected: _yaricap == y,
+                          onSelected: (_) => setState(() => _yaricap = y),
+                        ),
+                    ],
+                  ),
+                ],
                 if (!_sehirde)
                   Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: _Bilgi(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: CamKutu(
                       key: const ValueKey('sehir-disi-bilgi'),
-                      metin: _konum == null
-                          ? 'Konumun alınamadı; Gaziantep\'teki tüm noktalar '
-                              'gösteriliyor.'
-                          : 'Gaziantep dışındasın; tüm noktalar gösteriliyor.',
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.info_outline,
+                            size: 18,
+                            color: MolaRenk.altin,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              _konum == null
+                                  ? 'Konumun alınamadı; Gaziantep\'teki tüm '
+                                        'noktalar gösteriliyor.'
+                                  : 'Gaziantep dışındasın; tüm noktalar '
+                                        'gösteriliyor.',
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
               ],
             ),
           ),
+          Positioned(
+            right: 16,
+            bottom: rota == null ? 28 : 120,
+            child: FloatingActionButton(
+              heroTag: 'konumum',
+              tooltip: 'Konumuma dön',
+              backgroundColor: MolaRenk.yuzey,
+              foregroundColor: MolaRenk.zumrut,
+              shape: CircleBorder(
+                side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.5)),
+              ),
+              onPressed: _konumumaDon,
+              child: const Icon(Icons.my_location),
+            ),
+          ),
           if (rota != null)
             Positioned(
-              left: 8,
-              right: 8,
-              bottom: 16,
+              left: 12,
+              right: 12,
+              bottom: 20,
               child: _RotaKarti(
                 hedef: rota,
                 metre: metreArasi(rotaBaslangici, rota.konum),
@@ -337,13 +480,81 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   }
 }
 
-class _YaricapSecici extends StatelessWidget {
-  const _YaricapSecici({required this.secili, required this.degisti});
-  final double? secili;
-  final ValueChanged<double?> degisti;
+class _UstSerit extends StatelessWidget {
+  const _UstSerit({
+    required this.mola,
+    required this.gizliSayisi,
+    required this.molaAc,
+    required this.gizlenenler,
+  });
 
-  String _etiket(double? y) =>
-      y == null ? 'Tümü' : mesafeYazisi(y);
+  final MolaKontrol mola;
+  final int gizliSayisi;
+  final VoidCallback molaAc;
+  final VoidCallback gizlenenler;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const CamKutu(
+          dolgu: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: MolaAmblemi(boyut: 24),
+        ),
+        const Spacer(),
+        if (gizliSayisi > 0)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: CamKutu(
+              dolgu: EdgeInsets.zero,
+              child: IconButton(
+                key: const ValueKey('gizlenenler'),
+                tooltip: 'Gitmek istemediklerim',
+                onPressed: gizlenenler,
+                icon: Badge.count(
+                  count: gizliSayisi,
+                  backgroundColor: MolaRenk.mercan,
+                  child: const Icon(
+                    Icons.visibility_off_outlined,
+                    color: MolaRenk.metin,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        CamKutu(
+          dolgu: EdgeInsets.zero,
+          child: TextButton.icon(
+            key: const ValueKey('mola-sayaci'),
+            onPressed: molaAc,
+            style: TextButton.styleFrom(
+              foregroundColor: mola.calisiyor
+                  ? MolaRenk.zumrut
+                  : MolaRenk.altin,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+            ),
+            icon: Icon(
+              mola.calisiyor
+                  ? Icons.hourglass_bottom
+                  : Icons.local_cafe_outlined,
+            ),
+            label: Text(
+              'Mola ${mola.kalanYazisi}',
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CipSirasi extends StatelessWidget {
+  const _CipSirasi({required this.children});
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
@@ -351,36 +562,9 @@ class _YaricapSecici extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          for (final y in yaricapSecenekleri)
-            Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: ChoiceChip(
-                key: ValueKey('yaricap-${y?.round() ?? 'tumu'}'),
-                label: Text(_etiket(y)),
-                selected: secili == y,
-                onSelected: (_) => degisti(y),
-              ),
-            ),
+          for (final c in children)
+            Padding(padding: const EdgeInsets.only(right: 6), child: c),
         ],
-      ),
-    );
-  }
-}
-
-class _Bilgi extends StatelessWidget {
-  const _Bilgi({super.key, required this.metin});
-  final String metin;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: MolaRenk.yuzey.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Text(metin),
       ),
     );
   }
@@ -398,19 +582,37 @@ class _RotaKarti extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    final yazi = Theme.of(context).textTheme;
+    return CamKutu(
       key: const ValueKey('rota-karti'),
-      color: MolaRenk.yuzeyAcik,
-      child: ListTile(
-        leading: const Icon(Icons.directions_walk, color: MolaRenk.altin),
-        title: Text('Rota: ${hedef.ad}'),
-        subtitle: Text(
-            '${mesafeYazisi(metre)} · yaklaşık ${yuruyusDakikasi(metre)} dk yürüme'),
-        trailing: IconButton(
-          tooltip: 'Rotayı kapat',
-          icon: const Icon(Icons.close),
-          onPressed: kapat,
-        ),
+      dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+      child: Row(
+        children: [
+          const Icon(Icons.directions_walk, color: MolaRenk.altin, size: 30),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Rota: ${hedef.ad}',
+                  style: yazi.titleLarge?.copyWith(fontSize: 22),
+                ),
+                Text(
+                  '${mesafeYazisi(metre)} · yaklaşık '
+                  '${yuruyusDakikasi(metre)} dk yürüme',
+                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Rotayı kapat',
+            icon: const Icon(Icons.close),
+            onPressed: kapat,
+          ),
+        ],
       ),
     );
   }

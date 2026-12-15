@@ -9,8 +9,9 @@ import 'ses_kontrol.dart';
 class AkisSesKontrol extends SesKontrol {
   AkisSesKontrol({required String url, required String metin}) : super(metin) {
     _abonelikler.addAll([
-      _calar.positionStream.listen((k) =>
-          guncelle(konum: k, okunanParca: oranlaParca(k, sure))),
+      _calar.positionStream.listen(
+        (k) => guncelle(konum: k, okunanParca: oranlaParca(k, sure)),
+      ),
       _calar.durationStream.listen((s) {
         if (s != null) guncelle(sure: s);
       }),
@@ -138,5 +139,5 @@ class CihazSesiKontrol extends SesKontrol {
 /// Mekânın kaydı varsa akış, yoksa cihaz sesi.
 SesKontrol sesKontrolKur({required String? sesUrl, required String metin}) =>
     sesUrl == null
-        ? CihazSesiKontrol(metin: metin)
-        : AkisSesKontrol(url: sesUrl, metin: metin);
+    ? CihazSesiKontrol(metin: metin)
+    : AkisSesKontrol(url: sesUrl, metin: metin);

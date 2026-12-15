@@ -58,8 +58,6 @@ class CihazKonumKaynagi implements KonumKaynagi {
         accuracy: LocationAccuracy.high,
         distanceFilter: 5,
       ),
-    )
-        .map((p) => LatLng(p.latitude, p.longitude))
-        .handleError((Object _) {});
+    ).map((p) => LatLng(p.latitude, p.longitude)).handleError((Object _) {});
   }
 }

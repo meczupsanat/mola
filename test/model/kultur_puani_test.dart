@@ -2,12 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/model/kultur_puani.dart';
 
 KulturPuani puan(int a, int b, int c, int d, int e) => KulturPuani(
-      derinlik: a,
-      resmiTaninirlik: b,
-      yerelKimlik: c,
-      hikayeGucu: d,
-      ozgunluk: e,
-    );
+  derinlik: a,
+  resmiTaninirlik: b,
+  yerelKimlik: c,
+  hikayeGucu: d,
+  ozgunluk: e,
+);
 
 void main() {
   test('Gaziantep Kalesi örneği 10 alır ve girer', () {

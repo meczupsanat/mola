@@ -29,7 +29,8 @@ void main() {
     t.guncelle(kaleninKuzeyi(10), ornekMekanlar);
     t.guncelle(kaleninKuzeyi(90), ornekMekanlar);
     expect(t.icerdeMi('gaziantep-kalesi'), isFalse);
-    expect(t.guncelle(kaleninKuzeyi(10), ornekMekanlar).map((m) => m.id),
-        ['gaziantep-kalesi']);
+    expect(t.guncelle(kaleninKuzeyi(10), ornekMekanlar).map((m) => m.id), [
+      'gaziantep-kalesi',
+    ]);
   });
 }

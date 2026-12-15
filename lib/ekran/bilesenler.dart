@@ -1,0 +1,286 @@
+import 'dart:ui';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../model/mekan.dart';
+import '../tema.dart';
+
+Color turRengi(MekanTuru t) => switch (t) {
+  MekanTuru.tarihiAlan => MolaRenk.zumrut,
+  MekanTuru.muze => MolaRenk.altin,
+  MekanTuru.molaNoktasi => MolaRenk.mercan,
+};
+
+IconData turIkonu(MekanTuru t) => switch (t) {
+  MekanTuru.tarihiAlan => Icons.account_balance,
+  MekanTuru.muze => Icons.museum_outlined,
+  MekanTuru.molaNoktasi => Icons.local_cafe_outlined,
+};
+
+/// Haritanın üstünde duran, arkasını hafifçe bulanıklaştıran cam yüzey.
+class CamKutu extends StatelessWidget {
+  const CamKutu({
+    super.key,
+    required this.child,
+    this.yaricap = 18,
+    this.dolgu = const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+  });
+
+  final Widget child;
+  final double yaricap;
+  final EdgeInsets dolgu;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(yaricap),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: MolaRenk.zemin.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(yaricap),
+            border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.28)),
+          ),
+          child: Padding(padding: dolgu, child: child),
+        ),
+      ),
+    );
+  }
+}
+
+/// Madalyon biçimli pin: türün renginde daire, altın kenar, ortada ikon.
+/// Seçili olan büyür ve çevresine ışık düşer.
+class MolaPini extends StatelessWidget {
+  const MolaPini({super.key, required this.tur, this.secili = false});
+
+  final MekanTuru tur;
+  final bool secili;
+
+  @override
+  Widget build(BuildContext context) {
+    final renk = turRengi(tur);
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: AnimatedScale(
+        scale: secili ? 1.25 : 1,
+        alignment: Alignment.bottomCenter,
+        duration: const Duration(milliseconds: 200),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: MolaRenk.zemin,
+                border: Border.all(color: MolaRenk.altin, width: 2),
+                boxShadow: [
+                  BoxShadow(
+                    color: renk.withValues(alpha: secili ? 0.75 : 0.35),
+                    blurRadius: secili ? 18 : 8,
+                    spreadRadius: secili ? 3 : 0,
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: renk,
+                  ),
+                  child: Icon(turIkonu(tur), size: 16, color: MolaRenk.zemin),
+                ),
+              ),
+            ),
+            CustomPaint(
+              size: const Size(10, 6),
+              painter: _UcBoyayici(MolaRenk.altin),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _UcBoyayici extends CustomPainter {
+  _UcBoyayici(this.renk);
+  final Color renk;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final yol = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width / 2, size.height)
+      ..close();
+    canvas.drawPath(yol, Paint()..color = renk);
+  }
+
+  @override
+  bool shouldRepaint(_UcBoyayici eski) => eski.renk != renk;
+}
+
+/// Kullanıcının konumu: ortada parlak nokta, çevresinde nabız gibi
+/// genişleyen halka. Testlerde [canli] kapalıdır.
+class NabizNokta extends StatefulWidget {
+  const NabizNokta({super.key, this.canli = true});
+  final bool canli;
+
+  @override
+  State<NabizNokta> createState() => _NabizNoktaState();
+}
+
+class _NabizNoktaState extends State<NabizNokta>
+    with SingleTickerProviderStateMixin {
+  late final _kontrol = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.canli) _kontrol.repeat();
+  }
+
+  @override
+  void dispose() {
+    _kontrol.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _kontrol,
+      builder: (context, _) {
+        final t = widget.canli ? _kontrol.value : 0.45;
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: 16 + 40 * t,
+              height: 16 + 40 * t,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: MolaRenk.zumrut.withValues(alpha: 0.35 * (1 - t)),
+              ),
+            ),
+            Container(
+              width: 18,
+              height: 18,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: MolaRenk.zumrut,
+                border: Border.all(color: MolaRenk.metin, width: 3),
+                boxShadow: const [
+                  BoxShadow(color: MolaRenk.zumrut, blurRadius: 10),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// "MOLA" yazısı: altın, geniş aralıklı, tırnaklı.
+class MolaAmblemi extends StatelessWidget {
+  const MolaAmblemi({super.key, this.boyut = 26});
+  final double boyut;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      'MOLA',
+      style: TextStyle(
+        fontFamily: molaBaslikYazisi,
+        fontWeight: FontWeight.w700,
+        fontSize: boyut,
+        letterSpacing: boyut * 0.28,
+        color: MolaRenk.altin,
+      ),
+    );
+  }
+}
+
+/// MOLA Kültür Puanı rozeti (10 üzerinden).
+class PuanRozeti extends StatelessWidget {
+  const PuanRozeti({super.key, required this.puan});
+  final int puan;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: MolaRenk.altin),
+        color: MolaRenk.altin.withValues(alpha: 0.12),
+      ),
+      child: Text(
+        'MOLA $puan/10',
+        style: const TextStyle(
+          color: MolaRenk.altin,
+          fontWeight: FontWeight.w700,
+          fontSize: 13,
+          letterSpacing: 0.5,
+        ),
+      ),
+    );
+  }
+}
+
+/// Görsel gelene kadar üst alanı dolduran süs: türünün renginden gece
+/// zümrüdüne inen ışık, ortada ince altın çerçeveli madalyon.
+class TurKahramani extends StatelessWidget {
+  const TurKahramani({super.key, required this.tur});
+  final MekanTuru tur;
+
+  @override
+  Widget build(BuildContext context) {
+    final renk = turRengi(tur);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: const Alignment(0, -0.2),
+          radius: 1.1,
+          colors: [Color.lerp(renk, MolaRenk.zemin, 0.55)!, MolaRenk.zemin],
+        ),
+      ),
+      child: Center(
+        child: Container(
+          width: 132,
+          height: 132,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: MolaRenk.altin.withValues(alpha: 0.8),
+              width: 1.5,
+            ),
+          ),
+          child: Center(
+            child: Container(
+              width: 112,
+              height: 112,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: MolaRenk.zemin.withValues(alpha: 0.55),
+                border: Border.all(
+                  color: MolaRenk.altin.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Icon(turIkonu(tur), size: 54, color: MolaRenk.altin),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -8,10 +8,7 @@ import '../servis/mola_sayaci.dart';
 /// mod aynı sayacı izler.
 class MolaKontrol extends ChangeNotifier {
   MolaKontrol({DateTime Function()? saat, Duration? sure})
-      : sayac = MolaSayaci(
-          saat: saat,
-          sure: sure ?? const Duration(minutes: 45),
-        );
+    : sayac = MolaSayaci(saat: saat, sure: sure ?? const Duration(minutes: 45));
 
   final MolaSayaci sayac;
   Timer? _saniye;

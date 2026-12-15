@@ -19,8 +19,9 @@ class SahteSes extends SesKontrol {
 
   @override
   Future<void> oynat() async => guncelle(
-      durum: SesDurumu.caliyor,
-      sure: kayitli ? const Duration(seconds: 60) : null);
+    durum: SesDurumu.caliyor,
+    sure: kayitli ? const Duration(seconds: 60) : null,
+  );
 
   void hataVer() => guncelle(durum: SesDurumu.hata);
 
@@ -35,28 +36,34 @@ class SahteSes extends SesKontrol {
   }
 }
 
-Future<SahteSes> ac(WidgetTester tester, {required bool kayitli,
-    bool kendiliginden = false}) async {
+Future<SahteSes> ac(
+  WidgetTester tester, {
+  required bool kayitli,
+  bool kendiliginden = false,
+}) async {
   tester.view.physicalSize = const Size(1200, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   late SahteSes ses;
   final Mekan kale = ornekMekanlar.first;
-  await tester.pumpWidget(MaterialApp(
-    theme: molaTemasi(),
-    home: SesliKapsulEkrani(
-      mekan: kale,
-      kendiliginBasla: kendiliginden,
-      kurucu: (m) => ses = SahteSes(m.hikaye, kayitli: kayitli),
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: molaTemasi(),
+      home: SesliKapsulEkrani(
+        mekan: kale,
+        kendiliginBasla: kendiliginden,
+        kurucu: (m) => ses = SahteSes(m.hikaye, kayitli: kayitli),
+      ),
     ),
-  ));
+  );
   await tester.pump();
   return ses;
 }
 
 void main() {
-  testWidgets('kayıt yokken cihaz sesiyle oynar; ileri ve geri kapalı',
-      (tester) async {
+  testWidgets('kayıt yokken cihaz sesiyle oynar; ileri ve geri kapalı', (
+    tester,
+  ) async {
     final ses = await ac(tester, kayitli: false);
     expect(find.byKey(const ValueKey('ses-dalgasi')), findsOneWidget);
     expect(find.text('Cihazın sesiyle'), findsOneWidget);
@@ -74,8 +81,9 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('kayıt varken 10 sn ileri ve geri gider, süre görünür',
-      (tester) async {
+  testWidgets('kayıt varken 10 sn ileri ve geri gider, süre görünür', (
+    tester,
+  ) async {
     final ses = await ac(tester, kayitli: true, kendiliginden: true);
     expect(ses.durum, SesDurumu.caliyor);
     expect(find.text('00:00 / 01:00'), findsOneWidget);
@@ -95,7 +103,9 @@ void main() {
     ses.hataVer();
     await tester.pump();
     expect(find.textContaining('Ses açılamadı'), findsOneWidget);
-    final dugme = tester.widget<IconButton>(find.byKey(const ValueKey('oynat')));
+    final dugme = tester.widget<IconButton>(
+      find.byKey(const ValueKey('oynat')),
+    );
     expect(dugme.onPressed, isNull);
     await tester.pumpAndSettle();
   });

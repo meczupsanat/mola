@@ -43,8 +43,7 @@ abstract class SesKontrol extends ChangeNotifier {
   Future<void> duraklat();
   Future<void> atla(Duration fark) async {}
 
-  Future<void> degistir() =>
-      _durum == SesDurumu.caliyor ? duraklat() : oynat();
+  Future<void> degistir() => _durum == SesDurumu.caliyor ? duraklat() : oynat();
 
   @protected
   void guncelle({

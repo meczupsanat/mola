@@ -27,15 +27,15 @@ class HaritaKaynagi {
   static HaritaKaynagi sec({String anahtar = _anahtar, String stil = _stil}) {
     if (anahtar.isEmpty) {
       return const HaritaKaynagi(
-        adres:
-            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+        adres: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
         atif: '© OpenStreetMap katkıcıları © CARTO',
         altAlanlar: ['a', 'b', 'c', 'd'],
         mapboxMu: false,
       );
     }
     return HaritaKaynagi(
-      adres: 'https://api.mapbox.com/styles/v1/$stil/tiles/256/{z}/{x}/{y}@2x'
+      adres:
+          'https://api.mapbox.com/styles/v1/$stil/tiles/256/{z}/{x}/{y}@2x'
           '?access_token=$anahtar',
       atif: '© Mapbox © OpenStreetMap katkıcıları',
       mapboxMu: true,

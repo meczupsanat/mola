@@ -7,11 +7,7 @@ import '../tema.dart';
 /// Sunumdaki "Mekân İçi Mod": ortada dairesel 45 dakika sayacı. Süre
 /// dolunca telefon titrer ve kısa bir yürüyüş önerilir.
 class MolaModuEkrani extends StatefulWidget {
-  const MolaModuEkrani({
-    super.key,
-    required this.mola,
-    this.sonrakiOneri,
-  });
+  const MolaModuEkrani({super.key, required this.mola, this.sonrakiOneri});
 
   final MolaKontrol mola;
 
@@ -53,8 +49,11 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
             padding: const EdgeInsets.all(24),
             children: [
               if (m.mekanAdi != null)
-                Text(m.mekanAdi!,
-                    textAlign: TextAlign.center, style: yazi.titleMedium),
+                Text(
+                  m.mekanAdi!,
+                  textAlign: TextAlign.center,
+                  style: yazi.titleMedium,
+                ),
               const SizedBox(height: 24),
               Center(
                 child: SizedBox(
@@ -92,7 +91,7 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                       widget.sonrakiOneri == null
                           ? '45 dakika doldu. Kısa bir yürüyüşe ne dersin?'
                           : '45 dakika doldu. Kısa bir yürüyüşe ne dersin? '
-                              'En yakın nokta: ${widget.sonrakiOneri}.',
+                                'En yakın nokta: ${widget.sonrakiOneri}.',
                       style: yazi.bodyLarge,
                     ),
                   ),
@@ -111,11 +110,13 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                     child: FilledButton(
                       key: const ValueKey('mola-baslat'),
                       onPressed: m.degistir,
-                      child: Text(m.calisiyor
-                          ? 'Duraklat'
-                          : m.bitti
-                              ? 'Yeniden başlat'
-                              : 'Başlat'),
+                      child: Text(
+                        m.calisiyor
+                            ? 'Duraklat'
+                            : m.bitti
+                            ? 'Yeniden başlat'
+                            : 'Başlat',
+                      ),
                     ),
                   ),
                 ],

@@ -4,6 +4,7 @@ import '../model/mekan.dart';
 import '../servis/gercek_ses_kontrol.dart';
 import '../servis/ses_kontrol.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 
 /// Testte gerçek oynatıcı yerine sahtesi verilir.
 typedef SesKontrolKurucu = SesKontrol Function(Mekan mekan);
@@ -68,98 +69,100 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                 pinned: true,
                 flexibleSpace: FlexibleSpaceBar(
                   title: Text(widget.mekan.ad),
-                  background: _Kahraman(mekan: widget.mekan),
+                  background: TurKahramani(tur: widget.mekan.tur),
                 ),
               ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                sliver: SliverList.list(children: [
-                  _Dalga(
-                    caliyor: caliyor,
-                    ilerleme: _ilerleme(),
-                  ),
-                  if (_ses.ileriGeriVar && _ses.sure != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        '${_sureYazisi(_ses.konum)} / '
-                        '${_sureYazisi(_ses.sure!)}',
-                        textAlign: TextAlign.center,
-                        style: yazi.bodySmall
-                            ?.copyWith(color: MolaRenk.metinIkincil),
-                      ),
-                    ),
-                  const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconButton(
-                        key: const ValueKey('geri-10'),
-                        tooltip: '10 saniye geri',
-                        iconSize: 36,
-                        onPressed: _ses.ileriGeriVar
-                            ? () => _ses.atla(const Duration(seconds: -10))
-                            : null,
-                        icon: const Icon(Icons.replay_10),
-                      ),
-                      const SizedBox(width: 16),
-                      IconButton.filled(
-                        key: const ValueKey('oynat'),
-                        tooltip: caliyor ? 'Durdur' : 'Dinle',
-                        iconSize: 48,
-                        onPressed: _ses.durum == SesDurumu.hata
-                            ? null
-                            : _ses.degistir,
-                        icon: Icon(caliyor ? Icons.pause : Icons.play_arrow),
-                      ),
-                      const SizedBox(width: 16),
-                      IconButton(
-                        key: const ValueKey('ileri-10'),
-                        tooltip: '10 saniye ileri',
-                        iconSize: 36,
-                        onPressed: _ses.ileriGeriVar
-                            ? () => _ses.atla(const Duration(seconds: 10))
-                            : null,
-                        icon: const Icon(Icons.forward_10),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _ses.durum == SesDurumu.hata
-                        ? 'Ses açılamadı. İnternet bağlantını kontrol edip '
-                            'yeniden dene.'
-                        : _ses.kaynakYazisi,
-                    key: const ValueKey('ses-kaynagi'),
-                    textAlign: TextAlign.center,
-                    style: yazi.bodySmall?.copyWith(
-                      color: _ses.durum == SesDurumu.hata
-                          ? MolaRenk.altin
-                          : MolaRenk.metinIkincil,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  for (var i = 0; i < _ses.parcalar.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: AnimatedDefaultTextStyle(
-                        key: ValueKey('metin-$i'),
-                        duration: const Duration(milliseconds: 250),
-                        style: (yazi.bodyLarge ?? const TextStyle()).copyWith(
-                          color: _okunuyor(i)
-                              ? MolaRenk.metin
-                              : MolaRenk.metinIkincil,
-                          fontWeight:
-                              _okunuyor(i) ? FontWeight.w600 : FontWeight.w400,
+                sliver: SliverList.list(
+                  children: [
+                    _Dalga(caliyor: caliyor, ilerleme: _ilerleme()),
+                    if (_ses.ileriGeriVar && _ses.sure != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '${_sureYazisi(_ses.konum)} / '
+                          '${_sureYazisi(_ses.sure!)}',
+                          textAlign: TextAlign.center,
+                          style: yazi.bodySmall?.copyWith(
+                            color: MolaRenk.metinIkincil,
+                          ),
                         ),
-                        child: Text(_ses.parcalar[i]),
+                      ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          key: const ValueKey('geri-10'),
+                          tooltip: '10 saniye geri',
+                          iconSize: 36,
+                          onPressed: _ses.ileriGeriVar
+                              ? () => _ses.atla(const Duration(seconds: -10))
+                              : null,
+                          icon: const Icon(Icons.replay_10),
+                        ),
+                        const SizedBox(width: 16),
+                        IconButton.filled(
+                          key: const ValueKey('oynat'),
+                          tooltip: caliyor ? 'Durdur' : 'Dinle',
+                          iconSize: 48,
+                          onPressed: _ses.durum == SesDurumu.hata
+                              ? null
+                              : _ses.degistir,
+                          icon: Icon(caliyor ? Icons.pause : Icons.play_arrow),
+                        ),
+                        const SizedBox(width: 16),
+                        IconButton(
+                          key: const ValueKey('ileri-10'),
+                          tooltip: '10 saniye ileri',
+                          iconSize: 36,
+                          onPressed: _ses.ileriGeriVar
+                              ? () => _ses.atla(const Duration(seconds: 10))
+                              : null,
+                          icon: const Icon(Icons.forward_10),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _ses.durum == SesDurumu.hata
+                          ? 'Ses açılamadı. İnternet bağlantını kontrol edip '
+                                'yeniden dene.'
+                          : _ses.kaynakYazisi,
+                      key: const ValueKey('ses-kaynagi'),
+                      textAlign: TextAlign.center,
+                      style: yazi.bodySmall?.copyWith(
+                        color: _ses.durum == SesDurumu.hata
+                            ? MolaRenk.altin
+                            : MolaRenk.metinIkincil,
                       ),
                     ),
-                  if (widget.mekan.not != null)
-                    Text(widget.mekan.not!,
-                        style:
-                            yazi.bodyMedium?.copyWith(color: MolaRenk.altin)),
-                ]),
+                    const SizedBox(height: 20),
+                    for (var i = 0; i < _ses.parcalar.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: AnimatedDefaultTextStyle(
+                          key: ValueKey('metin-$i'),
+                          duration: const Duration(milliseconds: 250),
+                          style: (yazi.bodyLarge ?? const TextStyle()).copyWith(
+                            color: _okunuyor(i)
+                                ? MolaRenk.metin
+                                : MolaRenk.metinIkincil,
+                            fontWeight: _okunuyor(i)
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                          ),
+                          child: Text(_ses.parcalar[i]),
+                        ),
+                      ),
+                    if (widget.mekan.not != null)
+                      Text(
+                        widget.mekan.not!,
+                        style: yazi.bodyMedium?.copyWith(color: MolaRenk.altin),
+                      ),
+                  ],
+                ),
               ),
             ],
           );
@@ -170,8 +173,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
 
   bool _okunuyor(int i) =>
       _ses.okunanParca == i &&
-      (_ses.durum == SesDurumu.caliyor ||
-          _ses.durum == SesDurumu.duraklatildi);
+      (_ses.durum == SesDurumu.caliyor || _ses.durum == SesDurumu.duraklatildi);
 
   double _ilerleme() {
     if (_ses.parcalar.isEmpty) return 0;
@@ -184,34 +186,6 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   }
 }
 
-/// Görsel gelene kadar türüne göre renkli bir alan.
-class _Kahraman extends StatelessWidget {
-  const _Kahraman({required this.mekan});
-  final Mekan mekan;
-
-  @override
-  Widget build(BuildContext context) {
-    final ikon = switch (mekan.tur) {
-      MekanTuru.tarihiAlan => Icons.account_balance,
-      MekanTuru.muze => Icons.museum,
-      MekanTuru.molaNoktasi => Icons.local_cafe,
-    };
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [MolaRenk.zumrutKoyu, MolaRenk.zemin],
-        ),
-      ),
-      child: Center(
-        child: Icon(ikon,
-            size: 96, color: MolaRenk.altin.withValues(alpha: 0.85)),
-      ),
-    );
-  }
-}
-
 /// Sade bir ses dalgası: çalınan kısım zümrüt, kalanı soluk.
 class _Dalga extends StatelessWidget {
   const _Dalga({required this.caliyor, required this.ilerleme});
@@ -219,8 +193,36 @@ class _Dalga extends StatelessWidget {
   final double ilerleme;
 
   static const _boylar = [
-    10, 18, 26, 14, 30, 22, 12, 28, 34, 20, 16, 26, 38, 24, 14, 30, 20, 12,
-    24, 32, 18, 10, 22, 28, 16, 34, 26, 14, 20, 12,
+    10,
+    18,
+    26,
+    14,
+    30,
+    22,
+    12,
+    28,
+    34,
+    20,
+    16,
+    26,
+    38,
+    24,
+    14,
+    30,
+    20,
+    12,
+    24,
+    32,
+    18,
+    10,
+    22,
+    28,
+    16,
+    34,
+    26,
+    14,
+    20,
+    12,
   ];
 
   @override
