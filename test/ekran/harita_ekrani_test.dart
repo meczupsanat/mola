@@ -214,7 +214,7 @@ void main() {
     tester,
   ) async {
     await ac(tester, null);
-    expect(find.text('Gaziantep Kale civarı · Gaziantep'), findsOneWidget);
+    expect(find.text('Gaziantep Kale civarı'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bolge-sec')));
     await tester.pumpAndSettle();
     await tester.tap(

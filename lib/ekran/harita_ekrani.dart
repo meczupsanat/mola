@@ -744,7 +744,9 @@ class _BolgeDugmesi extends StatelessWidget {
                 const Icon(Icons.place, size: 18, color: MolaRenk.altin),
                 const SizedBox(width: 6),
                 Text(
-                  '${bolge.ad} · ${bolge.sehir}',
+                  bolge.ad.contains(bolge.sehir)
+                      ? bolge.ad
+                      : '${bolge.ad} · ${bolge.sehir}',
                   style: const TextStyle(
                     color: MolaRenk.metin,
                     fontWeight: FontWeight.w600,
