@@ -415,6 +415,56 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
               ],
             ),
           ),
+          // Kenarları karartan ve alttan ılık bakır ışık veren örtü:
+          // harita bir kâğıt gibi ortada parlasın.
+          const Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0, 0.15),
+                    radius: 1.05,
+                    colors: [Color(0x00071A15), Color(0x99071A15)],
+                    stops: [0.55, 1],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 260,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0.6, 1.2),
+                    radius: 1.1,
+                    colors: [Color(0x33D08A54), Color(0x00D08A54)],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: ust + 300,
+            child: const IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xE6071A15), Color(0x00071A15)],
+                  ),
+                ),
+              ),
+            ),
+          ),
           // Üst: amblem, arama, kategoriler ve menzil.
           Positioned(
             top: ust + 8,
@@ -629,9 +679,7 @@ class _UstSerit extends StatelessWidget {
             key: const ValueKey('mola-sayaci'),
             onPressed: molaAc,
             style: TextButton.styleFrom(
-              foregroundColor: mola.calisiyor
-                  ? MolaRenk.zumrut
-                  : MolaRenk.altin,
+              foregroundColor: MolaRenk.bakir,
               padding: const EdgeInsets.symmetric(horizontal: 14),
             ),
             icon: Icon(
