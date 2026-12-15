@@ -1103,6 +1103,156 @@ final List<Mekan> gaziantepEkleri = [
     elleOnayli: true,
   ),
   Mekan(
+    id: 'havara-gogus-mutfagi',
+    ad: 'Havara (Göğüş Mutfağı)',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.06625, 37.3831),
+    ozet:
+        'Panorama Müzesi\'nin karşısında, Göğüş ailesinin mevsimlik Antep '
+        'mutfağı.',
+    hikaye:
+        'Göğüş ailesinin yemekleri yüzyıllardır Antep düğünlerinde, ev '
+        'sahiplerinin avlularında pişirildi. Havara bu geleneği ilk kez bir '
+        'lokantaya taşıma denemesi: menü mevsime göre değişir, mevsimi '
+        'biten yemek menüden kalkar. Kadınların işlettiği lokantanın '
+        'çatısında kendi otlarını yetiştirdiği bir bahçe var.',
+    kaynak: 'gogusmutfagi.com',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    not: 'Rezervasyon yalnız telefonla.',
+  ),
+  Mekan(
+    id: 'culcuoglu-et-lokantasi',
+    ad: 'Çulcuoğlu Et Lokantası',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.058789, 37.387578),
+    ozet:
+        'Suyabatmaz\'da kıyma ve patlıcan kebabıyla bilinen et lokantası.',
+    hikaye:
+        'Tahmis Kahvesi\'ne yakın Kalender Sokak\'taki lokanta, kıyma kebabı, '
+        'patlıcan kebabı ve simit kebabıyla tanınır; yemeğin yanında '
+        'mezeler ve çorba ikram edilir.',
+    kaynak: 'bizevdeyokuz.com; Wanderlog',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    not: 'Pazar kapalı.',
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'kadir-usta',
+    ad: 'Kadir Usta Kebap ve Lahmacun',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.061168, 37.375704),
+    ozet:
+        'Eyüpoğlu\'nda sabahın erken saatinden lahmacun ve kebap pişiren '
+        'esnaf lokantası.',
+    hikaye:
+        'Eblehan Caddesi\'ndeki lokanta sabah altıda açılır; lahmacunu, '
+        'küşlemesi ve alinaziğiyle mahallenin sevdiği yerlerden biridir.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'citir-lahmacun',
+    ad: 'Çıtır Lahmacun Salonu',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.063901, 37.377825),
+    ozet:
+        'Bey Mahallesi\'nde yalnız lahmacun yapan küçük salon.',
+    hikaye:
+        'Menüde tek şey var: Antep usulü ince lahmacun. Yanında yoğurt ve '
+        'közlenmiş patlıcanla yenir.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'yener-usta',
+    ad: 'Yener Usta\'nın Yeri',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.067059, 37.381477),
+    ozet:
+        'Kale eteğinde, Derekenarı\'nda kelle paça ve kuzu kulbastısıyla '
+        'bilinen lokanta.',
+    hikaye:
+        'Eski şehrin içindeki Derekenarı Caddesi\'nde gece gündüz açık olan '
+        'lokanta, kelle paça çorbası ve bol porsiyon kuzu kulbastısıyla '
+        'tanınır.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'lokus-ciger',
+    ad: 'Löküs Ciğer',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.066841, 37.380699),
+    ozet:
+        'Derekenarı\'nda Antep usulü ciğer kebabı yapan ciğerci.',
+    hikaye:
+        'Kalenin dibindeki ciğerciler sırasının durağı. Antep\'in sabahtan '
+        'yenen ciğer kebabı geleneğini sürdürür.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    not: 'Pazartesi kapalı.',
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'cigerci-mustafa-kalealti',
+    ad: 'Ciğerci Mustafa Kalealtı',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.067381, 37.382012),
+    ozet:
+        'Kalenin altında, Eminoğlu Konağı\'nda ciğer ve kebap yapan lokanta.',
+    hikaye:
+        'Seferpaşa\'daki tarihî Eminoğlu Konağı\'nda hizmet veren lokanta, '
+        'ciğer kebabıyla bilinir; katmer ve lahmacun da yapar.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
     id: 'seker-hani',
     ad: 'Şeker Hanı',
     tur: MekanTuru.tarihiAlan,

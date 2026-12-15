@@ -210,8 +210,12 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('gitmek-istemiyorum')));
     await tester.pumpAndSettle();
     expect(pin('gaziantep-kalesi'), findsNothing);
-    // Kalenin içindeki müze artık tek başına görünür.
-    expect(pin('panorama-muzesi'), findsOneWidget);
+    // Kalenin içindeki müze artık haritada görünür (tek ya da kümede).
+    expect(
+      pin('panorama-muzesi').evaluate().length +
+          find.byKey(const ValueKey('uye-panorama-muzesi')).evaluate().length,
+      1,
+    );
     await tester.tap(find.byKey(const ValueKey('gizlenenler')));
     await tester.pumpAndSettle();
     expect(find.text('Gaziantep Kalesi'), findsOneWidget);
