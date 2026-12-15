@@ -15,6 +15,7 @@ import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
+import '../servis/yol_servisi.dart';
 import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
 import 'bilesenler.dart';
@@ -22,7 +23,17 @@ import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'sesli_kapsul.dart';
 
-/// Haritada seçilebilen görünürlük mesafeleri. Boş değer: tümü.
+/// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
+class RotaHedefi {
+  const RotaHedefi({required this.ad, required this.konum, this.mekanId});
+
+  final String ad;
+  final LatLng konum;
+
+  /// Hedef bir MOLA yeriyse onun kimliği.
+  final String? mekanId;
+}
+
 /// Çitin seçilebilen yarıçapları (metre). Çit her zaman kullanıcının
 /// bulunduğu yerdedir; önceden çizilmiş bir alan yoktur.
 const List<double> yaricapSecenekleri = [50, 100, 500, 1000, 5000];
@@ -65,7 +76,12 @@ class HaritaEkrani extends StatefulWidget {
     this.saat,
     this.karoGoster = true,
     this.canli = true,
+    this.yolServisi,
   });
+
+  /// Adres arama ve yol tarifi; boşsa (anahtar yoksa) arama yalnız MOLA
+  /// yerlerinde yapılır ve rota düz çizgi olarak çizilir.
+  final YolServisi? yolServisi;
 
   final List<Mekan> mekanlar;
   final KonumKaynagi konumKaynagi;
@@ -107,7 +123,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   LatLng? _konum;
   double _yaricap = 50;
   Kategori _kategori = Kategori.tumu;
-  Mekan? _rotaHedefi;
+  RotaHedefi? _rotaHedefi;
+
+  /// Hedefe giden yol; servis yoksa ya da bulunamazsa boş (düz çizgi).
+  Yol? _yol;
+  UlasimTuru _ulasim = UlasimTuru.yuruyus;
+  bool _yolAraniyor = false;
+
+  /// Aramaya yazılana uyan adresler.
+  List<Adres> _adresler = const [];
+  Timer? _adresZamanlayici;
+
+  /// Arama sonuçlarından seçilen adres; haritada işaretlenir.
+  Adres? _secilenAdres;
   String? _seciliId;
 
   /// Kullanıcının uzaktan göz atmak için seçtiği şehir. Boşken çit
@@ -225,8 +253,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (!mounted) return;
     final rota = _rotaHedefi;
     setState(() {
-      if (rota != null && widget.listelerim.istenmiyorMu(rota.id)) {
+      if (rota?.mekanId != null &&
+          widget.listelerim.istenmiyorMu(rota!.mekanId!)) {
         _rotaHedefi = null;
+        _yol = null;
       }
     });
   }
@@ -505,13 +535,111 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       listelerim: widget.listelerim,
       mola: widget.mola,
       sonrakiOneri: _sonrakiOneri(y.mekan),
-      kesfet: () => setState(() => _rotaHedefi = y.mekan),
+      kesfet: () => _rotayaBasla(
+        RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
+      ),
     );
     if (mounted) setState(() => _seciliId = null);
   }
 
+  /// Hedefe yol tarifi ister; gelene kadar düz çizgi görünür.
+  Future<void> _rotayaBasla(RotaHedefi hedef, {UlasimTuru? tur}) async {
+    final servis = widget.yolServisi;
+    final baslangic = _merkez;
+    setState(() {
+      _rotaHedefi = hedef;
+      _secilenAdres = null;
+      if (tur != null) _ulasim = tur;
+      _yol = null;
+      _yolAraniyor = servis != null && baslangic != null;
+    });
+    if (servis == null || baslangic == null) return;
+    final istenen = _ulasim;
+    final yol = await servis.yolBul(baslangic, hedef.konum, istenen);
+    if (!mounted || _rotaHedefi != hedef || _ulasim != istenen) return;
+    setState(() {
+      _yol = yol;
+      _yolAraniyor = false;
+    });
+    if (yol != null) {
+      _harita.fitCamera(
+        CameraFit.coordinates(
+          coordinates: yol.noktalar,
+          padding: const EdgeInsets.fromLTRB(40, 260, 40, 200),
+          maxZoom: 17,
+        ),
+      );
+    }
+  }
+
+  void _rotayiKapat() => setState(() {
+    _rotaHedefi = null;
+    _yol = null;
+    _yolAraniyor = false;
+  });
+
+  void _aramaDegisti(String yazi) {
+    setState(() => _secilenAdres = null);
+    _adresZamanlayici?.cancel();
+    final servis = widget.yolServisi;
+    if (servis == null || yazi.trim().length < 3) {
+      if (_adresler.isNotEmpty) setState(() => _adresler = const []);
+      return;
+    }
+    _adresZamanlayici = Timer(const Duration(milliseconds: 400), () async {
+      final sonuc = await servis.adresAra(
+        yazi,
+        yakin: _merkez ?? _bolge.merkez,
+      );
+      if (!mounted || _arama.text != yazi) return;
+      setState(() => _adresler = sonuc);
+    });
+  }
+
+  /// Aramaya uyan MOLA yerleri, yakından uzağa; en çok üç tane.
+  List<Mekan> get _molaEslesen {
+    final aranan = aramaBicimi(_arama.text);
+    if (aranan.length < 2) return const [];
+    final uyan = _istenenler
+        .where((m) => aramaBicimi(m.ad).contains(aranan))
+        .toList();
+    final merkez = _merkez;
+    if (merkez != null) {
+      uyan.sort(
+        (a, b) =>
+            metreArasi(merkez, a.konum).compareTo(metreArasi(merkez, b.konum)),
+      );
+    }
+    return uyan.take(3).toList();
+  }
+
+  Future<void> _molaSonucunaGit(Mekan m) async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _arama.clear();
+      _adresler = const [];
+    });
+    _harita.move(m.konum, 17);
+    setState(() => _yakinlik = 17);
+    final metre = _merkez == null ? -1.0 : metreArasi(_merkez!, m.konum);
+    await _pineDokunuldu(YakinMekan(m, metre));
+  }
+
+  void _adresSec(Adres a) {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _secilenAdres = a;
+      _adresler = const [];
+      _arama.clear();
+      _rotaHedefi = null;
+      _yol = null;
+    });
+    _harita.move(a.konum, 16);
+  }
+
   @override
   void dispose() {
+    _adresZamanlayici?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_listelerDegisti);
@@ -559,12 +687,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 if (rota != null)
                   PolylineLayer(
                     polylines: [
-                      Polyline(
-                        points: [rotaBaslangici, rota.konum],
-                        color: MolaRenk.altin,
-                        strokeWidth: 4,
-                        pattern: StrokePattern.dashed(segments: const [10, 8]),
-                      ),
+                      if (_yol != null)
+                        Polyline(
+                          points: _yol!.noktalar,
+                          color: MolaRenk.altin,
+                          strokeWidth: 5,
+                          borderColor: MolaRenk.zemin,
+                          borderStrokeWidth: 2,
+                        )
+                      else
+                        Polyline(
+                          points: [rotaBaslangici, rota.konum],
+                          color: MolaRenk.altin,
+                          strokeWidth: 4,
+                          pattern: StrokePattern.dashed(
+                            segments: const [10, 8],
+                          ),
+                        ),
                     ],
                   ),
                 if (_merkez != null && _etkinYaricap != null)
@@ -618,6 +757,31 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         width: 60,
                         height: 60,
                         child: NabizNokta(canli: widget.canli),
+                      ),
+                    if (_secilenAdres != null)
+                      Marker(
+                        point: _secilenAdres!.konum,
+                        width: 44,
+                        height: 44,
+                        alignment: Alignment.topCenter,
+                        child: const Icon(
+                          Icons.place,
+                          key: ValueKey('adres-pin'),
+                          size: 40,
+                          color: MolaRenk.bakir,
+                        ),
+                      ),
+                    if (rota != null && rota.mekanId == null)
+                      Marker(
+                        point: rota.konum,
+                        width: 44,
+                        height: 44,
+                        alignment: Alignment.topCenter,
+                        child: const Icon(
+                          Icons.place,
+                          size: 40,
+                          color: MolaRenk.bakir,
+                        ),
                       ),
                     if (_elleNokta != null)
                       Marker(
@@ -728,10 +892,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   child: TextField(
                     key: const ValueKey('arama'),
                     controller: _arama,
-                    onChanged: (_) => setState(() {}),
+                    onChanged: _aramaDegisti,
                     style: const TextStyle(color: MolaRenk.metin),
                     decoration: InputDecoration(
-                      hintText: 'Bir yer ara',
+                      hintText: widget.yolServisi == null
+                          ? 'Bir yer ara'
+                          : 'Bir yer ya da adres ara',
                       hintStyle: const TextStyle(color: MolaRenk.metinIkincil),
                       border: InputBorder.none,
                       prefixIcon: const Icon(
@@ -742,12 +908,67 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           ? IconButton(
                               tooltip: 'Aramayı temizle',
                               icon: const Icon(Icons.close),
-                              onPressed: () => setState(() => _arama.clear()),
+                              onPressed: () {
+                                _arama.clear();
+                                _aramaDegisti('');
+                              },
                             )
                           : null,
                     ),
                   ),
                 ),
+                if (_aramaVar &&
+                    (_adresler.isNotEmpty || _molaEslesen.isNotEmpty))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: CamKutu(
+                      key: const ValueKey('adres-sonuclari'),
+                      dolgu: const EdgeInsets.symmetric(vertical: 4),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final m in _molaEslesen)
+                              ListTile(
+                                key: ValueKey('mola-sonuc-${m.id}'),
+                                dense: true,
+                                leading: Icon(
+                                  turIkonu(m.tur),
+                                  color: turRengi(m.tur),
+                                ),
+                                title: Text(m.ad),
+                                subtitle: Text(
+                                  _merkez == null
+                                      ? 'MOLA yeri'
+                                      : 'MOLA yeri · '
+                                            '${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
+                                ),
+                                onTap: () => _molaSonucunaGit(m),
+                              ),
+                            for (var i = 0; i < _adresler.length; i++)
+                              ListTile(
+                                key: ValueKey('adres-$i'),
+                                dense: true,
+                                leading: const Icon(
+                                  Icons.place_outlined,
+                                  color: MolaRenk.bakir,
+                                ),
+                                title: Text(_adresler[i].ad),
+                                subtitle: _adresler[i].ayrinti.isEmpty
+                                    ? null
+                                    : Text(
+                                        _adresler[i].ayrinti,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                onTap: () => _adresSec(_adresler[i]),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: 10),
                 _CipSirasi(
                   children: [
@@ -904,7 +1125,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           ),
           Positioned(
             right: 16,
-            bottom: rota == null ? 28 : 120,
+            bottom: rota == null && _secilenAdres == null ? 28 : 150,
             child: FloatingActionButton(
               heroTag: 'konumum',
               tooltip: 'Konumuma dön',
@@ -924,8 +1145,33 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               bottom: 20,
               child: _RotaKarti(
                 hedef: rota,
-                metre: metreArasi(rotaBaslangici, rota.konum),
-                kapat: () => setState(() => _rotaHedefi = null),
+                kusUcusu: metreArasi(rotaBaslangici, rota.konum),
+                yol: _yol,
+                araniyor: _yolAraniyor,
+                ulasim: _ulasim,
+                ulasimSec: widget.yolServisi == null
+                    ? null
+                    : (t) => _rotayaBasla(rota, tur: t),
+                kapat: _rotayiKapat,
+              ),
+            )
+          else if (_secilenAdres != null)
+            Positioned(
+              left: 12,
+              right: 12,
+              bottom: 20,
+              child: _AdresKarti(
+                adres: _secilenAdres!,
+                metre: _merkez == null
+                    ? null
+                    : metreArasi(_merkez!, _secilenAdres!.konum),
+                yolTarifi: () => _rotayaBasla(
+                  RotaHedefi(
+                    ad: _secilenAdres!.ad,
+                    konum: _secilenAdres!.konum,
+                  ),
+                ),
+                kapat: () => setState(() => _secilenAdres = null),
               ),
             ),
         ],
@@ -1025,22 +1271,127 @@ class _CipSirasi extends StatelessWidget {
 class _RotaKarti extends StatelessWidget {
   const _RotaKarti({
     required this.hedef,
-    required this.metre,
+    required this.kusUcusu,
+    required this.yol,
+    required this.araniyor,
+    required this.ulasim,
+    required this.ulasimSec,
     required this.kapat,
   });
-  final Mekan hedef;
-  final double metre;
+  final RotaHedefi hedef;
+  final double kusUcusu;
+  final Yol? yol;
+  final bool araniyor;
+  final UlasimTuru ulasim;
+
+  /// Boşsa yol servisi yoktur; yalnız kuş uçuşu yürüyüş gösterilir.
+  final ValueChanged<UlasimTuru>? ulasimSec;
   final VoidCallback kapat;
 
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
+    final y = yol;
+    final String bilgi;
+    if (y != null) {
+      bilgi =
+          '${mesafeYazisi(y.metre)} · yaklaşık ${y.dakika} dk '
+          '${ulasim == UlasimTuru.araba ? 'araba' : 'yürüme'}';
+    } else if (araniyor) {
+      bilgi = 'Yol aranıyor…';
+    } else {
+      bilgi =
+          'Kuş uçuşu ${mesafeYazisi(kusUcusu)} · yaklaşık '
+          '${yuruyusDakikasi(kusUcusu)} dk yürüme';
+    }
     return CamKutu(
       key: const ValueKey('rota-karti'),
       dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                ulasim == UlasimTuru.araba
+                    ? Icons.directions_car
+                    : Icons.directions_walk,
+                color: MolaRenk.altin,
+                size: 30,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Rota: ${hedef.ad}',
+                      style: yazi.titleLarge?.copyWith(fontSize: 22),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      bilgi,
+                      key: const ValueKey('rota-bilgi'),
+                      style: const TextStyle(color: MolaRenk.metinIkincil),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Rotayı kapat',
+                icon: const Icon(Icons.close),
+                onPressed: kapat,
+              ),
+            ],
+          ),
+          if (ulasimSec != null) ...[
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final t in UlasimTuru.values)
+                  ChoiceChip(
+                    key: ValueKey('ulasim-${t.name}'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(t.etiket),
+                    selected: ulasim == t,
+                    onSelected: (_) => ulasimSec!(t),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Arama sonuçlarından seçilen adresin kartı.
+class _AdresKarti extends StatelessWidget {
+  const _AdresKarti({
+    required this.adres,
+    required this.metre,
+    required this.yolTarifi,
+    required this.kapat,
+  });
+  final Adres adres;
+  final double? metre;
+  final VoidCallback yolTarifi;
+  final VoidCallback kapat;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final m = metre;
+    return CamKutu(
+      key: const ValueKey('adres-karti'),
+      dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
       child: Row(
         children: [
-          const Icon(Icons.directions_walk, color: MolaRenk.altin, size: 30),
+          const Icon(Icons.place, color: MolaRenk.bakir, size: 30),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1048,19 +1399,31 @@ class _RotaKarti extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Rota: ${hedef.ad}',
+                  adres.ad,
                   style: yazi.titleLarge?.copyWith(fontSize: 22),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  '${mesafeYazisi(metre)} · yaklaşık '
-                  '${yuruyusDakikasi(metre)} dk yürüme',
+                  [
+                    if (adres.ayrinti.isNotEmpty) adres.ayrinti,
+                    if (m != null) 'kuş uçuşu ${mesafeYazisi(m)}',
+                  ].join(' · '),
                   style: const TextStyle(color: MolaRenk.metinIkincil),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
+          TextButton.icon(
+            key: const ValueKey('yol-tarifi'),
+            onPressed: yolTarifi,
+            icon: const Icon(Icons.directions),
+            label: const Text('Yol tarifi'),
+          ),
           IconButton(
-            tooltip: 'Rotayı kapat',
+            tooltip: 'Adresi kapat',
             icon: const Icon(Icons.close),
             onPressed: kapat,
           ),

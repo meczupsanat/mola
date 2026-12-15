@@ -13,6 +13,7 @@ import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/ses_kontrol.dart';
+import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/tema.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 
@@ -43,6 +44,33 @@ class CalanSes extends SesKontrol {
 }
 
 const _kale = LatLng(37.0662, 37.3832);
+
+/// Ekran görüntüsü için elle çizilmiş örnek yol; gerçek yol cihazda
+/// Mapbox'tan gelir.
+class _OrnekYolServisi implements YolServisi {
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => const [
+    Adres(
+      ad: 'Mutfak Sanatları Merkezi',
+      ayrinti: 'Zübeyde Hanım Blv., Şehitkamil, Gaziantep',
+      konum: LatLng(37.064121, 37.35125),
+    ),
+  ];
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async => Yol(
+    noktalar: [
+      a,
+      const LatLng(37.0655, 37.3790),
+      const LatLng(37.0638, 37.3700),
+      const LatLng(37.0645, 37.3600),
+      const LatLng(37.0640, 37.3540),
+      b,
+    ],
+    metre: 3300,
+    saniye: 2580,
+  );
+}
 
 void main() {
   setUpAll(() async {
@@ -89,13 +117,18 @@ void main() {
     }
   }
 
-  Future<void> uygulama(WidgetTester t, {LatLng konum = _kale}) async {
+  Future<void> uygulama(
+    WidgetTester t, {
+    LatLng konum = _kale,
+    YolServisi? yolServisi,
+  }) async {
     telefon(t);
     await t.pumpWidget(
       MolaUygulamasi(
         konumKaynagi: SabitKonumKaynagi(konum),
         karoGoster: false,
         saat: () => DateTime(2026, 12, 15, 21),
+        yolServisi: yolServisi,
       ),
     );
     await t.pump();
@@ -235,5 +268,20 @@ void main() {
     await t.tap(find.byKey(const ValueKey('elle-konum')));
     await t.pumpAndSettle();
     await cek(t, '10_elle_nokta');
+  });
+
+  testWidgets('11 adres ve yol tarifi', (t) async {
+    await uygulama(t, yolServisi: _OrnekYolServisi());
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const ValueKey('arama')), 'Mutfak');
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pumpAndSettle();
+    await cek(t, '11_adres_arama');
+    await t.tap(find.byKey(const ValueKey('adres-0')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yol-tarifi')));
+    await t.pumpAndSettle();
+    await cek(t, '12_yol_tarifi');
   });
 }

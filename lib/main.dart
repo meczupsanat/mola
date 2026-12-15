@@ -6,6 +6,7 @@ import 'ekran/harita_ekrani.dart';
 import 'servis/bildirim.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
+import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
 
@@ -30,7 +31,11 @@ class MolaUygulamasi extends StatefulWidget {
     this.haberGunlugu,
     this.karoGoster = true,
     this.saat,
+    this.yolServisi,
   });
+
+  /// Adres arama ve yol tarifi; testlerde sahtesi verilir.
+  final YolServisi? yolServisi;
 
   final KonumKaynagi konumKaynagi;
 
@@ -52,6 +57,7 @@ class MolaUygulamasi extends StatefulWidget {
 class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final _listelerim = Listelerim(depo: widget.listeDeposu);
   late final _mola = MolaKontrol(saat: widget.saat);
+  late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
 
   @override
   void initState() {
@@ -82,6 +88,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
         saat: widget.saat,
         karoGoster: widget.karoGoster,
         canli: widget.karoGoster,
+        yolServisi: _yolServisi,
       ),
     );
   }

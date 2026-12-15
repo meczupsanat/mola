@@ -1,0 +1,155 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:latlong2/latlong.dart';
+
+/// Adres aramasında bulunan bir yer (sokak, semt, kurum...).
+class Adres {
+  const Adres({required this.ad, required this.ayrinti, required this.konum});
+
+  /// Kısa ad, ör. "İstiklal Caddesi".
+  final String ad;
+
+  /// Uzun yazım, ör. "Beyoğlu, İstanbul".
+  final String ayrinti;
+  final LatLng konum;
+}
+
+/// Yol tarifinin ulaşım türü.
+enum UlasimTuru {
+  yuruyus('Yürüyerek', 'walking'),
+  araba('Arabayla', 'driving');
+
+  const UlasimTuru(this.etiket, this.mapboxAdi);
+  final String etiket;
+  final String mapboxAdi;
+}
+
+/// A noktasından B noktasına bulunan yol.
+class Yol {
+  const Yol({
+    required this.noktalar,
+    required this.metre,
+    required this.saniye,
+  });
+
+  /// Haritaya çizilecek çizgi.
+  final List<LatLng> noktalar;
+  final double metre;
+  final double saniye;
+
+  int get dakika => (saniye / 60).ceil();
+}
+
+/// MOLA'yı standart harita gibi de kullanmak için: adres arama ve yol tarifi.
+abstract class YolServisi {
+  /// [yakin] verilirse ona yakın sonuçlar öne gelir.
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin});
+
+  /// Yol bulunamazsa boş döner; ekran düz çizgiye geri düşer.
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur);
+}
+
+/// Mapbox'ın arama ve yol tarifi servisleri. Anahtar derlemede verilir
+/// (GitHub'daki MAPBOX_TOKEN gizli değeri); koda yazılmaz.
+class MapboxYolServisi implements YolServisi {
+  MapboxYolServisi(this.anahtar, {http.Client? istemci})
+    : _istemci = istemci ?? http.Client();
+
+  final String anahtar;
+  final http.Client _istemci;
+
+  static const _ortamAnahtari = String.fromEnvironment('MAPBOX_TOKEN');
+
+  /// Anahtar yoksa servis de yoktur; arama yalnız MOLA yerlerinde yapılır.
+  static YolServisi? varsa() =>
+      _ortamAnahtari.isEmpty ? null : MapboxYolServisi(_ortamAnahtari);
+
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async {
+    final q = sorgu.trim();
+    if (q.length < 3) return const [];
+    final adres = Uri.https('api.mapbox.com', '/search/geocode/v6/forward', {
+      'q': q,
+      'language': 'tr',
+      'limit': '5',
+      if (yakin != null) 'proximity': '${yakin.longitude},${yakin.latitude}',
+      'access_token': anahtar,
+    });
+    try {
+      final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
+      if (c.statusCode != 200) return const [];
+      return adresleriOku(c.body);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    final adres = Uri.https(
+      'api.mapbox.com',
+      '/directions/v5/mapbox/${tur.mapboxAdi}/'
+          '${a.longitude},${a.latitude};${b.longitude},${b.latitude}',
+      {
+        'geometries': 'geojson',
+        'overview': 'full',
+        'language': 'tr',
+        'access_token': anahtar,
+      },
+    );
+    try {
+      final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
+      if (c.statusCode != 200) return null;
+      return yoluOku(c.body);
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// Mapbox Geocoding v6 yanıtını okur.
+List<Adres> adresleriOku(String govde) {
+  final veri = jsonDecode(govde);
+  if (veri is! Map || veri['features'] is! List) return const [];
+  final sonuc = <Adres>[];
+  for (final f in veri['features'] as List) {
+    if (f is! Map) continue;
+    final ozellik = f['properties'];
+    final geo = f['geometry'];
+    if (ozellik is! Map || geo is! Map || geo['coordinates'] is! List) continue;
+    final k = geo['coordinates'] as List;
+    if (k.length < 2) continue;
+    sonuc.add(
+      Adres(
+        ad: (ozellik['name'] ?? '').toString(),
+        ayrinti: (ozellik['place_formatted'] ?? ozellik['full_address'] ?? '')
+            .toString(),
+        konum: LatLng((k[1] as num).toDouble(), (k[0] as num).toDouble()),
+      ),
+    );
+  }
+  return sonuc;
+}
+
+/// Mapbox Directions v5 yanıtını okur.
+Yol? yoluOku(String govde) {
+  final veri = jsonDecode(govde);
+  if (veri is! Map || veri['routes'] is! List) return null;
+  final yollar = veri['routes'] as List;
+  if (yollar.isEmpty || yollar.first is! Map) return null;
+  final y = yollar.first as Map;
+  final geo = y['geometry'];
+  if (geo is! Map || geo['coordinates'] is! List) return null;
+  final noktalar = [
+    for (final k in geo['coordinates'] as List)
+      if (k is List && k.length >= 2)
+        LatLng((k[1] as num).toDouble(), (k[0] as num).toDouble()),
+  ];
+  if (noktalar.length < 2) return null;
+  return Yol(
+    noktalar: noktalar,
+    metre: (y['distance'] as num? ?? 0).toDouble(),
+    saniye: (y['duration'] as num? ?? 0).toDouble(),
+  );
+}

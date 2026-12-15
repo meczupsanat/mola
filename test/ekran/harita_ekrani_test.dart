@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/mesafe.dart';
+import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/ekran/bilesenler.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
@@ -13,6 +14,7 @@ Future<void> ac(
   WidgetTester tester,
   LatLng? konum, {
   DateTime Function()? saat,
+  YolServisi? yolServisi,
 }) async {
   tester.view.physicalSize = const Size(2000, 2000);
   tester.view.devicePixelRatio = 1;
@@ -22,6 +24,7 @@ Future<void> ac(
       konumKaynagi: SabitKonumKaynagi(konum),
       karoGoster: false,
       saat: saat,
+      yolServisi: yolServisi,
     ),
   );
   await tester.pump();
@@ -54,6 +57,29 @@ Future<void> yereDokun(WidgetTester tester, String id) async {
     if (find.text('Detayları gör').evaluate().isNotEmpty) return;
   }
   fail('$id için panel açılmadı');
+}
+
+class SahteYolServisi implements YolServisi {
+  final istenenler = <UlasimTuru>[];
+
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [
+    const Adres(
+      ad: 'İstiklal Caddesi',
+      ayrinti: 'Beyoğlu, İstanbul',
+      konum: LatLng(41.0340, 28.9770),
+    ),
+  ];
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    istenenler.add(tur);
+    return Yol(
+      noktalar: [a, b],
+      metre: tur == UlasimTuru.araba ? 3400 : 2600,
+      saniye: tur == UlasimTuru.araba ? 600 : 1980,
+    );
+  }
 }
 
 void main() {
@@ -334,5 +360,51 @@ void main() {
     expect(find.text('Çevrem'), findsOneWidget);
     expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
     expect(pin('ayasofya'), findsOneWidget);
+  });
+
+  testWidgets('yer yokken de adres aranır ve yol tarifi alınır', (
+    tester,
+  ) async {
+    final servis = SahteYolServisi();
+    await ac(tester, const LatLng(41.0086, 28.9802), yolServisi: servis);
+    // Ayasofya bildirimi alttaki kartların üstünden kalksın.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 7));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('arama')), 'İstiklal');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('adres-sonuclari')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('adres-0')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('adres-pin')), findsOneWidget);
+    expect(find.byKey(const ValueKey('adres-karti')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('yol-tarifi')));
+    await tester.pumpAndSettle();
+    expect(find.text('Rota: İstiklal Caddesi'), findsOneWidget);
+    expect(find.text('2,6 km · yaklaşık 33 dk yürüme'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('ulasim-araba')));
+    await tester.pumpAndSettle();
+    expect(find.text('3,4 km · yaklaşık 10 dk araba'), findsOneWidget);
+    expect(servis.istenenler, [UlasimTuru.yuruyus, UlasimTuru.araba]);
+    await tester.tap(find.byTooltip('Rotayı kapat'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('rota-karti')), findsNothing);
+  });
+
+  testWidgets('aramada uzaktaki MOLA yeri de listelenir, dokununca açılır', (
+    tester,
+  ) async {
+    await ac(tester, gaziantepMerkez);
+    await tester.pumpAndSettle(const Duration(seconds: 8));
+    await tester.enterText(find.byKey(const ValueKey('arama')), 'MSM');
+    await tester.pumpAndSettle();
+    final sonuc = find.byKey(
+      const ValueKey('mola-sonuc-mutfak-sanatlari-merkezi'),
+    );
+    expect(sonuc, findsOneWidget);
+    await tester.tap(sonuc);
+    await tester.pumpAndSettle();
+    expect(find.text('Detayları gör'), findsOneWidget);
   });
 }
