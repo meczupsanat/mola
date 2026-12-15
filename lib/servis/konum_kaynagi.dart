@@ -1,0 +1,65 @@
+import 'dart:async';
+
+import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
+
+/// Kullanıcının konumunu veren kaynak. Testlerde sabit konum verilir.
+abstract class KonumKaynagi {
+  /// İzin alınamazsa ya da konum yoksa boş döner.
+  Future<LatLng?> ilkKonum();
+
+  /// Yürürken gelen konum güncellemeleri.
+  Stream<LatLng> akis();
+}
+
+class SabitKonumKaynagi implements KonumKaynagi {
+  SabitKonumKaynagi(this.konum);
+  final LatLng? konum;
+
+  @override
+  Future<LatLng?> ilkKonum() async => konum;
+
+  @override
+  Stream<LatLng> akis() => const Stream.empty();
+}
+
+/// Telefonun ya da tarayıcının konumu (geolocator).
+class CihazKonumKaynagi implements KonumKaynagi {
+  Future<bool> _izinVar() async {
+    if (!await Geolocator.isLocationServiceEnabled()) return false;
+    var izin = await Geolocator.checkPermission();
+    if (izin == LocationPermission.denied) {
+      izin = await Geolocator.requestPermission();
+    }
+    return izin == LocationPermission.always ||
+        izin == LocationPermission.whileInUse;
+  }
+
+  @override
+  Future<LatLng?> ilkKonum() async {
+    try {
+      if (!await _izinVar()) return null;
+      final p = await Geolocator.getCurrentPosition();
+      return LatLng(p.latitude, p.longitude);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Stream<LatLng> akis() async* {
+    try {
+      if (!await _izinVar()) return;
+    } catch (_) {
+      return;
+    }
+    yield* Geolocator.getPositionStream(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 5,
+      ),
+    )
+        .map((p) => LatLng(p.latitude, p.longitude))
+        .handleError((Object _) {});
+  }
+}
