@@ -3,7 +3,10 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
+import 'package:mola/ekran/bilesenler.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
+import 'package:mola/veri/pilot_bolgeler.dart';
+import 'package:mola/veri/pilot_mekanlar.dart';
 
 Future<void> ac(
   WidgetTester tester,
@@ -25,6 +28,21 @@ Future<void> ac(
 }
 
 Finder pin(String id) => find.byKey(ValueKey('pin-$id'));
+
+/// Pine dokunur; pin bir kümeyse yaklaşır ya da seçim listesinden seçer.
+Future<void> yereDokun(WidgetTester tester, String id) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.tap(pin(id));
+    await tester.pumpAndSettle();
+    final secim = find.byKey(ValueKey('secim-$id'));
+    if (secim.evaluate().isNotEmpty) {
+      await tester.tap(secim);
+      await tester.pumpAndSettle();
+    }
+    if (find.text('Detayları gör').evaluate().isNotEmpty) return;
+  }
+  fail('$id için panel açılmadı');
+}
 
 void main() {
   testWidgets('kalede açılınca 50 m içinde yalnız kale pini görünür', (
@@ -67,8 +85,7 @@ void main() {
   ) async {
     await ac(tester, gaziantepMerkez);
     await tester.pumpAndSettle(const Duration(seconds: 5));
-    await tester.tap(pin('gaziantep-kalesi'));
-    await tester.pumpAndSettle();
+    await yereDokun(tester, 'gaziantep-kalesi');
     expect(find.text('Detayları gör'), findsOneWidget);
     expect(find.text('Beni oraya götür'), findsOneWidget);
     expect(find.byTooltip('Kapat'), findsOneWidget);
@@ -82,8 +99,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await tester.tap(find.byKey(const ValueKey('yaricap-500')));
     await tester.pump();
-    await tester.tap(pin('zincirli-bedesten'));
-    await tester.pumpAndSettle();
+    await yereDokun(tester, 'zincirli-bedesten');
     await tester.tap(find.text('Beni oraya götür'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
@@ -102,8 +118,7 @@ void main() {
   ) async {
     await ac(tester, gaziantepMerkez);
     await tester.pumpAndSettle(const Duration(seconds: 5));
-    await tester.tap(pin('gaziantep-kalesi'));
-    await tester.pumpAndSettle();
+    await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.text('Detayları gör'));
     await tester.pumpAndSettle();
     expect(find.textContaining('höyüğün üzerinde'), findsOneWidget);
@@ -122,9 +137,16 @@ void main() {
     (tester) async {
       await ac(tester, const LatLng(41.0201, 28.5853));
       expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
-      for (final m in ornekMekanlar) {
-        expect(pin(m.id), findsOneWidget, reason: m.id);
-      }
+      // Uzaktan bakınca yakın yerler kümelenir; pinlerdeki sayıların
+      // toplamı bölgedeki bütün yerleri verir.
+      final bolgedekiler = pilotMekanlar
+          .where((m) => gaziantepKale.iceriyorMu(m.konum))
+          .length;
+      final toplam = tester
+          .widgetList<MolaPini>(find.byType(MolaPini))
+          .fold<int>(0, (t, p) => t + p.adet);
+      expect(toplam, bolgedekiler);
+      expect(find.byKey(const ValueKey('pin-adet')), findsWidgets);
     },
   );
 
@@ -161,8 +183,7 @@ void main() {
     var simdi = DateTime(2026, 12, 15, 12);
     await ac(tester, gaziantepMerkez, saat: () => simdi);
     await tester.pumpAndSettle(const Duration(seconds: 5));
-    await tester.tap(pin('gaziantep-kalesi'));
-    await tester.pumpAndSettle();
+    await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.text('Detayları gör'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Burada mola ver'));
@@ -180,22 +201,20 @@ void main() {
     tester,
   ) async {
     await ac(tester, const LatLng(41.0201, 28.5853));
-    await tester.tap(pin('zincirli-bedesten'));
-    await tester.pumpAndSettle();
+    await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.byKey(const ValueKey('gitmek-istemiyorum')));
     await tester.pumpAndSettle();
-    expect(pin('zincirli-bedesten'), findsNothing);
-    expect(pin('gaziantep-kalesi'), findsOneWidget);
+    expect(pin('gaziantep-kalesi'), findsNothing);
+    // Kalenin içindeki müze artık tek başına görünür.
+    expect(pin('panorama-muzesi'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('gizlenenler')));
     await tester.pumpAndSettle();
-    expect(find.text('Zincirli Bedesten'), findsOneWidget);
-    await tester.tap(
-      find.byKey(const ValueKey('geri-getir-zincirli-bedesten')),
-    );
+    expect(find.text('Gaziantep Kalesi'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('geri-getir-gaziantep-kalesi')));
     await tester.pumpAndSettle();
     await tester.tapAt(const Offset(1000, 100));
     await tester.pumpAndSettle();
-    expect(pin('zincirli-bedesten'), findsOneWidget);
+    expect(pin('gaziantep-kalesi'), findsOneWidget);
     expect(find.byKey(const ValueKey('gizlenenler')), findsNothing);
   });
 
@@ -203,8 +222,7 @@ void main() {
     tester,
   ) async {
     await ac(tester, null);
-    await tester.tap(pin('gaziantep-kalesi'));
-    await tester.pumpAndSettle();
+    await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.byKey(const ValueKey('gitmek-istemiyorum')));
     await tester.pumpAndSettle();
     expect(pin('gaziantep-kalesi'), findsNothing);
@@ -223,7 +241,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tarihi Yarımada · İstanbul'), findsOneWidget);
     expect(pin('gaziantep-kalesi'), findsNothing);
-    expect(find.byKey(const ValueKey('bolge-bos')), findsOneWidget);
+    expect(pin('ayasofya'), findsOneWidget);
   });
 
   testWidgets('Tarihi Yarımada\'da açılınca bölge kendiliğinden seçilir', (

@@ -33,7 +33,7 @@ final List<Mekan> ornekMekanlar = [
     ),
     not: 'Depremden sonraki ziyaret durumu doğrulanacak.',
   ),
-  const Mekan(
+  Mekan(
     id: 'zeugma-mozaik-muzesi',
     ad: 'Zeugma Mozaik Müzesi',
     tur: MekanTuru.muze,
@@ -43,8 +43,15 @@ final List<Mekan> ornekMekanlar = [
         'Fırat kıyısındaki antik Zeugma kentinin villalarını süsleyen '
         'mozaikler, kurtarma kazılarından sonra bu müzede bir araya getirildi.',
     kaynak: 'latlong.net (koordinat)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
   ),
-  const Mekan(
+  Mekan(
     id: 'zincirli-bedesten',
     ad: 'Zincirli Bedesten',
     tur: MekanTuru.tarihiAlan,
@@ -58,8 +65,15 @@ final List<Mekan> ornekMekanlar = [
         'anıldı. Bir dönem üstüne kat eklenip adliye olarak kullanıldı; o kat '
         '1957 yangınında yandı.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
   ),
-  const Mekan(
+  Mekan(
     id: 'emine-gogus-mutfak-muzesi',
     ad: 'Emine Göğüş Mutfak Müzesi',
     tur: MekanTuru.muze,
@@ -72,8 +86,15 @@ final List<Mekan> ornekMekanlar = [
         'Belediyesi\'nin restorasyonundan sonra 2008\'de mutfak müzesi olarak '
         'açıldı ve Türkiye\'de kurulan ilk mutfak müzesi olarak anılır.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
   ),
-  const Mekan(
+  Mekan(
     id: 'kurtulus-camii',
     ad: 'Kurtuluş Camii',
     tur: MekanTuru.tarihiAlan,
@@ -86,6 +107,13 @@ final List<Mekan> ornekMekanlar = [
         'Kilisesi olarak inşa edildi. Sonraki yıllarda cezaevi, ardından cami '
         'oldu. 6 Şubat 2023 depreminde kubbesi çöktü.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
     not: 'Depremde ağır hasar gördü; ziyaret durumu doğrulanacak.',
   ),
 ];

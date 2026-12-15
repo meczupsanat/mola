@@ -1,0 +1,291 @@
+# Kaynaklı pilot verisini Dart dosyasına çevirir.
+K='Kültür Envanteri (kulturenvanteri.com)'
+G=[  # Gaziantep Kale civarı, kriterden geçen (8-10)
+ ('bakircilar-carsisi','Bakırcılar Çarşısı','tarihiAlan',37.061522429892165,37.38696723883309,
+  'Adını bakır ustalarından alan, 19. yüzyıldan kalma üstü örtülü çarşı sokağı.',
+  'Bakırcılar Çarşısı, Osmanlı döneminde açılan arasta tipi bir çarşı sokağıdır ve 19. yüzyıla tarihlenir. '
+  'Adı, burada çalışan bakır ustalarından gelir. Çarşı, kalenin güneyinde, hanların ve bedestenlerin arasında uzanır.',
+  (2,1,2,2,1),None),
+ ('alauddevle-camii','Alaüddevle Camii','tarihiAlan',37.0633736,37.384903,
+  'Dulkadiroğlu beyi Alaüddevle Bozkurt Bey\'in yaptırdığı, 1901\'de yeniden kurulan cami.',
+  'Caminin ilk yapısını Dulkadiroğulları\'nın son beyi Alaüddevle Bozkurt Bey, 1515\'ten önce yaptırdı. '
+  'Zamanla yalnız minaresi ayakta kaldı ve cami 1901\'de mimar Armenek ile usta Kirkor\'un elinden yeniden yapıldı. '
+  'Siyah beyaz taş cephesi, üçgen alınlıklı mihrabı ve yuvarlak pencereleriyle kilise mimarisinden izler taşır.',
+  (3,1,2,2,1),'6 Şubat 2023 depreminden etkilendi, restorasyonda.'),
+ ('omeriye-camii','Ömeriye Camii','tarihiAlan',37.0637283,37.3800926,
+  'Kitabesine göre Selçuklu dönemine uzanan, şehrin en eski camilerinden biri.',
+  'Ömeriye Camii, kitabesine göre Büyük Selçuklu dönemine, 12. yüzyıla tarihlenir. '
+  'Halk arasında Ömereyn, Cami-i Atik ve Cami-i Köhne gibi adlarla da anılır; "eski cami" anlamındaki bu adlar yaşını anlatır.',
+  (3,1,1,2,1),'Restorasyondaki yapılar arasında.'),
+ ('kendirli-kilisesi','Kendirli Kilisesi','tarihiAlan',37.0627899,37.3756828,
+  'Vatikan\'dan gelen plana göre 1898-1902 arasında yapılan Katolik kilisesi.',
+  'Kilisenin yapımı 1898\'de başladı, 1902\'de açıldı. Plan Vatikan\'dan geldi, Sarkis Usta Karayan projeyi yeniden düzenledi. '
+  'Adını, Katolik rahiplerin bellerine bağladığı kendir ipten aldığı anlatılır. '
+  'Yapı 1932\'de Halkevi, sonra okul oldu; 2019\'daki restorasyondan beri bir arkeoloji ve kültürel miras enstitüsü kullanıyor.',
+  (2,2,2,2,1),None),
+ ('mevlevihane-vakif-muzesi','Mevlevihane Vakıf Müzesi','muze',37.0612,37.388011,
+  'Dört yüzyıllık Mevlevi dergâhında, vakıf eserleri ve halıların sergilendiği müze.',
+  'Müze, Tekke Camii külliyesindeki 17. yüzyıldan kalma Mevlevi dergâhındadır. '
+  'Bir bölümünde Mevlevi kültürüne ait eşyalar, el yazması Kuranlar ve hat örnekleri, diğer bölümünde kilim ve halılar sergilenir.',
+  (3,2,2,1,1),'Restorasyonda; ziyaret durumu doğrulanacak.'),
+ ('ulu-camii','Gaziantep Ulu Camii','tarihiAlan',37.0618782,37.3884850,
+  'Memlük dönemine, 14. yüzyıla uzanan, birçok adla anılan cami.',
+  'Ulu Cami, Memlük dönemine, 14. yüzyıla tarihlenir. '
+  'Boyacı Camii, Kadı Camii ve Kadı Kemalettin Camii adlarıyla da bilinir; bu adlar yapının farklı dönemlerde farklı kişilerle anıldığını gösterir.',
+  (3,1,2,1,1),'Restorasyonda.'),
+ ('sirvani-camii','Şirvani Camii','tarihiAlan',37.0659218,37.3817863,
+  'Kalenin dibindeki, iki şerefeli minaresiyle bilinen eski cami.',
+  'Şirvani Camii\'nin geçmişi Memlük, Dulkadiroğlu ve Osmanlı dönemlerine uzanır; İki Şerefeli Camii diye de anılır. '
+  '6 Şubat 2023 depreminde minaresi ve doğu duvarı yıkıldı, ikinci depremde de ağır hasar gördü.',
+  (3,1,2,1,1),'Depremde ağır hasar gördü; içeri girilemeyebilir.'),
+ ('panorama-muzesi','Gaziantep Savunması ve Kahramanlık Panorama Müzesi','muze',37.066383,37.383267,
+  'Kurtuluş Savaşı\'ndaki Antep savunmasını resim, heykel ve maketlerle anlatan müze.',
+  'Müze, Kurtuluş Savaşı sırasında Antep halkının şehri savunmasını anlatır. '
+  'Resimler, heykeller ve maketlerle kurulan sergi, şehre "Gazi" unvanının verilmesine giden direnişi canlandırır. '
+  'Müzeyi Gaziantep Büyükşehir Belediyesi yaptırdı.',
+  (2,1,2,2,1),None),
+ ('tahmis-kahvesi','Tahmis Kahvesi','molaNoktasi',37.061435728,37.387646401,
+  '17. yüzyıldan kalma, bugün de kahve içilen tarihî kahvehane.',
+  'Tahmis Kahvesi, Osmanlı döneminde 17. yüzyılda açılmış bir kahvehanedir. '
+  'Kültür Envanteri onu yaşayan kültürel miras olarak kaydeder: yüzyıllardır aynı yerde kahve pişirilip içilir.',
+  (3,1,2,2,1),None),
+]
+G6=[  # 6-7: Müslüm'e sorulacak
+ ('emir-ali-hani','Emir Ali Hanı',37.062477341,37.385862147,'Yapanı ve tarihi bilinmiyor, 1741 onarım, 1822 yeniden yapım; büyük kısmı kullanılamaz.'),
+ ('tuz-hani','Tuz Hanı',37.0603523,37.3864975,'17. yüzyıl hanı; sayfada başka bilgi yok.'),
+ ('yuzukcu-hani','Yüzükçü Hanı',37.0636902,37.3851051,'18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.'),
+ ('naib-hamami','Naib Hamamı',37.0676498,37.3834,'16. yüzyılın başı; kullanım durumu yazmıyor.'),
+ ('mecidiye-han','Mecidiye Han',37.0606041,37.3873215,'1756 kayıtlarında Nakip Hanı; iki cephesi dükkânlı; restorasyon bekliyor.'),
+ ('budeyri-hani','Büdeyri Hanı',37.0655174,37.3846359,'1900\'lerin başı, 2004 restorasyonu; bugünkü kullanımı yazmıyor.'),
+]
+Y=[
+ ('ayasofya','Ayasofya','tarihiAlan',41.00858,28.980171,
+  'Justinianos\'un 532\'de yaptırdığı, yaklaşık bin beş yüz yıllık kubbe.',
+  'Ayasofya\'yı 532\'de İmparator Justinianos yaptırdı, mimarı Miletoslu İsidoros\'tu. '
+  'Osmanlı döneminde camiye çevrildi ve Mimar Sinan yapıyı onardı. '
+  '19. yüzyılda Sultan Abdülmecid\'in yaptırdığı Fossati onarımı sırasında usta N. Lanzoni mermer üzerine altın yaldızlı bir tuğra yaptı.',
+  (3,2,2,2,1),None),
+ ('sultanahmet-camii','Sultanahmet Camii','tarihiAlan',41.005304859,28.976924513,
+  'Altı minaresi ve yirmi bir binden fazla çinisiyle I. Ahmed\'in camii.',
+  'Camii I. Ahmed yaptırdı, mimarı Sedefkâr Mehmed Ağa\'ydı. Yapım 1609\'da başladı, 1616\'da ibadete açıldı, 1617\'de tamamlandı. '
+  'Altı minare, o dönemde hiç denenmemiş bir düzendi; içinde yirmi bir binden fazla çini bulunur.',
+  (3,2,2,2,1),'Restorasyon sürüyor.'),
+ ('yerebatan-sarnici','Yerebatan Sarnıcı','tarihiAlan',41.00839,28.977898,
+  '6. yüzyıldan kalma, Medusa başlarıyla bilinen yeraltı sarnıcı.',
+  'Yerebatan Sarnıcı, Bizans döneminde 6. yüzyılda yapılan bir su yapısıdır. '
+  'Sütunlardan ikisinin altındaki Medusa başları en çok merak edilen köşesidir. '
+  'İstanbul Büyükşehir Belediyesi restorasyonu 21 Temmuz 2022\'de tamamladı.',
+  (3,2,1,2,1),None),
+ ('topkapi-sarayi','Topkapı Sarayı','muze',41.011898,28.9838867,
+  'Fatih Sultan Mehmed\'in 1460-1478 arasında yaptırdığı, 1924\'ten beri müze olan saray.',
+  'Sarayı Fatih Sultan Mehmed 1460-1478 arasında yaptırdı ve Saray-ı Cedid, yani Yeni Saray adını verdi. '
+  'Osmanlı padişahları 19. yüzyılın ortasına kadar burada yaşadı. '
+  'Bugünkü adı, I. Mahmud döneminde yapılıp yanan ahşap Topkapusu Sahil Sarayı\'ndan geçti. 3 Nisan 1924\'te Atatürk\'ün emriyle müze oldu.',
+  (3,2,2,2,1),None),
+ ('suleymaniye-camii','Süleymaniye Camii','tarihiAlan',41.016097699,28.963975194,
+  'Kanuni\'nin Mimar Sinan\'a yaptırdığı, 16. yüzyılın en büyük külliyesi.',
+  'Süleymaniye\'yi Kanuni Sultan Süleyman yaptırdı, Mimar Sinan 1550-1557 arasında denize bakan tepeye kurdu. '
+  'Evliya Çelebi\'ye göre Sinan, İran Şahı Tahmasb\'ın gönderdiği mücevherleri bir minarenin süslemesine yerleştirdi; o minare bu yüzden Cevahir Minaresi diye anılır.',
+  (3,2,2,2,1),None),
+ ('rustem-pasa-camii','Rüstem Paşa Camii','tarihiAlan',41.017644,28.96875,
+  'Dükkânların üstüne kurulmuş, İznik çinileriyle bilinen Sinan camii.',
+  'Camii Sadrazam Rüstem Paşa, Mimar Sinan\'a yaptırdı; büyük kısmı 1563\'te bitti. '
+  'Tahtakale\'nin kalabalık ticaret dokusunda, tonozlu depo ve dükkânların üstündeki yüksek bir sekiye oturur. '
+  'En ünlü yanı duvarlarını kaplayan İznik çinileridir.',
+  (3,2,1,2,1),None),
+ ('kariye-camii','Kariye Camii','tarihiAlan',41.0312042,28.9390717,
+  '14. yüzyıl mozaik ve freskleriyle bilinen, bin beş yüz yıllık yapı.',
+  'Yapının ilki 5. ya da 6. yüzyılda kuruldu. 11. yüzyılda neredeyse yıkılınca Komnenos ailesi yeniden yaptırdı. '
+  'Yan şapeli 1316-1321 arasında eklendi; ünlü mozaik ve freskleri 14. yüzyıldandır. '
+  '2020\'de camiye çevrildi, 6 Mayıs 2024\'ten beri ibadete ve ziyarete açık.',
+  (3,2,1,2,1),None),
+ ('fethiye-camii','Fethiye Camii','tarihiAlan',41.029147605,28.946457919,
+  'Balat\'ta, III. Murad döneminde kiliseden camiye çevrilen yapı.',
+  'Fethiye Camii, Balat\'ta bir Bizans kilisesi olarak yükseldi ve III. Murad döneminde camiye çevrildi. '
+  'Evliya Çelebi, Rum kayserlerinden birinin bu caminin yakınına bir kilise yaptırdığını yazar.',
+  (3,1,1,2,1),None),
+ ('yeni-cami','Yeni Cami','tarihiAlan',41.0168787,28.9722347,
+  'Eminönü\'nde, yapımı 1597\'de başlayan Valide Sultan Camii.',
+  'Yeni Cami\'nin yapımı 1597\'de mimar Davud Ağa ile başladı; Valide Sultan Camii diye de anılır. '
+  'Külliyede bir güneş saati, bir kuş evi ve Hünkâr Kasrı da bulunur. '
+  'Restorasyondan sonra 6 Ocak 2023\'te yeniden ibadete açıldı.',
+  (3,2,2,1,1),None),
+ ('misir-carsisi','Mısır Çarşısı','tarihiAlan',41.0163879,28.9705563,
+  'Yeni Cami külliyesinin 17. yüzyıl çarşısı, bilinen adıyla Valide Çarşısı.',
+  'Mısır Çarşısı, 17. yüzyılda Yeni Cami külliyesinin bir parçası olarak kuruldu ve Valide Çarşısı diye de bilinir. '
+  'Beş anıtsal kapısı vardır; kapılardan birinin yanında ahşap bir ezan köşkü durur.',
+  (3,2,2,1,1),None),
+ ('kurukahveci-mehmet-efendi','Kurukahveci Mehmet Efendi','molaNoktasi',41.0165291,28.9702396,
+  'Tahmis Sokağı\'nda 1870\'lerden beri kahve kavrulan dükkân.',
+  'Kahve dükkânının geçmişi 1870\'lere uzanır. Bugünkü art deko binayı ikinci kuşaktan Hulusi Bey, eski dükkânın yerine mimar Zühtü Başar\'a yaptırdı. '
+  '1932\'de grafiker İhap Hulusi\'nin çizdiği amblem bugün de kullanılıyor.',
+  (3,1,2,2,1),None),
+ ('beyazit-camii','Beyazıt Camii','tarihiAlan',41.010161298284316,28.96543027646544,
+  'II. Bayezid\'in 1497-1506 arasında yaptırdığı, minareleri yapıdan ayrı duran cami.',
+  'Camii II. Bayezid yaptırdı; yapımı 1497-1498\'de başladı, 1505-1506\'da bitti. '
+  'İki minaresi caminin gövdesine bitişik değil, yanında durur; aralarındaki misafirhaneler sonradan camiye katıldı.',
+  (3,2,1,2,1),None),
+ ('kapalicarsi','Kapalıçarşı','tarihiAlan',41.010696,28.968396,
+  'Fatih döneminde Ayasofya\'ya gelir getirsin diye kurulan, 4.000 dükkânlı çarşı.',
+  'Kapalıçarşı, Fatih Sultan Mehmed döneminde Ayasofya ve vakıflarına gelir sağlamak için kuruldu. '
+  'Bugün yaklaşık 4.000 dükkânı vardır. Nuruosmaniye Kapısı\'nın üstünde II. Abdülhamid\'in 1896 onarımını anlatan tuğrası durur.',
+  (3,2,2,2,1),None),
+ ('sehzade-camii','Şehzade Mehmet Camii','tarihiAlan',41.0138206,28.9572086,
+  'Kanuni\'nin, genç yaşta ölen oğlu Şehzade Mehmed için Sinan\'a yaptırdığı cami.',
+  'Kanuni Sultan Süleyman, Manisa\'da ölen oğlu Şehzade Mehmed\'in anısına bu camii yaptırdı. '
+  'Mimar Sinan yapımına 14 Haziran 1543\'te başladı ve 1548\'de bitirdi. '
+  'Evliya Çelebi\'ye göre içinde her gece sekiz bine yakın kandil yanardı.',
+  (3,2,1,2,1),None),
+ ('kucuk-ayasofya','Küçük Ayasofya Camii','tarihiAlan',41.002753,28.972225,
+  'Azizler Sergios ve Bakkhos\'a adanan 6. yüzyıl kilisesi, bugün cami.',
+  'Yapı 6. yüzyılda azizler Sergios ve Bakkhos adına kilise olarak kuruldu, Osmanlı döneminde camiye çevrildi. '
+  'Evliya Çelebi, çok sütunlu kurşun kubbesini Ayasofya\'ya benzettiği için halkın ona Küçük Ayasofya dediğini yazar.',
+  (3,2,1,2,1),None),
+ ('sultanahmet-meydani','Sultanahmet Meydanı (Hipodrom)','tarihiAlan',41.005770238,28.97527364,
+  'Konstantinopolis Hipodromu\'nun yeri; Dikilitaş, Örme Sütun ve Yılanlı Sütun burada.',
+  'Meydan, Roma ve Bizans döneminde araba yarışlarının yapıldığı Konstantinopolis Hipodromu\'nun yeridir. '
+  'Üzerinde Dikilitaş, Örme Sütun ve Yılanlı Sütun durur. '
+  '1204\'te Latinler şehri işgal ettiğinde hipodromdaki dört atlı Quadriga heykeli Venedik\'teki San Marco Bazilikası\'na götürüldü.',
+  (3,2,2,2,1),None),
+ ('arkeoloji-muzeleri','İstanbul Arkeoloji Müzeleri','muze',41.011684,28.981331,
+  'Müze-i Hümayun adıyla kurulan, Ağlayan Kadınlar Lahdi\'nin bulunduğu müze.',
+  'Müze, Osmanlı döneminde Müze-i Hümayun adıyla kuruldu; binası mimar Alexandre Vallaury\'nin eserlerindendir. '
+  'Koleksiyonunda Büyük İskender heykeli ve Ağlayan Kadınlar Lahdi gibi eserler bulunur.',
+  (3,2,1,2,1),None),
+ ('turk-islam-eserleri-muzesi','Türk ve İslam Eserleri Müzesi','muze',41.0063,28.9745611,
+  'Pargalı İbrahim Paşa\'nın 1524 tarihli sarayında, 40.000\'den fazla eserin bulunduğu müze.',
+  'Müze, Kanuni\'nin sadrazamı Pargalı İbrahim Paşa\'nın 1524 tarihli sarayındadır. '
+  '1914\'te Evkaf-ı İslamiye Müzesi adıyla açıldı. '
+  'Hat, çini ve halılarla birlikte 40.000\'den fazla eseri vardır; göçebe çadırlarını canlandıran bölümleriyle de bilinir.',
+  (3,2,1,2,1),None),
+ ('bozdogan-kemeri','Bozdoğan Su Kemeri','tarihiAlan',41.0159683,28.9555073,
+  'Şehrin ortasından geçen 4. yüzyıldan kalma Roma su kemeri.',
+  'Bozdoğan Kemeri, Roma döneminde 4. yüzyılda yapılan bir su kemeridir; Valens Kemeri ve Kırkçeşme Kemeri diye de bilinir. '
+  'Atatürk Bulvarı bugün kemerin altından geçer.',
+  (3,2,1,2,1),'Restorasyon sürüyor.'),
+ ('zeyrek-camii','Molla Zeyrek Camii','tarihiAlan',41.019747,28.957188,
+  '12. yüzyıl Pantokrator Manastırı\'nın kilisesi, bugün cami.',
+  'Yapı 12. yüzyılda Bizans\'ın Pantokrator Manastırı\'nın kilisesiydi, Osmanlı döneminde camiye çevrildi. '
+  'UNESCO Dünya Mirası alanının içindedir ve altında bir sarnıç bulunur.',
+  (3,2,1,2,1),None),
+ ('fatih-camii','Fatih Camii','tarihiAlan',41.0195694,28.9499035,
+  'Fatih Sultan Mehmed\'in camii; III. Mustafa döneminde yeniden yapıldı.',
+  'Camii Fatih Sultan Mehmed yaptırdı, mimarı Sinan-ı Atik\'ti; yapı III. Mustafa döneminde yeniden kuruldu. '
+  'Evliya Çelebi, kıble kapısının yanındaki beyaz mermere altın ve lacivertle yazılmış İstanbul\'un fethine dair hadisi anlatır.',
+  (3,2,1,2,1),None),
+ ('sokullu-camii','Kadırga Sokullu Mehmed Paşa Camii','tarihiAlan',41.0047836,28.9722691,
+  'Sadrazam Sokullu Mehmed Paşa\'nın Mimar Sinan\'a yaptırdığı 16. yüzyıl camii.',
+  'Camii 16. yüzyılda Sokullu Mehmed Paşa yaptırdı, mimarı Sinan\'dır. '
+  'Medrese, tekke, çeşme ve sarnıçla birlikte bir külliye oluşturur.',
+  (3,2,1,1,1),None),
+ ('binbirdirek-sarnici','Binbirdirek Sarnıcı','tarihiAlan',41.007404,28.973646,
+  'Philoxenos Sarnıcı diye de bilinen 5. yüzyıl Bizans sarnıcı.',
+  'Binbirdirek, Bizans döneminde 5. yüzyılda yapılan bir sarnıçtır ve Philoxenos Sarnıcı adıyla da anılır.',
+  (3,1,1,2,1),None),
+ ('sirkeci-gari','Sirkeci Garı','tarihiAlan',41.015026,28.976431,
+  '3 Kasım 1890\'da açılan, saat kuleli tarihî tren garı.',
+  'Garın yapımı 11 Şubat 1888\'de başladı; mimarı August Jachmund\'du. '
+  '3 Kasım 1890\'da II. Abdülhamid adına Ahmet Muhtar Paşa açtı. '
+  'Yan cephesinde açılış tarihi hem Rumi hem Miladi takvimle yazılıdır; içinde İstanbul Demiryolu Müzesi bulunur.',
+  (2,2,1,2,1),None),
+ ('cemberlitas','Çemberlitaş Sütunu','tarihiAlan',41.00857,28.971248,
+  'Konstantin döneminden kalan, demir çemberlerle sarılı sütun.',
+  'Çemberlitaş, Roma imparatoru Konstantin döneminde 4. yüzyılda dikildi. '
+  'Evliya Çelebi, ustaların sütunu kırk yerinden adam baldırı kalınlığında demir çemberlerle sardığını yazar; adı da buradan gelir.',
+  (3,2,1,1,1),None),
+ ('vefa-bozacisi','Vefa Bozacısı','molaNoktasi',41.015247,28.958351,
+  '1876\'dan beri dördüncü kuşağın işlettiği boza dükkânı.',
+  'Prizrenli Hacı Sadık Bey 1870\'te İstanbul\'a geldi ve 1876\'da Vefa\'da bu dükkânı açtı. '
+  'İstanbul\'da gördüğü koyu, ekşi, sulu bozayı değiştirip daha kıvamlı, açık renkli ve tatlı bir boza yaptı. '
+  'Dükkânı bugün dördüncü kuşak işletiyor.',
+  (3,1,2,2,1),None),
+]
+Y6=[
+ ('kurkcu-han','Kürkçü Han',41.013295,28.970067,'15. yüzyıl hanı; sayfada başka bilgi yok.'),
+ ('serefiye-sarnici','Şerefiye Sarnıcı',41.007392458,28.972399525,'Binbirdirek\'te sarnıç; tarih ve yapan yazmıyor; ışık gösterisi var.'),
+]
+def esc(s): return s.replace("\\","\\\\").replace("'","\\'")
+def wrap(s, ind='        '):
+    # 70 karakterlik parçalar
+    words=s.split(' '); lines=[]; cur=''
+    for w in words:
+        if len(cur)+len(w)+1>66 and cur:
+            lines.append(cur+' '); cur=w
+        else:
+            cur = (cur+' '+w) if cur else w
+    lines.append(cur)
+    return '\n'.join(ind+"'"+esc(l)+"'" for l in lines)
+def mekan(t, bolge):
+    id_,ad,tur,lat,lon,ozet,hik,p,not_=t
+    out=f"""  Mekan(
+    id: '{id_}',
+    ad: '{esc(ad)}',
+    tur: MekanTuru.{tur},
+    konum: LatLng({lat}, {lon}),
+    ozet:
+{wrap(ozet)},
+    hikaye:
+{wrap(hik)},
+    kaynak: '{K}',
+    puan: KulturPuani(
+      derinlik: {p[0]},
+      resmiTaninirlik: {p[1]},
+      yerelKimlik: {p[2]},
+      hikayeGucu: {p[3]},
+      ozgunluk: {p[4]},
+    ),
+"""
+    if not_: out+=f"    not: '{esc(not_)}',\n"
+    out+="  ),\n"
+    return out
+def aday(t):
+    id_,ad,lat,lon,neden=t
+    return f"  ElleBakilacak(id: '{id_}', ad: '{esc(ad)}', konum: LatLng({lat}, {lon}), neden: '{esc(neden)}'),\n"
+dart=f"""import 'package:latlong2/latlong.dart';
+
+import '../model/kultur_puani.dart';
+import '../model/mekan.dart';
+import 'ornek_mekanlar.dart';
+
+// Bu dosyayı tool/veri/veri.py üretir; elle değiştirmeyin.
+//
+// İki pilot bölgenin, Kültür Kriteri'nden 8 ve üzeri alan yerleri.
+// Koordinatlar ve bilgiler Kültür Envanteri sayfalarından (15 Aralık 2026).
+// Hikâyeler kaynakların söylediğiyle sınırlı tutuldu; sesli metinler
+// yazılırken genişletilecek.
+
+/// Gaziantep Kale civarına eklenen yerler (örnek beş yerin üstüne).
+final List<Mekan> gaziantepEkleri = [
+{''.join(mekan(t,'g') for t in G)}];
+
+/// Tarihi Yarımada'nın yerleri.
+final List<Mekan> tarihiYarimadaMekanlari = [
+{''.join(mekan(t,'y') for t in Y)}];
+
+/// Haritada görünen bütün pilot yerleri.
+final List<Mekan> pilotMekanlar = [
+  ...ornekMekanlar,
+  ...gaziantepEkleri,
+  ...tarihiYarimadaMekanlari,
+];
+
+/// Kriterden 6-7 alıp elle bakılacak yerler; haritaya henüz girmez.
+class ElleBakilacak {{
+  const ElleBakilacak({{
+    required this.id,
+    required this.ad,
+    required this.konum,
+    required this.neden,
+  }});
+
+  final String id;
+  final String ad;
+  final LatLng konum;
+  final String neden;
+}}
+
+const List<ElleBakilacak> elleBakilacaklar = [
+{''.join(aday(t) for t in G6+Y6)}];
+"""
+import sys
+open(sys.argv[1],'w').write(dart)

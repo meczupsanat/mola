@@ -7,7 +7,7 @@ import 'servis/bildirim.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
 import 'tema.dart';
-import 'veri/ornek_mekanlar.dart';
+import 'veri/pilot_mekanlar.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,7 +73,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       debugShowCheckedModeBanner: false,
       theme: molaTemasi(),
       home: HaritaEkrani(
-        mekanlar: ornekMekanlar,
+        mekanlar: pilotMekanlar,
         konumKaynagi: widget.konumKaynagi,
         listelerim: _listelerim,
         mola: _mola,

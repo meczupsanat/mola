@@ -52,10 +52,18 @@ class CamKutu extends StatelessWidget {
 /// Madalyon biçimli pin: türün renginde daire, altın kenar, ortada ikon.
 /// Seçili olan büyür ve çevresine ışık düşer.
 class MolaPini extends StatelessWidget {
-  const MolaPini({super.key, required this.tur, this.secili = false});
+  const MolaPini({
+    super.key,
+    required this.tur,
+    this.secili = false,
+    this.adet = 1,
+  });
 
   final MekanTuru tur;
   final bool secili;
+
+  /// Bu pinde toplanan yer sayısı; 1'den büyükse köşede yazar.
+  final int adet;
 
   @override
   Widget build(BuildContext context) {
@@ -69,32 +77,68 @@ class MolaPini extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: MolaRenk.zemin,
-                border: Border.all(color: MolaRenk.altin, width: 2),
-                boxShadow: [
-                  BoxShadow(
-                    color: renk.withValues(alpha: secili ? 0.75 : 0.35),
-                    blurRadius: secili ? 18 : 8,
-                    spreadRadius: secili ? 3 : 0,
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Container(
-                  width: 28,
-                  height: 28,
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: renk,
+                    color: MolaRenk.zemin,
+                    border: Border.all(color: MolaRenk.altin, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: renk.withValues(alpha: secili ? 0.75 : 0.35),
+                        blurRadius: secili ? 18 : 8,
+                        spreadRadius: secili ? 3 : 0,
+                      ),
+                    ],
                   ),
-                  child: Icon(turIkonu(tur), size: 16, color: MolaRenk.zemin),
+                  child: Center(
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: renk,
+                      ),
+                      child: Icon(
+                        turIkonu(tur),
+                        size: 16,
+                        color: MolaRenk.zemin,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+                if (adet > 1)
+                  Positioned(
+                    right: -6,
+                    top: -6,
+                    child: Container(
+                      key: const ValueKey('pin-adet'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 1,
+                      ),
+                      constraints: const BoxConstraints(minWidth: 18),
+                      decoration: BoxDecoration(
+                        color: MolaRenk.altin,
+                        borderRadius: BorderRadius.circular(9),
+                        border: Border.all(color: MolaRenk.zemin, width: 1.5),
+                      ),
+                      child: Text(
+                        '$adet',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: MolaRenk.zemin,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             CustomPaint(
               size: const Size(10, 6),

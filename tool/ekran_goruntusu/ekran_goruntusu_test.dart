@@ -103,6 +103,18 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   }
 
+  // Kale ile içindeki müze yakından bakınca da tek pinde durur; seçim
+  // listesi açılırsa kaleyi seçer.
+  Future<void> yereDokun(WidgetTester t, String id) async {
+    await t.tap(find.byKey(ValueKey('pin-$id')));
+    await t.pumpAndSettle();
+    final secim = find.byKey(ValueKey('secim-$id'));
+    if (secim.evaluate().isNotEmpty) {
+      await t.tap(secim);
+      await t.pumpAndSettle();
+    }
+  }
+
   testWidgets('1 harita', (t) async {
     await uygulama(t);
     await t.tap(find.byKey(const ValueKey('yaricap-500')));
@@ -116,8 +128,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('yaricap-500')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('pin-gaziantep-kalesi')));
-    await t.pumpAndSettle();
+    await yereDokun(t, 'gaziantep-kalesi');
     await cek(t, '2_onizleme_karti');
   });
 
@@ -138,8 +149,7 @@ void main() {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('pin-gaziantep-kalesi')));
-    await t.pumpAndSettle();
+    await yereDokun(t, 'gaziantep-kalesi');
     await t.tap(find.text('Detayları gör'));
     await t.pumpAndSettle();
     await cek(t, '4_detay');

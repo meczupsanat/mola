@@ -12,6 +12,7 @@ import '../model/pilot_bolge.dart';
 import '../servis/bildirim.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/konum_kaynagi.dart';
+import '../servis/kumeleme.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../tema.dart';
@@ -99,6 +100,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   String? _seciliId;
   late PilotBolge _bolge = _bolgeler.first;
 
+  /// Haritanın o anki yakınlığı; pinleri kümelemek için izlenir.
+  late double _yakinlik = _bolge.yakinlik;
+
   List<PilotBolge> get _bolgeler => widget.bolgeler ?? pilotBolgeler;
 
   /// Kullanıcı seçili pilot bölgenin içinde mi. Dışındaysa (ör. evden
@@ -123,6 +127,43 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         .where((m) => tur == null || m.tur == tur)
         .where((m) => aranan.isEmpty || aramaBicimi(m.ad).contains(aranan))
         .toList();
+  }
+
+  /// Seçili yer ve yüksek puanlı yerler önce gelir; küme başı olurlar.
+  List<Kume<YakinMekan>> _kumeler(List<YakinMekan> liste) {
+    int agirlik(YakinMekan y) =>
+        (y.mekan.id == _seciliId ? 100 : 0) + (y.mekan.puan?.toplam ?? 0);
+    final sirali = [...liste]..sort((a, b) => agirlik(b).compareTo(agirlik(a)));
+    final kumeler = kumele<YakinMekan>(
+      sirali,
+      (y) => y.mekan.konum,
+      yakinlik: _yakinlik,
+    );
+    // Önemli olan en üstte çizilsin diye ters sırada döner.
+    return kumeler.reversed.toList();
+  }
+
+  void _kumeyeDokunuldu(Kume<YakinMekan> k) {
+    if (k.tekMi) {
+      _pineDokunuldu(k.bas);
+      return;
+    }
+    // Çok yakından bakarken hâlâ birleşik duran yerler (ör. kalenin içindeki
+    // müze) yaklaşınca da ayrılmaz; bunlar için seçim listesi açılır.
+    if (_yakinlik >= 16.5) {
+      _kumeSecimiAc(k);
+      return;
+    }
+    // Kümenin ortasına yaklaş; yerler ayrılana kadar her dokunuşta 2 kat.
+    var enlem = 0.0, boylam = 0.0;
+    for (final y in k.uyeler) {
+      enlem += y.mekan.konum.latitude;
+      boylam += y.mekan.konum.longitude;
+    }
+    final orta = LatLng(enlem / k.uyeler.length, boylam / k.uyeler.length);
+    final yeni = (_yakinlik + 2).clamp(0.0, 18.0).toDouble();
+    _harita.move(orta, yeni);
+    setState(() => _yakinlik = yeni);
   }
 
   List<YakinMekan> get _gorunenler {
@@ -344,6 +385,40 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  Future<void> _kumeSecimiAc(Kume<YakinMekan> k) async {
+    final secilen = await showModalBottomSheet<YakinMekan>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+              child: Text(
+                'Burada ${k.uyeler.length} yer var',
+                style: Theme.of(ctx).textTheme.titleMedium,
+              ),
+            ),
+            for (final y in k.uyeler)
+              ListTile(
+                key: ValueKey('secim-${y.mekan.id}'),
+                leading: Icon(
+                  turIkonu(y.mekan.tur),
+                  color: turRengi(y.mekan.tur),
+                ),
+                title: Text(y.mekan.ad),
+                subtitle: Text(y.mekan.tur.etiket),
+                onTap: () => Navigator.pop(ctx, y),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (secilen != null && mounted) await _pineDokunuldu(secilen);
+  }
+
   Future<void> _pineDokunuldu(YakinMekan y) async {
     setState(() => _seciliId = y.mekan.id);
     final metre = _konum == null ? null : metreArasi(_konum!, y.mekan.konum);
@@ -386,6 +461,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 initialCenter: _bolge.merkez,
                 initialZoom: _bolge.yakinlik,
                 backgroundColor: MolaRenk.zemin,
+                onPositionChanged: (kamera, _) {
+                  if ((kamera.zoom - _yakinlik).abs() > 0.25) {
+                    setState(() => _yakinlik = kamera.zoom);
+                  }
+                },
               ),
               children: [
                 if (widget.karoGoster)
@@ -435,18 +515,21 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ),
                 MarkerLayer(
                   markers: [
-                    for (final y in gorunenler)
+                    // Üst üste binecek yerler tek pinde toplanır; pinin
+                    // köşesinde kaç yer olduğu yazar, dokununca yaklaşır.
+                    for (final k in _kumeler(gorunenler))
                       Marker(
-                        point: y.mekan.konum,
+                        point: k.bas.mekan.konum,
                         width: 56,
                         height: 60,
                         alignment: Alignment.topCenter,
                         child: GestureDetector(
-                          key: ValueKey('pin-${y.mekan.id}'),
-                          onTap: () => _pineDokunuldu(y),
+                          key: ValueKey('pin-${k.bas.mekan.id}'),
+                          onTap: () => _kumeyeDokunuldu(k),
                           child: MolaPini(
-                            tur: y.mekan.tur,
-                            secili: _seciliId == y.mekan.id,
+                            tur: k.bas.mekan.tur,
+                            secili: _seciliId == k.bas.mekan.id,
+                            adet: k.uyeler.length,
                           ),
                         ),
                       ),
