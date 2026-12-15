@@ -1253,6 +1253,31 @@ final List<Mekan> gaziantepEkleri = [
     elleOnayli: true,
   ),
   Mekan(
+    id: 'mutfak-sanatlari-merkezi',
+    ad: 'Mutfak Sanatları Merkezi (MSM)',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.064121, 37.35125),
+    ozet:
+        'Büyükşehir Belediyesi\'nin unutulmaya yüz tutmuş Antep yemeklerini '
+        'yaşattığı mutfak merkezi.',
+    hikaye:
+        'Gaziantep Büyükşehir Belediyesi\'ne bağlı merkez 2017\'den beri '
+        'Antep mutfağını, kaybolmaya yüz tutmuş eski tarifleriyle birlikte '
+        'sofraya getiriyor. Menü her hafta değişir; aynı çatı altında yerel '
+        'yemek kültürü üzerine atölyeler ve mutfak eğitimi de verilir. '
+        'Kültür Yolu\'nun yaklaşık 3 km batısında, Zübeyde Hanım Bulvarı '
+        'üzerinde.',
+    kaynak: 'Wanderlog (wanderlog.com); Yeni Akit; Culinary Heritage',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    not: 'Salı kapalı; öğlen 12\'den akşam 9\'a açık.',
+  ),
+  Mekan(
     id: 'seker-hani',
     ad: 'Şeker Hanı',
     tur: MekanTuru.tarihiAlan,

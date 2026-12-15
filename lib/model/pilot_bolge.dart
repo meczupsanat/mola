@@ -1,58 +1,47 @@
 import 'package:latlong2/latlong.dart';
 
-/// MOLA'nın açık olduğu bir pilot bölge. Sayı sınırı yok: sınırın içindeki,
-/// Kültür Kriteri'ni geçen her yer uygulamaya girer.
+import '../servis/mesafe.dart';
+
+/// MOLA'nın verisinin hazır olduğu bir pilot şehir.
+///
+/// Bu bir çit değildir. Çit her zaman kullanıcının bulunduğu yerdedir ve
+/// yarıçapını kullanıcı seçer; orada yer yoksa haritada hiçbir şey çıkmaz.
+/// Pilot şehir yalnız iki işe yarar: verinin nerede toplandığını söyler ve
+/// kullanıcı başka bir yerdeyken o şehre "uzaktan göz atmasını" sağlar.
 class PilotBolge {
   const PilotBolge({
     required this.id,
     required this.ad,
-    required this.sehir,
+    required this.aciklama,
     required this.merkez,
-    required this.sinir,
+    this.kapsamMetre = 30000,
     this.yakinlik = 15,
   });
 
   final String id;
 
-  /// Ekranda görünen ad, ör. "Tarihi Yarımada".
+  /// Ekranda görünen ad, ör. "Gaziantep".
   final String ad;
-  final String sehir;
+
+  /// Verinin şimdilik yoğunlaştığı yer, ör. "Kültür Yolu ve çevresi".
+  final String aciklama;
+
+  /// Uzaktan göz atarken haritanın açıldığı nokta.
   final LatLng merkez;
 
-  /// Sınırın köşeleri, sırayla. Son nokta ilkine bağlanır.
-  final List<LatLng> sinir;
+  /// Uzaktan göz atarken gösterilecek yerlerin merkeze en uzak mesafesi.
+  /// Şehrin tamamını kapsayacak kadar geniş tutulur; bir sınır çizgisi
+  /// değildir ve haritaya çizilmez.
+  final double kapsamMetre;
 
-  /// Bölge seçilince haritanın yakınlaştırma düzeyi.
+  /// Uzaktan göz atarken haritanın yakınlaştırma düzeyi.
   final double yakinlik;
 
-  /// Nokta sınırın içinde mi (ışın atma yöntemi).
-  bool iceriyorMu(LatLng p) {
-    var icinde = false;
-    for (var i = 0, j = sinir.length - 1; i < sinir.length; j = i++) {
-      final a = sinir[i];
-      final b = sinir[j];
-      final kesiyor =
-          (a.latitude > p.latitude) != (b.latitude > p.latitude) &&
-          p.longitude <
-              (b.longitude - a.longitude) *
-                      (p.latitude - a.latitude) /
-                      (b.latitude - a.latitude) +
-                  a.longitude;
-      if (kesiyor) icinde = !icinde;
-    }
-    return icinde;
-  }
+  /// Nokta bu şehrin kapsamında mı.
+  bool iceriyorMu(LatLng p) => metreArasi(merkez, p) <= kapsamMetre;
 }
 
-/// Bir merkezin çevresinde [metre] yarıçaplı, [kose] köşeli yaklaşık daire.
-List<LatLng> daireSiniri(LatLng merkez, double metre, {int kose = 32}) {
-  const d = Distance();
-  return [
-    for (var i = 0; i < kose; i++) d.offset(merkez, metre, 360 * i / kose),
-  ];
-}
-
-/// Verilen konumu içeren ilk bölge; hiçbiri içermiyorsa boş.
+/// Verilen konumu kapsayan ilk şehir; hiçbiri kapsamıyorsa boş.
 PilotBolge? bolgeBul(List<PilotBolge> bolgeler, LatLng? konum) {
   if (konum == null) return null;
   for (final b in bolgeler) {
@@ -60,7 +49,3 @@ PilotBolge? bolgeBul(List<PilotBolge> bolgeler, LatLng? konum) {
   }
   return null;
 }
-
-/// Haritanın sınırı çizerken kullandığı kapalı halka.
-List<LatLng> kapaliHalka(List<LatLng> sinir) =>
-    sinir.isEmpty ? sinir : [...sinir, sinir.first];

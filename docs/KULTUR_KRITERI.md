@@ -30,7 +30,7 @@ Kodda: `lib/model/kultur_puani.dart`.
 
 ## Tarihî ve kültürel alanlar her zaman girer [Karar, 16 Aralık 2026]
 
-Pilot bölgenin içindeki her tarihî ve kültürel alan haritaya doğrudan girer.
+Verisi hazırlanan şehirdeki her tarihî ve kültürel alan haritaya doğrudan girer. Önceden çizilmiş bir alan yoktur: harita her zaman kullanıcının bulunduğu yerin çevresini, seçtiği mesafe kadar gösterir; orada yer yoksa hiçbir şey göstermez (Müslüm, 16 Aralık 2026).
 Kapsam bilerek geniş tutulur ve bir liste ile daraltılmaz (Müslüm: "Tarihi ve
 kültürel alanlar deyince kapsam daha geniş olmaz mı?").
 

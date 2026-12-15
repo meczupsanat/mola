@@ -296,6 +296,12 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'Kalenin altında, Eminoğlu Konağı\'nda ciğer ve kebap yapan lokanta.',
   'Seferpaşa\'daki tarihî Eminoğlu Konağı\'nda hizmet veren lokanta, ciğer kebabıyla bilinir; katmer ve lahmacun da yapar.',
   (2,0,2,2,1),None,W,True),
+ ('mutfak-sanatlari-merkezi','Mutfak Sanatları Merkezi (MSM)','molaNoktasi',37.064121,37.35125,
+  'Büyükşehir Belediyesi\'nin unutulmaya yüz tutmuş Antep yemeklerini yaşattığı mutfak merkezi.',
+  'Gaziantep Büyükşehir Belediyesi\'ne bağlı merkez 2017\'den beri Antep mutfağını, kaybolmaya yüz tutmuş eski tarifleriyle birlikte sofraya getiriyor. '
+  'Menü her hafta değişir; aynı çatı altında yerel yemek kültürü üzerine atölyeler ve mutfak eğitimi de verilir. '
+  'Kültür Yolu\'nun yaklaşık 3 km batısında, Zübeyde Hanım Bulvarı üzerinde.',
+  (2,2,2,1,1),'Salı kapalı; öğlen 12\'den akşam 9\'a açık.','Wanderlog (wanderlog.com); Yeni Akit; Culinary Heritage'),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),

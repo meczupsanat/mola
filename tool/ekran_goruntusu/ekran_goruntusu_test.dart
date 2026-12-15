@@ -106,12 +106,21 @@ void main() {
   // Kale ile içindeki müze yakından bakınca da tek pinde durur; seçim
   // listesi açılırsa kaleyi seçer.
   Future<void> yereDokun(WidgetTester t, String id) async {
-    await t.tap(find.byKey(ValueKey('pin-$id')));
-    await t.pumpAndSettle();
-    final secim = find.byKey(ValueKey('secim-$id'));
-    if (secim.evaluate().isNotEmpty) {
-      await t.tap(secim);
+    for (var i = 0; i < 4; i++) {
+      final dogrudan = find.byKey(ValueKey('pin-$id'));
+      await t.tap(
+        dogrudan.evaluate().isNotEmpty
+            ? dogrudan
+            : find.byKey(ValueKey('uye-$id')),
+        warnIfMissed: false,
+      );
       await t.pumpAndSettle();
+      final secim = find.byKey(ValueKey('secim-$id'));
+      if (secim.evaluate().isNotEmpty) {
+        await t.tap(secim);
+        await t.pumpAndSettle();
+      }
+      if (find.text('Detayları gör').evaluate().isNotEmpty) return;
     }
   }
 
@@ -196,5 +205,14 @@ void main() {
     await t.pumpAndSettle();
     await yereDokun(t, 'medusa-cam-eserler-muzesi');
     await cek(t, '7_kapali_yer');
+  });
+
+  testWidgets('8 çevre 5 km', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yaricap-5000')));
+    await t.pumpAndSettle();
+    await cek(t, '8_cevre_5km');
   });
 }
