@@ -107,12 +107,13 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'Müze, Antep halkının Kurtuluş Savaşı\'ndaki direnişini birçok yönüyle anlatır. '
   'On iki odalı tarihî bir yapıda ve altındaki mağarada kuruludur.',
   (2,1,2,2,1),None,'Okul Dışı Öğrenme (EBA)'),
- ('bayazhan-kent-muzesi','Bayazhan Gaziantep Kent Müzesi','muze',37.061746,37.370799,
+ ('bayazhan-kent-muzesi','Bayazhan (Kent Müzesi ve lokanta)','muze',37.061746,37.370799,
   '1909\'da han olarak yapılan, 2009\'dan beri şehrin hikâyesini anlatan kent müzesi.',
   'Bayaz Ahmet Efendi bu yapıyı 1909\'da han olarak yaptırdı; Halep mimarisinden esinlendiği anlatılır. '
   'Bir dönem tütün deposu olarak kullanıldı. '
-  '2009\'dan beri Gaziantep Kent Müzesi\'dir ve Cumhuriyet\'ten bu yana şehrin kültürel ve toplumsal yaşamını anlatır.',
-  (2,1,2,2,1),None,'turkeyora.com; Wanderlog'),
+  '2009\'dan beri Gaziantep Kent Müzesi\'dir ve Cumhuriyet\'ten bu yana şehrin kültürel ve toplumsal yaşamını anlatır. '
+  'Hanın içinde Antep mutfağı sunan bir lokanta ve otel de var.',
+  (2,1,2,2,1),'Kent müzesi bölümü haritalarda geçici kapalı görünüyor; handaki lokanta açık.','turkeyora.com; Wanderlog'),
  ('seyh-fethullah-camii','Şeyh Fethullah Camii','tarihiAlan',37.0593758,37.3911896,
   '1564\'te tamamlanan, yelpaze gibi açılan tonozlarıyla eşsiz bir külliye camisi.',
   'Cami, Hz. Ebubekir soyundan gelen Şeyh Fethullah\'ın adını taşır ve 1564\'te tamamlandı; Kültür Envanteri onu Mimar Sinan\'ın yapıları arasında sayar. '
@@ -253,6 +254,17 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'Antep\'in kuzuya özgü küşleme ustalarından biri. 1972\'den beri aynı işi yapan dükkân, simit kebabı ve geldiğinizde masaya konan sumaklı salatasıyla tanınır. '
   'Öğleden sonra erken kapanır.',
   (2,1,2,2,1),'Pazar kapalı; akşamüstü erken kapanır.','bizevdeyokuz.com; Wanderlog'),
+ ('gaziantep-sinagogu','Gaziantep Sinagogu (Havra)','tarihiAlan',37.064166,37.381645,
+  'Antep Yahudi cemaatinin yüzyıllar boyu ibadet ettiği, 2012\'de onarılan sinagog.',
+  'Kalenin ve Alaüddevle Camii\'nin birkaç dakika yakınındaki sinagogun yapım tarihi bilinmiyor. '
+  'Şehrin son Yahudi aileleri 1970\'lerde ayrılınca kapandı ve uzun yıllar boş kaldı. '
+  '2012\'de Türkiye Yahudi toplumu ile devletin ortak çalışmasıyla onarıldı, 2014\'te ziyarete açıldı; 2019 Aralık\'ında kırk yıl sonra ilk kez Hanuka burada kutlandı.',
+  (2,2,2,2,1),'Ziyaret saatleri düzensiz; gitmeden önce sormak iyi olur.','Şalom; duvarenglish.com; tatli4you.turkish.club'),
+ ('yesemek-gaziantep-mutfagi','Yesemek Gaziantep Mutfağı','molaNoktasi',37.0633,37.385399,
+  'Hamdi Kutlar Caddesi\'nde her gün 15-20 çeşit Antep yemeği pişiren esnaf lokantası.',
+  'Yeni kuşak bir Antep esnaf lokantası. Beyran, soğan kebabı ve sebzeli Antep yemekleri her gün değişir; '
+  'dört kişilik karışık tepsiyle birçok yemeği bir arada tatmak mümkün.',
+  (2,1,2,1,1),None,'bizevdeyokuz.com; TasteAtlas; Wanderlog',True),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),
@@ -431,7 +443,6 @@ def build(t):
 KAPALI={
  'balikli-mescidi-kutuphanesi':'2023 depremlerinden etkilendi ve onarım görüyor.',
  'kendirli-kilisesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
- 'bayazhan-kent-muzesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
  'hasan-suzer-etnografya-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
  'medusa-cam-eserler-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
 }

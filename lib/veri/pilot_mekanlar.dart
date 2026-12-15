@@ -442,7 +442,7 @@ final List<Mekan> gaziantepEkleri = [
   ),
   Mekan(
     id: 'bayazhan-kent-muzesi',
-    ad: 'Bayazhan Gaziantep Kent Müzesi',
+    ad: 'Bayazhan (Kent Müzesi ve lokanta)',
     tur: MekanTuru.muze,
     konum: LatLng(37.061746, 37.370799),
     ozet:
@@ -453,7 +453,8 @@ final List<Mekan> gaziantepEkleri = [
         'mimarisinden esinlendiği anlatılır. Bir dönem tütün deposu olarak '
         'kullanıldı. 2009\'dan beri Gaziantep Kent Müzesi\'dir ve '
         'Cumhuriyet\'ten bu yana şehrin kültürel ve toplumsal yaşamını '
-        'anlatır.',
+        'anlatır. Hanın içinde Antep mutfağı sunan bir lokanta ve otel de '
+        'var.',
     kaynak: 'turkeyora.com; Wanderlog',
     puan: KulturPuani(
       derinlik: 2,
@@ -462,8 +463,7 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
-    kapali: true,
-    kapaliNedeni: 'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
+    not: 'Kent müzesi bölümü haritalarda geçici kapalı görünüyor; handaki lokanta açık.',
   ),
   Mekan(
     id: 'seyh-fethullah-camii',
@@ -1054,6 +1054,53 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
     not: 'Pazar kapalı; akşamüstü erken kapanır.',
+  ),
+  Mekan(
+    id: 'gaziantep-sinagogu',
+    ad: 'Gaziantep Sinagogu (Havra)',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.064166, 37.381645),
+    ozet:
+        'Antep Yahudi cemaatinin yüzyıllar boyu ibadet ettiği, 2012\'de '
+        'onarılan sinagog.',
+    hikaye:
+        'Kalenin ve Alaüddevle Camii\'nin birkaç dakika yakınındaki '
+        'sinagogun yapım tarihi bilinmiyor. Şehrin son Yahudi aileleri '
+        '1970\'lerde ayrılınca kapandı ve uzun yıllar boş kaldı. 2012\'de '
+        'Türkiye Yahudi toplumu ile devletin ortak çalışmasıyla onarıldı, '
+        '2014\'te ziyarete açıldı; 2019 Aralık\'ında kırk yıl sonra ilk kez '
+        'Hanuka burada kutlandı.',
+    kaynak: 'Şalom; duvarenglish.com; tatli4you.turkish.club',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    not: 'Ziyaret saatleri düzensiz; gitmeden önce sormak iyi olur.',
+  ),
+  Mekan(
+    id: 'yesemek-gaziantep-mutfagi',
+    ad: 'Yesemek Gaziantep Mutfağı',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.0633, 37.385399),
+    ozet:
+        'Hamdi Kutlar Caddesi\'nde her gün 15-20 çeşit Antep yemeği pişiren '
+        'esnaf lokantası.',
+    hikaye:
+        'Yeni kuşak bir Antep esnaf lokantası. Beyran, soğan kebabı ve '
+        'sebzeli Antep yemekleri her gün değişir; dört kişilik karışık '
+        'tepsiyle birçok yemeği bir arada tatmak mümkün.',
+    kaynak: 'bizevdeyokuz.com; TasteAtlas; Wanderlog',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
   ),
   Mekan(
     id: 'seker-hani',
