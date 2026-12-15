@@ -7,12 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/listelerim.dart';
 import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
+import '../model/pilot_bolge.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../tema.dart';
-import '../veri/ornek_mekanlar.dart';
+import '../veri/pilot_bolgeler.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'mola_modu.dart';
@@ -20,10 +21,6 @@ import 'sesli_kapsul.dart';
 
 /// Haritada seçilebilen görünürlük mesafeleri. Boş değer: tümü.
 const List<double?> yaricapSecenekleri = [50, 100, 500, 1000, null];
-
-/// Konum şehir merkezine bundan uzaksa kullanıcı "şehir dışında" sayılır
-/// ve tüm noktalar gösterilir (ör. evden deneme).
-const double sehirYaricapiMetre = 30000;
 
 /// Üstteki kategori çipleri. Boş tür: hepsi.
 enum Kategori {
@@ -48,6 +45,7 @@ class HaritaEkrani extends StatefulWidget {
     required this.konumKaynagi,
     required this.listelerim,
     required this.mola,
+    this.bolgeler,
     this.karoGoster = true,
     this.canli = true,
   });
@@ -56,6 +54,9 @@ class HaritaEkrani extends StatefulWidget {
   final KonumKaynagi konumKaynagi;
   final Listelerim listelerim;
   final MolaKontrol mola;
+
+  /// Açık pilot bölgeler; boşsa uygulamanın kendi listesi.
+  final List<PilotBolge>? bolgeler;
 
   /// Testlerde internetten harita karosu indirilmesin diye kapatılır.
   final bool karoGoster;
@@ -79,15 +80,18 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   Kategori _kategori = Kategori.tumu;
   Mekan? _rotaHedefi;
   String? _seciliId;
+  late PilotBolge _bolge = _bolgeler.first;
 
-  bool get _sehirde =>
-      _konum != null &&
-      metreArasi(_konum!, gaziantepMerkez) <= sehirYaricapiMetre;
+  List<PilotBolge> get _bolgeler => widget.bolgeler ?? pilotBolgeler;
+
+  /// Kullanıcı seçili pilot bölgenin içinde mi. Dışındaysa (ör. evden
+  /// deneme) mesafe filtresi kalkar ve bölgenin tüm yerleri görünür.
+  bool get _bolgede => _konum != null && _bolge.iceriyorMu(_konum!);
 
   bool get _aramaVar => _arama.text.trim().isNotEmpty;
 
   /// Şehir dışındayken ya da arama yapılırken mesafe filtresi uygulanmaz.
-  double? get _etkinYaricap => _sehirde && !_aramaVar ? _yaricap : null;
+  double? get _etkinYaricap => _bolgede && !_aramaVar ? _yaricap : null;
 
   /// "Gitmek istemiyorum" denen yerler hiçbir yerde görünmez.
   List<Mekan> get _istenenler => widget.mekanlar
@@ -98,6 +102,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
     final aranan = aramaBicimi(_arama.text);
     final tur = _kategori.tur;
     return _istenenler
+        .where((m) => _bolge.iceriyorMu(m.konum))
         .where((m) => tur == null || m.tur == tur)
         .where((m) => aranan.isEmpty || aramaBicimi(m.ad).contains(aranan))
         .toList();
@@ -147,15 +152,77 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   }
 
   void _konumDegisti(LatLng k, {bool ilkMi = false}) {
-    setState(() => _konum = k);
-    if (ilkMi && _sehirde) _harita.move(k, 17);
+    final bulunan = bolgeBul(_bolgeler, k);
+    setState(() {
+      _konum = k;
+      // Bir pilot bölgeye girince harita o bölgeye geçer.
+      if (bulunan != null && bulunan.id != _bolge.id) _bolge = bulunan;
+    });
+    if (ilkMi && _bolgede) _harita.move(k, 17);
     final girilen = _tetik.guncelle(k, _istenenler);
     if (girilen.isNotEmpty && mounted) _geldinBildir(girilen.first);
   }
 
   void _konumumaDon() {
     final k = _konum;
-    _harita.move(k != null && _sehirde ? k : gaziantepMerkez, 17);
+    if (k != null && _bolgede) {
+      _harita.move(k, 17);
+    } else {
+      _harita.move(_bolge.merkez, _bolge.yakinlik);
+    }
+  }
+
+  void _bolgeSec(PilotBolge b) {
+    setState(() {
+      _bolge = b;
+      _rotaHedefi = null;
+      _seciliId = null;
+    });
+    _harita.move(b.merkez, b.yakinlik);
+  }
+
+  void _bolgeleriGoster() {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Pilot bölgeler',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'MOLA şimdilik bu bölgelerde açık.',
+                style: TextStyle(color: MolaRenk.metinIkincil),
+              ),
+              const SizedBox(height: 12),
+              for (final b in _bolgeler)
+                ListTile(
+                  key: ValueKey('bolge-${b.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    b.id == _bolge.id
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                    color: MolaRenk.altin,
+                  ),
+                  title: Text(b.ad),
+                  subtitle: Text(b.sehir),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    _bolgeSec(b);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _geldinBildir(Mekan m) {
@@ -257,7 +324,8 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   Widget build(BuildContext context) {
     final gorunenler = _gorunenler;
     final rota = _rotaHedefi;
-    final rotaBaslangici = _konum ?? gaziantepMerkez;
+    final rotaBaslangici = _konum ?? _bolge.merkez;
+    final bolgeBos = !_istenenler.any((m) => _bolge.iceriyorMu(m.konum));
     final ust = MediaQuery.paddingOf(context).top;
     return Scaffold(
       body: Stack(
@@ -265,9 +333,9 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
           Positioned.fill(
             child: FlutterMap(
               mapController: _harita,
-              options: const MapOptions(
-                initialCenter: gaziantepMerkez,
-                initialZoom: 15,
+              options: MapOptions(
+                initialCenter: _bolge.merkez,
+                initialZoom: _bolge.yakinlik,
                 backgroundColor: MolaRenk.zemin,
               ),
               children: [
@@ -281,6 +349,17 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                     tileBuilder: (context, karo, _) =>
                         ColorFiltered(colorFilter: zumrutFiltresi, child: karo),
                   ),
+                PolygonLayer(
+                  polygons: [
+                    Polygon(
+                      points: kapaliHalka(_bolge.sinir),
+                      color: MolaRenk.altin.withValues(alpha: 0.04),
+                      borderColor: MolaRenk.altin.withValues(alpha: 0.7),
+                      borderStrokeWidth: 2,
+                      pattern: StrokePattern.dashed(segments: const [6, 6]),
+                    ),
+                  ],
+                ),
                 if (rota != null)
                   PolylineLayer(
                     polylines: [
@@ -292,7 +371,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                       ),
                     ],
                   ),
-                if (_konum != null && _sehirde && _etkinYaricap != null)
+                if (_konum != null && _bolgede && _etkinYaricap != null)
                   CircleLayer(
                     circles: [
                       CircleMarker(
@@ -351,6 +430,8 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                   gizlenenler: _gizlenenleriGoster,
                 ),
                 const SizedBox(height: 10),
+                _BolgeDugmesi(bolge: _bolge, onTap: _bolgeleriGoster),
+                const SizedBox(height: 8),
                 CamKutu(
                   dolgu: const EdgeInsets.symmetric(horizontal: 6),
                   child: TextField(
@@ -359,7 +440,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                     onChanged: (_) => setState(() {}),
                     style: const TextStyle(color: MolaRenk.metin),
                     decoration: InputDecoration(
-                      hintText: "Gaziantep'te bir yer ara",
+                      hintText: 'Bu bölgede bir yer ara',
                       hintStyle: const TextStyle(color: MolaRenk.metinIkincil),
                       border: InputBorder.none,
                       prefixIcon: const Icon(
@@ -395,7 +476,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                       ),
                   ],
                 ),
-                if (_sehirde && !_aramaVar) ...[
+                if (_bolgede && !_aramaVar) ...[
                   const SizedBox(height: 6),
                   _CipSirasi(
                     children: [
@@ -411,7 +492,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                                 )
                               : null,
                           label: Text(
-                            y == null ? 'Tüm şehir' : mesafeYazisi(y),
+                            y == null ? 'Tüm bölge' : mesafeYazisi(y),
                           ),
                           selected: _yaricap == y,
                           onSelected: (_) => setState(() => _yaricap = y),
@@ -419,11 +500,31 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                     ],
                   ),
                 ],
-                if (!_sehirde)
+                if (bolgeBos)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: CamKutu(
+                      key: ValueKey('bolge-bos'),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.hourglass_empty,
+                            size: 18,
+                            color: MolaRenk.altin,
+                          ),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text('Bu bölgenin yerleri hazırlanıyor.'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else if (!_bolgede)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: CamKutu(
-                      key: const ValueKey('sehir-disi-bilgi'),
+                      key: const ValueKey('bolge-disi-bilgi'),
                       child: Row(
                         children: [
                           const Icon(
@@ -435,10 +536,10 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                           Expanded(
                             child: Text(
                               _konum == null
-                                  ? 'Konumun alınamadı; Gaziantep\'teki tüm '
-                                        'noktalar gösteriliyor.'
-                                  : 'Gaziantep dışındasın; tüm noktalar '
-                                        'gösteriliyor.',
+                                  ? 'Konumun alınamadı; ${_bolge.ad} '
+                                        'bölgesindeki tüm yerler gösteriliyor.'
+                                  : 'Pilot bölgenin dışındasın; ${_bolge.ad} '
+                                        'bölgesindeki tüm yerler gösteriliyor.',
                             ),
                           ),
                         ],
@@ -613,6 +714,52 @@ class _RotaKarti extends StatelessWidget {
             onPressed: kapat,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Seçili pilot bölgeyi gösteren ve dokununca bölge listesini açan düğme.
+class _BolgeDugmesi extends StatelessWidget {
+  const _BolgeDugmesi({required this.bolge, required this.onTap});
+
+  final PilotBolge bolge;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          key: const ValueKey('bolge-sec'),
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: CamKutu(
+            dolgu: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.place, size: 18, color: MolaRenk.altin),
+                const SizedBox(width: 6),
+                Text(
+                  '${bolge.ad} · ${bolge.sehir}',
+                  style: const TextStyle(
+                    color: MolaRenk.metin,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(
+                  Icons.expand_more,
+                  size: 18,
+                  color: MolaRenk.metinIkincil,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -33,7 +33,7 @@ void main() {
     await ac(tester, gaziantepMerkez);
     expect(pin('gaziantep-kalesi'), findsOneWidget);
     expect(pin('zincirli-bedesten'), findsNothing);
-    expect(find.byKey(const ValueKey('sehir-disi-bilgi')), findsNothing);
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
     await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 
@@ -117,15 +117,16 @@ void main() {
     expect(find.text('Radarımda'), findsOneWidget);
   });
 
-  testWidgets('Gaziantep dışındayken tüm noktalar ve bilgi notu görünür', (
-    tester,
-  ) async {
-    await ac(tester, const LatLng(41.0201, 28.5853));
-    expect(find.byKey(const ValueKey('sehir-disi-bilgi')), findsOneWidget);
-    for (final m in ornekMekanlar) {
-      expect(pin(m.id), findsOneWidget, reason: m.id);
-    }
-  });
+  testWidgets(
+    'pilot bölgelerin dışındayken tüm noktalar ve bilgi notu görünür',
+    (tester) async {
+      await ac(tester, const LatLng(41.0201, 28.5853));
+      expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
+      for (final m in ornekMekanlar) {
+        expect(pin(m.id), findsOneWidget, reason: m.id);
+      }
+    },
+  );
 
   testWidgets('konum alınamazsa da tüm noktalar görünür', (tester) async {
     await ac(tester, null);
@@ -207,5 +208,29 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('gitmek-istemiyorum')));
     await tester.pumpAndSettle();
     expect(pin('gaziantep-kalesi'), findsNothing);
+  });
+
+  testWidgets('Tarihi Yarımada seçilince Gaziantep yerleri gizlenir', (
+    tester,
+  ) async {
+    await ac(tester, null);
+    expect(find.text('Gaziantep Kale civarı · Gaziantep'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('bolge-sec')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey('bolge-istanbul-tarihi-yarimada')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Tarihi Yarımada · İstanbul'), findsOneWidget);
+    expect(pin('gaziantep-kalesi'), findsNothing);
+    expect(find.byKey(const ValueKey('bolge-bos')), findsOneWidget);
+  });
+
+  testWidgets('Tarihi Yarımada\'da açılınca bölge kendiliğinden seçilir', (
+    tester,
+  ) async {
+    await ac(tester, const LatLng(41.0086, 28.9802));
+    expect(find.text('Tarihi Yarımada · İstanbul'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
   });
 }
