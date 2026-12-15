@@ -175,6 +175,12 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   '20. yüzyıldan kalma bir han.',
   'Basmacı Hanı adıyla da bilinen 20. yüzyıl hanı. Kaynaklarda başka bilgi yok.',
   (1,1,2,0,1),None),
+
+ ('amerikan-hastanesi','Amerikan Hastanesi','tarihiAlan',37.0599653,37.3738973,
+  '1879\'da kurulan, bugün de hastane olarak çalışan şehrin ilk modern hastanelerinden biri.',
+  '1848\'de Antep\'e yerleşen Dr. Azariah Smith\'in Yale\'deki sınıf arkadaşlarının bağışlarıyla 1879\'da kuruldu; ilk adı Dr. Azariah Smith Anma Hastanesi\'ydi. '
+  'Bugün acil servisin ve yönetimin bulunduğu bina 1905\'te yapıldı. Hastane tarihî dokusu korunarak bugün de hizmet veriyor.',
+  (3,1,2,2,1),'Çalışan bir hastane; tarihî binaya dışarıdan bakılır.','doktorsitesi.com; DergiPark'),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),

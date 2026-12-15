@@ -136,7 +136,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Gaziantep Ulu Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0618782, 37.388485),
-    ozet: 'Memlük dönemine, 14. yüzyıla uzanan, birçok adla anılan cami.',
+    ozet:
+        'Memlük dönemine, 14. yüzyıla uzanan, birçok adla anılan cami.',
     hikaye:
         'Ulu Cami, Memlük dönemine, 14. yüzyıla tarihlenir. Boyacı Camii, '
         'Kadı Camii ve Kadı Kemalettin Camii adlarıyla da bilinir; bu adlar '
@@ -156,7 +157,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Şirvani Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0659218, 37.3817863),
-    ozet: 'Kalenin dibindeki, iki şerefeli minaresiyle bilinen eski cami.',
+    ozet:
+        'Kalenin dibindeki, iki şerefeli minaresiyle bilinen eski cami.',
     hikaye:
         'Şirvani Camii\'nin geçmişi Memlük, Dulkadiroğlu ve Osmanlı '
         'dönemlerine uzanır; İki Şerefeli Camii diye de anılır. 6 Şubat '
@@ -199,7 +201,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Tahmis Kahvesi',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.061435728, 37.387646401),
-    ozet: '17. yüzyıldan kalma, bugün de kahve içilen tarihî kahvehane.',
+    ozet:
+        '17. yüzyıldan kalma, bugün de kahve içilen tarihî kahvehane.',
     hikaye:
         'Tahmis Kahvesi, Osmanlı döneminde 17. yüzyılda açılmış bir '
         'kahvehanedir. Kültür Envanteri onu yaşayan kültürel miras olarak '
@@ -458,8 +461,7 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
     kapali: true,
-    kapaliNedeni:
-        'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
+    kapaliNedeni: 'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
   ),
   Mekan(
     id: 'seyh-fethullah-camii',
@@ -558,7 +560,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Kozluca Kasteli',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.060653198, 37.389153034),
-    ozet: '16. yüzyıldan kalma, Antep\'e özgü yeraltı su yapısı.',
+    ozet:
+        '16. yüzyıldan kalma, Antep\'e özgü yeraltı su yapısı.',
     hikaye:
         'Kastel, Antep\'e özgü bir su yapısıdır: suyu yeraltından, '
         'buharlaşmadan halka ulaştırmak için yapılır. Kozluca Kasteli 16. '
@@ -578,7 +581,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Pişirici Mescidi ve Kasteli',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.059444165, 37.389187834),
-    ozet: 'Kayaya oyulmuş yeraltı mescidi ve yanındaki kastel.',
+    ozet:
+        'Kayaya oyulmuş yeraltı mescidi ve yanındaki kastel.',
     hikaye:
         'Müftüoğlu ve Bişirici sokaklarının köşesindeki mescit, kayaya '
         'oyulmuş bir yeraltı mescididir: kare ayaklar ve beşik tonozla '
@@ -600,7 +604,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'İmam Çağdaş',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.063467, 37.385224),
-    ozet: '1887\'den beri kebap ve baklava yapan, Uzun Çarşı\'daki lokanta.',
+    ozet:
+        '1887\'den beri kebap ve baklava yapan, Uzun Çarşı\'daki lokanta.',
     hikaye:
         'İmam Çağdaş 1887\'de Hacı Hüseyin Efendi\'nin dükkânıyla açıldı, '
         '1898\'de Uzun Çarşı\'ya taşındı; kurucusunun kökeninin Halep\'e '
@@ -660,8 +665,7 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
     kapali: true,
-    kapaliNedeni:
-        'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+    kapaliNedeni: 'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
   ),
   Mekan(
     id: 'medusa-cam-eserler-muzesi',
@@ -684,15 +688,15 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
     kapali: true,
-    kapaliNedeni:
-        'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+    kapaliNedeni: 'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
   ),
   Mekan(
     id: 'huseyin-pasa-hamami',
     ad: 'Hüseyin Paşa Hamamı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.061012, 37.384399),
-    ozet: '1727\'den kalma hamam; bugün büyük kısmı dükkânlara dönüşmüş.',
+    ozet:
+        '1727\'den kalma hamam; bugün büyük kısmı dükkânlara dönüşmüş.',
     hikaye:
         '1727\'de yapılan bir çarşı hamamı. Zamanla büyük kısmı dükkânlara '
         'dönüştü; yapının izleri çarşının içinde okunur.',
@@ -710,7 +714,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Güven Han (Basmacı Hanı)',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.059498, 37.384758),
-    ozet: '20. yüzyıldan kalma bir han.',
+    ozet:
+        '20. yüzyıldan kalma bir han.',
     hikaye:
         'Basmacı Hanı adıyla da bilinen 20. yüzyıl hanı. Kaynaklarda başka '
         'bilgi yok.',
@@ -722,6 +727,30 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 0,
       ozgunluk: 1,
     ),
+  ),
+  Mekan(
+    id: 'amerikan-hastanesi',
+    ad: 'Amerikan Hastanesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0599653, 37.3738973),
+    ozet:
+        '1879\'da kurulan, bugün de hastane olarak çalışan şehrin ilk modern '
+        'hastanelerinden biri.',
+    hikaye:
+        '1848\'de Antep\'e yerleşen Dr. Azariah Smith\'in Yale\'deki sınıf '
+        'arkadaşlarının bağışlarıyla 1879\'da kuruldu; ilk adı Dr. Azariah '
+        'Smith Anma Hastanesi\'ydi. Bugün acil servisin ve yönetimin '
+        'bulunduğu bina 1905\'te yapıldı. Hastane tarihî dokusu korunarak '
+        'bugün de hizmet veriyor.',
+    kaynak: 'doktorsitesi.com; DergiPark',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    not: 'Çalışan bir hastane; tarihî binaya dışarıdan bakılır.',
   ),
   Mekan(
     id: 'seker-hani',
@@ -749,7 +778,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Hüseyin Paşa Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0606575, 37.3849258),
-    ozet: '18. yüzyıl camisi; kaynakta başka bilgi yok.',
+    ozet:
+        '18. yüzyıl camisi; kaynakta başka bilgi yok.',
     hikaye:
         '18. yüzyıldan kalma bir mahalle camisi. Kaynaklar yapanı ve '
         'hikâyesi hakkında bilgi vermiyor.',
@@ -768,7 +798,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Şeyh Fethullah Hamamı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0593224, 37.3914452),
-    ozet: '16. yüzyıl, külliyenin hamamı; bugünkü kullanımı yazmıyor.',
+    ozet:
+        '16. yüzyıl, külliyenin hamamı; bugünkü kullanımı yazmıyor.',
     hikaye:
         '16. yüzyılda Şeyh Fethullah Külliyesi\'nin parçası olarak yapılan '
         'hamam. Bugün nasıl kullanıldığı kaynakta yazmıyor.',
@@ -787,7 +818,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Tabak Hamamı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0668983, 37.3853264),
-    ozet: '16. yüzyıl hamamı; kullanım durumu yazmıyor.',
+    ozet:
+        '16. yüzyıl hamamı; kullanım durumu yazmıyor.',
     hikaye:
         '16. yüzyıldan kalma bir hamam. Bugünkü kullanım durumu kaynakta '
         'yazmıyor.',
@@ -806,7 +838,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Lala Mustafa Paşa İmareti',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.065109, 37.382758),
-    ozet: 'Külliyenin tek kubbeli yapısı; işlevi kesin değil.',
+    ozet:
+        'Külliyenin tek kubbeli yapısı; işlevi kesin değil.',
     hikaye:
         '1577\'de kurulan Lala Mustafa Paşa Külliyesi\'nin tek kubbeli '
         'yapısı. Hangi iş için kullanıldığı kesin bilinmiyor.',
@@ -825,8 +858,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Ahmet Çelebi Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0563583, 37.3927612),
-    ozet: '17. yüzyıl camisi; kaynakta başka bilgi yok.',
-    hikaye: '17. yüzyıldan kalma bir cami. Kaynaklar başka bilgi vermiyor.',
+    ozet:
+        '17. yüzyıl camisi; kaynakta başka bilgi yok.',
+    hikaye:
+        '17. yüzyıldan kalma bir cami. Kaynaklar başka bilgi vermiyor.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
@@ -842,7 +877,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Anadolu Hanı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.063260473, 37.384405211),
-    ozet: '19. yüzyıl sonu, çift avlulu han; cephesi 1985\'te yeniden yapıldı.',
+    ozet:
+        '19. yüzyıl sonu, çift avlulu han; cephesi 1985\'te yeniden yapıldı.',
     hikaye:
         '19. yüzyılın sonunda yapılan, iki avlulu bir han. Cephesi 1985\'te '
         'yeniden yapıldı.',
@@ -861,7 +897,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Aziz Bedros Kilisesi (Ömer Ersoy Kültür Merkezi)',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0587845, 37.3763962),
-    ozet: '18. yüzyıl Ermeni kilisesi, bugün kültür merkezi; ayrıntı az.',
+    ozet:
+        '18. yüzyıl Ermeni kilisesi, bugün kültür merkezi; ayrıntı az.',
     hikaye:
         '18. yüzyıldan kalma bir Ermeni kilisesi. Bugün Ömer Ersoy Kültür '
         'Merkezi olarak kullanılıyor.',
@@ -880,7 +917,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Devr-i Alem Para Müzesi',
     tur: MekanTuru.muze,
     konum: LatLng(37.064562, 37.382085),
-    ozet: 'Roma döneminden paralar da olan özel koleksiyon; yeni bir müze.',
+    ozet:
+        'Roma döneminden paralar da olan özel koleksiyon; yeni bir müze.',
     hikaye:
         'Roma döneminden paraların da bulunduğu özel bir koleksiyon. Yakın '
         'zamanda açılmış bir müze.',
@@ -899,7 +937,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Şehreküstü Konakları',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.059012, 37.391038),
-    ozet: 'Arnavut kaldırımlı sokakta geleneksel evler; tarihçe yok.',
+    ozet:
+        'Arnavut kaldırımlı sokakta geleneksel evler; tarihçe yok.',
     hikaye:
         'Arnavut kaldırımlı bir sokakta sıralanan geleneksel Antep evleri. '
         'Kaynaklarda ayrıntılı bir tarihçe yok.',
@@ -918,7 +957,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Metanet Lokantası',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.060901, 37.388433),
-    ozet: '1975\'ten beri; beyranı ülkeye tanıtan yerlerden.',
+    ozet:
+        '1975\'ten beri; beyranı ülkeye tanıtan yerlerden.',
     hikaye:
         '1975\'ten beri açık bir lokanta. Beyranı ülke çapında tanıtan '
         'yerlerden biri olarak anılıyor.',
@@ -937,8 +977,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Katmerci Zekeriya Usta',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.062232, 37.382734),
-    ozet: 'Katmeriyle ünlü; kuruluş yılı kaynaklarda belirsiz.',
-    hikaye: 'Katmeriyle tanınan bir dükkân. Kuruluş yılı kaynaklarda belirsiz.',
+    ozet:
+        'Katmeriyle ünlü; kuruluş yılı kaynaklarda belirsiz.',
+    hikaye:
+        'Katmeriyle tanınan bir dükkân. Kuruluş yılı kaynaklarda belirsiz.',
     kaynak: 'Wanderlog (wanderlog.com)',
     puan: KulturPuani(
       derinlik: 2,
@@ -976,8 +1018,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Tuz Hanı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0603523, 37.3864975),
-    ozet: '17. yüzyıl hanı; sayfada başka bilgi yok.',
-    hikaye: '17. yüzyıldan kalma bir han. Kaynakta başka bilgi yok.',
+    ozet:
+        '17. yüzyıl hanı; sayfada başka bilgi yok.',
+    hikaye:
+        '17. yüzyıldan kalma bir han. Kaynakta başka bilgi yok.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
@@ -993,8 +1037,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Yüzükçü Hanı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0636902, 37.3851051),
-    ozet: '18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.',
-    hikaye: '18. yüzyıldan kalma bir han. Kitabeli bir taç kapısı var.',
+    ozet:
+        '18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.',
+    hikaye:
+        '18. yüzyıldan kalma bir han. Kitabeli bir taç kapısı var.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
@@ -1010,7 +1056,8 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Naib Hamamı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0676498, 37.3834),
-    ozet: '16. yüzyılın başı; kullanım durumu yazmıyor.',
+    ozet:
+        '16. yüzyılın başı; kullanım durumu yazmıyor.',
     hikaye:
         '16. yüzyılın başında yapılan bir hamam. Bugünkü kullanım durumu '
         'kaynakta yazmıyor.',
@@ -1051,8 +1098,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Büdeyri Hanı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0655174, 37.3846359),
-    ozet: '1900\'lerin başı, 2004 restorasyonu; bugünkü kullanımı yazmıyor.',
-    hikaye: '1900\'lerin başında yapılan bir han. 2004\'te restore edildi.',
+    ozet:
+        '1900\'lerin başı, 2004 restorasyonu; bugünkü kullanımı yazmıyor.',
+    hikaye:
+        '1900\'lerin başında yapılan bir han. 2004\'te restore edildi.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
@@ -1118,7 +1167,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Yerebatan Sarnıcı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.00839, 28.977898),
-    ozet: '6. yüzyıldan kalma, Medusa başlarıyla bilinen yeraltı sarnıcı.',
+    ozet:
+        '6. yüzyıldan kalma, Medusa başlarıyla bilinen yeraltı sarnıcı.',
     hikaye:
         'Yerebatan Sarnıcı, Bizans döneminde 6. yüzyılda yapılan bir su '
         'yapısıdır. Sütunlardan ikisinin altındaki Medusa başları en çok '
@@ -1229,7 +1279,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Fethiye Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.029147605, 28.946457919),
-    ozet: 'Balat\'ta, III. Murad döneminde kiliseden camiye çevrilen yapı.',
+    ozet:
+        'Balat\'ta, III. Murad döneminde kiliseden camiye çevrilen yapı.',
     hikaye:
         'Fethiye Camii, Balat\'ta bir Bizans kilisesi olarak yükseldi ve '
         'III. Murad döneminde camiye çevrildi. Evliya Çelebi, Rum '
@@ -1249,7 +1300,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Yeni Cami',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0168787, 28.9722347),
-    ozet: 'Eminönü\'nde, yapımı 1597\'de başlayan Valide Sultan Camii.',
+    ozet:
+        'Eminönü\'nde, yapımı 1597\'de başlayan Valide Sultan Camii.',
     hikaye:
         'Yeni Cami\'nin yapımı 1597\'de mimar Davud Ağa ile başladı; Valide '
         'Sultan Camii diye de anılır. Külliyede bir güneş saati, bir kuş '
@@ -1291,7 +1343,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Kurukahveci Mehmet Efendi',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0165291, 28.9702396),
-    ozet: 'Tahmis Sokağı\'nda 1870\'lerden beri kahve kavrulan dükkân.',
+    ozet:
+        'Tahmis Sokağı\'nda 1870\'lerden beri kahve kavrulan dükkân.',
     hikaye:
         'Kahve dükkânının geçmişi 1870\'lere uzanır. Bugünkü art deko binayı '
         'ikinci kuşaktan Hulusi Bey, eski dükkânın yerine mimar Zühtü '
@@ -1465,7 +1518,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Bozdoğan Su Kemeri',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0159683, 28.9555073),
-    ozet: 'Şehrin ortasından geçen 4. yüzyıldan kalma Roma su kemeri.',
+    ozet:
+        'Şehrin ortasından geçen 4. yüzyıldan kalma Roma su kemeri.',
     hikaye:
         'Bozdoğan Kemeri, Roma döneminde 4. yüzyılda yapılan bir su '
         'kemeridir; Valens Kemeri ve Kırkçeşme Kemeri diye de bilinir. '
@@ -1485,7 +1539,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Molla Zeyrek Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.019747, 28.957188),
-    ozet: '12. yüzyıl Pantokrator Manastırı\'nın kilisesi, bugün cami.',
+    ozet:
+        '12. yüzyıl Pantokrator Manastırı\'nın kilisesi, bugün cami.',
     hikaye:
         'Yapı 12. yüzyılda Bizans\'ın Pantokrator Manastırı\'nın kilisesiydi, '
         'Osmanlı döneminde camiye çevrildi. UNESCO Dünya Mirası alanının '
@@ -1546,7 +1601,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Binbirdirek Sarnıcı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.007404, 28.973646),
-    ozet: 'Philoxenos Sarnıcı diye de bilinen 5. yüzyıl Bizans sarnıcı.',
+    ozet:
+        'Philoxenos Sarnıcı diye de bilinen 5. yüzyıl Bizans sarnıcı.',
     hikaye:
         'Binbirdirek, Bizans döneminde 5. yüzyılda yapılan bir sarnıçtır ve '
         'Philoxenos Sarnıcı adıyla da anılır.',
@@ -1564,7 +1620,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Sirkeci Garı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.015026, 28.976431),
-    ozet: '3 Kasım 1890\'da açılan, saat kuleli tarihî tren garı.',
+    ozet:
+        '3 Kasım 1890\'da açılan, saat kuleli tarihî tren garı.',
     hikaye:
         'Garın yapımı 11 Şubat 1888\'de başladı; mimarı August Jachmund\'du. '
         '3 Kasım 1890\'da II. Abdülhamid adına Ahmet Muhtar Paşa açtı. Yan '
@@ -1584,7 +1641,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Çemberlitaş Sütunu',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.00857, 28.971248),
-    ozet: 'Konstantin döneminden kalan, demir çemberlerle sarılı sütun.',
+    ozet:
+        'Konstantin döneminden kalan, demir çemberlerle sarılı sütun.',
     hikaye:
         'Çemberlitaş, Roma imparatoru Konstantin döneminde 4. yüzyılda '
         'dikildi. Evliya Çelebi, ustaların sütunu kırk yerinden adam '
@@ -1604,7 +1662,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Vefa Bozacısı',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.015247, 28.958351),
-    ozet: '1876\'dan beri dördüncü kuşağın işlettiği boza dükkânı.',
+    ozet:
+        '1876\'dan beri dördüncü kuşağın işlettiği boza dükkânı.',
     hikaye:
         'Prizrenli Hacı Sadık Bey 1870\'te İstanbul\'a geldi ve 1876\'da '
         'Vefa\'da bu dükkânı açtı. İstanbul\'da gördüğü koyu, ekşi, sulu '
@@ -1624,7 +1683,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ad: 'Kürkçü Han',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.013295, 28.970067),
-    ozet: '15. yüzyıl hanı; sayfada başka bilgi yok.',
+    ozet:
+        '15. yüzyıl hanı; sayfada başka bilgi yok.',
     hikaye:
         '15. yüzyıldan kalma, İstanbul\'un en eski hanlarından biri. '
         'Kaynakta başka bilgi yok.',
@@ -1683,4 +1743,5 @@ class ElleBakilacak {
   final String neden;
 }
 
-const List<ElleBakilacak> elleBakilacaklar = [];
+const List<ElleBakilacak> elleBakilacaklar = [
+];
