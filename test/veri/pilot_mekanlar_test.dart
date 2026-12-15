@@ -48,4 +48,12 @@ void main() {
       expect(idler.contains(e.id), isFalse, reason: e.id);
     }
   });
+
+  test('kapalı yerler haritada kalır ve nedenleri yazılıdır', () {
+    final kapalilar = pilotMekanlar.where((m) => m.kapali).toList();
+    expect(kapalilar, isNotEmpty);
+    for (final m in kapalilar) {
+      expect(m.kapaliNedeni, isNotNull, reason: m.id);
+    }
+  });
 }

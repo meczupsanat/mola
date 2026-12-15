@@ -28,16 +28,17 @@ Tam belge ayrı tutuluyor. Kriter 12 Aralık 2026'da kesinleşti. Bu dosya, kodd
 
 Kodda: `lib/model/kultur_puani.dart`.
 
-## Kültür yerleri her zaman girer [Karar, 16 Aralık 2026]
+## Tarihî ve kültürel alanlar her zaman girer [Karar, 16 Aralık 2026]
 
-Ziyarete açık her kültür yeri, pilot bölgenin içindeyse doğrudan girer:
-kale, anıt, ören yeri, müze, yer altı şehri, turizme açık mağara ve dinî,
-kültürel, tarihî, arkeolojik, siyasi ya da edebî değeri olan her yer.
-Müslüm'ün sözüyle: bunların "kültür haritasında olmaması düşünülemez".
+Pilot bölgenin içindeki her tarihî ve kültürel alan haritaya doğrudan girer.
+Kapsam bilerek geniş tutulur ve bir liste ile daraltılmaz (Müslüm: "Tarihi ve
+kültürel alanlar deyince kapsam daha geniş olmaz mı?").
 
-Bunlar için puan yine hesaplanır ama yalnız sıralama ve hangi hikâyenin önce
-yazılacağı için kullanılır. Kapalı ya da ziyarete açık olmayan yerler,
-açıldıkları doğrulanana kadar girmez.
+Puan bu yerler için de hesaplanır, ama yalnız sıralama ve hangi hikâyenin önce
+yazılacağı için kullanılır.
+
+Kapalı yerler de haritada kalır. Kullanıcı yere dokununca kapalı olduğunu ve
+biliniyorsa nedenini görür (kodda `Mekan.kapali` ve `Mekan.kapaliNedeni`).
 
 Aşağıdaki eşik yalnız işletmeler (mola noktaları, lezzet durakları) için
 geçerlidir.

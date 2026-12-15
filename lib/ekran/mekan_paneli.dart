@@ -177,6 +177,10 @@ class MekanPaneli extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
+                if (mekan.kapali) ...[
+                  KapaliUyarisi(mekan: mekan),
+                  const SizedBox(height: 12),
+                ],
                 Text(mekan.ozet, style: yazi.bodyLarge?.copyWith(height: 1.45)),
                 if (mekan.not != null) ...[
                   const SizedBox(height: 10),

@@ -111,7 +111,7 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'Bayaz Ahmet Efendi bu yapıyı 1909\'da han olarak yaptırdı; Halep mimarisinden esinlendiği anlatılır. '
   'Bir dönem tütün deposu olarak kullanıldı. '
   '2009\'dan beri Gaziantep Kent Müzesi\'dir ve Cumhuriyet\'ten bu yana şehrin kültürel ve toplumsal yaşamını anlatır.',
-  (2,1,2,2,1),'Geçici olarak kapalı görünüyor; gitmeden önce doğrulanacak.','turkeyora.com; Wanderlog'),
+  (2,1,2,2,1),None,'turkeyora.com; Wanderlog'),
  ('seyh-fethullah-camii','Şeyh Fethullah Camii','tarihiAlan',37.0593758,37.3911896,
   '1564\'te tamamlanan, yelpaze gibi açılan tonozlarıyla eşsiz bir külliye camisi.',
   'Cami, Hz. Ebubekir soyundan gelen Şeyh Fethullah\'ın adını taşır ve 1564\'te tamamlandı; Kültür Envanteri onu Mimar Sinan\'ın yapıları arasında sayar. '
@@ -156,6 +156,25 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'Güllü Çelebi 1871\'de Gaziantep\'te baklava yapmaya başladı; Şam\'dan dönüşte Uzun Çarşı\'da dükkân açtığı anlatılır. '
   'Dükkânı bugün altıncı kuşak işletiyor. Kültür Envanteri onu yaşayan kültürel miras olarak kaydeder.',
   (3,1,2,2,1),None,'Kültür Envanteri; Table Journey'),
+
+ ('hasan-suzer-etnografya-muzesi','Hasan Süzer Etnografya Müzesi','muze',37.06144,37.37754,
+  'Bey Mahallesi\'nde, geçen yüzyılın başında yapılmış bir Antep evinde kurulmuş etnografya müzesi.',
+  'Ev, Bey Mahallesi\'nde Hanifioğlu Sokağı\'ndadır; sahibi onu Kültür ve Turizm Bakanlığı\'na bağışladı. '
+  'Kayaya oyulmuş bir mahzenin üstünde üç katı, hayat denen avlusu ve selamlığı var. '
+  'İçinde gündelik ev yaşamı, tandır odası, çıkrık başındaki figürler ve geleneksel hamam eşyaları sergilenir.',
+  (2,2,2,2,1),None,'Gaziantep İl Kültür ve Turizm Müdürlüğü; turkeyora.com'),
+ ('medusa-cam-eserler-muzesi','Medusa Cam Eserler Müzesi','muze',37.066909,37.381824,
+  'Türkiye\'nin ilk cam müzesi olarak açılan, antik cam eserleri sergileyen özel müze.',
+  'Özel bir koleksiyondan doğan müze, antik çağlardan kalma cam eserleri sergilemek için açıldı ve Türkiye\'nin ilk cam müzesi olarak tanıtıldı.',
+  (2,1,1,1,1),None,'Hürriyet Daily News; Wanderlog'),
+ ('huseyin-pasa-hamami','Hüseyin Paşa Hamamı','tarihiAlan',37.061012,37.384399,
+  '1727\'den kalma hamam; bugün büyük kısmı dükkânlara dönüşmüş.',
+  '1727\'de yapılan bir çarşı hamamı. Zamanla büyük kısmı dükkânlara dönüştü; yapının izleri çarşının içinde okunur.',
+  (2,1,1,0,1),None),
+ ('guven-han','Güven Han (Basmacı Hanı)','tarihiAlan',37.059498,37.384758,
+  '20. yüzyıldan kalma bir han.',
+  'Basmacı Hanı adıyla da bilinen 20. yüzyıl hanı. Kaynaklarda başka bilgi yok.',
+  (1,1,2,0,1),None),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),
@@ -330,6 +349,12 @@ def build(t):
     e=ek[id_]
     tur,p,kay,hik=e[:4]; not_=e[4] if len(e)>4 else None
     return (id_,ad,tur,lat,lon,ozet,hik,p,not_,kay,True)
+# Kapalı yerler haritada kalır; dokununca kapalı olduğu ve nedeni görünür.
+KAPALI={
+ 'bayazhan-kent-muzesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
+ 'hasan-suzer-etnografya-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+ 'medusa-cam-eserler-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+}
 def esc(s): return s.replace("\\","\\\\").replace("'","\\'")
 def wrap(s, ind='        '):
     # 70 karakterlik parçalar
@@ -365,6 +390,7 @@ def mekan(t, bolge):
 """
     if not_: out+=f"    not: '{esc(not_)}',\n"
     if onay: out+="    elleOnayli: true,\n"
+    if id_ in KAPALI: out+=f"    kapali: true,\n    kapaliNedeni: '{esc(KAPALI[id_])}',\n"
     out+="  ),\n"
     return out
 def aday(t):

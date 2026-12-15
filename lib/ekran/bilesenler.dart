@@ -416,3 +416,51 @@ class _GirihBoyayici extends CustomPainter {
   bool shouldRepaint(_GirihBoyayici eski) =>
       eski.aralik != aralik || eski.renk != renk;
 }
+
+/// Kapalı bir yerin panelde ve detayda görünen uyarısı.
+class KapaliUyarisi extends StatelessWidget {
+  const KapaliUyarisi({super.key, required this.mekan});
+
+  final Mekan mekan;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final neden = mekan.kapaliNedeni;
+    return Container(
+      key: const ValueKey('kapali-uyarisi'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: MolaRenk.mercan.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: MolaRenk.mercan.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.lock_clock, size: 20, color: MolaRenk.mercan),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Şu an ziyarete kapalı',
+                  style: yazi.titleSmall?.copyWith(
+                    color: MolaRenk.mercan,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  neden ?? 'Nedeni bilinmiyor.',
+                  style: yazi.bodyMedium?.copyWith(color: MolaRenk.metin),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -111,6 +111,10 @@ class MekanDetayEkrani extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 22),
+                    if (mekan.kapali) ...[
+                      KapaliUyarisi(mekan: mekan),
+                      const SizedBox(height: 16),
+                    ],
                     Text(
                       mekan.hikaye,
                       style: yazi.bodyLarge?.copyWith(height: 1.6),

@@ -25,6 +25,8 @@ class Mekan {
     this.sesYolu,
     this.not,
     this.elleOnayli = false,
+    this.kapali = false,
+    this.kapaliNedeni,
   });
 
   final String id;
@@ -51,4 +53,11 @@ class Mekan {
 
   /// Kriterden 6-7 alıp proje sahibinin elle onayladığı yer.
   final bool elleOnayli;
+
+  /// Yer şu an ziyarete kapalı. Kapalı yerler de haritada durur;
+  /// kullanıcı dokununca kapalı olduğunu ve nedenini görür.
+  final bool kapali;
+
+  /// Kapalı olmasının bilinen nedeni; bilinmiyorsa boş.
+  final String? kapaliNedeni;
 }

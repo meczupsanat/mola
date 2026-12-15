@@ -457,7 +457,9 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
-    not: 'Geçici olarak kapalı görünüyor; gitmeden önce doğrulanacak.',
+    kapali: true,
+    kapaliNedeni:
+        'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
   ),
   Mekan(
     id: 'seyh-fethullah-camii',
@@ -632,6 +634,92 @@ final List<Mekan> gaziantepEkleri = [
       resmiTaninirlik: 1,
       yerelKimlik: 2,
       hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'hasan-suzer-etnografya-muzesi',
+    ad: 'Hasan Süzer Etnografya Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(37.06144, 37.37754),
+    ozet:
+        'Bey Mahallesi\'nde, geçen yüzyılın başında yapılmış bir Antep '
+        'evinde kurulmuş etnografya müzesi.',
+    hikaye:
+        'Ev, Bey Mahallesi\'nde Hanifioğlu Sokağı\'ndadır; sahibi onu Kültür '
+        've Turizm Bakanlığı\'na bağışladı. Kayaya oyulmuş bir mahzenin '
+        'üstünde üç katı, hayat denen avlusu ve selamlığı var. İçinde '
+        'gündelik ev yaşamı, tandır odası, çıkrık başındaki figürler ve '
+        'geleneksel hamam eşyaları sergilenir.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü; turkeyora.com',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    kapali: true,
+    kapaliNedeni:
+        'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+  ),
+  Mekan(
+    id: 'medusa-cam-eserler-muzesi',
+    ad: 'Medusa Cam Eserler Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(37.066909, 37.381824),
+    ozet:
+        'Türkiye\'nin ilk cam müzesi olarak açılan, antik cam eserleri '
+        'sergileyen özel müze.',
+    hikaye:
+        'Özel bir koleksiyondan doğan müze, antik çağlardan kalma cam '
+        'eserleri sergilemek için açıldı ve Türkiye\'nin ilk cam müzesi '
+        'olarak tanıtıldı.',
+    kaynak: 'Hürriyet Daily News; Wanderlog',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    kapali: true,
+    kapaliNedeni:
+        'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+  ),
+  Mekan(
+    id: 'huseyin-pasa-hamami',
+    ad: 'Hüseyin Paşa Hamamı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.061012, 37.384399),
+    ozet: '1727\'den kalma hamam; bugün büyük kısmı dükkânlara dönüşmüş.',
+    hikaye:
+        '1727\'de yapılan bir çarşı hamamı. Zamanla büyük kısmı dükkânlara '
+        'dönüştü; yapının izleri çarşının içinde okunur.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'guven-han',
+    ad: 'Güven Han (Basmacı Hanı)',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.059498, 37.384758),
+    ozet: '20. yüzyıldan kalma bir han.',
+    hikaye:
+        'Basmacı Hanı adıyla da bilinen 20. yüzyıl hanı. Kaynaklarda başka '
+        'bilgi yok.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
       ozgunluk: 1,
     ),
   ),

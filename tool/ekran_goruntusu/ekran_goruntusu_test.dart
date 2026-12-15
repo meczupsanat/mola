@@ -138,8 +138,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('yaricap-500')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('pin-emine-gogus-mutfak-muzesi')));
-    await t.pumpAndSettle();
+    await yereDokun(t, 'emine-gogus-mutfak-muzesi');
     await t.tap(find.text('Beni oraya götür'));
     await t.pumpAndSettle();
     await cek(t, '3_rota');
@@ -187,5 +186,15 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await cek(t, '6_mola_modu');
     mola.dispose();
+  });
+
+  testWidgets('7 kapalı yer', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yaricap-500')));
+    await t.pumpAndSettle();
+    await yereDokun(t, 'medusa-cam-eserler-muzesi');
+    await cek(t, '7_kapali_yer');
   });
 }
