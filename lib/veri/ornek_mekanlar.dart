@@ -103,10 +103,13 @@ final List<Mekan> ornekMekanlar = [
         '19. yüzyılda Meryem Ana Kilisesi olarak yapılan, sonra cezaevi ve '
         'cami olarak kullanılan yapı.',
     hikaye:
-        'Yapı, 19. yüzyılda Ermeni Apostolik cemaatinin Meryem Ana '
-        'Kilisesi olarak inşa edildi. Sonraki yıllarda cezaevi, ardından cami '
-        'oldu. 6 Şubat 2023 depreminde kubbesi çöktü.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+        'Ermeniler bu yapıyı 1892\'de Surp Asdvadzadzin, yani Meryem Ana '
+        'Kilisesi olarak yaptırdı; mimarı Beylerbeyi ve Çırağan saraylarında '
+        'da çalışan Sarkis Balyan\'dır. 1915\'ten sonra boş kaldı, 1930-1980 '
+        'arasında yaklaşık elli yıl cezaevi olarak kullanıldı, 1980\'lerde '
+        'Kurtuluş Camii adıyla ibadete açıldı. 6 Şubat 2023 depreminde kubbesi '
+        'çöktü.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); GZT',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,

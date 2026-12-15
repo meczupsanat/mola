@@ -1,4 +1,5 @@
 # Kaynaklı pilot verisini Dart dosyasına çevirir.
+W='Wanderlog (wanderlog.com)'
 K='Kültür Envanteri (kulturenvanteri.com)'
 G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
  ('bakircilar-carsisi','Bakırcılar Çarşısı','tarihiAlan',37.061522429892165,37.38696723883309,
@@ -181,6 +182,17 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   '1848\'de Antep\'e yerleşen Dr. Azariah Smith\'in Yale\'deki sınıf arkadaşlarının bağışlarıyla 1879\'da kuruldu; ilk adı Dr. Azariah Smith Anma Hastanesi\'ydi. '
   'Bugün acil servisin ve yönetimin bulunduğu bina 1905\'te yapıldı. Hastane tarihî dokusu korunarak bugün de hizmet veriyor.',
   (3,1,2,2,1),'Çalışan bir hastane; tarihî binaya dışarıdan bakılır.','doktorsitesi.com; DergiPark'),
+
+ ('ali-ihsan-gogus-muzesi','Ali İhsan Göğüş Müzesi','muze',37.061005,37.376589,
+  'Türkiye\'nin ilk Turizm Bakanı Ali İhsan Göğüş\'ün adını taşıyan, Bey Mahallesi\'nde onarılmış bir evde müze.',
+  'Müze, Türkiye\'nin ilk Turizm Bakanı Ali İhsan Göğüş\'ün eşyalarını, belgelerini ve fotoğraflarını sergiler; Gaziantep Araştırmaları Merkezi de buradadır. '
+  'Bey Mahallesi\'nin onarılmış evlerinden birindedir ve üst kattaki kafeden şehir görünür.',
+  (2,1,2,2,1),None,W),
+ ('bey-mahallesi','Bey Mahallesi','tarihiAlan',37.0614,37.3770,
+  'Taş konakları, dar sokakları ve müzeleriyle Antep\'in tarihî mahallelerinden biri.',
+  'Kalenin batısındaki Bey Mahallesi, onarılmış taş evleri ve sokaklarıyla şehrin tarihî dokusunun korunduğu yerlerden biridir. '
+  'Atatürk Anı Müzesi, Hasan Süzer Etnografya Müzesi, Ali İhsan Göğüş Müzesi ve Karanazar Nezaretyan Konağı bu mahallede ya da hemen yanındadır.',
+  (2,1,2,1,1),None,'Gaziantep İl Kültür ve Turizm Müdürlüğü; Wanderlog'),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),
@@ -357,6 +369,7 @@ def build(t):
     return (id_,ad,tur,lat,lon,ozet,hik,p,not_,kay,True)
 # Kapalı yerler haritada kalır; dokununca kapalı olduğu ve nedeni görünür.
 KAPALI={
+ 'kendirli-kilisesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
  'bayazhan-kent-muzesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
  'hasan-suzer-etnografya-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
  'medusa-cam-eserler-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
