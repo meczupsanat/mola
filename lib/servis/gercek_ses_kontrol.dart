@@ -1,0 +1,142 @@
+import 'dart:async';
+
+import 'package:flutter_tts/flutter_tts.dart';
+import 'package:just_audio/just_audio.dart';
+
+import 'ses_kontrol.dart';
+
+/// Buluttaki mp3 kaydını indirmeden, akışla çalar.
+class AkisSesKontrol extends SesKontrol {
+  AkisSesKontrol({required String url, required String metin}) : super(metin) {
+    _abonelikler.addAll([
+      _calar.positionStream.listen((k) =>
+          guncelle(konum: k, okunanParca: oranlaParca(k, sure))),
+      _calar.durationStream.listen((s) {
+        if (s != null) guncelle(sure: s);
+      }),
+      _calar.playerStateStream.listen((d) {
+        if (d.processingState == ProcessingState.completed) {
+          guncelle(durum: SesDurumu.bitti);
+        } else if (d.playing) {
+          guncelle(durum: SesDurumu.caliyor);
+        } else if (durum == SesDurumu.caliyor) {
+          guncelle(durum: SesDurumu.duraklatildi);
+        }
+      }),
+    ]);
+    _yuklendi = _calar.setUrl(url).then((_) {}).catchError((Object _) {
+      guncelle(durum: SesDurumu.hata);
+    });
+  }
+
+  final _calar = AudioPlayer();
+  final _abonelikler = <StreamSubscription<Object?>>[];
+  late final Future<void> _yuklendi;
+
+  @override
+  bool get ileriGeriVar => true;
+
+  @override
+  String get kaynakYazisi => 'Ses kaydı';
+
+  @override
+  Future<void> oynat() async {
+    await _yuklendi;
+    if (durum == SesDurumu.hata) return;
+    if (durum == SesDurumu.bitti) await _calar.seek(Duration.zero);
+    unawaited(_calar.play());
+  }
+
+  @override
+  Future<void> duraklat() => _calar.pause();
+
+  @override
+  Future<void> atla(Duration fark) async {
+    var hedef = konum + fark;
+    if (hedef.isNegative) hedef = Duration.zero;
+    final s = sure;
+    if (s != null && hedef > s) hedef = s;
+    await _calar.seek(hedef);
+  }
+
+  @override
+  void dispose() {
+    for (final a in _abonelikler) {
+      a.cancel();
+    }
+    _calar.dispose();
+    super.dispose();
+  }
+}
+
+/// Kaydı olmayan yerde hikâyeyi cihazın Türkçe sesiyle okur.
+///
+/// Durdurulunca okunan cümleden yeniden başlar.
+class CihazSesiKontrol extends SesKontrol {
+  CihazSesiKontrol({required String metin}) : super(metin) {
+    _tts
+      ..setLanguage('tr-TR')
+      ..setSpeechRate(0.45)
+      ..setStartHandler(() => guncelle(durum: SesDurumu.caliyor))
+      ..setProgressHandler((_, baslangic, _, _) {
+        guncelle(okunanParca: _parcaBul(_basladigiKarakter + baslangic));
+      })
+      ..setCompletionHandler(() {
+        if (!_durduruldu) guncelle(durum: SesDurumu.bitti, okunanParca: 0);
+      })
+      ..setErrorHandler((_) => guncelle(durum: SesDurumu.hata));
+  }
+
+  final _tts = FlutterTts();
+  int _basladigiKarakter = 0;
+  bool _durduruldu = false;
+
+  String get _tamMetin => parcalar.join(' ');
+
+  int _parcaBul(int karakter) {
+    var toplam = 0;
+    for (var i = 0; i < parcalar.length; i++) {
+      toplam += parcalar[i].length + 1;
+      if (karakter < toplam) return i;
+    }
+    return parcalar.length - 1;
+  }
+
+  @override
+  bool get ileriGeriVar => false;
+
+  @override
+  String get kaynakYazisi => 'Cihazın sesiyle okunuyor; ses kaydı yakında';
+
+  @override
+  Future<void> oynat() async {
+    if (parcalar.isEmpty) return;
+    _durduruldu = false;
+    final bas = durum == SesDurumu.bitti ? 0 : okunanParca;
+    _basladigiKarakter = parcalar
+        .take(bas)
+        .fold<int>(0, (t, p) => t + p.length + 1);
+    guncelle(durum: SesDurumu.caliyor, okunanParca: bas);
+    await _tts.speak(_tamMetin.substring(_basladigiKarakter));
+  }
+
+  @override
+  Future<void> duraklat() async {
+    _durduruldu = true;
+    await _tts.stop();
+    guncelle(durum: SesDurumu.duraklatildi);
+  }
+
+  @override
+  void dispose() {
+    _durduruldu = true;
+    _tts.stop();
+    super.dispose();
+  }
+}
+
+/// Mekânın kaydı varsa akış, yoksa cihaz sesi.
+SesKontrol sesKontrolKur({required String? sesUrl, required String metin}) =>
+    sesUrl == null
+        ? CihazSesiKontrol(metin: metin)
+        : AkisSesKontrol(url: sesUrl, metin: metin);

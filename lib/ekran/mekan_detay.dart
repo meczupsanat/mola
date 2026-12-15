@@ -1,23 +1,48 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
+import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
+import 'mola_modu.dart';
+import 'sesli_kapsul.dart';
 
 class MekanDetayEkrani extends StatelessWidget {
   const MekanDetayEkrani({
     super.key,
     required this.mekan,
     required this.listelerim,
+    required this.mola,
+    this.sonrakiOneri,
+    this.kapsulKurucu,
   });
 
   final Mekan mekan;
   final Listelerim listelerim;
+  final MolaKontrol mola;
+  final String? sonrakiOneri;
+
+  /// Testte sahte oynatıcı vermek için.
+  final SesKontrolKurucu? kapsulKurucu;
+
+  void _dinle(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => kapsulKurucu == null
+          ? SesliKapsulEkrani(mekan: mekan)
+          : SesliKapsulEkrani(mekan: mekan, kurucu: kapsulKurucu!),
+    ));
+  }
+
+  void _molaVer(BuildContext context) {
+    mola.baslat(mekanAdi: mekan.ad);
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => MolaModuEkrani(mola: mola, sonrakiOneri: sonrakiOneri),
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    final sesVar = mekan.sesYolu != null;
     return Scaffold(
       appBar: AppBar(title: Text(mekan.ad)),
       body: ListenableBuilder(
@@ -38,10 +63,24 @@ class MekanDetayEkrani extends StatelessWidget {
                     style: yazi.bodyMedium?.copyWith(color: MolaRenk.altin)),
               ],
               const SizedBox(height: 20),
-              FilledButton.icon(
-                onPressed: sesVar ? () {} : null,
-                icon: const Icon(Icons.headphones),
-                label: Text(sesVar ? 'Dinle' : 'Dinle (ses kaydı yakında)'),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () => _dinle(context),
+                      icon: const Icon(Icons.headphones),
+                      label: const Text('Dinle'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.tonalIcon(
+                      onPressed: () => _molaVer(context),
+                      icon: const Icon(Icons.local_cafe),
+                      label: const Text('Burada mola ver'),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Row(

@@ -19,7 +19,7 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web --release
+      - run: flutter build web --dart-define=MAPBOX_TOKEN=${{ secrets.MAPBOX_TOKEN }} --release
       - uses: actions/upload-artifact@v4
         with:
           name: mola-web
@@ -42,7 +42,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --dart-define=MAPBOX_TOKEN=${{ secrets.MAPBOX_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
           name: mola-android

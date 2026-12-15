@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/durum/listelerim.dart';
+import 'package:mola/durum/mola_kontrol.dart';
 
 void main() {
   test('favori ve radar ayrı ayrı açılıp kapanır', () {
@@ -14,5 +15,31 @@ void main() {
     expect(l.favorideMi('a'), isFalse);
     expect(l.radardaMi('a'), isTrue);
     expect(bildirim, 3);
+  });
+
+  test('gitmek istemiyorum radardan da çıkarır, geri getirilebilir', () {
+    final l = Listelerim()..radarDegistir('a');
+    l.istenmeyeneEkle('a');
+    expect(l.istenmiyorMu('a'), isTrue);
+    expect(l.radardaMi('a'), isFalse);
+    expect(l.istenmeyenler, {'a'});
+    l.geriGetir('a');
+    expect(l.istenmiyorMu('a'), isFalse);
+  });
+
+  test('mola kontrolü biter, bitişi bir kez duyurur, sıfırlanır', () {
+    var simdi = DateTime(2026);
+    final m = MolaKontrol(saat: () => simdi);
+    m.baslat(mekanAdi: 'Kale');
+    expect(m.mekanAdi, 'Kale');
+    expect(m.kalanOrani, 1);
+    simdi = simdi.add(const Duration(minutes: 45));
+    expect(m.bitti, isTrue);
+    expect(m.bitisiAl(), isTrue);
+    expect(m.bitisiAl(), isFalse);
+    m.sifirla();
+    expect(m.kalanYazisi, '45:00');
+    expect(m.mekanAdi, isNull);
+    m.dispose();
   });
 }

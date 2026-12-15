@@ -1,0 +1,81 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Bir hikâyeyi dinletirken oynatıcının hâli.
+enum SesDurumu { hazir, caliyor, duraklatildi, bitti, hata }
+
+/// Hikâye metnini cümlelere böler; eşzamanlı metin bu parçalarla yürür.
+List<String> metniParcala(String metin) => metin
+    .trim()
+    .split(RegExp(r'(?<=[.!?…])\s+'))
+    .where((p) => p.trim().isNotEmpty)
+    .toList();
+
+/// Sesli Kapsül ekranının konuştuğu oynatıcı.
+///
+/// İki gerçek hâli var: buluttaki ses kaydını akışla çalan [AkisSesKontrol]
+/// ve kaydı henüz olmayan yerde metni cihazın sesiyle okuyan
+/// [CihazSesiKontrol]. Testler kendi sahte hâlini yazar.
+abstract class SesKontrol extends ChangeNotifier {
+  SesKontrol(String metin) : parcalar = metniParcala(metin);
+
+  final List<String> parcalar;
+
+  SesDurumu _durum = SesDurumu.hazir;
+  int _okunanParca = 0;
+  Duration _konum = Duration.zero;
+  Duration? _sure;
+  bool _kapandi = false;
+
+  SesDurumu get durum => _durum;
+
+  /// Şu an okunan cümlenin sırası.
+  int get okunanParca => _okunanParca;
+  Duration get konum => _konum;
+  Duration? get sure => _sure;
+
+  /// Ses kaydında 10 sn ileri ve geri gidilebilir; cihaz sesinde gidilemez.
+  bool get ileriGeriVar;
+
+  /// Ekranda gösterilecek kısa açıklama.
+  String get kaynakYazisi;
+
+  Future<void> oynat();
+  Future<void> duraklat();
+  Future<void> atla(Duration fark) async {}
+
+  Future<void> degistir() =>
+      _durum == SesDurumu.caliyor ? duraklat() : oynat();
+
+  @protected
+  void guncelle({
+    SesDurumu? durum,
+    int? okunanParca,
+    Duration? konum,
+    Duration? sure,
+  }) {
+    if (_kapandi) return;
+    if (durum != null) _durum = durum;
+    if (okunanParca != null && parcalar.isNotEmpty) {
+      _okunanParca = okunanParca.clamp(0, parcalar.length - 1);
+    }
+    if (konum != null) _konum = konum;
+    if (sure != null) _sure = sure;
+    notifyListeners();
+  }
+
+  /// Kaydın neresinde olunduğuna göre okunan cümleyi tahmin eder.
+  @protected
+  int oranlaParca(Duration konum, Duration? sure) {
+    if (sure == null || sure.inMilliseconds == 0 || parcalar.isEmpty) {
+      return 0;
+    }
+    final oran = konum.inMilliseconds / sure.inMilliseconds;
+    return (oran * parcalar.length).floor();
+  }
+
+  @override
+  void dispose() {
+    _kapandi = true;
+    super.dispose();
+  }
+}

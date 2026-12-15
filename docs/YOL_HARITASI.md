@@ -53,3 +53,14 @@ Durum işaretleri: ✓ bitti, ◐ iskelet var, ○ başlamadı.
 - Web sürümünün yayın yeri
 - Sokak rotası için servis
 - Ses kayıtlarını kimin, nasıl hazırlayacağı
+
+
+## Sunumla hizalama (15 Aralık 2026)
+
+Yatırımcı sunumundaki V1 kapsamına göre eklenenler:
+- Sesli Kapsül: büyük görsel alan, ses dalgası, 10 sn ileri ve geri, okunan cümleyle akan metin. Kaydı olan yerde buluttan akış; kaydı olmayan yerde hikâye cihazın Türkçe sesiyle okunur.
+- Mekân İçi Mod: dairesel 45 dakika sayacı; süre dolunca titreşim ve en yakın noktaya kısa yürüyüş önerisi.
+- Gitmek İstemiyorum: nokta haritadan ve sesli tetikten kalkar; listeden geri getirilebilir.
+- Harita: Mapbox görünümü. Anahtar GitHub'da MAPBOX_TOKEN gizli değeri olarak verilir, koda yazılmaz. Anahtar yoksa ücretsiz CARTO koyu haritası yedek olarak çalışır.
+
+Sırada: arka planda 50 m tetiği ve bildirim (aynı ses günde bir kez), 50 tarihi nokta ve 40 mola noktası verisi, kalıcı listeler, Mapbox Studio'da zümrüt tema.

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
+import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
@@ -12,7 +13,9 @@ Future<void> mekanPaneliAc(
   required Mekan mekan,
   required double? metre,
   required Listelerim listelerim,
+  required MolaKontrol mola,
   required VoidCallback kesfet,
+  String? sonrakiOneri,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -30,8 +33,12 @@ Future<void> mekanPaneliAc(
           Navigator.of(ctx).pop();
           Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) =>
-                  MekanDetayEkrani(mekan: mekan, listelerim: listelerim),
+              builder: (_) => MekanDetayEkrani(
+                mekan: mekan,
+                listelerim: listelerim,
+                mola: mola,
+                sonrakiOneri: sonrakiOneri,
+              ),
             ),
           );
         },
@@ -39,6 +46,10 @@ Future<void> mekanPaneliAc(
         kesfet: () {
           Navigator.of(ctx).pop();
           kesfet();
+        },
+        gizle: () {
+          Navigator.of(ctx).pop();
+          listelerim.istenmeyeneEkle(mekan.id);
         },
       ),
     ),
@@ -53,6 +64,7 @@ class MekanPaneli extends StatelessWidget {
     required this.detay,
     required this.kapat,
     required this.kesfet,
+    this.gizle,
     this.kaydirma,
   });
 
@@ -61,6 +73,9 @@ class MekanPaneli extends StatelessWidget {
   final VoidCallback detay;
   final VoidCallback kapat;
   final VoidCallback kesfet;
+
+  /// "Gitmek istemiyorum": noktayı haritadan kaldırır.
+  final VoidCallback? gizle;
   final ScrollController? kaydirma;
 
   @override
@@ -110,6 +125,18 @@ class MekanPaneli extends StatelessWidget {
             ),
           ],
         ),
+        if (gizle != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const ValueKey('gitmek-istemiyorum'),
+              onPressed: gizle,
+              icon: const Icon(Icons.block, size: 18),
+              label: const Text('Gitmek istemiyorum'),
+              style: TextButton.styleFrom(
+                  foregroundColor: MolaRenk.metinIkincil),
+            ),
+          ),
       ],
     );
   }

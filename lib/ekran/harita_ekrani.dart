@@ -5,15 +5,17 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
+import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
+import '../servis/harita_kaynagi.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/mesafe.dart';
-import '../servis/mola_sayaci.dart';
 import '../servis/sesli_tetik.dart';
 import '../tema.dart';
 import '../veri/ornek_mekanlar.dart';
-import 'mekan_detay.dart';
 import 'mekan_paneli.dart';
+import 'mola_modu.dart';
+import 'sesli_kapsul.dart';
 
 /// Haritada seçilebilen görünürlük mesafeleri. Boş değer: tümü.
 const List<double?> yaricapSecenekleri = [50, 100, 500, 1000, null];
@@ -28,17 +30,17 @@ class HaritaEkrani extends StatefulWidget {
     required this.mekanlar,
     required this.konumKaynagi,
     required this.listelerim,
+    required this.mola,
     this.karoGoster = true,
-    this.saat,
   });
 
   final List<Mekan> mekanlar;
   final KonumKaynagi konumKaynagi;
   final Listelerim listelerim;
+  final MolaKontrol mola;
 
   /// Testlerde internetten harita karosu indirilmesin diye kapatılır.
   final bool karoGoster;
-  final DateTime Function()? saat;
 
   @override
   State<HaritaEkrani> createState() => _HaritaEkraniState();
@@ -46,10 +48,9 @@ class HaritaEkrani extends StatefulWidget {
 
 class _HaritaEkraniState extends State<HaritaEkrani> {
   final _harita = MapController();
+  final _karo = HaritaKaynagi.sec();
   final _tetik = SesliTetik();
-  late final MolaSayaci _sayac = MolaSayaci(saat: widget.saat);
   StreamSubscription<LatLng>? _akis;
-  Timer? _saniye;
 
   LatLng? _konum;
   double? _yaricap = 50;
@@ -62,18 +63,43 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   /// Şehir dışındayken mesafe filtresi uygulanmaz.
   double? get _etkinYaricap => _sehirde ? _yaricap : null;
 
+  /// "Gitmek istemiyorum" denen yerler hiçbir yerde görünmez.
+  List<Mekan> get _istenenler => widget.mekanlar
+      .where((m) => !widget.listelerim.istenmiyorMu(m.id))
+      .toList();
+
   List<YakinMekan> get _gorunenler {
     if (_konum == null) {
-      return widget.mekanlar.map((m) => YakinMekan(m, -1)).toList();
+      return _istenenler.map((m) => YakinMekan(m, -1)).toList();
     }
-    return yakindakiler(_konum!, widget.mekanlar,
-        yaricapMetre: _etkinYaricap);
+    return yakindakiler(_konum!, _istenenler, yaricapMetre: _etkinYaricap);
+  }
+
+  /// Bir noktadan sonra yürünebilecek en yakın nokta, mola bitince önerilir.
+  String? _sonrakiOneri(Mekan m) {
+    final digerleri =
+        yakindakiler(m.konum, _istenenler).where((y) => y.mekan.id != m.id);
+    if (digerleri.isEmpty) return null;
+    final y = digerleri.first;
+    return '${y.mekan.ad}, yaklaşık ${yuruyusDakikasi(y.metre)} dk yürüme';
   }
 
   @override
   void initState() {
     super.initState();
+    widget.listelerim.addListener(_listelerDegisti);
+    widget.mola.addListener(_listelerDegisti);
     _konumuBaslat();
+  }
+
+  void _listelerDegisti() {
+    if (!mounted) return;
+    final rota = _rotaHedefi;
+    setState(() {
+      if (rota != null && widget.listelerim.istenmiyorMu(rota.id)) {
+        _rotaHedefi = null;
+      }
+    });
   }
 
   Future<void> _konumuBaslat() async {
@@ -86,7 +112,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   void _konumDegisti(LatLng k, {bool ilkMi = false}) {
     setState(() => _konum = k);
     if (ilkMi && _sehirde) _harita.move(k, 17);
-    final girilen = _tetik.guncelle(k, widget.mekanlar);
+    final girilen = _tetik.guncelle(k, _istenenler);
     if (girilen.isNotEmpty && mounted) _geldinBildir(girilen.first);
   }
 
@@ -94,15 +120,54 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${m.ad} yanındasın. Hikâyesini dinlemek ister misin?'),
-        action: SnackBarAction(label: 'Aç', onPressed: () => _detayAc(m)),
+        action: SnackBarAction(label: 'Dinle', onPressed: () => _dinle(m)),
       ),
     );
   }
 
-  void _detayAc(Mekan m) {
+  void _dinle(Mekan m) {
     Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => MekanDetayEkrani(mekan: m, listelerim: widget.listelerim),
+      builder: (_) => SesliKapsulEkrani(mekan: m, kendiliginBasla: true),
     ));
+  }
+
+  void _molaModunuAc() {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => MolaModuEkrani(mola: widget.mola),
+    ));
+  }
+
+  void _gizlenenleriGoster() {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => ListenableBuilder(
+        listenable: widget.listelerim,
+        builder: (ctx, _) {
+          final gizli = widget.mekanlar
+              .where((m) => widget.listelerim.istenmiyorMu(m.id))
+              .toList();
+          return ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            children: [
+              const ListTile(title: Text('Gitmek istemediklerim')),
+              if (gizli.isEmpty)
+                const ListTile(title: Text('Haritadan kaldırdığın yer yok.')),
+              for (final m in gizli)
+                ListTile(
+                  title: Text(m.ad),
+                  subtitle: Text(m.tur.etiket),
+                  trailing: TextButton(
+                    key: ValueKey('geri-getir-${m.id}'),
+                    onPressed: () => widget.listelerim.geriGetir(m.id),
+                    child: const Text('Geri getir'),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   void _pineDokunuldu(YakinMekan y) {
@@ -111,33 +176,17 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
       mekan: y.mekan,
       metre: y.metre < 0 ? null : y.metre,
       listelerim: widget.listelerim,
+      mola: widget.mola,
+      sonrakiOneri: _sonrakiOneri(y.mekan),
       kesfet: () => setState(() => _rotaHedefi = y.mekan),
     );
   }
 
-  void _sayaciDegistir() {
-    setState(() {
-      if (_sayac.calisiyor) {
-        _sayac.duraklat();
-        _saniye?.cancel();
-      } else {
-        _sayac.baslat();
-        _saniye = Timer.periodic(const Duration(seconds: 1), (_) {
-          if (!mounted) return;
-          setState(() {});
-          if (_sayac.bitti) {
-            _saniye?.cancel();
-            _sayac.duraklat();
-          }
-        });
-      }
-    });
-  }
-
   @override
   void dispose() {
+    widget.listelerim.removeListener(_listelerDegisti);
+    widget.mola.removeListener(_listelerDegisti);
     _akis?.cancel();
-    _saniye?.cancel();
     super.dispose();
   }
 
@@ -156,11 +205,23 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
       appBar: AppBar(
         title: const Text('MOLA'),
         actions: [
+          if (widget.listelerim.istenmeyenler.isNotEmpty)
+            IconButton(
+              key: const ValueKey('gizlenenler'),
+              tooltip: 'Gitmek istemediklerim',
+              onPressed: _gizlenenleriGoster,
+              icon: Badge.count(
+                count: widget.listelerim.istenmeyenler.length,
+                child: const Icon(Icons.visibility_off_outlined),
+              ),
+            ),
           TextButton.icon(
             key: const ValueKey('mola-sayaci'),
-            onPressed: _sayaciDegistir,
-            icon: Icon(_sayac.calisiyor ? Icons.pause : Icons.timer_outlined),
-            label: Text('Mola ${_sayac.kalanYazisi}'),
+            onPressed: _molaModunuAc,
+            icon: Icon(widget.mola.calisiyor
+                ? Icons.hourglass_bottom
+                : Icons.timer_outlined),
+            label: Text('Mola ${widget.mola.kalanYazisi}'),
           ),
         ],
       ),
@@ -176,11 +237,11 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
             children: [
               if (widget.karoGoster)
                 TileLayer(
-                  urlTemplate:
-                      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                  subdomains: const ['a', 'b', 'c', 'd'],
+                  urlTemplate: _karo.adres,
+                  subdomains: _karo.altAlanlar,
                   userAgentPackageName: 'com.meczupsanat.mola',
-                  retinaMode: RetinaMode.isHighDensity(context),
+                  retinaMode: !_karo.mapboxMu &&
+                      RetinaMode.isHighDensity(context),
                 ),
               if (rota != null)
                 PolylineLayer(polylines: [
@@ -231,9 +292,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
                   ),
               ]),
               if (widget.karoGoster)
-                SimpleAttributionLayer.singleLink(
-                  text: '© OpenStreetMap katkıcıları © CARTO',
-                ),
+                SimpleAttributionLayer.singleLink(text: _karo.atif),
             ],
           ),
           Positioned(
