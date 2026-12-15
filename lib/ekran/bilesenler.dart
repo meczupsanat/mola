@@ -8,7 +8,7 @@ import '../tema.dart';
 Color turRengi(MekanTuru t) => switch (t) {
   MekanTuru.tarihiAlan => MolaRenk.zumrut,
   MekanTuru.muze => MolaRenk.altin,
-  MekanTuru.molaNoktasi => MolaRenk.mercan,
+  MekanTuru.molaNoktasi => MolaRenk.bakir,
 };
 
 IconData turIkonu(MekanTuru t) => switch (t) {
@@ -246,41 +246,129 @@ class TurKahramani extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final renk = turRengi(tur);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(0, -0.2),
-          radius: 1.1,
-          colors: [Color.lerp(renk, MolaRenk.zemin, 0.55)!, MolaRenk.zemin],
-        ),
-      ),
-      child: Center(
-        child: Container(
-          width: 132,
-          height: 132,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        DecoratedBox(
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: MolaRenk.altin.withValues(alpha: 0.8),
-              width: 1.5,
-            ),
-          ),
-          child: Center(
-            child: Container(
-              width: 112,
-              height: 112,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: MolaRenk.zemin.withValues(alpha: 0.55),
-                border: Border.all(
-                  color: MolaRenk.altin.withValues(alpha: 0.35),
-                ),
-              ),
-              child: Icon(turIkonu(tur), size: 54, color: MolaRenk.altin),
+            gradient: RadialGradient(
+              center: const Alignment(0, -0.2),
+              radius: 1.1,
+              colors: [Color.lerp(renk, MolaRenk.zemin, 0.55)!, MolaRenk.zemin],
             ),
           ),
         ),
+        // Sağ alttan vuran ılık bakır ışık.
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: RadialGradient(
+              center: const Alignment(0.9, 0.9),
+              radius: 0.9,
+              colors: [
+                MolaRenk.bakir.withValues(alpha: 0.28),
+                MolaRenk.bakir.withValues(alpha: 0),
+              ],
+            ),
+          ),
+        ),
+        const GirihDeseni(),
+        Center(
+          child: Container(
+            width: 132,
+            height: 132,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: MolaRenk.altin.withValues(alpha: 0.8),
+                width: 1.5,
+              ),
+            ),
+            child: Center(
+              child: Container(
+                width: 112,
+                height: 112,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: MolaRenk.zemin.withValues(alpha: 0.55),
+                  border: Border.all(
+                    color: MolaRenk.altin.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: Icon(turIkonu(tur), size: 54, color: MolaRenk.altin),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// İnce altın çizgili sekiz köşeli yıldız deseni (Selçuklu, Osmanlı
+/// süslemesinden). Arka planlara doku verir; çok soluk çizilir.
+class GirihDeseni extends StatelessWidget {
+  const GirihDeseni({super.key, this.aralik = 64, this.saydamlik = 0.13});
+
+  final double aralik;
+  final double saydamlik;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: CustomPaint(
+        painter: _GirihBoyayici(
+          aralik,
+          MolaRenk.altin.withValues(alpha: saydamlik),
+        ),
+        child: const SizedBox.expand(),
       ),
     );
   }
+}
+
+class _GirihBoyayici extends CustomPainter {
+  _GirihBoyayici(this.aralik, this.renk);
+  final double aralik;
+  final Color renk;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final kalem = Paint()
+      ..color = renk
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final r = aralik * 0.36;
+    for (var y = 0.0; y < size.height + aralik; y += aralik) {
+      for (var x = 0.0; x < size.width + aralik; x += aralik) {
+        final m = Offset(x, y);
+        // İki kare: biri düz, biri 45° dönük; üst üste sekiz köşeli yıldız.
+        canvas.drawRect(
+          Rect.fromCenter(center: m, width: r * 2, height: r * 2),
+          kalem,
+        );
+        final elmas = Path()
+          ..moveTo(m.dx, m.dy - r * 1.414)
+          ..lineTo(m.dx + r * 1.414, m.dy)
+          ..lineTo(m.dx, m.dy + r * 1.414)
+          ..lineTo(m.dx - r * 1.414, m.dy)
+          ..close();
+        canvas.drawPath(elmas, kalem);
+        // Yıldızları birbirine bağlayan çizgiler.
+        canvas.drawLine(
+          Offset(x + r * 1.414, y),
+          Offset(x + aralik - r * 1.414, y),
+          kalem,
+        );
+        canvas.drawLine(
+          Offset(x, y + r * 1.414),
+          Offset(x, y + aralik - r * 1.414),
+          kalem,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GirihBoyayici eski) =>
+      eski.aralik != aralik || eski.renk != renk;
 }

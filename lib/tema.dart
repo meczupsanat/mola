@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Sunumdaki koyu zümrüt estetik: gece yeşili zemin, zümrüt vurgu,
-/// eski kitap altını.
+/// eski kitap altını; sıcaklık için bakır, nar ve fildişi.
 class MolaRenk {
   static const zemin = Color(0xFF071A15);
   static const yuzey = Color(0xFF0E2A22);
@@ -11,8 +11,16 @@ class MolaRenk {
   static const altin = Color(0xFFD4AF37);
   static const altinSoluk = Color(0xFFB8A16A);
   static const mercan = Color(0xFFE07A5F);
-  static const metin = Color(0xFFE8F5EF);
-  static const metinIkincil = Color(0xFF9CC5B6);
+
+  /// Bakır cezve rengi: mola noktaları ve sayaç.
+  static const bakir = Color(0xFFD08A54);
+
+  /// Nar kırmızısı: küçük, seyrek vurgular.
+  static const nar = Color(0xFFC0493A);
+
+  /// Eski kâğıt fildişisi: ana yazı.
+  static const metin = Color(0xFFF2EADB);
+  static const metinIkincil = Color(0xFFB7B9A3);
 }
 
 /// Türkçe büyük harf: i → İ (Dart'ın toUpperCase'i noktasız I verir).

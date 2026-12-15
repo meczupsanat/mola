@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../durum/mola_kontrol.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 
 /// Sunumdaki "Mekân İçi Mod": ortada dairesel 45 dakika sayacı. Süre
 /// dolunca telefon titrer ve kısa bir yürüyüş önerilir.
@@ -40,90 +41,129 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Mola')),
-      body: ListenableBuilder(
-        listenable: widget.mola,
-        builder: (context, _) {
-          final m = widget.mola;
-          return ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              if (m.mekanAdi != null)
-                Text(
-                  m.mekanAdi!,
-                  textAlign: TextAlign.center,
-                  style: yazi.titleMedium,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text('Mola'),
+        backgroundColor: Colors.transparent,
+      ),
+      body: Stack(
+        children: [
+          // Ilık bir köşe ışığı ve soluk yıldız deseni: kahve molası havası.
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment(0, -0.35),
+                  radius: 0.9,
+                  colors: [Color(0x33D08A54), Color(0x00D08A54)],
                 ),
-              const SizedBox(height: 24),
-              Center(
-                child: SizedBox(
-                  width: 240,
-                  height: 240,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      CircularProgressIndicator(
-                        key: const ValueKey('mola-halkasi'),
-                        value: m.kalanOrani,
-                        strokeWidth: 14,
-                        color: MolaRenk.zumrut,
-                        backgroundColor: MolaRenk.yuzeyAcik,
+              ),
+            ),
+          ),
+          const Positioned.fill(child: GirihDeseni(saydamlik: 0.06)),
+          ListenableBuilder(
+            listenable: widget.mola,
+            builder: (context, _) {
+              final m = widget.mola;
+              return ListView(
+                padding: EdgeInsets.fromLTRB(
+                  24,
+                  MediaQuery.paddingOf(context).top + kToolbarHeight + 24,
+                  24,
+                  24,
+                ),
+                children: [
+                  const Icon(
+                    Icons.local_cafe_outlined,
+                    color: MolaRenk.bakir,
+                    size: 28,
+                  ),
+                  const SizedBox(height: 8),
+                  if (m.mekanAdi != null)
+                    Text(
+                      m.mekanAdi!,
+                      textAlign: TextAlign.center,
+                      style: yazi.headlineSmall?.copyWith(
+                        color: MolaRenk.altin,
                       ),
-                      Center(
+                    ),
+                  const SizedBox(height: 24),
+                  Center(
+                    child: SizedBox(
+                      width: 240,
+                      height: 240,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          CircularProgressIndicator(
+                            key: const ValueKey('mola-halkasi'),
+                            value: m.kalanOrani,
+                            strokeWidth: 12,
+                            strokeCap: StrokeCap.round,
+                            color: MolaRenk.bakir,
+                            backgroundColor: MolaRenk.yuzeyAcik,
+                          ),
+                          Center(
+                            child: Text(
+                              m.kalanYazisi,
+                              key: const ValueKey('mola-kalan'),
+                              style: yazi.displayMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  if (m.bitti)
+                    Card(
+                      key: const ValueKey('mola-bitti'),
+                      color: MolaRenk.yuzeyAcik,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
                         child: Text(
-                          m.kalanYazisi,
-                          key: const ValueKey('mola-kalan'),
-                          style: yazi.displayMedium,
+                          widget.sonrakiOneri == null
+                              ? '45 dakika doldu. Kısa bir yürüyüşe ne dersin?'
+                              : '45 dakika doldu. Kısa bir yürüyüşe ne dersin? '
+                                    'En yakın nokta: ${widget.sonrakiOneri}.',
+                          style: yazi.bodyLarge,
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: m.sifirla,
+                          child: const Text('Sıfırla'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton(
+                          key: const ValueKey('mola-baslat'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: MolaRenk.bakir,
+                            foregroundColor: MolaRenk.zemin,
+                          ),
+                          onPressed: m.degistir,
+                          child: Text(
+                            m.calisiyor
+                                ? 'Duraklat'
+                                : m.bitti
+                                ? 'Yeniden başlat'
+                                : 'Başlat',
+                          ),
                         ),
                       ),
                     ],
                   ),
-                ),
-              ),
-              const SizedBox(height: 32),
-              if (m.bitti)
-                Card(
-                  key: const ValueKey('mola-bitti'),
-                  color: MolaRenk.yuzeyAcik,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      widget.sonrakiOneri == null
-                          ? '45 dakika doldu. Kısa bir yürüyüşe ne dersin?'
-                          : '45 dakika doldu. Kısa bir yürüyüşe ne dersin? '
-                                'En yakın nokta: ${widget.sonrakiOneri}.',
-                      style: yazi.bodyLarge,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: m.sifirla,
-                      child: const Text('Sıfırla'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton(
-                      key: const ValueKey('mola-baslat'),
-                      onPressed: m.degistir,
-                      child: Text(
-                        m.calisiyor
-                            ? 'Duraklat'
-                            : m.bitti
-                            ? 'Yeniden başlat'
-                            : 'Başlat',
-                      ),
-                    ),
-                  ),
                 ],
-              ),
-            ],
-          );
-        },
+              );
+            },
+          ),
+        ],
       ),
     );
   }

@@ -614,7 +614,7 @@ class _UstSerit extends StatelessWidget {
                 onPressed: gizlenenler,
                 icon: Badge.count(
                   count: gizliSayisi,
-                  backgroundColor: MolaRenk.mercan,
+                  backgroundColor: MolaRenk.nar,
                   child: const Icon(
                     Icons.visibility_off_outlined,
                     color: MolaRenk.metin,
