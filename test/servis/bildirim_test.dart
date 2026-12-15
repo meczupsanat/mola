@@ -7,7 +7,10 @@ void main() {
     final g = BellekHaberGunlugu();
     final sabah = DateTime(2026, 12, 15, 9);
     expect(await g.bugunIlkMi('kale', sabah), isTrue);
-    expect(await g.bugunIlkMi('kale', sabah.add(const Duration(hours: 5))), isFalse);
+    expect(
+      await g.bugunIlkMi('kale', sabah.add(const Duration(hours: 5))),
+      isFalse,
+    );
     expect(await g.bugunIlkMi('bedesten', sabah), isTrue);
     expect(await g.bugunIlkMi('kale', DateTime(2026, 12, 16, 8)), isTrue);
   });

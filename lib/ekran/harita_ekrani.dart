@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ import '../durum/listelerim.dart';
 import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
+import '../servis/bildirim.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/mesafe.dart';
@@ -46,6 +48,9 @@ class HaritaEkrani extends StatefulWidget {
     required this.listelerim,
     required this.mola,
     this.bolgeler,
+    this.bildirimci,
+    this.haberGunlugu,
+    this.saat,
     this.karoGoster = true,
     this.canli = true,
   });
@@ -58,6 +63,15 @@ class HaritaEkrani extends StatefulWidget {
   /// Açık pilot bölgeler; boşsa uygulamanın kendi listesi.
   final List<PilotBolge>? bolgeler;
 
+  /// Uygulama arka plandayken "yanındasın" haberini veren bildirim servisi.
+  final Bildirimci? bildirimci;
+
+  /// Aynı yerin haberi günde bir kez verilsin diye; boşsa bellekte tutulur.
+  final HaberGunlugu? haberGunlugu;
+
+  /// Şimdiki zaman; testlerde sabitlenir.
+  final DateTime Function()? saat;
+
   /// Testlerde internetten harita karosu indirilmesin diye kapatılır.
   final bool karoGoster;
 
@@ -68,12 +82,15 @@ class HaritaEkrani extends StatefulWidget {
   State<HaritaEkrani> createState() => _HaritaEkraniState();
 }
 
-class _HaritaEkraniState extends State<HaritaEkrani> {
+class _HaritaEkraniState extends State<HaritaEkrani>
+    with WidgetsBindingObserver {
   final _harita = MapController();
   final _karo = HaritaKaynagi.sec();
   final _tetik = SesliTetik();
   final _arama = TextEditingController();
   StreamSubscription<LatLng>? _akis;
+  late final HaberGunlugu _gunluk = widget.haberGunlugu ?? BellekHaberGunlugu();
+  bool _onPlanda = true;
 
   LatLng? _konum;
   double? _yaricap = 50;
@@ -129,6 +146,8 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
     widget.mola.addListener(_listelerDegisti);
     _konumuBaslat();
@@ -160,7 +179,36 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
     });
     if (ilkMi && _bolgede) _harita.move(k, 17);
     final girilen = _tetik.guncelle(k, _istenenler);
-    if (girilen.isNotEmpty && mounted) _geldinBildir(girilen.first);
+    if (girilen.isNotEmpty) _yaklasildi(girilen.first);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _onPlanda = state == AppLifecycleState.resumed;
+  }
+
+  /// 50 metreye girilince: aynı yer için günde bir kez haber verir.
+  /// Uygulama açıksa titreşim ve alt bilgi, kapalıysa telefon bildirimi.
+  Future<void> _yaklasildi(Mekan m) async {
+    final simdi = (widget.saat ?? DateTime.now)();
+    if (!await _gunluk.bugunIlkMi(m.id, simdi)) return;
+    if (!mounted) return;
+    if (_onPlanda) {
+      HapticFeedback.mediumImpact();
+      _geldinBildir(m);
+    } else {
+      await widget.bildirimci?.goster(m);
+    }
+  }
+
+  void _bildirimeDokunuldu(String mekanId) {
+    if (!mounted) return;
+    for (final m in widget.mekanlar) {
+      if (m.id == mekanId) {
+        _dinle(m);
+        return;
+      }
+    }
   }
 
   void _konumumaDon() {
@@ -313,6 +361,7 @@ class _HaritaEkraniState extends State<HaritaEkrani> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_listelerDegisti);
     _akis?.cancel();

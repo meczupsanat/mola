@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -53,11 +54,42 @@ class CihazKonumKaynagi implements KonumKaynagi {
     } catch (_) {
       return;
     }
-    yield* Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-        distanceFilter: 5,
-      ),
-    ).map((p) => LatLng(p.latitude, p.longitude)).handleError((Object _) {});
+    yield* Geolocator.getPositionStream(locationSettings: konumAyarlari())
+        .map((p) => LatLng(p.latitude, p.longitude))
+        .handleError((Object _) {});
   }
+}
+
+/// Yürüyüş için konum ayarı. Android'de konum, uygulama arka plana geçince de
+/// gelsin diye bildirim çubuğunda duran sessiz bir "MOLA yürüyüşte" hizmetiyle
+/// alınır; böylece telefon cepteyken de 50 metre haberi verilebilir.
+LocationSettings konumAyarlari() {
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    return AndroidSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 5,
+      intervalDuration: const Duration(seconds: 5),
+      foregroundNotificationConfig: const ForegroundNotificationConfig(
+        notificationTitle: 'MOLA yürüyüşte',
+        notificationText:
+            'Yakındaki hikâyeleri haber vermek için konumun izleniyor.',
+        notificationChannelName: 'Yürüyüş',
+        enableWakeLock: true,
+        setOngoing: true,
+      ),
+    );
+  }
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+    return AppleSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 5,
+      activityType: ActivityType.fitness,
+      pauseLocationUpdatesAutomatically: true,
+      showBackgroundLocationIndicator: true,
+    );
+  }
+  return const LocationSettings(
+    accuracy: LocationAccuracy.high,
+    distanceFilter: 5,
+  );
 }

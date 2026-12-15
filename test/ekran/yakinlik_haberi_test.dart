@@ -1,0 +1,159 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mola/durum/listelerim.dart';
+import 'package:mola/durum/mola_kontrol.dart';
+import 'package:mola/ekran/harita_ekrani.dart';
+import 'package:mola/ekran/sesli_kapsul.dart';
+import 'package:mola/model/mekan.dart';
+import 'package:mola/servis/bildirim.dart';
+import 'package:mola/servis/konum_kaynagi.dart';
+import 'package:mola/veri/ornek_mekanlar.dart';
+
+/// Yürüyüşü elle sürdüğümüz konum kaynağı.
+class YuruyusKaynagi implements KonumKaynagi {
+  final _akis = StreamController<LatLng>.broadcast();
+
+  void git(LatLng k) => _akis.add(k);
+
+  @override
+  Future<LatLng?> ilkKonum() async => null;
+
+  @override
+  Stream<LatLng> akis() => _akis.stream;
+}
+
+class SahteBildirimci implements Bildirimci {
+  final gosterilenler = <String>[];
+  void Function(String)? dokun;
+
+  @override
+  Future<void> hazirla({required void Function(String) dokunuldu}) async {
+    dokun = dokunuldu;
+  }
+
+  @override
+  Future<void> goster(Mekan m) async => gosterilenler.add(m.id);
+}
+
+class KayitGozcusu extends NavigatorObserver {
+  final itilenler = <Route<dynamic>>[];
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      itilenler.add(route);
+}
+
+const uzakta = LatLng(37.0700, 37.3835); // kaleden ~400 m kuzey
+const kaleYani = gaziantepMerkez;
+const haber = 'Gaziantep Kalesi yanındasın';
+
+void main() {
+  late YuruyusKaynagi kaynak;
+  late SahteBildirimci bildirimci;
+  late KayitGozcusu gozcu;
+  late DateTime simdi;
+
+  Future<void> ac(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(2000, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    kaynak = YuruyusKaynagi();
+    bildirimci = SahteBildirimci();
+    gozcu = KayitGozcusu();
+    simdi = DateTime(2026, 12, 15, 10);
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorObservers: [gozcu],
+        home: HaritaEkrani(
+          mekanlar: ornekMekanlar,
+          konumKaynagi: kaynak,
+          listelerim: Listelerim(),
+          mola: MolaKontrol(),
+          bildirimci: bildirimci,
+          haberGunlugu: BellekHaberGunlugu(),
+          saat: () => simdi,
+          karoGoster: false,
+          canli: false,
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  Future<void> yuru(WidgetTester tester, LatLng k) async {
+    kaynak.git(k);
+    await tester.pump();
+    await tester.pump();
+  }
+
+  Future<void> bilgiyiKapat(WidgetTester tester) async {
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 7));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(haber), findsNothing);
+  }
+
+  testWidgets('aynı yere aynı gün ikinci kez gelince haber tekrarlanmaz', (
+    tester,
+  ) async {
+    await ac(tester);
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    expect(find.textContaining(haber), findsOneWidget);
+    await bilgiyiKapat(tester);
+
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    expect(find.textContaining(haber), findsNothing);
+
+    // Ertesi gün yine haber verilir.
+    simdi = DateTime(2026, 12, 16, 9);
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    expect(find.textContaining(haber), findsOneWidget);
+    await bilgiyiKapat(tester);
+  });
+
+  testWidgets('uygulama arka plandayken haber telefon bildirimiyle gelir', (
+    tester,
+  ) async {
+    await ac(tester);
+    for (final d in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(d);
+    }
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    expect(bildirimci.gosterilenler, ['gaziantep-kalesi']);
+    expect(find.textContaining(haber), findsNothing);
+    for (final d in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(d);
+    }
+    await tester.pump();
+  });
+
+  testWidgets('bildirime dokununca o yerin sesli kapsülü açılır', (
+    tester,
+  ) async {
+    await ac(tester);
+    final once = gozcu.itilenler.length;
+    bildirimci.dokun!('gaziantep-kalesi');
+    await tester.pump();
+    expect(gozcu.itilenler.length, once + 1);
+    final yol = gozcu.itilenler.last as MaterialPageRoute<void>;
+    final ekran = yol.builder(
+      tester.element(find.byType(HaritaEkrani)),
+    ) as SesliKapsulEkrani;
+    expect(ekran.mekan.id, 'gaziantep-kalesi');
+    expect(ekran.kendiliginBasla, isTrue);
+  });
+}

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'durum/listelerim.dart';
 import 'durum/mola_kontrol.dart';
 import 'ekran/harita_ekrani.dart';
+import 'servis/bildirim.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
 import 'tema.dart';
@@ -14,6 +15,8 @@ void main() {
     MolaUygulamasi(
       konumKaynagi: CihazKonumKaynagi(),
       listeDeposu: CihazListeDeposu(),
+      bildirimci: CihazBildirimci(),
+      haberGunlugu: CihazHaberGunlugu(),
     ),
   );
 }
@@ -23,6 +26,8 @@ class MolaUygulamasi extends StatefulWidget {
     super.key,
     required this.konumKaynagi,
     this.listeDeposu,
+    this.bildirimci,
+    this.haberGunlugu,
     this.karoGoster = true,
     this.saat,
   });
@@ -31,6 +36,10 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Kişisel listelerin kaydı; boşsa listeler yalnız bellekte durur.
   final ListeDeposu? listeDeposu;
+
+  /// Arka plan bildirimi ve günde bir kez kuralı; testlerde boş bırakılır.
+  final Bildirimci? bildirimci;
+  final HaberGunlugu? haberGunlugu;
   final bool karoGoster;
 
   /// Testte zamanı elle ilerletmek için.
@@ -68,6 +77,9 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
         konumKaynagi: widget.konumKaynagi,
         listelerim: _listelerim,
         mola: _mola,
+        bildirimci: widget.bildirimci,
+        haberGunlugu: widget.haberGunlugu,
+        saat: widget.saat,
         karoGoster: widget.karoGoster,
         canli: widget.karoGoster,
       ),
