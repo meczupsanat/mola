@@ -4,22 +4,33 @@ import 'durum/listelerim.dart';
 import 'durum/mola_kontrol.dart';
 import 'ekran/harita_ekrani.dart';
 import 'servis/konum_kaynagi.dart';
+import 'servis/liste_deposu.dart';
 import 'tema.dart';
 import 'veri/ornek_mekanlar.dart';
 
 void main() {
-  runApp(MolaUygulamasi(konumKaynagi: CihazKonumKaynagi()));
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    MolaUygulamasi(
+      konumKaynagi: CihazKonumKaynagi(),
+      listeDeposu: CihazListeDeposu(),
+    ),
+  );
 }
 
 class MolaUygulamasi extends StatefulWidget {
   const MolaUygulamasi({
     super.key,
     required this.konumKaynagi,
+    this.listeDeposu,
     this.karoGoster = true,
     this.saat,
   });
 
   final KonumKaynagi konumKaynagi;
+
+  /// Kişisel listelerin kaydı; boşsa listeler yalnız bellekte durur.
+  final ListeDeposu? listeDeposu;
   final bool karoGoster;
 
   /// Testte zamanı elle ilerletmek için.
@@ -30,8 +41,14 @@ class MolaUygulamasi extends StatefulWidget {
 }
 
 class _MolaUygulamasiState extends State<MolaUygulamasi> {
-  final _listelerim = Listelerim();
+  late final _listelerim = Listelerim(depo: widget.listeDeposu);
   late final _mola = MolaKontrol(saat: widget.saat);
+
+  @override
+  void initState() {
+    super.initState();
+    _listelerim.yukle();
+  }
 
   @override
   void dispose() {

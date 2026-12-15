@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/durum/listelerim.dart';
+import 'package:mola/servis/liste_deposu.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 
 void main() {
@@ -41,5 +42,26 @@ void main() {
     expect(m.kalanYazisi, '45:00');
     expect(m.mekanAdi, isNull);
     m.dispose();
+  });
+
+  test('listeler depoya yazılır ve yeniden açılınca geri gelir', () async {
+    final depo = BellekListeDeposu();
+    Listelerim(depo: depo)
+      ..favoriDegistir('kale')
+      ..radarDegistir('bedesten')
+      ..istenmeyeneEkle('muze');
+    await Future<void>.delayed(Duration.zero);
+
+    final yeni = Listelerim(depo: depo);
+    await yeni.yukle();
+    expect(yeni.favorideMi('kale'), isTrue);
+    expect(yeni.radardaMi('bedesten'), isTrue);
+    expect(yeni.istenmiyorMu('muze'), isTrue);
+
+    yeni.geriGetir('muze');
+    await Future<void>.delayed(Duration.zero);
+    final ucuncu = Listelerim(depo: depo);
+    await ucuncu.yukle();
+    expect(ucuncu.istenmiyorMu('muze'), isFalse);
   });
 }

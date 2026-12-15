@@ -1,9 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../servis/liste_deposu.dart';
+
 /// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler ve
-/// Gitmek İstemiyorum. Şimdilik yalnız bellekte durur; kalıcı kayıt yol
-/// haritasında.
+/// Gitmek İstemiyorum. Depo verilirse her değişiklik telefona yazılır ve
+/// [yukle] ile geri okunur.
 class Listelerim extends ChangeNotifier {
+  Listelerim({this.depo});
+
+  final ListeDeposu? depo;
+
   final Set<String> _favori = {};
   final Set<String> _radar = {};
   final Set<String> _istenmeyen = {};
@@ -17,6 +23,33 @@ class Listelerim extends ChangeNotifier {
   Set<String> get favoriler => Set.unmodifiable(_favori);
   Set<String> get radar => Set.unmodifiable(_radar);
   Set<String> get istenmeyenler => Set.unmodifiable(_istenmeyen);
+
+  /// Kayıtlı listeleri depodan okur. Okuma bitmeden yapılan değişiklikler
+  /// kaybolmasın diye okunanlar eldekilerle birleştirilir.
+  Future<void> yukle() async {
+    final d = depo;
+    if (d == null) return;
+    final okunan = await d.oku();
+    _favori.addAll(okunan['favori'] ?? const []);
+    _radar.addAll(okunan['radar'] ?? const []);
+    _istenmeyen.addAll(okunan['istenmeyen'] ?? const []);
+    _radar.removeAll(_istenmeyen);
+    notifyListeners();
+  }
+
+  void _kaydet() {
+    final d = depo;
+    if (d == null) return;
+    d.yaz('favori', _favori);
+    d.yaz('radar', _radar);
+    d.yaz('istenmeyen', _istenmeyen);
+  }
+
+  @override
+  void notifyListeners() {
+    _kaydet();
+    super.notifyListeners();
+  }
 
   void favoriDegistir(String id) {
     if (!_favori.remove(id)) _favori.add(id);
