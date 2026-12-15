@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.meczupsanat.mola"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications ve androidx.core 1.19 en az 37 istiyor.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
