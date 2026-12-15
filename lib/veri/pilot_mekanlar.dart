@@ -6,7 +6,8 @@ import 'ornek_mekanlar.dart';
 
 // Bu dosyayı tool/veri/veri.py üretir; elle değiştirmeyin.
 //
-// İki pilot bölgenin, Kültür Kriteri'nden 8 ve üzeri alan yerleri.
+// İki pilot bölgenin yerleri: Kültür Kriteri'nden 8 ve üzeri alanlar ile
+// 6-7 alıp Müslüm'ün onayladıkları (16 Aralık 2026, elleOnayli).
 // Koordinatlar ve bilgiler her yerin kaynak alanındaki sayfalardan (15 Aralık 2026).
 // Hikâyeler kaynakların söylediğiyle sınırlı tutuldu; sesli metinler
 // yazılırken genişletilecek.
@@ -634,6 +635,346 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'seker-hani',
+    ad: 'Şeker Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.06154897434371, 37.38643620108317),
+    ozet:
+        '1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; '
+        'hikâyesi az.',
+    hikaye:
+        '1850\'de yolcu hanı olarak yapıldı. 2024\'te Büyükşehir Belediyesi '
+        'onardı; altındaki dükkânlar bugün de çalışıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'huseyin-pasa-camii',
+    ad: 'Hüseyin Paşa Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0606575, 37.3849258),
+    ozet: '18. yüzyıl camisi; kaynakta başka bilgi yok.',
+    hikaye:
+        '18. yüzyıldan kalma bir mahalle camisi. Kaynaklar yapanı ve '
+        'hikâyesi hakkında bilgi vermiyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'seyh-fethullah-hamami',
+    ad: 'Şeyh Fethullah Hamamı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0593224, 37.3914452),
+    ozet: '16. yüzyıl, külliyenin hamamı; bugünkü kullanımı yazmıyor.',
+    hikaye:
+        '16. yüzyılda Şeyh Fethullah Külliyesi\'nin parçası olarak yapılan '
+        'hamam. Bugün nasıl kullanıldığı kaynakta yazmıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'tabak-hamami',
+    ad: 'Tabak Hamamı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0668983, 37.3853264),
+    ozet: '16. yüzyıl hamamı; kullanım durumu yazmıyor.',
+    hikaye:
+        '16. yüzyıldan kalma bir hamam. Bugünkü kullanım durumu kaynakta '
+        'yazmıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'lala-mustafa-pasa-imareti',
+    ad: 'Lala Mustafa Paşa İmareti',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.065109, 37.382758),
+    ozet: 'Külliyenin tek kubbeli yapısı; işlevi kesin değil.',
+    hikaye:
+        '1577\'de kurulan Lala Mustafa Paşa Külliyesi\'nin tek kubbeli '
+        'yapısı. Hangi iş için kullanıldığı kesin bilinmiyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'ahmet-celebi-camii',
+    ad: 'Ahmet Çelebi Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0563583, 37.3927612),
+    ozet: '17. yüzyıl camisi; kaynakta başka bilgi yok.',
+    hikaye: '17. yüzyıldan kalma bir cami. Kaynaklar başka bilgi vermiyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'anadolu-hani',
+    ad: 'Anadolu Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.063260473, 37.384405211),
+    ozet: '19. yüzyıl sonu, çift avlulu han; cephesi 1985\'te yeniden yapıldı.',
+    hikaye:
+        '19. yüzyılın sonunda yapılan, iki avlulu bir han. Cephesi 1985\'te '
+        'yeniden yapıldı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'aziz-bedros-kilisesi',
+    ad: 'Aziz Bedros Kilisesi (Ömer Ersoy Kültür Merkezi)',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0587845, 37.3763962),
+    ozet: '18. yüzyıl Ermeni kilisesi, bugün kültür merkezi; ayrıntı az.',
+    hikaye:
+        '18. yüzyıldan kalma bir Ermeni kilisesi. Bugün Ömer Ersoy Kültür '
+        'Merkezi olarak kullanılıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'devr-i-alem-para-muzesi',
+    ad: 'Devr-i Alem Para Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(37.064562, 37.382085),
+    ozet: 'Roma döneminden paralar da olan özel koleksiyon; yeni bir müze.',
+    hikaye:
+        'Roma döneminden paraların da bulunduğu özel bir koleksiyon. Yakın '
+        'zamanda açılmış bir müze.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'sehrekustu-konaklari',
+    ad: 'Şehreküstü Konakları',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.059012, 37.391038),
+    ozet: 'Arnavut kaldırımlı sokakta geleneksel evler; tarihçe yok.',
+    hikaye:
+        'Arnavut kaldırımlı bir sokakta sıralanan geleneksel Antep evleri. '
+        'Kaynaklarda ayrıntılı bir tarihçe yok.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'metanet-lokantasi',
+    ad: 'Metanet Lokantası',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.060901, 37.388433),
+    ozet: '1975\'ten beri; beyranı ülkeye tanıtan yerlerden.',
+    hikaye:
+        '1975\'ten beri açık bir lokanta. Beyranı ülke çapında tanıtan '
+        'yerlerden biri olarak anılıyor.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'katmerci-zekeriya-usta',
+    ad: 'Katmerci Zekeriya Usta',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.062232, 37.382734),
+    ozet: 'Katmeriyle ünlü; kuruluş yılı kaynaklarda belirsiz.',
+    hikaye: 'Katmeriyle tanınan bir dükkân. Kuruluş yılı kaynaklarda belirsiz.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'emir-ali-hani',
+    ad: 'Emir Ali Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.062477341, 37.385862147),
+    ozet:
+        'Yapanı ve tarihi bilinmiyor, 1741 onarım, 1822 yeniden yapım; '
+        'büyük kısmı kullanılamaz.',
+    hikaye:
+        'Yapanı ve yapım tarihi bilinmiyor. 1741\'de onarıldığı, 1822\'de '
+        'yeniden yapıldığı kayıtlı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+    not: 'Büyük kısmı kullanılamaz durumda.',
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'tuz-hani',
+    ad: 'Tuz Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0603523, 37.3864975),
+    ozet: '17. yüzyıl hanı; sayfada başka bilgi yok.',
+    hikaye: '17. yüzyıldan kalma bir han. Kaynakta başka bilgi yok.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'yuzukcu-hani',
+    ad: 'Yüzükçü Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0636902, 37.3851051),
+    ozet: '18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.',
+    hikaye: '18. yüzyıldan kalma bir han. Kitabeli bir taç kapısı var.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'naib-hamami',
+    ad: 'Naib Hamamı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0676498, 37.3834),
+    ozet: '16. yüzyılın başı; kullanım durumu yazmıyor.',
+    hikaye:
+        '16. yüzyılın başında yapılan bir hamam. Bugünkü kullanım durumu '
+        'kaynakta yazmıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'mecidiye-han',
+    ad: 'Mecidiye Han',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0606041, 37.3873215),
+    ozet:
+        '1756 kayıtlarında Nakip Hanı; iki cephesi dükkânlı; restorasyon '
+        'bekliyor.',
+    hikaye:
+        '1756 kayıtlarında Nakip Hanı adıyla geçiyor. İki cephesi '
+        'dükkânlarla çevrili.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+    not: 'Restorasyon bekliyor.',
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'budeyri-hani',
+    ad: 'Büdeyri Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0655174, 37.3846359),
+    ozet: '1900\'lerin başı, 2004 restorasyonu; bugünkü kullanımı yazmıyor.',
+    hikaye: '1900\'lerin başında yapılan bir han. 2004\'te restore edildi.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
 ];
 
 /// Tarihi Yarımada'nın yerleri.
@@ -1190,6 +1531,46 @@ final List<Mekan> tarihiYarimadaMekanlari = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'kurkcu-han',
+    ad: 'Kürkçü Han',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(41.013295, 28.970067),
+    ozet: '15. yüzyıl hanı; sayfada başka bilgi yok.',
+    hikaye:
+        '15. yüzyıldan kalma, İstanbul\'un en eski hanlarından biri. '
+        'Kaynakta başka bilgi yok.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'serefiye-sarnici',
+    ad: 'Şerefiye Sarnıcı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(41.007392458, 28.972399525),
+    ozet:
+        'Binbirdirek\'te sarnıç; tarih ve yapan yazmıyor; ışık gösterisi '
+        'var.',
+    hikaye:
+        'Binbirdirek\'te bir Bizans sarnıcı. Bugün içinde ışık gösterisi '
+        'yapılıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
 ];
 
 /// Haritada görünen bütün pilot yerleri.
@@ -1199,7 +1580,7 @@ final List<Mekan> pilotMekanlar = [
   ...tarihiYarimadaMekanlari,
 ];
 
-/// Kriterden 6-7 alıp elle bakılacak yerler; haritaya henüz girmez.
+/// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.
 class ElleBakilacak {
   const ElleBakilacak({
     required this.id,
@@ -1214,127 +1595,4 @@ class ElleBakilacak {
   final String neden;
 }
 
-const List<ElleBakilacak> elleBakilacaklar = [
-  ElleBakilacak(
-    id: 'seker-hani',
-    ad: 'Şeker Hanı',
-    konum: LatLng(37.06154897434371, 37.38643620108317),
-    neden: '1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.',
-  ),
-  ElleBakilacak(
-    id: 'huseyin-pasa-camii',
-    ad: 'Hüseyin Paşa Camii',
-    konum: LatLng(37.0606575, 37.3849258),
-    neden: '18. yüzyıl camisi; kaynakta başka bilgi yok.',
-  ),
-  ElleBakilacak(
-    id: 'seyh-fethullah-hamami',
-    ad: 'Şeyh Fethullah Hamamı',
-    konum: LatLng(37.0593224, 37.3914452),
-    neden: '16. yüzyıl, külliyenin hamamı; bugünkü kullanımı yazmıyor.',
-  ),
-  ElleBakilacak(
-    id: 'tabak-hamami',
-    ad: 'Tabak Hamamı',
-    konum: LatLng(37.0668983, 37.3853264),
-    neden: '16. yüzyıl hamamı; kullanım durumu yazmıyor.',
-  ),
-  ElleBakilacak(
-    id: 'lala-mustafa-pasa-imareti',
-    ad: 'Lala Mustafa Paşa İmareti',
-    konum: LatLng(37.065109, 37.382758),
-    neden: 'Külliyenin tek kubbeli yapısı; işlevi kesin değil.',
-  ),
-  ElleBakilacak(
-    id: 'ahmet-celebi-camii',
-    ad: 'Ahmet Çelebi Camii',
-    konum: LatLng(37.0563583, 37.3927612),
-    neden: '17. yüzyıl camisi; kaynakta başka bilgi yok.',
-  ),
-  ElleBakilacak(
-    id: 'anadolu-hani',
-    ad: 'Anadolu Hanı',
-    konum: LatLng(37.063260473, 37.384405211),
-    neden:
-        '19. yüzyıl sonu, çift avlulu han; cephesi 1985\'te yeniden yapıldı.',
-  ),
-  ElleBakilacak(
-    id: 'aziz-bedros-kilisesi',
-    ad: 'Aziz Bedros Kilisesi (Ömer Ersoy Kültür Merkezi)',
-    konum: LatLng(37.0587845, 37.3763962),
-    neden: '18. yüzyıl Ermeni kilisesi, bugün kültür merkezi; ayrıntı az.',
-  ),
-  ElleBakilacak(
-    id: 'devr-i-alem-para-muzesi',
-    ad: 'Devr-i Alem Para Müzesi',
-    konum: LatLng(37.064562, 37.382085),
-    neden: 'Roma döneminden paralar da olan özel koleksiyon; yeni bir müze.',
-  ),
-  ElleBakilacak(
-    id: 'sehrekustu-konaklari',
-    ad: 'Şehreküstü Konakları',
-    konum: LatLng(37.059012, 37.391038),
-    neden: 'Arnavut kaldırımlı sokakta geleneksel evler; tarihçe yok.',
-  ),
-  ElleBakilacak(
-    id: 'metanet-lokantasi',
-    ad: 'Metanet Lokantası',
-    konum: LatLng(37.060901, 37.388433),
-    neden: '1975\'ten beri; beyranı ülkeye tanıtan yerlerden.',
-  ),
-  ElleBakilacak(
-    id: 'katmerci-zekeriya-usta',
-    ad: 'Katmerci Zekeriya Usta',
-    konum: LatLng(37.062232, 37.382734),
-    neden: 'Katmeriyle ünlü; kuruluş yılı kaynaklarda belirsiz.',
-  ),
-  ElleBakilacak(
-    id: 'emir-ali-hani',
-    ad: 'Emir Ali Hanı',
-    konum: LatLng(37.062477341, 37.385862147),
-    neden: 'Yapanı ve tarihi bilinmiyor, 1741 onarım, 1822 yeniden yapım; büyük kısmı kullanılamaz.',
-  ),
-  ElleBakilacak(
-    id: 'tuz-hani',
-    ad: 'Tuz Hanı',
-    konum: LatLng(37.0603523, 37.3864975),
-    neden: '17. yüzyıl hanı; sayfada başka bilgi yok.',
-  ),
-  ElleBakilacak(
-    id: 'yuzukcu-hani',
-    ad: 'Yüzükçü Hanı',
-    konum: LatLng(37.0636902, 37.3851051),
-    neden: '18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.',
-  ),
-  ElleBakilacak(
-    id: 'naib-hamami',
-    ad: 'Naib Hamamı',
-    konum: LatLng(37.0676498, 37.3834),
-    neden: '16. yüzyılın başı; kullanım durumu yazmıyor.',
-  ),
-  ElleBakilacak(
-    id: 'mecidiye-han',
-    ad: 'Mecidiye Han',
-    konum: LatLng(37.0606041, 37.3873215),
-    neden: '1756 kayıtlarında Nakip Hanı; iki cephesi dükkânlı; restorasyon bekliyor.',
-  ),
-  ElleBakilacak(
-    id: 'budeyri-hani',
-    ad: 'Büdeyri Hanı',
-    konum: LatLng(37.0655174, 37.3846359),
-    neden: '1900\'lerin başı, 2004 restorasyonu; bugünkü kullanımı yazmıyor.',
-  ),
-  ElleBakilacak(
-    id: 'kurkcu-han',
-    ad: 'Kürkçü Han',
-    konum: LatLng(41.013295, 28.970067),
-    neden: '15. yüzyıl hanı; sayfada başka bilgi yok.',
-  ),
-  ElleBakilacak(
-    id: 'serefiye-sarnici',
-    ad: 'Şerefiye Sarnıcı',
-    konum: LatLng(41.007392458, 28.972399525),
-    neden:
-        'Binbirdirek\'te sarnıç; tarih ve yapan yazmıyor; ışık gösterisi var.',
-  ),
-];
+const List<ElleBakilacak> elleBakilacaklar = [];

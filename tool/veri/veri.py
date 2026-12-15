@@ -323,6 +323,13 @@ Y6=[
  ('kurkcu-han','Kürkçü Han',41.013295,28.970067,'15. yüzyıl hanı; sayfada başka bilgi yok.'),
  ('serefiye-sarnici','Şerefiye Sarnıcı',41.007392458,28.972399525,'Binbirdirek\'te sarnıç; tarih ve yapan yazmıyor; ışık gösterisi var.'),
 ]
+EK={'seker-hani': ('tarihiAlan', (2, 1, 2, 0, 1), None, "1850'de yolcu hanı olarak yapıldı. 2024'te Büyükşehir Belediyesi onardı; altındaki dükkânlar bugün de çalışıyor."), 'huseyin-pasa-camii': ('tarihiAlan', (2, 1, 2, 0, 1), None, '18. yüzyıldan kalma bir mahalle camisi. Kaynaklar yapanı ve hikâyesi hakkında bilgi vermiyor.'), 'seyh-fethullah-hamami': ('tarihiAlan', (3, 1, 2, 0, 1), None, "16. yüzyılda Şeyh Fethullah Külliyesi'nin parçası olarak yapılan hamam. Bugün nasıl kullanıldığı kaynakta yazmıyor."), 'tabak-hamami': ('tarihiAlan', (3, 1, 2, 0, 1), None, '16. yüzyıldan kalma bir hamam. Bugünkü kullanım durumu kaynakta yazmıyor.'), 'lala-mustafa-pasa-imareti': ('tarihiAlan', (2, 1, 2, 1, 1), None, "1577'de kurulan Lala Mustafa Paşa Külliyesi'nin tek kubbeli yapısı. Hangi iş için kullanıldığı kesin bilinmiyor."), 'ahmet-celebi-camii': ('tarihiAlan', (2, 1, 2, 0, 1), None, '17. yüzyıldan kalma bir cami. Kaynaklar başka bilgi vermiyor.'), 'anadolu-hani': ('tarihiAlan', (2, 1, 2, 1, 0), None, "19. yüzyılın sonunda yapılan, iki avlulu bir han. Cephesi 1985'te yeniden yapıldı."), 'aziz-bedros-kilisesi': ('tarihiAlan', (2, 1, 2, 1, 1), None, '18. yüzyıldan kalma bir Ermeni kilisesi. Bugün Ömer Ersoy Kültür Merkezi olarak kullanılıyor.'), 'devr-i-alem-para-muzesi': ('muze', (1, 1, 1, 2, 1), 'Wanderlog (wanderlog.com)', 'Roma döneminden paraların da bulunduğu özel bir koleksiyon. Yakın zamanda açılmış bir müze.'), 'sehrekustu-konaklari': ('tarihiAlan', (2, 0, 2, 1, 1), 'Wanderlog (wanderlog.com)', 'Arnavut kaldırımlı bir sokakta sıralanan geleneksel Antep evleri. Kaynaklarda ayrıntılı bir tarihçe yok.'), 'metanet-lokantasi': ('molaNoktasi', (2, 0, 2, 2, 1), 'Wanderlog (wanderlog.com)', "1975'ten beri açık bir lokanta. Beyranı ülke çapında tanıtan yerlerden biri olarak anılıyor."), 'katmerci-zekeriya-usta': ('molaNoktasi', (2, 0, 2, 1, 1), 'Wanderlog (wanderlog.com)', 'Katmeriyle tanınan bir dükkân. Kuruluş yılı kaynaklarda belirsiz.'), 'emir-ali-hani': ('tarihiAlan', (2, 1, 2, 1, 0), None, "Yapanı ve yapım tarihi bilinmiyor. 1741'de onarıldığı, 1822'de yeniden yapıldığı kayıtlı.", 'Büyük kısmı kullanılamaz durumda.'), 'tuz-hani': ('tarihiAlan', (2, 1, 2, 0, 1), None, '17. yüzyıldan kalma bir han. Kaynakta başka bilgi yok.'), 'yuzukcu-hani': ('tarihiAlan', (2, 1, 2, 1, 0), None, '18. yüzyıldan kalma bir han. Kitabeli bir taç kapısı var.'), 'naib-hamami': ('tarihiAlan', (3, 1, 2, 0, 1), None, '16. yüzyılın başında yapılan bir hamam. Bugünkü kullanım durumu kaynakta yazmıyor.'), 'mecidiye-han': ('tarihiAlan', (2, 1, 2, 1, 0), None, '1756 kayıtlarında Nakip Hanı adıyla geçiyor. İki cephesi dükkânlarla çevrili.', 'Restorasyon bekliyor.'), 'budeyri-hani': ('tarihiAlan', (2, 1, 2, 0, 1), None, "1900'lerin başında yapılan bir han. 2004'te restore edildi."), 'kurkcu-han': ('tarihiAlan', (3, 1, 2, 0, 1), None, "15. yüzyıldan kalma, İstanbul'un en eski hanlarından biri. Kaynakta başka bilgi yok."), 'serefiye-sarnici': ('tarihiAlan', (2, 1, 2, 1, 1), None, "Binbirdirek'te bir Bizans sarnıcı. Bugün içinde ışık gösterisi yapılıyor.")}
+ek=EK
+def build(t):
+    id_,ad,lat,lon,ozet=t
+    e=ek[id_]
+    tur,p,kay,hik=e[:4]; not_=e[4] if len(e)>4 else None
+    return (id_,ad,tur,lat,lon,ozet,hik,p,not_,kay,True)
 def esc(s): return s.replace("\\","\\\\").replace("'","\\'")
 def wrap(s, ind='        '):
     # 70 karakterlik parçalar
@@ -337,6 +344,7 @@ def wrap(s, ind='        '):
 def mekan(t, bolge):
     id_,ad,tur,lat,lon,ozet,hik,p,not_=t[:9]
     kaynak = t[9] if len(t) > 9 and t[9] else K
+    onay = len(t) > 10 and t[10]
     out=f"""  Mekan(
     id: '{id_}',
     ad: '{esc(ad)}',
@@ -356,6 +364,7 @@ def mekan(t, bolge):
     ),
 """
     if not_: out+=f"    not: '{esc(not_)}',\n"
+    if onay: out+="    elleOnayli: true,\n"
     out+="  ),\n"
     return out
 def aday(t):
@@ -369,18 +378,19 @@ import 'ornek_mekanlar.dart';
 
 // Bu dosyayı tool/veri/veri.py üretir; elle değiştirmeyin.
 //
-// İki pilot bölgenin, Kültür Kriteri'nden 8 ve üzeri alan yerleri.
+// İki pilot bölgenin yerleri: Kültür Kriteri'nden 8 ve üzeri alanlar ile
+// 6-7 alıp Müslüm'ün onayladıkları (16 Aralık 2026, elleOnayli).
 // Koordinatlar ve bilgiler her yerin kaynak alanındaki sayfalardan (15 Aralık 2026).
 // Hikâyeler kaynakların söylediğiyle sınırlı tutuldu; sesli metinler
 // yazılırken genişletilecek.
 
 /// Gaziantep Kültür Yolu'na eklenen yerler (örnek beş yerin üstüne).
 final List<Mekan> gaziantepEkleri = [
-{''.join(mekan(t,'g') for t in G)}];
+{''.join(mekan(t,'g') for t in G+[build(x) for x in G6])}];
 
 /// Tarihi Yarımada'nın yerleri.
 final List<Mekan> tarihiYarimadaMekanlari = [
-{''.join(mekan(t,'y') for t in Y)}];
+{''.join(mekan(t,'y') for t in Y+[build(x) for x in Y6])}];
 
 /// Haritada görünen bütün pilot yerleri.
 final List<Mekan> pilotMekanlar = [
@@ -389,7 +399,7 @@ final List<Mekan> pilotMekanlar = [
   ...tarihiYarimadaMekanlari,
 ];
 
-/// Kriterden 6-7 alıp elle bakılacak yerler; haritaya henüz girmez.
+/// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.
 class ElleBakilacak {{
   const ElleBakilacak({{
     required this.id,
@@ -405,7 +415,7 @@ class ElleBakilacak {{
 }}
 
 const List<ElleBakilacak> elleBakilacaklar = [
-{''.join(aday(t) for t in G6+Y6)}];
+];
 """
 import sys
 open(sys.argv[1],'w').write(dart)

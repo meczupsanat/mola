@@ -24,6 +24,7 @@ class Mekan {
     this.puan,
     this.sesYolu,
     this.not,
+    this.elleOnayli = false,
   });
 
   final String id;
@@ -47,4 +48,7 @@ class Mekan {
 
   /// Ziyaretçinin bilmesi gereken kısa not (ör. restorasyon).
   final String? not;
+
+  /// Kriterden 6-7 alıp proje sahibinin elle onayladığı yer.
+  final bool elleOnayli;
 }

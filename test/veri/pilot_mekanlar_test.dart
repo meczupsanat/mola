@@ -22,7 +22,19 @@ void main() {
   test('haritaya giren her yer Kültür Kriteri\'nden geçer', () {
     for (final m in pilotMekanlar) {
       expect(m.puan, isNotNull, reason: '${m.id} puansız');
-      expect(m.puan!.karar, KriterKarari.girer, reason: m.id);
+      final karar = m.puan!.karar;
+      expect(
+        karar == KriterKarari.girer ||
+            (karar == KriterKarari.elleBakilir && m.elleOnayli),
+        isTrue,
+        reason: '${m.id}: ${m.puan!.toplam} puan',
+      );
+    }
+  });
+
+  test('elle onaylananlar 6-7 alan yerlerdir', () {
+    for (final m in pilotMekanlar.where((m) => m.elleOnayli)) {
+      expect(m.puan!.karar, KriterKarari.elleBakilir, reason: m.id);
     }
   });
 
