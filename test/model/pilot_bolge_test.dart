@@ -5,9 +5,9 @@ import 'package:mola/veri/ornek_mekanlar.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 
 void main() {
-  test('Gaziantep örnek yerlerinin hepsi Kale civarında', () {
+  test('Gaziantep örnek yerlerinin hepsi Kültür Yolu içinde', () {
     for (final m in ornekMekanlar) {
-      expect(gaziantepKale.iceriyorMu(m.konum), isTrue, reason: m.ad);
+      expect(gaziantepKulturYolu.iceriyorMu(m.konum), isTrue, reason: m.ad);
     }
   });
 
@@ -37,7 +37,10 @@ void main() {
   });
 
   test('bolgeBul konumun bölgesini verir', () {
-    expect(bolgeBul(pilotBolgeler, gaziantepMerkez)?.id, 'gaziantep-kale');
+    expect(
+      bolgeBul(pilotBolgeler, gaziantepMerkez)?.id,
+      'gaziantep-kultur-yolu',
+    );
     expect(
       bolgeBul(pilotBolgeler, const LatLng(41.0086, 28.9802))?.id,
       'istanbul-tarihi-yarimada',

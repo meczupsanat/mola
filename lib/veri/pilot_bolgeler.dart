@@ -3,16 +3,18 @@ import 'package:latlong2/latlong.dart';
 import '../model/pilot_bolge.dart';
 import 'ornek_mekanlar.dart';
 
-/// Gaziantep Kale civarı: kalenin biraz kuzeyindeki bir merkezin çevresinde
-/// 1,3 km'lik daire. Kale, çarşılar, hanlar, Bey Mahallesi, Kurtuluş Camii ve
-/// Zeugma Mozaik Müzesi içeride kalır.
-/// Öneri; sokak sokak sınırı Müslüm'ün düzeltmesiyle kesinleşecek.
-final PilotBolge gaziantepKale = PilotBolge(
-  id: 'gaziantep-kale',
-  ad: 'Gaziantep Kale civarı',
+/// Gaziantep Kültür Yolu: kaleden başlayıp çarşılar, hanlar, bedestenler,
+/// Bey Mahallesi ve Şehreküstü'ye uzanan tarihî çekirdek. Belediyenin
+/// Kültür Yolu çalışması bu aksı kale çevresinden Dereboyu, Uzun Çarşı,
+/// Bakırcılar ve Şire Han'a kadar tanımlar. Şimdilik bu yerlerin hepsini
+/// kapsayan 1,45 km'lik bir daire; sokak sokak sınır Müslüm'ün
+/// düzeltmesiyle kesinleşecek.
+final PilotBolge gaziantepKulturYolu = PilotBolge(
+  id: 'gaziantep-kultur-yolu',
+  ad: 'Kültür Yolu',
   sehir: 'Gaziantep',
   merkez: gaziantepMerkez,
-  sinir: daireSiniri(const LatLng(37.0680, 37.3810), 1300),
+  sinir: daireSiniri(const LatLng(37.0650, 37.3840), 1450),
 );
 
 /// İstanbul Tarihi Yarımada: Haliç, Sarayburnu ve Marmara kıyısı ile
@@ -43,4 +45,4 @@ const PilotBolge tarihiYarimada = PilotBolge(
 );
 
 /// Uygulamanın açık olduğu bölgeler, sırasıyla.
-final List<PilotBolge> pilotBolgeler = [gaziantepKale, tarihiYarimada];
+final List<PilotBolge> pilotBolgeler = [gaziantepKulturYolu, tarihiYarimada];

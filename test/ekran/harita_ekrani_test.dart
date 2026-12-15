@@ -140,7 +140,7 @@ void main() {
       // Uzaktan bakınca yakın yerler kümelenir; pinlerdeki sayıların
       // toplamı bölgedeki bütün yerleri verir.
       final bolgedekiler = pilotMekanlar
-          .where((m) => gaziantepKale.iceriyorMu(m.konum))
+          .where((m) => gaziantepKulturYolu.iceriyorMu(m.konum))
           .length;
       final toplam = tester
           .widgetList<MolaPini>(find.byType(MolaPini))
@@ -232,7 +232,7 @@ void main() {
     tester,
   ) async {
     await ac(tester, null);
-    expect(find.text('Gaziantep Kale civarı'), findsOneWidget);
+    expect(find.text('Kültür Yolu · Gaziantep'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bolge-sec')));
     await tester.pumpAndSettle();
     await tester.tap(

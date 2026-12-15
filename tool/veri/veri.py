@@ -1,6 +1,6 @@
 # Kaynaklı pilot verisini Dart dosyasına çevirir.
 K='Kültür Envanteri (kulturenvanteri.com)'
-G=[  # Gaziantep Kale civarı, kriterden geçen (8-10)
+G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
  ('bakircilar-carsisi','Bakırcılar Çarşısı','tarihiAlan',37.061522429892165,37.38696723883309,
   'Adını bakır ustalarından alan, 19. yüzyıldan kalma üstü örtülü çarşı sokağı.',
   'Bakırcılar Çarşısı, Osmanlı döneminde açılan arasta tipi bir çarşı sokağıdır ve 19. yüzyıla tarihlenir. '
@@ -49,8 +49,127 @@ G=[  # Gaziantep Kale civarı, kriterden geçen (8-10)
   'Tahmis Kahvesi, Osmanlı döneminde 17. yüzyılda açılmış bir kahvehanedir. '
   'Kültür Envanteri onu yaşayan kültürel miras olarak kaydeder: yüzyıllardır aynı yerde kahve pişirilip içilir.',
   (3,1,2,2,1),None),
+ ('millet-hani','Millet Hanı','tarihiAlan',37.0648133,37.3844388,
+  'Lala Mustafa Paşa\'nın 1571-72\'de yaptırdığı, bugün zanaat atölyeleri ve Baklava Müzesi\'nin bulunduğu han.',
+  'Han, sadrazam Lala Mustafa Paşa\'nın 1571-1572\'de yaptırdığı bir karanlık bedesten olarak başladı, sonra bugünkü hâline genişletildi. '
+  'Yıkımlar ve savaş yıllarında hasar gördü; 1996\'da satın alan Mustafa Geylani onu 2001\'de onardı. '
+  'Bugün atölyelerinde Antep\'in geleneksel zanaatlerini sürdüren ustalar çalışır ve kurs verir. '
+  'Göz doktoru Doç. Dr. Oğuzhan Saygılı\'nın kurduğu Baklava Müzesi de 2018\'den beri bu handadır; baklavanın her aşaması ziyaretçinin gözü önünde yapılır.',
+  (3,1,2,2,1),None,'Kültür Envanteri; Daily Sabah ve TRT Haber (2018)'),
+ ('gumruk-hani','Gümrük Hanı (Yaşayan Müze)','tarihiAlan',37.06379526531997,37.384461186045826,
+  '1873-78\'de yolcular için yapılan, bugün zanaat ustalarının çalıştığı Yaşayan Müze.',
+  'Hanı Hacı Ömer Efendi 1873-1878 arasında yolcu hanı olarak yaptırdı: alt katta depolar ve ahırlar, üst katta konuk odaları vardı. '
+  'Şahinbey Belediyesi\'nin onarımından sonra 2012\'de Yaşayan Müze olarak açıldı. '
+  'Bugün gümüş işçiliği, tesbih, halı dokuma, mozaik, cam üfleme ve sedef kakma ustaları burada üretip satar.',
+  (2,1,2,2,1),None,'Kültür Envanteri; Okul Dışı Öğrenme (EBA)'),
+ ('kemikli-bedesten','Kemikli Bedesten','tarihiAlan',37.060845864,37.387083399,
+  '1865\'te yapılan, adını temel kazısında çıkan kemiklerden alan 72 dükkânlı bedesten.',
+  'Resmî adı Mecidiye Bedesteni olan yapıyı Müftü Hacı Osman Efendi 1865\'te yaptırdı. '
+  'Kesme taştan dikdörtgen yapı iki bölümde 72 dükkân barındırır. '
+  'Halkın verdiği Kemikli adı, temel kazılırken çıkan kemiklerden gelir.',
+  (2,1,2,2,1),None,None),
+ ('hamam-muzesi','Hamam Müzesi (Lala Mustafa Paşa Hamamı)','muze',37.0649583,37.3825554,
+  'Lala Mustafa Paşa külliyesinin 16. yüzyıldan kalma hamamı, bugün hamam kültürünü anlatan müze.',
+  'Hamam, Lala Mustafa Paşa\'nın 1577\'de kurduğu külliyenin parçasıdır. '
+  'Dokuz basamakla inilen sivri kemerli girişten kubbeli soğukluğa, ılıklığa ve ortasında sekizgen göbek taşı olan sıcaklığa geçilir. '
+  'Büyükşehir Belediyesi\'nin onarımından sonra 2015\'te Hamam Müzesi olarak açıldı.',
+  (3,1,2,2,1),None,'Kültür Envanteri; Okul Dışı Öğrenme (EBA)'),
+ ('oyun-oyuncak-muzesi','Gaziantep Oyun ve Oyuncak Müzesi','muze',37.061317,37.377131,
+  'Bey Mahallesi\'nde, 1700\'lerden 1990\'lara oyuncakları sergileyen müze.',
+  'Müze 6 Nisan 2013\'te Bey Mahallesi\'ndeki tarihî bir yapıda açıldı; küratörü yazar Sunay Akın\'dır. '
+  '1700\'lerden 1990\'lara uzanan oyuncaklar sekiz galeride sergilenir; yapının altındaki mağara da müzenin parçasıdır.',
+  (2,1,2,2,1),None,'OpenStreetMap (Mapcarta); turkeyora.com; Wanderlog'),
+ ('ataturk-ani-muzesi','Atatürk Anı Müzesi','muze',37.061493,37.377186,
+  'Bey Mahallesi\'nde, Atatürk\'ün 1933\'te kaldığı anılan tarihî konak.',
+  'Bey Mahallesi\'ndeki bu taş konak, Atatürk\'ün 1933\'te Gaziantep\'e geldiğinde kaldığı ev olarak anılır. '
+  'Bugün Atatürk Anı Müzesi\'dir; evin eşyaları ve Atatürk\'ün kullandığı karyola sergilenir.',
+  (2,1,2,2,1),None,'Kültür Envanteri; OpenStreetMap (Mapcarta); Wanderlog'),
+ ('arkeoloji-muzesi','Gaziantep Arkeoloji Müzesi','muze',37.06889,37.37833,
+  'Paleolitik çağdan Osmanlı\'ya uzanan koleksiyonuyla şehrin ilk müzesi.',
+  'Müzenin kuruluş çalışmaları 1944\'te Sabahat Göğüş\'ün öncülüğünde başladı, binası 1969\'da açıldı. '
+  'Koleksiyon Paleolitik çağdan Osmanlı dönemine uzanır; bir mamut iskeleti de sergilenir. '
+  'Müze yenilendikten sonra 18 Mayıs 2017\'de yeniden açıldı.',
+  (3,2,2,1,1),None,'turkeyora.com; Wanderlog'),
+ ('kayna-sabun-pekmez-muzesi','Kayna Sabun ve Pekmez Müzesi','muze',37.0661242,37.3858263,
+  'Pekmezci ailesinin eski sabun ve pekmez imalathanesinde kurulan müze.',
+  'Müze, Pekmezci ailesinin eski sabun ve pekmez imalathanesindedir. '
+  'KUDEB 2021\'de onarıma başladı, restorasyon 2023\'ün sonunda tamamlandı. '
+  'Antep\'te sabunun ve pekmezin nasıl yapıldığı burada anlatılır.',
+  (2,1,2,2,1),None,'Okul Dışı Öğrenme (EBA); turkeyora.com'),
+ ('udma-peynir-muzesi','Udma Peynir Müzesi','muze',37.0613922,37.3886033,
+  'Şehrin en eski çifte hamamlarından birinde kurulan peynir müzesi ve lokantası.',
+  'Müze ve lokanta, Gaziantep\'in en eski çifte hamamlarından birinde kuruldu. '
+  'Vakıflar\'ın onardığı yapı 15 Eylül 2022\'de GastroAntep sırasında açıldı; Antep\'in peynir kültürü burada anlatılır.',
+  (2,1,2,2,1),None,'Okul Dışı Öğrenme (EBA); turkeyora.com'),
+ ('milli-mucadele-muzesi','Şahinbey Milli Mücadele Müzesi','muze',37.0579206,37.3909795,
+  'Antep\'in Kurtuluş Savaşı\'ndaki direnişini on iki odalı tarihî bir yapıda anlatan müze.',
+  'Müze, Antep halkının Kurtuluş Savaşı\'ndaki direnişini birçok yönüyle anlatır. '
+  'On iki odalı tarihî bir yapıda ve altındaki mağarada kuruludur.',
+  (2,1,2,2,1),None,'Okul Dışı Öğrenme (EBA)'),
+ ('bayazhan-kent-muzesi','Bayazhan Gaziantep Kent Müzesi','muze',37.061746,37.370799,
+  '1909\'da han olarak yapılan, 2009\'dan beri şehrin hikâyesini anlatan kent müzesi.',
+  'Bayaz Ahmet Efendi bu yapıyı 1909\'da han olarak yaptırdı; Halep mimarisinden esinlendiği anlatılır. '
+  'Bir dönem tütün deposu olarak kullanıldı. '
+  '2009\'dan beri Gaziantep Kent Müzesi\'dir ve Cumhuriyet\'ten bu yana şehrin kültürel ve toplumsal yaşamını anlatır.',
+  (2,1,2,2,1),'Geçici olarak kapalı görünüyor; gitmeden önce doğrulanacak.','turkeyora.com; Wanderlog'),
+ ('seyh-fethullah-camii','Şeyh Fethullah Camii','tarihiAlan',37.0593758,37.3911896,
+  '1564\'te tamamlanan, yelpaze gibi açılan tonozlarıyla eşsiz bir külliye camisi.',
+  'Cami, Hz. Ebubekir soyundan gelen Şeyh Fethullah\'ın adını taşır ve 1564\'te tamamlandı; Kültür Envanteri onu Mimar Sinan\'ın yapıları arasında sayar. '
+  'Harimin örtüsü, ortadaki sekizgen taş ayaktan yelpaze gibi açılan tonozlarla kurulmuştur; taş işçiliğinde Memlük etkisi görülür. '
+  'Zaviye, medrese ve hamamla birlikte bir külliyeydi.',
+  (3,1,2,2,1),'6 Şubat 2023 depreminde hasar gördü.',None),
+ ('tahtani-camii','Tahtani Camii','tarihiAlan',37.0650558,37.3847351,
+  'İlk hâlinde ahşap olduğu için Tahtalı diye anılan, 1557 belgesinde geçen cami.',
+  'Caminin yapılış tarihi bilinmiyor; 1557 tarihli bir belgede geçer ve 1563\'te Maraş valisi Osman Paşa tarafından onarıldı. '
+  'İlk hâlinde ahşap olduğu, Tahtani ya da Tahtalı adının buradan geldiği anlatılır. '
+  '1804\'te büyük onarım gördü, 2011\'de Vakıflar restore etti.',
+  (3,1,2,2,1),None,None),
+ ('haci-veli-camii','Hacı Veli Camii','tarihiAlan',37.060657805,37.386035734,
+  'Adı 1645 kaydında geçen, cemaate dar geldikçe iki kez büyütülen cami.',
+  'Kitabesine göre camiyi Hacı Veli yaptırdı; adı 1645 tarihli bir mahkeme kaydında geçer. '
+  '1746\'da genişletildi; 1913\'te cemaate dar geldiği için yeniden büyütüldüğünü pembe mermer mihraptaki yazı anlatır. '
+  'Belediye ve Tuzhanı sokaklarının köşesindedir.',
+  (3,1,2,1,1),None,None),
+ ('karanazar-nezaretyan-konagi','Karanazar Nezaretyan Konağı','tarihiAlan',37.0625305,37.3776245,
+  'Bey Mahallesi\'nde 1856\'da yapılan, bir dönem İran ticaret konsolosluğu olan konak.',
+  'Konağı Ermeni sarraf Karanazar Nezaretyan 1856\'da Bey Mahallesi\'nde yaptırdı. '
+  'Bir dönem İran ticaret konsolosluğu oldu, kubbeli odası kilise olarak kullanıldı. '
+  '1965\'te Kimya ailesi satın aldı; bugün avlusu kafe olarak çalışır.',
+  (2,1,2,2,1),None,None),
+ ('kozluca-kasteli','Kozluca Kasteli','tarihiAlan',37.060653198,37.389153034,
+  '16. yüzyıldan kalma, Antep\'e özgü yeraltı su yapısı.',
+  'Kastel, Antep\'e özgü bir su yapısıdır: suyu yeraltından, buharlaşmadan halka ulaştırmak için yapılır. '
+  'Kozluca Kasteli 16. yüzyıldan kalmadır; Kültür Envanteri onu UNESCO Dünya Mirası Geçici Listesi temasıyla kaydeder.',
+  (3,1,2,1,1),None,'Kültür Envanteri; Wanderlog'),
+ ('pisirici-mescidi','Pişirici Mescidi ve Kasteli','tarihiAlan',37.059444165,37.389187834,
+  'Kayaya oyulmuş yeraltı mescidi ve yanındaki kastel.',
+  'Müftüoğlu ve Bişirici sokaklarının köşesindeki mescit, kayaya oyulmuş bir yeraltı mescididir: kare ayaklar ve beşik tonozla örtülüdür, mihrabında Kelime-i Tevhid yazılıdır. '
+  'Yanındaki kastel muhtemelen 16. yüzyılın sonu ile 17. yüzyılın başından, mescit ise 19. yüzyıldandır.',
+  (2,1,2,2,1),'Restorasyonda; 6 Şubat 2023 depreminden etkilendi.',None),
+ ('imam-cagdas','İmam Çağdaş','molaNoktasi',37.063467,37.385224,
+  '1887\'den beri kebap ve baklava yapan, Uzun Çarşı\'daki lokanta.',
+  'İmam Çağdaş 1887\'de Hacı Hüseyin Efendi\'nin dükkânıyla açıldı, 1898\'de Uzun Çarşı\'ya taşındı; kurucusunun kökeninin Halep\'e uzandığı anlatılır. '
+  'Alinazik, patlıcan kebabı ve baklavasıyla bilinir.',
+  (3,0,2,2,1),None,'Table Journey; Wanderlog'),
+ ('elmacipazari-gulluoglu','Elmacıpazarı Güllüoğlu','molaNoktasi',37.061264431,37.386743964,
+  '1871\'de Güllü Çelebi\'nin açtığı, bugün altıncı kuşağın işlettiği baklavacı.',
+  'Güllü Çelebi 1871\'de Gaziantep\'te baklava yapmaya başladı; Şam\'dan dönüşte Uzun Çarşı\'da dükkân açtığı anlatılır. '
+  'Dükkânı bugün altıncı kuşak işletiyor. Kültür Envanteri onu yaşayan kültürel miras olarak kaydeder.',
+  (3,1,2,2,1),None,'Kültür Envanteri; Table Journey'),
 ]
-G6=[  # 6-7: Müslüm'e sorulacak
+G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
+ ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),
+ ('seyh-fethullah-hamami','Şeyh Fethullah Hamamı',37.0593224,37.3914452,'16. yüzyıl, külliyenin hamamı; bugünkü kullanımı yazmıyor.'),
+ ('tabak-hamami','Tabak Hamamı',37.0668983,37.3853264,'16. yüzyıl hamamı; kullanım durumu yazmıyor.'),
+ ('lala-mustafa-pasa-imareti','Lala Mustafa Paşa İmareti',37.065109,37.382758,'Külliyenin tek kubbeli yapısı; işlevi kesin değil.'),
+ ('ahmet-celebi-camii','Ahmet Çelebi Camii',37.0563583,37.3927612,'17. yüzyıl camisi; kaynakta başka bilgi yok.'),
+ ('anadolu-hani','Anadolu Hanı',37.063260473,37.384405211,'19. yüzyıl sonu, çift avlulu han; cephesi 1985\'te yeniden yapıldı.'),
+ ('aziz-bedros-kilisesi','Aziz Bedros Kilisesi (Ömer Ersoy Kültür Merkezi)',37.0587845,37.3763962,'18. yüzyıl Ermeni kilisesi, bugün kültür merkezi; ayrıntı az.'),
+ ('devr-i-alem-para-muzesi','Devr-i Alem Para Müzesi',37.064562,37.382085,'Roma döneminden paralar da olan özel koleksiyon; yeni bir müze.'),
+ ('sehrekustu-konaklari','Şehreküstü Konakları',37.059012,37.391038,'Arnavut kaldırımlı sokakta geleneksel evler; tarihçe yok.'),
+ ('metanet-lokantasi','Metanet Lokantası',37.060901,37.388433,'1975\'ten beri; beyranı ülkeye tanıtan yerlerden.'),
+ ('katmerci-zekeriya-usta','Katmerci Zekeriya Usta',37.062232,37.382734,'Katmeriyle ünlü; kuruluş yılı kaynaklarda belirsiz.'),
+ # 6-7: Müslüm'e sorulacak
  ('emir-ali-hani','Emir Ali Hanı',37.062477341,37.385862147,'Yapanı ve tarihi bilinmiyor, 1741 onarım, 1822 yeniden yapım; büyük kısmı kullanılamaz.'),
  ('tuz-hani','Tuz Hanı',37.0603523,37.3864975,'17. yüzyıl hanı; sayfada başka bilgi yok.'),
  ('yuzukcu-hani','Yüzükçü Hanı',37.0636902,37.3851051,'18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.'),
@@ -216,7 +335,8 @@ def wrap(s, ind='        '):
     lines.append(cur)
     return '\n'.join(ind+"'"+esc(l)+"'" for l in lines)
 def mekan(t, bolge):
-    id_,ad,tur,lat,lon,ozet,hik,p,not_=t
+    id_,ad,tur,lat,lon,ozet,hik,p,not_=t[:9]
+    kaynak = t[9] if len(t) > 9 and t[9] else K
     out=f"""  Mekan(
     id: '{id_}',
     ad: '{esc(ad)}',
@@ -226,7 +346,7 @@ def mekan(t, bolge):
 {wrap(ozet)},
     hikaye:
 {wrap(hik)},
-    kaynak: '{K}',
+    kaynak: '{esc(kaynak)}',
     puan: KulturPuani(
       derinlik: {p[0]},
       resmiTaninirlik: {p[1]},
@@ -250,11 +370,11 @@ import 'ornek_mekanlar.dart';
 // Bu dosyayı tool/veri/veri.py üretir; elle değiştirmeyin.
 //
 // İki pilot bölgenin, Kültür Kriteri'nden 8 ve üzeri alan yerleri.
-// Koordinatlar ve bilgiler Kültür Envanteri sayfalarından (15 Aralık 2026).
+// Koordinatlar ve bilgiler her yerin kaynak alanındaki sayfalardan (15 Aralık 2026).
 // Hikâyeler kaynakların söylediğiyle sınırlı tutuldu; sesli metinler
 // yazılırken genişletilecek.
 
-/// Gaziantep Kale civarına eklenen yerler (örnek beş yerin üstüne).
+/// Gaziantep Kültür Yolu'na eklenen yerler (örnek beş yerin üstüne).
 final List<Mekan> gaziantepEkleri = [
 {''.join(mekan(t,'g') for t in G)}];
 
