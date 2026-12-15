@@ -1,6 +1,6 @@
 # MOLA V1 yol haritası
 
-Hedef: Gaziantep pilotu. Önce Müslüm ve 10 arkadaşı test eder; pazara çıkılmaz. Test sırasında yerler "kültürel / değil" diye işaretlenir, eksik yerler bildirilir.
+Hedef: Gaziantep pilotu. Önce proje sahibi ve 10 kişilik bir test grubu dener; pazara çıkılmaz. Test sırasında yerler "kültürel / değil" diye işaretlenir, eksik yerler bildirilir.
 
 V1 kapsamı (sunumdaki V1): 50 tarihî nokta + 40 mola noktası, 50 m sesli tetik, ses oynatıcı, 45 dakikalık mola sayacı; pine dokununca alttan panel (Detayları gör / Kapat / Keşfet), rota, hikâye + Dinle, Favori / Radar, koyu zümrüt görünüm, PC'de ve telefonda çalışma.
 
@@ -45,10 +45,10 @@ Durum işaretleri: ✓ bitti, ◐ iskelet var, ○ başlamadı.
 
 ## 6. Yayın
 
-- ○ Web sürümünü arkadaşların açabileceği bir adrese koymak (yer seçimi Müslüm'de)
-- ○ Android test sürümü (tablete kurulum Müslüm'ün adımı)
+- ○ Web sürümünü test grubunun açabileceği bir adrese koymak (yer seçimi proje sahibinde)
+- ○ Android test sürümü (cihaza kurulum proje sahibinin adımı)
 
-## Kararı Müslüm'de olanlar
+## Kararı proje sahibinde olanlar
 
 - Web sürümünün yayın yeri
 - Sokak rotası için servis

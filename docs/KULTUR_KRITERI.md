@@ -1,8 +1,8 @@
 # MOLA Kültür Kriteri (özet)
 
-Tam belge: [MOLA Kültür Kriteri](https://claude.ai/artifact/2TYL2MNv7rpQ6GAxLoMQLv). Kriter 12 Aralık 2026'da kesinleşti. Bu dosya, kodda kullanılan kuralların özeti.
+Tam belge ayrı tutuluyor. Kriter 12 Aralık 2026'da kesinleşti. Bu dosya, kodda kullanılan kuralların özeti.
 
-**[Karar]** Müslüm'ün kararı. **[Öneri]** henüz onaylanmamış öneri.
+**[Karar]** proje sahibinin kararı. **[Öneri]** henüz onaylanmamış öneri.
 
 ## İlkeler
 
