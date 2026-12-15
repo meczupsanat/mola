@@ -28,6 +28,14 @@ Tam belge ayrı tutuluyor. Kriter 12 Aralık 2026'da kesinleşti. Bu dosya, kodd
 
 Kodda: `lib/model/kultur_puani.dart`.
 
+## Müzeler ve tarihî yapılar [Karar, 16 Aralık 2026]
+
+Müzeler, tarihî yapılar, anıtlar ve tarihî alanlar pilot bölgenin içindeyse
+doğrudan girer. Müslüm'ün sözüyle: "müzeler ve tarihi yerler, mekanlar,
+bunlar zaten doğal olarak girmesi gereken yerler". Bunlar için puan yine
+hesaplanır ama yalnız sıralama ve hikâye önceliği için kullanılır.
+Aşağıdaki eşik işletmeler (mola noktaları, lezzet durakları) için geçerlidir.
+
 ## Eşik
 
 - [Karar] 8–10: girer.

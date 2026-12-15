@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/model/kultur_puani.dart';
+import 'package:mola/model/mekan.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
@@ -19,9 +20,11 @@ void main() {
     }
   });
 
-  test('haritaya giren her yer Kültür Kriteri\'nden geçer', () {
+  test('her yerin puanı var; işletmeler eşikten geçer', () {
     for (final m in pilotMekanlar) {
       expect(m.puan, isNotNull, reason: '${m.id} puansız');
+      // Müzeler ve tarihî yerler bölgedeyse doğrudan girer (16 Aralık 2026).
+      if (m.tur != MekanTuru.molaNoktasi) continue;
       final karar = m.puan!.karar;
       expect(
         karar == KriterKarari.girer ||
@@ -33,6 +36,7 @@ void main() {
   });
 
   test('elle onaylananlar 6-7 alan yerlerdir', () {
+    // Elle onay yalnız eşiğe takılan işletmeler için anlamlı.
     for (final m in pilotMekanlar.where((m) => m.elleOnayli)) {
       expect(m.puan!.karar, KriterKarari.elleBakilir, reason: m.id);
     }
