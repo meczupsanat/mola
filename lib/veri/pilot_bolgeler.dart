@@ -4,17 +4,30 @@ import '../model/pilot_bolge.dart';
 import 'ornek_mekanlar.dart';
 
 /// Gaziantep Kültür Yolu: kaleden başlayıp çarşılar, hanlar, bedestenler,
-/// Bey Mahallesi ve Şehreküstü'ye uzanan tarihî çekirdek. Belediyenin
-/// Kültür Yolu çalışması bu aksı kale çevresinden Dereboyu, Uzun Çarşı,
-/// Bakırcılar ve Şire Han'a kadar tanımlar. Şimdilik bu yerlerin hepsini
-/// kapsayan 1,45 km'lik bir daire; sokak sokak sınır Müslüm'ün
-/// düzeltmesiyle kesinleşecek.
+/// Bey Mahallesi, Şehreküstü ve Zeugma'ya uzanan tarihî çekirdek
+/// (Bey, Tepebaşı, Şekeroğlu, Karagöz, Seferpaşa, Suyabatmaz, Kozluca,
+/// Eyüpoğlu, Türktepe ve Hacıbaba mahalleleri). Sınır, haritadaki bütün
+/// Kültür Yolu yerlerini 150 m payla saran taslak bir çizgi (16 Aralık 2026);
+/// resmî mahalle sınırları ve Müslüm'ün düzeltmesiyle kesinleşecek.
 final PilotBolge gaziantepKulturYolu = PilotBolge(
   id: 'gaziantep-kultur-yolu',
   ad: 'Kültür Yolu',
   sehir: 'Gaziantep',
   merkez: gaziantepMerkez,
-  sinir: daireSiniri(const LatLng(37.0650, 37.3840), 1450),
+  sinir: const [
+    LatLng(37.05447, 37.39105),
+    LatLng(37.05748, 37.37596),
+    LatLng(37.05879, 37.37305),
+    LatLng(37.06058, 37.36995),
+    LatLng(37.06175, 37.36911),
+    LatLng(37.07806, 37.38397),
+    LatLng(37.07874, 37.38544),
+    LatLng(37.07806, 37.38690),
+    LatLng(37.06394, 37.39304),
+    LatLng(37.05671, 37.39439),
+    LatLng(37.05547, 37.39424),
+    LatLng(37.05452, 37.39149),
+  ],
 );
 
 /// İstanbul Tarihi Yarımada: Haliç, Sarayburnu ve Marmara kıyısı ile
