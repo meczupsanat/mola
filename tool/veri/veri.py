@@ -193,6 +193,56 @@ G=[  # Gaziantep Kültür Yolu, kriterden geçen (8-10)
   'Kalenin batısındaki Bey Mahallesi, onarılmış taş evleri ve sokaklarıyla şehrin tarihî dokusunun korunduğu yerlerden biridir. '
   'Atatürk Anı Müzesi, Hasan Süzer Etnografya Müzesi, Ali İhsan Göğüş Müzesi ve Karanazar Nezaretyan Konağı bu mahallede ya da hemen yanındadır.',
   (2,1,2,1,1),None,'Gaziantep İl Kültür ve Turizm Müdürlüğü; Wanderlog'),
+ ('tutlu-hamami','Tutlu Hamamı','tarihiAlan',37.062794,37.385169,
+  'Eski Saray Caddesi\'nde, sıcaklık bölümünden küçük bir kısmı ayakta kalan Osmanlı hamamı.',
+  'Yapım tarihi bilinmiyor; halk arasında Yavuz Sultan Selim dönemine, Mercidabık Savaşı\'na giden askerler yıkansın diye yapıldığı anlatılır. '
+  'Evliya Çelebi Seyahatnamesi\'nde Hengâme Hamamı adıyla geçer. Bugün yalnız sıcaklığının bir bölümü duruyor.',
+  (2,2,2,2,1),None),
+ ('sehitler-abidesi','Şehitler Abidesi','tarihiAlan',37.063209,37.376437,
+  'Antep savunmasında hayatını kaybedenler için dikilmiş anıt.',
+  'Anıt, 1920-1921 Antep savunmasında şehit düşenlerin anısına yapılmıştır. '
+  'Bulunduğu yerde bir zamanlar Nikoğosyan Ermeni Okulu vardı; meydan bugün şehrin anma törenlerinin yapıldığı yerlerden biridir.',
+  (2,2,2,2,1),None),
+ ('merkez-bankasi-binasi','Eski Merkez Bankası Binası','tarihiAlan',37.061918,37.379333,
+  'Antep\'in 20. yüzyıl başı kesme taş mimarisinin örneklerinden tescilli bir banka binası.',
+  'Yirminci yüzyılda yapılan bina, şehrin geleneksel taş işçiliğini yeni bir işlevle, bankacılıkla buluşturur. '
+  'Cephesindeki taş süslemeler o dönemin kamu yapılarının Antep\'e nasıl uyarlandığını gösterir.',
+  (1,2,1,1,1),'Dışarıdan bakılır.'),
+ ('vartanyan-okulu','Vartanyan Okulu kalıntısı','tarihiAlan',37.059959,37.375833,
+  '1880\'de açılan Ermeni okulundan duvar kalıntıları kalmış.',
+  'Vartanyan Okulu 1880\'de açıldı, 1899\'da anaokulu eklendi. Bugün yalnız duvar kalıntıları duruyor; '
+  'okulun kitabesi Gaziantep Arkeoloji Müzesi\'nde korunuyor.',
+  (2,1,2,2,1),'Yalnız duvar kalıntıları var.'),
+ ('elektrik-fabrikasi','Eski Elektrik Fabrikası','tarihiAlan',37.063638,37.375530,
+  'Şehre ilk elektriği veren 1932 yapımı fabrika binası.',
+  '1932\'de Kendirli Kilisesi\'nin bahçesinin bir kısmına kurulan fabrika, Antep\'e elektriği getiren yapıdır. '
+  'Erken Cumhuriyet döneminin sanayi mirasından biri olarak bugün de ayaktadır.',
+  (2,1,2,2,1),None),
+ ('tekke-cesmesi','Tekke Çeşmesi','tarihiAlan',37.060968,37.387907,
+  'Şeyh İsmail\'in 1906\'da yaptırdığı, kitabesi tarih düşürmeli çeşme.',
+  '1906\'da Şeyh İsmail tarafından yaptırılan çeşmenin kitabesindeki Zemzem sözcüğü ebcedle yapım yılını verir. '
+  '2014\'te yeniden yapılarak bugünkü hâlini aldı.',
+  (1,2,2,2,1),None),
+ ('bekir-bey-mektebi','Bekir Bey Mektebi','tarihiAlan',37.063590,37.391404,
+  'Bekir Bey Camii\'nin yanında, 19. yüzyıl sonundan kalma bir sıbyan mektebi.',
+  'Mahalle çocuklarının ilk okuma yazmayı öğrendiği sıbyan mekteplerinden biridir. '
+  'Caminin hemen yanında durması, Osmanlı mahallesinde ibadet ve eğitimin nasıl iç içe olduğunu gösterir.',
+  (1,2,2,1,1),None),
+ ('ahmet-celebi-medresesi','Ahmet Çelebi Medresesi','tarihiAlan',37.056147,37.392780,
+  '1713 yapımı medrese; 1950\'lerden beri öğrenci yurdu olarak kullanılıyor.',
+  'Ahmet Çelebi Camii\'nin yanındaki medrese 1713\'te yapıldı. Üç yüz yıl sonra hâlâ öğrencilere ev sahipliği yapıyor; '
+  '1950\'lerden beri yurt olarak kullanıldığı için içi değişmiş olsa da avlu düzeni okunur.',
+  (2,2,2,2,0),'Öğrenci yurdu; içeri girmek için izin gerekebilir.'),
+ ('balikli-mescidi-kutuphanesi','Balıklı Mescidi Kütüphanesi','tarihiAlan',37.061006,37.380560,
+  '18. yüzyıl mescidinin yanındaki tarihî kütüphane.',
+  'On sekizinci yüzyıldan kalan yapı, Antep\'in vakıf kütüphanesi geleneğinin izini taşır. '
+  '2023 depremlerinden etkilendi ve onarım görüyor.',
+  (2,2,2,1,1),None),
+ ('oksuzler-mescidi','Öksüzler Mescidi','tarihiAlan',37.055822,37.391053,
+  'Hacı Hamza Mescidi adıyla da bilinen 16. yüzyıl mescidi.',
+  'On altıncı yüzyıldan kalan küçük mahalle mescidi, Antep\'in en eski ibadet yerlerinden biridir. '
+  'Bugün de ibadete açıktır.',
+  (2,2,2,1,1),None),
 ]
 G6=[  ('seker-hani','Şeker Hanı',37.06154897434371,37.38643620108317,'1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; hikâyesi az.'),
  ('huseyin-pasa-camii','Hüseyin Paşa Camii',37.0606575,37.3849258,'18. yüzyıl camisi; kaynakta başka bilgi yok.'),
@@ -369,6 +419,7 @@ def build(t):
     return (id_,ad,tur,lat,lon,ozet,hik,p,not_,kay,True)
 # Kapalı yerler haritada kalır; dokununca kapalı olduğu ve nedeni görünür.
 KAPALI={
+ 'balikli-mescidi-kutuphanesi':'2023 depremlerinden etkilendi ve onarım görüyor.',
  'kendirli-kilisesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
  'bayazhan-kent-muzesi':'Haritalarda geçici olarak kapalı görünüyor; nedeni açıklanmamış.',
  'hasan-suzer-etnografya-muzesi':'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',

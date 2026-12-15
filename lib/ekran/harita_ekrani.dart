@@ -526,10 +526,22 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         child: GestureDetector(
                           key: ValueKey('pin-${k.bas.mekan.id}'),
                           onTap: () => _kumeyeDokunuldu(k),
-                          child: MolaPini(
-                            tur: k.bas.mekan.tur,
-                            secili: _seciliId == k.bas.mekan.id,
-                            adet: k.uyeler.length,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              MolaPini(
+                                tur: k.bas.mekan.tur,
+                                secili: _seciliId == k.bas.mekan.id,
+                                adet: k.uyeler.length,
+                              ),
+                              // Kümedeki öbür yerler için görünmez işaret;
+                              // testler bir yerin hangi kümede olduğunu bulur.
+                              for (final u in k.uyeler)
+                                if (u.mekan.id != k.bas.mekan.id)
+                                  SizedBox.shrink(
+                                    key: ValueKey('uye-${u.mekan.id}'),
+                                  ),
+                            ],
                           ),
                         ),
                       ),

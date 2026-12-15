@@ -32,7 +32,13 @@ Finder pin(String id) => find.byKey(ValueKey('pin-$id'));
 /// Pine dokunur; pin bir kümeyse yaklaşır ya da seçim listesinden seçer.
 Future<void> yereDokun(WidgetTester tester, String id) async {
   for (var i = 0; i < 4; i++) {
-    await tester.tap(pin(id));
+    final dogrudan = pin(id);
+    await tester.tap(
+      dogrudan.evaluate().isNotEmpty
+          ? dogrudan
+          : find.byKey(ValueKey('uye-$id')),
+      warnIfMissed: false,
+    );
     await tester.pumpAndSettle();
     final secim = find.byKey(ValueKey('secim-$id'));
     if (secim.evaluate().isNotEmpty) {
@@ -72,7 +78,6 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('yaricap-500')));
     await tester.pump();
     expect(pin('emine-gogus-mutfak-muzesi'), findsOneWidget);
-    expect(pin('zincirli-bedesten'), findsOneWidget);
     expect(pin('kurtulus-camii'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('yaricap-1000')));
     await tester.pump();

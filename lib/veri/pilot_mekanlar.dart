@@ -796,6 +796,213 @@ final List<Mekan> gaziantepEkleri = [
     ),
   ),
   Mekan(
+    id: 'tutlu-hamami',
+    ad: 'Tutlu Hamamı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.062794, 37.385169),
+    ozet:
+        'Eski Saray Caddesi\'nde, sıcaklık bölümünden küçük bir kısmı ayakta '
+        'kalan Osmanlı hamamı.',
+    hikaye:
+        'Yapım tarihi bilinmiyor; halk arasında Yavuz Sultan Selim '
+        'dönemine, Mercidabık Savaşı\'na giden askerler yıkansın diye '
+        'yapıldığı anlatılır. Evliya Çelebi Seyahatnamesi\'nde Hengâme '
+        'Hamamı adıyla geçer. Bugün yalnız sıcaklığının bir bölümü duruyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'sehitler-abidesi',
+    ad: 'Şehitler Abidesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.063209, 37.376437),
+    ozet: 'Antep savunmasında hayatını kaybedenler için dikilmiş anıt.',
+    hikaye:
+        'Anıt, 1920-1921 Antep savunmasında şehit düşenlerin anısına '
+        'yapılmıştır. Bulunduğu yerde bir zamanlar Nikoğosyan Ermeni Okulu '
+        'vardı; meydan bugün şehrin anma törenlerinin yapıldığı yerlerden '
+        'biridir.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'merkez-bankasi-binasi',
+    ad: 'Eski Merkez Bankası Binası',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.061918, 37.379333),
+    ozet:
+        'Antep\'in 20. yüzyıl başı kesme taş mimarisinin örneklerinden '
+        'tescilli bir banka binası.',
+    hikaye:
+        'Yirminci yüzyılda yapılan bina, şehrin geleneksel taş işçiliğini '
+        'yeni bir işlevle, bankacılıkla buluşturur. Cephesindeki taş '
+        'süslemeler o dönemin kamu yapılarının Antep\'e nasıl uyarlandığını '
+        'gösterir.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 2,
+      yerelKimlik: 1,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    not: 'Dışarıdan bakılır.',
+  ),
+  Mekan(
+    id: 'vartanyan-okulu',
+    ad: 'Vartanyan Okulu kalıntısı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.059959, 37.375833),
+    ozet: '1880\'de açılan Ermeni okulundan duvar kalıntıları kalmış.',
+    hikaye:
+        'Vartanyan Okulu 1880\'de açıldı, 1899\'da anaokulu eklendi. Bugün '
+        'yalnız duvar kalıntıları duruyor; okulun kitabesi Gaziantep '
+        'Arkeoloji Müzesi\'nde korunuyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    not: 'Yalnız duvar kalıntıları var.',
+  ),
+  Mekan(
+    id: 'elektrik-fabrikasi',
+    ad: 'Eski Elektrik Fabrikası',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.063638, 37.37553),
+    ozet: 'Şehre ilk elektriği veren 1932 yapımı fabrika binası.',
+    hikaye:
+        '1932\'de Kendirli Kilisesi\'nin bahçesinin bir kısmına kurulan '
+        'fabrika, Antep\'e elektriği getiren yapıdır. Erken Cumhuriyet '
+        'döneminin sanayi mirasından biri olarak bugün de ayaktadır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'tekke-cesmesi',
+    ad: 'Tekke Çeşmesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.060968, 37.387907),
+    ozet:
+        'Şeyh İsmail\'in 1906\'da yaptırdığı, kitabesi tarih düşürmeli çeşme.',
+    hikaye:
+        '1906\'da Şeyh İsmail tarafından yaptırılan çeşmenin kitabesindeki '
+        'Zemzem sözcüğü ebcedle yapım yılını verir. 2014\'te yeniden '
+        'yapılarak bugünkü hâlini aldı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'bekir-bey-mektebi',
+    ad: 'Bekir Bey Mektebi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.06359, 37.391404),
+    ozet:
+        'Bekir Bey Camii\'nin yanında, 19. yüzyıl sonundan kalma bir sıbyan '
+        'mektebi.',
+    hikaye:
+        'Mahalle çocuklarının ilk okuma yazmayı öğrendiği sıbyan '
+        'mekteplerinden biridir. Caminin hemen yanında durması, Osmanlı '
+        'mahallesinde ibadet ve eğitimin nasıl iç içe olduğunu gösterir.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'ahmet-celebi-medresesi',
+    ad: 'Ahmet Çelebi Medresesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.056147, 37.39278),
+    ozet:
+        '1713 yapımı medrese; 1950\'lerden beri öğrenci yurdu olarak '
+        'kullanılıyor.',
+    hikaye:
+        'Ahmet Çelebi Camii\'nin yanındaki medrese 1713\'te yapıldı. Üç yüz '
+        'yıl sonra hâlâ öğrencilere ev sahipliği yapıyor; 1950\'lerden beri '
+        'yurt olarak kullanıldığı için içi değişmiş olsa da avlu düzeni '
+        'okunur.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 0,
+    ),
+    not: 'Öğrenci yurdu; içeri girmek için izin gerekebilir.',
+  ),
+  Mekan(
+    id: 'balikli-mescidi-kutuphanesi',
+    ad: 'Balıklı Mescidi Kütüphanesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.061006, 37.38056),
+    ozet: '18. yüzyıl mescidinin yanındaki tarihî kütüphane.',
+    hikaye:
+        'On sekizinci yüzyıldan kalan yapı, Antep\'in vakıf kütüphanesi '
+        'geleneğinin izini taşır. 2023 depremlerinden etkilendi ve onarım '
+        'görüyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    kapali: true,
+    kapaliNedeni: '2023 depremlerinden etkilendi ve onarım görüyor.',
+  ),
+  Mekan(
+    id: 'oksuzler-mescidi',
+    ad: 'Öksüzler Mescidi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.055822, 37.391053),
+    ozet: 'Hacı Hamza Mescidi adıyla da bilinen 16. yüzyıl mescidi.',
+    hikaye:
+        'On altıncı yüzyıldan kalan küçük mahalle mescidi, Antep\'in en eski '
+        'ibadet yerlerinden biridir. Bugün de ibadete açıktır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
     id: 'seker-hani',
     ad: 'Şeker Hanı',
     tur: MekanTuru.tarihiAlan,
