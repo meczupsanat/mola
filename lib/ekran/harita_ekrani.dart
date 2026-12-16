@@ -85,6 +85,9 @@ String aramaBicimi(String s) =>
 /// Başka uygulamayla gidilen hedefe bu kadar yaklaşınca haber verilir.
 const double varisMesafesi = 200;
 
+/// Bu kadar süre yerinden kalkmayan kullanıcının konumu seyrek okunur.
+const Duration tasarrufEsigi = Duration(minutes: 5);
+
 /// Varınca çevrede MOLA yeri aranan ve çitin açıldığı mesafe.
 const double varisCevresi = 1000;
 
@@ -181,6 +184,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   final _tetik = SesliTetik();
   final _arama = TextEditingController();
   StreamSubscription<LatLng>? _akis;
+
+  /// Oturulurken ya da molada konum seyrek okunur.
+  bool _tasarruf = false;
+
+  /// Kullanıcı konum takibini menüden durdurduysa.
+  bool _takipDuraklatildi = false;
   late final HaberGunlugu _gunluk = widget.haberGunlugu ?? BellekHaberGunlugu();
   bool _onPlanda = true;
 
@@ -400,6 +409,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
       _hareketsizlikKontrol();
+      _tasarrufGuncelle();
       _havaKontrol();
     });
     if (widget.karsilama == null) _karsilama.yukle();
@@ -430,6 +440,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       if (mounted) setState(() {});
     }
     if (m.bitisiAl()) _molaBitti();
+    _tasarrufGuncelle();
     if (m.calisiyor && !_molaOlcumu) {
       _molaOlcumu = true;
       _molaCapasi = _konum;
@@ -482,6 +493,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       gizlenenlerAc: _gizlenenleriGoster,
       sehirAdi: _gecerliSehir.ad,
       sehirAc: () => _sehriGoster(_gecerliSehir),
+      takipDuraklatildi: _takipDuraklatildi,
+      takipDegistir: _takibiDegistir,
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -497,7 +510,29 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final ilk = await widget.konumKaynagi.ilkKonum();
     if (!mounted) return;
     if (ilk != null) _konumDegisti(ilk, ilkMi: true);
-    _akis = widget.konumKaynagi.akis().listen(_konumDegisti);
+    _akisiKur();
+  }
+
+  void _akisiKur() {
+    _akis?.cancel();
+    _akis = null;
+    if (_takipDuraklatildi) return;
+    _akis = widget.konumKaynagi.akis(tasarruf: _tasarruf).listen(_konumDegisti);
+  }
+
+  /// Kullanıcı bir süredir yerinden kalkmadıysa ya da mola sayacı
+  /// çalışıyorsa konum seyrek okunur; kalkınca hemen sıklaşır.
+  void _tasarrufGuncelle() {
+    final iste =
+        widget.mola.calisiyor || _hareketsizlik.sure(_simdi()) >= tasarrufEsigi;
+    if (iste == _tasarruf) return;
+    _tasarruf = iste;
+    if (_akis != null) _akisiKur();
+  }
+
+  void _takibiDegistir() {
+    setState(() => _takipDuraklatildi = !_takipDuraklatildi);
+    _akisiKur();
   }
 
   void _konumDegisti(LatLng k, {bool ilkMi = false}) {
@@ -534,6 +569,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _oneriDonusu(k, simdi);
     _hareketsizlikKontrol();
     _karsilamaKontrol(k, simdi);
+    _tasarrufGuncelle();
   }
 
   /// Radarındaki yerlerin şehrine gelince ve aylar sonra favori bir yerin
@@ -1400,7 +1436,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final devir = widget.haritaDevri;
     if (devir == null) return;
     setState(() => _varisBekleyen = hedef);
-    final acildi = await devir.ac(hedef.konum, tur);
+    final acildi = await devir.ac(hedef.konum, tur, ad: hedef.ad);
     if (!acildi && mounted) {
       setState(() => _varisBekleyen = null);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -2411,6 +2447,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     children: [
                       Expanded(
                         child: CamKutu(
+                          bulanik: false,
                           dolgu: const EdgeInsets.symmetric(horizontal: 6),
                           child: TextField(
                             key: const ValueKey('arama'),
@@ -2518,6 +2555,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   const SizedBox(height: 8),
                   _CipSirasi(
                     children: [
+                      if (_takipDuraklatildi)
+                        _Hap(
+                          anahtar: const ValueKey('takip-duraklatildi'),
+                          ikon: Icons.location_disabled,
+                          ikonRengi: MolaRenk.uyari,
+                          yazi: dil('Takip durdu · Sürdür', 'Paused · Resume'),
+                          onTap: _takibiDegistir,
+                        ),
                       _Hap(
                         anahtar: const ValueKey('bolge-sec'),
                         ikon: _uzaktan
@@ -2796,6 +2841,7 @@ class _UstSerit extends StatelessWidget {
     return Row(
       children: [
         CamKutu(
+          bulanik: false,
           dolgu: EdgeInsets.zero,
           child: Tooltip(
             message: dil('Menü', 'Menu'),
@@ -2826,6 +2872,7 @@ class _UstSerit extends StatelessWidget {
         ListenableBuilder(
           listenable: mola,
           builder: (context, _) => CamKutu(
+            bulanik: false,
             dolgu: EdgeInsets.zero,
             child: mola.calisiyor
                 ? TextButton.icon(
@@ -2888,6 +2935,7 @@ class _Hap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final kutu = CamKutu(
+      bulanik: false,
       dolgu: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       child: Row(
         mainAxisSize: MainAxisSize.min,

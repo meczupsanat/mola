@@ -76,6 +76,17 @@ class AkisSesKontrol extends SesKontrol {
     await _calar.seek(hedef);
   }
 
+  /// Kayıtta cümle zamanları yok; cümlenin metindeki yerine göre atlar.
+  @override
+  Future<void> cumledenBasla(int sira) async {
+    await _yuklendi;
+    final s = sure;
+    if (durum == SesDurumu.hata || s == null || parcalar.isEmpty) return;
+    final oran = sira.clamp(0, parcalar.length - 1) / parcalar.length;
+    await _calar.seek(s * oran);
+    unawaited(_calar.play());
+  }
+
   @override
   void dispose() {
     for (final a in _abonelikler) {

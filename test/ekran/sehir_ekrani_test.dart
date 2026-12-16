@@ -136,4 +136,28 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'gezi günlüğü uğranan yerleri tarihleriyle, yenisi üstte sıralar',
+    (tester) async {
+      await ac(tester);
+      listelerim
+        ..ugrandi('gaziantep-kalesi', zaman: DateTime(2026, 12, 15, 10, 5))
+        ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30));
+      await menudenAc(tester, 'menu-sehir');
+      await tester.pumpAndSettle();
+      final gunluk = find.byKey(const ValueKey('gezi-gunlugu'));
+      await tester.scrollUntilVisible(gunluk, 200);
+      expect(find.text('17 Aralık 2026'), findsOneWidget);
+      expect(find.text('15 Aralık 2026'), findsOneWidget);
+      expect(find.text('14:30'), findsOneWidget);
+      final ust = tester.getTopLeft(
+        find.byKey(const ValueKey('gunluk-zincirli-bedesten')),
+      );
+      final alt = tester.getTopLeft(
+        find.byKey(const ValueKey('gunluk-gaziantep-kalesi')),
+      );
+      expect(ust.dy, lessThan(alt.dy));
+    },
+  );
 }

@@ -131,6 +131,31 @@ void main() {
     expect(find.text('Detayları gör'), findsNothing);
   });
 
+  testWidgets('önizleme kartından favoriye eklenir ve çıkarılır', (
+    tester,
+  ) async {
+    await ac(tester, gaziantepMerkez);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+    await yereDokun(tester, 'gaziantep-kalesi');
+    final dugme = find.byKey(const ValueKey('panel-favori'));
+    expect(
+      find.descendant(of: dugme, matching: find.text('Favorime ekle')),
+      findsOneWidget,
+    );
+    await tester.tap(dugme);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: dugme, matching: find.text('Favorimde')),
+      findsOneWidget,
+    );
+    await tester.tap(dugme);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: dugme, matching: find.text('Favorime ekle')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('Beni oraya götür rota kartını açar', (tester) async {
     await ac(tester, gaziantepMerkez);
     await tester.pumpAndSettle(const Duration(seconds: 5));

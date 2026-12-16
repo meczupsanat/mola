@@ -114,6 +114,7 @@ class MekanPaneli extends StatelessWidget {
       builder: (context, _) {
         final radar = listelerim.radardaMi(mekan.id);
         final ugradi = listelerim.ugradiMi(mekan.id);
+        final favori = listelerim.favorideMi(mekan.id);
         return Stack(
           children: [
             // Kartın üstünde soluk yıldız deseni ve sol üstten bakır ışık;
@@ -277,6 +278,24 @@ class MekanPaneli extends StatelessWidget {
                   spacing: 4,
                   alignment: WrapAlignment.spaceBetween,
                   children: [
+                    TextButton.icon(
+                      key: const ValueKey('panel-favori'),
+                      onPressed: () => listelerim.favoriDegistir(mekan.id),
+                      icon: Icon(
+                        favori ? Icons.favorite : Icons.favorite_border,
+                        size: 18,
+                      ),
+                      label: Text(
+                        favori
+                            ? dil('Favorimde', 'In favourites')
+                            : dil('Favorime ekle', 'Add to favourites'),
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: favori
+                            ? MolaRenk.zumrut
+                            : MolaRenk.metinIkincil,
+                      ),
+                    ),
                     TextButton.icon(
                       key: const ValueKey('panel-radar'),
                       onPressed: () => listelerim.radarDegistir(mekan.id),

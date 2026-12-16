@@ -158,6 +158,24 @@ class SehirEkrani extends StatelessWidget {
                     ),
                 const SizedBox(height: 12),
               ],
+              if ([for (final id in listelerim.gunluk) ?_bul(id)]
+                  case final gunluk when gunluk.isNotEmpty) ...[
+                Text(
+                  dil('Gezi günlüğüm', 'My travel log'),
+                  style: yazi.titleLarge,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  dil(
+                    'Yalnız bu telefonda tutulur.',
+                    'Kept only on this phone.',
+                  ),
+                  style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+                ),
+                const SizedBox(height: 8),
+                _Gunluk(mekanlar: gunluk, zaman: listelerim.ugramaZamani),
+                const SizedBox(height: 24),
+              ],
               CamKutu(
                 key: const ValueKey('sehir-yakinda'),
                 child: Row(
@@ -359,6 +377,106 @@ class _RotaKutusu extends StatelessWidget {
             label: Text(dil('Rotama al', 'Use as my route')),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Uğranan yerler, günlere ayrılmış ve en yenisi üstte.
+class _Gunluk extends StatelessWidget {
+  const _Gunluk({required this.mekanlar, required this.zaman});
+
+  final List<Mekan> mekanlar;
+  final DateTime? Function(String id) zaman;
+
+  static const _aylar = [
+    'Ocak',
+    'Şubat',
+    'Mart',
+    'Nisan',
+    'Mayıs',
+    'Haziran',
+    'Temmuz',
+    'Ağustos',
+    'Eylül',
+    'Ekim',
+    'Kasım',
+    'Aralık',
+  ];
+  static const _aylarEn = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  static String gunYazisi(DateTime? z) {
+    if (z == null) return dil('Tarihi kayıtlı değil', 'No date recorded');
+    return dil(
+      '${z.day} ${_aylar[z.month - 1]} ${z.year}',
+      '${z.day} ${_aylarEn[z.month - 1]} ${z.year}',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final satirlar = <Widget>[];
+    String? sonGun;
+    for (final m in mekanlar) {
+      final z = zaman(m.id);
+      final gun = gunYazisi(z);
+      if (gun != sonGun) {
+        sonGun = gun;
+        satirlar.add(
+          Padding(
+            padding: EdgeInsets.only(top: satirlar.isEmpty ? 0 : 10, bottom: 4),
+            child: Text(
+              gun,
+              style: const TextStyle(
+                color: MolaRenk.altin,
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
+              ),
+            ),
+          ),
+        );
+      }
+      satirlar.add(
+        Padding(
+          key: ValueKey('gunluk-${m.id}'),
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            children: [
+              Icon(turIkonu(m.tur), size: 18, color: turRengi(m.tur)),
+              const SizedBox(width: 10),
+              Expanded(child: Text(m.ad)),
+              if (z != null)
+                Text(
+                  '${z.hour.toString().padLeft(2, '0')}:'
+                  '${z.minute.toString().padLeft(2, '0')}',
+                  style: const TextStyle(
+                    color: MolaRenk.metinIkincil,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+    return CamKutu(
+      key: const ValueKey('gezi-gunlugu'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: satirlar,
       ),
     );
   }

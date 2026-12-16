@@ -84,7 +84,7 @@ class _OrnekYolServisi implements YolServisi {
 
 class _BosDevir implements HaritaDevri {
   @override
-  Future<bool> ac(LatLng hedef, DisUlasim tur) async => true;
+  Future<bool> ac(LatLng hedef, DisUlasim tur, {String? ad}) async => true;
 }
 
 void main() {
@@ -458,6 +458,39 @@ void main() {
     await cek(t, '17_puanlarim');
   });
 
+  testWidgets('29 gezi günlüğü', (t) async {
+    final depo = BellekListeDeposu()
+      ..veri['ugranan'] = [
+        'gaziantep-kalesi',
+        'tahmis-kahvesi',
+        'zincirli-bedesten',
+        'bayazhan-kent-muzesi',
+      ]
+      ..veri['ugrama-zamani'] = [
+        'gaziantep-kalesi|2026-12-14T10:20:00.000',
+        'tahmis-kahvesi|2026-12-14T11:45:00.000',
+        'zincirli-bedesten|2026-12-15T14:10:00.000',
+        'bayazhan-kent-muzesi|2026-12-15T13:05:00.000',
+      ];
+    await uygulama(t, listeDeposu: depo);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await menudenAc(t, 'menu-sehir');
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.byKey(const ValueKey('gezi-gunlugu')), 300);
+    await t.pumpAndSettle();
+    await cek(t, '29_gezi_gunlugu');
+  });
+
+  testWidgets('30 takip duraklatıldı', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await menudenAc(t, 'menu-takip');
+    await t.pumpAndSettle();
+    await cek(t, '30_takip_duraklatildi');
+  });
+
   testWidgets('27 şehir sayfası', (t) async {
     final depo = BellekListeDeposu()
       ..veri['ugranan'] = [
@@ -565,5 +598,5 @@ class _AkisKaynagi implements KonumKaynagi {
   Future<LatLng?> ilkKonum() async => _ilk;
 
   @override
-  Stream<LatLng> akis() => _akis;
+  Stream<LatLng> akis({bool tasarruf = false}) => _akis;
 }

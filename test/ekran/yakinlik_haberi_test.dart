@@ -22,7 +22,7 @@ class YuruyusKaynagi implements KonumKaynagi {
   Future<LatLng?> ilkKonum() async => null;
 
   @override
-  Stream<LatLng> akis() => _akis.stream;
+  Stream<LatLng> akis({bool tasarruf = false}) => _akis.stream;
 }
 
 class SahteBildirimci implements Bildirimci {

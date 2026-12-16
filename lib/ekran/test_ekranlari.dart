@@ -206,6 +206,8 @@ Future<void> menuAc(
   VoidCallback? gizlenenlerAc,
   String? sehirAdi,
   VoidCallback? sehirAc,
+  bool takipDuraklatildi = false,
+  VoidCallback? takipDegistir,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -308,6 +310,38 @@ Future<void> menuAc(
                 onTap: () {
                   Navigator.of(ctx).pop();
                   havaAc();
+                },
+              ),
+            if (takipDegistir != null)
+              ListTile(
+                key: const ValueKey('menu-takip'),
+                leading: Icon(
+                  takipDuraklatildi
+                      ? Icons.location_on_outlined
+                      : Icons.location_disabled_outlined,
+                ),
+                title: Text(
+                  takipDuraklatildi
+                      ? dil('Konum takibini sürdür', 'Resume location tracking')
+                      : dil(
+                          'Konum takibini duraklat',
+                          'Pause location tracking',
+                        ),
+                ),
+                subtitle: Text(
+                  takipDuraklatildi
+                      ? dil(
+                          'Yakındaki yerleri yeniden haber veririm',
+                          'I will tell you about nearby places again',
+                        )
+                      : dil(
+                          'Pil korunur, bu sırada yakındaki yerleri haber veremem',
+                          'Saves battery; no nearby alerts meanwhile',
+                        ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  takipDegistir();
                 },
               ),
             ListTile(

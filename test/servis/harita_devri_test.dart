@@ -46,4 +46,11 @@ void main() {
     expect(sonuc.map((m) => m.id), contains('zincirli-bedesten'));
     expect(sonuc.map((m) => m.id), isNot(contains('gaziantep-kalesi')));
   });
+
+  test('Android adresi telefona harita seçtirir, adı ve konumu taşır', () {
+    final u = geoAdresi(const LatLng(37.0662, 37.3833), ad: 'Gaziantep (Kale)');
+    expect(u.scheme, 'geo');
+    expect(u.toString(), startsWith('geo:37.0662,37.3833?q='));
+    expect(Uri.decodeComponent(u.query), contains('(Gaziantep Kale)'));
+  });
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/alerjen.dart';
 import '../servis/liste_deposu.dart';
+import '../servis/saat.dart';
 
 /// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler,
 /// Gitmek İstemiyorum, Rotam (sıralı duraklar) ve uğranan yerler. Depo verilirse her değişiklik telefona yazılır ve
@@ -19,19 +20,43 @@ class Listelerim extends ChangeNotifier {
   /// Bu yerler bir daha önerilmez, haritada soluk görünür.
   final Set<String> _ugranan = {};
 
+  /// Uğranan yerlerin ilk uğrama zamanı. Gezi günlüğü bundan sıralanır;
+  /// tarih tutulmaya başlanmadan önceki uğramalarda zaman yoktur.
+  final Map<String, DateTime> _ugramaZamani = {};
+
   bool ugradiMi(String id) => _ugranan.contains(id);
   Set<String> get ugrananlar => Set.unmodifiable(_ugranan);
+  DateTime? ugramaZamani(String id) => _ugramaZamani[id];
+
+  /// Gezi günlüğü: uğranan yerler, en yenisi önce. Tarihi olmayanlar sonda.
+  List<String> get gunluk {
+    final l = _ugranan.toList()
+      ..sort((a, b) {
+        final za = _ugramaZamani[a], zb = _ugramaZamani[b];
+        if (za == null && zb == null) return a.compareTo(b);
+        if (za == null) return 1;
+        if (zb == null) return -1;
+        return zb.compareTo(za);
+      });
+    return l;
+  }
 
   /// Yere uğrandı; ilk kez uğrandıysa doğru döner.
-  bool ugrandi(String id) {
+  bool ugrandi(String id, {DateTime? zaman}) {
     if (!_ugranan.add(id)) return false;
+    _ugramaZamani[id] = zaman ?? uygulamaSaati();
     notifyListeners();
     return true;
   }
 
   /// Elle "Uğradım" düğmesi: işaretler ya da işareti kaldırır.
   void ugramaDegistir(String id) {
-    if (!_ugranan.remove(id)) _ugranan.add(id);
+    if (_ugranan.remove(id)) {
+      _ugramaZamani.remove(id);
+    } else {
+      _ugranan.add(id);
+      _ugramaZamani[id] = uygulamaSaati();
+    }
     notifyListeners();
   }
 
@@ -91,6 +116,15 @@ class Listelerim extends ChangeNotifier {
     _radar.addAll(okunan['radar'] ?? const []);
     _istenmeyen.addAll(okunan['istenmeyen'] ?? const []);
     _ugranan.addAll(okunan['ugranan'] ?? const []);
+    for (final satir in okunan['ugrama-zamani'] ?? const <String>[]) {
+      final i = satir.indexOf('|');
+      if (i <= 0) continue;
+      final id = satir.substring(0, i);
+      final z = DateTime.tryParse(satir.substring(i + 1));
+      if (z != null && _ugranan.contains(id)) {
+        _ugramaZamani.putIfAbsent(id, () => z);
+      }
+    }
     for (final ad in okunan['hassasiyet'] ?? const <String>[]) {
       final a = Alerjen.adla(ad);
       if (a != null) _hassasiyet.add(a);
@@ -114,6 +148,13 @@ class Listelerim extends ChangeNotifier {
     d.yaz('radar', sirali(_radar));
     d.yaz('istenmeyen', sirali(_istenmeyen));
     d.yaz('ugranan', sirali(_ugranan));
+    d.yaz(
+      'ugrama-zamani',
+      [
+        for (final e in _ugramaZamani.entries)
+          '${e.key}|${e.value.toIso8601String()}',
+      ]..sort(),
+    );
     d.yaz('rota', List.of(_rota));
     d.yaz('hassasiyet', [for (final a in _hassasiyet) a.name]..sort());
   }

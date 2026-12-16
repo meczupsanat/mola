@@ -25,14 +25,29 @@ class CamKutu extends StatelessWidget {
     required this.child,
     this.yaricap = 18,
     this.dolgu = const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    this.bulanik = true,
   });
 
   final Widget child;
   final double yaricap;
   final EdgeInsets dolgu;
 
+  /// Bulanıklık orta seviye telefonlarda haritayı kaydırırken yorar. Sürekli
+  /// ekranda duran küçük haplarda kapatılır; yerine koyu, düz bir zemin gelir.
+  final bool bulanik;
+
   @override
   Widget build(BuildContext context) {
+    if (!bulanik) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: MolaRenk.zemin.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(yaricap),
+          border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.4)),
+        ),
+        child: Padding(padding: dolgu, child: child),
+      );
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(yaricap),
       child: BackdropFilter(

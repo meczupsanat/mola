@@ -189,7 +189,18 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                                 ? FontWeight.w600
                                 : FontWeight.w400,
                           ),
-                          child: Text(_ses.parcalar[i]),
+                          child: InkWell(
+                            key: ValueKey('cumle-$i'),
+                            borderRadius: BorderRadius.circular(6),
+                            onTap: () => _ses.cumledenBasla(i),
+                            child: Semantics(
+                              hint: dil(
+                                'Bu cümleden dinlemek için dokun',
+                                'Tap to listen from this sentence',
+                              ),
+                              child: Text(_ses.parcalar[i]),
+                            ),
+                          ),
                         ),
                       ),
                     if (widget.mekan.not != null)

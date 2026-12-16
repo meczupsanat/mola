@@ -112,4 +112,17 @@ void main() {
     expect(find.textContaining('Ses açılamadı'), findsNothing);
     await tester.pumpAndSettle();
   });
+
+  testWidgets('bir cümleye dokununca okuma o cümleden başlar', (tester) async {
+    final ses = await ac(tester, kayitli: false);
+    expect(ses.parcalar.length, greaterThan(2));
+    await tester.tap(find.byKey(const ValueKey('cumle-2')));
+    await tester.pump();
+    expect(ses.okunanParca, 2);
+    expect(ses.durum, SesDurumu.caliyor);
+    await tester.tap(find.byKey(const ValueKey('cumle-1')));
+    await tester.pump();
+    expect(ses.okunanParca, 1);
+    expect(ses.durum, SesDurumu.caliyor);
+  });
 }

@@ -43,6 +43,17 @@ abstract class SesKontrol extends ChangeNotifier {
   Future<void> duraklat();
   Future<void> atla(Duration fark) async {}
 
+  /// Metinde dokunulan cümleden okumaya başlar.
+  Future<void> cumledenBasla(int sira) async {
+    if (parcalar.isEmpty) return;
+    if (_durum == SesDurumu.caliyor) await duraklat();
+    guncelle(
+      okunanParca: sira,
+      durum: _durum == SesDurumu.bitti ? SesDurumu.duraklatildi : null,
+    );
+    await oynat();
+  }
+
   /// Hata olduysa sesi baştan kurup bir kez daha dener.
   Future<void> yenidenDene() async {
     guncelle(durum: SesDurumu.hazir);

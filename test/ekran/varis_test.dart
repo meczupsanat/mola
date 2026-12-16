@@ -29,9 +29,11 @@ const universite = LatLng(37.0390, 37.3170);
 
 class SahteHaritaDevri implements HaritaDevri {
   final acilanlar = <String>[];
+  final adlar = <String?>[];
   @override
-  Future<bool> ac(LatLng hedef, DisUlasim tur) async {
+  Future<bool> ac(LatLng hedef, DisUlasim tur, {String? ad}) async {
     acilanlar.add(tur.name);
+    adlar.add(ad);
     return true;
   }
 }
@@ -112,6 +114,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dis-toplu')));
     await tester.pumpAndSettle();
     expect(devir.acilanlar, ['toplu']);
+    expect(devir.adlar.single, isNotEmpty);
     expect(find.byKey(const ValueKey('varis-bekleniyor')), findsOneWidget);
 
     for (final d in [

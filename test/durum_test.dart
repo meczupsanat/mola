@@ -78,4 +78,26 @@ void main() {
     await yeni.yukle();
     expect(yeni.rotam, ['muze', 'bedesten']);
   });
+
+  test(
+    'uğrama zamanları saklanır; eski tarihsiz uğramalar günlükte sonda',
+    () async {
+      final depo = BellekListeDeposu();
+      await depo.yaz('ugranan', ['eski']);
+      final l = Listelerim(depo: depo);
+      await l.yukle();
+      l
+        ..ugrandi('kale', zaman: DateTime(2026, 12, 15, 9))
+        ..ugrandi('bedesten', zaman: DateTime(2026, 12, 16, 11));
+      await Future<void>.delayed(Duration.zero);
+      final yeni = Listelerim(depo: depo);
+      await yeni.yukle();
+      expect(yeni.gunluk, ['bedesten', 'kale', 'eski']);
+      expect(yeni.ugramaZamani('kale'), DateTime(2026, 12, 15, 9));
+      expect(yeni.ugramaZamani('eski'), isNull);
+      yeni.ugramaDegistir('kale');
+      expect(yeni.ugramaZamani('kale'), isNull);
+      expect(yeni.gunluk, ['bedesten', 'eski']);
+    },
+  );
 }

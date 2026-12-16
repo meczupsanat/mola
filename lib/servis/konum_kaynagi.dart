@@ -11,8 +11,9 @@ abstract class KonumKaynagi {
   /// İzin alınamazsa ya da konum yoksa boş döner.
   Future<LatLng?> ilkKonum();
 
-  /// Yürürken gelen konum güncellemeleri.
-  Stream<LatLng> akis();
+  /// Yürürken gelen konum güncellemeleri. [tasarruf] açıksa kullanıcı
+  /// oturuyordur: konum daha seyrek ve daha az hassas okunur, pil korunur.
+  Stream<LatLng> akis({bool tasarruf = false});
 }
 
 class SabitKonumKaynagi implements KonumKaynagi {
@@ -23,7 +24,7 @@ class SabitKonumKaynagi implements KonumKaynagi {
   Future<LatLng?> ilkKonum() async => konum;
 
   @override
-  Stream<LatLng> akis() => const Stream.empty();
+  Stream<LatLng> akis({bool tasarruf = false}) => const Stream.empty();
 }
 
 /// Telefonun ya da tarayıcının konumu (geolocator).
@@ -52,27 +53,33 @@ class CihazKonumKaynagi implements KonumKaynagi {
   }
 
   @override
-  Stream<LatLng> akis() async* {
+  Stream<LatLng> akis({bool tasarruf = false}) async* {
     try {
       if (!await _izinVar(sor: false)) return;
     } catch (_) {
       return;
     }
-    yield* Geolocator.getPositionStream(locationSettings: konumAyarlari())
-        .map((p) => LatLng(p.latitude, p.longitude))
-        .handleError((Object _) {});
+    yield* Geolocator.getPositionStream(
+      locationSettings: konumAyarlari(tasarruf: tasarruf),
+    ).map((p) => LatLng(p.latitude, p.longitude)).handleError((Object _) {});
   }
 }
 
 /// Yürüyüş için konum ayarı. Android'de konum, uygulama arka plana geçince de
 /// gelsin diye bildirim çubuğunda duran sessiz bir "MOLA yürüyüşte" hizmetiyle
 /// alınır; böylece telefon cepteyken de 50 metre haberi verilebilir.
-LocationSettings konumAyarlari() {
+///
+/// Kullanıcı bir yerde oturuyorsa ya da mola sayacı çalışıyorsa [tasarruf]
+/// açılır: konum 30 saniyede bir ve 25 metreden sonra okunur. Yerinden
+/// kalkmayı (100 m) yakalamaya bu yeter, pil ise çok daha az harcanır.
+LocationSettings konumAyarlari({bool tasarruf = false}) {
+  final hassasiyet = tasarruf ? LocationAccuracy.medium : LocationAccuracy.high;
+  final filtre = tasarruf ? 25 : 5;
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     return AndroidSettings(
-      accuracy: LocationAccuracy.high,
-      distanceFilter: 5,
-      intervalDuration: const Duration(seconds: 5),
+      accuracy: hassasiyet,
+      distanceFilter: filtre,
+      intervalDuration: Duration(seconds: tasarruf ? 30 : 5),
       foregroundNotificationConfig: ForegroundNotificationConfig(
         notificationTitle: dil('MOLA yürüyüşte', 'MOLA is walking with you'),
         notificationText: dil(
@@ -89,15 +96,12 @@ LocationSettings konumAyarlari() {
   }
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
     return AppleSettings(
-      accuracy: LocationAccuracy.high,
-      distanceFilter: 5,
+      accuracy: hassasiyet,
+      distanceFilter: filtre,
       activityType: ActivityType.fitness,
       pauseLocationUpdatesAutomatically: true,
       showBackgroundLocationIndicator: true,
     );
   }
-  return const LocationSettings(
-    accuracy: LocationAccuracy.high,
-    distanceFilter: 5,
-  );
+  return LocationSettings(accuracy: hassasiyet, distanceFilter: filtre);
 }
