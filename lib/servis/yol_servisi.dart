@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
+import '../dil.dart';
+
 /// Adres aramasında bulunan bir yer (sokak, semt, kurum...).
 class Adres {
   const Adres({required this.ad, required this.ayrinti, required this.konum});
@@ -19,23 +21,33 @@ class Adres {
 /// türleri. Araba ve toplu taşıma telefonun harita uygulamasına devredilir
 /// (bkz. harita_devri.dart).
 enum UlasimTuru {
-  yuruyus('Yürüyerek', 'walking', 'yürüme'),
-  bisiklet('Bisikletle', 'cycling', 'bisiklet'),
+  yuruyus('Yürüyerek', 'walking', 'yürüme', en: ('On foot', 'walk')),
+  bisiklet('Bisikletle', 'cycling', 'bisiklet', en: ('By bike', 'by bike')),
 
   /// Elektrikli scooter bisiklet yollarını kullanır; biraz daha hızlıdır.
-  scooter('Scooterla', 'cycling', 'scooter', sureCarpani: 0.8);
+  scooter(
+    'Scooterla',
+    'cycling',
+    'scooter',
+    sureCarpani: 0.8,
+    en: ('By scooter', 'by scooter'),
+  );
 
   const UlasimTuru(
-    this.etiket,
+    this._etiket,
     this.mapboxAdi,
-    this.kisa, {
+    this._kisa, {
     this.sureCarpani = 1,
+    required this.en,
   });
-  final String etiket;
+  final String _etiket;
   final String mapboxAdi;
+  final (String, String) en;
+  String get etiket => dil(_etiket, en.$1);
 
   /// "yaklaşık 12 dk bisiklet" gibi yazılarda kullanılır.
-  final String kisa;
+  final String _kisa;
+  String get kisa => dil(_kisa, en.$2);
 
   /// Mapbox'ın verdiği süreye uygulanan çarpan.
   final double sureCarpani;

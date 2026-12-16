@@ -5,6 +5,7 @@ import '../servis/gercek_ses_kontrol.dart';
 import '../servis/ses_kontrol.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import '../dil.dart';
 
 /// Testte gerçek oynatıcı yerine sahtesi verilir.
 typedef SesKontrolKurucu = SesKontrol Function(Mekan mekan);
@@ -95,7 +96,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                       children: [
                         IconButton(
                           key: const ValueKey('geri-10'),
-                          tooltip: '10 saniye geri',
+                          tooltip: dil('10 saniye geri', 'Back 10 seconds'),
                           iconSize: 36,
                           onPressed: _ses.ileriGeriVar
                               ? () => _ses.atla(const Duration(seconds: -10))
@@ -105,7 +106,9 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                         const SizedBox(width: 16),
                         IconButton.filled(
                           key: const ValueKey('oynat'),
-                          tooltip: caliyor ? 'Durdur' : 'Dinle',
+                          tooltip: caliyor
+                              ? dil('Durdur', 'Stop')
+                              : dil('Dinle', 'Listen'),
                           iconSize: 48,
                           onPressed: _ses.durum == SesDurumu.hata
                               ? null
@@ -115,7 +118,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                         const SizedBox(width: 16),
                         IconButton(
                           key: const ValueKey('ileri-10'),
-                          tooltip: '10 saniye ileri',
+                          tooltip: dil('10 saniye ileri', 'Forward 10 seconds'),
                           iconSize: 36,
                           onPressed: _ses.ileriGeriVar
                               ? () => _ses.atla(const Duration(seconds: 10))
@@ -127,8 +130,11 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                     const SizedBox(height: 4),
                     Text(
                       _ses.durum == SesDurumu.hata
-                          ? 'Ses açılamadı. İnternet bağlantını kontrol edip '
-                                'yeniden dene.'
+                          ? dil(
+                              'Ses açılamadı. İnternet bağlantını kontrol edip '
+                                  'yeniden dene.',
+                              'Audio could not be played. Check your internet connection and try again.',
+                            )
                           : _ses.kaynakYazisi,
                       key: const ValueKey('ses-kaynagi'),
                       textAlign: TextAlign.center,

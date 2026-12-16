@@ -4,6 +4,7 @@ import '../durum/puanlar.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import '../dil.dart';
 
 /// Puanlarım: toplam puan, nereden kazanıldığı ve gelecek ödüller.
 class PuanlarimSayfasi extends StatelessWidget {
@@ -23,7 +24,7 @@ class PuanlarimSayfasi extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Puanlarım', style: yazi.headlineSmall),
+              Text(dil('Puanlarım', 'My points'), style: yazi.headlineSmall),
               const SizedBox(height: 10),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -46,26 +47,37 @@ class PuanlarimSayfasi extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Text(
-                      'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
+                      dil(
+                        'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
+                        'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
+                      ),
                       style: const TextStyle(color: MolaRenk.metinIkincil),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 14),
-              const _Kural(
+              _Kural(
                 ikon: Icons.directions_walk,
-                yazi: 'Her 10 metre yürüyüş 1 puan',
+                yazi: dil(
+                  'Her 10 metre yürüyüş 1 puan',
+                  '1 point for every 10 metres walked',
+                ),
               ),
-              const _Kural(
+              _Kural(
                 ikon: Icons.check_circle_outline,
-                yazi: 'Uğradığın her yeni yer ${Puanlar.ugramaPuani} puan',
+                yazi: dil(
+                  'Uğradığın her yeni yer ${Puanlar.ugramaPuani} puan',
+                  '${Puanlar.ugramaPuani} points for each new place you visit',
+                ),
               ),
-              const _Kural(
+              _Kural(
                 ikon: Icons.local_cafe_outlined,
-                yazi:
-                    'Önerilen yeri gezip oturduğun yere dönünce '
-                    '${Puanlar.oneriPuani} puan',
+                yazi: dil(
+                  'Önerilen yeri gezip oturduğun yere dönünce '
+                      '${Puanlar.oneriPuani} puan',
+                  '${Puanlar.oneriPuani} points for visiting a suggested place and coming back to where you sat',
+                ),
               ),
               const SizedBox(height: 14),
               CamKutu(
@@ -76,8 +88,11 @@ class PuanlarimSayfasi extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Ödüller yakında: puanların anlaşmalı mola '
-                        'noktalarında hediye ve indirime dönüşecek.',
+                        dil(
+                          'Ödüller yakında: puanların anlaşmalı mola '
+                              'noktalarında hediye ve indirime dönüşecek.',
+                          'Rewards coming soon: your points will turn into gifts and discounts at partner break spots.',
+                        ),
                         key: const ValueKey('oduller-yakinda'),
                         style: yazi.bodyMedium,
                       ),
@@ -87,7 +102,10 @@ class PuanlarimSayfasi extends StatelessWidget {
               ),
               if (puanlar.kayitlar.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                Text('Son kazandıkların', style: yazi.titleMedium),
+                Text(
+                  dil('Son kazandıkların', 'Recently earned'),
+                  style: yazi.titleMedium,
+                ),
                 const SizedBox(height: 6),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 220),

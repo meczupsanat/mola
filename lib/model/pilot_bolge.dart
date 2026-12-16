@@ -1,6 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../servis/mesafe.dart';
+import '../dil.dart';
 
 /// MOLA'nın verisinin hazır olduğu bir pilot şehir.
 ///
@@ -13,6 +14,7 @@ class PilotBolge {
     required this.id,
     required this.ad,
     required this.aciklama,
+    this.aciklamaEn,
     required this.merkez,
     this.kapsamMetre = 30000,
     this.yakinlik = 15,
@@ -25,6 +27,10 @@ class PilotBolge {
 
   /// Verinin şimdilik yoğunlaştığı yer, ör. "Kültür Yolu ve çevresi".
   final String aciklama;
+  final String? aciklamaEn;
+
+  /// Seçili dile göre açıklama.
+  String get aciklamaYazisi => dil(aciklama, aciklamaEn ?? aciklama);
 
   /// Uzaktan göz atarken haritanın açıldığı nokta.
   final LatLng merkez;

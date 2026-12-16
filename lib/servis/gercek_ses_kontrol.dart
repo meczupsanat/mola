@@ -4,6 +4,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'ses_kontrol.dart';
+import '../dil.dart';
 
 /// Buluttaki mp3 kaydını indirmeden, akışla çalar.
 class AkisSesKontrol extends SesKontrol {
@@ -38,7 +39,7 @@ class AkisSesKontrol extends SesKontrol {
   bool get ileriGeriVar => true;
 
   @override
-  String get kaynakYazisi => 'Ses kaydı';
+  String get kaynakYazisi => dil('Ses kaydı', 'Audio recording');
 
   @override
   Future<void> oynat() async {
@@ -76,7 +77,7 @@ class AkisSesKontrol extends SesKontrol {
 class CihazSesiKontrol extends SesKontrol {
   CihazSesiKontrol({required String metin}) : super(metin) {
     _tts
-      ..setLanguage('tr-TR')
+      ..setLanguage(ingilizceMi ? 'en-US' : 'tr-TR')
       ..setSpeechRate(0.45)
       ..setStartHandler(() => guncelle(durum: SesDurumu.caliyor))
       ..setProgressHandler((_, baslangic, _, _) {
@@ -107,7 +108,10 @@ class CihazSesiKontrol extends SesKontrol {
   bool get ileriGeriVar => false;
 
   @override
-  String get kaynakYazisi => 'Cihazın sesiyle okunuyor; ses kaydı yakında';
+  String get kaynakYazisi => dil(
+    'Cihazın sesiyle okunuyor; ses kaydı yakında',
+    'Read by your device; recording coming soon',
+  );
 
   @override
   Future<void> oynat() async {

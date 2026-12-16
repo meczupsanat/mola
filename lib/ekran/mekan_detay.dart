@@ -10,6 +10,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'mola_modu.dart';
 import 'sesli_kapsul.dart';
+import '../dil.dart';
 
 class MekanDetayEkrani extends StatelessWidget {
   const MekanDetayEkrani({
@@ -101,7 +102,7 @@ class MekanDetayEkrani extends StatelessWidget {
                           child: FilledButton.icon(
                             onPressed: () => _dinle(context),
                             icon: const Icon(Icons.headphones),
-                            label: const Text('Dinle'),
+                            label: Text(dil('Dinle', 'Listen')),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -112,7 +113,9 @@ class MekanDetayEkrani extends StatelessWidget {
                               Icons.local_cafe_outlined,
                               color: MolaRenk.altin,
                             ),
-                            label: const Text('Burada mola ver'),
+                            label: Text(
+                              dil('Burada mola ver', 'Take a break here'),
+                            ),
                           ),
                         ),
                       ],
@@ -155,7 +158,11 @@ class MekanDetayEkrani extends StatelessWidget {
                               favori ? Icons.favorite : Icons.favorite_border,
                               color: favori ? MolaRenk.mercan : null,
                             ),
-                            label: Text(favori ? 'Favoride' : 'Favorime ekle'),
+                            label: Text(
+                              favori
+                                  ? dil('Favoride', 'In favourites')
+                                  : dil('Favorime ekle', 'Add to favourites'),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -166,7 +173,11 @@ class MekanDetayEkrani extends StatelessWidget {
                               radar ? Icons.radar : Icons.add_location_alt,
                               color: radar ? MolaRenk.zumrut : null,
                             ),
-                            label: Text(radar ? 'Radarımda' : 'Radarıma ekle'),
+                            label: Text(
+                              radar
+                                  ? dil('Radarımda', 'On my radar')
+                                  : dil('Radarıma ekle', 'Add to my radar'),
+                            ),
                           ),
                         ),
                       ],

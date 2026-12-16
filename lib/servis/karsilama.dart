@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import 'mesafe.dart';
+import '../dil.dart';
 
 /// Favori bir yerin bu kadar yakınına gelmek o semte dönmek sayılır.
 const double semtMesafesi = 1000;
@@ -108,14 +109,22 @@ String radarCumlesi(String sehir, List<Mekan> yerler) {
   final adlar = yerler.take(2).map((m) => m.ad).join(', ');
   final kalan = yerler.length - 2;
   return kalan > 0
-      ? 'Listendeki $adlar ve $kalan yer daha seni bekliyor.'
-      : 'Listendeki ${yerler.length == 1 ? 'yer' : 'yerler'} seni '
-            'bekliyor: $adlar.';
+      ? dil(
+          'Listendeki $adlar ve $kalan yer daha seni bekliyor.',
+          '$adlar and $kalan more places on your list are waiting for you.',
+        )
+      : dil(
+          'Listendeki ${yerler.length == 1 ? 'yer' : 'yerler'} seni '
+              'bekliyor: $adlar.',
+          '${yerler.length == 1 ? 'A place' : 'Places'} on your list ${yerler.length == 1 ? 'is' : 'are'} waiting for you: $adlar.',
+        );
 }
 
 /// Müdavim hatırlatıcısının cümlesi.
-String mudavimCumlesi(Mekan m, double metre) =>
-    'Uzun zamandır uğramadın. ${m.ad} ${mesafeYazisi(metre)} ötende.';
+String mudavimCumlesi(Mekan m, double metre) => dil(
+  'Uzun zamandır uğramadın. ${m.ad} ${mesafeYazisi(metre)} ötende.',
+  'You haven\'t been by in a long time. ${m.ad} is ${mesafeYazisi(metre)} away.',
+);
 
 abstract class KarsilamaDeposu {
   Future<String?> oku();

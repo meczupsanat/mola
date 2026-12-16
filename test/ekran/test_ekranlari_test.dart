@@ -3,6 +3,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/durum/mola_kontrol.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/durum/test_notlari.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/ekran/mekan_detay.dart';
@@ -12,6 +13,7 @@ import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/karsilama.dart';
 import 'package:mola/servis/mesafe.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'hareketsizlik_test.dart' show oturulan;
 import 'varis_test.dart' show yer;
@@ -167,6 +169,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(n.bildirimler.single.mekanId, m.id);
     expect(n.bildirimler.single.not, 'Artık zincir mağaza');
+  });
+
+  testWidgets('menüden İngilizceye ve geri Türkçeye geçilir', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    addTearDown(() => dilAyari.value = Dil.tr);
+    tester.view.physicalSize = const Size(1200, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final kaynak = YuruyusKaynagi();
+    await tester.pumpWidget(
+      MolaUygulamasi(
+        konumKaynagi: kaynak,
+        karoGoster: false,
+        tanitimDeposu: BellekTanitimDeposu(gorulduMu: true),
+      ),
+    );
+    await tester.pump();
+    kaynak.git(oturulan);
+    await tester.pumpAndSettle();
+    expect(find.text('Tümü'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('menu')));
+    await tester.pumpAndSettle();
+    expect(find.text('English'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('menu-dil')));
+    await tester.pumpAndSettle();
+    expect(ingilizceMi, isTrue);
+    expect(find.text('All'), findsOneWidget);
+    expect(find.text('Heritage'), findsOneWidget);
+    expect((await SharedPreferences.getInstance()).getString('mola.dil'), 'en');
+
+    await tester.tap(find.byKey(const ValueKey('menu')));
+    await tester.pumpAndSettle();
+    expect(find.text('Privacy'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('menu-dil')));
+    await tester.pumpAndSettle();
+    expect(find.text('Tümü'), findsOneWidget);
   });
 
   testWidgets('ilk açılışta tanıtım bir kez gösterilir, sonra harita gelir', (

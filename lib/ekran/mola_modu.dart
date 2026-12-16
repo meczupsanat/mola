@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/mola_kontrol.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import '../dil.dart';
 
 /// Sunumdaki "Mekân İçi Mod": ortada dairesel 45 dakika sayacı. Süre
 /// dolunca telefon titrer ve kısa bir yürüyüş önerilir.
@@ -43,7 +44,7 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('Mola'),
+        title: Text(dil('Mola', 'Break')),
         backgroundColor: Colors.transparent,
       ),
       body: Stack(
@@ -123,9 +124,15 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                         padding: const EdgeInsets.all(16),
                         child: Text(
                           widget.sonrakiOneri == null
-                              ? '45 dakika doldu. Kısa bir yürüyüşe ne dersin?'
-                              : '45 dakika doldu. Kısa bir yürüyüşe ne dersin? '
-                                    'En yakın nokta: ${widget.sonrakiOneri}.',
+                              ? dil(
+                                  '45 dakika doldu. Kısa bir yürüyüşe ne dersin?',
+                                  '45 minutes are up. How about a short walk?',
+                                )
+                              : dil(
+                                  '45 dakika doldu. Kısa bir yürüyüşe ne dersin? '
+                                      'En yakın nokta: ${widget.sonrakiOneri}.',
+                                  '45 minutes are up. How about a short walk? Nearest spot: ${widget.sonrakiOneri}.',
+                                ),
                           style: yazi.bodyLarge,
                         ),
                       ),
@@ -136,7 +143,7 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                       Expanded(
                         child: OutlinedButton(
                           onPressed: m.sifirla,
-                          child: const Text('Sıfırla'),
+                          child: Text(dil('Sıfırla', 'Reset')),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -150,10 +157,10 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                           onPressed: m.degistir,
                           child: Text(
                             m.calisiyor
-                                ? 'Duraklat'
+                                ? dil('Duraklat', 'Pause')
                                 : m.bitti
-                                ? 'Yeniden başlat'
-                                : 'Başlat',
+                                ? dil('Yeniden başlat', 'Restart')
+                                : dil('Başlat', 'Start'),
                           ),
                         ),
                       ),

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tema.dart';
 import 'bilesenler.dart';
+import '../dil.dart';
 
 /// İlk açılışta bir kez gösterilen tanıtım; izinlerin nedenini önceden söyler.
 class TanitimEkrani extends StatefulWidget {
@@ -10,27 +11,36 @@ class TanitimEkrani extends StatefulWidget {
 
   final VoidCallback bitti;
 
-  static const sayfalar = <(IconData, String, String)>[
+  static List<(IconData, String, String)> get sayfalar => [
     (
       Icons.explore_outlined,
-      'Ekrana değil, şehre bak',
-      'MOLA bulunduğun yerin çevresindeki tarihî ve kültürel yerleri, '
-          'hikâyesi olan esnafı gösterir. Bir yere yaklaşınca sana haber verir, '
-          'gerisini gerçek dünyada keşfedersin.',
+      dil('Ekrana değil, şehre bak', 'Look at the city, not the screen'),
+      dil(
+        'MOLA bulunduğun yerin çevresindeki tarihî ve kültürel yerleri, '
+            'hikâyesi olan esnafı gösterir. Bir yere yaklaşınca sana haber verir, '
+            'gerisini gerçek dünyada keşfedersin.',
+        'MOLA shows the historic and cultural places around you, and the craftspeople and eateries with a story. It lets you know when you get close; the rest you discover in the real world.',
+      ),
     ),
     (
       Icons.my_location,
-      'Konumun neden lazım',
-      'Çevrendeki yerleri bulmak, yaklaştığında haber vermek ve yürüyüşünü '
-          'puana çevirmek için konumunu kullanırız. Konumun telefonundan '
-          'çıkmaz.',
+      dil('Konumun neden lazım', 'Why your location is needed'),
+      dil(
+        'Çevrendeki yerleri bulmak, yaklaştığında haber vermek ve yürüyüşünü '
+            'puana çevirmek için konumunu kullanırız. Konumun telefonundan '
+            'çıkmaz.',
+        'We use your location to find places around you, let you know when you get close and turn your walks into points. Your location never leaves your phone.',
+      ),
     ),
     (
       Icons.notifications_none,
-      'Bildirimler neden lazım',
-      "Telefon cebindeyken \"Bayazhan'a 50 m kaldı\" ya da \"Uzun süredir "
-          'oturuyorsun, 10 dk ötede bir han var" demek için. Gün içinde '
-          'az ve yerinde gelir.',
+      dil('Bildirimler neden lazım', 'Why notifications are needed'),
+      dil(
+        "Telefon cebindeyken \"Bayazhan'a 50 m kaldı\" ya da \"Uzun süredir "
+            'oturuyorsun, 10 dk ötede bir han var" demek için. Gün içinde '
+            'az ve yerinde gelir.',
+        'So we can say "Bayazhan is 50 m away" or "You have been sitting a while, there is a han 10 min away" while your phone is in your pocket. They come rarely and at the right moment.',
+      ),
     ),
   ];
 
@@ -72,7 +82,7 @@ class _TanitimEkraniState extends State<TanitimEkrani> {
               child: TextButton(
                 key: const ValueKey('tanitim-gec'),
                 onPressed: widget.bitti,
-                child: const Text('Geç'),
+                child: Text(dil('Geç', 'Skip')),
               ),
             ),
             const Padding(
@@ -135,7 +145,11 @@ class _TanitimEkraniState extends State<TanitimEkrani> {
                 child: FilledButton(
                   key: const ValueKey('tanitim-ileri'),
                   onPressed: _ileri,
-                  child: Text(son ? 'Keşfetmeye başla' : 'İleri'),
+                  child: Text(
+                    son
+                        ? dil('Keşfetmeye başla', 'Start exploring')
+                        : dil('İleri', 'Next'),
+                  ),
                 ),
               ),
             ),

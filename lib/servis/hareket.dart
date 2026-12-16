@@ -2,6 +2,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../model/mekan.dart';
 import 'mesafe.dart';
+import '../dil.dart';
 
 /// Aynı yerde bu kadar kalınca MOLA bir kez kısa bir yürüyüş önerir.
 /// Doğru süre sahada denenerek ayarlanacak.
@@ -112,33 +113,50 @@ List<Mekan> hareketOnerileri(
 String sureYazisi(Duration d) {
   final s = d.inHours;
   final dk = d.inMinutes % 60;
-  if (s == 0) return '$dk dakikadır';
-  if (dk < 5) return '$s saattir';
-  return '$s saat $dk dakikadır';
+  if (s == 0) return dil('$dk dakikadır', 'for $dk minutes');
+  if (dk < 5) return dil('$s saattir', s == 1 ? 'for an hour' : 'for $s hours');
+  return dil('$s saat $dk dakikadır', 'for $s hours $dk minutes');
 }
 
-String oneriBasligi(Duration sure) => '${sureYazisi(sure)} buradasın';
+String oneriBasligi(Duration sure) => dil(
+  '${sureYazisi(sure)} buradasın',
+  'You\'ve been here ${sureYazisi(sure)}',
+);
 
 /// Öneri bildiriminin cümlesi. Öneri yoksa yalnız yürüyüş önerilir.
 String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
-  const giris = 'Kısa bir yürüyüş iyi gelir.';
+  final giris = dil(
+    'Kısa bir yürüyüş iyi gelir.',
+    'A short walk will do you good.',
+  );
   if (oneriler.isEmpty) {
-    return '$giris Kalkıp biraz dolaş, yürüdükçe puan kazanırsın.';
+    return dil(
+      '$giris Kalkıp biraz dolaş, yürüdükçe puan kazanırsın.',
+      '$giris Get up and wander a bit; you earn points as you walk.',
+    );
   }
   final ilk = oneriler.first;
   final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
   final diger = oneriler.length - 1;
-  final ek = diger > 0 ? ', yakınında $diger yer daha' : '';
-  return '$giris $dk dk ötede ${ilk.ad} var$ek. '
-      'Gezip buraya dönünce puan kazanırsın.';
+  final ek = diger > 0
+      ? dil(', yakınında $diger yer daha', ', and $diger more places nearby')
+      : '';
+  return dil(
+    '$giris $dk dk ötede ${ilk.ad} var$ek. '
+        'Gezip buraya dönünce puan kazanırsın.',
+    '$giris ${ilk.ad} is $dk min away$ek. Visit and come back here to earn points.',
+  );
 }
 
 /// Önerilen bir yerin tek satırlık özeti: yürüme, gezme süresi, varsa ücret.
 String oneriSatiri(LatLng k, Mekan m) {
   final dk = yuruyusDakikasi(metreArasi(k, m.konum));
   final parcalar = [
-    '$dk dk yürüme',
-    'yaklaşık ${m.gezmeSuresi} dk gezilir',
+    dil('$dk dk yürüme', '$dk min walk'),
+    dil(
+      'yaklaşık ${m.gezmeSuresi} dk gezilir',
+      'about ${m.gezmeSuresi} min to visit',
+    ),
     if (m.ucret != null) m.ucret!,
   ];
   return '${m.ad}: ${parcalar.join(' · ')}';

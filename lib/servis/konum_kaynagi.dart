@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../dil.dart';
+
 /// Kullanıcının konumunu veren kaynak. Testlerde sabit konum verilir.
 abstract class KonumKaynagi {
   /// İzin alınamazsa ya da konum yoksa boş döner.
@@ -69,11 +71,13 @@ LocationSettings konumAyarlari() {
       accuracy: LocationAccuracy.high,
       distanceFilter: 5,
       intervalDuration: const Duration(seconds: 5),
-      foregroundNotificationConfig: const ForegroundNotificationConfig(
-        notificationTitle: 'MOLA yürüyüşte',
-        notificationText:
-            'Yakındaki hikâyeleri haber vermek için konumun izleniyor.',
-        notificationChannelName: 'Yürüyüş',
+      foregroundNotificationConfig: ForegroundNotificationConfig(
+        notificationTitle: dil('MOLA yürüyüşte', 'MOLA is walking with you'),
+        notificationText: dil(
+          'Yakındaki hikâyeleri haber vermek için konumun izleniyor.',
+          'Your location is tracked to tell you about nearby stories.',
+        ),
+        notificationChannelName: dil('Yürüyüş', 'Walk'),
         enableWakeLock: true,
         setOngoing: true,
       ),

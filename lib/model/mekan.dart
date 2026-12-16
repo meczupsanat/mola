@@ -1,14 +1,17 @@
 import 'package:latlong2/latlong.dart';
 
 import 'kultur_puani.dart';
+import '../dil.dart';
 
 enum MekanTuru {
-  tarihiAlan('Tarihî alan'),
-  muze('Müze'),
-  molaNoktasi('Mola noktası');
+  tarihiAlan('Tarihî alan', 'Historic site'),
+  muze('Müze', 'Museum'),
+  molaNoktasi('Mola noktası', 'Break spot');
 
-  const MekanTuru(this.etiket);
-  final String etiket;
+  const MekanTuru(this._etiket, this._etiketEn);
+  final String _etiket;
+  final String _etiketEn;
+  String get etiket => dil(_etiket, _etiketEn);
 }
 
 /// Haritadaki bir kültürel nokta.

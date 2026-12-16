@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/mekan.dart';
 import '../tema.dart';
+import '../dil.dart';
 
 Color turRengi(MekanTuru t) => switch (t) {
   MekanTuru.tarihiAlan => MolaRenk.zumrut,
@@ -269,8 +270,11 @@ class PuanRozeti extends StatelessWidget {
         color: MolaRenk.altin.withValues(alpha: 0.12),
       ),
       child: Text(
-        'MOLA $puan/10',
-        semanticsLabel: 'MOLA kültür puanı 10 üzerinden $puan',
+        dil('MOLA $puan/10', 'MOLA $puan/10'),
+        semanticsLabel: dil(
+          'MOLA kültür puanı 10 üzerinden $puan',
+          'MOLA culture score $puan out of 10',
+        ),
         style: const TextStyle(
           color: MolaRenk.altin,
           fontWeight: FontWeight.w700,
@@ -446,7 +450,7 @@ class KapaliUyarisi extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Şu an ziyarete kapalı',
+                  dil('Şu an ziyarete kapalı', 'Closed to visitors right now'),
                   style: yazi.titleSmall?.copyWith(
                     color: MolaRenk.mercan,
                     fontWeight: FontWeight.w700,
@@ -454,7 +458,7 @@ class KapaliUyarisi extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  neden ?? 'Nedeni bilinmiyor.',
+                  neden ?? dil('Nedeni bilinmiyor.', 'Reason unknown.'),
                   style: yazi.bodyMedium?.copyWith(color: MolaRenk.metin),
                 ),
               ],

@@ -5,13 +5,17 @@ import 'package:share_plus/share_plus.dart';
 import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
+import '../dil.dart';
 
 /// Test notlarını telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
 typedef Paylasici = Future<void> Function(String metin);
 
 Future<void> cihazdaPaylas(String metin) async {
   await SharePlus.instance.share(
-    ShareParams(text: metin, subject: 'MOLA test notları'),
+    ShareParams(
+      text: metin,
+      subject: dil('MOLA test notları', 'MOLA test notes'),
+    ),
   );
 }
 
@@ -30,7 +34,11 @@ Future<bool> geriBildirimAc(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: MolaRenk.yuzey,
-      title: Text(eksik ? 'Eksik bir yer bildir' : tur.etiket),
+      title: Text(
+        eksik
+            ? dil('Eksik bir yer bildir', 'Report a missing place')
+            : tur.etiket,
+      ),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -38,10 +46,16 @@ Future<bool> geriBildirimAc(
           children: [
             Text(
               eksik
-                  ? 'Haritada olması gereken bir yer mi var? Adını yaz; '
-                        'şu an baktığın nokta da notla birlikte kaydedilir.'
-                  : '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
-                        'Yazmak zorunda değilsin.',
+                  ? dil(
+                      'Haritada olması gereken bir yer mi var? Adını yaz; '
+                          'şu an baktığın nokta da notla birlikte kaydedilir.',
+                      'Is there a place that should be on the map? Write its name; the spot you are looking at is saved with the note.',
+                    )
+                  : dil(
+                      '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
+                          'Yazmak zorunda değilsin.',
+                      'What did you notice about ${mekan?.ad ?? 'this place'}? Writing is optional.',
+                    ),
               style: const TextStyle(color: MolaRenk.metinIkincil),
             ),
             const SizedBox(height: 12),
@@ -51,7 +65,9 @@ Future<bool> geriBildirimAc(
                 controller: adAlani,
                 autofocus: true,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(labelText: 'Yerin adı'),
+                decoration: InputDecoration(
+                  labelText: dil('Yerin adı', 'Name of the place'),
+                ),
               ),
               const SizedBox(height: 8),
             ],
@@ -61,8 +77,8 @@ Future<bool> geriBildirimAc(
               minLines: 2,
               maxLines: 5,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Notun (isteğe bağlı)',
+              decoration: InputDecoration(
+                labelText: dil('Notun (isteğe bağlı)', 'Your note (optional)'),
               ),
             ),
           ],
@@ -71,7 +87,7 @@ Future<bool> geriBildirimAc(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: const Text('Vazgeç'),
+          child: Text(dil('Vazgeç', 'Cancel')),
         ),
         FilledButton(
           key: const ValueKey('geri-bildirim-kaydet'),
@@ -79,7 +95,7 @@ Future<bool> geriBildirimAc(
             if (eksik && adAlani.text.trim().isEmpty) return;
             Navigator.of(ctx).pop(true);
           },
-          child: const Text('Kaydet'),
+          child: Text(dil('Kaydet', 'Save')),
         ),
       ],
     ),
@@ -95,9 +111,14 @@ Future<bool> geriBildirimAc(
   );
   if (context.mounted) {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      const SnackBar(
+      SnackBar(
         key: ValueKey('geri-bildirim-tamam'),
-        content: Text('Teşekkürler, notun test notlarına eklendi.'),
+        content: Text(
+          dil(
+            'Teşekkürler, notun test notlarına eklendi.',
+            'Thanks, your note was added to the test notes.',
+          ),
+        ),
       ),
     );
   }
@@ -121,7 +142,7 @@ class GeriBildirimBolumu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Bu yer hakkında',
+          dil('Bu yer hakkında', 'About this place'),
           style: Theme.of(context).textTheme.titleSmall
               ?.copyWith(color: MolaRenk.metinIkincil),
         ),
@@ -139,7 +160,7 @@ class GeriBildirimBolumu extends StatelessWidget {
                 mekan: mekan,
               ),
               icon: const Icon(Icons.flag_outlined, size: 18),
-              label: const Text('Kültürel değil'),
+              label: Text(dil('Kültürel değil', 'Not cultural')),
             ),
             TextButton.icon(
               key: const ValueKey('bildir-bilgi-yanlis'),
@@ -150,7 +171,7 @@ class GeriBildirimBolumu extends StatelessWidget {
                 mekan: mekan,
               ),
               icon: const Icon(Icons.edit_note, size: 18),
-              label: const Text('Bilgi yanlış'),
+              label: Text(dil('Bilgi yanlış', 'Wrong info')),
             ),
           ],
         ),
@@ -177,8 +198,13 @@ Future<void> menuAc(
           ListTile(
             key: const ValueKey('menu-eksik-yer'),
             leading: const Icon(Icons.add_location_alt_outlined),
-            title: const Text('Eksik yer bildir'),
-            subtitle: const Text('Haritada olması gereken bir yer'),
+            title: Text(dil('Eksik yer bildir', 'Report a missing place')),
+            subtitle: Text(
+              dil(
+                'Haritada olması gereken bir yer',
+                'A place that should be on the map',
+              ),
+            ),
             onTap: () {
               Navigator.of(ctx).pop();
               geriBildirimAc(
@@ -192,8 +218,13 @@ Future<void> menuAc(
           ListTile(
             key: const ValueKey('menu-test-notlari'),
             leading: const Icon(Icons.fact_check_outlined),
-            title: const Text('Test notlarım'),
-            subtitle: const Text('Bildirimlerin ve mola ölçümü'),
+            title: Text(dil('Test notlarım', 'My test notes')),
+            subtitle: Text(
+              dil(
+                'Bildirimlerin ve mola ölçümü',
+                'Your reports and the break measurement',
+              ),
+            ),
             onTap: () {
               Navigator.of(ctx).pop();
               Navigator.of(context).push(
@@ -207,23 +238,42 @@ Future<void> menuAc(
             },
           ),
           ListTile(
-            key: const ValueKey('menu-gizlilik'),
-            leading: const Icon(Icons.lock_outline),
-            title: const Text('Gizlilik'),
-            subtitle: const Text('Konumun telefonundan çıkmıyor'),
+            key: const ValueKey('menu-dil'),
+            leading: const Icon(Icons.translate),
+            title: Text(ingilizceMi ? 'Türkçe' : 'English'),
+            subtitle: Text(
+              ingilizceMi ? 'Uygulamayı Türkçe kullan' : 'Use MOLA in English',
+            ),
             onTap: () {
               Navigator.of(ctx).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const GizlilikEkrani()),
-              );
+              dilAyari.sec(ingilizceMi ? Dil.tr : Dil.en);
+            },
+          ),
+          ListTile(
+            key: const ValueKey('menu-gizlilik'),
+            leading: const Icon(Icons.lock_outline),
+            title: Text(dil('Gizlilik', 'Privacy')),
+            subtitle: Text(
+              dil(
+                'Konumun telefonundan çıkmıyor',
+                'Your location stays on your phone',
+              ),
+            ),
+            onTap: () {
+              Navigator.of(ctx).pop();
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()));
             },
           ),
           if (tanitimiAc != null)
             ListTile(
               key: const ValueKey('menu-tanitim'),
               leading: const Icon(Icons.auto_stories_outlined),
-              title: const Text('MOLA nedir?'),
-              subtitle: const Text('Tanıtımı yeniden gör'),
+              title: Text(dil('MOLA nedir?', 'What is MOLA?')),
+              subtitle: Text(
+                dil('Tanıtımı yeniden gör', 'See the intro again'),
+              ),
               onTap: () {
                 Navigator.of(ctx).pop();
                 tanitimiAc();
@@ -250,20 +300,23 @@ class TestNotlariEkrani extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: MolaRenk.yuzey,
-        title: const Text('Test notları silinsin mi?'),
-        content: const Text(
-          'Bütün bildirimlerin ve mola ölçümü bu telefondan silinir. '
-          'Geri alınamaz.',
+        title: Text(dil('Test notları silinsin mi?', 'Delete test notes?')),
+        content: Text(
+          dil(
+            'Bütün bildirimlerin ve mola ölçümü bu telefondan silinir. '
+                'Geri alınamaz.',
+            'All your reports and the break measurement will be deleted from this phone. This cannot be undone.',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Vazgeç'),
+            child: Text(dil('Vazgeç', 'Cancel')),
           ),
           FilledButton(
             key: const ValueKey('test-sifirla-evet'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Sil'),
+            child: Text(dil('Sil', 'Delete')),
           ),
         ],
       ),
@@ -276,11 +329,11 @@ class TestNotlariEkrani extends StatelessWidget {
     final yazi = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Test notlarım'),
+        title: Text(dil('Test notlarım', 'My test notes')),
         actions: [
           IconButton(
             key: const ValueKey('test-sifirla'),
-            tooltip: 'Notları sil',
+            tooltip: dil('Notları sil', 'Delete notes'),
             onPressed: () => _sifirla(context),
             icon: const Icon(Icons.delete_outline),
           ),
@@ -290,7 +343,7 @@ class TestNotlariEkrani extends StatelessWidget {
         key: const ValueKey('test-gonder'),
         onPressed: () => paylas(testNotlari.disaAktar()),
         icon: const Icon(Icons.send),
-        label: const Text('Gönder'),
+        label: Text(dil('Gönder', 'Send')),
       ),
       body: ListenableBuilder(
         listenable: testNotlari,
@@ -301,34 +354,43 @@ class TestNotlariEkrani extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 96),
             children: [
               Text(
-                'Bu notlar yalnız bu telefonda durur. "Gönder"e dokununca '
-                'paylaşacağın yeri sen seçersin.',
+                dil(
+                  'Bu notlar yalnız bu telefonda durur. "Gönder"e dokununca '
+                      'paylaşacağın yeri sen seçersin.',
+                  'These notes stay only on this phone. When you tap "Send", you choose where to share them.',
+                ),
                 style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
               ),
               const SizedBox(height: 18),
-              Text('Masa kalkış ölçümü', style: yazi.titleMedium),
+              Text(
+                dil('Masa kalkış ölçümü', 'Leaving the table'),
+                style: yazi.titleMedium,
+              ),
               const SizedBox(height: 8),
               _Satir(
-                'Başlatılan mola',
+                dil('Başlatılan mola', 'Breaks started'),
                 '${testNotlari.sayi(OlayTuru.molaBasladi)}',
               ),
               _Satir(
-                'Masadan kalkış',
+                dil('Masadan kalkış', 'Left the table'),
                 '${testNotlari.sayi(OlayTuru.masadanKalkti)}'
-                    '${kalkis == null ? '' : '  (%$kalkis)'}',
+                '${kalkis == null ? '' : '  (%$kalkis)'}',
               ),
               _Satir(
-                'Gösterilen öneri',
+                dil('Gösterilen öneri', 'Suggestions shown'),
                 '${testNotlari.sayi(OlayTuru.oneriGosterildi)}',
               ),
               _Satir(
-                'Öneriye gidilen',
+                dil('Öneriye gidilen', 'Suggestions followed'),
                 '${testNotlari.sayi(OlayTuru.oneriyeGidildi)}'
-                    '${oneri == null ? '' : '  (%$oneri)'}',
+                '${oneri == null ? '' : '  (%$oneri)'}',
               ),
               const SizedBox(height: 22),
               Text(
-                'Bildirimlerin (${testNotlari.bildirimler.length})',
+                dil(
+                  'Bildirimlerin (${testNotlari.bildirimler.length})',
+                  'Your reports (${testNotlari.bildirimler.length})',
+                ),
                 style: yazi.titleMedium,
               ),
               const SizedBox(height: 4),
@@ -336,9 +398,12 @@ class TestNotlariEkrani extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    'Henüz yok. Bir yerin sayfasındaki "Bu yer hakkında" '
-                    'bölümünden ya da menüden "Eksik yer bildir" ile '
-                    'ekleyebilirsin.',
+                    dil(
+                      'Henüz yok. Bir yerin sayfasındaki "Bu yer hakkında" '
+                          'bölümünden ya da menüden "Eksik yer bildir" ile '
+                          'ekleyebilirsin.',
+                      'None yet. You can add one from "About this place" on a place page, or with "Report a missing place" in the menu.',
+                    ),
                     style: yazi.bodyMedium?.copyWith(
                       color: MolaRenk.metinIkincil,
                     ),
@@ -350,9 +415,9 @@ class TestNotlariEkrani extends StatelessWidget {
                   title: Text('${b.tur.etiket}: ${b.mekanAdi ?? 'konum'}'),
                   subtitle: b.not.isEmpty ? null : Text(b.not),
                   trailing: IconButton(
-                    tooltip: 'Bu notu sil',
+                    tooltip: dil('Bu notu sil', 'Delete this note'),
                     onPressed: () => testNotlari.bildirimSil(b),
-                    icon: const Icon(Icons.close, size: 18),
+                    icon: Icon(Icons.close, size: 18),
                   ),
                 ),
             ],
@@ -370,13 +435,13 @@ class _Satir extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
+    padding: EdgeInsets.symmetric(vertical: 4),
     child: Row(
       children: [
         Expanded(child: Text(ad)),
         Text(
           deger,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w700,
             color: MolaRenk.altin,
             fontFeatures: [FontFeature.tabularFigures()],
@@ -390,37 +455,55 @@ class _Satir extends StatelessWidget {
 class GizlilikEkrani extends StatelessWidget {
   const GizlilikEkrani({super.key});
 
-  static const maddeler = <(IconData, String, String)>[
+  static List<(IconData, String, String)> get maddeler => [
     (
       Icons.smartphone,
-      'Konumun telefonundan çıkmıyor',
-      'Nerede olduğun, çitin, yakındaki yerler ve bildirimler telefonda '
-          "hesaplanır. MOLA'nın konumunu topladığı bir sunucusu yok.",
+      dil('Konumun telefonundan çıkmıyor', 'Your location stays on your phone'),
+      dil(
+        'Nerede olduğun, çitin, yakındaki yerler ve bildirimler telefonda '
+            "hesaplanır. MOLA'nın konumunu topladığı bir sunucusu yok.",
+        'Where you are, your fence, nearby places and notifications are worked out on the phone. MOLA has no server that collects your location.',
+      ),
     ),
     (
       Icons.map_outlined,
-      'Harita görüntüsü internetten gelir',
-      'Harita parçaları harita servisinden indirilir. Bu yüzden servis, '
-          'ekranda baktığın bölgeyi görebilir; kim olduğunu bilmez.',
+      dil(
+        'Harita görüntüsü internetten gelir',
+        'Map images come from the internet',
+      ),
+      dil(
+        'Harita parçaları harita servisinden indirilir. Bu yüzden servis, '
+            'ekranda baktığın bölgeyi görebilir; kim olduğunu bilmez.',
+        'Map tiles are downloaded from the map service. So the service can see the area you are looking at; it does not know who you are.',
+      ),
     ),
     (
       Icons.search,
-      'Arama ve yol tarifi',
-      'Bir adres aradığında ya da yol tarifi istediğinde, yazdığın kelime '
-          've rotanın iki ucu harita servisine gider. Araba ve toplu taşımada '
-          'rota telefonunun harita uygulamasında açılır.',
+      dil('Arama ve yol tarifi', 'Search and directions'),
+      dil(
+        'Bir adres aradığında ya da yol tarifi istediğinde, yazdığın kelime '
+            've rotanın iki ucu harita servisine gider. Araba ve toplu taşımada '
+            'rota telefonunun harita uygulamasında açılır.',
+        'When you search for an address or ask for directions, the words you type and the two ends of the route go to the map service. For cars and public transport, the route opens in your phone\'s maps app.',
+      ),
     ),
     (
       Icons.favorite_border,
-      'Listelerin ve puanların',
-      'Favorilerin, radarın, uğradığın yerler ve puanların yalnız bu '
-          'telefonda saklanır. Uygulamayı silersen onlar da silinir.',
+      dil('Listelerin ve puanların', 'Your lists and points'),
+      dil(
+        'Favorilerin, radarın, uğradığın yerler ve puanların yalnız bu '
+            'telefonda saklanır. Uygulamayı silersen onlar da silinir.',
+        'Your favourites, radar, visited places and points are kept only on this phone. If you delete the app, they are deleted too.',
+      ),
     ),
     (
       Icons.fact_check_outlined,
-      'Test notların',
-      'Geri bildirimlerin ve mola ölçümü de telefonda durur. Yalnız sen '
-          '"Gönder"e dokunup bir yer seçersen paylaşılır.',
+      dil('Test notların', 'Your test notes'),
+      dil(
+        'Geri bildirimlerin ve mola ölçümü de telefonda durur. Yalnız sen '
+            '"Gönder"e dokunup bir yer seçersen paylaşılır.',
+        'Your reports and the break measurement also stay on the phone. They are shared only if you tap "Send" and choose a place.',
+      ),
     ),
   ];
 
@@ -428,7 +511,7 @@ class GizlilikEkrani extends StatelessWidget {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Gizlilik')),
+      appBar: AppBar(title: Text(dil('Gizlilik', 'Privacy'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [

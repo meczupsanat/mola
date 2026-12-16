@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/mekan.dart';
+import '../dil.dart';
 
 /// Uygulama arka plandayken "yanındasın" bildirimini gösteren servis.
 abstract class Bildirimci {
@@ -31,9 +32,11 @@ const radarYuku = 'radar';
 const oneriYuku = 'oneri';
 
 /// Varış bildiriminin cümlesi (Müslüm'ün sözleriyle).
-String varisCumlesi(int sayi) =>
-    'Gerçek dünyaya geri dön ve keşfetmeye başla. '
-    'Çevrende $sayi MOLA yeri seni bekliyor.';
+String varisCumlesi(int sayi) => dil(
+  'Gerçek dünyaya geri dön ve keşfetmeye başla. '
+      'Çevrende $sayi MOLA yeri seni bekliyor.',
+  'Come back to the real world and start exploring. $sayi MOLA places around you are waiting.',
+);
 
 /// Varış bildirimine dokunulunca gelen yük.
 const varisYuku = 'varis';
@@ -43,43 +46,52 @@ class CihazBildirimci implements Bildirimci {
   final _eklenti = FlutterLocalNotificationsPlugin();
   bool _hazir = false;
 
-  static const _kanal = AndroidNotificationDetails(
+  static final _kanal = AndroidNotificationDetails(
     'mola-yakin',
-    'Yakındaki hikâyeler',
-    channelDescription: 'Bir kültür noktasının 50 metre yakınına gelince',
+    dil('Yakındaki hikâyeler', 'Nearby stories'),
+    channelDescription: dil(
+      'Bir kültür noktasının 50 metre yakınına gelince',
+      'When you are within 50 metres of a cultural spot',
+    ),
     importance: Importance.high,
     priority: Priority.high,
     enableVibration: true,
     category: AndroidNotificationCategory.recommendation,
   );
 
-  static const _varisKanali = AndroidNotificationDetails(
+  static final _varisKanali = AndroidNotificationDetails(
     'mola-varis',
-    'Varış',
-    channelDescription:
-        'Başka bir harita uygulamasıyla gidilen hedefe varınca, bir kez',
+    dil('Varış', 'Arrival'),
+    channelDescription: dil(
+      'Başka bir harita uygulamasıyla gidilen hedefe varınca, bir kez',
+      'Once, when you reach a destination you went to with another maps app',
+    ),
     importance: Importance.high,
     priority: Priority.high,
     enableVibration: true,
     category: AndroidNotificationCategory.navigation,
   );
 
-  static const _karsilamaKanali = AndroidNotificationDetails(
+  static final _karsilamaKanali = AndroidNotificationDetails(
     'mola-karsilama',
-    'Karşılama',
-    channelDescription:
-        'Radarındaki yerlerin şehrine gelince ya da favori bir yerin '
-        'semtine aylar sonra dönünce',
+    dil('Karşılama', 'Welcome'),
+    channelDescription: dil(
+      'Radarındaki yerlerin şehrine gelince ya da favori bir yerin '
+          'semtine aylar sonra dönünce',
+      'When you arrive in the city of places on your radar, or return to a favourite neighbourhood months later',
+    ),
     importance: Importance.defaultImportance,
     priority: Priority.defaultPriority,
     category: AndroidNotificationCategory.recommendation,
   );
 
-  static const _oneriKanali = AndroidNotificationDetails(
+  static final _oneriKanali = AndroidNotificationDetails(
     'mola-oneri',
-    'Yürüyüş önerisi',
-    channelDescription:
-        'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez',
+    dil('Yürüyüş önerisi', 'Walk suggestion'),
+    channelDescription: dil(
+      'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez',
+      'Once, with nearby places, when you stay in one spot for a long time',
+    ),
     importance: Importance.defaultImportance,
     priority: Priority.defaultPriority,
     category: AndroidNotificationCategory.recommendation,
@@ -118,9 +130,9 @@ class CihazBildirimci implements Bildirimci {
     try {
       await _eklenti.show(
         id: m.id.hashCode & 0x7fffffff,
-        title: '${m.ad} yanındasın',
-        body: 'Hikâyesini dinlemek için dokun.',
-        notificationDetails: const NotificationDetails(android: _kanal),
+        title: dil('${m.ad} yanındasın', 'You are next to ${m.ad}'),
+        body: dil('Hikâyesini dinlemek için dokun.', 'Tap to hear its story.'),
+        notificationDetails: NotificationDetails(android: _kanal),
         payload: m.id,
       );
     } catch (_) {}
@@ -132,9 +144,9 @@ class CihazBildirimci implements Bildirimci {
     try {
       await _eklenti.show(
         id: 7,
-        title: 'Varmak üzeresin: $hedefAd',
+        title: dil('Varmak üzeresin: $hedefAd', 'Almost there: $hedefAd'),
         body: varisCumlesi(sayi),
-        notificationDetails: const NotificationDetails(android: _varisKanali),
+        notificationDetails: NotificationDetails(android: _varisKanali),
         payload: varisYuku,
       );
     } catch (_) {}
@@ -177,9 +189,7 @@ class CihazBildirimci implements Bildirimci {
         id: yuk == radarYuku ? 9 : 10,
         title: baslik,
         body: govde,
-        notificationDetails: const NotificationDetails(
-          android: _karsilamaKanali,
-        ),
+        notificationDetails: NotificationDetails(android: _karsilamaKanali),
         payload: yuk,
       );
     } catch (_) {}

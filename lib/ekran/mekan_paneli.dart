@@ -10,6 +10,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'mekan_detay.dart';
 import 'sesli_kapsul.dart';
+import '../dil.dart';
 
 /// Pine dokununca alttan açılan, sürüklenebilir önizleme kartı.
 Future<void> mekanPaneliAc(
@@ -152,7 +153,7 @@ class MekanPaneli extends StatelessWidget {
                     ),
                     const Spacer(),
                     IconButton(
-                      tooltip: 'Kapat',
+                      tooltip: dil('Kapat', 'Close'),
                       visualDensity: VisualDensity.compact,
                       onPressed: kapat,
                       icon: const Icon(
@@ -174,7 +175,10 @@ class MekanPaneli extends StatelessWidget {
                   children: [
                     if (m != null)
                       Text(
-                        '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk yürüme',
+                        dil(
+                          '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk yürüme',
+                          '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} min walk',
+                        ),
                         style: const TextStyle(color: MolaRenk.metinIkincil),
                       ),
                     if (mekan.puan != null)
@@ -218,7 +222,7 @@ class MekanPaneli extends StatelessWidget {
                       child: FilledButton.icon(
                         onPressed: kesfet,
                         icon: const Icon(Icons.directions_walk),
-                        label: const Text('Beni oraya götür'),
+                        label: Text(dil('Beni oraya götür', 'Take me there')),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -233,8 +237,8 @@ class MekanPaneli extends StatelessWidget {
                       ),
                       label: Text(
                         listelerim.rotadaMi(mekan.id)
-                            ? 'Rotamda'
-                            : 'Rotama ekle',
+                            ? dil('Rotamda', 'On my route')
+                            : dil('Rotama ekle', 'Add to my route'),
                       ),
                     ),
                   ],
@@ -249,14 +253,14 @@ class MekanPaneli extends StatelessWidget {
                           Icons.headphones,
                           color: MolaRenk.altin,
                         ),
-                        label: const Text('Dinle'),
+                        label: Text(dil('Dinle', 'Listen')),
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: OutlinedButton(
                         onPressed: detay,
-                        child: const Text('Detayları gör'),
+                        child: Text(dil('Detayları gör', 'See details')),
                       ),
                     ),
                   ],
@@ -273,7 +277,11 @@ class MekanPaneli extends StatelessWidget {
                         radar ? Icons.radar : Icons.add_location_alt,
                         size: 18,
                       ),
-                      label: Text(radar ? 'Radarımda' : 'Radarıma ekle'),
+                      label: Text(
+                        radar
+                            ? dil('Radarımda', 'On my radar')
+                            : dil('Radarıma ekle', 'Add to my radar'),
+                      ),
                       style: TextButton.styleFrom(
                         foregroundColor: radar
                             ? MolaRenk.zumrut
@@ -289,7 +297,11 @@ class MekanPaneli extends StatelessWidget {
                             : Icons.check_circle_outline,
                         size: 18,
                       ),
-                      label: Text(ugradi ? 'Uğradın' : 'Uğradım'),
+                      label: Text(
+                        ugradi
+                            ? dil('Uğradın', 'Visited')
+                            : dil('Uğradım', 'I was here'),
+                      ),
                       style: TextButton.styleFrom(
                         foregroundColor: ugradi
                             ? MolaRenk.zumrut
@@ -300,7 +312,9 @@ class MekanPaneli extends StatelessWidget {
                       key: const ValueKey('gitmek-istemiyorum'),
                       onPressed: gizle,
                       icon: const Icon(Icons.block, size: 18),
-                      label: const Text('Gitmek istemiyorum'),
+                      label: Text(
+                        dil('Gitmek istemiyorum', 'I don\'t want to go'),
+                      ),
                       style: TextButton.styleFrom(
                         foregroundColor: MolaRenk.metinIkincil,
                       ),
@@ -345,8 +359,14 @@ class ZiyaretBilgisi extends StatelessWidget {
         satir(
           Icons.schedule,
           mekan.gezmeSuresiDk == null
-              ? 'Yaklaşık ${mekan.gezmeSuresi} dk gezilir (tahmini)'
-              : 'Yaklaşık ${mekan.gezmeSuresi} dk gezilir',
+              ? dil(
+                  'Yaklaşık ${mekan.gezmeSuresi} dk gezilir (tahmini)',
+                  'About ${mekan.gezmeSuresi} min to visit (estimate)',
+                )
+              : dil(
+                  'Yaklaşık ${mekan.gezmeSuresi} dk gezilir',
+                  'About ${mekan.gezmeSuresi} min to visit',
+                ),
         ),
         if (mekan.ucret != null)
           satir(Icons.confirmation_number_outlined, mekan.ucret!),
@@ -356,10 +376,19 @@ class ZiyaretBilgisi extends StatelessWidget {
           satir(
             Icons.help_outline,
             mekan.ucret == null && mekan.erisilebilirlik == null
-                ? 'Ücret ve erişim bilgisi henüz doğrulanmadı.'
+                ? dil(
+                    'Ücret ve erişim bilgisi henüz doğrulanmadı.',
+                    'Fee and access info not verified yet.',
+                  )
                 : mekan.ucret == null
-                ? 'Ücret bilgisi henüz doğrulanmadı.'
-                : 'Erişim bilgisi henüz doğrulanmadı.',
+                ? dil(
+                    'Ücret bilgisi henüz doğrulanmadı.',
+                    'Fee info not verified yet.',
+                  )
+                : dil(
+                    'Erişim bilgisi henüz doğrulanmadı.',
+                    'Access info not verified yet.',
+                  ),
           ),
       ],
     );

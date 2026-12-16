@@ -1,14 +1,18 @@
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../dil.dart';
+
 /// MOLA'nın kendisi çizmediği uzun yol türleri. Bunlar için aynı hedef
 /// telefonun harita uygulamasında açılır; varınca MOLA haber verir.
 enum DisUlasim {
-  toplu('Toplu taşıma', 'transit'),
-  araba('Araba', 'driving');
+  toplu('Toplu taşıma', 'transit', 'Public transport'),
+  araba('Araba', 'driving', 'Car');
 
-  const DisUlasim(this.etiket, this.googleAdi);
-  final String etiket;
+  const DisUlasim(this._etiket, this.googleAdi, this._etiketEn);
+  final String _etiket;
+  final String _etiketEn;
+  String get etiket => dil(_etiket, _etiketEn);
   final String googleAdi;
 }
 

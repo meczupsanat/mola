@@ -15,9 +15,11 @@ import 'servis/liste_deposu.dart';
 import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
+import 'dil.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dilAyari.yukle();
   runApp(
     MolaUygulamasi(
       konumKaynagi: CihazKonumKaynagi(),
@@ -135,6 +137,14 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
 
   @override
   Widget build(BuildContext context) {
+    // Dil değişince bütün ekranlar yeni dille yeniden çizilir.
+    return ValueListenableBuilder<Dil>(
+      valueListenable: dilAyari,
+      builder: (context, _, _) => _uygulama(),
+    );
+  }
+
+  Widget _uygulama() {
     return MaterialApp(
       title: 'MOLA',
       debugShowCheckedModeBanner: false,

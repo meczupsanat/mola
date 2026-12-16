@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../dil.dart';
+
 /// Yürüdükçe ve keşfettikçe biriken MOLA puanı. İleride anlaşmalı mola
 /// noktalarında hediye ve indirime dönüşecek; V1'de yalnız birikir.
 class Puanlar extends ChangeNotifier {
@@ -45,22 +47,25 @@ class Puanlar extends ChangeNotifier {
         ayniGun(ilk.zaman, simdi)) {
       _kayitlar[0] = PuanKaydi(
         tur: PuanTuru.yuruyus,
-        aciklama: 'Yürüyüş',
+        aciklama: dil('Yürüyüş', 'Walk'),
         puan: ilk.puan + kazanilan,
         zaman: simdi,
       );
       _toplam += kazanilan;
       _degisti();
     } else {
-      _ekle(PuanTuru.yuruyus, 'Yürüyüş', kazanilan);
+      _ekle(PuanTuru.yuruyus, dil('Yürüyüş', 'Walk'), kazanilan);
     }
   }
 
   void ugrama(String yerAdi) => _ekle(PuanTuru.ugrama, yerAdi, ugramaPuani);
 
   /// Önerilen yeri gezip oturduğun yere dönünce.
-  void oneriTamam(String yerAdi) =>
-      _ekle(PuanTuru.oneri, 'Önerilen yürüyüş: $yerAdi', oneriPuani);
+  void oneriTamam(String yerAdi) => _ekle(
+    PuanTuru.oneri,
+    dil('Önerilen yürüyüş: $yerAdi', 'Suggested walk: $yerAdi'),
+    oneriPuani,
+  );
 
   void _ekle(PuanTuru tur, String aciklama, int puan) {
     _toplam += puan;
