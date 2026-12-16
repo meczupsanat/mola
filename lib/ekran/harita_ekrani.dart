@@ -70,6 +70,9 @@ const double varisMesafesi = 200;
 /// Varınca çevrede MOLA yeri aranan ve çitin açıldığı mesafe.
 const double varisCevresi = 1000;
 
+/// Rotam'daki bir durağa bu kadar yaklaşınca durak tamamlanmış sayılır.
+const double durakMesafesi = 50;
+
 /// Rotaya bu kadar yakın MOLA yerleri "yol üstünde" sayılır.
 const double yolUstuEsigi = 150;
 
@@ -148,6 +151,27 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Başka bir harita uygulamasıyla gidilen hedef; yaklaşınca bir kez haber
   /// verilir, sonra boşalır.
   RotaHedefi? _varisBekleyen;
+
+  /// Rotam'a başlanınca durakların kimlikleri ve şu anki durak.
+  List<String>? _rotaYuruyusu;
+  int _durak = 0;
+
+  Mekan? _mekanBul(String id) {
+    for (final m in widget.mekanlar) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  /// Rotada henüz gidilmemiş duraklar (şu anki dahil).
+  List<Mekan> get _kalanDuraklar {
+    final y = _rotaYuruyusu;
+    if (y == null) return const [];
+    return [for (final id in y.skip(_durak)) ?_mekanBul(id)];
+  }
+
+  RotaHedefi _hedefi(Mekan m) =>
+      RotaHedefi(ad: m.ad, konum: m.konum, mekanId: m.id);
 
   /// Aramaya yazılana uyan adresler.
   List<Adres> _adresler = const [];
@@ -297,6 +321,60 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (hedef != null && metreArasi(k, hedef.konum) <= varisMesafesi) {
       _varildi(hedef);
     }
+    final durak = _kalanDuraklar.firstOrNull;
+    if (durak != null &&
+        _varisBekleyen == null &&
+        metreArasi(k, durak.konum) <= durakMesafesi) {
+      _durakTamam(durak);
+    }
+  }
+
+  /// Rotam'a başla: duraklar sırayla; ilk durağa yol tarifi açılır.
+  void _rotamaBasla() {
+    final duraklar = [
+      for (final id in widget.listelerim.rotam)
+        if (_mekanBul(id) case final m?)
+          if (!widget.listelerim.istenmiyorMu(m.id)) m,
+    ];
+    if (duraklar.isEmpty) return;
+    setState(() {
+      _rotaYuruyusu = [for (final m in duraklar) m.id];
+      _durak = 0;
+      _gozAtilan = null;
+    });
+    _rotayaBasla(_hedefi(duraklar.first));
+  }
+
+  /// Duraga gelindi: sıradakine geçilir, son duraksa rota biter.
+  void _durakTamam(Mekan durak) {
+    final kalan = _kalanDuraklar;
+    final sonraki = kalan.length > 1 ? kalan[1] : null;
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('durak-tamam'),
+          content: Text(
+            sonraki == null
+                ? '${durak.ad}: rotanı tamamladın. Afiyetle, keyifle.'
+                : '${durak.ad} tamam. Sıradaki durak: ${sonraki.ad}.',
+          ),
+          duration: const Duration(seconds: 5),
+        ),
+      );
+    }
+    _sonrakiDurak();
+  }
+
+  void _sonrakiDurak() {
+    final y = _rotaYuruyusu;
+    if (y == null) return;
+    final kalan = _kalanDuraklar;
+    if (kalan.length <= 1) {
+      _rotayiKapat();
+      return;
+    }
+    setState(() => _durak = y.indexOf(kalan[1].id));
+    _rotayaBasla(_hedefi(kalan[1]));
   }
 
   /// Başka bir harita uygulamasıyla gidilen hedefe yaklaşınca bir kez:
@@ -323,7 +401,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   /// Varınca: rota kapanır, çit kullanıcının çevresine 1 km açılır.
+  /// Rotam yürünüyorsa rota kapanmaz; o durağa yürüyüş tarifi açılır.
   void _varisGorunumu() {
+    final durak = _kalanDuraklar.firstOrNull;
+    if (durak != null) {
+      setState(() {
+        _yaricap = varisCevresi;
+        _elleNokta = null;
+        _gozAtilan = null;
+      });
+      _rotayaBasla(_hedefi(durak), tur: UlasimTuru.yuruyus);
+      return;
+    }
     setState(() {
       _rotaHedefi = null;
       _yol = null;
@@ -523,6 +612,106 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  /// Rotam: durakları sürükleyerek sırala, çıkar, en kısa sıraya diz,
+  /// başla.
+  void _rotamiGoster() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => ListenableBuilder(
+        listenable: widget.listelerim,
+        builder: (ctx, _) {
+          final duraklar = [
+            for (final id in widget.listelerim.rotam) ?_mekanBul(id),
+          ];
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    title: Text(
+                      'Rotam',
+                      style: Theme.of(ctx).textTheme.titleLarge,
+                    ),
+                    subtitle: Text(
+                      duraklar.isEmpty
+                          ? 'Bir yerin kartındaki "Rotama ekle" ile durak ekle.'
+                          : '${duraklar.length} durak. Sıralamak için '
+                                'basılı tutup sürükle.',
+                    ),
+                  ),
+                  Flexible(
+                    child: ReorderableListView(
+                      shrinkWrap: true,
+                      buildDefaultDragHandles: true,
+                      onReorderItem: (eski, yeni) {
+                        final sira = [for (final m in duraklar) m.id];
+                        sira.insert(yeni, sira.removeAt(eski));
+                        widget.listelerim.rotaSirasi(sira);
+                      },
+                      children: [
+                        for (var i = 0; i < duraklar.length; i++)
+                          ListTile(
+                            key: ValueKey('rotam-${duraklar[i].id}'),
+                            leading: CircleAvatar(
+                              radius: 14,
+                              backgroundColor: MolaRenk.altin,
+                              child: Text(
+                                '${i + 1}',
+                                style: const TextStyle(
+                                  color: MolaRenk.zemin,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            title: Text(duraklar[i].ad),
+                            subtitle: Text(duraklar[i].tur.etiket),
+                            trailing: IconButton(
+                              key: ValueKey('rotadan-cikar-${duraklar[i].id}'),
+                              tooltip: 'Rotadan çıkar',
+                              icon: const Icon(Icons.remove_circle_outline),
+                              onPressed: () => widget.listelerim.rotaDegistir(
+                                duraklar[i].id,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (duraklar.length > 1)
+                    TextButton.icon(
+                      key: const ValueKey('rota-sirala'),
+                      onPressed: () => widget.listelerim.rotaSirasi([
+                        for (final m in enKisaSira(_merkez, duraklar)) m.id,
+                      ]),
+                      icon: const Icon(Icons.route),
+                      label: const Text('En kısa sıraya diz'),
+                    ),
+                  if (duraklar.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: FilledButton.icon(
+                        key: const ValueKey('rotama-basla'),
+                        onPressed: () {
+                          Navigator.of(ctx).pop();
+                          _rotamaBasla();
+                        },
+                        icon: const Icon(Icons.flag),
+                        label: const Text('Rotama başla'),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   void _gizlenenleriGoster() {
     showModalBottomSheet<void>(
       context: context,
@@ -652,6 +841,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _yol = null;
     _yolAraniyor = false;
     _varisBekleyen = null;
+    _rotaYuruyusu = null;
+    _durak = 0;
   });
 
   void _aramaDegisti(String yazi) {
@@ -743,16 +934,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               )
               // Başlangıçta zaten yanında olduğun yerler "yol üstü" sayılmaz.
               .where((m) => metreArasi(rotaBaslangici, m.konum) > varisMesafesi)
+              // Rotam'ın kendi durakları da yol üstü listesine girmez.
+              .where((m) => !(_rotaYuruyusu?.contains(m.id) ?? false))
               .toList();
+    final kalanDuraklar = _kalanDuraklar;
     final gorunenler = [
       ...cevredekiler,
-      for (final m in yolUstu)
+      // Bir yer hem durak hem yol üstü olabilir; bir kez eklenir.
+      for (final m in {
+        for (final m in [...kalanDuraklar, ...yolUstu]) m.id: m,
+      }.values)
         if (!cevredekiler.any((y) => y.mekan.id == m.id))
           YakinMekan(m, _merkez == null ? -1 : metreArasi(_merkez!, m.konum)),
     ];
     final bolgeBos =
         _uzaktan && !_istenenler.any((m) => _bolge.iceriyorMu(m.konum));
-    final cevreBos = !_uzaktan && !_aramaVar && cevredekiler.isEmpty;
+    final cevreBos =
+        !_uzaktan && !_aramaVar && rota == null && cevredekiler.isEmpty;
     final ust = MediaQuery.paddingOf(context).top;
     return Scaffold(
       body: Stack(
@@ -784,6 +982,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 if (rota != null)
                   PolylineLayer(
                     polylines: [
+                      // Rotam'ın sonraki durakları soluk kesik çizgiyle.
+                      if (kalanDuraklar.length > 1)
+                        Polyline(
+                          points: [for (final m in kalanDuraklar) m.konum],
+                          color: MolaRenk.altin.withValues(alpha: 0.45),
+                          strokeWidth: 3,
+                          pattern: StrokePattern.dashed(segments: const [6, 8]),
+                        ),
                       if (_yol != null)
                         Polyline(
                           points: rotaCizgisi,
@@ -978,10 +1184,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   gizlenenler: _gizlenenleriGoster,
                 ),
                 const SizedBox(height: 10),
-                _BolgeDugmesi(
-                  bolge: _uzaktan ? _bolge : null,
-                  elleMi: !_uzaktan && _elleNokta != null,
-                  onTap: _bolgeleriGoster,
+                Row(
+                  children: [
+                    Flexible(
+                      child: _BolgeDugmesi(
+                        bolge: _uzaktan ? _bolge : null,
+                        elleMi: !_uzaktan && _elleNokta != null,
+                        onTap: _bolgeleriGoster,
+                      ),
+                    ),
+                    if (widget.listelerim.rotam.isNotEmpty) ...[
+                      const SizedBox(width: 8),
+                      _RotamDugmesi(
+                        durakSayisi: widget.listelerim.rotam.length,
+                        onTap: _rotamiGoster,
+                      ),
+                    ],
+                  ],
                 ),
                 const SizedBox(height: 8),
                 CamKutu(
@@ -1260,6 +1479,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ? null
                     : (t) => _disHaritayaGec(rota, t),
                 varisBekleniyor: _varisBekleyen == rota,
+                durakBilgisi: _rotaYuruyusu == null
+                    ? null
+                    : 'Rotam · durak ${_durak + 1}/${_rotaYuruyusu!.length}',
+                sonrakiDurak: kalanDuraklar.length > 1 ? _sonrakiDurak : null,
                 kapat: _rotayiKapat,
               ),
             )
@@ -1389,7 +1612,15 @@ class _RotaKarti extends StatelessWidget {
     required this.disHaritaya,
     required this.varisBekleniyor,
     required this.kapat,
+    this.durakBilgisi,
+    this.sonrakiDurak,
   });
+
+  /// Rotam yürünüyorsa "Rotam · durak 2/5".
+  final String? durakBilgisi;
+
+  /// Şu anki durağı atlayıp sıradakine geçer; son duraksa boş.
+  final VoidCallback? sonrakiDurak;
   final RotaHedefi hedef;
 
   /// Rotanın yakınından geçtiği MOLA yerleri, yoldaki sırasıyla.
@@ -1442,6 +1673,12 @@ class _RotaKarti extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    if (durakBilgisi != null)
+                      Text(
+                        durakBilgisi!,
+                        key: const ValueKey('durak-bilgisi'),
+                        style: const TextStyle(color: MolaRenk.altin),
+                      ),
                     Text(
                       'Rota: ${hedef.ad}',
                       style: yazi.titleLarge?.copyWith(fontSize: 22),
@@ -1541,6 +1778,16 @@ class _RotaKarti extends StatelessWidget {
               ],
             ),
           ],
+          if (sonrakiDurak != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const ValueKey('sonraki-durak'),
+                onPressed: sonrakiDurak,
+                icon: const Icon(Icons.skip_next),
+                label: const Text('Bu durağı atla'),
+              ),
+            ),
           if (varisBekleniyor) ...[
             const SizedBox(height: 6),
             const Text(
@@ -1620,6 +1867,42 @@ class _AdresKarti extends StatelessWidget {
             onPressed: kapat,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Rotam'da durak varken görünen, dokununca Rotam'ı açan düğme.
+class _RotamDugmesi extends StatelessWidget {
+  const _RotamDugmesi({required this.durakSayisi, required this.onTap});
+  final int durakSayisi;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: const ValueKey('rotam'),
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: CamKutu(
+          dolgu: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.route, size: 18, color: MolaRenk.altin),
+              const SizedBox(width: 6),
+              Text(
+                'Rotam · $durakSayisi',
+                style: const TextStyle(
+                  color: MolaRenk.metin,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

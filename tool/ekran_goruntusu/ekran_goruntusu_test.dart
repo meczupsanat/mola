@@ -14,6 +14,7 @@ import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/ses_kontrol.dart';
 import 'package:mola/servis/harita_devri.dart';
+import 'package:mola/servis/liste_deposu.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/tema.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
@@ -127,6 +128,7 @@ void main() {
     WidgetTester t, {
     LatLng konum = _kale,
     YolServisi? yolServisi,
+    ListeDeposu? listeDeposu,
   }) async {
     telefon(t);
     await t.pumpWidget(
@@ -136,6 +138,7 @@ void main() {
         saat: () => DateTime(2026, 12, 15, 21),
         yolServisi: yolServisi,
         haritaDevri: _BosDevir(),
+        listeDeposu: listeDeposu,
       ),
     );
     await t.pump();
@@ -295,5 +298,30 @@ void main() {
     await t.tap(find.byKey(const ValueKey('dis-toplu')));
     await t.pumpAndSettle();
     await cek(t, '13_varis_bekleniyor');
+  });
+
+  testWidgets('14 Rotam', (t) async {
+    final depo = BellekListeDeposu()
+      ..veri['rota'] = [
+        'gaziantep-kalesi',
+        'bayazhan-kent-muzesi',
+        'zincirli-bedesten',
+        'mutfak-sanatlari-merkezi',
+      ];
+    await uygulama(
+      t,
+      konum: const LatLng(37.0390, 37.3170),
+      yolServisi: _OrnekYolServisi(),
+      listeDeposu: depo,
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('rotam')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('rota-sirala')));
+    await t.pumpAndSettle();
+    await cek(t, '14_rotam');
+    await t.tap(find.byKey(const ValueKey('rotama-basla')));
+    await t.pumpAndSettle();
+    await cek(t, '15_rotam_ilk_durak');
   });
 }

@@ -64,4 +64,18 @@ void main() {
     await ucuncu.yukle();
     expect(ucuncu.istenmiyorMu('muze'), isFalse);
   });
+
+  test('Rotam sırasıyla saklanır; istenmeyen yer rotadan düşer', () async {
+    final depo = BellekListeDeposu();
+    Listelerim(depo: depo)
+      ..rotaDegistir('kale')
+      ..rotaDegistir('bedesten')
+      ..rotaDegistir('muze')
+      ..rotaSirasi(['muze', 'kale', 'bedesten'])
+      ..istenmeyeneEkle('kale');
+    await Future<void>.delayed(Duration.zero);
+    final yeni = Listelerim(depo: depo);
+    await yeni.yukle();
+    expect(yeni.rotam, ['muze', 'bedesten']);
+  });
 }

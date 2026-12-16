@@ -92,3 +92,26 @@ List<Mekan> yolUstundekiler(
   bulunan.sort((a, b) => a.$2.compareTo(b.$2));
   return [for (final b in bulunan) b.$1];
 }
+
+/// Durakları [bas] noktasından başlayarak hep en yakın bir sonrakine
+/// giderek sıralar. [bas] boşsa ilk durak yerinde kalır.
+List<Mekan> enKisaSira(LatLng? bas, List<Mekan> duraklar) {
+  final kalan = [...duraklar];
+  final sonuc = <Mekan>[];
+  var nerede = bas;
+  if (nerede == null && kalan.isNotEmpty) {
+    sonuc.add(kalan.removeAt(0));
+    nerede = sonuc.first.konum;
+  }
+  while (kalan.isNotEmpty) {
+    final burasi = nerede!;
+    kalan.sort(
+      (a, b) =>
+          metreArasi(burasi, a.konum).compareTo(metreArasi(burasi, b.konum)),
+    );
+    final m = kalan.removeAt(0);
+    sonuc.add(m);
+    nerede = m.konum;
+  }
+  return sonuc;
+}

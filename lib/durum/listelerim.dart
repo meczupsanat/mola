@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../servis/liste_deposu.dart';
 
-/// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler ve
-/// Gitmek İstemiyorum. Depo verilirse her değişiklik telefona yazılır ve
+/// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler,
+/// Gitmek İstemiyorum ve Rotam (sıralı duraklar). Depo verilirse her değişiklik telefona yazılır ve
 /// [yukle] ile geri okunur.
 class Listelerim extends ChangeNotifier {
   Listelerim({this.depo});
@@ -13,6 +13,31 @@ class Listelerim extends ChangeNotifier {
   final Set<String> _favori = {};
   final Set<String> _radar = {};
   final Set<String> _istenmeyen = {};
+
+  /// Önceden hazırlanan rotanın durakları, gidiş sırasıyla.
+  final List<String> _rota = [];
+
+  bool rotadaMi(String id) => _rota.contains(id);
+  List<String> get rotam => List.unmodifiable(_rota);
+
+  /// Rotada yoksa sona ekler, varsa çıkarır.
+  void rotaDegistir(String id) {
+    if (!_rota.remove(id)) _rota.add(id);
+    notifyListeners();
+  }
+
+  /// Durakların yeni sırası (sürükleyerek ya da "en kısa sıra" ile).
+  void rotaSirasi(List<String> sira) {
+    _rota
+      ..clear()
+      ..addAll(sira);
+    notifyListeners();
+  }
+
+  void rotayiTemizle() {
+    _rota.clear();
+    notifyListeners();
+  }
 
   bool favorideMi(String id) => _favori.contains(id);
   bool radardaMi(String id) => _radar.contains(id);
@@ -34,15 +59,20 @@ class Listelerim extends ChangeNotifier {
     _radar.addAll(okunan['radar'] ?? const []);
     _istenmeyen.addAll(okunan['istenmeyen'] ?? const []);
     _radar.removeAll(_istenmeyen);
+    for (final id in okunan['rota'] ?? const <String>[]) {
+      if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
+    }
     notifyListeners();
   }
 
   void _kaydet() {
     final d = depo;
     if (d == null) return;
-    d.yaz('favori', _favori);
-    d.yaz('radar', _radar);
-    d.yaz('istenmeyen', _istenmeyen);
+    List<String> sirali(Set<String> s) => s.toList()..sort();
+    d.yaz('favori', sirali(_favori));
+    d.yaz('radar', sirali(_radar));
+    d.yaz('istenmeyen', sirali(_istenmeyen));
+    d.yaz('rota', List.of(_rota));
   }
 
   @override
@@ -66,6 +96,7 @@ class Listelerim extends ChangeNotifier {
   void istenmeyeneEkle(String id) {
     _istenmeyen.add(id);
     _radar.remove(id);
+    _rota.remove(id);
     notifyListeners();
   }
 

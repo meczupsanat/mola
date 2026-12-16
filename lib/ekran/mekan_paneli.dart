@@ -205,10 +205,32 @@ class MekanPaneli extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 20),
-                FilledButton.icon(
-                  onPressed: kesfet,
-                  icon: const Icon(Icons.directions_walk),
-                  label: const Text('Beni oraya götür'),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: kesfet,
+                        icon: const Icon(Icons.directions_walk),
+                        label: const Text('Beni oraya götür'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    OutlinedButton.icon(
+                      key: const ValueKey('panel-rota'),
+                      onPressed: () => listelerim.rotaDegistir(mekan.id),
+                      icon: Icon(
+                        listelerim.rotadaMi(mekan.id)
+                            ? Icons.playlist_add_check
+                            : Icons.playlist_add,
+                        color: MolaRenk.altin,
+                      ),
+                      label: Text(
+                        listelerim.rotadaMi(mekan.id)
+                            ? 'Rotamda'
+                            : 'Rotama ekle',
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 10),
                 Row(

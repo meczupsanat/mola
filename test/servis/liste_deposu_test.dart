@@ -6,10 +6,12 @@ void main() {
   test('cihaz deposu yazdığını geri okur', () async {
     SharedPreferences.setMockInitialValues({});
     final depo = CihazListeDeposu();
-    await depo.yaz('favori', {'kale', 'bedesten'});
-    await depo.yaz('istenmeyen', {});
+    await depo.yaz('favori', ['bedesten', 'kale']);
+    await depo.yaz('istenmeyen', []);
+    await depo.yaz('rota', ['kale', 'bedesten']);
     final okunan = await depo.oku();
     expect(okunan['favori'], ['bedesten', 'kale']);
     expect(okunan['istenmeyen'], isEmpty);
+    expect(okunan['rota'], ['kale', 'bedesten']);
   });
 }

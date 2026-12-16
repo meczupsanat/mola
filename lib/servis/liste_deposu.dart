@@ -4,7 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Favorilerim, Radarım ve Gitmek İstemiyorum aynen geri gelir.
 abstract class ListeDeposu {
   Future<Map<String, List<String>>> oku();
-  Future<void> yaz(String liste, Set<String> kimlikler);
+
+  /// Sıra korunur (Rotam'ın durak sırası için).
+  Future<void> yaz(String liste, List<String> kimlikler);
 }
 
 /// Telefonun kendi hafızası (SharedPreferences). Hesap gerekmez, veri
@@ -22,9 +24,9 @@ class CihazListeDeposu implements ListeDeposu {
   }
 
   @override
-  Future<void> yaz(String liste, Set<String> kimlikler) async {
+  Future<void> yaz(String liste, List<String> kimlikler) async {
     final t = await SharedPreferences.getInstance();
-    await t.setStringList('$_onEk$liste', kimlikler.toList()..sort());
+    await t.setStringList('$_onEk$liste', kimlikler);
   }
 }
 
@@ -38,7 +40,7 @@ class BellekListeDeposu implements ListeDeposu {
   };
 
   @override
-  Future<void> yaz(String liste, Set<String> kimlikler) async {
-    veri[liste] = kimlikler.toList()..sort();
+  Future<void> yaz(String liste, List<String> kimlikler) async {
+    veri[liste] = List.of(kimlikler);
   }
 }
