@@ -630,6 +630,33 @@ final List<Mekan> gaziantepEkleri = [
     ),
   ),
   Mekan(
+    id: 'firik-by-acioglu',
+    ad: 'Firik by Acıoğlu',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.060187, 37.376313),
+    ozet:
+        'Bey Mahallesi\'nde 130 yılı aşkın bir taş konakta, Gaziantep\'in '
+        'ilk Michelin yıldızlı restoranı.',
+    hikaye:
+        'Acıoğlu ailesi 1961\'den beri Gaziantep\'te lokantacılık yapıyor. '
+        'Firik, Bey Mahallesi\'ndeki 130 yılı aşkın bir taş konakta, şef '
+        'Kadir Boyacı\'nın mutfağıyla Antep yemeklerini yeniden yorumlar; '
+        'Bey Kebabı ve incirli humus bilinen tabaklarıdır. Michelin Türkiye '
+        '2027 rehberinde, Aralık 2026\'da Gaziantep\'in ilk Michelin '
+        'yıldızını aldı.',
+    kaynak:
+        'Oggusto (Kadir Boyacı röportajı); ViaMichelin; Haberkenti, '
+        '3 Aralık 2026; konum Müslüm\'ün paylaştığı harita kaydı',
+    erisilebilirlik: 'Girişi tekerlekli sandalyeye uygun.',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
     id: 'elmacipazari-gulluoglu',
     ad: 'Elmacıpazarı Güllüoğlu',
     tur: MekanTuru.molaNoktasi,
