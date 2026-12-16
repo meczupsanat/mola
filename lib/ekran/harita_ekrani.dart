@@ -15,6 +15,7 @@ import '../servis/bildirim.dart';
 import '../servis/harita_devri.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/hareket.dart';
+import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/mesafe.dart';
@@ -105,7 +106,11 @@ class HaritaEkrani extends StatefulWidget {
     this.testNotlari,
     this.paylas,
     this.tanitimVar = false,
+    this.karsilama,
   });
+
+  /// Radar karşılaması ve müdavim hatırlatıcısı; boşsa bellekte tutulur.
+  final Karsilama? karsilama;
 
   /// Geri bildirim ve masa kalkış ölçümü; boşsa ekran kendi notlarını tutar.
   final TestNotlari? testNotlari;
@@ -180,6 +185,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   LatLng? _oneriBaslangici;
   DateTime? _oneriZamani;
   String? _gezilenOneri;
+
+  late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
+  (PilotBolge, List<Mekan>)? _radarKarsilama;
 
   // Masa kalkış ölçümü: mola başlayınca oturulan yer ve zaman.
   bool _molaOlcumu = false;
@@ -349,6 +357,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       const Duration(minutes: 1),
       (_) => _hareketsizlikKontrol(),
     );
+    if (widget.karsilama == null) _karsilama.yukle();
     _konumuBaslat();
   }
 
@@ -454,6 +463,73 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     _oneriDonusu(k, simdi);
     _hareketsizlikKontrol();
+    _karsilamaKontrol(k, simdi);
+  }
+
+  /// Radarındaki yerlerin şehrine gelince ve aylar sonra favori bir yerin
+  /// semtine dönünce birer kez haber verir.
+  void _karsilamaKontrol(LatLng k, DateTime simdi) {
+    if (!mounted) return;
+    final l = widget.listelerim;
+    final sehir = bolgeBul(_bolgeler, k);
+    final radardakiler = _karsilama.sehreGelis(
+      sehir,
+      widget.mekanlar,
+      radar: l.radar,
+      ugranan: l.ugrananlar,
+    );
+    if (sehir != null && radardakiler.isNotEmpty) {
+      _radarKarsilama = (sehir, radardakiler);
+      const baslik = 'Radarındaki yerlerin şehrindesin';
+      final govde = radarCumlesi(sehir.ad, radardakiler);
+      _haberVer(
+        anahtar: 'radar-karsilama',
+        baslik: baslik,
+        govde: govde,
+        yuk: radarYuku,
+        eylem: 'Göster',
+        ac: _radarListesiGoster,
+      );
+    }
+    final favoriler = [
+      for (final m in widget.mekanlar)
+        if (l.favorideMi(m.id) && !l.istenmiyorMu(m.id)) m,
+    ];
+    final donulen = _karsilama.mudavim(k, favoriler, simdi);
+    if (donulen.isNotEmpty) {
+      final m = donulen.first;
+      final metre = metreArasi(k, m.konum);
+      _haberVer(
+        anahtar: 'mudavim-haberi',
+        baslik: 'Eski bir dostun yakında',
+        govde: mudavimCumlesi(m, metre),
+        yuk: m.id,
+        eylem: 'Aç',
+        ac: () => _pineDokunuldu(YakinMekan(m, metre)),
+      );
+    }
+  }
+
+  void _haberVer({
+    required String anahtar,
+    required String baslik,
+    required String govde,
+    required String yuk,
+    required String eylem,
+    required VoidCallback ac,
+  }) {
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: ValueKey(anahtar),
+          duration: const Duration(seconds: 10),
+          content: Text('$baslik. $govde'),
+          action: SnackBarAction(label: eylem, onPressed: ac),
+        ),
+      );
+    } else {
+      widget.bildirimci?.karsilamaGoster(baslik, govde, yuk);
+    }
   }
 
   /// Yürüme hızındaki adımlar puan getirir; araç ya da konum sıçraması
@@ -566,6 +642,36 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _onerileriGoster() {
     final capa = _hareketsizlik.capa ?? _merkez;
     if (_oneriler.isEmpty || capa == null) return;
+    _yerListesiGoster(
+      kok: 'oneri',
+      baslik: 'Kısa bir yürüyüşe ne dersin?',
+      alt: 'Birini gezip buraya dönünce ${Puanlar.oneriPuani} puan kazanırsın.',
+      liste: _oneriler,
+      capa: capa,
+    );
+  }
+
+  /// Radarındaki yerlerin şehrine gelince: o şehirdeki radar yerleri.
+  void _radarListesiGoster() {
+    final r = _radarKarsilama;
+    final capa = _konum ?? _merkez;
+    if (r == null || capa == null) return;
+    _yerListesiGoster(
+      kok: 'radar',
+      baslik: 'Radarındaki yerler: ${r.$1.ad}',
+      alt: 'Gitmek istediğin yerler bu şehirde.',
+      liste: r.$2,
+      capa: capa,
+    );
+  }
+
+  void _yerListesiGoster({
+    required String kok,
+    required String baslik,
+    required String alt,
+    required List<Mekan> liste,
+    required LatLng capa,
+  }) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -573,26 +679,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
           child: Column(
-            key: const ValueKey('oneri-listesi'),
+            key: ValueKey('$kok-listesi'),
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Kısa bir yürüyüşe ne dersin?',
-                style: Theme.of(ctx).textTheme.titleLarge,
-              ),
+              Text(baslik, style: Theme.of(ctx).textTheme.titleLarge),
               const SizedBox(height: 4),
-              const Text(
-                'Birini gezip buraya dönünce ${Puanlar.oneriPuani} puan '
-                'kazanırsın.',
-                style: TextStyle(color: MolaRenk.metinIkincil),
-              ),
+              Text(alt, style: const TextStyle(color: MolaRenk.metinIkincil)),
               const SizedBox(height: 12),
-              for (final m in _oneriler)
+              for (final m in liste)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: InkWell(
-                    key: ValueKey('oneri-${m.id}'),
+                    key: ValueKey('$kok-${m.id}'),
                     borderRadius: BorderRadius.circular(14),
                     onTap: () {
                       Navigator.pop(ctx);
@@ -782,6 +881,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     if (mekanId == oneriYuku) {
       _onerileriGoster();
+      return;
+    }
+    if (mekanId == radarYuku) {
+      _radarListesiGoster();
       return;
     }
     for (final m in widget.mekanlar) {

@@ -9,12 +9,13 @@ import 'package:mola/ekran/mekan_detay.dart';
 import 'package:mola/ekran/tanitim.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/bildirim.dart';
+import 'package:mola/servis/karsilama.dart';
 import 'package:mola/servis/mesafe.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
 import 'hareketsizlik_test.dart' show oturulan;
 import 'varis_test.dart' show yer;
-import 'yakinlik_haberi_test.dart' show YuruyusKaynagi;
+import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
 
 void main() {
   late YuruyusKaynagi kaynak;
@@ -208,5 +209,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tanitim-ileri')), findsNothing);
     expect(find.byType(TanitimEkrani), findsNothing);
+  });
+
+  testWidgets('radardaki yerlerin şehrine gelince karşılar ve listeyi açar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final kaynak = YuruyusKaynagi();
+    final listelerim = Listelerim()
+      ..radarDegistir('gaziantep-kalesi')
+      ..radarDegistir('bayazhan-kent-muzesi');
+    final karsilama = Karsilama();
+    await karsilama.yukle();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HaritaEkrani(
+          mekanlar: pilotMekanlar,
+          konumKaynagi: kaynak,
+          listelerim: listelerim,
+          mola: MolaKontrol(),
+          bildirimci: SahteBildirimci(),
+          haberGunlugu: BellekHaberGunlugu(),
+          karoGoster: false,
+          canli: false,
+          karsilama: karsilama,
+        ),
+      ),
+    );
+    await tester.pump();
+    // İstanbul'dayken haber yok.
+    kaynak.git(const LatLng(41.0207, 28.5856));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('radar-karsilama')), findsNothing);
+    // Gaziantep'e inince bir kez.
+    kaynak.git(oturulan);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('radar-karsilama')), findsOneWidget);
+    expect(find.textContaining('Radarındaki yerlerin şehrindesin'), findsOne);
+    await tester.tap(find.text('Göster'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('radar-listesi')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('radar-gaziantep-kalesi')),
+      findsOneWidget,
+    );
   });
 }

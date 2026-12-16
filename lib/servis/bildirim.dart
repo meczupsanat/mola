@@ -18,7 +18,14 @@ abstract class Bildirimci {
   /// Uzun süre aynı yerde oturunca: kısa bir yürüyüş ve yakındaki yerler.
   /// Dokununca "oneri" gelir.
   Future<void> oneriGoster(String baslik, String govde, List<String> satirlar);
+
+  /// Radarındaki yerlerin şehrine gelince ya da aylar sonra favori bir yerin
+  /// semtine dönünce. [yuk] dokununca geri gelir.
+  Future<void> karsilamaGoster(String baslik, String govde, String yuk);
 }
+
+/// Radar karşılamasına dokunulunca gelen yük.
+const radarYuku = 'radar';
 
 /// Öneri bildirimine dokunulunca gelen yük.
 const oneriYuku = 'oneri';
@@ -55,6 +62,17 @@ class CihazBildirimci implements Bildirimci {
     priority: Priority.high,
     enableVibration: true,
     category: AndroidNotificationCategory.navigation,
+  );
+
+  static const _karsilamaKanali = AndroidNotificationDetails(
+    'mola-karsilama',
+    'Karşılama',
+    channelDescription:
+        'Radarındaki yerlerin şehrine gelince ya da favori bir yerin '
+        'semtine aylar sonra dönünce',
+    importance: Importance.defaultImportance,
+    priority: Priority.defaultPriority,
+    category: AndroidNotificationCategory.recommendation,
   );
 
   static const _oneriKanali = AndroidNotificationDetails(
@@ -147,6 +165,22 @@ class CihazBildirimci implements Bildirimci {
           ),
         ),
         payload: oneriYuku,
+      );
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> karsilamaGoster(String baslik, String govde, String yuk) async {
+    if (!_hazir) return;
+    try {
+      await _eklenti.show(
+        id: yuk == radarYuku ? 9 : 10,
+        title: baslik,
+        body: govde,
+        notificationDetails: const NotificationDetails(
+          android: _karsilamaKanali,
+        ),
+        payload: yuk,
       );
     } catch (_) {}
   }

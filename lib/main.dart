@@ -9,6 +9,7 @@ import 'ekran/tanitim.dart';
 import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
+import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
 import 'servis/yol_servisi.dart';
@@ -28,6 +29,7 @@ void main() {
       testDeposu: CihazTestNotlariDeposu(),
       tanitimDeposu: CihazTanitimDeposu(),
       paylas: cihazdaPaylas,
+      karsilamaDeposu: CihazKarsilamaDeposu(),
     ),
   );
 }
@@ -47,7 +49,11 @@ class MolaUygulamasi extends StatefulWidget {
     this.testDeposu,
     this.tanitimDeposu,
     this.paylas,
+    this.karsilamaDeposu,
   });
+
+  /// Radar karşılaması ve müdavim hatırlatıcısının kaydı.
+  final KarsilamaDeposu? karsilamaDeposu;
 
   /// Geri bildirim ve masa kalkış ölçümünün kaydı.
   final TestNotlariDeposu? testDeposu;
@@ -93,6 +99,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     saat: widget.saat,
   );
   bool? _tanitimGoruldu;
+  late final _karsilama = Karsilama(depo: widget.karsilamaDeposu);
   late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
 
   @override
@@ -101,6 +108,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     _listelerim.yukle();
     _puanlar.yukle();
     _testNotlari.yukle();
+    _karsilama.yukle();
     final t = widget.tanitimDeposu;
     if (t == null) {
       _tanitimGoruldu = true;
@@ -149,6 +157,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           yolServisi: _yolServisi,
           haritaDevri: widget.haritaDevri,
           testNotlari: _testNotlari,
+          karsilama: _karsilama,
           paylas: widget.paylas,
           tanitimVar: widget.tanitimDeposu != null,
         ),

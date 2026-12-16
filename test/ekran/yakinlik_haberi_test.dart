@@ -51,6 +51,12 @@ class SahteBildirimci implements Bildirimci {
     String govde,
     List<String> satirlar,
   ) async => oneriler.add([baslik, govde, ...satirlar].join('\n'));
+
+  final karsilamalar = <String>[];
+
+  @override
+  Future<void> karsilamaGoster(String baslik, String govde, String yuk) async =>
+      karsilamalar.add('$yuk · $baslik · $govde');
 }
 
 class KayitGozcusu extends NavigatorObserver {
