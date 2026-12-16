@@ -10,6 +10,7 @@ import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import '../servis/bildirim.dart';
+import '../servis/harita_devri.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
@@ -63,6 +64,15 @@ enum Kategori {
 String aramaBicimi(String s) =>
     s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase().trim();
 
+/// Başka uygulamayla gidilen hedefe bu kadar yaklaşınca haber verilir.
+const double varisMesafesi = 200;
+
+/// Varınca çevrede MOLA yeri aranan ve çitin açıldığı mesafe.
+const double varisCevresi = 1000;
+
+/// Rotaya bu kadar yakın MOLA yerleri "yol üstünde" sayılır.
+const double yolUstuEsigi = 150;
+
 class HaritaEkrani extends StatefulWidget {
   const HaritaEkrani({
     super.key,
@@ -77,7 +87,12 @@ class HaritaEkrani extends StatefulWidget {
     this.karoGoster = true,
     this.canli = true,
     this.yolServisi,
+    this.haritaDevri,
   });
+
+  /// Araba ve toplu taşıma için yol tarifini telefonun harita uygulamasına
+  /// devreder; boşsa bu düğmeler görünmez.
+  final HaritaDevri? haritaDevri;
 
   /// Adres arama ve yol tarifi; boşsa (anahtar yoksa) arama yalnız MOLA
   /// yerlerinde yapılır ve rota düz çizgi olarak çizilir.
@@ -129,6 +144,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   Yol? _yol;
   UlasimTuru _ulasim = UlasimTuru.yuruyus;
   bool _yolAraniyor = false;
+
+  /// Başka bir harita uygulamasıyla gidilen hedef; yaklaşınca bir kez haber
+  /// verilir, sonra boşalır.
+  RotaHedefi? _varisBekleyen;
 
   /// Aramaya yazılana uyan adresler.
   List<Adres> _adresler = const [];
@@ -274,6 +293,58 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (ilkMi && _gozAtilan == null) _cevreyeYaklas();
     final girilen = _tetik.guncelle(k, _istenenler);
     if (girilen.isNotEmpty) _yaklasildi(girilen.first);
+    final hedef = _varisBekleyen;
+    if (hedef != null && metreArasi(k, hedef.konum) <= varisMesafesi) {
+      _varildi(hedef);
+    }
+  }
+
+  /// Başka bir harita uygulamasıyla gidilen hedefe yaklaşınca bir kez:
+  /// çevrede MOLA yeri varsa haber verilir, yoksa sessiz kalınır.
+  Future<void> _varildi(RotaHedefi hedef) async {
+    _varisBekleyen = null;
+    final sayi = yakindakiler(
+      hedef.konum,
+      _istenenler,
+      yaricapMetre: varisCevresi,
+    ).length;
+    if (sayi == 0 || !mounted) return;
+    if (_onPlanda) {
+      _varisGorunumu();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Varmak üzeresin: ${hedef.ad}. ${varisCumlesi(sayi)}'),
+          duration: const Duration(seconds: 5),
+        ),
+      );
+    } else {
+      await widget.bildirimci?.varisGoster(hedef.ad, sayi);
+    }
+  }
+
+  /// Varınca: rota kapanır, çit kullanıcının çevresine 1 km açılır.
+  void _varisGorunumu() {
+    setState(() {
+      _rotaHedefi = null;
+      _yol = null;
+      _yaricap = varisCevresi;
+    });
+    _konumumaDon();
+  }
+
+  /// Araba ya da toplu taşıma: aynı hedef telefonun harita uygulamasında
+  /// açılır; MOLA arka planda varışı bekler.
+  Future<void> _disHaritayaGec(RotaHedefi hedef, DisUlasim tur) async {
+    final devir = widget.haritaDevri;
+    if (devir == null) return;
+    setState(() => _varisBekleyen = hedef);
+    final acildi = await devir.ac(hedef.konum, tur);
+    if (!acildi && mounted) {
+      setState(() => _varisBekleyen = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Harita uygulaması açılamadı.')),
+      );
+    }
   }
 
   @override
@@ -297,6 +368,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   void _bildirimeDokunuldu(String mekanId) {
     if (!mounted) return;
+    if (mekanId == varisYuku) {
+      _varisGorunumu();
+      return;
+    }
     for (final m in widget.mekanlar) {
       if (m.id == mekanId) {
         _dinle(m);
@@ -576,6 +651,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _rotaHedefi = null;
     _yol = null;
     _yolAraniyor = false;
+    _varisBekleyen = null;
   });
 
   void _aramaDegisti(String yazi) {
@@ -650,12 +726,33 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   @override
   Widget build(BuildContext context) {
-    final gorunenler = _gorunenler;
+    final cevredekiler = _gorunenler;
     final rota = _rotaHedefi;
     final rotaBaslangici = _merkez ?? _bolge.merkez;
+    final rotaCizgisi = rota == null
+        ? const <LatLng>[]
+        : _yol?.noktalar ?? [rotaBaslangici, rota.konum];
+    // Rota varken yol üstündeki MOLA yerleri çitin dışında olsa da görünür.
+    final yolUstu = rota == null
+        ? const <Mekan>[]
+        : yolUstundekiler(
+                rotaCizgisi,
+                _istenenler,
+                esikMetre: yolUstuEsigi,
+                haric: rota.mekanId,
+              )
+              // Başlangıçta zaten yanında olduğun yerler "yol üstü" sayılmaz.
+              .where((m) => metreArasi(rotaBaslangici, m.konum) > varisMesafesi)
+              .toList();
+    final gorunenler = [
+      ...cevredekiler,
+      for (final m in yolUstu)
+        if (!cevredekiler.any((y) => y.mekan.id == m.id))
+          YakinMekan(m, _merkez == null ? -1 : metreArasi(_merkez!, m.konum)),
+    ];
     final bolgeBos =
         _uzaktan && !_istenenler.any((m) => _bolge.iceriyorMu(m.konum));
-    final cevreBos = !_uzaktan && !_aramaVar && gorunenler.isEmpty;
+    final cevreBos = !_uzaktan && !_aramaVar && cevredekiler.isEmpty;
     final ust = MediaQuery.paddingOf(context).top;
     return Scaffold(
       body: Stack(
@@ -689,7 +786,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     polylines: [
                       if (_yol != null)
                         Polyline(
-                          points: _yol!.noktalar,
+                          points: rotaCizgisi,
                           color: MolaRenk.altin,
                           strokeWidth: 5,
                           borderColor: MolaRenk.zemin,
@@ -697,7 +794,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         )
                       else
                         Polyline(
-                          points: [rotaBaslangici, rota.konum],
+                          points: rotaCizgisi,
                           color: MolaRenk.altin,
                           strokeWidth: 4,
                           pattern: StrokePattern.dashed(
@@ -1152,6 +1249,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 ulasimSec: widget.yolServisi == null
                     ? null
                     : (t) => _rotayaBasla(rota, tur: t),
+                yolUstu: yolUstu,
+                yolUstuSec: (m) => _pineDokunuldu(
+                  YakinMekan(
+                    m,
+                    _merkez == null ? -1 : metreArasi(_merkez!, m.konum),
+                  ),
+                ),
+                disHaritaya: widget.haritaDevri == null
+                    ? null
+                    : (t) => _disHaritayaGec(rota, t),
+                varisBekleniyor: _varisBekleyen == rota,
                 kapat: _rotayiKapat,
               ),
             )
@@ -1276,9 +1384,23 @@ class _RotaKarti extends StatelessWidget {
     required this.araniyor,
     required this.ulasim,
     required this.ulasimSec,
+    required this.yolUstu,
+    required this.yolUstuSec,
+    required this.disHaritaya,
+    required this.varisBekleniyor,
     required this.kapat,
   });
   final RotaHedefi hedef;
+
+  /// Rotanın yakınından geçtiği MOLA yerleri, yoldaki sırasıyla.
+  final List<Mekan> yolUstu;
+  final ValueChanged<Mekan> yolUstuSec;
+
+  /// Araba ve toplu taşıma; boşsa düğmeler görünmez.
+  final ValueChanged<DisUlasim>? disHaritaya;
+
+  /// Kullanıcı başka uygulamayla gidiyor; varınca MOLA haber verecek.
+  final bool varisBekleniyor;
   final double kusUcusu;
   final Yol? yol;
   final bool araniyor;
@@ -1296,7 +1418,7 @@ class _RotaKarti extends StatelessWidget {
     if (y != null) {
       bilgi =
           '${mesafeYazisi(y.metre)} · yaklaşık ${y.dakika} dk '
-          '${ulasim == UlasimTuru.araba ? 'araba' : 'yürüme'}';
+          '${ulasim.kisa}';
     } else if (araniyor) {
       bilgi = 'Yol aranıyor…';
     } else {
@@ -1313,13 +1435,7 @@ class _RotaKarti extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                ulasim == UlasimTuru.araba
-                    ? Icons.directions_car
-                    : Icons.directions_walk,
-                color: MolaRenk.altin,
-                size: 30,
-              ),
+              Icon(ulasimIkonu(ulasim), color: MolaRenk.altin, size: 30),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -1356,6 +1472,7 @@ class _RotaKarti extends StatelessWidget {
                   ChoiceChip(
                     key: ValueKey('ulasim-${t.name}'),
                     visualDensity: VisualDensity.compact,
+                    avatar: Icon(ulasimIkonu(t), size: 16),
                     label: Text(t.etiket),
                     selected: ulasim == t,
                     onSelected: (_) => ulasimSec!(t),
@@ -1363,11 +1480,86 @@ class _RotaKarti extends StatelessWidget {
               ],
             ),
           ],
+          if (yolUstu.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              yolUstu.length == 1
+                  ? 'Yol üstünde bir MOLA yeri var:'
+                  : 'Yol üstünde ${yolUstu.length} MOLA yeri var:',
+              key: const ValueKey('yol-ustu'),
+              style: const TextStyle(color: MolaRenk.altin),
+            ),
+            const SizedBox(height: 4),
+            SizedBox(
+              height: 36,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  for (final m in yolUstu)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ActionChip(
+                        key: ValueKey('yol-ustu-${m.id}'),
+                        visualDensity: VisualDensity.compact,
+                        avatar: Icon(
+                          turIkonu(m.tur),
+                          size: 16,
+                          color: turRengi(m.tur),
+                        ),
+                        label: Text(m.ad),
+                        onPressed: () => yolUstuSec(m),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+          if (disHaritaya != null) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                const Text(
+                  'Uzun yol için:',
+                  style: TextStyle(color: MolaRenk.metinIkincil),
+                ),
+                const SizedBox(width: 8),
+                for (final t in DisUlasim.values)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: OutlinedButton.icon(
+                      key: ValueKey('dis-${t.name}'),
+                      onPressed: () => disHaritaya!(t),
+                      icon: Icon(
+                        t == DisUlasim.toplu
+                            ? Icons.directions_bus
+                            : Icons.directions_car,
+                        size: 18,
+                      ),
+                      label: Text(t.etiket),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+          if (varisBekleniyor) ...[
+            const SizedBox(height: 6),
+            const Text(
+              'Varınca MOLA sana haber verecek.',
+              key: ValueKey('varis-bekleniyor'),
+              style: TextStyle(color: MolaRenk.metinIkincil),
+            ),
+          ],
         ],
       ),
     );
   }
 }
+
+IconData ulasimIkonu(UlasimTuru t) => switch (t) {
+  UlasimTuru.yuruyus => Icons.directions_walk,
+  UlasimTuru.bisiklet => Icons.directions_bike,
+  UlasimTuru.scooter => Icons.electric_scooter,
+};
 
 /// Arama sonuçlarından seçilen adresin kartı.
 class _AdresKarti extends StatelessWidget {

@@ -76,8 +76,8 @@ class SahteYolServisi implements YolServisi {
     istenenler.add(tur);
     return Yol(
       noktalar: [a, b],
-      metre: tur == UlasimTuru.araba ? 3400 : 2600,
-      saniye: tur == UlasimTuru.araba ? 600 : 1980,
+      metre: tur == UlasimTuru.bisiklet ? 2700 : 2600,
+      saniye: tur == UlasimTuru.bisiklet ? 720 : 1980,
     );
   }
 }
@@ -383,10 +383,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Rota: İstiklal Caddesi'), findsOneWidget);
     expect(find.text('2,6 km · yaklaşık 33 dk yürüme'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('ulasim-araba')));
+    await tester.tap(find.byKey(const ValueKey('ulasim-bisiklet')));
     await tester.pumpAndSettle();
-    expect(find.text('3,4 km · yaklaşık 10 dk araba'), findsOneWidget);
-    expect(servis.istenenler, [UlasimTuru.yuruyus, UlasimTuru.araba]);
+    expect(find.text('2,7 km · yaklaşık 12 dk bisiklet'), findsOneWidget);
+    expect(servis.istenenler, [UlasimTuru.yuruyus, UlasimTuru.bisiklet]);
+    // Araba rotasını MOLA çizmez; ancak telefonun haritasına devredilir.
+    expect(find.byKey(const ValueKey('ulasim-araba')), findsNothing);
     await tester.tap(find.byTooltip('Rotayı kapat'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('rota-karti')), findsNothing);

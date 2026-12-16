@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:latlong2/latlong.dart';
 
 import '../model/mekan.dart';
@@ -43,4 +45,50 @@ String mesafeYazisi(double metre) {
   if (metre < 1000) return '${metre.round()} m';
   final km = (metre / 1000).toStringAsFixed(1).replaceAll('.', ',');
   return '$km km';
+}
+
+/// Bir noktanın bir çizgiye (rota) en kısa uzaklığı (metre) ve çizgi boyunca
+/// nerede olduğu (0 başı, büyüdükçe sona doğru).
+({double metre, double sira}) cizgiyeUzaklik(LatLng p, List<LatLng> cizgi) {
+  if (cizgi.isEmpty) return (metre: double.infinity, sira: 0);
+  if (cizgi.length == 1) return (metre: metreArasi(p, cizgi.first), sira: 0);
+  // Kısa mesafelerde düzlem yaklaşımı yeterince doğrudur.
+  const r = 6371000.0;
+  final kos = math.cos(p.latitude * math.pi / 180);
+  double x(LatLng a) => (a.longitude - p.longitude) * math.pi / 180 * r * kos;
+  double y(LatLng a) => (a.latitude - p.latitude) * math.pi / 180 * r;
+  var enIyi = double.infinity;
+  var sira = 0.0;
+  for (var i = 0; i < cizgi.length - 1; i++) {
+    final ax = x(cizgi[i]), ay = y(cizgi[i]);
+    final bx = x(cizgi[i + 1]), by = y(cizgi[i + 1]);
+    final dx = bx - ax, dy = by - ay;
+    final uzunluk2 = dx * dx + dy * dy;
+    var t = uzunluk2 == 0 ? 0.0 : -(ax * dx + ay * dy) / uzunluk2;
+    t = t.clamp(0.0, 1.0);
+    final px = ax + t * dx, py = ay + t * dy;
+    final d = math.sqrt(px * px + py * py);
+    if (d < enIyi) {
+      enIyi = d;
+      sira = i + t;
+    }
+  }
+  return (metre: enIyi, sira: sira);
+}
+
+/// Rotanın [esikMetre] yakınındaki yerler, yolda karşılaşılma sırasıyla.
+List<Mekan> yolUstundekiler(
+  List<LatLng> cizgi,
+  List<Mekan> mekanlar, {
+  double esikMetre = 150,
+  String? haric,
+}) {
+  final bulunan = <(Mekan, double)>[];
+  for (final m in mekanlar) {
+    if (m.id == haric) continue;
+    final u = cizgiyeUzaklik(m.konum, cizgi);
+    if (u.metre <= esikMetre) bulunan.add((m, u.sira));
+  }
+  bulunan.sort((a, b) => a.$2.compareTo(b.$2));
+  return [for (final b in bulunan) b.$1];
 }

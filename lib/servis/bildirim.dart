@@ -10,7 +10,19 @@ abstract class Bildirimci {
   Future<void> hazirla({required void Function(String mekanId) dokunuldu});
 
   Future<void> goster(Mekan m);
+
+  /// Başka bir harita uygulamasıyla gidilen hedefe varınca: çevrede
+  /// [sayi] MOLA yeri olduğunu haber verir. Dokununca "varis" gelir.
+  Future<void> varisGoster(String hedefAd, int sayi);
 }
+
+/// Varış bildiriminin cümlesi (Müslüm'ün sözleriyle).
+String varisCumlesi(int sayi) =>
+    'Gerçek dünyaya geri dön ve keşfetmeye başla. '
+    'Çevrende $sayi MOLA yeri seni bekliyor.';
+
+/// Varış bildirimine dokunulunca gelen yük.
+const varisYuku = 'varis';
 
 /// Android ve iOS'un kendi bildirimleri.
 class CihazBildirimci implements Bildirimci {
@@ -25,6 +37,17 @@ class CihazBildirimci implements Bildirimci {
     priority: Priority.high,
     enableVibration: true,
     category: AndroidNotificationCategory.recommendation,
+  );
+
+  static const _varisKanali = AndroidNotificationDetails(
+    'mola-varis',
+    'Varış',
+    channelDescription:
+        'Başka bir harita uygulamasıyla gidilen hedefe varınca, bir kez',
+    importance: Importance.high,
+    priority: Priority.high,
+    enableVibration: true,
+    category: AndroidNotificationCategory.navigation,
   );
 
   @override
@@ -64,6 +87,20 @@ class CihazBildirimci implements Bildirimci {
         body: 'Hikâyesini dinlemek için dokun.',
         notificationDetails: const NotificationDetails(android: _kanal),
         payload: m.id,
+      );
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> varisGoster(String hedefAd, int sayi) async {
+    if (!_hazir) return;
+    try {
+      await _eklenti.show(
+        id: 7,
+        title: 'Varmak üzeresin: $hedefAd',
+        body: varisCumlesi(sayi),
+        notificationDetails: const NotificationDetails(android: _varisKanali),
+        payload: varisYuku,
       );
     } catch (_) {}
   }

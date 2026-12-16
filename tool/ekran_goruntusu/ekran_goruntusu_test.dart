@@ -13,6 +13,7 @@ import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/ses_kontrol.dart';
+import 'package:mola/servis/harita_devri.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/tema.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
@@ -72,6 +73,11 @@ class _OrnekYolServisi implements YolServisi {
   );
 }
 
+class _BosDevir implements HaritaDevri {
+  @override
+  Future<bool> ac(LatLng hedef, DisUlasim tur) async => true;
+}
+
 void main() {
   setUpAll(() async {
     const k = '/opt/flutter/bin/cache/artifacts/material_fonts';
@@ -129,6 +135,7 @@ void main() {
         karoGoster: false,
         saat: () => DateTime(2026, 12, 15, 21),
         yolServisi: yolServisi,
+        haritaDevri: _BosDevir(),
       ),
     );
     await t.pump();
@@ -283,5 +290,10 @@ void main() {
     await t.tap(find.byKey(const ValueKey('yol-tarifi')));
     await t.pumpAndSettle();
     await cek(t, '12_yol_tarifi');
+    await t.tap(find.byKey(const ValueKey('ulasim-bisiklet')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('dis-toplu')));
+    await t.pumpAndSettle();
+    await cek(t, '13_varis_bekleniyor');
   });
 }

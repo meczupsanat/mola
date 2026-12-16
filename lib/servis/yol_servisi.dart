@@ -15,14 +15,30 @@ class Adres {
   final LatLng konum;
 }
 
-/// Yol tarifinin ulaşım türü.
+/// MOLA'nın kendisinin çizdiği, yolda bir şey fark ettiren yavaş yolculuk
+/// türleri. Araba ve toplu taşıma telefonun harita uygulamasına devredilir
+/// (bkz. harita_devri.dart).
 enum UlasimTuru {
-  yuruyus('Yürüyerek', 'walking'),
-  araba('Arabayla', 'driving');
+  yuruyus('Yürüyerek', 'walking', 'yürüme'),
+  bisiklet('Bisikletle', 'cycling', 'bisiklet'),
 
-  const UlasimTuru(this.etiket, this.mapboxAdi);
+  /// Elektrikli scooter bisiklet yollarını kullanır; biraz daha hızlıdır.
+  scooter('Scooterla', 'cycling', 'scooter', sureCarpani: 0.8);
+
+  const UlasimTuru(
+    this.etiket,
+    this.mapboxAdi,
+    this.kisa, {
+    this.sureCarpani = 1,
+  });
   final String etiket;
   final String mapboxAdi;
+
+  /// "yaklaşık 12 dk bisiklet" gibi yazılarda kullanılır.
+  final String kisa;
+
+  /// Mapbox'ın verdiği süreye uygulanan çarpan.
+  final double sureCarpani;
 }
 
 /// A noktasından B noktasına bulunan yol.
@@ -101,7 +117,13 @@ class MapboxYolServisi implements YolServisi {
     try {
       final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
       if (c.statusCode != 200) return null;
-      return yoluOku(c.body);
+      final yol = yoluOku(c.body);
+      if (yol == null || tur.sureCarpani == 1) return yol;
+      return Yol(
+        noktalar: yol.noktalar,
+        metre: yol.metre,
+        saniye: yol.saniye * tur.sureCarpani,
+      );
     } catch (_) {
       return null;
     }
