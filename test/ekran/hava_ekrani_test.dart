@@ -163,16 +163,31 @@ void main() {
   ) async {
     await ac(t);
     await bekle(t);
-    expect(find.byKey(const ValueKey('hava-yuruyus-iyi')), findsOneWidget);
-    simdi = DateTime(2027, 7, 20, 14);
-    await bekle(t);
     final serit = find.byKey(const ValueKey('hava-seridi'));
     expect(serit, findsOneWidget);
-    expect(find.byKey(const ValueKey('hava-yuruyus-kotu')), findsOneWidget);
-    expect(find.byKey(const ValueKey('hava-kesif-sinirli')), findsOneWidget);
+    expect(
+      find.descendant(of: serit, matching: find.textContaining('İyi')),
+      findsOneWidget,
+    );
+    simdi = DateTime(2027, 7, 20, 14);
+    await bekle(t);
+    // Hava kötüleşince hap uyarı ikonu ve "Kötü" ile kendini belli eder.
+    expect(
+      find.descendant(of: serit, matching: find.textContaining('Kötü')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: serit,
+        matching: find.byIcon(Icons.warning_amber_rounded),
+      ),
+      findsOneWidget,
+    );
     await t.tap(serit);
     await t.pumpAndSettle();
     expect(find.text('Şu an'), findsOneWidget);
+    expect(find.byKey(const ValueKey('hava-yuruyus-kotu')), findsOneWidget);
+    expect(find.byKey(const ValueKey('hava-kesif-sinirli')), findsOneWidget);
     expect(find.textContaining('içerideki yerler'), findsOneWidget);
   });
 }

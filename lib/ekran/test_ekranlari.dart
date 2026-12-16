@@ -200,6 +200,10 @@ Future<void> menuAc(
   VoidCallback? havaAc,
   VoidCallback? hassasiyetAc,
   VoidCallback? listelerimAc,
+  int? puan,
+  VoidCallback? puanlarAc,
+  int gizliSayisi = 0,
+  VoidCallback? gizlenenlerAc,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -209,6 +213,24 @@ Future<void> menuAc(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (puanlarAc != null)
+              ListTile(
+                key: const ValueKey('puanlarim'),
+                leading: const Icon(Icons.stars_rounded, color: MolaRenk.altin),
+                title: Text(dil('Puanlarım', 'My points')),
+                subtitle: puan == null
+                    ? null
+                    : Text(
+                        dil('$puan puan', sayili(puan, 'point')),
+                        style: const TextStyle(
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  puanlarAc();
+                },
+              ),
             if (listelerimAc != null)
               ListTile(
                 key: const ValueKey('menu-listelerim'),
@@ -220,6 +242,22 @@ Future<void> menuAc(
                 onTap: () {
                   Navigator.of(ctx).pop();
                   listelerimAc();
+                },
+              ),
+            if (gizlenenlerAc != null && gizliSayisi > 0)
+              ListTile(
+                key: const ValueKey('gizlenenler'),
+                leading: Badge.count(
+                  count: gizliSayisi,
+                  backgroundColor: MolaRenk.nar,
+                  child: const Icon(Icons.visibility_off_outlined),
+                ),
+                title: Text(
+                  dil('Gitmek istemediklerim', 'Places I don\'t want to go'),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  gizlenenlerAc();
                 },
               ),
             if (hassasiyetAc != null)

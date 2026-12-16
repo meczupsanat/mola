@@ -142,10 +142,7 @@ void main() {
     bildirimci.dokun!(varisYuku);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('rota-karti')), findsNothing);
-    final cip = tester.widget<ChoiceChip>(
-      find.byKey(const ValueKey('yaricap-1000')),
-    );
-    expect(cip.selected, isTrue);
+    expect(find.textContaining('Çevrem · 1,0 km'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 8));
   });
 

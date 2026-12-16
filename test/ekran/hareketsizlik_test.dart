@@ -13,6 +13,7 @@ import 'package:mola/veri/pilot_mekanlar.dart';
 
 import 'varis_test.dart' show universite, yer;
 import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
+import '../yardimci/ust_arayuz.dart';
 
 /// Kaleden yaklaşık 440 m güneyde, dibinde MOLA yeri olmayan bir kafe.
 LatLng get oturulan => LatLng(
@@ -146,7 +147,7 @@ void main() {
 
     // Puanlarım açılır; ödüller yakında yazar.
     await tester.pumpAndSettle(const Duration(seconds: 15));
-    await tester.tap(find.byKey(const ValueKey('puanlarim')));
+    await menudenAc(tester, 'puanlarim');
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('puan-toplami')), findsOneWidget);
     expect(find.text('${puanlar.toplam}'), findsWidgets);

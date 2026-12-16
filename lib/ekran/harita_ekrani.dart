@@ -470,6 +470,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
       listelerimAc: _listelerimiGoster,
+      puan: _puanlar.toplam,
+      puanlarAc: _puanlariGoster,
+      gizliSayisi: widget.listelerim.istenmeyenler.length,
+      gizlenenlerAc: _gizlenenleriGoster,
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -1514,17 +1518,113 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _harita.move(b.merkez, b.yakinlik);
   }
 
-  void _bolgeleriGoster() {
+  /// Kategori seçimi: dokununca seçilir ve sayfa kapanır.
+  void _filtreyiGoster() {
     showModalBottomSheet<void>(
       context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            key: const ValueKey('filtre-sayfasi'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                dil('Ne görmek istersin?', 'What would you like to see?'),
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final k in Kategori.values)
+                    ChoiceChip(
+                      key: ValueKey('kategori-${k.name}'),
+                      avatar: k.tur == null
+                          ? null
+                          : Icon(
+                              turIkonu(k.tur!),
+                              size: 16,
+                              color: turRengi(k.tur!),
+                            ),
+                      label: Text(k.etiket),
+                      selected: _kategori == k,
+                      onSelected: (_) {
+                        setState(() => _kategori = k);
+                        Navigator.of(ctx).pop();
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Çit: mesafe seçimi, haritada nokta seçme ve uzaktan göz atma.
+  void _cevreyiGoster() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
       builder: (context) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
           child: SingleChildScrollView(
             child: Column(
+              key: const ValueKey('cevre-sayfasi'),
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (!_uzaktan) ...[
+                  Text(
+                    dil('Çitin genişliği', 'Fence size'),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    dil(
+                      'Bu mesafedeki yerler haritada görünür.',
+                      'Places within this distance show on the map.',
+                    ),
+                    style: TextStyle(color: MolaRenk.metinIkincil),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final y in yaricapSecenekleri)
+                        ChoiceChip(
+                          key: ValueKey('yaricap-${y.round()}'),
+                          label: Text(mesafeYazisi(y)),
+                          selected: _yaricap == y,
+                          onSelected: (_) {
+                            Navigator.of(context).pop();
+                            _yaricapSec(y);
+                          },
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                ],
+                if (_uzaktan && _konum != null)
+                  ListTile(
+                    key: const ValueKey('cevreme-don'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(
+                      Icons.my_location,
+                      color: MolaRenk.altin,
+                    ),
+                    title: Text(dil('Çevreme dön', 'Back to around me')),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _konumumaDon();
+                    },
+                  ),
                 Text(
                   dil('Uzaktan göz at', 'Look around from afar'),
                   style: Theme.of(context).textTheme.titleLarge,
@@ -2258,83 +2358,52 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _UstSerit(
-                  puan: _puanlar.toplam,
-                  puanlarAc: _puanlariGoster,
                   mola: widget.mola,
-                  gizliSayisi: widget.listelerim.istenmeyenler.length,
                   molaAc: _molaModunuAc,
-                  gizlenenler: _gizlenenleriGoster,
                   menuAc: _menuyuAc,
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Flexible(
-                      child: _BolgeDugmesi(
-                        bolge: _uzaktan ? _bolge : null,
-                        elleMi: !_uzaktan && _elleNokta != null,
-                        onTap: _bolgeleriGoster,
-                      ),
-                    ),
-                    if (_simdikiHava() case final h?) ...[
-                      const SizedBox(width: 8),
-                      Flexible(
-                        flex: 2,
-                        child: InkWell(
-                          key: const ValueKey('hava-seridi'),
-                          borderRadius: BorderRadius.circular(20),
-                          onTap: _havaNotunuGoster,
-                          child: CamKutu(
-                            dolgu: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 8,
+                  arama: Row(
+                    children: [
+                      Expanded(
+                        child: CamKutu(
+                          dolgu: const EdgeInsets.symmetric(horizontal: 6),
+                          child: TextField(
+                            key: const ValueKey('arama'),
+                            controller: _arama,
+                            onChanged: _aramaDegisti,
+                            style: const TextStyle(color: MolaRenk.metin),
+                            decoration: InputDecoration(
+                              hintText: widget.yolServisi == null
+                                  ? dil('Bir yer ara', 'Search for a place')
+                                  : dil(
+                                      'Bir yer ya da adres ara',
+                                      'Search for a place or address',
+                                    ),
+                              hintStyle: const TextStyle(
+                                color: MolaRenk.metinIkincil,
+                              ),
+                              border: InputBorder.none,
+                              prefixIcon: const Icon(
+                                Icons.search,
+                                color: MolaRenk.altin,
+                              ),
+                              suffixIcon: _aramaVar
+                                  ? IconButton(
+                                      tooltip: dil(
+                                        'Aramayı temizle',
+                                        'Clear search',
+                                      ),
+                                      icon: const Icon(Icons.close),
+                                      onPressed: () {
+                                        _arama.clear();
+                                        _aramaDegisti('');
+                                      },
+                                    )
+                                  : null,
                             ),
-                            child: HavaSeridi(hava: h),
                           ),
                         ),
                       ),
                     ],
-                    if (widget.listelerim.rotam.isNotEmpty) ...[
-                      const SizedBox(width: 8),
-                      _RotamDugmesi(
-                        durakSayisi: widget.listelerim.rotam.length,
-                        onTap: _rotamiGoster,
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 8),
-                CamKutu(
-                  dolgu: const EdgeInsets.symmetric(horizontal: 6),
-                  child: TextField(
-                    key: const ValueKey('arama'),
-                    controller: _arama,
-                    onChanged: _aramaDegisti,
-                    style: const TextStyle(color: MolaRenk.metin),
-                    decoration: InputDecoration(
-                      hintText: widget.yolServisi == null
-                          ? dil('Bir yer ara', 'Search for a place')
-                          : dil(
-                              'Bir yer ya da adres ara',
-                              'Search for a place or address',
-                            ),
-                      hintStyle: const TextStyle(color: MolaRenk.metinIkincil),
-                      border: InputBorder.none,
-                      prefixIcon: const Icon(
-                        Icons.search,
-                        color: MolaRenk.altin,
-                      ),
-                      suffixIcon: _aramaVar
-                          ? IconButton(
-                              tooltip: dil('Aramayı temizle', 'Clear search'),
-                              icon: const Icon(Icons.close),
-                              onPressed: () {
-                                _arama.clear();
-                                _aramaDegisti('');
-                              },
-                            )
-                          : null,
-                    ),
                   ),
                 ),
                 if (_aramaVar &&
@@ -2399,43 +2468,50 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       ),
                     ),
                   ),
-                const SizedBox(height: 10),
-                _CipSirasi(
-                  children: [
-                    for (final k in Kategori.values)
-                      ChoiceChip(
-                        key: ValueKey('kategori-${k.name}'),
-                        avatar: k.tur == null
-                            ? null
-                            : Icon(
-                                turIkonu(k.tur!),
-                                size: 16,
-                                color: turRengi(k.tur!),
-                              ),
-                        label: Text(k.etiket),
-                        selected: _kategori == k,
-                        onSelected: (_) => setState(() => _kategori = k),
-                      ),
-                  ],
-                ),
-                if (!_uzaktan && !_aramaVar) ...[
-                  const SizedBox(height: 6),
+                if (rota == null && !_aramaVar) ...[
+                  const SizedBox(height: 8),
                   _CipSirasi(
                     children: [
-                      for (final y in yaricapSecenekleri)
-                        ChoiceChip(
-                          key: ValueKey('yaricap-${y.round()}'),
-                          visualDensity: VisualDensity.compact,
-                          avatar: y == yaricapSecenekleri.first
-                              ? const Icon(
-                                  Icons.radar,
-                                  size: 16,
-                                  color: MolaRenk.altin,
-                                )
-                              : null,
-                          label: Text(mesafeYazisi(y)),
-                          selected: _yaricap == y,
-                          onSelected: (_) => _yaricapSec(y),
+                      _Hap(
+                        anahtar: const ValueKey('bolge-sec'),
+                        ikon: _uzaktan
+                            ? Icons.travel_explore
+                            : _elleNokta != null
+                            ? Icons.push_pin
+                            : Icons.my_location,
+                        yazi: _uzaktan
+                            ? _bolge.ad
+                            : '${_elleNokta != null ? dil('Seçtiğin nokta', 'Picked point') : dil('Çevrem', 'Around me')}'
+                                  ' · ${mesafeYazisi(_yaricap)}',
+                        acilir: true,
+                        onTap: _cevreyiGoster,
+                      ),
+                      _Hap(
+                        anahtar: const ValueKey('filtre'),
+                        ikon: _kategori.tur == null
+                            ? Icons.tune
+                            : turIkonu(_kategori.tur!),
+                        ikonRengi: _kategori.tur == null
+                            ? MolaRenk.altin
+                            : turRengi(_kategori.tur!),
+                        yazi: _kategori == Kategori.tumu
+                            ? dil('Filtre', 'Filter')
+                            : _kategori.etiket,
+                        secili: _kategori != Kategori.tumu,
+                        acilir: true,
+                        onTap: _filtreyiGoster,
+                      ),
+                      if (_simdikiHava() case final h?)
+                        _HavaHapi(hava: h, onTap: _havaNotunuGoster),
+                      if (widget.listelerim.rotam.isNotEmpty)
+                        _Hap(
+                          anahtar: const ValueKey('rotam'),
+                          ikon: Icons.route,
+                          yazi: dil(
+                            'Rotam · ${widget.listelerim.rotam.length}',
+                            'My route · ${widget.listelerim.rotam.length}',
+                          ),
+                          onTap: _rotamiGoster,
                         ),
                     ],
                   ),
@@ -2530,7 +2606,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             ),
                           ),
                           TextButton(
-                            onPressed: _bolgeleriGoster,
+                            onPressed: _cevreyiGoster,
                             child: Text(dil('Göz at', 'Look around')),
                           ),
                         ],
@@ -2655,25 +2731,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 }
 
+/// Üst satır: menü (amblem), arama ve mola düğmesi.
 class _UstSerit extends StatelessWidget {
   const _UstSerit({
-    required this.puan,
-    required this.puanlarAc,
     required this.mola,
-    required this.gizliSayisi,
     required this.molaAc,
-    required this.gizlenenler,
     required this.menuAc,
+    required this.arama,
   });
 
-  final VoidCallback menuAc;
-
-  final int puan;
-  final VoidCallback puanlarAc;
   final MolaKontrol mola;
-  final int gizliSayisi;
   final VoidCallback molaAc;
-  final VoidCallback gizlenenler;
+  final VoidCallback menuAc;
+  final Widget arama;
 
   @override
   Widget build(BuildContext context) {
@@ -2688,15 +2758,14 @@ class _UstSerit extends StatelessWidget {
               onTap: menuAc,
               borderRadius: BorderRadius.circular(24),
               child: const Padding(
-                padding: EdgeInsets.fromLTRB(14, 6, 8, 6),
+                padding: EdgeInsets.fromLTRB(12, 12, 6, 12),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    MolaAmblemi(boyut: 24),
-                    SizedBox(width: 2),
+                    MolaAmblemi(boyut: 22),
                     Icon(
                       Icons.expand_more,
-                      size: 18,
+                      size: 16,
                       color: MolaRenk.metinIkincil,
                     ),
                   ],
@@ -2705,83 +2774,160 @@ class _UstSerit extends StatelessWidget {
             ),
           ),
         ),
-        const Spacer(),
-        if (gizliSayisi > 0)
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: CamKutu(
-              dolgu: EdgeInsets.zero,
-              child: IconButton(
-                key: const ValueKey('gizlenenler'),
-                tooltip: dil(
-                  'Gitmek istemediklerim',
-                  'Places I don\'t want to go',
-                ),
-                onPressed: gizlenenler,
-                icon: Badge.count(
-                  count: gizliSayisi,
-                  backgroundColor: MolaRenk.nar,
-                  child: const Icon(
-                    Icons.visibility_off_outlined,
-                    color: MolaRenk.metin,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: CamKutu(
-            dolgu: EdgeInsets.zero,
-            child: TextButton.icon(
-              key: const ValueKey('puanlarim'),
-              onPressed: puanlarAc,
-              style: TextButton.styleFrom(
-                foregroundColor: MolaRenk.altin,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-              ),
-              icon: const Icon(Icons.stars_rounded),
-              label: Text(
-                '$puan',
-                semanticsLabel: dil(
-                  'Puanlarım: $puan puan',
-                  'My points: $puan points',
-                ),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: [FontFeature.tabularFigures()],
-                ),
-              ),
-            ),
-          ),
-        ),
+        const SizedBox(width: 8),
+        Expanded(child: arama),
+        const SizedBox(width: 8),
         ListenableBuilder(
           listenable: mola,
           builder: (context, _) => CamKutu(
             dolgu: EdgeInsets.zero,
-            child: TextButton.icon(
-              key: const ValueKey('mola-sayaci'),
-              onPressed: molaAc,
-              style: TextButton.styleFrom(
-                foregroundColor: MolaRenk.bakir,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-              ),
-              icon: Icon(
-                mola.calisiyor
-                    ? Icons.hourglass_bottom
-                    : Icons.local_cafe_outlined,
-              ),
-              label: Text(
-                dil('Mola ${mola.kalanYazisi}', 'Break ${mola.kalanYazisi}'),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: [FontFeature.tabularFigures()],
-                ),
-              ),
-            ),
+            child: mola.calisiyor
+                ? TextButton.icon(
+                    key: const ValueKey('mola-sayaci'),
+                    onPressed: molaAc,
+                    style: TextButton.styleFrom(
+                      foregroundColor: MolaRenk.bakir,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      minimumSize: const Size(0, 48),
+                    ),
+                    icon: const Icon(Icons.hourglass_bottom, size: 18),
+                    label: Text(
+                      mola.kalanYazisi,
+                      semanticsLabel: dil(
+                        'Mola: ${mola.kalanYazisi} kaldı',
+                        'Break: ${mola.kalanYazisi} left',
+                      ),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  )
+                : IconButton(
+                    key: const ValueKey('mola-sayaci'),
+                    tooltip: dil('Mola ver', 'Take a break'),
+                    onPressed: molaAc,
+                    color: MolaRenk.bakir,
+                    icon: const Icon(Icons.local_cafe_outlined),
+                  ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// İkinci satırdaki küçük düğme.
+class _Hap extends StatelessWidget {
+  const _Hap({
+    required this.anahtar,
+    required this.ikon,
+    required this.yazi,
+    required this.onTap,
+    this.ikonRengi = MolaRenk.altin,
+    this.yaziRengi = MolaRenk.metin,
+    this.secili = false,
+    this.acilir = false,
+  });
+
+  final Key anahtar;
+  final IconData ikon;
+  final Color ikonRengi;
+  final Color yaziRengi;
+  final String yazi;
+  final bool secili;
+  final bool acilir;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final kutu = CamKutu(
+      dolgu: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(ikon, size: 16, color: ikonRengi),
+          const SizedBox(width: 6),
+          Text(
+            yazi,
+            style: TextStyle(
+              color: yaziRengi,
+              fontSize: 13.5,
+              fontWeight: FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          if (acilir) ...[
+            const SizedBox(width: 2),
+            const Icon(
+              Icons.expand_more,
+              size: 16,
+              color: MolaRenk.metinIkincil,
+            ),
+          ],
+        ],
+      ),
+    );
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: anahtar,
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: secili
+            ? DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: MolaRenk.altin, width: 1.2),
+                ),
+                child: kutu,
+              )
+            : kutu,
+      ),
+    );
+  }
+}
+
+/// Hava hapı: hissedilen sıcaklık ve en zayıf durumun rengi. Hava kötüyse
+/// uyarı ikonu çıkar; ayrıntı dokununca açılır.
+class _HavaHapi extends StatelessWidget {
+  const _HavaHapi({required this.hava, required this.onTap});
+
+  final HavaSaati hava;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = anlikDurum(hava);
+    final enKotu = [
+      d.yuruyus,
+      d.bisiklet,
+      d.kesif,
+    ].reduce((a, b) => a.index >= b.index ? a : b);
+    final renk = HavaSeridi.renk(enKotu);
+    return Semantics(
+      label: dil(
+        'Hava ${hava.hissedilen.round()} derece hissediliyor. '
+            'Yürüyüş ${d.yuruyus.etiket}, bisiklet ${d.bisiklet.etiket}, '
+            'keşif ${d.kesif.etiket}.',
+        'Feels like ${hava.hissedilen.round()} degrees. '
+            'Walking ${d.yuruyus.etiket}, cycling ${d.bisiklet.etiket}, '
+            'exploring ${d.kesif.etiket}.',
+      ),
+      button: true,
+      excludeSemantics: true,
+      child: _Hap(
+        anahtar: const ValueKey('hava-seridi'),
+        ikon: enKotu == Uygunluk.kotu
+            ? Icons.warning_amber_rounded
+            : enKotu == Uygunluk.sinirli
+            ? Icons.info_outline
+            : Icons.wb_sunny_outlined,
+        ikonRengi: renk,
+        yaziRengi: enKotu == Uygunluk.iyi ? MolaRenk.metin : renk,
+        yazi: '${hava.hissedilen.round()}° · ${enKotu.etiket}',
+        onTap: onTap,
+      ),
     );
   }
 }
@@ -3097,111 +3243,6 @@ class _AdresKarti extends StatelessWidget {
 }
 
 /// Rotam'da durak varken görünen, dokununca Rotam'ı açan düğme.
-class _RotamDugmesi extends StatelessWidget {
-  const _RotamDugmesi({required this.durakSayisi, required this.onTap});
-  final int durakSayisi;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        key: const ValueKey('rotam'),
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: CamKutu(
-          dolgu: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.route, size: 18, color: MolaRenk.altin),
-              const SizedBox(width: 6),
-              Text(
-                dil('Rotam · $durakSayisi', 'My route · $durakSayisi'),
-                style: const TextStyle(
-                  color: MolaRenk.metin,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Seçili pilot bölgeyi gösteren ve dokununca bölge listesini açan düğme.
-class _BolgeDugmesi extends StatelessWidget {
-  const _BolgeDugmesi({
-    required this.bolge,
-    required this.elleMi,
-    required this.onTap,
-  });
-
-  /// Çit elle seçilen bir noktada mı.
-  final bool elleMi;
-
-  /// Uzaktan bakılan şehir; boşsa çit kullanıcının çevresindedir.
-  final PilotBolge? bolge;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          key: const ValueKey('bolge-sec'),
-          borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: CamKutu(
-            dolgu: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  bolge != null
-                      ? Icons.travel_explore
-                      : elleMi
-                      ? Icons.push_pin
-                      : Icons.my_location,
-                  size: 18,
-                  color: MolaRenk.altin,
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    bolge != null
-                        ? '${bolge!.ad} · ${bolge!.aciklamaYazisi}'
-                        : elleMi
-                        ? dil('Seçtiğin nokta', 'The point you picked')
-                        : dil('Çevrem', 'Around me'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: MolaRenk.metin,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                const Icon(
-                  Icons.expand_more,
-                  size: 18,
-                  color: MolaRenk.metinIkincil,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Ekran okuyucunun bir pin için söylediği cümle.
 String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
   final m = y.mekan;

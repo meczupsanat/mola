@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'hareketsizlik_test.dart' show oturulan;
 import 'varis_test.dart' show yer;
 import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
+import '../yardimci/ust_arayuz.dart';
 
 void main() {
   late YuruyusKaynagi kaynak;
@@ -233,7 +234,7 @@ void main() {
     await tester.pump();
     kaynak.git(oturulan);
     await tester.pumpAndSettle();
-    expect(find.text('Tümü'), findsOneWidget);
+    expect(find.text('Filtre'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('menu')));
     await tester.pumpAndSettle();
@@ -241,8 +242,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('menu-dil')));
     await tester.pumpAndSettle();
     expect(ingilizceMi, isTrue);
-    expect(find.text('All'), findsOneWidget);
-    expect(find.text('Heritage'), findsOneWidget);
+    expect(find.text('Filter'), findsOneWidget);
+    expect(find.textContaining('Around me'), findsOneWidget);
     expect((await SharedPreferences.getInstance()).getString('mola.dil'), 'en');
 
     await tester.tap(find.byKey(const ValueKey('menu')));
@@ -250,7 +251,7 @@ void main() {
     expect(find.text('Privacy'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('menu-dil')));
     await tester.pumpAndSettle();
-    expect(find.text('Tümü'), findsOneWidget);
+    expect(find.text('Filtre'), findsOneWidget);
   });
 
   testWidgets('ilk açılışta tanıtım bir kez gösterilir, sonra harita gelir', (
@@ -347,12 +348,10 @@ void main() {
   ) async {
     final anlam = tester.ensureSemantics();
     await ac(tester);
-    await tester.tap(find.byKey(const ValueKey('yaricap-500')));
-    await tester.pumpAndSettle();
+    await mesafeSec(tester, 500);
     final pin = find.bySemanticsLabel(RegExp(r', .* uzakta'));
     expect(pin, findsWidgets);
     expect(find.bySemanticsLabel('Bulunduğun yer'), findsOneWidget);
-    expect(find.bySemanticsLabel('Puanlarım: 0 puan'), findsOneWidget);
     anlam.dispose();
   });
 

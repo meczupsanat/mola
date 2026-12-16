@@ -25,6 +25,8 @@ import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/tema.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 
+import '../../test/yardimci/ust_arayuz.dart';
+
 Future<void> yaziYukle(String aile, List<String> yollar) async {
   final y = FontLoader(aile);
   for (final p in yollar) {
@@ -185,7 +187,7 @@ void main() {
 
   testWidgets('1 harita', (t) async {
     await uygulama(t);
-    await t.tap(find.byKey(const ValueKey('yaricap-500')));
+    await mesafeSec(t, 500);
     await t.pump(const Duration(milliseconds: 400));
     await cek(t, '1_harita');
   });
@@ -194,8 +196,7 @@ void main() {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yaricap-500')));
-    await t.pumpAndSettle();
+    await mesafeSec(t, 500);
     await yereDokun(t, 'gaziantep-kalesi');
     await cek(t, '2_onizleme_karti');
   });
@@ -206,8 +207,7 @@ void main() {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yaricap-500')));
-    await t.pumpAndSettle();
+    await mesafeSec(t, 500);
     await yereDokun(t, 'gaziantep-kalesi');
     await cek(t, '23_ingilizce_kart');
   });
@@ -217,8 +217,7 @@ void main() {
     await uygulama(t, listeDeposu: depo);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yaricap-1000')));
-    await t.pumpAndSettle();
+    await mesafeSec(t, 1000);
     await yereDokun(t, 'imam-cagdas');
     await t.tap(find.text('Detayları gör'));
     await t.pumpAndSettle();
@@ -235,8 +234,7 @@ void main() {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yaricap-500')));
-    await t.pumpAndSettle();
+    await mesafeSec(t, 500);
     await yereDokun(t, 'emine-gogus-mutfak-muzesi');
     await t.tap(find.text('Beni oraya götür'));
     await t.pumpAndSettle();
@@ -291,8 +289,7 @@ void main() {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yaricap-500')));
-    await t.pumpAndSettle();
+    await mesafeSec(t, 500);
     await yereDokun(t, 'medusa-cam-eserler-muzesi');
     await cek(t, '7_kapali_yer');
   });
@@ -301,8 +298,7 @@ void main() {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yaricap-5000')));
-    await t.pumpAndSettle();
+    await mesafeSec(t, 5000);
     await cek(t, '8_cevre_5km');
   });
 
@@ -446,7 +442,7 @@ void main() {
     await uygulama(t, puanDeposu: depo);
     await t.pump(const Duration(seconds: 8));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('puanlarim')));
+    await menudenAc(t, 'puanlarim');
     await t.pumpAndSettle();
     await cek(t, '17_puanlarim');
   });
