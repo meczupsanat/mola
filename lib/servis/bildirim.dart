@@ -23,7 +23,17 @@ abstract class Bildirimci {
   /// Radarındaki yerlerin şehrine gelince ya da aylar sonra favori bir yerin
   /// semtine dönünce. [yuk] dokununca geri gelir.
   Future<void> karsilamaGoster(String baslik, String govde, String yuk);
+
+  /// Hava: sabah hazırlık notu ya da gezerken hava zorlaşınca öneri.
+  /// [yuk] dokununca geri gelir.
+  Future<void> havaGoster(String baslik, String govde, String yuk);
 }
+
+/// Hava hazırlık notuna dokunulunca gelen yük.
+const havaNotuYuku = 'hava-notu';
+
+/// Gezerken hava önerisine dokunulunca gelen yük.
+const havaOnerisiYuku = 'hava-onerisi';
 
 /// Radar karşılamasına dokunulunca gelen yük.
 const radarYuku = 'radar';
@@ -177,6 +187,31 @@ class CihazBildirimci implements Bildirimci {
           ),
         ),
         payload: oneriYuku,
+      );
+    } catch (_) {}
+  }
+
+  static final _havaKanali = AndroidNotificationDetails(
+    'mola-hava',
+    dil('Hava', 'Weather'),
+    channelDescription: dil(
+      'Çıkmadan önce hava notu ve gezerken hava zorlaşınca öneri',
+      'A weather note before you head out, and a suggestion when the weather turns hard',
+    ),
+    importance: Importance.defaultImportance,
+    category: AndroidNotificationCategory.recommendation,
+  );
+
+  @override
+  Future<void> havaGoster(String baslik, String govde, String yuk) async {
+    if (!_hazir) return;
+    try {
+      await _eklenti.show(
+        id: yuk == havaNotuYuku ? 11 : 12,
+        title: baslik,
+        body: govde,
+        notificationDetails: NotificationDetails(android: _havaKanali),
+        payload: yuk,
       );
     } catch (_) {}
   }

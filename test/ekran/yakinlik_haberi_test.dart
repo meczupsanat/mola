@@ -57,6 +57,12 @@ class SahteBildirimci implements Bildirimci {
   @override
   Future<void> karsilamaGoster(String baslik, String govde, String yuk) async =>
       karsilamalar.add('$yuk · $baslik · $govde');
+
+  final havalar = <String>[];
+
+  @override
+  Future<void> havaGoster(String baslik, String govde, String yuk) async =>
+      havalar.add('$yuk · $baslik · $govde');
 }
 
 class KayitGozcusu extends NavigatorObserver {

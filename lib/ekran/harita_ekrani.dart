@@ -15,6 +15,7 @@ import '../servis/bildirim.dart';
 import '../servis/harita_devri.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/hareket.dart';
+import '../servis/hava.dart';
 import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
@@ -110,10 +111,14 @@ class HaritaEkrani extends StatefulWidget {
     this.paylas,
     this.tanitimVar = false,
     this.karsilama,
+    this.havaServisi,
   });
 
   /// Radar karşılaması ve müdavim hatırlatıcısı; boşsa bellekte tutulur.
   final Karsilama? karsilama;
+
+  /// Hava tahmini; yoksa hava notları ve önerileri kapalı.
+  final HavaServisi? havaServisi;
 
   /// Geri bildirim ve masa kalkış ölçümü; boşsa ekran kendi notlarını tutar.
   final TestNotlari? testNotlari;
@@ -178,6 +183,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   final _hareketsizlik = Hareketsizlik();
   final _ugrama = UgramaIzleyici();
   Timer? _dakika;
+  // Hava: son tahmin, alındığı an, hazırlık notunun ve son önerinin günü.
+  List<HavaSaati>? _hava;
+  DateTime? _havaZamani;
+  bool _havaAraniyor = false;
+  String? _hazirlikGunu;
+  DateTime? _sonHavaOnerisi;
+  List<Mekan> _siginaklar = const [];
   LatLng? _sonAdim;
   DateTime? _sonAdimZamani;
 
@@ -364,10 +376,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     widget.mola.addListener(_listelerDegisti);
     widget.mola.addListener(_molaDegisti);
     _puanlar.addListener(_listelerDegisti);
-    _dakika = Timer.periodic(
-      const Duration(minutes: 1),
-      (_) => _hareketsizlikKontrol(),
-    );
+    _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
+      _hareketsizlikKontrol();
+      _havaKontrol();
+    });
     if (widget.karsilama == null) _karsilama.yukle();
     _konumuBaslat();
   }
@@ -431,6 +443,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           return _merkez;
         }
       },
+      havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -469,6 +482,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _adimSay(k, simdi);
     _molaKalkisi(k, simdi);
     _hareketsizlik.konum(k, simdi);
+    _havaKontrol();
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
       _ugrandi(m);
     }
@@ -656,6 +670,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (_rotaHedefi != null || _varisBekleyen != null) return;
     final simdi = _simdi();
     if (simdi.hour < 8 || simdi.hour >= 22) return;
+    // Hava çok sıcak ya da soğukken yürüyüş önerilmez; hava önerisi
+    // içeride dinlenilecek yerleri gösterir.
+    final hava = _hava == null ? null : simdikiHava(_hava!, simdi);
+    if (hava != null && havaZorlugu(hava) != HavaZorlugu.yok) return;
     final capa = _hareketsizlik.capa;
     if (capa == null) return;
     final oneriler = hareketOnerileri(
@@ -706,6 +724,171 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         for (final m in oneriler) oneriSatiri(capa, m),
       ]);
     }
+  }
+
+  /// Tahmini saatte bir yeniler; sabah ilk açılışta hazırlık notunu,
+  /// gezerken hava zorlaşınca yakındaki serin ya da sıcak yerleri gösterir.
+  Future<void> _havaKontrol() async {
+    final servis = widget.havaServisi;
+    final k = _konum;
+    if (servis == null || k == null || !mounted) return;
+    final simdi = _simdi();
+    final eski =
+        _havaZamani == null ||
+        simdi.difference(_havaZamani!) > const Duration(hours: 1);
+    if (eski && !_havaAraniyor) {
+      _havaAraniyor = true;
+      final t = await servis.tahmin(k);
+      _havaAraniyor = false;
+      if (!mounted) return;
+      if (t != null && t.isNotEmpty) {
+        _hava = t;
+        _havaZamani = simdi;
+      }
+    }
+    final saatler = _hava;
+    if (saatler == null) return;
+    _hazirlikKontrol(saatler, simdi);
+    _gezerkenHava(saatler, k, simdi);
+  }
+
+  void _hazirlikKontrol(List<HavaSaati> saatler, DateTime simdi) {
+    // Günde bir kez, sabah 7'den sonra ilk fırsatta.
+    if (simdi.hour < 7) return;
+    final gun = gunAnahtari(simdi);
+    if (_hazirlikGunu == gun) return;
+    final not = hazirlikNotu(saatler, simdi);
+    if (not == null) return;
+    _hazirlikGunu = gun;
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('hava-hazirlik'),
+          duration: const Duration(seconds: 12),
+          persist: false,
+          content: Text('${not.baslik}: ${not.satirlar.first}'),
+          action: SnackBarAction(
+            label: dil('Ayrıntılar', 'Details'),
+            onPressed: _havaNotunuGoster,
+          ),
+        ),
+      );
+    } else {
+      widget.bildirimci?.havaGoster(
+        not.baslik,
+        not.satirlar.join(' '),
+        havaNotuYuku,
+      );
+    }
+  }
+
+  void _gezerkenHava(List<HavaSaati> saatler, LatLng k, DateTime simdi) {
+    if (simdi.hour < 8 || simdi.hour >= 22) return;
+    final son = _sonHavaOnerisi;
+    if (son != null && simdi.difference(son) < const Duration(hours: 2)) {
+      return;
+    }
+    final h = simdikiHava(saatler, simdi);
+    if (h == null || havaZorlugu(h) == HavaZorlugu.yok) return;
+    // Zaten bir müzede ya da mola noktasındaysa öneriye gerek yok.
+    final icerde = widget.mekanlar.any(
+      (m) =>
+          m.tur != MekanTuru.tarihiAlan &&
+          metreArasi(k, m.konum) <= ugramaMesafesi,
+    );
+    if (icerde) return;
+    _sonHavaOnerisi = simdi;
+    final siginaklar = havaSiginaklari(
+      k,
+      widget.mekanlar,
+      istenmeyen: widget.listelerim.istenmeyenler,
+    );
+    _siginaklar = siginaklar;
+    final o = havaOnerisi(h, k, siginaklar);
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('hava-onerisi'),
+          duration: const Duration(seconds: 12),
+          persist: false,
+          content: Text('${o.baslik}. ${o.govde}'),
+          action: siginaklar.isEmpty
+              ? null
+              : SnackBarAction(
+                  label: dil('Göster', 'Show'),
+                  onPressed: _siginaklariGoster,
+                ),
+        ),
+      );
+    } else {
+      widget.bildirimci?.havaGoster(o.baslik, o.govde, havaOnerisiYuku);
+    }
+  }
+
+  void _siginaklariGoster() {
+    final k = _konum ?? _merkez;
+    if (_siginaklar.isEmpty || k == null) return;
+    _yerListesiGoster(
+      kok: 'hava',
+      baslik: dil('Biraz dinlen', 'Take a short rest'),
+      alt: dil(
+        'Yürüme mesafesinde içeride dinlenebileceğin yerler',
+        'Places within walking distance where you can rest indoors',
+      ),
+      liste: _siginaklar,
+      capa: k,
+    );
+  }
+
+  Future<void> _havaNotunuGoster() async {
+    if (_hava == null) await _havaKontrol();
+    if (!mounted) return;
+    final saatler = _hava;
+    final not = saatler == null ? null : hazirlikNotu(saatler, _simdi());
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: Column(
+            key: const ValueKey('hava-notu'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                not?.baslik ?? dil('Hava', 'Weather'),
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              if (not == null)
+                Text(
+                  dil(
+                    'Hava tahminine şu an ulaşılamıyor.',
+                    'The weather forecast cannot be reached right now.',
+                  ),
+                )
+              else
+                for (final s in not.satirlar)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(s),
+                  ),
+              const SizedBox(height: 4),
+              Text(
+                dil(
+                  'Tahmin: Open-Meteo. Eşikler: $havaKaynaklari',
+                  'Forecast: Open-Meteo. Thresholds: NWS heat index, ECCC wind chill, EPA UV index.',
+                ),
+                style: const TextStyle(
+                  color: MolaRenk.metinIkincil,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _onerileriGoster() {
@@ -984,6 +1167,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     if (mekanId == radarYuku) {
       _radarListesiGoster();
+      return;
+    }
+    if (mekanId == havaNotuYuku) {
+      _havaNotunuGoster();
+      return;
+    }
+    if (mekanId == havaOnerisiYuku) {
+      _siginaklariGoster();
       return;
     }
     for (final m in widget.mekanlar) {

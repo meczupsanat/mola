@@ -19,6 +19,7 @@ import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/ses_kontrol.dart';
 import 'package:mola/servis/harita_devri.dart';
+import 'package:mola/servis/hava.dart';
 import 'package:mola/servis/liste_deposu.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/tema.dart';
@@ -139,6 +140,7 @@ void main() {
     PuanDeposu? puanDeposu,
     TestNotlariDeposu? testDeposu,
     TanitimDeposu? tanitimDeposu,
+    HavaServisi? havaServisi,
   }) async {
     telefon(t);
     await t.pumpWidget(
@@ -152,6 +154,7 @@ void main() {
         listeDeposu: listeDeposu,
         testDeposu: testDeposu,
         tanitimDeposu: tanitimDeposu,
+        havaServisi: havaServisi ?? _HavaYok(),
       ),
     );
     await t.pump();
@@ -373,6 +376,30 @@ void main() {
     await cek(t, '16_oneri');
   });
 
+  testWidgets('24 hava notu', (t) async {
+    final akis = StreamController<LatLng>.broadcast();
+    final simdi = DateTime(2027, 7, 20, 9);
+    final kafe = LatLng(_kale.latitude - 0.004, _kale.longitude);
+    await uygulama(
+      t,
+      konumKaynagi: _AkisKaynagi(akis.stream, kafe),
+      saat: () => simdi,
+      havaServisi: _SicakGun(),
+    );
+    akis.add(kafe);
+    await t.pump();
+    await t.pump();
+    await t.pump(const Duration(seconds: 2));
+    // Önce yakınlık haberi çıkıyor, onu kapatıp sıradaki hava notuna geç.
+    t
+        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+        .hideCurrentSnackBar();
+    await t.pumpAndSettle();
+    await t.tap(find.text('Ayrıntılar'));
+    await t.pumpAndSettle();
+    await cek(t, '24_hava_notu');
+  });
+
   testWidgets('17 Puanlarım', (t) async {
     final ornek =
         Puanlar(
@@ -455,6 +482,25 @@ void main() {
     await t.pumpAndSettle();
     await cek(t, '22_geri_bildirim');
   });
+}
+
+class _HavaYok implements HavaServisi {
+  @override
+  Future<List<HavaSaati>?> tahmin(LatLng k) async => null;
+}
+
+/// Öğleden sonrası çok sıcak bir temmuz günü.
+class _SicakGun implements HavaServisi {
+  @override
+  Future<List<HavaSaati>?> tahmin(LatLng k) async => [
+    for (var s = 0; s < 24; s++)
+      HavaSaati(
+        zaman: DateTime(2027, 7, 20, s),
+        sicaklik: s >= 12 && s <= 17 ? 37 : 27,
+        hissedilen: s >= 12 && s <= 17 ? 39 : 27,
+        uv: s >= 11 && s <= 15 ? 9 : 2,
+      ),
+  ];
 }
 
 class _AkisKaynagi implements KonumKaynagi {

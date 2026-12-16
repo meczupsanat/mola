@@ -187,6 +187,7 @@ Future<void> menuAc(
   required LatLng? Function() bakilanNokta,
   required Paylasici paylas,
   VoidCallback? tanitimiAc,
+  VoidCallback? havaAc,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -195,6 +196,22 @@ Future<void> menuAc(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (havaAc != null)
+            ListTile(
+              key: const ValueKey('menu-hava'),
+              leading: const Icon(Icons.wb_sunny_outlined),
+              title: Text(dil('Bugünün havası', "Today's weather")),
+              subtitle: Text(
+                dil(
+                  'Çıkmadan önce bilmen gerekenler',
+                  'What to know before you head out',
+                ),
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                havaAc();
+              },
+            ),
           ListTile(
             key: const ValueKey('menu-eksik-yer'),
             leading: const Icon(Icons.add_location_alt_outlined),

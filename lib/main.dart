@@ -9,6 +9,7 @@ import 'ekran/tanitim.dart';
 import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
+import 'servis/hava.dart';
 import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
@@ -46,6 +47,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.karoGoster = true,
     this.saat,
     this.yolServisi,
+    this.havaServisi,
     this.haritaDevri,
     this.puanDeposu,
     this.testDeposu,
@@ -71,6 +73,7 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Adres arama ve yol tarifi; testlerde sahtesi verilir.
   final YolServisi? yolServisi;
+  final HavaServisi? havaServisi;
 
   /// Araba ve toplu taşıma için telefonun harita uygulaması; testlerde boş.
   final HaritaDevri? haritaDevri;
@@ -103,6 +106,8 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   bool? _tanitimGoruldu;
   late final _karsilama = Karsilama(depo: widget.karsilamaDeposu);
   late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
+  late final HavaServisi _havaServisi =
+      widget.havaServisi ?? OpenMeteoHavaServisi();
 
   @override
   void initState() {
@@ -165,6 +170,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           karoGoster: widget.karoGoster,
           canli: widget.karoGoster,
           yolServisi: _yolServisi,
+          havaServisi: _havaServisi,
           haritaDevri: widget.haritaDevri,
           testNotlari: _testNotlari,
           karsilama: _karsilama,
