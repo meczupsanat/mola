@@ -6,6 +6,7 @@ import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/mesafe.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/ekran/bilesenler.dart';
+import 'package:mola/ekran/harita_ekrani.dart' show Kategori;
 import 'package:mola/veri/ornek_mekanlar.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
@@ -115,6 +116,28 @@ void main() {
     await mesafeSec(tester, 1000);
     expect(haritada('kurtulus-camii'), isTrue);
     await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('filtre sayfası küçük ekranda büyük yazıyla da kayar', (
+    tester,
+  ) async {
+    await ac(tester, gaziantepMerkez);
+    await tester.tap(find.byKey(const ValueKey('filtre')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('filtre-sayfasi')), findsOneWidget);
+    // Sayfa açıkken ekran küçülür, yazı büyür.
+    tester.view.physicalSize = const Size(360, 560);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('filtre-sayfasi')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    final son = find.byKey(ValueKey('kategori-${Kategori.values.last.name}'));
+    await tester.ensureVisible(son);
+    await tester.pumpAndSettle();
+    await tester.tap(son);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('filtre-sayfasi')), findsNothing);
   });
 
   testWidgets('pine dokununca panel açılır; Kapat paneli kapatır', (

@@ -4,15 +4,17 @@ MOLA, şehirleri kültürel bir keşif alanına çeviren bir şehir keşfi uygul
 
 İlk pilot şehir **Gaziantep**. V1'in kapsamı ve sırası [docs/YOL_HARITASI.md](docs/YOL_HARITASI.md) içinde.
 
-## Şu an neler çalışıyor (16 Aralık 2026)
+## Şu an neler çalışıyor (17 Aralık 2026)
 
 - **Çit seninle gelir:** çevrendeki kültürel yerler 50 m ile 5 km arasında seçtiğin mesafede görünür. Çevrede yer yoksa harita standart harita gibi kalır. İstersen haritada bir nokta ya da şehir seçip uzaktan bakabilirsin.
 - **Veri:** Gaziantep Kültür Yolu ve İstanbul Tarihi Yarımada'dan 109 yer (Türkçe ve İngilizce), kaynaklarıyla. Kapalı yerler nedeniyle birlikte gösterilir.
-- **Pin, panel ve detay:** hikâye, ziyaret süresi, ücret ve erişim (bilinenler), yemekler ve alerjen uyarısı, Favori ve Radar, Rotama ekle, Uğradım, Gitmek istemiyorum.
-- **Sesli Kapsül:** hikâye okunur, okunan cümle vurgulanır; gerçek kayıt gelene kadar telefonun sesi.
-- **Yol:** adres arama, yürüyüş, bisiklet ve scooter rotası (yol üstündeki MOLA yerleriyle), araba ve toplu taşıma için telefonun harita uygulamasına devir, varmak üzereyken tek bildirim, çok duraklı Rotam.
-- **Yerinde kalınca:** bir süre hareketsiz kalınca yakındaki uğranmamış yerler önerilir; 50 m'ye girince günde bir kez haber verilir.
-- **Mola:** 45 dakikalık sayaç; bitince titreşim, öneri, "Beni oraya götür" ve "15 dk daha".
+- **Üst alan:** iki satır. Amblem menüyü açar, ortada arama, sağda mola; altta Çevrem (mesafe ve şehir), Filtre, hava ve Rotam hapları.
+- **Pin, panel ve detay:** hikâye, ziyaret süresi, açılış saatleri ("şu an açık", resmî kaynağıyla; bilinmeyen "doğrulanmadı"), ücret ve erişim (bilinenler), yemekler ve alerjen uyarısı, Favori ve Radar, Rotama ekle, Uğradım, Gitmek istemiyorum.
+- **Şehir sayfası:** şehrin tanıtımı, keşif ilerlemesi, tarihli gezi günlüğü ve her şehre bir hazır rota ("Rotama al").
+- **Sesli Kapsül:** hikâye okunur, okunan cümle vurgulanır, bir cümleye dokununca oradan başlar; gerçek kayıt gelene kadar telefonun sesi.
+- **Yol:** adres arama, yürüyüş, bisiklet ve scooter rotası (yol üstündeki MOLA yerleriyle), araba ve toplu taşıma için telefonun seçtiği harita uygulamasına devir, varmak üzereyken tek bildirim, çok duraklı Rotam.
+- **Yerinde kalınca:** bir süre hareketsiz kalınca yakındaki uğranmamış ve o an açık yerler önerilir; 50 m'ye girince günde bir kez haber verilir. Oturunca konum seyrek okunur, menüden takip duraklatılabilir.
+- **Mola:** 45 dakikalık sayaç; bitince titreşim, öneri, "Beni oraya götür" ve "15 dk daha". Bitiş saatine telefon bildirimi kurulur, uygulama kapansa da haber gelir.
 - **Puan ve sağlık:** yürüyüş ve uğrama puanı, yakılan kalori tahmini, yaz ve kış için hava notu ve anlık yürüyüş/bisiklet/keşif durumu.
 - **Pilot testi:** geri bildirim, olay günlüğü ve masa kalkış ölçümü; tanıtım ve gizlilik sayfası; İngilizce.
 

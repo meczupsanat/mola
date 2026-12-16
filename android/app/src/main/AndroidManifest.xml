@@ -39,6 +39,8 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Mola bitişine kurulan bildirim (uygulama kapalıyken de gelir). -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

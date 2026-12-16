@@ -433,6 +433,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Sayaç her saniye değişir; harita yalnız mola açılıp kapanınca yenilenir.
   bool _molaAcikti = false;
 
+  /// Telefona kurulan mola bitişi bildiriminin saati.
+  DateTime? _kurulanBitis;
+
   void _molaDegisti() {
     final m = widget.mola;
     if (m.calisiyor != _molaAcikti) {
@@ -440,6 +443,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       if (mounted) setState(() {});
     }
     if (m.bitisiAl()) _molaBitti();
+    _molaBitisiniKur();
     _tasarrufGuncelle();
     if (m.calisiyor && !_molaOlcumu) {
       _molaOlcumu = true;
@@ -782,6 +786,28 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Mola sayacı dolunca: titreşim, öneri listesi ve uygulama kapalıysa
   /// telefon bildirimi. Mola ekranı açıksa kendi kartını gösterir.
+  /// Mola çalışırken bitiş saatine telefon bildirimi kurulu tutulur; süre
+  /// uzayınca yeniden kurulur, durdurulunca kaldırılır. Süre dolunca
+  /// uygulama açıksa kaldırılır (ekrandaki haber yeter), arka plandaysa
+  /// öneri bildirimi aynı numarayla onun yerine geçer.
+  void _molaBitisiniKur() {
+    final b = widget.bildirimci;
+    if (b == null) return;
+    final m = widget.mola;
+    if (m.calisiyor) {
+      final hedef = _simdi().add(m.sayac.kalan);
+      final eski = _kurulanBitis;
+      if (eski == null ||
+          hedef.difference(eski).abs() > const Duration(seconds: 5)) {
+        _kurulanBitis = hedef;
+        b.molaBitisiKur(hedef);
+      }
+    } else if (_kurulanBitis != null) {
+      _kurulanBitis = null;
+      if (!m.bitti || _onPlanda) b.molaBitisiIptal();
+    }
+  }
+
   void _molaBitti() {
     if (!mounted) return;
     HapticFeedback.vibrate();
@@ -1569,8 +1595,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _filtreyiGoster() {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
           child: Column(
             key: const ValueKey('filtre-sayfasi'),

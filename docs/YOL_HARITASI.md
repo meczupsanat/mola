@@ -4,7 +4,7 @@ Hedef: Gaziantep pilotu. Önce proje sahibi ve 10 kişilik bir test grubu dener;
 
 Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 
-## V1 (16 Aralık 2026 itibarıyla)
+## V1 (17 Aralık 2026 itibarıyla)
 
 - ✓ Koyu zümrüt tema, Mapbox görünümü (anahtar yoksa CARTO)
 - ✓ Çit kullanıcıyla gelir (50 m - 5 km); elle nokta ve şehir seçimi
@@ -13,7 +13,10 @@ Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 - ✓ 50 m'de günde bir kez haber, Sesli Kapsül (telefonun sesiyle)
 - ✓ Adres arama, yavaş yolculuk rotası, haritalara devir, varış bildirimi, Rotam
 - ✓ Hareketsizlik önerisi, puanlar, yakılan kalori, hava notu, alerjenler
-- ✓ 45 dk mola: bitince öneri, "Beni oraya götür", "15 dk daha"
+- ✓ 45 dk mola: bitince öneri, "Beni oraya götür", "15 dk daha"; uygulama kapalıyken de bitiş bildirimi
+- ✓ İki satırlık üst alan; şehir sayfası, gezi günlüğü ve iki hazır rota
+- ◐ Açılış saatleri: resmî kaynağı olanlar girdi, kalanlar "doğrulanmadı"
+- ✓ Pil tasarrufu ve takibi duraklatma
 - ✓ Pilot testi araçları, tanıtım, gizlilik, İngilizce
 - ◐ Ücret ve erişim bilgisi: bazı yerlerde doğrulanmadı
 - ○ Gerçek ses kayıtları (test sonrası)
@@ -23,8 +26,8 @@ Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 
 - Harita ekranının kod olarak parçalara bölünmesi
 - Yer verisinin şehir başına dosyalara taşınması
-- Üst arayüzün sadeleştirilmesi
-- Hazır tematik rotalar, açılış saatleri, şehir pasaportu
+- Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
+- Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü
 
 ## Kararı proje sahibinde olanlar

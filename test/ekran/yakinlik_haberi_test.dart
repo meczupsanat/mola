@@ -63,6 +63,15 @@ class SahteBildirimci implements Bildirimci {
   @override
   Future<void> havaGoster(String baslik, String govde, String yuk) async =>
       havalar.add('$yuk · $baslik · $govde');
+
+  final molaBitisleri = <String>[];
+
+  @override
+  Future<void> molaBitisiKur(DateTime bitis) async =>
+      molaBitisleri.add('kur ${bitis.toIso8601String()}');
+
+  @override
+  Future<void> molaBitisiIptal() async => molaBitisleri.add('iptal');
 }
 
 class KayitGozcusu extends NavigatorObserver {
