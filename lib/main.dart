@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'durum/listelerim.dart';
 import 'durum/mola_kontrol.dart';
 import 'durum/puanlar.dart';
+import 'durum/test_notlari.dart';
 import 'ekran/harita_ekrani.dart';
+import 'ekran/tanitim.dart';
+import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
 import 'servis/konum_kaynagi.dart';
@@ -22,6 +25,9 @@ void main() {
       haritaDevri: CihazHaritaDevri(),
       haberGunlugu: CihazHaberGunlugu(),
       puanDeposu: CihazPuanDeposu(),
+      testDeposu: CihazTestNotlariDeposu(),
+      tanitimDeposu: CihazTanitimDeposu(),
+      paylas: cihazdaPaylas,
     ),
   );
 }
@@ -38,7 +44,19 @@ class MolaUygulamasi extends StatefulWidget {
     this.yolServisi,
     this.haritaDevri,
     this.puanDeposu,
+    this.testDeposu,
+    this.tanitimDeposu,
+    this.paylas,
   });
+
+  /// Geri bildirim ve masa kalkış ölçümünün kaydı.
+  final TestNotlariDeposu? testDeposu;
+
+  /// İlk açılış tanıtımı; boşsa (testlerde) tanıtım gösterilmez.
+  final TanitimDeposu? tanitimDeposu;
+
+  /// Test notlarını göndermek için; boşsa Gönder bir şey yapmaz.
+  final Paylasici? paylas;
 
   /// Puanların kaydı; boşsa puanlar yalnız bellekte durur.
   final PuanDeposu? puanDeposu;
@@ -70,6 +88,11 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final _listelerim = Listelerim(depo: widget.listeDeposu);
   late final _mola = MolaKontrol(saat: widget.saat);
   late final _puanlar = Puanlar(depo: widget.puanDeposu, saat: widget.saat);
+  late final _testNotlari = TestNotlari(
+    depo: widget.testDeposu,
+    saat: widget.saat,
+  );
+  bool? _tanitimGoruldu;
   late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
 
   @override
@@ -77,6 +100,20 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     super.initState();
     _listelerim.yukle();
     _puanlar.yukle();
+    _testNotlari.yukle();
+    final t = widget.tanitimDeposu;
+    if (t == null) {
+      _tanitimGoruldu = true;
+    } else {
+      t.goruldu().then((g) {
+        if (mounted) setState(() => _tanitimGoruldu = g);
+      });
+    }
+  }
+
+  void _tanitimBitti() {
+    widget.tanitimDeposu?.isaretle();
+    setState(() => _tanitimGoruldu = true);
   }
 
   @override
@@ -84,6 +121,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     _listelerim.dispose();
     _mola.dispose();
     _puanlar.dispose();
+    _testNotlari.dispose();
     super.dispose();
   }
 
@@ -93,20 +131,28 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       title: 'MOLA',
       debugShowCheckedModeBanner: false,
       theme: molaTemasi(),
-      home: HaritaEkrani(
-        mekanlar: pilotMekanlar,
-        konumKaynagi: widget.konumKaynagi,
-        listelerim: _listelerim,
-        mola: _mola,
-        puanlar: _puanlar,
-        bildirimci: widget.bildirimci,
-        haberGunlugu: widget.haberGunlugu,
-        saat: widget.saat,
-        karoGoster: widget.karoGoster,
-        canli: widget.karoGoster,
-        yolServisi: _yolServisi,
-        haritaDevri: widget.haritaDevri,
-      ),
+      // Tanıtım, haritanın konum ve bildirim izni istemesinden önce gelir.
+      home: switch (_tanitimGoruldu) {
+        null => const Scaffold(),
+        false => TanitimEkrani(bitti: _tanitimBitti),
+        true => HaritaEkrani(
+          mekanlar: pilotMekanlar,
+          konumKaynagi: widget.konumKaynagi,
+          listelerim: _listelerim,
+          mola: _mola,
+          puanlar: _puanlar,
+          bildirimci: widget.bildirimci,
+          haberGunlugu: widget.haberGunlugu,
+          saat: widget.saat,
+          karoGoster: widget.karoGoster,
+          canli: widget.karoGoster,
+          yolServisi: _yolServisi,
+          haritaDevri: widget.haritaDevri,
+          testNotlari: _testNotlari,
+          paylas: widget.paylas,
+          tanitimVar: widget.tanitimDeposu != null,
+        ),
+      },
     );
   }
 }

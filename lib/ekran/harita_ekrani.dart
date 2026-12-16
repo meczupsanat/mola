@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/listelerim.dart';
 import '../durum/mola_kontrol.dart';
 import '../durum/puanlar.dart';
+import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import '../servis/bildirim.dart';
@@ -26,6 +27,8 @@ import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'puanlarim.dart';
 import 'sesli_kapsul.dart';
+import 'tanitim.dart';
+import 'test_ekranlari.dart';
 
 /// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
 class RotaHedefi {
@@ -99,7 +102,19 @@ class HaritaEkrani extends StatefulWidget {
     this.yolServisi,
     this.haritaDevri,
     this.puanlar,
+    this.testNotlari,
+    this.paylas,
+    this.tanitimVar = false,
   });
+
+  /// Geri bildirim ve masa kalkış ölçümü; boşsa ekran kendi notlarını tutar.
+  final TestNotlari? testNotlari;
+
+  /// Test notlarını göndermek için.
+  final Paylasici? paylas;
+
+  /// Menüde "MOLA nedir?" görünsün mü.
+  final bool tanitimVar;
 
   /// Yürüyüş ve keşif puanı; boşsa ekran kendi (kaydedilmeyen) sayacını tutar.
   final Puanlar? puanlar;
@@ -150,6 +165,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   bool _onPlanda = true;
 
   late final Puanlar _puanlar = widget.puanlar ?? Puanlar(saat: widget.saat);
+  late final TestNotlari _testNotlari =
+      widget.testNotlari ?? TestNotlari(saat: widget.saat);
   final _hareketsizlik = Hareketsizlik();
   final _ugrama = UgramaIzleyici();
   Timer? _dakika;
@@ -163,6 +180,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   LatLng? _oneriBaslangici;
   DateTime? _oneriZamani;
   String? _gezilenOneri;
+
+  // Masa kalkış ölçümü: mola başlayınca oturulan yer ve zaman.
+  bool _molaOlcumu = false;
+  LatLng? _molaCapasi;
+  DateTime? _molaBaslangici;
+  String? _molaYeri;
 
   /// Yalnız yürüyüş önerisi (çevrede yer yokken) günde bir kez verilir.
   String? _yuruyusOnerisiGunu;
@@ -320,6 +343,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
     widget.mola.addListener(_listelerDegisti);
+    widget.mola.addListener(_molaDegisti);
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(
       const Duration(minutes: 1),
@@ -338,6 +362,64 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         _yol = null;
       }
     });
+  }
+
+  /// Mola başlatılınca ölçüm açılır; sayaç sıfırlanırsa kalkış sayılmadan
+  /// kapanır.
+  void _molaDegisti() {
+    final m = widget.mola;
+    if (m.calisiyor && !_molaOlcumu) {
+      _molaOlcumu = true;
+      _molaCapasi = _konum;
+      _molaBaslangici = _simdi();
+      _molaYeri = m.mekanAdi;
+      _testNotlari.olay(OlayTuru.molaBasladi, mekanAdi: m.mekanAdi);
+    } else if (_molaOlcumu && !m.calisiyor && m.sayac.gecen == Duration.zero) {
+      _molaOlcumu = false;
+    }
+  }
+
+  /// Mola açıkken oturulan yerden 100 m uzaklaşmak masadan kalkmak sayılır.
+  void _molaKalkisi(LatLng k, DateTime simdi) {
+    if (!_molaOlcumu) return;
+    final capa = _molaCapasi;
+    if (capa == null) {
+      _molaCapasi = k;
+      return;
+    }
+    if (metreArasi(k, capa) <= yerindeCemberi) return;
+    _molaOlcumu = false;
+    _molaCapasi = null;
+    final bas = _molaBaslangici ?? simdi;
+    _testNotlari.olay(
+      OlayTuru.masadanKalkti,
+      mekanAdi: _molaYeri,
+      dakika: simdi.difference(bas).inMinutes,
+      sayacBitti: widget.mola.bitti,
+    );
+  }
+
+  void _menuyuAc() {
+    menuAc(
+      context,
+      testNotlari: _testNotlari,
+      paylas: widget.paylas ?? (_) async {},
+      bakilanNokta: () {
+        try {
+          return _harita.camera.center;
+        } catch (_) {
+          return _merkez;
+        }
+      },
+      tanitimiAc: widget.tanitimVar
+          ? () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (ctx) =>
+                    TanitimEkrani(bitti: () => Navigator.of(ctx).pop()),
+              ),
+            )
+          : null,
+    );
   }
 
   Future<void> _konumuBaslat() async {
@@ -365,6 +447,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final simdi = _simdi();
     _adimSay(k, simdi);
+    _molaKalkisi(k, simdi);
     _hareketsizlik.konum(k, simdi);
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
       _ugrandi(m);
@@ -396,6 +479,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _puanlar.ugrama(m.ad);
     if (_oneriBaslangici != null && _oneriler.any((o) => o.id == m.id)) {
       _gezilenOneri = m.ad;
+      _testNotlari.olay(OlayTuru.oneriyeGidildi, mekanAdi: m.ad);
     }
   }
 
@@ -413,6 +497,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _oneriBaslangici = null;
     _gezilenOneri = null;
     _puanlar.oneriTamam(gezilen);
+    _testNotlari.olay(OlayTuru.oneriTamam, mekanAdi: gezilen);
     if (mounted && _onPlanda) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -452,6 +537,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _oneriBaslangici = oneriler.isEmpty ? null : capa;
     _oneriZamani = simdi;
     _gezilenOneri = null;
+    if (oneriler.isNotEmpty) {
+      _testNotlari.olay(
+        OlayTuru.oneriGosterildi,
+        mekanAdi: oneriler.map((m) => m.ad).join(', '),
+      );
+    }
     final baslik = oneriBasligi(sure);
     final govde = oneriCumlesi(capa, oneriler);
     if (_onPlanda) {
@@ -1031,6 +1122,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       listelerim: widget.listelerim,
       mola: widget.mola,
       sonrakiOneri: _sonrakiOneri(y.mekan),
+      testNotlari: _testNotlari,
       kesfet: () => _rotayaBasla(
         RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
       ),
@@ -1142,8 +1234,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_listelerDegisti);
+    widget.mola.removeListener(_molaDegisti);
     _puanlar.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
+    if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();
     _akis?.cancel();
     _arama.dispose();
@@ -1432,6 +1526,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   gizliSayisi: widget.listelerim.istenmeyenler.length,
                   molaAc: _molaModunuAc,
                   gizlenenler: _gizlenenleriGoster,
+                  menuAc: _menuyuAc,
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -1769,7 +1864,10 @@ class _UstSerit extends StatelessWidget {
     required this.gizliSayisi,
     required this.molaAc,
     required this.gizlenenler,
+    required this.menuAc,
   });
+
+  final VoidCallback menuAc;
 
   final int puan;
   final VoidCallback puanlarAc;
@@ -1782,9 +1880,31 @@ class _UstSerit extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const CamKutu(
-          dolgu: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          child: MolaAmblemi(boyut: 24),
+        CamKutu(
+          dolgu: EdgeInsets.zero,
+          child: Tooltip(
+            message: 'Menü',
+            child: InkWell(
+              key: const ValueKey('menu'),
+              onTap: menuAc,
+              borderRadius: BorderRadius.circular(24),
+              child: const Padding(
+                padding: EdgeInsets.fromLTRB(14, 6, 8, 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MolaAmblemi(boyut: 24),
+                    SizedBox(width: 2),
+                    Icon(
+                      Icons.expand_more,
+                      size: 18,
+                      color: MolaRenk.metinIkincil,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
         const Spacer(),
         if (gizliSayisi > 0)

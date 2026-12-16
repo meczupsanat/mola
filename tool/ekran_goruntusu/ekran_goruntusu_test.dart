@@ -10,6 +10,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
+import 'package:mola/durum/test_notlari.dart';
+import 'package:mola/ekran/tanitim.dart';
 import 'package:mola/ekran/mola_modu.dart';
 import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/main.dart';
@@ -134,6 +136,8 @@ void main() {
     KonumKaynagi? konumKaynagi,
     DateTime Function()? saat,
     PuanDeposu? puanDeposu,
+    TestNotlariDeposu? testDeposu,
+    TanitimDeposu? tanitimDeposu,
   }) async {
     telefon(t);
     await t.pumpWidget(
@@ -145,6 +149,8 @@ void main() {
         yolServisi: yolServisi,
         haritaDevri: _BosDevir(),
         listeDeposu: listeDeposu,
+        testDeposu: testDeposu,
+        tanitimDeposu: tanitimDeposu,
       ),
     );
     await t.pump();
@@ -372,6 +378,69 @@ void main() {
     await t.tap(find.byKey(const ValueKey('puanlarim')));
     await t.pumpAndSettle();
     await cek(t, '17_puanlarim');
+  });
+
+  testWidgets('18 ilk açılış', (t) async {
+    await uygulama(t, tanitimDeposu: BellekTanitimDeposu());
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('tanitim-ileri')));
+    await t.pumpAndSettle();
+    await cek(t, '18_tanitim_konum');
+  });
+
+  testWidgets('19 menü ve test notları', (t) async {
+    final ornek =
+        TestNotlari(
+            depo: BellekTestNotlariDeposu(),
+            saat: () => DateTime(2026, 12, 16, 15),
+          )
+          ..olay(OlayTuru.molaBasladi, mekanAdi: 'Tahmis Kahvesi')
+          ..olay(OlayTuru.masadanKalkti, dakika: 46, sayacBitti: true)
+          ..olay(OlayTuru.molaBasladi)
+          ..olay(OlayTuru.oneriGosterildi, mekanAdi: 'Bayazhan')
+          ..olay(OlayTuru.oneriyeGidildi, mekanAdi: 'Bayazhan')
+          ..bildir(
+            GeriBildirimTuru.eksikYer,
+            mekanAdi: 'Yesemek Açık Hava Müzesi',
+            not: 'İslahiye yolunda, haritada yok',
+          );
+    final depo = BellekTestNotlariDeposu();
+    await ornek.depo!.oku().then((v) => depo.veri = v);
+    await uygulama(t, testDeposu: depo);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu')));
+    await t.pumpAndSettle();
+    await cek(t, '19_menu');
+    await t.tap(find.byKey(const ValueKey('menu-test-notlari')));
+    await t.pumpAndSettle();
+    await cek(t, '20_test_notlari');
+  });
+
+  testWidgets('21 gizlilik', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu-gizlilik')));
+    await t.pumpAndSettle();
+    await cek(t, '21_gizlilik');
+  });
+
+  testWidgets('22 yer hakkında geri bildirim', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await yereDokun(t, 'gaziantep-kalesi');
+    await t.tap(find.text('Detayları gör'));
+    await t.pumpAndSettle();
+    final dugme = find.byKey(const ValueKey('bildir-bilgi-yanlis'));
+    await t.scrollUntilVisible(dugme, 300);
+    await t.pumpAndSettle();
+    await t.tap(dugme);
+    await t.pumpAndSettle();
+    await cek(t, '22_geri_bildirim');
   });
 }
 

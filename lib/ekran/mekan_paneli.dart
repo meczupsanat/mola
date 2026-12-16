@@ -1,3 +1,5 @@
+import '../durum/test_notlari.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
@@ -18,6 +20,7 @@ Future<void> mekanPaneliAc(
   required MolaKontrol mola,
   required VoidCallback kesfet,
   String? sonrakiOneri,
+  TestNotlari? testNotlari,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -41,6 +44,7 @@ Future<void> mekanPaneliAc(
                 listelerim: listelerim,
                 mola: mola,
                 sonrakiOneri: sonrakiOneri,
+                testNotlari: testNotlari,
               ),
             ),
           );

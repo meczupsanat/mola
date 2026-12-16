@@ -1,3 +1,6 @@
+import '../durum/test_notlari.dart';
+import 'test_ekranlari.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
@@ -16,7 +19,11 @@ class MekanDetayEkrani extends StatelessWidget {
     required this.mola,
     this.sonrakiOneri,
     this.kapsulKurucu,
+    this.testNotlari,
   });
+
+  /// Pilot testindeki "Bu yer hakkında" geri bildirimi; boşsa bölüm görünmez.
+  final TestNotlari? testNotlari;
 
   final Mekan mekan;
   final Listelerim listelerim;
@@ -164,6 +171,13 @@ class MekanDetayEkrani extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (testNotlari != null) ...[
+                      const SizedBox(height: 22),
+                      GeriBildirimBolumu(
+                        mekan: mekan,
+                        testNotlari: testNotlari!,
+                      ),
+                    ],
                     const SizedBox(height: 24),
                     Text(
                       'Kaynak: ${mekan.kaynak}',
