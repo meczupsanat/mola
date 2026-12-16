@@ -1466,36 +1466,46 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         width: 56,
                         height: 60,
                         alignment: Alignment.topCenter,
-                        child: GestureDetector(
-                          key: ValueKey('pin-${k.bas.mekan.id}'),
+                        child: Semantics(
+                          button: true,
+                          label: pinEtiketi(
+                            k.bas,
+                            digerSayisi: k.uyeler.length - 1,
+                            ugrandi: widget.listelerim.ugradiMi(k.bas.mekan.id),
+                          ),
                           onTap: () => _kumeyeDokunuldu(k),
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              // Uğranan yerler soluk durur.
-                              Opacity(
-                                opacity:
-                                    k.uyeler.every(
-                                      (u) => widget.listelerim.ugradiMi(
-                                        u.mekan.id,
-                                      ),
-                                    )
-                                    ? 0.5
-                                    : 1,
-                                child: MolaPini(
-                                  tur: k.bas.mekan.tur,
-                                  secili: _seciliId == k.bas.mekan.id,
-                                  adet: k.uyeler.length,
-                                ),
-                              ),
-                              // Kümedeki öbür yerler için görünmez işaret;
-                              // testler bir yerin hangi kümede olduğunu bulur.
-                              for (final u in k.uyeler)
-                                if (u.mekan.id != k.bas.mekan.id)
-                                  SizedBox.shrink(
-                                    key: ValueKey('uye-${u.mekan.id}'),
+                          excludeSemantics: true,
+                          child: GestureDetector(
+                            key: ValueKey('pin-${k.bas.mekan.id}'),
+                            onTap: () => _kumeyeDokunuldu(k),
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                // Uğranan yerler soluk durur.
+                                Opacity(
+                                  opacity:
+                                      k.uyeler.every(
+                                        (u) => widget.listelerim.ugradiMi(
+                                          u.mekan.id,
+                                        ),
+                                      )
+                                      ? 0.5
+                                      : 1,
+                                  child: MolaPini(
+                                    tur: k.bas.mekan.tur,
+                                    secili: _seciliId == k.bas.mekan.id,
+                                    adet: k.uyeler.length,
                                   ),
-                            ],
+                                ),
+                                // Kümedeki öbür yerler için görünmez işaret;
+                                // testler bir yerin hangi kümede olduğunu bulur.
+                                for (final u in k.uyeler)
+                                  if (u.mekan.id != k.bas.mekan.id)
+                                    SizedBox.shrink(
+                                      key: ValueKey('uye-${u.mekan.id}'),
+                                    ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -1504,7 +1514,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         point: _konum!,
                         width: 60,
                         height: 60,
-                        child: NabizNokta(canli: widget.canli),
+                        child: Semantics(
+                          label: 'Bulunduğun yer',
+                          child: NabizNokta(canli: widget.canli),
+                        ),
                       ),
                     if (_secilenAdres != null)
                       Marker(
@@ -1514,6 +1527,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         alignment: Alignment.topCenter,
                         child: const Icon(
                           Icons.place,
+                          semanticLabel: 'Aradığın adres',
                           key: ValueKey('adres-pin'),
                           size: 40,
                           color: MolaRenk.bakir,
@@ -1539,6 +1553,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         alignment: Alignment.topCenter,
                         child: const Icon(
                           Icons.push_pin,
+                          semanticLabel: 'Seçtiğin nokta',
                           key: ValueKey('elle-nokta'),
                           size: 34,
                           color: MolaRenk.bakir,
@@ -2044,6 +2059,7 @@ class _UstSerit extends StatelessWidget {
               icon: const Icon(Icons.stars_rounded),
               label: Text(
                 '$puan',
+                semanticsLabel: 'Puanlarım: $puan puan',
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   fontFeatures: [FontFeature.tabularFigures()],
@@ -2471,4 +2487,15 @@ class _BolgeDugmesi extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Ekran okuyucunun bir pin için söylediği cümle.
+String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
+  final m = y.mekan;
+  final parca = <String>[m.ad, m.tur.etiket];
+  if (y.metre >= 0) parca.add('${mesafeYazisi(y.metre)} uzakta');
+  if (m.kapali) parca.add('şu an kapalı');
+  if (ugrandi) parca.add('uğradın');
+  if (digerSayisi > 0) parca.add('yanında $digerSayisi yer daha');
+  return parca.join(', ');
 }

@@ -270,6 +270,7 @@ class PuanRozeti extends StatelessWidget {
       ),
       child: Text(
         'MOLA $puan/10',
+        semanticsLabel: 'MOLA kültür puanı 10 üzerinden $puan',
         style: const TextStyle(
           color: MolaRenk.altin,
           fontWeight: FontWeight.w700,

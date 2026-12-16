@@ -257,4 +257,27 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('ekran okuyucu pinleri adı, türü ve uzaklığıyla okur', (
+    tester,
+  ) async {
+    final anlam = tester.ensureSemantics();
+    await ac(tester);
+    await tester.tap(find.byKey(const ValueKey('yaricap-500')));
+    await tester.pumpAndSettle();
+    final pin = find.bySemanticsLabel(RegExp(r', .* uzakta'));
+    expect(pin, findsWidgets);
+    expect(find.bySemanticsLabel('Bulunduğun yer'), findsOneWidget);
+    expect(find.bySemanticsLabel('Puanlarım: 0 puan'), findsOneWidget);
+    anlam.dispose();
+  });
+
+  test('pin etiketi kapalı, uğranmış ve kümeyi söyler', () {
+    final m = yer('gaziantep-kalesi');
+    expect(
+      pinEtiketi(YakinMekan(m, 120), digerSayisi: 2, ugrandi: true),
+      '${m.ad}, ${m.tur.etiket}, 120 m uzakta, uğradın, yanında 2 yer daha',
+    );
+    expect(pinEtiketi(YakinMekan(m, -1)), '${m.ad}, ${m.tur.etiket}');
+  });
 }
