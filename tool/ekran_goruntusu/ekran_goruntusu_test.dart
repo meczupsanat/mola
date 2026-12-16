@@ -397,7 +397,7 @@ void main() {
 
   testWidgets('24 hava notu', (t) async {
     final akis = StreamController<LatLng>.broadcast();
-    final simdi = DateTime(2027, 7, 20, 9);
+    var simdi = DateTime(2027, 7, 20, 9);
     final kafe = LatLng(_kale.latitude - 0.004, _kale.longitude);
     await uygulama(
       t,
@@ -417,6 +417,17 @@ void main() {
     await t.tap(find.text('Ayrıntılar'));
     await t.pumpAndSettle();
     await cek(t, '24_hava_notu');
+    Navigator.of(t.element(find.byKey(const ValueKey('hava-notu')))).pop();
+    await t.pumpAndSettle();
+    simdi = DateTime(2027, 7, 20, 14);
+    akis.add(LatLng(kafe.latitude + 0.00001, kafe.longitude));
+    await t.pump();
+    await t.pump();
+    t
+        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+        .clearSnackBars();
+    await t.pumpAndSettle();
+    await cek(t, '26_hava_seridi');
   });
 
   testWidgets('17 Puanlarım', (t) async {

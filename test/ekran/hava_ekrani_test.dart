@@ -157,4 +157,22 @@ void main() {
     expect(bildirimci.havalar, hasLength(1));
     expect(bildirimci.havalar.single, startsWith(havaOnerisiYuku));
   });
+
+  testWidgets('haritada anlık hava şeridi görünür, dokununca not açılır', (
+    t,
+  ) async {
+    await ac(t);
+    await bekle(t);
+    expect(find.byKey(const ValueKey('hava-yuruyus-iyi')), findsOneWidget);
+    simdi = DateTime(2027, 7, 20, 14);
+    await bekle(t);
+    final serit = find.byKey(const ValueKey('hava-seridi'));
+    expect(serit, findsOneWidget);
+    expect(find.byKey(const ValueKey('hava-yuruyus-kotu')), findsOneWidget);
+    expect(find.byKey(const ValueKey('hava-kesif-sinirli')), findsOneWidget);
+    await t.tap(serit);
+    await t.pumpAndSettle();
+    expect(find.text('Şu an'), findsOneWidget);
+    expect(find.textContaining('içerideki yerler'), findsOneWidget);
+  });
 }

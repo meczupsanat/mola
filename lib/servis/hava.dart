@@ -20,10 +20,11 @@ import 'mesafe.dart';
 ///   rüzgâr 5 km/sa ya da üstündeyken hesaplanır.
 /// - Güneş: ABD Çevre Koruma Ajansı (EPA) UV indeksi: 3-7 koruma gerekir,
 ///   8 ve üstü ekstra koruma gerekir.
+/// - Bisiklet rüzgârı: Beaufort ölçeği (5 sert, 6 kuvvetli rüzgâr).
 /// MOLA bu eşiklerle konuşur ama sağlık uygulaması değildir; dil ölçülü kalır.
 const havaKaynaklari =
     'NWS hissedilen sıcaklık sınıfları, ECCC rüzgâr soğuğu sınıfları, '
-    'EPA UV indeksi.';
+    'EPA UV indeksi, bisiklet için Beaufort rüzgâr ölçeği.';
 
 /// Bir saatlik hava tahmini.
 class HavaSaati {
@@ -423,4 +424,139 @@ List<HavaSaati>? openMeteoCoz(Map<String, dynamic> j) {
     );
   }
   return sonuc;
+}
+
+/// Anlık bir etkinliğin hava açısından durumu.
+enum Uygunluk {
+  iyi('İyi', 'Good'),
+  sinirli('Sınırlı', 'Limited'),
+  kotu('Kötü', 'Poor');
+
+  const Uygunluk(this._etiket, this._etiketEn);
+  final String _etiket;
+  final String _etiketEn;
+  String get etiket => dil(_etiket, _etiketEn);
+}
+
+/// Bisiklet için rüzgâr eşikleri (km/sa), Beaufort ölçeğinden: 5 "sert
+/// rüzgâr" 29 km/sa'da, 6 "kuvvetli rüzgâr" 39 km/sa'da başlar.
+const double bisikletRuzgarSinirli = 29;
+const double bisikletRuzgarKotu = 39;
+
+/// Şu anki saat için yürüyüş, bisiklet ve keşif durumu, nedenleriyle.
+class AnlikDurum {
+  const AnlikDurum({
+    required this.yuruyus,
+    required this.bisiklet,
+    required this.kesif,
+    required this.nedenler,
+  });
+
+  final Uygunluk yuruyus;
+  final Uygunluk bisiklet;
+  final Uygunluk kesif;
+
+  /// Durumu belirleyen kısa nedenler ("hissedilen 34°C" gibi).
+  final List<String> nedenler;
+}
+
+Uygunluk _kotusu(Uygunluk a, Uygunluk b) => a.index >= b.index ? a : b;
+
+AnlikDurum anlikDurum(HavaSaati h) {
+  final nedenler = <String>[];
+  final his = _yuvarla(h.hissedilen);
+
+  var yuruyus = Uygunluk.iyi;
+  void yuruyusIcin(Uygunluk u, String neden) {
+    if (u == Uygunluk.iyi) return;
+    yuruyus = _kotusu(yuruyus, u);
+    nedenler.add(neden);
+  }
+
+  final sicak = h.sicakRiski;
+  if (sicak.index >= SicakRiski.tehlike.index) {
+    yuruyusIcin(Uygunluk.kotu, dil('hissedilen $his°C', 'feels like $his°C'));
+  } else if (sicak == SicakRiski.asiriDikkat) {
+    yuruyusIcin(
+      Uygunluk.sinirli,
+      dil('hissedilen $his°C', 'feels like $his°C'),
+    );
+  }
+  final soguk = h.sogukRiski;
+  if (soguk.index >= SogukRiski.yuksek.index) {
+    yuruyusIcin(Uygunluk.kotu, dil('hissedilen $his°C', 'feels like $his°C'));
+  } else if (soguk == SogukRiski.orta || h.hissedilen <= soguktaMolaEsigi) {
+    yuruyusIcin(
+      Uygunluk.sinirli,
+      dil('hissedilen $his°C', 'feels like $his°C'),
+    );
+  }
+  final yagis = dil(
+    'yağış olasılığı %${h.yagisOlasiligi}',
+    '${h.yagisOlasiligi}% chance of rain',
+  );
+  if (h.yagisOlasiligi >= 70) {
+    yuruyusIcin(Uygunluk.kotu, yagis);
+  } else if (h.yagisOlasiligi >= 40) {
+    yuruyusIcin(Uygunluk.sinirli, yagis);
+  }
+  if (h.uv >= 8) {
+    yuruyusIcin(Uygunluk.sinirli, 'UV ${_yuvarla(h.uv)}');
+  }
+
+  var bisiklet = yuruyus;
+  void bisikletIcin(Uygunluk u, String neden) {
+    if (u.index <= bisiklet.index) return;
+    bisiklet = u;
+    if (!nedenler.contains(neden)) nedenler.add(neden);
+  }
+
+  final ruzgar = dil(
+    'rüzgâr ${_yuvarla(h.ruzgar)} km/sa',
+    'wind ${_yuvarla(h.ruzgar)} km/h',
+  );
+  if (h.ruzgar >= bisikletRuzgarKotu) {
+    bisikletIcin(Uygunluk.kotu, ruzgar);
+  } else if (h.ruzgar >= bisikletRuzgarSinirli) {
+    bisikletIcin(Uygunluk.sinirli, ruzgar);
+  }
+  if (h.sicaklik <= 1 && h.yagisOlasiligi >= 40) {
+    bisikletIcin(Uygunluk.kotu, dil('buzlanma olabilir', 'possible ice'));
+  } else if (h.yagisOlasiligi >= 60) {
+    bisikletIcin(Uygunluk.kotu, yagis);
+  } else if (h.yagisOlasiligi >= 30) {
+    bisikletIcin(Uygunluk.sinirli, yagis);
+  }
+
+  // Keşif içerideki yerlerle de sürer; yalnız en aşırı havada kötüdür.
+  final kesif =
+      sicak == SicakRiski.asiriTehlike || soguk == SogukRiski.cokYuksek
+      ? Uygunluk.kotu
+      : yuruyus == Uygunluk.iyi
+      ? Uygunluk.iyi
+      : Uygunluk.sinirli;
+
+  return AnlikDurum(
+    yuruyus: yuruyus,
+    bisiklet: bisiklet,
+    kesif: kesif,
+    nedenler: nedenler,
+  );
+}
+
+/// Şeride ve sayfaya yazılan tek cümlelik özet.
+String anlikOzet(AnlikDurum d) {
+  final kesif = switch (d.kesif) {
+    Uygunluk.iyi => dil('Keşif için iyi', 'Good for exploring'),
+    Uygunluk.sinirli => dil(
+      'Keşif sınırlı: içerideki yerler daha rahat',
+      'Exploring is limited: indoor places are more comfortable',
+    ),
+    Uygunluk.kotu => dil(
+      'Dışarı çıkmamak sana iyi gelecektir',
+      'Staying in will do you good',
+    ),
+  };
+  if (d.nedenler.isEmpty) return '$kesif.';
+  return '$kesif (${d.nedenler.join(', ')}).';
 }

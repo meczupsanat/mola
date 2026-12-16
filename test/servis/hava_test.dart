@@ -142,4 +142,56 @@ void main() {
     expect(s.first.hissedilen, 38.4);
     expect(s.first.uv, 8.5);
   });
+
+  test('anlık durum: yürüyüş, bisiklet ve keşif', () {
+    HavaSaati h({
+      double s = 22,
+      double his = 22,
+      double r = 8,
+      int yagis = 0,
+      double uv = 3,
+    }) => HavaSaati(
+      zaman: DateTime(2027),
+      sicaklik: s,
+      hissedilen: his,
+      ruzgar: r,
+      yagisOlasiligi: yagis,
+      uv: uv,
+    );
+    var d = anlikDurum(h());
+    expect(
+      [d.yuruyus, d.bisiklet, d.kesif],
+      [Uygunluk.iyi, Uygunluk.iyi, Uygunluk.iyi],
+    );
+    expect(anlikOzet(d), 'Keşif için iyi.');
+
+    // Sıcak: yürüyüş sınırlı, keşif içeride sürer.
+    d = anlikDurum(h(s: 33, his: 34));
+    expect(d.yuruyus, Uygunluk.sinirli);
+    expect(d.kesif, Uygunluk.sinirli);
+    expect(anlikOzet(d), contains('hissedilen 34°C'));
+    d = anlikDurum(h(s: 37, his: 41));
+    expect(d.yuruyus, Uygunluk.kotu);
+    expect(d.kesif, Uygunluk.sinirli);
+
+    // Rüzgâr yalnız bisikleti etkiler.
+    d = anlikDurum(h(r: 33));
+    expect(d.yuruyus, Uygunluk.iyi);
+    expect(d.bisiklet, Uygunluk.sinirli);
+    d = anlikDurum(h(r: 45));
+    expect(d.bisiklet, Uygunluk.kotu);
+    expect(d.nedenler, ['rüzgâr 45 km/sa']);
+
+    // Yağmur ve buzlanma.
+    d = anlikDurum(h(yagis: 45));
+    expect(d.yuruyus, Uygunluk.sinirli);
+    expect(d.bisiklet, Uygunluk.sinirli);
+    d = anlikDurum(h(s: 0.5, his: -2, yagis: 45));
+    expect(d.bisiklet, Uygunluk.kotu);
+    expect(d.nedenler, contains('buzlanma olabilir'));
+
+    // En aşırı soğukta keşif de kötü.
+    d = anlikDurum(h(s: -30, his: -45, r: 30));
+    expect(d.kesif, Uygunluk.kotu);
+  });
 }

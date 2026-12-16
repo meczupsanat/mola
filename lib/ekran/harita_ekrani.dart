@@ -747,8 +747,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _havaAraniyor = false;
       if (!mounted) return;
       if (t != null && t.isNotEmpty) {
-        _hava = t;
-        _havaZamani = simdi;
+        setState(() {
+          _hava = t;
+          _havaZamani = simdi;
+        });
       }
     }
     final saatler = _hava;
@@ -846,11 +848,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  HavaSaati? _simdikiHava() {
+    final s = _hava;
+    return s == null ? null : simdikiHava(s, _simdi());
+  }
+
   Future<void> _havaNotunuGoster() async {
     if (_hava == null) await _havaKontrol();
     if (!mounted) return;
     final saatler = _hava;
     final not = saatler == null ? null : hazirlikNotu(saatler, _simdi());
+    final anlik = saatler == null ? null : simdikiHava(saatler, _simdi());
     showModalBottomSheet<void>(
       context: context,
       builder: (ctx) => SafeArea(
@@ -866,6 +874,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 style: Theme.of(ctx).textTheme.titleLarge,
               ),
               const SizedBox(height: 12),
+              if (anlik != null) ...[
+                Text(
+                  dil('Şu an', 'Right now'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                HavaSeridi(hava: anlik),
+                const SizedBox(height: 6),
+                Text(anlikOzet(anlikDurum(anlik))),
+                const SizedBox(height: 14),
+              ],
               if (not == null)
                 Text(
                   dil(
@@ -883,7 +902,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               Text(
                 dil(
                   'Tahmin: Open-Meteo. Eşikler: $havaKaynaklari',
-                  'Forecast: Open-Meteo. Thresholds: NWS heat index, ECCC wind chill, EPA UV index.',
+                  'Forecast: Open-Meteo. Thresholds: NWS heat index, ECCC wind chill, EPA UV index, Beaufort wind scale for cycling.',
                 ),
                 style: const TextStyle(
                   color: MolaRenk.metinIkincil,
@@ -2013,6 +2032,24 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         onTap: _bolgeleriGoster,
                       ),
                     ),
+                    if (_simdikiHava() case final h?) ...[
+                      const SizedBox(width: 8),
+                      Flexible(
+                        flex: 2,
+                        child: InkWell(
+                          key: const ValueKey('hava-seridi'),
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: _havaNotunuGoster,
+                          child: CamKutu(
+                            dolgu: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 8,
+                            ),
+                            child: HavaSeridi(hava: h),
+                          ),
+                        ),
+                      ),
+                    ],
                     if (widget.listelerim.rotam.isNotEmpty) ...[
                       const SizedBox(width: 8),
                       _RotamDugmesi(
@@ -2922,4 +2959,64 @@ String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
     );
   }
   return parca.join(', ');
+}
+
+/// Anlık hava şeridi: sıcaklık ve yürüyüş, bisiklet, keşif için durum.
+class HavaSeridi extends StatelessWidget {
+  const HavaSeridi({super.key, required this.hava});
+
+  final HavaSaati hava;
+
+  static Color renk(Uygunluk u) => switch (u) {
+    Uygunluk.iyi => MolaRenk.zumrut,
+    Uygunluk.sinirli => MolaRenk.altin,
+    Uygunluk.kotu => MolaRenk.nar,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final d = anlikDurum(hava);
+    Widget parca(IconData ikon, Uygunluk u, String ad) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(ikon, size: 16, color: renk(u)),
+        const SizedBox(width: 2),
+        Text(
+          u.etiket,
+          key: ValueKey('hava-$ad-${u.name}'),
+          style: TextStyle(color: renk(u), fontSize: 12.5),
+        ),
+      ],
+    );
+    return Semantics(
+      label: dil(
+        'Hava ${hava.hissedilen.round()} derece hissediliyor. '
+            'Yürüyüş ${d.yuruyus.etiket}, bisiklet ${d.bisiklet.etiket}, '
+            'keşif ${d.kesif.etiket}.',
+        'Feels like ${hava.hissedilen.round()} degrees. '
+            'Walking ${d.yuruyus.etiket}, cycling ${d.bisiklet.etiket}, '
+            'exploring ${d.kesif.etiket}.',
+      ),
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '${hava.hissedilen.round()}°',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(width: 8),
+            parca(Icons.directions_walk, d.yuruyus, 'yuruyus'),
+            const SizedBox(width: 8),
+            parca(Icons.directions_bike, d.bisiklet, 'bisiklet'),
+            const SizedBox(width: 8),
+            parca(Icons.explore_outlined, d.kesif, 'kesif'),
+          ],
+        ),
+      ),
+    );
+  }
 }
