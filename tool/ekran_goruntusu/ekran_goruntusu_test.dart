@@ -1,6 +1,7 @@
 // Arayüzün ekran görüntülerini üretir (CI'da çalışmaz):
 //   flutter test tool/ekran_goruntusu --update-goldens
 // Harita karoları bu ortamda indirilemediği için zemin düz koyu görünür.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/mola_kontrol.dart';
+import 'package:mola/durum/puanlar.dart';
 import 'package:mola/ekran/mola_modu.dart';
 import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/main.dart';
@@ -129,13 +131,17 @@ void main() {
     LatLng konum = _kale,
     YolServisi? yolServisi,
     ListeDeposu? listeDeposu,
+    KonumKaynagi? konumKaynagi,
+    DateTime Function()? saat,
+    PuanDeposu? puanDeposu,
   }) async {
     telefon(t);
     await t.pumpWidget(
       MolaUygulamasi(
-        konumKaynagi: SabitKonumKaynagi(konum),
+        konumKaynagi: konumKaynagi ?? SabitKonumKaynagi(konum),
         karoGoster: false,
-        saat: () => DateTime(2026, 12, 15, 21),
+        puanDeposu: puanDeposu,
+        saat: saat ?? () => DateTime(2026, 12, 15, 21),
         yolServisi: yolServisi,
         haritaDevri: _BosDevir(),
         listeDeposu: listeDeposu,
@@ -324,4 +330,59 @@ void main() {
     await t.pumpAndSettle();
     await cek(t, '15_rotam_ilk_durak');
   });
+
+  testWidgets('16 uzun oturuştan sonra öneri', (t) async {
+    final akis = StreamController<LatLng>.broadcast();
+    var simdi = DateTime(2026, 12, 16, 15);
+    // Kaleden yaklaşık 440 m güneyde bir kafe.
+    final kafe = LatLng(_kale.latitude - 0.004, _kale.longitude);
+    await uygulama(
+      t,
+      konumKaynagi: _AkisKaynagi(akis.stream, kafe),
+      saat: () => simdi,
+    );
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    for (var i = 0; i < 13; i++) {
+      simdi = simdi.add(const Duration(minutes: 10));
+      akis.add(kafe);
+      await t.pump();
+    }
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.text('Göster'));
+    await t.pumpAndSettle();
+    await cek(t, '16_oneri');
+  });
+
+  testWidgets('17 Puanlarım', (t) async {
+    final ornek =
+        Puanlar(
+            depo: BellekPuanDeposu(),
+            saat: () => DateTime(2026, 12, 16, 15),
+          )
+          ..yuruyus(2340)
+          ..ugrama('Gaziantep Kalesi')
+          ..ugrama('Bayazhan (Kent Müzesi ve lokanta)')
+          ..oneriTamam('Gaziantep Kalesi');
+    final depo = BellekPuanDeposu();
+    await ornek.depo!.oku().then((v) => depo.veri = v);
+    await uygulama(t, puanDeposu: depo);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('puanlarim')));
+    await t.pumpAndSettle();
+    await cek(t, '17_puanlarim');
+  });
+}
+
+class _AkisKaynagi implements KonumKaynagi {
+  _AkisKaynagi(this._akis, this._ilk);
+  final Stream<LatLng> _akis;
+  final LatLng _ilk;
+
+  @override
+  Future<LatLng?> ilkKonum() async => _ilk;
+
+  @override
+  Stream<LatLng> akis() => _akis;
 }

@@ -27,6 +27,9 @@ class Mekan {
     this.elleOnayli = false,
     this.kapali = false,
     this.kapaliNedeni,
+    this.gezmeSuresiDk,
+    this.ucret,
+    this.erisilebilirlik,
   });
 
   final String id;
@@ -60,4 +63,25 @@ class Mekan {
 
   /// Kapalı olmasının bilinen nedeni; bilinmiyorsa boş.
   final String? kapaliNedeni;
+
+  /// Yerin rahatça gezilmesi için gereken yaklaşık süre (dakika);
+  /// bilinmiyorsa türüne göre bir tahmin kullanılır ([gezmeSuresi]).
+  final int? gezmeSuresiDk;
+
+  /// Giriş ücreti, resmî kaynaktan doğrulandığı biçimiyle
+  /// (ör. "Ücretsiz", "Müzekart geçerli"). Bilinmiyorsa boş.
+  final String? ucret;
+
+  /// Tekerlekli sandalye, merdiven, rampa gibi erişim bilgisi.
+  /// Bilinmiyorsa boş.
+  final String? erisilebilirlik;
+
+  /// Yaklaşık gezme süresi; veri yoksa türün ortalaması.
+  int get gezmeSuresi =>
+      gezmeSuresiDk ??
+      switch (tur) {
+        MekanTuru.tarihiAlan => 30,
+        MekanTuru.muze => 60,
+        MekanTuru.molaNoktasi => 40,
+      };
 }

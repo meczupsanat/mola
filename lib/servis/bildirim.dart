@@ -14,7 +14,14 @@ abstract class Bildirimci {
   /// Başka bir harita uygulamasıyla gidilen hedefe varınca: çevrede
   /// [sayi] MOLA yeri olduğunu haber verir. Dokununca "varis" gelir.
   Future<void> varisGoster(String hedefAd, int sayi);
+
+  /// Uzun süre aynı yerde oturunca: kısa bir yürüyüş ve yakındaki yerler.
+  /// Dokununca "oneri" gelir.
+  Future<void> oneriGoster(String baslik, String govde, List<String> satirlar);
 }
+
+/// Öneri bildirimine dokunulunca gelen yük.
+const oneriYuku = 'oneri';
 
 /// Varış bildiriminin cümlesi (Müslüm'ün sözleriyle).
 String varisCumlesi(int sayi) =>
@@ -48,6 +55,16 @@ class CihazBildirimci implements Bildirimci {
     priority: Priority.high,
     enableVibration: true,
     category: AndroidNotificationCategory.navigation,
+  );
+
+  static const _oneriKanali = AndroidNotificationDetails(
+    'mola-oneri',
+    'Yürüyüş önerisi',
+    channelDescription:
+        'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez',
+    importance: Importance.defaultImportance,
+    priority: Priority.defaultPriority,
+    category: AndroidNotificationCategory.recommendation,
   );
 
   @override
@@ -101,6 +118,35 @@ class CihazBildirimci implements Bildirimci {
         body: varisCumlesi(sayi),
         notificationDetails: const NotificationDetails(android: _varisKanali),
         payload: varisYuku,
+      );
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> oneriGoster(
+    String baslik,
+    String govde,
+    List<String> satirlar,
+  ) async {
+    if (!_hazir) return;
+    final uzun = [govde, ...satirlar].join('\n');
+    try {
+      await _eklenti.show(
+        id: 8,
+        title: baslik,
+        body: govde,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _oneriKanali.channelId,
+            _oneriKanali.channelName,
+            channelDescription: _oneriKanali.channelDescription,
+            importance: _oneriKanali.importance,
+            priority: _oneriKanali.priority,
+            category: _oneriKanali.category,
+            styleInformation: BigTextStyleInformation(uzun),
+          ),
+        ),
+        payload: oneriYuku,
       );
     } catch (_) {}
   }

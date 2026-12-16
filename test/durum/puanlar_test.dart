@@ -1,0 +1,42 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mola/durum/puanlar.dart';
+
+void main() {
+  test('yürüyüş, uğrama ve öneri puanı; aynı günün yürüyüşü tek kayıt', () {
+    var simdi = DateTime(2026, 12, 16, 14);
+    final p = Puanlar(saat: () => simdi);
+    p.yuruyus(25);
+    p.yuruyus(7);
+    expect(p.toplam, 3);
+    expect(p.kayitlar, hasLength(1));
+    p.ugrama('Gaziantep Kalesi');
+    p.yuruyus(100);
+    expect(p.toplam, 3 + 50 + 10);
+    // Uğramadan sonra yürüyüş yeni bir kayıt açar.
+    expect(p.kayitlar.map((k) => k.tur), [
+      PuanTuru.yuruyus,
+      PuanTuru.ugrama,
+      PuanTuru.yuruyus,
+    ]);
+    simdi = DateTime(2026, 12, 17, 9);
+    p.oneriTamam('Bayazhan');
+    expect(p.toplam, 263);
+    expect(p.kayitlar.first.aciklama, 'Önerilen yürüyüş: Bayazhan');
+  });
+
+  test('puanlar kaydedilir ve geri okunur', () async {
+    final depo = BellekPuanDeposu();
+    final p = Puanlar(depo: depo)
+      ..yuruyus(55)
+      ..ugrama('Bayazhan');
+    await Future<void>.delayed(Duration.zero);
+    final yeni = Puanlar(depo: depo);
+    await yeni.yukle();
+    expect(yeni.toplam, p.toplam);
+    expect(yeni.yuruyusMetresi, 55);
+    expect(yeni.kayitlar.map((k) => k.aciklama), ['Bayazhan', 'Yürüyüş']);
+    // Kalan 5 metre kaybolmaz.
+    yeni.yuruyus(5);
+    expect(yeni.toplam, p.toplam + 1);
+  });
+}

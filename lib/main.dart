@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'durum/listelerim.dart';
 import 'durum/mola_kontrol.dart';
+import 'durum/puanlar.dart';
 import 'ekran/harita_ekrani.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
@@ -20,6 +21,7 @@ void main() {
       bildirimci: CihazBildirimci(),
       haritaDevri: CihazHaritaDevri(),
       haberGunlugu: CihazHaberGunlugu(),
+      puanDeposu: CihazPuanDeposu(),
     ),
   );
 }
@@ -35,7 +37,11 @@ class MolaUygulamasi extends StatefulWidget {
     this.saat,
     this.yolServisi,
     this.haritaDevri,
+    this.puanDeposu,
   });
+
+  /// Puanların kaydı; boşsa puanlar yalnız bellekte durur.
+  final PuanDeposu? puanDeposu;
 
   /// Adres arama ve yol tarifi; testlerde sahtesi verilir.
   final YolServisi? yolServisi;
@@ -63,18 +69,21 @@ class MolaUygulamasi extends StatefulWidget {
 class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final _listelerim = Listelerim(depo: widget.listeDeposu);
   late final _mola = MolaKontrol(saat: widget.saat);
+  late final _puanlar = Puanlar(depo: widget.puanDeposu, saat: widget.saat);
   late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
 
   @override
   void initState() {
     super.initState();
     _listelerim.yukle();
+    _puanlar.yukle();
   }
 
   @override
   void dispose() {
     _listelerim.dispose();
     _mola.dispose();
+    _puanlar.dispose();
     super.dispose();
   }
 
@@ -89,6 +98,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
         konumKaynagi: widget.konumKaynagi,
         listelerim: _listelerim,
         mola: _mola,
+        puanlar: _puanlar,
         bildirimci: widget.bildirimci,
         haberGunlugu: widget.haberGunlugu,
         saat: widget.saat,

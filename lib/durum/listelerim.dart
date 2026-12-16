@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../servis/liste_deposu.dart';
 
 /// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler,
-/// Gitmek İstemiyorum ve Rotam (sıralı duraklar). Depo verilirse her değişiklik telefona yazılır ve
+/// Gitmek İstemiyorum, Rotam (sıralı duraklar) ve uğranan yerler. Depo verilirse her değişiklik telefona yazılır ve
 /// [yukle] ile geri okunur.
 class Listelerim extends ChangeNotifier {
   Listelerim({this.depo});
@@ -13,6 +13,26 @@ class Listelerim extends ChangeNotifier {
   final Set<String> _favori = {};
   final Set<String> _radar = {};
   final Set<String> _istenmeyen = {};
+
+  /// Uğranan yerler: dibinde birkaç dakika kalınan ya da elle işaretlenen.
+  /// Bu yerler bir daha önerilmez, haritada soluk görünür.
+  final Set<String> _ugranan = {};
+
+  bool ugradiMi(String id) => _ugranan.contains(id);
+  Set<String> get ugrananlar => Set.unmodifiable(_ugranan);
+
+  /// Yere uğrandı; ilk kez uğrandıysa doğru döner.
+  bool ugrandi(String id) {
+    if (!_ugranan.add(id)) return false;
+    notifyListeners();
+    return true;
+  }
+
+  /// Elle "Uğradım" düğmesi: işaretler ya da işareti kaldırır.
+  void ugramaDegistir(String id) {
+    if (!_ugranan.remove(id)) _ugranan.add(id);
+    notifyListeners();
+  }
 
   /// Önceden hazırlanan rotanın durakları, gidiş sırasıyla.
   final List<String> _rota = [];
@@ -58,6 +78,7 @@ class Listelerim extends ChangeNotifier {
     _favori.addAll(okunan['favori'] ?? const []);
     _radar.addAll(okunan['radar'] ?? const []);
     _istenmeyen.addAll(okunan['istenmeyen'] ?? const []);
+    _ugranan.addAll(okunan['ugranan'] ?? const []);
     _radar.removeAll(_istenmeyen);
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
@@ -72,6 +93,7 @@ class Listelerim extends ChangeNotifier {
     d.yaz('favori', sirali(_favori));
     d.yaz('radar', sirali(_radar));
     d.yaz('istenmeyen', sirali(_istenmeyen));
+    d.yaz('ugranan', sirali(_ugranan));
     d.yaz('rota', List.of(_rota));
   }
 

@@ -1,0 +1,145 @@
+import 'package:latlong2/latlong.dart';
+
+import '../model/mekan.dart';
+import 'mesafe.dart';
+
+/// Aynı yerde bu kadar kalınca MOLA bir kez kısa bir yürüyüş önerir.
+/// Doğru süre sahada denenerek ayarlanacak.
+const hareketsizlikEsigi = Duration(hours: 1);
+
+/// Bu çemberin içinde kalan kullanıcı "aynı yerde" sayılır.
+const double yerindeCemberi = 100;
+
+/// Bir yerin bu kadar yakınında [ugramaSuresi] kalınca oraya uğranmış sayılır.
+const double ugramaMesafesi = 50;
+const ugramaSuresi = Duration(minutes: 5);
+
+/// Öneri bildiriminde aranan en uzak yer (yaklaşık 20 dk yürüme).
+const double oneriMesafesi = 1500;
+
+/// Aynı yerde ne kadar zamandır oturulduğunu izler.
+class Hareketsizlik {
+  LatLng? _capa;
+  DateTime? _bas;
+  bool _haberVerildi = false;
+
+  /// Oturulan yer; kullanıcı [yerindeCemberi]'nin dışına çıkınca değişir.
+  LatLng? get capa => _capa;
+
+  Duration sure(DateTime simdi) =>
+      _bas == null ? Duration.zero : simdi.difference(_bas!);
+
+  /// Yeni konumu işler. Kullanıcı yerinden kalktıysa sayaç sıfırlanır.
+  void konum(LatLng k, DateTime simdi) {
+    final c = _capa;
+    if (c == null || metreArasi(c, k) > yerindeCemberi) {
+      _capa = k;
+      _bas = simdi;
+      _haberVerildi = false;
+    }
+  }
+
+  /// Eşik bu oturuşta ilk kez geçildiyse doğru döner; bir oturuşta bir kez.
+  bool haberZamani(DateTime simdi, {Duration esik = hareketsizlikEsigi}) {
+    if (_bas == null || _haberVerildi) return false;
+    if (sure(simdi) < esik) return false;
+    _haberVerildi = true;
+    return true;
+  }
+}
+
+/// Bir yerin dibinde birkaç dakika kalınca orayı "uğrandı" sayar.
+class UgramaIzleyici {
+  final Map<String, DateTime> _yaninda = {};
+
+  /// Bu konumla uğrama süresini dolduran yerleri döner.
+  List<Mekan> konum(LatLng k, DateTime simdi, Iterable<Mekan> mekanlar) {
+    final yakin = {
+      for (final m in mekanlar)
+        if (metreArasi(k, m.konum) <= ugramaMesafesi) m.id: m,
+    };
+    _yaninda.removeWhere((id, _) => !yakin.containsKey(id));
+    final dolan = <Mekan>[];
+    for (final m in yakin.values) {
+      final bas = _yaninda.putIfAbsent(m.id, () => simdi);
+      if (simdi.difference(bas) >= ugramaSuresi) dolan.add(m);
+    }
+    return dolan;
+  }
+}
+
+/// Uzun oturuştan sonra önerilecek yerler: her türden en uygun biri,
+/// en fazla üç tane, yakından uzağa. Kapalı, uğranmış ve istenmeyen yerler
+/// önerilmez. Kullanıcının sevdiği türler (favorileri ve uğradıkları)
+/// ve radarındaki yerler öne çıkar.
+List<Mekan> hareketOnerileri(
+  LatLng k,
+  Iterable<Mekan> mekanlar, {
+  Set<String> ugranan = const {},
+  Set<String> istenmeyen = const {},
+  Set<String> favori = const {},
+  Set<String> radar = const {},
+  double enUzak = oneriMesafesi,
+}) {
+  final tumu = mekanlar.toList();
+  final sevilen = <MekanTuru, int>{};
+  for (final m in tumu) {
+    if (favori.contains(m.id) || ugranan.contains(m.id)) {
+      sevilen[m.tur] = (sevilen[m.tur] ?? 0) + 1;
+    }
+  }
+  double skor(Mekan m) {
+    var s = metreArasi(k, m.konum) / (1 + 0.25 * (sevilen[m.tur] ?? 0));
+    if (radar.contains(m.id)) s *= 0.4;
+    return s;
+  }
+
+  final enIyi = <MekanTuru, Mekan>{};
+  for (final m in tumu) {
+    if (m.kapali || ugranan.contains(m.id) || istenmeyen.contains(m.id)) {
+      continue;
+    }
+    final d = metreArasi(k, m.konum);
+    // Oturduğun yerin kendisi öneri sayılmaz.
+    if (d <= ugramaMesafesi || d > enUzak) continue;
+    final eldeki = enIyi[m.tur];
+    if (eldeki == null || skor(m) < skor(eldeki)) enIyi[m.tur] = m;
+  }
+  return enIyi.values.toList()..sort((a, b) => skor(a).compareTo(skor(b)));
+}
+
+/// "1 saattir", "2 saat 15 dakikadır", "45 dakikadır".
+String sureYazisi(Duration d) {
+  final s = d.inHours;
+  final dk = d.inMinutes % 60;
+  if (s == 0) return '$dk dakikadır';
+  if (dk < 5) return '$s saattir';
+  return '$s saat $dk dakikadır';
+}
+
+String oneriBasligi(Duration sure) => '${sureYazisi(sure)} buradasın';
+
+/// Öneri bildiriminin cümlesi. Öneri yoksa yalnız yürüyüş önerilir.
+String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
+  const giris = 'Kısa bir yürüyüş iyi gelir.';
+  if (oneriler.isEmpty) {
+    return '$giris Kalkıp biraz dolaş, yürüdükçe puan kazanırsın.';
+  }
+  final ilk = oneriler.first;
+  final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
+  final diger = oneriler.length - 1;
+  final ek = diger > 0 ? ', yakınında $diger yer daha' : '';
+  return '$giris $dk dk ötede ${ilk.ad} var$ek. '
+      'Gezip buraya dönünce puan kazanırsın.';
+}
+
+/// Önerilen bir yerin tek satırlık özeti: yürüme, gezme süresi, varsa ücret.
+String oneriSatiri(LatLng k, Mekan m) {
+  final dk = yuruyusDakikasi(metreArasi(k, m.konum));
+  final parcalar = [
+    '$dk dk yürüme',
+    'yaklaşık ${m.gezmeSuresi} dk gezilir',
+    if (m.ucret != null) m.ucret!,
+  ];
+  return '${m.ad}: ${parcalar.join(' · ')}';
+}

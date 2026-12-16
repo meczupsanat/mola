@@ -7,11 +7,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
 import '../durum/mola_kontrol.dart';
+import '../durum/puanlar.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import '../servis/bildirim.dart';
 import '../servis/harita_devri.dart';
 import '../servis/harita_kaynagi.dart';
+import '../servis/hareket.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/mesafe.dart';
@@ -22,6 +24,7 @@ import '../veri/pilot_bolgeler.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'mola_modu.dart';
+import 'puanlarim.dart';
 import 'sesli_kapsul.dart';
 
 /// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
@@ -70,6 +73,13 @@ const double varisMesafesi = 200;
 /// Varınca çevrede MOLA yeri aranan ve çitin açıldığı mesafe.
 const double varisCevresi = 1000;
 
+/// Bundan hızlı adımlar (araç, konum sıçraması) yürüyüş puanı getirmez;
+/// yaklaşık 9 km/sa.
+const double yuruyusHizSiniri = 2.5;
+
+/// Öneri verildikten sonra gezip dönmek için tanınan süre.
+const oneriGecerliligi = Duration(hours: 4);
+
 /// Rotam'daki bir durağa bu kadar yaklaşınca durak tamamlanmış sayılır.
 const double durakMesafesi = 50;
 
@@ -88,7 +98,11 @@ class HaritaEkrani extends StatefulWidget {
     this.canli = true,
     this.yolServisi,
     this.haritaDevri,
+    this.puanlar,
   });
+
+  /// Yürüyüş ve keşif puanı; boşsa ekran kendi (kaydedilmeyen) sayacını tutar.
+  final Puanlar? puanlar;
 
   /// Araba ve toplu taşıma için yol tarifini telefonun harita uygulamasına
   /// devreder; boşsa bu düğmeler görünmez.
@@ -134,6 +148,26 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   StreamSubscription<LatLng>? _akis;
   late final HaberGunlugu _gunluk = widget.haberGunlugu ?? BellekHaberGunlugu();
   bool _onPlanda = true;
+
+  late final Puanlar _puanlar = widget.puanlar ?? Puanlar(saat: widget.saat);
+  final _hareketsizlik = Hareketsizlik();
+  final _ugrama = UgramaIzleyici();
+  Timer? _dakika;
+  LatLng? _sonAdim;
+  DateTime? _sonAdimZamani;
+
+  /// Son öneri bildirimindeki yerler; dokununca listesi açılır.
+  List<Mekan> _oneriler = const [];
+
+  /// Öneri verilen oturuş: önerilen bir yeri gezip buraya dönünce bonus.
+  LatLng? _oneriBaslangici;
+  DateTime? _oneriZamani;
+  String? _gezilenOneri;
+
+  /// Yalnız yürüyüş önerisi (çevrede yer yokken) günde bir kez verilir.
+  String? _yuruyusOnerisiGunu;
+
+  DateTime _simdi() => (widget.saat ?? DateTime.now)();
 
   LatLng? _konum;
   double _yaricap = 50;
@@ -286,6 +320,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
     widget.mola.addListener(_listelerDegisti);
+    _puanlar.addListener(_listelerDegisti);
+    _dakika = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => _hareketsizlikKontrol(),
+    );
     _konumuBaslat();
   }
 
@@ -324,6 +363,198 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         metreArasi(k, durak.konum) <= durakMesafesi) {
       _durakTamam(durak);
     }
+    final simdi = _simdi();
+    _adimSay(k, simdi);
+    _hareketsizlik.konum(k, simdi);
+    for (final m in _ugrama.konum(k, simdi, _istenenler)) {
+      _ugrandi(m);
+    }
+    _oneriDonusu(k, simdi);
+    _hareketsizlikKontrol();
+  }
+
+  /// Yürüme hızındaki adımlar puan getirir; araç ya da konum sıçraması
+  /// sayılmaz.
+  void _adimSay(LatLng k, DateTime simdi) {
+    final onceki = _sonAdim;
+    final z = _sonAdimZamani;
+    if (onceki != null && z != null) {
+      final metre = metreArasi(onceki, k);
+      // Yerinde dururken telefonun küçük kaymaları yürüyüş sayılmaz.
+      if (metre < 3) return;
+      final saniye = simdi.difference(z).inMilliseconds / 1000;
+      if (saniye > 0 && metre / saniye <= yuruyusHizSiniri) {
+        _puanlar.yuruyus(metre);
+      }
+    }
+    _sonAdim = k;
+    _sonAdimZamani = simdi;
+  }
+
+  void _ugrandi(Mekan m) {
+    if (!widget.listelerim.ugrandi(m.id)) return;
+    _puanlar.ugrama(m.ad);
+    if (_oneriBaslangici != null && _oneriler.any((o) => o.id == m.id)) {
+      _gezilenOneri = m.ad;
+    }
+  }
+
+  /// Önerilen yeri gezip oturduğun yere dönünce bonus puan.
+  void _oneriDonusu(LatLng k, DateTime simdi) {
+    final bas = _oneriBaslangici;
+    final z = _oneriZamani;
+    if (bas == null || z == null) return;
+    if (simdi.difference(z) > oneriGecerliligi) {
+      _oneriBaslangici = null;
+      return;
+    }
+    final gezilen = _gezilenOneri;
+    if (gezilen == null || metreArasi(k, bas) > yerindeCemberi) return;
+    _oneriBaslangici = null;
+    _gezilenOneri = null;
+    _puanlar.oneriTamam(gezilen);
+    if (mounted && _onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('oneri-tamam'),
+          content: Text(
+            'Yürüyüşü tamamladın: ${Puanlar.oneriPuani} puan kazandın.',
+          ),
+        ),
+      );
+    }
+  }
+
+  /// Uzun süre aynı yerde kalınca bir kez kısa bir yürüyüş önerir.
+  void _hareketsizlikKontrol() {
+    if (!mounted || _konum == null) return;
+    // Bir yere giderken ya da Rotam'dayken zaten yoldasın.
+    if (_rotaHedefi != null || _varisBekleyen != null) return;
+    final simdi = _simdi();
+    if (simdi.hour < 8 || simdi.hour >= 22) return;
+    final capa = _hareketsizlik.capa;
+    if (capa == null) return;
+    final oneriler = hareketOnerileri(
+      capa,
+      widget.mekanlar,
+      ugranan: widget.listelerim.ugrananlar,
+      istenmeyen: widget.listelerim.istenmeyenler,
+      favori: widget.listelerim.favoriler,
+      radar: widget.listelerim.radar,
+    );
+    final gun = gunAnahtari(simdi);
+    // Çevrede yer yoksa yalnız yürüyüş önerisi; o da günde bir kez.
+    if (oneriler.isEmpty && _yuruyusOnerisiGunu == gun) return;
+    if (!_hareketsizlik.haberZamani(simdi)) return;
+    if (oneriler.isEmpty) _yuruyusOnerisiGunu = gun;
+    final sure = _hareketsizlik.sure(simdi);
+    setState(() => _oneriler = oneriler);
+    _oneriBaslangici = oneriler.isEmpty ? null : capa;
+    _oneriZamani = simdi;
+    _gezilenOneri = null;
+    final baslik = oneriBasligi(sure);
+    final govde = oneriCumlesi(capa, oneriler);
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('oneri-haberi'),
+          duration: const Duration(seconds: 12),
+          content: Text('$baslik. $govde'),
+          action: oneriler.isEmpty
+              ? null
+              : SnackBarAction(label: 'Göster', onPressed: _onerileriGoster),
+        ),
+      );
+    } else {
+      widget.bildirimci?.oneriGoster(baslik, govde, [
+        for (final m in oneriler) oneriSatiri(capa, m),
+      ]);
+    }
+  }
+
+  void _onerileriGoster() {
+    final capa = _hareketsizlik.capa ?? _merkez;
+    if (_oneriler.isEmpty || capa == null) return;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: Column(
+            key: const ValueKey('oneri-listesi'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Kısa bir yürüyüşe ne dersin?',
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Birini gezip buraya dönünce ${Puanlar.oneriPuani} puan '
+                'kazanırsın.',
+                style: TextStyle(color: MolaRenk.metinIkincil),
+              ),
+              const SizedBox(height: 12),
+              for (final m in _oneriler)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InkWell(
+                    key: ValueKey('oneri-${m.id}'),
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      _pineDokunuldu(YakinMekan(m, metreArasi(capa, m.konum)));
+                    },
+                    child: CamKutu(
+                      dolgu: const EdgeInsets.all(12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(turIkonu(m.tur), color: turRengi(m.tur)),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  m.ad,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${yuruyusDakikasi(metreArasi(capa, m.konum))} '
+                                  'dk yürüme · ${m.tur.etiket}',
+                                  style: const TextStyle(
+                                    color: MolaRenk.metinIkincil,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                ZiyaretBilgisi(mekan: m),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _puanlariGoster() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => PuanlarimSayfasi(puanlar: _puanlar),
+    );
   }
 
   /// Rotam'a başla: duraklar sırayla; ilk durağa yol tarifi açılır.
@@ -456,6 +687,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (!mounted) return;
     if (mekanId == varisYuku) {
       _varisGorunumu();
+      return;
+    }
+    if (mekanId == oneriYuku) {
+      _onerileriGoster();
       return;
     }
     for (final m in widget.mekanlar) {
@@ -907,6 +1142,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_listelerDegisti);
+    _puanlar.removeListener(_listelerDegisti);
+    if (widget.puanlar == null) _puanlar.dispose();
+    _dakika?.cancel();
     _akis?.cancel();
     _arama.dispose();
     super.dispose();
@@ -1037,10 +1275,21 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
-                              MolaPini(
-                                tur: k.bas.mekan.tur,
-                                secili: _seciliId == k.bas.mekan.id,
-                                adet: k.uyeler.length,
+                              // Uğranan yerler soluk durur.
+                              Opacity(
+                                opacity:
+                                    k.uyeler.every(
+                                      (u) => widget.listelerim.ugradiMi(
+                                        u.mekan.id,
+                                      ),
+                                    )
+                                    ? 0.5
+                                    : 1,
+                                child: MolaPini(
+                                  tur: k.bas.mekan.tur,
+                                  secili: _seciliId == k.bas.mekan.id,
+                                  adet: k.uyeler.length,
+                                ),
                               ),
                               // Kümedeki öbür yerler için görünmez işaret;
                               // testler bir yerin hangi kümede olduğunu bulur.
@@ -1177,6 +1426,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _UstSerit(
+                  puan: _puanlar.toplam,
+                  puanlarAc: _puanlariGoster,
                   mola: widget.mola,
                   gizliSayisi: widget.listelerim.istenmeyenler.length,
                   molaAc: _molaModunuAc,
@@ -1512,12 +1763,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
 class _UstSerit extends StatelessWidget {
   const _UstSerit({
+    required this.puan,
+    required this.puanlarAc,
     required this.mola,
     required this.gizliSayisi,
     required this.molaAc,
     required this.gizlenenler,
   });
 
+  final int puan;
+  final VoidCallback puanlarAc;
   final MolaKontrol mola;
   final int gizliSayisi;
   final VoidCallback molaAc;
@@ -1552,6 +1807,28 @@ class _UstSerit extends StatelessWidget {
               ),
             ),
           ),
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: CamKutu(
+            dolgu: EdgeInsets.zero,
+            child: TextButton.icon(
+              key: const ValueKey('puanlarim'),
+              onPressed: puanlarAc,
+              style: TextButton.styleFrom(
+                foregroundColor: MolaRenk.altin,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+              ),
+              icon: const Icon(Icons.stars_rounded),
+              label: Text(
+                '$puan',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          ),
+        ),
         CamKutu(
           dolgu: EdgeInsets.zero,
           child: TextButton.icon(

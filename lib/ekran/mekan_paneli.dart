@@ -104,6 +104,7 @@ class MekanPaneli extends StatelessWidget {
       listenable: listelerim,
       builder: (context, _) {
         final radar = listelerim.radardaMi(mekan.id);
+        final ugradi = listelerim.ugradiMi(mekan.id);
         return Stack(
           children: [
             // Kartın üstünde soluk yıldız deseni ve sol üstten bakır ışık;
@@ -176,6 +177,8 @@ class MekanPaneli extends StatelessWidget {
                       PuanRozeti(puan: mekan.puan!.toplam),
                   ],
                 ),
+                const SizedBox(height: 10),
+                ZiyaretBilgisi(mekan: mekan),
                 const SizedBox(height: 14),
                 if (mekan.kapali) ...[
                   KapaliUyarisi(mekan: mekan),
@@ -255,7 +258,9 @@ class MekanPaneli extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 6),
-                Row(
+                Wrap(
+                  spacing: 4,
+                  alignment: WrapAlignment.spaceBetween,
                   children: [
                     TextButton.icon(
                       key: const ValueKey('panel-radar'),
@@ -271,7 +276,22 @@ class MekanPaneli extends StatelessWidget {
                             : MolaRenk.metinIkincil,
                       ),
                     ),
-                    const Spacer(),
+                    TextButton.icon(
+                      key: const ValueKey('panel-ugradim'),
+                      onPressed: () => listelerim.ugramaDegistir(mekan.id),
+                      icon: Icon(
+                        ugradi
+                            ? Icons.check_circle
+                            : Icons.check_circle_outline,
+                        size: 18,
+                      ),
+                      label: Text(ugradi ? 'Uğradın' : 'Uğradım'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: ugradi
+                            ? MolaRenk.zumrut
+                            : MolaRenk.metinIkincil,
+                      ),
+                    ),
                     TextButton.icon(
                       key: const ValueKey('gitmek-istemiyorum'),
                       onPressed: gizle,
@@ -288,6 +308,56 @@ class MekanPaneli extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Gezme süresi, giriş ücreti ve erişilebilirlik. Doğrulanmamış bilgi
+/// uydurulmaz; eksikse bunu açıkça söyler.
+class ZiyaretBilgisi extends StatelessWidget {
+  const ZiyaretBilgisi({super.key, required this.mekan});
+  final Mekan mekan;
+
+  @override
+  Widget build(BuildContext context) {
+    final kucuk = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: MolaRenk.metinIkincil, height: 1.35);
+    Widget satir(IconData ikon, String yazi) => Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(ikon, size: 15, color: MolaRenk.altin),
+          const SizedBox(width: 6),
+          Expanded(child: Text(yazi, style: kucuk)),
+        ],
+      ),
+    );
+    final eksik = mekan.ucret == null || mekan.erisilebilirlik == null;
+    return Column(
+      key: ValueKey('ziyaret-${mekan.id}'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        satir(
+          Icons.schedule,
+          mekan.gezmeSuresiDk == null
+              ? 'Yaklaşık ${mekan.gezmeSuresi} dk gezilir (tahmini)'
+              : 'Yaklaşık ${mekan.gezmeSuresi} dk gezilir',
+        ),
+        if (mekan.ucret != null)
+          satir(Icons.confirmation_number_outlined, mekan.ucret!),
+        if (mekan.erisilebilirlik != null)
+          satir(Icons.accessible, mekan.erisilebilirlik!),
+        if (eksik)
+          satir(
+            Icons.help_outline,
+            mekan.ucret == null && mekan.erisilebilirlik == null
+                ? 'Ücret ve erişim bilgisi henüz doğrulanmadı.'
+                : mekan.ucret == null
+                ? 'Ücret bilgisi henüz doğrulanmadı.'
+                : 'Erişim bilgisi henüz doğrulanmadı.',
+          ),
+      ],
     );
   }
 }

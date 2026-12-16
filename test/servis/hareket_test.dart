@@ -1,0 +1,126 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:mola/model/mekan.dart';
+import 'package:mola/servis/hareket.dart';
+
+Mekan yer(String id, MekanTuru tur, double lat, {bool kapali = false}) => Mekan(
+  id: id,
+  ad: id,
+  tur: tur,
+  konum: LatLng(lat, 37.38),
+  ozet: '',
+  hikaye: '',
+  kaynak: '',
+  kapali: kapali,
+);
+
+/// Enlemde 0,001 derece yaklaşık 111 metre.
+const oturulan = LatLng(37.0, 37.38);
+
+void main() {
+  final t0 = DateTime(2026, 12, 16, 14);
+
+  group('Hareketsizlik', () {
+    test('bir saat aynı yerde kalınca bir kez haber verir', () {
+      final h = Hareketsizlik()..konum(oturulan, t0);
+      expect(h.haberZamani(t0.add(const Duration(minutes: 59))), isFalse);
+      // 60 m kıpırdamak yerinden kalkmak sayılmaz.
+      h.konum(
+        const LatLng(37.00054, 37.38),
+        t0.add(const Duration(minutes: 30)),
+      );
+      expect(h.haberZamani(t0.add(const Duration(hours: 1))), isTrue);
+      expect(h.haberZamani(t0.add(const Duration(hours: 2))), isFalse);
+    });
+
+    test('yerinden kalkınca sayaç baştan başlar', () {
+      final h = Hareketsizlik()..konum(oturulan, t0);
+      h.konum(const LatLng(37.002, 37.38), t0.add(const Duration(minutes: 50)));
+      expect(h.haberZamani(t0.add(const Duration(minutes: 70))), isFalse);
+      expect(h.haberZamani(t0.add(const Duration(minutes: 111))), isTrue);
+    });
+  });
+
+  test('bir yerin dibinde beş dakika kalınca uğranmış sayılır', () {
+    final kale = yer('kale', MekanTuru.tarihiAlan, 37.0002);
+    final u = UgramaIzleyici();
+    expect(u.konum(oturulan, t0, [kale]), isEmpty);
+    expect(
+      u.konum(oturulan, t0.add(const Duration(minutes: 4)), [kale]),
+      isEmpty,
+    );
+    expect(u.konum(oturulan, t0.add(const Duration(minutes: 5)), [kale]), [
+      kale,
+    ]);
+    // Uzaklaşınca süre sıfırlanır.
+    final u2 = UgramaIzleyici()..konum(oturulan, t0, [kale]);
+    u2.konum(const LatLng(37.01, 37.38), t0.add(const Duration(minutes: 3)), [
+      kale,
+    ]);
+    expect(
+      u2.konum(oturulan, t0.add(const Duration(minutes: 6)), [kale]),
+      isEmpty,
+    );
+  });
+
+  group('hareketOnerileri', () {
+    final muze1 = yer('muze-yakin', MekanTuru.muze, 37.002);
+    final muze2 = yer('muze-uzak', MekanTuru.muze, 37.006);
+    final kale = yer('kale', MekanTuru.tarihiAlan, 37.004);
+    final lokanta = yer('lokanta', MekanTuru.molaNoktasi, 37.003);
+    final kapali = yer(
+      'kapali-han',
+      MekanTuru.tarihiAlan,
+      37.001,
+      kapali: true,
+    );
+    final cokUzak = yer('cok-uzak', MekanTuru.tarihiAlan, 37.03);
+    final dibinde = yer('dibinde', MekanTuru.molaNoktasi, 37.0001);
+    final hepsi = [muze1, muze2, kale, lokanta, kapali, cokUzak, dibinde];
+
+    test('her türden en yakın biri, yakından uzağa, en fazla üç', () {
+      final o = hareketOnerileri(oturulan, hepsi);
+      expect(o.map((m) => m.id), ['muze-yakin', 'lokanta', 'kale']);
+    });
+
+    test('uğranan, istenmeyen ve kapalı yerler önerilmez', () {
+      final o = hareketOnerileri(
+        oturulan,
+        hepsi,
+        ugranan: {'muze-yakin'},
+        istenmeyen: {'lokanta'},
+      );
+      expect(o.map((m) => m.id), ['kale', 'muze-uzak']);
+    });
+
+    test('çevrede yer yoksa liste boş', () {
+      expect(hareketOnerileri(oturulan, [cokUzak, dibinde]), isEmpty);
+    });
+
+    test('sevilen tür ve radardaki yer öne çıkar', () {
+      final o = hareketOnerileri(oturulan, hepsi, radar: {'kale'});
+      expect(o.first.id, 'kale');
+    });
+  });
+
+  test('cümleler', () {
+    expect(sureYazisi(const Duration(hours: 1, minutes: 2)), '1 saattir');
+    expect(
+      sureYazisi(const Duration(hours: 2, minutes: 15)),
+      '2 saat 15 dakikadır',
+    );
+    expect(sureYazisi(const Duration(minutes: 45)), '45 dakikadır');
+    expect(oneriBasligi(const Duration(hours: 2)), '2 saattir buradasın');
+    final kale = yer('Kale', MekanTuru.tarihiAlan, 37.004);
+    expect(
+      oneriCumlesi(oturulan, [kale]),
+      'Kısa bir yürüyüş iyi gelir. 6 dk ötede Kale var. '
+      'Gezip buraya dönünce puan kazanırsın.',
+    );
+    expect(oneriCumlesi(oturulan, []), contains('yürüdükçe puan kazanırsın'));
+    expect(
+      oneriSatiri(oturulan, kale),
+      'Kale: 6 dk yürüme · yaklaşık 30 dk gezilir',
+    );
+  });
+}

@@ -42,6 +42,15 @@ class SahteBildirimci implements Bildirimci {
   @override
   Future<void> varisGoster(String hedefAd, int sayi) async =>
       varislar.add('$hedefAd · $sayi');
+
+  final oneriler = <String>[];
+
+  @override
+  Future<void> oneriGoster(
+    String baslik,
+    String govde,
+    List<String> satirlar,
+  ) async => oneriler.add([baslik, govde, ...satirlar].join('\n'));
 }
 
 class KayitGozcusu extends NavigatorObserver {
