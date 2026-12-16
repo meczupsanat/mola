@@ -931,6 +931,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               )
               // Başlangıçta zaten yanında olduğun yerler "yol üstü" sayılmaz.
               .where((m) => metreArasi(rotaBaslangici, m.konum) > varisMesafesi)
+              // Hedefin dibindeki yerler varınca zaten görünür.
+              .where((m) => metreArasi(rota.konum, m.konum) > varisMesafesi)
               // Rotam'ın kendi durakları da yol üstü listesine girmez.
               .where((m) => !(_rotaYuruyusu?.contains(m.id) ?? false))
               .toList();
