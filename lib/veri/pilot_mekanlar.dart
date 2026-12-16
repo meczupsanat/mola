@@ -132,7 +132,7 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
-    not: 'Restorasyonda; ziyaret durumu doğrulanacak.',
+    not: 'Restorasyonda; gitmeden önce ziyarete açık olup olmadığına bak.',
   ),
   Mekan(
     id: 'ulu-camii',

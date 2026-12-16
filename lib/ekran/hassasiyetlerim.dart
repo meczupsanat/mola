@@ -174,7 +174,7 @@ class YemekBolumu extends StatelessWidget {
           'Seçtiğin ${alerjenListesi(d.genelde)} genelde var',
           'Usually has your ${alerjenListesi(d.genelde)}',
         );
-        renk = MolaRenk.nar;
+        renk = MolaRenk.uyari;
       } else if (d.olabilir.isNotEmpty) {
         uyari = dil(
           'Seçtiğin ${alerjenListesi(d.olabilir)} bazen olur',
@@ -197,7 +197,27 @@ class YemekBolumu extends StatelessWidget {
         children: [
           Text(y.adi, style: const TextStyle(fontWeight: FontWeight.w700)),
           Text(icerik, style: const TextStyle(color: MolaRenk.metinIkincil)),
-          if (uyari != null) Text(uyari, style: TextStyle(color: renk)),
+          if (uyari != null)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, right: 4),
+                  child: Icon(
+                    renk == MolaRenk.uyari
+                        ? Icons.warning_amber_rounded
+                        : renk == MolaRenk.altin
+                        ? Icons.info_outline
+                        : Icons.check_circle_outline,
+                    size: 16,
+                    color: renk,
+                  ),
+                ),
+                Expanded(
+                  child: Text(uyari, style: TextStyle(color: renk)),
+                ),
+              ],
+            ),
         ],
       ),
     );

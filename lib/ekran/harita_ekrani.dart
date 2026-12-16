@@ -359,18 +359,30 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   /// Bir noktadan sonra yürünebilecek en yakın nokta, mola bitince önerilir.
-  String? _sonrakiOneri(Mekan m) {
+  /// Mola bitince önerilecek en yakın yer: önce henüz uğranmamış olanlar.
+  YakinMekan? _sonrakiYer(LatLng nokta, {String? haricId}) {
     final digerleri = yakindakiler(
-      m.konum,
+      nokta,
       _istenenler,
-    ).where((y) => y.mekan.id != m.id);
+    ).where((y) => y.mekan.id != haricId).toList();
     if (digerleri.isEmpty) return null;
-    final y = digerleri.first;
-    return dil(
-      '${y.mekan.ad}, yaklaşık ${yuruyusDakikasi(y.metre)} dk yürüme',
-      '${y.mekan.ad}, about ${yuruyusDakikasi(y.metre)} min walk',
-    );
+    final ugranan = widget.listelerim.ugrananlar;
+    return digerleri.where((y) => !ugranan.contains(y.mekan.id)).firstOrNull ??
+        digerleri.first;
   }
+
+  String? _sonrakiOneri(YakinMekan? y) => y == null
+      ? null
+      : dil(
+          '${y.mekan.ad}, yaklaşık ${yuruyusDakikasi(y.metre)} dk yürüme',
+          '${y.mekan.ad}, about ${yuruyusDakikasi(y.metre)} min walk',
+        );
+
+  VoidCallback? _sonrakiyeGit(YakinMekan? y) => y == null
+      ? null
+      : () => _rotayaBasla(
+          RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
+        );
 
   @override
   void initState() {
@@ -411,6 +423,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _molaAcikti = m.calisiyor;
       if (mounted) setState(() {});
     }
+    if (m.bitisiAl()) _molaBitti();
     if (m.calisiyor && !_molaOlcumu) {
       _molaOlcumu = true;
       _molaCapasi = _konum;
@@ -456,6 +469,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       },
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
+      listelerimAc: _listelerimiGoster,
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -709,7 +723,47 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (oneriler.isEmpty && _yuruyusOnerisiGunu == gun) return;
     if (!_hareketsizlik.haberZamani(simdi)) return;
     if (oneriler.isEmpty) _yuruyusOnerisiGunu = gun;
-    final sure = _hareketsizlik.sure(simdi);
+    _oneriSun(
+      capa: capa,
+      oneriler: oneriler,
+      baslik: oneriBasligi(_hareketsizlik.sure(simdi)),
+      haber: const ValueKey('oneri-haberi'),
+    );
+  }
+
+  /// Mola sayacı dolunca: titreşim, öneri listesi ve uygulama kapalıysa
+  /// telefon bildirimi. Mola ekranı açıksa kendi kartını gösterir.
+  void _molaBitti() {
+    if (!mounted) return;
+    HapticFeedback.vibrate();
+    final capa = _molaCapasi ?? _konum ?? _merkez;
+    if (capa == null) return;
+    final oneriler = hareketOnerileri(
+      capa,
+      widget.mekanlar,
+      ugranan: widget.listelerim.ugrananlar,
+      istenmeyen: widget.listelerim.istenmeyenler,
+      favori: widget.listelerim.favoriler,
+      radar: widget.listelerim.radar,
+      hassasiyet: widget.listelerim.hassasiyetler,
+    );
+    _oneriSun(
+      capa: capa,
+      oneriler: oneriler,
+      baslik: dil('Mola süren doldu', 'Your break time is up'),
+      haber: const ValueKey('mola-bitti-haberi'),
+      haritaGorunmuyorsaSus: true,
+    );
+  }
+
+  void _oneriSun({
+    required LatLng capa,
+    required List<Mekan> oneriler,
+    required String baslik,
+    required Key haber,
+    bool haritaGorunmuyorsaSus = false,
+  }) {
+    final simdi = _simdi();
     setState(() => _oneriler = oneriler);
     _oneriBaslangici = oneriler.isEmpty ? null : capa;
     _oneriZamani = simdi;
@@ -723,12 +777,21 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         mekanAdi: oneriler.map((m) => m.ad).join(', '),
       );
     }
-    final baslik = oneriBasligi(sure);
     final govde = oneriCumlesi(capa, oneriler);
     if (_onPlanda) {
+      // Mola ekranı gibi başka bir sayfa açıksa o sayfa kendi kartını
+      // gösterir; alttaki haritada haber çıkmaz.
+      if (haritaGorunmuyorsaSus &&
+          !(ModalRoute.of(context)?.isCurrent ?? true)) {
+        return;
+      }
+      // Mola bitişi öncelikli: ekrandaki başka haberin arkasında beklemez.
+      if (haritaGorunmuyorsaSus) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          key: const ValueKey('oneri-haberi'),
+          key: haber,
           duration: const Duration(seconds: 12),
           content: Text('$baslik. $govde'),
           action: oneriler.isEmpty
@@ -888,52 +951,54 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: Column(
-            key: const ValueKey('hava-notu'),
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                not?.baslik ?? dil('Hava', 'Weather'),
-                style: Theme.of(ctx).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              if (anlik != null) ...[
+          child: SingleChildScrollView(
+            child: Column(
+              key: const ValueKey('hava-notu'),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  dil('Şu an', 'Right now'),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  not?.baslik ?? dil('Hava', 'Weather'),
+                  style: Theme.of(ctx).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 6),
-                HavaSeridi(hava: anlik),
-                const SizedBox(height: 6),
-                Text(anlikOzet(anlikDurum(anlik))),
-                const SizedBox(height: 14),
-              ],
-              if (not == null)
+                const SizedBox(height: 12),
+                if (anlik != null) ...[
+                  Text(
+                    dil('Şu an', 'Right now'),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 6),
+                  HavaSeridi(hava: anlik),
+                  const SizedBox(height: 6),
+                  Text(anlikOzet(anlikDurum(anlik))),
+                  const SizedBox(height: 14),
+                ],
+                if (not == null)
+                  Text(
+                    dil(
+                      'Hava tahminine şu an ulaşılamıyor.',
+                      'The weather forecast cannot be reached right now.',
+                    ),
+                  )
+                else
+                  for (final s in not.satirlar)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Text(s),
+                    ),
+                const SizedBox(height: 4),
                 Text(
                   dil(
-                    'Hava tahminine şu an ulaşılamıyor.',
-                    'The weather forecast cannot be reached right now.',
+                    'Tahmin: Open-Meteo. Eşikler: $havaKaynaklari',
+                    'Forecast: Open-Meteo. Thresholds: NWS heat index, ECCC wind chill, EPA UV index, Beaufort wind scale for cycling.',
                   ),
-                )
-              else
-                for (final s in not.satirlar)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(s),
+                  style: const TextStyle(
+                    color: MolaRenk.metinIkincil,
+                    fontSize: 12,
                   ),
-              const SizedBox(height: 4),
-              Text(
-                dil(
-                  'Tahmin: Open-Meteo. Eşikler: $havaKaynaklari',
-                  'Forecast: Open-Meteo. Thresholds: NWS heat index, ECCC wind chill, EPA UV index, Beaufort wind scale for cycling.',
                 ),
-                style: const TextStyle(
-                  color: MolaRenk.metinIkincil,
-                  fontSize: 12,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -975,6 +1040,139 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  /// Favorilerim ve Radarım: kaydedilen yerler, yakından uzağa.
+  void _listelerimiGoster() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => ListenableBuilder(
+        listenable: widget.listelerim,
+        builder: (ctx, _) {
+          final capa = _merkez;
+          List<Mekan> sirala(Set<String> idler) {
+            final l = [for (final id in idler) ?_mekanBul(id)];
+            if (capa == null) {
+              l.sort((a, b) => a.ad.compareTo(b.ad));
+            } else {
+              l.sort(
+                (a, b) => metreArasi(
+                  capa,
+                  a.konum,
+                ).compareTo(metreArasi(capa, b.konum)),
+              );
+            }
+            return l;
+          }
+
+          Widget bolum({
+            required String kok,
+            required String baslik,
+            required IconData ikon,
+            required Color renk,
+            required String bos,
+            required List<Mekan> liste,
+            required void Function(String id) cikar,
+          }) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 14, 12, 4),
+                child: Row(
+                  children: [
+                    Icon(ikon, color: renk, size: 20),
+                    const SizedBox(width: 8),
+                    Text(
+                      '$baslik (${liste.length})',
+                      style: Theme.of(ctx).textTheme.titleMedium,
+                    ),
+                  ],
+                ),
+              ),
+              if (liste.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                  child: Text(
+                    bos,
+                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                  ),
+                ),
+              for (final m in liste)
+                ListTile(
+                  key: ValueKey('$kok-satir-${m.id}'),
+                  leading: Icon(turIkonu(m.tur), color: turRengi(m.tur)),
+                  title: Text(m.ad),
+                  subtitle: Text(
+                    capa == null
+                        ? m.tur.etiket
+                        : '${mesafeYazisi(metreArasi(capa, m.konum))} · '
+                              '${m.tur.etiket}',
+                  ),
+                  trailing: IconButton(
+                    key: ValueKey('$kok-cikar-${m.id}'),
+                    tooltip: dil('Listeden çıkar', 'Remove from list'),
+                    icon: const Icon(Icons.close),
+                    onPressed: () => cikar(m.id),
+                  ),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _pineDokunuldu(
+                      YakinMekan(
+                        m,
+                        capa == null ? -1 : metreArasi(capa, m.konum),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          );
+
+          return SafeArea(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(ctx).height * 0.85,
+              ),
+              child: SingleChildScrollView(
+                key: const ValueKey('listelerim'),
+                padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    bolum(
+                      kok: 'favori',
+                      baslik: dil('Favorilerim', 'My favourites'),
+                      ikon: Icons.favorite,
+                      renk: MolaRenk.mercan,
+                      bos: dil(
+                        'Henüz favorin yok. Bir yerin sayfasında '
+                            '"Favorime ekle"ye dokunabilirsin.',
+                        'No favourites yet. Tap "Add to favourites" on a place\'s page.',
+                      ),
+                      liste: sirala(widget.listelerim.favoriler),
+                      cikar: widget.listelerim.favoriDegistir,
+                    ),
+                    bolum(
+                      kok: 'radar',
+                      baslik: dil('Radarım', 'My radar'),
+                      ikon: Icons.radar,
+                      renk: MolaRenk.zumrut,
+                      bos: dil(
+                        'Radarında yer yok. Gitmek istediğin yerleri '
+                            'eklersen o şehre gelince MOLA haber verir.',
+                        'Nothing on your radar. Add places you want to visit and MOLA will let you know when you reach that city.',
+                      ),
+                      liste: sirala(widget.listelerim.radar),
+                      cikar: widget.listelerim.radarDegistir,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   void _yerListesiGoster({
     required String kok,
     required String baslik,
@@ -988,78 +1186,82 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: Column(
-            key: ValueKey('$kok-listesi'),
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(baslik, style: Theme.of(ctx).textTheme.titleLarge),
-              const SizedBox(height: 4),
-              Text(alt, style: const TextStyle(color: MolaRenk.metinIkincil)),
-              const SizedBox(height: 12),
-              for (final m in liste)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: InkWell(
-                    key: ValueKey('$kok-${m.id}'),
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: () {
-                      Navigator.pop(ctx);
-                      _pineDokunuldu(YakinMekan(m, metreArasi(capa, m.konum)));
-                    },
-                    child: CamKutu(
-                      dolgu: const EdgeInsets.all(12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(turIkonu(m.tur), color: turRengi(m.tur)),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  m.ad,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  dil(
-                                    '${yuruyusDakikasi(metreArasi(capa, m.konum))} '
-                                        'dk yürüme · ${m.tur.etiket}',
-                                    '${yuruyusDakikasi(metreArasi(capa, m.konum))} min walk · ${m.tur.etiket}',
-                                  ),
-                                  style: const TextStyle(
-                                    color: MolaRenk.metinIkincil,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                ZiyaretBilgisi(mekan: m),
-                                if (alerjenIpucu(
-                                      m.id,
-                                      widget.listelerim.hassasiyetler,
-                                    )
-                                    case final ipucu?)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 4),
-                                    child: Text(
-                                      ipucu,
-                                      style: const TextStyle(
-                                        color: MolaRenk.zumrut,
-                                      ),
+          child: SingleChildScrollView(
+            child: Column(
+              key: ValueKey('$kok-listesi'),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(baslik, style: Theme.of(ctx).textTheme.titleLarge),
+                const SizedBox(height: 4),
+                Text(alt, style: const TextStyle(color: MolaRenk.metinIkincil)),
+                const SizedBox(height: 12),
+                for (final m in liste)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InkWell(
+                      key: ValueKey('$kok-${m.id}'),
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        _pineDokunuldu(
+                          YakinMekan(m, metreArasi(capa, m.konum)),
+                        );
+                      },
+                      child: CamKutu(
+                        dolgu: const EdgeInsets.all(12),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(turIkonu(m.tur), color: turRengi(m.tur)),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    m.ad,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
-                              ],
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    dil(
+                                      '${yuruyusDakikasi(metreArasi(capa, m.konum))} '
+                                          'dk yürüme · ${m.tur.etiket}',
+                                      '${yuruyusDakikasi(metreArasi(capa, m.konum))} min walk · ${m.tur.etiket}',
+                                    ),
+                                    style: const TextStyle(
+                                      color: MolaRenk.metinIkincil,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  ZiyaretBilgisi(mekan: m),
+                                  if (alerjenIpucu(
+                                        m.id,
+                                        widget.listelerim.hassasiyetler,
+                                      )
+                                      case final ipucu?)
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 4),
+                                      child: Text(
+                                        ipucu,
+                                        style: const TextStyle(
+                                          color: MolaRenk.zumrut,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1318,60 +1520,62 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       builder: (context) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                dil('Uzaktan göz at', 'Look around from afar'),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                dil(
-                  'MOLA her zaman bulunduğun yerin çevresini gösterir. Başka '
-                      'bir şehrin yerlerine buradan bakabilirsin.',
-                  'MOLA always shows the area around where you are. You can look at the places of another city from here.',
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  dil('Uzaktan göz at', 'Look around from afar'),
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
-                style: TextStyle(color: MolaRenk.metinIkincil),
-              ),
-              const SizedBox(height: 12),
-              ListTile(
-                key: const ValueKey('elle-konum'),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.push_pin, color: MolaRenk.altin),
-                title: Text(
-                  dil('Haritada bir nokta seç', 'Pick a point on the map'),
-                ),
-                subtitle: Text(
+                const SizedBox(height: 4),
+                Text(
                   dil(
-                    'Seçtiğin yer konumun sayılır; çit oraya kurulur.',
-                    'The place you pick counts as your location; the fence is set there.',
+                    'MOLA her zaman bulunduğun yerin çevresini gösterir. Başka '
+                        'bir şehrin yerlerine buradan bakabilirsin.',
+                    'MOLA always shows the area around where you are. You can look at the places of another city from here.',
                   ),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  _noktaSecmeyeBasla();
-                },
-              ),
-              for (final b in _bolgeler)
+                const SizedBox(height: 12),
                 ListTile(
-                  key: ValueKey('bolge-${b.id}'),
+                  key: const ValueKey('elle-konum'),
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    _uzaktan && b.id == _bolge.id
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_unchecked,
-                    color: MolaRenk.altin,
+                  leading: const Icon(Icons.push_pin, color: MolaRenk.altin),
+                  title: Text(
+                    dil('Haritada bir nokta seç', 'Pick a point on the map'),
                   ),
-                  title: Text(b.ad),
-                  subtitle: Text(b.aciklamaYazisi),
+                  subtitle: Text(
+                    dil(
+                      'Seçtiğin yer konumun sayılır; çit oraya kurulur.',
+                      'The place you pick counts as your location; the fence is set there.',
+                    ),
+                  ),
                   onTap: () {
                     Navigator.of(context).pop();
-                    _bolgeSec(b);
+                    _noktaSecmeyeBasla();
                   },
                 ),
-            ],
+                for (final b in _bolgeler)
+                  ListTile(
+                    key: ValueKey('bolge-${b.id}'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      _uzaktan && b.id == _bolge.id
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      color: MolaRenk.altin,
+                    ),
+                    title: Text(b.ad),
+                    subtitle: Text(b.aciklamaYazisi),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _bolgeSec(b);
+                    },
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1407,9 +1611,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _molaModunuAc() {
+    final nokta = _merkez;
+    final sonraki = nokta == null ? null : _sonrakiYer(nokta);
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => MolaModuEkrani(mola: widget.mola),
+        builder: (_) => MolaModuEkrani(
+          mola: widget.mola,
+          sonrakiOneri: _sonrakiOneri(sonraki),
+          sonrakiyeGit: _sonrakiyeGit(sonraki),
+        ),
       ),
     );
   }
@@ -1582,33 +1792,35 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final secilen = await showModalBottomSheet<YakinMekan>(
       context: context,
       builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
-              child: Text(
-                dil(
-                  'Burada ${k.uyeler.length} yer var',
-                  '${k.uyeler.length} places here',
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+                child: Text(
+                  dil(
+                    'Burada ${k.uyeler.length} yer var',
+                    '${sayili(k.uyeler.length, 'place')} here',
+                  ),
+                  style: Theme.of(ctx).textTheme.titleMedium,
                 ),
-                style: Theme.of(ctx).textTheme.titleMedium,
               ),
-            ),
-            for (final y in k.uyeler)
-              ListTile(
-                key: ValueKey('secim-${y.mekan.id}'),
-                leading: Icon(
-                  turIkonu(y.mekan.tur),
-                  color: turRengi(y.mekan.tur),
+              for (final y in k.uyeler)
+                ListTile(
+                  key: ValueKey('secim-${y.mekan.id}'),
+                  leading: Icon(
+                    turIkonu(y.mekan.tur),
+                    color: turRengi(y.mekan.tur),
+                  ),
+                  title: Text(y.mekan.ad),
+                  subtitle: Text(y.mekan.tur.etiket),
+                  onTap: () => Navigator.pop(ctx, y),
                 ),
-                title: Text(y.mekan.ad),
-                subtitle: Text(y.mekan.tur.etiket),
-                onTap: () => Navigator.pop(ctx, y),
-              ),
-            const SizedBox(height: 8),
-          ],
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ),
     );
@@ -1618,13 +1830,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   Future<void> _pineDokunuldu(YakinMekan y) async {
     setState(() => _seciliId = y.mekan.id);
     final metre = _merkez == null ? null : metreArasi(_merkez!, y.mekan.konum);
+    final sonraki = _sonrakiYer(y.mekan.konum, haricId: y.mekan.id);
     await mekanPaneliAc(
       context,
       mekan: y.mekan,
       metre: metre,
       listelerim: widget.listelerim,
       mola: widget.mola,
-      sonrakiOneri: _sonrakiOneri(y.mekan),
+      sonrakiOneri: _sonrakiOneri(sonraki),
+      sonrakiyeGit: _sonrakiyeGit(sonraki),
       testNotlari: _testNotlari,
       kesfet: () => _rotayaBasla(
         RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
@@ -2132,48 +2346,55 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       dolgu: const EdgeInsets.symmetric(vertical: 4),
                       child: Material(
                         type: MaterialType.transparency,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (final m in _molaEslesen)
-                              ListTile(
-                                key: ValueKey('mola-sonuc-${m.id}'),
-                                dense: true,
-                                leading: Icon(
-                                  turIkonu(m.tur),
-                                  color: turRengi(m.tur),
-                                ),
-                                title: Text(m.ad),
-                                subtitle: Text(
-                                  _merkez == null
-                                      ? dil('MOLA yeri', 'MOLA place')
-                                      : dil(
-                                          'MOLA yeri · '
-                                              '${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
-                                          'MOLA place · ${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
-                                        ),
-                                ),
-                                onTap: () => _molaSonucunaGit(m),
-                              ),
-                            for (var i = 0; i < _adresler.length; i++)
-                              ListTile(
-                                key: ValueKey('adres-$i'),
-                                dense: true,
-                                leading: const Icon(
-                                  Icons.place_outlined,
-                                  color: MolaRenk.bakir,
-                                ),
-                                title: Text(_adresler[i].ad),
-                                subtitle: _adresler[i].ayrinti.isEmpty
-                                    ? null
-                                    : Text(
-                                        _adresler[i].ayrinti,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                onTap: () => _adresSec(_adresler[i]),
-                              ),
-                          ],
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: MediaQuery.sizeOf(context).height * 0.4,
+                          ),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final m in _molaEslesen)
+                                  ListTile(
+                                    key: ValueKey('mola-sonuc-${m.id}'),
+                                    dense: true,
+                                    leading: Icon(
+                                      turIkonu(m.tur),
+                                      color: turRengi(m.tur),
+                                    ),
+                                    title: Text(m.ad),
+                                    subtitle: Text(
+                                      _merkez == null
+                                          ? dil('MOLA yeri', 'MOLA place')
+                                          : dil(
+                                              'MOLA yeri · '
+                                                  '${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
+                                              'MOLA place · ${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
+                                            ),
+                                    ),
+                                    onTap: () => _molaSonucunaGit(m),
+                                  ),
+                                for (var i = 0; i < _adresler.length; i++)
+                                  ListTile(
+                                    key: ValueKey('adres-$i'),
+                                    dense: true,
+                                    leading: const Icon(
+                                      Icons.place_outlined,
+                                      color: MolaRenk.bakir,
+                                    ),
+                                    title: Text(_adresler[i].ad),
+                                    subtitle: _adresler[i].ayrinti.isEmpty
+                                        ? null
+                                        : Text(
+                                            _adresler[i].ayrinti,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                    onTap: () => _adresSec(_adresler[i]),
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -2353,74 +2574,81 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             ),
           ),
           Positioned(
-            right: 16,
-            bottom: rota == null && _secilenAdres == null ? 28 : 150,
-            child: FloatingActionButton(
-              heroTag: 'konumum',
-              tooltip: dil('Konumuma dön', 'Back to my location'),
-              backgroundColor: MolaRenk.yuzey,
-              foregroundColor: MolaRenk.zumrut,
-              shape: CircleBorder(
-                side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.5)),
-              ),
-              onPressed: _konumumaDon,
-              child: const Icon(Icons.my_location),
+            left: 12,
+            right: 12,
+            bottom: 20,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    right: 4,
+                    bottom: rota == null && _secilenAdres == null ? 8 : 12,
+                  ),
+                  child: FloatingActionButton(
+                    heroTag: 'konumum',
+                    tooltip: dil('Konumuma dön', 'Back to my location'),
+                    backgroundColor: MolaRenk.yuzey,
+                    foregroundColor: MolaRenk.zumrut,
+                    shape: CircleBorder(
+                      side: BorderSide(
+                        color: MolaRenk.altin.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    onPressed: _konumumaDon,
+                    child: const Icon(Icons.my_location),
+                  ),
+                ),
+                if (rota != null)
+                  _RotaKarti(
+                    hedef: rota,
+                    kusUcusu: metreArasi(rotaBaslangici, rota.konum),
+                    yol: _yol,
+                    araniyor: _yolAraniyor,
+                    ulasim: _ulasim,
+                    ulasimSec: widget.yolServisi == null
+                        ? null
+                        : (t) => _rotayaBasla(rota, tur: t),
+                    yolUstu: yolUstu,
+                    yolUstuSec: (m) => _pineDokunuldu(
+                      YakinMekan(
+                        m,
+                        _merkez == null ? -1 : metreArasi(_merkez!, m.konum),
+                      ),
+                    ),
+                    disHaritaya: widget.haritaDevri == null
+                        ? null
+                        : (t) => _disHaritayaGec(rota, t),
+                    varisBekleniyor: _varisBekleyen == rota,
+                    durakBilgisi: _rotaYuruyusu == null
+                        ? null
+                        : dil(
+                            'Rotam · durak ${_durak + 1}/${_rotaYuruyusu!.length}',
+                            'My route · stop ${_durak + 1}/${_rotaYuruyusu!.length}',
+                          ),
+                    sonrakiDurak: kalanDuraklar.length > 1
+                        ? _sonrakiDurak
+                        : null,
+                    kapat: _rotayiKapat,
+                  )
+                else if (_secilenAdres != null)
+                  _AdresKarti(
+                    adres: _secilenAdres!,
+                    metre: _merkez == null
+                        ? null
+                        : metreArasi(_merkez!, _secilenAdres!.konum),
+                    yolTarifi: () => _rotayaBasla(
+                      RotaHedefi(
+                        ad: _secilenAdres!.ad,
+                        konum: _secilenAdres!.konum,
+                      ),
+                    ),
+                    kapat: () => setState(() => _secilenAdres = null),
+                  ),
+              ],
             ),
           ),
-          if (rota != null)
-            Positioned(
-              left: 12,
-              right: 12,
-              bottom: 20,
-              child: _RotaKarti(
-                hedef: rota,
-                kusUcusu: metreArasi(rotaBaslangici, rota.konum),
-                yol: _yol,
-                araniyor: _yolAraniyor,
-                ulasim: _ulasim,
-                ulasimSec: widget.yolServisi == null
-                    ? null
-                    : (t) => _rotayaBasla(rota, tur: t),
-                yolUstu: yolUstu,
-                yolUstuSec: (m) => _pineDokunuldu(
-                  YakinMekan(
-                    m,
-                    _merkez == null ? -1 : metreArasi(_merkez!, m.konum),
-                  ),
-                ),
-                disHaritaya: widget.haritaDevri == null
-                    ? null
-                    : (t) => _disHaritayaGec(rota, t),
-                varisBekleniyor: _varisBekleyen == rota,
-                durakBilgisi: _rotaYuruyusu == null
-                    ? null
-                    : dil(
-                        'Rotam · durak ${_durak + 1}/${_rotaYuruyusu!.length}',
-                        'My route · stop ${_durak + 1}/${_rotaYuruyusu!.length}',
-                      ),
-                sonrakiDurak: kalanDuraklar.length > 1 ? _sonrakiDurak : null,
-                kapat: _rotayiKapat,
-              ),
-            )
-          else if (_secilenAdres != null)
-            Positioned(
-              left: 12,
-              right: 12,
-              bottom: 20,
-              child: _AdresKarti(
-                adres: _secilenAdres!,
-                metre: _merkez == null
-                    ? null
-                    : metreArasi(_merkez!, _secilenAdres!.konum),
-                yolTarifi: () => _rotayaBasla(
-                  RotaHedefi(
-                    ad: _secilenAdres!.ad,
-                    konum: _secilenAdres!.konum,
-                  ),
-                ),
-                kapat: () => setState(() => _secilenAdres = null),
-              ),
-            ),
         ],
       ),
     );
@@ -2661,7 +2889,7 @@ class _RotaKarti extends StatelessWidget {
                         style: const TextStyle(color: MolaRenk.altin),
                       ),
                     Text(
-                      'Rota: ${hedef.ad}',
+                      dil('Rota: ${hedef.ad}', 'Route: ${hedef.ad}'),
                       style: yazi.titleLarge?.copyWith(fontSize: 22),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -2740,16 +2968,18 @@ class _RotaKarti extends StatelessWidget {
           ],
           if (disHaritaya != null) ...[
             const SizedBox(height: 8),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   dil('Uzun yol için:', 'For longer trips:'),
                   style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
-                const SizedBox(width: 8),
                 for (final t in DisUlasim.values)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: EdgeInsets.zero,
                     child: OutlinedButton.icon(
                       key: ValueKey('dis-${t.name}'),
                       onPressed: () => disHaritaya!(t),
@@ -2987,7 +3217,7 @@ String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
     parca.add(
       dil(
         'yanında $digerSayisi yer daha',
-        '$digerSayisi more places next to it',
+        '${sayili(digerSayisi, 'more place')} next to it',
       ),
     );
   }
@@ -3003,7 +3233,7 @@ class HavaSeridi extends StatelessWidget {
   static Color renk(Uygunluk u) => switch (u) {
     Uygunluk.iyi => MolaRenk.zumrut,
     Uygunluk.sinirli => MolaRenk.altin,
-    Uygunluk.kotu => MolaRenk.nar,
+    Uygunluk.kotu => MolaRenk.uyari,
   };
 
   @override

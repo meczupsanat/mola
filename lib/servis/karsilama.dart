@@ -111,7 +111,7 @@ String radarCumlesi(String sehir, List<Mekan> yerler) {
   return kalan > 0
       ? dil(
           'Listendeki $adlar ve $kalan yer daha seni bekliyor.',
-          '$adlar and $kalan more places on your list are waiting for you.',
+          '$adlar and ${sayili(kalan, 'more place')} on your list are waiting for you.',
         )
       : dil(
           'Listendeki ${yerler.length == 1 ? 'yer' : 'yerler'} seni '

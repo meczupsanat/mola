@@ -45,7 +45,7 @@ const oneriYuku = 'oneri';
 String varisCumlesi(int sayi) => dil(
   'Gerçek dünyaya geri dön ve keşfetmeye başla. '
       'Çevrende $sayi MOLA yeri seni bekliyor.',
-  'Come back to the real world and start exploring. $sayi MOLA places around you are waiting.',
+  'Come back to the real world and start exploring. ${sayili(sayi, 'MOLA place')} around you ${sayi == 1 ? 'is' : 'are'} waiting.',
 );
 
 /// Varış bildirimine dokunulunca gelen yük.

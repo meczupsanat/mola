@@ -24,7 +24,7 @@ class MolaKontrol extends ChangeNotifier {
 
   /// 0 ile 1 arası: dairesel göstergenin dolu kısmı (kalan süre).
   double get kalanOrani =>
-      sayac.kalan.inMilliseconds / sayac.sure.inMilliseconds;
+      (sayac.kalan.inMilliseconds / sayac.sure.inMilliseconds).clamp(0.0, 1.0);
 
   /// Süre dolduğunda yalnız bir kez doğru döner (titreşim ve mesaj için).
   bool bitisiAl() {
@@ -58,6 +58,15 @@ class MolaKontrol extends ChangeNotifier {
   }
 
   void degistir() => calisiyor ? duraklat() : baslat();
+
+  /// Süre dolunca "15 dk daha": sayaç kaldığı yerden sürer.
+  void uzat([Duration ek = const Duration(minutes: 15)]) {
+    sayac.uzat(ek);
+    _bitisDuyuruldu = false;
+    sayac.baslat();
+    _saniye ??= Timer.periodic(const Duration(seconds: 1), (_) => _tik());
+    notifyListeners();
+  }
 
   void _tik() {
     if (sayac.bitti) {

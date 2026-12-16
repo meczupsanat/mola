@@ -7,7 +7,8 @@ class MolaSayaci {
     DateTime Function()? saat,
   }) : _saat = saat ?? DateTime.now;
 
-  final Duration sure;
+  /// Toplam süre; "15 dk uzat" ile büyüyebilir.
+  Duration sure;
   final DateTime Function() _saat;
   DateTime? _baslangic;
   Duration _duraklatilmisGecen = Duration.zero;
@@ -42,6 +43,11 @@ class MolaSayaci {
   }
 
   bool get bitti => kalan == Duration.zero;
+
+  /// Süreyi [ek] kadar uzatır; bitmişse kalan tam [ek] olur.
+  void uzat(Duration ek) {
+    sure = (bitti ? gecen : sure) + ek;
+  }
 
   /// "44:59" biçiminde.
   String get kalanYazisi {

@@ -9,7 +9,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
   'gaziantep-kalesi': MekanCevirisi(
     ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
     hikaye: 'The castle stands on the mound that was the city\'s oldest settlement. Today\'s structure carries repairs and additions from many periods. Part of its walls was damaged in the earthquake of 6 February 2023.',
-    not: 'Visiting status after the earthquake is still to be confirmed.',
+    not: 'Visiting conditions may have changed after the earthquake; check it is open before you go.',
   ),
   'zeugma-mozaik-muzesi': MekanCevirisi(
     ozet: 'A museum showing the mosaics recovered from the ancient city of Zeugma.',
@@ -26,7 +26,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
   'kurtulus-camii': MekanCevirisi(
     ozet: 'A building raised in the 19th century as the Church of the Virgin Mary, later used as a prison and a mosque.',
     hikaye: 'Armenians built this as Surp Asdvadzadzin, the Church of the Virgin Mary, in 1892; its architect was Sarkis Balyan, who also worked on the Beylerbeyi and Çırağan palaces. It stood empty after 1915, served as a prison for about fifty years between 1930 and 1980, and opened for worship as Kurtuluş Mosque in the 1980s. Its dome collapsed in the earthquake of 6 February 2023.',
-    not: 'Badly damaged in the earthquake; visiting status to be confirmed.',
+    not: 'Badly damaged in the earthquake; check it is open to visitors before you go.',
   ),
   'bakircilar-carsisi': MekanCevirisi(
     ozet: 'A covered 19th-century market street named after its coppersmiths.',
@@ -50,7 +50,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
   'mevlevihane-vakif-muzesi': MekanCevirisi(
     ozet: 'A museum of foundation treasures and carpets in a four-century-old Mevlevi lodge.',
     hikaye: 'The museum is in the 17th-century Mevlevi lodge of the Tekke Mosque complex. One section shows objects of Mevlevi culture, handwritten Qurans and calligraphy; the other shows kilims and carpets.',
-    not: 'Under restoration; visiting status to be confirmed.',
+    not: 'Under restoration; check it is open to visitors before you go.',
   ),
   'ulu-camii': MekanCevirisi(
     ozet: 'A mosque going back to the Mamluk period, the 14th century, known by many names.',

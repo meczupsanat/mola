@@ -31,7 +31,7 @@ final List<Mekan> ornekMekanlar = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
-    not: 'Depremden sonraki ziyaret durumu doğrulanacak.',
+    not: 'Depremden sonra ziyaret koşulları değişmiş olabilir; gitmeden önce açık olup olmadığına bak.',
   ),
   Mekan(
     id: 'zeugma-mozaik-muzesi',
@@ -117,6 +117,6 @@ final List<Mekan> ornekMekanlar = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
-    not: 'Depremde ağır hasar gördü; ziyaret durumu doğrulanacak.',
+    not: 'Depremde ağır hasar gördü; gitmeden önce ziyarete açık olup olmadığına bak.',
   ),
 ];

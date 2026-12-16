@@ -199,131 +199,149 @@ Future<void> menuAc(
   VoidCallback? tanitimiAc,
   VoidCallback? havaAc,
   VoidCallback? hassasiyetAc,
+  VoidCallback? listelerimAc,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     backgroundColor: MolaRenk.yuzey,
     builder: (ctx) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (hassasiyetAc != null)
-            ListTile(
-              key: const ValueKey('menu-hassasiyet'),
-              leading: const Icon(Icons.no_food_outlined),
-              title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
-              subtitle: Text(
-                dil(
-                  'Alerjenlerini seç, önerilerde dikkate alalım',
-                  'Pick your allergens so suggestions consider them',
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (listelerimAc != null)
+              ListTile(
+                key: const ValueKey('menu-listelerim'),
+                leading: const Icon(Icons.favorite_border),
+                title: Text(
+                  dil('Favorilerim ve Radarım', 'Favourites and radar'),
                 ),
+                subtitle: Text(dil('Kaydettiğin yerler', 'Places you saved')),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  listelerimAc();
+                },
               ),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                hassasiyetAc();
-              },
-            ),
-          if (havaAc != null)
-            ListTile(
-              key: const ValueKey('menu-hava'),
-              leading: const Icon(Icons.wb_sunny_outlined),
-              title: Text(dil('Bugünün havası', "Today's weather")),
-              subtitle: Text(
-                dil(
-                  'Çıkmadan önce bilmen gerekenler',
-                  'What to know before you head out',
-                ),
-              ),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                havaAc();
-              },
-            ),
-          ListTile(
-            key: const ValueKey('menu-eksik-yer'),
-            leading: const Icon(Icons.add_location_alt_outlined),
-            title: Text(dil('Eksik yer bildir', 'Report a missing place')),
-            subtitle: Text(
-              dil(
-                'Haritada olması gereken bir yer',
-                'A place that should be on the map',
-              ),
-            ),
-            onTap: () {
-              Navigator.of(ctx).pop();
-              geriBildirimAc(
-                context,
-                testNotlari: testNotlari,
-                tur: GeriBildirimTuru.eksikYer,
-                konum: bakilanNokta(),
-              );
-            },
-          ),
-          ListTile(
-            key: const ValueKey('menu-test-notlari'),
-            leading: const Icon(Icons.fact_check_outlined),
-            title: Text(dil('Test notlarım', 'My test notes')),
-            subtitle: Text(
-              dil(
-                'Bildirimlerin ve mola ölçümü',
-                'Your reports and the break measurement',
-              ),
-            ),
-            onTap: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => TestNotlariEkrani(
-                    testNotlari: testNotlari,
-                    paylas: paylas,
+            if (hassasiyetAc != null)
+              ListTile(
+                key: const ValueKey('menu-hassasiyet'),
+                leading: const Icon(Icons.no_food_outlined),
+                title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
+                subtitle: Text(
+                  dil(
+                    'Alerjenlerini seç, önerilerde dikkate alalım',
+                    'Pick your allergens so suggestions consider them',
                   ),
                 ),
-              );
-            },
-          ),
-          ListTile(
-            key: const ValueKey('menu-dil'),
-            leading: const Icon(Icons.translate),
-            title: Text(ingilizceMi ? 'Türkçe' : 'English'),
-            subtitle: Text(
-              ingilizceMi ? 'Uygulamayı Türkçe kullan' : 'Use MOLA in English',
-            ),
-            onTap: () {
-              Navigator.of(ctx).pop();
-              dilAyari.sec(ingilizceMi ? Dil.tr : Dil.en);
-            },
-          ),
-          ListTile(
-            key: const ValueKey('menu-gizlilik'),
-            leading: const Icon(Icons.lock_outline),
-            title: Text(dil('Gizlilik', 'Privacy')),
-            subtitle: Text(
-              dil(
-                'Konumun telefonundan çıkmıyor',
-                'Your location stays on your phone',
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  hassasiyetAc();
+                },
               ),
-            ),
-            onTap: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()));
-            },
-          ),
-          if (tanitimiAc != null)
+            if (havaAc != null)
+              ListTile(
+                key: const ValueKey('menu-hava'),
+                leading: const Icon(Icons.wb_sunny_outlined),
+                title: Text(dil('Bugünün havası', "Today's weather")),
+                subtitle: Text(
+                  dil(
+                    'Çıkmadan önce bilmen gerekenler',
+                    'What to know before you head out',
+                  ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  havaAc();
+                },
+              ),
             ListTile(
-              key: const ValueKey('menu-tanitim'),
-              leading: const Icon(Icons.auto_stories_outlined),
-              title: Text(dil('MOLA nedir?', 'What is MOLA?')),
+              key: const ValueKey('menu-eksik-yer'),
+              leading: const Icon(Icons.add_location_alt_outlined),
+              title: Text(dil('Eksik yer bildir', 'Report a missing place')),
               subtitle: Text(
-                dil('Tanıtımı yeniden gör', 'See the intro again'),
+                dil(
+                  'Haritada olması gereken bir yer',
+                  'A place that should be on the map',
+                ),
               ),
               onTap: () {
                 Navigator.of(ctx).pop();
-                tanitimiAc();
+                geriBildirimAc(
+                  context,
+                  testNotlari: testNotlari,
+                  tur: GeriBildirimTuru.eksikYer,
+                  konum: bakilanNokta(),
+                );
               },
             ),
-        ],
+            ListTile(
+              key: const ValueKey('menu-test-notlari'),
+              leading: const Icon(Icons.fact_check_outlined),
+              title: Text(dil('Test notlarım', 'My test notes')),
+              subtitle: Text(
+                dil(
+                  'Bildirimlerin ve mola ölçümü',
+                  'Your reports and the break measurement',
+                ),
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => TestNotlariEkrani(
+                      testNotlari: testNotlari,
+                      paylas: paylas,
+                    ),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              key: const ValueKey('menu-dil'),
+              leading: const Icon(Icons.translate),
+              title: Text(ingilizceMi ? 'Türkçe' : 'English'),
+              subtitle: Text(
+                ingilizceMi
+                    ? 'Uygulamayı Türkçe kullan'
+                    : 'Use MOLA in English',
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                dilAyari.sec(ingilizceMi ? Dil.tr : Dil.en);
+              },
+            ),
+            ListTile(
+              key: const ValueKey('menu-gizlilik'),
+              leading: const Icon(Icons.lock_outline),
+              title: Text(dil('Gizlilik', 'Privacy')),
+              subtitle: Text(
+                dil(
+                  'Konumun telefonundan çıkmıyor',
+                  'Your location stays on your phone',
+                ),
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()),
+                );
+              },
+            ),
+            if (tanitimiAc != null)
+              ListTile(
+                key: const ValueKey('menu-tanitim'),
+                leading: const Icon(Icons.auto_stories_outlined),
+                title: Text(dil('MOLA nedir?', 'What is MOLA?')),
+                subtitle: Text(
+                  dil('Tanıtımı yeniden gör', 'See the intro again'),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  tanitimiAc();
+                },
+              ),
+          ],
+        ),
       ),
     ),
   );
@@ -532,12 +550,22 @@ class GizlilikEkrani extends StatelessWidget {
       ),
     ),
     (
+      Icons.wb_sunny_outlined,
+      dil('Hava durumu', 'Weather'),
+      dil(
+        'Hava için yaklaşık konumun (bir kilometre kadar yuvarlanmış) Open-Meteo '
+            'hava servisine gider. Kim olduğun gitmez.',
+        'For the weather, your approximate location (rounded to about a kilometre) goes to the Open-Meteo weather service. Who you are does not.',
+      ),
+    ),
+    (
       Icons.favorite_border,
       dil('Listelerin ve puanların', 'Your lists and points'),
       dil(
-        'Favorilerin, radarın, uğradığın yerler ve puanların yalnız bu '
-            'telefonda saklanır. Uygulamayı silersen onlar da silinir.',
-        'Your favourites, radar, visited places and points are kept only on this phone. If you delete the app, they are deleted too.',
+        'Favorilerin, radarın, uğradığın yerler, puanların, seçtiğin '
+            'alerjenler ve girdiğin kilo yalnız bu telefonda saklanır. '
+            'Uygulamayı silersen onlar da silinir.',
+        'Your favourites, radar, visited places, points, the allergens you pick and the weight you enter are kept only on this phone. If you delete the app, they are deleted too.',
       ),
     ),
     (

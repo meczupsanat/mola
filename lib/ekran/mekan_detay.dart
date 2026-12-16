@@ -9,6 +9,7 @@ import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
@@ -20,6 +21,7 @@ class MekanDetayEkrani extends StatelessWidget {
     required this.listelerim,
     required this.mola,
     this.sonrakiOneri,
+    this.sonrakiyeGit,
     this.kapsulKurucu,
     this.testNotlari,
   });
@@ -31,6 +33,7 @@ class MekanDetayEkrani extends StatelessWidget {
   final Listelerim listelerim;
   final MolaKontrol mola;
   final String? sonrakiOneri;
+  final VoidCallback? sonrakiyeGit;
 
   /// Testte sahte oynatıcı vermek için.
   final SesKontrolKurucu? kapsulKurucu;
@@ -49,7 +52,11 @@ class MekanDetayEkrani extends StatelessWidget {
     mola.baslat(mekanAdi: mekan.ad);
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => MolaModuEkrani(mola: mola, sonrakiOneri: sonrakiOneri),
+        builder: (_) => MolaModuEkrani(
+          mola: mola,
+          sonrakiOneri: sonrakiOneri,
+          sonrakiyeGit: sonrakiyeGit,
+        ),
       ),
     );
   }
@@ -126,6 +133,8 @@ class MekanDetayEkrani extends StatelessWidget {
                       KapaliUyarisi(mekan: mekan),
                       const SizedBox(height: 16),
                     ],
+                    ZiyaretBilgisi(mekan: mekan),
+                    const SizedBox(height: 16),
                     Text(
                       mekan.hikayeYazisi,
                       style: yazi.bodyLarge?.copyWith(height: 1.6),
@@ -194,7 +203,7 @@ class MekanDetayEkrani extends StatelessWidget {
                     ],
                     const SizedBox(height: 24),
                     Text(
-                      'Kaynak: ${mekan.kaynak}',
+                      dil('Kaynak: ${mekan.kaynak}', 'Source: ${mekan.kaynak}'),
                       style: yazi.bodySmall?.copyWith(
                         color: MolaRenk.metinIkincil,
                       ),

@@ -8,13 +8,22 @@ import '../dil.dart';
 class HaritaKaynagi {
   const HaritaKaynagi({
     required this.adres,
-    required this.atif,
     this.altAlanlar = const [],
     required this.mapboxMu,
   });
 
   final String adres;
-  final String atif;
+
+  /// Atıf yazısı; dil değişince kendiliğinden değişir.
+  String get atif => mapboxMu
+      ? dil(
+          '© Mapbox © OpenStreetMap katkıcıları',
+          '© Mapbox © OpenStreetMap contributors',
+        )
+      : dil(
+          '© OpenStreetMap katkıcıları © CARTO',
+          '© OpenStreetMap contributors © CARTO',
+        );
   final List<String> altAlanlar;
   final bool mapboxMu;
 
@@ -30,10 +39,6 @@ class HaritaKaynagi {
     if (anahtar.isEmpty) {
       return HaritaKaynagi(
         adres: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        atif: dil(
-          '© OpenStreetMap katkıcıları © CARTO',
-          '© OpenStreetMap contributors © CARTO',
-        ),
         altAlanlar: ['a', 'b', 'c', 'd'],
         mapboxMu: false,
       );
@@ -42,10 +47,6 @@ class HaritaKaynagi {
       adres:
           'https://api.mapbox.com/styles/v1/$stil/tiles/256/{z}/{x}/{y}@2x'
           '?access_token=$anahtar',
-      atif: dil(
-        '© Mapbox © OpenStreetMap katkıcıları',
-        '© Mapbox © OpenStreetMap contributors',
-      ),
       mapboxMu: true,
     );
   }

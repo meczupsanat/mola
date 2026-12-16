@@ -40,3 +40,7 @@ bool get ingilizceMi => dilAyari.value == Dil.en;
 
 /// Ekrandaki bir metnin Türkçesi ve İngilizcesi.
 String dil(String turkce, String ingilizce) => ingilizceMi ? ingilizce : turkce;
+
+/// İngilizce sayı + ad: "1 place", "3 places". Türkçede ad hep tekildir.
+String sayili(int n, String tekil, [String? cogul]) =>
+    '$n ${n == 1 ? tekil : (cogul ?? '${tekil}s')}';

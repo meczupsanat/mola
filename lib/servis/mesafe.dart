@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
 
+import '../dil.dart';
 import '../model/mekan.dart';
 
 const Distance _mesafe = Distance();
@@ -43,8 +44,9 @@ int yuruyusDakikasi(double metre) {
 /// "350 m" ya da "1,2 km" biçiminde gösterim.
 String mesafeYazisi(double metre) {
   if (metre < 1000) return '${metre.round()} m';
-  final km = (metre / 1000).toStringAsFixed(1).replaceAll('.', ',');
-  return '$km km';
+  final km = (metre / 1000).toStringAsFixed(1);
+  if (ingilizceMi) return '$km km';
+  return '${km.replaceAll('.', ',')} km';
 }
 
 /// Bir noktanın bir çizgiye (rota) en kısa uzaklığı (metre) ve çizgi boyunca

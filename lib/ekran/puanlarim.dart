@@ -20,120 +20,122 @@ class PuanlarimSayfasi extends StatelessWidget {
       builder: (context, _) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
-          child: Column(
-            key: const ValueKey('puanlarim-sayfasi'),
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(dil('Puanlarım', 'My points'), style: yazi.headlineSmall),
-              const SizedBox(height: 10),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  const Icon(
-                    Icons.stars_rounded,
-                    color: MolaRenk.altin,
-                    size: 34,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '${puanlar.toplam}',
-                    key: const ValueKey('puan-toplami'),
-                    style: yazi.displaySmall?.copyWith(
-                      color: MolaRenk.altin,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      dil(
-                        'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
-                        'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
-                      ),
-                      style: const TextStyle(color: MolaRenk.metinIkincil),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              _BugunKutusu(puanlar: puanlar),
-              const SizedBox(height: 14),
-              _Kural(
-                ikon: Icons.directions_walk,
-                yazi: dil(
-                  'Her 10 metre yürüyüş 1 puan',
-                  '1 point for every 10 metres walked',
-                ),
-              ),
-              _Kural(
-                ikon: Icons.check_circle_outline,
-                yazi: dil(
-                  'Uğradığın her yeni yer ${Puanlar.ugramaPuani} puan',
-                  '${Puanlar.ugramaPuani} points for each new place you visit',
-                ),
-              ),
-              _Kural(
-                ikon: Icons.local_cafe_outlined,
-                yazi: dil(
-                  'Önerilen yeri gezip oturduğun yere dönünce '
-                      '${Puanlar.oneriPuani} puan',
-                  '${Puanlar.oneriPuani} points for visiting a suggested place and coming back to where you sat',
-                ),
-              ),
-              const SizedBox(height: 14),
-              CamKutu(
-                dolgu: const EdgeInsets.all(14),
-                child: Row(
+          child: SingleChildScrollView(
+            child: Column(
+              key: const ValueKey('puanlarim-sayfasi'),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(dil('Puanlarım', 'My points'), style: yazi.headlineSmall),
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Icon(Icons.redeem, color: MolaRenk.bakir),
-                    const SizedBox(width: 10),
-                    Expanded(
+                    const Icon(
+                      Icons.stars_rounded,
+                      color: MolaRenk.altin,
+                      size: 34,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '${puanlar.toplam}',
+                      key: const ValueKey('puan-toplami'),
+                      style: yazi.displaySmall?.copyWith(
+                        color: MolaRenk.altin,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: Text(
                         dil(
-                          'Ödüller yakında: puanların anlaşmalı mola '
-                              'noktalarında hediye ve indirime dönüşecek.',
-                          'Rewards coming soon: your points will turn into gifts and discounts at partner break spots.',
+                          'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
+                          'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
                         ),
-                        key: const ValueKey('oduller-yakinda'),
-                        style: yazi.bodyMedium,
+                        style: const TextStyle(color: MolaRenk.metinIkincil),
                       ),
                     ),
                   ],
                 ),
-              ),
-              if (puanlar.kayitlar.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text(
-                  dil('Son kazandıkların', 'Recently earned'),
-                  style: yazi.titleMedium,
+                const SizedBox(height: 12),
+                _BugunKutusu(puanlar: puanlar),
+                const SizedBox(height: 14),
+                _Kural(
+                  ikon: Icons.directions_walk,
+                  yazi: dil(
+                    'Her 10 metre yürüyüş 1 puan',
+                    '1 point for every 10 metres walked',
+                  ),
                 ),
-                const SizedBox(height: 6),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 220),
-                  child: ListView(
-                    shrinkWrap: true,
+                _Kural(
+                  ikon: Icons.check_circle_outline,
+                  yazi: dil(
+                    'Uğradığın her yeni yer ${Puanlar.ugramaPuani} puan',
+                    '${Puanlar.ugramaPuani} points for each new place you visit',
+                  ),
+                ),
+                _Kural(
+                  ikon: Icons.local_cafe_outlined,
+                  yazi: dil(
+                    'Önerilen yeri gezip oturduğun yere dönünce '
+                        '${Puanlar.oneriPuani} puan',
+                    '${Puanlar.oneriPuani} points for visiting a suggested place and coming back to where you sat',
+                  ),
+                ),
+                const SizedBox(height: 14),
+                CamKutu(
+                  dolgu: const EdgeInsets.all(14),
+                  child: Row(
                     children: [
-                      for (final k in puanlar.kayitlar)
-                        ListTile(
-                          dense: true,
-                          contentPadding: EdgeInsets.zero,
-                          leading: Icon(_ikon(k.tur), color: MolaRenk.altin),
-                          title: Text(k.yazi),
-                          trailing: Text(
-                            '+${k.puan}',
-                            style: const TextStyle(
-                              color: MolaRenk.altin,
-                              fontWeight: FontWeight.w700,
-                            ),
+                      const Icon(Icons.redeem, color: MolaRenk.bakir),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          dil(
+                            'Ödüller yakında: puanların anlaşmalı mola '
+                                'noktalarında hediye ve indirime dönüşecek.',
+                            'Rewards coming soon: your points will turn into gifts and discounts at partner break spots.',
                           ),
+                          key: const ValueKey('oduller-yakinda'),
+                          style: yazi.bodyMedium,
                         ),
+                      ),
                     ],
                   ),
                 ),
+                if (puanlar.kayitlar.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    dil('Son kazandıkların', 'Recently earned'),
+                    style: yazi.titleMedium,
+                  ),
+                  const SizedBox(height: 6),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 220),
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final k in puanlar.kayitlar)
+                          ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            leading: Icon(_ikon(k.tur), color: MolaRenk.altin),
+                            title: Text(k.yazi),
+                            trailing: Text(
+                              '+${k.puan}',
+                              style: const TextStyle(
+                                color: MolaRenk.altin,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

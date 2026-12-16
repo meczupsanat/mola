@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../dil.dart';
+
 /// Pilot testinin iki ayağı: kullanıcının geri bildirimleri ve masa kalkış
 /// ölçümü. Hepsi yalnız telefonda durur; kullanıcı "Gönder" deyince kendi
 /// seçtiği yere metin olarak paylaşılır.
@@ -121,7 +123,7 @@ class TestNotlari extends ChangeNotifier {
               : '${b.enlem!.toStringAsFixed(5)}, '
                     '${b.boylam!.toStringAsFixed(5)}');
       s.writeln(
-        '- ${_tarih(b.zaman)} · ${b.tur.etiket} · $yer'
+        '- ${_tarih(b.zaman)} · ${b.tur.turkce} · $yer'
         '${b.not.isNotEmpty ? ' · "${b.not}"' : ''}',
       );
     }
@@ -183,12 +185,16 @@ String _tarih(DateTime t) =>
     '${_iki(t.day)}.${_iki(t.month)}.${t.year} ${_iki(t.hour)}:${_iki(t.minute)}';
 
 enum GeriBildirimTuru {
-  kulturelDegil('Bu yer kültürel değil'),
-  bilgiYanlis('Bilgi yanlış'),
-  eksikYer('Eksik yer');
+  kulturelDegil('Bu yer kültürel değil', 'Not a cultural place'),
+  bilgiYanlis('Bilgi yanlış', 'Information is wrong'),
+  eksikYer('Eksik yer', 'Missing place');
 
-  const GeriBildirimTuru(this.etiket);
-  final String etiket;
+  const GeriBildirimTuru(this.turkce, this.ingilizce);
+
+  /// Dışa aktarılan test raporunda hep Türkçe ad kullanılır.
+  final String turkce;
+  final String ingilizce;
+  String get etiket => dil(turkce, ingilizce);
 }
 
 class GeriBildirim {

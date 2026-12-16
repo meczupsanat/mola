@@ -21,6 +21,7 @@ Future<void> mekanPaneliAc(
   required MolaKontrol mola,
   required VoidCallback kesfet,
   String? sonrakiOneri,
+  VoidCallback? sonrakiyeGit,
   TestNotlari? testNotlari,
 }) {
   return showModalBottomSheet<void>(
@@ -45,6 +46,7 @@ Future<void> mekanPaneliAc(
                 listelerim: listelerim,
                 mola: mola,
                 sonrakiOneri: sonrakiOneri,
+                sonrakiyeGit: sonrakiyeGit,
                 testNotlari: testNotlari,
               ),
             ),
@@ -186,7 +188,7 @@ class MekanPaneli extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
-                ZiyaretBilgisi(mekan: mekan),
+                ZiyaretBilgisi(mekan: mekan, eksikGoster: false),
                 const SizedBox(height: 14),
                 if (mekan.kapali) ...[
                   KapaliUyarisi(mekan: mekan),
@@ -336,7 +338,14 @@ class MekanPaneli extends StatelessWidget {
 /// Gezme süresi, giriş ücreti ve erişilebilirlik. Doğrulanmamış bilgi
 /// uydurulmaz; eksikse bunu açıkça söyler.
 class ZiyaretBilgisi extends StatelessWidget {
-  const ZiyaretBilgisi({super.key, required this.mekan});
+  const ZiyaretBilgisi({
+    super.key,
+    required this.mekan,
+    this.eksikGoster = true,
+  });
+
+  /// Doğrulanmamış bilgi notu: önizlemede gizlenir, detayda görünür.
+  final bool eksikGoster;
   final Mekan mekan;
 
   @override
@@ -375,7 +384,7 @@ class ZiyaretBilgisi extends StatelessWidget {
           satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
         if (mekan.erisilebilirlik != null)
           satir(Icons.accessible, mekan.erisilebilirlikYazisi!),
-        if (eksik)
+        if (eksik && eksikGoster)
           satir(
             Icons.help_outline,
             mekan.ucret == null && mekan.erisilebilirlik == null

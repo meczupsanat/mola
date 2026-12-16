@@ -9,13 +9,21 @@ import '../dil.dart';
 /// Sunumdaki "Mekân İçi Mod": ortada dairesel 45 dakika sayacı. Süre
 /// dolunca telefon titrer ve kısa bir yürüyüş önerilir.
 class MolaModuEkrani extends StatefulWidget {
-  const MolaModuEkrani({super.key, required this.mola, this.sonrakiOneri});
+  const MolaModuEkrani({
+    super.key,
+    required this.mola,
+    this.sonrakiOneri,
+    this.sonrakiyeGit,
+  });
 
   final MolaKontrol mola;
 
   /// Süre dolunca önerilecek en yakın nokta, ör. "Zincirli Bedesten,
   /// yaklaşık 4 dk yürüme".
   final String? sonrakiOneri;
+
+  /// "Beni oraya götür": haritaya dönüp önerilen yere rota açar.
+  final VoidCallback? sonrakiyeGit;
 
   @override
   State<MolaModuEkrani> createState() => _MolaModuEkraniState();
@@ -28,8 +36,12 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
     widget.mola.addListener(_degisti);
   }
 
+  late bool _bittiydi = widget.mola.bitti;
+
   void _degisti() {
-    if (widget.mola.bitisiAl()) HapticFeedback.vibrate();
+    final bitti = widget.mola.bitti;
+    if (bitti && !_bittiydi) HapticFeedback.vibrate();
+    _bittiydi = bitti;
   }
 
   @override
@@ -108,7 +120,11 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                             child: Text(
                               m.kalanYazisi,
                               key: const ValueKey('mola-kalan'),
-                              style: yazi.displayMedium,
+                              style: yazi.displayMedium?.copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -125,18 +141,47 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                         child: Text(
                           widget.sonrakiOneri == null
                               ? dil(
-                                  '45 dakika doldu. Kısa bir yürüyüşe ne dersin?',
-                                  '45 minutes are up. How about a short walk?',
+                                  'Mola süren doldu. Kısa bir yürüyüşe ne dersin?',
+                                  'Your break time is up. How about a short walk?',
                                 )
                               : dil(
-                                  '45 dakika doldu. Kısa bir yürüyüşe ne dersin? '
+                                  'Mola süren doldu. Kısa bir yürüyüşe ne dersin? '
                                       'En yakın nokta: ${widget.sonrakiOneri}.',
-                                  '45 minutes are up. How about a short walk? Nearest spot: ${widget.sonrakiOneri}.',
+                                  'Your break time is up. How about a short walk? Nearest spot: ${widget.sonrakiOneri}.',
                                 ),
                           style: yazi.bodyLarge,
                         ),
                       ),
                     ),
+                  if (m.bitti) ...[
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        if (widget.sonrakiyeGit != null)
+                          FilledButton.icon(
+                            key: const ValueKey('mola-oraya'),
+                            onPressed: () {
+                              m.sifirla();
+                              Navigator.of(context).popUntil((r) => r.isFirst);
+                              widget.sonrakiyeGit!();
+                            },
+                            icon: const Icon(Icons.directions_walk),
+                            label: Text(
+                              dil('Beni oraya götür', 'Take me there'),
+                            ),
+                          ),
+                        OutlinedButton.icon(
+                          key: const ValueKey('mola-uzat'),
+                          onPressed: m.uzat,
+                          icon: const Icon(Icons.more_time),
+                          label: Text(dil('15 dk daha', '15 more min')),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   Row(
                     children: [

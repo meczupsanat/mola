@@ -4,21 +4,22 @@ MOLA, şehirleri kültürel bir keşif alanına çeviren bir şehir keşfi uygul
 
 İlk pilot şehir **Gaziantep**. V1'in kapsamı ve sırası [docs/YOL_HARITASI.md](docs/YOL_HARITASI.md) içinde.
 
-## Şu an neler çalışıyor
+## Şu an neler çalışıyor (16 Aralık 2026)
 
-- Koyu zümrüt temalı harita (OpenStreetMap verisi, CARTO koyu karoları; Google Maps yok).
-- Konuma göre pinler: 50 m, 100 m, 500 m, 1 km ya da tümü. Gaziantep dışındaysan ya da konum alınamazsa tüm noktalar görünür.
-- Pine dokununca alttan sürüklenebilir panel: **Detayları gör**, **Kapat**, **Keşfet**.
-- Keşfet: hedefe düz çizgi, mesafe ve yaklaşık yürüme süresi (sokak rotası sırada).
-- Detay ekranı: hikâye, **Dinle** düğmesi (ses kayıtları sırada), **Favorime ekle** ve **Radarıma ekle**.
-- 50 m sesli tetik mantığı: bir yere girince bir kez bildirim verir; sınırda gidip gelince tekrar tetiklemez.
-- 45 dakikalık mola sayacı.
-- Şimdilik 5 örnek nokta var (Kültür Envanteri'nden). Gerçek pilot verisi (50 tarihî nokta + 40 mola noktası) kriterden geçirilip ayrıca eklenecek.
+- **Çit seninle gelir:** çevrendeki kültürel yerler 50 m ile 5 km arasında seçtiğin mesafede görünür. Çevrede yer yoksa harita standart harita gibi kalır. İstersen haritada bir nokta ya da şehir seçip uzaktan bakabilirsin.
+- **Veri:** Gaziantep Kültür Yolu ve İstanbul Tarihi Yarımada'dan 109 yer (Türkçe ve İngilizce), kaynaklarıyla. Kapalı yerler nedeniyle birlikte gösterilir.
+- **Pin, panel ve detay:** hikâye, ziyaret süresi, ücret ve erişim (bilinenler), yemekler ve alerjen uyarısı, Favori ve Radar, Rotama ekle, Uğradım, Gitmek istemiyorum.
+- **Sesli Kapsül:** hikâye okunur, okunan cümle vurgulanır; gerçek kayıt gelene kadar telefonun sesi.
+- **Yol:** adres arama, yürüyüş, bisiklet ve scooter rotası (yol üstündeki MOLA yerleriyle), araba ve toplu taşıma için telefonun harita uygulamasına devir, varmak üzereyken tek bildirim, çok duraklı Rotam.
+- **Yerinde kalınca:** bir süre hareketsiz kalınca yakındaki uğranmamış yerler önerilir; 50 m'ye girince günde bir kez haber verilir.
+- **Mola:** 45 dakikalık sayaç; bitince titreşim, öneri, "Beni oraya götür" ve "15 dk daha".
+- **Puan ve sağlık:** yürüyüş ve uğrama puanı, yakılan kalori tahmini, yaz ve kış için hava notu ve anlık yürüyüş/bisiklet/keşif durumu.
+- **Pilot testi:** geri bildirim, olay günlüğü ve masa kalkış ölçümü; tanıtım ve gizlilik sayfası; İngilizce.
 
 ## Teknoloji
 
 - [Flutter](https://flutter.dev) 3.50 (Dart 3.14): tek koddan web (PC ve telefon tarayıcısı) ve Android.
-- Harita: `flutter_map` + `latlong2`. Konum: `geolocator`.
+- Harita: `flutter_map` + `latlong2`; görünüm Mapbox (anahtar yoksa CARTO). Konum: `geolocator`. Hava: Open-Meteo.
 - Her gönderimde GitHub Actions testleri çalıştırır, web sürümünü derler; `main`'e gönderimde Android test APK'sı da derlenir (Actions sekmesindeki "Artifacts").
 
 ## Klasörler
@@ -26,13 +27,15 @@ MOLA, şehirleri kültürel bir keşif alanına çeviren bir şehir keşfi uygul
 ```
 lib/
   main.dart            Uygulamanın girişi
+  dil.dart             Türkçe / İngilizce
   tema.dart            Koyu zümrüt renkler
-  model/               Mekan, Kültür puanı
-  servis/              Mesafe, sesli tetik, mola sayacı, konum
-  veri/                Örnek noktalar
-  durum/               Favori ve Radar listeleri
-  ekran/               Harita, alt panel, detay
+  model/               Mekan, bölge, kültür puanı
+  servis/              Mesafe, konum, yol, hava, bildirim, ses, kalori
+  veri/                Pilot yerler (TR ve EN)
+  durum/               Listeler, puanlar, mola, test notları
+  ekran/               Harita, panel, detay, sesli kapsül, mola, puanlar
 test/                  Birim ve ekran testleri
+tool/                  Veri betiği ve ekran görüntüleri
 docs/                  Yol haritası ve Kültür Kriteri
 ```
 

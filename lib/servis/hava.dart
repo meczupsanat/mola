@@ -397,8 +397,8 @@ class OpenMeteoHavaServisi implements HavaServisi {
   @override
   Future<List<HavaSaati>?> tahmin(LatLng k) async {
     final adres = Uri.https('api.open-meteo.com', '/v1/forecast', {
-      'latitude': k.latitude.toStringAsFixed(3),
-      'longitude': k.longitude.toStringAsFixed(3),
+      'latitude': k.latitude.toStringAsFixed(2),
+      'longitude': k.longitude.toStringAsFixed(2),
       'hourly':
           'temperature_2m,apparent_temperature,uv_index,'
           'precipitation_probability,wind_speed_10m',

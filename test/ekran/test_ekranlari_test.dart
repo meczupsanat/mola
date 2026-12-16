@@ -128,6 +128,51 @@ void main() {
     expect(paylasilan.single, contains('"İslahiye yolunda"'));
   });
 
+  testWidgets('menüden Favorilerim ve Radarım açılır, yer çıkarılır', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final kaynak = YuruyusKaynagi();
+    final listelerim = Listelerim();
+    final fav = pilotMekanlar[0], rad = pilotMekanlar[1];
+    listelerim.favoriDegistir(fav.id);
+    listelerim.radarDegistir(rad.id);
+    final simdi = DateTime(2026, 12, 16, 14);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HaritaEkrani(
+          mekanlar: pilotMekanlar,
+          konumKaynagi: kaynak,
+          listelerim: listelerim,
+          mola: MolaKontrol(saat: () => simdi),
+          haberGunlugu: BellekHaberGunlugu(),
+          karoGoster: false,
+          canli: false,
+          saat: () => simdi,
+          testNotlari: TestNotlari(saat: () => simdi),
+        ),
+      ),
+    );
+    await tester.pump();
+    kaynak.git(oturulan);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('menu-listelerim')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey('favori-satir-${fav.id}')), findsOneWidget);
+    expect(find.byKey(ValueKey('radar-satir-${rad.id}')), findsOneWidget);
+
+    await tester.tap(find.byKey(ValueKey('favori-cikar-${fav.id}')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey('favori-satir-${fav.id}')), findsNothing);
+    expect(listelerim.favorideMi(fav.id), isFalse);
+    expect(find.textContaining('Henüz favorin yok'), findsOneWidget);
+  });
+
   testWidgets('gizlilik sayfası konumun telefonda kaldığını söyler', (
     tester,
   ) async {

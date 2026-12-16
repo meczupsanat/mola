@@ -132,9 +132,12 @@ bool _once(
 String sureYazisi(Duration d) {
   final s = d.inHours;
   final dk = d.inMinutes % 60;
-  if (s == 0) return dil('$dk dakikadır', 'for $dk minutes');
+  if (s == 0) return dil('$dk dakikadır', 'for ${sayili(dk, 'minute')}');
   if (dk < 5) return dil('$s saattir', s == 1 ? 'for an hour' : 'for $s hours');
-  return dil('$s saat $dk dakikadır', 'for $s hours $dk minutes');
+  return dil(
+    '$s saat $dk dakikadır',
+    'for ${sayili(s, 'hour')} ${sayili(dk, 'minute')}',
+  );
 }
 
 String oneriBasligi(Duration sure) => dil(
@@ -158,7 +161,10 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
   final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
   final diger = oneriler.length - 1;
   final ek = diger > 0
-      ? dil(', yakınında $diger yer daha', ', and $diger more places nearby')
+      ? dil(
+          ', yakınında $diger yer daha',
+          ', and ${sayili(diger, 'more place')} nearby',
+        )
       : '';
   return dil(
     '$giris $dk dk ötede ${ilk.ad} var$ek. '

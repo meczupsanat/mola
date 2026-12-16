@@ -99,7 +99,7 @@ class MapboxYolServisi implements YolServisi {
     if (q.length < 3) return const [];
     final adres = Uri.https('api.mapbox.com', '/search/geocode/v6/forward', {
       'q': q,
-      'language': 'tr',
+      'language': ingilizceMi ? 'en' : 'tr',
       'limit': '5',
       if (yakin != null) 'proximity': '${yakin.longitude},${yakin.latitude}',
       'access_token': anahtar,
@@ -122,7 +122,7 @@ class MapboxYolServisi implements YolServisi {
       {
         'geometries': 'geojson',
         'overview': 'full',
-        'language': 'tr',
+        'language': ingilizceMi ? 'en' : 'tr',
         'access_token': anahtar,
       },
     );
