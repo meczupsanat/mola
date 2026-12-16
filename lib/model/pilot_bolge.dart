@@ -15,6 +15,8 @@ class PilotBolge {
     required this.ad,
     required this.aciklama,
     this.aciklamaEn,
+    this.tanitim,
+    this.tanitimEn,
     required this.merkez,
     this.kapsamMetre = 30000,
     this.yakinlik = 15,
@@ -31,6 +33,12 @@ class PilotBolge {
 
   /// Seçili dile göre açıklama.
   String get aciklamaYazisi => dil(aciklama, aciklamaEn ?? aciklama);
+
+  /// Şehir sayfasının başındaki kısa tanıtım.
+  final String? tanitim;
+  final String? tanitimEn;
+  String? get tanitimYazisi =>
+      tanitim == null ? null : dil(tanitim!, tanitimEn ?? tanitim!);
 
   /// Uzaktan göz atarken haritanın açıldığı nokta.
   final LatLng merkez;

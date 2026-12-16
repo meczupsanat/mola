@@ -1,0 +1,365 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../dil.dart';
+import '../durum/listelerim.dart';
+import '../model/hazir_rota.dart';
+import '../model/mekan.dart';
+import '../model/pilot_bolge.dart';
+import '../servis/mesafe.dart';
+import '../tema.dart';
+import 'bilesenler.dart';
+
+/// Bir hazır rotanın yürüme mesafesi (duraklar arası düz çizgi toplamı).
+double rotaMetresi(List<Mekan> duraklar) {
+  var t = 0.0;
+  for (var i = 1; i < duraklar.length; i++) {
+    t += metreArasi(duraklar[i - 1].konum, duraklar[i].konum);
+  }
+  return t;
+}
+
+/// Yürüyüş ve gezme süresi birlikte, dakika.
+int rotaDakikasi(List<Mekan> duraklar) =>
+    yuruyusDakikasi(rotaMetresi(duraklar)) +
+    duraklar.fold(0, (t, m) => t + m.gezmeSuresi);
+
+/// "yaklaşık 2 sa 10 dk" biçimi.
+String yaklasikSure(int dakika) {
+  final s = dakika ~/ 60;
+  final dk = (dakika % 60 / 5).round() * 5;
+  if (s == 0) return dil('yaklaşık $dk dk', 'about $dk min');
+  if (dk == 0) return dil('yaklaşık $s sa', 'about $s h');
+  return dil('yaklaşık $s sa $dk dk', 'about $s h $dk min');
+}
+
+/// Şehir sayfası: kısa tanıtım, kullanıcının keşif ilerlemesi ve MOLA'nın
+/// hazır rotaları. Topluluk bilgileri (puan, yorum, herkese açık rotalar)
+/// sunucu geldiğinde bu sayfaya eklenecek.
+class SehirEkrani extends StatelessWidget {
+  const SehirEkrani({
+    super.key,
+    required this.sehir,
+    required this.mekanlar,
+    required this.rotalar,
+    required this.listelerim,
+    required this.rotayiAl,
+  });
+
+  final PilotBolge sehir;
+
+  /// Bu şehirdeki MOLA yerleri.
+  final List<Mekan> mekanlar;
+  final List<HazirRota> rotalar;
+  final Listelerim listelerim;
+
+  /// Hazır rotanın durakları Rotam'a alındıktan sonra çağrılır.
+  final VoidCallback rotayiAl;
+
+  Mekan? _bul(String id) {
+    for (final m in mekanlar) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  Future<void> _al(BuildContext context, List<Mekan> duraklar) async {
+    final ids = [for (final m in duraklar) m.id];
+    final eski = listelerim.rotam;
+    if (eski.isNotEmpty && !_ayniMi(eski, ids)) {
+      final tamam = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(dil('Rotam değişsin mi?', 'Replace my route?')),
+          content: Text(
+            dil(
+              'Rotam\'daki ${eski.length} durak bu rotanın duraklarıyla '
+                  'değişecek.',
+              'The ${sayili(eski.length, 'stop')} in My route will be replaced by this route\'s stops.',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(dil('Vazgeç', 'Cancel')),
+            ),
+            FilledButton(
+              key: const ValueKey('rotam-degissin'),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(dil('Değiştir', 'Replace')),
+            ),
+          ],
+        ),
+      );
+      if (tamam != true) return;
+    }
+    listelerim.rotaSirasi(ids);
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+    rotayiAl();
+  }
+
+  static bool _ayniMi(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(backgroundColor: MolaRenk.zemin, title: Text(sehir.ad)),
+      body: ListenableBuilder(
+        listenable: listelerim,
+        builder: (context, _) {
+          final ugranan = {
+            for (final m in mekanlar)
+              if (listelerim.ugradiMi(m.id)) m.id,
+          };
+          return ListView(
+            key: const ValueKey('sehir-sayfasi'),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+            children: [
+              Text(
+                buyukHarf(sehir.aciklamaYazisi),
+                style: const TextStyle(
+                  color: MolaRenk.altin,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.4,
+                  fontSize: 12,
+                ),
+              ),
+              if (sehir.tanitimYazisi case final t?) ...[
+                const SizedBox(height: 8),
+                Text(t, style: yazi.bodyLarge),
+              ],
+              const SizedBox(height: 20),
+              _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
+              const SizedBox(height: 24),
+              if (rotalar.isNotEmpty) ...[
+                Text(
+                  dil('MOLA\'nın rotaları', 'MOLA routes'),
+                  style: yazi.titleLarge,
+                ),
+                const SizedBox(height: 10),
+                for (final r in rotalar)
+                  if ([for (final id in r.duraklar) ?_bul(id)]
+                      case final duraklar when duraklar.length >= 2)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: _RotaKutusu(
+                        rota: r,
+                        duraklar: duraklar,
+                        ugranan: ugranan,
+                        al: () => _al(context, duraklar),
+                      ),
+                    ),
+                const SizedBox(height: 12),
+              ],
+              CamKutu(
+                key: const ValueKey('sehir-yakinda'),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.groups_outlined,
+                      color: MolaRenk.metinIkincil,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        dil(
+                          'Yakında: diğer gezginlerin paylaştığı rotalar, '
+                              'yerlerin puanları ve yorumları.',
+                          'Coming soon: routes shared by other travellers, '
+                              'and ratings and reviews of places.',
+                        ),
+                        style: const TextStyle(color: MolaRenk.metinIkincil),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _KesifKarti extends StatelessWidget {
+  const _KesifKarti({required this.mekanlar, required this.ugranan});
+
+  final List<Mekan> mekanlar;
+  final Set<String> ugranan;
+
+  @override
+  Widget build(BuildContext context) {
+    final toplam = mekanlar.length;
+    final oran = toplam == 0 ? 0.0 : ugranan.length / toplam;
+    return CamKutu(
+      key: const ValueKey('kesif-karti'),
+      dolgu: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            dil('Keşfin', 'Your exploring'),
+            style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            dil(
+              '$toplam yerden ${ugranan.length} tanesine uğradın',
+              'You visited ${ugranan.length} of ${sayili(toplam, 'place')}',
+            ),
+            key: const ValueKey('kesif-yazisi'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: oran,
+              minHeight: 6,
+              color: MolaRenk.altin,
+              backgroundColor: MolaRenk.yuzeyAcik,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 16,
+            runSpacing: 6,
+            children: [
+              for (final t in MekanTuru.values)
+                if (mekanlar.where((m) => m.tur == t).length case final n
+                    when n > 0)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(turIkonu(t), size: 16, color: turRengi(t)),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${t.etiket} '
+                        '${mekanlar.where((m) => m.tur == t && ugranan.contains(m.id)).length}/$n',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RotaKutusu extends StatelessWidget {
+  const _RotaKutusu({
+    required this.rota,
+    required this.duraklar,
+    required this.ugranan,
+    required this.al,
+  });
+
+  final HazirRota rota;
+  final List<Mekan> duraklar;
+  final Set<String> ugranan;
+  final VoidCallback al;
+
+  @override
+  Widget build(BuildContext context) {
+    final metre = rotaMetresi(duraklar);
+    final gidilen = duraklar.where((m) => ugranan.contains(m.id)).length;
+    return CamKutu(
+      key: ValueKey('hazir-rota-${rota.id}'),
+      dolgu: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.route, color: MolaRenk.altin, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  rota.adYazisi,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            dil(
+              '${duraklar.length} durak · ${mesafeYazisi(metre)} yürüyüş · '
+                  '${yaklasikSure(rotaDakikasi(duraklar))}',
+              '${sayili(duraklar.length, 'stop')} · ${mesafeYazisi(metre)} walk · '
+                  '${yaklasikSure(rotaDakikasi(duraklar))}',
+            ),
+            style: const TextStyle(color: MolaRenk.altinSoluk, fontSize: 13),
+          ),
+          const SizedBox(height: 8),
+          Text(rota.ozetYazisi),
+          const SizedBox(height: 10),
+          for (final (i, m) in duraklar.indexed)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 22,
+                    child: ugranan.contains(m.id)
+                        ? const Icon(
+                            Icons.check_circle,
+                            size: 16,
+                            color: MolaRenk.zumrut,
+                          )
+                        : Text(
+                            '${i + 1}',
+                            style: const TextStyle(
+                              color: MolaRenk.altin,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      m.ad,
+                      style: const TextStyle(
+                        color: MolaRenk.metinIkincil,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (gidilen > 0) ...[
+            const SizedBox(height: 6),
+            Text(
+              dil(
+                '${duraklar.length} duraktan $gidilen tanesine uğradın.',
+                'You visited $gidilen of ${sayili(duraklar.length, 'stop')}.',
+              ),
+              style: const TextStyle(color: MolaRenk.zumrut, fontSize: 13),
+            ),
+          ],
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            key: ValueKey('hazir-rota-al-${rota.id}'),
+            onPressed: al,
+            icon: const Icon(Icons.add_road),
+            label: Text(dil('Rotama al', 'Use as my route')),
+          ),
+        ],
+      ),
+    );
+  }
+}

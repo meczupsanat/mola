@@ -204,6 +204,8 @@ Future<void> menuAc(
   VoidCallback? puanlarAc,
   int gizliSayisi = 0,
   VoidCallback? gizlenenlerAc,
+  String? sehirAdi,
+  VoidCallback? sehirAc,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -229,6 +231,22 @@ Future<void> menuAc(
                 onTap: () {
                   Navigator.of(ctx).pop();
                   puanlarAc();
+                },
+              ),
+            if (sehirAc != null && sehirAdi != null)
+              ListTile(
+                key: const ValueKey('menu-sehir'),
+                leading: const Icon(Icons.location_city, color: MolaRenk.altin),
+                title: Text(sehirAdi),
+                subtitle: Text(
+                  dil(
+                    'Keşfin ve MOLA\'nın rotaları',
+                    'Your exploring and MOLA routes',
+                  ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  sehirAc();
                 },
               ),
             if (listelerimAc != null)

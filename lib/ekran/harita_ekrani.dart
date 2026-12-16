@@ -1,3 +1,6 @@
+import 'sehir_ekrani.dart';
+import '../veri/hazir_rotalar.dart';
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -474,6 +477,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       puanlarAc: _puanlariGoster,
       gizliSayisi: widget.listelerim.istenmeyenler.length,
       gizlenenlerAc: _gizlenenleriGoster,
+      sehirAdi: _gecerliSehir.ad,
+      sehirAc: () => _sehriGoster(_gecerliSehir),
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -1669,6 +1674,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ),
                     title: Text(b.ad),
                     subtitle: Text(b.aciklamaYazisi),
+                    trailing: IconButton(
+                      key: ValueKey('sehir-${b.id}'),
+                      tooltip: dil('Şehir sayfası', 'City page'),
+                      icon: const Icon(Icons.info_outline),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        _sehriGoster(b);
+                      },
+                    ),
                     onTap: () {
                       Navigator.of(context).pop();
                       _bolgeSec(b);
@@ -1726,6 +1740,32 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Rotam: durakları sürükleyerek sırala, çıkar, en kısa sıraya diz,
   /// başla.
+  /// Şu an bakılan yerin şehri; şehir dışındaysa son seçilen şehir.
+  PilotBolge get _gecerliSehir =>
+      _gozAtilan ?? bolgeBul(_bolgeler, _merkez) ?? _bolge;
+
+  void _sehriGoster(PilotBolge sehir) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SehirEkrani(
+          sehir: sehir,
+          mekanlar: [
+            for (final m in widget.mekanlar)
+              if (sehir.iceriyorMu(m.konum)) m,
+          ],
+          rotalar: [
+            for (final r in hazirRotalar)
+              if (r.sehirId == sehir.id) r,
+          ],
+          listelerim: widget.listelerim,
+          rotayiAl: () {
+            if (mounted) _rotamiGoster();
+          },
+        ),
+      ),
+    );
+  }
+
   void _rotamiGoster() {
     showModalBottomSheet<void>(
       context: context,

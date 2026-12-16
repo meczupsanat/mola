@@ -447,6 +447,21 @@ void main() {
     await cek(t, '17_puanlarim');
   });
 
+  testWidgets('27 şehir sayfası', (t) async {
+    final depo = BellekListeDeposu()
+      ..veri['ugranan'] = [
+        'gaziantep-kalesi',
+        'tahmis-kahvesi',
+        'bayazhan-kent-muzesi',
+      ];
+    await uygulama(t, listeDeposu: depo);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await menudenAc(t, 'menu-sehir');
+    await t.pumpAndSettle();
+    await cek(t, '27_sehir_sayfasi');
+  });
+
   testWidgets('18 ilk açılış', (t) async {
     await uygulama(t, tanitimDeposu: BellekTanitimDeposu());
     await t.pumpAndSettle();
