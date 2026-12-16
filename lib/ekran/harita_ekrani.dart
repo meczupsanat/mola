@@ -73,9 +73,6 @@ const double varisCevresi = 1000;
 /// Rotam'daki bir durağa bu kadar yaklaşınca durak tamamlanmış sayılır.
 const double durakMesafesi = 50;
 
-/// Rotaya bu kadar yakın MOLA yerleri "yol üstünde" sayılır.
-const double yolUstuEsigi = 150;
-
 class HaritaEkrani extends StatefulWidget {
   const HaritaEkrani({
     super.key,
@@ -929,7 +926,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         : yolUstundekiler(
                 rotaCizgisi,
                 _istenenler,
-                esikMetre: yolUstuEsigi,
+                esikMetre: _yaricap,
                 haric: rota.mekanId,
               )
               // Başlangıçta zaten yanında olduğun yerler "yol üstü" sayılmaz.
