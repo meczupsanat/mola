@@ -188,6 +188,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   LatLng? _oneriBaslangici;
   DateTime? _oneriZamani;
   String? _gezilenOneri;
+  // Öneriden Keşfet'le rota başlatılınca: hedef, başlangıç ve tahmini süre.
+  Mekan? _oneriRotasi;
+  DateTime? _oneriRotaZamani;
+  int _oneriBeklenenDk = 0;
+  bool _oneridenAyrildi = false;
 
   late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
   (PilotBolge, List<Mekan>)? _radarKarsilama;
@@ -568,19 +573,57 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
   }
 
+  /// Önerilen bir yere Keşfet'le rota başlatılınca tahmini gidiş, gezme ve
+  /// dönüş süresi tutulur. Konum kaybolsa da (müze içi, kapanan uygulama)
+  /// bu süre dolunca gidilmiş sayılabilir.
+  void _oneriRotasiBasladi(RotaHedefi hedef) {
+    final bas = _oneriBaslangici;
+    if (bas == null || hedef.mekanId == null || _oneriRotasi != null) return;
+    final m = _oneriler.where((o) => o.id == hedef.mekanId).firstOrNull;
+    if (m == null) return;
+    _oneriRotasi = m;
+    _oneriRotaZamani = _simdi();
+    _oneridenAyrildi = false;
+    _oneriBeklenenDk = oneriBeklenenDakika(bas, m);
+    _testNotlari.olay(
+      OlayTuru.oneriRotasi,
+      mekanAdi: m.ad,
+      dakika: _oneriBeklenenDk,
+    );
+  }
+
   /// Önerilen yeri gezip oturduğun yere dönünce bonus puan.
   void _oneriDonusu(LatLng k, DateTime simdi) {
     final bas = _oneriBaslangici;
     final z = _oneriZamani;
     if (bas == null || z == null) return;
     if (simdi.difference(z) > oneriGecerliligi) {
-      _oneriBaslangici = null;
+      _oneriBitti();
       return;
     }
-    final gezilen = _gezilenOneri;
-    if (gezilen == null || metreArasi(k, bas) > yerindeCemberi) return;
-    _oneriBaslangici = null;
-    _gezilenOneri = null;
+    final uzakta = metreArasi(k, bas) > yerindeCemberi;
+    if (uzakta) {
+      _oneridenAyrildi = true;
+      return;
+    }
+    var gezilen = _gezilenOneri;
+    // Konum yere vardığını gösteremediyse süreye bakılır: tahmini sürenin
+    // en az yarısı kadar uzakta kaldıysa gidilmiş sayılır.
+    final rota = _oneriRotasi;
+    final rz = _oneriRotaZamani;
+    if (gezilen == null && rota != null && rz != null && _oneridenAyrildi) {
+      final dk = simdi.difference(rz).inMinutes;
+      if (dk * 2 >= _oneriBeklenenDk) {
+        gezilen = rota.ad;
+        _testNotlari.olay(
+          OlayTuru.oneriyeGidildiSureden,
+          mekanAdi: rota.ad,
+          dakika: dk,
+        );
+      }
+    }
+    if (gezilen == null) return;
+    _oneriBitti();
     _puanlar.oneriTamam(gezilen);
     _testNotlari.olay(OlayTuru.oneriTamam, mekanAdi: gezilen);
     if (mounted && _onPlanda) {
@@ -599,6 +642,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   /// Uzun süre aynı yerde kalınca bir kez kısa bir yürüyüş önerir.
+  void _oneriBitti() {
+    _oneriBaslangici = null;
+    _gezilenOneri = null;
+    _oneriRotasi = null;
+    _oneriRotaZamani = null;
+    _oneridenAyrildi = false;
+  }
+
   void _hareketsizlikKontrol() {
     if (!mounted || _konum == null) return;
     // Bir yere giderken ya da Rotam'dayken zaten yoldasın.
@@ -625,6 +676,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _oneriBaslangici = oneriler.isEmpty ? null : capa;
     _oneriZamani = simdi;
     _gezilenOneri = null;
+    _oneriRotasi = null;
+    _oneriRotaZamani = null;
+    _oneridenAyrildi = false;
     if (oneriler.isNotEmpty) {
       _testNotlari.olay(
         OlayTuru.oneriGosterildi,
@@ -1320,6 +1374,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Hedefe yol tarifi ister; gelene kadar düz çizgi görünür.
   Future<void> _rotayaBasla(RotaHedefi hedef, {UlasimTuru? tur}) async {
+    _oneriRotasiBasladi(hedef);
     final servis = widget.yolServisi;
     final baslangic = _merkez;
     setState(() {

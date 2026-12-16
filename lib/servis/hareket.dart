@@ -148,6 +148,10 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
   );
 }
 
+/// Oturulan yerden önerilen yere gidip gezip dönmenin tahmini süresi (dk).
+int oneriBeklenenDakika(LatLng capa, Mekan m) =>
+    2 * yuruyusDakikasi(metreArasi(capa, m.konum)) + m.gezmeSuresi;
+
 /// Önerilen bir yerin tek satırlık özeti: yürüme, gezme süresi, varsa ücret.
 String oneriSatiri(LatLng k, Mekan m) {
   final dk = yuruyusDakikasi(metreArasi(k, m.konum));

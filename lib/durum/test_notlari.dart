@@ -73,8 +73,12 @@ class TestNotlari extends ChangeNotifier {
   int? get oneriOrani {
     final g = sayi(OlayTuru.oneriGosterildi);
     if (g == 0) return null;
-    return (sayi(OlayTuru.oneriyeGidildi) * 100 / g).round().clamp(0, 100);
+    return (oneriyeGidilen * 100 / g).round().clamp(0, 100);
   }
+
+  /// Konumla ya da süreyle gidildiği anlaşılan öneriler.
+  int get oneriyeGidilen =>
+      sayi(OlayTuru.oneriyeGidildi) + sayi(OlayTuru.oneriyeGidildiSureden);
 
   String disaAktar() {
     final s = StringBuffer()
@@ -88,9 +92,12 @@ class TestNotlari extends ChangeNotifier {
         '${kalkisOrani == null ? '' : ' (%$kalkisOrani)'}',
       )
       ..writeln('- Gösterilen öneri: ${sayi(OlayTuru.oneriGosterildi)}')
+      ..writeln('- Öneriye rota başlatılan: ${sayi(OlayTuru.oneriRotasi)}')
       ..writeln(
-        '- Öneriye gidilen: ${sayi(OlayTuru.oneriyeGidildi)}'
-        '${oneriOrani == null ? '' : ' (%$oneriOrani)'}',
+        '- Öneriye gidilen: $oneriyeGidilen'
+        '${oneriOrani == null ? '' : ' (%$oneriOrani)'}'
+        ' · konumdan ${sayi(OlayTuru.oneriyeGidildi)},'
+        ' süreden ${sayi(OlayTuru.oneriyeGidildiSureden)}',
       )
       ..writeln('- Öneriden başlangıca dönülen: ${sayi(OlayTuru.oneriTamam)}');
     final kalkislar = _olaylar.where((o) => o.tur == OlayTuru.masadanKalkti);
@@ -235,7 +242,9 @@ enum OlayTuru {
   molaBasladi('Mola başladı'),
   masadanKalkti('Masadan kalktı'),
   oneriGosterildi('Öneri gösterildi'),
+  oneriRotasi('Öneriye rota başlatıldı'),
   oneriyeGidildi('Öneriye gidildi'),
+  oneriyeGidildiSureden('Öneriye gidildi (süreden)'),
   oneriTamam('Öneriden dönüldü');
 
   const OlayTuru(this.etiket);

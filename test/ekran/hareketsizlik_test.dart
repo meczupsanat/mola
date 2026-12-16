@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
+import 'package:mola/durum/test_notlari.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/hareket.dart';
@@ -25,6 +26,7 @@ void main() {
   late Puanlar puanlar;
   late Listelerim listelerim;
   late DateTime simdi;
+  late TestNotlari notlar;
 
   Future<void> ac(WidgetTester tester, LatLng baslangic) async {
     tester.view.physicalSize = const Size(1200, 2000);
@@ -35,6 +37,7 @@ void main() {
     simdi = DateTime(2026, 12, 16, 14);
     puanlar = Puanlar(saat: () => simdi);
     listelerim = Listelerim();
+    notlar = TestNotlari(saat: () => simdi);
     await tester.pumpWidget(
       MaterialApp(
         home: HaritaEkrani(
@@ -48,6 +51,7 @@ void main() {
           canli: false,
           saat: () => simdi,
           puanlar: puanlar,
+          testNotlari: notlar,
         ),
       ),
     );
@@ -147,6 +151,45 @@ void main() {
     expect(find.byKey(const ValueKey('puan-toplami')), findsOneWidget);
     expect(find.text('${puanlar.toplam}'), findsWidgets);
     expect(find.byKey(const ValueKey('oduller-yakinda')), findsOneWidget);
+  });
+
+  testWidgets('öneriye rota başlatılıp konum yere varmasa da tahmini '
+      'sürenin yarısı dolunca gidilmiş sayılır', (tester) async {
+    final beklenen = hareketOnerileri(oturulan, pilotMekanlar);
+    final hedef = beklenen.first;
+    final sure = oneriBeklenenDakika(oturulan, hedef);
+
+    await ac(tester, oturulan);
+    await otur(tester, oturulan, 70);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Göster'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ValueKey('oneri-${hedef.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Beni oraya götür'));
+    await tester.pumpAndSettle();
+    expect(notlar.sayi(OlayTuru.oneriRotasi), 1);
+
+    // Yola çıkar ama konum yere varamaz (müze içi, kapanan uygulama).
+    // Son görülen konum yerin çok uzağında kalır.
+    final yolda = LatLng(oturulan.latitude - 0.002, oturulan.longitude);
+    expect(metreArasi(oturulan, yolda), greaterThan(yerindeCemberi));
+
+    // Hemen dönerse sayılmaz.
+    await yuru(tester, oturulan, yolda);
+    await yuru(tester, yolda, oturulan);
+    expect(notlar.oneriyeGidilen, 0);
+
+    // Tahmini sürenin yarısından fazla uzakta kalınca sayılır.
+    await yuru(tester, oturulan, yolda);
+    simdi = simdi.add(Duration(minutes: sure ~/ 2 + 1));
+    await yuru(tester, yolda, oturulan);
+    expect(notlar.sayi(OlayTuru.oneriyeGidildiSureden), 1);
+    expect(notlar.sayi(OlayTuru.oneriyeGidildi), 0);
+    expect(notlar.oneriOrani, 100);
+    expect(puanlar.kayitlar.any((k) => k.tur == PuanTuru.oneri), isTrue);
+    expect(notlar.disaAktar(), contains('süreden 1'));
+    await tester.pumpAndSettle(const Duration(seconds: 15));
   });
 
   testWidgets('arka plandayken tek bildirim gelir; dokununca öneriler açılır', (
