@@ -189,6 +189,9 @@ final List<Mekan> gaziantepEkleri = [
         '"Gazi" unvanının verilmesine giden direnişi canlandırır. Müzeyi '
         'Gaziantep Büyükşehir Belediyesi yaptırdı.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ucret:
+        'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
+        'doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -302,6 +305,9 @@ final List<Mekan> gaziantepEkleri = [
         'sıcaklığa geçilir. Büyükşehir Belediyesi\'nin onarımından sonra '
         '2015\'te Hamam Müzesi olarak açıldı.',
     kaynak: 'Kültür Envanteri; Okul Dışı Öğrenme (EBA)',
+    ucret:
+        'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
+        'doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -457,6 +463,9 @@ final List<Mekan> gaziantepEkleri = [
         'anlatır. Hanın içinde Antep mutfağı sunan bir lokanta ve otel de '
         'var.',
     kaynak: 'turkeyora.com; Wanderlog',
+    ucret:
+        'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
+        'doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
