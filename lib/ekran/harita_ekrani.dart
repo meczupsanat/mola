@@ -1,4 +1,6 @@
 import 'sehir_ekrani.dart';
+import '../model/calisma_saatleri.dart';
+import '../servis/saat.dart';
 import '../veri/hazir_rotalar.dart';
 
 import 'dart:async';
@@ -390,6 +392,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   void initState() {
     super.initState();
+    uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
@@ -726,6 +729,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       favori: widget.listelerim.favoriler,
       radar: widget.listelerim.radar,
       hassasiyet: widget.listelerim.hassasiyetler,
+      simdi: _simdi(),
     );
     final gun = gunAnahtari(simdi);
     // Çevrede yer yoksa yalnız yürüyüş önerisi; o da günde bir kez.
@@ -755,6 +759,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       favori: widget.listelerim.favoriler,
       radar: widget.listelerim.radar,
       hassasiyet: widget.listelerim.hassasiyetler,
+      simdi: _simdi(),
     );
     _oneriSun(
       capa: capa,
@@ -906,6 +911,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       widget.mekanlar,
       istenmeyen: widget.listelerim.istenmeyenler,
       hassasiyet: widget.listelerim.hassasiyetler,
+      simdi: _simdi(),
     );
     _siginaklar = siginaklar;
     final o = havaOnerisi(h, k, siginaklar);
@@ -3292,7 +3298,9 @@ String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
       dil('${mesafeYazisi(y.metre)} uzakta', '${mesafeYazisi(y.metre)} away'),
     );
   }
-  if (m.kapali) parca.add(dil('şu an kapalı', 'closed right now'));
+  if (m.kapali || m.saatler?.durum(uygulamaSaati())?.acik == Acik.kapali) {
+    parca.add(dil('şu an kapalı', 'closed right now'));
+  }
   if (ugrandi) parca.add(dil('uğradın', 'visited'));
   if (digerSayisi > 0) {
     parca.add(

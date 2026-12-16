@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
 import '../durum/mola_kontrol.dart';
+import '../model/calisma_saatleri.dart';
 import '../model/mekan.dart';
+import '../servis/saat.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
@@ -364,10 +366,53 @@ class ZiyaretBilgisi extends StatelessWidget {
       ),
     );
     final eksik = mekan.ucret == null || mekan.erisilebilirlik == null;
+    final saatler = mekan.saatler;
+    final durum = saatler?.durum(uygulamaSaati());
     return Column(
       key: ValueKey('ziyaret-${mekan.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (durum != null)
+          Padding(
+            key: ValueKey('saat-${mekan.id}'),
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.access_time_filled,
+                  size: 15,
+                  color: switch (durum.acik) {
+                    Acik.acik => MolaRenk.zumrut,
+                    Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
+                    Acik.kapali => MolaRenk.uyari,
+                  },
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    durum.yazi,
+                    style: kucuk?.copyWith(
+                      color: switch (durum.acik) {
+                        Acik.acik => MolaRenk.zumrut,
+                        Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
+                        Acik.kapali => MolaRenk.uyari,
+                      },
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (saatler?.notYazisi case final n?) satir(Icons.info_outline, n),
+        if (durum != null && saatler != null && !saatler.herZaman)
+          satir(
+            Icons.verified_outlined,
+            dil(
+              'Saatler: ${saatler.kaynak}, ${saatler.dogrulandi}',
+              'Hours: ${saatler.kaynak}, checked ${saatler.dogrulandi}',
+            ),
+          ),
         satir(
           Icons.schedule,
           mekan.gezmeSuresiDk == null
@@ -384,6 +429,14 @@ class ZiyaretBilgisi extends StatelessWidget {
           satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
         if (mekan.erisilebilirlik != null)
           satir(Icons.accessible, mekan.erisilebilirlikYazisi!),
+        if (durum == null && eksikGoster)
+          satir(
+            Icons.help_outline,
+            dil(
+              'Açılış saatleri henüz doğrulanmadı.',
+              'Opening hours not verified yet.',
+            ),
+          ),
         if (eksik && eksikGoster)
           satir(
             Icons.help_outline,

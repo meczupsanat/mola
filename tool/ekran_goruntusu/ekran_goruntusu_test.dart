@@ -241,6 +241,17 @@ void main() {
     await cek(t, '3_rota');
   });
 
+  testWidgets('28 açılış saati', (t) async {
+    await uygulama(t, saat: () => DateTime(2026, 12, 17, 11));
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await mesafeSec(t, 5000);
+    await yereDokun(t, 'zeugma-mozaik-muzesi');
+    await t.tap(find.text('Detayları gör'));
+    await t.pumpAndSettle();
+    await cek(t, '28_acilis_saati');
+  });
+
   testWidgets('4 detay', (t) async {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));

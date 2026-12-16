@@ -1,6 +1,8 @@
 import 'package:latlong2/latlong.dart';
 
+import '../veri/calisma_saatleri.dart';
 import '../veri/pilot_mekanlar_en.dart';
+import 'calisma_saatleri.dart';
 import 'kultur_puani.dart';
 import '../dil.dart';
 
@@ -92,6 +94,19 @@ class Mekan {
   String? get erisilebilirlikYazisi => erisilebilirlik == null
       ? null
       : (_en?.erisilebilirlik ?? erisilebilirlik);
+
+  /// Resmî kaynaktan doğrulanmış çalışma saatleri; bilinmiyorsa boş.
+  CalismaSaatleri? get saatler => calismaSaatleri[id];
+
+  /// O an gidilip gezilebilir mi: kapalı değil ve saati biliniyorsa
+  /// açık, kapanışa da en az yarım saat var. Saati bilinmeyen yer
+  /// açık sayılır.
+  bool onerilirMi(DateTime simdi) {
+    if (kapali) return false;
+    final d = saatler?.durum(simdi);
+    if (d == null) return true;
+    return d.gidilir && (d.kalanDk == null || d.kalanDk! >= 30);
+  }
 
   /// Yaklaşık gezme süresi; veri yoksa türün ortalaması.
   int get gezmeSuresi =>

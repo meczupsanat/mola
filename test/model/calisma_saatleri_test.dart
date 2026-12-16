@@ -1,0 +1,98 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mola/model/calisma_saatleri.dart';
+
+/// Türkiye saatiyle bir an (UTC+3).
+DateTime tr(int ay, int gun, int saat, [int dk = 0]) =>
+    DateTime.utc(2026, ay, gun, saat - 3, dk);
+
+void main() {
+  // 17 Aralık 2026 perşembe; 21 Aralık pazartesi.
+  final muze = CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:00', sonGiris: '16:30')],
+      kapaliGunler: {1},
+    ),
+    yaz: herGun(
+      [Aralik.saat('09:00', '19:00', sonGiris: '18:30')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'deneme',
+    dogrulandi: '17 Aralık 2026',
+  );
+
+  test('açıkken kapanış saatini söyler', () {
+    final d = muze.durum(tr(12, 17, 10))!;
+    expect(d.acik, Acik.acik);
+    expect(d.yazi, 'Şu an açık · kapanış 17:00');
+    expect(d.gidilir, isTrue);
+  });
+
+  test('son girişe az kala uyarır, sonra girişleri kapatır', () {
+    final d = muze.durum(tr(12, 17, 16, 0))!;
+    expect(d.acik, Acik.kapanmakUzere);
+    expect(d.yazi, 'Son giriş 16:30, 30 dk kaldı');
+    final b = muze.durum(tr(12, 17, 16, 40))!;
+    expect(b.acik, Acik.girisBitti);
+    expect(b.gidilir, isFalse);
+  });
+
+  test('kapalıyken bir sonraki açılışı söyler', () {
+    expect(
+      muze.durum(tr(12, 17, 20))!.yazi,
+      'Şu an kapalı · açılış yarın 09:00',
+    );
+    expect(
+      muze.durum(tr(12, 17, 7))!.yazi,
+      'Şu an kapalı · açılış bugün 09:00',
+    );
+    // Pazar akşamı: pazartesi kapalı, salı açılır.
+    expect(
+      muze.durum(tr(12, 20, 18))!.yazi,
+      'Şu an kapalı · açılış salı 09:00',
+    );
+  });
+
+  test('yazın yaz saatleri geçerli', () {
+    expect(muze.durum(tr(7, 16, 17))!.acik, Acik.acik);
+    expect(muze.durum(tr(12, 17, 18))!.acik, Acik.kapali);
+  });
+
+  test('gece yarısını geçen aralık', () {
+    final kahve = CalismaSaatleri(
+      kis: herGun([Aralik.saat('10:00', '01:00')]),
+      kaynak: 'deneme',
+      dogrulandi: '17 Aralık 2026',
+    );
+    expect(kahve.durum(tr(12, 17, 23, 30))!.acik, Acik.acik);
+    expect(kahve.durum(tr(12, 18, 0, 30))!.acik, Acik.kapanmakUzere);
+    expect(kahve.durum(tr(12, 18, 2))!.acik, Acik.kapali);
+  });
+
+  test('her zaman açık yer', () {
+    const meydan = CalismaSaatleri.herZamanAcik(
+      kaynak: 'deneme',
+      dogrulandi: '17 Aralık 2026',
+    );
+    expect(meydan.durum(tr(12, 17, 3))!.acik, Acik.acik);
+    expect(meydan.durum(tr(12, 17, 3))!.yazi, 'Şu an açık');
+  });
+
+  test('cihaz saati başka dilimde olsa da Türkiye saatine bakar', () {
+    // Londra'da 07:30 = Türkiye'de 10:30.
+    final d = muze.durum(DateTime.utc(2026, 12, 17, 7, 30))!;
+    expect(d.acik, Acik.acik);
+  });
+
+  test('yalnız kış saati biliniyorsa yazın saat bilinmez', () {
+    final kisCalisan = CalismaSaatleri(
+      kis: herGun([Aralik.saat('09:00', '17:00')]),
+      yazIlkAy: 4,
+      yazSonAy: 9,
+      yazBilinmiyor: true,
+      kaynak: 'deneme',
+      dogrulandi: '17 Aralık 2026',
+    );
+    expect(kisCalisan.durum(tr(12, 17, 10))!.acik, Acik.acik);
+    expect(kisCalisan.durum(tr(7, 16, 10)), isNull);
+  });
+}

@@ -83,6 +83,7 @@ List<Mekan> hareketOnerileri(
   Set<String> favori = const {},
   Set<String> radar = const {},
   Set<Alerjen> hassasiyet = const {},
+  DateTime? simdi,
   double enUzak = oneriMesafesi,
 }) {
   final tumu = mekanlar.toList();
@@ -101,6 +102,9 @@ List<Mekan> hareketOnerileri(
   final enIyi = <MekanTuru, Mekan>{};
   for (final m in tumu) {
     if (m.kapali || ugranan.contains(m.id) || istenmeyen.contains(m.id)) {
+      continue;
+    }
+    if (simdi != null && !m.onerilirMi(simdi)) {
       continue;
     }
     final d = metreArasi(k, m.konum);

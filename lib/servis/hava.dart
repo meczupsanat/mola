@@ -298,12 +298,14 @@ List<Mekan> havaSiginaklari(
   Set<String> istenmeyen = const {},
   Set<Alerjen> hassasiyet = const {},
   double enUzak = 800,
+  DateTime? simdi,
 }) {
   Mekan? enYakin(MekanTuru tur, {bool uyumlu = false}) {
     Mekan? sec;
     var d = enUzak;
     for (final m in mekanlar) {
       if (m.tur != tur || m.kapali || istenmeyen.contains(m.id)) continue;
+      if (simdi != null && !m.onerilirMi(simdi)) continue;
       if (uyumlu && mekanUyumu(m.id, hassasiyet) == MekanUyumu.hepsiIcerir) {
         continue;
       }
