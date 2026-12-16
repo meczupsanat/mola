@@ -434,7 +434,8 @@ void main() {
     final ornek =
         Puanlar(
             depo: BellekPuanDeposu(),
-            saat: () => DateTime(2026, 12, 16, 15),
+            // Görüntülerdeki uygulama saatiyle aynı gün.
+            saat: () => DateTime(2026, 12, 15, 15),
           )
           ..yuruyus(2340)
           ..ugrama('Gaziantep Kalesi')

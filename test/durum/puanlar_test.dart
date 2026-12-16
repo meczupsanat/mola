@@ -39,4 +39,23 @@ void main() {
     yeni.yuruyus(5);
     expect(yeni.toplam, p.toplam + 1);
   });
+
+  test('bugünün yürüyüşü gün değişince sıfırlanır, kilo kaydedilir', () async {
+    var simdi = DateTime(2026, 12, 16, 10);
+    final depo = BellekPuanDeposu();
+    final p = Puanlar(depo: depo, saat: () => simdi)
+      ..yuruyus(1200)
+      ..kiloAyarla(80);
+    expect(p.bugunkuMetre, 1200);
+    final q = Puanlar(depo: depo, saat: () => simdi);
+    await q.yukle();
+    expect(q.bugunkuMetre, 1200);
+    expect(q.kilo, 80);
+    simdi = DateTime(2026, 12, 17, 8);
+    expect(q.bugunkuMetre, 0);
+    q.yuruyus(300);
+    expect(q.bugunkuMetre, 300);
+    q.kiloAyarla(null);
+    expect(q.kilo, isNull);
+  });
 }

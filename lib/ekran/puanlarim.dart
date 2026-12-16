@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/puanlar.dart';
+import '../servis/kalori.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
@@ -56,6 +57,8 @@ class PuanlarimSayfasi extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+              _BugunKutusu(puanlar: puanlar),
               const SizedBox(height: 14),
               _Kural(
                 ikon: Icons.directions_walk,
@@ -162,4 +165,126 @@ class _Kural extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Bugünün yürüyüşü ve yakılan enerjinin tahmini.
+class _BugunKutusu extends StatelessWidget {
+  const _BugunKutusu({required this.puanlar});
+
+  final Puanlar puanlar;
+
+  Future<void> _kiloSor(BuildContext context) async {
+    final denetim = TextEditingController(
+      text: puanlar.kilo?.round().toString() ?? '',
+    );
+    final sonuc = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(dil('Kilon', 'Your weight')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              key: const ValueKey('kilo-alani'),
+              controller: denetim,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(suffixText: 'kg'),
+              autofocus: true,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              dil(
+                'İsteğe bağlı. Yalnız bu telefonda kalır; boş bırakırsan '
+                    '${ortalamaKilo.round()} kg sayarım.',
+                'Optional. It stays on this phone; if empty I use '
+                    '${ortalamaKilo.round()} kg.',
+              ),
+              style: const TextStyle(color: MolaRenk.metinIkincil),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, ''),
+            child: Text(dil('Temizle', 'Clear')),
+          ),
+          TextButton(
+            key: const ValueKey('kilo-kaydet'),
+            onPressed: () => Navigator.pop(ctx, denetim.text),
+            child: Text(dil('Kaydet', 'Save')),
+          ),
+        ],
+      ),
+    );
+    if (sonuc == null) return;
+    puanlar.kiloAyarla(double.tryParse(sonuc.replaceAll(',', '.')));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final metre = puanlar.bugunkuMetre;
+    final kcal = yakilanKalori(metre, kilo: puanlar.kilo);
+    final yazi = Theme.of(context).textTheme;
+    return CamKutu(
+      dolgu: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.local_fire_department_outlined,
+                color: MolaRenk.mercan,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  metre <= 0
+                      ? dil(
+                          'Bugün henüz yürümedin.',
+                          "You haven't walked yet today.",
+                        )
+                      : dil(
+                          'Bugün ${mesafeYazisi(metre)} yürüdün, yaklaşık '
+                              '$kcal kalori yaktın.',
+                          'Today you walked ${mesafeYazisi(metre)} and burned '
+                              'about $kcal calories.',
+                        ),
+                  key: const ValueKey('bugun-kalori'),
+                  style: yazi.bodyLarge,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            dil(
+              'Tahmindir. Kaynak: $kaloriKaynagi.',
+              'An estimate. Source: $kaloriKaynagiEn.',
+            ),
+            style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              key: const ValueKey('kilo-gir'),
+              onPressed: () => _kiloSor(context),
+              child: Text(
+                puanlar.kilo == null
+                    ? dil(
+                        'Kilonu girersen tahmin sana göre olur',
+                        'Add your weight for a closer estimate',
+                      )
+                    : dil(
+                        'Kilo: ${puanlar.kilo!.round()} kg · değiştir',
+                        'Weight: ${puanlar.kilo!.round()} kg · change',
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

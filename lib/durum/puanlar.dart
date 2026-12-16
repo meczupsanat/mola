@@ -24,6 +24,24 @@ class Puanlar extends ChangeNotifier {
   double _artanMetre = 0;
   final List<PuanKaydi> _kayitlar = [];
 
+  /// Bugünün yürüyüşü; gün değişince sıfırdan başlar.
+  double _gunMetre = 0;
+  String? _gun;
+
+  /// Kalori tahmini için isteğe bağlı kilo; yalnız bu telefonda kalır.
+  double? _kilo;
+  double? get kilo => _kilo;
+
+  void kiloAyarla(double? kilo) {
+    _kilo = (kilo == null || kilo < 25 || kilo > 300) ? null : kilo;
+    _degisti();
+  }
+
+  static String _gunu(DateTime t) => '${t.year}-${t.month}-${t.day}';
+
+  /// Bugün yürünen yol (metre).
+  double get bugunkuMetre => _gun == _gunu(_saat()) ? _gunMetre : 0;
+
   int get toplam => _toplam;
 
   /// Bugüne kadar puan getiren toplam yürüyüş.
@@ -35,6 +53,12 @@ class Puanlar extends ChangeNotifier {
   /// Yürünen yol. Aynı günün yürüyüşü tek kayıtta toplanır.
   void yuruyus(double metre) {
     if (metre <= 0) return;
+    final bugun = _gunu(_saat());
+    if (_gun != bugun) {
+      _gun = bugun;
+      _gunMetre = 0;
+    }
+    _gunMetre += metre;
     _metre += metre;
     _artanMetre += metre;
     final kazanilan = (_artanMetre / metreBasina).floor();
@@ -83,6 +107,9 @@ class Puanlar extends ChangeNotifier {
         'toplam': _toplam,
         'metre': _metre,
         'artan': _artanMetre,
+        'gunMetre': _gunMetre,
+        'gun': ?_gun,
+        'kilo': ?_kilo,
         'kayitlar': [for (final k in _kayitlar) k.json],
       }),
     );
@@ -97,6 +124,12 @@ class Puanlar extends ChangeNotifier {
       _toplam += (j['toplam'] as num?)?.toInt() ?? 0;
       _metre += (j['metre'] as num?)?.toDouble() ?? 0;
       _artanMetre += (j['artan'] as num?)?.toDouble() ?? 0;
+      final gun = j['gun'] as String?;
+      if (gun != null && (_gun == null || _gun == gun)) {
+        _gun = gun;
+        _gunMetre += (j['gunMetre'] as num?)?.toDouble() ?? 0;
+      }
+      _kilo ??= (j['kilo'] as num?)?.toDouble();
       for (final k in (j['kayitlar'] as List?) ?? const []) {
         final kayit = PuanKaydi.jsondan(k as Map<String, dynamic>);
         if (kayit != null) _kayitlar.add(kayit);
