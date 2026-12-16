@@ -366,6 +366,9 @@ final List<Mekan> gaziantepEkleri = [
         'Osmanlı dönemine uzanır; bir mamut iskeleti de sergilenir. Müze '
         'yenilendikten sonra 18 Mayıs 2017\'de yeniden açıldı.',
     kaynak: 'turkeyora.com; Wanderlog',
+    ucret:
+        'T.C. vatandaşına 200 TL; 18 yaş altı ve 65 yaş üstü ücretsiz. '
+        'Pazartesi kapalı. (Bakanlık müze sayfası, Aralık 2026)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,
@@ -1992,6 +1995,10 @@ final List<Mekan> tarihiYarimadaMekanlari = [
         'çini ve halılarla birlikte 40.000\'den fazla eseri vardır; göçebe '
         'çadırlarını canlandıran bölümleriyle de bilinir.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ucret:
+        'T.C. vatandaşına 200 TL, yabancıya 17 €; 18 yaş altı ve 65 yaş '
+        'üstü vatandaşa ücretsiz. (Bakanlık müze sayfası, Aralık 2026)',
+    erisilebilirlik: 'Asansör var; müze engelli dostu olarak listeleniyor.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,
@@ -2190,6 +2197,9 @@ final List<Mekan> tarihiYarimadaMekanlari = [
         'Binbirdirek\'te bir Bizans sarnıcı. Bugün içinde ışık gösterisi '
         'yapılıyor.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ucret:
+        'T.C. vatandaşına 1 TL; kimlik gösterilir, her gün 10.00-18.00 '
+        'arası geçerli. (Eylül 2026 haberi)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
