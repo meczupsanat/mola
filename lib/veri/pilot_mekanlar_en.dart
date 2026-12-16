@@ -1,0 +1,483 @@
+// Yerlerin özet ve hikâyelerinin İngilizcesi. Türkçe asıl metindir;
+// bir yerin çevirisi yoksa ya da Türkçesi değişirse Türkçesi gösterilir.
+// Çeviriler pilot_mekanlar.dart'taki metinlere sadık kalır, bilgi eklemez
+// (16 Aralık 2026).
+
+import '../model/mekan.dart';
+
+const Map<String, MekanCevirisi> mekanCevirileri = {
+  'gaziantep-kalesi': MekanCevirisi(
+    ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
+    hikaye: 'The castle stands on the mound that was the city\'s oldest settlement. Today\'s structure carries repairs and additions from many periods. Part of its walls was damaged in the earthquake of 6 February 2023.',
+    not: 'Visiting status after the earthquake is still to be confirmed.',
+  ),
+  'zeugma-mozaik-muzesi': MekanCevirisi(
+    ozet: 'A museum showing the mosaics recovered from the ancient city of Zeugma.',
+    hikaye: 'The mosaics that decorated the villas of ancient Zeugma on the banks of the Euphrates were brought together in this museum after rescue excavations.',
+  ),
+  'zincirli-bedesten': MekanCevirisi(
+    ozet: 'A covered market built in the early 18th century, where butchers worked for many years.',
+    hikaye: 'Darendeli Hüseyin Pasha had the bedesten built in the first quarter of the 18th century. Because butchers worked here for many years, it was also called the Meat Hall. For a time a floor was added on top and it served as a courthouse; that floor burned in the 1957 fire.',
+  ),
+  'emine-gogus-mutfak-muzesi': MekanCevirisi(
+    ozet: 'A museum telling the history of Antep cuisine, in a 1904 mansion south of the castle.',
+    hikaye: 'The museum is in the Göğüş Mansion, built in 1904. After restoration by the Metropolitan Municipality, the mansion opened as a cuisine museum in 2008 and is known as the first cuisine museum founded in Turkey.',
+  ),
+  'kurtulus-camii': MekanCevirisi(
+    ozet: 'A building raised in the 19th century as the Church of the Virgin Mary, later used as a prison and a mosque.',
+    hikaye: 'Armenians built this as Surp Asdvadzadzin, the Church of the Virgin Mary, in 1892; its architect was Sarkis Balyan, who also worked on the Beylerbeyi and Çırağan palaces. It stood empty after 1915, served as a prison for about fifty years between 1930 and 1980, and opened for worship as Kurtuluş Mosque in the 1980s. Its dome collapsed in the earthquake of 6 February 2023.',
+    not: 'Badly damaged in the earthquake; visiting status to be confirmed.',
+  ),
+  'bakircilar-carsisi': MekanCevirisi(
+    ozet: 'A covered 19th-century market street named after its coppersmiths.',
+    hikaye: 'The Coppersmiths\' Bazaar is an arasta-type market street opened in the Ottoman period and dated to the 19th century. Its name comes from the copper masters who worked here. The bazaar runs south of the castle, between the hans and bedestens.',
+  ),
+  'alauddevle-camii': MekanCevirisi(
+    ozet: 'A mosque built by the Dulkadir bey Alaüddevle Bozkurt Bey and rebuilt in 1901.',
+    hikaye: 'The first mosque was built before 1515 by Alaüddevle Bozkurt Bey, the last bey of the Dulkadir dynasty. Over time only its minaret survived, and in 1901 the mosque was rebuilt by the architect Armenek and the master builder Kirkor. Its black and white stone facade, mihrab with a triangular pediment and round windows carry traces of church architecture.',
+    not: 'Affected by the earthquake of 6 February 2023; under restoration.',
+  ),
+  'omeriye-camii': MekanCevirisi(
+    ozet: 'One of the city\'s oldest mosques, dating back to the Seljuk period according to its inscription.',
+    hikaye: 'According to its inscription, Ömeriye Mosque dates to the Great Seljuk period, the 12th century. Locals also call it Ömereyn, Cami-i Atik and Cami-i Köhne; these names, all meaning "old mosque", speak of its age.',
+    not: 'Among the buildings under restoration.',
+  ),
+  'kendirli-kilisesi': MekanCevirisi(
+    ozet: 'A Catholic church built between 1898 and 1902 to a plan sent from the Vatican.',
+    hikaye: 'Construction began in 1898 and the church opened in 1902. The plan came from the Vatican, and master builder Sarkis Karayan reworked the project. It is said to take its name from the hemp rope (kendir) that Catholic priests tied around their waists. In 1932 it became a People\'s House, then a school; since its restoration in 2019 an archaeology and cultural heritage institute has used it.',
+    kapaliNedeni: 'Shown as temporarily closed on maps; no reason given.',
+  ),
+  'mevlevihane-vakif-muzesi': MekanCevirisi(
+    ozet: 'A museum of foundation treasures and carpets in a four-century-old Mevlevi lodge.',
+    hikaye: 'The museum is in the 17th-century Mevlevi lodge of the Tekke Mosque complex. One section shows objects of Mevlevi culture, handwritten Qurans and calligraphy; the other shows kilims and carpets.',
+    not: 'Under restoration; visiting status to be confirmed.',
+  ),
+  'ulu-camii': MekanCevirisi(
+    ozet: 'A mosque going back to the Mamluk period, the 14th century, known by many names.',
+    hikaye: 'The Great Mosque dates to the Mamluk period, the 14th century. It is also known as the Boyacı Mosque, the Kadı Mosque and the Kadı Kemalettin Mosque; these names show that the building was linked to different people in different periods.',
+    not: 'Under restoration.',
+  ),
+  'sirvani-camii': MekanCevirisi(
+    ozet: 'An old mosque at the foot of the castle, known for its minaret with two balconies.',
+    hikaye: 'Şirvani Mosque\'s history reaches back to the Mamluk, Dulkadir and Ottoman periods; it is also called the Mosque with Two Balconies. Its minaret and eastern wall fell in the earthquake of 6 February 2023, and it was badly damaged again in the second quake.',
+    not: 'Badly damaged in the earthquake; you may not be able to go inside.',
+  ),
+  'panorama-muzesi': MekanCevirisi(
+    ozet: 'A museum telling the defence of Antep in the War of Independence with paintings, sculptures and models.',
+    hikaye: 'The museum tells how the people of Antep defended their city during the War of Independence. The exhibition of paintings, sculptures and models brings to life the resistance that earned the city the title "Gazi" (veteran). Gaziantep Metropolitan Municipality built the museum.',
+    ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
+  ),
+  'tahmis-kahvesi': MekanCevirisi(
+    ozet: 'A historic 17th-century coffeehouse where people still drink coffee today.',
+    hikaye: 'Tahmis Kahvesi is a coffeehouse opened in the 17th century, in the Ottoman period. The Culture Inventory records it as living cultural heritage: coffee has been brewed and drunk in the same place for centuries.',
+  ),
+  'millet-hani': MekanCevirisi(
+    ozet: 'A han built by Lala Mustafa Pasha in 1571-72, now home to craft workshops and the Baklava Museum.',
+    hikaye: 'The han began as a closed bedesten built by grand vizier Lala Mustafa Pasha in 1571-1572 and was later enlarged into its present form. It was damaged by demolitions and in the war years; Mustafa Geylani, who bought it in 1996, restored it in 2001. Today masters who keep Antep\'s traditional crafts alive work and teach in its workshops. The Baklava Museum, founded by eye doctor Assoc. Prof. Oğuzhan Saygılı, has been in the han since 2018; every stage of baklava is made in front of visitors.',
+  ),
+  'gumruk-hani': MekanCevirisi(
+    ozet: 'A han built for travellers in 1873-78, now the Living Museum where craft masters work.',
+    hikaye: 'Hacı Ömer Efendi had the han built between 1873 and 1878 as a travellers\' inn: storerooms and stables below, guest rooms above. After repairs by Şahinbey Municipality it opened as the Living Museum in 2012. Today masters of silverwork, prayer beads, carpet weaving, mosaic, glassblowing and mother-of-pearl inlay make and sell their work here.',
+  ),
+  'kemikli-bedesten': MekanCevirisi(
+    ozet: 'A bedesten with 72 shops, built in 1865 and named after bones found while digging its foundations.',
+    hikaye: 'Mufti Hacı Osman Efendi had the building, officially the Mecidiye Bedesten, built in 1865. The rectangular cut-stone building holds 72 shops in two sections. Its popular name Kemikli ("with bones") comes from the bones found while the foundations were dug.',
+  ),
+  'hamam-muzesi': MekanCevirisi(
+    ozet: 'The 16th-century bathhouse of the Lala Mustafa Pasha complex, now a museum about bath culture.',
+    hikaye: 'The bathhouse is part of the complex Lala Mustafa Pasha founded in 1577. You go down nine steps through a pointed-arch entrance into the domed cool room, then the warm room, and then the hot room with an octagonal heated stone in the middle. After repairs by the Metropolitan Municipality it opened as the Bath Museum in 2015.',
+    ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
+  ),
+  'oyun-oyuncak-muzesi': MekanCevirisi(
+    ozet: 'A museum in Bey Mahallesi showing toys from the 1700s to the 1990s.',
+    hikaye: 'The museum opened on 6 April 2013 in a historic building in Bey Mahallesi; its curator is the writer Sunay Akın. Toys from the 1700s to the 1990s are shown in eight galleries, and the cave beneath the building is part of the museum.',
+  ),
+  'ataturk-ani-muzesi': MekanCevirisi(
+    ozet: 'A historic mansion in Bey Mahallesi where Atatürk is remembered to have stayed in 1933.',
+    hikaye: 'This stone mansion in Bey Mahallesi is remembered as the house where Atatürk stayed when he came to Gaziantep in 1933. Today it is the Atatürk Memorial Museum; the household items and the bed Atatürk used are on display.',
+  ),
+  'arkeoloji-muzesi': MekanCevirisi(
+    ozet: 'The city\'s first museum, with a collection from the Palaeolithic to the Ottoman era.',
+    hikaye: 'Work to found the museum began in 1944, led by Sabahat Göğüş, and its building opened in 1969. The collection spans the Palaeolithic to the Ottoman period; a mammoth skeleton is also on display. After renovation the museum reopened on 18 May 2017.',
+    ucret: '200 TL for Turkish citizens; free under 18 and over 65. Closed on Mondays. (Ministry museum page, December 2026)',
+  ),
+  'kayna-sabun-pekmez-muzesi': MekanCevirisi(
+    ozet: 'A museum set up in the Pekmezci family\'s old soap and grape molasses workshop.',
+    hikaye: 'The museum is in the Pekmezci family\'s old soap and pekmez (grape molasses) workshop. KUDEB began repairs in 2021 and the restoration was finished at the end of 2023. It shows how soap and pekmez were made in Antep.',
+  ),
+  'udma-peynir-muzesi': MekanCevirisi(
+    ozet: 'A cheese museum and restaurant set up in one of the city\'s oldest double bathhouses.',
+    hikaye: 'The museum and restaurant were set up in one of Gaziantep\'s oldest double bathhouses. Restored by the Directorate of Foundations, the building opened on 15 September 2022 during GastroAntep; it tells the story of Antep\'s cheese culture.',
+  ),
+  'milli-mucadele-muzesi': MekanCevirisi(
+    ozet: 'A museum telling Antep\'s resistance in the War of Independence in a historic twelve-room building.',
+    hikaye: 'The museum tells many sides of the Antep people\'s resistance in the War of Independence. It is set in a historic twelve-room building and the cave beneath it.',
+  ),
+  'bayazhan-kent-muzesi': MekanCevirisi(
+    ozet: 'Built as a han in 1909, it has told the city\'s story as its city museum since 2009.',
+    hikaye: 'Bayaz Ahmet Efendi had this building raised as a han in 1909; it is said to be inspired by Aleppo architecture. For a time it was used as a tobacco depot. Since 2009 it has been the Gaziantep City Museum, telling the city\'s cultural and social life since the Republic. Inside the han there is also a restaurant serving Antep cuisine and a hotel.',
+    not: 'The city museum section is shown as temporarily closed on maps; the restaurant in the han is open.',
+    ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
+  ),
+  'seyh-fethullah-camii': MekanCevirisi(
+    ozet: 'A complex mosque completed in 1564, unique for its vaults that open like a fan.',
+    hikaye: 'The mosque bears the name of Sheikh Fethullah, a descendant of Abu Bakr, and was completed in 1564; the Culture Inventory counts it among the works of Mimar Sinan. The prayer hall\'s roof is made of vaults that open like a fan from an octagonal stone pier in the middle; the stonework shows Mamluk influence. With a zawiya, a madrasa and a bathhouse it formed a complex.',
+    not: 'Damaged in the earthquake of 6 February 2023.',
+  ),
+  'tahtani-camii': MekanCevirisi(
+    ozet: 'A mosque mentioned in a document from 1557, called Tahtalı ("wooden") because it was first built of wood.',
+    hikaye: 'The mosque\'s construction date is unknown; it appears in a document dated 1557 and was repaired in 1563 by Osman Pasha, governor of Maraş. It is said to have been wooden at first, which is where the names Tahtani and Tahtalı come from. It was heavily repaired in 1804 and restored by the Directorate of Foundations in 2011.',
+  ),
+  'haci-veli-camii': MekanCevirisi(
+    ozet: 'A mosque named in a record from 1645, enlarged twice as its congregation outgrew it.',
+    hikaye: 'According to its inscription, the mosque was built by Hacı Veli; his name appears in a court record from 1645. It was enlarged in 1746; the inscription on the pink marble mihrab tells that it was enlarged again in 1913 because it had become too small for the congregation. It stands on the corner of Belediye and Tuzhanı streets.',
+  ),
+  'karanazar-nezaretyan-konagi': MekanCevirisi(
+    ozet: 'A mansion built in Bey Mahallesi in 1856 that was once the Iranian trade consulate.',
+    hikaye: 'The Armenian banker Karanazar Nezaretyan had the mansion built in Bey Mahallesi in 1856. For a time it was the Iranian trade consulate, and its domed room was used as a church. The Kimya family bought it in 1965; today its courtyard works as a café.',
+  ),
+  'kozluca-kasteli': MekanCevirisi(
+    ozet: 'A 16th-century underground water structure unique to Antep.',
+    hikaye: 'A kastel is a water structure unique to Antep: it brings water to the people underground, without evaporation. The Kozluca Kastel dates from the 16th century; the Culture Inventory records it under the theme on UNESCO\'s World Heritage Tentative List.',
+  ),
+  'pisirici-mescidi': MekanCevirisi(
+    ozet: 'An underground prayer room carved into the rock, with a kastel beside it.',
+    hikaye: 'The prayer room at the corner of Müftüoğlu and Bişirici streets is an underground masjid carved into the rock: it is covered with square piers and a barrel vault, and the Kalima is written on its mihrab. The kastel beside it probably dates from the late 16th or early 17th century, the masjid from the 19th century.',
+    not: 'Under restoration; affected by the earthquake of 6 February 2023.',
+  ),
+  'imam-cagdas': MekanCevirisi(
+    ozet: 'A restaurant on Uzun Çarşı making kebab and baklava since 1887.',
+    hikaye: 'İmam Çağdaş opened in 1887 as Hacı Hüseyin Efendi\'s shop and moved to Uzun Çarşı in 1898; its founder\'s roots are said to reach back to Aleppo. It is known for alinazik, aubergine kebab and its baklava.',
+  ),
+  'firik-by-acioglu': MekanCevirisi(
+    ozet: 'Gaziantep\'s first Michelin-starred restaurant, in a stone mansion over 130 years old in Bey Mahallesi.',
+    hikaye: 'The Acıoğlu family has run restaurants in Gaziantep since 1961. Firik reinterprets Antep dishes with chef Kadir Boyacı\'s cooking, in a stone mansion over 130 years old in Bey Mahallesi; Bey Kebabı and hummus with figs are among its known plates. In December 2026 it received Gaziantep\'s first Michelin star in the Michelin Guide Türkiye 2027.',
+    erisilebilirlik: 'Wheelchair-accessible entrance.',
+  ),
+  'elmacipazari-gulluoglu': MekanCevirisi(
+    ozet: 'A baklava shop opened by Güllü Çelebi in 1871 and run today by the sixth generation.',
+    hikaye: 'Güllü Çelebi began making baklava in Gaziantep in 1871; he is said to have opened a shop on Uzun Çarşı on his return from Damascus. The sixth generation runs the shop today. The Culture Inventory records it as living cultural heritage.',
+  ),
+  'hasan-suzer-etnografya-muzesi': MekanCevirisi(
+    ozet: 'An ethnography museum in an Antep house built at the start of the last century in Bey Mahallesi.',
+    hikaye: 'The house is on Hanifioğlu Street in Bey Mahallesi; its owner donated it to the Ministry of Culture and Tourism. It has three floors above a rock-cut cellar, a courtyard called the hayat and a reception room. Inside, everyday home life, a tandoor room, figures at a spinning wheel and traditional bath items are on display.',
+    kapaliNedeni: 'Shown as permanently closed on maps; no reason given.',
+  ),
+  'medusa-cam-eserler-muzesi': MekanCevirisi(
+    ozet: 'A private museum of ancient glass, opened as Turkey\'s first glass museum.',
+    hikaye: 'Born from a private collection, the museum opened to show glass works from ancient times and was presented as Turkey\'s first glass museum.',
+    kapaliNedeni: 'Shown as permanently closed on maps; no reason given.',
+  ),
+  'huseyin-pasa-hamami': MekanCevirisi(
+    ozet: 'A bathhouse from 1727; most of it has turned into shops today.',
+    hikaye: 'A market bathhouse built in 1727. Over time most of it turned into shops; traces of the building can still be read inside the bazaar.',
+  ),
+  'guven-han': MekanCevirisi(
+    ozet: 'A 20th-century han.',
+    hikaye: 'A 20th-century han also known as the Basmacı Han. The sources give no further information.',
+  ),
+  'amerikan-hastanesi': MekanCevirisi(
+    ozet: 'One of the city\'s first modern hospitals, founded in 1879 and still working as a hospital.',
+    hikaye: 'It was founded in 1879 with donations from the Yale classmates of Dr. Azariah Smith, who settled in Antep in 1848; its first name was the Dr. Azariah Smith Memorial Hospital. The building that now houses the emergency department and administration was built in 1905. The hospital still serves today, with its historic fabric preserved.',
+    not: 'A working hospital; the historic building is seen from outside.',
+  ),
+  'ali-ihsan-gogus-muzesi': MekanCevirisi(
+    ozet: 'A museum named after Ali İhsan Göğüş, Turkey\'s first Minister of Tourism, in a restored house in Bey Mahallesi.',
+    hikaye: 'The museum shows the belongings, documents and photographs of Ali İhsan Göğüş, Turkey\'s first Minister of Tourism; the Gaziantep Research Centre is also here. It is in one of the restored houses of Bey Mahallesi, and the café upstairs looks out over the city.',
+  ),
+  'bey-mahallesi': MekanCevirisi(
+    ozet: 'One of Antep\'s historic neighbourhoods, with stone mansions, narrow streets and museums.',
+    hikaye: 'Bey Mahallesi, west of the castle, is one of the places where the city\'s historic fabric is preserved in restored stone houses and streets. The Atatürk Memorial Museum, the Hasan Süzer Ethnography Museum, the Ali İhsan Göğüş Museum and the Karanazar Nezaretyan Mansion are in this neighbourhood or right next to it.',
+  ),
+  'tutlu-hamami': MekanCevirisi(
+    ozet: 'An Ottoman bathhouse on Eski Saray Street, of which a small part of the hot room still stands.',
+    hikaye: 'Its construction date is unknown; locals say it was built in the time of Sultan Selim I so that soldiers going to the Battle of Marj Dabiq could bathe. Evliya Çelebi\'s Book of Travels mentions it as the Hengâme Bath. Today only part of its hot room stands.',
+  ),
+  'sehitler-abidesi': MekanCevirisi(
+    ozet: 'A monument to those who lost their lives in the defence of Antep.',
+    hikaye: 'The monument was built in memory of those who fell in the defence of Antep in 1920-1921. The Nikoğosyan Armenian School once stood on this spot; today the square is one of the places where the city holds its commemorations.',
+  ),
+  'merkez-bankasi-binasi': MekanCevirisi(
+    ozet: 'A listed bank building, an example of Antep\'s early 20th-century cut-stone architecture.',
+    hikaye: 'Built in the twentieth century, the building brings the city\'s traditional stonework together with a new purpose, banking. The stone decoration on its facade shows how public buildings of that time were adapted to Antep.',
+    not: 'Seen from outside.',
+  ),
+  'vartanyan-okulu': MekanCevirisi(
+    ozet: 'Wall remains are all that is left of an Armenian school opened in 1880.',
+    hikaye: 'The Vartanyan School opened in 1880 and a kindergarten was added in 1899. Today only wall remains stand; the school\'s inscription is kept in the Gaziantep Archaeology Museum.',
+    not: 'Only wall remains.',
+  ),
+  'elektrik-fabrikasi': MekanCevirisi(
+    ozet: 'The 1932 factory building that gave the city its first electricity.',
+    hikaye: 'Set up in 1932 on part of the garden of the Kendirli Church, the factory is the building that brought electricity to Antep. It still stands today as part of the industrial heritage of the early Republic.',
+  ),
+  'tekke-cesmesi': MekanCevirisi(
+    ozet: 'A fountain built by Sheikh İsmail in 1906, whose inscription encodes its date.',
+    hikaye: 'The word Zamzam in the inscription of the fountain, built by Sheikh İsmail in 1906, gives the year of construction in the abjad numeral system. It was rebuilt in 2014 into its present form.',
+  ),
+  'bekir-bey-mektebi': MekanCevirisi(
+    ozet: 'A primary school from the late 19th century, next to the Bekir Bey Mosque.',
+    hikaye: 'It is one of the neighbourhood schools where local children first learned to read and write. Standing right beside the mosque, it shows how worship and education were intertwined in an Ottoman neighbourhood.',
+  ),
+  'ahmet-celebi-medresesi': MekanCevirisi(
+    ozet: 'A madrasa built in 1713; it has been used as a student dormitory since the 1950s.',
+    hikaye: 'The madrasa next to the Ahmet Çelebi Mosque was built in 1713. Three hundred years later it still houses students; used as a dormitory since the 1950s, its interior has changed, but the courtyard plan can still be read.',
+    not: 'A student dormitory; you may need permission to go inside.',
+  ),
+  'balikli-mescidi-kutuphanesi': MekanCevirisi(
+    ozet: 'A historic library next to an 18th-century masjid.',
+    hikaye: 'The building, from the eighteenth century, carries the trace of Antep\'s tradition of foundation libraries. It was affected by the 2023 earthquakes and is being repaired.',
+    kapaliNedeni: 'Affected by the 2023 earthquakes and being repaired.',
+  ),
+  'oksuzler-mescidi': MekanCevirisi(
+    ozet: 'A 16th-century masjid also known as the Hacı Hamza Masjid.',
+    hikaye: 'This small neighbourhood masjid from the sixteenth century is one of Antep\'s oldest places of worship. It is still open for prayer today.',
+  ),
+  'hisvahan': MekanCevirisi(
+    ozet: 'A han about 500 years old facing the castle; today a restaurant and small hotel.',
+    hikaye: 'The han is among the buildings said to have been built by Lala Mustafa Pasha, and for a time it was used as a place to collect silk cocoons. The municipality restored it in 2015; with its stone rooms and courtyard it lives on today as a restaurant and boutique hotel.',
+  ),
+  'kebapci-halil-usta': MekanCevirisi(
+    ozet: 'A kebab shop behind the Zeugma Museum, known for its küşleme since 1972.',
+    hikaye: 'One of Antep\'s masters of küşleme, a lamb cut special to the city. The shop has done the same work since 1972 and is known for its simit kebab and the sumac salad put on the table when you arrive. It closes early in the afternoon.',
+    not: 'Closed on Sundays; closes early in the late afternoon.',
+  ),
+  'gaziantep-sinagogu': MekanCevirisi(
+    ozet: 'The synagogue where Antep\'s Jewish community prayed for centuries, restored in 2012.',
+    hikaye: 'The construction date of the synagogue, a few minutes from the castle and the Alaüddevle Mosque, is unknown. It closed when the city\'s last Jewish families left in the 1970s and stood empty for many years. It was restored in 2012 through joint work by Turkey\'s Jewish community and the state, and opened to visitors in 2014; in December 2019 Hanukkah was celebrated here for the first time in forty years.',
+    not: 'Visiting hours are irregular; it is good to ask before going.',
+  ),
+  'yesemek-gaziantep-mutfagi': MekanCevirisi(
+    ozet: 'A tradesmen\'s restaurant on Hamdi Kutlar Street cooking 15-20 Antep dishes every day.',
+    hikaye: 'A new-generation Antep tradesmen\'s restaurant. Beyran, onion kebab and Antep vegetable dishes change every day; with the mixed tray for four you can taste many dishes at once.',
+  ),
+  'havara-gogus-mutfagi': MekanCevirisi(
+    ozet: 'The Göğüş family\'s seasonal Antep cuisine, across from the Panorama Museum.',
+    hikaye: 'For centuries the Göğüş family\'s dishes were cooked at Antep weddings and in the courtyards of their hosts. Havara is the first attempt to bring this tradition into a restaurant: the menu changes with the seasons, and a dish leaves the menu when its season ends. Run by women, the restaurant has a rooftop garden where it grows its own herbs.',
+    not: 'Reservations by phone only.',
+  ),
+  'culcuoglu-et-lokantasi': MekanCevirisi(
+    ozet: 'A meat restaurant in Suyabatmaz known for its minced-meat and aubergine kebabs.',
+    hikaye: 'The restaurant on Kalender Street, near Tahmis Kahvesi, is known for its minced-meat kebab, aubergine kebab and simit kebab; meze and soup are served with the meal.',
+    not: 'Closed on Sundays.',
+  ),
+  'kadir-usta': MekanCevirisi(
+    ozet: 'A tradesmen\'s restaurant in Eyüpoğlu cooking lahmacun and kebab from early morning.',
+    hikaye: 'The restaurant on Eblehan Street opens at six in the morning; with its lahmacun, küşleme and alinazik it is one of the neighbourhood\'s favourite places.',
+  ),
+  'citir-lahmacun': MekanCevirisi(
+    ozet: 'A small place in Bey Mahallesi that makes only lahmacun.',
+    hikaye: 'There is one thing on the menu: thin Antep-style lahmacun. It is eaten with yoghurt and roasted aubergine.',
+  ),
+  'yener-usta': MekanCevirisi(
+    ozet: 'A restaurant in Derekenarı at the foot of the castle, known for its kelle paça and lamb kulbastı.',
+    hikaye: 'Open day and night on Derekenarı Street in the old city, the restaurant is known for its kelle paça soup and generous portions of lamb kulbastı (grilled cutlet).',
+  ),
+  'lokus-ciger': MekanCevirisi(
+    ozet: 'A liver kebab shop in Derekenarı making Antep-style liver kebab.',
+    hikaye: 'A stop on the row of liver kebab shops at the foot of the castle. It keeps up Antep\'s tradition of eating liver kebab from the morning on.',
+    not: 'Closed on Mondays.',
+  ),
+  'cigerci-mustafa-kalealti': MekanCevirisi(
+    ozet: 'A restaurant below the castle, in the Eminoğlu Mansion, making liver and other kebabs.',
+    hikaye: 'Serving in the historic Eminoğlu Mansion in Seferpaşa, the restaurant is known for its liver kebab; it also makes katmer and lahmacun.',
+  ),
+  'mutfak-sanatlari-merkezi': MekanCevirisi(
+    ozet: 'The Metropolitan Municipality\'s culinary centre keeping nearly forgotten Antep dishes alive.',
+    hikaye: 'Run by Gaziantep Metropolitan Municipality, the centre has brought Antep cuisine to the table since 2017, together with old recipes that were close to being lost. The menu changes every week; workshops on local food culture and cooking classes are also held under the same roof. It is on Zübeyde Hanım Boulevard, about 3 km west of the Kültür Yolu.',
+    not: 'Closed on Tuesdays; open from 12 noon to 9 pm.',
+  ),
+  'seker-hani': MekanCevirisi(
+    ozet: 'An 1850 travellers\' han; restored by the Metropolitan Municipality in 2024, with shops below; little is known of its story.',
+    hikaye: 'It was built in 1850 as a travellers\' han. The Metropolitan Municipality restored it in 2024; the shops beneath it are still working today.',
+  ),
+  'huseyin-pasa-camii': MekanCevirisi(
+    ozet: 'An 18th-century mosque; the source gives no further information.',
+    hikaye: 'A neighbourhood mosque from the 18th century. The sources give no information about who built it or its story.',
+  ),
+  'seyh-fethullah-hamami': MekanCevirisi(
+    ozet: 'The 16th-century bathhouse of the complex; its current use is not recorded.',
+    hikaye: 'A bathhouse built in the 16th century as part of the Sheikh Fethullah complex. The source does not say how it is used today.',
+  ),
+  'tabak-hamami': MekanCevirisi(
+    ozet: 'A 16th-century bathhouse; its current use is not recorded.',
+    hikaye: 'A bathhouse from the 16th century. The source does not record how it is used today.',
+  ),
+  'lala-mustafa-pasa-imareti': MekanCevirisi(
+    ozet: 'The complex\'s single-domed building; its purpose is not certain.',
+    hikaye: 'The single-domed building of the Lala Mustafa Pasha complex founded in 1577. What it was used for is not known for certain.',
+  ),
+  'ahmet-celebi-camii': MekanCevirisi(
+    ozet: 'A 17th-century mosque; the source gives no further information.',
+    hikaye: 'A mosque from the 17th century. The sources give no further information.',
+  ),
+  'anadolu-hani': MekanCevirisi(
+    ozet: 'A late 19th-century han with two courtyards; its facade was rebuilt in 1985.',
+    hikaye: 'A han with two courtyards built at the end of the 19th century. Its facade was rebuilt in 1985.',
+  ),
+  'aziz-bedros-kilisesi': MekanCevirisi(
+    ozet: 'An 18th-century Armenian church, now a cultural centre; few details are known.',
+    hikaye: 'An Armenian church from the 18th century. Today it is used as the Ömer Ersoy Cultural Centre.',
+  ),
+  'devr-i-alem-para-muzesi': MekanCevirisi(
+    ozet: 'A private collection that includes coins from the Roman period; a new museum.',
+    hikaye: 'A private collection that includes coins from the Roman period. A recently opened museum.',
+  ),
+  'sehrekustu-konaklari': MekanCevirisi(
+    ozet: 'Traditional houses on a cobbled street; no recorded history.',
+    hikaye: 'Traditional Antep houses lined up along a cobbled street. The sources give no detailed history.',
+  ),
+  'metanet-lokantasi': MekanCevirisi(
+    ozet: 'Open since 1975; one of the places that made beyran known across the country.',
+    hikaye: 'A restaurant open since 1975. It is remembered as one of the places that made beyran known nationwide.',
+  ),
+  'katmerci-zekeriya-usta': MekanCevirisi(
+    ozet: 'Famous for its katmer; its founding year is unclear in the sources.',
+    hikaye: 'A shop known for its katmer. Its founding year is unclear in the sources.',
+  ),
+  'emir-ali-hani': MekanCevirisi(
+    ozet: 'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.',
+    hikaye: 'Its builder and construction date are unknown. It is recorded as repaired in 1741 and rebuilt in 1822.',
+    not: 'Most of it is not usable.',
+  ),
+  'tuz-hani': MekanCevirisi(
+    ozet: 'A 17th-century han; the page gives no further information.',
+    hikaye:
+        'A han from the 17th century. The source gives no further information.',
+  ),
+  'yuzukcu-hani': MekanCevirisi(
+    ozet: 'An 18th-century han with an inscribed monumental gate; no further information.',
+    hikaye: 'A han from the 18th century. It has a monumental gate with an inscription.',
+  ),
+  'naib-hamami': MekanCevirisi(
+    ozet: 'Early 16th century; its current use is not recorded.',
+    hikaye: 'A bathhouse built at the start of the 16th century. The source does not record how it is used today.',
+  ),
+  'mecidiye-han': MekanCevirisi(
+    ozet: 'Recorded as the Nakip Han in 1756; shops line two of its sides; awaiting restoration.',
+    hikaye: 'It appears in records from 1756 under the name Nakip Han. Two of its sides are lined with shops.',
+    not: 'Awaiting restoration.',
+  ),
+  'budeyri-hani': MekanCevirisi(
+    ozet: 'Early 1900s, restored in 2004; its current use is not recorded.',
+    hikaye: 'A han built in the early 1900s. It was restored in 2004.',
+  ),
+  'ayasofya': MekanCevirisi(
+    ozet: 'The dome Justinian built in 532, about fifteen hundred years old.',
+    hikaye: 'Emperor Justinian had Hagia Sophia built in 532; its architect was Isidore of Miletus. In the Ottoman period it was turned into a mosque and Mimar Sinan repaired the building. During the Fossati restoration ordered by Sultan Abdülmecid in the 19th century, the master N. Lanzoni made a gilded tughra on marble.',
+  ),
+  'sultanahmet-camii': MekanCevirisi(
+    ozet: 'Sultan Ahmed I\'s mosque, with six minarets and more than twenty-one thousand tiles.',
+    hikaye: 'Ahmed I had the mosque built; its architect was Sedefkâr Mehmed Ağa. Work began in 1609, it opened for prayer in 1616 and was finished in 1617. Six minarets were an arrangement never tried before at the time; inside there are more than twenty-one thousand tiles.',
+    not: 'Restoration is ongoing.',
+  ),
+  'yerebatan-sarnici': MekanCevirisi(
+    ozet: 'A 6th-century underground cistern known for its Medusa heads.',
+    hikaye: 'The Basilica Cistern is a water structure built in the Byzantine period, in the 6th century. The Medusa heads beneath two of its columns are its most visited corner. Istanbul Metropolitan Municipality completed its restoration on 21 July 2022.',
+  ),
+  'topkapi-sarayi': MekanCevirisi(
+    ozet: 'The palace Mehmed the Conqueror built between 1460 and 1478, a museum since 1924.',
+    hikaye: 'Mehmed the Conqueror built the palace between 1460 and 1478 and named it Saray-ı Cedid, the New Palace. Ottoman sultans lived here until the middle of the 19th century. Its present name came from the wooden Topkapı Shore Palace, built under Mahmud I and later burned. On 3 April 1924 it became a museum by Atatürk\'s order.',
+  ),
+  'suleymaniye-camii': MekanCevirisi(
+    ozet: 'The largest complex of the 16th century, built by Mimar Sinan for Suleiman the Magnificent.',
+    hikaye: 'Suleiman the Magnificent commissioned the Süleymaniye, and Mimar Sinan built it on the hill overlooking the sea between 1550 and 1557. According to Evliya Çelebi, Sinan set the jewels sent by Shah Tahmasp of Iran into the decoration of one minaret; that minaret is therefore called the Jewel Minaret.',
+  ),
+  'rustem-pasa-camii': MekanCevirisi(
+    ozet: 'A Sinan mosque built above shops, known for its İznik tiles.',
+    hikaye: 'Grand vizier Rüstem Pasha had Mimar Sinan build the mosque; most of it was finished in 1563. It sits on a high platform above vaulted storerooms and shops in the busy trading streets of Tahtakale. Its most famous feature is the İznik tiles covering its walls.',
+  ),
+  'kariye-camii': MekanCevirisi(
+    ozet: 'A fifteen-hundred-year-old building known for its 14th-century mosaics and frescoes.',
+    hikaye: 'The first building here was founded in the 5th or 6th century. When it nearly collapsed in the 11th century, the Komnenos family rebuilt it. Its side chapel was added between 1316 and 1321; its famous mosaics and frescoes date from the 14th century. It was turned into a mosque in 2020 and has been open for prayer and visits since 6 May 2024.',
+  ),
+  'fethiye-camii': MekanCevirisi(
+    ozet: 'A building in Balat turned from a church into a mosque under Murad III.',
+    hikaye: 'Fethiye Mosque rose in Balat as a Byzantine church and was turned into a mosque under Murad III. Evliya Çelebi writes that one of the Byzantine emperors had a church built near this mosque.',
+  ),
+  'yeni-cami': MekanCevirisi(
+    ozet: 'The Valide Sultan Mosque in Eminönü, begun in 1597.',
+    hikaye: 'Construction of the New Mosque began in 1597 with the architect Davud Ağa; it is also called the Valide Sultan Mosque. The complex also has a sundial, a birdhouse and the Royal Pavilion. After restoration it reopened for prayer on 6 January 2023.',
+  ),
+  'misir-carsisi': MekanCevirisi(
+    ozet: 'The 17th-century market of the New Mosque complex, also known as the Valide Bazaar.',
+    hikaye: 'The Spice Bazaar was founded in the 17th century as part of the New Mosque complex and is also known as the Valide Bazaar. It has five monumental gates; a wooden muezzin\'s kiosk stands beside one of them.',
+  ),
+  'kurukahveci-mehmet-efendi': MekanCevirisi(
+    ozet: 'A shop on Tahmis Street where coffee has been roasted since the 1870s.',
+    hikaye: 'The coffee shop\'s history goes back to the 1870s. Hulusi Bey, of the second generation, had the architect Zühtü Başar build today\'s art deco building in place of the old shop. The emblem drawn by graphic artist İhap Hulusi in 1932 is still used today.',
+  ),
+  'beyazit-camii': MekanCevirisi(
+    ozet: 'The mosque Bayezid II built between 1497 and 1506, with minarets standing apart from the building.',
+    hikaye: 'Bayezid II had the mosque built; work began in 1497-1498 and ended in 1505-1506. Its two minarets are not attached to the body of the mosque but stand beside it; the guesthouses between them were later joined to the mosque.',
+  ),
+  'kapalicarsi': MekanCevirisi(
+    ozet: 'A market of 4,000 shops founded under Mehmed the Conqueror to fund Hagia Sophia.',
+    hikaye: 'The Grand Bazaar was founded under Mehmed the Conqueror to provide income for Hagia Sophia and its foundations. Today it has about 4,000 shops. Above the Nuruosmaniye Gate is the tughra of Abdülhamid II recording the 1896 repairs.',
+  ),
+  'sehzade-camii': MekanCevirisi(
+    ozet: 'The mosque Suleiman the Magnificent had Sinan build for his son Şehzade Mehmed, who died young.',
+    hikaye: 'Suleiman the Magnificent had this mosque built in memory of his son Şehzade Mehmed, who died in Manisa. Mimar Sinan began work on 14 June 1543 and finished in 1548. According to Evliya Çelebi, nearly eight thousand oil lamps burned inside every night.',
+  ),
+  'kucuk-ayasofya': MekanCevirisi(
+    ozet: 'A 6th-century church dedicated to Saints Sergius and Bacchus, now a mosque.',
+    hikaye: 'The building was founded in the 6th century as a church of Saints Sergius and Bacchus and turned into a mosque in the Ottoman period. Evliya Çelebi writes that people called it Little Hagia Sophia because its many-columned lead dome resembled Hagia Sophia\'s.',
+  ),
+  'sultanahmet-meydani': MekanCevirisi(
+    ozet: 'The site of the Hippodrome of Constantinople; the Obelisk, the Walled Obelisk and the Serpent Column stand here.',
+    hikaye: 'The square is the site of the Hippodrome of Constantinople, where chariot races were held in Roman and Byzantine times. The Obelisk of Theodosius, the Walled Obelisk and the Serpent Column stand on it. When the Latins occupied the city in 1204, the four-horse Quadriga statue from the hippodrome was taken to St Mark\'s Basilica in Venice.',
+  ),
+  'arkeoloji-muzeleri': MekanCevirisi(
+    ozet: 'The museum founded as the Imperial Museum, home of the Sarcophagus of the Mourning Women.',
+    hikaye: 'The museum was founded in the Ottoman period as the Müze-i Hümayun (Imperial Museum); its building is one of the works of the architect Alexandre Vallaury. Its collection includes works such as a statue of Alexander the Great and the Sarcophagus of the Mourning Women.',
+  ),
+  'turk-islam-eserleri-muzesi': MekanCevirisi(
+    ozet: 'A museum of more than 40,000 works in Pargalı İbrahim Pasha\'s palace of 1524.',
+    hikaye: 'The museum is in the 1524 palace of Pargalı İbrahim Pasha, grand vizier to Suleiman the Magnificent. It opened in 1914 as the Museum of Islamic Foundations. It holds more than 40,000 works, including calligraphy, tiles and carpets, and is also known for sections that recreate nomad tents.',
+    ucret: '200 TL for Turkish citizens, €17 for foreign visitors; free for citizens under 18 and over 65. (Ministry museum page, December 2026)',
+    erisilebilirlik: 'Has a lift; the museum is listed as accessible.',
+  ),
+  'bozdogan-kemeri': MekanCevirisi(
+    ozet:
+        'A 4th-century Roman aqueduct running through the middle of the city.',
+    hikaye: 'The Bozdoğan Aqueduct was built in the 4th century, in the Roman period; it is also known as the Aqueduct of Valens and the Kırkçeşme Aqueduct. Atatürk Boulevard now runs beneath it.',
+    not: 'Restoration is ongoing.',
+  ),
+  'zeyrek-camii': MekanCevirisi(
+    ozet: 'The church of the 12th-century Pantokrator Monastery, now a mosque.',
+    hikaye: 'In the 12th century the building was the church of the Byzantine Pantokrator Monastery, and it was turned into a mosque in the Ottoman period. It lies inside the UNESCO World Heritage area and has a cistern beneath it.',
+  ),
+  'fatih-camii': MekanCevirisi(
+    ozet: 'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.',
+    hikaye: 'Mehmed the Conqueror had the mosque built; its architect was Sinan-ı Atik, and the building was rebuilt under Mustafa III. Evliya Çelebi describes the hadith about the conquest of Istanbul written in gold and lapis blue on white marble beside the qibla gate.',
+  ),
+  'sokullu-camii': MekanCevirisi(
+    ozet: 'A 16th-century mosque grand vizier Sokullu Mehmed Pasha had Mimar Sinan build.',
+    hikaye: 'Sokullu Mehmed Pasha had the mosque built in the 16th century; its architect is Sinan. With a madrasa, a dervish lodge, a fountain and a cistern it forms a complex.',
+  ),
+  'binbirdirek-sarnici': MekanCevirisi(
+    ozet: 'A 5th-century Byzantine cistern also known as the Cistern of Philoxenos.',
+    hikaye: 'Binbirdirek ("a thousand and one columns") is a cistern built in the 5th century, in the Byzantine period, and is also called the Cistern of Philoxenos.',
+  ),
+  'sirkeci-gari': MekanCevirisi(
+    ozet: 'A historic railway station with a clock tower, opened on 3 November 1890.',
+    hikaye: 'Construction of the station began on 11 February 1888; its architect was August Jachmund. Ahmet Muhtar Pasha opened it on 3 November 1890 on behalf of Abdülhamid II. Its opening date is written on its side facade in both the Rumi and the Gregorian calendars, and it houses the Istanbul Railway Museum.',
+  ),
+  'cemberlitas': MekanCevirisi(
+    ozet: 'A column from the time of Constantine, wrapped in iron hoops.',
+    hikaye: 'Çemberlitaş was raised in the 4th century under the Roman emperor Constantine. Evliya Çelebi writes that the masters wrapped the column in forty places with iron hoops as thick as a man\'s calf; that is where its name ("the hooped stone") comes from.',
+  ),
+  'vefa-bozacisi': MekanCevirisi(
+    ozet: 'A boza shop run by the fourth generation since 1876.',
+    hikaye: 'Hacı Sadık Bey from Prizren came to Istanbul in 1870 and opened this shop in Vefa in 1876. He changed the thick, sour, runny boza he found in Istanbul and made a smoother, lighter and sweeter boza. The fourth generation runs the shop today.',
+  ),
+  'kurkcu-han': MekanCevirisi(
+    ozet: 'A 15th-century han; the page gives no further information.',
+    hikaye: 'One of Istanbul\'s oldest hans, from the 15th century. The source gives no further information.',
+  ),
+  'serefiye-sarnici': MekanCevirisi(
+    ozet: 'A cistern in Binbirdirek; its date and builder are not recorded; there is a light show.',
+    hikaye: 'A Byzantine cistern in Binbirdirek. A light show is held inside today.',
+    ucret: '1 TL for Turkish citizens on showing ID, every day from 10:00 to 18:00. (News report, September 2026)',
+  ),
+};

@@ -11,7 +11,7 @@ import '../dil.dart';
 typedef SesKontrolKurucu = SesKontrol Function(Mekan mekan);
 
 SesKontrol _varsayilanKurucu(Mekan m) =>
-    sesKontrolKur(sesUrl: m.sesYolu, metin: m.hikaye);
+    sesKontrolKur(sesUrl: m.sesYolu, metin: m.hikayeYazisi);
 
 /// Sunumdaki "Sesli Kapsül": üstte büyük görsel alan, ortada ses dalgası
 /// ve düğmeler, altta okunan cümleyle birlikte akan metin.
@@ -164,7 +164,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                       ),
                     if (widget.mekan.not != null)
                       Text(
-                        widget.mekan.not!,
+                        widget.mekan.notYazisi!,
                         style: yazi.bodyMedium?.copyWith(color: MolaRenk.altin),
                       ),
                   ],

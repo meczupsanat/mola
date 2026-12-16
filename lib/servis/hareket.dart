@@ -157,7 +157,7 @@ String oneriSatiri(LatLng k, Mekan m) {
       'yaklaşık ${m.gezmeSuresi} dk gezilir',
       'about ${m.gezmeSuresi} min to visit',
     ),
-    if (m.ucret != null) m.ucret!,
+    if (m.ucretYazisi != null) m.ucretYazisi!,
   ];
   return '${m.ad}: ${parcalar.join(' · ')}';
 }

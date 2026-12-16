@@ -126,7 +126,7 @@ class MekanDetayEkrani extends StatelessWidget {
                       const SizedBox(height: 16),
                     ],
                     Text(
-                      mekan.hikaye,
+                      mekan.hikayeYazisi,
                       style: yazi.bodyLarge?.copyWith(height: 1.6),
                     ),
                     if (mekan.not != null) ...[
@@ -140,7 +140,7 @@ class MekanDetayEkrani extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          mekan.not!,
+                          mekan.notYazisi!,
                           style: yazi.bodyMedium?.copyWith(
                             color: MolaRenk.altin,
                           ),

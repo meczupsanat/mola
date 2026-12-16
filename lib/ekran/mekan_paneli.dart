@@ -192,7 +192,10 @@ class MekanPaneli extends StatelessWidget {
                   KapaliUyarisi(mekan: mekan),
                   const SizedBox(height: 12),
                 ],
-                Text(mekan.ozet, style: yazi.bodyLarge?.copyWith(height: 1.45)),
+                Text(
+                  mekan.ozetYazisi,
+                  style: yazi.bodyLarge?.copyWith(height: 1.45),
+                ),
                 if (mekan.not != null) ...[
                   const SizedBox(height: 10),
                   Row(
@@ -206,7 +209,7 @@ class MekanPaneli extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          mekan.not!,
+                          mekan.notYazisi!,
                           style: yazi.bodySmall?.copyWith(
                             color: MolaRenk.altin,
                           ),
@@ -369,9 +372,9 @@ class ZiyaretBilgisi extends StatelessWidget {
                 ),
         ),
         if (mekan.ucret != null)
-          satir(Icons.confirmation_number_outlined, mekan.ucret!),
+          satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
         if (mekan.erisilebilirlik != null)
-          satir(Icons.accessible, mekan.erisilebilirlik!),
+          satir(Icons.accessible, mekan.erisilebilirlikYazisi!),
         if (eksik)
           satir(
             Icons.help_outline,

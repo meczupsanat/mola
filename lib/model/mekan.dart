@@ -1,5 +1,6 @@
 import 'package:latlong2/latlong.dart';
 
+import '../veri/pilot_mekanlar_en.dart';
 import 'kultur_puani.dart';
 import '../dil.dart';
 
@@ -79,6 +80,19 @@ class Mekan {
   /// Bilinmiyorsa boş.
   final String? erisilebilirlik;
 
+  MekanCevirisi? get _en => ingilizceMi ? mekanCevirileri[id] : null;
+
+  /// Seçili dildeki metinler. İngilizcesi yoksa Türkçesi gösterilir.
+  String get ozetYazisi => _en?.ozet ?? ozet;
+  String get hikayeYazisi => _en?.hikaye ?? hikaye;
+  String? get notYazisi => not == null ? null : (_en?.not ?? not);
+  String? get kapaliNedeniYazisi =>
+      kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
+  String? get ucretYazisi => ucret == null ? null : (_en?.ucret ?? ucret);
+  String? get erisilebilirlikYazisi => erisilebilirlik == null
+      ? null
+      : (_en?.erisilebilirlik ?? erisilebilirlik);
+
   /// Yaklaşık gezme süresi; veri yoksa türün ortalaması.
   int get gezmeSuresi =>
       gezmeSuresiDk ??
@@ -87,4 +101,23 @@ class Mekan {
         MekanTuru.muze => 60,
         MekanTuru.molaNoktasi => 40,
       };
+}
+
+/// Bir yerin metinlerinin İngilizcesi (bkz. veri/pilot_mekanlar_en.dart).
+class MekanCevirisi {
+  const MekanCevirisi({
+    required this.ozet,
+    required this.hikaye,
+    this.not,
+    this.kapaliNedeni,
+    this.ucret,
+    this.erisilebilirlik,
+  });
+
+  final String ozet;
+  final String hikaye;
+  final String? not;
+  final String? kapaliNedeni;
+  final String? ucret;
+  final String? erisilebilirlik;
 }

@@ -431,7 +431,7 @@ class KapaliUyarisi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    final neden = mekan.kapaliNedeni;
+    final neden = mekan.kapaliNedeniYazisi;
     return Container(
       key: const ValueKey('kapali-uyarisi'),
       padding: const EdgeInsets.all(12),

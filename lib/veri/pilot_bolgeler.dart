@@ -10,7 +10,7 @@ const PilotBolge gaziantep = PilotBolge(
   id: 'gaziantep',
   ad: 'Gaziantep',
   aciklama: 'Kültür Yolu ve çevresi',
-  aciklamaEn: 'Kültür Yolu (Culture Route) and around',
+  aciklamaEn: 'Kültür Yolu and around',
   merkez: gaziantepMerkez,
 );
 

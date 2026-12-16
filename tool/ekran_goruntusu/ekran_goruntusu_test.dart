@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
 import 'package:mola/durum/test_notlari.dart';
@@ -194,6 +195,18 @@ void main() {
     await t.pumpAndSettle();
     await yereDokun(t, 'gaziantep-kalesi');
     await cek(t, '2_onizleme_karti');
+  });
+
+  testWidgets('23 İngilizce kart', (t) async {
+    dilAyari.value = Dil.en;
+    addTearDown(() => dilAyari.value = Dil.tr);
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yaricap-500')));
+    await t.pumpAndSettle();
+    await yereDokun(t, 'gaziantep-kalesi');
+    await cek(t, '23_ingilizce_kart');
   });
 
   testWidgets('3 rota', (t) async {

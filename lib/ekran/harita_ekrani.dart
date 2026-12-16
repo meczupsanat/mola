@@ -2606,15 +2606,19 @@ class _BolgeDugmesi extends StatelessWidget {
                   color: MolaRenk.altin,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  bolge != null
-                      ? '${bolge!.ad} · ${bolge!.aciklamaYazisi}'
-                      : elleMi
-                      ? dil('Seçtiğin nokta', 'The point you picked')
-                      : dil('Çevrem', 'Around me'),
-                  style: const TextStyle(
-                    color: MolaRenk.metin,
-                    fontWeight: FontWeight.w600,
+                Flexible(
+                  child: Text(
+                    bolge != null
+                        ? '${bolge!.ad} · ${bolge!.aciklamaYazisi}'
+                        : elleMi
+                        ? dil('Seçtiğin nokta', 'The point you picked')
+                        : dil('Çevrem', 'Around me'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: MolaRenk.metin,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 4),
