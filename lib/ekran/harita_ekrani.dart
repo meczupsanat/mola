@@ -15,7 +15,9 @@ import '../servis/bildirim.dart';
 import '../servis/harita_devri.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/hareket.dart';
+import '../servis/alerjen.dart';
 import '../servis/hava.dart';
+import 'hassasiyetlerim.dart';
 import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
@@ -444,6 +446,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         }
       },
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
+      hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -683,6 +686,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       istenmeyen: widget.listelerim.istenmeyenler,
       favori: widget.listelerim.favoriler,
       radar: widget.listelerim.radar,
+      hassasiyet: widget.listelerim.hassasiyetler,
     );
     final gun = gunAnahtari(simdi);
     // Çevrede yer yoksa yalnız yürüyüş önerisi; o da günde bir kez.
@@ -721,7 +725,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       );
     } else {
       widget.bildirimci?.oneriGoster(baslik, govde, [
-        for (final m in oneriler) oneriSatiri(capa, m),
+        for (final m in oneriler)
+          oneriSatiri(capa, m, hassasiyet: widget.listelerim.hassasiyetler),
       ]);
     }
   }
@@ -802,6 +807,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       k,
       widget.mekanlar,
       istenmeyen: widget.listelerim.istenmeyenler,
+      hassasiyet: widget.listelerim.hassasiyetler,
     );
     _siginaklar = siginaklar;
     final o = havaOnerisi(h, k, siginaklar);
@@ -988,6 +994,20 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 ),
                                 const SizedBox(height: 6),
                                 ZiyaretBilgisi(mekan: m),
+                                if (alerjenIpucu(
+                                      m.id,
+                                      widget.listelerim.hassasiyetler,
+                                    )
+                                    case final ipucu?)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4),
+                                    child: Text(
+                                      ipucu,
+                                      style: const TextStyle(
+                                        color: MolaRenk.zumrut,
+                                      ),
+                                    ),
+                                  ),
                               ],
                             ),
                           ),

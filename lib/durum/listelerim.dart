@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../model/alerjen.dart';
 import '../servis/liste_deposu.dart';
 
 /// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler,
@@ -59,6 +60,16 @@ class Listelerim extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Seçilen alerjen hassasiyetleri; yalnız bu telefonda saklanır.
+  final Set<Alerjen> _hassasiyet = {};
+
+  Set<Alerjen> get hassasiyetler => Set.unmodifiable(_hassasiyet);
+
+  void hassasiyetDegistir(Alerjen a) {
+    if (!_hassasiyet.remove(a)) _hassasiyet.add(a);
+    notifyListeners();
+  }
+
   bool favorideMi(String id) => _favori.contains(id);
   bool radardaMi(String id) => _radar.contains(id);
 
@@ -79,6 +90,10 @@ class Listelerim extends ChangeNotifier {
     _radar.addAll(okunan['radar'] ?? const []);
     _istenmeyen.addAll(okunan['istenmeyen'] ?? const []);
     _ugranan.addAll(okunan['ugranan'] ?? const []);
+    for (final ad in okunan['hassasiyet'] ?? const <String>[]) {
+      final a = Alerjen.adla(ad);
+      if (a != null) _hassasiyet.add(a);
+    }
     _radar.removeAll(_istenmeyen);
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
@@ -95,6 +110,7 @@ class Listelerim extends ChangeNotifier {
     d.yaz('istenmeyen', sirali(_istenmeyen));
     d.yaz('ugranan', sirali(_ugranan));
     d.yaz('rota', List.of(_rota));
+    d.yaz('hassasiyet', [for (final a in _hassasiyet) a.name]..sort());
   }
 
   @override

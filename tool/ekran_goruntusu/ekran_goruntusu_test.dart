@@ -212,6 +212,25 @@ void main() {
     await cek(t, '23_ingilizce_kart');
   });
 
+  testWidgets('25 yemek ve alerjen', (t) async {
+    final depo = BellekListeDeposu()..veri['hassasiyet'] = ['kuruyemis'];
+    await uygulama(t, listeDeposu: depo);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('yaricap-1000')));
+    await t.pumpAndSettle();
+    await yereDokun(t, 'imam-cagdas');
+    await t.tap(find.text('Detayları gör'));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('yemek-baklava')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
+    await cek(t, '25_yemek_alerjen');
+  });
+
   testWidgets('3 rota', (t) async {
     await uygulama(t);
     await t.pump(const Duration(seconds: 8));

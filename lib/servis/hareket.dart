@@ -1,6 +1,8 @@
 import 'package:latlong2/latlong.dart';
 
+import '../model/alerjen.dart';
 import '../model/mekan.dart';
+import 'alerjen.dart';
 import 'mesafe.dart';
 import '../dil.dart';
 
@@ -80,6 +82,7 @@ List<Mekan> hareketOnerileri(
   Set<String> istenmeyen = const {},
   Set<String> favori = const {},
   Set<String> radar = const {},
+  Set<Alerjen> hassasiyet = const {},
   double enUzak = oneriMesafesi,
 }) {
   final tumu = mekanlar.toList();
@@ -104,9 +107,25 @@ List<Mekan> hareketOnerileri(
     // Oturduğun yerin kendisi öneri sayılmaz.
     if (d <= ugramaMesafesi || d > enUzak) continue;
     final eldeki = enIyi[m.tur];
-    if (eldeki == null || skor(m) < skor(eldeki)) enIyi[m.tur] = m;
+    if (eldeki == null || _once(m, eldeki, skor, hassasiyet)) {
+      enIyi[m.tur] = m;
+    }
   }
   return enIyi.values.toList()..sort((a, b) => skor(a).compareTo(skor(b)));
+}
+
+/// Aynı türden iki yerden [a] öne mi geçer? Bildiğimiz bütün yemekleri
+/// seçilen alerjenlerden birini içeren yer, uyan bir yer varsa geride kalır.
+bool _once(
+  Mekan a,
+  Mekan b,
+  double Function(Mekan) skor,
+  Set<Alerjen> hassasiyet,
+) {
+  final ua = mekanUyumu(a.id, hassasiyet) == MekanUyumu.hepsiIcerir;
+  final ub = mekanUyumu(b.id, hassasiyet) == MekanUyumu.hepsiIcerir;
+  if (ua != ub) return !ua;
+  return skor(a) < skor(b);
 }
 
 /// "1 saattir", "2 saat 15 dakikadır", "45 dakikadır".
@@ -153,7 +172,7 @@ int oneriBeklenenDakika(LatLng capa, Mekan m) =>
     2 * yuruyusDakikasi(metreArasi(capa, m.konum)) + m.gezmeSuresi;
 
 /// Önerilen bir yerin tek satırlık özeti: yürüme, gezme süresi, varsa ücret.
-String oneriSatiri(LatLng k, Mekan m) {
+String oneriSatiri(LatLng k, Mekan m, {Set<Alerjen> hassasiyet = const {}}) {
   final dk = yuruyusDakikasi(metreArasi(k, m.konum));
   final parcalar = [
     dil('$dk dk yürüme', '$dk min walk'),
@@ -162,6 +181,7 @@ String oneriSatiri(LatLng k, Mekan m) {
       'about ${m.gezmeSuresi} min to visit',
     ),
     if (m.ucretYazisi != null) m.ucretYazisi!,
+    ?alerjenIpucu(m.id, hassasiyet),
   ];
   return '${m.ad}: ${parcalar.join(' · ')}';
 }

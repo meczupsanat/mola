@@ -5,7 +5,9 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import '../model/alerjen.dart';
 import '../model/mekan.dart';
+import 'alerjen.dart';
 import 'mesafe.dart';
 
 /// Hava önerilerinin dayandığı yayımlanmış eşikler:
@@ -272,13 +274,17 @@ List<Mekan> havaSiginaklari(
   LatLng k,
   Iterable<Mekan> mekanlar, {
   Set<String> istenmeyen = const {},
+  Set<Alerjen> hassasiyet = const {},
   double enUzak = 800,
 }) {
-  Mekan? enYakin(MekanTuru tur) {
+  Mekan? enYakin(MekanTuru tur, {bool uyumlu = false}) {
     Mekan? sec;
     var d = enUzak;
     for (final m in mekanlar) {
       if (m.tur != tur || m.kapali || istenmeyen.contains(m.id)) continue;
+      if (uyumlu && mekanUyumu(m.id, hassasiyet) == MekanUyumu.hepsiIcerir) {
+        continue;
+      }
       final x = metreArasi(k, m.konum);
       if (x <= d) {
         d = x;
@@ -288,7 +294,11 @@ List<Mekan> havaSiginaklari(
     return sec;
   }
 
-  final secilen = [?enYakin(MekanTuru.muze), ?enYakin(MekanTuru.molaNoktasi)];
+  final secilen = [
+    ?enYakin(MekanTuru.muze),
+    ?(enYakin(MekanTuru.molaNoktasi, uyumlu: true) ??
+        enYakin(MekanTuru.molaNoktasi)),
+  ];
   secilen.sort(
     (a, b) => metreArasi(k, a.konum).compareTo(metreArasi(k, b.konum)),
   );

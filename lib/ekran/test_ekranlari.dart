@@ -188,6 +188,7 @@ Future<void> menuAc(
   required Paylasici paylas,
   VoidCallback? tanitimiAc,
   VoidCallback? havaAc,
+  VoidCallback? hassasiyetAc,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -196,6 +197,22 @@ Future<void> menuAc(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (hassasiyetAc != null)
+            ListTile(
+              key: const ValueKey('menu-hassasiyet'),
+              leading: const Icon(Icons.no_food_outlined),
+              title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
+              subtitle: Text(
+                dil(
+                  'Alerjenlerini seç, önerilerde dikkate alalım',
+                  'Pick your allergens so suggestions consider them',
+                ),
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                hassasiyetAc();
+              },
+            ),
           if (havaAc != null)
             ListTile(
               key: const ValueKey('menu-hava'),

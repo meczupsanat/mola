@@ -1,3 +1,4 @@
+import 'hassasiyetlerim.dart';
 import '../durum/test_notlari.dart';
 import 'test_ekranlari.dart';
 
@@ -147,6 +148,8 @@ class MekanDetayEkrani extends StatelessWidget {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 18),
+                    YemekBolumu(mekanId: mekan.id, listelerim: listelerim),
                     const SizedBox(height: 22),
                     Row(
                       children: [

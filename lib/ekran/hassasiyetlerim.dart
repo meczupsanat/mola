@@ -1,0 +1,205 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../dil.dart';
+import '../durum/listelerim.dart';
+import '../model/alerjen.dart';
+import '../servis/alerjen.dart';
+import '../tema.dart';
+import '../veri/yemekler.dart';
+
+/// "Hassasiyetlerim": kullanıcı alerjenlerini seçer. Seçim yalnız bu
+/// telefonda kalır; öneriler ve yemek kartları buna göre konuşur.
+Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: MolaRenk.yuzey,
+    builder: (ctx) => SafeArea(
+      child: ListenableBuilder(
+        listenable: listelerim,
+        builder: (ctx, _) {
+          final secili = listelerim.hassasiyetler;
+          return SingleChildScrollView(
+            key: const ValueKey('hassasiyet-sayfasi'),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  dil('Hassasiyetlerim', 'My sensitivities'),
+                  style: Theme.of(ctx).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  dil(
+                    'Seçtiklerini yer önerirken ve yemekleri gösterirken '
+                        'dikkate alırım. Bu bilgi yalnız bu telefonda kalır.',
+                    'I take these into account when suggesting places and '
+                        'showing dishes. This stays on this phone only.',
+                  ),
+                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final a in Alerjen.values)
+                      FilterChip(
+                        key: ValueKey('hassasiyet-${a.name}'),
+                        label: Text(a.etiket),
+                        selected: secili.contains(a),
+                        onSelected: (_) => listelerim.hassasiyetDegistir(a),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  dil(mutlakaSor, mutlakaSorEn),
+                  style: Theme.of(ctx).textTheme.bodySmall
+                      ?.copyWith(color: MolaRenk.metinIkincil),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
+
+/// Yer kartındaki "Yemekler ve alerjenler" bölümü. Yemek bilgimiz yoksa ve
+/// menü değişen bir yer de değilse hiç görünmez.
+class YemekBolumu extends StatelessWidget {
+  const YemekBolumu({
+    super.key,
+    required this.mekanId,
+    required this.listelerim,
+  });
+
+  final String mekanId;
+  final Listelerim listelerim;
+
+  @override
+  Widget build(BuildContext context) {
+    final yemekler = yemekleri(mekanId);
+    final degisen = menusuDegisenler.contains(mekanId);
+    if (yemekler.isEmpty && !degisen) return const SizedBox.shrink();
+    final yazi = Theme.of(context).textTheme;
+    final h = listelerim.hassasiyetler;
+    return Container(
+      key: const ValueKey('yemek-bolumu'),
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: MolaRenk.bakir.withValues(alpha: 0.45)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.restaurant_menu, color: MolaRenk.bakir),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  dil('Yemekler ve alerjenler', 'Dishes and allergens'),
+                  style: yazi.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (final y in yemekler) _satir(y, h, yazi),
+          if (degisen)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                dil(
+                  'Menü sık değişiyor; o günün yemekleri için mekâna sor.',
+                  'The menu changes often; ask about the day\'s dishes.',
+                ),
+                style: yazi.bodyMedium,
+              ),
+            ),
+          if (h.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                dil(
+                  'Hassasiyetlerini menüden seçersen sana göre uyarırım.',
+                  'Pick your sensitivities in the menu and I will flag '
+                      'dishes for you.',
+                ),
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.altin),
+              ),
+            ),
+          Text(
+            dil(mutlakaSor, mutlakaSorEn),
+            style: yazi.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            dil(
+              alerjenKaynagi,
+              'Allergen groups: Turkish Food Codex labelling regulation, '
+              'Annex 1. Contents: the dish\'s usual recipe.',
+            ),
+            style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _satir(Yemek y, Set<Alerjen> h, TextTheme yazi) {
+    final d = yemekDikkat(y, h);
+    final icerik = [
+      if (y.genelde.isNotEmpty)
+        dil('Genelde: ', 'Usually: ') + alerjenListesi(y.genelde),
+      if (y.olabilir.isNotEmpty)
+        dil('Bazen: ', 'Sometimes: ') + alerjenListesi(y.olabilir),
+      if (y.genelde.isEmpty && y.olabilir.isEmpty)
+        dil(
+          'Genel tarifinde bilinen bir alerjen yok',
+          'No known allergen in the usual recipe',
+        ),
+    ].join(' · ');
+    String? uyari;
+    Color? renk;
+    if (h.isNotEmpty) {
+      if (d.genelde.isNotEmpty) {
+        uyari = dil(
+          'Seçtiğin ${alerjenListesi(d.genelde)} genelde var',
+          'Usually has your ${alerjenListesi(d.genelde)}',
+        );
+        renk = MolaRenk.nar;
+      } else if (d.olabilir.isNotEmpty) {
+        uyari = dil(
+          'Seçtiğin ${alerjenListesi(d.olabilir)} bazen olur',
+          'Sometimes has your ${alerjenListesi(d.olabilir)}',
+        );
+        renk = MolaRenk.altin;
+      } else {
+        uyari = dil(
+          'Seçtiklerini genelde içermez',
+          'Usually has none of your picks',
+        );
+        renk = MolaRenk.zumrut;
+      }
+    }
+    return Padding(
+      key: ValueKey('yemek-${y.id}'),
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(y.adi, style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(icerik, style: const TextStyle(color: MolaRenk.metinIkincil)),
+          if (uyari != null) Text(uyari, style: TextStyle(color: renk)),
+        ],
+      ),
+    );
+  }
+}

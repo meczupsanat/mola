@@ -1,0 +1,100 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:mola/durum/listelerim.dart';
+import 'package:mola/model/alerjen.dart';
+import 'package:mola/model/mekan.dart';
+import 'package:mola/servis/alerjen.dart';
+import 'package:mola/servis/hareket.dart';
+import 'package:mola/servis/hava.dart';
+import 'package:mola/servis/liste_deposu.dart';
+import 'package:mola/veri/pilot_mekanlar.dart';
+import 'package:mola/veri/yemekler.dart';
+
+Mekan yer(String id) => pilotMekanlar.firstWhere((m) => m.id == id);
+
+void main() {
+  test('her yemek kataloğa, her yer verimize bağlı', () {
+    final idler = {for (final m in pilotMekanlar) m.id};
+    for (final e in mekanYemekleri.entries) {
+      expect(idler, contains(e.key));
+      for (final y in e.value) {
+        expect(yemekKatalogu.keys, contains(y), reason: e.key);
+      }
+    }
+    for (final id in menusuDegisenler) {
+      expect(idler, contains(id));
+    }
+  });
+
+  test('yerin yemekleri seçilen alerjenle karşılaştırılır', () {
+    const fistik = {Alerjen.kuruyemis};
+    expect(
+      mekanUyumu('elmacipazari-gulluoglu', fistik),
+      MekanUyumu.hepsiIcerir,
+    );
+    expect(mekanUyumu('imam-cagdas', fistik), MekanUyumu.uygunYemekVar);
+    expect(icermeyenYemekler('imam-cagdas', fistik).map((y) => y.id), [
+      'alinazik',
+      'patlican-kebabi',
+    ]);
+    expect(mekanUyumu('imam-cagdas', const {}), MekanUyumu.bilinmiyor);
+    expect(mekanUyumu('havara-gogus-mutfagi', fistik), MekanUyumu.bilinmiyor);
+    expect(alerjenIpucu('elmacipazari-gulluoglu', fistik), isNull);
+    expect(alerjenIpucu('lokus-ciger', const {Alerjen.sut}), contains('sor'));
+  });
+
+  test('hassasiyete uymayan mola noktası yerine bir başkası önerilir', () {
+    final baklavaci = yer('elmacipazari-gulluoglu');
+    final cigerci = yer('lokus-ciger');
+    // Baklavacıya yakın, ciğerciye uzak bir nokta.
+    final k = LatLng(
+      baklavaci.konum.latitude + 0.0012,
+      baklavaci.konum.longitude,
+    );
+    final yakin = metre(k, baklavaci.konum);
+    expect(yakin, lessThan(metre(k, cigerci.konum)));
+    final mekanlar = [baklavaci, cigerci];
+    final hassasiyetsiz = hareketOnerileri(k, mekanlar, enUzak: 3000);
+    expect(hassasiyetsiz.single.id, baklavaci.id);
+    final fistikli = hareketOnerileri(
+      k,
+      mekanlar,
+      enUzak: 3000,
+      hassasiyet: const {Alerjen.kuruyemis},
+    );
+    expect(fistikli.single.id, cigerci.id);
+
+    final siginak = havaSiginaklari(
+      k,
+      mekanlar,
+      enUzak: 3000,
+      hassasiyet: const {Alerjen.kuruyemis},
+    );
+    expect(siginak.single.id, cigerci.id);
+    // Uygun başka yer yoksa yine en yakın gösterilir.
+    expect(
+      havaSiginaklari(
+        k,
+        [baklavaci],
+        enUzak: 3000,
+        hassasiyet: const {Alerjen.kuruyemis},
+      ).single.id,
+      baklavaci.id,
+    );
+  });
+
+  test('hassasiyetler telefonda saklanır ve geri okunur', () async {
+    final depo = BellekListeDeposu();
+    final l = Listelerim(depo: depo)
+      ..hassasiyetDegistir(Alerjen.gluten)
+      ..hassasiyetDegistir(Alerjen.susam);
+    expect(l.hassasiyetler, {Alerjen.gluten, Alerjen.susam});
+    final yeni = Listelerim(depo: depo);
+    await yeni.yukle();
+    expect(yeni.hassasiyetler, {Alerjen.gluten, Alerjen.susam});
+    yeni.hassasiyetDegistir(Alerjen.gluten);
+    expect(yeni.hassasiyetler, {Alerjen.susam});
+  });
+}
+
+double metre(LatLng a, LatLng b) => const Distance().as(LengthUnit.Meter, a, b);
