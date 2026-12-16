@@ -56,7 +56,7 @@ class CihazBildirimci implements Bildirimci {
   final _eklenti = FlutterLocalNotificationsPlugin();
   bool _hazir = false;
 
-  static final _kanal = AndroidNotificationDetails(
+  static AndroidNotificationDetails get _kanal => AndroidNotificationDetails(
     'mola-yakin',
     dil('Yakındaki hikâyeler', 'Nearby stories'),
     channelDescription: dil(
@@ -69,7 +69,8 @@ class CihazBildirimci implements Bildirimci {
     category: AndroidNotificationCategory.recommendation,
   );
 
-  static final _varisKanali = AndroidNotificationDetails(
+  static AndroidNotificationDetails
+  get _varisKanali => AndroidNotificationDetails(
     'mola-varis',
     dil('Varış', 'Arrival'),
     channelDescription: dil(
@@ -82,30 +83,32 @@ class CihazBildirimci implements Bildirimci {
     category: AndroidNotificationCategory.navigation,
   );
 
-  static final _karsilamaKanali = AndroidNotificationDetails(
-    'mola-karsilama',
-    dil('Karşılama', 'Welcome'),
-    channelDescription: dil(
-      'Radarındaki yerlerin şehrine gelince ya da favori bir yerin '
-          'semtine aylar sonra dönünce',
-      'When you arrive in the city of places on your radar, or return to a favourite neighbourhood months later',
-    ),
-    importance: Importance.defaultImportance,
-    priority: Priority.defaultPriority,
-    category: AndroidNotificationCategory.recommendation,
-  );
+  static AndroidNotificationDetails get _karsilamaKanali =>
+      AndroidNotificationDetails(
+        'mola-karsilama',
+        dil('Karşılama', 'Welcome'),
+        channelDescription: dil(
+          'Radarındaki yerlerin şehrine gelince ya da favori bir yerin '
+              'semtine aylar sonra dönünce',
+          'When you arrive in the city of places on your radar, or return to a favourite neighbourhood months later',
+        ),
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+        category: AndroidNotificationCategory.recommendation,
+      );
 
-  static final _oneriKanali = AndroidNotificationDetails(
-    'mola-oneri',
-    dil('Yürüyüş önerisi', 'Walk suggestion'),
-    channelDescription: dil(
-      'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez',
-      'Once, with nearby places, when you stay in one spot for a long time',
-    ),
-    importance: Importance.defaultImportance,
-    priority: Priority.defaultPriority,
-    category: AndroidNotificationCategory.recommendation,
-  );
+  static AndroidNotificationDetails get _oneriKanali =>
+      AndroidNotificationDetails(
+        'mola-oneri',
+        dil('Yürüyüş önerisi', 'Walk suggestion'),
+        channelDescription: dil(
+          'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez',
+          'Once, with nearby places, when you stay in one spot for a long time',
+        ),
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+        category: AndroidNotificationCategory.recommendation,
+      );
 
   @override
   Future<void> hazirla({
@@ -142,7 +145,10 @@ class CihazBildirimci implements Bildirimci {
         id: m.id.hashCode & 0x7fffffff,
         title: dil('${m.ad} yanındasın', 'You are next to ${m.ad}'),
         body: dil('Hikâyesini dinlemek için dokun.', 'Tap to hear its story.'),
-        notificationDetails: NotificationDetails(android: _kanal),
+        notificationDetails: NotificationDetails(
+          android: _kanal,
+          iOS: const DarwinNotificationDetails(),
+        ),
         payload: m.id,
       );
     } catch (_) {}
@@ -156,7 +162,10 @@ class CihazBildirimci implements Bildirimci {
         id: 7,
         title: dil('Varmak üzeresin: $hedefAd', 'Almost there: $hedefAd'),
         body: varisCumlesi(sayi),
-        notificationDetails: NotificationDetails(android: _varisKanali),
+        notificationDetails: NotificationDetails(
+          android: _varisKanali,
+          iOS: const DarwinNotificationDetails(),
+        ),
         payload: varisYuku,
       );
     } catch (_) {}
@@ -185,22 +194,24 @@ class CihazBildirimci implements Bildirimci {
             category: _oneriKanali.category,
             styleInformation: BigTextStyleInformation(uzun),
           ),
+          iOS: const DarwinNotificationDetails(),
         ),
         payload: oneriYuku,
       );
     } catch (_) {}
   }
 
-  static final _havaKanali = AndroidNotificationDetails(
-    'mola-hava',
-    dil('Hava', 'Weather'),
-    channelDescription: dil(
-      'Çıkmadan önce hava notu ve gezerken hava zorlaşınca öneri',
-      'A weather note before you head out, and a suggestion when the weather turns hard',
-    ),
-    importance: Importance.defaultImportance,
-    category: AndroidNotificationCategory.recommendation,
-  );
+  static AndroidNotificationDetails get _havaKanali =>
+      AndroidNotificationDetails(
+        'mola-hava',
+        dil('Hava', 'Weather'),
+        channelDescription: dil(
+          'Çıkmadan önce hava notu ve gezerken hava zorlaşınca öneri',
+          'A weather note before you head out, and a suggestion when the weather turns hard',
+        ),
+        importance: Importance.defaultImportance,
+        category: AndroidNotificationCategory.recommendation,
+      );
 
   @override
   Future<void> havaGoster(String baslik, String govde, String yuk) async {
@@ -210,7 +221,10 @@ class CihazBildirimci implements Bildirimci {
         id: yuk == havaNotuYuku ? 11 : 12,
         title: baslik,
         body: govde,
-        notificationDetails: NotificationDetails(android: _havaKanali),
+        notificationDetails: NotificationDetails(
+          android: _havaKanali,
+          iOS: const DarwinNotificationDetails(),
+        ),
         payload: yuk,
       );
     } catch (_) {}
@@ -224,7 +238,10 @@ class CihazBildirimci implements Bildirimci {
         id: yuk == radarYuku ? 9 : 10,
         title: baslik,
         body: govde,
-        notificationDetails: NotificationDetails(android: _karsilamaKanali),
+        notificationDetails: NotificationDetails(
+          android: _karsilamaKanali,
+          iOS: const DarwinNotificationDetails(),
+        ),
         payload: yuk,
       );
     } catch (_) {}

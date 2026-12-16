@@ -120,7 +120,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                           dense: true,
                           contentPadding: EdgeInsets.zero,
                           leading: Icon(_ikon(k.tur), color: MolaRenk.altin),
-                          title: Text(k.aciklama),
+                          title: Text(k.yazi),
                           trailing: Text(
                             '+${k.puan}',
                             style: const TextStyle(
@@ -174,47 +174,47 @@ class _BugunKutusu extends StatelessWidget {
   final Puanlar puanlar;
 
   Future<void> _kiloSor(BuildContext context) async {
-    final denetim = TextEditingController(
-      text: puanlar.kilo?.round().toString() ?? '',
-    );
     final sonuc = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(dil('Kilon', 'Your weight')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              key: const ValueKey('kilo-alani'),
-              controller: denetim,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(suffixText: 'kg'),
-              autofocus: true,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              dil(
-                'İsteğe bağlı. Yalnız bu telefonda kalır; boş bırakırsan '
-                    '${ortalamaKilo.round()} kg sayarım.',
-                'Optional. It stays on this phone; if empty I use '
-                    '${ortalamaKilo.round()} kg.',
+      builder: (_) => DenetimliPencere(
+        ilkler: [puanlar.kilo?.round().toString() ?? ''],
+        kur: (ctx, d) => AlertDialog(
+          title: Text(dil('Kilon', 'Your weight')),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                key: const ValueKey('kilo-alani'),
+                controller: d.first,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(suffixText: 'kg'),
+                autofocus: true,
               ),
-              style: const TextStyle(color: MolaRenk.metinIkincil),
+              const SizedBox(height: 8),
+              Text(
+                dil(
+                  'İsteğe bağlı. Yalnız bu telefonda kalır; boş bırakırsan '
+                      '${ortalamaKilo.round()} kg sayarım.',
+                  'Optional. It stays on this phone; if empty I use '
+                      '${ortalamaKilo.round()} kg.',
+                ),
+                style: const TextStyle(color: MolaRenk.metinIkincil),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, ''),
+              child: Text(dil('Temizle', 'Clear')),
+            ),
+            TextButton(
+              key: const ValueKey('kilo-kaydet'),
+              onPressed: () => Navigator.pop(ctx, d.first.text),
+              child: Text(dil('Kaydet', 'Save')),
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, ''),
-            child: Text(dil('Temizle', 'Clear')),
-          ),
-          TextButton(
-            key: const ValueKey('kilo-kaydet'),
-            onPressed: () => Navigator.pop(ctx, denetim.text),
-            child: Text(dil('Kaydet', 'Save')),
-          ),
-        ],
       ),
     );
     if (sonuc == null) return;

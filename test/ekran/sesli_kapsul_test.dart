@@ -98,15 +98,18 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('ses açılamazsa uyarı çıkar ve oynat kapanır', (tester) async {
+  testWidgets('ses açılamazsa uyarı çıkar, düğme yeniden dener', (
+    tester,
+  ) async {
     final ses = await ac(tester, kayitli: true);
     ses.hataVer();
     await tester.pump();
     expect(find.textContaining('Ses açılamadı'), findsOneWidget);
-    final dugme = tester.widget<IconButton>(
-      find.byKey(const ValueKey('oynat')),
-    );
-    expect(dugme.onPressed, isNull);
+    expect(find.byIcon(Icons.refresh), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('oynat')));
+    await tester.pump();
+    expect(ses.durum, SesDurumu.caliyor);
+    expect(find.textContaining('Ses açılamadı'), findsNothing);
     await tester.pumpAndSettle();
   });
 }

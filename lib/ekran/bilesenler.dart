@@ -469,3 +469,32 @@ class KapaliUyarisi extends StatelessWidget {
     );
   }
 }
+
+/// Pencere açıkken yazı alanlarını tutar, kapanınca kendisi temizler.
+class DenetimliPencere extends StatefulWidget {
+  const DenetimliPencere({super.key, required this.ilkler, required this.kur});
+
+  /// Her alanın ilk yazısı; alan sayısı da bu kadardır.
+  final List<String> ilkler;
+  final Widget Function(BuildContext, List<TextEditingController>) kur;
+
+  @override
+  State<DenetimliPencere> createState() => _DenetimliPencereState();
+}
+
+class _DenetimliPencereState extends State<DenetimliPencere> {
+  late final _denetimler = [
+    for (final t in widget.ilkler) TextEditingController(text: t),
+  ];
+
+  @override
+  void dispose() {
+    for (final d in _denetimler) {
+      d.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.kur(context, _denetimler);
+}

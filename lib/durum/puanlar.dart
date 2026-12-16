@@ -62,7 +62,11 @@ class Puanlar extends ChangeNotifier {
     _metre += metre;
     _artanMetre += metre;
     final kazanilan = (_artanMetre / metreBasina).floor();
-    if (kazanilan == 0) return;
+    if (kazanilan == 0) {
+      // Puan çıkmasa da bugünün yolu ve kalorisi güncellensin, kaybolmasın.
+      _degisti();
+      return;
+    }
     _artanMetre -= kazanilan * metreBasina;
     final simdi = _saat();
     final ilk = _kayitlar.firstOrNull;
@@ -71,25 +75,30 @@ class Puanlar extends ChangeNotifier {
         ayniGun(ilk.zaman, simdi)) {
       _kayitlar[0] = PuanKaydi(
         tur: PuanTuru.yuruyus,
-        aciklama: dil('Yürüyüş', 'Walk'),
+        aciklama: '',
         puan: ilk.puan + kazanilan,
         zaman: simdi,
       );
       _toplam += kazanilan;
       _degisti();
     } else {
-      _ekle(PuanTuru.yuruyus, dil('Yürüyüş', 'Walk'), kazanilan);
+      _ekle(PuanTuru.yuruyus, '', kazanilan);
     }
   }
 
-  void ugrama(String yerAdi) => _ekle(PuanTuru.ugrama, yerAdi, ugramaPuani);
+  /// Uğrama puanı her yer için bir kez verilir; işareti kaldırıp yeniden
+  /// uğramak yeni puan getirmez.
+  final Set<String> _odulluYerler = {};
+
+  /// Puan verildiyse true.
+  bool ugrama(String yerAdi, {String? mekanId}) {
+    if (mekanId != null && !_odulluYerler.add(mekanId)) return false;
+    _ekle(PuanTuru.ugrama, yerAdi, ugramaPuani);
+    return true;
+  }
 
   /// Önerilen yeri gezip oturduğun yere dönünce.
-  void oneriTamam(String yerAdi) => _ekle(
-    PuanTuru.oneri,
-    dil('Önerilen yürüyüş: $yerAdi', 'Suggested walk: $yerAdi'),
-    oneriPuani,
-  );
+  void oneriTamam(String yerAdi) => _ekle(PuanTuru.oneri, yerAdi, oneriPuani);
 
   void _ekle(PuanTuru tur, String aciklama, int puan) {
     _toplam += puan;
@@ -110,13 +119,19 @@ class Puanlar extends ChangeNotifier {
         'gunMetre': _gunMetre,
         'gun': ?_gun,
         'kilo': ?_kilo,
+        'odullu': _odulluYerler.toList(),
         'kayitlar': [for (final k in _kayitlar) k.json],
       }),
     );
     notifyListeners();
   }
 
+  bool _yuklendi = false;
+
+  /// Kayıt bir kez okunur; ikinci çağrı puanları katlamaz.
   Future<void> yukle() async {
+    if (_yuklendi) return;
+    _yuklendi = true;
     final ham = await depo?.oku();
     if (ham == null) return;
     try {
@@ -130,6 +145,9 @@ class Puanlar extends ChangeNotifier {
         _gunMetre += (j['gunMetre'] as num?)?.toDouble() ?? 0;
       }
       _kilo ??= (j['kilo'] as num?)?.toDouble();
+      for (final id in (j['odullu'] as List?) ?? const []) {
+        _odulluYerler.add('$id');
+      }
       for (final k in (j['kayitlar'] as List?) ?? const []) {
         final kayit = PuanKaydi.jsondan(k as Map<String, dynamic>);
         if (kayit != null) _kayitlar.add(kayit);
@@ -156,7 +174,18 @@ class PuanKaydi {
   });
 
   final PuanTuru tur;
+
+  /// Yalnız yerin adı; başlık o anki dile göre kurulur.
   final String aciklama;
+
+  String get yazi => switch (tur) {
+    PuanTuru.yuruyus => dil('Yürüyüş', 'Walk'),
+    PuanTuru.ugrama => aciklama,
+    PuanTuru.oneri => dil(
+      'Önerilen yürüyüş: $aciklama',
+      'Suggested walk: $aciklama',
+    ),
+  };
   final int puan;
   final DateTime zaman;
 
@@ -173,7 +202,7 @@ class PuanKaydi {
     if (tur == null || zaman == null) return null;
     return PuanKaydi(
       tur: tur,
-      aciklama: '${j['aciklama']}',
+      aciklama: _eskiOnEkiAt('${j['aciklama']}', tur),
       puan: (j['puan'] as num?)?.toInt() ?? 0,
       zaman: zaman,
     );
@@ -205,4 +234,13 @@ class BellekPuanDeposu implements PuanDeposu {
 
   @override
   Future<void> yaz(String v) async => veri = v;
+}
+
+/// Eski kayıtlar başlığı o günün diliyle saklıyordu; yalnız yer adı kalsın.
+String _eskiOnEkiAt(String a, PuanTuru tur) {
+  if (tur == PuanTuru.yuruyus) return '';
+  for (final on in const ['Önerilen yürüyüş: ', 'Suggested walk: ']) {
+    if (a.startsWith(on)) return a.substring(on.length);
+  }
+  return a;
 }

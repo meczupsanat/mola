@@ -28,10 +28,12 @@ class SabitKonumKaynagi implements KonumKaynagi {
 
 /// Telefonun ya da tarayıcının konumu (geolocator).
 class CihazKonumKaynagi implements KonumKaynagi {
-  Future<bool> _izinVar() async {
+  /// İzin penceresi en fazla bir kez açılır; reddedilirse akış ikinci kez
+  /// sormaz.
+  Future<bool> _izinVar({bool sor = true}) async {
     if (!await Geolocator.isLocationServiceEnabled()) return false;
     var izin = await Geolocator.checkPermission();
-    if (izin == LocationPermission.denied) {
+    if (izin == LocationPermission.denied && sor) {
       izin = await Geolocator.requestPermission();
     }
     return izin == LocationPermission.always ||
@@ -52,7 +54,7 @@ class CihazKonumKaynagi implements KonumKaynagi {
   @override
   Stream<LatLng> akis() async* {
     try {
-      if (!await _izinVar()) return;
+      if (!await _izinVar(sor: false)) return;
     } catch (_) {
       return;
     }
@@ -78,7 +80,9 @@ LocationSettings konumAyarlari() {
           'Your location is tracked to tell you about nearby stories.',
         ),
         notificationChannelName: dil('Yürüyüş', 'Walk'),
-        enableWakeLock: true,
+        // Ekranı kapalı telefonda işlemciyi uyanık tutmak pili hızla
+        // bitirir; konum gelince sistem uygulamayı zaten uyandırır.
+        enableWakeLock: false,
         setOngoing: true,
       ),
     );

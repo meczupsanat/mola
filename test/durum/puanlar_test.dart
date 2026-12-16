@@ -21,7 +21,7 @@ void main() {
     simdi = DateTime(2026, 12, 17, 9);
     p.oneriTamam('Bayazhan');
     expect(p.toplam, 263);
-    expect(p.kayitlar.first.aciklama, 'Önerilen yürüyüş: Bayazhan');
+    expect(p.kayitlar.first.yazi, 'Önerilen yürüyüş: Bayazhan');
   });
 
   test('puanlar kaydedilir ve geri okunur', () async {
@@ -34,7 +34,7 @@ void main() {
     await yeni.yukle();
     expect(yeni.toplam, p.toplam);
     expect(yeni.yuruyusMetresi, 55);
-    expect(yeni.kayitlar.map((k) => k.aciklama), ['Bayazhan', 'Yürüyüş']);
+    expect(yeni.kayitlar.map((k) => k.yazi), ['Bayazhan', 'Yürüyüş']);
     // Kalan 5 metre kaybolmaz.
     yeni.yuruyus(5);
     expect(yeni.toplam, p.toplam + 1);
@@ -57,5 +57,20 @@ void main() {
     expect(q.bugunkuMetre, 300);
     q.kiloAyarla(null);
     expect(q.kilo, isNull);
+  });
+
+  test('aynı yere ikinci uğrama puan getirmez', () {
+    final p = Puanlar();
+    expect(p.ugrama('Kale', mekanId: 'kale'), isTrue);
+    expect(p.ugrama('Kale', mekanId: 'kale'), isFalse);
+    expect(p.toplam, Puanlar.ugramaPuani);
+  });
+
+  test('10 metrenin altındaki yürüyüş de kaydedilir', () async {
+    final depo = BellekPuanDeposu();
+    Puanlar(depo: depo).yuruyus(6);
+    final q = Puanlar(depo: depo);
+    await q.yukle();
+    expect(q.yuruyusMetresi, 6);
   });
 }

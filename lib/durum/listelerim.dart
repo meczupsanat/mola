@@ -86,6 +86,7 @@ class Listelerim extends ChangeNotifier {
     final d = depo;
     if (d == null) return;
     final okunan = await d.oku();
+    final birlestirilecek = _degisti;
     _favori.addAll(okunan['favori'] ?? const []);
     _radar.addAll(okunan['radar'] ?? const []);
     _istenmeyen.addAll(okunan['istenmeyen'] ?? const []);
@@ -98,8 +99,12 @@ class Listelerim extends ChangeNotifier {
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
     }
-    notifyListeners();
+    // Okunan zaten diskte; yalnız okumadan önce değişiklik olduysa yazılır.
+    if (birlestirilecek) _kaydet();
+    super.notifyListeners();
   }
+
+  bool _degisti = false;
 
   void _kaydet() {
     final d = depo;
@@ -115,6 +120,7 @@ class Listelerim extends ChangeNotifier {
 
   @override
   void notifyListeners() {
+    _degisti = true;
     _kaydet();
     super.notifyListeners();
   }

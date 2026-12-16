@@ -194,4 +194,38 @@ void main() {
     d = anlikDurum(h(s: -30, his: -45, r: 30));
     expect(d.kesif, Uygunluk.kotu);
   });
+
+  test(
+    'yağmur: ayrı saatler birleşmez, en yüksek olasılığın saati yazılır',
+    () {
+      final t = DateTime(2027, 3, 10, 7);
+      final saatler = [
+        for (var s = 8; s < 22; s++)
+          HavaSaati(
+            zaman: DateTime(2027, 3, 10, s),
+            sicaklik: 15,
+            hissedilen: 15,
+            yagisOlasiligi: s == 10 ? 60 : (s == 18 ? 95 : 10),
+          ),
+      ];
+      final not = hazirlikNotu(saatler, t)!;
+      final satir = not.satirlar.firstWhere((x) => x.contains('yağmur'));
+      expect(satir, contains('%95 (18.00)'));
+      expect(satir, contains('10.00 civarı ve 18.00 civarı'));
+    },
+  );
+
+  test('bisiklet: yürüyüş zaten kötüyken de buzlanma nedeni yazılır', () {
+    final d = anlikDurum(
+      HavaSaati(
+        zaman: DateTime(2027),
+        sicaklik: 0,
+        hissedilen: -12,
+        ruzgar: 20,
+        yagisOlasiligi: 80,
+      ),
+    );
+    expect(d.yuruyus, Uygunluk.kotu);
+    expect(d.nedenler, contains('buzlanma olabilir'));
+  });
 }

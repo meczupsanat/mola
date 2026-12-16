@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 import '../dil.dart';
 
 /// Test notlarını telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
@@ -27,87 +28,96 @@ Future<bool> geriBildirimAc(
   Mekan? mekan,
   LatLng? konum,
 }) async {
-  final adAlani = TextEditingController();
-  final notAlani = TextEditingController();
   final eksik = tur == GeriBildirimTuru.eksikYer;
-  final gonderildi = await showDialog<bool>(
+  final sonuc = await showDialog<(String, String)>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: MolaRenk.yuzey,
-      title: Text(
-        eksik
-            ? dil('Eksik bir yer bildir', 'Report a missing place')
-            : tur.etiket,
-      ),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              eksik
-                  ? dil(
-                      'Haritada olması gereken bir yer mi var? Adını yaz; '
-                          'şu an baktığın nokta da notla birlikte kaydedilir.',
-                      'Is there a place that should be on the map? Write its name; the spot you are looking at is saved with the note.',
-                    )
-                  : dil(
-                      '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
-                          'Yazmak zorunda değilsin.',
-                      'What did you notice about ${mekan?.ad ?? 'this place'}? Writing is optional.',
-                    ),
-              style: const TextStyle(color: MolaRenk.metinIkincil),
-            ),
-            const SizedBox(height: 12),
-            if (eksik) ...[
-              TextField(
-                key: const ValueKey('eksik-yer-adi'),
-                controller: adAlani,
-                autofocus: true,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: dil('Yerin adı', 'Name of the place'),
+    builder: (_) => DenetimliPencere(
+      ilkler: const ['', ''],
+      kur: (ctx, d) {
+        final adAlani = d[0];
+        final notAlani = d[1];
+        return AlertDialog(
+          backgroundColor: MolaRenk.yuzey,
+          title: Text(
+            eksik
+                ? dil('Eksik bir yer bildir', 'Report a missing place')
+                : tur.etiket,
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  eksik
+                      ? dil(
+                          'Haritada olması gereken bir yer mi var? Adını yaz; '
+                              'şu an baktığın nokta da notla birlikte kaydedilir.',
+                          'Is there a place that should be on the map? Write its name; the spot you are looking at is saved with the note.',
+                        )
+                      : dil(
+                          '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
+                              'Yazmak zorunda değilsin.',
+                          'What did you notice about ${mekan?.ad ?? 'this place'}? Writing is optional.',
+                        ),
+                  style: const TextStyle(color: MolaRenk.metinIkincil),
                 ),
-              ),
-              const SizedBox(height: 8),
-            ],
-            TextField(
-              key: const ValueKey('geri-bildirim-notu'),
-              controller: notAlani,
-              minLines: 2,
-              maxLines: 5,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: dil('Notun (isteğe bağlı)', 'Your note (optional)'),
-              ),
+                const SizedBox(height: 12),
+                if (eksik) ...[
+                  TextField(
+                    key: const ValueKey('eksik-yer-adi'),
+                    controller: adAlani,
+                    autofocus: true,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: dil('Yerin adı', 'Name of the place'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                TextField(
+                  key: const ValueKey('geri-bildirim-notu'),
+                  controller: notAlani,
+                  minLines: 2,
+                  maxLines: 5,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: dil(
+                      'Notun (isteğe bağlı)',
+                      'Your note (optional)',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(dil('Vazgeç', 'Cancel')),
+            ),
+            FilledButton(
+              key: const ValueKey('geri-bildirim-kaydet'),
+              onPressed: () {
+                if (eksik && adAlani.text.trim().isEmpty) return;
+                Navigator.of(ctx).pop((adAlani.text.trim(), notAlani.text));
+              },
+              child: Text(dil('Kaydet', 'Save')),
             ),
           ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(dil('Vazgeç', 'Cancel')),
-        ),
-        FilledButton(
-          key: const ValueKey('geri-bildirim-kaydet'),
-          onPressed: () {
-            if (eksik && adAlani.text.trim().isEmpty) return;
-            Navigator.of(ctx).pop(true);
-          },
-          child: Text(dil('Kaydet', 'Save')),
-        ),
-      ],
+        );
+      },
     ),
   );
-  if (gonderildi != true) return false;
+  if (sonuc == null) return false;
+  final (ad, not) = sonuc;
   testNotlari.bildir(
     tur,
     mekanId: mekan?.id,
-    mekanAdi: eksik ? adAlani.text.trim() : mekan?.ad,
+    mekanAdi: eksik ? ad : mekan?.ad,
     enlem: konum?.latitude ?? mekan?.konum.latitude,
     boylam: konum?.longitude ?? mekan?.konum.longitude,
-    not: notAlani.text,
+    not: not,
   );
   if (context.mounted) {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
@@ -416,7 +426,7 @@ class TestNotlariEkrani extends StatelessWidget {
               ),
               _Satir(
                 dil('Öneriye gidilen', 'Suggestions followed'),
-                '${testNotlari.sayi(OlayTuru.oneriyeGidildi)}'
+                '${testNotlari.oneriyeGidilen}'
                 '${oneri == null ? '' : '  (%$oneri)'}',
               ),
               const SizedBox(height: 22),

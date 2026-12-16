@@ -8,7 +8,10 @@ import '../dil.dart';
 
 /// Buluttaki mp3 kaydını indirmeden, akışla çalar.
 class AkisSesKontrol extends SesKontrol {
-  AkisSesKontrol({required String url, required String metin}) : super(metin) {
+  AkisSesKontrol({required String url, required String metin})
+    // ignore: prefer_initializing_formals
+    : _url = url,
+      super(metin) {
     _abonelikler.addAll([
       _calar.positionStream.listen(
         (k) => guncelle(konum: k, okunanParca: oranlaParca(k, sure)),
@@ -26,14 +29,26 @@ class AkisSesKontrol extends SesKontrol {
         }
       }),
     ]);
-    _yuklendi = _calar.setUrl(url).then((_) {}).catchError((Object _) {
-      guncelle(durum: SesDurumu.hata);
-    });
+    _yuklendi = _yukle();
+  }
+
+  final String _url;
+
+  Future<void> _yukle() =>
+      _calar.setUrl(_url).then((_) {}).catchError((Object _) {
+        guncelle(durum: SesDurumu.hata);
+      });
+
+  @override
+  Future<void> yenidenDene() async {
+    guncelle(durum: SesDurumu.hazir);
+    _yuklendi = _yukle();
+    await oynat();
   }
 
   final _calar = AudioPlayer();
   final _abonelikler = <StreamSubscription<Object?>>[];
-  late final Future<void> _yuklendi;
+  late Future<void> _yuklendi;
 
   @override
   bool get ileriGeriVar => true;

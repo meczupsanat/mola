@@ -135,13 +135,31 @@ class HazirlikNotu {
 
 String _saat(DateTime t) => '${t.hour.toString().padLeft(2, '0')}.00';
 
-String _aralik(List<HavaSaati> s) => s.length == 1
-    ? dil('${_saat(s.first.zaman)} civarı', 'around ${_saat(s.first.zaman)}')
-    : dil(
-        '${_saat(s.first.zaman)}-${_saat(s.last.zaman.add(const Duration(hours: 1)))} arası',
-        'between ${_saat(s.first.zaman)} and '
-            '${_saat(s.last.zaman.add(const Duration(hours: 1)))}',
-      );
+/// Ardışık saatleri birleştirir; aradaki rahat saatler kapsanmaz:
+/// "12.00-15.00 ve 17.00 civarı".
+String _aralik(List<HavaSaati> s) {
+  final gruplar = <List<HavaSaati>>[];
+  for (final h in s) {
+    final son = gruplar.lastOrNull;
+    if (son != null &&
+        h.zaman.difference(son.last.zaman) <= const Duration(hours: 1)) {
+      son.add(h);
+    } else {
+      gruplar.add([h]);
+    }
+  }
+  String tek(List<HavaSaati> g) => g.length == 1
+      ? dil('${_saat(g.first.zaman)} civarı', 'around ${_saat(g.first.zaman)}')
+      : dil(
+          '${_saat(g.first.zaman)}-${_saat(g.last.zaman.add(const Duration(hours: 1)))} arası',
+          'between ${_saat(g.first.zaman)} and '
+              '${_saat(g.last.zaman.add(const Duration(hours: 1)))}',
+        );
+  final parcalar = gruplar.map(tek).toList();
+  if (parcalar.length == 1) return parcalar.single;
+  final ve = dil(' ve ', ' and ');
+  return '${parcalar.sublist(0, parcalar.length - 1).join(', ')}$ve${parcalar.last}';
+}
 
 int _yuvarla(double d) => d.round();
 
@@ -237,13 +255,16 @@ HazirlikNotu? hazirlikNotu(List<HavaSaati> saatler, DateTime simdi) {
       if (h.yagisOlasiligi >= 60) h,
   ];
   if (yagisli.isNotEmpty) {
-    final enYuksek = yagisli.map((h) => h.yagisOlasiligi).reduce(math.max);
+    final enYagisli = yagisli.reduce(
+      (a, b) => b.yagisOlasiligi > a.yagisOlasiligi ? b : a,
+    );
+    final enYuksek = enYagisli.yagisOlasiligi;
     satirlar.add(
       dil(
-        '${_aralik([yagisli.first])} yağmur olasılığı %$enYuksek. '
-            'Şemsiye al.',
-        'Chance of rain $enYuksek% ${_aralik([yagisli.first])}. '
-            'Take an umbrella.',
+        '${_aralik(yagisli)} yağmur bekleniyor, en yüksek olasılık '
+            '%$enYuksek (${_saat(enYagisli.zaman)}). Şemsiye al.',
+        'Rain is likely ${_aralik(yagisli)}, up to $enYuksek% '
+            '(${_saat(enYagisli.zaman)}). Take an umbrella.',
       ),
     );
   }
@@ -506,8 +527,9 @@ AnlikDurum anlikDurum(HavaSaati h) {
 
   var bisiklet = yuruyus;
   void bisikletIcin(Uygunluk u, String neden) {
-    if (u.index <= bisiklet.index) return;
-    bisiklet = u;
+    if (u == Uygunluk.iyi) return;
+    if (u.index > bisiklet.index) bisiklet = u;
+    // Yürüyüş zaten kötü olsa da bisiklete özgü neden (buz, rüzgâr) yazılır.
     if (!nedenler.contains(neden)) nedenler.add(neden);
   }
 

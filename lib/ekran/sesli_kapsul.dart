@@ -35,15 +35,36 @@ class SesliKapsulEkrani extends StatefulWidget {
 
 class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   late final SesKontrol _ses = widget.kurucu(widget.mekan);
+  final _cumleAnahtarlari = <int, GlobalKey>{};
+  int _sonOkunan = -1;
 
   @override
   void initState() {
     super.initState();
+    _ses.addListener(_okunanaKaydir);
     if (widget.kendiliginBasla) _ses.oynat();
+  }
+
+  /// Okunan cümle ekranın dışına kayınca görünür yere getirilir.
+  void _okunanaKaydir() {
+    final i = _ses.okunanParca;
+    if (i == _sonOkunan || _ses.durum != SesDurumu.caliyor) return;
+    _sonOkunan = i;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _cumleAnahtarlari[i]?.currentContext;
+      if (c == null || !mounted) return;
+      Scrollable.ensureVisible(
+        c,
+        alignment: 0.3,
+        duration: const Duration(milliseconds: 350),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+      );
+    });
   }
 
   @override
   void dispose() {
+    _ses.removeListener(_okunanaKaydir);
     _ses.dispose();
     super.dispose();
   }
@@ -106,14 +127,22 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                         const SizedBox(width: 16),
                         IconButton.filled(
                           key: const ValueKey('oynat'),
-                          tooltip: caliyor
+                          tooltip: _ses.durum == SesDurumu.hata
+                              ? dil('Yeniden dene', 'Try again')
+                              : caliyor
                               ? dil('Durdur', 'Stop')
                               : dil('Dinle', 'Listen'),
                           iconSize: 48,
                           onPressed: _ses.durum == SesDurumu.hata
-                              ? null
+                              ? _ses.yenidenDene
                               : _ses.degistir,
-                          icon: Icon(caliyor ? Icons.pause : Icons.play_arrow),
+                          icon: Icon(
+                            _ses.durum == SesDurumu.hata
+                                ? Icons.refresh
+                                : caliyor
+                                ? Icons.pause
+                                : Icons.play_arrow,
+                          ),
                         ),
                         const SizedBox(width: 16),
                         IconButton(
@@ -147,6 +176,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                     const SizedBox(height: 20),
                     for (var i = 0; i < _ses.parcalar.length; i++)
                       Padding(
+                        key: _cumleAnahtarlari.putIfAbsent(i, GlobalKey.new),
                         padding: const EdgeInsets.only(bottom: 10),
                         child: AnimatedDefaultTextStyle(
                           key: ValueKey('metin-$i'),

@@ -188,6 +188,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   // Hava: son tahmin, alındığı an, hazırlık notunun ve son önerinin günü.
   List<HavaSaati>? _hava;
   DateTime? _havaZamani;
+
+  /// Tahminin alındığı yer; 5 km'den fazla uzaklaşınca yenilenir.
+  LatLng? _havaYeri;
   bool _havaAraniyor = false;
   String? _hazirlikGunu;
   DateTime? _sonHavaOnerisi;
@@ -375,7 +378,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     WidgetsBinding.instance.addObserver(this);
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
-    widget.mola.addListener(_listelerDegisti);
     widget.mola.addListener(_molaDegisti);
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
@@ -400,8 +402,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Mola başlatılınca ölçüm açılır; sayaç sıfırlanırsa kalkış sayılmadan
   /// kapanır.
+  /// Sayaç her saniye değişir; harita yalnız mola açılıp kapanınca yenilenir.
+  bool _molaAcikti = false;
+
   void _molaDegisti() {
     final m = widget.mola;
+    if (m.calisiyor != _molaAcikti) {
+      _molaAcikti = m.calisiyor;
+      if (mounted) setState(() {});
+    }
     if (m.calisiyor && !_molaOlcumu) {
       _molaOlcumu = true;
       _molaCapasi = _konum;
@@ -470,7 +479,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // İlk konumda harita kullanıcının çevresine açılır; çit oradadır.
     if (ilkMi && _gozAtilan == null) _cevreyeYaklas();
     final girilen = _tetik.guncelle(k, _istenenler);
-    if (girilen.isNotEmpty) _yaklasildi(girilen.first);
+    if (girilen.isNotEmpty) {
+      // Aynı anda birden çok yere girilirse en yakından başlayıp bugün
+      // henüz haber verilmemiş ilk yer duyurulur; diğerleri yutulmaz.
+      girilen.sort(
+        (a, b) => metreArasi(k, a.konum).compareTo(metreArasi(k, b.konum)),
+      );
+      _yaklasildi(girilen);
+    }
     final hedef = _varisBekleyen;
     if (hedef != null && metreArasi(k, hedef.konum) <= varisMesafesi) {
       _varildi(hedef);
@@ -583,7 +599,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   void _ugrandi(Mekan m) {
     if (!widget.listelerim.ugrandi(m.id)) return;
-    _puanlar.ugrama(m.ad);
+    _puanlar.ugrama(m.ad, mekanId: m.id);
     if (_oneriBaslangici != null && _oneriler.any((o) => o.id == m.id)) {
       _gezilenOneri = m.ad;
       _testNotlari.olay(OlayTuru.oneriyeGidildi, mekanAdi: m.ad);
@@ -735,26 +751,34 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// gezerken hava zorlaşınca yakındaki serin ya da sıcak yerleri gösterir.
   Future<void> _havaKontrol() async {
     final servis = widget.havaServisi;
-    final k = _konum;
-    if (servis == null || k == null || !mounted) return;
+    // Elle seçilen nokta ya da şehir varsa oranın havası gösterilir.
+    final yer = _merkez;
+    if (servis == null || yer == null || !mounted) return;
     final simdi = _simdi();
     final eski =
         _havaZamani == null ||
-        simdi.difference(_havaZamani!) > const Duration(hours: 1);
+        simdi.difference(_havaZamani!) > const Duration(hours: 1) ||
+        _havaYeri == null ||
+        metreArasi(_havaYeri!, yer) > 5000;
     if (eski && !_havaAraniyor) {
       _havaAraniyor = true;
-      final t = await servis.tahmin(k);
+      final t = await servis.tahmin(yer);
       _havaAraniyor = false;
       if (!mounted) return;
       if (t != null && t.isNotEmpty) {
         setState(() {
           _hava = t;
           _havaZamani = simdi;
+          _havaYeri = yer;
         });
       }
     }
     final saatler = _hava;
-    if (saatler == null) return;
+    final k = _konum;
+    // Hazırlık notu ve gezerken öneri yalnız kullanıcının kendi yerinin
+    // havasıyla verilir; başka şehre bakarken susar.
+    if (saatler == null || k == null || _elleNokta != null) return;
+    if (metreArasi(_havaYeri!, k) > 5000) return;
     _hazirlikKontrol(saatler, simdi);
     _gezerkenHava(saatler, k, simdi);
   }
@@ -854,7 +878,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   Future<void> _havaNotunuGoster() async {
-    if (_hava == null) await _havaKontrol();
+    await _havaKontrol();
     if (!mounted) return;
     final saatler = _hava;
     final not = saatler == null ? null : hazirlikNotu(saatler, _simdi());
@@ -1182,10 +1206,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// 50 metreye girilince: aynı yer için günde bir kez haber verir.
   /// Uygulama açıksa titreşim ve alt bilgi, kapalıysa telefon bildirimi.
-  Future<void> _yaklasildi(Mekan m) async {
+  Future<void> _yaklasildi(List<Mekan> adaylar) async {
     final simdi = (widget.saat ?? DateTime.now)();
-    if (!await _gunluk.bugunIlkMi(m.id, simdi)) return;
-    if (!mounted) return;
+    Mekan? m;
+    for (final a in adaylar) {
+      if (await _gunluk.bugunIlkMi(a.id, simdi)) {
+        m = a;
+        break;
+      }
+    }
+    if (m == null || !mounted) return;
     if (_onPlanda) {
       HapticFeedback.mediumImpact();
       _geldinBildir(m);
@@ -1268,6 +1298,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _rotaHedefi = null;
       _seciliId = null;
     });
+    _havaKontrol();
     _cevreyeYaklas();
   }
 
@@ -1706,7 +1737,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _adresZamanlayici?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
-    widget.mola.removeListener(_listelerDegisti);
     widget.mola.removeListener(_molaDegisti);
     _puanlar.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
@@ -2497,25 +2527,28 @@ class _UstSerit extends StatelessWidget {
             ),
           ),
         ),
-        CamKutu(
-          dolgu: EdgeInsets.zero,
-          child: TextButton.icon(
-            key: const ValueKey('mola-sayaci'),
-            onPressed: molaAc,
-            style: TextButton.styleFrom(
-              foregroundColor: MolaRenk.bakir,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-            ),
-            icon: Icon(
-              mola.calisiyor
-                  ? Icons.hourglass_bottom
-                  : Icons.local_cafe_outlined,
-            ),
-            label: Text(
-              dil('Mola ${mola.kalanYazisi}', 'Break ${mola.kalanYazisi}'),
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                fontFeatures: [FontFeature.tabularFigures()],
+        ListenableBuilder(
+          listenable: mola,
+          builder: (context, _) => CamKutu(
+            dolgu: EdgeInsets.zero,
+            child: TextButton.icon(
+              key: const ValueKey('mola-sayaci'),
+              onPressed: molaAc,
+              style: TextButton.styleFrom(
+                foregroundColor: MolaRenk.bakir,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+              ),
+              icon: Icon(
+                mola.calisiyor
+                    ? Icons.hourglass_bottom
+                    : Icons.local_cafe_outlined,
+              ),
+              label: Text(
+                dil('Mola ${mola.kalanYazisi}', 'Break ${mola.kalanYazisi}'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
               ),
             ),
           ),

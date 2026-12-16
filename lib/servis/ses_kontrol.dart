@@ -43,6 +43,12 @@ abstract class SesKontrol extends ChangeNotifier {
   Future<void> duraklat();
   Future<void> atla(Duration fark) async {}
 
+  /// Hata olduysa sesi baştan kurup bir kez daha dener.
+  Future<void> yenidenDene() async {
+    guncelle(durum: SesDurumu.hazir);
+    await oynat();
+  }
+
   Future<void> degistir() => _durum == SesDurumu.caliyor ? duraklat() : oynat();
 
   @protected
