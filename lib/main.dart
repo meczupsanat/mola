@@ -13,6 +13,7 @@ import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
 import 'servis/harita_kaynagi.dart';
+import 'harita/cevrimdisi_harita.dart';
 import 'servis/kesif_izi.dart';
 import 'servis/seslendirici.dart';
 import 'servis/hava.dart';
@@ -39,6 +40,9 @@ Future<void> main() async {
       haritaDevri: CihazHaritaDevri(),
       seslendirici: CihazSeslendirici(),
       kesifIzi: KesifIzi(depo: CihazKesifDeposu()),
+      cevrimdisi: !kIsWeb && HaritaKaynagi.anahtar.isNotEmpty
+          ? MapboxCevrimdisiHarita()
+          : null,
       haberGunlugu: CihazHaberGunlugu(),
       puanDeposu: CihazPuanDeposu(),
       testDeposu: CihazTestNotlariDeposu(),
@@ -63,6 +67,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.haritaDevri,
     this.seslendirici,
     this.kesifIzi,
+    this.cevrimdisi,
     this.puanDeposu,
     this.testDeposu,
     this.tanitimDeposu,
@@ -95,6 +100,7 @@ class MolaUygulamasi extends StatefulWidget {
   /// Yol tarifini sesli söyler; testlerde boştur.
   final Seslendirici? seslendirici;
   final KesifIzi? kesifIzi;
+  final CevrimdisiHarita? cevrimdisi;
 
   final KonumKaynagi konumKaynagi;
 
@@ -192,6 +198,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           haritaDevri: widget.haritaDevri,
           seslendirici: widget.seslendirici,
           kesifIzi: widget.kesifIzi,
+          cevrimdisi: widget.cevrimdisi,
           testNotlari: _testNotlari,
           karsilama: _karsilama,
           paylas: widget.paylas,

@@ -40,6 +40,7 @@ import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'puanlarim.dart';
 import 'sesli_kapsul.dart';
+import '../harita/cevrimdisi_harita.dart';
 import '../servis/kesif_izi.dart';
 import '../servis/seslendirici.dart';
 import '../servis/yol_tarifi.dart';
@@ -132,7 +133,12 @@ class HaritaEkrani extends StatefulWidget {
     this.havaServisi,
     this.seslendirici,
     this.kesifIzi,
+    this.cevrimdisi,
   });
+
+  /// Şehir haritalarını telefona indirme; boşsa (web) şehir sayfasında
+  /// çıkmaz.
+  final CevrimdisiHarita? cevrimdisi;
 
   /// Yol tarifini sesli söyler; boşsa tarif yalnız yazılı olur.
   final Seslendirici? seslendirici;
@@ -1988,6 +1994,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               if (r.sehirId == sehir.id) r,
           ],
           listelerim: widget.listelerim,
+          cevrimdisi: widget.cevrimdisi,
           rotayiAl: () {
             if (mounted) _rotamiGoster();
           },

@@ -1,0 +1,205 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:latlong2/latlong.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mb;
+
+import 'harita_icerigi.dart';
+
+/// Bir şehrin çevrimdışı haritasının telefondaki durumu.
+class CevrimdisiDurum {
+  const CevrimdisiDurum({this.indirildi = false, this.bayt = 0});
+
+  final bool indirildi;
+
+  /// Telefonda kapladığı yer.
+  final int bayt;
+}
+
+/// Şehirlerin haritasını internetsiz kullanmak için telefona indirir.
+///
+/// İki parça indirilir: şehrin tamamı uzaktan bakış için (yakınlık 8–12),
+/// MOLA yerlerinin çevresi sokak ve 3B bina ayrıntısıyla (13–16). Yerlerin
+/// hikâyeleri zaten uygulamanın içindedir; internet olmadan da açılır.
+abstract class CevrimdisiHarita {
+  Future<CevrimdisiDurum> durum(String sehirId);
+
+  /// 0'dan 1'e ilerleme verir; bitince kapanır, hata olursa hata verir.
+  Stream<double> indir(String sehirId, List<LatLng> yerler);
+
+  Future<void> sil(String sehirId);
+}
+
+/// Ayrıntılı indirilen alanın her MOLA yerinin çevresindeki yarıçapı.
+const cevrimdisiYaricap = 1200.0;
+
+/// Yakın yerler bu boyda ızgaraya toplanır; aynı mahalledeki onlarca yer
+/// için tek daire indirilir.
+const _izgaraMetre = 800.0;
+
+/// MOLA yerlerinin çevresi: her ızgara gözü için bir daire, GeoJSON
+/// MultiPolygon olarak.
+Map<String, Object> cevrimdisiAlani(List<LatLng> yerler) {
+  final enlemAdimi = _izgaraMetre / 111320;
+  final merkezler = <(int, int), LatLng>{};
+  for (final y in yerler) {
+    final boylamAdimi = enlemAdimi / _cos(y.latitude);
+    merkezler.putIfAbsent((
+      (y.latitude / enlemAdimi).round(),
+      (y.longitude / boylamAdimi).round(),
+    ), () => y);
+  }
+  return {
+    'type': 'MultiPolygon',
+    'coordinates': [
+      for (final m in merkezler.values)
+        [
+          [
+            for (final p in cemberNoktalari(m, cevrimdisiYaricap, adim: 24))
+              [p.longitude, p.latitude],
+          ],
+        ],
+    ],
+  };
+}
+
+/// Şehrin uzaktan bakış için çerçevesi: bütün yerleri 3 km payla içine
+/// alan dikdörtgen.
+Map<String, Object> cevrimdisiCercevesi(List<LatLng> yerler) {
+  var g = 90.0, k = -90.0, b = 180.0, d = -180.0;
+  for (final y in yerler) {
+    if (y.latitude < g) g = y.latitude;
+    if (y.latitude > k) k = y.latitude;
+    if (y.longitude < b) b = y.longitude;
+    if (y.longitude > d) d = y.longitude;
+  }
+  const pay = 3000 / 111320;
+  final payB = pay / _cos((g + k) / 2);
+  g -= pay;
+  k += pay;
+  b -= payB;
+  d += payB;
+  return {
+    'type': 'Polygon',
+    'coordinates': [
+      [
+        [b, g],
+        [d, g],
+        [d, k],
+        [b, k],
+        [b, g],
+      ],
+    ],
+  };
+}
+
+double _cos(double enlem) => math.cos(enlem * math.pi / 180);
+
+/// Telefonda Mapbox'ın kendi çevrimdışı deposu.
+class MapboxCevrimdisiHarita implements CevrimdisiHarita {
+  mb.TileStore? _depo;
+  mb.OfflineManager? _yonetici;
+
+  Future<mb.TileStore> _tileStore() async =>
+      _depo ??= await mb.TileStore.createDefault();
+
+  static String _genel(String id) => 'mola-$id-genel';
+  static String _ayrinti(String id) => 'mola-$id-ayrinti';
+
+  @override
+  Future<CevrimdisiDurum> durum(String sehirId) async {
+    try {
+      final depo = await _tileStore();
+      var bayt = 0;
+      for (final ad in [_genel(sehirId), _ayrinti(sehirId)]) {
+        final r = await depo.tileRegion(ad);
+        if (r.requiredResourceCount == 0 ||
+            r.completedResourceCount < r.requiredResourceCount) {
+          return const CevrimdisiDurum();
+        }
+        bayt += r.completedResourceSize;
+      }
+      return CevrimdisiDurum(indirildi: true, bayt: bayt);
+    } catch (_) {
+      return const CevrimdisiDurum();
+    }
+  }
+
+  @override
+  Stream<double> indir(String sehirId, List<LatLng> yerler) {
+    final akis = StreamController<double>();
+    Future<void> calis() async {
+      try {
+        final yonetici = _yonetici ??= await mb.OfflineManager.create();
+        final depo = await _tileStore();
+        akis.add(0.01);
+        await yonetici.loadStylePack(
+          mb.MapboxStyles.STANDARD,
+          mb.StylePackLoadOptions(
+            glyphsRasterizationMode:
+                mb.GlyphsRasterizationMode.IDEOGRAPHS_RASTERIZED_LOCALLY,
+            acceptExpired: false,
+          ),
+          (p) => akis.add(
+            0.1 * _oran(p.completedResourceCount, p.requiredResourceCount),
+          ),
+        );
+        mb.TileRegionLoadOptions secenek(
+          Map<String, Object> alan,
+          int enAz,
+          int enCok,
+        ) => mb.TileRegionLoadOptions(
+          geometry: alan,
+          descriptorsOptions: [
+            mb.TilesetDescriptorOptions(
+              styleURI: mb.MapboxStyles.STANDARD,
+              minZoom: enAz,
+              maxZoom: enCok,
+              // Yürüyen öncelikli yollar ayrı bir sokak katmanından gelir.
+              tilesets: ['mapbox://mapbox.mapbox-streets-v8'],
+            ),
+          ],
+          acceptExpired: true,
+          networkRestriction: mb.NetworkRestriction.NONE,
+        );
+        await depo.loadTileRegion(
+          _genel(sehirId),
+          secenek(cevrimdisiCercevesi(yerler), 8, 12),
+          (p) => akis.add(
+            0.1 +
+                0.2 * _oran(p.completedResourceCount, p.requiredResourceCount),
+          ),
+        );
+        await depo.loadTileRegion(
+          _ayrinti(sehirId),
+          secenek(cevrimdisiAlani(yerler), 13, 16),
+          (p) => akis.add(
+            0.3 +
+                0.7 * _oran(p.completedResourceCount, p.requiredResourceCount),
+          ),
+        );
+        akis.add(1);
+      } catch (e, s) {
+        akis.addError(e, s);
+      } finally {
+        await akis.close();
+      }
+    }
+
+    unawaited(calis());
+    return akis.stream;
+  }
+
+  static double _oran(int bitti, int gereken) =>
+      gereken <= 0 ? 0 : (bitti / gereken).clamp(0, 1).toDouble();
+
+  @override
+  Future<void> sil(String sehirId) async {
+    final depo = await _tileStore();
+    for (final ad in [_genel(sehirId), _ayrinti(sehirId)]) {
+      try {
+        await depo.removeRegion(ad);
+      } catch (_) {}
+    }
+  }
+}

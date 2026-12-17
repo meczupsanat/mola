@@ -1,10 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dart:async';
+
 import '../dil.dart';
 import '../durum/listelerim.dart';
+import '../harita/cevrimdisi_harita.dart';
 import '../model/hazir_rota.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
+
+import 'package:latlong2/latlong.dart';
+
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
@@ -43,9 +49,13 @@ class SehirEkrani extends StatelessWidget {
     required this.rotalar,
     required this.listelerim,
     required this.rotayiAl,
+    this.cevrimdisi,
   });
 
   final PilotBolge sehir;
+
+  /// Haritayı telefona indirmek için; boşsa (web) bu bölüm görünmez.
+  final CevrimdisiHarita? cevrimdisi;
 
   /// Bu şehirdeki MOLA yerleri.
   final List<Mekan> mekanlar;
@@ -142,6 +152,14 @@ class SehirEkrani extends StatelessWidget {
               ],
               const SizedBox(height: 20),
               _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
+              if (cevrimdisi case final c?) ...[
+                const SizedBox(height: 12),
+                _CevrimdisiKarti(
+                  sehir: sehir,
+                  yerler: [for (final m in mekanlar) m.konum],
+                  cevrimdisi: c,
+                ),
+              ],
               const SizedBox(height: 24),
               if (rotalar.isNotEmpty) ...[
                 Text(
@@ -482,6 +500,183 @@ class _Gunluk extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: satirlar,
+      ),
+    );
+  }
+}
+
+/// Şehrin haritasını internetsiz kullanmak için telefona indirme.
+class _CevrimdisiKarti extends StatefulWidget {
+  const _CevrimdisiKarti({
+    required this.sehir,
+    required this.yerler,
+    required this.cevrimdisi,
+  });
+
+  final PilotBolge sehir;
+  final List<LatLng> yerler;
+  final CevrimdisiHarita cevrimdisi;
+
+  @override
+  State<_CevrimdisiKarti> createState() => _CevrimdisiKartiState();
+}
+
+class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
+  CevrimdisiDurum? _durum;
+  double? _ilerleme;
+  bool _hata = false;
+  StreamSubscription<double>? _abone;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_oku());
+  }
+
+  @override
+  void dispose() {
+    // İndirme sayfa kapansa da arka planda sürer; yalnız dinleme biter.
+    unawaited(_abone?.cancel());
+    super.dispose();
+  }
+
+  Future<void> _oku() async {
+    final d = await widget.cevrimdisi.durum(widget.sehir.id);
+    if (mounted) setState(() => _durum = d);
+  }
+
+  void _indir() {
+    setState(() {
+      _ilerleme = 0;
+      _hata = false;
+    });
+    _abone = widget.cevrimdisi
+        .indir(widget.sehir.id, widget.yerler)
+        .listen(
+          (o) {
+            if (mounted) setState(() => _ilerleme = o);
+          },
+          onError: (Object _) {
+            if (mounted) {
+              setState(() {
+                _ilerleme = null;
+                _hata = true;
+              });
+            }
+          },
+          onDone: () async {
+            await _oku();
+            if (mounted) setState(() => _ilerleme = null);
+          },
+        );
+  }
+
+  Future<void> _sil() async {
+    await widget.cevrimdisi.sil(widget.sehir.id);
+    await _oku();
+  }
+
+  static String _boyut(int bayt) {
+    final mb = bayt / (1024 * 1024);
+    return mb >= 10 ? '${mb.round()} MB' : '${mb.toStringAsFixed(1)} MB';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _durum;
+    final o = _ilerleme;
+    final String yazi;
+    if (o != null) {
+      yazi = dil(
+        'İndiriliyor… %${(o * 100).round()}',
+        'Downloading… ${(o * 100).round()}%',
+      );
+    } else if (_hata) {
+      yazi = dil(
+        'İndirme yarım kaldı. İnternet bağlantını kontrol edip yeniden dene.',
+        'The download stopped. Check your connection and try again.',
+      );
+    } else if (d?.indirildi ?? false) {
+      yazi = dil(
+        'Harita telefonda (${_boyut(d!.bayt)}). İnternet olmadan da açılır.',
+        'The map is on this phone (${_boyut(d.bayt)}). It opens without '
+            'internet.',
+      );
+    } else {
+      yazi = dil(
+        'İnternetin zayıf olduğu yerler için haritayı telefona indir. '
+            'Wi-Fi\'deyken indirmen iyi olur.',
+        'Download the map for places with weak signal. Wi-Fi is best.',
+      );
+    }
+    return CamKutu(
+      key: const ValueKey('cevrimdisi-karti'),
+      dolgu: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.download_for_offline_outlined,
+                color: MolaRenk.altin,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  dil('Çevrimdışı harita', 'Offline map'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            yazi,
+            key: const ValueKey('cevrimdisi-yazisi'),
+            style: const TextStyle(color: MolaRenk.metinIkincil),
+          ),
+          if (o != null) ...[
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: o,
+                minHeight: 6,
+                color: MolaRenk.altin,
+                backgroundColor: MolaRenk.yuzeyAcik,
+              ),
+            ),
+          ] else if (d != null) ...[
+            const SizedBox(height: 10),
+            if (d.indirildi)
+              Text(
+                dil(
+                  'Yol tarifi ve adres arama yine internet ister; yola '
+                      'çıkmadan açtığın rota internetsiz de sürer.',
+                  'Directions and address search still need internet; a '
+                      'route opened before you set off keeps working.',
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: d.indirildi
+                  ? TextButton(
+                      key: const ValueKey('cevrimdisi-sil'),
+                      onPressed: _sil,
+                      child: Text(dil('Telefondan sil', 'Remove')),
+                    )
+                  : FilledButton.icon(
+                      key: const ValueKey('cevrimdisi-indir'),
+                      onPressed: _indir,
+                      icon: const Icon(Icons.download),
+                      label: Text(dil('İndir', 'Download')),
+                    ),
+            ),
+          ],
+        ],
       ),
     );
   }
