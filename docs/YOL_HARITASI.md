@@ -22,6 +22,34 @@ Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 - ○ Gerçek ses kayıtları (test sonrası)
 - ○ Çevrimdışı harita ve ses
 
+## İlk saha testinden sonra (17 Aralık 2026)
+
+Hızlı düzeltmeler:
+- ○ Alt tuşların altında kalan sayfa ve paneller
+- ○ Paneller tam çekilsin, kapat düğmesi ve geri tuşu çalışsın
+- ○ Arama kutusu dokununca genişlesin, yazı kaybolmasın
+- ○ Yürüyüş rotası noktalı çizgi; aranırken kuş uçuşu çizgi çizilmesin
+- ○ Konum simgesi seçilen tarza göre (yürüyen, bisikletli, scooterlı)
+- ○ Uzun yolda varsayılan toplu taşıma
+- ○ Pinlerde yerin türüne özel simge
+- ○ Eksik yer bildirme: yer haritada seçilsin, türü sorulsun
+
+Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
+- ○ 3B binalar, eğilip dönen harita, daha akıcı çalışma (web sürümünde şimdiki harita kalır)
+- ○ Yeşil renk filtresi kalkar
+- ○ Haritada yalnızca MOLA için değerli olanlar: işletme adları ve simgeleri gizlenir; sokak, semt, park, deniz, bina şekli, metro ve tramvay durakları kalır
+- ○ MOLA'daki yerlerin binaları öne çıkar; diğer binalar sade, tek renk, ayrıntısız kalır
+- ○ Çit içi aydın, dışı sönük
+- ○ Yürüyene göre yollar: ara sokak ve yaya yolları belirgin, otoyollar sönük
+- ○ Tarihi doku vurgusu: surlar, eski çarşılar, tarihi bölge sınırları hafif altın tonla
+- ○ Saate göre ışık: sabah, gün batımı, gece (sonra)
+- ○ Keşfettikçe açılan harita: uğranan sokaklar aydınlanır, gidilmeyenler sisli kalır (sonra)
+- ○ Çevrimdışı harita
+
+Sonraya kalanlar:
+- Pinlerde fotoğraf: tarihi yerlerde kullanımı serbest fotoğraflar; işletme logo ve fotoğrafları için işletmenin izni gerekir
+- Ünlü yapılar için ayrıntılı 3B modeller
+
 ## İncelemeden sonra konuşulacaklar
 
 - Harita ekranının kod olarak parçalara bölünmesi
