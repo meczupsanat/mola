@@ -95,7 +95,12 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  16,
+                  20,
+                  32 + MediaQuery.viewPaddingOf(context).bottom,
+                ),
                 sliver: SliverList.list(
                   children: [
                     _Dalga(caliyor: caliyor, ilerleme: _ilerleme()),

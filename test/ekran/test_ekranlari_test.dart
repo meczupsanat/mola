@@ -98,6 +98,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('menu-eksik-yer')));
     await tester.pumpAndSettle();
+    // Önce haritada nokta seçilir.
+    expect(find.byKey(const ValueKey('nokta-sec-bilgi')), findsOneWidget);
+    expect(find.text('Eksik yeri nişangâhın altına getir.'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('noktayi-sec')));
+    await tester.pumpAndSettle();
     // Adı boşken kaydedilmez.
     await tester.tap(find.byKey(const ValueKey('geri-bildirim-kaydet')));
     await tester.pump();
@@ -110,6 +115,8 @@ void main() {
       find.byKey(const ValueKey('geri-bildirim-notu')),
       'İslahiye yolunda',
     );
+    await tester.tap(find.byKey(const ValueKey('eksik-tur-muze')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('geri-bildirim-kaydet')));
     await tester.pumpAndSettle();
     final b = notlar.bildirimler.single;
@@ -126,7 +133,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('test-gonder')));
     await tester.pump();
     expect(paylasilan.single, contains('Yesemek Açık Hava Müzesi'));
-    expect(paylasilan.single, contains('"İslahiye yolunda"'));
+    expect(paylasilan.single, contains('[Müze] İslahiye yolunda'));
   });
 
   testWidgets('menüden Favorilerim ve Radarım açılır, yer çıkarılır', (

@@ -6,13 +6,13 @@ import '../model/alerjen.dart';
 import '../servis/alerjen.dart';
 import '../tema.dart';
 import '../veri/yemekler.dart';
+import 'panel.dart';
 
 /// "Hassasiyetlerim": kullanıcı alerjenlerini seçer. Seçim yalnız bu
 /// telefonda kalır; öneriler ve yemek kartları buna göre konuşur.
 Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
+  return molaPaneliAc<void>(
+    context,
     backgroundColor: MolaRenk.yuzey,
     builder: (ctx) => SafeArea(
       child: ListenableBuilder(

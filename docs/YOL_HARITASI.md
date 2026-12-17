@@ -25,14 +25,14 @@ Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 ## İlk saha testinden sonra (17 Aralık 2026)
 
 Hızlı düzeltmeler:
-- ○ Alt tuşların altında kalan sayfa ve paneller
-- ○ Paneller tam çekilsin; menüden açılan panelde geri oku menüye dönsün, telefonun geri tuşu da menüye dönsün
-- ○ Arama kutusu dokununca genişlesin, yazı kaybolmasın
-- ○ Yürüyüş rotası noktalı çizgi; aranırken kuş uçuşu çizgi çizilmesin
-- ○ Konum simgesi seçilen tarza göre (yürüyen, bisikletli, scooterlı)
-- ○ Uzun yolda varsayılan toplu taşıma
-- ○ Pinlerde yerin türüne özel simge
-- ○ Eksik yer bildirme: yer haritada seçilsin, türü sorulsun
+- ✓ Alt tuşların altında kalan sayfa ve paneller
+- ✓ Paneller tam çekilsin; menüden açılan panelde geri oku menüye dönsün, telefonun geri tuşu da menüye dönsün
+- ✓ Arama kutusu dokununca genişlesin, yazı kaybolmasın
+- ✓ Yürüyüş rotası noktalı çizgi; aranırken kuş uçuşu çizgi çizilmesin
+- ✓ Konum simgesi seçilen tarza göre (yürüyen, bisikletli, scooterlı)
+- ✓ Uzun yolda varsayılan toplu taşıma
+- ✓ Pinlerde yerin türüne özel simge
+- ✓ Eksik yer bildirme: yer haritada seçilsin, türü sorulsun
 
 Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ○ 3B binalar, eğilip dönen harita, daha akıcı çalışma (web sürümünde şimdiki harita kalır)

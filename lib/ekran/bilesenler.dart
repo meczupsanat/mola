@@ -18,6 +18,58 @@ IconData turIkonu(MekanTuru t) => switch (t) {
   MekanTuru.molaNoktasi => Icons.local_cafe_outlined,
 };
 
+/// Pinde yerin kendi türünü anlatan simge: cami, kilise, han, hamam,
+/// sarnıç, kebapçı... Adından çıkarılır; bulunamazsa genel tür simgesi.
+IconData mekanSimgesi(Mekan m) {
+  final ad = m.ad.toLowerCase();
+  bool var_(List<String> kelimeler) => kelimeler.any(ad.contains);
+  if (m.tur == MekanTuru.muze) {
+    if (var_(['hamam'])) return Icons.hot_tub;
+    if (var_(['mutfak', 'peynir', 'sabun'])) return Icons.restaurant_menu;
+    if (var_(['oyun', 'oyuncak'])) return Icons.toys_outlined;
+    if (var_(['para'])) return Icons.payments_outlined;
+    if (var_(['mozaik', 'arkeoloji', 'cam eser'])) return Icons.museum;
+    return Icons.museum_outlined;
+  }
+  if (m.tur == MekanTuru.molaNoktasi) {
+    if (var_(['kahve', 'kurukahveci'])) return Icons.coffee;
+    if (var_(['baklava', 'güllüoğlu', 'katmer', 'tatlı'])) {
+      return Icons.cake_outlined;
+    }
+    if (var_(['boza'])) return Icons.local_drink_outlined;
+    if (var_(['müze', 'msm', 'mutfak sanat'])) return Icons.museum_outlined;
+    if (var_([
+      'kebap',
+      'lahmacun',
+      'ciğer',
+      'lokanta',
+      'mutfağı',
+      'usta',
+      'firik',
+      'havara',
+      'yeri',
+      'çağdaş',
+    ])) {
+      return Icons.restaurant;
+    }
+    return Icons.local_cafe_outlined;
+  }
+  if (var_(['sinagog', 'havra'])) return Icons.synagogue;
+  if (var_(['kilise', 'kariye'])) return Icons.church;
+  if (var_(['cami', 'mescid', 'ayasofya'])) return Icons.mosque;
+  if (var_(['kale', 'kastel', 'sur '])) return Icons.castle;
+  if (var_(['hamam'])) return Icons.hot_tub;
+  if (var_(['sarnıç', 'su kemeri', 'çeşme'])) return Icons.water_drop_outlined;
+  if (var_(['han', 'bedesten', 'çarşı', 'pazar'])) return Icons.storefront;
+  if (var_(['saray', 'konak', 'kona'])) return Icons.villa_outlined;
+  if (var_(['medrese', 'mektep', 'okul', 'kütüphane'])) {
+    return Icons.local_library_outlined;
+  }
+  if (var_(['abide', 'sütun', 'meydan'])) return Icons.account_balance;
+  if (var_(['gar'])) return Icons.train_outlined;
+  return turIkonu(m.tur);
+}
+
 /// Haritanın üstünde duran, arkasını hafifçe bulanıklaştıran cam yüzey.
 class CamKutu extends StatelessWidget {
   const CamKutu({
@@ -73,9 +125,13 @@ class MolaPini extends StatelessWidget {
     required this.tur,
     this.secili = false,
     this.adet = 1,
+    this.simge,
   });
 
   final MekanTuru tur;
+
+  /// Yerin kendi simgesi ([mekanSimgesi]); boşsa tür simgesi.
+  final IconData? simge;
   final bool secili;
 
   /// Bu pinde toplanan yer sayısı; 1'den büyükse köşede yazar.
@@ -120,7 +176,7 @@ class MolaPini extends StatelessWidget {
                         color: renk,
                       ),
                       child: Icon(
-                        turIkonu(tur),
+                        simge ?? turIkonu(tur),
                         size: 16,
                         color: MolaRenk.zemin,
                       ),
@@ -188,8 +244,11 @@ class _UcBoyayici extends CustomPainter {
 /// Kullanıcının konumu: ortada parlak nokta, çevresinde nabız gibi
 /// genişleyen halka. Testlerde [canli] kapalıdır.
 class NabizNokta extends StatefulWidget {
-  const NabizNokta({super.key, this.canli = true});
+  const NabizNokta({super.key, this.canli = true, this.simge});
   final bool canli;
+
+  /// Rota varken nokta yerine ulaşım simgesi (yürüyen, bisiklet, scooter).
+  final IconData? simge;
 
   @override
   State<NabizNokta> createState() => _NabizNoktaState();
@@ -232,16 +291,27 @@ class _NabizNoktaState extends State<NabizNokta>
               ),
             ),
             Container(
-              width: 18,
-              height: 18,
+              width: widget.simge == null ? 18 : 32,
+              height: widget.simge == null ? 18 : 32,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: MolaRenk.zumrut,
-                border: Border.all(color: MolaRenk.metin, width: 3),
+                border: Border.all(
+                  color: MolaRenk.metin,
+                  width: widget.simge == null ? 3 : 2,
+                ),
                 boxShadow: const [
                   BoxShadow(color: MolaRenk.zumrut, blurRadius: 10),
                 ],
               ),
+              child: widget.simge == null
+                  ? null
+                  : Icon(
+                      widget.simge,
+                      key: const ValueKey('konum-simgesi'),
+                      size: 20,
+                      color: MolaRenk.metin,
+                    ),
             ),
           ],
         );

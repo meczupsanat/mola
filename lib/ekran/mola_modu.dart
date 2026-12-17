@@ -83,7 +83,7 @@ class _MolaModuEkraniState extends State<MolaModuEkrani> {
                   24,
                   MediaQuery.paddingOf(context).top + kToolbarHeight + 24,
                   24,
-                  24,
+                  24 + MediaQuery.viewPaddingOf(context).bottom,
                 ),
                 children: [
                   const Icon(

@@ -13,6 +13,7 @@ import 'bilesenler.dart';
 import 'mekan_detay.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
+import 'panel.dart';
 
 /// Pine dokununca alttan açılan, sürüklenebilir önizleme kartı.
 Future<void> mekanPaneliAc(
@@ -26,14 +27,13 @@ Future<void> mekanPaneliAc(
   VoidCallback? sonrakiyeGit,
   TestNotlari? testNotlari,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
+  return molaPaneliAc<void>(
+    context,
     builder: (_) => DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.46,
       minChildSize: 0.25,
-      maxChildSize: 0.9,
+      maxChildSize: 1,
       builder: (ctx, kaydirma) => MekanPaneli(
         mekan: mekan,
         metre: metre,

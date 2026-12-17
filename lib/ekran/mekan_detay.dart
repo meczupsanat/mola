@@ -82,7 +82,12 @@ class MekanDetayEkrani extends StatelessWidget {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(22, 8, 22, 32),
+                padding: EdgeInsets.fromLTRB(
+                  22,
+                  8,
+                  22,
+                  32 + MediaQuery.viewPaddingOf(context).bottom,
+                ),
                 sliver: SliverList.list(
                   children: [
                     Row(

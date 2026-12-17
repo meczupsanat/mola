@@ -7,6 +7,7 @@ import '../model/mekan.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import '../dil.dart';
+import 'panel.dart';
 
 /// Test notlarını telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
 typedef Paylasici = Future<void> Function(String metin);
@@ -20,6 +21,14 @@ Future<void> cihazdaPaylas(String metin) async {
   );
 }
 
+/// Eksik yer bildirirken seçilen türler.
+List<(String, String)> get eksikYerTurleri => [
+  ('tarihi', dil('Tarihi yer', 'Historic site')),
+  ('muze', dil('Müze', 'Museum')),
+  ('mola', dil('Yeme içme', 'Food and drink')),
+  ('baska', dil('Başka', 'Other')),
+];
+
 /// Bir yer ya da eksik bir yer için kısa geri bildirim penceresi.
 Future<bool> geriBildirimAc(
   BuildContext context, {
@@ -32,10 +41,11 @@ Future<bool> geriBildirimAc(
   final sonuc = await showDialog<(String, String)>(
     context: context,
     builder: (_) => DenetimliPencere(
-      ilkler: const ['', ''],
+      ilkler: const ['', '', ''],
       kur: (ctx, d) {
         final adAlani = d[0];
         final notAlani = d[1];
+        final turAlani = d[2];
         return AlertDialog(
           backgroundColor: MolaRenk.yuzey,
           title: Text(
@@ -51,9 +61,9 @@ Future<bool> geriBildirimAc(
                 Text(
                   eksik
                       ? dil(
-                          'Haritada olması gereken bir yer mi var? Adını yaz; '
-                              'şu an baktığın nokta da notla birlikte kaydedilir.',
-                          'Is there a place that should be on the map? Write its name; the spot you are looking at is saved with the note.',
+                          'Seçtiğin noktadaki yerin adını yaz ve ne tür bir '
+                              'yer olduğunu seç.',
+                          'Write the name of the place at the spot you picked and choose what kind of place it is.',
                         )
                       : dil(
                           '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
@@ -71,6 +81,23 @@ Future<bool> geriBildirimAc(
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
                       labelText: dil('Yerin adı', 'Name of the place'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  ListenableBuilder(
+                    listenable: turAlani,
+                    builder: (ctx, _) => Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (final (anahtar, etiket) in eksikYerTurleri)
+                          ChoiceChip(
+                            key: ValueKey('eksik-tur-$anahtar'),
+                            label: Text(etiket),
+                            selected: turAlani.text == etiket,
+                            onSelected: (_) => turAlani.text = etiket,
+                          ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -100,7 +127,14 @@ Future<bool> geriBildirimAc(
               key: const ValueKey('geri-bildirim-kaydet'),
               onPressed: () {
                 if (eksik && adAlani.text.trim().isEmpty) return;
-                Navigator.of(ctx).pop((adAlani.text.trim(), notAlani.text));
+                final turu = turAlani.text;
+                final not = notAlani.text.trim();
+                Navigator.of(ctx).pop((
+                  adAlani.text.trim(),
+                  eksik && turu.isNotEmpty
+                      ? (not.isEmpty ? '[$turu]' : '[$turu] $not')
+                      : notAlani.text,
+                ));
               },
               child: Text(dil('Kaydet', 'Save')),
             ),
@@ -208,9 +242,15 @@ Future<void> menuAc(
   VoidCallback? sehirAc,
   bool takipDuraklatildi = false,
   VoidCallback? takipDegistir,
+  VoidCallback? geriDon,
+  VoidCallback? eksikYerSec,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
+  void isaretle() {
+    if (geriDon != null) MenuDonusu.isaretle(geriDon);
+  }
+
+  return molaPaneliAc<void>(
+    context,
     backgroundColor: MolaRenk.yuzey,
     builder: (ctx) => SafeArea(
       child: SingleChildScrollView(
@@ -232,6 +272,7 @@ Future<void> menuAc(
                       ),
                 onTap: () {
                   Navigator.of(ctx).pop();
+                  isaretle();
                   puanlarAc();
                 },
               ),
@@ -248,6 +289,7 @@ Future<void> menuAc(
                 ),
                 onTap: () {
                   Navigator.of(ctx).pop();
+                  isaretle();
                   sehirAc();
                 },
               ),
@@ -261,6 +303,7 @@ Future<void> menuAc(
                 subtitle: Text(dil('Kaydettiğin yerler', 'Places you saved')),
                 onTap: () {
                   Navigator.of(ctx).pop();
+                  isaretle();
                   listelerimAc();
                 },
               ),
@@ -277,6 +320,7 @@ Future<void> menuAc(
                 ),
                 onTap: () {
                   Navigator.of(ctx).pop();
+                  isaretle();
                   gizlenenlerAc();
                 },
               ),
@@ -293,6 +337,7 @@ Future<void> menuAc(
                 ),
                 onTap: () {
                   Navigator.of(ctx).pop();
+                  isaretle();
                   hassasiyetAc();
                 },
               ),
@@ -309,6 +354,7 @@ Future<void> menuAc(
                 ),
                 onTap: () {
                   Navigator.of(ctx).pop();
+                  isaretle();
                   havaAc();
                 },
               ),
@@ -356,6 +402,10 @@ Future<void> menuAc(
               ),
               onTap: () {
                 Navigator.of(ctx).pop();
+                if (eksikYerSec != null) {
+                  eksikYerSec();
+                  return;
+                }
                 geriBildirimAc(
                   context,
                   testNotlari: testNotlari,
@@ -376,7 +426,9 @@ Future<void> menuAc(
               ),
               onTap: () {
                 Navigator.of(ctx).pop();
-                Navigator.of(context).push(
+                isaretle();
+                molaSayfasiAc(
+                  context,
                   MaterialPageRoute<void>(
                     builder: (_) => TestNotlariEkrani(
                       testNotlari: testNotlari,
@@ -412,7 +464,9 @@ Future<void> menuAc(
               ),
               onTap: () {
                 Navigator.of(ctx).pop();
-                Navigator.of(context).push(
+                isaretle();
+                molaSayfasiAc(
+                  context,
                   MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()),
                 );
               },
@@ -503,7 +557,12 @@ class TestNotlariEkrani extends StatelessWidget {
           final kalkis = testNotlari.kalkisOrani;
           final oneri = testNotlari.oneriOrani;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 96),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              12,
+              20,
+              96 + MediaQuery.viewPaddingOf(context).bottom,
+            ),
             children: [
               Text(
                 dil(
@@ -675,7 +734,12 @@ class GizlilikEkrani extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(dil('Gizlilik', 'Privacy'))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          8,
+          20,
+          32 + MediaQuery.viewPaddingOf(context).bottom,
+        ),
         children: [
           for (final (ikon, baslik, metin) in maddeler)
             Padding(

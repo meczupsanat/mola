@@ -39,6 +39,7 @@ import 'sesli_kapsul.dart';
 import 'tanitim.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
+import 'panel.dart';
 
 /// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
 class RotaHedefi {
@@ -183,6 +184,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   final _karo = HaritaKaynagi.sec();
   final _tetik = SesliTetik();
   final _arama = TextEditingController();
+  final _aramaOdak = FocusNode();
   StreamSubscription<LatLng>? _akis;
 
   /// Oturulurken ya da molada konum seyrek okunur.
@@ -255,6 +257,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   UlasimTuru _ulasim = UlasimTuru.yuruyus;
   bool _yolAraniyor = false;
 
+  /// Hedef uzaksa ilk önce toplu taşıma önerilir; yürüme yolu kullanıcı
+  /// bir ulaşım seçince aranır.
+  bool _uzunOneri = false;
+
   /// Başka bir harita uygulamasıyla gidilen hedef; yaklaşınca bir kez haber
   /// verilir, sonra boşalır.
   RotaHedefi? _varisBekleyen;
@@ -310,10 +316,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Kullanıcı haritada bir nokta seçmek üzere mi.
   bool _noktaSeciliyor = false;
 
+  /// Nişangâh eksik yer bildirmek için açıldı; seçilen nokta konum olmaz.
+  bool _eksikYerIcin = false;
+
   /// Çitin merkezi: elle seçilen nokta, yoksa gerçek konum.
   LatLng? get _merkez => _elleNokta ?? _konum;
 
   bool get _aramaVar => _arama.text.trim().isNotEmpty;
+
+  /// Arama kutusuna dokununca ya da içinde yazı varken kutu bütün satırı
+  /// kaplar; menü ve mola düğmeleri o sırada çekilir.
+  bool get _aramaGenis => _aramaOdak.hasFocus || _aramaVar;
+
+  void _aramayiKapat() {
+    _arama.clear();
+    _aramaDegisti('');
+    _aramaOdak.unfocus();
+  }
 
   /// Çit: kullanıcının çevresindeki seçili yarıçap. Uzaktan bakarken ya da
   /// arama yapılırken uygulanmaz.
@@ -409,6 +428,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     super.initState();
     uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
+    _aramaOdak.addListener(() {
+      if (mounted) setState(() {});
+    });
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
     widget.mola.addListener(_molaDegisti);
@@ -505,6 +527,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       sehirAc: () => _sehriGoster(_gecerliSehir),
       takipDuraklatildi: _takipDuraklatildi,
       takipDegistir: _takibiDegistir,
+      geriDon: _menuyuAc,
+      eksikYerSec: () => setState(() {
+        _noktaSeciliyor = true;
+        _eksikYerIcin = true;
+      }),
       tanitimiAc: widget.tanitimVar
           ? () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -1058,8 +1085,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final saatler = _hava;
     final not = saatler == null ? null : hazirlikNotu(saatler, _simdi());
     final anlik = saatler == null ? null : simdikiHava(saatler, _simdi());
-    showModalBottomSheet<void>(
-      context: context,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
@@ -1154,9 +1181,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Favorilerim ve Radarım: kaydedilen yerler, yakından uzağa.
   void _listelerimiGoster() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => ListenableBuilder(
         listenable: widget.listelerim,
         builder: (ctx, _) {
@@ -1292,9 +1318,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     required List<Mekan> liste,
     required LatLng capa,
   }) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
@@ -1381,9 +1406,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _puanlariGoster() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => PuanlarimSayfasi(puanlar: _puanlar),
     );
   }
@@ -1626,12 +1650,29 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _noktaSecmeyeBasla() {
-    setState(() => _noktaSeciliyor = true);
+    setState(() {
+      _noktaSeciliyor = true;
+      _eksikYerIcin = false;
+    });
   }
 
-  /// Haritanın ortasındaki nişangâhın gösterdiği yeri konum sayar.
+  /// Haritanın ortasındaki nişangâhın gösterdiği yeri konum sayar; eksik
+  /// yer bildiriliyorsa o noktayı bildirime koyar.
   void _noktayiSec() {
     final p = _harita.camera.center;
+    if (_eksikYerIcin) {
+      setState(() {
+        _noktaSeciliyor = false;
+        _eksikYerIcin = false;
+      });
+      geriBildirimAc(
+        context,
+        testNotlari: _testNotlari,
+        tur: GeriBildirimTuru.eksikYer,
+        konum: p,
+      );
+      return;
+    }
     setState(() {
       _elleNokta = p;
       _gozAtilan = null;
@@ -1655,9 +1696,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Kategori seçimi: dokununca seçilir ve sayfa kapanır.
   void _filtreyiGoster() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -1703,9 +1743,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Çit: mesafe seçimi, haritada nokta seçme ve uzaktan göz atma.
   void _cevreyiGoster() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    molaPaneliAc<void>(
+      context,
       builder: (context) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -1876,8 +1915,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _gozAtilan ?? bolgeBul(_bolgeler, _merkez) ?? _bolge;
 
   void _sehriGoster(PilotBolge sehir) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    molaSayfasiAc(
+      context,
+      MaterialPageRoute<bool>(
         builder: (_) => SehirEkrani(
           sehir: sehir,
           mekanlar: [
@@ -1898,9 +1938,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _rotamiGoster() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => ListenableBuilder(
         listenable: widget.listelerim,
         builder: (ctx, _) {
@@ -2007,8 +2046,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _gizlenenleriGoster() {
-    showModalBottomSheet<void>(
-      context: context,
+    molaPaneliAc<void>(
+      context,
       builder: (ctx) => ListenableBuilder(
         listenable: widget.listelerim,
         builder: (ctx, _) {
@@ -2060,8 +2099,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   Future<void> _kumeSecimiAc(Kume<YakinMekan> k) async {
-    final secilen = await showModalBottomSheet<YakinMekan>(
-      context: context,
+    final secilen = await molaPaneliAc<YakinMekan>(
+      context,
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -2118,19 +2157,26 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (mounted) setState(() => _seciliId = null);
   }
 
-  /// Hedefe yol tarifi ister; gelene kadar düz çizgi görünür.
+  /// Hedefe yol tarifi ister. Yol aranırken çizgi çizilmez; yol
+  /// bulunamazsa kuş uçuşu kesik çizgi görünür.
   Future<void> _rotayaBasla(RotaHedefi hedef, {UlasimTuru? tur}) async {
     _oneriRotasiBasladi(hedef);
     final servis = widget.yolServisi;
     final baslangic = _merkez;
+    final uzun =
+        tur == null &&
+        widget.haritaDevri != null &&
+        baslangic != null &&
+        metreArasi(baslangic, hedef.konum) > uzunYolMetresi;
     setState(() {
       _rotaHedefi = hedef;
       _secilenAdres = null;
       if (tur != null) _ulasim = tur;
       _yol = null;
-      _yolAraniyor = servis != null && baslangic != null;
+      _uzunOneri = uzun;
+      _yolAraniyor = !uzun && servis != null && baslangic != null;
     });
-    if (servis == null || baslangic == null) return;
+    if (uzun || servis == null || baslangic == null) return;
     final istenen = _ulasim;
     final yol = await servis.yolBul(baslangic, hedef.konum, istenen);
     if (!mounted || _rotaHedefi != hedef || _ulasim != istenen) return;
@@ -2153,6 +2199,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _rotaHedefi = null;
     _yol = null;
     _yolAraniyor = false;
+    _uzunOneri = false;
     _varisBekleyen = null;
     _rotaYuruyusu = null;
     _durak = 0;
@@ -2194,6 +2241,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   Future<void> _molaSonucunaGit(Mekan m) async {
+    _aramaOdak.unfocus();
     FocusScope.of(context).unfocus();
     setState(() {
       _arama.clear();
@@ -2206,6 +2254,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _adresSec(Adres a) {
+    _aramaOdak.unfocus();
     FocusScope.of(context).unfocus();
     setState(() {
       _secilenAdres = a;
@@ -2229,6 +2278,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _dakika?.cancel();
     _akis?.cancel();
     _arama.dispose();
+    _aramaOdak.dispose();
     super.dispose();
   }
 
@@ -2271,6 +2321,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final cevreBos =
         !_uzaktan && !_aramaVar && rota == null && cevredekiler.isEmpty;
     final ust = MediaQuery.paddingOf(context).top;
+    final alt = MediaQuery.viewPaddingOf(context).bottom;
     return Scaffold(
       body: Stack(
         children: [
@@ -2312,7 +2363,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           strokeWidth: 3,
                           pattern: StrokePattern.dashed(segments: const [6, 8]),
                         ),
-                      if (_yol != null)
+                      // Yürüyüş yolu noktalı, bisiklet ve scooter düz
+                      // çizgiyle; yol aranırken çizgi çizilmez.
+                      if (_yol != null && _ulasim == UlasimTuru.yuruyus)
+                        Polyline(
+                          points: rotaCizgisi,
+                          color: MolaRenk.altin,
+                          strokeWidth: 6,
+                          pattern: const StrokePattern.dotted(
+                            spacingFactor: 1.6,
+                          ),
+                        )
+                      else if (_yol != null)
                         Polyline(
                           points: rotaCizgisi,
                           color: MolaRenk.altin,
@@ -2320,7 +2382,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           borderColor: MolaRenk.zemin,
                           borderStrokeWidth: 2,
                         )
-                      else
+                      else if (!_yolAraniyor)
                         Polyline(
                           points: rotaCizgisi,
                           color: MolaRenk.altin,
@@ -2383,6 +2445,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     tur: k.bas.mekan.tur,
                                     secili: _seciliId == k.bas.mekan.id,
                                     adet: k.uyeler.length,
+                                    simge: mekanSimgesi(k.bas.mekan),
                                   ),
                                 ),
                                 // Kümedeki öbür yerler için görünmez işaret;
@@ -2404,7 +2467,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         height: 60,
                         child: Semantics(
                           label: dil('Bulunduğun yer', 'Your location'),
-                          child: NabizNokta(canli: widget.canli),
+                          child: NabizNokta(
+                            canli: widget.canli,
+                            simge: rota != null && !_uzunOneri
+                                ? ulasimIkonu(_ulasim)
+                                : null,
+                          ),
                         ),
                       ),
                     if (_secilenAdres != null)
@@ -2535,6 +2603,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   mola: widget.mola,
                   molaAc: _molaModunuAc,
                   menuAc: _menuyuAc,
+                  genis: _aramaGenis,
                   arama: Row(
                     children: [
                       Expanded(
@@ -2544,6 +2613,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           child: TextField(
                             key: const ValueKey('arama'),
                             controller: _arama,
+                            focusNode: _aramaOdak,
+                            textInputAction: TextInputAction.search,
                             onChanged: _aramaDegisti,
                             style: const TextStyle(color: MolaRenk.metin),
                             decoration: InputDecoration(
@@ -2557,10 +2628,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 color: MolaRenk.metinIkincil,
                               ),
                               border: InputBorder.none,
-                              prefixIcon: const Icon(
-                                Icons.search,
-                                color: MolaRenk.altin,
-                              ),
+                              prefixIcon: _aramaGenis
+                                  ? IconButton(
+                                      key: const ValueKey('arama-kapat'),
+                                      tooltip: dil(
+                                        'Aramayı kapat',
+                                        'Close search',
+                                      ),
+                                      icon: const Icon(
+                                        Icons.arrow_back,
+                                        color: MolaRenk.altin,
+                                      ),
+                                      onPressed: _aramayiKapat,
+                                    )
+                                  : const Icon(
+                                      Icons.search,
+                                      color: MolaRenk.altin,
+                                    ),
                               suffixIcon: _aramaVar
                                   ? IconButton(
                                       tooltip: dil(
@@ -2714,22 +2798,33 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              dil(
-                                'Haritayı kaydır, nişangâhı istediğin yere '
-                                    'getir.',
-                                'Move the map to bring the crosshair where you want.',
-                              ),
+                              _eksikYerIcin
+                                  ? dil(
+                                      'Eksik yeri nişangâhın altına getir.',
+                                      'Bring the missing place under the crosshair.',
+                                    )
+                                  : dil(
+                                      'Haritayı kaydır, nişangâhı istediğin '
+                                          'yere getir.',
+                                      'Move the map to bring the crosshair where you want.',
+                                    ),
                             ),
                           ),
                           TextButton(
-                            onPressed: () =>
-                                setState(() => _noktaSeciliyor = false),
+                            onPressed: () => setState(() {
+                              _noktaSeciliyor = false;
+                              _eksikYerIcin = false;
+                            }),
                             child: Text(dil('Vazgeç', 'Cancel')),
                           ),
                           FilledButton(
                             key: const ValueKey('noktayi-sec'),
                             onPressed: _noktayiSec,
-                            child: Text(dil('Burayı seç', 'Pick this spot')),
+                            child: Text(
+                              _eksikYerIcin
+                                  ? dil('Burası', 'Here')
+                                  : dil('Burayı seç', 'Pick this spot'),
+                            ),
                           ),
                         ],
                       ),
@@ -2845,7 +2940,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           Positioned(
             left: 12,
             right: 12,
-            bottom: 20,
+            bottom: 20 + alt,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -2875,6 +2970,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     kusUcusu: metreArasi(rotaBaslangici, rota.konum),
                     yol: _yol,
                     araniyor: _yolAraniyor,
+                    uzunOneri: _uzunOneri,
                     ulasim: _ulasim,
                     ulasimSec: widget.yolServisi == null
                         ? null
@@ -2931,6 +3027,7 @@ class _UstSerit extends StatelessWidget {
     required this.molaAc,
     required this.menuAc,
     required this.arama,
+    this.genis = false,
   });
 
   final MolaKontrol mola;
@@ -2938,8 +3035,15 @@ class _UstSerit extends StatelessWidget {
   final VoidCallback menuAc;
   final Widget arama;
 
+  /// Arama açıkken kutu bütün satırı kaplar.
+  final bool genis;
+
   @override
   Widget build(BuildContext context) {
+    // Arama kutusu iki durumda da aynı anahtarla aynı satırda kalır;
+    // böylece genişlerken klavye kapanmaz ve yazılan silinmez.
+    final kutu = Expanded(key: const ValueKey('arama-yeri'), child: arama);
+    if (genis) return Row(children: [kutu]);
     return Row(
       children: [
         CamKutu(
@@ -2969,7 +3073,7 @@ class _UstSerit extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Expanded(child: arama),
+        kutu,
         const SizedBox(width: 8),
         ListenableBuilder(
           listenable: mola,
@@ -3161,7 +3265,11 @@ class _RotaKarti extends StatelessWidget {
     required this.kapat,
     this.durakBilgisi,
     this.sonrakiDurak,
+    this.uzunOneri = false,
   });
+
+  /// Hedef uzak: önce toplu taşıma önerilir, yürüme yolu aranmadı.
+  final bool uzunOneri;
 
   /// Rotam yürünüyorsa "Rotam · durak 2/5".
   final String? durakBilgisi;
@@ -3201,6 +3309,11 @@ class _RotaKarti extends StatelessWidget {
       );
     } else if (araniyor) {
       bilgi = dil('Yol aranıyor…', 'Finding a route…');
+    } else if (uzunOneri) {
+      bilgi = dil(
+        'Kuş uçuşu ${mesafeYazisi(kusUcusu)} · yürümek için uzun bir yol',
+        '${mesafeYazisi(kusUcusu)} as the crow flies · a long way to walk',
+      );
     } else {
       bilgi = dil(
         'Kuş uçuşu ${mesafeYazisi(kusUcusu)} · yaklaşık '
@@ -3217,7 +3330,11 @@ class _RotaKarti extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(ulasimIkonu(ulasim), color: MolaRenk.altin, size: 30),
+              Icon(
+                uzunOneri ? Icons.directions_bus : ulasimIkonu(ulasim),
+                color: MolaRenk.altin,
+                size: 30,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -3262,7 +3379,7 @@ class _RotaKarti extends StatelessWidget {
                     visualDensity: VisualDensity.compact,
                     avatar: Icon(ulasimIkonu(t), size: 16),
                     label: Text(t.etiket),
-                    selected: ulasim == t,
+                    selected: !uzunOneri && ulasim == t,
                     onSelected: (_) => ulasimSec!(t),
                   ),
               ],
@@ -3308,7 +3425,29 @@ class _RotaKarti extends StatelessWidget {
               ),
             ),
           ],
-          if (disHaritaya != null) ...[
+          if (disHaritaya != null && uzunOneri) ...[
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                key: const ValueKey('uzun-toplu'),
+                onPressed: () => disHaritaya!(DisUlasim.toplu),
+                icon: const Icon(Icons.directions_bus),
+                label: Text(
+                  dil('Toplu taşımayla git', 'Go by public transport'),
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const ValueKey('uzun-araba'),
+                onPressed: () => disHaritaya!(DisUlasim.araba),
+                icon: const Icon(Icons.directions_car, size: 18),
+                label: Text(dil('Arabayla git', 'Go by car')),
+              ),
+            ),
+          ] else if (disHaritaya != null) ...[
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,

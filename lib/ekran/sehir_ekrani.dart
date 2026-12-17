@@ -94,7 +94,7 @@ class SehirEkrani extends StatelessWidget {
     }
     listelerim.rotaSirasi(ids);
     if (!context.mounted) return;
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(true);
     rotayiAl();
   }
 
@@ -120,7 +120,12 @@ class SehirEkrani extends StatelessWidget {
           };
           return ListView(
             key: const ValueKey('sehir-sayfasi'),
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              4,
+              20,
+              32 + MediaQuery.viewPaddingOf(context).bottom,
+            ),
             children: [
               Text(
                 buyukHarf(sehir.aciklamaYazisi),

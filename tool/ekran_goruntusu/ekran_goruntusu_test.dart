@@ -102,7 +102,9 @@ void main() {
   void telefon(WidgetTester t) {
     t.view.physicalSize = const Size(1080, 2400);
     t.view.devicePixelRatio = 2.625;
-    t.view.padding = const FakeViewPadding(top: 63);
+    // Üstte durum çubuğu, altta telefonun geri/ana ekran tuşları.
+    t.view.padding = const FakeViewPadding(top: 63, bottom: 126);
+    t.view.viewPadding = const FakeViewPadding(top: 63, bottom: 126);
     addTearDown(t.view.reset);
   }
 
@@ -541,6 +543,66 @@ void main() {
     await t.tap(find.byKey(const ValueKey('menu-test-notlari')));
     await t.pumpAndSettle();
     await cek(t, '20_test_notlari');
+  });
+
+  testWidgets('31 menüden açılan panel', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu-hassasiyet')));
+    await t.pumpAndSettle();
+    await cek(t, '31_menuden_panel');
+  });
+
+  testWidgets('32 arama açık', (t) async {
+    await uygulama(t, yolServisi: _OrnekYolServisi());
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('arama')));
+    await t.enterText(find.byKey(const ValueKey('arama')), 'Sultanahmet');
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pumpAndSettle();
+    await cek(t, '32_arama_acik');
+  });
+
+  testWidgets('33 uzak hedef', (t) async {
+    await uygulama(
+      t,
+      konum: const LatLng(37.0479, 37.4786),
+      yolServisi: _OrnekYolServisi(),
+    );
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const ValueKey('arama')), 'Gaziantep K');
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('mola-sonuc-gaziantep-kalesi')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Beni oraya götür'));
+    await t.pumpAndSettle();
+    await cek(t, '33_uzak_hedef');
+  });
+
+  testWidgets('34 eksik yer', (t) async {
+    await uygulama(t);
+    await t.pump(const Duration(seconds: 8));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('menu-eksik-yer')));
+    await t.pumpAndSettle();
+    await cek(t, '34_eksik_yer_sec');
+    await t.tap(find.byKey(const ValueKey('noktayi-sec')));
+    await t.pumpAndSettle();
+    await t.enterText(
+      find.byKey(const ValueKey('eksik-yer-adi')),
+      'Naib Hamamı',
+    );
+    await t.tap(find.byKey(const ValueKey('eksik-tur-tarihi')));
+    await t.pumpAndSettle();
+    await cek(t, '35_eksik_yer_form');
   });
 
   testWidgets('21 gizlilik', (t) async {
