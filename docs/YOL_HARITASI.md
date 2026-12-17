@@ -50,6 +50,8 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 Sonraya kalanlar:
 - Pinlerde fotoğraf: tarihi yerlerde kullanımı serbest fotoğraflar; işletme logo ve fotoğrafları için işletmenin izni gerekir
 - Ünlü yapılar için ayrıntılı 3B modeller
+- Fikir, karar proje sahibinde: son 50 metrede telefon kamerasıyla gerçek sokak görüntüsü üzerinde ok ve parlayan MOLA yeri (artırılmış gerçeklik)
+- Fikir, karar proje sahibinde: gerçek görünümlü 3B şehir (fotoğraftan üretilmiş modeller; ücretli, veri ağır)
 
 ## İncelemeden sonra konuşulacaklar
 
