@@ -97,17 +97,27 @@ class MapboxYolServisi implements YolServisi {
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async {
     final q = sorgu.trim();
     if (q.length < 3) return const [];
-    final adres = Uri.https('api.mapbox.com', '/search/geocode/v6/forward', {
+    final ortak = {
       'q': q,
       'language': ingilizceMi ? 'en' : 'tr',
       'limit': '5',
       if (yakin != null) 'proximity': '${yakin.longitude},${yakin.latitude}',
       'access_token': anahtar,
-    });
+    };
+    // Önce Search Box: otogar, havalimanı, cami gibi yerleri de bulur.
+    // Sonuç gelmezse yalnız adres arayan Geocoding'e düşülür.
+    final yerler = await _ara('/search/searchbox/v1/forward', ortak);
+    if (yerler.isNotEmpty) return yerler;
+    return _ara('/search/geocode/v6/forward', ortak);
+  }
+
+  Future<List<Adres>> _ara(String yol, Map<String, String> sorgu) async {
     try {
-      final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
+      final c = await _istemci
+          .get(Uri.https('api.mapbox.com', yol, sorgu))
+          .timeout(const Duration(seconds: 8));
       if (c.statusCode != 200) return const [];
-      return adresleriOku(c.body);
+      return adresleriOku(utf8.decode(c.bodyBytes));
     } catch (_) {
       return const [];
     }
@@ -129,7 +139,7 @@ class MapboxYolServisi implements YolServisi {
     try {
       final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
       if (c.statusCode != 200) return null;
-      final yol = yoluOku(c.body);
+      final yol = yoluOku(utf8.decode(c.bodyBytes));
       if (yol == null || tur.sureCarpani == 1) return yol;
       return Yol(
         noktalar: yol.noktalar,
@@ -142,7 +152,7 @@ class MapboxYolServisi implements YolServisi {
   }
 }
 
-/// Mapbox Geocoding v6 yanıtını okur.
+/// Mapbox Search Box ve Geocoding v6 yanıtlarını okur (ikisi de GeoJSON).
 List<Adres> adresleriOku(String govde) {
   final veri = jsonDecode(govde);
   if (veri is! Map || veri['features'] is! List) return const [];

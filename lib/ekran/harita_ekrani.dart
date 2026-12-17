@@ -3316,8 +3316,18 @@ class _RotaKarti extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  dil('Uzun yol için:', 'For longer trips:'),
-                  style: TextStyle(color: MolaRenk.metinIkincil),
+                  (y?.metre ?? kusUcusu) > uzunYolMetresi
+                      ? dil(
+                          'Bu yol ${ulasim.kisa} için uzun. Daha hızlı:',
+                          'This is a long way. Faster:',
+                        )
+                      : dil('Uzun yol için:', 'For longer trips:'),
+                  key: const ValueKey('uzun-yol'),
+                  style: TextStyle(
+                    color: (y?.metre ?? kusUcusu) > uzunYolMetresi
+                        ? MolaRenk.altin
+                        : MolaRenk.metinIkincil,
+                  ),
                 ),
                 for (final t in DisUlasim.values)
                   Padding(
@@ -3363,6 +3373,9 @@ class _RotaKarti extends StatelessWidget {
     );
   }
 }
+
+/// Bundan uzun yolda araba ve toplu taşıma öne çıkarılır.
+const uzunYolMetresi = 8000.0;
 
 IconData ulasimIkonu(UlasimTuru t) => switch (t) {
   UlasimTuru.yuruyus => Icons.directions_walk,
