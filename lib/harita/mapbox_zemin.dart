@@ -1,0 +1,416 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:latlong2/latlong.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mb;
+import 'package:material_ui/material_ui.dart';
+
+import 'harita_icerigi.dart';
+import 'pin_resmi.dart';
+
+/// Haritanın 3B Mapbox görünümü: telefonda kullanılır.
+///
+/// Zemin Mapbox Standard stilidir: binalar 3B, işletme adları gizli, MOLA
+/// yerlerinin binaları altın renkte. Pinler, çit ve rota [HaritaIcerigi]
+/// tarifinden GeoJSON katmanları olarak çizilir.
+class MapboxZemin extends StatefulWidget {
+  const MapboxZemin({
+    super.key,
+    required this.kamera,
+    required this.baslangic,
+    required this.yakinlik,
+    required this.icerik,
+    required this.gorunumler,
+    required this.pineDokunuldu,
+    required this.kameraDegisti,
+    this.altinBinalar = const [],
+  });
+
+  final MapboxKamera kamera;
+  final LatLng baslangic;
+
+  /// Uygulamanın (flutter_map ölçeğindeki) yakınlığı.
+  final double yakinlik;
+  final HaritaIcerigi icerik;
+
+  /// İçerikte geçen pin resimlerinin anahtardan görünüme eşlemesi.
+  final Map<String, PinGorunumu> gorunumler;
+  final void Function(String id) pineDokunuldu;
+  final void Function(LatLng merkez, double yakinlik) kameraDegisti;
+
+  /// Binası altın renkte vurgulanacak MOLA yerleri.
+  final List<LatLng> altinBinalar;
+
+  @override
+  State<MapboxZemin> createState() => _MapboxZeminState();
+}
+
+/// Harita ekranının kamerayı yönettiği nesne; iki harita motoru için de
+/// aynı üç iş: taşı, sığdır, ortayı söyle.
+class MapboxKamera {
+  mb.MapboxMap? _harita;
+  LatLng? _merkez;
+  double? _yakinlik;
+
+  LatLng? get merkez => _merkez;
+  double? get yakinlik => _yakinlik;
+
+  /// 3B görünümde eğim; çok uzaktan bakarken düzleşir.
+  static double egim(double uygulamaYakinlik) =>
+      uygulamaYakinlik >= 15 ? 50 : (uygulamaYakinlik >= 13 ? 30 : 0);
+
+  Future<void> tasi(LatLng nokta, double yakinlik) async {
+    final h = _harita;
+    if (h == null) return;
+    await h.easeTo(
+      mb.CameraOptions(
+        center: _nokta(nokta),
+        zoom: mapboxYakinligi(yakinlik),
+        pitch: egim(yakinlik),
+      ),
+      mb.MapAnimationOptions(duration: 600),
+    );
+  }
+
+  Future<void> sigdir(
+    List<LatLng> noktalar,
+    EdgeInsets bosluk, {
+    double enFazla = 17,
+  }) async {
+    final h = _harita;
+    if (h == null || noktalar.isEmpty) return;
+    final kamera = await h.cameraForCoordinatesPadding(
+      [for (final p in noktalar) _nokta(p)],
+      mb.CameraOptions(pitch: 0, bearing: 0),
+      mb.MbxEdgeInsets(
+        top: bosluk.top,
+        left: bosluk.left,
+        bottom: bosluk.bottom,
+        right: bosluk.right,
+      ),
+      mapboxYakinligi(enFazla),
+      null,
+    );
+    await h.easeTo(kamera, mb.MapAnimationOptions(duration: 700));
+  }
+}
+
+mb.Point _nokta(LatLng p) =>
+    mb.Point(coordinates: mb.Position(p.longitude, p.latitude));
+
+const _pinKaynagi = 'mola-pin';
+const _isaretKaynagi = 'mola-isaret';
+const _cizgiKaynagi = 'mola-cizgi';
+const _citKaynagi = 'mola-cit';
+const _citDisiKaynagi = 'mola-cit-disi';
+const _pinKatmani = 'mola-pinler';
+
+class _MapboxZeminState extends State<MapboxZemin> {
+  mb.MapboxMap? _harita;
+  bool _stilHazir = false;
+  final _eklenenResimler = <String>{};
+  Timer? _binaZamanlayici;
+  final _altinBinalar = <mb.FeaturesetFeature>[];
+
+  @override
+  void dispose() {
+    _binaZamanlayici?.cancel();
+    widget.kamera._harita = null;
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(MapboxZemin eski) {
+    super.didUpdateWidget(eski);
+    if (_stilHazir) unawaited(_icerigiGuncelle());
+  }
+
+  void _haritaKuruldu(mb.MapboxMap h) {
+    _harita = h;
+    widget.kamera._harita = h;
+    unawaited(
+      h.setCamera(
+        mb.CameraOptions(
+          center: _nokta(widget.baslangic),
+          zoom: mapboxYakinligi(widget.yakinlik),
+          pitch: MapboxKamera.egim(widget.yakinlik),
+        ),
+      ),
+    );
+    // Ölçek çubuğu ve pusula sade dursun; logo ve atıf Mapbox'ın şartı.
+    unawaited(h.scaleBar.updateSettings(mb.ScaleBarSettings(enabled: false)));
+    unawaited(h.compass.updateSettings(mb.CompassSettings(marginTop: 150)));
+    h.addInteraction(
+      mb.TapInteraction(mb.FeaturesetDescriptor(layerId: _pinKatmani), (
+        ozellik,
+        _,
+      ) {
+        final id = ozellik.properties['id'];
+        if (id is String) widget.pineDokunuldu(id);
+      }),
+      interactionID: 'mola-pin-dokunma',
+    );
+  }
+
+  Future<void> _stilYuklendi(mb.StyleLoadedEventData _) async {
+    final h = _harita;
+    if (h == null) return;
+    // Sade harita: işletme adları gizli; sokak, semt, park, su ve
+    // metro/tramvay durakları kalır. Akşam ışığı uygulamanın koyu
+    // zümrüt temasıyla uyumlu.
+    const ayarlar = <String, Object>{
+      'lightPreset': 'night',
+      'showPointOfInterestLabels': false,
+      'showTransitLabels': true,
+      'showPlaceLabels': true,
+      'showRoadLabels': true,
+      'show3dObjects': true,
+      'colorBuildingSelect': '#D4AF37',
+      'colorBuildingHighlight': '#D4AF37',
+    };
+    for (final a in ayarlar.entries) {
+      try {
+        await h.setStyleImportConfigProperty('basemap', a.key, a.value);
+      } catch (_) {
+        // Stilin bu ayarı yoksa harita yine çalışır.
+      }
+    }
+    await _katmanlariKur(h);
+    _stilHazir = true;
+    await _icerigiGuncelle();
+    _binalariVurgula();
+  }
+
+  Future<void> _katmanlariKur(mb.MapboxMap h) async {
+    const bos = '{"type":"FeatureCollection","features":[]}';
+    for (final k in [
+      _citDisiKaynagi,
+      _citKaynagi,
+      _cizgiKaynagi,
+      _pinKaynagi,
+      _isaretKaynagi,
+    ]) {
+      await h.addStyleSource(
+        k,
+        jsonEncode({'type': 'geojson', 'data': jsonDecode(bos)}),
+      );
+    }
+    Future<void> katman(Map<String, Object> tarif) =>
+        h.addStyleLayer(jsonEncode(tarif), null);
+    // Çitin dışı hafifçe kararır, içi aydınlık kalır.
+    await katman({
+      'id': 'mola-cit-disi',
+      'type': 'fill',
+      'source': _citDisiKaynagi,
+      'slot': 'middle',
+      'paint': {'fill-color': '#071A15', 'fill-opacity': 0.38},
+    });
+    await katman({
+      'id': 'mola-cit-ici',
+      'type': 'fill',
+      'source': _citKaynagi,
+      'slot': 'middle',
+      'paint': {
+        'fill-color': '#10B981',
+        'fill-opacity': 0.06,
+        'fill-emissive-strength': 1,
+      },
+    });
+    await katman({
+      'id': 'mola-cit-kenar',
+      'type': 'line',
+      'source': _citKaynagi,
+      'slot': 'middle',
+      'paint': {
+        'line-color': '#D4AF37',
+        'line-opacity': 0.6,
+        'line-width': 1.4,
+        'line-emissive-strength': 1,
+      },
+    });
+    const altin = '#D4AF37';
+    await katman({
+      'id': 'mola-rota-duz',
+      'type': 'line',
+      'source': _cizgiKaynagi,
+      'slot': 'middle',
+      'filter': [
+        '==',
+        ['get', 'desen'],
+        'duz',
+      ],
+      'layout': {'line-cap': 'round', 'line-join': 'round'},
+      'paint': {
+        'line-color': altin,
+        'line-width': 5,
+        'line-emissive-strength': 1,
+      },
+    });
+    await katman({
+      'id': 'mola-rota-noktali',
+      'type': 'line',
+      'source': _cizgiKaynagi,
+      'slot': 'middle',
+      'filter': [
+        '==',
+        ['get', 'desen'],
+        'noktali',
+      ],
+      'layout': {'line-cap': 'round', 'line-join': 'round'},
+      'paint': {
+        'line-color': altin,
+        'line-width': 6,
+        'line-dasharray': [0, 1.8],
+        'line-emissive-strength': 1,
+      },
+    });
+    await katman({
+      'id': 'mola-rota-kesik',
+      'type': 'line',
+      'source': _cizgiKaynagi,
+      'slot': 'middle',
+      'filter': [
+        '==',
+        ['get', 'desen'],
+        'kesik',
+      ],
+      'paint': {
+        'line-color': altin,
+        'line-width': 4,
+        'line-opacity': [
+          'case',
+          ['get', 'soluk'],
+          0.45,
+          1,
+        ],
+        'line-dasharray': [2.5, 2],
+        'line-emissive-strength': 1,
+      },
+    });
+    Map<String, Object> simgeler(String id, String kaynak) => {
+      'id': id,
+      'type': 'symbol',
+      'source': kaynak,
+      'slot': 'top',
+      'layout': {
+        'icon-image': ['get', 'gorsel'],
+        'icon-anchor': 'bottom',
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+        'symbol-sort-key': ['get', 'sira'],
+        'symbol-z-order': 'source',
+      },
+      'paint': {'icon-emissive-strength': 1},
+    };
+    await katman({
+      ...simgeler(_pinKatmani, _pinKaynagi),
+      'paint': {
+        'icon-emissive-strength': 1,
+        'icon-opacity': ['get', 'opaklik'],
+      },
+    });
+    final isaret = simgeler('mola-isaretler', _isaretKaynagi);
+    await katman({
+      ...isaret,
+      'layout': {
+        ...(isaret['layout']! as Map<String, Object>),
+        'icon-anchor': 'center',
+      },
+    });
+  }
+
+  Future<void> _resimleriEkle(mb.MapboxMap h) async {
+    final olcek = MediaQuery.devicePixelRatioOf(context);
+    for (final g in widget.gorunumler.values) {
+      if (_eklenenResimler.contains(g.anahtar)) continue;
+      _eklenenResimler.add(g.anahtar);
+      final png = await g.png(olcek);
+      await h.addImage(g.anahtar, olcek, mb.StyleImage.bytes(png));
+    }
+  }
+
+  Future<void> _icerigiGuncelle() async {
+    final h = _harita;
+    if (h == null || !mounted) return;
+    final i = widget.icerik;
+    try {
+      await _resimleriEkle(h);
+      await h.setStyleSourceProperty(_pinKaynagi, 'data', i.pinlerGeoJson());
+      await h.setStyleSourceProperty(
+        _isaretKaynagi,
+        'data',
+        i.isaretlerGeoJson(),
+      );
+      await h.setStyleSourceProperty(
+        _cizgiKaynagi,
+        'data',
+        i.cizgilerGeoJson(),
+      );
+      await h.setStyleSourceProperty(_citKaynagi, 'data', i.citGeoJson());
+      await h.setStyleSourceProperty(
+        _citDisiKaynagi,
+        'data',
+        i.citDisiGeoJson(),
+      );
+    } catch (_) {
+      // Stil yeniden yüklenirken gelen güncelleme atlanır; sonraki çizim
+      // tamamlar.
+    }
+  }
+
+  /// Görünen MOLA yerlerinin binalarını altın renge boyar. Harita durunca
+  /// bir kez çalışır; kamera dururken tekrar sorgulamaz.
+  void _binalariVurgula() {
+    _binaZamanlayici?.cancel();
+    _binaZamanlayici = Timer(const Duration(milliseconds: 400), () async {
+      final h = _harita;
+      if (h == null || !_stilHazir || !mounted) return;
+      try {
+        final binalar = mb.StandardBuildings();
+        for (final eski in _altinBinalar) {
+          await h.removeFeatureStateForFeaturesetFeature(
+            feature: eski,
+            stateKey: 'select',
+          );
+        }
+        _altinBinalar.clear();
+        for (final yer in widget.altinBinalar.take(40)) {
+          final p = await h.pixelForCoordinate(_nokta(yer));
+          if (p.x < 0 || p.y < 0) continue;
+          final bulunan = await h.queryRenderedFeaturesForFeatureset(
+            featureset: binalar,
+            geometry: mb.RenderedQueryGeometry.fromScreenCoordinate(p),
+          );
+          for (final b in bulunan.take(1)) {
+            await h.setFeatureStateForFeaturesetFeature(
+              b,
+              mb.StandardBuildingsState(select: true),
+            );
+            _altinBinalar.add(b);
+          }
+        }
+      } catch (_) {
+        // Bina vurgusu süs; olmazsa harita yine çalışır.
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return mb.MapWidget(
+      key: const ValueKey('mapbox-harita'),
+      styleUri: mb.MapboxStyles.STANDARD,
+      onMapCreated: _haritaKuruldu,
+      onStyleLoadedListener: _stilYuklendi,
+      onCameraChangeListener: (olay) {
+        final c = olay.cameraState.center.coordinates;
+        final merkez = LatLng(c.lat.toDouble(), c.lng.toDouble());
+        final yakinlik = uygulamaYakinligi(olay.cameraState.zoom);
+        widget.kamera._merkez = merkez;
+        widget.kamera._yakinlik = yakinlik;
+        widget.kameraDegisti(merkez, yakinlik);
+      },
+      onMapIdleListener: (_) => _binalariVurgula(),
+    );
+  }
+}

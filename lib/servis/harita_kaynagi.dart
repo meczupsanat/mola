@@ -27,6 +27,9 @@ class HaritaKaynagi {
 
   static const _anahtar = String.fromEnvironment('MAPBOX_TOKEN');
 
+  /// Derlemede verilen Mapbox anahtarı; yoksa boş.
+  static String get anahtar => _anahtar;
+
   /// Mapbox Studio'da hazırlanacak zümrüt tema gelene kadar koyu tema.
   static const _stil = String.fromEnvironment(
     'MAPBOX_STYLE',

@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
+    show MapboxOptions;
 import 'package:material_ui/material_ui.dart';
 
 import 'durum/listelerim.dart';
@@ -9,6 +12,7 @@ import 'ekran/tanitim.dart';
 import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
+import 'servis/harita_kaynagi.dart';
 import 'servis/hava.dart';
 import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
@@ -21,6 +25,10 @@ import 'dil.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dilAyari.yukle();
+  // Telefondaki 3B harita anahtarı buradan alır.
+  if (!kIsWeb && HaritaKaynagi.anahtar.isNotEmpty) {
+    MapboxOptions.setAccessToken(HaritaKaynagi.anahtar);
+  }
   runApp(
     MolaUygulamasi(
       konumKaynagi: CihazKonumKaynagi(),

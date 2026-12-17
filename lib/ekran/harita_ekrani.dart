@@ -5,12 +5,16 @@ import '../veri/hazir_rotalar.dart';
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
+import '../harita/harita_icerigi.dart';
+import '../harita/mapbox_zemin.dart';
+import '../harita/pin_resmi.dart';
 import '../durum/mola_kontrol.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
@@ -182,6 +186,39 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     with WidgetsBindingObserver {
   final _harita = MapController();
   final _karo = HaritaKaynagi.sec();
+  final _kamera3b = MapboxKamera();
+
+  /// Son çizimdeki pin kümeleri; 3B haritada dokunulan pini bulmak için.
+  var _sonKumeler = const <Kume<YakinMekan>>[];
+
+  /// Telefonda harita Mapbox'ın 3B motoruyla çizilir; web ve testler düz
+  /// karo haritayı kullanır.
+  bool get _ucBoyutlu =>
+      widget.karoGoster &&
+      _karo.mapboxMu &&
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  /// Kamerayı bir noktaya taşır; hangi harita çiziliyorsa ona.
+  void _tasi(LatLng nokta, double yakinlik) {
+    if (_ucBoyutlu) {
+      unawaited(_kamera3b.tasi(nokta, yakinlik));
+    } else {
+      _harita.move(nokta, yakinlik);
+    }
+  }
+
+  /// Haritanın ortasındaki nokta.
+  LatLng? _haritaOrtasi() {
+    if (_ucBoyutlu) return _kamera3b.merkez ?? _merkez ?? _bolge.merkez;
+    try {
+      return _harita.camera.center;
+    } catch (_) {
+      return _merkez;
+    }
+  }
+
   final _tetik = SesliTetik();
   final _arama = TextEditingController();
   final _aramaOdak = FocusNode();
@@ -386,7 +423,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final orta = LatLng(enlem / k.uyeler.length, boylam / k.uyeler.length);
     final yeni = (_yakinlik + 2).clamp(0.0, 18.0).toDouble();
-    _harita.move(orta, yeni);
+    _tasi(orta, yeni);
     setState(() => _yakinlik = yeni);
   }
 
@@ -510,11 +547,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       testNotlari: _testNotlari,
       paylas: widget.paylas ?? (_) async {},
       bakilanNokta: () {
-        try {
-          return _harita.camera.center;
-        } catch (_) {
-          return _merkez;
-        }
+        return _haritaOrtasi();
       },
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
@@ -1598,7 +1631,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final k = _merkez;
     if (k == null) return;
     final z = cevreYakinligi(_yaricap);
-    _harita.move(k, z);
+    _tasi(k, z);
     setState(() => _yakinlik = z);
   }
 
@@ -1632,7 +1665,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _noktaSeciliyor = false;
     });
     if (_konum == null) {
-      _harita.move(_bolge.merkez, _bolge.yakinlik);
+      _tasi(_bolge.merkez, _bolge.yakinlik);
       _konumSorununuGider();
       return;
     }
@@ -1659,7 +1692,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Haritanın ortasındaki nişangâhın gösterdiği yeri konum sayar; eksik
   /// yer bildiriliyorsa o noktayı bildirime koyar.
   void _noktayiSec() {
-    final p = _harita.camera.center;
+    final p = _haritaOrtasi() ?? _bolge.merkez;
     if (_eksikYerIcin) {
       setState(() {
         _noktaSeciliyor = false;
@@ -1691,7 +1724,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _rotaHedefi = null;
       _seciliId = null;
     });
-    _harita.move(b.merkez, b.yakinlik);
+    _tasi(b.merkez, b.yakinlik);
   }
 
   /// Kategori seçimi: dokununca seçilir ve sayfa kapanır.
@@ -2185,13 +2218,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _yolAraniyor = false;
     });
     if (yol != null) {
-      _harita.fitCamera(
-        CameraFit.coordinates(
-          coordinates: yol.noktalar,
-          padding: const EdgeInsets.fromLTRB(40, 260, 40, 200),
-          maxZoom: 17,
-        ),
-      );
+      const bosluk = EdgeInsets.fromLTRB(40, 260, 40, 200);
+      if (_ucBoyutlu) {
+        unawaited(_kamera3b.sigdir(yol.noktalar, bosluk));
+      } else {
+        _harita.fitCamera(
+          CameraFit.coordinates(
+            coordinates: yol.noktalar,
+            padding: bosluk,
+            maxZoom: 17,
+          ),
+        );
+      }
     }
   }
 
@@ -2247,7 +2285,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _arama.clear();
       _adresler = const [];
     });
-    _harita.move(m.konum, 17);
+    _tasi(m.konum, 17);
     setState(() => _yakinlik = 17);
     final metre = _merkez == null ? -1.0 : metreArasi(_merkez!, m.konum);
     await _pineDokunuldu(YakinMekan(m, metre));
@@ -2263,7 +2301,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _rotaHedefi = null;
       _yol = null;
     });
-    _harita.move(a.konum, 16);
+    _tasi(a.konum, 16);
   }
 
   @override
@@ -2280,6 +2318,117 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _arama.dispose();
     _aramaOdak.dispose();
     super.dispose();
+  }
+
+  /// Telefondaki 3B harita: aynı pinler, çit ve rota Mapbox katmanlarında.
+  Widget _ucBoyutluHarita(
+    List<YakinMekan> gorunenler,
+    RotaHedefi? rota,
+    List<LatLng> rotaCizgisi,
+    List<Mekan> kalanDuraklar,
+  ) {
+    final kumeler = _kumeler(gorunenler);
+    _sonKumeler = kumeler;
+    final gorunumler = <String, PinGorunumu>{};
+    String kaydet(PinGorunumu g) {
+      gorunumler[g.anahtar] = g;
+      return g.anahtar;
+    }
+
+    final pinler = [
+      for (final k in kumeler)
+        HaritaPini(
+          id: k.bas.mekan.id,
+          konum: k.bas.mekan.konum,
+          secili: _seciliId == k.bas.mekan.id,
+          opaklik: k.uyeler.every((u) => widget.listelerim.ugradiMi(u.mekan.id))
+              ? 0.5
+              : 1,
+          gorsel: kaydet(
+            PinGorunumu.mekan(
+              renk: turRengi(k.bas.mekan.tur),
+              simge: mekanSimgesi(k.bas.mekan),
+              secili: _seciliId == k.bas.mekan.id,
+              adet: k.uyeler.length,
+            ),
+          ),
+        ),
+    ];
+    final isaretler = [
+      if (_konum != null)
+        HaritaIsareti(
+          id: 'konum',
+          konum: _konum!,
+          gorsel: kaydet(
+            PinGorunumu.konum(
+              simge: rota != null && !_uzunOneri ? ulasimIkonu(_ulasim) : null,
+            ),
+          ),
+        ),
+      if (_secilenAdres != null)
+        HaritaIsareti(
+          id: 'adres',
+          konum: _secilenAdres!.konum,
+          gorsel: kaydet(const PinGorunumu.igne(simge: Icons.place)),
+        ),
+      if (rota != null && rota.mekanId == null)
+        HaritaIsareti(
+          id: 'hedef',
+          konum: rota.konum,
+          gorsel: kaydet(const PinGorunumu.igne(simge: Icons.place)),
+        ),
+      if (_elleNokta != null)
+        HaritaIsareti(
+          id: 'elle',
+          konum: _elleNokta!,
+          gorsel: kaydet(const PinGorunumu.igne(simge: Icons.push_pin)),
+        ),
+    ];
+    final cizgiler = [
+      if (rota != null && kalanDuraklar.length > 1)
+        HaritaCizgisi(
+          noktalar: [for (final m in kalanDuraklar) m.konum],
+          desen: CizgiDeseni.kesik,
+          soluk: true,
+        ),
+      if (rota != null && _yol != null)
+        HaritaCizgisi(
+          noktalar: rotaCizgisi,
+          desen: _ulasim == UlasimTuru.yuruyus
+              ? CizgiDeseni.noktali
+              : CizgiDeseni.duz,
+        )
+      else if (rota != null && !_yolAraniyor)
+        HaritaCizgisi(noktalar: rotaCizgisi, desen: CizgiDeseni.kesik),
+    ];
+    return MapboxZemin(
+      kamera: _kamera3b,
+      baslangic: _bolge.merkez,
+      yakinlik: _bolge.yakinlik,
+      icerik: HaritaIcerigi(
+        pinler: pinler,
+        isaretler: isaretler,
+        cizgiler: cizgiler,
+        cit: _merkez != null && _etkinYaricap != null
+            ? HaritaCiti(merkez: _merkez!, yaricap: _etkinYaricap!)
+            : null,
+      ),
+      gorunumler: gorunumler,
+      altinBinalar: [for (final y in gorunenler) y.mekan.konum],
+      pineDokunuldu: (id) {
+        for (final k in _sonKumeler) {
+          if (k.bas.mekan.id == id) {
+            _kumeyeDokunuldu(k);
+            return;
+          }
+        }
+      },
+      kameraDegisti: (_, yakinlik) {
+        if ((yakinlik - _yakinlik).abs() > 0.25) {
+          setState(() => _yakinlik = yakinlik);
+        }
+      },
+    );
   }
 
   @override
@@ -2326,207 +2475,223 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       body: Stack(
         children: [
           Positioned.fill(
-            child: FlutterMap(
-              mapController: _harita,
-              options: MapOptions(
-                initialCenter: _bolge.merkez,
-                initialZoom: _bolge.yakinlik,
-                backgroundColor: MolaRenk.zemin,
-                onPositionChanged: (kamera, _) {
-                  if ((kamera.zoom - _yakinlik).abs() > 0.25) {
-                    setState(() => _yakinlik = kamera.zoom);
-                  }
-                },
-              ),
-              children: [
-                if (widget.karoGoster)
-                  TileLayer(
-                    urlTemplate: _karo.adres,
-                    subdomains: _karo.altAlanlar,
-                    userAgentPackageName: 'com.meczupsanat.mola',
-                    // Yedek harita açık renklidir: önce koyulaştırılır.
-                    tileBuilder: (context, karo, resim) => ColorFiltered(
-                      colorFilter: zumrutFiltresi,
-                      child: _karo.mapboxMu
-                          ? karo
-                          : darkModeTileBuilder(context, karo, resim),
+            child: _ucBoyutlu
+                ? _ucBoyutluHarita(gorunenler, rota, rotaCizgisi, kalanDuraklar)
+                : FlutterMap(
+                    mapController: _harita,
+                    options: MapOptions(
+                      initialCenter: _bolge.merkez,
+                      initialZoom: _bolge.yakinlik,
+                      backgroundColor: MolaRenk.zemin,
+                      onPositionChanged: (kamera, _) {
+                        if ((kamera.zoom - _yakinlik).abs() > 0.25) {
+                          setState(() => _yakinlik = kamera.zoom);
+                        }
+                      },
                     ),
-                  ),
-                if (rota != null)
-                  PolylineLayer(
-                    polylines: [
-                      // Rotam'ın sonraki durakları soluk kesik çizgiyle.
-                      if (kalanDuraklar.length > 1)
-                        Polyline(
-                          points: [for (final m in kalanDuraklar) m.konum],
-                          color: MolaRenk.altin.withValues(alpha: 0.45),
-                          strokeWidth: 3,
-                          pattern: StrokePattern.dashed(segments: const [6, 8]),
-                        ),
-                      // Yürüyüş yolu noktalı, bisiklet ve scooter düz
-                      // çizgiyle; yol aranırken çizgi çizilmez.
-                      if (_yol != null && _ulasim == UlasimTuru.yuruyus)
-                        Polyline(
-                          points: rotaCizgisi,
-                          color: MolaRenk.altin,
-                          strokeWidth: 6,
-                          pattern: const StrokePattern.dotted(
-                            spacingFactor: 1.6,
-                          ),
-                        )
-                      else if (_yol != null)
-                        Polyline(
-                          points: rotaCizgisi,
-                          color: MolaRenk.altin,
-                          strokeWidth: 5,
-                          borderColor: MolaRenk.zemin,
-                          borderStrokeWidth: 2,
-                        )
-                      else if (!_yolAraniyor)
-                        Polyline(
-                          points: rotaCizgisi,
-                          color: MolaRenk.altin,
-                          strokeWidth: 4,
-                          pattern: StrokePattern.dashed(
-                            segments: const [10, 8],
-                          ),
-                        ),
-                    ],
-                  ),
-                if (_merkez != null && _etkinYaricap != null)
-                  CircleLayer(
-                    circles: [
-                      CircleMarker(
-                        point: _merkez!,
-                        radius: _etkinYaricap!,
-                        useRadiusInMeter: true,
-                        color: MolaRenk.zumrut.withValues(alpha: 0.08),
-                        borderColor: MolaRenk.altin.withValues(alpha: 0.55),
-                        borderStrokeWidth: 1.2,
-                      ),
-                    ],
-                  ),
-                MarkerLayer(
-                  markers: [
-                    // Üst üste binecek yerler tek pinde toplanır; pinin
-                    // köşesinde kaç yer olduğu yazar, dokununca yaklaşır.
-                    for (final k in _kumeler(gorunenler))
-                      Marker(
-                        point: k.bas.mekan.konum,
-                        width: 56,
-                        height: 60,
-                        alignment: Alignment.topCenter,
-                        child: Semantics(
-                          button: true,
-                          label: pinEtiketi(
-                            k.bas,
-                            digerSayisi: k.uyeler.length - 1,
-                            ugrandi: widget.listelerim.ugradiMi(k.bas.mekan.id),
-                          ),
-                          onTap: () => _kumeyeDokunuldu(k),
-                          excludeSemantics: true,
-                          child: GestureDetector(
-                            key: ValueKey('pin-${k.bas.mekan.id}'),
-                            onTap: () => _kumeyeDokunuldu(k),
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                // Uğranan yerler soluk durur.
-                                Opacity(
-                                  opacity:
-                                      k.uyeler.every(
-                                        (u) => widget.listelerim.ugradiMi(
-                                          u.mekan.id,
-                                        ),
-                                      )
-                                      ? 0.5
-                                      : 1,
-                                  child: MolaPini(
-                                    tur: k.bas.mekan.tur,
-                                    secili: _seciliId == k.bas.mekan.id,
-                                    adet: k.uyeler.length,
-                                    simge: mekanSimgesi(k.bas.mekan),
+                    children: [
+                      if (widget.karoGoster)
+                        TileLayer(
+                          urlTemplate: _karo.adres,
+                          subdomains: _karo.altAlanlar,
+                          userAgentPackageName: 'com.meczupsanat.mola',
+                          // Yedek harita açık renklidir: önce koyulaştırılır.
+                          // Mapbox'ın koyu zemini olduğu gibi kalır; açık renkli
+                          // yedek harita koyulaştırılır.
+                          tileBuilder: (context, karo, resim) => _karo.mapboxMu
+                              ? karo
+                              : ColorFiltered(
+                                  colorFilter: zumrutFiltresi,
+                                  child: darkModeTileBuilder(
+                                    context,
+                                    karo,
+                                    resim,
                                   ),
                                 ),
-                                // Kümedeki öbür yerler için görünmez işaret;
-                                // testler bir yerin hangi kümede olduğunu bulur.
-                                for (final u in k.uyeler)
-                                  if (u.mekan.id != k.bas.mekan.id)
-                                    SizedBox.shrink(
-                                      key: ValueKey('uye-${u.mekan.id}'),
-                                    ),
-                              ],
+                        ),
+                      if (rota != null)
+                        PolylineLayer(
+                          polylines: [
+                            // Rotam'ın sonraki durakları soluk kesik çizgiyle.
+                            if (kalanDuraklar.length > 1)
+                              Polyline(
+                                points: [
+                                  for (final m in kalanDuraklar) m.konum,
+                                ],
+                                color: MolaRenk.altin.withValues(alpha: 0.45),
+                                strokeWidth: 3,
+                                pattern: StrokePattern.dashed(
+                                  segments: const [6, 8],
+                                ),
+                              ),
+                            // Yürüyüş yolu noktalı, bisiklet ve scooter düz
+                            // çizgiyle; yol aranırken çizgi çizilmez.
+                            if (_yol != null && _ulasim == UlasimTuru.yuruyus)
+                              Polyline(
+                                points: rotaCizgisi,
+                                color: MolaRenk.altin,
+                                strokeWidth: 6,
+                                pattern: const StrokePattern.dotted(
+                                  spacingFactor: 1.6,
+                                ),
+                              )
+                            else if (_yol != null)
+                              Polyline(
+                                points: rotaCizgisi,
+                                color: MolaRenk.altin,
+                                strokeWidth: 5,
+                                borderColor: MolaRenk.zemin,
+                                borderStrokeWidth: 2,
+                              )
+                            else if (!_yolAraniyor)
+                              Polyline(
+                                points: rotaCizgisi,
+                                color: MolaRenk.altin,
+                                strokeWidth: 4,
+                                pattern: StrokePattern.dashed(
+                                  segments: const [10, 8],
+                                ),
+                              ),
+                          ],
+                        ),
+                      if (_merkez != null && _etkinYaricap != null)
+                        CircleLayer(
+                          circles: [
+                            CircleMarker(
+                              point: _merkez!,
+                              radius: _etkinYaricap!,
+                              useRadiusInMeter: true,
+                              color: MolaRenk.zumrut.withValues(alpha: 0.08),
+                              borderColor: MolaRenk.altin.withValues(
+                                alpha: 0.55,
+                              ),
+                              borderStrokeWidth: 1.2,
                             ),
-                          ),
+                          ],
                         ),
+                      MarkerLayer(
+                        markers: [
+                          // Üst üste binecek yerler tek pinde toplanır; pinin
+                          // köşesinde kaç yer olduğu yazar, dokununca yaklaşır.
+                          for (final k in _kumeler(gorunenler))
+                            Marker(
+                              point: k.bas.mekan.konum,
+                              width: 56,
+                              height: 60,
+                              alignment: Alignment.topCenter,
+                              child: Semantics(
+                                button: true,
+                                label: pinEtiketi(
+                                  k.bas,
+                                  digerSayisi: k.uyeler.length - 1,
+                                  ugrandi: widget.listelerim.ugradiMi(
+                                    k.bas.mekan.id,
+                                  ),
+                                ),
+                                onTap: () => _kumeyeDokunuldu(k),
+                                excludeSemantics: true,
+                                child: GestureDetector(
+                                  key: ValueKey('pin-${k.bas.mekan.id}'),
+                                  onTap: () => _kumeyeDokunuldu(k),
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      // Uğranan yerler soluk durur.
+                                      Opacity(
+                                        opacity:
+                                            k.uyeler.every(
+                                              (u) => widget.listelerim.ugradiMi(
+                                                u.mekan.id,
+                                              ),
+                                            )
+                                            ? 0.5
+                                            : 1,
+                                        child: MolaPini(
+                                          tur: k.bas.mekan.tur,
+                                          secili: _seciliId == k.bas.mekan.id,
+                                          adet: k.uyeler.length,
+                                          simge: mekanSimgesi(k.bas.mekan),
+                                        ),
+                                      ),
+                                      // Kümedeki öbür yerler için görünmez işaret;
+                                      // testler bir yerin hangi kümede olduğunu bulur.
+                                      for (final u in k.uyeler)
+                                        if (u.mekan.id != k.bas.mekan.id)
+                                          SizedBox.shrink(
+                                            key: ValueKey('uye-${u.mekan.id}'),
+                                          ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (_konum != null)
+                            Marker(
+                              point: _konum!,
+                              width: 60,
+                              height: 60,
+                              child: Semantics(
+                                label: dil('Bulunduğun yer', 'Your location'),
+                                child: NabizNokta(
+                                  canli: widget.canli,
+                                  simge: rota != null && !_uzunOneri
+                                      ? ulasimIkonu(_ulasim)
+                                      : null,
+                                ),
+                              ),
+                            ),
+                          if (_secilenAdres != null)
+                            Marker(
+                              point: _secilenAdres!.konum,
+                              width: 44,
+                              height: 44,
+                              alignment: Alignment.topCenter,
+                              child: Icon(
+                                Icons.place,
+                                semanticLabel: dil(
+                                  'Aradığın adres',
+                                  'The address you searched',
+                                ),
+                                key: ValueKey('adres-pin'),
+                                size: 40,
+                                color: MolaRenk.bakir,
+                              ),
+                            ),
+                          if (rota != null && rota.mekanId == null)
+                            Marker(
+                              point: rota.konum,
+                              width: 44,
+                              height: 44,
+                              alignment: Alignment.topCenter,
+                              child: const Icon(
+                                Icons.place,
+                                size: 40,
+                                color: MolaRenk.bakir,
+                              ),
+                            ),
+                          if (_elleNokta != null)
+                            Marker(
+                              point: _elleNokta!,
+                              width: 40,
+                              height: 40,
+                              alignment: Alignment.topCenter,
+                              child: Icon(
+                                Icons.push_pin,
+                                semanticLabel: dil(
+                                  'Seçtiğin nokta',
+                                  'The point you picked',
+                                ),
+                                key: ValueKey('elle-nokta'),
+                                size: 34,
+                                color: MolaRenk.bakir,
+                              ),
+                            ),
+                        ],
                       ),
-                    if (_konum != null)
-                      Marker(
-                        point: _konum!,
-                        width: 60,
-                        height: 60,
-                        child: Semantics(
-                          label: dil('Bulunduğun yer', 'Your location'),
-                          child: NabizNokta(
-                            canli: widget.canli,
-                            simge: rota != null && !_uzunOneri
-                                ? ulasimIkonu(_ulasim)
-                                : null,
-                          ),
-                        ),
-                      ),
-                    if (_secilenAdres != null)
-                      Marker(
-                        point: _secilenAdres!.konum,
-                        width: 44,
-                        height: 44,
-                        alignment: Alignment.topCenter,
-                        child: Icon(
-                          Icons.place,
-                          semanticLabel: dil(
-                            'Aradığın adres',
-                            'The address you searched',
-                          ),
-                          key: ValueKey('adres-pin'),
-                          size: 40,
-                          color: MolaRenk.bakir,
-                        ),
-                      ),
-                    if (rota != null && rota.mekanId == null)
-                      Marker(
-                        point: rota.konum,
-                        width: 44,
-                        height: 44,
-                        alignment: Alignment.topCenter,
-                        child: const Icon(
-                          Icons.place,
-                          size: 40,
-                          color: MolaRenk.bakir,
-                        ),
-                      ),
-                    if (_elleNokta != null)
-                      Marker(
-                        point: _elleNokta!,
-                        width: 40,
-                        height: 40,
-                        alignment: Alignment.topCenter,
-                        child: Icon(
-                          Icons.push_pin,
-                          semanticLabel: dil(
-                            'Seçtiğin nokta',
-                            'The point you picked',
-                          ),
-                          key: ValueKey('elle-nokta'),
-                          size: 34,
-                          color: MolaRenk.bakir,
-                        ),
-                      ),
-                  ],
-                ),
-                if (widget.karoGoster)
-                  SimpleAttributionLayer.singleLink(text: _karo.atif),
-              ],
-            ),
+                      if (widget.karoGoster)
+                        SimpleAttributionLayer.singleLink(text: _karo.atif),
+                    ],
+                  ),
           ),
           // Kenarları karartan ve alttan ılık bakır ışık veren örtü:
           // harita bir kâğıt gibi ortada parlasın.

@@ -1,0 +1,181 @@
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:latlong2/latlong.dart';
+
+/// Haritanın üstüne çizilenlerin motordan bağımsız tarifi.
+///
+/// Harita ekranı her çizimde bunu kurar; Mapbox zemini bundan GeoJSON
+/// kaynakları üretir. Böylece pinler, çit ve rota iki harita motorunda da
+/// aynı kurallarla çizilir.
+class HaritaIcerigi {
+  const HaritaIcerigi({
+    this.pinler = const [],
+    this.cizgiler = const [],
+    this.cit,
+    this.isaretler = const [],
+  });
+
+  final List<HaritaPini> pinler;
+  final List<HaritaCizgisi> cizgiler;
+  final HaritaCiti? cit;
+
+  /// Konum noktası, aranan adres, elle seçilen nokta gibi tek işaretler.
+  final List<HaritaIsareti> isaretler;
+
+  /// Pinlerin GeoJSON'u; sıra, seçili pinin üstte çizilmesi içindir.
+  String pinlerGeoJson() => _topluluk([
+    for (final (i, p) in pinler.indexed)
+      _nokta(p.konum, {
+        'id': p.id,
+        'gorsel': p.gorsel,
+        'opaklik': p.opaklik,
+        'sira': p.secili ? 1000 + i : i,
+      }),
+  ]);
+
+  String isaretlerGeoJson() => _topluluk([
+    for (final (i, m) in isaretler.indexed)
+      _nokta(m.konum, {'id': m.id, 'gorsel': m.gorsel, 'sira': i}),
+  ]);
+
+  String cizgilerGeoJson() => _topluluk([
+    for (final c in cizgiler)
+      if (c.noktalar.length > 1)
+        {
+          'type': 'Feature',
+          'properties': {'desen': c.desen.name, 'soluk': c.soluk},
+          'geometry': {
+            'type': 'LineString',
+            'coordinates': [
+              for (final p in c.noktalar) [p.longitude, p.latitude],
+            ],
+          },
+        },
+  ]);
+
+  /// Çitin kendisi (içi hafif dolu, kenarı altın).
+  String citGeoJson() {
+    final c = cit;
+    if (c == null) return _topluluk(const []);
+    return _topluluk([
+      {
+        'type': 'Feature',
+        'properties': <String, Object>{},
+        'geometry': {
+          'type': 'Polygon',
+          'coordinates': [_halka(c)],
+        },
+      },
+    ]);
+  }
+
+  /// Çitin dışını karartan örtü: bütün dünya, ortasında çit kadar delik.
+  String citDisiGeoJson() {
+    final c = cit;
+    if (c == null) return _topluluk(const []);
+    return _topluluk([
+      {
+        'type': 'Feature',
+        'properties': <String, Object>{},
+        'geometry': {
+          'type': 'Polygon',
+          'coordinates': [
+            [
+              [-180, -85],
+              [180, -85],
+              [180, 85],
+              [-180, 85],
+              [-180, -85],
+            ],
+            _halka(c).reversed.toList(),
+          ],
+        },
+      },
+    ]);
+  }
+
+  static List<List<double>> _halka(HaritaCiti c) => [
+    for (final p in cemberNoktalari(c.merkez, c.yaricap))
+      [p.longitude, p.latitude],
+  ];
+
+  static Map<String, Object> _nokta(LatLng p, Map<String, Object> ozellik) => {
+    'type': 'Feature',
+    'properties': ozellik,
+    'geometry': {
+      'type': 'Point',
+      'coordinates': [p.longitude, p.latitude],
+    },
+  };
+
+  static String _topluluk(List<Map<String, Object>> ogeler) =>
+      jsonEncode({'type': 'FeatureCollection', 'features': ogeler});
+}
+
+/// Yeryüzünde [merkez] çevresinde [metre] yarıçaplı çemberin köşeleri;
+/// ilk nokta sonda tekrar edilir.
+List<LatLng> cemberNoktalari(LatLng merkez, double metre, {int adim = 72}) {
+  const d = Distance();
+  return [
+    for (var i = 0; i <= adim; i++)
+      d.offset(merkez, metre, (i % adim) * 360 / adim),
+  ];
+}
+
+class HaritaPini {
+  const HaritaPini({
+    required this.id,
+    required this.konum,
+    required this.gorsel,
+    this.opaklik = 1,
+    this.secili = false,
+  });
+
+  final String id;
+  final LatLng konum;
+
+  /// Pin resminin anahtarı ([PinGorunumu.anahtar]).
+  final String gorsel;
+  final double opaklik;
+  final bool secili;
+}
+
+class HaritaIsareti {
+  const HaritaIsareti({
+    required this.id,
+    required this.konum,
+    required this.gorsel,
+  });
+
+  final String id;
+  final LatLng konum;
+  final String gorsel;
+}
+
+enum CizgiDeseni { duz, kesik, noktali }
+
+class HaritaCizgisi {
+  const HaritaCizgisi({
+    required this.noktalar,
+    this.desen = CizgiDeseni.duz,
+    this.soluk = false,
+  });
+
+  final List<LatLng> noktalar;
+  final CizgiDeseni desen;
+
+  /// Rotam'ın sonraki durakları gibi ikinci planda kalan çizgi.
+  final bool soluk;
+}
+
+class HaritaCiti {
+  const HaritaCiti({required this.merkez, required this.yaricap});
+  final LatLng merkez;
+  final double yaricap;
+}
+
+/// flutter_map 256 piksellik karo ölçeğiyle, Mapbox 512 piksellik karo
+/// ölçeğiyle sayar: aynı alanı göstermek için Mapbox'ta bir eksik yakınlık.
+double mapboxYakinligi(double yakinlik) => math.max(0, yakinlik - 1);
+double uygulamaYakinligi(double mapbox) => mapbox + 1;
