@@ -14,6 +14,25 @@ abstract class KonumKaynagi {
   /// Yürürken gelen konum güncellemeleri. [tasarruf] açıksa kullanıcı
   /// oturuyordur: konum daha seyrek ve daha az hassas okunur, pil korunur.
   Stream<LatLng> akis({bool tasarruf = false});
+
+  /// Konum gelmiyorsa nedeni: telefonun konumu kapalı ya da izin yok.
+  /// Neden bulunamazsa (ör. kapalı alanda uydu yok) boş döner.
+  Future<KonumSorunu?> sorun();
+
+  /// Sorunu gidermek için telefonun ilgili ayarını açar ya da izni yeniden
+  /// sorar.
+  Future<void> gider(KonumSorunu s);
+}
+
+enum KonumSorunu {
+  /// Telefonun konum hizmeti kapalı.
+  kapali,
+
+  /// İzin verilmedi; yeniden sorulabilir.
+  izinYok,
+
+  /// İzin kalıcı reddedildi; yalnız uygulama ayarlarından verilebilir.
+  kaliciIzinYok,
 }
 
 class SabitKonumKaynagi implements KonumKaynagi {
@@ -25,6 +44,12 @@ class SabitKonumKaynagi implements KonumKaynagi {
 
   @override
   Stream<LatLng> akis({bool tasarruf = false}) => const Stream.empty();
+
+  @override
+  Future<KonumSorunu?> sorun() async => null;
+
+  @override
+  Future<void> gider(KonumSorunu s) async {}
 }
 
 /// Telefonun ya da tarayıcının konumu (geolocator).
@@ -41,15 +66,66 @@ class CihazKonumKaynagi implements KonumKaynagi {
         izin == LocationPermission.whileInUse;
   }
 
+  /// Kapalı alanda uydu bulunamazsa sonsuza dek beklenmez: 15 saniye sonra
+  /// telefonun bildiği son konuma düşülür. Konum sonra gelirse akış getirir.
   @override
   Future<LatLng?> ilkKonum() async {
     try {
       if (!await _izinVar()) return null;
-      final p = await Geolocator.getCurrentPosition();
-      return LatLng(p.latitude, p.longitude);
     } catch (_) {
       return null;
     }
+    try {
+      final p = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
+      return LatLng(p.latitude, p.longitude);
+    } catch (_) {
+      try {
+        final p = await Geolocator.getLastKnownPosition();
+        return p == null ? null : LatLng(p.latitude, p.longitude);
+      } catch (_) {
+        return null;
+      }
+    }
+  }
+
+  @override
+  Future<KonumSorunu?> sorun() async {
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        return KonumSorunu.kapali;
+      }
+      final izin = await Geolocator.checkPermission();
+      if (izin == LocationPermission.deniedForever) {
+        return KonumSorunu.kaliciIzinYok;
+      }
+      if (izin == LocationPermission.denied ||
+          izin == LocationPermission.unableToDetermine) {
+        return KonumSorunu.izinYok;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  @override
+  Future<void> gider(KonumSorunu s) async {
+    try {
+      switch (s) {
+        case KonumSorunu.kapali:
+          await Geolocator.openLocationSettings();
+        case KonumSorunu.izinYok:
+          final izin = await Geolocator.requestPermission();
+          if (izin == LocationPermission.deniedForever) {
+            await Geolocator.openAppSettings();
+          }
+        case KonumSorunu.kaliciIzinYok:
+          await Geolocator.openAppSettings();
+      }
+    } catch (_) {}
   }
 
   @override

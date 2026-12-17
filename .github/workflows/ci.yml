@@ -19,7 +19,12 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web --dart-define=MAPBOX_TOKEN=${{ secrets.MAPBOX_TOKEN }} --release
+      - name: Web
+        env:
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || vars.MAPBOX_TOKEN }}
+        run: |
+          if [ -z "$MAPBOX_TOKEN" ]; then echo "::warning::MAPBOX_TOKEN bulunamadı; harita yedek OpenStreetMap ile çalışır."; fi
+          flutter build web --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN"
       - uses: actions/upload-artifact@v4
         with:
           name: mola-web
@@ -42,7 +47,13 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build apk --release --dart-define=MAPBOX_TOKEN=${{ secrets.MAPBOX_TOKEN }}
+      - name: Android APK
+        env:
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || vars.MAPBOX_TOKEN }}
+        run: |
+          # Test APK'sı Mapbox haritasız çıkmasın: anahtar yoksa derleme durur.
+          if [ -z "$MAPBOX_TOKEN" ]; then echo "::error::MAPBOX_TOKEN bulunamadı. Depo > Settings > Secrets and variables > Actions > Repository secrets altına MAPBOX_TOKEN adıyla ekle."; exit 1; fi
+          flutter build apk --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN"
       - uses: actions/upload-artifact@v4
         with:
           name: mola-android

@@ -23,6 +23,12 @@ class YuruyusKaynagi implements KonumKaynagi {
 
   @override
   Stream<LatLng> akis({bool tasarruf = false}) => _akis.stream;
+
+  @override
+  Future<KonumSorunu?> sorun() async => null;
+
+  @override
+  Future<void> gider(KonumSorunu s) async {}
 }
 
 class SahteBildirimci implements Bildirimci {

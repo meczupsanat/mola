@@ -240,6 +240,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   DateTime _simdi() => (widget.saat ?? DateTime.now)();
 
   LatLng? _konum;
+
+  /// İlk konum şu an aranıyor mu.
+  bool _konumAraniyor = false;
+
+  /// Konum gelmiyorsa bilinen nedeni (kapalı, izin yok).
+  KonumSorunu? _konumSorunu;
   double _yaricap = 50;
   Kategori _kategori = Kategori.tumu;
   RotaHedefi? _rotaHedefi;
@@ -511,10 +517,32 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   Future<void> _konumuBaslat() async {
+    if (_konumAraniyor) return;
+    setState(() {
+      _konumAraniyor = true;
+      _konumSorunu = null;
+    });
     final ilk = await widget.konumKaynagi.ilkKonum();
     if (!mounted) return;
+    final sorun = ilk == null && _konum == null
+        ? await widget.konumKaynagi.sorun()
+        : null;
+    if (!mounted) return;
+    setState(() {
+      _konumAraniyor = false;
+      _konumSorunu = sorun;
+    });
     if (ilk != null) _konumDegisti(ilk, ilkMi: true);
     _akisiKur();
+  }
+
+  /// Konum kapalıysa ayarını açar, izin yoksa yeniden ister; sonra yeniden
+  /// arar. Ayarlardan dönünce de ([didChangeAppLifecycleState]) aranır.
+  Future<void> _konumSorununuGider() async {
+    final sorun = _konumSorunu;
+    if (sorun != null) await widget.konumKaynagi.gider(sorun);
+    if (!mounted) return;
+    await _konumuBaslat();
   }
 
   void _akisiKur() {
@@ -540,9 +568,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _konumDegisti(LatLng k, {bool ilkMi = false}) {
-    setState(() => _konum = k);
-    // İlk konumda harita kullanıcının çevresine açılır; çit oradadır.
-    if (ilkMi && _gozAtilan == null) _cevreyeYaklas();
+    // İlk konum geç de gelse (ör. kapalı alanda uydu bulunamadıysa ya da
+    // izin sonradan verildiyse) harita kullanıcının çevresine açılır.
+    final ilkGelis = _konum == null;
+    setState(() {
+      _konum = k;
+      _konumSorunu = null;
+    });
+    if ((ilkMi || ilkGelis) && _gozAtilan == null && _elleNokta == null) {
+      _cevreyeYaklas();
+    }
     final girilen = _tetik.guncelle(k, _istenenler);
     if (girilen.isNotEmpty) {
       // Aynı anda birden çok yere girilirse en yakından başlayıp bugün
@@ -1481,6 +1516,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _onPlanda = state == AppLifecycleState.resumed;
+    // Telefonun ayarlarında konum açılıp dönülmüşse yeniden aranır.
+    if (_onPlanda && _konum == null && !_takipDuraklatildi) _konumuBaslat();
   }
 
   /// 50 metreye girilince: aynı yer için günde bir kez haber verir.
@@ -1541,6 +1578,30 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     setState(() => _yakinlik = z);
   }
 
+  String _konumYoksaMetin() {
+    final yer = _bolge.ad;
+    if (_konumAraniyor) {
+      return dil(
+        'Konumun aranıyor; şimdilik $yer yerleri gösteriliyor.',
+        'Finding your location; showing $yer places for now.',
+      );
+    }
+    return switch (_konumSorunu) {
+      KonumSorunu.kapali => dil(
+        'Telefonunun konumu kapalı; $yer yerleri gösteriliyor.',
+        "Your phone's location is off; showing $yer places.",
+      ),
+      KonumSorunu.izinYok || KonumSorunu.kaliciIzinYok => dil(
+        "MOLA'nın konum izni yok; $yer yerleri gösteriliyor.",
+        'MOLA has no location permission; showing $yer places.',
+      ),
+      null => dil(
+        'Konumun alınamadı; $yer yerleri gösteriliyor.',
+        'Your location could not be found; showing $yer places.',
+      ),
+    };
+  }
+
   void _konumumaDon() {
     setState(() {
       _elleNokta = null;
@@ -1548,6 +1609,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     });
     if (_konum == null) {
       _harita.move(_bolge.merkez, _bolge.yakinlik);
+      _konumSorununuGider();
       return;
     }
     setState(() {
@@ -2231,10 +2293,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     urlTemplate: _karo.adres,
                     subdomains: _karo.altAlanlar,
                     userAgentPackageName: 'com.meczupsanat.mola',
-                    retinaMode:
-                        !_karo.mapboxMu && RetinaMode.isHighDensity(context),
-                    tileBuilder: (context, karo, _) =>
-                        ColorFiltered(colorFilter: zumrutFiltresi, child: karo),
+                    // Yedek harita açık renklidir: önce koyulaştırılır.
+                    tileBuilder: (context, karo, resim) => ColorFiltered(
+                      colorFilter: zumrutFiltresi,
+                      child: _karo.mapboxMu
+                          ? karo
+                          : darkModeTileBuilder(context, karo, resim),
+                    ),
                   ),
                 if (rota != null)
                   PolylineLayer(
@@ -2747,11 +2812,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           Expanded(
                             child: Text(
                               _konum == null
-                                  ? dil(
-                                      'Konumun alınamadı; ${_bolge.ad} '
-                                          'yerleri gösteriliyor.',
-                                      'Your location could not be found; showing ${_bolge.ad} places.',
-                                    )
+                                  ? _konumYoksaMetin()
                                   : dil(
                                       '${_bolge.ad} yerlerine uzaktan '
                                           'bakıyorsun. Konum düğmesi seni '
@@ -2760,6 +2821,20 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     ),
                             ),
                           ),
+                          if (_konum == null && !_konumAraniyor)
+                            TextButton(
+                              key: const ValueKey('konum-coz'),
+                              onPressed: _konumSorununuGider,
+                              child: Text(switch (_konumSorunu) {
+                                KonumSorunu.kapali => dil('Aç', 'Turn on'),
+                                KonumSorunu.izinYok ||
+                                KonumSorunu.kaliciIzinYok => dil(
+                                  'İzin ver',
+                                  'Allow',
+                                ),
+                                null => dil('Tekrar dene', 'Try again'),
+                              }),
+                            ),
                         ],
                       ),
                     ),

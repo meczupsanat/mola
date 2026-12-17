@@ -3,8 +3,9 @@ import '../dil.dart';
 /// Haritanın görüntüsünün nereden geldiği.
 ///
 /// Mapbox anahtarı derlemede verilir (GitHub'daki MAPBOX_TOKEN gizli
-/// değeri); koda yazılmaz. Anahtar yoksa ücretsiz CARTO koyu haritası
-/// yedek olarak kullanılır.
+/// değeri); koda yazılmaz. Anahtar yoksa OpenStreetMap'in açık renkli
+/// haritası yedek olarak kullanılır ve koyulaştırılır. (CARTO artık anahtar
+/// istiyor.)
 class HaritaKaynagi {
   const HaritaKaynagi({
     required this.adres,
@@ -20,10 +21,7 @@ class HaritaKaynagi {
           '© Mapbox © OpenStreetMap katkıcıları',
           '© Mapbox © OpenStreetMap contributors',
         )
-      : dil(
-          '© OpenStreetMap katkıcıları © CARTO',
-          '© OpenStreetMap contributors © CARTO',
-        );
+      : dil('© OpenStreetMap katkıcıları', '© OpenStreetMap contributors');
   final List<String> altAlanlar;
   final bool mapboxMu;
 
@@ -37,9 +35,8 @@ class HaritaKaynagi {
 
   static HaritaKaynagi sec({String anahtar = _anahtar, String stil = _stil}) {
     if (anahtar.isEmpty) {
-      return HaritaKaynagi(
-        adres: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        altAlanlar: ['a', 'b', 'c', 'd'],
+      return const HaritaKaynagi(
+        adres: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
         mapboxMu: false,
       );
     }

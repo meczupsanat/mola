@@ -17,7 +17,7 @@ void main() {
   test('anahtar yoksa ücretsiz harita, varsa Mapbox seçilir', () {
     final yedek = HaritaKaynagi.sec(anahtar: '');
     expect(yedek.mapboxMu, isFalse);
-    expect(yedek.adres, contains('cartocdn'));
+    expect(yedek.adres, contains('tile.openstreetmap.org'));
     final mb = HaritaKaynagi.sec(anahtar: 'pk.deneme', stil: 'mola/zumrut');
     expect(mb.mapboxMu, isTrue);
     expect(mb.adres, contains('styles/v1/mola/zumrut/'));

@@ -599,4 +599,10 @@ class _AkisKaynagi implements KonumKaynagi {
 
   @override
   Stream<LatLng> akis({bool tasarruf = false}) => _akis;
+
+  @override
+  Future<KonumSorunu?> sorun() async => null;
+
+  @override
+  Future<void> gider(KonumSorunu s) async {}
 }
