@@ -26,7 +26,7 @@ Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 
 Hızlı düzeltmeler:
 - ○ Alt tuşların altında kalan sayfa ve paneller
-- ○ Paneller tam çekilsin, kapat düğmesi ve geri tuşu çalışsın
+- ○ Paneller tam çekilsin; menüden açılan panelde geri oku menüye dönsün, telefonun geri tuşu da menüye dönsün
 - ○ Arama kutusu dokununca genişlesin, yazı kaybolmasın
 - ○ Yürüyüş rotası noktalı çizgi; aranırken kuş uçuşu çizgi çizilmesin
 - ○ Konum simgesi seçilen tarza göre (yürüyen, bisikletli, scooterlı)
@@ -42,6 +42,7 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ○ Çit içi aydın, dışı sönük
 - ○ Yürüyene göre yollar: ara sokak ve yaya yolları belirgin, otoyollar sönük
 - ○ Tarihi doku vurgusu: surlar, eski çarşılar, tarihi bölge sınırları hafif altın tonla
+- ○ Yol tarifi modu: "Beni oraya götür" deyince harita konumu izler, eğilir, gidilen yöne döner ve yakınlaşır; sıradaki dönüş kartı ve sesli tarif; yol üstündeki MOLA yerleri yaklaştıkça parlar
 - ○ Saate göre ışık: sabah, gün batımı, gece (sonra)
 - ○ Keşfettikçe açılan harita: uğranan sokaklar aydınlanır, gidilmeyenler sisli kalır (sonra)
 - ○ Çevrimdışı harita
