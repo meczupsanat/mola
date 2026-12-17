@@ -40,6 +40,7 @@ import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'puanlarim.dart';
 import 'sesli_kapsul.dart';
+import '../servis/kesif_izi.dart';
 import '../servis/seslendirici.dart';
 import '../servis/yol_tarifi.dart';
 import 'tanitim.dart';
@@ -130,10 +131,15 @@ class HaritaEkrani extends StatefulWidget {
     this.karsilama,
     this.havaServisi,
     this.seslendirici,
+    this.kesifIzi,
   });
 
   /// Yol tarifini sesli söyler; boşsa tarif yalnız yazılı olur.
   final Seslendirici? seslendirici;
+
+  /// Yürünen yerlerin kaydı; haritanın sisi bununla açılır. Boşsa bellekte
+  /// tutulur.
+  final KesifIzi? kesifIzi;
 
   /// Radar karşılaması ve müdavim hatırlatıcısı; boşsa bellekte tutulur.
   final Karsilama? karsilama;
@@ -300,6 +306,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// "Yola çık" denince açılan dönüş dönüş yol tarifi.
   YolTarifi? _tarif;
+  late final KesifIzi _kesif = widget.kesifIzi ?? KesifIzi();
   LatLng? _tarifSonKonum;
   double _tarifYonu = 0;
   UlasimTuru _ulasim = UlasimTuru.yuruyus;
@@ -489,6 +496,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _havaKontrol();
     });
     if (widget.karsilama == null) _karsilama.yukle();
+    unawaited(
+      _kesif.yukle().then((_) {
+        if (mounted) setState(() {});
+      }),
+    );
     _konumuBaslat();
   }
 
@@ -642,6 +654,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // İlk konum geç de gelse (ör. kapalı alanda uydu bulunamadıysa ya da
     // izin sonradan verildiyse) harita kullanıcının çevresine açılır.
     final ilkGelis = _konum == null;
+    _kesif.konum(k);
     setState(() {
       _konum = k;
       _konumSorunu = null;
@@ -1585,6 +1598,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _onPlanda = state == AppLifecycleState.resumed;
+    if (!_onPlanda) unawaited(_kesif.kaydet());
     // Telefonun ayarlarında konum açılıp dönülmüşse yeniden aranır.
     if (_onPlanda && _konum == null && !_takipDuraklatildi) _konumuBaslat();
   }
@@ -2392,6 +2406,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   @override
   void dispose() {
+    unawaited(_kesif.kaydet());
     _adresZamanlayici?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
@@ -2503,6 +2518,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         cit: _merkez != null && _etkinYaricap != null
             ? HaritaCiti(merkez: _merkez!, yaricap: _etkinYaricap!)
             : null,
+        sis: _kesif.sisGeoJson(),
       ),
       gorunumler: gorunumler,
       altinBinalar: [for (final y in gorunenler) y.mekan.konum],

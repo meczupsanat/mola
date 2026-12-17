@@ -14,6 +14,7 @@ class HaritaIcerigi {
     this.cizgiler = const [],
     this.cit,
     this.isaretler = const [],
+    this.sis,
   });
 
   final List<HaritaPini> pinler;
@@ -22,6 +23,12 @@ class HaritaIcerigi {
 
   /// Konum noktası, aranan adres, elle seçilen nokta gibi tek işaretler.
   final List<HaritaIsareti> isaretler;
+
+  /// Keşfedilmemiş yerleri örten sisin GeoJSON'u; boşsa sis yok.
+  final String? sis;
+
+  /// Sisin GeoJSON'u, sis yoksa boş topluluk.
+  String sisGeoJson() => sis ?? _topluluk(const []);
 
   /// Pinlerin GeoJSON'u; sıra, seçili pinin üstte çizilmesi içindir.
   String pinlerGeoJson() => _topluluk([

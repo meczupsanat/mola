@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mb;
 import 'package:material_ui/material_ui.dart';
 
+import 'gun_isigi.dart';
 import 'harita_icerigi.dart';
 import 'pin_resmi.dart';
 
@@ -24,6 +25,7 @@ class MapboxZemin extends StatefulWidget {
     required this.pineDokunuldu,
     required this.kameraDegisti,
     this.altinBinalar = const [],
+    this.saat = DateTime.now,
   });
 
   final MapboxKamera kamera;
@@ -40,6 +42,9 @@ class MapboxZemin extends StatefulWidget {
 
   /// Binası altın renkte vurgulanacak MOLA yerleri.
   final List<LatLng> altinBinalar;
+
+  /// Işığın seçildiği saat; testlerde sabitlenebilir.
+  final DateTime Function() saat;
 
   @override
   State<MapboxZemin> createState() => _MapboxZeminState();
@@ -136,17 +141,22 @@ const _citKaynagi = 'mola-cit';
 const _citDisiKaynagi = 'mola-cit-disi';
 const _pinKatmani = 'mola-pinler';
 const _sokakKaynagi = 'mola-sokak';
+const _sisKaynagi = 'mola-sis';
 
 class _MapboxZeminState extends State<MapboxZemin> {
   mb.MapboxMap? _harita;
   bool _stilHazir = false;
   final _eklenenResimler = <String>{};
+  String? _sonSis;
   Timer? _binaZamanlayici;
+  Timer? _isikZamanlayici;
+  GunIsigi? _isik;
   final _altinBinalar = <mb.FeaturesetFeature>[];
 
   @override
   void dispose() {
     _binaZamanlayici?.cancel();
+    _isikZamanlayici?.cancel();
     widget.kamera._harita = null;
     super.dispose();
   }
@@ -188,10 +198,8 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final h = _harita;
     if (h == null) return;
     // Sade harita: işletme adları gizli; sokak, semt, park, su ve
-    // metro/tramvay durakları kalır. Akşam ışığı uygulamanın koyu
-    // zümrüt temasıyla uyumlu.
+    // metro/tramvay durakları kalır. Işık günün saatine göre ayrıca kurulur.
     const ayarlar = <String, Object>{
-      'lightPreset': 'night',
       'showPointOfInterestLabels': false,
       'showTransitLabels': true,
       'showPlaceLabels': true,
@@ -199,10 +207,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'show3dObjects': true,
       'colorBuildingSelect': '#D4AF37',
       'colorBuildingHighlight': '#D4AF37',
-      // Araç yolları geri çekilir; yürüyüş yolları öne çıkar.
-      'colorMotorways': '#2A3542',
-      'colorTrunks': '#2A3542',
-      'colorRoads': '#33404E',
     };
     for (final a in ayarlar.entries) {
       try {
@@ -211,15 +215,44 @@ class _MapboxZeminState extends State<MapboxZemin> {
         // Stilin bu ayarı yoksa harita yine çalışır.
       }
     }
+    _isik = null;
+    _sonSis = null;
+    await _isigiGuncelle();
+    _isikZamanlayici?.cancel();
+    _isikZamanlayici = Timer.periodic(
+      const Duration(minutes: 5),
+      (_) => unawaited(_isigiGuncelle()),
+    );
     await _katmanlariKur(h);
     _stilHazir = true;
     await _icerigiGuncelle();
     _binalariVurgula();
   }
 
+  /// Haritanın ışığını o anki saate ve yere göre ayarlar: şafak, gündüz,
+  /// akşam ya da gece. Araç yollarının rengi de ışığa uyar.
+  Future<void> _isigiGuncelle() async {
+    final h = _harita;
+    if (h == null) return;
+    final yer = widget.kamera.merkez ?? widget.baslangic;
+    final isik = gunIsigi(widget.saat(), yer.latitude, yer.longitude);
+    if (isik == _isik) return;
+    _isik = isik;
+    final ayarlar = <String, Object>{
+      'lightPreset': isik.mapboxAdi,
+      ...yolRenkleri(isik),
+    };
+    for (final a in ayarlar.entries) {
+      try {
+        await h.setStyleImportConfigProperty('basemap', a.key, a.value);
+      } catch (_) {}
+    }
+  }
+
   Future<void> _katmanlariKur(mb.MapboxMap h) async {
     const bos = '{"type":"FeatureCollection","features":[]}';
     for (final k in [
+      _sisKaynagi,
       _citDisiKaynagi,
       _citKaynagi,
       _cizgiKaynagi,
@@ -276,6 +309,27 @@ class _MapboxZeminState extends State<MapboxZemin> {
     } catch (_) {
       // Sokak verisi gelmezse harita onsuz çalışır.
     }
+    // Keşfedilmemiş yerler hafif bir sisin altında; yürüdükçe açılır.
+    // Uzaktan bakınca sis kaybolur, şehir bütün görünür.
+    await katman({
+      'id': 'mola-sis',
+      'type': 'fill',
+      'source': _sisKaynagi,
+      'slot': 'middle',
+      'paint': {
+        'fill-color': '#C9D8D2',
+        'fill-opacity': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          11.5,
+          0,
+          13.5,
+          0.2,
+        ],
+        'fill-emissive-strength': 0.6,
+      },
+    });
     // Çitin dışı hafifçe kararır, içi aydınlık kalır.
     await katman({
       'id': 'mola-cit-disi',
@@ -485,6 +539,11 @@ class _MapboxZeminState extends State<MapboxZemin> {
         i.cizgilerGeoJson(),
       );
       await h.setStyleSourceProperty(_citKaynagi, 'data', i.citGeoJson());
+      final sis = i.sisGeoJson();
+      if (sis != _sonSis) {
+        await h.setStyleSourceProperty(_sisKaynagi, 'data', sis);
+        _sonSis = sis;
+      }
       await h.setStyleSourceProperty(
         _citDisiKaynagi,
         'data',

@@ -13,6 +13,7 @@ import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
 import 'servis/harita_kaynagi.dart';
+import 'servis/kesif_izi.dart';
 import 'servis/seslendirici.dart';
 import 'servis/hava.dart';
 import 'servis/karsilama.dart';
@@ -37,6 +38,7 @@ Future<void> main() async {
       bildirimci: CihazBildirimci(),
       haritaDevri: CihazHaritaDevri(),
       seslendirici: CihazSeslendirici(),
+      kesifIzi: KesifIzi(depo: CihazKesifDeposu()),
       haberGunlugu: CihazHaberGunlugu(),
       puanDeposu: CihazPuanDeposu(),
       testDeposu: CihazTestNotlariDeposu(),
@@ -60,6 +62,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.havaServisi,
     this.haritaDevri,
     this.seslendirici,
+    this.kesifIzi,
     this.puanDeposu,
     this.testDeposu,
     this.tanitimDeposu,
@@ -91,6 +94,7 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Yol tarifini sesli söyler; testlerde boştur.
   final Seslendirici? seslendirici;
+  final KesifIzi? kesifIzi;
 
   final KonumKaynagi konumKaynagi;
 
@@ -187,6 +191,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           havaServisi: _havaServisi,
           haritaDevri: widget.haritaDevri,
           seslendirici: widget.seslendirici,
+          kesifIzi: widget.kesifIzi,
           testNotlari: _testNotlari,
           karsilama: _karsilama,
           paylas: widget.paylas,
