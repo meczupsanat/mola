@@ -517,4 +517,48 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     ozet: 'An opera and ballet stage in the building opened as the Halkevi in 1946.',
     hikaye: 'The building opened in 1946 as the Halkevi (People\'s House) and later became a cultural centre. Today Mersin State Opera and Ballet performs in its 638-seat hall; it is also a venue of the Mersin International Music Festival.',
   ),
+  'silivri-piri-mehmed-pasa-camii': MekanCevirisi(
+    ozet: 'A mosque in the middle of Silivri, built by Grand Vizier Piri Mehmed Pasha in 1530-31.',
+    hikaye: 'According to the inscription above its door, the mosque was built in 1530-31; it was commissioned by Piri Mehmed Pasha, grand vizier from 1518 to 1523. Of the complex\'s soup kitchen, inn, school and madrasa, only the mosque survives. Piri Mehmed Pasha\'s marble sarcophagus lies in the walled graveyard on the qibla side; the mosque was restored and reopened for prayer in 2016.',
+  ),
+  'silivri-kalepark': MekanCevirisi(
+    ozet: 'An open-air museum full of stone works inside the castle on the hill above the sea.',
+    hikaye: 'The castle is dated to the 3rd century; most of the surviving remains are from the 9th and 12th centuries. Kalepark inside it opened on 30 August 2020. About 150 stone works from the Roman, Byzantine and Ottoman periods, found in and around Silivri, are shown here.',
+  ),
+  'buyukcekmece-koprusu': MekanCevirisi(
+    ozet: 'The 636-metre stone bridge Mimar Sinan built across the mouth of Lake Büyükçekmece.',
+    hikaye: 'Work on the bridge began in 1566 and it opened in 1567; its architect was Mimar Sinan. Evliya Çelebi writes that construction began under Suleiman the Magnificent and was completed under Selim II. Divided into four sections by three islets, the bridge has 28 spans and is 636 metres long.',
+    not: 'Under restoration.',
+  ),
+  'buyukcekmece-sokullu-camii': MekanCevirisi(
+    ozet: 'Sinan\'s small mosque at the east end of the bridge, with a minaret carved from a single stone.',
+    hikaye: 'Grand Vizier Sokollu Mehmed Pasha had Mimar Sinan build the mosque, completed in 1567. Today it is a ruin; its minaret, one gateway and a low wall remain. A minaret carved from a single stone is unique in Turkey.',
+  ),
+  'kucukcekmece-koprusu': MekanCevirisi(
+    ozet: 'A stone bridge Mimar Sinan completed in 1560, on the site of Byzantine bridges.',
+    hikaye: 'Justinian in 558 and Basil I in the 9th century had bridges built at this spot. Mimar Sinan built today\'s bridge under Suleiman the Magnificent and completed it in 1560. The restoration finished in 2008 showed that the bridge has 13 spans, not 12 as had been thought.',
+  ),
+  'florya-ataturk-deniz-kosku': MekanCevirisi(
+    ozet: 'Atatürk\'s summer pavilion built over the sea.',
+    hikaye: 'The pavilion Atatürk used as his summer retreat is a museum today. It is on the Bakırköy shore, near the Florya stop of the Marmaray.',
+    kapaliNedeni: 'Shown as temporarily closed on maps; no reason given.',
+  ),
+  'yedikule-hisari': MekanCevirisi(
+    ozet: 'A fortress enclosing the towers of the Golden Gate, first a treasury, then a dungeon.',
+    hikaye: 'Mehmed II built the fortress in 1458, adding three towers to the Golden Gate towers of the Theodosian emperors and closing off the section. It first held the state treasury; when the treasury moved to Topkapı Palace in the 16th century it became a dungeon for famous captives. Osman II was imprisoned and killed here in 1622; the fortress became a museum in 1895.',
+    not: 'Under restoration.',
+  ),
+  'haydarpasa-gari': MekanCevirisi(
+    ozet: 'The Istanbul head of the Anatolian railway, on the water\'s edge.',
+    hikaye: 'It is one of Istanbul\'s two main railway terminals and the start of the lines to Anatolia. Rescue excavations that began on the platforms in 2018 during the Marmaray works found material from the 5th century BC to the Republican period, among them coins of Chalcedon and an early Byzantine church.',
+    not: 'Under restoration.',
+  ),
+  'sureyya-operasi': MekanCevirisi(
+    ozet: 'The first opera house on the Asian side; it worked as a cinema for nearly eighty years.',
+    hikaye: 'Süreyya Pasha began building it in 1924 to a design by Kegham Kavafyan; it opened on 6 March 1927 as the Süreyya Operetta. Because its stage was left unfinished, no operetta was ever staged and it became a cinema in 1930. After restoration by Kadıköy Municipality it reopened as an opera house on 14 December 2007.',
+  ),
+  'moda-iskelesi': MekanCevirisi(
+    ozet: 'A pier designed by Vedat Tek in 1916-17, now a library and café.',
+    hikaye: 'The pier building was built in 1916-1917 in neoclassical style; its architect was Vedat Tek. Over time it served as a pier, a restaurant and a casino. Istanbul Metropolitan Municipality restored it and opened it as a book café and library on 19 August 2022.',
+  ),
 };
