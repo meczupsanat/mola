@@ -480,4 +480,41 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     hikaye: 'A Byzantine cistern in Binbirdirek. A light show is held inside today.',
     ucret: '1 TL for Turkish citizens on showing ID, every day from 10:00 to 18:00. (News report, September 2026)',
   ),
+  'mersin-arkeoloji-muzesi': MekanCevirisi(
+    ozet: 'Thousands of years of Mersin\'s finds, from Yumuktepe to Soli, under one roof.',
+    hikaye: 'The museum was founded in 1978 and first opened in the Halkevi building. Its present building opened on 18 May 2017. A time tunnel shows works from the Palaeolithic onward, among them finds from Yumuktepe, Soli and Elaiussa Sebaste.',
+  ),
+  'mersin-deniz-muzesi': MekanCevirisi(
+    ozet:
+        'Turkey\'s fourth naval museum, right next to the Archaeology Museum.',
+    hikaye: 'Building began on 16 September 2009 and the museum opened on 14 July 2011. It is Turkey\'s fourth naval museum. Inside are portraits of admirals and sections on the ships Hamidiye, Yavuz and Nusret.',
+  ),
+  'yumuktepe-hoyugu': MekanCevirisi(
+    ozet: 'A mound inside the city, settled from the Neolithic to Byzantine times.',
+    hikaye: 'Yumuktepe is a mound settled layer upon layer from the Neolithic to Byzantine and medieval times. John Garstang made the first excavations in 1936-1938; later Veli Sevin and Isabella Caneva continued them. The top looks out over the city.',
+  ),
+  'mersin-ataturk-evi': MekanCevirisi(
+    ozet: 'The mansion where Atatürk stayed eleven days with Latife Hanım in 1925.',
+    hikaye: 'The German consul H. Christman had the mansion built in 1897. Atatürk came here with Latife Hanım on 20 January 1925 and stayed eleven days. The house opened as a museum on 12 October 1992.',
+  ),
+  'mersin-kent-tarihi-muzesi': MekanCevirisi(
+    ozet: 'Mersin\'s city memory in a bay-windowed house about 150 years old.',
+    hikaye: 'A private museum restored and opened by Mustafa Erim on 4 September 2010. It shows photographs of Atatürk\'s visits to Mersin, documents on Yumuktepe, historical documents from 70 schools and records of the resistance to the French occupation in the War of Independence.',
+  ),
+  'mersin-ulu-camii': MekanCevirisi(
+    ozet: 'A large two-minaret mosque north of Atatürk Park.',
+    hikaye: 'The first mosque was built in 1898 as Yeni Cami by leading people of Mersin, among them Abdülkadir Seydavi. It was rebuilt in the 1970s and named Ulu Cami; the new building was finished in 1979. Its prayer hall holds three thousand people.',
+  ),
+  'sen-antuan-kilisesi': MekanCevirisi(
+    ozet: 'A 19th-century church on Uray Street, built under Abdülmecid\'s decree.',
+    hikaye: 'The decision to build the church was taken in 1853; Sultan Abdülmecid\'s decree is dated 18 September 1855. Capuchin friars run it. Today it is a co-cathedral of the Apostolic Vicariate of Anatolia.',
+  ),
+  'mersin-ortodoks-kilisesi': MekanCevirisi(
+    ozet: 'A church full of icons, known locally as the Arab Church.',
+    hikaye: 'A Greek Orthodox church dedicated to Saints Gabriel and Michael, known locally as the Arab Church. The present building dates from 1949. Inside are icons of Mary, Jesus, the apostles and saints; visitors ring the bell on the west side to enter.',
+  ),
+  'mersin-opera': MekanCevirisi(
+    ozet: 'An opera and ballet stage in the building opened as the Halkevi in 1946.',
+    hikaye: 'The building opened in 1946 as the Halkevi (People\'s House) and later became a cultural centre. Today Mersin State Opera and Ballet performs in its 638-seat hall; it is also a venue of the Mersin International Music Festival.',
+  ),
 };

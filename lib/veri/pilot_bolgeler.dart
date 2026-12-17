@@ -37,5 +37,21 @@ const PilotBolge istanbul = PilotBolge(
   yakinlik: 14,
 );
 
+/// Mersin: veri şimdilik şehir merkezinde (Akdeniz, Yenişehir, Toroslar).
+const PilotBolge mersin = PilotBolge(
+  id: 'mersin',
+  ad: 'Mersin',
+  aciklama: 'Şehir merkezi',
+  aciklamaEn: 'City centre',
+  tanitim:
+      'Şehrin ortasında dokuz bin yıllık Yumuktepe Höyüğü, sahile yakın '
+      'müzeler ve Uray Caddesi\'nin 19. yüzyıl kiliseleri.',
+  tanitimEn:
+      'The nine-thousand-year-old Yumuktepe mound in the middle of the city, '
+      'museums near the shore and the 19th-century churches of Uray Street.',
+  merkez: LatLng(36.7955, 34.6200),
+  kapsamMetre: 15000,
+);
+
 /// Verisi hazır olan şehirler, sırasıyla.
-const List<PilotBolge> pilotBolgeler = [gaziantep, istanbul];
+const List<PilotBolge> pilotBolgeler = [gaziantep, istanbul, mersin];

@@ -45,4 +45,43 @@ const List<HazirRota> hazirRotalar = [
       'kucuk-ayasofya',
     ],
   ),
+  HazirRota(
+    id: 'mersin-muzeler-hoyuk',
+    sehirId: 'mersin',
+    ad: 'Höyükten sahile',
+    adEn: 'From the mound to the shore',
+    ozet:
+        'Dokuz bin yıllık Yumuktepe\'den sahildeki iki müzeye, oradan '
+        'Atatürk Evi\'ne ve şehrin hafızasını tutan Kent Tarihi Müzesi\'ne.',
+    ozetEn:
+        'From nine-thousand-year-old Yumuktepe to the two museums by the '
+        'shore, then on to the Atatürk House and the city history museum.',
+    duraklar: [
+      'yumuktepe-hoyugu',
+      'mersin-arkeoloji-muzesi',
+      'mersin-deniz-muzesi',
+      'mersin-ataturk-evi',
+      'mersin-kent-tarihi-muzesi',
+    ],
+  ),
+  HazirRota(
+    id: 'mersin-eski-carsi',
+    sehirId: 'mersin',
+    ad: 'Eski Mersin\'in sokakları',
+    adEn: 'The streets of old Mersin',
+    ozet:
+        'Opera binasından Arap Kilisesi\'ne, Ulu Cami\'den Uray Caddesi\'ndeki '
+        'Sen Antuan\'a: birkaç sokak içinde şehrin bütün yüzleri.',
+    ozetEn:
+        'From the opera house to the Arab Church, from Ulu Cami to Saint '
+        'Anthony\'s on Uray Street: every face of the city within a few streets.',
+    duraklar: [
+      'mersin-opera',
+      'mersin-ortodoks-kilisesi',
+      'mersin-ataturk-evi',
+      'mersin-ulu-camii',
+      'mersin-kent-tarihi-muzesi',
+      'sen-antuan-kilisesi',
+    ],
+  ),
 ];
