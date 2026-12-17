@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import 'yol_tarifi.dart';
 
 /// Adres aramasında bulunan bir yer (sokak, semt, kurum...).
 class Adres {
@@ -59,7 +60,11 @@ class Yol {
     required this.noktalar,
     required this.metre,
     required this.saniye,
+    this.adimlar = const [],
   });
+
+  /// Dönüş dönüş yol tarifi; servis vermediyse boştur.
+  final List<YolAdimi> adimlar;
 
   /// Haritaya çizilecek çizgi.
   final List<LatLng> noktalar;
@@ -132,6 +137,7 @@ class MapboxYolServisi implements YolServisi {
       {
         'geometries': 'geojson',
         'overview': 'full',
+        'steps': 'true',
         'language': ingilizceMi ? 'en' : 'tr',
         'access_token': anahtar,
       },
@@ -145,6 +151,7 @@ class MapboxYolServisi implements YolServisi {
         noktalar: yol.noktalar,
         metre: yol.metre,
         saniye: yol.saniye * tur.sureCarpani,
+        adimlar: yol.adimlar,
       );
     } catch (_) {
       return null;
@@ -195,5 +202,6 @@ Yol? yoluOku(String govde) {
     noktalar: noktalar,
     metre: (y['distance'] as num? ?? 0).toDouble(),
     saniye: (y['duration'] as num? ?? 0).toDouble(),
+    adimlar: adimlariOku(y),
   );
 }

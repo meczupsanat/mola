@@ -13,6 +13,7 @@ import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
 import 'servis/harita_kaynagi.dart';
+import 'servis/seslendirici.dart';
 import 'servis/hava.dart';
 import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
       listeDeposu: CihazListeDeposu(),
       bildirimci: CihazBildirimci(),
       haritaDevri: CihazHaritaDevri(),
+      seslendirici: CihazSeslendirici(),
       haberGunlugu: CihazHaberGunlugu(),
       puanDeposu: CihazPuanDeposu(),
       testDeposu: CihazTestNotlariDeposu(),
@@ -57,6 +59,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.yolServisi,
     this.havaServisi,
     this.haritaDevri,
+    this.seslendirici,
     this.puanDeposu,
     this.testDeposu,
     this.tanitimDeposu,
@@ -85,6 +88,9 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Araba ve toplu taşıma için telefonun harita uygulaması; testlerde boş.
   final HaritaDevri? haritaDevri;
+
+  /// Yol tarifini sesli söyler; testlerde boştur.
+  final Seslendirici? seslendirici;
 
   final KonumKaynagi konumKaynagi;
 
@@ -180,6 +186,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           yolServisi: _yolServisi,
           havaServisi: _havaServisi,
           haritaDevri: widget.haritaDevri,
+          seslendirici: widget.seslendirici,
           testNotlari: _testNotlari,
           karsilama: _karsilama,
           paylas: widget.paylas,

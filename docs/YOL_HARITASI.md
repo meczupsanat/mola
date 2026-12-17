@@ -35,14 +35,14 @@ Hızlı düzeltmeler:
 - ✓ Eksik yer bildirme: yer haritada seçilsin, türü sorulsun
 
 Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
-- ○ 3B binalar, eğilip dönen harita, daha akıcı çalışma (web sürümünde şimdiki harita kalır)
-- ○ Yeşil renk filtresi kalkar
-- ○ Haritada yalnızca MOLA için değerli olanlar: işletme adları ve simgeleri gizlenir; sokak, semt, park, deniz, bina şekli, metro ve tramvay durakları kalır
-- ○ MOLA'daki yerlerin binaları öne çıkar; diğer binalar sade, tek renk, ayrıntısız kalır
-- ○ Çit içi aydın, dışı sönük
-- ○ Yürüyene göre yollar: ara sokak ve yaya yolları belirgin, otoyollar sönük
-- ○ Tarihi doku vurgusu: surlar, eski çarşılar, tarihi bölge sınırları hafif altın tonla
-- ○ Yol tarifi modu: "Beni oraya götür" deyince harita konumu izler, eğilir, gidilen yöne döner ve yakınlaşır; sıradaki dönüş kartı ve sesli tarif; yol üstündeki MOLA yerleri yaklaştıkça parlar
+- ✓ 3B binalar, eğilip dönen harita, daha akıcı çalışma (web sürümünde şimdiki harita kalır)
+- ✓ Yeşil renk filtresi kalkar
+- ✓ Haritada yalnızca MOLA için değerli olanlar: işletme adları ve simgeleri gizlenir; sokak, semt, park, deniz, bina şekli, metro ve tramvay durakları kalır
+- ✓ MOLA'daki yerlerin binaları öne çıkar; diğer binalar sade, tek renk, ayrıntısız kalır
+- ✓ Çit içi aydın, dışı sönük
+- ✓ Yürüyene göre yollar: ara sokak ve yaya yolları belirgin, otoyollar sönük
+- ✓ Tarihi doku vurgusu: surlar, eski çarşılar, tarihi bölge sınırları hafif altın tonla
+- ✓ Yol tarifi modu: "Beni oraya götür" deyince harita konumu izler, eğilir, gidilen yöne döner ve yakınlaşır; sıradaki dönüş kartı ve sesli tarif; yol üstündeki MOLA yerleri yaklaştıkça parlar ("Yola çık" düğmesiyle)
 - ○ Saate göre ışık: sabah, gün batımı, gece (sonra)
 - ○ Keşfettikçe açılan harita: uğranan sokaklar aydınlanır, gidilmeyenler sisli kalır (sonra)
 - ○ Çevrimdışı harita

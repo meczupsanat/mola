@@ -32,6 +32,7 @@ class HaritaIcerigi {
         'opaklik': p.opaklik,
         'sira': p.secili ? 1000 + i : i,
         'tarihi': p.tarihi,
+        'yakin': p.yakin,
       }),
   ]);
 
@@ -132,6 +133,7 @@ class HaritaPini {
     this.opaklik = 1,
     this.secili = false,
     this.tarihi = false,
+    this.yakin = false,
   });
 
   final String id;
@@ -144,6 +146,9 @@ class HaritaPini {
 
   /// Tarihî alan ya da müze: çevresine altın bir ışık düşer.
   final bool tarihi;
+
+  /// Yol tarifinde yaklaşılan yer: çevresi parlar.
+  final bool yakin;
 }
 
 class HaritaIsareti {

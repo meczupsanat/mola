@@ -40,6 +40,8 @@ import 'mekan_paneli.dart';
 import 'mola_modu.dart';
 import 'puanlarim.dart';
 import 'sesli_kapsul.dart';
+import '../servis/seslendirici.dart';
+import '../servis/yol_tarifi.dart';
 import 'tanitim.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
@@ -127,7 +129,11 @@ class HaritaEkrani extends StatefulWidget {
     this.tanitimVar = false,
     this.karsilama,
     this.havaServisi,
+    this.seslendirici,
   });
+
+  /// Yol tarifini sesli söyler; boşsa tarif yalnız yazılı olur.
+  final Seslendirici? seslendirici;
 
   /// Radar karşılaması ve müdavim hatırlatıcısı; boşsa bellekte tutulur.
   final Karsilama? karsilama;
@@ -291,6 +297,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Hedefe giden yol; servis yoksa ya da bulunamazsa boş (düz çizgi).
   Yol? _yol;
+
+  /// "Yola çık" denince açılan dönüş dönüş yol tarifi.
+  YolTarifi? _tarif;
+  LatLng? _tarifSonKonum;
+  double _tarifYonu = 0;
   UlasimTuru _ulasim = UlasimTuru.yuruyus;
   bool _yolAraniyor = false;
 
@@ -638,6 +649,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if ((ilkMi || ilkGelis) && _gozAtilan == null && _elleNokta == null) {
       _cevreyeYaklas();
     }
+    _tarifKonumu(k);
     final girilen = _tetik.guncelle(k, _istenenler);
     if (girilen.isNotEmpty) {
       // Aynı anda birden çok yere girilirse en yakından başlayıp bugün
@@ -2216,8 +2228,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     setState(() {
       _yol = yol;
       _yolAraniyor = false;
+      if (_tarif != null && yol != null) _tarif = YolTarifi(yol.adimlar);
     });
-    if (yol != null) {
+    if (yol != null && _tarif == null) {
       const bosluk = EdgeInsets.fromLTRB(40, 260, 40, 200);
       if (_ucBoyutlu) {
         unawaited(_kamera3b.sigdir(yol.noktalar, bosluk));
@@ -2233,15 +2246,88 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
   }
 
-  void _rotayiKapat() => setState(() {
-    _rotaHedefi = null;
-    _yol = null;
-    _yolAraniyor = false;
-    _uzunOneri = false;
-    _varisBekleyen = null;
-    _rotaYuruyusu = null;
-    _durak = 0;
-  });
+  void _rotayiKapat() {
+    _tarifiBitir();
+    setState(() {
+      _rotaHedefi = null;
+      _yol = null;
+      _yolAraniyor = false;
+      _uzunOneri = false;
+      _varisBekleyen = null;
+      _rotaYuruyusu = null;
+      _durak = 0;
+    });
+  }
+
+  /// Yaklaşınca parlayan MOLA yerlerinin uzaklığı.
+  static const tarifParlamaMetresi = 150.0;
+
+  /// Hedefe bu kadar yaklaşınca tarif biter.
+  static const tarifVarisMetresi = 25.0;
+
+  void _tarifeBasla() {
+    final yol = _yol;
+    if (yol == null || _rotaHedefi == null) return;
+    setState(() {
+      _tarif = YolTarifi(yol.adimlar);
+      _tarifSonKonum = null;
+      _tarifYonu = yol.noktalar.length > 1
+          ? yonAcisi(yol.noktalar.first, yol.noktalar[1])
+          : 0;
+    });
+    final k = _konum ?? yol.noktalar.first;
+    _tarifKonumu(k);
+  }
+
+  void _tarifiBitir({String? sonSoz}) {
+    if (_tarif == null) return;
+    setState(() => _tarif = null);
+    final ses = widget.seslendirici;
+    if (sonSoz != null) {
+      unawaited(ses?.soyle(sonSoz));
+    } else {
+      unawaited(ses?.sus());
+    }
+    if (_ucBoyutlu) {
+      unawaited(_kamera3b.duzlestir());
+    } else {
+      try {
+        _harita.rotate(0);
+      } catch (_) {}
+    }
+  }
+
+  /// Tarif açıkken her konumda: sıradaki dönüşü ilerletir, söylenecek
+  /// cümleyi söyler ve kamerayı kullanıcının arkasına alır.
+  void _tarifKonumu(LatLng k) {
+    final tarif = _tarif;
+    final hedef = _rotaHedefi;
+    if (tarif == null || hedef == null) return;
+    if (metreArasi(k, hedef.konum) <= tarifVarisMetresi) {
+      _tarifiBitir(
+        sonSoz: dil(
+          '${hedef.ad} burada. Gerçek dünyaya dön ve keşfetmeye başla.',
+          'You have arrived at ${hedef.ad}. Look up and start exploring.',
+        ),
+      );
+      return;
+    }
+    final once = _tarifSonKonum;
+    if (once == null || metreArasi(once, k) >= 4) {
+      if (once != null) _tarifYonu = yonAcisi(once, k);
+      _tarifSonKonum = k;
+    }
+    final soz = tarif.konum(k);
+    if (soz != null) unawaited(widget.seslendirici?.soyle(soz));
+    if (_ucBoyutlu) {
+      unawaited(_kamera3b.takipEt(k, _tarifYonu));
+    } else {
+      try {
+        _harita.moveAndRotate(k, 17.5, -_tarifYonu);
+      } catch (_) {}
+    }
+    if (mounted) setState(() {});
+  }
 
   void _aramaDegisti(String yazi) {
     setState(() => _secilenAdres = null);
@@ -2342,6 +2428,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           konum: k.bas.mekan.konum,
           secili: _seciliId == k.bas.mekan.id,
           tarihi: k.bas.mekan.tur != MekanTuru.molaNoktasi,
+          yakin:
+              _tarif != null &&
+              _konum != null &&
+              metreArasi(_konum!, k.bas.mekan.konum) <= tarifParlamaMetresi,
           opaklik: k.uyeler.every((u) => widget.listelerim.ugradiMi(u.mekan.id))
               ? 0.5
               : 1,
@@ -2450,7 +2540,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 haric: rota.mekanId,
               )
               // Başlangıçta zaten yanında olduğun yerler "yol üstü" sayılmaz.
-              .where((m) => metreArasi(rotaBaslangici, m.konum) > varisMesafesi)
+              // (Yürüdükçe yaklaşılan yer listeden düşmesin diye yolun
+              // kendi başlangıcına bakılır.)
+              .where(
+                (m) => metreArasi(rotaCizgisi.first, m.konum) > varisMesafesi,
+              )
               // Hedefin dibindeki yerler varınca zaten görünür.
               .where((m) => metreArasi(rota.konum, m.konum) > varisMesafesi)
               // Rotam'ın kendi durakları da yol üstü listesine girmez.
@@ -3130,7 +3224,27 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     child: const Icon(Icons.my_location),
                   ),
                 ),
-                if (rota != null)
+                if (rota != null && _tarif != null)
+                  _TarifKarti(
+                    hedef: rota,
+                    tarif: _tarif!,
+                    kalanMetre: _konum == null
+                        ? null
+                        : metreArasi(_konum!, rota.konum),
+                    yakindakiler: [
+                      if (_konum != null)
+                        for (final m in _istenenler)
+                          if (m.id != rota.mekanId &&
+                              metreArasi(_konum!, m.konum) <=
+                                  tarifParlamaMetresi)
+                            m,
+                    ].take(4).toList(),
+                    yakindakiSec: (m) => _pineDokunuldu(
+                      YakinMekan(m, metreArasi(_konum ?? m.konum, m.konum)),
+                    ),
+                    bitir: _tarifiBitir,
+                  )
+                else if (rota != null)
                   _RotaKarti(
                     hedef: rota,
                     kusUcusu: metreArasi(rotaBaslangici, rota.konum),
@@ -3162,6 +3276,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         ? _sonrakiDurak
                         : null,
                     kapat: _rotayiKapat,
+                    yolaCik: _yol == null ? null : _tarifeBasla,
                   )
                 else if (_secilenAdres != null)
                   _AdresKarti(
@@ -3416,6 +3531,140 @@ class _CipSirasi extends StatelessWidget {
   }
 }
 
+/// Dönüş için simge.
+IconData donusIkonu(YolAdimi? a) {
+  if (a == null || a.varisMi) return Icons.flag;
+  return switch (a.yon) {
+    'left' => Icons.turn_left,
+    'right' => Icons.turn_right,
+    'slight left' => Icons.turn_slight_left,
+    'slight right' => Icons.turn_slight_right,
+    'sharp left' => Icons.turn_sharp_left,
+    'sharp right' => Icons.turn_sharp_right,
+    'uturn' => Icons.u_turn_left,
+    _ => Icons.straight,
+  };
+}
+
+/// Yol tarifi açıkken alttaki kart: sıradaki dönüş, kalan yol ve
+/// yaklaşılan MOLA yerleri.
+class _TarifKarti extends StatelessWidget {
+  const _TarifKarti({
+    required this.hedef,
+    required this.tarif,
+    required this.kalanMetre,
+    required this.yakindakiler,
+    required this.yakindakiSec,
+    required this.bitir,
+  });
+
+  final RotaHedefi hedef;
+  final YolTarifi tarif;
+  final double? kalanMetre;
+  final List<Mekan> yakindakiler;
+  final ValueChanged<Mekan> yakindakiSec;
+  final VoidCallback bitir;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final a = tarif.siradaki;
+    final donuseKalan = tarif.kalanMetre;
+    final komut = a == null || a.komut.isEmpty
+        ? dil('${hedef.ad} yönünde ilerle', 'Head towards ${hedef.ad}')
+        : a.komut;
+    return CamKutu(
+      key: const ValueKey('tarif-karti'),
+      dolgu: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(donusIkonu(a), color: MolaRenk.altin, size: 44),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (donuseKalan != null)
+                      Text(
+                        mesafeYazisi(donuseKalan),
+                        key: const ValueKey('tarif-donuse-kalan'),
+                        style: yazi.titleLarge?.copyWith(
+                          color: MolaRenk.altin,
+                          fontSize: 24,
+                        ),
+                      ),
+                    Text(
+                      komut,
+                      key: const ValueKey('tarif-komut'),
+                      style: yazi.titleMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            kalanMetre == null
+                ? hedef.ad
+                : dil(
+                    '${hedef.ad} · ${mesafeYazisi(kalanMetre!)} kaldı',
+                    '${hedef.ad} · ${mesafeYazisi(kalanMetre!)} to go',
+                  ),
+            key: const ValueKey('tarif-kalan'),
+            style: const TextStyle(color: MolaRenk.metinIkincil),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          if (yakindakiler.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              dil('Hemen yanında:', 'Right next to you:'),
+              style: const TextStyle(color: MolaRenk.altin),
+            ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final m in yakindakiler)
+                  ActionChip(
+                    key: ValueKey('tarif-yakin-${m.id}'),
+                    visualDensity: VisualDensity.compact,
+                    side: const BorderSide(color: MolaRenk.altin),
+                    avatar: Icon(
+                      turIkonu(m.tur),
+                      size: 16,
+                      color: turRengi(m.tur),
+                    ),
+                    label: Text(m.ad),
+                    onPressed: () => yakindakiSec(m),
+                  ),
+              ],
+            ),
+          ],
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              key: const ValueKey('tarifi-bitir'),
+              onPressed: bitir,
+              icon: const Icon(Icons.close, size: 18),
+              label: Text(dil('Tarifi bitir', 'End directions')),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _RotaKarti extends StatelessWidget {
   const _RotaKarti({
     required this.hedef,
@@ -3432,7 +3681,11 @@ class _RotaKarti extends StatelessWidget {
     this.durakBilgisi,
     this.sonrakiDurak,
     this.uzunOneri = false,
+    this.yolaCik,
   });
+
+  /// Dönüş dönüş yol tarifini başlatır; yol bulunmadıysa boştur.
+  final VoidCallback? yolaCik;
 
   /// Hedef uzak: önce toplu taşıma önerilir, yürüme yolu aranmadı.
   final bool uzunOneri;
@@ -3534,6 +3787,18 @@ class _RotaKarti extends StatelessWidget {
               ),
             ],
           ),
+          if (yolaCik != null && !uzunOneri) ...[
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                key: const ValueKey('yola-cik'),
+                onPressed: yolaCik,
+                icon: const Icon(Icons.navigation),
+                label: Text(dil('Yola çık', 'Start')),
+              ),
+            ),
+          ],
           if (ulasimSec != null) ...[
             const SizedBox(height: 6),
             Wrap(

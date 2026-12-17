@@ -72,6 +72,37 @@ class MapboxKamera {
     );
   }
 
+  /// Yol tarifinde kamera kullanıcının arkasından, yürüdüğü yöne bakar;
+  /// konum noktası ekranın alt kısmında kalır ki önü görünsün.
+  Future<void> takipEt(LatLng nokta, double yon) async {
+    final h = _harita;
+    if (h == null) return;
+    await h.easeTo(
+      mb.CameraOptions(
+        center: _nokta(nokta),
+        zoom: mapboxYakinligi(18),
+        pitch: 60,
+        bearing: yon,
+        padding: mb.MbxEdgeInsets(top: 320, left: 0, bottom: 0, right: 0),
+      ),
+      mb.MapAnimationOptions(duration: 900),
+    );
+  }
+
+  /// Tarif bitince kamera kuzeye döner ve boşluk kalkar.
+  Future<void> duzlestir() async {
+    final h = _harita;
+    if (h == null) return;
+    await h.easeTo(
+      mb.CameraOptions(
+        bearing: 0,
+        pitch: egim(_yakinlik ?? 16),
+        padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
+      ),
+      mb.MapAnimationOptions(duration: 700),
+    );
+  }
+
   Future<void> sigdir(
     List<LatLng> noktalar,
     EdgeInsets bosluk, {
@@ -350,6 +381,37 @@ class _MapboxZeminState extends State<MapboxZemin> {
       },
       'paint': {'icon-emissive-strength': 1},
     };
+    // Yol tarifinde yaklaşılan MOLA yeri parlar.
+    await katman({
+      'id': 'mola-yaklasma',
+      'type': 'circle',
+      'source': _pinKaynagi,
+      'slot': 'middle',
+      'filter': [
+        '==',
+        ['get', 'yakin'],
+        true,
+      ],
+      'paint': {
+        'circle-color': '#F2D27A',
+        'circle-opacity': 0.45,
+        'circle-blur': 0.9,
+        'circle-pitch-alignment': 'map',
+        'circle-radius': [
+          'interpolate',
+          ['exponential', 2],
+          ['zoom'],
+          14,
+          20,
+          18,
+          110,
+        ],
+        'circle-stroke-color': '#D4AF37',
+        'circle-stroke-width': 2,
+        'circle-stroke-opacity': 0.7,
+        'circle-emissive-strength': 1,
+      },
+    });
     // Tarihî doku: tarihî yerlerin çevresine yumuşak altın bir ışık.
     await katman({
       'id': 'mola-tarihi-doku',
