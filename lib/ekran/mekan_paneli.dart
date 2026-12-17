@@ -193,6 +193,7 @@ class MekanPaneli extends StatelessWidget {
                 const SizedBox(height: 10),
                 ZiyaretBilgisi(mekan: mekan, eksikGoster: false),
                 const SizedBox(height: 14),
+                MekanFotografKutusu(mekan: mekan, yukseklik: 150),
                 if (mekan.kapali) ...[
                   KapaliUyarisi(mekan: mekan),
                   const SizedBox(height: 12),

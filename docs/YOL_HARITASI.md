@@ -20,7 +20,7 @@ Durum işaretleri: ✓ bitti, ◐ kısmen, ○ başlamadı.
 - ✓ Pilot testi araçları, tanıtım, gizlilik, İngilizce
 - ◐ Ücret ve erişim bilgisi: bazı yerlerde doğrulanmadı
 - ○ Gerçek ses kayıtları (test sonrası)
-- ○ Çevrimdışı harita ve ses
+- ✓ Çevrimdışı harita (şehir sayfasından indirilir); ses telefonun kendi sesiyle
 
 ## İlk saha testinden sonra (17 Aralık 2026)
 
@@ -43,12 +43,18 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ✓ Yürüyene göre yollar: ara sokak ve yaya yolları belirgin, otoyollar sönük
 - ✓ Tarihi doku vurgusu: surlar, eski çarşılar, tarihi bölge sınırları hafif altın tonla
 - ✓ Yol tarifi modu: "Beni oraya götür" deyince harita konumu izler, eğilir, gidilen yöne döner ve yakınlaşır; sıradaki dönüş kartı ve sesli tarif; yol üstündeki MOLA yerleri yaklaştıkça parlar ("Yola çık" düğmesiyle)
-- ○ Saate göre ışık: sabah, gün batımı, gece (sonra)
-- ○ Keşfettikçe açılan harita: uğranan sokaklar aydınlanır, gidilmeyenler sisli kalır (sonra)
-- ○ Çevrimdışı harita
+- ✓ Saate göre ışık: sabah, gün batımı, gece
+- ✓ Keşfettikçe açılan harita: uğranan sokaklar aydınlanır, gidilmeyenler sisli kalır
+- ✓ Çevrimdışı harita
+
+3. aşama (18 Aralık 2026):
+- ✓ Mersin pilot bölgesi: yalnızca şehir merkezi; 9 yer ve 2 hazır rota (Tarsus ve Soli dışarıda)
+- ✓ İstanbul hattı: Silivri'den Moda'ya, Tarihi Yarımada'dan seyrek; 10 öne çıkan tarihî ve kültürel yer
+- ✓ Fotoğraflar: tarihî ve kültürel yerlerde Wikimedia Commons'tan yazarı ve lisansıyla; Vikiveri kaydı yerin konumuyla örtüşmezse gösterilmez. 58 yer bağlı, kalanlar türün çizimiyle kalır
+- ○ Kalan yerlerin fotoğrafları (Vikiveri kaydı bulunamayan Gaziantep yerleri)
 
 Sonraya kalanlar:
-- Pinlerde fotoğraf: tarihi yerlerde kullanımı serbest fotoğraflar; işletme logo ve fotoğrafları için işletmenin izni gerekir
+- İşletme logo ve fotoğrafları: işletmenin izniyle
 - Ünlü yapılar için ayrıntılı 3B modeller
 - Fikir, karar proje sahibinde: son 50 metrede telefon kamerasıyla gerçek sokak görüntüsü üzerinde ok ve parlayan MOLA yeri (artırılmış gerçeklik)
 - Fikir, karar proje sahibinde: gerçek görünümlü 3B şehir (fotoğraftan üretilmiş modeller; ücretli, veri ağır)

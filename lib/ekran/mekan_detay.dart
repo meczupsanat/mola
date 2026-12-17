@@ -78,7 +78,11 @@ class MekanDetayEkrani extends StatelessWidget {
                 pinned: true,
                 backgroundColor: MolaRenk.zemin,
                 flexibleSpace: FlexibleSpaceBar(
-                  background: TurKahramani(tur: mekan.tur),
+                  background: MekanFotografKutusu(
+                    mekan: mekan,
+                    dolgu: true,
+                    yedek: TurKahramani(tur: mekan.tur),
+                  ),
                 ),
               ),
               SliverPadding(

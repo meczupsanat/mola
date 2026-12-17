@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import '../model/mekan.dart';
+import '../model/mekan_fotografi.dart';
+import '../servis/foto_servisi.dart';
 import '../tema.dart';
 import '../dil.dart';
 
@@ -582,4 +584,100 @@ class _DenetimliPencereState extends State<DenetimliPencere> {
 
   @override
   Widget build(BuildContext context) => widget.kur(context, _denetimler);
+}
+
+/// Tarihî ve kültürel bir yerin Wikimedia fotoğrafı, altında yazarı ve
+/// lisansıyla. Fotoğraf yoksa ya da yüklenemezse [yedek] görünür.
+class MekanFotografKutusu extends StatelessWidget {
+  const MekanFotografKutusu({
+    super.key,
+    required this.mekan,
+    this.yedek = const SizedBox.shrink(),
+    this.dolgu = false,
+    this.yukseklik = 170,
+  });
+
+  final Mekan mekan;
+  final Widget yedek;
+
+  /// Üst alanın tamamını kaplar (detay ekranının başlığı gibi).
+  final bool dolgu;
+  final double yukseklik;
+
+  @override
+  Widget build(BuildContext context) {
+    final servis = FotoServisi.ortak;
+    if (!servis.varMi(mekan)) return yedek;
+    return FutureBuilder<MekanFotografi?>(
+      future: servis.getir(mekan),
+      builder: (context, durum) {
+        final foto = durum.data;
+        if (foto == null) return yedek;
+        final resim = Image.network(
+          foto.adres,
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: dolgu ? double.infinity : yukseklik,
+          semanticLabel: mekan.ad,
+          headers: const {'User-Agent': wikimediaKimligi},
+          frameBuilder: (context, child, kare, hemen) => AnimatedOpacity(
+            opacity: kare == null ? 0 : 1,
+            duration: const Duration(milliseconds: 400),
+            child: child,
+          ),
+          errorBuilder: (_, _, _) => yedek,
+        );
+        final kunye = Positioned(
+          right: 8,
+          bottom: 6,
+          left: 8,
+          child: Text(
+            foto.kunye,
+            textAlign: TextAlign.right,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 9.5,
+              color: Color(0xCCFFFFFF),
+              shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
+            ),
+          ),
+        );
+        final golge = Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    const Color(0x00000000),
+                    MolaRenk.zemin.withValues(alpha: dolgu ? 0.85 : 0.55),
+                  ],
+                  stops: const [0.45, 1],
+                ),
+              ),
+            ),
+          ),
+        );
+        final icerik = Stack(
+          fit: dolgu ? StackFit.expand : StackFit.loose,
+          children: [
+            if (dolgu) Positioned.fill(child: yedek),
+            resim,
+            golge,
+            kunye,
+          ],
+        );
+        if (dolgu) return icerik;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: SizedBox(height: yukseklik, child: icerik),
+          ),
+        );
+      },
+    );
+  }
 }
