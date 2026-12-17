@@ -104,6 +104,7 @@ const _cizgiKaynagi = 'mola-cizgi';
 const _citKaynagi = 'mola-cit';
 const _citDisiKaynagi = 'mola-cit-disi';
 const _pinKatmani = 'mola-pinler';
+const _sokakKaynagi = 'mola-sokak';
 
 class _MapboxZeminState extends State<MapboxZemin> {
   mb.MapboxMap? _harita;
@@ -167,6 +168,10 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'show3dObjects': true,
       'colorBuildingSelect': '#D4AF37',
       'colorBuildingHighlight': '#D4AF37',
+      // Araç yolları geri çekilir; yürüyüş yolları öne çıkar.
+      'colorMotorways': '#2A3542',
+      'colorTrunks': '#2A3542',
+      'colorRoads': '#33404E',
     };
     for (final a in ayarlar.entries) {
       try {
@@ -197,6 +202,49 @@ class _MapboxZeminState extends State<MapboxZemin> {
     }
     Future<void> katman(Map<String, Object> tarif) =>
         h.addStyleLayer(jsonEncode(tarif), null);
+    // Yürüyen öncelikli yollar: yaya yolları ve patikalar açık altınla
+    // çizilir, araç yollarının önüne geçer.
+    try {
+      await h.addStyleSource(
+        _sokakKaynagi,
+        jsonEncode({
+          'type': 'vector',
+          'url': 'mapbox://mapbox.mapbox-streets-v8',
+        }),
+      );
+      await katman({
+        'id': 'mola-yaya-yollari',
+        'type': 'line',
+        'source': _sokakKaynagi,
+        'source-layer': 'road',
+        'slot': 'middle',
+        'minzoom': 13,
+        'filter': [
+          'match',
+          ['get', 'class'],
+          ['pedestrian', 'path'],
+          true,
+          false,
+        ],
+        'layout': {'line-cap': 'round', 'line-join': 'round'},
+        'paint': {
+          'line-color': '#E6C77A',
+          'line-opacity': 0.5,
+          'line-width': [
+            'interpolate',
+            ['exponential', 1.5],
+            ['zoom'],
+            13,
+            0.8,
+            18,
+            4,
+          ],
+          'line-emissive-strength': 1,
+        },
+      });
+    } catch (_) {
+      // Sokak verisi gelmezse harita onsuz çalışır.
+    }
     // Çitin dışı hafifçe kararır, içi aydınlık kalır.
     await katman({
       'id': 'mola-cit-disi',
@@ -302,6 +350,34 @@ class _MapboxZeminState extends State<MapboxZemin> {
       },
       'paint': {'icon-emissive-strength': 1},
     };
+    // Tarihî doku: tarihî yerlerin çevresine yumuşak altın bir ışık.
+    await katman({
+      'id': 'mola-tarihi-doku',
+      'type': 'circle',
+      'source': _pinKaynagi,
+      'slot': 'middle',
+      'filter': [
+        '==',
+        ['get', 'tarihi'],
+        true,
+      ],
+      'paint': {
+        'circle-color': '#D4AF37',
+        'circle-opacity': 0.2,
+        'circle-blur': 1,
+        'circle-pitch-alignment': 'map',
+        'circle-radius': [
+          'interpolate',
+          ['exponential', 2],
+          ['zoom'],
+          12,
+          8,
+          18,
+          160,
+        ],
+        'circle-emissive-strength': 1,
+      },
+    });
     await katman({
       ...simgeler(_pinKatmani, _pinKaynagi),
       'paint': {

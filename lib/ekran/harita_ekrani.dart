@@ -2341,6 +2341,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           id: k.bas.mekan.id,
           konum: k.bas.mekan.konum,
           secili: _seciliId == k.bas.mekan.id,
+          tarihi: k.bas.mekan.tur != MekanTuru.molaNoktasi,
           opaklik: k.uyeler.every((u) => widget.listelerim.ugradiMi(u.mekan.id))
               ? 0.5
               : 1,

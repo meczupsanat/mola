@@ -39,6 +39,16 @@ void main() {
     );
   });
 
+  test('tarihî yerler işaretlenir', () {
+    final icerik = HaritaIcerigi(
+      pinler: [
+        const HaritaPini(id: 'kale', konum: kale, gorsel: 'a', tarihi: true),
+      ],
+    );
+    final f = (jsonDecode(icerik.pinlerGeoJson())['features'] as List).single;
+    expect(f['properties']['tarihi'], isTrue);
+  });
+
   test('rota çizgisi desenini taşır', () {
     final icerik = HaritaIcerigi(
       cizgiler: [

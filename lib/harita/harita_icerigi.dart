@@ -31,6 +31,7 @@ class HaritaIcerigi {
         'gorsel': p.gorsel,
         'opaklik': p.opaklik,
         'sira': p.secili ? 1000 + i : i,
+        'tarihi': p.tarihi,
       }),
   ]);
 
@@ -130,6 +131,7 @@ class HaritaPini {
     required this.gorsel,
     this.opaklik = 1,
     this.secili = false,
+    this.tarihi = false,
   });
 
   final String id;
@@ -139,6 +141,9 @@ class HaritaPini {
   final String gorsel;
   final double opaklik;
   final bool secili;
+
+  /// Tarihî alan ya da müze: çevresine altın bir ışık düşer.
+  final bool tarihi;
 }
 
 class HaritaIsareti {
