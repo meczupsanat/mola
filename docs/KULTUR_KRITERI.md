@@ -74,3 +74,24 @@ simgesi, rengi ve filtresi var.
   platformlarda 5 üzerinden 4.5'in üstünde puan almak. Kuruluş yılı resmî
   kaynaktan doğrulanır; puan otomatik çekilmez, elle bakılır ve uygulamada
   yalnız "eşiği geçti" bilgisi ile kontrol tarihi tutulur.
+
+## OpenStreetMap'ten toplu çekim (18 Aralık 2026)
+
+Veri © OpenStreetMap katkıcıları, ODbL lisansı. Uygulamada bu kaynak yazılır.
+
+- [Karar] Çekilir: tarihî yerler (kale, sur, kapı, su kemeri, ören yeri, anıt,
+  türbe, çeşme, han, hamam, köşk, tescilli yapılar); tarihî ibadet yerleri
+  (tescilli, 1923'ten eski ya da ansiklopedide maddesi olan); müze ve galeri;
+  adı olan park, koru, tabiat parkı ve seyir noktaları; tarihî çarşılar.
+- [Karar] Sahneler: yalnız gösteri olmadan da görülmeye değer olanlar.
+  Tarihî ya da mimarisiyle öne çıkan sahneler, devlet ve şehir tiyatrolarının,
+  operanın ve senfoninin ana salonları ile kültür merkezleri girer. AVM ve otel
+  içindeki salonlar, sinemalar ve küçük özel sahneler girmez.
+- [Karar] Çekilmez: adı olmayanlar, plaket ve küçük hatıra taşları, sınır
+  taşları, bizde zaten olan yerlerin tekrarı.
+- [Karar] Puan veriden hesaplanır (yaş, tescil, ansiklopedi maddesi, türün
+  özgünlüğü). 7 ve üstü haritaya girer; 5–6 elle bakılacak listeye düşer;
+  4 ve altı girmez. Kapalı yerler kapalı olduğu yazılarak girer.
+- [Öneri] Yeme içme: yalnız açık işareti olanlar çekilir (kuruluşu 50 yıldan
+  eski, tescilli binada ya da ansiklopedide maddesi var). Doğrudan haritaya
+  girmez; aday listesine düşer, Kültür Kriteri ile elle bakılır.
