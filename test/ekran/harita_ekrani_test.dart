@@ -219,7 +219,7 @@ void main() {
   testWidgets(
     'çevrede yer yoksa haritada hiçbir şey çıkmaz, not ve Göz at görünür',
     (tester) async {
-      await ac(tester, const LatLng(41.1000, 28.8000));
+      await ac(tester, const LatLng(41.3500, 28.9500));
       expect(find.byType(MolaPini), findsNothing);
       expect(find.byKey(const ValueKey('cevre-bos')), findsOneWidget);
       expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
@@ -249,7 +249,7 @@ void main() {
   testWidgets('uzaktan göz atınca şehrin bütün yerleri görünür', (
     tester,
   ) async {
-    await ac(tester, const LatLng(41.1000, 28.8000));
+    await ac(tester, const LatLng(41.3500, 28.9500));
     await tester.tap(find.byKey(const ValueKey('bolge-sec')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
@@ -407,7 +407,7 @@ void main() {
   testWidgets(
     'İstanbul\'dayken haritada elle nokta seçilince çit oraya kurulur',
     (tester) async {
-      await ac(tester, const LatLng(41.1000, 28.8000));
+      await ac(tester, const LatLng(41.3500, 28.9500));
       await tester.tap(find.byKey(const ValueKey('bolge-sec')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));

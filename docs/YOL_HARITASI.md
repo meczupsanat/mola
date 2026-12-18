@@ -61,7 +61,7 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ✓ İlk yerler: Gülhane Parkı, Pierre Loti Tepesi, Fenerbahçe Feneri, Sahaflar Çarşısı, AKM, İstanbul Modern, Haldun Taner Sahnesi, Mersin Atatürk Parkı, Mersin Balık Pazarı, Yenişehir AKM; mevcut çarşılar ve operalar yeni türlerine taşındı
 - ○ Gaziantep'te park ve doğa (Burç Ormanı, Doğal Yaşam Parkı), sahne ve seyir yerleri: kesin konum kaynağı aranıyor
 - ○ Zanaat atölyeleri: ölçüler konuşulacak, sonra eklenecek
-- ✱ OpenStreetMap'ten toplu yer çekimi (ölçüler Kültür Kriteri'nde)
+- ✓ OpenStreetMap'ten toplu yer çekimi: 665 yer haritada; elle bakılacaklar docs/OSM_INCELEME.md'de
 - ○ Fikir: sunucu gelince sahne sayfasında o akşamki gösteri
 - Hareketsizlik önerisi her türden bir yer, en çok 5 öneri
 

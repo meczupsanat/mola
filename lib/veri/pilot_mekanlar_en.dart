@@ -4,8 +4,14 @@
 // (16 Aralık 2026).
 
 import '../model/mekan.dart';
+import 'mekanlar/osm_en.dart';
 
 const Map<String, MekanCevirisi> mekanCevirileri = {
+  ..._elleCevirileri,
+  ...osmCevirileri,
+};
+
+const Map<String, MekanCevirisi> _elleCevirileri = {
   'gaziantep-kalesi': MekanCevirisi(
     ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
     hikaye: 'The castle stands on the mound that was the city\'s oldest settlement. Today\'s structure carries repairs and additions from many periods. Part of its walls was damaged in the earthquake of 6 February 2023.',

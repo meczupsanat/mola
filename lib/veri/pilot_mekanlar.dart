@@ -4,12 +4,14 @@ import '../model/mekan.dart';
 import 'mekanlar/gaziantep.dart';
 import 'mekanlar/istanbul_hatti.dart';
 import 'mekanlar/mersin.dart';
+import 'mekanlar/osm.dart';
 import 'mekanlar/tarihi_yarimada.dart';
 import 'ornek_mekanlar.dart';
 
 export 'mekanlar/gaziantep.dart';
 export 'mekanlar/istanbul_hatti.dart';
 export 'mekanlar/mersin.dart';
+export 'mekanlar/osm.dart' show osmMekanlari;
 export 'mekanlar/tarihi_yarimada.dart';
 
 // Pilot bölgelerin yerleri şehir şehir lib/veri/mekanlar/ altında, elle
@@ -23,6 +25,8 @@ final List<Mekan> pilotMekanlar = [
   ...tarihiYarimadaMekanlari,
   ...mersinMekanlari,
   ...istanbulHattiMekanlari,
+  // OpenStreetMap'ten toplu çekilip ölçülerden geçenler (18 Aralık 2026).
+  ...osmMekanlari,
 ];
 
 /// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.
@@ -40,4 +44,7 @@ class ElleBakilacak {
   final String neden;
 }
 
-const List<ElleBakilacak> elleBakilacaklar = [];
+final List<ElleBakilacak> elleBakilacaklar = [
+  for (final e in osmElleBakilacaklar)
+    ElleBakilacak(id: e.id, ad: e.ad, konum: e.konum, neden: e.neden),
+];

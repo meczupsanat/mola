@@ -1,10 +1,14 @@
+import 'mekanlar/osm_vikiveri.dart';
+
 /// Tarihî ve kültürel yerlerin Vikiveri (Wikidata) kimlikleri.
 ///
 /// Fotoğraf bu kimlik üzerinden Wikimedia Commons'tan, yazarı ve lisansıyla
 /// birlikte uygulama açıkken alınır. Vikiveri kaydının koordinatı yerin
 /// haritadaki konumundan uzaksa fotoğraf gösterilmez; böylece yanlış eşleşen
 /// bir kayıt yanlış fotoğraf göstermez. İşletmeler bu listeye girmez.
-const Map<String, String> mekanVikiveri = {
+const Map<String, String> mekanVikiveri = {..._elleKimlikler, ...osmVikiveri};
+
+const Map<String, String> _elleKimlikler = {
   'ayasofya': 'Q12506',
   'sultanahmet-camii': 'Q80541',
   'yerebatan-sarnici': 'Q216511',
