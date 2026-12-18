@@ -602,4 +602,58 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     ozet: 'The house of Mersin\'s long-established Atat family, restored as a restaurant.',
     hikaye: 'The house belonged to the Atat family, one of Mersin\'s old families. After restoration it was turned into a restaurant. It is an example of the civil architecture of Levantine Mersin.',
   ),
+  'aya-irini': MekanCevirisi(
+    ozet: 'A Byzantine church in the outer court of Topkapı Palace, never converted into a mosque.',
+    hikaye: 'It burned in the Nika revolt of 532 and was rebuilt under Justinian, finished in 548. It is one of two Byzantine churches in Istanbul that survive without ever having been converted into a mosque. After the conquest it lay inside Topkapı Palace and served as an arsenal until 1826. Today it is a museum and concert hall.',
+  ),
+  'nuruosmaniye-camii': MekanCevirisi(
+    ozet: 'The first monumental work of Ottoman Baroque, at the gate of the Grand Bazaar.',
+    hikaye: 'Mahmud I began it in 1748; his brother Osman III finished it in 1755 and it took his name. Its architect Simeon Kalfa was the first non-Muslim put in charge of a major imperial building. Its dome is about 25.4 metres across, the third largest historic dome in Istanbul.',
+  ),
+  'buyuk-valide-han': MekanCevirisi(
+    ozet:
+        'The largest historic han in Istanbul, with city views from its roof.',
+    hikaye: 'Kösem Valide Sultan had it built in 1651; its income supported the Çinili Mosque in Üsküdar. It is the largest historic han in Istanbul. Its north-east corner holds the remains of the Byzantine Tower of Eirene. The building is worn today, but shops and workshops still run there.',
+    not: 'The building is worn; roof access and visiting conditions are unverified.',
+  ),
+  'cagaloglu-hamami': MekanCevirisi(
+    ozet: 'A double hamam built by Mahmud I in 1741 to fund Hagia Sophia\'s library.',
+    hikaye: 'According to the inscription over its door, Mahmud I built it in 1741 to provide income for his library in Hagia Sophia. It is a double hamam with separate sections for men and women. It was one of the last major hamams built in Ottoman Istanbul and still works as a bath today.',
+    not: 'A working hamam; prices are unverified.',
+  ),
+  'kalenderhane-camii': MekanCevirisi(
+    ozet: 'A former Byzantine church turned mosque, at the foot of the Aqueduct of Valens.',
+    hikaye: 'The site first held a Roman bath, then three successive churches; the present building dates from the late 12th century. It was most likely dedicated to the Theotokos Kyriotissa. Frescoes of Saint Francis of Assisi found here are the oldest known image of the saint; they are now in the Archaeological Museums. It was converted into a mosque in 1746.',
+  ),
+  'laleli-camii': MekanCevirisi(
+    ozet: 'A Baroque imperial mosque built by Mustafa III in 1760-1764.',
+    hikaye: 'Mustafa III began it in 1760 and it was finished in 1764; it was repaired after the 1766 earthquake. It is an imperial mosque built before a victory rather than after one. Mustafa III and Selim III are buried in its tomb.',
+  ),
+  'tekfur-sarayi-muzesi': MekanCevirisi(
+    ozet: 'A Byzantine palace at the corner of the land walls, later a tile workshop, now a museum.',
+    hikaye: 'It was built in the late 13th or early 14th century as part of the Blachernae palace complex. From 1719, for about a century, a workshop here made tiles similar to İznik tiles. After restoration it opened as a museum.',
+    not: 'Opening hours are unverified.',
+  ),
+  'edirnekapi-mihrimah-sultan-camii': MekanCevirisi(
+    ozet: 'A complex Sinan built for Mihrimah Sultan, just inside the land walls.',
+    hikaye: 'A 16th-century complex that Mimar Sinan built for Mihrimah Sultan, daughter of Süleyman the Magnificent. It stands on one of the city\'s highest hills at Edirnekapı, just inside the walls. The complex also includes a hamam, a primary school, a fountain, a tomb and a graveyard.',
+  ),
+  'baris-manco-evi': MekanCevirisi(
+    ozet: 'The house in Moda where Barış Manço lived from 1984 until his death, now a museum.',
+    hikaye: 'The house was built in the late 19th century as one of twin houses for an Englishman named Dowson, designed by Constantine Pappa; its twin was demolished in 1967. Barış Manço bought it in 1984 and lived there until his death. Kadıköy Municipality turned it into a museum in 2010.',
+    not: 'Opening hours and fees are unverified.',
+  ),
+  'osman-aga-camii-kadikoy': MekanCevirisi(
+    ozet: 'A mosque in the middle of Kadıköy market, first built in 1612.',
+    hikaye: 'Mısırlı Osman Ağa, chief of the Gate of Felicity under Ahmed I, built the first mosque in 1612. Mahmud II had it repaired in 1811. When it burned in the 1878 Kadıköy fire, the present building went up the same year.',
+  ),
+  'nuri-mehmet-pasa-camii': MekanCevirisi(
+    ozet: 'An 18th-century Ottoman mosque, also known as Cami\'u\'n-Nur.',
+    hikaye: 'An Ottoman mosque built in the 18th century, also known as Cami\'u\'n-Nur. The Cultural Inventory records it as under restoration.',
+    not: 'It may be under restoration; whether it is open is unverified.',
+  ),
+  'ali-nacar-camii': MekanCevirisi(
+    ozet: 'A 14th-century mosque north of the castle, linked to the Mamluk period.',
+    hikaye: 'A mosque dated to the 14th century and associated with the Ayyubid and Mamluk periods; it is also known as Aliyüneccar or Annacar Mosque. Its courtyard has a fountain and a sundial.',
+  ),
 };
