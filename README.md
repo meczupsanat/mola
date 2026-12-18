@@ -21,7 +21,7 @@ MOLA, şehirleri kültürel bir keşif alanına çeviren bir şehir keşfi uygul
 ## Teknoloji
 
 - [Flutter](https://flutter.dev) 3.50 (Dart 3.14): tek koddan web (PC ve telefon tarayıcısı) ve Android.
-- Harita: `flutter_map` + `latlong2`; görünüm Mapbox (anahtar yoksa CARTO). Konum: `geolocator`. Hava: Open-Meteo.
+- Harita: `flutter_map` + `latlong2`; görünüm Mapbox (anahtar yoksa zemin çizilmez, yalnız MOLA yerleri görünür). Konum: `geolocator`. Hava: Open-Meteo.
 - Her gönderimde GitHub Actions testleri çalıştırır, web sürümünü derler; `main`'e gönderimde Android test APK'sı da derlenir (Actions sekmesindeki "Artifacts").
 
 ## Klasörler

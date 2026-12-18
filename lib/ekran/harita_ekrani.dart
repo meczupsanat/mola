@@ -2645,24 +2645,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       },
                     ),
                     children: [
-                      if (widget.karoGoster)
+                      if (widget.karoGoster && _karo.varMi)
                         TileLayer(
                           urlTemplate: _karo.adres,
                           subdomains: _karo.altAlanlar,
                           userAgentPackageName: 'com.meczupsanat.mola',
-                          // Yedek harita açık renklidir: önce koyulaştırılır.
-                          // Mapbox'ın koyu zemini olduğu gibi kalır; açık renkli
-                          // yedek harita koyulaştırılır.
-                          tileBuilder: (context, karo, resim) => _karo.mapboxMu
-                              ? karo
-                              : ColorFiltered(
-                                  colorFilter: zumrutFiltresi,
-                                  child: darkModeTileBuilder(
-                                    context,
-                                    karo,
-                                    resim,
-                                  ),
-                                ),
                         ),
                       if (rota != null)
                         PolylineLayer(

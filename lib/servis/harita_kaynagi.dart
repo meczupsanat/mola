@@ -3,9 +3,11 @@ import '../dil.dart';
 /// Haritanın görüntüsünün nereden geldiği.
 ///
 /// Mapbox anahtarı derlemede verilir (GitHub'daki MAPBOX_TOKEN gizli
-/// değeri); koda yazılmaz. Anahtar yoksa OpenStreetMap'in açık renkli
-/// haritası yedek olarak kullanılır ve koyulaştırılır. (CARTO artık anahtar
-/// istiyor.)
+/// değeri); koda yazılmaz. Anahtar yoksa harita zemini çizilmez, yalnız
+/// MOLA yerleri ve rota görünür. OpenStreetMap'in kendi karo sunucusu
+/// uygulamaların böyle kullanmasına izin vermiyor, CARTO da artık anahtar
+/// istiyor; bu yüzden yedek zemin yok (19 Aralık 2026). APK zaten anahtarsız
+/// derlenmez.
 class HaritaKaynagi {
   const HaritaKaynagi({
     required this.adres,
@@ -15,13 +17,20 @@ class HaritaKaynagi {
 
   final String adres;
 
-  /// Atıf yazısı; dil değişince kendiliğinden değişir.
+  /// Zemin çizilecek mi: yalnız Mapbox anahtarı varken.
+  bool get varMi => adres.isNotEmpty;
+
+  /// Atıf yazısı; dil değişince kendiliğinden değişir. Yer verisinin bir
+  /// kısmı da OpenStreetMap'ten geldiği için zemin yokken de yazılır.
   String get atif => mapboxMu
       ? dil(
           '© Mapbox © OpenStreetMap katkıcıları',
           '© Mapbox © OpenStreetMap contributors',
         )
-      : dil('© OpenStreetMap katkıcıları', '© OpenStreetMap contributors');
+      : dil(
+          'Harita anahtarı yok · © OpenStreetMap katkıcıları',
+          'No map key · © OpenStreetMap contributors',
+        );
   final List<String> altAlanlar;
   final bool mapboxMu;
 
@@ -38,10 +47,7 @@ class HaritaKaynagi {
 
   static HaritaKaynagi sec({String anahtar = _anahtar, String stil = _stil}) {
     if (anahtar.isEmpty) {
-      return const HaritaKaynagi(
-        adres: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        mapboxMu: false,
-      );
+      return const HaritaKaynagi(adres: '', mapboxMu: false);
     }
     return HaritaKaynagi(
       adres:

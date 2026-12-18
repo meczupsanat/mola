@@ -14,10 +14,11 @@ void main() {
     expect(metniParcala('  '), isEmpty);
   });
 
-  test('anahtar yoksa ücretsiz harita, varsa Mapbox seçilir', () {
+  test('anahtar yoksa zemin çizilmez, varsa Mapbox seçilir', () {
     final yedek = HaritaKaynagi.sec(anahtar: '');
     expect(yedek.mapboxMu, isFalse);
-    expect(yedek.adres, contains('tile.openstreetmap.org'));
+    expect(yedek.varMi, isFalse);
+    expect(yedek.atif, contains('OpenStreetMap'));
     final mb = HaritaKaynagi.sec(anahtar: 'pk.deneme', stil: 'mola/zumrut');
     expect(mb.mapboxMu, isTrue);
     expect(mb.adres, contains('styles/v1/mola/zumrut/'));
