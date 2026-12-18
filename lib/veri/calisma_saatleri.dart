@@ -51,6 +51,14 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: 'muze.gov.tr',
     dogrulandi: _tarih,
   ),
+  // muze.gov.tr MRA01 (sayfanın 7 Ekim 2026 kopyası): her gün
+  // 08.00-19.00, gişe 18.30, ücretsiz. Mevsim ayrımı yok.
+  'mersin-ataturk-evi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:00', sonGiris: '18:30')]),
+    yazBilinmiyor: true,
+    kaynak: 'muze.gov.tr',
+    dogrulandi: '18 Aralık 2026',
+  ),
   // Kapısı olmayan, her saat görülebilen açık alanlar.
   for (final id in [
     'sultanahmet-meydani',

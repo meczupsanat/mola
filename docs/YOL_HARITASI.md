@@ -54,6 +54,9 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ○ Kalan yerlerin fotoğrafları (Vikiveri kaydı bulunamayan Gaziantep yerleri)
 - ✓ Yer sayısı artırıldı (18 Aralık): Mersin +8, İstanbul +10, Gaziantep +2 (Panorama 25 Aralık Müzesi dahil); her yere adres; 16 yere daha fotoğraf
 - ✓ Yol tarifinde elle kaydırınca harita konuma geri atlamaz; nişangâh takibi geri açar
+- ✓ 5 km kuralı (18 Aralık): üç şehirde 5 km içinde pin olmayan boşluklara 19 tarihî ve kültürel yer; kalan küçük boşluklar Kumburgaz ve Avcılar kıyısında (5-5,7 km), Gaziantep'in doğu ve batı ucu ile Mersin'in kuzey tepeleri
+- ◐ Mersin Atatürk Evi saatleri ve ücretsiz girişi eklendi; diğer müzeler için resmî kaynak aranıyor
+- ◐ 7 yere daha Wikidata fotoğraf bağlantısı
 
 Sonraya kalanlar:
 - İşletme logo ve fotoğrafları: işletmenin izniyle

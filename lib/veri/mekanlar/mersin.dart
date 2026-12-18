@@ -86,6 +86,7 @@ final List<Mekan> mersinMekanlari = [
         'Ocak 1925\'te Latife Hanım\'la birlikte buraya geldi ve on bir gün '
         'kaldı. Ev 12 Ekim 1992\'de müze olarak açıldı.',
     kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    ucret: 'Ücretsiz (muze.gov.tr).',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,

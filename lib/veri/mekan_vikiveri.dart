@@ -78,4 +78,11 @@ const Map<String, String> mekanVikiveri = {
   'zeugma-mozaik-muzesi': 'Q196982',
   'kurtulus-camii': 'Q22083679',
   'emine-gogus-mutfak-muzesi': 'Q56260284',
+  'bakircilar-carsisi': 'Q6007327',
+  'gaziantep-gari': 'Q5529132',
+  'doliche-mithras-tapinagi': 'Q1235555',
+  'bathonea': 'Q810796',
+  'buyukcekmece-kervansarayi': 'Q113570440',
+  'agios-stefanos-yesilkoy': 'Q66124735',
+  'nusratiye-camii': 'Q25382675',
 };

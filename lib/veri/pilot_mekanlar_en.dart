@@ -499,6 +499,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     hikaye: 'Yumuktepe is a mound settled layer upon layer from the Neolithic to Byzantine and medieval times. John Garstang made the first excavations in 1936-1938; later Veli Sevin and Isabella Caneva continued them. The top looks out over the city.',
   ),
   'mersin-ataturk-evi': MekanCevirisi(
+    ucret: 'Free (muze.gov.tr).',
     ozet: 'The mansion where Atatürk stayed eleven days with Latife Hanım in 1925.',
     hikaye: 'The German consul H. Christman had the mansion built in 1897. Atatürk came here with Latife Hanım on 20 January 1925 and stayed eleven days. The house opened as a museum on 12 October 1992.',
   ),
