@@ -219,7 +219,7 @@ void main() {
   testWidgets(
     'çevrede yer yoksa haritada hiçbir şey çıkmaz, not ve Göz at görünür',
     (tester) async {
-      await ac(tester, const LatLng(41.0300, 28.6750));
+      await ac(tester, const LatLng(41.1000, 28.8000));
       expect(find.byType(MolaPini), findsNothing);
       expect(find.byKey(const ValueKey('cevre-bos')), findsOneWidget);
       expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
@@ -249,19 +249,25 @@ void main() {
   testWidgets('uzaktan göz atınca şehrin bütün yerleri görünür', (
     tester,
   ) async {
-    await ac(tester, const LatLng(41.0300, 28.6750));
+    await ac(tester, const LatLng(41.1000, 28.8000));
     await tester.tap(find.byKey(const ValueKey('bolge-sec')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
+    // Ekrandaki alan şehrin merkezini kapsar; dıştaki yerler kaydırınca
+    // görünür, merkeze 3 km'deki her yer ise hemen ekranda olmalı.
     final sehirdekiler = pilotMekanlar
         .where((m) => gaziantep.iceriyorMu(m.konum))
+        .length;
+    final merkezdekiler = pilotMekanlar
+        .where((m) => metreArasi(gaziantep.merkez, m.konum) <= 3000)
         .length;
     final toplam = tester
         .widgetList<MolaPini>(find.byType(MolaPini))
         .fold<int>(0, (t, p) => t + p.adet);
-    expect(toplam, sehirdekiler);
+    expect(toplam, greaterThanOrEqualTo(merkezdekiler));
+    expect(toplam, lessThanOrEqualTo(sehirdekiler));
     // Konum düğmesi kendi çevresine döndürür; orada yer yok.
     await tester.tap(find.byTooltip('Konumuma dön'));
     await tester.pumpAndSettle();
@@ -401,7 +407,7 @@ void main() {
   testWidgets(
     'İstanbul\'dayken haritada elle nokta seçilince çit oraya kurulur',
     (tester) async {
-      await ac(tester, const LatLng(41.0300, 28.6750));
+      await ac(tester, const LatLng(41.1000, 28.8000));
       await tester.tap(find.byKey(const ValueKey('bolge-sec')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));

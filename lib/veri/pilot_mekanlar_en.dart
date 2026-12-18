@@ -656,4 +656,91 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     ozet: 'A 14th-century mosque north of the castle, linked to the Mamluk period.',
     hikaye: 'A mosque dated to the 14th century and associated with the Ayyubid and Mamluk periods; it is also known as Aliyüneccar or Annacar Mosque. Its courtyard has a fountain and a sundial.',
   ),
+  'selimpasa-eski-camii': MekanCevirisi(
+    ozet: 'Once the Greek church of Saint George; a mosque today.',
+    hikaye: 'The building has stood here since at least 1796. After a great fire in August 1817 it was repaired in 1818 with the support of the Prince of Moldavia. In 1820 it was rebuilt on the same site with donations from the Greek communities of Istanbul and Epivates. It was later converted into a mosque.',
+  ),
+  'kamiloba-havuzlu-cesme': MekanCevirisi(
+    ozet: 'An Ottoman village fountain with a basin, from 1895.',
+    hikaye: 'An Ottoman fountain with a basin, built in 1895. Fountains like this, where travellers and animals drank, were the centre of village life in Thrace. It is one of the small traces left along the old road between Silivri and Büyükçekmece.',
+  ),
+  'dunya-kostumleri-muzesi': MekanCevirisi(
+    ozet: 'A costume museum in a mansion in Büyükçekmece.',
+    hikaye: 'The Cultural Inventory lists it as an exhibition space in a mansion-type building. It is in Mimarsinan, within walking distance of the Büyükçekmece Bridge.',
+    not: 'Opening hours and fee are unverified.',
+  ),
+  'buyukcekmece-kervansarayi': MekanCevirisi(
+    ozet:
+        'A staging inn on the Rumelia road, most likely built by Mimar Sinan.',
+    hikaye: 'It was built in the 16th century, most likely under Süleyman the Magnificent. It is counted as Mimar Sinan\'s work because it appears in the lists of his buildings. It was one of the stops on the caravan and army road from Istanbul to Rumelia: a timber-roofed staging inn of about 1,174 square metres. In the Second World War it became a military depot, and later it was used for a while as a hay barn.',
+    not: 'Its current use and visiting conditions are unverified.',
+  ),
+  'beylikduzu-antik-liman': MekanCevirisi(
+    ozet: 'Remains of a Roman and Byzantine harbour just off the shore.',
+    hikaye: 'The Istanbul Prehistoric Research project dated these coastal remains to between the 4th century BC and the 9th century AD. About 80-100 metres offshore are the start of a breakwater, cut stone blocks in the sea and a mortared wall parallel to the shore.',
+    not: 'The remains are in the sea and can be hard to make out from the shore.',
+  ),
+  'bathonea': MekanCevirisi(
+    ozet: 'An ancient city of the Greek and Byzantine periods on the shore of Lake Küçükçekmece.',
+    hikaye: 'An ancient city and archaeological site from the Ancient Greek and Byzantine periods on the shore of Lake Küçükçekmece. It is one of the lakeside settlements west of Istanbul.',
+    not: 'An excavation site; visiting conditions are unverified.',
+  ),
+  'agios-stefanos-yesilkoy': MekanCevirisi(
+    ozet: 'The 1845 church of the saint who gave Yeşilköy its old name.',
+    hikaye: 'A three-aisled basilica-plan church built in 1845. It measures about 22.3 by 13.8 metres outside and stands 10.5 metres tall; the bell tower was added later. Yeşilköy\'s old name, Ayastefanos, comes from this saint.',
+  ),
+  'karaduvar-su-kemeri': MekanCevirisi(
+    ozet: 'The only structure left standing from the ancient city of Anchiale.',
+    hikaye: 'The aqueduct of ancient Anchiale in Cilicia. It is the only structure of the city still standing today. It is in Karaduvar, east of Mersin.',
+  ),
+  'ingiliz-yag-fabrikasi': MekanCevirisi(
+    ozet: 'A factory founded in 1853, from Mersin\'s age of cotton and oil.',
+    hikaye: 'Mr Gold, a Levantine of British origin, founded it in 1853; it began production during the American Civil War. In 1910 a British company led by the Whittal firm renovated it. On 28 July 1916 it was bombarded by a warship. After the Republic it was run by Turyağ and then by Ziraat Bankası; in the Second World War the Naval Petty Officer School moved here.',
+    not:
+        'Its current use and whether the inside can be visited are unverified.',
+  ),
+  'hz-hidir-turbesi-mersin': MekanCevirisi(
+    ozet: 'A tomb shrine dedicated to Hızır, in Toroslar.',
+    hikaye: 'The Cultural Inventory records it as a tomb shrine in the Turunçlu area of Toroslar. Places dedicated to Hızır are where people in Anatolia come to wish for plenty and help.',
+  ),
+  'mugdat-dede-turbesi': MekanCevirisi(
+    ozet: 'A tomb shrine in Yenişehir, also known as Mikdad el-Esved.',
+    hikaye: 'It is also recorded as the Tomb of Mikdad el-Esved. An Ottoman-period tomb with a graveyard, gravestones and inscriptions beside it, in the Gazi neighbourhood of Yenişehir.',
+  ),
+  'ciftlikkoy-eski-camii': MekanCevirisi(
+    ozet: 'An Ottoman-period mosque in Çiftlikköy, with its graveyard and inscriptions.',
+    hikaye: 'The Cultural Inventory records it as an Ottoman-period mosque with a graveyard, gravestones and inscriptions. It is one of the traces of Çiftlikköy from before the city grew around it.',
+  ),
+  'emirler-oren-yeri': MekanCevirisi(
+    ozet: 'Ruins of a settlement from the Hellenistic, Roman and Byzantine periods.',
+    hikaye: 'The Cultural Inventory records it as a ruin site from the Hellenistic, Roman and Byzantine periods. It lies north-west of Mersin, where the city climbs into the hills.',
+    not: 'The state of the site and visiting conditions are unverified.',
+  ),
+  'doliche-mithras-tapinagi': MekanCevirisi(
+    ozet: 'A Roman temple uncovered in Doliche in excavations that began in 2015.',
+    hikaye: 'A Roman-period temple of Mithras from the 1st century. It was documented in excavations that began in 2015 in the ancient city of Doliche. Doliche, at Dülük north of Gaziantep, carries traces of many cultures from the Hittites to Byzantium; most of the city is still underground.',
+    not: 'An excavation site; visiting conditions are unverified.',
+  ),
+  'duluk-baba-tepesi': MekanCevirisi(
+    ozet: 'The hill that was the sacred site of Doliche and Jupiter.',
+    hikaye: 'The Cultural Inventory records it as the sacred site of Doliche and Jupiter. It carries traces of the Hittite, Ancient Greek, Roman and Byzantine periods. Today it is a picnic hill covered in pine forest.',
+  ),
+  'sam-koyu-kasteli': MekanCevirisi(
+    ozet: 'A kastel in Sam village, one of Antep\'s own underground water structures.',
+    hikaye: 'Kastels are water structures particular to Gaziantep: stepped chambers where underground water was gathered for ablutions and washing. This one is in Sam village, north-west of the city.',
+  ),
+  'karahuyuk-hoyugu': MekanCevirisi(
+    ozet:
+        'A mound north of the city, built up from layers of an old settlement.',
+    hikaye: 'Mounds are artificial hills that rise layer by layer as people live on the same spot for thousands of years. The Cultural Inventory records this one as a settlement; it also has an Ottoman-period graveyard and gravestones on it.',
+  ),
+  'gaziantep-zooloji-muzesi': MekanCevirisi(
+    ozet: 'A natural history museum inside the zoo, with some 700 exhibits from 550 species.',
+    hikaye: 'A museum of about 750 square metres inside the zoo in Burç Forest. It holds some 700 exhibits representing about 550 species of mammals, reptiles, birds and sea creatures. Skeletons of Dimetrodon, Tyrannosaurus rex, a sabre-toothed tiger and a mammoth are also on show.',
+    not: 'Opening hours and fee are unverified; entry is through the zoo.',
+  ),
+  'gaziantep-gari': MekanCevirisi(
+    ozet: 'The city\'s historic railway station, from the architecture of the early Republic.',
+    hikaye: 'The 20th-century station building is an example of the Second National Architecture Movement and of the Republic\'s modern architectural heritage. The Cultural Inventory includes it among the Republic\'s 100 Buildings.',
+  ),
 };
