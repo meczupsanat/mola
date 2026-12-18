@@ -63,8 +63,13 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     not: 'Badly damaged in the earthquake; you may not be able to go inside.',
   ),
   'panorama-muzesi': MekanCevirisi(
-    ozet: 'A museum telling the defence of Antep in the War of Independence with paintings, sculptures and models.',
+    ozet: 'A museum that starts at the castle entrance and continues into the gallery, telling the defence of Antep with paintings, sculptures and models.',
     hikaye: 'The museum tells how the people of Antep defended their city during the War of Independence. The exhibition of paintings, sculptures and models brings to life the resistance that earned the city the title "Gazi" (veteran). Gaziantep Metropolitan Municipality built the museum.',
+    ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
+  ),
+  'panorama-25-aralik-muzesi': MekanCevirisi(
+    ozet: 'A museum on Derekenarı Street telling the defence of Antep through large oil paintings and objects donated by veterans.',
+    hikaye: 'It was built in Seferpaşa, on a site that was once a reserve-unit depot and later a gendarmerie area. Fourteen oil paintings by the Russian painter Alexander Samsonov, each showing a different moment of the war, fill four halls. Weapons and clothing donated by veterans and families of the fallen, doors and windows from houses damaged in the fighting, and a map from 1920 are also on display.',
     ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
   ),
   'tahmis-kahvesi': MekanCevirisi(
@@ -252,7 +257,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     hikaye: 'A new-generation Antep tradesmen\'s restaurant. Beyran, onion kebab and Antep vegetable dishes change every day; with the mixed tray for four you can taste many dishes at once.',
   ),
   'havara-gogus-mutfagi': MekanCevirisi(
-    ozet: 'The Göğüş family\'s seasonal Antep cuisine, across from the Panorama Museum.',
+    ozet: 'The Göğüş family\'s seasonal Antep cuisine, in the same building as the Panorama December 25 Museum.',
     hikaye: 'For centuries the Göğüş family\'s dishes were cooked at Antep weddings and in the courtyards of their hosts. Havara is the first attempt to bring this tradition into a restaurant: the menu changes with the seasons, and a dish leaves the menu when its season ends. Run by women, the restaurant has a rooftop garden where it grows its own herbs.',
     not: 'Reservations by phone only.',
   ),

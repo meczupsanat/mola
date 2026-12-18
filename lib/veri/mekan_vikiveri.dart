@@ -51,7 +51,6 @@ const Map<String, String> mekanVikiveri = {
   'mersin-kent-tarihi-muzesi': 'Q28221092',
   'mersin-ulu-camii': 'Q16951632',
   'arkeoloji-muzesi': 'Q953442',
-  'panorama-muzesi': 'Q132681878',
   'mevlevihane-vakif-muzesi': 'Q116739391',
   'hasan-suzer-etnografya-muzesi': 'Q6012177',
   'alauddevle-camii': 'Q117384985',

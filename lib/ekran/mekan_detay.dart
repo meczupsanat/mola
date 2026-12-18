@@ -210,6 +210,24 @@ class MekanDetayEkrani extends StatelessWidget {
                         testNotlari: testNotlari!,
                       ),
                     ],
+                    if (mekan.adres != null) ...[
+                      const SizedBox(height: 24),
+                      Row(
+                        key: const ValueKey('mekan-adresi'),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.place_outlined,
+                            size: 18,
+                            color: MolaRenk.altin,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(mekan.adres!, style: yazi.bodyMedium),
+                          ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 24),
                     Text(
                       dil('Kaynak: ${mekan.kaynak}', 'Source: ${mekan.kaynak}'),

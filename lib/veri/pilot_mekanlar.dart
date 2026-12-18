@@ -177,18 +177,46 @@ final List<Mekan> gaziantepEkleri = [
   ),
   Mekan(
     id: 'panorama-muzesi',
-    ad: 'Gaziantep Savunması ve Kahramanlık Panorama Müzesi',
+    ad: 'Gaziantep Savunması ve Kahramanlık Panorama Müzesi (Kale)',
     tur: MekanTuru.muze,
     konum: LatLng(37.066383, 37.383267),
     ozet:
-        'Kurtuluş Savaşı\'ndaki Antep savunmasını resim, heykel ve '
-        'maketlerle anlatan müze.',
+        'Kalenin girişinden başlayıp galeride süren, Antep savunmasını '
+        'resim, heykel ve maketlerle anlatan müze.',
     hikaye:
         'Müze, Kurtuluş Savaşı sırasında Antep halkının şehri savunmasını '
         'anlatır. Resimler, heykeller ve maketlerle kurulan sergi, şehre '
         '"Gazi" unvanının verilmesine giden direnişi canlandırır. Müzeyi '
         'Gaziantep Büyükşehir Belediyesi yaptırdı.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ucret:
+        'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
+        'doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'panorama-25-aralik-muzesi',
+    ad: 'Panorama 25 Aralık Gaziantep Savunması ve Kahramanlık Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(37.065962, 37.379319),
+    ozet:
+        'Derekenarı Caddesi\'nde, Antep savunmasını büyük yağlıboya '
+        'tablolar ve gazilerin bağışladığı eşyalarla anlatan müze.',
+    hikaye:
+        'Seferpaşa\'da, eskiden redif deposu, sonra jandarma alanı olan '
+        'yerde kuruldu. Rus ressam Alexander Samsonov\'un savaşın ayrı '
+        'anlarını gösteren 14 yağlıboya tablosu dört salona yayılır. '
+        'Gazilerin ve şehit yakınlarının bağışladığı silahlar, giysiler, '
+        'çatışmada hasar gören evlerin kapı ve pencereleri ile 1920 '
+        'tarihli bir harita da sergidedir.',
+    kaynak: 'Daily Sabah; İstiklal Gazetesi',
+    adres: 'Karagöz Mah., Derekenarı Cd. No:39, Şahinbey',
     ucret:
         'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
         'doğrulanmadı.',
@@ -1135,10 +1163,10 @@ final List<Mekan> gaziantepEkleri = [
     id: 'havara-gogus-mutfagi',
     ad: 'Havara (Göğüş Mutfağı)',
     tur: MekanTuru.molaNoktasi,
-    konum: LatLng(37.06625, 37.3831),
+    konum: LatLng(37.066030, 37.379260),
     ozet:
-        'Panorama Müzesi\'nin karşısında, Göğüş ailesinin mevsimlik Antep '
-        'mutfağı.',
+        'Panorama 25 Aralık Müzesi ile aynı binada, Göğüş ailesinin '
+        'mevsimlik Antep mutfağı.',
     hikaye:
         'Göğüş ailesinin yemekleri yüzyıllardır Antep düğünlerinde, ev '
         'sahiplerinin avlularında pişirildi. Havara bu geleneği ilk kez bir '

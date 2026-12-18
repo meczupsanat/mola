@@ -36,6 +36,7 @@ class Mekan {
     this.gezmeSuresiDk,
     this.ucret,
     this.erisilebilirlik,
+    this.adres,
   });
 
   final String id;
@@ -51,6 +52,9 @@ class Mekan {
 
   /// Bilginin ve koordinatın alındığı yer.
   final String kaynak;
+
+  /// Açık adres (mahalle, cadde, numara, ilçe); bilinmiyorsa boş.
+  final String? adres;
 
   final KulturPuani? puan;
 
