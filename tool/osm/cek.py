@@ -4,6 +4,8 @@ GitHub Actions'da çalışır (geliştirme ortamı Overpass'a ulaşamıyor).
 Çıktı: tool/osm/ham/<bolge>.json, Overpass'ın ham yanıtı.
 Veri © OpenStreetMap katkıcıları, ODbL lisansı.
 """
+import base64
+import gzip
 import json
 import os
 import sys
@@ -76,7 +78,7 @@ def sorgu(alan):
 def indir(q):
     veri = urllib.parse.urlencode({"data": q}).encode()
     son = None
-    for deneme in range(3):
+    for deneme in range(4):
         for uc in UCLAR:
             try:
                 istek = urllib.request.Request(
@@ -84,7 +86,7 @@ def indir(q):
                     data=veri,
                     headers={"User-Agent": "MOLA-veri-cekici (github.com/meczupsanat/mola)"},
                 )
-                with urllib.request.urlopen(istek, timeout=200) as y:
+                with urllib.request.urlopen(istek, timeout=360) as y:
                     return json.loads(y.read())
             except Exception as e:  # noqa: BLE001
                 son = e
@@ -98,28 +100,24 @@ def main():
     os.makedirs(hedef, exist_ok=True)
     eksik = []
     for ad, alan in BOLGELER.items():
-        ogeler = {}
-        hata = 0
-        for secici in SECICILER:
-            try:
-                parca = indir(parca_sorgu(secici, alan))
-            except RuntimeError as e:
-                print(ad, secici, e, file=sys.stderr)
-                hata += 1
-                continue
-            for o in parca.get("elements", []):
-                ogeler[(o["type"], o["id"])] = o
-            time.sleep(3)
-        if not ogeler:
+        try:
+            js = indir(sorgu(alan))
+        except RuntimeError as e:
+            print(ad, e, file=sys.stderr)
             eksik.append(ad)
             continue
-        if hata:
-            print(f"{ad}: {hata} parça inmedi")
-        js = {"elements": list(ogeler.values())}
         yol = os.path.join(hedef, f"{ad}.json")
         with open(yol, "w", encoding="utf-8") as f:
             json.dump(js, f, ensure_ascii=False)
         print(ad, len(js.get("elements", [])))
+        # Yedek yol: sıkıştırılmış veriyi iş kaydına da yaz.
+        sik = base64.b64encode(gzip.compress(json.dumps(js, ensure_ascii=False).encode())).decode()
+        print(f"OSMVERI-BASLA {ad}")
+        for i in range(0, len(sik), 4000):
+            print("OSMVERI " + sik[i:i + 4000])
+        print(f"OSMVERI-BIT {ad}")
+        sys.stdout.flush()
+        time.sleep(20)
     if len(eksik) == len(BOLGELER):
         raise SystemExit("hiçbir bölge indirilemedi")
     if eksik:
