@@ -1,0 +1,106 @@
+import 'dart:async';
+
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../model/mekan.dart';
+import '../servis/mesafe.dart';
+import '../servis/yol_servisi.dart';
+
+/// Aramada büyük-küçük harf ve Türkçe İ/ı farkını yok sayan biçim.
+String aramaBicimi(String s) =>
+    s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase().trim();
+
+/// Harita ekranındaki arama: adres sonuçları ve seçilen adres.
+///
+/// Harita ekranından ayrıldı (19 Aralık 2026). Yazı kutusu ve odak ekranda
+/// kalır; ekran yazı değiştikçe [yaziDegisti]'yi çağırır ve bu nesneyi dinler.
+class AramaKontrol extends ChangeNotifier {
+  AramaKontrol({this.servis, this.bekleme = const Duration(milliseconds: 400)});
+
+  final YolServisi? servis;
+
+  /// Yazmayı bırakınca adres aramadan önce beklenen süre.
+  final Duration bekleme;
+
+  Timer? _zamanlayici;
+  bool _kapandi = false;
+  String _sonYazi = '';
+
+  /// Yazıya uyan adresler.
+  List<Adres> adresler = const [];
+
+  /// Haritada işaretlenen adres.
+  Adres? secilen;
+
+  /// Yazı değişti: seçili adres bırakılır, en az üç harfte adres aranır.
+  void yaziDegisti(String yazi, {required LatLng yakin}) {
+    _sonYazi = yazi;
+    secilen = null;
+    _zamanlayici?.cancel();
+    final s = servis;
+    if (s == null || yazi.trim().length < 3) {
+      adresler = const [];
+      notifyListeners();
+      return;
+    }
+    notifyListeners();
+    _zamanlayici = Timer(bekleme, () async {
+      final sonuc = await s.adresAra(yazi, yakin: yakin);
+      if (_kapandi || _sonYazi != yazi) return;
+      adresler = sonuc;
+      notifyListeners();
+    });
+  }
+
+  /// Bir adres seçildi: sonuçlar kapanır, adres haritada işaretlenir.
+  void sec(Adres a) {
+    _zamanlayici?.cancel();
+    _sonYazi = '';
+    secilen = a;
+    adresler = const [];
+    notifyListeners();
+  }
+
+  /// Sonuç listesini kapatır (yazı temizlendi ya da bir yer seçildi).
+  void sonuclariKapat() {
+    _zamanlayici?.cancel();
+    _sonYazi = '';
+    adresler = const [];
+    notifyListeners();
+  }
+
+  /// Seçili adresi bırakır.
+  void secimiBirak() {
+    if (secilen == null) return;
+    secilen = null;
+    notifyListeners();
+  }
+
+  /// Aramaya uyan MOLA yerleri, yakından uzağa; en çok üç tane.
+  static List<Mekan> molaEslesen(
+    String yazi,
+    Iterable<Mekan> mekanlar, {
+    LatLng? merkez,
+  }) {
+    final aranan = aramaBicimi(yazi);
+    if (aranan.length < 2) return const [];
+    final uyan = mekanlar
+        .where((m) => aramaBicimi(m.ad).contains(aranan))
+        .toList();
+    if (merkez != null) {
+      uyan.sort(
+        (a, b) =>
+            metreArasi(merkez, a.konum).compareTo(metreArasi(merkez, b.konum)),
+      );
+    }
+    return uyan.take(3).toList();
+  }
+
+  @override
+  void dispose() {
+    _kapandi = true;
+    _zamanlayici?.cancel();
+    super.dispose();
+  }
+}

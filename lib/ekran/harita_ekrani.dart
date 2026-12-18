@@ -12,6 +12,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
+import '../durum/arama_kontrol.dart';
 import '../durum/konum_kontrol.dart';
 import '../durum/rota_kontrol.dart';
 import '../harita/harita_icerigi.dart';
@@ -51,6 +52,7 @@ import 'test_ekranlari.dart';
 import '../dil.dart';
 import 'panel.dart';
 
+export '../durum/arama_kontrol.dart' show aramaBicimi;
 export '../durum/rota_kontrol.dart' show RotaHedefi;
 
 part 'harita_kartlari.dart';
@@ -87,10 +89,6 @@ enum Kategori {
   String get etiket => dil(_etiket, _etiketEn);
   final MekanTuru? tur;
 }
-
-/// Türkçe harfleri gözeterek küçük harfe çevirir (İ → i, I → ı).
-String aramaBicimi(String s) =>
-    s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase().trim();
 
 /// Başka uygulamayla gidilen hedefe bu kadar yaklaşınca haber verilir.
 const double varisMesafesi = 200;
@@ -308,6 +306,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Rota ve sesli tarifin durumu.
   late final RotaKontrol _rota = RotaKontrol(servis: widget.yolServisi);
 
+  /// Adres arama ve seçilen adres.
+  late final AramaKontrol _aramaKontrol = AramaKontrol(
+    servis: widget.yolServisi,
+  );
+
   /// Yol tarifinde kullanıcı haritayı eliyle kaydırdıysa kamera onu
   /// izlemeyi bırakır; nişangâh düğmesi takibi geri açar.
 
@@ -339,11 +342,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       RotaHedefi(ad: m.ad, konum: m.konum, mekanId: m.id);
 
   /// Aramaya yazılana uyan adresler.
-  List<Adres> _adresler = const [];
-  Timer? _adresZamanlayici;
 
-  /// Arama sonuçlarından seçilen adres; haritada işaretlenir.
-  Adres? _secilenAdres;
   String? _seciliId;
 
   /// Kullanıcının uzaktan göz atmak için seçtiği şehir. Boşken çit
@@ -488,6 +487,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     widget.mola.addListener(_molaDegisti);
     _rota.addListener(_rotaDegisti);
     _konumKontrol.addListener(_rotaDegisti);
+    _aramaKontrol.addListener(_rotaDegisti);
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
       _hareketsizlikKontrol();
@@ -2196,7 +2196,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         widget.haritaDevri != null &&
         baslangic != null &&
         metreArasi(baslangic, hedef.konum) > uzunYolMetresi;
-    setState(() => _secilenAdres = null);
+    _aramaKontrol.secimiBirak();
     final yol = await _rota.basla(
       hedef,
       baslangic: baslangic,
@@ -2286,48 +2286,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (!_rota.tarifSerbest) _tarifKamerasi(k);
   }
 
-  void _aramaDegisti(String yazi) {
-    setState(() => _secilenAdres = null);
-    _adresZamanlayici?.cancel();
-    final servis = widget.yolServisi;
-    if (servis == null || yazi.trim().length < 3) {
-      if (_adresler.isNotEmpty) setState(() => _adresler = const []);
-      return;
-    }
-    _adresZamanlayici = Timer(const Duration(milliseconds: 400), () async {
-      final sonuc = await servis.adresAra(
-        yazi,
-        yakin: _merkez ?? _bolge.merkez,
-      );
-      if (!mounted || _arama.text != yazi) return;
-      setState(() => _adresler = sonuc);
-    });
-  }
+  void _aramaDegisti(String yazi) =>
+      _aramaKontrol.yaziDegisti(yazi, yakin: _merkez ?? _bolge.merkez);
 
   /// Aramaya uyan MOLA yerleri, yakından uzağa; en çok üç tane.
-  List<Mekan> get _molaEslesen {
-    final aranan = aramaBicimi(_arama.text);
-    if (aranan.length < 2) return const [];
-    final uyan = _istenenler
-        .where((m) => aramaBicimi(m.ad).contains(aranan))
-        .toList();
-    final merkez = _merkez;
-    if (merkez != null) {
-      uyan.sort(
-        (a, b) =>
-            metreArasi(merkez, a.konum).compareTo(metreArasi(merkez, b.konum)),
-      );
-    }
-    return uyan.take(3).toList();
-  }
+  List<Mekan> get _molaEslesen =>
+      AramaKontrol.molaEslesen(_arama.text, _istenenler, merkez: _merkez);
 
   Future<void> _molaSonucunaGit(Mekan m) async {
     _aramaOdak.unfocus();
     FocusScope.of(context).unfocus();
-    setState(() {
-      _arama.clear();
-      _adresler = const [];
-    });
+    _arama.clear();
+    _aramaKontrol.sonuclariKapat();
     _tasi(m.konum, 17);
     setState(() => _yakinlik = 17);
     final metre = _merkez == null ? -1.0 : metreArasi(_merkez!, m.konum);
@@ -2337,20 +2307,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _adresSec(Adres a) {
     _aramaOdak.unfocus();
     FocusScope.of(context).unfocus();
-    setState(() {
-      _secilenAdres = a;
-      _adresler = const [];
-      _arama.clear();
-      _rota.hedef = null;
-      _rota.yol = null;
-    });
+    _arama.clear();
+    _aramaKontrol.sec(a);
+    _rota.hedefiBirak();
     _tasi(a.konum, 16);
   }
 
   @override
   void dispose() {
     unawaited(_kesif.kaydet());
-    _adresZamanlayici?.cancel();
+    _aramaKontrol
+      ..removeListener(_rotaDegisti)
+      ..dispose();
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_molaDegisti);
@@ -2421,10 +2389,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             ),
           ),
         ),
-      if (_secilenAdres != null)
+      if (_aramaKontrol.secilen != null)
         HaritaIsareti(
           id: 'adres',
-          konum: _secilenAdres!.konum,
+          konum: _aramaKontrol.secilen!.konum,
           gorsel: kaydet(const PinGorunumu.igne(simge: Icons.place)),
         ),
       if (rota != null && rota.mekanId == null)
@@ -2691,9 +2659,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 ),
                               ),
                             ),
-                          if (_secilenAdres != null)
+                          if (_aramaKontrol.secilen != null)
                             Marker(
-                              point: _secilenAdres!.konum,
+                              point: _aramaKontrol.secilen!.konum,
                               width: 44,
                               height: 44,
                               alignment: Alignment.topCenter,
@@ -2882,7 +2850,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ),
                 ),
                 if (_aramaVar &&
-                    (_adresler.isNotEmpty || _molaEslesen.isNotEmpty))
+                    (_aramaKontrol.adresler.isNotEmpty ||
+                        _molaEslesen.isNotEmpty))
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: CamKutu(
@@ -2918,7 +2887,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     ),
                                     onTap: () => _molaSonucunaGit(m),
                                   ),
-                                for (var i = 0; i < _adresler.length; i++)
+                                for (
+                                  var i = 0;
+                                  i < _aramaKontrol.adresler.length;
+                                  i++
+                                )
                                   ListTile(
                                     key: ValueKey('adres-$i'),
                                     dense: true,
@@ -2926,15 +2899,20 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                       Icons.place_outlined,
                                       color: MolaRenk.bakir,
                                     ),
-                                    title: Text(_adresler[i].ad),
-                                    subtitle: _adresler[i].ayrinti.isEmpty
+                                    title: Text(_aramaKontrol.adresler[i].ad),
+                                    subtitle:
+                                        _aramaKontrol
+                                            .adresler[i]
+                                            .ayrinti
+                                            .isEmpty
                                         ? null
                                         : Text(
-                                            _adresler[i].ayrinti,
+                                            _aramaKontrol.adresler[i].ayrinti,
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
-                                    onTap: () => _adresSec(_adresler[i]),
+                                    onTap: () =>
+                                        _adresSec(_aramaKontrol.adresler[i]),
                                   ),
                               ],
                             ),
@@ -3164,7 +3142,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 Padding(
                   padding: EdgeInsets.only(
                     right: 4,
-                    bottom: rota == null && _secilenAdres == null ? 8 : 12,
+                    bottom: rota == null && _aramaKontrol.secilen == null
+                        ? 8
+                        : 12,
                   ),
                   child: FloatingActionButton(
                     heroTag: 'konumum',
@@ -3242,19 +3222,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     kapat: _rotayiKapat,
                     yolaCik: _rota.yol == null ? null : _tarifeBasla,
                   )
-                else if (_secilenAdres != null)
+                else if (_aramaKontrol.secilen != null)
                   _AdresKarti(
-                    adres: _secilenAdres!,
+                    adres: _aramaKontrol.secilen!,
                     metre: _merkez == null
                         ? null
-                        : metreArasi(_merkez!, _secilenAdres!.konum),
+                        : metreArasi(_merkez!, _aramaKontrol.secilen!.konum),
                     yolTarifi: () => _rotayaBasla(
                       RotaHedefi(
-                        ad: _secilenAdres!.ad,
-                        konum: _secilenAdres!.konum,
+                        ad: _aramaKontrol.secilen!.ad,
+                        konum: _aramaKontrol.secilen!.konum,
                       ),
                     ),
-                    kapat: () => setState(() => _secilenAdres = null),
+                    kapat: () => _aramaKontrol.secimiBirak(),
                   ),
               ],
             ),
