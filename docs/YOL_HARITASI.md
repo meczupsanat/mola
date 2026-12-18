@@ -52,6 +52,8 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ✓ İstanbul hattı: Silivri'den Moda'ya, Tarihi Yarımada'dan seyrek; 10 öne çıkan tarihî ve kültürel yer
 - ✓ Fotoğraflar: tarihî ve kültürel yerlerde Wikimedia Commons'tan yazarı ve lisansıyla; Vikiveri kaydı yerin konumuyla örtüşmezse gösterilmez. 58 yer bağlı, kalanlar türün çizimiyle kalır
 - ○ Kalan yerlerin fotoğrafları (Vikiveri kaydı bulunamayan Gaziantep yerleri)
+- ✓ Yer sayısı artırıldı (18 Aralık): Mersin +8, İstanbul +10, Gaziantep +2 (Panorama 25 Aralık Müzesi dahil); her yere adres; 16 yere daha fotoğraf
+- ✓ Yol tarifinde elle kaydırınca harita konuma geri atlamaz; nişangâh takibi geri açar
 
 Sonraya kalanlar:
 - İşletme logo ve fotoğrafları: işletmenin izniyle
@@ -61,8 +63,8 @@ Sonraya kalanlar:
 
 ## İncelemeden sonra konuşulacaklar
 
-- Harita ekranının kod olarak parçalara bölünmesi
-- Yer verisinin şehir başına dosyalara taşınması
+- ✓ Harita ekranının kod olarak parçalara bölünmesi
+- ✓ Yer verisinin şehir başına dosyalara taşınması
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü
