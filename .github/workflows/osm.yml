@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths: ['tool/osm/cek.py']
 
+permissions:
+  contents: write
+
 jobs:
   cek:
     runs-on: ubuntu-latest
@@ -16,6 +19,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tool/osm/cek.py
+      - name: Ham veriyi osm-ham dalına koy
+        run: |
+          cd tool/osm/ham
+          git init -q -b osm-ham
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "OSM ham veri $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" osm-ham
       - uses: actions/upload-artifact@v4
         with:
           name: osm-ham
