@@ -24,6 +24,7 @@ import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
 import 'dil.dart';
+import 'servis/hareket_algilayici.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,6 +50,7 @@ Future<void> main() async {
       tanitimDeposu: CihazTanitimDeposu(),
       paylas: cihazdaPaylas,
       karsilamaDeposu: CihazKarsilamaDeposu(),
+      hareketAlgilayici: CihazHareketAlgilayici(),
     ),
   );
 }
@@ -73,6 +75,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.tanitimDeposu,
     this.paylas,
     this.karsilamaDeposu,
+    this.hareketAlgilayici,
   });
 
   /// Radar karşılaması ve müdavim hatırlatıcısının kaydı.
@@ -109,6 +112,9 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Arka plan bildirimi ve günde bir kez kuralı; testlerde boş bırakılır.
   final Bildirimci? bildirimci;
+
+  /// Bekleme modunda yürümeyi anlayan hareket sensörü.
+  final HareketAlgilayici? hareketAlgilayici;
   final HaberGunlugu? haberGunlugu;
   final bool karoGoster;
 
@@ -203,6 +209,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           karsilama: _karsilama,
           paylas: widget.paylas,
           tanitimVar: widget.tanitimDeposu != null,
+          hareketAlgilayici: widget.hareketAlgilayici,
         ),
       },
     );

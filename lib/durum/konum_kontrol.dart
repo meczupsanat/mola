@@ -37,6 +37,10 @@ class KonumKontrol extends ChangeNotifier {
   /// Kullanıcı konum takibini menüden durdurduysa.
   bool duraklatildi = false;
 
+  /// Bekleme modu: kullanıcı uzun süredir kıpırdamıyor, GPS kapalı.
+  /// Hareket sensörü yürümeyi anlayınca [uyan] çağrılır.
+  bool bekliyor = false;
+
   /// Akış kurulu mu.
   bool get akisVar => _akis != null;
 
@@ -69,7 +73,7 @@ class KonumKontrol extends ChangeNotifier {
   void akisiKur() {
     _akis?.cancel();
     _akis = null;
-    if (duraklatildi) return;
+    if (duraklatildi || bekliyor) return;
     _akis = kaynak.akis(tasarruf: tasarruf).listen(konumGeldi);
   }
 
@@ -82,6 +86,26 @@ class KonumKontrol extends ChangeNotifier {
 
   void takibiDegistir() {
     duraklatildi = !duraklatildi;
+    // Takibi elle açan kişi konumu hemen görmek ister.
+    if (!duraklatildi) bekliyor = false;
+    notifyListeners();
+    akisiKur();
+  }
+
+  /// GPS'i tamamen kapatır; son konum kalır.
+  void bekle() {
+    if (bekliyor) return;
+    bekliyor = true;
+    _akis?.cancel();
+    _akis = null;
+    notifyListeners();
+  }
+
+  /// Bekleme modundan çıkar; konum yeniden ve sık okunur.
+  void uyan() {
+    if (!bekliyor) return;
+    bekliyor = false;
+    tasarruf = false;
     notifyListeners();
     akisiKur();
   }

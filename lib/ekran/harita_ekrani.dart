@@ -28,6 +28,7 @@ import '../servis/bildirim.dart';
 import '../servis/harita_devri.dart';
 import '../servis/harita_kaynagi.dart';
 import '../servis/hareket.dart';
+import '../servis/hareket_algilayici.dart';
 import '../servis/alerjen.dart';
 import '../servis/hava.dart';
 import 'hassasiyetlerim.dart';
@@ -97,6 +98,10 @@ const double varisMesafesi = 200;
 /// Bu kadar süre yerinden kalkmayan kullanıcının konumu seyrek okunur.
 const Duration tasarrufEsigi = Duration(minutes: 5);
 
+/// Bu kadar süre kıpırdamayan kullanıcının GPS'i tamamen kapanır; hareket
+/// sensörü yürümeyi anlayınca açılır (bekleme modu, 19 Aralık 2026).
+const Duration beklemeEsigi = Duration(minutes: 10);
+
 /// Varınca çevrede MOLA yeri aranan ve çitin açıldığı mesafe.
 const double varisCevresi = 1000;
 
@@ -134,7 +139,12 @@ class HaritaEkrani extends StatefulWidget {
     this.seslendirici,
     this.kesifIzi,
     this.cevrimdisi,
+    this.hareketAlgilayici,
   });
+
+  /// Bekleme modunda GPS kapalıyken yürümeyi anlayan sensör; yoksa
+  /// bekleme modu kapalıdır ve konum GPS'le seyrek okunmaya devam eder.
+  final HareketAlgilayici? hareketAlgilayici;
 
   /// Şehir haritalarını telefona indirme; boşsa (web) şehir sayfasında
   /// çıkmaz.
@@ -610,9 +620,50 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Kullanıcı bir süredir yerinden kalkmadıysa ya da mola sayacı
   /// çalışıyorsa konum seyrek okunur; kalkınca hemen sıklaşır.
   void _tasarrufGuncelle() {
-    _konumKontrol.tasarrufIste(
-      widget.mola.calisiyor || _hareketsizlik.sure(_simdi()) >= tasarrufEsigi,
-    );
+    final sure = _hareketsizlik.sure(_simdi());
+    _konumKontrol.tasarrufIste(widget.mola.calisiyor || sure >= tasarrufEsigi);
+    if (sure >= beklemeEsigi) unawaited(_beklemeyeGec());
+  }
+
+  // Bekleme modu: hareket sensörünün izni ve akışı.
+  bool? _sensorIzni;
+  bool _sensorIzniSoruluyor = false;
+  StreamSubscription<HareketDurumu>? _sensorAkis;
+  DateTime? _uyanmaZamani;
+
+  bool get _beklenebilir {
+    final k = _konumKontrol;
+    if (k.bekliyor || k.duraklatildi || k.konum == null) return false;
+    // Tarifte ya da başka uygulamayla gidilirken konum kapanmaz.
+    if (_rota.tarif != null || _rota.varisBekleyen != null) return false;
+    // Uyandıktan sonra yeniden uyumak için yine 10 dakika beklenir.
+    final u = _uyanmaZamani;
+    return u == null || _simdi().difference(u) >= beklemeEsigi;
+  }
+
+  Future<void> _beklemeyeGec() async {
+    final algilayici = widget.hareketAlgilayici;
+    if (algilayici == null || !_beklenebilir || _sensorIzniSoruluyor) return;
+    if (_sensorIzni == null) {
+      _sensorIzniSoruluyor = true;
+      _sensorIzni = await algilayici.izinAl();
+      _sensorIzniSoruluyor = false;
+    }
+    if (_sensorIzni != true || !mounted || !_beklenebilir) return;
+    await _sensorAkis?.cancel();
+    _sensorAkis = algilayici.akis().listen((d) {
+      if (d == HareketDurumu.yuruyor || d == HareketDurumu.aracta) _uyan();
+    });
+    _konumKontrol.bekle();
+  }
+
+  /// Bekleme modundan çıkar: GPS yeniden ve sık okunur.
+  void _uyan() {
+    if (!_konumKontrol.bekliyor) return;
+    unawaited(_sensorAkis?.cancel());
+    _sensorAkis = null;
+    _uyanmaZamani = _simdi();
+    _konumKontrol.uyan();
   }
 
   void _takibiDegistir() => _konumKontrol.takibiDegistir();
@@ -2184,6 +2235,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Hedefe yol tarifi ister. Yol aranırken çizgi çizilmez; yol
   /// bulunamazsa kuş uçuşu kesik çizgi görünür.
   Future<void> _rotayaBasla(RotaHedefi hedef, {UlasimTuru? tur}) async {
+    _uyan();
     _oneriRotasiBasladi(hedef);
     final baslangic = _merkez;
     final uzun =
@@ -2324,6 +2376,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();
+    unawaited(_sensorAkis?.cancel());
     _konumKontrol
       ..removeListener(_kontrolDegisti)
       ..dispose();

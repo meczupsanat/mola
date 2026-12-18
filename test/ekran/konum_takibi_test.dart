@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
+import 'package:mola/servis/hareket_algilayici.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 
@@ -38,11 +39,36 @@ class KayitliKaynak implements KonumKaynagi {
   Future<void> gider(KonumSorunu s) async => giderilenler.add(s);
 }
 
+/// Hareket sensörü yerine: izni ve gönderilen durumları testte yönetilir.
+class SahteAlgilayici implements HareketAlgilayici {
+  SahteAlgilayici({this.izin = true});
+
+  final bool izin;
+  int izinSorulan = 0;
+  final _akis = StreamController<HareketDurumu>.broadcast();
+
+  bool get dinleniyor => _akis.hasListener;
+  void gonder(HareketDurumu d) => _akis.add(d);
+
+  @override
+  Future<bool> izinAl() async {
+    izinSorulan++;
+    return izin;
+  }
+
+  @override
+  Stream<HareketDurumu> akis() => _akis.stream;
+}
+
 void main() {
   late KayitliKaynak kaynak;
   late DateTime simdi;
 
-  Future<void> ac(WidgetTester tester, {KonumSorunu? sorunu}) async {
+  Future<void> ac(
+    WidgetTester tester, {
+    KonumSorunu? sorunu,
+    HareketAlgilayici? algilayici,
+  }) async {
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -58,6 +84,7 @@ void main() {
           saat: () => simdi,
           karoGoster: false,
           canli: false,
+          hareketAlgilayici: algilayici,
         ),
       ),
     );
@@ -137,5 +164,70 @@ void main() {
     await tester.pump();
     expect(kaynak.istekler.length, greaterThan(once));
     expect(find.textContaining('konumu kapalı'), findsNothing);
+  });
+
+  /// [dakika] boyunca dakikada bir saat ilerler; konum gelmez (GPS kapalı
+  /// olabilir), ekranın dakika sayacı çalışır.
+  Future<void> bekle(WidgetTester tester, int dakika) async {
+    for (var i = 0; i < dakika; i++) {
+      simdi = simdi.add(const Duration(minutes: 1));
+      await tester.pump(const Duration(minutes: 1));
+    }
+  }
+
+  testWidgets('10 dakika kıpırdamayınca GPS kapanır, yürüyünce açılır', (
+    tester,
+  ) async {
+    final sensor = SahteAlgilayici();
+    await ac(tester, algilayici: sensor);
+    kaynak.git(otur);
+    await tester.pump();
+    await bekle(tester, 9);
+    expect(kaynak.dinleniyor, isTrue);
+    expect(sensor.izinSorulan, 0);
+    await bekle(tester, 2);
+    expect(sensor.izinSorulan, 1);
+    expect(kaynak.dinleniyor, isFalse, reason: 'GPS bekleme modunda kapalı');
+    expect(sensor.dinleniyor, isTrue);
+    // Durmaya devam etmek uyandırmaz.
+    sensor.gonder(HareketDurumu.duruyor);
+    await tester.pump();
+    expect(kaynak.dinleniyor, isFalse);
+    sensor.gonder(HareketDurumu.yuruyor);
+    await tester.pump();
+    expect(kaynak.dinleniyor, isTrue);
+    expect(kaynak.istekler.last, isFalse, reason: 'Uyanınca sık okunur');
+    expect(sensor.dinleniyor, isFalse);
+    // Hemen yeniden uyumaz; yine 10 dakika gerekir.
+    await bekle(tester, 5);
+    expect(kaynak.dinleniyor, isTrue);
+    await bekle(tester, 6);
+    expect(kaynak.dinleniyor, isFalse);
+    expect(sensor.izinSorulan, 1, reason: 'İzin bir kez sorulur');
+  });
+
+  testWidgets('sensör izni verilmezse GPS seyrek okunmaya devam eder', (
+    tester,
+  ) async {
+    final sensor = SahteAlgilayici(izin: false);
+    await ac(tester, algilayici: sensor);
+    kaynak.git(otur);
+    await tester.pump();
+    await bekle(tester, 15);
+    expect(sensor.izinSorulan, 1);
+    expect(kaynak.dinleniyor, isTrue);
+    expect(kaynak.istekler.last, isTrue);
+  });
+
+  testWidgets('bekleme modunda bir saat dolunca yürüyüş önerisi yine gelir', (
+    tester,
+  ) async {
+    final sensor = SahteAlgilayici();
+    await ac(tester, algilayici: sensor);
+    kaynak.git(otur);
+    await tester.pump();
+    await bekle(tester, 61);
+    expect(kaynak.dinleniyor, isFalse);
+    expect(find.byKey(const ValueKey('oneri-haberi')), findsOneWidget);
   });
 }
