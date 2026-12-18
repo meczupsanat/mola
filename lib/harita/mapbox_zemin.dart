@@ -24,6 +24,7 @@ class MapboxZemin extends StatefulWidget {
     required this.gorunumler,
     required this.pineDokunuldu,
     required this.kameraDegisti,
+    this.elleOynatildi,
     this.altinBinalar = const [],
     this.saat = DateTime.now,
   });
@@ -39,6 +40,9 @@ class MapboxZemin extends StatefulWidget {
   final Map<String, PinGorunumu> gorunumler;
   final void Function(String id) pineDokunuldu;
   final void Function(LatLng merkez, double yakinlik) kameraDegisti;
+
+  /// Kullanıcı haritayı parmağıyla kaydırdığında ya da yakınlaştırdığında.
+  final VoidCallback? elleOynatildi;
 
   /// Binası altın renkte vurgulanacak MOLA yerleri.
   final List<LatLng> altinBinalar;
@@ -151,12 +155,16 @@ class _MapboxZeminState extends State<MapboxZemin> {
   Timer? _binaZamanlayici;
   Timer? _isikZamanlayici;
   GunIsigi? _isik;
+  final _hareketler = <StreamSubscription<Object?>>[];
   final _altinBinalar = <mb.FeaturesetFeature>[];
 
   @override
   void dispose() {
     _binaZamanlayici?.cancel();
     _isikZamanlayici?.cancel();
+    for (final a in _hareketler) {
+      unawaited(a.cancel());
+    }
     widget.kamera._harita = null;
     super.dispose();
   }
@@ -170,6 +178,21 @@ class _MapboxZeminState extends State<MapboxZemin> {
   void _haritaKuruldu(mb.MapboxMap h) {
     _harita = h;
     widget.kamera._harita = h;
+    // Parmakla kaydırma, yakınlaştırma, döndürme ve eğme: yol tarifinde
+    // kamera kullanıcıyı izlemeyi bırakır.
+    try {
+      final g = h.gestures;
+      for (final s in [
+        g.pan.gestureEvents,
+        g.zoom.gestureEvents,
+        g.rotate.gestureEvents,
+        g.pitch.gestureEvents,
+      ]) {
+        _hareketler.add(s.listen((_) => widget.elleOynatildi?.call()));
+      }
+    } catch (_) {
+      // Hareket olayları yoksa takip yalnız nişangâhla değişmez; sorun değil.
+    }
     unawaited(
       h.setCamera(
         mb.CameraOptions(

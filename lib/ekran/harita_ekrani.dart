@@ -315,6 +315,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   late final KesifIzi _kesif = widget.kesifIzi ?? KesifIzi();
   LatLng? _tarifSonKonum;
   double _tarifYonu = 0;
+
+  /// Yol tarifinde kullanıcı haritayı eliyle kaydırdıysa kamera onu
+  /// izlemeyi bırakır; nişangâh düğmesi takibi geri açar.
+  bool _tarifSerbest = false;
   UlasimTuru _ulasim = UlasimTuru.yuruyus;
   bool _yolAraniyor = false;
 
@@ -1692,6 +1696,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _konumumaDon() {
+    if (_tarif != null) {
+      _tarifeOrtala();
+      return;
+    }
     setState(() {
       _elleNokta = null;
       _noktaSeciliyor = false;
@@ -2286,11 +2294,35 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Hedefe bu kadar yaklaşınca tarif biter.
   static const tarifVarisMetresi = 25.0;
 
+  /// Tarifte harita elle kaydırıldı: kamera kullanıcıyı izlemeyi bırakır.
+  void _tarifteKaydirildi() {
+    if (_tarif == null || _tarifSerbest) return;
+    setState(() => _tarifSerbest = true);
+  }
+
+  /// Nişangâh: tarifte kamerayı yeniden kullanıcının arkasına alır.
+  void _tarifeOrtala() {
+    setState(() => _tarifSerbest = false);
+    final k = _konum ?? _tarifSonKonum;
+    if (k != null) _tarifKamerasi(k);
+  }
+
+  void _tarifKamerasi(LatLng k) {
+    if (_ucBoyutlu) {
+      unawaited(_kamera3b.takipEt(k, _tarifYonu));
+    } else {
+      try {
+        _harita.moveAndRotate(k, 17.5, -_tarifYonu);
+      } catch (_) {}
+    }
+  }
+
   void _tarifeBasla() {
     final yol = _yol;
     if (yol == null || _rotaHedefi == null) return;
     setState(() {
       _tarif = YolTarifi(yol.adimlar);
+      _tarifSerbest = false;
       _tarifSonKonum = null;
       _tarifYonu = yol.noktalar.length > 1
           ? yonAcisi(yol.noktalar.first, yol.noktalar[1])
@@ -2302,7 +2334,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   void _tarifiBitir({String? sonSoz}) {
     if (_tarif == null) return;
-    setState(() => _tarif = null);
+    setState(() {
+      _tarif = null;
+      _tarifSerbest = false;
+    });
     final ses = widget.seslendirici;
     if (sonSoz != null) {
       unawaited(ses?.soyle(sonSoz));
@@ -2340,13 +2375,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final soz = tarif.konum(k);
     if (soz != null) unawaited(widget.seslendirici?.soyle(soz));
-    if (_ucBoyutlu) {
-      unawaited(_kamera3b.takipEt(k, _tarifYonu));
-    } else {
-      try {
-        _harita.moveAndRotate(k, 17.5, -_tarifYonu);
-      } catch (_) {}
-    }
+    if (!_tarifSerbest) _tarifKamerasi(k);
     if (mounted) setState(() {});
   }
 
@@ -2537,6 +2566,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           }
         }
       },
+      elleOynatildi: _tarifteKaydirildi,
       kameraDegisti: (_, yakinlik) {
         if ((yakinlik - _yakinlik).abs() > 0.25) {
           setState(() => _yakinlik = yakinlik);
@@ -2601,7 +2631,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       initialCenter: _bolge.merkez,
                       initialZoom: _bolge.yakinlik,
                       backgroundColor: MolaRenk.zemin,
-                      onPositionChanged: (kamera, _) {
+                      onPositionChanged: (kamera, elle) {
+                        if (elle) _tarifteKaydirildi();
                         if ((kamera.zoom - _yakinlik).abs() > 0.25) {
                           setState(() => _yakinlik = kamera.zoom);
                         }
@@ -3235,16 +3266,24 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ),
                   child: FloatingActionButton(
                     heroTag: 'konumum',
-                    tooltip: dil('Konumuma dön', 'Back to my location'),
-                    backgroundColor: MolaRenk.yuzey,
-                    foregroundColor: MolaRenk.zumrut,
+                    tooltip: _tarif != null
+                        ? dil('Beni izle', 'Follow me')
+                        : dil('Konumuma dön', 'Back to my location'),
+                    backgroundColor: _tarifSerbest
+                        ? MolaRenk.zumrut
+                        : MolaRenk.yuzey,
+                    foregroundColor: _tarifSerbest
+                        ? MolaRenk.zemin
+                        : MolaRenk.zumrut,
                     shape: CircleBorder(
                       side: BorderSide(
                         color: MolaRenk.altin.withValues(alpha: 0.5),
                       ),
                     ),
                     onPressed: _konumumaDon,
-                    child: const Icon(Icons.my_location),
+                    child: Icon(
+                      _tarif != null ? Icons.gps_fixed : Icons.my_location,
+                    ),
                   ),
                 ),
                 if (rota != null && _tarif != null)

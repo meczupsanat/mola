@@ -113,6 +113,65 @@ void main() {
     expect(ses.soylenenler.last, contains('Gaziantep Kalesi burada'));
   });
 
+  testWidgets('tarifte harita elle kaydırılınca takip durur, nişangâh '
+      'takibi geri açar ve rotayı kapatmaz', (tester) async {
+    tester.view.physicalSize = const Size(2000, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final kaynak = YuruyusKaynagi();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HaritaEkrani(
+          mekanlar: pilotMekanlar,
+          konumKaynagi: kaynak,
+          listelerim: Listelerim(),
+          mola: MolaKontrol(),
+          bildirimci: SahteBildirimci(),
+          haberGunlugu: BellekHaberGunlugu(),
+          karoGoster: false,
+          canli: false,
+          yolServisi: DonusluYol(),
+          seslendirici: SahteSeslendirici(),
+        ),
+      ),
+    );
+    await tester.pump();
+    kaynak.git(universite);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('arama')), 'Gaziantep K');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('mola-sonuc-gaziantep-kalesi')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Beni oraya götür'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('yola-cik')));
+    await tester.pumpAndSettle();
+
+    FloatingActionButton nisangah() => tester.widget<FloatingActionButton>(
+      find.widgetWithIcon(FloatingActionButton, Icons.gps_fixed),
+    );
+    expect(nisangah().tooltip, 'Beni izle');
+    final izlerkenRenk = nisangah().backgroundColor;
+
+    // Haritayı parmakla kaydır: takip durur, nişangâh dolu renge döner.
+    await tester.dragFrom(const Offset(1000, 700), const Offset(-300, 250));
+    await tester.pumpAndSettle();
+    expect(nisangah().backgroundColor, isNot(izlerkenRenk));
+
+    // Yürümeye devam etse de tarif sürer.
+    kaynak.git(arasi(universite, yer('zincirli-bedesten').konum, 0.5));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tarif-karti')), findsOneWidget);
+
+    // Nişangâh takibi geri açar; rota ve tarif kapanmaz.
+    await tester.tap(
+      find.widgetWithIcon(FloatingActionButton, Icons.gps_fixed),
+    );
+    await tester.pumpAndSettle();
+    expect(nisangah().backgroundColor, izlerkenRenk);
+    expect(find.byKey(const ValueKey('tarif-karti')), findsOneWidget);
+  });
+
   testWidgets('Tarifi bitir sesi susturur', (tester) async {
     tester.view.physicalSize = const Size(2000, 2000);
     tester.view.devicePixelRatio = 1;
