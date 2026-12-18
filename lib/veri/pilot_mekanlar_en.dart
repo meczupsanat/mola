@@ -566,4 +566,40 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     ozet: 'A pier designed by Vedat Tek in 1916-17, now a library and café.',
     hikaye: 'The pier building was built in 1916-1917 in neoclassical style; its architect was Vedat Tek. Over time it served as a pier, a restaurant and a casino. Istanbul Metropolitan Municipality restored it and opened it as a book café and library on 19 August 2022.',
   ),
+  'nusratiye-camii': MekanCevirisi(
+    ozet: 'A church built by Maronite Christians that later became a mosque.',
+    hikaye: 'The building was built in 1876 by Maronite Christians as a church and was used as a church until 1952. It was converted into a mosque in 1985.',
+  ),
+  'muftu-camii-mersin': MekanCevirisi(
+    ozet: 'A mosque and madrasa built by Mufti Emin Efendi in 1884.',
+    hikaye: 'Mufti Emin Efendi had the mosque and madrasa built in 1884. Its mihrab is decorated in a late 19th-century style and carries a tughra. The General Directorate of Foundations restored it in 2007.',
+  ),
+  'tutuncuzade-konagi': MekanCevirisi(
+    ozet: 'A mansion built by Master Ligor in 1900-1905; under restoration.',
+    hikaye: 'Master Ligor built the mansion in 1900-1905 for the İskitoğlu family from Kayseri. After the population exchange it became the home of the Tütüner family, exchangees from Crete. It is expected to host cultural events after its restoration.',
+    not: 'Under restoration; whether it is open to visitors is unverified.',
+  ),
+  'mersin-deniz-feneri': MekanCevirisi(
+    ozet: 'A lighthouse built by the French in 1880 and repaired in 1955.',
+    hikaye: 'The present lighthouse was built by the French in 1880 and repaired in 1955. The Cultural Inventory lists it as accessible; whether visitors can go inside is unverified.',
+  ),
+  'soli-pompeiopolis': MekanCevirisi(
+    ozet:
+        'A Cilician harbour city with a colonnaded street and an ancient port.',
+    hikaye: 'Greeks from Rhodes founded Soli around 700 BC. After 68 BC Pompey made it a naval base against the pirates, and the city took his name as Pompeiopolis. On the colonnaded street running from the north gate to the harbour, 41 columns still stand, 33 with their capitals. The harbour was enlarged under Hadrian.',
+    not: 'The site may be fenced; visiting status and hours are unverified.',
+  ),
+  'aratos-anit-mezari': MekanCevirisi(
+    ozet:
+        'A Hellenistic tomb attributed to Aratus, poet and astronomer of Soli.',
+    hikaye: 'The tomb is attributed to Aratus of Soli (c. 315-240 BC), the poet and astronomer who wrote the Phaenomena. 19th-century travellers recorded it as the \'Tomb of Aratus\'. Excavation began in 2020; in 2021, when fallen blocks were removed, an east-west entrance corridor came to light.',
+  ),
+  'mersin-dikilitas': MekanCevirisi(
+    ozet: 'A roughly hewn 15-metre stone monument beside the old Roman road.',
+    hikaye: 'A roughly hewn stone about 15 metres tall, 4 metres wide and 2 metres thick, with no carving on it. It is thought to be a victory monument of the Assyrian king Sennacherib; this is a hypothesis, not certain.',
+  ),
+  'hanri-atat-evi': MekanCevirisi(
+    ozet: 'The house of Mersin\'s long-established Atat family, restored as a restaurant.',
+    hikaye: 'The house belonged to the Atat family, one of Mersin\'s old families. After restoration it was turned into a restaurant. It is an example of the civil architecture of Levantine Mersin.',
+  ),
 };

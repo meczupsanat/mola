@@ -1,0 +1,338 @@
+import 'package:latlong2/latlong.dart';
+
+import '../../model/kultur_puani.dart';
+import '../../model/mekan.dart';
+
+// Elle tutulan veri: tool/veri/veri.py ile yeniden üretmeyin, eklemeler silinir.
+// Hikâyeler kaynakların söylediğiyle sınırlı; koordinatlar kaynak alanındaki
+// sayfalardan.
+
+/// Mersin şehir merkezinin yerleri (18 Aralık 2026).
+final List<Mekan> mersinMekanlari = [
+  Mekan(
+    id: 'mersin-arkeoloji-muzesi',
+    ad: 'Mersin Arkeoloji Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(36.781478, 34.601335),
+    ozet:
+        'Yumuktepe\'den Soli\'ye, Mersin\'in binlerce yıllık buluntuları tek '
+        'çatı altında.',
+    hikaye:
+        'Müze 1978\'de kuruldu ve ilk olarak Halkevi binasında açıldı. '
+        'Bugünkü binası 18 Mayıs 2017\'de açıldı. Bir zaman tünelinde '
+        'Paleolitik dönemden başlayan eserler sergileniyor; Yumuktepe, Soli '
+        've Elaiussa Sebaste buluntuları bunların arasında.',
+    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-deniz-muzesi',
+    ad: 'Mersin Deniz Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(36.781041, 34.600065),
+    ozet:
+        'Türkiye\'nin dördüncü deniz müzesi, Arkeoloji Müzesi\'nin hemen '
+        'yanında.',
+    hikaye:
+        'Yapımı 16 Eylül 2009\'da başladı, müze 14 Temmuz 2011\'de açıldı. '
+        'Türkiye\'nin dördüncü deniz müzesidir. İçinde amirallerin '
+        'portreleri ve Hamidiye, Yavuz ve Nusret gemilerine ayrılmış '
+        'bölümler var.',
+    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 1,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'yumuktepe-hoyugu',
+    ad: 'Yumuktepe Höyüğü',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.80077, 34.604941),
+    ozet:
+        'Şehrin içinde, Neolitik çağdan Bizans\'a kadar yerleşim görmüş '
+        'höyük.',
+    hikaye:
+        'Yumuktepe, Neolitik dönemden Bizans ve Orta Çağ\'a kadar katman '
+        'katman yerleşim görmüş bir höyüktür. İlk kazıları 1936-1938 '
+        'yıllarında John Garstang yaptı; daha sonra Veli Sevin ve Isabella '
+        'Caneva kazıları sürdürdü. Tepeden şehre bakan bir manzarası var.',
+    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-ataturk-evi',
+    ad: 'Atatürk Evi Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(36.794948, 34.626615),
+    ozet: 'Atatürk\'ün 1925\'te Latife Hanım\'la on bir gün kaldığı konak.',
+    hikaye:
+        'Konağı 1897\'de Alman konsolosu H. Christman yaptırdı. Atatürk, 20 '
+        'Ocak 1925\'te Latife Hanım\'la birlikte buraya geldi ve on bir gün '
+        'kaldı. Ev 12 Ekim 1992\'de müze olarak açıldı.',
+    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-kent-tarihi-muzesi',
+    ad: 'Mersin Kent Tarihi Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(36.8, 34.62833),
+    ozet: 'Yaklaşık 150 yıllık cumbalı bir evde Mersin\'in şehir hafızası.',
+    hikaye:
+        'Mustafa Erim\'in onarıp açtığı özel bir müzedir; 4 Eylül 2010\'da '
+        'açıldı. Atatürk\'ün Mersin ziyaretlerinin fotoğrafları, Yumuktepe '
+        'belgeleri, 70 okulun tarihî belgeleri ve Kurtuluş Savaşı\'nda '
+        'Fransız işgaline karşı direnişe dair belgeler sergileniyor.',
+    kaynak: 'Vikipedi (wikipedia.org)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-ulu-camii',
+    ad: 'Mersin Ulu Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.796838, 34.629618),
+    ozet: 'Atatürk Parkı\'nın kuzeyinde, iki minareli büyük cami.',
+    hikaye:
+        'İlk cami 1898\'de Abdülkadir Seydavi\'nin de aralarında bulunduğu '
+        'Mersin ileri gelenlerince Yeni Cami adıyla yapıldı. 1970\'lerde '
+        'yeniden yapılıp Ulu Cami adını aldı; yeni yapı 1979\'da tamamlandı. '
+        'Üç bin kişilik bir harimi var.',
+    kaynak: 'Vikipedi (wikipedia.org)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'sen-antuan-kilisesi',
+    ad: 'Sen Antuan Katolik Kilisesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.80114, 34.634251),
+    ozet:
+        'Uray Caddesi\'nde, Abdülmecid\'in fermanıyla yapılan 19. yüzyıl '
+        'kilisesi.',
+    hikaye:
+        'Kilisenin yapımına 1853\'te karar verildi; Sultan Abdülmecid\'in '
+        'fermanı 18 Eylül 1855 tarihlidir. Kiliseyi Kapuçin rahipleri '
+        'işletiyor. Bugün Anadolu Apostolik Vikaryası\'nın eş katedrali.',
+    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-ortodoks-kilisesi',
+    ad: 'Mersin Ortodoks Kilisesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.793159, 34.624674),
+    ozet: 'Halk arasında Arap Kilisesi diye bilinen, ikonalarla dolu kilise.',
+    hikaye:
+        'Aziz Gabriel ve Aziz Mikail adına bir Rum Ortodoks kilisesidir; '
+        'halk arasında Arap Kilisesi diye bilinir. Bugünkü yapı 1949 '
+        'tarihlidir. İçi Meryem, İsa, havariler ve azizleri gösteren '
+        'ikonalarla dolu; ziyaret için batı yüzündeki zil çalınır.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-opera',
+    ad: 'Mersin Devlet Opera ve Balesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.793747, 34.62493),
+    ozet: '1946\'da Halkevi olarak açılan binada opera ve bale sahnesi.',
+    hikaye:
+        'Bina 1946\'da Halkevi olarak açıldı, sonra kültür merkezi oldu. '
+        'Bugün 638 kişilik salonunda Mersin Devlet Opera ve Balesi '
+        'sahneleniyor; Mersin Uluslararası Müzik Festivali\'nin de '
+        'mekânlarından.',
+    kaynak: 'Wanderlog (wanderlog.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'nusratiye-camii',
+    ad: 'Nusratiye Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.8003311, 34.6330414),
+    adres: 'Cami Şerif Mah., Akdeniz',
+    ozet:
+        'Maruni Hristiyanların kilise olarak yaptığı, sonra camiye dönen yapı.',
+    hikaye: 'Yapı 1876\'da Maruni Hristiyanlar tarafından kilise olarak yapıldı ve 1952\'ye kadar kilise olarak kullanıldı. 1985\'te camiye dönüştürüldü.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'muftu-camii-mersin',
+    ad: 'Müftü Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.7886238, 34.6159248),
+    adres: 'Turgut Reis Mah., Akdeniz',
+    ozet: 'Müftü Emin Efendi\'nin 1884\'te cami ve medrese olarak yaptırdığı yapı.',
+    hikaye: 'Cami ve medreseyi 1884\'te Müftü Emin Efendi yaptırdı. Mihrabı 19. yüzyıl sonu üslubunda süslü ve üzerinde bir tuğra var. Vakıflar Genel Müdürlüğü 2007\'de onardı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'tutuncuzade-konagi',
+    ad: 'Tütüncüzade Konağı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.7995262, 34.6307297),
+    adres: 'Cami Şerif Mah., Akdeniz',
+    ozet: 'Ligor Usta\'nın 1900-1905\'te yaptığı konak; restorasyonda.',
+    hikaye: 'Konağı Ligor Usta 1900-1905 yıllarında Kayserili İskitoğlu ailesi için yaptı. Mübadeleden sonra Giritli mübadil Tütüner ailesinin evi oldu. Restorasyondan sonra kültür etkinliklerine açılması bekleniyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    not: 'Restorasyonda; ziyarete açık olup olmadığı doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-deniz-feneri',
+    ad: 'Mersin Deniz Feneri',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.78464, 34.6186501),
+    adres: 'Piri Reis Mah., Yenişehir',
+    ozet: 'Fransızların 1880\'de yaptığı, 1955\'te onarılan deniz feneri.',
+    hikaye: 'Bugünkü feneri 1880\'de Fransızlar yaptı; 1955\'te onarıldı. Kültür Envanteri erişilebilir olarak listeliyor; içine girilip girilmediği doğrulanmadı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'soli-pompeiopolis',
+    ad: 'Soli Pompeiopolis Antik Kenti',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.743087, 34.539277),
+    adres: 'Viranşehir Mah., Mezitli',
+    ozet: 'Sütunlu caddesi ve antik limanıyla Kilikya\'nın liman kenti.',
+    hikaye: 'Soli\'yi MÖ 700 dolaylarında Rodoslu Yunanlar kurdu. Pompeius MÖ 68\'den sonra kenti korsanlara karşı deniz üssü yaptı ve kent onun adıyla Pompeiopolis oldu. Kuzey kapısından limana inen sütunlu caddede 41 sütun ayakta, 33\'ünün başlığı duruyor. Liman Hadrianus döneminde genişletildi.',
+    kaynak: 'Turkish Archaeological News (turkisharchaeonews.net); Kültür Envanteri (kulturenvanteri.com)',
+    not:
+        'Alan çitle çevrili olabilir; ziyaret durumu ve saatleri doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'aratos-anit-mezari',
+    ad: 'Aratos\'un Anıt Mezarı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.745626, 34.539969),
+    adres: 'Viranşehir Mah., Mezitli',
+    ozet: 'Solili şair ve gökbilimci Aratos\'a atfedilen Helenistik mezar.',
+    hikaye: 'Mezar, Phaenomena\'nın yazarı Solili şair ve gökbilimci Aratos\'a (MÖ 315-240 dolayları) atfediliyor. 19. yüzyıl gezginleri onu \'Aratos\'un Mezarı\' diye kaydetti. 2020\'de kazı başladı; 2021\'de düşmüş bloklar kaldırılınca doğu-batı yönlü bir giriş koridoru ortaya çıktı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-dikilitas',
+    ad: 'Dikilitaş',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.8512077, 34.6573982),
+    adres: 'Eski Pompeiopolis-Tarsus Roma yolu, Akdeniz',
+    ozet: 'Eski Roma yolunun kenarında 15 metrelik kabaca yontulmuş taş anıt.',
+    hikaye: 'Yaklaşık 15 metre yüksek, 4 metre geniş ve 2 metre kalın, üzerinde kabartma olmayan kaba yontma bir taş. Asur kralı Sanherib\'in zafer anıtı olduğu düşünülüyor; bu bir varsayım, kesin değil.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'hanri-atat-evi',
+    ad: 'Hanri Atat Evi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.7928581, 34.6218338),
+    adres: 'Kültür Mah., Akdeniz',
+    ozet: 'Mersin\'in köklü Atat ailesinin evi; onarılıp restoran oldu.',
+    hikaye: 'Ev, Mersin\'in eski ailelerinden Atat ailesine aitti. Onarıldıktan sonra restorana dönüştürüldü. Levanten Mersin\'in sivil mimarisinden bir örnek.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+];
