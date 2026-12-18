@@ -15,6 +15,7 @@ import '../durum/listelerim.dart';
 import '../durum/arama_kontrol.dart';
 import '../durum/konum_kontrol.dart';
 import '../durum/rota_kontrol.dart';
+import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
 import '../harita/mapbox_zemin.dart';
 import '../harita/pin_resmi.dart';
@@ -320,9 +321,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Başka bir harita uygulamasıyla gidilen hedef; yaklaşınca bir kez haber
   /// verilir, sonra boşalır.
 
-  /// Rotam'a başlanınca durakların kimlikleri ve şu anki durak.
-  List<String>? _rotaYuruyusu;
-  int _durak = 0;
+  /// Rotam'daki yerlerin sırayla gezilmesi.
+  final _rotam = RotamYuruyusu();
 
   Mekan? _mekanBul(String id) {
     for (final m in widget.mekanlar) {
@@ -333,9 +333,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Rotada henüz gidilmemiş duraklar (şu anki dahil).
   List<Mekan> get _kalanDuraklar {
-    final y = _rotaYuruyusu;
-    if (y == null) return const [];
-    return [for (final id in y.skip(_durak)) ?_mekanBul(id)];
+    return [for (final id in _rotam.kalanlar) ?_mekanBul(id)];
   }
 
   RotaHedefi _hedefi(Mekan m) =>
@@ -485,9 +483,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
     widget.mola.addListener(_molaDegisti);
-    _rota.addListener(_rotaDegisti);
-    _konumKontrol.addListener(_rotaDegisti);
-    _aramaKontrol.addListener(_rotaDegisti);
+    _rota.addListener(_kontrolDegisti);
+    _konumKontrol.addListener(_kontrolDegisti);
+    _aramaKontrol.addListener(_kontrolDegisti);
+    _rotam.addListener(_kontrolDegisti);
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
       _hareketsizlikKontrol();
@@ -503,7 +502,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _konumuBaslat();
   }
 
-  void _rotaDegisti() {
+  void _kontrolDegisti() {
     if (mounted) setState(() {});
   }
 
@@ -1441,11 +1440,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           if (!widget.listelerim.istenmiyorMu(m.id)) m,
     ];
     if (duraklar.isEmpty) return;
-    setState(() {
-      _rotaYuruyusu = [for (final m in duraklar) m.id];
-      _durak = 0;
-      _gozAtilan = null;
-    });
+    _rotam.basla([for (final m in duraklar) m.id]);
+    setState(() => _gozAtilan = null);
     _rotayaBasla(_hedefi(duraklar.first));
   }
 
@@ -1476,14 +1472,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _sonrakiDurak() {
-    final y = _rotaYuruyusu;
-    if (y == null) return;
+    if (!_rotam.suruyor) return;
     final kalan = _kalanDuraklar;
     if (kalan.length <= 1) {
       _rotayiKapat();
       return;
     }
-    setState(() => _durak = y.indexOf(kalan[1].id));
+    _rotam.duragaGec(kalan[1].id);
     _rotayaBasla(_hedefi(kalan[1]));
   }
 
@@ -2221,10 +2216,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _rotayiKapat() {
     _tarifiBitir();
     _rota.kapat();
-    setState(() {
-      _rotaYuruyusu = null;
-      _durak = 0;
-    });
+    _rotam.bitir();
   }
 
   /// Yaklaşınca parlayan MOLA yerlerinin uzaklığı.
@@ -2317,20 +2309,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void dispose() {
     unawaited(_kesif.kaydet());
     _aramaKontrol
-      ..removeListener(_rotaDegisti)
+      ..removeListener(_kontrolDegisti)
+      ..dispose();
+    _rotam
+      ..removeListener(_kontrolDegisti)
       ..dispose();
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_molaDegisti);
     _rota
-      ..removeListener(_rotaDegisti)
+      ..removeListener(_kontrolDegisti)
       ..dispose();
     _puanlar.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();
     _konumKontrol
-      ..removeListener(_rotaDegisti)
+      ..removeListener(_kontrolDegisti)
       ..dispose();
     _arama.dispose();
     _aramaOdak.dispose();
@@ -2483,7 +2478,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               // Hedefin dibindeki yerler varınca zaten görünür.
               .where((m) => metreArasi(rota.konum, m.konum) > varisMesafesi)
               // Rotam'ın kendi durakları da yol üstü listesine girmez.
-              .where((m) => !(_rotaYuruyusu?.contains(m.id) ?? false))
+              .where((m) => !_rotam.iceriyorMu(m.id))
               .toList();
     final kalanDuraklar = _kalanDuraklar;
     final gorunenler = [
@@ -3210,11 +3205,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         ? null
                         : (t) => _disHaritayaGec(rota, t),
                     varisBekleniyor: _rota.varisBekleyen == rota,
-                    durakBilgisi: _rotaYuruyusu == null
+                    durakBilgisi: !_rotam.suruyor
                         ? null
                         : dil(
-                            'Rotam · durak ${_durak + 1}/${_rotaYuruyusu!.length}',
-                            'My route · stop ${_durak + 1}/${_rotaYuruyusu!.length}',
+                            'Rotam · durak ${_rotam.sira + 1}/${_rotam.duraklar.length}',
+                            'My route · stop ${_rotam.sira + 1}/${_rotam.duraklar.length}',
                           ),
                     sonrakiDurak: kalanDuraklar.length > 1
                         ? _sonrakiDurak

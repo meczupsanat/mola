@@ -73,7 +73,7 @@ Sonraya kalanlar:
 
 ## İncelemeden sonra konuşulacaklar
 
-- ✓ Harita ekranının kod olarak parçalara bölünmesi
+- ✓ Harita ekranının kod olarak parçalara bölünmesi: görsel parçalar (17 Aralık); rota, konum, arama ve Rotam mantığı ayrı denetleyicilere taşındı (19 Aralık). Öneri, hava ve mola mantığı ekranda; bekleme modu ve üç mola işlerinde taşınacak.
 - ✓ Yer verisinin şehir başına dosyalara taşınması
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
