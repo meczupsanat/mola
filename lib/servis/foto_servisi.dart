@@ -50,8 +50,7 @@ class FotoServisi {
   }
 
   /// Bu yer için fotoğraf aranabilir mi?
-  bool varMi(Mekan m) =>
-      m.tur != MekanTuru.molaNoktasi && _kimlikler.containsKey(m.id);
+  bool varMi(Mekan m) => !m.tur.isletmeMi && _kimlikler.containsKey(m.id);
 
   /// Yerin fotoğrafı; yoksa ya da doğrulanamazsa boş döner.
   Future<MekanFotografi?> getir(Mekan m) {

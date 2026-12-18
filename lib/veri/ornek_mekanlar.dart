@@ -54,7 +54,7 @@ final List<Mekan> ornekMekanlar = [
   Mekan(
     id: 'zincirli-bedesten',
     ad: 'Zincirli Bedesten',
-    tur: MekanTuru.tarihiAlan,
+    tur: MekanTuru.carsiPazar,
     konum: LatLng(37.0629807, 37.3854027),
     ozet:
         '18. yüzyılın başında yaptırılan, uzun yıllar kasapların '

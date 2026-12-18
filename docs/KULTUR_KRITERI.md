@@ -52,3 +52,25 @@ geçerlidir.
 ## Öneri olarak kalanlar
 
 Güvenilirlik puanı (0–5) ve 3 eşiği; zincir tarzı yerlerin yerel kimlik ve özgünlükten 0 alması; her puana kaynak ve gerekçe yazma; haftalık yeniden puanlama; ikincil sıralama ölçüleri.
+
+## Yer türleri (18 Aralık 2026)
+
+Tarihî alan, müze ve mola noktasına ek olarak: park ve doğa, seyir noktası,
+sanat ve sahne, çarşı ve pazar, zanaat atölyesi. Her türün haritada kendi
+simgesi, rengi ve filtresi var.
+
+Çarşı, pazar ve atölyelerden işletme olanlar bu eşikten geçer.
+
+## Zanaat atölyeleri
+
+- [Karar] Bakırcılar Çarşısı gibi büyük çarşılar tek pin olur; içindeki
+  dükkânlar tek tek eklenmez. Bu merkezlerin dışında şehre değer katan
+  atölyeler ayrı pin olur.
+- [Öneri] Aranacak üç şey: usta işini orada yapıyor ve üretim görülüyor;
+  zanaat geleneksel; ziyaretçi bir şey almadan izleyebiliyor. Güvenilir bir
+  kaynakta (belediye, Kültür Bakanlığı, UNESCO yaşayan miras listeleri) adı
+  geçmeli.
+- [Konuşulacak] Müslüm'ün önerisi: en az 50 yıllık olmak ve başka
+  platformlarda 5 üzerinden 4.5'in üstünde puan almak. Kuruluş yılı resmî
+  kaynaktan doğrulanır; puan otomatik çekilmez, elle bakılır ve uygulamada
+  yalnız "eşiği geçti" bilgisi ile kontrol tarihi tutulur.

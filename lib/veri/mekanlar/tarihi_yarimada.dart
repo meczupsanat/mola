@@ -209,7 +209,7 @@ final List<Mekan> tarihiYarimadaMekanlari = [
   Mekan(
     id: 'misir-carsisi',
     ad: 'Mısır Çarşısı',
-    tur: MekanTuru.tarihiAlan,
+    tur: MekanTuru.carsiPazar,
     konum: LatLng(41.0163879, 28.9705563),
     ozet:
         'Yeni Cami külliyesinin 17. yüzyıl çarşısı, bilinen adıyla Valide '
@@ -273,7 +273,7 @@ final List<Mekan> tarihiYarimadaMekanlari = [
   Mekan(
     id: 'kapalicarsi',
     ad: 'Kapalıçarşı',
-    tur: MekanTuru.tarihiAlan,
+    tur: MekanTuru.carsiPazar,
     konum: LatLng(41.010696, 28.968396),
     ozet:
         'Fatih döneminde Ayasofya\'ya gelir getirsin diye kurulan, 4.000 '

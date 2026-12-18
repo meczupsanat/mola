@@ -115,8 +115,13 @@ List<Mekan> hareketOnerileri(
       enIyi[m.tur] = m;
     }
   }
-  return enIyi.values.toList()..sort((a, b) => skor(a).compareTo(skor(b)));
+  final sirali = enIyi.values.toList()
+    ..sort((a, b) => skor(a).compareTo(skor(b)));
+  return sirali.take(enFazlaOneri).toList();
 }
+
+/// Bir seferde en çok bu kadar yer önerilir; her biri ayrı türden.
+const int enFazlaOneri = 5;
 
 /// Aynı türden iki yerden [a] öne mi geçer? Bildiğimiz bütün yemekleri
 /// seçilen alerjenlerden birini içeren yer, uyan bir yer varsa geride kalır.

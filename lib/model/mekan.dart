@@ -9,12 +9,31 @@ import '../dil.dart';
 enum MekanTuru {
   tarihiAlan('Tarihî alan', 'Historic site'),
   muze('Müze', 'Museum'),
-  molaNoktasi('Mola noktası', 'Break spot');
+  molaNoktasi('Mola noktası', 'Break spot'),
+  dogaAlani('Park ve doğa', 'Park & nature'),
+  seyirNoktasi('Seyir noktası', 'Viewpoint'),
+  sanatSahne('Sanat ve sahne', 'Arts & stage'),
+  carsiPazar('Çarşı ve pazar', 'Bazaar & market'),
+  zanaatAtolyesi('Zanaat atölyesi', 'Craft workshop');
 
   const MekanTuru(this._etiket, this._etiketEn);
   final String _etiket;
   final String _etiketEn;
   String get etiket => dil(_etiket, _etiketEn);
+
+  /// Haritada altın tarihî ışıkla gösterilen türler.
+  bool get tarihiMi => this == tarihiAlan || this == muze;
+
+  /// İşletme olan türler: Kültür Kriteri'nden geçer, fotoğrafı yalnız
+  /// işletmenin kendisinden ya da kullanıcıdan gelir.
+  bool get isletmeMi => this == molaNoktasi || this == zanaatAtolyesi;
+
+  /// Hava kötüyken içine girilip korunulabilen türler.
+  bool get icMekanMi =>
+      this == muze ||
+      this == molaNoktasi ||
+      this == sanatSahne ||
+      this == zanaatAtolyesi;
 }
 
 /// Haritadaki bir kültürel nokta.
@@ -119,6 +138,11 @@ class Mekan {
         MekanTuru.tarihiAlan => 30,
         MekanTuru.muze => 60,
         MekanTuru.molaNoktasi => 40,
+        MekanTuru.dogaAlani => 45,
+        MekanTuru.seyirNoktasi => 20,
+        MekanTuru.sanatSahne => 60,
+        MekanTuru.carsiPazar => 45,
+        MekanTuru.zanaatAtolyesi => 30,
       };
 }
 

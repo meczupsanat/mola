@@ -103,7 +103,7 @@ void main() {
       'bonus puan kazanılır', (tester) async {
     final beklenen = hareketOnerileri(oturulan, pilotMekanlar);
     expect(beklenen, isNotEmpty);
-    expect(beklenen.length, lessThanOrEqualTo(3));
+    expect(beklenen.length, lessThanOrEqualTo(enFazlaOneri));
     expect(beklenen.map((m) => m.tur).toSet(), hasLength(beklenen.length));
 
     await ac(tester, oturulan);

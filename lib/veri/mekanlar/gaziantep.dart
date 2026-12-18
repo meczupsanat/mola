@@ -12,7 +12,7 @@ final List<Mekan> gaziantepEkleri = [
   Mekan(
     id: 'bakircilar-carsisi',
     ad: 'Bakırcılar Çarşısı',
-    tur: MekanTuru.tarihiAlan,
+    tur: MekanTuru.carsiPazar,
     konum: LatLng(37.061522429892165, 37.38696723883309),
     ozet:
         'Adını bakır ustalarından alan, 19. yüzyıldan kalma üstü örtülü '
@@ -294,7 +294,7 @@ final List<Mekan> gaziantepEkleri = [
   Mekan(
     id: 'kemikli-bedesten',
     ad: 'Kemikli Bedesten',
-    tur: MekanTuru.tarihiAlan,
+    tur: MekanTuru.carsiPazar,
     konum: LatLng(37.060845864, 37.387083399),
     ozet:
         '1865\'te yapılan, adını temel kazısında çıkan kemiklerden alan 72 '

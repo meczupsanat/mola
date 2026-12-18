@@ -57,6 +57,11 @@ Harita: Mapbox SDK'ya geçiş (sunumdaki harita motoru):
 - ✓ 5 km kuralı (18 Aralık): üç şehirde 5 km içinde pin olmayan boşluklara 19 tarihî ve kültürel yer; kalan küçük boşluklar Kumburgaz ve Avcılar kıyısında (5-5,7 km), Gaziantep'in doğu ve batı ucu ile Mersin'in kuzey tepeleri
 - ◐ Mersin Atatürk Evi saatleri ve ücretsiz girişi eklendi; diğer müzeler için resmî kaynak aranıyor
 - ◐ 7 yere daha Wikidata fotoğraf bağlantısı
+- ✓ Yeni yer türleri (18 Aralık): park ve doğa, seyir noktası, sanat ve sahne, çarşı ve pazar, zanaat atölyesi; her birinin simgesi, rengi ve filtresi var
+- ✓ İlk yerler: Gülhane Parkı, Pierre Loti Tepesi, Fenerbahçe Feneri, Sahaflar Çarşısı, AKM, İstanbul Modern, Haldun Taner Sahnesi, Mersin Atatürk Parkı, Mersin Balık Pazarı, Yenişehir AKM; mevcut çarşılar ve operalar yeni türlerine taşındı
+- ○ Gaziantep'te park ve doğa (Burç Ormanı, Doğal Yaşam Parkı), sahne ve seyir yerleri: kesin konum kaynağı aranıyor
+- ○ Zanaat atölyeleri: ölçüler konuşulacak, sonra eklenecek
+- Hareketsizlik önerisi her türden bir yer, en çok 5 öneri
 
 Sonraya kalanlar:
 - İşletme logo ve fotoğrafları: işletmenin izniyle

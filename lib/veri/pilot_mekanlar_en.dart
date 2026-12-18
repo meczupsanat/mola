@@ -744,4 +744,51 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
     ozet: 'The city\'s historic railway station, from the architecture of the early Republic.',
     hikaye: 'The 20th-century station building is an example of the Second National Architecture Movement and of the Republic\'s modern architectural heritage. The Cultural Inventory includes it among the Republic\'s 100 Buildings.',
   ),
+  'gulhane-parki': MekanCevirisi(
+    ozet: 'Istanbul\'s oldest public park, opened from Topkapı Palace\'s outer garden.',
+    hikaye: 'Part of the palace\'s outer garden was opened to the public in 1912. It is named after the Gülhane, where the Tanzimat edict was read in 1839. It covers about 9.7 hectares. The old palace stables on its western edge house the Museum of the History of Science and Technology in Islam, and the Procession Kiosk overlooking the tram holds the Ahmet Hamdi Tanpınar Museum Library.',
+  ),
+  'pierre-loti-tepesi': MekanCevirisi(
+    ozet: 'The hill above the Golden Horn, home to Pierre Loti\'s favourite café.',
+    hikaye: 'It was a popular picnic spot in Ottoman times; Evliya Çelebi calls it the İdris Köşkü promenade. In the 19th century the French writer Pierre Loti often came to the Rabia Kadın coffeehouse here, and he is said to have written his novel Aziyadé looking out over the Golden Horn. The hill is about 70 metres high and gives one of the finest views of the Golden Horn.',
+  ),
+  'fenerbahce-feneri': MekanCevirisi(
+    ozet: 'The cape with the lighthouse that has shone every night since 1837, facing the Sea of Marmara.',
+    hikaye: 'The lighthouse has given light every night since 1837-1838; it carries no dated inscription. It stands at the tip of the Kadıköy shore reaching into the sea, open to the Princes\' Islands and the Marmara. You can reach it on foot along the shore from Moda.',
+  ),
+  'sahaflar-carsisi': MekanCevirisi(
+    ozet: 'The booksellers\' arcade between the Grand Bazaar and the Beyazıt Mosque.',
+    hikaye: 'A small arcade lined with the shops of booksellers and second-hand book dealers, between the Beyazıt Mosque and the Grand Bazaar. The Sahaflar fountain stands in its courtyard, and the Veliyüddin Efendi Library is right next to it.',
+  ),
+  'ataturk-kultur-merkezi': MekanCevirisi(
+    ozet: 'The opera, theatre and concert venue on Taksim, reopened in 2021.',
+    hikaye: 'Hayati Tabanlıoğlu designed the first building; the State Theatres and the State Opera and Ballet performed here for years. The building burned in 1970 during a performance of The Crucible. The old structure was pulled down, and the new complex designed by his son Murat Tabanlıoğlu opened on 29 October 2021. It has a theatre, cinema, concert halls, an exhibition area, a library and an art gallery.',
+    not: 'Programme and ticket details are unverified.',
+  ),
+  'istanbul-modern': MekanCevirisi(
+    ozet: 'Turkey\'s first museum of modern and contemporary art, in a building by Renzo Piano.',
+    hikaye: 'It opened on 11 December 2004 as Turkey\'s first museum of modern and contemporary art. On 4 May 2023 it moved into a new building by Renzo Piano inside Galataport, near its old site in Karaköy.',
+    not: 'Opening hours and fee are unverified.',
+  ),
+  'haldun-taner-sahnesi': MekanCevirisi(
+    ozet: 'Designed in 1927 as a produce market, today a stage of the City Theatres.',
+    hikaye: 'Architect Umberto Ferrari designed it in 1927 as Kadıköy\'s fruit and vegetable market. Today it is the Istanbul City Theatres stage named after the playwright Haldun Taner. The 2021 restoration uncovered an inscription in both Ottoman and Latin script.',
+    not: 'Restoration is ongoing; the programme is unverified.',
+  ),
+  'mersin-ataturk-parki': MekanCevirisi(
+    ozet:
+        'A seaside park running 1.2 km between the harbour and the old marina.',
+    hikaye: 'It stands on land filled in during the 1950s dredging for the harbour. It covers about 16 hectares and runs over 1,200 metres along the sea. At the entrance is the Refah Martyrs Monument, for the ship Refah sunk in the Second World War and the frigate Ertuğrul. The coastal park continues about 7 km further southwest.',
+  ),
+  'mersin-balik-pazari': MekanCevirisi(
+    ozet: 'An Ottoman-era market place in Mersin\'s historic bazaar quarter.',
+    hikaye: 'The Cultural Inventory lists it as an Ottoman-era market place. It is in Mersin\'s old bazaar area, within walking distance of Atatürk Park.',
+    not: 'Market days and hours are unverified.',
+  ),
+  'yenisehir-akm-mersin': MekanCevirisi(
+    ozet:
+        'Mersin\'s stage centre with a 1,500-seat main hall and a ballet hall.',
+    hikaye: 'It opened in October 2014. It has a 1,500-seat main hall with an orchestra pit and a 29-metre stage tower, a 500-seat ballet hall and a 500-seat conference hall. Together with Mersin Halkevi and the Congress and Exhibition Centre, it is one of the city\'s main venues for cultural events.',
+    not: 'The programme is unverified.',
+  ),
 };

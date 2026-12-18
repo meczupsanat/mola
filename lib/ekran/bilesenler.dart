@@ -12,12 +12,22 @@ Color turRengi(MekanTuru t) => switch (t) {
   MekanTuru.tarihiAlan => MolaRenk.zumrut,
   MekanTuru.muze => MolaRenk.altin,
   MekanTuru.molaNoktasi => MolaRenk.bakir,
+  MekanTuru.dogaAlani => MolaRenk.yaprak,
+  MekanTuru.seyirNoktasi => MolaRenk.gok,
+  MekanTuru.sanatSahne => MolaRenk.erguvan,
+  MekanTuru.carsiPazar => MolaRenk.altinSoluk,
+  MekanTuru.zanaatAtolyesi => MolaRenk.nar,
 };
 
 IconData turIkonu(MekanTuru t) => switch (t) {
   MekanTuru.tarihiAlan => Icons.account_balance,
   MekanTuru.muze => Icons.museum_outlined,
   MekanTuru.molaNoktasi => Icons.local_cafe_outlined,
+  MekanTuru.dogaAlani => Icons.park_outlined,
+  MekanTuru.seyirNoktasi => Icons.landscape_outlined,
+  MekanTuru.sanatSahne => Icons.theater_comedy_outlined,
+  MekanTuru.carsiPazar => Icons.storefront_outlined,
+  MekanTuru.zanaatAtolyesi => Icons.handyman_outlined,
 };
 
 /// Pinde yerin kendi türünü anlatan simge: cami, kilise, han, hamam,

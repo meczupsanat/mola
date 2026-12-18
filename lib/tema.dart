@@ -15,6 +15,15 @@ class MolaRenk {
   /// Bakır cezve rengi: mola noktaları ve sayaç.
   static const bakir = Color(0xFFD08A54);
 
+  /// Park ve doğa yerleri: taze yaprak yeşili.
+  static const yaprak = Color(0xFF8FBF5A);
+
+  /// Seyir noktaları: açık gök mavisi.
+  static const gok = Color(0xFF6FA8DC);
+
+  /// Sanat ve sahne: erguvan moru.
+  static const erguvan = Color(0xFFB07CC6);
+
   /// Nar kırmızısı: küçük, seyrek vurgular.
   static const nar = Color(0xFFC0493A);
 

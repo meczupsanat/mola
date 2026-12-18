@@ -81,7 +81,12 @@ enum Kategori {
   tumu('Tümü', null, 'All'),
   miras('Miras', MekanTuru.tarihiAlan, 'Heritage'),
   muze('Müze', MekanTuru.muze, 'Museums'),
-  mola('Mola', MekanTuru.molaNoktasi, 'Breaks');
+  mola('Mola', MekanTuru.molaNoktasi, 'Breaks'),
+  doga('Doğa', MekanTuru.dogaAlani, 'Nature'),
+  manzara('Manzara', MekanTuru.seyirNoktasi, 'Views'),
+  sanat('Sanat', MekanTuru.sanatSahne, 'Arts'),
+  carsi('Çarşı', MekanTuru.carsiPazar, 'Bazaars'),
+  zanaat('Zanaat', MekanTuru.zanaatAtolyesi, 'Crafts');
 
   const Kategori(this._etiket, this.tur, this._etiketEn);
   final String _etiket;
@@ -1095,9 +1100,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (h == null || havaZorlugu(h) == HavaZorlugu.yok) return;
     // Zaten bir müzede ya da mola noktasındaysa öneriye gerek yok.
     final icerde = widget.mekanlar.any(
-      (m) =>
-          m.tur != MekanTuru.tarihiAlan &&
-          metreArasi(k, m.konum) <= ugramaMesafesi,
+      (m) => m.tur.icMekanMi && metreArasi(k, m.konum) <= ugramaMesafesi,
     );
     if (icerde) return;
     _sonHavaOnerisi = simdi;
@@ -2481,7 +2484,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           id: k.bas.mekan.id,
           konum: k.bas.mekan.konum,
           secili: _seciliId == k.bas.mekan.id,
-          tarihi: k.bas.mekan.tur != MekanTuru.molaNoktasi,
+          tarihi: k.bas.mekan.tur.tarihiMi,
           yakin:
               _tarif != null &&
               _konum != null &&
