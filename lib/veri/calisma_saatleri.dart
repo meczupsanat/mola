@@ -1,13 +1,16 @@
 import '../model/calisma_saatleri.dart';
 
 // Yerlerin çalışma saatleri, her biri kendi resmî kaynağından.
-// Kaynağında saat bulunamayan yer buraya girmez; uygulama o yerde
-// "saat bilgisi henüz doğrulanmadı" der. Saat uydurulmaz. Kaynak yalnız
+// Kaynağında saat bulunamayan yer buraya girmez. Müze ve kültür merkezi
+// gibi resmî yerlere uygulama standart kurum saatini "tahmini" diye
+// gösterir; öbür yerler saati bilinmeden önerilmez. Kaynak yalnız
 // kış saatini veriyorsa yaz aylarında da "doğrulanmadı" denir.
 
 const _tarih = '17 Aralık 2026';
 
 const _acikAlan = 'Açık alan, kapısı yok';
+
+const _google = 'Google Haritalar (wanderlog.com üzerinden)';
 
 final Map<String, CalismaSaatleri> calismaSaatleri = {
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
@@ -58,6 +61,136 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     yazBilinmiyor: true,
     kaynak: 'muze.gov.tr',
     dogrulandi: '18 Aralık 2026',
+  ),
+  // Google Haritalar'daki saatler, Wanderlog sayfası üzerinden okundu
+  // (Müslüm'ün kararı, 19 Aralık 2026). Kaynağın kopya tarihi yanında.
+  'panorama-25-aralik-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:00')]),
+    kaynak: _google,
+    dogrulandi: '5 Ekim 2026',
+  ),
+  'hamam-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:30')]),
+    kaynak: _google,
+    dogrulandi: '23 Ekim 2026',
+  ),
+  'oyun-oyuncak-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:30')]),
+    kaynak: _google,
+    dogrulandi: '23 Ekim 2026',
+  ),
+  'ali-ihsan-gogus-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '19:00')]),
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+  ),
+  'imam-cagdas': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '22:00')]),
+    kaynak: _google,
+    dogrulandi: '23 Ekim 2026',
+  ),
+  'yesemek-gaziantep-mutfagi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:30', '21:00')]),
+    kaynak: _google,
+    dogrulandi: '28 Kasım 2026',
+  ),
+  'tahmis-kahvesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: '20 Kasım 2026',
+  ),
+  'firik-by-acioglu': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('16:30', '00:00')],
+      2: [Aralik.saat('16:30', '00:00')],
+      3: [Aralik.saat('16:30', '00:00')],
+      4: [Aralik.saat('16:30', '00:00')],
+      5: [Aralik.saat('16:30', '00:00')],
+      6: [Aralik.saat('15:00', '00:00')],
+    },
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: 'Pazar kapalı.',
+    notEn: 'Closed on Sundays.',
+  ),
+  'elmacipazari-gulluoglu': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:30', '18:30')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: 'Pazar kapalı.',
+    notEn: 'Closed on Sundays.',
+  ),
+  'kebapci-halil-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:30', '18:30')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: '16 Ekim 2026',
+    not: 'Pazar kapalı.',
+    notEn: 'Closed on Sundays.',
+  ),
+  'culcuoglu-et-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:30', '21:00')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: '17 Aralık 2026',
+    not: 'Pazar kapalı.',
+    notEn: 'Closed on Sundays.',
+  ),
+  'metanet-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('05:00', '17:00')]),
+    kaynak: _google,
+    dogrulandi: '26 Kasım 2026',
+  ),
+  'kadir-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('06:00', '22:00')]),
+    kaynak: _google,
+    dogrulandi: '7 Aralık 2026',
+  ),
+  'yener-usta': const CalismaSaatleri.herZamanAcik(
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: '24 saat açık.',
+    notEn: 'Open 24 hours.',
+  ),
+  'lokus-ciger': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '21:00')], kapaliGunler: {1}),
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  'mutfak-sanatlari-merkezi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '21:00')], kapaliGunler: {2}),
+    kaynak: _google,
+    dogrulandi: '3 Aralık 2026',
+    not: 'Salı kapalı.',
+    notEn: 'Closed on Tuesdays.',
+  ),
+  'topkapi-sarayi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '17:00')], kapaliGunler: {2}),
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: 'Salı kapalı.',
+    notEn: 'Closed on Tuesdays.',
+  ),
+  'kapalicarsi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '19:00')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: 'Pazar kapalı.',
+    notEn: 'Closed on Sundays.',
+  ),
+  'istanbul-modern': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:00', '18:00')],
+      3: [Aralik.saat('10:00', '18:00')],
+      4: [Aralik.saat('10:00', '18:00')],
+      5: [Aralik.saat('10:00', '20:00')],
+      6: [Aralik.saat('10:00', '18:00')],
+      7: [Aralik.saat('10:00', '18:00')],
+    },
+    kaynak: _google,
+    dogrulandi: '18 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
   ),
   // Kapısı olmayan, her saat görülebilen açık alanlar.
   for (final id in [

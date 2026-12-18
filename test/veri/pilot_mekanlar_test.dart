@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/model/kultur_puani.dart';
 import 'package:mola/model/mekan.dart';
+import 'package:mola/veri/calisma_saatleri.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
@@ -54,6 +55,33 @@ void main() {
     expect(kapalilar, isNotEmpty);
     for (final m in kapalilar) {
       expect(m.kapaliNedeni, isNotNull, reason: m.id);
+    }
+  });
+
+  test('çalışma saati yazılan her yer haritada var', () {
+    final idler = pilotMekanlar.map((m) => m.id).toSet();
+    for (final id in calismaSaatleri.keys) {
+      expect(idler.contains(id), isTrue, reason: id);
+    }
+  });
+
+  test('kapılı yer saatsiz önerilmez, resmî yer tahmini saat alır', () {
+    // Salı öğlen, Türkiye saati 12:00.
+    final ogle = DateTime.utc(2026, 12, 22, 9);
+    final gece = DateTime.utc(2026, 12, 22, 20);
+    for (final m in pilotMekanlar) {
+      if (m.kapali) continue;
+      final kayitli = calismaSaatleri.containsKey(m.id);
+      if (m.tur.resmiMi && !kayitli) {
+        expect(m.saatler?.tahmini, isTrue, reason: m.id);
+        expect(m.onerilirMi(ogle), isTrue, reason: m.id);
+        expect(m.onerilirMi(gece), isFalse, reason: m.id);
+      } else if (m.tur.kapisiVarMi && !kayitli) {
+        expect(m.saatler, isNull, reason: m.id);
+        expect(m.onerilirMi(ogle), isFalse, reason: m.id);
+      } else if (!m.tur.kapisiVarMi && !kayitli) {
+        expect(m.onerilirMi(ogle), isTrue, reason: m.id);
+      }
     }
   });
 }

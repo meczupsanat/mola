@@ -28,6 +28,17 @@ enum MekanTuru {
   /// işletmenin kendisinden ya da kullanıcıdan gelir.
   bool get isletmeMi => this == molaNoktasi || this == zanaatAtolyesi;
 
+  /// Kapısı ve çalışma saati olan türler: saati bilinmeden önerilmez.
+  bool get kapisiVarMi =>
+      this == muze ||
+      this == sanatSahne ||
+      this == carsiPazar ||
+      this == molaNoktasi ||
+      this == zanaatAtolyesi;
+
+  /// Saati bulunamazsa standart kurum saati verilen resmî türler.
+  bool get resmiMi => this == muze || this == sanatSahne;
+
   /// Hava kötüyken içine girilip korunulabilen türler.
   bool get icMekanMi =>
       this == muze ||
@@ -118,16 +129,22 @@ class Mekan {
       ? null
       : (_en?.erisilebilirlik ?? erisilebilirlik);
 
-  /// Resmî kaynaktan doğrulanmış çalışma saatleri; bilinmiyorsa boş.
-  CalismaSaatleri? get saatler => calismaSaatleri[id];
+  /// Çalışma saatleri: kaynağından bulunduysa o; bulunamayan resmî yerde
+  /// (müze, kültür merkezi) standart tahmini saat; öbür yerlerde boş.
+  CalismaSaatleri? get saatler =>
+      calismaSaatleri[id] ??
+      (tur.resmiMi && !kapali ? const CalismaSaatleri.tahmini() : null);
 
   /// O an gidilip gezilebilir mi: kapalı değil ve saati biliniyorsa
-  /// açık, kapanışa da en az yarım saat var. Saati bilinmeyen yer
-  /// açık sayılır.
+  /// açık, kapanışa da en az yarım saat var. Kapısı olan yer (müze, sahne,
+  /// çarşı, işletme, atölye) saati bilinmeden önerilmez; açık hava yerleri
+  /// saatsiz de önerilir.
   bool onerilirMi(DateTime simdi) {
     if (kapali) return false;
-    final d = saatler?.durum(simdi);
-    if (d == null) return true;
+    final s = saatler;
+    if (s == null) return !tur.kapisiVarMi;
+    final d = s.durum(simdi);
+    if (d == null) return !tur.kapisiVarMi;
     return d.gidilir && (d.kalanDk == null || d.kalanDk! >= 30);
   }
 

@@ -101,7 +101,13 @@ void main() {
 
   testWidgets('bir saat oturunca öneriler gelir; birini gezip dönünce '
       'bonus puan kazanılır', (tester) async {
-    final beklenen = hareketOnerileri(oturulan, pilotMekanlar);
+    // Öneri 14.00'te oturup 70 dakika sonra gelir; kapılı yerler o
+    // saatte açıksa önerilir.
+    final beklenen = hareketOnerileri(
+      oturulan,
+      pilotMekanlar,
+      simdi: DateTime(2026, 12, 16, 15, 10),
+    );
     expect(beklenen, isNotEmpty);
     expect(beklenen.length, lessThanOrEqualTo(enFazlaOneri));
     expect(beklenen.map((m) => m.tur).toSet(), hasLength(beklenen.length));
@@ -156,7 +162,13 @@ void main() {
 
   testWidgets('öneriye rota başlatılıp konum yere varmasa da tahmini '
       'sürenin yarısı dolunca gidilmiş sayılır', (tester) async {
-    final beklenen = hareketOnerileri(oturulan, pilotMekanlar);
+    // Öneri 14.00'te oturup 70 dakika sonra gelir; kapılı yerler o
+    // saatte açıksa önerilir.
+    final beklenen = hareketOnerileri(
+      oturulan,
+      pilotMekanlar,
+      simdi: DateTime(2026, 12, 16, 15, 10),
+    );
     final hedef = beklenen.first;
     final sure = oneriBeklenenDakika(oturulan, hedef);
 

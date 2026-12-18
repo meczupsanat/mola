@@ -47,7 +47,36 @@ class CalismaSaatleri {
     required this.dogrulandi,
     this.not,
     this.notEn,
-  }) : herZaman = false;
+  }) : herZaman = false,
+       tahmini = false;
+
+  /// Saati bulunamayan resmî yer (müze, kültür merkezi) için standart kurum
+  /// saati: her gün 09.30-17.30. Uygulamada "tahmini saat" diye gösterilir;
+  /// gerçek saat bulununca calisma_saatleri.dart'a yazılır ve bu kalkar
+  /// (Müslüm'ün kararı, 19 Aralık 2026, test dönemi için).
+  const CalismaSaatleri.tahmini()
+    : kis = _standartHafta,
+      yaz = null,
+      yazIlkAy = 4,
+      yazSonAy = 9,
+      yazBilinmiyor = false,
+      kaynak = 'Standart kurum saati',
+      dogrulandi = '',
+      not = null,
+      notEn = null,
+      herZaman = false,
+      tahmini = true;
+
+  static const _standartAralik = [Aralik(9 * 60 + 30, 17 * 60 + 30)];
+  static const Hafta _standartHafta = {
+    1: _standartAralik,
+    2: _standartAralik,
+    3: _standartAralik,
+    4: _standartAralik,
+    5: _standartAralik,
+    6: _standartAralik,
+    7: _standartAralik,
+  };
 
   /// Duvarı, kapısı olmayan, her saat gezilebilen yer (meydan, sokak).
   const CalismaSaatleri.herZamanAcik({
@@ -60,7 +89,8 @@ class CalismaSaatleri {
        yazIlkAy = 4,
        yazSonAy = 9,
        yazBilinmiyor = false,
-       herZaman = true;
+       herZaman = true,
+       tahmini = false;
 
   /// Kış düzeni; yaz düzeni yoksa bütün yıl geçerli.
   final Hafta kis;
@@ -77,6 +107,9 @@ class CalismaSaatleri {
   bool _yazMi(DateTime t) => t.month >= yazIlkAy && t.month <= yazSonAy;
 
   final bool herZaman;
+
+  /// Saat bir kaynaktan değil, standart kurum saatinden geliyor.
+  final bool tahmini;
 
   /// Saatlerin alındığı resmî sayfa ya da kurum.
   final String kaynak;
