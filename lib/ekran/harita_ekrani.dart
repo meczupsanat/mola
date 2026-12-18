@@ -12,6 +12,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
+import '../durum/rota_kontrol.dart';
 import '../harita/harita_icerigi.dart';
 import '../harita/mapbox_zemin.dart';
 import '../harita/pin_resmi.dart';
@@ -49,19 +50,10 @@ import 'test_ekranlari.dart';
 import '../dil.dart';
 import 'panel.dart';
 
+export '../durum/rota_kontrol.dart' show RotaHedefi;
+
 part 'harita_kartlari.dart';
 part 'harita_seritleri.dart';
-
-/// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
-class RotaHedefi {
-  const RotaHedefi({required this.ad, required this.konum, this.mekanId});
-
-  final String ad;
-  final LatLng konum;
-
-  /// Hedef bir MOLA yeriyse onun kimliği.
-  final String? mekanId;
-}
 
 /// Çitin seçilebilen yarıçapları (metre). Çit her zaman kullanıcının
 /// bulunduğu yerdedir; önceden çizilmiş bir alan yoktur.
@@ -313,30 +305,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   KonumSorunu? _konumSorunu;
   double _yaricap = 50;
   Kategori _kategori = Kategori.tumu;
-  RotaHedefi? _rotaHedefi;
 
   /// Hedefe giden yol; servis yoksa ya da bulunamazsa boş (düz çizgi).
-  Yol? _yol;
 
   /// "Yola çık" denince açılan dönüş dönüş yol tarifi.
-  YolTarifi? _tarif;
   late final KesifIzi _kesif = widget.kesifIzi ?? KesifIzi();
-  LatLng? _tarifSonKonum;
-  double _tarifYonu = 0;
+
+  /// Rota ve sesli tarifin durumu.
+  late final RotaKontrol _rota = RotaKontrol(servis: widget.yolServisi);
 
   /// Yol tarifinde kullanıcı haritayı eliyle kaydırdıysa kamera onu
   /// izlemeyi bırakır; nişangâh düğmesi takibi geri açar.
-  bool _tarifSerbest = false;
-  UlasimTuru _ulasim = UlasimTuru.yuruyus;
-  bool _yolAraniyor = false;
 
   /// Hedef uzaksa ilk önce toplu taşıma önerilir; yürüme yolu kullanıcı
   /// bir ulaşım seçince aranır.
-  bool _uzunOneri = false;
 
   /// Başka bir harita uygulamasıyla gidilen hedef; yaklaşınca bir kez haber
   /// verilir, sonra boşalır.
-  RotaHedefi? _varisBekleyen;
 
   /// Rotam'a başlanınca durakların kimlikleri ve şu anki durak.
   List<String>? _rotaYuruyusu;
@@ -507,6 +492,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
     widget.mola.addListener(_molaDegisti);
+    _rota.addListener(_rotaDegisti);
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
       _hareketsizlikKontrol();
@@ -522,14 +508,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _konumuBaslat();
   }
 
+  void _rotaDegisti() {
+    if (mounted) setState(() {});
+  }
+
   void _listelerDegisti() {
     if (!mounted) return;
-    final rota = _rotaHedefi;
+    final rota = _rota.hedef;
     setState(() {
       if (rota?.mekanId != null &&
           widget.listelerim.istenmiyorMu(rota!.mekanId!)) {
-        _rotaHedefi = null;
-        _yol = null;
+        _rota.hedef = null;
+        _rota.yol = null;
       }
     });
   }
@@ -690,13 +680,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       );
       _yaklasildi(girilen);
     }
-    final hedef = _varisBekleyen;
+    final hedef = _rota.varisBekleyen;
     if (hedef != null && metreArasi(k, hedef.konum) <= varisMesafesi) {
       _varildi(hedef);
     }
     final durak = _kalanDuraklar.firstOrNull;
     if (durak != null &&
-        _varisBekleyen == null &&
+        _rota.varisBekleyen == null &&
         metreArasi(k, durak.konum) <= durakMesafesi) {
       _durakTamam(durak);
     }
@@ -890,7 +880,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _hareketsizlikKontrol() {
     if (!mounted || _konum == null) return;
     // Bir yere giderken ya da Rotam'dayken zaten yoldasın.
-    if (_rotaHedefi != null || _varisBekleyen != null) return;
+    if (_rota.hedef != null || _rota.varisBekleyen != null) return;
     final simdi = _simdi();
     if (simdi.hour < 8 || simdi.hour >= 22) return;
     // Hava çok sıcak ya da soğukken yürüyüş önerilmez; hava önerisi
@@ -1543,7 +1533,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Başka bir harita uygulamasıyla gidilen hedefe yaklaşınca bir kez:
   /// çevrede MOLA yeri varsa haber verilir, yoksa sessiz kalınır.
   Future<void> _varildi(RotaHedefi hedef) async {
-    _varisBekleyen = null;
+    _rota.varisBekleyen = null;
     final sayi = yakindakiler(
       hedef.konum,
       _istenenler,
@@ -1582,8 +1572,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       return;
     }
     setState(() {
-      _rotaHedefi = null;
-      _yol = null;
+      _rota.hedef = null;
+      _rota.yol = null;
       _yaricap = varisCevresi;
     });
     _konumumaDon();
@@ -1594,10 +1584,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   Future<void> _disHaritayaGec(RotaHedefi hedef, DisUlasim tur) async {
     final devir = widget.haritaDevri;
     if (devir == null) return;
-    setState(() => _varisBekleyen = hedef);
+    setState(() => _rota.varisBekleyen = hedef);
     final acildi = await devir.ac(hedef.konum, tur, ad: hedef.ad);
     if (!acildi && mounted) {
-      setState(() => _varisBekleyen = null);
+      setState(() => _rota.varisBekleyen = null);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -1702,7 +1692,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _konumumaDon() {
-    if (_tarif != null) {
+    if (_rota.tarif != null) {
       _tarifeOrtala();
       return;
     }
@@ -1717,7 +1707,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     setState(() {
       _gozAtilan = null;
-      _rotaHedefi = null;
+      _rota.hedef = null;
       _seciliId = null;
     });
     _cevreyeYaklas();
@@ -1756,7 +1746,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _elleNokta = p;
       _gozAtilan = null;
       _noktaSeciliyor = false;
-      _rotaHedefi = null;
+      _rota.hedef = null;
       _seciliId = null;
     });
     _havaKontrol();
@@ -1767,7 +1757,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     setState(() {
       _elleNokta = null;
       _gozAtilan = b;
-      _rotaHedefi = null;
+      _rota.hedef = null;
       _seciliId = null;
     });
     _tasi(b.merkez, b.yakinlik);
@@ -2241,54 +2231,38 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// bulunamazsa kuş uçuşu kesik çizgi görünür.
   Future<void> _rotayaBasla(RotaHedefi hedef, {UlasimTuru? tur}) async {
     _oneriRotasiBasladi(hedef);
-    final servis = widget.yolServisi;
     final baslangic = _merkez;
     final uzun =
         tur == null &&
         widget.haritaDevri != null &&
         baslangic != null &&
         metreArasi(baslangic, hedef.konum) > uzunYolMetresi;
-    setState(() {
-      _rotaHedefi = hedef;
-      _secilenAdres = null;
-      if (tur != null) _ulasim = tur;
-      _yol = null;
-      _uzunOneri = uzun;
-      _yolAraniyor = !uzun && servis != null && baslangic != null;
-    });
-    if (uzun || servis == null || baslangic == null) return;
-    final istenen = _ulasim;
-    final yol = await servis.yolBul(baslangic, hedef.konum, istenen);
-    if (!mounted || _rotaHedefi != hedef || _ulasim != istenen) return;
-    setState(() {
-      _yol = yol;
-      _yolAraniyor = false;
-      if (_tarif != null && yol != null) _tarif = YolTarifi(yol.adimlar);
-    });
-    if (yol != null && _tarif == null) {
-      const bosluk = EdgeInsets.fromLTRB(40, 260, 40, 200);
-      if (_ucBoyutlu) {
-        unawaited(_kamera3b.sigdir(yol.noktalar, bosluk));
-      } else {
-        _harita.fitCamera(
-          CameraFit.coordinates(
-            coordinates: yol.noktalar,
-            padding: bosluk,
-            maxZoom: 17,
-          ),
-        );
-      }
+    setState(() => _secilenAdres = null);
+    final yol = await _rota.basla(
+      hedef,
+      baslangic: baslangic,
+      tur: tur,
+      uzun: uzun,
+    );
+    if (!mounted || yol == null || _rota.tarif != null) return;
+    const bosluk = EdgeInsets.fromLTRB(40, 260, 40, 200);
+    if (_ucBoyutlu) {
+      unawaited(_kamera3b.sigdir(yol.noktalar, bosluk));
+    } else {
+      _harita.fitCamera(
+        CameraFit.coordinates(
+          coordinates: yol.noktalar,
+          padding: bosluk,
+          maxZoom: 17,
+        ),
+      );
     }
   }
 
   void _rotayiKapat() {
     _tarifiBitir();
+    _rota.kapat();
     setState(() {
-      _rotaHedefi = null;
-      _yol = null;
-      _yolAraniyor = false;
-      _uzunOneri = false;
-      _varisBekleyen = null;
       _rotaYuruyusu = null;
       _durak = 0;
     });
@@ -2297,53 +2271,34 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Yaklaşınca parlayan MOLA yerlerinin uzaklığı.
   static const tarifParlamaMetresi = 150.0;
 
-  /// Hedefe bu kadar yaklaşınca tarif biter.
-  static const tarifVarisMetresi = 25.0;
-
   /// Tarifte harita elle kaydırıldı: kamera kullanıcıyı izlemeyi bırakır.
-  void _tarifteKaydirildi() {
-    if (_tarif == null || _tarifSerbest) return;
-    setState(() => _tarifSerbest = true);
-  }
+  void _tarifteKaydirildi() => _rota.kaydirildi();
 
   /// Nişangâh: tarifte kamerayı yeniden kullanıcının arkasına alır.
   void _tarifeOrtala() {
-    setState(() => _tarifSerbest = false);
-    final k = _konum ?? _tarifSonKonum;
+    _rota.ortala();
+    final k = _konum ?? _rota.tarifSonKonum;
     if (k != null) _tarifKamerasi(k);
   }
 
   void _tarifKamerasi(LatLng k) {
     if (_ucBoyutlu) {
-      unawaited(_kamera3b.takipEt(k, _tarifYonu));
+      unawaited(_kamera3b.takipEt(k, _rota.tarifYonu));
     } else {
       try {
-        _harita.moveAndRotate(k, 17.5, -_tarifYonu);
+        _harita.moveAndRotate(k, 17.5, -_rota.tarifYonu);
       } catch (_) {}
     }
   }
 
   void _tarifeBasla() {
-    final yol = _yol;
-    if (yol == null || _rotaHedefi == null) return;
-    setState(() {
-      _tarif = YolTarifi(yol.adimlar);
-      _tarifSerbest = false;
-      _tarifSonKonum = null;
-      _tarifYonu = yol.noktalar.length > 1
-          ? yonAcisi(yol.noktalar.first, yol.noktalar[1])
-          : 0;
-    });
-    final k = _konum ?? yol.noktalar.first;
+    if (!_rota.tarifeBasla()) return;
+    final k = _konum ?? _rota.yol!.noktalar.first;
     _tarifKonumu(k);
   }
 
   void _tarifiBitir({String? sonSoz}) {
-    if (_tarif == null) return;
-    setState(() {
-      _tarif = null;
-      _tarifSerbest = false;
-    });
+    if (!_rota.tarifiBitir()) return;
     final ses = widget.seslendirici;
     if (sonSoz != null) {
       unawaited(ses?.soyle(sonSoz));
@@ -2362,27 +2317,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Tarif açıkken her konumda: sıradaki dönüşü ilerletir, söylenecek
   /// cümleyi söyler ve kamerayı kullanıcının arkasına alır.
   void _tarifKonumu(LatLng k) {
-    final tarif = _tarif;
-    final hedef = _rotaHedefi;
-    if (tarif == null || hedef == null) return;
-    if (metreArasi(k, hedef.konum) <= tarifVarisMetresi) {
-      _tarifiBitir(
-        sonSoz: dil(
-          '${hedef.ad} burada. Gerçek dünyaya dön ve keşfetmeye başla.',
-          'You have arrived at ${hedef.ad}. Look up and start exploring.',
-        ),
-      );
+    final adim = _rota.konum(k);
+    if (adim == null) return;
+    if (adim.varildi) {
+      _tarifiBitir(sonSoz: adim.varisSozu);
       return;
     }
-    final once = _tarifSonKonum;
-    if (once == null || metreArasi(once, k) >= 4) {
-      if (once != null) _tarifYonu = yonAcisi(once, k);
-      _tarifSonKonum = k;
-    }
-    final soz = tarif.konum(k);
-    if (soz != null) unawaited(widget.seslendirici?.soyle(soz));
-    if (!_tarifSerbest) _tarifKamerasi(k);
-    if (mounted) setState(() {});
+    if (adim.soz != null) unawaited(widget.seslendirici?.soyle(adim.soz!));
+    if (!_rota.tarifSerbest) _tarifKamerasi(k);
   }
 
   void _aramaDegisti(String yazi) {
@@ -2440,8 +2382,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _secilenAdres = a;
       _adresler = const [];
       _arama.clear();
-      _rotaHedefi = null;
-      _yol = null;
+      _rota.hedef = null;
+      _rota.yol = null;
     });
     _tasi(a.konum, 16);
   }
@@ -2453,6 +2395,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
     widget.mola.removeListener(_molaDegisti);
+    _rota
+      ..removeListener(_rotaDegisti)
+      ..dispose();
     _puanlar.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
@@ -2486,7 +2431,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           secili: _seciliId == k.bas.mekan.id,
           tarihi: k.bas.mekan.tur.tarihiMi,
           yakin:
-              _tarif != null &&
+              _rota.tarif != null &&
               _konum != null &&
               metreArasi(_konum!, k.bas.mekan.konum) <= tarifParlamaMetresi,
           opaklik: k.uyeler.every((u) => widget.listelerim.ugradiMi(u.mekan.id))
@@ -2509,7 +2454,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           konum: _konum!,
           gorsel: kaydet(
             PinGorunumu.konum(
-              simge: rota != null && !_uzunOneri ? ulasimIkonu(_ulasim) : null,
+              simge: rota != null && !_rota.uzunOneri
+                  ? ulasimIkonu(_rota.ulasim)
+                  : null,
             ),
           ),
         ),
@@ -2539,14 +2486,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           desen: CizgiDeseni.kesik,
           soluk: true,
         ),
-      if (rota != null && _yol != null)
+      if (rota != null && _rota.yol != null)
         HaritaCizgisi(
           noktalar: rotaCizgisi,
-          desen: _ulasim == UlasimTuru.yuruyus
+          desen: _rota.ulasim == UlasimTuru.yuruyus
               ? CizgiDeseni.noktali
               : CizgiDeseni.duz,
         )
-      else if (rota != null && !_yolAraniyor)
+      else if (rota != null && !_rota.araniyor)
         HaritaCizgisi(noktalar: rotaCizgisi, desen: CizgiDeseni.kesik),
     ];
     return MapboxZemin(
@@ -2584,11 +2531,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   Widget build(BuildContext context) {
     final cevredekiler = _gorunenler;
-    final rota = _rotaHedefi;
+    final rota = _rota.hedef;
     final rotaBaslangici = _merkez ?? _bolge.merkez;
     final rotaCizgisi = rota == null
         ? const <LatLng>[]
-        : _yol?.noktalar ?? [rotaBaslangici, rota.konum];
+        : _rota.yol?.noktalar ?? [rotaBaslangici, rota.konum];
     // Rota varken yol üstündeki MOLA yerleri çitin dışında olsa da görünür.
     final yolUstu = rota == null
         ? const <Mekan>[]
@@ -2668,7 +2615,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               ),
                             // Yürüyüş yolu noktalı, bisiklet ve scooter düz
                             // çizgiyle; yol aranırken çizgi çizilmez.
-                            if (_yol != null && _ulasim == UlasimTuru.yuruyus)
+                            if (_rota.yol != null &&
+                                _rota.ulasim == UlasimTuru.yuruyus)
                               Polyline(
                                 points: rotaCizgisi,
                                 color: MolaRenk.altin,
@@ -2677,7 +2625,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   spacingFactor: 1.6,
                                 ),
                               )
-                            else if (_yol != null)
+                            else if (_rota.yol != null)
                               Polyline(
                                 points: rotaCizgisi,
                                 color: MolaRenk.altin,
@@ -2685,7 +2633,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 borderColor: MolaRenk.zemin,
                                 borderStrokeWidth: 2,
                               )
-                            else if (!_yolAraniyor)
+                            else if (!_rota.araniyor)
                               Polyline(
                                 points: rotaCizgisi,
                                 color: MolaRenk.altin,
@@ -2776,8 +2724,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 label: dil('Bulunduğun yer', 'Your location'),
                                 child: NabizNokta(
                                   canli: widget.canli,
-                                  simge: rota != null && !_uzunOneri
-                                      ? ulasimIkonu(_ulasim)
+                                  simge: rota != null && !_rota.uzunOneri
+                                      ? ulasimIkonu(_rota.ulasim)
                                       : null,
                                 ),
                               ),
@@ -3259,13 +3207,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ),
                   child: FloatingActionButton(
                     heroTag: 'konumum',
-                    tooltip: _tarif != null
+                    tooltip: _rota.tarif != null
                         ? dil('Beni izle', 'Follow me')
                         : dil('Konumuma dön', 'Back to my location'),
-                    backgroundColor: _tarifSerbest
+                    backgroundColor: _rota.tarifSerbest
                         ? MolaRenk.zumrut
                         : MolaRenk.yuzey,
-                    foregroundColor: _tarifSerbest
+                    foregroundColor: _rota.tarifSerbest
                         ? MolaRenk.zemin
                         : MolaRenk.zumrut,
                     shape: CircleBorder(
@@ -3275,14 +3223,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ),
                     onPressed: _konumumaDon,
                     child: Icon(
-                      _tarif != null ? Icons.gps_fixed : Icons.my_location,
+                      _rota.tarif != null ? Icons.gps_fixed : Icons.my_location,
                     ),
                   ),
                 ),
-                if (rota != null && _tarif != null)
+                if (rota != null && _rota.tarif != null)
                   _TarifKarti(
                     hedef: rota,
-                    tarif: _tarif!,
+                    tarif: _rota.tarif!,
                     kalanMetre: _konum == null
                         ? null
                         : metreArasi(_konum!, rota.konum),
@@ -3303,10 +3251,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   _RotaKarti(
                     hedef: rota,
                     kusUcusu: metreArasi(rotaBaslangici, rota.konum),
-                    yol: _yol,
-                    araniyor: _yolAraniyor,
-                    uzunOneri: _uzunOneri,
-                    ulasim: _ulasim,
+                    yol: _rota.yol,
+                    araniyor: _rota.araniyor,
+                    uzunOneri: _rota.uzunOneri,
+                    ulasim: _rota.ulasim,
                     ulasimSec: widget.yolServisi == null
                         ? null
                         : (t) => _rotayaBasla(rota, tur: t),
@@ -3320,7 +3268,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     disHaritaya: widget.haritaDevri == null
                         ? null
                         : (t) => _disHaritayaGec(rota, t),
-                    varisBekleniyor: _varisBekleyen == rota,
+                    varisBekleniyor: _rota.varisBekleyen == rota,
                     durakBilgisi: _rotaYuruyusu == null
                         ? null
                         : dil(
@@ -3331,7 +3279,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         ? _sonrakiDurak
                         : null,
                     kapat: _rotayiKapat,
-                    yolaCik: _yol == null ? null : _tarifeBasla,
+                    yolaCik: _rota.yol == null ? null : _tarifeBasla,
                   )
                 else if (_secilenAdres != null)
                   _AdresKarti(

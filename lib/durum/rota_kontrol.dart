@@ -1,0 +1,181 @@
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../dil.dart';
+import '../servis/mesafe.dart';
+import '../servis/yol_servisi.dart';
+import '../servis/yol_tarifi.dart';
+
+/// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
+class RotaHedefi {
+  const RotaHedefi({required this.ad, required this.konum, this.mekanId});
+
+  final String ad;
+  final LatLng konum;
+
+  /// Hedef bir MOLA yeriyse onun kimliği.
+  final String? mekanId;
+}
+
+/// Tarif açıkken bir konumun sonucu: varıldıysa son söz, değilse söylenecek
+/// dönüş cümlesi.
+class TarifAdimi {
+  const TarifAdimi({this.varisSozu, this.soz});
+
+  /// Hedefe varıldı; tarif biter ve bu söylenir.
+  final String? varisSozu;
+
+  /// Sıradaki dönüş için söylenecek cümle.
+  final String? soz;
+
+  bool get varildi => varisSozu != null;
+}
+
+/// Haritadaki rota ve sesli yol tarifinin durumu.
+///
+/// Harita ekranından ayrıldı (19 Aralık 2026): hedef, bulunan yol, ulaşım
+/// türü ve tarifin ilerleyişi burada tutulur. Kamera, ses ve kartlar ekranda
+/// kalır; ekran bu nesneyi dinler.
+class RotaKontrol extends ChangeNotifier {
+  RotaKontrol({this.servis});
+
+  final YolServisi? servis;
+
+  bool _kapandi = false;
+
+  @override
+  void dispose() {
+    _kapandi = true;
+    super.dispose();
+  }
+
+  /// Hedefe bu kadar yaklaşınca tarif biter.
+  static const varisMetresi = 25.0;
+
+  RotaHedefi? hedef;
+  Yol? yol;
+  UlasimTuru ulasim = UlasimTuru.yuruyus;
+  bool araniyor = false;
+
+  /// Hedef uzak: yürüyüş yerine dış haritaya geçiş önerilir.
+  bool uzunOneri = false;
+
+  /// Varışta "geldin mi?" sorusu bekleyen hedef.
+  RotaHedefi? varisBekleyen;
+
+  YolTarifi? tarif;
+  LatLng? tarifSonKonum;
+  double tarifYonu = 0;
+
+  /// Tarifte harita elle kaydırıldı: kamera kullanıcıyı izlemeyi bırakır.
+  bool tarifSerbest = false;
+
+  /// Rotayı kurar ve yolu arar. Bulunan yol hâlâ geçerliyse döner;
+  /// arama yoksa, eskidiyse ya da bulunamadıysa boş döner.
+  Future<Yol?> basla(
+    RotaHedefi yeni, {
+    required LatLng? baslangic,
+    UlasimTuru? tur,
+    required bool uzun,
+  }) async {
+    final s = servis;
+    hedef = yeni;
+    if (tur != null) ulasim = tur;
+    yol = null;
+    uzunOneri = uzun;
+    araniyor = !uzun && s != null && baslangic != null;
+    notifyListeners();
+    if (uzun || s == null || baslangic == null) return null;
+    final istenen = ulasim;
+    final bulunan = await s.yolBul(baslangic, yeni.konum, istenen);
+    if (_kapandi || hedef != yeni || ulasim != istenen) return null;
+    yol = bulunan;
+    araniyor = false;
+    if (tarif != null && bulunan != null) tarif = YolTarifi(bulunan.adimlar);
+    notifyListeners();
+    return bulunan;
+  }
+
+  /// Hedefi ve yolu bırakır; tarif ve varış durumuna dokunmaz.
+  void hedefiBirak() {
+    hedef = null;
+    yol = null;
+    notifyListeners();
+  }
+
+  /// Rotayı tamamen kapatır (tarif ayrıca bitirilmelidir).
+  void kapat() {
+    hedef = null;
+    yol = null;
+    araniyor = false;
+    uzunOneri = false;
+    varisBekleyen = null;
+    notifyListeners();
+  }
+
+  void varisiBekle(RotaHedefi? h) {
+    varisBekleyen = h;
+    notifyListeners();
+  }
+
+  /// Sesli tarifi başlatır; yol yoksa bir şey yapmaz.
+  bool tarifeBasla() {
+    final y = yol;
+    if (y == null || hedef == null) return false;
+    tarif = YolTarifi(y.adimlar);
+    tarifSerbest = false;
+    tarifSonKonum = null;
+    tarifYonu = y.noktalar.length > 1
+        ? yonAcisi(y.noktalar.first, y.noktalar[1])
+        : 0;
+    notifyListeners();
+    return true;
+  }
+
+  /// Tarifi bitirir; açık değilse yanlış döner.
+  bool tarifiBitir() {
+    if (tarif == null) return false;
+    tarif = null;
+    tarifSerbest = false;
+    notifyListeners();
+    return true;
+  }
+
+  /// Harita elle kaydırıldı. Kamera serbest kaldıysa doğru döner.
+  bool kaydirildi() {
+    if (tarif == null || tarifSerbest) return false;
+    tarifSerbest = true;
+    notifyListeners();
+    return true;
+  }
+
+  /// Kamera yeniden kullanıcıyı izler.
+  void ortala() {
+    tarifSerbest = false;
+    notifyListeners();
+  }
+
+  /// Tarif açıkken her konumda: sıradaki dönüşü ilerletir ve yönü günceller.
+  /// Tarif yoksa boş döner.
+  TarifAdimi? konum(LatLng k) {
+    final t = tarif;
+    final h = hedef;
+    if (t == null || h == null) return null;
+    if (metreArasi(k, h.konum) <= varisMetresi) {
+      return TarifAdimi(
+        varisSozu: dil(
+          '${h.ad} burada. Gerçek dünyaya dön ve keşfetmeye başla.',
+          'You have arrived at ${h.ad}. Look up and start exploring.',
+        ),
+      );
+    }
+    final once = tarifSonKonum;
+    if (once == null || metreArasi(once, k) >= 4) {
+      if (once != null) tarifYonu = yonAcisi(once, k);
+      tarifSonKonum = k;
+    }
+    final soz = t.konum(k);
+    notifyListeners();
+    return TarifAdimi(soz: soz);
+  }
+}
