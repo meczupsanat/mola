@@ -44,6 +44,11 @@ for _secici in (YEMEK, PASTANE):
     for _isaret in ('["wikidata"]', '["start_date"]', '["heritage"]', '["historic"]'):
         SECICILER.append(f'nwr{_secici}["name"]{_isaret}')
 
+# Belediyelerin sosyal tesisleri (Beltur, Çamlıca vb.): adından tanınır.
+SECICILER.append(
+    'nwr["amenity"~"^(restaurant|cafe)$"]["name"~"Sosyal Tesis|Beltur|Çay Bahçesi",i]'
+)
+
 
 def sorgu(alan):
     if "bbox" in alan:
@@ -59,7 +64,7 @@ def sorgu(alan):
 def indir(q):
     veri = urllib.parse.urlencode({"data": q}).encode()
     son = None
-    for deneme in range(3):
+    for deneme in range(4):
         for uc in UCLAR:
             try:
                 istek = urllib.request.Request(
@@ -72,20 +77,30 @@ def indir(q):
             except Exception as e:  # noqa: BLE001
                 son = e
                 print(f"{uc}: {e}", file=sys.stderr)
-                time.sleep(20)
-    raise SystemExit(f"indirilemedi: {son}")
+                time.sleep(30 + 30 * deneme)
+    raise RuntimeError(f"indirilemedi: {son}")
 
 
 def main():
     hedef = os.path.join(os.path.dirname(__file__), "ham")
     os.makedirs(hedef, exist_ok=True)
+    eksik = []
     for ad, alan in BOLGELER.items():
-        js = indir(sorgu(alan))
+        try:
+            js = indir(sorgu(alan))
+        except RuntimeError as e:
+            print(ad, e, file=sys.stderr)
+            eksik.append(ad)
+            continue
         yol = os.path.join(hedef, f"{ad}.json")
         with open(yol, "w", encoding="utf-8") as f:
             json.dump(js, f, ensure_ascii=False)
         print(ad, len(js.get("elements", [])))
-        time.sleep(10)
+        time.sleep(30)
+    if len(eksik) == len(BOLGELER):
+        raise SystemExit("hiçbir bölge indirilemedi")
+    if eksik:
+        print("eksik:", ", ".join(eksik))
 
 
 if __name__ == "__main__":
