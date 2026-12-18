@@ -50,6 +50,18 @@ SECICILER.append(
 )
 
 
+def alan_suzgeci(alan):
+    if "bbox" in alan:
+        s, w, n, e = alan["bbox"]
+        return f"({s},{w},{n},{e})"
+    la, lo, r = alan["cevre"]
+    return f"(around:{r},{la},{lo})"
+
+
+def parca_sorgu(secici, alan):
+    return f"[out:json][timeout:180];({secici}{alan_suzgeci(alan)};);out center tags;"
+
+
 def sorgu(alan):
     if "bbox" in alan:
         s, w, n, e = alan["bbox"]
@@ -64,7 +76,7 @@ def sorgu(alan):
 def indir(q):
     veri = urllib.parse.urlencode({"data": q}).encode()
     son = None
-    for deneme in range(4):
+    for deneme in range(3):
         for uc in UCLAR:
             try:
                 istek = urllib.request.Request(
@@ -72,12 +84,12 @@ def indir(q):
                     data=veri,
                     headers={"User-Agent": "MOLA-veri-cekici (github.com/meczupsanat/mola)"},
                 )
-                with urllib.request.urlopen(istek, timeout=360) as y:
+                with urllib.request.urlopen(istek, timeout=200) as y:
                     return json.loads(y.read())
             except Exception as e:  # noqa: BLE001
                 son = e
                 print(f"{uc}: {e}", file=sys.stderr)
-                time.sleep(30 + 30 * deneme)
+                time.sleep(15 + 15 * deneme)
     raise RuntimeError(f"indirilemedi: {son}")
 
 
@@ -86,17 +98,28 @@ def main():
     os.makedirs(hedef, exist_ok=True)
     eksik = []
     for ad, alan in BOLGELER.items():
-        try:
-            js = indir(sorgu(alan))
-        except RuntimeError as e:
-            print(ad, e, file=sys.stderr)
+        ogeler = {}
+        hata = 0
+        for secici in SECICILER:
+            try:
+                parca = indir(parca_sorgu(secici, alan))
+            except RuntimeError as e:
+                print(ad, secici, e, file=sys.stderr)
+                hata += 1
+                continue
+            for o in parca.get("elements", []):
+                ogeler[(o["type"], o["id"])] = o
+            time.sleep(3)
+        if not ogeler:
             eksik.append(ad)
             continue
+        if hata:
+            print(f"{ad}: {hata} parça inmedi")
+        js = {"elements": list(ogeler.values())}
         yol = os.path.join(hedef, f"{ad}.json")
         with open(yol, "w", encoding="utf-8") as f:
             json.dump(js, f, ensure_ascii=False)
         print(ad, len(js.get("elements", [])))
-        time.sleep(30)
     if len(eksik) == len(BOLGELER):
         raise SystemExit("hiçbir bölge indirilemedi")
     if eksik:
