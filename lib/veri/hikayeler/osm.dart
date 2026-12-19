@@ -325,6 +325,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w498861874': UzunHikaye(
+    metin:
+        'Kabataş\'ta, Boğaz\'ın kıyısında, Dolmabahçe Sarayı\'nın hemen yanında iki uzun minareli bir cami duruyor. Herkes ona Dolmabahçe Camii der; ama asıl adı Bezmialem Valide Sultan Camii.\n\n'
+        'Camiyi Sultan Abdülmecid\'in annesi Bezmialem Valide Sultan 1853\'te yaptırmaya başladı. Valide Sultan inşaat bitmeden öldü; oğlu Abdülmecid camiyi tamamlattı. Cami 23 Mart 1855\'te bir cuma töreniyle ibadete açıldı. Tasarımı, Balyan ailesinden mimar Garabet Balyan\'a ait.\n\n'
+        'Yerin seçilmesinin bir sebebi vardı: saraya yakın olduğu için padişah cuma namazını burada kılabiliyordu. Bu yüzden cami çoğu zaman Dolmabahçe Sarayı\'nın bir parçası gibi düşünülür.\n\n'
+        'Caminin en belirgin özelliği, net bir geometri. Kubbeli, yüksek, kare bir cami bölümüyle daha alçak, dikdörtgen bir hünkâr bölümü sanki ayrı ayrı tasarlanıp sonra birleştirilmiş. Türkçe kaynaklar onu 19. yüzyılın ortasında ampir üslubunun son ama en bütünlüklü örneklerinden biri sayıyor; İngilizce kaynaklar barok, rokoko ve ampir üsluplarının bir karışımı olarak anlatıyor.\n\n'
+        'Cephelerdeki dev taş kemerlere bakın. İçlerine açılmış büyük pencereler içeriyi ışıkla dolduruyor. İçeride duvarlarda hat yazıları ve altın rengi simetrik desenler, tavanda çiçek motifleri var.\n\n'
+        'Caminin talihi de ilginç. 1956-1960 arasında Deniz Müzesi olarak kullanıldı ve ancak 1967\'de yeniden ibadete açıldı. Yol genişletme çalışmaları, başlangıçta tasarımın parçası olan avluyu ve sebili ortadan kaldırdı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Dolmabahçe Camii',
+        'https://tr.wikipedia.org/wiki/Dolmabah%C3%A7e_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Dolmabahçe Mosque',
+        'https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Mosque',
+      ),
+    ],
+  ),
+  'osm-w498861882': UzunHikaye(
+    metin:
+        'Tophane\'de, çok ince minareleriyle göze çarpan bir cami var. Halk ona Tophane Camii der; asıl adı Nusretiye, yani "zafer" camisi.\n\n'
+        'Yerinde önce başka bir cami vardı. Sultan III. Selim\'in 18. yüzyılın sonunda yaptırdığı ahşap Arabacılar Kışlası Camii, 24 Şubat 1823\'teki Firuzağa yangınında yanıp kül oldu. II. Mahmud aynı yıl yerine yeni bir cami yaptırmaya başladı. Yeni bir ordu kurmaya çalışan padişah, camiyi askeri binalarla birlikte yaptırdı. Bu yüzden cami eski külliyeler gibi vakıf yapılarıyla değil, top dökümhanesi Tophane-i Amire ve Tophane Kışlası ile bir bütün oluşturuyor.\n\n'
+        '"Nusretiye" adının kaynağı için iki anlatı var. Biri, adın yangınzedelere yapılan yardımlarla ilgili olduğunu söyler. Öteki daha dramatik: 8 Nisan 1826\'da II. Mahmud saltanat kayığıyla Tophane İskelesi\'ne çıktı, yere serilmiş değerli kumaşların üzerinde at sırtında ilerleyip camiyi açtı. Açılış töreninde topçu birliklerini selamladı ama yeniçerileri selamlamadı. Birkaç ay sonra Yeniçeri Ocağı\'nı kaldırdı. Camiye, padişahın yeniçerilere karşı kazandığı bu "zafer"in anısına Nusretiye denildiği anlatılır. İngilizce kaynaklar adı doğrudan bu zaferle açıklıyor.\n\n'
+        'Açılış gününün bir de küçük bir hikâyesi var. Padişah denizden gelirken, kubbenin mahyaları örttüğünü fark etti. Bunun üzerine 14 Mayıs 1826\'da minareler alt şerefelere kadar yıktırıldı ve üst şerefeler daha yükseğe alınarak yeniden yapıldı.\n\n'
+        'Mimarı, sonradan Osmanlı\'ya saraylar ve köşkler yapacak Balyan ailesinin ilk kuşağından Krikor Balyan. Bu, onun ilk büyük padişah eseri. Bazı uzmanlar camiyi son Osmanlı barok camilerinden biri sayıyor, bazıları ise neoklasisizme doğru bir geçiş olarak görüyor.\n\n'
+        'Dışarıda iki rokoko sebile bakın: yüzeyleri dalga dalga kıvrılıyor. Sebil ve muvakkithane, 1956\'daki yol çalışmasında caddenin karşısından sökülüp caminin yanına taşındı. Yakındaki Tophane Saat Kulesi\'ni de II. Mahmud yaptırdı; İstanbul\'un en eski saat kulesi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Nusretiye Camii',
+        'https://tr.wikipedia.org/wiki/Nusretiye_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Nusretiye Mosque',
+        'https://en.wikipedia.org/wiki/Nusretiye_Mosque',
+      ),
+    ],
+  ),
+  'osm-w330781663': UzunHikaye(
+    metin:
+        'Samatya\'da, Bestekâr Hakkı Sokağı\'nda, yüksek bir duvarın ardında bir Rum Ortodoks kilisesi duruyor: Aya Mina. Altında ise çok daha eski bir yapı yatıyor.\n\n'
+        'Kilise surların içinde, Marmara\'ya yakın yüksek bir yerde. Bugünkü yapı 1833\'te mimar Konstantis Yolasığmazis tarafından yapıldı. Para, Sultan II. Mahmud\'un izniyle mahallenin cemaatinden toplanan bağışlarla bulundu. Kilise, yakındaki ayazma gibi Aziz Mina\'ya adandı.\n\n'
+        'Kilisenin altında 4. ya da 5. yüzyıldan kalma yuvarlak bir yapı var: bir martirion, yani şehitler için yapılmış bir anıt yapı. Kilise Babaları\'na göre İmparator I. Konstantin\'in annesi Helena, burada 251\'de Bergama\'da şehit edilen Aziz Karpos ve Papylos\'a adanmış bir martirion ve manastır yapılmasına izin verdi. Anlatılana göre yapı, Kudüs\'teki İsa\'nın mezarı üzerindeki yapıyla aynı planda ve mermerle süslüydü. Helena\'nın bu işle ilgisi kesin değil, ama bölgede birden fazla martirion olduğu belgelerle biliniyor. Bizans döneminde burada bir kadınlar manastırı da vardı.\n\n'
+        'Fetihten sonra yapılar Rumların elinde kaldı. 1604\'te burada Aziz Polikarpos\'a adanmış kubbeli bir kilise ve Aziz Mina\'ya adanmış bir ayazma olduğu yazılı. O kilise 1782\'deki büyük Samatya yangınında yandı. 1878-1879\'da kilisenin altında dört antik mezar bulundu. Kilise 6-7 Eylül 1955 olaylarında zarar gördü ve sonra onarıldı; bugün hâlâ ayin yapılıyor.\n\n'
+        'Martirion bugün İmrahor İlyasbey Caddesi\'nde, kilisenin altında kalıyor ve harap halde; içinde bir demir atölyesi ve bir oto yıkama var. Tam karşısında, yine Aziz Mina\'ya adanmış bir kaynak bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Aya Mina Kilisesi',
+        'https://tr.wikipedia.org/wiki/Aya_Mina_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saint Menas of Samatya',
+        'https://en.wikipedia.org/wiki/Church_of_Saint_Menas_of_Samatya',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
