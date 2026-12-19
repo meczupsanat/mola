@@ -245,4 +245,32 @@ const Map<String, UzunHikaye> mersinHikayeleri = {
       ),
     ],
   ),
+  'muftu-camii-mersin': UzunHikaye(
+    metin:
+        'Mersin\'de Efrenk Çayı\'nın doğu kıyısında, kesme taştan, ahşap çatılı sade bir cami duruyor. Bu çayın bir adı da Müftü Çayı; o adı da bu camiden alıyor.\n\n'
+        'Camiyi 1884\'te Mersin müftüsü Emin Efendi yaptırdı. Müftü, caminin yanına bir de medrese kurdu. Medrese caminin kuzeydoğusundaydı; ama bugün ayakta değil.\n\n'
+        'Cami kare planlı. Ana kapısı doğuya bakıyor, kuzey tarafta iki yan kapısı var. Şadırvan kuzeyde, tek minare kuzeybatı köşesinde. Kültür Envanteri kaydına göre mihrabı 19. yüzyıl sonunun süslü üslubunda ve üzerinde bir tuğra var.\n\n'
+        'Caminin doğusundaki küçük mezarlıkta üç mezar bulunuyor: Müftü Emin Efendi\'nin, eşinin ve oğlunun. Yani camiyi yaptıran aile, yaptırdıkları caminin yanında yatıyor.\n\n'
+        'Vakıflar Genel Müdürlüğü 2007\'de camiyi ve yanındaki Kur\'an kursu binasını onardı; o bina bugün müftülük olarak kullanılıyor. Camiye girince mihraba yakından bakın ve tuğrayı arayın; padişahın imzası olan bu işaret, caminin yapıldığı dönemin izini taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Müftü Mosque',
+        'https://en.wikipedia.org/wiki/M%C3%BCft%C3%BC_Mosque',
+      ),
+    ],
+  ),
+  'mersin-dikilitas': UzunHikaye(
+    metin:
+        'Mersin\'in Dikilitaş mahallesinde, portakal bahçelerinin arasında, tek başına yükselen kaba yontma bir taş anıt var. Mahalle de adını bu taştan alıyor.\n\n'
+        'Taşın boyu kaynaklarda farklı veriliyor. Kültür Envanteri yaklaşık 15 metre yüksekliğinde, 4 metre genişliğinde ve 2 metre kalınlığında olduğunu yazıyor; bir haberde ise yüksekliği 9 metre olarak geçiyor. Üzerinde hiç kabartma yok. Arkeolog Prof. Dr. Murat Durukan\'a göre taş başka bir yerden getirilmedi; oradaki ana kaya oyularak şekillendirildi.\n\n'
+        'Anıtın kim tarafından ve ne zaman dikildiği bilinmiyor. En yaygın görüş, onun MÖ 7. yüzyılda Asur kralı Sanherib\'in bir zafer anıtı olduğu. Ama bu bir varsayım: Durukan\'a göre anıtın tarihi hakkında net bir arkeolojik veri yok. Habere göre antik coğrafyacı Strabon anıtın üzerinde bir kitabe olduğunu yazmış; o kitabe zamanla kaybolmuş.\n\n'
+        'Halkın da kendi hikâyesi var. Anlatılana göre Tarsuslu bir ailenin kızı, Silifkeli bir ailenin oğluyla evlenir. Gelinin ağabeyi ölünce kızın babası bu acı haberi vermek için yola çıkar. Yolda dünürüyle karşılaşır ve buluştukları yere bu dikilitaşı diker.\n\n'
+        'Anıt, Pompeiopolis\'ten Tarsus\'a uzanan eski Roma yolunun üzerinde duruyor. Taşın dibine gidip başınızı kaldırın: Asur kralının zaferi mi, iki babanın buluşması mı, kimse kesin bilmiyor; ama taş yüzyıllardır aynı yerde duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Haber7: Portakal ağaçları arasında yükselen 2 bin 700 yıllık tarih',
+        'https://www.haber7.com/seyahat/haber/3063833-portakal-agaclari-arasinda-yukselen-2-bin-700-yillik-tarih',
+      ),
+    ],
+  ),
 };
