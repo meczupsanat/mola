@@ -1847,6 +1847,74 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n8330028656': UzunHikaye(
+    metin:
+        'Bu korugan, yani askerî mevzi, II. Dünya Savaşı yıllarında Trakya\'yı korumak için kurulan Çakmak Hattı\'ndan kalma. Hat, Terkos Gölü yakınlarından başlayıp Büyükçekmece\'ye kadar iki sıra hâlinde uzanıyordu. Bu hatlar boyunca bir kısmı büyük, bir kısmı küçük koruganlar yapıldı ve aralarına duvar, tel ve demir engeller çekildi.\n\n'
+        'Hattın adı, onu planlayan Genelkurmay Başkanı Mareşal Fevzi Çakmak\'tan geliyor. Çakmak, Fransızların Majino Hattı\'nı örnek alarak Trakya\'da betonla çeliği birleştiren sabit bir savunma hattı tasarladı ve ona kendi soyadını vermek istedi. Atatürk bu plana karşı çıktı. Kaynağın aktardığına göre şöyle demişti: "Savaş, oldum olası toprak üstünde yapılır ve toprak üstünde kazanılır, yahut kaybedilir. Çakmak Hattı ne kadar güçlü olursa olsun ömrü, bir muharebeninki kadar kısadır. Ben milletimin parasını bir kapris uğruna toprak altına gömdürmem."\n\n'
+        'Atatürk\'ün 10 Kasım 1938\'deki ölümünden sonra İsmet İnönü cumhurbaşkanı oldu. Savaşın çıkacağı anlaşılınca Genelkurmay, Balkanlar\'dan gelebilecek bir saldırıya karşı hattı önce Kırklareli\'nin kuzeyinde kurdu. Şubat 1941\'de Almanlar Bulgaristan\'ı işgal edip Türkiye sınırına dayanınca hattın Çatalca\'ya çekilmesine karar verildi. Almanya Yunanistan\'ı da işgal edince Türkiye\'ye Güney Trakya\'dan da komşu oldu; kuzeydeki hat arkadan kesilebilirdi. Bu yüzden İnönü ordunun Çatalca hattına çekilmesini istedi.\n\n'
+        'İnşaat kolay ilerlemedi. Ülke yılda ancak 380.000 ton çimento üretebiliyordu ve çimentonun, demirin yetmemesi yapımı yavaşlattı. Kaynak, Çakmak Hattı\'nda soğuktan birçok askerin hayatını kaybettiğini, Çatalca\'daki köylerde halkın sıkıntı çektiğini, bir kısmının Anadolu\'ya geçtiğini de yazıyor.\n\n'
+        'Bugün Doğu Trakya\'da bu hatta ait koruganlar hâlâ görülebiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çakmak Hattı',
+        'https://tr.wikipedia.org/wiki/%C3%87akmak_Hatt%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Çakmak Line',
+        'https://en.wikipedia.org/wiki/%C3%87akmak_Line',
+      ),
+    ],
+  ),
+  'osm-w1037217033': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, Serencebey Yokuşu\'ndaki Ertuğrul Tekke Camii bir külliyenin parçası: cami, tekke, misafirhane, türbe, çeşme ve kütüphane. Onu II. Abdülhamid yaptırdı ve yapı 1887\'de bitti. Asıl mimarı bilinmiyor.\n\n'
+        'Külliye, Şazelî tarikatının Medenî kolunun kurucusu, Libyalı sufi Şeyh Hamza Zafir\'e adandı. Adını, Osman Gazi\'nin babası Ertuğrul Gazi\'den aldı. İngilizce kaynağa göre ad, Domaniç yöresinden Türklerden oluşan saray muhafız birliği Ertuğrul Alayı\'ndan da geliyor.\n\n'
+        'Bu yapının bir amacı vardı. Külliye esas olarak, İslam dünyasından İstanbul\'a gelen şeyhler ve âlimler için bir konukevi olarak yapıldı. Böylece halifeliğin İslam dünyasındaki konumu güçlendirilmek isteniyordu.\n\n'
+        'Şeyh Hamza Zafir 1903\'te öldü. Türbesini İtalyan mimar Raimondo D\'Aronco, 1905-1906\'da caminin yanına yaptı; kütüphane ve çeşme de bu sırada eklendi. Şeyhin ölümünden sonra iki kardeşi Muhammed Zafir Efendi ve Beşir Zafir Efendi tekkenin şeyhi oldu; onlar da ağabeylerinin yanında, aynı türbede yatıyor.\n\n'
+        'Cami ve konukevleri ahşap. İngilizce kaynağa göre cami geç Osmanlı\'nın klasik mimarisini yansıtıyor, türbe, kütüphane ve çeşme ise art nouveau üslubunda. Türkçe kaynak ise camiyi de art nouveau ile anıyor.\n\n'
+        '1925\'te tekkeler kapatılınca cami ve tekke de kapandı; iki konukevi Şair Nedim İlkokulu olarak kullanıldı. Yıpranan binalar 1960\'ta kapatıldı. Vakıflar Genel Müdürlüğü camiyi 1969-1973\'te onardı ve 1973\'te açtı. 2008\'de başlayan ikinci onarımdan sonra cami ve türbe 21 Mayıs 2010\'da yeniden ziyarete açıldı. İngilizce kaynağa göre konukevleri 2010 itibarıyla harap durumdaydı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ertuğrul Tekke Camii',
+        'https://tr.wikipedia.org/wiki/Ertu%C4%9Frul_Tekke_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ertuğrul Tekke Mosque',
+        'https://en.wikipedia.org/wiki/Ertu%C4%9Frul_Tekke_Mosque',
+      ),
+    ],
+  ),
+  'osm-w1015392049': UzunHikaye(
+    metin:
+        'Büyükdere\'den Bahçeköy\'e çıkan yolda, yol bir su kemerinin altından geçer. Bahçeköy Su Kemeri, I. Mahmud döneminde, 1732\'de yapıldı. Amacı, büyüyen şehrin Beyoğlu, Galata, Beşiktaş ve Boğaziçi\'ndeki artan su ihtiyacını karşılamaktı. Döneminin büyük su yapılarından biri sayıldı ve yapımı 500.000 kuruşa mal oldu.\n\n'
+        'Kemer, Kanuni zamanında Mimar Sinan\'ın tasarladığı Kırkçeşme su sisteminin mantığıyla çalışıyordu: Bahçeköy ve çevresindeki derelerden toplanan su; bentler, maslaklar ve kemerlerle şehre taşınıyordu. Bu kemer de suyun bir vadiyi aşıp iletim hattına katılmasını sağlıyordu.\n\n'
+        'Kemer yaklaşık 400 metre uzunluğunda, 11 metre yüksekliğinde ve 3 metre genişliğinde. Toplam 21 gözü var; yirmisinin açıklığı 5-6 metre arasında. Vadinin en alçak yerinde, dere yatağını geçmek için ikinci bir sıra oluşturan ek bir göz bulunuyor. Yüzeyleri küfeki taşıyla kaplı. Tarihî metinlere göre kemerin üstünde bir su haznesi ve küçük bir köşk vardı; köşk bugüne ulaşmadı.\n\n'
+        'Kemeri asıl ünlü yapan, manzarası. En büyük gözünün altından Boğaziçi görülebiliyor. Bu yüzden 18. ve 19. yüzyıllarda bölgeye gelen seyyahların ve diplomatların yazılarında sık sık yer aldı. Tchihatcheff 1877\'de kemeri mimari açıdan "sıradan" bulsa da, İstanbul\'daki en etkileyici manzaralı su yapılarından biri olduğunu yazdı. Müller de 1897\'de Belgrad Ormanı\'na yapılan gezilerde kemerin ihtişamından söz etti. Boğaziçi\'nde yaşayan Avrupalı diplomatların ve yerli seçkinlerin de bu manzaradan sık sık etkilendiği aktarılıyor.\n\n'
+        'Bahçeköy\'ün içinde, su yolunu destekleyen tek açıklıklı, tonozlu küçük bir taş kemer daha var; o da bu sistemin bir parçası.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bahçeköy Su Kemeri',
+        'https://tr.wikipedia.org/wiki/Bah%C3%A7ek%C3%B6y_Su_Kemeri',
+      ),
+    ],
+  ),
+  'osm-r9948513': UzunHikaye(
+    metin:
+        'Büyük Çamlıca Tepesi, Üsküdar\'da, İstanbul\'un en bilinen seyir yerlerinden biri. Yüksekliği konusunda kaynaklar ayrışıyor: Türkçe kaynak 262 metre, İngilizce kaynak 288 metre diyor. Tepeden Boğaz\'ın güney kısmı ve Haliç\'in ağzı geniş bir manzara hâlinde görünüyor. Yakındaki Küçük Çamlıca\'dan ayırmak için "Büyük" deniyor.\n\n'
+        'Tepenin altında çok eski bir tarih var. Çamlıca, dayanıklı kayaçlardan oluşmuş bir şahit tepe. Burada Silüriyen ve Devoniyen dönemlerine ait iki farklı kaya serisi bulunuyor; İstanbul çevresindeki Çamlıca, Aydos ve Adalar gibi tepeler kuvarsitten yapılmış.\n\n'
+        'Tepedeki tesisler, Turing Başkanı Çelik Gülersoy tarafından onarılıp halka kazandırıldı. Bugün İstanbul Büyükşehir Belediyesi\'nin işlettiği 154.147 metrekarelik koruda anıtsal ağaçlar, çiçek bahçeleri, çeşmeler, Osmanlı tarzı çay bahçeleri, kafeler, çocuk oyun alanları, spor ve piknik alanları ile seyir alanları var. Tepe göçmen kuşların geçiş yolu üzerinde olduğu için kuş gözlem etkinlikleri de düzenleniyor.\n\n'
+        'Tepenin silueti son yıllarda değişti. Eskiden üzerinde çok sayıda radyo ve televizyon direği vardı. Ulaştırma Bakanlığı bunları tek bir kulede topladı; 369 metre yüksekliğindeki Çamlıca Kulesi 29 Mayıs 2021\'de açıldı ve seyir terasları ile restoranlar barındırıyor. Tepede 2019\'da tamamlanan Çamlıca Camii de var; 63.000 kişilik kapasitesiyle Anadolu\'nun en büyük camisi oldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Büyük Çamlıca Tepesi',
+        'https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_%C3%87aml%C4%B1ca_Tepesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Çamlıca Hill',
+        'https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Hill',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
