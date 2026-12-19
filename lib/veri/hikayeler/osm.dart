@@ -4368,6 +4368,59 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w312748721': UzunHikaye(
+    metin:
+        'Fatih\'te, bir zamanlar Sarıgüzel Caddesi denen yolun üzerinde beş yüz yılı aşkın bir cami duruyor: İskenderpaşa Camii.\n\n'
+        'Caminin banisi, II. Bayezid\'in vezirlerinden İskender Paşa. Cami 1505\'te yapıldı. Yüzyıllar boyunca çeşitli onarımlar gördü; en sonuncusu 1999 depreminden sonra geldi, çünkü deprem kubbede ve minarede hasar bıraktı.\n\n'
+        'Caminin bulunduğu caddenin adı da sonradan değişti. Bu camide ve çevresinde verdiği hizmetler nedeniyle cadde, Mehmed Zahid Kotku\'nun adını aldı ve Mehmed Zahid Kotku Caddesi oldu.\n\n'
+        'Yapı kare planlı, tek kubbeli ve tek minareli, kesme taştan. İçi yaklaşık 11 metreye 11 metre. Kıble pencereleri renkli, kürsüsü mermerden; kubbede Nur suresinin 35. ayeti yazılı. Camide derslikler ve bir aşevi de var. Kaynağa göre burada her sabah namazından önce mukabele okunuyor. 360 metrekarelik geniş avlu ise yeni yapılmış.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İskenderpaşa Camii (Fatih)',
+        'https://tr.wikipedia.org/wiki/%C4%B0skenderpa%C5%9Fa_Camii_%28Fatih%29',
+      ),
+    ],
+  ),
+  'osm-w884689846': UzunHikaye(
+    metin:
+        'Kadıköy\'de, Acıbadem Caddesi üzerinde, adı başlı başına bir hikâye olan küçük bir çeşme var: Baba-Oğul Çeşmesi.\n\n'
+        'Adı, onu yaptıran iki kişiden geliyor. Çeşmeyi Harem Ağası Tayfur Ağa ile onun manevi oğlu Besim Ağa, 1844 ya da 1845\'te birlikte yaptırdı.\n\n'
+        'Çeşme bugün ilk yapıldığı yerde değil. 1980\'lerin sonlarında, durduğu yerden alınıp caddenin karşı tarafına taşındı. 2007\'de ise Kadıköy Belediyesi bir restorasyon yaptı.\n\n'
+        'Tek yüzlü bir köşe çeşmesi. Küfeki taşından yapılmış; ayna taşı, kitabesi ve alınlığı mermer. Ön cephenin iki yanında birer pilaster, onların hizasında da alınlıkta güneş motifli birer kabartma var. Alınlığın ortasındaki madalyonda bir zamanlar bir tuğra vardı; o tuğra sonradan silinmiş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Baba-Oğul Çeşmesi',
+        'https://tr.wikipedia.org/wiki/Baba-O%C4%9Ful_%C3%87e%C5%9Fmesi',
+      ),
+    ],
+  ),
+  'osm-r20611567': UzunHikaye(
+    metin:
+        'İstanbul\'un Levent semtinde, yeni bir cami külliyesi var: Barbaros Hayrettin Paşa Camii.\n\n'
+        'Adı, Osmanlı denizcisi Barbaros Hayreddin Paşa\'dan geliyor. Barbaros\'un düzensiz denizcilerine "levent" deniyordu; semtin adı da onlardan geliyor. Bu yüzden caminin tasarımında denizcilik ve gemicilik motifleri kullanıldı.\n\n'
+        'Tasarımın ilham kaynağı ise Mimar Sinan\'ın Süleymaniye Camii.\n\n'
+        'Külliye yalnız bir camiden ibaret değil. Yaklaşık 1000 araçlık yer altı otoparkı, bir atölye, kütüphane, çok amaçlı salon ve yemekhane de içinde. Cami, 20.000 kişiye kadar cemaat alabiliyor.\n\n'
+        'Temeli 3 Temmuz 2020\'de atıldı. 35 ay sonra, 12 Mayıs 2023\'te, cuma namazının ardından Cumhurbaşkanı Erdoğan\'ın katıldığı bir törenle açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Barbaros Hayrettin Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Barbaros_Hayrettin_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w566346994': UzunHikaye(
+    metin:
+        'Zeytinburnu\'nun Kazlıçeşme Mahallesi\'nde, İstanbul kara surlarının kapılarından Belgradkapı\'nın tam karşısında bir cami var: Belgradkapı Camii.\n\n'
+        'Caminin mimarı Ayfer Mertler. İç ve dış cephelerde turkuaz ve mavi çiniler kullanılmış.\n\n'
+        'Cami üç kattan oluşuyor: bodrum, zemin kat ve mahfil. Bodrumda depo ve lavabolar var. Zemin kattaki 42 metrekarelik son cemaat yerinde dört sütun, sütunların arasında da Bursa kemerleri bulunuyor.\n\n'
+        'Asıl ibadet alanı olan harim sekizgen planlı ve 166 metrekare; yaklaşık 230 kişi burada namaz kılabiliyor. Harimde altı pencere, üstlerinde de altı yuvarlak mahfil penceresi var. Mihrap, minber ve kürsü mermerden. 35 metrekarelik mahfil ise yaklaşık 48 kişi alıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Belgradkapı Camii',
+        'https://tr.wikipedia.org/wiki/Belgradkap%C4%B1_Camii',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
