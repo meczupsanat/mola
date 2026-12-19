@@ -2863,6 +2863,64 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1274399380': UzunHikaye(
+    metin:
+        'Gaziantep\'te, adını şehirle paylaşan bir meyveye adanmış bir müze var: Gaziantep Fıstık Müzesi. Kaynağa göre dünyanın ilk ve tek fıstık müzesi. Bina bile fıstık biçiminde tasarlanmış.\n\n'
+        'Antep fıstığı bu topraklar için temel tarım ürünlerinden biri. Müze, fıstığın şehrin tarihindeki ve ekonomisindeki yerini anlatmak ve onu dünyaya tanıtmak için Gaziantep Büyükşehir Belediyesi tarafından yapıldı ve 21 Eylül 2018\'de açıldı. İlk beş yılında 180.000 kişi ziyaret etti; 2019\'da Tarihi Kentler Birliği\'nden "Yaşayan Müze" ödülü aldı.\n\n'
+        'Müze, Antep Fıstığı Araştırma Enstitüsü\'nün arazisindeki Fıstık Parkı\'nın içinde ve dokuz bölümden oluşuyor: fıstığın tarihi, yetiştiği bölgeler, aynı familyadaki öbür bitkiler, teknik bilgiler, hasat, fıstık çeşitleri, besin değerleri, kullanım alanları ve sözlü tarih. Hasat ve işleme süreci hareketli, mekatronik heykellerle canlandırılıyor. Gaziantep\'te yetişen on fıstık çeşidinin hepsi burada sergileniyor.\n\n'
+        'Fıstık üreticileri, işletmecileri ve akademisyenlerle yapılan sözlü tarih çalışmaları, müzenin odak noktalarından biri.\n\n'
+        'Bahçede çeşitli fıstık ağaçları var. Kaynağa göre ziyaretçilere ücretsiz menengiç kahvesi ikram ediliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Fıstık Müzesi',
+        'https://tr.wikipedia.org/wiki/Gaziantep_F%C4%B1st%C4%B1k_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'osm-n12395478630': UzunHikaye(
+    metin:
+        'Avcılar\'daki İstanbul Robot Müzesi, Dr. Özgür Akın tarafından 15 Aralık 2022\'de kurulan, Kültür ve Turizm Bakanlığı\'na bağlı bir teknoloji müzesi. Burada Türkiye\'de yerli olarak üretilen robotlar sergileniyor: insansı robotlar, sosyal robotlar, hizmet robotları, tarım robotları ve endüstriyel robotlar.\n\n'
+        'Sayılar etkileyici. Müzede 105 robotun yanında 214 parçalık bir motor koleksiyonu, 805 parçalık elektronik devre koleksiyonu, 442 parçalık mekanik ürün koleksiyonu ve 241 eskizden oluşan bir çizim koleksiyonu var. Toplamda 8.556 robotik üründen oluşan bir koleksiyondan söz ediliyor.\n\n'
+        'Burası sessizce dolaşılan bir müze değil. Robotlar ziyaretçilerle sohbet edebiliyor ve dans gösterileri yapabiliyor. ARAT adlı dört ayaklı bir robot, engelleri aştığı bir parkur gösterisi sunuyor. Bir robot kolla Tic Tac Toe oynanabiliyor; etkileşimli panellerden gezegenler hakkında bilgi edinilebiliyor. Müzenin teması genel olarak teknoloji ve uzay üzerine kurgulanmış.\n\n'
+        '1.024 metrekarelik müzenin ilk katında robot yapımında kullanılan motorlar, bağlantı parçaları ve devre kartları sergileniyor. İkinci kat tamamen robotlara ayrılmış; burada robotların günlük hayatta kullanıldığı yerleri gösteren dioramalar kurulmuş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Robot Müzesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_Robot_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'osm-w396129316': UzunHikaye(
+    metin:
+        'Mersin\'in çarşısında, Uray Caddesi üzerinde küçük, sade bir cami var: Eski Camii. İngilizce kaynağa göre bugün Mersin\'in hâlâ kullanılan en eski camisi ve adı da buradan geliyor.\n\n'
+        'Hikâyesi Mersin\'in küçük bir kasaba olduğu zamanlara uzanıyor. 19. yüzyılda kasabanın sahil şeridinin büyük kısmı, Sultan Abdülmecid\'in annesi Bezmialem Sultan adına kurulmuş bir vakfa aitti. Abdülmecid\'den sonra tahta çıkan Sultan Abdülaziz, bu vakıf arazisine bir çeşme ve bir cami yaptırmaya karar verdi. Çeşme 1865\'te, o zaman deniz kenarında olan bu noktaya yapıldı. Beş yıl sonra, 1870\'te, çeşmenin yanına cami eklendi. İkisi de başta, Abdülaziz\'in üvey annesi olan vakıf sahibi Bezmialem Sultan\'ın adıyla anılıyordu.\n\n'
+        'Yani bugün çarşının içinde kalan bu nokta, o zaman deniz kenarındaydı.\n\n'
+        'Cami padişah adına yapılmış olsa da İstanbul\'daki selatin camileriyle kıyaslanamayacak kadar küçük ve süssüz. Tek minareli, dikdörtgen planlı; son cemaat yeri ve avlusuyla birlikte toplam alanı yaklaşık 600 metrekare. Kubbe yerine ahşap, beşik çatısı var. Çeşmesi de alışılmışın aksine avluda değil; caminin güneyinde, Uray Caddesi\'ne bakıyor. Cami 1901, 1943 ve 2008\'de onarıldı. Valiliğe 200, belediyeye 400 metre uzaklıkta.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mersin Eski Camii',
+        'https://tr.wikipedia.org/wiki/Mersin_Eski_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mersin Old Mosque',
+        'https://en.wikipedia.org/wiki/Mersin_Old_Mosque',
+      ),
+    ],
+  ),
+  'osm-w1087439794': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Çiftehavuzlar semtinde, 20. yüzyılın başında yapılmış, art nouveau üslubunda üç katlı bir köşk duruyor: Cemil Topuzlu Paşa Köşkü, sonraki adıyla İpar Köşkü.\n\n'
+        'Köşkü Cemil Paşa, denize 165 metre cephesi olan 30 dönümlük bir arazi üzerine yaptırdı. Mimarının Alexandre Vallaury olduğu düşünülüyor, ama Mimar Vedat Tek\'in yapıları arasında da adı geçiyor. Güzel bir anlatıya göre, Sadrazam Gazi Ahmed Muhtar Paşa köşkü görünce çok beğendi ve sahibinin güzellik anlayışına hayran kalarak ona İstanbul şehreminliğini, yani belediye başkanlığını teklif etti.\n\n'
+        'Cemil Paşa burada 30 yıl yaşadı ve 1931\'de köşkü sanayici Hayri İpar\'a sattı. O zamandan sonra köşk İpar Köşkü diye anıldı. İpar ailesinin verdiği renkli davetlerle sık sık gündeme geldi.\n\n'
+        'Sonra köşkün kaderi değişti. Hayri İpar\'ın ölümünden sonra mirasçıları arasında basına yansıyan davalar yaşandı ve köşk 1980\'de "Banker Kastelli" diye tanınan müteahhit Cevher Özden\'e satıldı. Özden, köşkü ailesiyle oturmak için aldığını söylemişti; ama 1986\'da belediyeden imar izni çıkarıldı. Bahçedeki nadide ağaçlar kesildi; havuzun, tenis kortunun ve ahırların bulunduğu alana apartmanlar yapıldı.\n\n'
+        'Tarihî eser olduğu için köşkün kendisi yıkılmadı. Köşk ve küçülen arazisi 1997\'de Şadan Kalkavan tarafından satın alındı. Bugün köşk, küçülen bahçesiyle, eski arazisine yapılan apartmanların arasında duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cemil Topuzlu Köşkü',
+        'https://tr.wikipedia.org/wiki/Cemil_Topuzlu_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
