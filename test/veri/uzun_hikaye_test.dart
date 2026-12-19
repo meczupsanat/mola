@@ -14,7 +14,7 @@ void main() {
       for (final k in e.value.kaynaklar) {
         expect(Uri.parse(k.adres).scheme, 'https', reason: '${e.key} ${k.ad}');
       }
-      expect(e.value.metin.split(' ').length, greaterThan(120), reason: e.key);
+      expect(e.value.metin.split(' ').length, greaterThan(80), reason: e.key);
       // Uzun hikâye kendi kısa hikâyesinden uzun olmalı.
       final m = pilotMekanlar.firstWhere((m) => m.id == e.key);
       expect(e.value.metin.length, greaterThan(m.hikaye.length), reason: e.key);

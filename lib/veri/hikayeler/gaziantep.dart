@@ -320,11 +320,16 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
         'Caminin asıl hazinesi ceviz ağacından minberi. Sanat tarihçisi Nusret Çam, eski kayıtlardaki kitabeye dayanarak minberin 1358\'de yapıldığını savunur; minberin bugünkü levhasında ise 1550 yazıyor. Parçaları çivi kullanmadan birbirine geçirilerek, kündekâri denen teknikle ve geometrik desenlerle işlendi; nakışların arasına sedef kakıldı. Zamanla dökülen sedefler 2015\'te onarıldı. Ama bu minberin asıl şaşırtıcı yanı hareket etmesi: duvarın içine gömülü duruyor ve yalnız cuma hutbesi için raylar üstünde dışarı çekiliyor. Böylece hem yer kazanılıyor hem de caminin kuzey yanındaki cemaat hutbe sırasında imamı görebiliyor. Bu ray sistemi hâlâ çalışıyor.\n\n'
         'Minberin ustası da bir hikâyenin parçası. Anlatıya göre minberi marangoz Mehmet Ağa yaptı. Mehmet Ağa\'nın kendi sözlerine göre kalfalığını bu camide yaptı, ustalığını ise Manisa\'da kazandı. Bu minberden sonra Manisa\'ya çağrıldı ve oradaki bir camiye de benzer bir minber yaptı.\n\n'
         'Harim kapısındaki kitabe ise camiyi 1575\'te Muhsin oğlu Hacı Mahmud\'un yaptırdığını söylüyor. Yani bugün gördüğün duvarlar büyük olasılıkla 16. yüzyıldan; minber ise daha da eski olabilir.\n\n'
-        'İçeri girersen mihrabın yanındaki duvara bak. Minber yerindeyse, ceviz oymaların arasında altı buçuk asırlık bir ustalığın sessizce cumayı beklediğini göreceksin.',
+        'Caminin arka bahçesinde bir şehitlik ve hemen yanında Türkiye\'de kadın şehitler için yapılan ilk anıt duruyor. Antep Savunması\'nda ölen kadınların bir kısmı bu camide toprağa verildi. Heykeltıraş Cahide Erel\'in yaptığı Kadın Şehitler Anıtı 2017\'de açıldı; kaidesinde milli mücadelede ölen 83 kadının adı yazılı.\n\n'
+        'Arka bahçedeki anıtın önünde biraz dur, sonra içeri girip mihrabın yanındaki duvara bak. Minber yerindeyse, ceviz oymaların arasında altı buçuk asırlık bir ustalığın sessizce cumayı beklediğini göreceksin.',
     kaynaklar: [
       HikayeKaynagi(
         'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
         'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Boyacı Camii',
+        'https://tr.wikipedia.org/wiki/Boyac%C4%B1_Camii',
       ),
       HikayeKaynagi(
         'DHA: 7 asırlık caminin minberi raylı (1 Eylül 2021)',
@@ -368,12 +373,16 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
   ),
   'panorama-25-aralik-muzesi': UzunHikaye(
     metin:
-        'Bu müzenin adı şehrin en önemli tarihinden geliyor: 25 Aralık 1921, Fransız birliklerinin Antep\'ten ayrıldığı ve bugün kurtuluş günü olarak kutlanan gün. Müze Seferpaşa\'da, eskiden redif yani yedek asker deposu olan, sonra jandarma alanı olarak kullanılan yerde kuruldu. Gaziantep Büyükşehir Belediyesi tarafından yapıldı.\n\n'
+        'Bu müzenin adı şehrin en önemli tarihinden geliyor: 25 Aralık 1921, Fransız birliklerinin Antep\'ten ayrıldığı ve bugün kurtuluş günü olarak kutlanan gün. Müze Seferpaşa\'da, önce depo, sonra jandarma alanı olarak kullanılan bir yapıda kuruldu. Gaziantep Büyükşehir Belediyesi tarafından yapıldı.\n\n'
         '1918\'deki ateşkesten sonra Antep önce İngilizlerin, Ekim 1919\'dan itibaren de Fransızların denetimine geçti. 1 Nisan 1920\'de şehirde çatışmalar başladı ve kuşatmalar, ateşkesler, yeniden kuşatmalarla yaklaşık on bir ay sürdü. Savunmanın önderlerinden Şahin Bey bu süre içinde öldürüldü. Türkiye Büyük Millet Meclisi 6 Şubat 1921\'de şehre "Gazi" unvanını verdi. Açlık içindeki şehirde direniş 8 Şubat 1921\'de sona erdi; Fransızlar ise 20 Ekim 1921\'deki Ankara Antlaşması\'ndan sonra şehirden çekildi ve 25 Aralık 1921\'de Antep\'ten ayrıldı. Bu tarih bugün şehrin kurtuluş günü olarak kutlanıyor.\n\n'
-        'Müzenin kalbi Rus ressam Alexander Samsonov\'un yağlıboya tabloları. Savaşın ayrı anlarını gösteren 14 tablo dört salona yayılıyor. Ana tablo 13 metre yüksekliğinde ve 120 metre genişliğinde; müze onu türünün belki de en büyüğü olarak tanıtıyor.\n\n'
-        'Müzenin bir de kişisel yüzü var. Açılıştan önce, 2018\'de, savunmaya katılanların torunları ellerindeki hatıraları müzeye bağışladı. Gazi Ökkeş Kuranel\'in torunu Aykut Kuranel, dedesinin İstiklal Madalyası\'nı ve beratını getirdi. Savunmanın kahramanlarından "Yıldırım Kamil"in torunu Kamil Gereçci, Mustafa Kemal imzalı madalya ve beratla birlikte 14 özgün belge bağışladı. Gazi "Nalbant Hasan Çavuş"un oğlu ve torunu da onun madalyasını getirdi. Bir topçu subayına ait, üstünde "Allah bizimledir" yazan bir kılıç da bağışlanan eşyalar arasında. Çatışmalarda hasar gören evlerin kapıları ve pencereleri ile 1920 tarihli bir harita da sergide.\n\n'
+        'Müzenin kalbi Rus ressam Alexander Samsonov\'un yağlıboya tabloları. Düşman belgelerine dayanarak savaşın ayrı anlarını gösteren 14 tablo dört salona yayılıyor. Ana tablo 13 metre yüksekliğinde ve 120 metre genişliğinde; müze onu türünün belki de en büyüğü olarak tanıtıyor.\n\n'
+        'Müzenin bir de kişisel yüzü var. Açılıştan önce, 2018\'de, savunmaya katılanların torunları ellerindeki hatıraları müzeye bağışladı. Gazi Ökkeş Kuranel\'in torunu Aykut Kuranel, dedesinin İstiklal Madalyası\'nı ve beratını getirdi. Savunmanın kahramanlarından "Yıldırım Kamil"in torunu Kamil Gereçci, Mustafa Kemal imzalı madalya ve beratla birlikte 14 özgün belge bağışladı. Gazi "Nalbant Hasan Çavuş"un oğlu ve torunu da onun madalyasını getirdi. Bir topçu subayına ait, üstünde "Allah bizimledir" yazan bir kılıç da bağışlanan eşyalar arasında. Çatışmalarda hasar gören evlerin kapıları ve pencereleri, dönemin silahları, 1920 tarihli bir harita ve İngiliz, Fransız, Senegalli ve Cezayirli lejyonerlerle Antepli sivillerin giysileri de sergide.\n\n'
         'Vitrinlerdeki madalyaların önünde biraz dur. Her biri, bir Antep ailesinin yüz yıldır evinde sakladığı bir hatıra.',
     kaynaklar: [
+      HikayeKaynagi(
+        'Daily Sabah (AA): Relics of Gaziantep\'s heroism on display at December 25 museum (27 Ağustos 2020)',
+        'https://www.dailysabah.com/arts/events/relics-of-gazianteps-heroism-on-display-at-december-25-museum',
+      ),
       HikayeKaynagi(
         'Haber7: Gazi dedelerinin hatıralarını müzeye bağışladılar (6 Ekim 2018)',
         'https://www.haber7.com/gaziantep/2729263-gazi-dedelerinin-hatiralarini-muzeye-bagisladilar',
@@ -415,6 +424,132 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       HikayeKaynagi(
         'Vikipedi: Siege of Aintab',
         'https://en.wikipedia.org/wiki/Siege_of_Aintab',
+      ),
+    ],
+  ),
+  'arkeoloji-muzesi': UzunHikaye(
+    metin:
+        'Gaziantep\'te bir müze kurma çabası 1944\'te, Cumhuriyet\'in ilk arkeologlarından Sabahat Göğüş\'ün çalışmalarıyla başladı. Eserler uzun süre Nuri Mehmet Paşa Camii\'nde sergilendi; bir caminin içinde bir müze düşün. 1969\'da İstasyon Caddesi\'ndeki bu bina açılınca eserler buraya taşındı.\n\n'
+        'Müzenin hikâyesi Zeugma\'yla iç içe. 2000\'deki kurtarma kazılarında çıkarılan mozaikler önce buraya getirildi ve yıllarca burada sergilendi. 2005\'te onlar için bir ek bina açıldı. Ama yer yine yetmedi ve 2011\'de mozaikler yeni Zeugma Mozaik Müzesi\'ne taşındı. Etnografya bölümü de Bey Mahallesi\'ndeki Hasan Süzer Etnografya Müzesi\'ne gitti. Boşalan salonlar yeniden düzenlendi ve müze 18 Mayıs 2017\'de yeni hâliyle açıldı.\n\n'
+        'Bugün sergi zemin kattan başlıyor ve tarih sırasıyla yukarı çıkıyor. En altta jeolojik dönemlerin fosilleri ve kayaçları, Alt Paleolitik dönemin taş aletleri var. Bunların arasında nesli tükenmiş Maraş filinin iskelet kalıntıları dikkat çekiyor. Sonra Tunç Çağı\'ndan bir mezarlığın buluntuları, Geç Hitit dönemi eserleri ve Karkamış antik kentinden çıkanlar geliyor. Ardından Pers, Hellenistik, Roma ve Kommagene dönemlerinin sanat eserleri ve cam eşyaları, en üstte İslam ve Osmanlı dönemlerinden sikkeler ve madalyalar.\n\n'
+        'Müzenin bahçesi de bir sergi alanı. Burada Zeugma\'dan pagan mezar taşları, Hristiyan mezar taşları ve Hitit heykelleri açık havada duruyor.\n\n'
+        '6 Şubat 2023 depremlerinden sonra bina incelendi; kolonlardan ve kirişlerden örnekler alındı, yapı güçlendirildi ve vitrinler yenilendi. Müze 2026\'da yeniden ziyarete açıldı.\n\n'
+        'Bahçeden geçerken taşlara yakından bak. Aynı birkaç metrekarede Hititlerden, Romalılardan ve ilk Hristiyanlardan kalan yazılar yan yana duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Arkeoloji Müzesi',
+        'https://tr.wikipedia.org/wiki/Gaziantep_Arkeoloji_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Museum of Archaeology',
+        'https://en.wikipedia.org/wiki/Gaziantep_Museum_of_Archaeology',
+      ),
+      HikayeKaynagi(
+        'Daily Sabah: Restored Gaziantep Archaeology Museum reopens post-quake (14 Ağustos 2026)',
+        'https://www.dailysabah.com/turkiye/restored-gaziantep-archaeology-museum-reopens-post-quake/news',
+      ),
+    ],
+  ),
+  'ataturk-ani-muzesi': UzunHikaye(
+    metin:
+        'Atatürk 26 Ocak 1933\'te Gaziantep\'e geldiğinde, dönemin valisi Lütfi Bey ve belediye başkanı Hamdi Bey ona bir teklifte bulundu: şehrin nüfusuna kaydolmak. Atatürk kabul etti ve Bey Mahallesi\'nin nüfusuna kaydedildi, kendisine fahri hemşehrilik beratı verildi. Yani Atatürk resmî kayıtlarda bir Antepli, üstelik bu mahallenin bir sakini.\n\n'
+        'Gaziantep Büyükşehir Belediyesi bu bağı yaşatmak için tam da o mahallede bir müze kurmaya karar verdi. Konukoğlu ailesine ait tarihî bir ev belediyeye bağışlandı, restore edildi ve 2013\'te Atatürk Anı Müzesi olarak açıldı.\n\n'
+        'Müze, geleneksel Antep evi düzeninde, ortak bir avluya bakan iki binadan oluşuyor. İçeride Atatürk\'ün Gaziantep ziyareti sırasında kaldığı oda özgün eşyalarla yeniden kurulmuş. Vitrinlerde onun bu ziyaretlerde kullandığı kişisel eşyaların özgünleri, kahve içip yemek yediği takımlar, Nutuk\'un ilk baskısı ve Kurtuluş Savaşı mevzilerini gösteren haritalar var. Belki de en ilgi çekici olanı, Atatürk\'ün Bey Mahallesi\'ne kaydını gösteren nüfus cüzdanı. Şehre verilen İstiklal Madalyası da burada sergileniyor.\n\n'
+        'Avluya çıkınca bir an dur ve çevrene bak. Taş duvarları, cumbaları ve dar sokaklarıyla Bey Mahallesi, Atatürk\'ün nüfusuna yazıldığı günden bu yana pek değişmedi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Atatürk Anı Müzesi',
+        'https://tr.wikipedia.org/wiki/Atat%C3%BCrk_An%C4%B1_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'hisvahan': UzunHikaye(
+    metin:
+        'Hışva Han, Gaziantep şehir merkezinde günümüze ulaşan en eski han. Gaziantep\'in tarihini araştıran Prof. Dr. Halil İbrahim Yakar da onu kentte yapım tarihi en eski yapı olarak anıyor. Hanı, Kıbrıs\'ı fetheden Osmanlı veziri Lala Mustafa Paşa yaptırdı; bu yüzden Lala Mustafa Paşa Hanı diye de bilinir. Bir inşa kitabesi yok, ama 1563 ile 1577 yılları arasında yapıldığı kabul ediliyor.\n\n'
+        'Han tek başına değildi. Lala Mustafa Paşa, kalenin eteğinde bir külliye kurmuştu: bir imaret, bir hamam ve bu han. Bugün Hamam Müzesi olan hamam da bu külliyenin parçası. Kalenin hemen güneyinde, Handan Bey Çarşısı\'nın kıyısında duran han, yüzyıllar boyunca tüccarların mallarını boşalttığı, hayvanlarını bağladığı ve geceyi geçirdiği bir yerdi.\n\n'
+        'Yapı tek katlı ve tek avlulu. Duvarları siyah ve beyaz kesme taşın sıra sıra dizilmesiyle örülmüş; Antep\'in eski yapılarında sık görülen bu iki renkli taş düzeni burada en yalın hâliyle duruyor.\n\n'
+        'Han zamanla harap oldu. Çevresindeki kamulaştırmalardan sonra belediye bir restorasyon projesi hazırladı; proje 2012\'de ihaleye çıktı. Önce müze olarak açılması planlandı, ama sonunda Ağustos 2016\'da bir otel, restoran ve dükkânlar olarak açıldı. Yani dört yüz elli yıl önce yolcuları ağırlamak için yapılan bir han, bugün yine yolcu ağırlıyor.\n\n'
+        'Avluya girince başını kaldır ve siyah beyaz taş sıralarını izle. Lala Mustafa Paşa\'nın ustaları bu taşları Kıbrıs seferinden hemen önceki ya da sonraki yıllarda dizdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hışva Han',
+        'https://tr.wikipedia.org/wiki/H%C4%B1%C5%9Fva_Han',
+      ),
+      HikayeKaynagi(
+        'Hürriyet Daily News (AA): Historical inn to be reopened as museum in Gaziantep (8 Kasım 2013)',
+        'https://hurriyetdailynews.com/historical-inn-to-be-reopened-as-museum-in-turkeys-gaziantep-57603',
+      ),
+      HikayeKaynagi(
+        'NTV (AA): Gaziantep\'in tarihi han ve bedestenleri (10 Şubat 2021)',
+        'https://www.ntv.com.tr/seyahat/galeri-gaziantepin-tarihi-han-ve-bedestenleri,IUIZEsGx00i7wP72Ng9jYg',
+      ),
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep',
+        'https://islamansiklopedisi.org.tr/gaziantep',
+      ),
+    ],
+  ),
+  'pisirici-mescidi': UzunHikaye(
+    metin:
+        'Bu mescide inmek için yerin yaklaşık yedi metre altına iniyorsun. Çünkü burası bir kastelin içinde. Kastel, Gaziantep\'e özgü bir su yapısı: şehrin dışındaki kaynaklardan gelen su, livas denen yeraltı tünelleriyle taşınır ve 10 ile 40 basamakla inilen bu kastellerde halka sunulurdu. Şehirde tek yerüstü su kaynağı Alleben Deresi\'ydi. Zemin de tünel açmaya elverişli olunca su, buharlaşmadan ve kirlenmeden yerin altından evlere, camilere ve kastellere dağıtıldı.\n\n'
+        'Pişirici, ayakta kalan kastellerin en eskisi. Belediye başkanının aktardığına göre 1283\'te yapıldı. Eskiden şehirde 20 kadar kastel olduğu biliniyor; 1935\'lerde yeni su şebekeleri döşenirken yarısından fazlası kayboldu ve bugüne yalnızca altısı ulaştı.\n\n'
+        'Bir kastel aslında bir mahalle merkeziydi. Su kastele varmadan iki kola ayrılırdı: biri içme ve kullanma suyu olarak havuzlara, öteki temizlik için tuvaletlere giderdi. Pişirici\'de abdest alınan bir bölüm, bir yıkanma ve dinlenme alanı, çamaşır ve yün yıkanan bir yer ve bir tuvalet vardı. Bu yeraltı mescidi de o düzenin parçasıydı.\n\n'
+        'Mescit yaklaşık 80 yıl boyunca ibadete kapalı kaldı. 2006\'da Vakıflar onu onardı, sonra yapı Şahinbey Belediyesi\'ne devredildi ve özgün hâline uygun olarak yeniden düzenlendi. 2017\'de yeniden ibadete açılması için hazırlık yapılıyordu. Gaziantep\'in kastel ve livasları 2018\'de UNESCO Dünya Mirası Geçici Listesi\'ne girdi.\n\n'
+        'Basamaklardan inerken havanın serinlediğini hissedeceksin. Yedi yüz yıl önce Antepliler de yaz sıcağında suya ve serinliğe bu basamaklardan inerdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Daily Sabah (AA): Underground mosque to open for worship in Gaziantep (26 Ocak 2017)',
+        'https://www.dailysabah.com/religion/2017/01/26/underground-mosque-to-open-for-worship-in-gaziantep',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep kastelleri ve livasları',
+        'https://tr.wikipedia.org/wiki/Gaziantep_kastelleri_ve_livaslar%C4%B1',
+      ),
+    ],
+  ),
+  'gaziantep-sinagogu': UzunHikaye(
+    metin:
+        'Antepliler bu yapıya kısaca Havra der. Gaziantep\'in Yahudi cemaatinin büyük sinagoguydu. İki katlı, taştan bu bina birkaç yüz kişinin birlikte ibadet edebileceği büyüklükteydi; ne zaman yapıldığı ise bilinmiyor.\n\n'
+        'Şehrin Yahudi cemaatinin son üyeleri 1970\'lerde Gaziantep\'ten ayrıldı. Sinagog boş kaldı ve yıllarca bakımsızlıkla harap oldu. Türkiye Musevi cemaati ile devletin iş birliğiyle 2012\'de restore edildi ve 2014\'te ziyaretçilere açıldı. Aralık 2019\'da burada 200 kişinin katıldığı bir Hanuka kutlaması yapıldı; yani yarım asır sonra bu duvarlar yeniden bir bayram sofrası gördü.\n\n'
+        'Sinagogun önünde durunca cephesindeki taş işçiliğine bak. Bu yapı, Antep\'in yüzyıllar boyunca Müslümanları, Hristiyanları ve Yahudileri aynı sokaklarda yaşattığı bir şehir olduğunu hatırlatan son tanıklardan biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Synagogue',
+        'https://en.wikipedia.org/wiki/Gaziantep_Synagogue',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Sinagogu',
+        'https://tr.wikipedia.org/wiki/Gaziantep_Sinagogu',
+      ),
+    ],
+  ),
+  'bayazhan-kent-muzesi': UzunHikaye(
+    metin:
+        'Bayazhan\'ı 1909\'da Bayaz Ahmet Ağa yaptırdı; adı da ondan geliyor, halk arasında Beyaz Han da denir. Ahmet Ağa\'nın aklında Halep\'te gördüğü bir konaklama yapısı vardı. Hanın yapımında Halepli mimarlar ve taş ustaları çalıştı ve inşaat altı yıl kadar sürdü. Ana bina üç katlı, kuzeyde revaklı bir bölüm ve basık kemerli pencerelerle.\n\n'
+        'Han ilk yıllarında bir tütün hanıydı ve bölgenin tütün ticaretinin merkezlerinden biri oldu. Ama tarih onu çabucak başka işlere çekti. Birinci Dünya Savaşı\'nda askerî bir merkeze dönüştü. İngiliz işgali sırasında karargâh, Antep Savunması yıllarında ise hapishane olarak kullanıldı. Bayazhan\'ın bir başka ünü de Gaziantep\'te ilk film gösteriminin yapıldığı büyük salonla anılması.\n\n'
+        'Han 2005\'te Gaziantep Büyükşehir Belediyesi\'ne geçti, dört yıl süren restorasyondan sonra 2009\'da kent müzesi ve lokanta olarak yeniden açıldı. Müzede Antep fıstığının tarladan sofraya yolculuğu, baklava yapımı, sedef kakma, bakır işçiliği ve kutnu dokumacılığı maketler ve mankenlerle anlatılıyor. Avlusu ve odaları da bugün Antep mutfağının sunulduğu bir buluşma yerine dönüştü. 6 Şubat 2023 depremlerinde yapı ağır hasar aldı.\n\n'
+        'Avlunun ortasında durup üç katın pencerelerine bak. Aynı odalar bir yüzyıl içinde tütün tüccarlarını, askerleri, mahkûmları ve sinema seyircilerini ağırladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Yeni Ankara: Bayazhan, asırlık tütün hanından yaşayan kent müzesine (24 Haziran 2026)',
+        'https://www.yeniankara.com.tr/turkiye-haberleri/gaziantep-bayazhan-asirlik-tutun-hanindan-yasayan-kent-muzesine-173435',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Bayaz Han',
+        'https://tr.wikipedia.org/wiki/Bayaz_Han',
+      ),
+    ],
+  ),
+  'kayna-sabun-pekmez-muzesi': UzunHikaye(
+    metin:
+        'Tışlaki Mahallesi\'ndeki bu han yaklaşık dört yüz yıllık. Evliya Çelebi de Seyahatname\'sinde onu Antep\'in önemli hanları arasında sayar. Han uzun süre bir sabunhane olarak kullanıldı. 2021\'de Pekmezci ailesi yapıyı Gaziantep Büyükşehir Belediyesi\'ne bağışladı. Bir buçuk yıl kadar süren restorasyondan sonra 2023\'te sabun ve pekmez müzesi olarak açıldı.\n\n'
+        'Müzenin bir yanı sabuna ayrılmış. Burada yağ mengeneleri, zeytinyağının saklandığı kuyular ve eski aletler duruyor; özellikle Nizip yöresinin zeytinyağlı sabunu anlatılıyor. Bu sabun yağ, su, tuz ve kostikle yapılır. Karışım iki gün kadar kaynatılır, kıvamını bulunca döküm alanına alınır, kesilip mühürlenir. Sonra "tenanir" denen kuleler hâlinde üst üste dizilir ve altı ile dokuz ay arasında kurumaya bırakılır.\n\n'
+        'Öbür yanı pekmeze ayrılmış. Şerbet evi, tort, mahsere ve tekedene gibi aletlerle üzümün pekmeze dönüşmesi adım adım gösteriliyor. Ziyaretçiler dijital sunumları izleyebiliyor ve atölyelerde bazı üretim aşamalarını kendi elleriyle deneyebiliyor.\n\n'
+        'Müze bu iki geleneği, bir zamanlar sabun üretilen aynı duvarların arasında anlatıyor. Sabun kulelerinin önünde biraz dur; bir sabun kalıbı ancak dokuz ay sabırla bekledikten sonra kullanılabiliyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'En Son Haber: Gaziantep\'te 400 yıllık tarihi handan geçmişe açılan kapı (16 Ağustos 2026)',
+        'https://www.ensonhaber.com/gaziantepte-400-yillik-tarihi-handan-gecmise-acilan-kapi-sabun-ve-pekmezin-hiayesi-h1557980',
       ),
     ],
   ),

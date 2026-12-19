@@ -172,12 +172,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'hasan-suzer-etnografya-muzesi': MekanCevirisi(
     ozet: 'An ethnography museum in an Antep house built at the start of the last century in Bey Mahallesi.',
     hikaye: 'The house is on Hanifioğlu Street in Bey Mahallesi; its owner donated it to the Ministry of Culture and Tourism. It has three floors above a rock-cut cellar, a courtyard called the hayat and a reception room. Inside, everyday home life, a tandoor room, figures at a spinning wheel and traditional bath items are on display.',
-    kapaliNedeni: 'Shown as permanently closed on maps; no reason given.',
+    kapaliNedeni: 'Opened in 2008, the museum closed in 2019 for financial reasons (Wikipedia).',
   ),
   'medusa-cam-eserler-muzesi': MekanCevirisi(
     ozet: 'A private museum of ancient glass, opened as Turkey\'s first glass museum.',
     hikaye: 'Born from a private collection, the museum opened to show glass works from ancient times and was presented as Turkey\'s first glass museum.',
-    kapaliNedeni: 'Shown as permanently closed on maps; no reason given.',
+    kapaliNedeni: 'Opened in 2008, the museum closed in 2019 for financial reasons (Wikipedia).',
   ),
   'huseyin-pasa-hamami': MekanCevirisi(
     ozet: 'A bathhouse from 1727; most of it has turned into shops today.',

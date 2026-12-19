@@ -749,7 +749,7 @@ final List<Mekan> gaziantepEkleri = [
     ),
     kapali: true,
     kapaliNedeni:
-        'Haritalarda kalıcı olarak kapalı görünüyor; nedeni açıklanmamış.',
+        '2008\'de açılan müze, maddi nedenlerle 2019\'da kapandı (Vikipedi).',
   ),
   Mekan(
     id: 'huseyin-pasa-hamami',
