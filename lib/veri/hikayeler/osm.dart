@@ -2977,6 +2977,70 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w41724831': UzunHikaye(
+    metin:
+        'Bebek\'te, iskelenin hemen yanında, Boğaz kıyısında yeşil bir park var: Bebek Parkı, 2008\'den beri resmî adıyla Türkan Sabancı Bebek Parkı.\n\n'
+        'Parkın geçmişi bir saray bahçesine uzanıyor. 18. yüzyılda burası Hümayunabad Kasrı\'nın bahçesiydi. 1908\'de, İkinci Meşrutiyet\'in ilanından sonra halka açık bir park oldu. Cumhuriyet döneminde Bebek Kasrı\'nın yerine Bebek Gazinosu yapıldı. Bedrettin Dalan\'ın belediye başkanlığı döneminde bölge kamulaştırıldı ve parkın ortasına şair Fuzuli\'nin heykeli dikildi.\n\n'
+        '2008\'de Sabancı Vakfı parkı yeniledi. Tasarım ve yenileme işini İtalyan mimar Ermanno Casasco ve ekibi yaptı. Park, 13 Ekim 2008\'de Türkan Sabancı Bebek Parkı adını aldı.\n\n'
+        'Bugün 16.000 metrekarelik parkın 8.800 metrekaresi yeşil alan; 5.500 metrekarelik yürüme yolları, 1.000 metrekarelik bir oyun alanı ve 820 metrekarelik bir köpek gezdirme alanı var. Önünde Bebek otobüs durağı, sahil tarafında Bebek İskelesi bulunuyor.\n\n'
+        'Park mahallenin buluşma yeri de. Bebekliler Derneği her yıl Haziran ayında burada Bebek Şenliği düzenliyor; yıl boyunca koşu ve yoga etkinlikleri de yapılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bebek Parkı',
+        'https://tr.wikipedia.org/wiki/Bebek_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-n11985288314': UzunHikaye(
+    metin:
+        'Şişli\'de, tarihî Bomonti Bira Fabrikası yerleşkesinde, Bomontiada\'da bir fotoğraf müzesi var: Ara Güler Müzesi. Burada "İstanbul\'un Gözü" ya da "İstanbul\'un Fotoğrafçısı" diye anılan foto muhabiri Ara Güler\'in (1928-2018) eserleri ve arşivi korunuyor.\n\n'
+        'Müzenin hikâyesi 2016\'da, Doğuş Grubu ile Ara Güler arasındaki bir iş birliğiyle başladı. Müze 16 Ağustos 2018\'de, yani Ara Güler\'in 90. doğum gününde, "Islık Çalan Adam" sergisiyle açıldı. Ara Güler bu açılıştan yaklaşık iki ay sonra, 17 Ekim 2018\'de hayatını kaybetti. Müze aynı yıl Kültür ve Turizm Bakanlığı\'nın Bakanlık Özel Ödülü\'nü aldı. 2019\'da ikinci sergisi "Aphrodisias" açıldı.\n\n'
+        'Güler\'in fotoğrafları 20. yüzyılın ikinci yarısında insanları, İstanbul\'u ve Türkiye\'yi anlatıyor. İngilizce kaynağa göre bu fotoğraflar, bu toprakların bireysel ve toplumsal hafızasını biçimlendirdi.\n\n'
+        'Müzede bir arşiv ve araştırma merkezi de var. Bir arşiv ekibi, Güler\'in yüz binlerce eserini sınıflandırmak, korumak ve dijitale aktarmak için iki yıllık bir çalışma yaptı. Bu koleksiyonlar fotoğraf meraklılarına ve araştırmacılara bir portal üzerinden açık.\n\n'
+        'Müze binası, fabrikanın dört tonozlu yapısının yenilenmesiyle oluşturuldu; toplam 971 metrekare. Tasarımı Pınar Gökbayrak, Ali Eray, Burçin Yıldırım ve Berin Erikçi\'den oluşan bir mimar ekibi yaptı. İçerideki taşınabilir duvarlar sayesinde salonlar, tarihî yapıya zarar vermeden istenildiği gibi düzenlenebiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ara Güler Müzesi',
+        'https://tr.wikipedia.org/wiki/Ara_G%C3%BCler_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ara Güler Museum',
+        'https://en.wikipedia.org/wiki/Ara_G%C3%BCler_Museum',
+      ),
+    ],
+  ),
+  'osm-w330787127': UzunHikaye(
+    metin:
+        'Fatih\'te, Akşemseddin Caddesi\'nin Vatan Caddesi tarafında, küçük bir mescit duruyor: Mimar Sinan\'ın kendi adına yaptırdığı Mimar Sinan Mescidi.\n\n'
+        'Koca Sinan bu mescidi 1573\'te kendi hayratı olarak yaptırdı. Hayatını anlatan Tezkiretü\'l-Bünyan\'da onu alçakgönüllü bir ifadeyle "bu fakirin mescidi" diye anar.\n\n'
+        'Mescit dikdörtgen planlı ve kırma çatılı. Duvarları bir sıra kesme taş, iki sıra tuğla ile örülmüş. Biri açık, biri kapalı olmak üzere yazlık ve kışlık iki bölümü var; yazlık bölüm L biçiminde bir son cemaat yeri. Harim pencereleri iki katlı. Kuzeydeki müezzin mahfilinden demir merdivenlerle kadınlar bölümüne çıkılıyor; ahşap kürsü güneydoğu duvarına bitişik.\n\n'
+        'Minaresi de çok sevimli. Kürsüsüz ve pabuçsuz, küfeki taşından, 10 metre yüksekliğinde, sekizgen gövdeli, küçük kubbeli köşk tipi bir minare; her yüzünde bir pencere var.\n\n'
+        'Mescit 1970\'ler civarında yıkıldı. Sonra Ali Saim Ülgen\'in çizimleri, Cornelius Gurlitt\'in 1918\'den önce çizdiği kroki ve 1973 kazıları temel alınarak yeniden yapıldı. 2011\'de onarıldı ve çevresi düzenlendi; hemen yanında bir çocuk parkı var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mimar Sinan Mescidi',
+        'https://tr.wikipedia.org/wiki/Mimar_Sinan_Mescidi',
+      ),
+    ],
+  ),
+  'osm-w316903986': UzunHikaye(
+    metin:
+        'Aksaray Meydanı\'nda, Millet ve Vatan caddelerinin arasında, iki kalabalık yolun ortasına sıkışmış eski bir cami duruyor: Murad Paşa Camii. Trafiğin uğultusu içinde, şehrin fetihten hemen sonraki yıllarından kalma bir yapı.\n\n'
+        'Camiyi Has Murad Paşa yaptırdı. Türkçe kaynak yapımı 1465-1471 olarak veriyor. İngilizce kaynağa göre cami 1465-1466\'da Murad Paşa tarafından yaptırılmaya başlandı, ama onun ölümünden sonra kardeşi Mesih Paşa tarafından tamamlandı; Mesih Paşa da buraya gömüldü.\n\n'
+        'Cami, Bursa\'da olgunlaşan erken Osmanlı üslubunun İstanbul\'daki örneklerinden. Ters T planlı, zaviyeli bir yapı. Ana mekân, birbirinin aynı iki kubbeyle örtülü 2\'ye 1 oranında bir dikdörtgen; İngilizce kaynağa göre her kubbe 21 metre yüksekliğinde ve 10,5 metre çapında. Ana mekâna, Bizans kiliselerindekine benzer bir giriş bölümünden, onun önündeki revaktan geçerek ulaşılıyor.\n\n'
+        'Duvarlar almaşık; iki sıra tuğla, bir sıra kesme taşla örülmüş. Cephede iki kat pencere var: üsttekiler yuvarlak ve açılmıyor, alttakiler dikdörtgen ve dışa açılıyor. Revaktaki sütunlar farklı yükseklikte ve farklı malzemeden; son cemaat yerinin önünde iki küçük mihrap bulunuyor. Giriş kapısı sade, yüksek ve mermerden.\n\n'
+        'Başlangıçta bir külliye olarak yapılmıştı, ama bugüne yalnız cami ve haziresinin bir kısmı ulaştı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Murad Paşa Camii (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Murad_Pa%C5%9Fa_Camii_%28%C4%B0stanbul%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Murat Pasha Mosque, Aksaray',
+        'https://en.wikipedia.org/wiki/Murat_Pasha_Mosque%2C_Aksaray',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
