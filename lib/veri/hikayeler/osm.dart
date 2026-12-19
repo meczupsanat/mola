@@ -1915,6 +1915,63 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w225610547': UzunHikaye(
+    metin:
+        'Tophane\'deki Karabaş Mustafa Ağa Camii\'ni 16. yüzyılda Babüssaade Ağası Karabaş Mustafa bin Korkut Bey yaptırdı. Defalarca onarıldı; 1957\'de Başbakan Adnan Menderes\'in emriyle temelden yıkılıp yeniden yapıldı. Camiyle birlikte bir bütün oluşturan zaviye, sıbyan mektebi ve namazgâhtan bugün iz kalmadı.\n\n'
+        'Buradaki zaviye bir Halvetî zaviyesiydi; bazı kaynaklara göre son dönemlerde burada Kadirî ayinleri de yapılıyordu. Haziredeki mezar taşları da bunu doğruluyor. Zaviyenin şeyhleri, ölüm tarihlerine göre 1506\'dan 1908\'e kadar sıralanıyor; aralarında Molla-zade Şeyh Mehmed Kasım Çelebi, Karabaş Ramazan ve Mısırlı Ömer gibi adlar var.\n\n'
+        'Bu caminin en ilginç hikâyesi, haziresinde yatan bir hattata ait. Kılıç Ali Paşa Camii\'nin yazılarını yazan hattat Demircikulu Yusuf Efendi burada gömülü. Asıl adı Yusuf bin Abdullah\'tı. Hemen yandaki Topçu Ocağı\'nda görevli Demirci Ali Ağa\'nın kölesi olduğu için "Demircikulu" lakabıyla anıldı. Kaynak, kölelerin baba adı olarak Abdullah yazıldığını da hatırlatıyor. Demircikulu, hattat Ahmed Karahisarî ekolünün son temsilcisi sayılıyor.\n\n'
+        'Yusuf Efendi\'nin bir görevi daha vardı. Tophane-i Amire\'de "ulufeli duacı" olarak çalıştı. Top dökümü sırasında, ateş yakılmadan önce ocağın başında dua eden kişilere bu ad verilirdi. Bu görev daha sonra Karabaş Zaviyesi\'nin şeyhliğine bağlandı. Yani bir dönem top dökümünde dua etme görevi, bu caminin zaviyesindeki şeyhlere geçti.\n\n'
+        'Cami, 295 metrekarelik bir arsa üzerinde, taş ve tuğla duvarlı, kare planlı ve ahşap çatılı. Tek şerefeli minaresi tuğladan, külahı onarımlarda taştan yapılmış. Dış giriş kapısının sağındaki duvara, eskiden çevrede bulunan bir çeşmenin kitabesi sonradan yerleştirilmiş. Avluda, tek parça mermerden oyulmuş, servi motifleriyle süslü tarihî bir su haznesi var. Haziredeki bir köşede de antik bir porfir sütundan dönüştürülmüş bir sadaka taşı duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Karabaş Mustafa Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Karaba%C5%9F_Mustafa_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-r7318631': UzunHikaye(
+    metin:
+        'Topkapı\'daki Gazi Ahmed Paşa Camii, öbür adıyla Kara Ahmed Paşa Camii, 1558\'de tamamlandı. Onu yaptıran Kara Ahmed Paşa, Yavuz Selim\'in damadıydı. Ama caminin bitişini göremedi.\n\n'
+        'Hikâye Edirnekapı\'da başlıyor. Caminin yapımına 1555\'te Edirnekapı civarında başlandı. Aynı yıl Kara Ahmed Paşa, kaynağa göre muhtemelen Rüstem Paşa ile aralarındaki düşmanlık yüzünden idam edildi. İnşaat Mihrimah Sultan\'ın isteğiyle durduruldu ve o bölgede Mihrimah Sultan Camii\'nin yapımına başlandı. Bunun üzerine Kara Ahmed Paşa\'nın camisi ve türbesi Topkapı\'daki yeni bir vakıf arazisine yapıldı.\n\n'
+        'Cami; medrese, türbe ve sıbyan mektebiyle birlikte bir külliye olarak yapıldı. Ana kubbe altı fil ayağı üzerindeki kemerlere yaslanıyor ve dört yarım kubbeyle çevrili. Kasnak pencereleri ve iç avludan giriş kapısının iki yanındaki dev pencereler dikkat çekiyor. Minare caminin sağına bitişik ve üzerinde yıldız işaretleri var. Güneybatı duvarında üçgen bir güneş saati bulunuyor.\n\n'
+        'İç avlu dört çimenlik bölüme ayrılmış; ortasında ahşap çatılı, çokgen, büyük bir şadırvan var ve muslukları eski bakır işçiliği. Revaklı avlunun üç tarafında medrese odaları sıralanıyor; bu bölüm 22 sütunlu, kubbeli bir yapı oluşturuyor. İçeride pencereler renkli ve hat yazılı çinilerle çevrili; müezzin mahfilinin tavanı ise kaynakta nadir bir sanat eseri olarak anılıyor.\n\n'
+        'Caddedeki avlu kapısında bir zincir asılı. Dış avlunun 50 metre ötesinde, kubbeli, çokgen taş bir türbe var. Türbede Gazi Ahmed Paşa ve kaynağın deyişiyle sevdiği eşi Fatma Sultan yatıyor. Caminin bulunduğu mahallenin adı da Fatma Sultan.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gazi Ahmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Gazi_Ahmed_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w317507205': UzunHikaye(
+    metin:
+        'Arnavutköy\'ün merkezindeki Osmanlı Camii, ilginç bir dönüşümün yapısı. Kaynağa göre 1595\'te yapıldı ve mimarı bilinmiyor. Bölgeye Rumların yerleşmesiyle birlikte buranın bir kilise olarak yapıldığı düşünülüyor. 1991\'de Anıtlar Genel Müdürlüğü\'nden alınan izinle cami olarak ibadete açıldı.\n\n'
+        'Kiliseden camiye geçiş, cemaatin yardımıyla adım adım yapıldı. Kilisenin bölümleri ya yıkıldı ya da camiye uygun hâle getirildi. Papaz yeri olan oval bölümün önüne duvar çekildi ve oraya imamın vaaz verdiği kürsü yapıldı; bu duvara bir kapı açılıp içerisi imamın giyinme yerine dönüştürüldü. Kıbleye bakan yere bir kaldırım yüksekliğinde mihrap yapıldı. Bahçenin yıkık duvarları onarıldı ya da yeniden örüldü.\n\n'
+        'Minare de ayrı bir hikâye. Sonradan, betonarme olarak, temelden yapıldı; yaptıran bir bisiklet fabrikası olan Salcano. Şerefesine beton bir merdivenle çıkılıyor. 2006\'da caminin içi ve minare yeniden düzenlenip boyandı.\n\n'
+        'Yapı, 1.464 metrekarelik bir arsada, tek katlı, dışı kaba taş örgülü ve Marsilya kiremidi çatılı. Avluya Akşemsettin ve Yıldırım Beyazıt caddelerinden iki giriş var; Akşemsettin Caddesi\'nden merdivenlerle iniliyor. Duvarlardaki çatlaklar için İTÜ\'den Prof. Dr. Feridun Çılı\'nın hazırladığı rapora göre güçlendirme yapıldı: saçak hizasında paslanmaz bir hatıl eklendi, çatlaklara özgün harç karışımıyla enjeksiyon yapıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Osmanlı Camii',
+        'https://tr.wikipedia.org/wiki/Osmanl%C4%B1_Camii',
+      ),
+    ],
+  ),
+  'osm-w410544757': UzunHikaye(
+    metin:
+        'Beşiktaş\'taki Vişnezade Parkı\'nın bir bölümü Şairler Sofası adını taşıyor. Burada 19. ve 20. yüzyıllarda Beşiktaş ve çevresinde yaşamış şairlerin heykelleri var. Parkın mimari tasarımı Erhan İşözen\'e ait ve park 1998\'de ilk heykellerle birlikte açıldı.\n\n'
+        'Parka adını veren eser, Gürdal Duyar\'ın 1998 tarihli "Şairler Sofası" heykeli. Duyar şairleri "el ele" ve "omuz omuza" duracak biçimde tasarladı. Aynı kompozisyonda Behçet Necatigil, Sabahattin Kudret Aksal, Cahit Sıtkı Tarancı, Oktay Rıfat, Orhan Veli, Neyzen Tevfik ve Nigâr Hanım bir arada. Türkçe kaynak, parktaki şairler arasında Melih Cevdet Anday\'ı ve Özdemir Asaf\'ı da sayıyor. Heykeller Gürdal Duyar, Yunus Tonkuş ve Namık Denizhan\'ın elinden çıktı.\n\n'
+        'Açılışta dönemin Beşiktaş Belediye Başkanı Ayfer Atay, parkın kitapların imzalanacağı ve şiirlerin okunacağı bir yer olacağını söyledi. Park yıllar içinde büyüdü. 2001\'de ölen Necati Cumalı\'nın heykeli, Gürdal Duyar\'ın elinden, 2002\'de eklendi. Neslihan Pala\'nın yaptığı Süleyman Seba heykeli de sonradan buraya geldi. 13 Nisan 2016\'da Ataol Behramoğlu\'nun heykeli açıldı; 2017\'de Alâeddin Yavaşça\'nın heykeli dikildi. Bir ara Cahit Külebi\'nin heykeli de eklendi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şairler Sofası',
+        'https://tr.wikipedia.org/wiki/%C5%9Eairler_Sofas%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Şairler Sofası',
+        'https://en.wikipedia.org/wiki/%C5%9Eairler_Sofas%C4%B1',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
