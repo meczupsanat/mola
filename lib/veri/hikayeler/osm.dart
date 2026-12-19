@@ -540,6 +540,59 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1112132469': UzunHikaye(
+    metin:
+        'Büyükdere\'de, Boğaz\'ın kıyısında, çapraz ahşap çıtalarla süslü bir yalı duruyor. Bu çıtalar yüzünden halk ona uzun süre "Vidalı Yalı" dedi. Bugün burası Türkiye\'nin ilk özel müzesi: Sadberk Hanım Müzesi.\n\n'
+        'Müzenin hikâyesi bir kadının hayaliyle başlıyor. Vehbi Koç\'un eşi Sadberk Koç gençliğinden itibaren eser biriktirdi ve topladığı eserlerin bir gün bir müzede sergilenmesi için yaşarken çok emek harcadı. Hayali, ölümünden yedi yıl sonra ailesi tarafından gerçekleştirildi.\n\n'
+        'O zamanlar Türkiye\'de özel kişilerin müze kurmasına imkân veren bir düzenleme yoktu. Müze kurulmadan önce Koç ailesi ile Kültür ve Turizm Bakanlığı birlikte çalıştı ve bir özel müze yönetmeliği hazırlandı.\n\n'
+        'Yalı aslen Sivaslı varlıklı bir Ermeni Katolik ailesi olan Azaryanlara aitti; bu yüzden Azeryan Yalısı diye anılıyor. Koç ailesi onu 1950\'de yazlık olarak aldı. 1978\'de müzeye dönüştürülmesine karar verildi ve mimar Sedat Hakkı Eldem\'in projesiyle onarıldı. Müze 14 Ekim 1980\'de, Sadberk Koç\'un 3500 eserlik geleneksel el işleri koleksiyonuyla açıldı.\n\n'
+        '1983\'te Hüseyin Kocabaş\'ın sikke ve arkeolojik eser koleksiyonu satın alındı. Yandaki yarı harap yalı onarılıp "Sevgi Gönül Binası" adıyla müzeye katıldı. Bu restorasyon 1988\'de Europa Nostra ödülü kazandı.\n\n'
+        'Bugün koleksiyon 20 bine yakın esere ulaştı. MÖ 6. binyıldan Bizans\'ın sonuna kadar Anadolu uygarlıklarının arkeolojik eserleri, İslam eserleri, Osmanlı kıyafetleri ve 15.-17. yüzyıl İznik çinileri burada.\n\n'
+        'İçeri girince duvarlara bakın: damarlı mermer gibi görünmeleri için boyanmışlar. Eski ana girişin tavanında antik Roma mimarisinden esinlenen alçı süslemeler var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sadberk Hanım Müzesi',
+        'https://tr.wikipedia.org/wiki/Sadberk_Han%C4%B1m_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Sadberk Hanım Museum',
+        'https://en.wikipedia.org/wiki/Sadberk_Han%C4%B1m_Museum',
+      ),
+    ],
+  ),
+  'osm-w329093497': UzunHikaye(
+    metin:
+        'Küçükpazar\'da, Yoğurtçu Nuri Sokağı\'nda, İstanbul\'da üç mihrabı olan tek cami duruyor: Üç Mihraplı Camii. Eskiden çevresindeki kazancılar çarşısı yüzünden Kazancılar Mescidi diye de anılırdı.\n\n'
+        'Camiyi, Fatih Sultan Mehmed döneminin âlimlerinden Kırımlı Hoca Hayreddin Efendi yaptırdı. Bazı kaynaklara göre Hoca Hayreddin, Fatih\'in hocalarından biriydi. Hadika adlı esere göre cami 1469-1470\'te yapıldı.\n\n'
+        'Üç mihrabın hikâyesi şöyle anlatılır: Önce Hoca Hayreddin küçük bir mescit yaptırdı. Sonra Fatih Sultan Mehmed, minber koydurmak için mescidi genişletti ve bir mihrap daha ekletti. Daha sonra Hoca Hayreddin\'in oğlu Ahmed Efendi\'nin eşi kendi evini mescide kattı ve bir mihrap da o yaptırdı. Böylece cami üç mihraplı oldu. İmamın her vakti ayrı bir mihrapta kıldırabildiği söylenir.\n\n'
+        'Evliya Çelebi\'nin anlattığı bir efsane daha var. Cami yapılırken bir leylek gelip "lak lak" diye bağırmaya başlamış. Öfkelenen Hoca Hayreddin, "Bre kuş, git İstanbul\'un dışında bağır!" demiş. O günden sonra bütün leylekler surların içindeki İstanbul\'dan gitmiş ve bir daha orada yuva yapmamış. Evliya Çelebi, buranın duaların kabul olduğu bir yer olduğunu da yazıyor.\n\n'
+        'Mihrabın arkasında Hoca Hayreddin\'in mezarı var. Mezar taşında onun Fatih\'in hocalarından olduğu ve 880 (1475-1476) yılında öldüğü yazıyor. Yanındaki küçük taş ise gelinine ait; üzerinde "üçüncü mihrabın sahibesi" diye anılıyor.\n\n'
+        'Cami moloz taştan yapılmış. Minaresi 1956 depreminde yıkıldı ve yeniden yapıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Üç Mihraplı Camii',
+        'https://tr.wikipedia.org/wiki/%C3%9C%C3%A7_Mihrapl%C4%B1_Camii',
+      ),
+    ],
+  ),
+  'osm-n1346157990': UzunHikaye(
+    metin:
+        'Harbiye\'de, Cumhuriyet Caddesi\'nde, 54 bin metrekarelik bir alanın üzerinde büyük bir bina duruyor. Askerî Müze, bir zamanlar Osmanlı\'nın subay yetiştirdiği okul olan Mekteb-i Harbiye\'nin binasında.\n\n'
+        'Bina 1862\'de yapıldı. 1936\'ya kadar okul, sonra 1964\'e kadar kolordu karargâhı olarak kullanıldı. Okulun en ünlü öğrencisi Mustafa Kemal; 1899-1905 arasında burada okudu. Müzede ona ayrılmış bir oda var. Semtin adı da buradan geliyor: "Harbiye", Arapça savaş anlamına gelen "harb" kelimesinden.\n\n'
+        'Müzenin kökü daha eskiye, geç Osmanlı\'ya gidiyor. İlk askerî koleksiyonlar, şehrin en eski Bizans kiliselerinden Aya İrini\'de sergilendi. Koleksiyon 1950\'de Harbiye\'ye taşındı. Binanın müze olmasına 1964\'te karar verildi; mimar Nezih Eldem\'in yönettiği restorasyon 1966\'da başladı. Müze bugünkü haliyle 1993\'te yeniden açıldı.\n\n'
+        'Toplam 50 bin parçalık koleksiyondan 22 salonda yaklaşık 9 bin eser sergileniyor. En dikkat çekenlerden biri, Bizanslıların 1453 kuşatmasında Fatih\'in donanmasını durdurmak için Haliç\'in ağzına gerdiği zincir. Padişahların sefere giderken kullandığı görkemli otağlar, sancaklar, okçuluk koleksiyonu, at zırhları ve yeniçeri kalkanları da burada. Üst katta Birinci Dünya Savaşı, Çanakkale ve Kurtuluş Savaşı bölümleri var. Bahçede Osmanlı topları ve havanları, uçaklar ve helikopterler sergileniyor.\n\n'
+        'Müzede Mehter Takımı\'nın konserleri de yapılıyor. Mehter, Osmanlı\'nın askerî bandosunun yeniden canlandırılmış hali ve çoğu zaman dünyanın en eski askerî bandosu olarak anılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Askerî Müze (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Asker%C3%AE_M%C3%BCze_%28%C4%B0stanbul%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Istanbul Military Museum',
+        'https://en.wikipedia.org/wiki/Istanbul_Military_Museum',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
