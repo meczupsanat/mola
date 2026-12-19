@@ -3734,6 +3734,63 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w330654244': UzunHikaye(
+    metin:
+        'Fatih\'in Topkapı semtinde bir Ermeni kilisesi var: Surp Nigoğayos Kilisesi. Ne zaman yapıldığı bilinmiyor, ama 1630 tarihli bir el yazmasında bu bölgede bir kilise olduğundan söz ediliyor. Yani burada en az dört yüz yıllık bir ibadet geleneği var.\n\n'
+        'Kilisenin kayıtlı tarihi, yıkılıp yeniden yapılmalarla dolu. Kayıtlara göre yapımına 1813\'te başlandı, 1823\'te ikinci kez yapıldı. Kaynak üçüncü yapımı 1832 olarak veriyor, ama aynı kaynakta, harap olan kilise için İstanbul Ermeni Patriği II. Isdepanos Ağavni\'nin yeni bir kilise yapmak üzere 1831\'de Sultan II. Mahmud\'a başvurduğu da yazıyor; tarihler tam uyuşmuyor. Yeni kilise mimar Vartan Kalfa Tıngıryan tarafından yapıldı.\n\n'
+        'Sonraki yüzyılda da kilise rahat yüzü görmedi. 1894 depreminde zarar gördü ve yenilendi. I. Dünya Savaşı\'nda askerî amaçlarla kullanıldı. 1927\'de yenilenerek Patrik I. Mesrob Naroyan tarafından yeniden açıldı. 1987\'de onarıldı; 2000\'deki bir başka onarımdan sonra Aram Ateşyan tarafından yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Nigoğayos Ermeni Kilisesi (Fatih)',
+        'https://tr.wikipedia.org/wiki/Surp_Nigo%C4%9Fayos_Ermeni_Kilisesi_%28Fatih%29',
+      ),
+    ],
+  ),
+  'osm-w520447847': UzunHikaye(
+    metin:
+        'Fatih\'te, Haseki ile Cerrahpaşa arasında, Avratpazarı\'nda bir cami duruyor: Haseki Sultan Camii. Kanuni Sultan Süleyman, onu eşi Hürrem Sultan adına yaptırdı. Ama caminin asıl önemi başka: bu cami ve külliyesi, Mimar Sinan\'ın mimarbaşı olarak yaptığı ilk eser.\n\n'
+        'Yani Sinan\'ın mimarbaşı olarak yolculuğu burada başladı. Cami 1538-1539 arasında tamamlandı.\n\n'
+        'Sinan camiyi tek kubbeli olarak yaptı. Ama 1612\'de Sedefkâr Mehmed Ağa camiyi genişletti: doğu tarafına bir kubbe daha ekleyerek onu enine uzanan dikdörtgen bir mekâna dönüştürdü ve bir son cemaat yeri ekledi. Cami tek minareli.\n\n'
+        'Külliyenin bir parçası bugün başka bir yerde. Medresenin pencerelerinin üstündeki iki çini pano, Topkapı Sarayı Müzesi\'nin Türk Çinileri Dairesi\'nde sergileniyor. Yani bu caminin hikâyesini tam görmek isteyen, Avratpazarı\'ndan Topkapı\'ya kadar yürümeli.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Haseki Sultan Camii',
+        'https://tr.wikipedia.org/wiki/Haseki_Sultan_Camii',
+      ),
+    ],
+  ),
+  'osm-w330343768': UzunHikaye(
+    metin:
+        'Fatih\'in Şehremini semtinde, Küçüksaray Meydanı Caddesi ile Mevlanakapı Caddesi\'nin kesiştiği yerde, birkaç adı olan bir cami duruyor: Mimar Acem Camii. Şeyh Seyyid Tekkesi ve Örümceksiz Camii diye de anılıyor.\n\n'
+        'Camiyi 1523-1524\'te Acem Ali yaptırdı. Yanında bir Halvetî-Sünbülî tekkesi ve bir mektebi vardı; ikisi de bugüne ulaşmadı. Acem Ali\'nin lahdi hazirenin güney tarafında duruyor.\n\n'
+        'Caminin "Örümceksiz" adıyla bağlantılı olabilecek bir komşusu da var: caminin kıble tarafında, caddenin karşısında Örümceksiz Dede\'nin türbesi bulunuyor.\n\n'
+        'Haziresinde ilginç bir mezar daha var. Mihrap duvarıyla dış duvar arasındaki hazirenin ortasında, Sultan II. Mustafa\'nın kızı Emine Sultan\'ın açık türbesi yer alıyor.\n\n'
+        'Kırma çatılı caminin minaresi sağında, yapıya bitişik. Cümle kapısının solunda bir çeşme var. Avluya üç yönden üç kapıyla giriliyor; şadırvan avluda. Son cemaat yeri kapalı ve iki katlı. Tarihçi Baha Tanman, şadırvan sütunlarının alt ve üst uçlarında kum saati motifleri bulunduğunu yazıyor; küçük ama gözden kaçmaması gereken bir ayrıntı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mimar Acem Camii',
+        'https://tr.wikipedia.org/wiki/Mimar_Acem_Camii',
+      ),
+    ],
+  ),
+  'osm-w1322491041': UzunHikaye(
+    metin:
+        'Hasköy\'de, Rahmi M. Koç Müzesi\'nin arkasında, eski Yün-İplik Fabrikası\'nın yanında, minaresinin rengiyle tanınan bir cami var: Kırmızı Minare Camii, asıl adıyla Kiremitçi Ahmed Ağa Camii. Halk arasındaki adı, kırmızı tuğladan yapılmış tek şerefeli minaresinden geliyor.\n\n'
+        'Camiyi 1591\'de, ona adını veren Kiremitçi Ahmed Ağa yaptırdı; İngilizce kaynak bu tarihi "muhtemelen" diye veriyor. Caminin minberini ise sarayda görev yapan kapıcıbaşı Esedullah Ağa ve eşi ekletti. Yaptıran Ahmed Ağa, caminin yanında etrafı çevrili bir mezarda yatıyor.\n\n'
+        'Cami 200 metrekarelik bir arsa üzerinde; duvarları kâgir, müezzin mahfili ve minberi ahşap.\n\n'
+        'Cami 1889\'da kapsamlı bir onarım geçirdi. Türkçe kaynak bu onarımı III. Ahmed dönemine bağlıyor, ama III. Ahmed 18. yüzyılın başında hüküm sürdüğü için bu iki bilgi birbiriyle uyuşmuyor. Son onarım 1994\'te Vakıflar Bölge Müdürlüğü tarafından yapıldı.\n\n'
+        'Bu küçük cami, Hasköy\'ün sanayi mirasıyla iç içe; bir yanda eski fabrikalar ve müze, bir yanda dört yüz yılı aşkın bir mahalle camisi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kırmızı Minare Camii',
+        'https://tr.wikipedia.org/wiki/K%C4%B1rm%C4%B1z%C4%B1_Minare_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Kırmızı Minare Mosque',
+        'https://en.wikipedia.org/wiki/K%C4%B1rm%C4%B1z%C4%B1_Minare_Mosque',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
