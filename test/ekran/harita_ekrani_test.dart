@@ -205,7 +205,8 @@ void main() {
     await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.text('Detayları gör'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('höyüğün üzerinde'), findsOneWidget);
+    expect(find.textContaining('Kalkolitik Çağ'), findsOneWidget);
+    expect(find.byKey(const Key('hikaye-kaynaklari')), findsOneWidget);
     expect(find.byIcon(Icons.headphones), findsOneWidget);
     expect(find.text('Burada mola ver'), findsNothing);
     await tester.tap(find.text('Favorime ekle'));
