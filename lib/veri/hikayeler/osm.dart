@@ -3270,6 +3270,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w264998558': UzunHikaye(
+    metin:
+        'Cağaloğlu\'ndaki Cezeri Kasım Paşa Camii, birkaç kez yok olup yeniden doğmuş bir yapı. Adı da bir soyağacı anlatıyor: camiyi yaptıran Kasım Paşa, kıraat âlimi Cezerî\'nin torunu olduğu için "Cezeri" lakabıyla anıldı. Paşanın aynı adı taşıyan bir camisi daha Eyüpsultan\'da bulunuyor.\n\n'
+        'Cami 1860\'ta yandı ve Sultan Abdülaziz onu yeniden yaptırdı. Ama 1957\'de İstanbul Belediyesi tarafından yıktırıldı ve arsası uzun süre otopark olarak kullanıldı. Türkiye Diyanet Vakfı camiyi yeniden yaptırdı; cami, Ramazan ayının son günü olan 29 Nisan 1989\'da yeniden ibadete açıldı.\n\n'
+        'Bugünkü yapının alt katında Türkiye Diyanet Vakfı Yayınevi var; cam vitrinli bu yayınevi, caminin sokak katını bir kitapçıya dönüştürüyor. Dış kapıdan yüksek merdivenlerle mihraplı son cemaat yerine çıkılıyor. Yaklaşık 200 metrekarelik ana bölümde mihrap ve yan duvarlar tarihî çinilerle kaplı. Üst kattaki kadınlar bölümü kubbeli; kubbe ve çevresi hat yazılarıyla süslü. Ortada büyük bir avize, yanlarda daha küçükleri asılı. Meydandan bakınca, yan yana sıralanmış on pencere görülüyor. Minare, kıbleye göre sağ köşede.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cezeri Kasım Paşa Camii (Fatih)',
+        'https://tr.wikipedia.org/wiki/Cezeri_Kas%C4%B1m_Pa%C5%9Fa_Camii_%28Fatih%29',
+      ),
+    ],
+  ),
+  'osm-w236642397': UzunHikaye(
+    metin:
+        'Kadıköy\'de, Boğa Heykeli\'nin bulunduğu Altıyol Meydanı\'nda bir Ermeni Katolik kilisesi var: Surp Levon Kilisesi. Kaynağa göre Türkiye\'de padişah fermanıyla yapılmış son kilise.\n\n'
+        'Hikâyesi küçük bir ahşap şapelle başlıyor. Şapel 1890\'da yapıldı, ama zamanla yetersiz kaldı. 14 Mayıs 1905 tarihli fermanla şapel yıkıldı ve yerine bir kilise yapılmasına izin verildi. 1908\'de Başrahip Andon İskenderyan ve yüz kadar kişinin katıldığı bir törenle temel kazıldı. Kâgir kilise 1911\'de tamamlandı ve ibadete açıldı.\n\n'
+        'Kilise adını, 440-461 yılları arasında papalık yapan I. Leo\'dan, Ermenice adıyla Surp Levon\'dan alıyor. Apsisteki ana sunakta, İtalyan ressam Giovanni Cingolani\'nin 1890\'da yaptığı bir Surp Levon tablosu duruyor.\n\n'
+        'Kilisenin planı Roma bazilikalarını örnek alıyor. Çan kulesinde farklı boyutlarda dört çan var: üçü Venedik\'ten getirildi, dördüncüsü eski kiliseden kaldı. Çan kulesinin tepesinde, kaynağa göre kutsal bilgeliğin simgesi sayılan bir horoz figürü duruyor.\n\n'
+        'Kilisenin bir başka özelliği sesi. Akustiği çok iyi olduğu için konserler için de kullanılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Levon Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Levon_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w330502465': UzunHikaye(
+    metin:
+        'Fatih\'in Binbirdirek Mahallesi\'nde, Peykhane Caddesi ile Klodfarer Caddesi\'nin oluşturduğu üçgen alanda, sekizgen planlı küçük bir cami duruyor: Fuad Paşa Camii. Avlusunda da onu yaptıran devlet adamı Keçecizade Fuad Paşa\'nın türbesi bulunuyor.\n\n'
+        'Bu yerde daha önce de bir cami vardı. 15. yüzyılda, Sultan I. Mehmed\'in şatırlarından Uzun Şücaeddin bir mescit yaptırmıştı. Bugünkü caminin yapım tarihi ise ilginç bir ipucuyla belirleniyor. Keçecizade Fuad Paşa\'nın 1869\'daki cenaze törenini gösteren bir gravürün arka planında harap bir cami görülüyor ve bu yapı Uzun Şücaeddin Mescidi olarak tanımlanıyor. Buradan yola çıkılarak caminin 1869\'dan sonra yapıldığı düşünülüyor; kaynak, yapımın Fuad Paşa\'nın ölümünden önce mi sonra mı gerçekleştiğini kesin olarak vermiyor.\n\n'
+        'Kâgir yapıyı 8,40 metre çapında bir kubbe örtüyor. Son cemaat yeri içeri alınınca, sekizgenin iki kenarını içine alan bir giriş bölümü oluşturuldu. Son cemaat yerine bitişik, kesme taştan, tek şerefeli minarenin gövdesinin ortasında yıldız motifli bir kuşak dolanıyor. Altı yıl boyunca yıkık duran minarenin petek ve külah kısımları 1971\'de onarıldı.\n\n'
+        'Caminin içi yaklaşık 100 metrekare. Üst mahfili üç balkon biçiminde; mihrabı, minberi ve kürsüsü mermerden.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Fuad Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Fuad_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w1178159427': UzunHikaye(
+    metin:
+        'Mersin\'in yaklaşık 15 kilometre doğusunda, ovanın ortasında bir kale kalıntısı duruyor: Yaka Kalesi. Asıl adı Güdübeş Kalesi, ama halk ona doğusundaki eski Yaka köyünden dolayı Yaka diyor. Mersin\'i Tarsus\'a bağlayan D.400 kara yolundan ayrılan kısa bir yolla ulaşılıyor.\n\n'
+        'Bu kalenin hikâyesi bir gizemle dolu. Hakkında bilinen tek şey, Haçlı seferleri sırasında, 12. ya da 13. yüzyılda Haçlılar tarafından yapıldığı. Geçmişine dair başka hiçbir şey bilinmiyor.\n\n'
+        'Haçlılara ait olduğu düşüncesi de mimarisinden geliyor. Kalenin üç gözetleme kulesi birbirinden farklı: güneydoğudaki kare, doğudaki yuvarlak, kuzeydoğudaki çokgen planlı. Kaynağa göre bu tür bir mimari, bölgedeki Roma, Bizans ya da Ermeni yapılarında görülmüyor. İngilizce kaynak, kıyının bu bölümünün 12. yüzyılın sonu ile 13. yüzyılda Hospitalier şövalyelerinin elinde olduğunu da hatırlatıyor.\n\n'
+        'Zemin incelemeleri kalenin kare planlı olduğunu gösteriyor. Ama duvarlar büyük ölçüde yıkılmış. Hangi duvarların kısmen ayakta kaldığı konusunda kaynaklar ayrışıyor: Türkçe kaynak doğu ve kuzey, İngilizce kaynak kuzey ve batı duvarlarından söz ediyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yaka Kalesi',
+        'https://tr.wikipedia.org/wiki/Yaka_Kalesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Yaka Castle',
+        'https://en.wikipedia.org/wiki/Yaka_Castle',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
