@@ -1441,6 +1441,52 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w309052097': UzunHikaye(
+    metin:
+        'Fatih\'te, Balipaşa Caddesi ile Hoca Efendi Sokağı\'nın köşesinde, kesme taştan, tek kubbeli bir cami duruyor: Bali Paşa Camii. Bir vezirin başlayıp bitiremediği, karısının tamamladığı bir cami.\n\n'
+        'Camiyi II. Bayezid\'in veziri Malkoçoğlu Bali Paşa yaptırmaya başladı, ama bitiremedi. Eşi Hüma Sultan camiyi 1504\'te tamamlattı. Giriş kapısının sağındaki kitabede de caminin Hüma Hatun tarafından yaptırıldığı yazıyor. Son cemaat yerinin alınlığında ise 1494 tarihi var; tarihler bu yüzden kaynaklarda farklı geçiyor.\n\n'
+        'Mimarı da tartışmalı. Tezkiretü\'l-Bünyan ve Tezkiretü\'l-Mimarin adlı eserlere göre caminin mimarı Mimar Sinan. Bazı kaynaklar ise Mimar Ali\'nin adını veriyor. Kesin olan şu: caminin biraz ötesindeki Hüsrev Paşa Türbesi bir Sinan eseri.\n\n'
+        'Cami kare planlı ve tek kubbeli; altı sütuna dayanan beş kubbeli bir son cemaat yeri var. Asıl yapı üç dört büyük depremde kısmen yıkıldı. 1935\'te mimar Ekrem Hakkı Ayverdi tarafından, son olarak da 2007\'de onarıldı ve Şubat 2008\'de yeniden ibadete açıldı.\n\n'
+        'Dış duvarların içindeki bahçeye girince sekiz büyük çam ağacı sizi karşılıyor. Solda, sekizgen kurşun bir çatının ve sekiz ahşap sütunun örttüğü mermer bir şadırvan, arkasında ise hazire var. İçeri girince ortadaki geniş çemberli büyük şamdana bakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bali Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Bali_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w1323107762': UzunHikaye(
+    metin:
+        'Fatih\'in Salmatomruk semtinde, Kariye ile Fethiye Camii\'nin arasında, yolun yaklaşık yarısında, taş ve tuğlanın sırayla dizildiği bir yapı duruyor: Kefeli Camii. Hem adı hem geçmişi, Kırım\'dan gelen bir topluluğun hikâyesini taşıyor.\n\n'
+        'Yapının ilk olarak ne için ve ne zaman yapıldığı bugüne kadar belirlenemedi. Kaynaklarda bir kilise ya da bir manastırın yemekhanesi olarak anılıyor; Manuil Manastırı\'na ait olduğu düşünülüyor. Bizans dönemine, 11.-12. yüzyıla tarihleniyor; bazı kaynaklar daha erken bir tarih veriyor.\n\n'
+        'Fetihten sonraki hikâyesi daha iyi biliniyor. 1475\'te Osmanlılar Kırım\'daki Kefe\'yi alınca, oranın Ermeni ve Katolik halkının bir kısmı Boğaz\'daki Kefeliköy\'e, bir kısmı da bu yapının bulunduğu yere getirildi. Semte ve yapıya adı onlar verdi; yapı bu topluluğa bırakıldı ve Aziz Nikola Kilisesi olarak kullanıldı. 17. yüzyılda, Sultan IV. Murad döneminde camiye çevrildi. Bu tarih bazı kaynaklarda 1626, bazılarında 1630 olarak geçiyor.\n\n'
+        'Yapı yaklaşık 25 metreye 13 metrelik, eğimli bir arazinin üzerine oturuyor. Kuzey cephesinde dışarıdan beş köşeli, içeriden yuvarlak bir apsis var. Cepheler sıvasız; taş ve tuğla almaşık örgüyle yapılmış. Camiye çevrilirken yapı en büyük değişiklikleri yaşadı, ama bu döneme ait bir öğe bugün kalmadı. Cami 1968-1971 arasında onarıldı.\n\n'
+        'Bu küçük yapıyı Kariye\'den Fethiye\'ye giderken yolunuzun üstünde görebilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kefeli Camii',
+        'https://tr.wikipedia.org/wiki/Kefeli_Camii',
+      ),
+    ],
+  ),
+  'osm-w238027309': UzunHikaye(
+    metin:
+        'Üsküdar\'da, eğimli bir arazide, yükseltilmiş bir platformun üstünde küçük bir cami duruyor. İçeri girince adının neden "Çinili Cami" olduğunu hemen anlarsınız: duvarların çoğu çinilerle kaplı.\n\n'
+        'Camiyi, Sultan I. Ahmed\'in eşi Mahpeyker Kösem Valide Sultan yaptırdı; cami 1640-1641\'de ibadete açıldı. Orta Valide Camii ya da Kösem Valide Sultan Camii diye de anılıyor. Caminin gelirleri, Kösem Sultan\'ın 1651\'de Kapalıçarşı\'nın yakınında yaptırdığı büyük kervansaray Büyük Valide Han\'dan geliyordu. Kösem Sultan, I. Ahmed Türbesi\'nde gömülü.\n\n'
+        'Çiniler Osmanlı çini üretiminin önemli merkezlerinden biri olan Kütahya\'dan geldi. Klasik dönemin son önemli örneklerinden sayılıyorlar; ama 16. yüzyıldaki zengin renk ve desen çeşitliliği bu döneme gelindiğinde azalmıştı ve çinilerde mavi, turkuaz ve gri ağır basıyor. Lale, şakayık ve sümbül gibi çiçek motiflerine bakın. Mihrabın iki yanında üç duvar boyunca uzanan bir yazı kuşağı, pencerelerin üstündeki alınlıklarda da yazılar var. Mermer minber altın, kırmızı ve yeşil boyalarla vurgulanmış oymalarla süslü; konik külahı da çinilerle kaplı.\n\n'
+        'Cami kare planlı ve yaklaşık 9 metre çaplı tek bir kubbeyle örtülü. Minaresi sonradan, Osmanlı barok döneminde eklendi; şerefesinin altındaki akantus yapraklı oymalar bunu gösteriyor.\n\n'
+        'Külliyede bir şadırvan, bir medrese, bir sıbyan mektebi, bir çeşme ve bir hamam da var. Cami 1938\'de ve 1965\'te onarıldı, son restorasyonu 2018\'de tamamlandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çinili Cami',
+        'https://tr.wikipedia.org/wiki/%C3%87inili_Cami',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Çinili Mosque',
+        'https://en.wikipedia.org/wiki/%C3%87inili_Mosque',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
