@@ -1104,4 +1104,87 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       ),
     ],
   ),
+  'mutfak-sanatlari-merkezi': UzunHikaye(
+    metin:
+        'Gaziantep Büyükşehir Belediyesi\'nin koordinatör şefi Doğa Çitçi\'nin bir sözü var: dünyada adı bir mutfakla anılan tek şehir Gaziantep. Mutfak Sanatları Merkezi, kısaca MSM, bu iddiayı somut bir binaya dönüştürme fikrinden doğdu.\n\n'
+        'Mutfağı UNESCO tarafından tescillenen şehirde belediye, 6 Nisan 2017\'de bu merkezi açtı. MSM baştan beri iki işi birden yapıyor: bir yandan ziyaretçilere Antep yemeklerini sunan bir sofra, öbür yandan aşçı yetiştiren bir akademi.\n\n'
+        'İlk dönemin hikâyesi merkezin amacını iyi anlatıyor. Açılışın hemen ardından 300 başvuru arasından 24 kursiyer seçildi. Bu kursiyerler merkezin şeflerinden 896 saat eğitim alacak, Antep mutfağını öğrenip nitelikli aşçı olarak sektöre katılacaktı. Kursiyerlerden Yasemin Kartal, yemek yapmayı ailesinden öğrendiğini, bir gün kendi iş yerinin sahibi olmak istediğini anlatmıştı.\n\n'
+        'Çitçi\'ye göre dünyanın Antep mutfağı deyince aklına kebap, lahmacun ve baklava geliyor; oysa şehirde 500 civarında kazan yemeği var. MSM\'nin asıl derdi de bu: kaybolmaya yüz tutmuş eski tarifleri yeniden sofraya getirmek. Menü sık sık değişiyor, aynı çatı altında yemek kültürü üzerine atölyeler ve sertifikalı kurslar düzenleniyor.\n\n'
+        'Merkez, Kültür Yolu\'nun yaklaşık 3 kilometre batısında, Zübeyde Hanım Bulvarı üzerinde. Tarihî çarşıdan biraz uzak, ama Antep\'in ev mutfağını bir lokantanın masasında tatmak için gidilecek yerlerden biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'TRT Haber: Gaziantep mutfağı yeni şeflerine kavuşuyor (2017)',
+        'https://www.trthaber.com/haber/yasam/unesconun-tescilledigi-gaziantep-mutfagi-yeni-seflerine-kavusuyor-315586.html',
+      ),
+    ],
+  ),
+  'havara-gogus-mutfagi': UzunHikaye(
+    metin:
+        'Havara, Panorama 25 Aralık Müzesi\'nin avlusunda, müzeyle aynı binada duruyor. Girişleri birbirine birkaç adım mesafede. Adının "havra" değil "Havara" olduğunu bilmek, burayı tanıyanların ilk öğrendiği şey.\n\n'
+        'Lokantanın mutfağında Göğüş ailesinin geleneği var. Ailenin yemekleri kuşaklardır Antep düğünlerinde, ev sahiplerinin avlularında pişirildi. Havara bu birikimi bir lokantaya taşıdı. Mutfağın başında Şef Esra Göğüş bulunuyor. Menü, unutulmaya yüz tutmuş Antep yemeklerinden oluşuyor ve mevsime göre değişiyor; mevsimi biten yemek menüden kalkıyor.\n\n'
+        'Menüdeki yemeklerin bazılarının ardında bir hikâye var. Omaç, savaş ve kıtlık yıllarının yemeği: bayatlamış ev ekmeğinin kırıntıları domates, maydanoz ve soğanla yeniden sofraya geliyor. Mıcırık aşı, Kilis kebabı yapılırken ayrılan kurutulmuş patlıcan saplarıyla pişiyor. Şefin deyişiyle Antep\'in büyük yemeklerinde hiçbir şey israf edilmez.\n\n'
+        'Bu anlayış lokantanın kendisine de yansımış. Belediyenin kurduğu kafe ve lokanta neredeyse tamamen atık malzemeden yapıldı. Gaziantep Organize Sanayi Bölgesi\'nden toplanan yaklaşık 20 ton kesim atığı kullanıldı. Sandalyeler eski kalorifer borularından, minderler tekstil atıklarından, masalar inşaat alanlarındaki kablo makaralarından yapıldı. Mumlar yemeklerden artan zeytinyağıyla yanıyor, duvarları fırıncılardan ve mobilyacılardan gelen ahşap artıkları süslüyor.\n\n'
+        'Havara\'nın bir de toplumsal yanı var. Mutfakta daha önce hiç çalışmamış ev kadınları görev alıyor; çalışanlar bir jüri tarafından seçildi. Amaç, kadınların kendi gelirlerini kazanması ve şehrin hayatına daha çok katılması. Lokantanın çatısında kendi otlarını yetiştirdiği bir bahçe de var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Haber7: Hiçbir şey çöpe gitmiyor (2025)',
+        'https://www.haber7.com/guncel/haber/3564129-hicbir-sey-cope-gitmiyor-dunyada-esi-benzeri-olmayan-proje-gaziantep-mutfaginda',
+      ),
+      HikayeKaynagi(
+        'Karar: Baklavanın başkenti artık bir müze kenti (2025)',
+        'https://www.karar.com/guncel-haberler/baklavanin-baskenti-artik-bir-muze-kenti-1992345',
+      ),
+    ],
+  ),
+  'sehitler-abidesi': UzunHikaye(
+    metin:
+        'Şehitler Abidesi, Gaziantep\'in toplumsal hafızasında özel bir yeri olan bir anıt. 25 Aralık 1935\'te, şehrin kurtuluşunun on dördüncü yıl dönümünde açıldı. Amacı, 1920-1921 Antep savunmasında hayatını kaybedenleri anmak ve şehrin kazandığı bağımsızlığı kutlamaktı.\n\n'
+        'Anıtın anlattığı hikâye kısaca şöyle. 1918\'deki ateşkesten sonra Antep önce İngilizlerin, Ekim 1919\'dan itibaren de Fransızların denetimine geçti. 1 Nisan 1920\'de şehirde çatışmalar başladı ve kuşatmalar, ateşkesler, yeniden kuşatmalarla yaklaşık on bir ay sürdü. Savunmanın önderlerinden Şahin Bey bu süre içinde öldürüldü. Türkiye Büyük Millet Meclisi 6 Şubat 1921\'de şehre "Gazi" unvanını verdi. Açlık içindeki şehirde direniş 8 Şubat 1921\'de sona erdi; Fransızlar ise 20 Ekim 1921\'deki Ankara Antlaşması\'ndan sonra şehirden çekildi ve 25 Aralık 1921\'de Antep\'ten ayrıldı.\n\n'
+        'Anıtın bulunduğu yerin de kendi geçmişi var. Kültür Envanteri\'ne göre burada bir zamanlar Nikoğosyan Ermeni Okulu duruyordu. Yani bu meydan, şehrin Ermeni nüfusunun eğitim hayatından Cumhuriyet\'in anma törenlerine uzanan bir dönüşümü de taşıyor.\n\n'
+        'Meydan bugün şehrin anma törenlerinin yapıldığı yerlerden biri. Panorama 25 Aralık Müzesi ve Şahinbey Milli Mücadele Müzesi, aynı hikâyeyi ayrıntılarıyla anlatıyor; anıttan sonra bu müzelere uğramak hikâyeyi tamamlıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Bilkent Üniversitesi: Şehitler Abidesi (2020)',
+        'https://repository.bilkent.edu.tr/items/7ad7649a-4ad7-412b-9347-52d494098b4f/full',
+      ),
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Şahinbey Milli Mücadele Müzesi',
+        'https://gaziantep.ktb.gov.tr/EN-200821/sahinbey-museum-of-national-struggle.html',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Siege of Aintab',
+        'https://en.wikipedia.org/wiki/Siege_of_Aintab',
+      ),
+    ],
+  ),
+  'huseyin-pasa-hamami': UzunHikaye(
+    metin:
+        'Hüseyin Paşa Hamamı\'nı çarşının içinde ararsanız bulmakta zorlanabilirsiniz. Kayıtlara göre 1727\'de yapılan bu çarşı hamamının büyük kısmı zamanla dükkânlara dönüştü. Yine de dikkatli bakan biri, dükkânların arasında hamamın duvarlarını ve kubbelerini seçebiliyor.\n\n'
+        'Tülay Karadayı Yenice ve Meltem Ararat\'ın Antep hamamları üzerine 2022\'de yayımladıkları çalışma, hamamın planını anlatıyor. Soyunulan taşlık bölümü dikdörtgen planlı, aradaki geçiş bölümü bir giriş holü gibi düzenlenmiş. Ilıklık bölümündeki eyvanların üstü kubbelerle örtülü. Hamamı ilginç kılan bir ayrıntı daha var: Antep\'in birçok hamamı gibi yerin biraz altına gömülü değil, zemin seviyesinde. Yazarlar, bu hamamın gayrimüslimler tarafından da kullanıldığını belirtiyor.\n\n'
+        'Antep\'te günümüze ulaşan dokuz hamam var ve bu hamamlar yalnızca yıkanılan yerler değildi. Bir düğünden sonra damadın ailesi gelin hamamı düzenlerdi; gelin ılıklıkta süslü bir kurnada yıkanır, ilahiler eşliğinde dolaştırılır, ardından soğuklukta ikram yapılırdı. Nişanlı kızların kız hamamında ise mutlu evli ve saygın bir kadın, gül, baharat ve üzerlik tohumundan yapılan karışımı gelinin başından dökerdi. Yemek çoğu zaman evden getirilir, erkek hamamında bazen yağlı köfte ya da çiğ köfte yapılırdı.\n\n'
+        'Yazarlara göre Antep hamamlarının planı bu geleneklerle şekillendi; hamamı korumak, içinde yaşanan kültürü de korumak demek. Hüseyin Paşa Hamamı\'nın dükkânlara bölünmüş hâli, bu kültürün çarşı hayatıyla nasıl iç içe geçtiğini de gösteriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Karadayı Yenice ve Ararat: Turkish bath tradition, Gaziantep (2022)',
+        'https://ijih.org/volumes/article/1053',
+      ),
+    ],
+  ),
+  'tabak-hamami': UzunHikaye(
+    metin:
+        'Tabak Hamamı, Antep\'in mahalle hamamlarından biri. Kültür Envanteri yapıyı 16. yüzyıla tarihlendiriyor. Antep\'te günümüze ulaşan dokuz tarihî hamamdan biri.\n\n'
+        'Tülay Karadayı Yenice ve Meltem Ararat\'ın 2022 tarihli çalışmasına göre Tabak Hamamı, Antep\'in mahalle hamamlarından biri; çarşı hamamlarından farklı olarak çevresindeki evlerin günlük ihtiyacını karşılıyordu. Soyunma bölümüyle yıkanma bölümleri arasındaki geçiş, dikdörtgen planlı bir aralıkla sağlanıyor.\n\n'
+        'Mahalle hamamı, bir Antepli kadının hayatındaki en özel günlere tanıklık ederdi. Bunlardan biri lohusa hamamı, ya da halk arasındaki adıyla kırk hamamıydı. Doğumdan kırk gün sonra anne ve bebek hamama getirilirdi. Anneye tarçın, karanfil ve karabiberden yapılan nevse emi denen bir karışım sürülürdü. Bebeğin vücuduna tuz sürülür, yüzüne şeker konur, gözlerine limon damlatılırdı. Bebeğin başından kırk tas su dökülür, kötülüklerden korunsun diye bir kurt kafası kemiğinin içinden su akıtılırdı. Tören, "ikinci su" denen son yıkanmayla biterdi.\n\n'
+        'Hasan Kurnaz ve F. Mete\'ye göre Antepli bir gelinin çeyiz sandığındaki hamam bohçası, işlemeli havlular ve hamam tası, hamamın bu şehirde ne kadar önemli olduğunu gösteriyor. Tabak Hamamı\'nın önünden geçerken, bir zamanlar içinde kırk tas suyla karşılanan bebekleri düşünün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Karadayı Yenice ve Ararat: Turkish bath tradition, Gaziantep (2022)',
+        'https://ijih.org/volumes/article/1053',
+      ),
+      HikayeKaynagi(
+        'Kurnaz ve Mete: Antep\'in Hamamları (2023)',
+        'https://avesis.istanbul.edu.tr/yayin/30c0eec1-0c32-4c7c-9ae7-d37829ea01cd/ozel-zamanlarin-sahidi-kultur-kokan-mekanlar-antepin-hamamlari',
+      ),
+    ],
+  ),
 };
