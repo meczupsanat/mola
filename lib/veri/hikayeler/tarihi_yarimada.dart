@@ -553,4 +553,40 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'kurukahveci-mehmet-efendi': UzunHikaye(
+    metin:
+        'Eminönü\'nde Tahmis Sokağı\'ndaki bu dükkân, 150 yılı aşkın bir kahve hikâyesinin başladığı yer.\n\n'
+        '19. yüzyılda İstanbul\'da kahve çiğ, yeşil çekirdek olarak satılırdı. Herkes kahvesini evde kavurur, el değirmeninde öğütürdü. Mehmet Efendi 1857\'de Fatih\'te doğdu. Süleymaniye Medresesi\'nde okuduktan sonra babası Hacı Hasan Efendi\'nin küçük baharat ve çiğ kahve dükkânında çalışmaya başladı. 1871\'de dükkânı devraldı ve o güne kadar kimsenin yapmadığı bir şey yaptı: kahveyi dükkânda kavurup öğüttü, müşterinin gözü önünde küçük kâğıt paketlere doldurup sattı.\n\n'
+        'Bu yenilik onu kısa sürede ünlü yaptı. İstanbullular ona "Kurukahveci Mehmet Efendi", yani kavrulmuş kahve satan Mehmet Efendi demeye başladı. Mehmet Efendi 1931\'de öldü. 1934\'te aile, babalarının lakabını soyadı olarak aldı: Kurukahveci.\n\n'
+        'İşi Mehmet Efendi\'nin üç oğlu sürdürdü. En büyükleri Hasan Bey şirketi babasının ölümünden sonra yönetti. Ortanca kardeş Hulusi Bey üretimde ve tanıtımda yenilikler yaptı. Tahmis Sokağı\'ndaki eski dükkânın yerine, mimar Zühtü Başar\'a bugün hâlâ duran art deco binayı yaptırdı. 1933\'te grafik sanatçısı İhap Hulusi Görey\'e "Kahve İçen İnsan" logosunu çizdirdi; bu logo bugün de markanın yüzü. Hulusi Bey 1934\'te genç yaşta öldü. Yurt dışında eğitim gören en küçük kardeş Ahmet Bey ise şirketi modernleştirdi.\n\n'
+        'Bugün dört kuşak boyunca aktarılan bilgiyle çalışan şirket, kahvesini dünyanın 60 ülkesine gönderiyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Kurukahveci Mehmet Efendi: Tarihçe',
+        'https://www.mehmetefendi.com/eng/about-us/history/mehmet-efendi',
+      ),
+      HikayeKaynagi(
+        'Cumhuriyet: 154 yıldır Türkiye\'nin kahvecisi (2025)',
+        'https://www.cumhuriyet.com.tr/is-dunyasi/154-yildir-turkiye-nin-kahvecisi-kurukahveci-mehmet-efendi-2409730',
+      ),
+    ],
+  ),
+  'vefa-bozacisi': UzunHikaye(
+    metin:
+        'Süleymaniye\'nin eteğinde, Vefa semtinde, cephesi onlarca yıldır pek değişmemiş bir dükkân var. Vefa Bozacısı 1876\'dan beri yalnızca bir şey için açık: boza.\n\n'
+        'Dükkânı Hacı Sadık Bey kurdu. Kosova\'nın Prizren kentinden birkaç yıl önce İstanbul\'a gelmişti; Daily Sabah onu tanınmış bir Arnavut seyyar boza satıcısı olarak anlatıyor. 1876\'da Vefa\'da yalnızca boza satan bir dükkân açtı ve kısa sürede hem sarayda hem de mahallede sevildi.\n\n'
+        'Hacı Sadık Bey\'in bir yeniliği vardı. Bozayı fıçı yerine mermer kaplarda saklayan ilk bozacı oldu. Ona göre mermer, bozayı mikroplardan ve kötü kokulardan koruyordu. Dükkânın tarifi de sokakta satılan bozadan farklı: daha koyu ve daha az ekşi. Boza kepçeyle ölçülüp bardağa konuyor, üstüne bir tutam tarçın serpiliyor. Ziyaretçilere bozanın yanında leblebi almaları öneriliyor.\n\n'
+        'Boza kışın içeceği. Eski İstanbul\'da soğuk kış gecelerinde sokaklardan "Bozaaa!" diye bağıran satıcıların sesi duyulurdu. Kökü Orta Asya\'ya uzanan bu buğday malt içeceği için Evliya Çelebi, vücudu güçlendirdiğini ve emziren annelerin sütünü artırdığını yazmıştı.\n\n'
+        'Dükkânın içi kırmızı, turkuaz ve mavi İznik çinileri, eski şişeler ve aynalarla süslü. Vitrinde, yanında tarihli bir levhayla bir bardak sergileniyor. Söylendiğine göre Atatürk 1937\'deki ziyaretinde bozasını bu bardaktan içti. Bugün tezgâhın başında dördüncü kuşak çalışıyor ve tarifte ya da dükkânın işleyişinde büyük bir değişiklik yapılmamış.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Daily Sabah: Vefa, a forgotten Ottoman neighborhood (2015)',
+        'https://www.dailysabah.com/feature/2015/11/30/vefa-a-forgotten-ottoman-neighborhood-in-istanbul',
+      ),
+      HikayeKaynagi(
+        'Le Petit Journal: Vefa Bozacısı (2025)',
+        'https://lepetitjournal.com/istanbul/comprendre-turquie/vefa-bozacisi-istanbul-adresse-historique',
+      ),
+    ],
+  ),
 };
