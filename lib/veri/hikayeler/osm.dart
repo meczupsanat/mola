@@ -126,4 +126,135 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w330645373': UzunHikaye(
+    metin:
+        'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
+        'Yapının ne zaman yapıldığı kesin bilinmiyor; 10. ya da 11. yüzyıla tarihleniyor. 16. yüzyılda burayı ziyaret eden Stephan Gerlach\'tan beri yapı, Azize Theodosia Kilisesi olarak tanındı. 20. yüzyılın başında ise bir araştırmacı onu başka bir manastırın, Hayırsever İsa Manastırı\'nın kilisesi saydı. Tartışma sürüyor.\n\n'
+        'Theodosia\'nın hikâyesi Bizans\'ın en sert dönemlerinden birine uzanır. İkonaların yasaklandığı ikonoklazma döneminde, Büyük Saray\'ın ana kapısı Halki Kapısı\'nın üstündeki İsa ikonası indirilmek istendi. Theodosia adlı bir kadın buna karşı çıktı ve bu yüzden öldürüldü. Kutsal emanetlerinin bu kiliseye konduğuna inanılır.\n\n'
+        'Caminin adı için birkaç rivayet var. Birine göre Türkler İstanbul\'u aldıklarında, Theodosia yortusu yüzünden kiliseyi güllerle süslenmiş buldular ve ona "Gül" adını verdiler. Bir başkasına göre içinde Gül Baba adlı bir zat gömülü. Bir diğer rivayete göre ise IV. Murad döneminde yapılan onarımda kubbesi ve çevresi güle benzediği için bu adı aldı.\n\n'
+        'Yapı, tuğla tonozlu bir bodrumun üstüne Yunan haçı planında kuruldu. Doğu tarafında, ortadaki daha geniş olmak üzere üç apsis var. Orta apsis ile sağ yan nef arasındaki ayağın içinde, içinde bir mezar bulunan küçük bir hücre var. Fetihten sonra bir süre tersane deposu olarak kullanıldı, sonra camiye çevrildi.\n\n'
+        'Caminin içinde o ayağı arayın. Kimin olduğu bilinmeyen bu mezar, adı tartışılan bu kilisenin bilmecesinin bir parçası.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gül Camii',
+        'https://tr.wikipedia.org/wiki/G%C3%BCl_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Gül Mosque',
+        'https://en.wikipedia.org/wiki/G%C3%BCl_Mosque',
+      ),
+    ],
+  ),
+  'osm-n4504319791': UzunHikaye(
+    metin:
+        'Silivrikapı\'nın birkaç yüz metre dışında, yüksek duvarların ardında, beyaz mermer mezarlarla dolu bir avlu ve bir kilise var. Balıklı Meryem Ana Rum Manastırı\'nın asıl hazinesi ise kilisenin altında: içinde balıkların yüzdüğü kutsal bir kaynak.\n\n'
+        'Burada çok eski zamanlardan beri şifalı olduğuna inanılan bir kaynak var. Bizans döneminde bu kaynağın başına "Hayat Veren Kaynak" anlamında Zoodohos Pigi adlı bir kilise yapıldı. Türkçe kaynaklara göre ilk yapıyı 559-560\'ta İmparator I. Justinianus yaptırdı.\n\n'
+        'Kilisenin kuruluşunun bir de efsanesi var. Anlatılana göre sonradan imparator olacak I. Leon, henüz bir askerken şehre girmeden önce kendisinden su isteyen kör bir adamla karşılaştı. Bir kadın sesi ona, yakındaki bataklığın suyuyla kör adamın gözlerini ıslatmasını söyledi. Ses, o yere tapınılmak istediğini ve Leon\'un bir gün imparator olacağını da ekledi. Leon dediğini yaptı ve kör adamın gözleri açıldı. İmparator olunca da buraya görkemli bir kilise yaptırdı.\n\n'
+        'Balıklı adı da bir efsaneden geliyor. Kaynağın suyu mermer bir havuza akıyor ve havuzda yüzyıllardır balıklar yüzüyor. Geç dönem bir efsaneye göre, 1453\'te şehrin düştüğü gün bir keşiş kaynağın yanında tavada balık kızartıyordu. Bir başka keşiş ona şehrin düştüğünü haber verdi. Keşiş, "Tavadaki balıklar dirilirse inanırım" dedi. Tam o anda balıklar tavadan sıçrayıp kaynağa atladı ve yüzmeye başladı.\n\n'
+        'Bizans kilisesi 15. yüzyılın ilk yarısında yıkıldı; ama hastalar kaynağa gelmeye devam etti. 1727\'de kaynağın üstüne küçük bir şapel yapıldı. 1821\'de yeniçeriler şapeli yıktı ve kaynağı zehirledi. 1833\'te bir fermanla kilisenin yeniden yapılmasına izin verildi ve bugünkü kilise 1835\'te açıldı. 6 Eylül 1955 olaylarında kilise de saldırıya uğradı; avludaki patriklerin lahitleri açıldı, kilise ve manastır yakıldı. Hasar daha sonra onarıldı.\n\n'
+        'Kilisenin altındaki kaynağa inin. Yıldızlı bir gökyüzünde İsa\'nın resmedildiği kubbenin altında, mermer havuzdaki balıklara bakın: efsaneye göre onlar, bir keşişin tavasından kaçan balıkların torunları.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Balıklı Meryem Ana Rum Manastırı',
+        'https://tr.wikipedia.org/wiki/Bal%C4%B1kl%C4%B1_Meryem_Ana_Rum_Manast%C4%B1r%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of St. Mary of the Spring (Istanbul)',
+        'https://en.wikipedia.org/wiki/Church_of_St._Mary_of_the_Spring_%28Istanbul%29',
+      ),
+    ],
+  ),
+  'osm-w261821356': UzunHikaye(
+    metin:
+        'Haliç\'in sonunda, surların dışında, bir avlunun etrafında bir cami ve bir türbe var. Eyüp Sultan, İstanbul\'un en kutsal sayılan yerlerinden biri.\n\n'
+        'Cami, adını Hz. Muhammed\'in sahabesi ve sancaktarı Ebu Eyyûb el-Ensarî\'den, Türkçe adıyla Eyüp Sultan\'dan alıyor. Ebu Eyyûb, 670\'lerde Arapların Konstantinopolis\'i ilk kuşatması sırasında burada öldüğüne inanılan yaşlı bir sahabeydi.\n\n'
+        'Mezarın bulunuşu bir efsaneyle anlatılır. Rivayete göre fetihten sonra Fatih Sultan Mehmed, hocası Akşemseddin\'e Eyüp Sultan\'ın mezarının nasıl bulunacağını sordu. Akşemseddin, "Şu karşı yakadaki tepenin eteğinde bir nur görüyorum. Orayı kazacağız, bir beyaz mermer çıkacak; Eyüp Sultan orada olmalıdır" dedi. Kazılan yerde "Bu, Halid bin Zeyd\'in kabridir" yazılı beyaz bir mermer bulundu. Mezarın baş ve ayak ucuna iki fidan dikildi. Fatih alanın çevrilmesini emretti ve fetihten sadece beş yıl sonra, 1458\'de, buraya bir külliye yaptırdı.\n\n'
+        'Bu cami Osmanlı padişahları için özeldi. Yeni bir padişah tahta çıktığında, "Cülus Yolu" denen yoldan geçerek buraya gelir ve Osman Gazi\'nin kılıcını kuşanırdı. Bu kılıç kuşanma töreni, Osmanlı\'da taç giyme töreninin yerini tutuyordu.\n\n'
+        'Bugün gördüğünüz cami Fatih\'in yaptırdığı cami değil. 18. yüzyılın başında III. Ahmed iki minareyi yeniden yaptırdı. Yüzyılın sonunda cami, muhtemelen bir deprem yüzünden harap hâldeydi; III. Selim 1798\'de minareler dışındaki bütün yapının yıkılıp yeniden yapılmasını emretti. Yeni cami 7 Temmuz 1800\'de tamamlandı. Doğudaki minare 1822\'de II. Mahmud tarafından yeniden yapıldı.\n\n'
+        'Türbe, caminin girişinin karşısında, avlunun kuzey tarafında. İçinde Hz. Muhammed\'e ait olduğuna inanılan kutsal emanetler ve I. Ahmed, I. Mahmud ve III. Selim\'in yaptırdığı kitabeler var. Avludaki çeşmelerin yanındaki ağaçlara bakın: rivayete göre Fatih, mezarın başına dikilen fidanları buraya, çeşmelerin yanına taşıttı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Eyüp Sultan Camii',
+        'https://tr.wikipedia.org/wiki/Ey%C3%BCp_Sultan_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Eyüp Sultan Mosque',
+        'https://en.wikipedia.org/wiki/Ey%C3%BCp_Sultan_Mosque',
+      ),
+    ],
+  ),
+  'osm-r7318154': UzunHikaye(
+    metin:
+        'Boğaz\'ın en dar yerinde, Avrupa yakasında, yamaca tırmanan dev kuleleri ve surlarıyla bir hisar var. Rumeli Hisarı, İstanbul\'un fethinin ilk hamlesiydi. Eski adlarından biri her şeyi anlatır: Boğazkesen.\n\n'
+        'Fatih Sultan Mehmed, babası II. Murad\'ın İstanbul kuşatmasında Bizans donanmasının Boğaz\'ı kapatmasıyla zorlandığını biliyordu. Karadeniz\'den şehre gelebilecek yardımı kesmek için Boğaz\'ın en dar yerini seçti. Burada iki yaka arası sadece 698 metre. Karşı kıyıda Anadolu Hisarı zaten duruyordu.\n\n'
+        'Yapım 1452 Mart\'ının sonunda başladı. Kereste İzmit ve Karadeniz Ereğli\'den, taşlar Anadolu\'dan getirildi. Fatih, deniz kenarındaki üç büyük kulenin yapımını paşalarına verdi; paşalar kendi imkânlarıyla yaptırdılar. Kuleler bu yüzden onların adını taşır: Saruca Paşa, Zağanos Paşa ve Halil Paşa kuleleri. Burçların ve geri kalanın yapımını ise padişah üstlendi. Bizanslı tarihçi Dukas inşaatta bin ustanın çalıştığını yazar. Bu dev hisar sadece doksan gün gibi kısa bir sürede tamamlandı.\n\n'
+        'Kulelerin ölçüleri insanı şaşırtır. Saruca Paşa Kulesi 28 metre yüksekliğinde ve duvarları 7 metre kalınlığında. Zağanos Paşa Kulesi\'nin çapı 26,70 metre. Hisar, 13 burç ve onları bağlayan surlarla yaklaşık 32 bin metrekarelik bir alana yayılıyor. Karşıdaki Anadolu Hisarı ile birlikte Boğaz\'daki deniz trafiğini tamamen kontrol etti ve bir yıl sonra İstanbul\'un fethine giden yolu açtı.\n\n'
+        'Fetihten sonra hisar bir süre garnizon olarak kaldı; Saruca Paşa Kulesi bir dönem hapishane oldu. 1509 depreminde büyük hasar gördü ve hemen onarıldı. 18. yüzyıldan sonra askerî önemini tamamen yitirdi. 1950\'lerdeki restorasyonda, yıkılmış Boğazkesen Mescidi\'nin yerine bir açık hava tiyatrosu yapıldı; tiyatro sanatçısı Muhsin Ertuğrul\'un isteğiyle amfitiyatroya çevrildi. 1989\'da başlayan Rumeli Hisarı Konserleri, burayı yıllarca İstanbul\'un en sevilen yaz mekânlarından biri yaptı.\n\n'
+        'Bugün hisar bir açık hava müzesi. Bahçede toplar, gülleler ve Haliç\'i kapattığı söylenen zincirin bir parçası sergileniyor. Surların üstüne çıkın ve karşı kıyıdaki Anadolu Hisarı\'na bakın: 1452\'de bu iki hisar arasından izinsiz bir gemi geçemezdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rumeli Hisarı',
+        'https://tr.wikipedia.org/wiki/Rumeli_Hisar%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Rumelihisarı',
+        'https://en.wikipedia.org/wiki/Rumelihisar%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w329233993': UzunHikaye(
+    metin:
+        'Ayvansaray\'da, yüksek duvarların ardındaki bir bahçenin içinde, küçük bir kilise ve kutsal bir kaynak var. Bugün mütevazı görünen bu yer, Bizans\'ın son yüzyıllarında Ayasofya\'dan bile önemli sayılan bir tapınağın yerinde duruyor: Vlaherna Meryem Ana Kilisesi.\n\n'
+        '450\'de İmparatoriçe Aelia Pulheria, surların dışında, altıncı tepenin eteğindeki kutsal bir kaynağın, yani bir ayazmanın yanında bir kilise yaptırmaya başladı. Pulheria 453\'te öldü; kiliseyi eşi İmparator Markianos tamamladı. Ardından İmparator I. Leon yanına bir şapel ekletti ve buraya Filistin\'den getirilen, Meryem\'e ait olduğuna inanılan örtü ve elbiseyi koydurdu. Bu kutsal emanetler kiliseyi Bizans\'ın en önemli hac yerlerinden biri yaptı.\n\n'
+        'Kilisenin bir de ünlü ikonası vardı. Bu ikonada Meryem cepheden, tam boy, ellerini iki yana açmış olarak görünürdü. Bizanslılar Meryem\'i şehrin koruyucusu sayıyordu ve bu kilise de onun en önemli evlerinden biriydi. Kilise zamanla Vlaherna Sarayı\'nın yakınında kaldı ve 11. yüzyılda imparatorluğun yönetim işlerinin de yürütüldüğü bir merkez oldu.\n\n'
+        'Kilisenin talihi yangınlarla değişti. 1070\'te yandı ve IV. Romanos tarafından yeniden yapıldı. 1434\'te yeniden yandı ve bu kez hiç onarılmadı. 1545\'te buraya gelen bilgin Pierre Gilles, kilisenin arsasında Çingenelerin yaşadığını yazdı. Bugünkü küçük kilise ancak 1860\'ta yapıldı; içindeki kitabeye göre 13 Ocak 1860\'ta ibadete açıldı. 6-7 Eylül 1955 olaylarında zarar gördü ve sonra onarıldı.\n\n'
+        'Kutsal emanetlerin hiçbiri bugün burada değil. Türkçe kaynaklara göre İsa\'nın kefeninden bir parça 13. yüzyılın başındaki Latin istilası sırasında Torino\'ya götürüldü. Aziz Luka\'nın yaptığına inanılan Meryem ikonası 1375\'te Sümela Manastırı\'na götürüldü. Meryem\'in kemeri ise Aynaroz\'daki manastırlardan birine hediye edildi.\n\n'
+        'Kilisenin bahçesindeki ayazmaya gidin. Bin beş yüz yıl önce bir imparatoriçenin bu kaynağın başında başlattığı kilise yok artık, ama kaynak hâlâ akıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Panagia Vlaherna Meryem Ana Ayazması',
+        'https://tr.wikipedia.org/wiki/Panagia_Vlaherna_Meryem_Ana_Ayazmas%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of St. Mary of Blachernae',
+        'https://en.wikipedia.org/wiki/Church_of_St._Mary_of_Blachernae',
+      ),
+    ],
+  ),
+  'osm-r7534888': UzunHikaye(
+    metin:
+        'Üsküdar\'da, Çamlıca Tepesi\'nin üstünde, altı minaresiyle şehrin birçok yerinden görülen büyük bir cami yükseliyor. Büyük Çamlıca Camii, Cumhuriyet tarihinin en büyük camisi.\n\n'
+        'Tepenin hikâyesi caminin hikâyesinden eski. Çamlıca Tepesi, şehrin en yüksek noktalarından biri ve tepede radyo ve televizyon antenleri vardı. 2010\'da tepeye yeni bir anten için uluslararası bir proje yarışması açılmak istendi; Mimarlar Odası tepenin tarihî ve doğal bir miras alanı olduğunu söyleyerek yapılaşmaya karşı çıktı ve yarışma onaylanmadı. 2012\'de tepeye bütün İstanbul\'dan görülebilecek bir cami yapılacağı duyuruldu ve proje tartışmalarla birlikte ilerledi.\n\n'
+        'Cami inşaatı 2013\'te başladı. İlk namaz 7 Mart 2019\'da, Regaip Kandili\'ne denk gelen günde kılındı; resmî açılış 3 Mayıs 2019\'da yapıldı. Açılışa birçok ülkeden devlet adamı katıldı.\n\n'
+        'Caminin ölçüleri büyük. 57.500 metrekarelik bir alana yayılan cami, aynı anda 63.000 kişi alabiliyor; kaynaklara göre bir deprem durumunda 100.000 kişiye kadar sığınak olabiliyor. Altı minaresi var. Külliyede bir müze, bir sanat galerisi, bir kütüphane, bin kişilik bir konferans salonu, sekiz sanat atölyesi ve büyük bir otopark bulunuyor. İngilizce kaynaklara göre caminin maliyeti yaklaşık 110 milyon dolar.\n\n'
+        'Caminin avlusundan şehre doğru bakın. Tepenin yüksekliği sayesinde bir yanınızda Boğaz, öbür yanınızda Marmara ve uzakta Tarihi Yarımada\'nın siluetini görebilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çamlıca Camii',
+        'https://tr.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Çamlıca Mosque',
+        'https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Mosque',
+      ),
+    ],
+  ),
+  'osm-w498861869': UzunHikaye(
+    metin:
+        'Beşiktaş iskelesinin yanında, Barbaros Hayreddin Paşa\'nın anıtının ve türbesinin hemen yanında büyük bir müze var. İstanbul Deniz Müzesi, Türkiye\'nin denizcilik alanındaki en büyük müzesi ve ülkenin ilk askerî müzesi.\n\n'
+        'Müze 1897\'de, Bahriye Nazırı Bozcaadalı Hasan Hüsnü Paşa\'nın emriyle, Kasımpaşa\'daki Osmanlı tersanesinde küçük bir binada kuruldu. İlk yıllarında düzenli bir sergisi yoktu, bir depo gibiydi. 1914\'te Bahriye Nazırı Cemal Paşa müzenin başına ressam ve deniz yüzbaşısı Ali Sami Boyar\'ı getirdi. Boyar, Türk gemilerinin modellerini yapan bir atölye ve mankenlerin yapıldığı bir atölye kurarak bugünkü müzeciliğin temelini attı.\n\n'
+        'Müze savaşlardan da etkilendi. İkinci Dünya Savaşı başlayınca eserler korunmak için Anadolu\'ya taşındı. Savaştan sonra İstanbul\'a döndüler ve müze 27 Eylül 1948\'de Dolmabahçe Camii\'nin külliyesinde açıldı. 1961\'de bugünkü yerine, Barbaros\'un türbesinin yanına taşındı. Yeni sergi binası 2008\'de yapılmaya başlandı ve müze 4 Ekim 2013\'te yeniden açıldı.\n\n'
+        'Koleksiyonda yaklaşık 20.000 eser var: saltanat kayıkları, bahriyeli kıyafetleri, el yazmaları, gemi modelleri, sancaklar, haritalar, tablolar, tuğralar, seyir aletleri, gemi baş figürleri ve silahlar. Ama müzenin yıldızı bir kadırga. Tarihî Kadırga, 16. yüzyılın sonu ile 17. yüzyıl arasında yapılmış bir Osmanlı savaş gemisi. Radyokarbon ve ağaç halkası incelemeleri yapım tarihini bu dönemde gösteriyor. Dünyada özgün hâliyle ayakta kalan tek kadırga bu; ayrıca bakımı kesintisiz sürmüş en eski ahşap gemi gövdesi olarak biliniyor.\n\n'
+        'Saltanat kayıklarının salonuna girin ve o uzun, ince teknelere bakın. Bu kayıklar, Boğaz\'da padişahları taşıyan yüzen saraylar gibiydi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Deniz Müzesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_Deniz_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Istanbul Naval Museum',
+        'https://en.wikipedia.org/wiki/Istanbul_Naval_Museum',
+      ),
+    ],
+  ),
 };
