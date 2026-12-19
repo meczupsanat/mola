@@ -2101,6 +2101,66 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w59595672': UzunHikaye(
+    metin:
+        'Harbiye Muhsin Ertuğrul Sahnesi, İstanbul Büyükşehir Belediyesi Şehir Tiyatroları\'nın sahnelerinden biri. Adını, Türk tiyatrosunun büyük oyuncu ve yönetmeni Muhsin Ertuğrul\'dan (1892-1979) alıyor.\n\n'
+        'Tiyatro ilk kez 1964\'te açıldı. Daha büyük ve modern bir bina yapmak için eski yapının bir kısmı yıkıldı; temel 14 Şubat 2008\'de atıldı. 17 milyon liraya mal olan yeni sahne 14 Ocak 2010\'da yeniden açıldı. Hemen yanında, 2009\'daki IMF ve Dünya Bankası yıllık toplantısı için yapılan İstanbul Kongre Merkezi var.\n\n'
+        'Bu sahnenin güzel bir kapanış ve açılış hikâyesi var. Eski tiyatro perdelerini son kez Haldun Taner\'in ünlü müzikli oyunu Keşanlı Ali Destanı\'yla kapattı. Yeni bina açıldığında, sahneye yine aynı oyun kondu. Yani bir oyun eski binayı uğurladı, yenisini karşıladı.\n\n'
+        'Yeni binanın kapalı alanı eskisinin iki katı; 400 metrekarelik bir fuayesi, döner sahnesi ve orkestra çukuru var. Salon 598 kişilik. Binada altı oyuncu odası ve iki prova salonu bulunuyor. Tiyatro İstanbul Kongre Merkezi\'ne bağlı; trafiğe kapalı cadde üzerinden de karşıdaki Lütfi Kırdar\'a geçiliyor. Sahnede yıllar içinde Aziz Nesin\'in, Aristofanes\'in, Hagop Baronyan\'ın oyunları da oynandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Harbiye Muhsin Ertuğrul Stage',
+        'https://en.wikipedia.org/wiki/Harbiye_Muhsin_Ertu%C4%9Frul_Stage',
+      ),
+    ],
+  ),
+  'osm-w733808431': UzunHikaye(
+    metin:
+        'Üsküdar\'daki Aziz Mahmud Hüdayi Camii, adını taşıdığı mahallede, Aziz Mahmud Hüdayi\'nin tekkesi olarak doğdu. Kaynağa göre onu Kanuni Sultan Süleyman\'ın torunu Asiye Hümaşah Sultan, üçüncü eşi Aziz Mahmud Hüdayi adına yaptırdı. Yapımına 1589\'da başlandı ve altı yıl sonra, 1595\'te ibadete açıldı.\n\n'
+        'Yapı önce bir tekke olarak planlandı. Sonra etrafına bir külliye büyüdü: cami, imaret, türbe, kütüphane, hünkâr mahfili, çeşme, derviş hücreleri, şeyh evi, fırın ve hamam. Mahallenin adı 2008\'deki düzenlemeye kadar Gülfem Hatun Mahallesi\'ydi; bugün ise doğrudan Hüdayi\'nin adını taşıyor.\n\n'
+        'Türbede Aziz Mahmud Hüdayi (ö. 1628) ailesiyle birlikte yatıyor. Yanında oğulları Evliya Mehmet Muhtar Efendi, Mustafa Ebrar Efendi, Ali Murtaza Efendi, Abdülvahit Efendi ve Ahmet Sıddık Efendi; kızları Asiye, Fatma Zehra ve Zeynep hanımlar; bir de torunu Fatma Zehra Hanım var. Oğullarından ikisi, caminin açıldığı 1595 yılında öldü.\n\n'
+        'Cami birçok kez onarıldı. Zamanla harap olunca 1855\'te Sultan Abdülmecid onu yeniletti; giriş kitabesini o sırada Süleyman Senih Efendi yazdı. 1910\'da minareye yıldırım düşüp yıktı ve minare yeniden yapıldı. 1912\'de Hıdiv İsmail Paşa\'nın kızı Prenses Fatma\'nın öncülüğünde, 1975\'te de Vakıflar Genel Müdürlüğü eliyle onarıldı. Kaynağa göre cami şu anda yine kapsamlı bir onarımdan geçiyor.\n\n'
+        'Burası bugün de yaşayan bir zikir yeri. Kaynağa göre her pazar sabah namazından sonra ve perşembe yatsı namazından sonra zikir programı yapılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Aziz Mahmud Hüdayi Camii',
+        'https://tr.wikipedia.org/wiki/Aziz_Mahmud_H%C3%BCdayi_Camii',
+      ),
+    ],
+  ),
+  'osm-w915140738': UzunHikaye(
+    metin:
+        'Üsküdar\'da, Koşuyolu ile Altunizade arasındaki Validebağ Korusu\'nun içinde, tek katlı ahşap bir köşk duruyor: Sultan Abdülaziz\'in av köşkü. Koru yaklaşık 354.000 metrekare; değerli ağaçları, zengin kuş çeşitliliği ve bol su kaynaklarıyla biliniyor. Aynı koruda Adile Sultan Kasrı da var.\n\n'
+        'Abdülaziz ok atmaya, ata binmeye ve avlanmaya meraklı bir padişahtı. Bu köşkü, Alemdağı\'na ava gittiğinde dinlenmek ve geceyi geçirmek için yaptırdı. Mimarı Sarkis Balyan. Bir rivayete göre köşkün yerinde daha önce Altunizade İsmail Paşa\'nın köşkü vardı.\n\n'
+        'Yapım tarihi küçük bir bilmece. Kapının yanında "Abdülaziz Köşkü-1856" yazan bir levha asılı. Ama Abdülaziz 1861\'de tahta çıktı. Kaynağa göre bu, köşkün onun şehzadeliği sırasında yapılmış olabileceğini ya da tarihin yanlış yazılmış olabileceğini gösteriyor; bazı kaynaklar 1866\'yı veriyor.\n\n'
+        'Köşkün dört yanı, ahşap sütunlara oturan revaklarla sarılı; cephesi kalem işiyle bezeli. On penceresi sayesinde bol ışık alıyor, üst pencereleri renkli camlı. Arka kapının önünde fıskiyeli mermer bir havuz var. Havuzun birkaç metre ilerisinde, Osmanlı\'da okçuluk rekorlarının kırıldığı menzilleri belgelemek için dikilen nişan taşlarından ikisi duruyor. Söylenene göre kapının iki yanında ve bahçede, Sultanahmet Meydanı\'ndakilerin aynısı dökme havagazı fenerleri de vardı; bunlar bugün yok.\n\n'
+        'İçerisi rengârenk. Salonun bir köşesinde İtalyan çinileriyle süslü, şömineye benzeyen bir kahve ocağı, öbür köşesinde mermer yalaklı bir çeşme var. Zemin renkli çini döşeli; duvarlar pembe tonlu İtalyan çinisi panolar ve zümrüt yeşili çini bantlarla kaplı. Bir oda, önü parmaklıklı, yatak yapmak için kullanılan şirvana çıkan merdivene açılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Abdülaziz Av Köşkü (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Abd%C3%BClaziz_Av_K%C3%B6%C5%9Fk%C3%BC_%28%C4%B0stanbul%29',
+      ),
+    ],
+  ),
+  'osm-w175520628': UzunHikaye(
+    metin:
+        'Balat\'taki Ahrida Sinagogu, İstanbul\'un en eski sinagogu sayılıyor. İngilizce kaynağa göre yaklaşık 1430\'da tamamlandı ve şehirdeki 26 sinagogun en eskisi; Türkçe kaynak ise onu 15. yüzyılın başlarına tarihliyor. Bugün de İstanbul\'un en geniş kapasiteli sinagogu.\n\n'
+        'Adı, bir göç hikâyesini taşıyor. Sinagogu, bugün Kuzey Makedonya\'da kalan Ohri kentinden İstanbul\'a göç eden Romanyotlar, yani Yunanca konuşan Yahudiler kurdu. Ohri\'nin Yunanca adı Ahrid\'di; sinagog da adını buradan aldı. 1492\'den sonra İber Yarımadası\'ndan Sefarad Yahudileri geldi; Romanyotlar zamanla onların içinde eridi ve Ahrida da bir Sefarad sinagoguna dönüştü.\n\n'
+        'Sinagogun en ünlü parçası, tevası, yani dua kürsüsü. Bir gemi pruvası biçiminde yapılmış. Geleneğe göre bu ya Nuh\'un Gemisi\'ni ya da 1492\'de Sefarad Yahudilerini İspanya\'dan getiren Osmanlı gemilerini temsil ediyor.\n\n'
+        '17. yüzyılın sonundaki bir yangın sinagoga zarar verdi; 1694\'te çıkan bir fermanla yeniden yapıldı. Sonraki bir onarım, üst üste binmiş farklı mimari üslupları ortaya çıkardı. 1992\'de, Sefarad Yahudilerinin Osmanlı topraklarına gelişinin 500. yılı için yenilendi.\n\n'
+        'İki ilginç anısı daha var. Sabetaycılığın kurucusu Sabetay Sevi\'nin İstanbul\'da dua ettiği tek sinagog burası. 1877-1878 Osmanlı-Rus Savaşı sırasında da burada Rus ordularına karşı savaşan Osmanlı askerleri için bir dua töreni yapıldı; İngilizce kaynağa göre törene Sadrazam İbrahim Edhem Paşa da katıldı. Törenin ayrıntıları The Illustrated London News gazetesinde ve L\'Illustration dergisinde yayımlandı.\n\n'
+        'Sinagog, 16 Eylül 1987\'de Kültür Varlıklarını Koruma Yüksek Kurulu kararıyla koruma altına alındı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ahrida Sinagogu',
+        'https://tr.wikipedia.org/wiki/Ahrida_Sinagogu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ahrida Synagogue',
+        'https://en.wikipedia.org/wiki/Ahrida_Synagogue',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
