@@ -449,7 +449,7 @@ void main() {
           ..yuruyus(2340)
           ..ugrama('Gaziantep Kalesi')
           ..ugrama('Bayazhan (Kent Müzesi ve lokanta)')
-          ..oneriTamam('Gaziantep Kalesi');
+          ..kesif('Gaziantep Kalesi', 300);
     final depo = BellekPuanDeposu();
     await ornek.depo!.oku().then((v) => depo.veri = v);
     await uygulama(t, puanDeposu: depo);

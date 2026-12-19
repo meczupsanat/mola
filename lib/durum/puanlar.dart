@@ -17,7 +17,6 @@ class Puanlar extends ChangeNotifier {
   /// 10 metre yürüyüş 1 puan.
   static const metreBasina = 10.0;
   static const ugramaPuani = 50;
-  static const oneriPuani = 200;
 
   int _toplam = 0;
   double _metre = 0;
@@ -97,8 +96,14 @@ class Puanlar extends ChangeNotifier {
     return true;
   }
 
-  /// Önerilen yeri gezip oturduğun yere dönünce.
-  void oneriTamam(String yerAdi) => _ekle(PuanTuru.oneri, yerAdi, oneriPuani);
+  /// Öneri haberinden sonra kalkıp yürüyünce (1. saatte 100, sonra 150).
+  void kalkis(int puan) => _ekle(PuanTuru.kalkis, '', puan);
+
+  /// Haberden sonraki 10 dakika içinde yola çıkınca.
+  void hizliKalkis(int puan) => _ekle(PuanTuru.hizliKalkis, '', puan);
+
+  /// Önerilen yeri seçip orada yeterince kalınca.
+  void kesif(String yerAdi, int puan) => _ekle(PuanTuru.kesif, yerAdi, puan);
 
   void _ekle(PuanTuru tur, String aciklama, int puan) {
     _toplam += puan;
@@ -163,7 +168,9 @@ class Puanlar extends ChangeNotifier {
 bool ayniGun(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
-enum PuanTuru { yuruyus, ugrama, oneri }
+/// [oneri] eski sürümlerin kayıtları okunabilsin diye durur; artık
+/// verilmez.
+enum PuanTuru { yuruyus, ugrama, oneri, kalkis, hizliKalkis, kesif }
 
 class PuanKaydi {
   const PuanKaydi({
@@ -185,6 +192,9 @@ class PuanKaydi {
       'Önerilen yürüyüş: $aciklama',
       'Suggested walk: $aciklama',
     ),
+    PuanTuru.kalkis => dil('Mola yürüyüşü', 'Break walk'),
+    PuanTuru.hizliKalkis => dil('Hemen kalktın', 'Quick start'),
+    PuanTuru.kesif => dil('Keşif: $aciklama', 'Explored: $aciklama'),
   };
   final int puan;
   final DateTime zaman;

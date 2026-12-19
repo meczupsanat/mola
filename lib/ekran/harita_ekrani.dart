@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/listelerim.dart';
 import '../durum/arama_kontrol.dart';
 import '../durum/konum_kontrol.dart';
+import '../durum/hareketsizlik_puani.dart';
 import '../durum/rota_kontrol.dart';
 import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
@@ -281,15 +282,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Son öneri bildirimindeki yerler; dokununca listesi açılır.
   List<Mekan> _oneriler = const [];
 
-  /// Öneri verilen oturuş: önerilen bir yeri gezip buraya dönünce bonus.
-  LatLng? _oneriBaslangici;
-  DateTime? _oneriZamani;
-  String? _gezilenOneri;
-  // Öneriden Keşfet'le rota başlatılınca: hedef, başlangıç ve tahmini süre.
-  Mekan? _oneriRotasi;
-  DateTime? _oneriRotaZamani;
-  int _oneriBeklenenDk = 0;
-  bool _oneridenAyrildi = false;
+  /// Öneri haberinden sonraki yürüyüş ve keşif puanları.
+  final _molaPuani = HareketsizlikPuani();
 
   late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
   (PilotBolge, List<Mekan>)? _radarKarsilama;
@@ -299,9 +293,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   LatLng? _molaCapasi;
   DateTime? _molaBaslangici;
   String? _molaYeri;
-
-  /// Yalnız yürüyüş önerisi (çevrede yer yokken) günde bir kez verilir.
-  String? _yuruyusOnerisiGunu;
 
   DateTime _simdi() => (widget.saat ?? DateTime.now)();
 
@@ -705,7 +696,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
       _ugrandi(m);
     }
-    _oneriDonusu(k, simdi);
+    _molaPuaniKonum(k, simdi);
     _hareketsizlikKontrol();
     _karsilamaKontrol(k, simdi);
     _tasarrufGuncelle();
@@ -792,6 +783,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       final saniye = simdi.difference(z).inMilliseconds / 1000;
       if (saniye > 0 && metre / saniye <= yuruyusHizSiniri) {
         _puanlar.yuruyus(metre);
+        _molaPuani.yuruyus(metre);
       }
     }
     _sonAdim = k;
@@ -801,87 +793,59 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _ugrandi(Mekan m) {
     if (!widget.listelerim.ugrandi(m.id)) return;
     _puanlar.ugrama(m.ad, mekanId: m.id);
-    if (_oneriBaslangici != null && _oneriler.any((o) => o.id == m.id)) {
-      _gezilenOneri = m.ad;
+    if (_molaPuani.suruyor && _oneriler.any((o) => o.id == m.id)) {
       _testNotlari.olay(OlayTuru.oneriyeGidildi, mekanAdi: m.ad);
     }
   }
 
-  /// Önerilen bir yere Keşfet'le rota başlatılınca tahmini gidiş, gezme ve
-  /// dönüş süresi tutulur. Konum kaybolsa da (müze içi, kapanan uygulama)
-  /// bu süre dolunca gidilmiş sayılabilir.
+  /// Önerilerden birine "Beni oraya götür" denince keşif puanı için o yer
+  /// hedef olur.
   void _oneriRotasiBasladi(RotaHedefi hedef) {
-    final bas = _oneriBaslangici;
-    if (bas == null || hedef.mekanId == null || _oneriRotasi != null) return;
+    if (!_molaPuani.suruyor || hedef.mekanId == null) return;
     final m = _oneriler.where((o) => o.id == hedef.mekanId).firstOrNull;
-    if (m == null) return;
-    _oneriRotasi = m;
-    _oneriRotaZamani = _simdi();
-    _oneridenAyrildi = false;
-    _oneriBeklenenDk = oneriBeklenenDakika(bas, m);
+    if (m == null || _molaPuani.hedef?.id == m.id) return;
+    _molaPuani.hedefSecildi(m, _simdi());
     _testNotlari.olay(
       OlayTuru.oneriRotasi,
       mekanAdi: m.ad,
-      dakika: _oneriBeklenenDk,
+      dakika: kalmaDakikasi(m),
     );
   }
 
-  /// Önerilen yeri gezip oturduğun yere dönünce bonus puan.
-  void _oneriDonusu(LatLng k, DateTime simdi) {
-    final bas = _oneriBaslangici;
-    final z = _oneriZamani;
-    if (bas == null || z == null) return;
-    if (simdi.difference(z) > oneriGecerliligi) {
-      _oneriBitti();
-      return;
-    }
-    final uzakta = metreArasi(k, bas) > yerindeCemberi;
-    if (uzakta) {
-      _oneridenAyrildi = true;
-      return;
-    }
-    var gezilen = _gezilenOneri;
-    // Konum yere vardığını gösteremediyse süreye bakılır: tahmini sürenin
-    // en az yarısı kadar uzakta kaldıysa gidilmiş sayılır.
-    final rota = _oneriRotasi;
-    final rz = _oneriRotaZamani;
-    if (gezilen == null && rota != null && rz != null && _oneridenAyrildi) {
-      final dk = simdi.difference(rz).inMinutes;
-      if (dk * 2 >= _oneriBeklenenDk) {
-        gezilen = rota.ad;
-        _testNotlari.olay(
-          OlayTuru.oneriyeGidildiSureden,
-          mekanAdi: rota.ad,
-          dakika: dk,
-        );
+  /// Öneri haberinden sonra yürüyüş ve keşif puanlarını verir.
+  void _molaPuaniKonum(LatLng k, DateTime simdi) {
+    for (final o in _molaPuani.konum(k, simdi)) {
+      switch (o.tur) {
+        case OdulTuru.yuruyus:
+          _puanlar.kalkis(o.puan);
+        case OdulTuru.hizliKalkis:
+          _puanlar.hizliKalkis(o.puan);
+        case OdulTuru.kesif:
+          _puanlar.kesif(o.yerAdi ?? '', o.puan);
+          _testNotlari.olay(OlayTuru.oneriTamam, mekanAdi: o.yerAdi);
       }
-    }
-    if (gezilen == null) return;
-    _oneriBitti();
-    _puanlar.oneriTamam(gezilen);
-    _testNotlari.olay(OlayTuru.oneriTamam, mekanAdi: gezilen);
-    if (mounted && _onPlanda) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          key: const ValueKey('oneri-tamam'),
-          content: Text(
-            dil(
-              'Yürüyüşü tamamladın: ${Puanlar.oneriPuani} puan kazandın.',
-              'Walk complete: you earned ${Puanlar.oneriPuani} points.',
-            ),
-          ),
-        ),
-      );
+      if (mounted && _onPlanda) _oduluGoster(o);
     }
   }
 
-  /// Uzun süre aynı yerde kalınca bir kez kısa bir yürüyüş önerir.
-  void _oneriBitti() {
-    _oneriBaslangici = null;
-    _gezilenOneri = null;
-    _oneriRotasi = null;
-    _oneriRotaZamani = null;
-    _oneridenAyrildi = false;
+  void _oduluGoster(Odul o) {
+    final yazi = switch (o.tur) {
+      OdulTuru.yuruyus => dil(
+        'Kalkıp yürüdün: ${o.puan} puan kazandın.',
+        'You got up and walked: you earned ${o.puan} points.',
+      ),
+      OdulTuru.hizliKalkis => dil(
+        'Hemen kalktığın için ${o.puan} puan daha.',
+        '${o.puan} more points for getting up right away.',
+      ),
+      OdulTuru.kesif => dil(
+        '${o.yerAdi} keşfedildi: ${o.puan} puan kazandın.',
+        'You explored ${o.yerAdi}: you earned ${o.puan} points.',
+      ),
+    };
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(key: ValueKey('odul-${o.tur.name}'), content: Text(yazi)),
+    );
   }
 
   void _hareketsizlikKontrol() {
@@ -906,16 +870,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       hassasiyet: widget.listelerim.hassasiyetler,
       simdi: _simdi(),
     );
-    final gun = gunAnahtari(simdi);
-    // Çevrede yer yoksa yalnız yürüyüş önerisi; o da günde bir kez.
-    if (oneriler.isEmpty && _yuruyusOnerisiGunu == gun) return;
-    if (!_hareketsizlik.haberZamani(simdi)) return;
-    if (oneriler.isEmpty) _yuruyusOnerisiGunu = gun;
+    // 1., 2. ve 3. saatte birer haber; sonra bu oturuşta susulur. Çevrede
+    // yer yoksa yalnız yürüyüş önerilir.
+    final sira = _hareketsizlik.haberSirasi(simdi);
+    if (sira == null) return;
     _oneriSun(
       capa: capa,
       oneriler: oneriler,
       baslik: oneriBasligi(_hareketsizlik.sure(simdi)),
       haber: const ValueKey('oneri-haberi'),
+      sira: sira,
     );
   }
 
@@ -973,15 +937,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     required String baslik,
     required Key haber,
     bool haritaGorunmuyorsaSus = false,
+    int? sira,
   }) {
     final simdi = _simdi();
     setState(() => _oneriler = oneriler);
-    _oneriBaslangici = oneriler.isEmpty ? null : capa;
-    _oneriZamani = simdi;
-    _gezilenOneri = null;
-    _oneriRotasi = null;
-    _oneriRotaZamani = null;
-    _oneridenAyrildi = false;
+    _molaPuani.haberVerildi(capa, simdi, sira: sira);
     if (oneriler.isNotEmpty) {
       _testNotlari.olay(
         OlayTuru.oneriGosterildi,
@@ -1222,8 +1182,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       kok: 'oneri',
       baslik: dil('Kısa bir yürüyüşe ne dersin?', 'How about a short walk?'),
       alt: dil(
-        'Birini gezip buraya dönünce ${Puanlar.oneriPuani} puan kazanırsın.',
-        'Visit one and come back here to earn ${Puanlar.oneriPuani} points.',
+        'Birini seçip orada biraz gezersen '
+            '${HareketsizlikPuani.kesifPuani} puan kazanırsın.',
+        'Pick one and spend a little time there to earn '
+            '${HareketsizlikPuani.kesifPuani} points.',
       ),
       liste: _oneriler,
       capa: capa,

@@ -19,9 +19,13 @@ void main() {
       PuanTuru.yuruyus,
     ]);
     simdi = DateTime(2026, 12, 17, 9);
-    p.oneriTamam('Bayazhan');
-    expect(p.toplam, 263);
-    expect(p.kayitlar.first.yazi, 'Önerilen yürüyüş: Bayazhan');
+    p.kalkis(100);
+    p.hizliKalkis(50);
+    p.kesif('Bayazhan', 300);
+    expect(p.toplam, 63 + 450);
+    expect(p.kayitlar.first.yazi, 'Keşif: Bayazhan');
+    expect(p.kayitlar[1].yazi, 'Hemen kalktın');
+    expect(p.kayitlar[2].yazi, 'Mola yürüyüşü');
   });
 
   test('puanlar kaydedilir ve geri okunur', () async {

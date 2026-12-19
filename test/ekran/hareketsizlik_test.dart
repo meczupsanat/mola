@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mola/durum/hareketsizlik_puani.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
@@ -99,8 +100,8 @@ void main() {
     }
   }
 
-  testWidgets('bir saat oturunca öneriler gelir; birini gezip dönünce '
-      'bonus puan kazanılır', (tester) async {
+  testWidgets('bir saat oturunca öneriler gelir; birini seçip orada '
+      'gezince keşif puanı kazanılır', (tester) async {
     // Öneri 14.00'te oturup 70 dakika sonra gelir; kapılı yerler o
     // saatte açıksa önerilir.
     final beklenen = hareketOnerileri(
@@ -125,6 +126,7 @@ void main() {
     await tester.tap(find.text('Göster'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('oneri-listesi')), findsOneWidget);
+    expect(find.textContaining('300 puan kazanırsın'), findsOneWidget);
     for (final m in beklenen) {
       expect(find.byKey(ValueKey('oneri-${m.id}')), findsOneWidget);
     }
@@ -133,87 +135,73 @@ void main() {
       findsWidgets,
       reason: 'Ücret bilgisi yoksa uydurulmaz, eksik olduğu söylenir.',
     );
-    Navigator.of(tester.element(find.byKey(const ValueKey('oneri-listesi'))))
-        .pop();
-    await tester.pumpAndSettle();
 
-    // İlk öneriye yürü, beş dakika gez, geri dön.
-    final hedef = beklenen.first.konum;
-    final once = puanlar.toplam;
-    await yuru(tester, oturulan, hedef);
-    expect(puanlar.toplam, greaterThan(once), reason: 'yürüyüş puanı');
-    simdi = simdi.add(const Duration(minutes: 6));
-    kaynak.git(hedef);
-    await tester.pump();
-    expect(listelerim.ugradiMi(beklenen.first.id), isTrue);
-    expect(puanlar.kayitlar.any((k) => k.tur == PuanTuru.ugrama), isTrue);
-    await yuru(tester, hedef, oturulan);
-    expect(puanlar.kayitlar.any((k) => k.tur == PuanTuru.oneri), isTrue);
-    expect(puanlar.toplam, greaterThan(once + 250));
-
-    // Puanlarım açılır; ödüller yakında yazar.
-    await tester.pumpAndSettle(const Duration(seconds: 15));
-    await menudenAc(tester, 'puanlarim');
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('puan-toplami')), findsOneWidget);
-    expect(find.text('${puanlar.toplam}'), findsWidgets);
-    expect(find.byKey(const ValueKey('oduller-yakinda')), findsOneWidget);
-  });
-
-  testWidgets('öneriye rota başlatılıp konum yere varmasa da tahmini '
-      'sürenin yarısı dolunca gidilmiş sayılır', (tester) async {
-    // Öneri 14.00'te oturup 70 dakika sonra gelir; kapılı yerler o
-    // saatte açıksa önerilir.
-    final beklenen = hareketOnerileri(
-      oturulan,
-      pilotMekanlar,
-      simdi: DateTime(2026, 12, 16, 15, 10),
-    );
+    // İlk öneriyi seçip "Beni oraya götür".
     final hedef = beklenen.first;
-    final sure = oneriBeklenenDakika(oturulan, hedef);
-
-    await ac(tester, oturulan);
-    await otur(tester, oturulan, 70);
-    await tester.pump(const Duration(seconds: 1));
-    await tester.tap(find.text('Göster'));
-    await tester.pumpAndSettle();
     await tester.tap(find.byKey(ValueKey('oneri-${hedef.id}')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Beni oraya götür'));
     await tester.pumpAndSettle();
     expect(notlar.sayi(OlayTuru.oneriRotasi), 1);
 
-    // Yola çıkar ama konum yere varamaz (müze içi, kapanan uygulama).
-    // Son görülen konum yerin çok uzağında kalır.
-    final yolda = LatLng(oturulan.latitude - 0.002, oturulan.longitude);
-    expect(metreArasi(oturulan, yolda), greaterThan(yerindeCemberi));
+    final once = puanlar.toplam;
+    await yuru(tester, oturulan, hedef.konum);
+    expect(puanlar.toplam, greaterThan(once), reason: 'yürüyüş puanı');
+    // Gezme süresinin üçte biri kadar orada kalır; dönmesi gerekmez.
+    for (var d = 0; d <= kalmaDakikasi(hedef); d += 5) {
+      simdi = simdi.add(const Duration(minutes: 5));
+      kaynak.git(hedef.konum);
+      await tester.pump();
+    }
+    expect(listelerim.ugradiMi(hedef.id), isTrue);
+    expect(puanlar.kayitlar.any((k) => k.tur == PuanTuru.ugrama), isTrue);
+    final kesif = puanlar.kayitlar.where((k) => k.tur == PuanTuru.kesif);
+    expect(kesif, hasLength(1));
+    expect(kesif.single.puan, HareketsizlikPuani.kesifPuani);
+    expect(notlar.sayi(OlayTuru.oneriTamam), 1);
 
-    // Hemen dönerse sayılmaz.
-    await yuru(tester, oturulan, yolda);
-    await yuru(tester, yolda, oturulan);
-    expect(notlar.oneriyeGidilen, 0);
+    // Puanlarım açılır; yeni kurallar ve ödüller yakında yazar.
+    await tester.pumpAndSettle(const Duration(seconds: 15));
+    await menudenAc(tester, 'puanlarim');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('puan-toplami')), findsOneWidget);
+    expect(find.text('${puanlar.toplam}'), findsWidgets);
+    expect(find.textContaining('kalkıp 10 dakika yürüyünce'), findsOneWidget);
+    expect(find.byKey(const ValueKey('oduller-yakinda')), findsOneWidget);
+  });
 
-    // Tahmini sürenin yarısından fazla uzakta kalınca sayılır.
-    await yuru(tester, oturulan, yolda);
-    simdi = simdi.add(Duration(minutes: sure ~/ 2 + 1));
-    await yuru(tester, yolda, oturulan);
-    expect(notlar.sayi(OlayTuru.oneriyeGidildiSureden), 1);
-    expect(notlar.sayi(OlayTuru.oneriyeGidildi), 0);
-    expect(notlar.oneriOrani, 100);
-    expect(puanlar.kayitlar.any((k) => k.tur == PuanTuru.oneri), isTrue);
-    expect(notlar.disaAktar(), contains('süreden 1'));
+  testWidgets('öneri seçmeden hemen kalkıp 10 dakika yürüyen yürüyüş ve '
+      'hızlı kalkış puanı alır', (tester) async {
+    await ac(tester, oturulan);
+    // Haber 60. dakikada gelir; hemen yola çıkar.
+    await otur(tester, oturulan, 60);
+    expect(find.byKey(const ValueKey('oneri-haberi')), findsOneWidget);
+    final once = puanlar.toplam;
+    // Güneye 900 m yürür (yaklaşık 12,5 dakika).
+    final uzak = LatLng(oturulan.latitude - 0.0081, oturulan.longitude);
+    await yuru(tester, oturulan, uzak);
+    final kalkis = puanlar.kayitlar.where((k) => k.tur == PuanTuru.kalkis);
+    expect(kalkis.single.puan, 100);
+    expect(
+      puanlar.kayitlar.where((k) => k.tur == PuanTuru.hizliKalkis).single.puan,
+      50,
+    );
+    expect(puanlar.kayitlar.any((k) => k.tur == PuanTuru.kesif), isFalse);
+    expect(puanlar.toplam, greaterThanOrEqualTo(once + 150));
     await tester.pumpAndSettle(const Duration(seconds: 15));
   });
 
-  testWidgets('arka plandayken tek bildirim gelir; dokununca öneriler açılır', (
-    tester,
-  ) async {
+  testWidgets('arka plandayken saatte bir bildirim gelir; dokununca '
+      'öneriler açılır', (tester) async {
     await ac(tester, oturulan);
     arkaPlan(tester);
-    await otur(tester, oturulan, 130);
+    await otur(tester, oturulan, 100);
     expect(bildirimci.oneriler, hasLength(1));
     expect(bildirimci.oneriler.single, startsWith('1 saattir buradasın'));
     expect(bildirimci.oneriler.single, contains('dk gezilir'));
+    await otur(tester, oturulan, 30);
+    expect(bildirimci.oneriler, hasLength(2));
+    expect(bildirimci.oneriler.last, startsWith('2 saattir buradasın'));
     for (final d in [
       AppLifecycleState.hidden,
       AppLifecycleState.inactive,
@@ -226,20 +214,16 @@ void main() {
     expect(find.byKey(const ValueKey('oneri-listesi')), findsOneWidget);
   });
 
-  testWidgets('çevrede yer yoksa yalnız yürüyüş önerilir, günde bir kez', (
-    tester,
-  ) async {
+  testWidgets('çevrede yer yoksa yalnız yürüyüş önerilir; üç haberden '
+      'sonra o oturuşta susulur', (tester) async {
     await ac(tester, universite);
     arkaPlan(tester);
     await otur(tester, universite, 70);
     expect(bildirimci.oneriler, hasLength(1));
-    expect(bildirimci.oneriler.single, contains('yürüdükçe puan kazanırsın'));
-    // Başka bir yere geçip orada da oturunca aynı gün ikinci kez gelmez.
-    final baska = LatLng(universite.latitude + 0.01, universite.longitude);
-    kaynak.git(baska);
-    await tester.pump();
-    await otur(tester, baska, 70);
-    expect(bildirimci.oneriler, hasLength(1));
+    expect(bildirimci.oneriler.single, contains('10 dakika yürürsen'));
+    await otur(tester, universite, 240);
+    expect(bildirimci.oneriler, hasLength(3));
+    expect(bildirimci.oneriler.last, startsWith('3 saattir buradasın'));
   });
 
   testWidgets('gece öneri gelmez', (tester) async {

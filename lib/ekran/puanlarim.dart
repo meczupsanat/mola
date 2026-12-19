@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../durum/hareketsizlik_puani.dart';
 import '../durum/puanlar.dart';
 import '../servis/kalori.dart';
 import '../servis/mesafe.dart';
@@ -76,11 +77,34 @@ class PuanlarimSayfasi extends StatelessWidget {
                   ),
                 ),
                 _Kural(
-                  ikon: Icons.local_cafe_outlined,
+                  ikon: Icons.directions_run,
                   yazi: dil(
-                    'Önerilen yeri gezip oturduğun yere dönünce '
-                        '${Puanlar.oneriPuani} puan',
-                    '${Puanlar.oneriPuani} points for visiting a suggested place and coming back to where you sat',
+                    'Uzun oturuştan sonra kalkıp 10 dakika yürüyünce '
+                        '${HareketsizlikPuani.yuruyusPuanlari[0]} puan; '
+                        '2. ve 3. saatte '
+                        '${HareketsizlikPuani.yuruyusPuanlari[1]}',
+                    '${HareketsizlikPuani.yuruyusPuanlari[0]} points for '
+                        'getting up and walking 10 minutes after a long '
+                        'sit; ${HareketsizlikPuani.yuruyusPuanlari[1]} '
+                        'at the 2nd and 3rd hour',
+                  ),
+                ),
+                _Kural(
+                  ikon: Icons.bolt,
+                  yazi: dil(
+                    'Haberden sonraki 10 dakikada kalkarsan '
+                        '${HareketsizlikPuani.hizliKalkisPuani} puan daha',
+                    '${HareketsizlikPuani.hizliKalkisPuani} more if you '
+                        'get up within 10 minutes',
+                  ),
+                ),
+                _Kural(
+                  ikon: Icons.explore_outlined,
+                  yazi: dil(
+                    'Önerilen yeri seçip orada gezince '
+                        '${HareketsizlikPuani.kesifPuani} puan',
+                    '${HareketsizlikPuani.kesifPuani} points for picking '
+                        'a suggested place and exploring it',
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -146,6 +170,9 @@ class PuanlarimSayfasi extends StatelessWidget {
     PuanTuru.yuruyus => Icons.directions_walk,
     PuanTuru.ugrama => Icons.check_circle_outline,
     PuanTuru.oneri => Icons.local_cafe_outlined,
+    PuanTuru.kalkis => Icons.directions_run,
+    PuanTuru.hizliKalkis => Icons.bolt,
+    PuanTuru.kesif => Icons.explore_outlined,
   };
 }
 

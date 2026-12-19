@@ -21,23 +21,34 @@ void main() {
   final t0 = DateTime(2026, 12, 16, 14);
 
   group('Hareketsizlik', () {
-    test('bir saat aynı yerde kalınca bir kez haber verir', () {
+    test('1., 2. ve 3. saatte birer haber verir, sonra susar', () {
       final h = Hareketsizlik()..konum(oturulan, t0);
-      expect(h.haberZamani(t0.add(const Duration(minutes: 59))), isFalse);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 59))), isNull);
       // 60 m kıpırdamak yerinden kalkmak sayılmaz.
       h.konum(
         const LatLng(37.00054, 37.38),
         t0.add(const Duration(minutes: 30)),
       );
-      expect(h.haberZamani(t0.add(const Duration(hours: 1))), isTrue);
-      expect(h.haberZamani(t0.add(const Duration(hours: 2))), isFalse);
+      expect(h.haberSirasi(t0.add(const Duration(hours: 1))), 1);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 90))), isNull);
+      expect(h.haberSirasi(t0.add(const Duration(hours: 2))), 2);
+      expect(h.haberSirasi(t0.add(const Duration(hours: 3))), 3);
+      expect(h.haberSirasi(t0.add(const Duration(hours: 4))), isNull);
+      expect(h.haberSirasi(t0.add(const Duration(hours: 6))), isNull);
+    });
+
+    test('telefon uyurken eşikler geçtiyse tek haber verir', () {
+      final h = Hareketsizlik()..konum(oturulan, t0);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 150))), 2);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 170))), isNull);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 180))), 3);
     });
 
     test('yerinden kalkınca sayaç baştan başlar', () {
       final h = Hareketsizlik()..konum(oturulan, t0);
       h.konum(const LatLng(37.002, 37.38), t0.add(const Duration(minutes: 50)));
-      expect(h.haberZamani(t0.add(const Duration(minutes: 70))), isFalse);
-      expect(h.haberZamani(t0.add(const Duration(minutes: 111))), isTrue);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 70))), isNull);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 111))), 1);
     });
   });
 
@@ -115,9 +126,12 @@ void main() {
     expect(
       oneriCumlesi(oturulan, [kale]),
       'Kısa bir yürüyüş iyi gelir. 6 dk ötede Kale var. '
-      'Gezip buraya dönünce puan kazanırsın.',
+      'Gidip gezersen en çok puanı orada kazanırsın.',
     );
-    expect(oneriCumlesi(oturulan, []), contains('yürüdükçe puan kazanırsın'));
+    expect(
+      oneriCumlesi(oturulan, []),
+      contains('10 dakika yürürsen puan kazanırsın'),
+    );
     expect(
       oneriSatiri(oturulan, kale),
       'Kale: 6 dk yürüme · yaklaşık 30 dk gezilir',

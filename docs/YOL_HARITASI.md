@@ -75,6 +75,8 @@ Sonraya kalanlar:
 
 - ✓ Harita ekranının kod olarak parçalara bölünmesi: görsel parçalar (17 Aralık); rota, konum, arama ve Rotam mantığı ayrı denetleyicilere taşındı (19 Aralık). Öneri, hava ve mola mantığı ekranda; bekleme modu ve üç mola işlerinde taşınacak.
 - ✓ Yer verisinin şehir başına dosyalara taşınması
+- ✓ Bekleme modu: 10 dakika kıpırdamayınca GPS kapanır, hareket sensörü uyandırır (19 Aralık)
+- ✓ Hareketsizlik haberi ve puanı (19 Aralık): 1., 2. ve 3. saatte birer haber; 10 dakika yürüyüş 100/150/150, hemen kalkana 50, önerilen yeri seçip gezme süresinin üçte biri kalana 300 (seyir noktası gibi yerlerde gidiş-dönüş süresi). Hikâye yalnız kullanıcı başlatınca çalar.
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü

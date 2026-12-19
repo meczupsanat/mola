@@ -6,9 +6,12 @@ import 'alerjen.dart';
 import 'mesafe.dart';
 import '../dil.dart';
 
-/// Aynı yerde bu kadar kalınca MOLA bir kez kısa bir yürüyüş önerir.
-/// Doğru süre sahada denenerek ayarlanacak.
+/// Aynı yerde bu kadar kalınca MOLA kısa bir yürüyüş önerir; 2. ve 3.
+/// katında yeniden hatırlatır. Doğru süre sahada denenerek ayarlanacak.
 const hareketsizlikEsigi = Duration(hours: 1);
+
+/// Bir oturuşta gönderilen en fazla öneri haberi; sonra o oturuşta susulur.
+const enFazlaHareketsizlikHaberi = 3;
 
 /// Bu çemberin içinde kalan kullanıcı "aynı yerde" sayılır.
 const double yerindeCemberi = 100;
@@ -24,7 +27,7 @@ const double oneriMesafesi = 1500;
 class Hareketsizlik {
   LatLng? _capa;
   DateTime? _bas;
-  bool _haberVerildi = false;
+  int _verilenHaber = 0;
 
   /// Oturulan yer; kullanıcı [yerindeCemberi]'nin dışına çıkınca değişir.
   LatLng? get capa => _capa;
@@ -38,16 +41,24 @@ class Hareketsizlik {
     if (c == null || metreArasi(c, k) > yerindeCemberi) {
       _capa = k;
       _bas = simdi;
-      _haberVerildi = false;
+      _verilenHaber = 0;
     }
   }
 
-  /// Eşik bu oturuşta ilk kez geçildiyse doğru döner; bir oturuşta bir kez.
-  bool haberZamani(DateTime simdi, {Duration esik = hareketsizlikEsigi}) {
-    if (_bas == null || _haberVerildi) return false;
-    if (sure(simdi) < esik) return false;
-    _haberVerildi = true;
-    return true;
+  /// Oturuş 1., 2. ya da 3. saatini yeni doldurduysa o sırayı (1-3) döner;
+  /// değilse null. Telefon uykudayken birden fazla eşik geçtiyse yalnız en
+  /// sonuncusu için bir kez haber verilir. Üçüncüden sonra o oturuşta susar.
+  int? haberSirasi(DateTime simdi, {Duration esik = hareketsizlikEsigi}) {
+    if (_bas == null || _verilenHaber >= enFazlaHareketsizlikHaberi) {
+      return null;
+    }
+    final dolan = sure(simdi).inMinutes ~/ esik.inMinutes;
+    final sira = dolan > enFazlaHareketsizlikHaberi
+        ? enFazlaHareketsizlikHaberi
+        : dolan;
+    if (sira <= _verilenHaber) return null;
+    _verilenHaber = sira;
+    return sira;
   }
 }
 
@@ -162,8 +173,8 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
   );
   if (oneriler.isEmpty) {
     return dil(
-      '$giris Kalkıp biraz dolaş, yürüdükçe puan kazanırsın.',
-      '$giris Get up and wander a bit; you earn points as you walk.',
+      '$giris Kalkıp 10 dakika yürürsen puan kazanırsın.',
+      '$giris Get up and walk for 10 minutes to earn points.',
     );
   }
   final ilk = oneriler.first;
@@ -177,8 +188,11 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
       : '';
   return dil(
     '$giris $dk dk ötede ${ilk.ad} var$ek. '
-        'Gezip buraya dönünce puan kazanırsın.',
-    '$giris ${ilk.ad} is $dk min away$ek. Visit and come back here to earn points.',
+        '${diger > 0 ? 'Birini seçip' : 'Gidip'} gezersen en çok puanı '
+        'orada kazanırsın.',
+    '$giris ${ilk.ad} is $dk min away$ek. '
+        '${diger > 0 ? 'Pick one and explore it' : 'Go and explore it'} '
+        'to earn the most points.',
   );
 }
 

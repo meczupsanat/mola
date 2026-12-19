@@ -101,7 +101,7 @@ class TestNotlari extends ChangeNotifier {
         ' · konumdan ${sayi(OlayTuru.oneriyeGidildi)},'
         ' süreden ${sayi(OlayTuru.oneriyeGidildiSureden)}',
       )
-      ..writeln('- Öneriden başlangıca dönülen: ${sayi(OlayTuru.oneriTamam)}');
+      ..writeln('- Öneride keşif puanı alınan: ${sayi(OlayTuru.oneriTamam)}');
     final kalkislar = _olaylar.where((o) => o.tur == OlayTuru.masadanKalkti);
     if (kalkislar.isNotEmpty) {
       final dk = [for (final k in kalkislar) k.dakika ?? 0];
@@ -251,7 +251,7 @@ enum OlayTuru {
   oneriRotasi('Öneriye rota başlatıldı'),
   oneriyeGidildi('Öneriye gidildi'),
   oneriyeGidildiSureden('Öneriye gidildi (süreden)'),
-  oneriTamam('Öneriden dönüldü');
+  oneriTamam('Öneride keşif tamamlandı');
 
   const OlayTuru(this.etiket);
   final String etiket;
