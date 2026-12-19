@@ -1972,6 +1972,72 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w112619334': UzunHikaye(
+    metin:
+        'İstiklal Caddesi\'nde, Galatasaray\'dan Tünel\'e doğru yürürken solda, iki binanın arasındaki bir kapıdan avluya girilir. Arkada, kırmızı tuğla cepheli St. Antuan Kilisesi durur. İstanbul\'un en büyük ve cemaati en kalabalık Katolik kilisesi; Fransisken tarikatına bağlı ve bugün İtalyan rahipler tarafından yönetiliyor.\n\n'
+        'Kilisenin geçmişi buradan çok daha eskiye, Galata\'ya uzanıyor. Türkçe kaynağa göre rahipler 1230\'da, kurucuları Assisili Aziz Fransua adına Galata civarında bir kilise yaptılar. Bu kilise 1639 ve 1660 yangınlarında iki kez yandı ve her seferinde aynı yerde yeniden kuruldu. Bütün çevresini yutan 1696 yangınından sonra ise Beyoğlu\'na taşındı. Pera\'daki yeni kilise, Aziz Antuan adıyla, Osmanlı sarayında ve devlet hizmetinde çalışan ya da ticaret yapan, çoğu İtalyan ve Fransız Katoliklerle ailelerinin ibadeti için yapıldı. Türkçe kaynak bu kilisenin kutsanmasını 1724, İngilizce kaynak yapımını 1725 olarak veriyor.\n\n'
+        'Bugünkü yapı, eskisinin yerine 1906 ile 1912 arasında, yine şehrin İtalyan cemaati tarafından yaptırıldı. İngilizce kaynağa göre çoğu Ceneviz ve Venedik kökenli olan bu cemaat, 20. yüzyılın başında 40.000 kişi kadardı. Mimarı İstanbul doğumlu Levanten Giulio Mongeri; Maçka Palas\'ı, Karaköy Palas\'ı ve Ankara\'daki ilk İş Bankası genel müdürlüğü binasını da o tasarladı. Kilise Venedik Gotik üslubunda, betonarme, 20x50 metre ölçülerinde ve Latin haçı planında. Rahipler yeni kiliselerine, Aziz Antuan\'ın naaşının Padova Bazilikası\'na taşınmasının yıldönümü olan 15 Şubat 1912\'de geçtiler. Kilisenin iki yanındaki St. Antoine Apartmanları, kiliseye gelir sağlamak için yapıldı.\n\n'
+        'Bu kilisenin en sevilen hikâyesi bir papaya ait. Sonradan Papa XXIII. Ioannes olacak din adamı, Vatikan\'ın Türkiye büyükelçisiyken burada 10 yıl vaaz verdi. Türkçeyi akıcı konuşması ve İstanbul\'a duyduğu sevgiyi sık sık dile getirmesi yüzünden "Türk Papa" diye anılır. Avludaki heykel onun.\n\n'
+        'İngilizce kaynak, 2016\'dan beri kilisenin arazisiyle ilgili bir hukuk kavgası sürdüğünü de yazıyor: arazi sahiplerinden vekâlet aldığı söylenen bir kişi araziyi satmaya kalkmış, Vatikan adına hareket eden avukatlar satışı engellemek için adım atmıştı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: St. Antuan Katolik Kilisesi',
+        'https://tr.wikipedia.org/wiki/St._Antuan_Katolik_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saint Anthony of Padua, Istanbul',
+        'https://en.wikipedia.org/wiki/Church_of_Saint_Anthony_of_Padua%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-w51814119': UzunHikaye(
+    metin:
+        'Göztepe 60. Yıl Parkı, Kadıköy\'de, kuzeyde Bağdat Caddesi ile güneyde Operatör Cemil Topuzlu Caddesi arasında uzanan büyük bir yeşil alan. 80.475 metrekarelik park 2005\'te açıldı, 2013\'te yenilenip aynı yıl yeniden hizmete girdi. Caddebostan sahiline 150 metre, Marmaray Göztepe İstasyonu\'na 10 dakika yürüme uzaklığında.\n\n'
+        'Parkın iki yüzü var. Bağdat Caddesi\'ne bakan kuzey kesim, farklı simetrik biçimlerde budanmış şimşirlerle barok bahçe tarzında düzenlenmiş. Sahile bakan güney kesimde ise çoğu gül ve laleden oluşan çiçek bahçeleri var; gül bahçesi tek başına 8.600 metrekare. Parkta biyolojik bir gölet, kuru havuz, iki çocuk oyun alanı ve egzersiz alanı da bulunuyor.\n\n'
+        'Ağaçlar da sayılmış. 2017\'deki bir çalışmaya göre parkta 998 ağaç var ve en çok bulunan tür güney manolyası. İncelenen 855 ağacın 518\'i iyi, 270\'i orta, 67\'si kötü durumdaydı.\n\n'
+        'Bu parkın bir de mücadele hikâyesi var. Eylül 2005\'te dönemin İBB yönetimi parka cami yapılmasına karar verince, yeşil alanın korunması gerekçesiyle protestolar ve imza kampanyası başladı. Tepkiye Mimarlar Odası, Şehir Plancıları Odası, Kadıköy Belediyesi, Kadıköy Kent Konseyi ve başka kuruluşlar da katıldı. Karar Mart 2007\'de İstanbul 5. İdare Mahkemesi tarafından iptal edildi; 2011\'de İBB Meclisi alanın park ve dinlenme alanı olarak kalmasına karar verdi.\n\n'
+        'Mart 2024\'te parkın içinde Kemal Sunal Müzesi açıldı. Böylece parka, Kemal Sunal\'a adanmış bir müze de eklenmiş oldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Göztepe 60. Yıl Parkı',
+        'https://tr.wikipedia.org/wiki/G%C3%B6ztepe_60._Y%C4%B1l_Park%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Göztepe 60. Year Park',
+        'https://en.wikipedia.org/wiki/G%C3%B6ztepe_60._Year_Park',
+      ),
+    ],
+  ),
+  'osm-w330900993': UzunHikaye(
+    metin:
+        'Kocamustafapaşa\'daki Ramazan Efendi Camii\'ni 1585\'te Mimar Sinan yaptı. Sinan\'ın ustalık döneminin yapılarından biri; küçük ölçekli, sade ama simetrik planlı bir mahalle camisi. Kaynak onu, klasik Osmanlı mimarisinin anıtsal olmayan ama işlevsel ibadet yerlerine örnek gösteriyor.\n\n'
+        'Caminin birkaç adı var: Hüsrev Çelebi Camii ve Bezirganbaşı Camii diye de anılıyor. Ramazan Efendi adı ise buradaki tekkenin şeyhinden geliyor. Ramazan Efendi, 16. yüzyılda İstanbul\'da irşad faaliyeti yürüten Halvetî mutasavvıflardan biriydi; cami ve çevresinde kurduğu zaviye, dönemin önemli tasavvuf yapıları arasındaydı. Bugün giriş kapısının solunda, yapıya bitişik türbesinde yatıyor.\n\n'
+        'Kaynağa göre Dede Efendi de caminin onarımına destek vermiş.\n\n'
+        'Avluya aynı caddeden iki kapıyla girilir. İçeride duvarla çevrili geniş bir bahçe, yaşlı ağaçlar, arkada bir mezarlık ve ortasında dört sütunlu bir çatının örttüğü dikdörtgen bir şadırvan var. Tek minareli, kırma çatılı yapının içinde mermer mihrap ve minberi çevreleyen değerli çiniler göze çarpıyor. Döşeme ve tavan ahşap; tavan kare desenli ve boyalı. Mihrabın iki yanında dev mumlar, ortada bir topaç avize var. Hemen yakınında Sümbül Efendi Camii bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ramazan Efendi Camii',
+        'https://tr.wikipedia.org/wiki/Ramazan_Efendi_Camii',
+      ),
+    ],
+  ),
+  'osm-w103339340': UzunHikaye(
+    metin:
+        'Eski Şark Eserleri Müzesi, İstanbul Arkeoloji Müzeleri\'nin bir parçası ve ana binanın tam karşısında duruyor. Binanın kendisinin de bir hikâyesi var: burası, Osman Hamdi Bey\'in yaptırdığı ve 1883\'te Alexandre Vallaury\'nin tasarladığı Sanâyi-i Nefîse Mektebi, yani Osmanlı\'nın güzel sanatlar okuluydu. Okul 1916\'da başka yere taşındı.\n\n'
+        'Bina boşalınca Müzeler Müdürlüğü\'ne verildi. Müzenin o zamanki müdürü Halil Ethem Eldem, Yakın Doğu\'nun kadim kültürlerine ait eserlerin Yunan, Roma ve Bizans eserlerinden ayrı sergilenmesi gerektiğini düşündü ve binayı Eski Şark Eserleri Müzesi olarak düzenletti. Bu iş için Alman asurolog Eckhard Unger davet edildi. Unger 1917-1919 ve 1932-1935 yıllarında İstanbul\'da çalıştı, sergiyi 1935\'te tamamladı ve eserler üzerine bir dizi yayın yaptı.\n\n'
+        'Müzede Helenistik çağ öncesi Anadolu ve Mezopotamya\'nın, İslam öncesi Mısır\'ın ve Arap Yarımadası\'nın eserleri var. Urartu ve Arami eserleri ile çivi yazılı belgelere ayrılmış bölümler de bulunuyor. Eserlerin çoğu, 19. yüzyılın sonunda başlayıp I. Dünya Savaşı\'na kadar süren Osmanlı dönemi kazılarında çıkarılıp İstanbul\'a getirildi.\n\n'
+        'Müze II. Dünya Savaşı\'nda korunmak için boşaltıldı, sonra Osman Sümer tarafından Unger\'in ilkelerine göre yeniden düzenlendi. 1963\'te büyük bir düzenlemeden geçti ve 1974\'te yeniden açıldı. Son bakım ve onarımdan sonra 8 Eylül 2000\'de bugünkü görünümüne kavuştu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Eski Şark Eserleri Müzesi',
+        'https://tr.wikipedia.org/wiki/Eski_%C5%9Eark_Eserleri_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Museum of the Ancient Orient',
+        'https://en.wikipedia.org/wiki/Museum_of_the_Ancient_Orient',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
