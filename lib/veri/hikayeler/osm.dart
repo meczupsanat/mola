@@ -1243,6 +1243,71 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-r7568501': UzunHikaye(
+    metin:
+        'İstanbul Üniversitesi\'nde, Türkiye\'nin ilk edebiyat yüksekokulunun devamı olan fakülte var: İstanbul Üniversitesi Edebiyat Fakültesi.\n\n'
+        'Fakültenin kökü Osmanlı\'nın üniversite kurma denemelerine gidiyor. Darülfünun\'un programında "Hikmet ve Edebiyat" adıyla bir bölüm vardı, ama bölüm faaliyete geçmeden 1873\'te kapandı. Bir yıl sonra açılan Darülfünun-ı Sultani\'nin üç bölümünden biri Edebiyat-ı Aliye Mektebi\'ydi; bugünkü fakültenin çekirdeği bu okul. 15 Ağustos 1900\'deki düzenlemeyle Darülfünun-ı Şahane adını alan üniversitede bir Edebiyat Fakültesi de açıldı.\n\n'
+        'Fakültenin tarihinde ilginç bir an var. 1922\'de fakültenin öğrencileri ve öğretim üyesi şair Yahya Kemal Beyatlı, Mustafa Kemal\'e fahri profesörlük verilmesini önerdi. Öneri 13 Kasım 1922\'deki fakülte kurulunda kabul edildi.\n\n'
+        '1933\'te çıkan bir kanunla İstanbul Darülfünunu\'nun adı İstanbul Üniversitesi oldu ve Edebiyat Fakültesi bugünkü haliyle 1 Ağustos 1933\'te çalışmaya başladı.\n\n'
+        'Fakültenin dekanları arasında Türk düşünce ve bilim hayatının birçok tanınmış ismi var: İsmail Hakkı Baltacıoğlu, Mehmet Fuad Köprülü, Mazhar Şevket İpşiroğlu, Arif Müfid Mansel ve Nurhan Atasoy bunlardan bazıları. Fakültede bugün Türk dili ve edebiyatından tarihe, coğrafyadan Arap, Fars, Urdu, Çin ve Kore dillerine kadar birçok bölüm var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Üniversitesi Edebiyat Fakültesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_%C3%9Cniversitesi_Edebiyat_Fak%C3%BCltesi',
+      ),
+    ],
+  ),
+  'osm-w403116671': UzunHikaye(
+    metin:
+        'Kandilli\'de, Boğaz\'ın Anadolu yakasında, denize doğru uzanan bir burnun tepesinde bir saray duruyor: Adile Sultan Sarayı. Odalarından Marmara\'dan Karadeniz\'e kadar Boğaz\'ın neredeyse tamamı görülüyor.\n\n'
+        'Saray, Sultan II. Mahmud\'un kızı, Abdülmecid ve Abdülaziz\'in kız kardeşi Adile Sultan için yapıldı. Adile Sultan, divanı olan tek Osmanlı kadın hanedan şairi olarak anılıyor. 1856\'da Abdülmecid bu yerdeki eski bir köşkü ona armağan etti. Sonra Abdülaziz, saray mimarı Sarkis Balyan\'a yeni bir saray yaptırdı. 55 odalı saray 17 bin metrekarelik bir arazinin üzerine kuruldu.\n\n'
+        'Adile Sultan burada, eşi Sadrazam Mehmed Ali Paşa\'nın 1868\'deki ölümüne kadar yaşadı. Sonra çok cömert bir karar verdi: sarayını, ölümünden sonra bir kız okulu olarak kullanılması şartıyla devlete bağışladı. Adile Sultan 1899\'da öldü.\n\n'
+        'Birinci Dünya Savaşı sırasında saray kısa bir süre Harbiye Nezareti\'nin elinde kaldı. 1916\'da Adile Sultan\'ın isteği gerçekleşti ve bina bir kız ortaokulu oldu; ilk öğrenciler 1920\'de mezun oldu. 1931\'de okul Kandilli Kız Lisesi adını aldı. 1968\'de okul yeni bir binaya taşınınca saray okulun yurdu oldu.\n\n'
+        '1986\'da bir kısa devre yüzünden çıkan yangında saray temellerine kadar yandı. Okulun eski öğrencileri bir vakıf kurup yeniden yapımı için para topladı. Çalışmalar 1996\'da başladı ama bağışlar yetmeyince defalarca durdu. Sakıp Sabancı\'nın ve İstanbul Valisi Muammer Güler\'in bağışlarıyla devam edildi; Sabancıların bir başka bağışıyla tamamlandı. On yıl süren yeniden yapım bitti ve saray 28 Haziran 2007\'de bir kültür merkezi olarak yeniden açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Adile Sultan Sarayı',
+        'https://tr.wikipedia.org/wiki/Adile_Sultan_Saray%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Adile Sultan Palace',
+        'https://en.wikipedia.org/wiki/Adile_Sultan_Palace',
+      ),
+    ],
+  ),
+  'osm-w206855035': UzunHikaye(
+    metin:
+        'Taksim Meydanı\'nın hemen yanında, Meşelik Sokağı\'nda, iki çan kulesi ve büyük bir kubbesi olan bir kilise yükseliyor: Aya Triada, yani Kutsal Üçlü Rum Ortodoks Kilisesi. Bugün İstanbul\'un en büyük Rum Ortodoks kilisesi sayılıyor.\n\n'
+        'Kilisenin yerinde önce bir Rum mezarlığı ve hastanesi vardı. Rum mimar P. Kampanaki\'nin tasarladığı kilisenin inşaatı 13 Ağustos 1876\'da başladı ve 14 Eylül 1880\'de tamamlandı.\n\n'
+        'Bu kilisenin önemli bir ilki var: Aya Triada, 1453\'ten sonra İstanbul\'da yapılmasına izin verilen ilk kubbeli kilise. Kubbe gibi mimari öğelere ancak 1839\'da başlayan Tanzimat döneminde, azınlıklara yönelik kısıtlamalar gevşeyince izin verildi.\n\n'
+        'Kilise neobarok üslupta, bazilika öğeleriyle yapıldı. İkiz çan kuleleri, büyük kubbesi ve neogotik cephesi onu sıra dışı kılıyor. İçerideki resimler ve süslemeler ressam Sakellarios Megaklis\'in, mermer işleri ise heykeltıraş Alexandros Krikelis\'in eseri. Avluda bir ayazma ve sosyal hizmet binaları da var. Kilisenin arazisinde Zapyon Rum Lisesi bugün de eğitim veriyor.\n\n'
+        'Kilise zor günler de gördü. 6-7 Eylül 1955 olaylarında saldırıya uğradı, yağmalandı ve kundaklanmak istendi ama ayakta kaldı. Yıllar sonra yapılan bağışlarla onarıldı. Bugün yaklaşık 150 kişilik bir cemaat burada ibadet ediyor.\n\n'
+        'İstiklal Caddesi\'nin öbür yanında Taksim Camii duruyor; ikisi bu meydanın iki ayrı yüzünü yan yana gösteriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Hagia Triada Church, Istanbul',
+        'https://en.wikipedia.org/wiki/Hagia_Triada_Church%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-w1212990939': UzunHikaye(
+    metin:
+        'Yeşilköy\'de, İstanbul\'un en yeni kiliselerinden biri duruyor: Mor Efrem Süryani Kadim Ortodoks Kilisesi. 8 Ekim 2023\'te açılan bu kilise, Türkiye Cumhuriyeti\'nin kuruluşundan bu yana Türkiye\'de inşa edilen ilk kilise.\n\n'
+        'Kilise, adını Süryani Aziz Efrem\'den alıyor.\n\n'
+        'Kilisenin yapılması on yıl sürdü; bunun yedi yılı resmî işlemlerle geçti. 2009\'da dönemin Başbakanı Recep Tayyip Erdoğan, İstanbul Büyükşehir Belediyesi\'nden kilise için yer bulmasını istedi. Belediye, 1950\'den beri devlete ait olan ve 1996\'dan beri kullanılmayan Yeşilköy Latin Katolik Mezarlığı\'nın arazisini ayırdı. Kilise mezarların üzerine değil, mezarlığın önündeki boş alana yapıldı. Temeli 3 Ağustos 2019\'da atıldı. İnşaat Mart 2023\'te bitti, ama açılış 6 Şubat 2023 depremleri yüzünden ertelendi.\n\n'
+        'İstanbul\'da yaşayan Süryanilerin çoğu Süryani Ortodoks Kilisesi\'ne bağlı. 20. yüzyıl boyunca Tur Abdin bölgesinden İstanbul\'a sürekli bir göç oldu. Mor Efrem, şehirde yaşayan yaklaşık 17 bin Süryani için yapılan ikinci kilise.\n\n'
+        'Beş katlı kilise 750 kişi alabiliyor. Yaklaşık 4 milyon dolarlık inşaat masrafı Süryani cemaatinin bağışlarıyla karşılandı. Mimarisi Mardin\'deki Süryani kiliselerinden ve manastırlarından esinlenmiş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mor Efrem Süryani Kilisesi',
+        'https://tr.wikipedia.org/wiki/Mor_Efrem_S%C3%BCryani_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mor Ephrem Syriac Orthodox Church',
+        'https://en.wikipedia.org/wiki/Mor_Ephrem_Syriac_Orthodox_Church',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
