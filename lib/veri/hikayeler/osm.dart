@@ -1118,6 +1118,72 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w330902180': UzunHikaye(
+    metin:
+        'Cağaloğlu\'nda, Babıali binasının, yani bugünkü İstanbul Valiliği\'nin önünde, Ankara Caddesi\'nde küçük bir mescit var: Nallı Mescit, diğer adlarıyla Vilayet Camii, Babıali Mescidi ya da İmam Ali Mescidi.\n\n'
+        'Adını minaresindeki kabartmalardan alıyor: minarenin kaidesinde nal biçiminde izler var, halk da bu yüzden ona "Nallı" demiş.\n\n'
+        'Mescidin kökü Fatih Sultan Mehmed dönemine gidiyor. Kayıtlara göre onu, âlim, şair ve mutasavvıf Akşemseddin\'in akrabası İmam Ali Efendi yaptırdı. İmam Ali Efendi\'nin mezarı yakındaki Cevdet Paşa Kütüphanesi binasının arkasında. Mescit, Hekimoğlu Ali Paşa\'nın kardeşi Feyzullah Efendi minber yaptırınca camiye dönüştü.\n\n'
+        'Yapı 19. yüzyıldaki Babıali Yangını\'nda yandı. Kitabesine göre 1869\'da yeniden yapıldı, 1902\'de bir kez daha onarıldı. Mescit eskiden Babıali binasının avlusunun içinde kalıyordu; Marmaray inşaatı sırasında Ankara Caddesi\'nin trafiği azalınca daha görünür hale geldi.\n\n'
+        'Mescit 8,5 metreye 8,5 metre kare planlı, yaklaşık bir metre kalınlığında duvarları olan küçük bir yapı. Üslubu seçmeci; Hint ve İran mimarisini hatırlatan ayrıntılar taşıyor. Bugün kırmızı ve beyaza boyalı, ama özgün rengi sarı ve bejdi.\n\n'
+        'İçeride ahşap minbere bakın: beyaz zemin üzerine altın yaldızla vurgulanmış bitki motifleri var ve külahı Doğu etkisini yansıtan sivri bir soğan kubbe biçiminde.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Nallı Mescid',
+        'https://tr.wikipedia.org/wiki/Nall%C4%B1_Mescid',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Nallı Masjid',
+        'https://en.wikipedia.org/wiki/Nall%C4%B1_Masjid',
+      ),
+    ],
+  ),
+  'osm-w1320333141': UzunHikaye(
+    metin:
+        'Zeytinburnu\'nda, surların Mevlanakapı\'sından çıkınca caddenin karşısında, eski bir mezarlığın içinde sarıya boyalı ahşap çatılı bir cami duruyor: Merkez Efendi Camii. Burası, her yıl dağıtılan ünlü mesir macununun yaratıcısı sayılan bir hekim ve şeyhin yeri.\n\n'
+        'Merkez Efendi 1463\'te Denizli\'de doğdu. İstanbul medreselerinde okudu, müderrislik yaptı ve Halveti tarikatının Sünbüli kolunun şeyhi Sünbül Efendi\'ye bağlandı; onun ölümünden sonra yerine şeyh oldu. Türbesindeki kitabelere göre Kanuni Sultan Süleyman\'la sefere giden bir gazi, aynı zamanda hekim, din ve tasavvuf âlimiydi.\n\n'
+        'Mesir macununun hikâyesi bir şifa hikâyesi. Anlatılana göre Hafsa Valide Sultan hastalanınca Merkez Efendi 41 çeşit baharattan bir macun hazırladı. Valide Sultan bu macunla iyileşti ve macunun herkese dağıtılmasını istedi. Merkez Efendi 22 Mart günü, zaviyenin yanındaki Sultan Camii\'nin minarelerinden ve kubbelerinden macunu halka saçtı. Bu gelenek bugün de sürüyor: her yıl 22 Mart\'ta Manisa\'da Mesir Macunu Şenliği yapılıyor.\n\n'
+        'Camiyi Yavuz Sultan Selim\'in kızı Şah Sultan, Merkez Efendi için yaptırdı. Avlu kapısının üstündeki yeşil kitabede 1514 tarihi ve 1580\'deki ikinci imarın tarihi var; II. Mahmud 1837\'de camiyi yeniletti.\n\n'
+        'Avluda Merkez Efendi\'nin türbesini ziyaret edin. Türbenin hemen arkasında, 15-20 basamakla inilen çilehane var: bir kuyunun üzerine oturtulmuş, küçük bir kapısı ve penceresi olan bir baraka. Etrafını, içinde kırmızı balıkların yüzdüğü bir havuz çeviriyor. 200 metre ötedeki külliye hamamında, Merkez Efendi\'nin burada yıkandığı yazılı.\n\n'
+        'Çevredeki mezarlıkta birçok tanınmış isim yatıyor: yazar Halide Edib Adıvar, Atatürk\'ün hafızı Yaşar Okur, Sabahattin Eyüboğlu ve Abdullah Cevdet bunlardan bazıları.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Merkez Efendi Camii',
+        'https://tr.wikipedia.org/wiki/Merkez_Efendi_Camii',
+      ),
+    ],
+  ),
+  'osm-n4763681623': UzunHikaye(
+    metin:
+        'İstanbul Üniversitesi\'ne bağlı olarak, Türkiye\'nin en eski botanik bahçesi var: İstanbul Üniversitesi Alfred Heilbronn Botanik Bahçesi.\n\n'
+        'Bahçenin hikâyesi bir sürgünle başlıyor. Alman botanikçi Alfred Heilbronn, Nazi Almanyası\'ndan kaçıp Türkiye\'ye geldi. İstanbul Üniversitesi\'nde bir botanik bahçesi kurmak istiyordu; çalışmalarını 1934\'te hızlandırdı. Ona destek veren botanikçi Leo Brauner, Alman bahçe uzmanı W. Stephan ve öteki uzmanlarla birlikte bahçe 1935\'te açıldı. Kurucular bahçenin Avrupa\'daki örnekler gibi olması için çok uğraştı ve Türkiye florasının zenginliğinden yararlanmak için Anadolu\'ya birçok bilimsel gezi düzenledi. Aynı yıl bahçenin ilk tohum kataloğunu yayımladılar.\n\n'
+        'Bahçeye kurucusu Heilbronn\'un adı 2003\'te verildi. Yaklaşık 15 bin metrekarelik alanda ağaç, çalı, otsu, tropik ve subtropik olmak üzere 5000\'den fazla bitki olduğu bildiriliyor. Çok sayıda endemik bitki türü de burada. Bahçede bir herbaryum, bir tohum bankası, bir botanik kütüphanesi ve laboratuvarlar var; nesli tehlike altındaki bitkileri doğaya geri kazandırmak için çalışmalar yapılıyor. Bahçe 1955\'te sit alanı ilan edildi.\n\n'
+        'Bahçenin geleceği bir dönem tartışma konusu oldu. 2013\'ten sonra alanın Diyanet İşleri Başkanlığı\'na devredilmek istenmesi tartışma yarattı. 2018\'de üniversite, bahçenin eğitim ve bilim amaçlı kullanılmaya devam edeceğini açıkladı. Sinema tarihçisi Oğuz Makal 2014\'te bahçe hakkında bir belgesel çekti.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Üniversitesi Alfred Heilbronn Botanik Bahçesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_%C3%9Cniversitesi_Alfred_Heilbronn_Botanik_Bah%C3%A7esi',
+      ),
+    ],
+  ),
+  'osm-w26970150': UzunHikaye(
+    metin:
+        'Dolmabahçe ile Nişantaşı, Maçka ve Harbiye arasındaki vadide yeşil bir şerit uzanıyor: Maçka Demokrasi Parkı. Gün batımında ve karlı günlerde fotoğrafçıların sık uğradığı bir yer.\n\n'
+        'Vadi bir zamanlar Dolmabahçe Sarayı\'nın bahçelerinin bir parçasıydı; 19. yüzyılın ortasında saraydan ayrılıp mesire yeri oldu. O dönemde sık ağaçlı, küçük kulübelerle süslü, yanından dere akan bir vadi olarak anlatılıyor. Burada at sürüldüğü, piknik yapıldığı ve derede kayık gezileri düzenlendiği biliniyor. Bugünkü Teşvikiye Camii\'nin bulunduğu yerdeki konaklara gelenler bu vadiden geçer, mola verir, dereden su içerdi.\n\n'
+        '"Maçka" adı İngilizce kaynaklara göre, 1461\'de Fatih Sultan Mehmed\'in Karadeniz bölgesini almasından kısa süre sonra İstanbul\'a gönderilen Karadenizlilere gönderme yapıyor.\n\n'
+        '1970\'lerde vadi evsizlerin barındığı, insanların geceleri geçmekten korktuğu bir yer olmuştu. Halkın şikâyetleri üzerine kulübeler yıkıldı. 1990\'ların başında halk arasında "aşk parkı" denen bu ormanlık alan 1993\'te düzenlendi ve adına "Demokrasi" kelimesi eklendi. Park ile Beyoğlu Evlendirme Dairesi arasına bir teleferik yapıldı.\n\n'
+        'Bugün parkta dokuz yapay havuz, küçük bir yapay ada, çocuk oyun alanları ve spor aletleri var. Ihlamur, kestane, meşe, çınar ve dişbudak gibi ağaçların yanında yüzlerce çeşit bitki yetişiyor. Çevresinde Cemal Reşit Rey Konser Salonu, Lütfi Kırdar Kongre Merkezi, Cemil Topuzlu Açıkhava Tiyatrosu ve İTÜ\'nün Maçka Silahhanesi yerleşkesi gibi yapılar sıralanıyor.\n\n'
+        '10 Aralık 2016\'da parkta bir intihar saldırısı yapıldı; dört polis ve bir sivil hayatını kaybetti.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Maçka Demokrasi Parkı',
+        'https://tr.wikipedia.org/wiki/Ma%C3%A7ka_Demokrasi_Park%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Maçka Park',
+        'https://en.wikipedia.org/wiki/Ma%C3%A7ka_Park',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
