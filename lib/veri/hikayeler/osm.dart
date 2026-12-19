@@ -568,4 +568,170 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w329087345': UzunHikaye(
+    metin:
+        'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
+        'Burası bir zamanlar Aziz Andreas Manastırı\'ydı. Manastırın ne zaman kurulduğu bilinmiyor, ama içinde bulunan 6. yüzyıldan kalma sütun başlıkları, burada o dönemde bir ibadet yeri olduğunu gösteriyor. Bu yüzden İstanbul\'da temeli 6. yüzyıla uzanan az sayıdaki kiliseden biri sayılıyor. Manastır, ikonaların yasaklandığı ikonoklazma döneminde ağır hasar gördü. 1284 dolaylarında İmparator VIII. Mikhail\'in yeğeni Prenses Theodora Raulaina manastırı ve kiliseyi yeniden yaptırdı; ömrünün son on beş yılını burada geçirdi ve burada gömüldü.\n\n'
+        '1486\'da, II. Bayezid döneminde, Sadrazam Koca Mustafa Paşa yapıyı camiye çevirdi. Caminin çevresine Halvetî tarikatına bağlı bir tekke ve medrese yapıldı. Bu tekkenin ünlü şeyhi Yusuf Sümbül Sinan Efendi, Halvetîliğin Sümbülîye kolunun kurucusuydu. 1493\'te öldü ve türbesi cami avlusunda. Caminin halk arasındaki adı ondan geliyor.\n\n'
+        'Avlunun en ilginç köşesi bir efsaneye ait. Avluda, küçük yuvarlak bir yapının içinde, yıllar önce kurumuş ama hâlâ ayakta duran bir servi ağacı ve ona asılı bir zincir var. Anlatılana göre birbirine zıt şeyler iddia eden iki kişi zincirin altına gelirdi; zincir sallanır ve doğruyu söyleyene değerdi. Bu, caminin Bizans kökenli birçok halk hikâyesinden biri.\n\n'
+        'Avluda ayrıca Sümbül Efendi Türbesi ile şadırvan arasında, koruma altına alınmış beş yüz yıllık bir servi ve yanında beyaz mermer sütundan bir çeşme var. Zincirin asılı olduğu o kuru serviyi bulun. Bizans\'tan kalma bir manastırın avlusunda, bir Osmanlı tekkesinin efsanesi hâlâ asılı duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sümbül Efendi Camii',
+        'https://tr.wikipedia.org/wiki/S%C3%BCmb%C3%BCl_Efendi_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Koca Mustafa Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Koca_Mustafa_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-n1352425761': UzunHikaye(
+    metin:
+        'Haliç\'in kuzey kıyısında, bir parkın içinde, Türkiye\'nin ve çevresinin en ünlü yapıları birkaç adımda gezilebilecek kadar küçülmüş hâlde duruyor. Miniatürk, dünyanın en büyük minyatür parklarından biri.\n\n'
+        'Parkın temeli 30 Haziran 2001\'de atıldı ve park 2 Mayıs 2003\'te ziyarete açıldı. Sloganı "Büyük ülkenin küçük bir modeli". Toplam alanı 60.000 metrekare; maketlerin bulunduğu alan yaklaşık 15.000 metrekare. Parkta göller ve küçük su yolları da var.\n\n'
+        'Maketler 1/25 oranında küçültülmüş. Türkçe kaynaklar 137, İngilizce kaynaklar 135 maketten söz ediyor. Bunlar Hitit, Antik Yunan, Roma, Bizans, Selçuklu, Osmanlı ve Cumhuriyet dönemlerinin yapıları. Eserlerin yaklaşık 60\'ı İstanbul\'dan, 63\'ü Anadolu\'dan, 13\'ü ise bugün Türkiye sınırları dışında kalan eski Osmanlı topraklarından. Parkta bugün artık var olmayan yapılar da var: Antik çağın yedi harikasından Efes\'teki Artemis Tapınağı ve Halikarnas Mozolesi, yorumlanarak yeniden canlandırılmış.\n\n'
+        'Maketler seçilirken bilinirlik, dönemini temsil etme ve maketinin yapılabilmesi ölçüt olarak alındı. Miniatürk, Türkiye\'de sesli rehber sisteminin ilk uygulandığı yer. Her maketin yanındaki bilgi kartlarından ve mobil uygulamadan eser hakkında dokuz dilde bilgi alınabiliyor. Park, İstanbul Büyükşehir Belediyesi tarafından işletiliyor ve özellikle okulların sevdiği bir gezi yeri.\n\n'
+        'Maketlerin arasında dolaşırken gerçeğini gördüğünüz bir yapıyı bulun ve iki hâlini karşılaştırın. Koca bir yapının birkaç adımda dolaşılabilecek kadar küçüldüğünü görmek, gerçeğinin büyüklüğünü daha iyi anlamanızı sağlıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Miniatürk',
+        'https://tr.wikipedia.org/wiki/Miniat%C3%BCrk',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Miniatürk',
+        'https://en.wikipedia.org/wiki/Miniat%C3%BCrk',
+      ),
+    ],
+  ),
+  'osm-n3386270532': UzunHikaye(
+    metin:
+        'Beyoğlu\'nda, Galatasaray Lisesi\'nin yanında küçük bir müze var. Galatasaray Müzesi, Türkiye\'nin ilk spor müzesi sayılıyor; ama hikâyesi bir okulla ve bir mamutla başlıyor.\n\n'
+        '1868\'de Galatasaray Lisesi Tanzimat döneminde yeniden açıldığında, okulda bir doğa tarihi müzesi kuruldu. Bu müzenin en dikkat çekici eseri, Fransa İmparatoru III. Napolyon\'un hediyesi olan içi doldurulmuş bir mamuttu. Galatasaray, müze kavramıyla böyle tanıştı.\n\n'
+        'Galatasaray Spor Kulübü de bir müze istedi. 1909\'da Fransızca konuşularak yapılan bir genel kurulda, "okulumuzun bir köşesinde hatıralarımızı saklayacağımız bir müze" kurmak bir amaç olarak kabul edildi. Kulübün bir numaralı kurucusu Ali Sami Yen, 1912\'de ilk Galatasaray Müzesi\'ni Kalamış\'ta açtı. Müzede o güne kadar kazanılan madalyalar ve kupaların yanında tarihî fotoğraflar, belgeler, formalar ve şiltler vardı.\n\n'
+        'Müzenin hayatında heyecanlı bir an da var. Birinci Dünya Savaşı\'nın sonunda Ali Sami Yen, kulübün hatıralarına el konulacağı haberini aldı. 15 Mayıs 1919 tarihli genel kurul kararıyla müzeyi Galatasaray Lisesi\'ne taşıdı ve kurtardı. Müze daha sonra eski Galatasaray Postanesi binasına yerleşti ve 2009\'da yenilenerek açıldı.\n\n'
+        'Müzenin birinci katında Galatasaray Lisesi\'nin kuruluşundan bugüne hikâyesi anlatılıyor; öğrencilerin üniformaları ve derslerde kullandıkları aletler sergileniyor. Üst katta kulübün kazandığı önemli kupalar ve efsane futbolcu Metin Oktay\'ın forması var. 2018\'de kulüp stadyumunda yeni bir müze açıldı ve kupaların çoğu oraya taşındı; ama Beyoğlu\'ndaki müzede hâlâ seçilmiş kupalar duruyor. Metin Oktay\'ın formasının önünde durun: bu müze, bir okulun köşesinde saklanan hatıralarla başladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Galatasaray Müzesi',
+        'https://tr.wikipedia.org/wiki/Galatasaray_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Galatasaray Museum',
+        'https://en.wikipedia.org/wiki/Galatasaray_Museum',
+      ),
+    ],
+  ),
+  'osm-n4735960522': UzunHikaye(
+    metin:
+        'Büyükdere\'de, Boğaz\'ın kıyısına yakın, neoklasik cepheli bir kilise duruyor. Meryem Ana Doğuş Kilisesi, Boğaz kıyısındaki tek Latin Katolik kilisesi.\n\n'
+        '19. yüzyılda Büyükdere, Ermeni, Rum ve Levanten ailelerin yaşadığı bir semtti. Pera ve Galata\'da yaşayan birçok Levanten aile yazlarını burada geçirirdi; elçiliklerin yazlık konutları da buradaydı. Yazın Büyükdere\'ye taşınan Katoliklerin bir kiliseye ihtiyacı vardı. 12 Ekim 1807\'de Katolik cemaatleri, Beyoğlu\'ndaki Aziz Antuan Kilisesi\'nin rahiplerini Büyükdere\'deki dinî işlerle görevlendirdi.\n\n'
+        '1815\'te burada küçük, ahşap bir kilise yapıldı. 1817\'de kilisenin hizmet alanı Rumelihisarı\'ndan Anadolu Hisarı\'na, Belgrad Ormanı\'ndan Karadeniz kıyısındaki kasabalara kadar genişletildi. Yani bu küçük ahşap kilise, Boğaz\'ın kuzey yarısındaki bütün Katoliklerin kilisesiydi.\n\n'
+        'Zamanla ahşap kilise harap oldu. Osmanlı arşivlerindeki bir belge, yerine kâgir yeni bir kilise yapılması için verilen izni kaydediyor. Yeni kilise 1866\'da tamamlandı ve 8 Ekim 1866\'da takdis edildi. Kilisenin mimarı konusunda kaynaklar farklı: İngilizce kaynaklar İsviçreli mimar Gaspare Fossati\'yi gösteriyor; Türkçe kaynaklara göre tasarım Fossati\'nin çizimlerine çok benziyor ama resmî belgelerde mimar Luigi Leone olarak geçiyor.\n\n'
+        'Kilise iki katlı, bazilika planlı ve neoklasik üslupta. Sunağında ve iç duvarlarında Meryem\'in ve İncil\'in hikâyelerini anlatan büyük yağlı boya tablolar var. Kilisede Rieger Orgelbau firmasının yaptığı bir org da bulunuyor. İçerideki tablolara bakın: yazlarını Boğaz\'da geçiren İstanbullu Katolik aileler, yüz altmış yıl önce bu resimlerin karşısında dua ediyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Meryem Ana Doğuş Kilisesi',
+        'https://tr.wikipedia.org/wiki/Meryem_Ana_Do%C4%9Fu%C5%9F_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saint Mary of Büyükdere, Istanbul',
+        'https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_B%C3%BCy%C3%BCkdere%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-n12382547352': UzunHikaye(
+    metin:
+        'Cerrahpaşa\'da, Haseki Kadın Sokağı\'nda, modern binaların arasında sıkışmış iri bir taş kaide duruyor. Halk ona Avrat Taşı der. Bu kaide, bir zamanlar Konstantinopolis\'in en yüksek anıtlarından birinin ayağıydı: Arkadios Sütunu.\n\n'
+        'Sütunun hikâyesi bir isyanla başlar. 5. yüzyılın başında, İmparator Arkadios döneminde Gotlar ayaklandı. İsyanın lideri Gainas, bir Hun hükümdarı tarafından yenildi ve kesik başı İstanbul\'a gönderildi. Arkadios bu zaferin anısına şehrin yedinci tepesindeki forumun ortasına bir zafer sütunu diktirdi. Tarihçi Theophanes\'e göre sütun 403-404\'te yapılmaya başlandı. Temmuz 421\'de, Arkadios\'un oğlu II. Theodosios döneminde, tepesine Arkadios\'un heykeli konarak bir törenle tamamlandı.\n\n'
+        'Sütunun yüksekliği kaynaklarda 46 ile 50 metre arasında veriliyor; yani hem İstanbul\'daki hem de Roma\'daki benzer sütunlardan daha yüksekti. Mermer gövdesi spiral bir kabartma şeridiyle süslüydü. İçi boştu; içindeki döner merdivenle tepeye çıkılabiliyordu.\n\n'
+        'Sütunun tepesindeki heykel 6. yüzyılda depremlerde zarar gördü ve 26 Ekim 740\'taki depremde düştü; bir daha yerine konmadı. Osmanlı döneminde sütun, kadın esirlerin satıldığı Avrat Pazarı\'nın ortasında kaldı ve Avrat Taşı adını aldı. 1711\'de onarılamayacak kadar hasarlı olduğu ve yıkılma tehlikesi taşıdığı için kaidesi dışında yıktırıldı.\n\n'
+        'Bugün geriye sadece yaklaşık 11 metrelik bir bölüm kaldı: taban, kaide ve gövdenin en alt kısmı. Kaidenin önünde durun ve başınızı kaldırın: bin altı yüz yıl önce burada, gözünüzün göremeyeceği kadar yüksekte, bir imparatorun heykeli şehre bakıyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Arkadios Sütunu',
+        'https://tr.wikipedia.org/wiki/Arkadios_S%C3%BCtunu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Column of Arcadius',
+        'https://en.wikipedia.org/wiki/Column_of_Arcadius',
+      ),
+    ],
+  ),
+  'osm-w1355926686': UzunHikaye(
+    metin:
+        'Yeşilköy\'de, onlarca yıl uçakların kalkıp indiği bir arazi bugün parka dönüşüyor. Atatürk Havalimanı Millet Bahçesi, eski Atatürk Havalimanı\'nın arazisi üzerinde kuruluyor.\n\n'
+        'Atatürk Havalimanı uzun yıllar İstanbul\'un ana uluslararası havalimanıydı. Nisan 2019\'da bütün tarifeli ticari uçuşlar yeni İstanbul Havalimanı\'na taşındı ve eski havalimanının büyük bölümü kullanılmaz hâle geldi. Arazinin parka dönüştürülmesi fikri 2018\'de gündeme gelmişti; bu proje, Türkiye genelinde eski stadyumlar ve kamu arazilerinde "millet bahçeleri" kurulmasını öngören kapsamlı bir projenin parçası oldu.\n\n'
+        'Parkın ilk etabı 7 Mayıs 2023\'te düzenlenen bir törenle resmen açıldı. Türkçe kaynaklara göre tören yapıldığında inşaat henüz tamamlanmamıştı ve çalışmalar sürüyordu. Proje tamamlandığında parkın yaklaşık 2 milyon metrekarelik bir alanı kaplaması, böylece Türkiye\'nin en büyük ve dünyanın sayılı büyük şehir parklarından biri olması planlanıyor.\n\n'
+        'Bu arazinin geçmişi ilginç. Bugün parkın bulunduğu Yeşilköy, Osmanlı İmparatorluğu\'nda ilk havacılık tesislerinin 1912\'de kurulduğu yerdi. Yani bu toprak, yüz yılı aşkın bir süredir uçuşun ve havacılığın toprağı.\n\n'
+        'Parkta yürürken ayağınızın altını düşünün: belki de tam burada, bir zamanlar dev yolcu uçakları pistten havalanıyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Atatürk Havalimanı Millet Bahçesi',
+        'https://tr.wikipedia.org/wiki/Atat%C3%BCrk_Havaliman%C4%B1_Millet_Bah%C3%A7esi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Atatürk Airport National Garden',
+        'https://en.wikipedia.org/wiki/Atat%C3%BCrk_Airport_National_Garden',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Yeşilköy',
+        'https://en.wikipedia.org/wiki/Ye%C5%9Filk%C3%B6y',
+      ),
+    ],
+  ),
+  'osm-w175519383': UzunHikaye(
+    metin:
+        'Haliç kıyısında, Balat ile Fener arasında, kubbeleri ve çan kulesiyle bir kilise duruyor. Uzaktan taş gibi görünür, ama yakınına gidip duvarına dokunursanız şaşırırsınız: bu kilise baştan sona demirden. Sveti Stefan Bulgar Kilisesi, halk arasında Demir Kilise diye bilinir.\n\n'
+        'Kilisenin hikâyesi Bulgarların kendi kiliselerine kavuşma mücadelesiyle başlar. Osmanlı\'da Bulgar Ortodokslar uzun süre Fener Rum Patrikhanesi\'nin kiliselerinde dua ederdi. 19. yüzyılda ayrı bir Bulgar kilise yönetimi istediler. Bu yere önce devlet adamı Stefan Bogoridi\'nin bağışladığı bir ev, ahşap bir kiliseye dönüştürüldü ve 9 Ekim 1849\'da açıldı. Bu ahşap kilise, Bulgar ulusal uyanışının önemli mekânlarından biri oldu. Bulgar Eksarhlığı\'nı kuran 1870 tarihli padişah fermanı ilk olarak burada okundu.\n\n'
+        'Ahşap kilisenin yerine yenisi demirden yapılmaya karar verildi. Kilisenin parçaları Viyana\'da, Avusturyalı R. Ph. Waagner şirketi tarafından 1893-1896 arasında üretildi. 500 ton ağırlığındaki parçalar gemilerle Tuna Nehri ve Karadeniz üzerinden İstanbul\'a getirildi. Çelik iskelet metal levhalarla kaplandı; bütün parçalar somun, cıvata, perçin ve kaynakla birleştirildi. Kilise bir buçuk yılda kuruldu ve 8 Eylül 1898\'de Eksarh Josef tarafından açıldı.\n\n'
+        'Demir kiliseler 19. yüzyılın bir deneyiydi; İngilizler sömürgelerine taşınabilir demir kiliseler gönderdi, Eyfel Kulesi\'nin mimarı Gustave Eiffel de Filipinler\'e ve Peru\'ya demir kiliseler tasarladı. Sveti Stefan bu deneyin günümüze kalan nadir örneklerinden biri. Kilise üç kubbeli, haç planlı bir bazilika; narteksin üstünde, altı çanı Rusya\'nın Yaroslavl kentinde dökülmüş 40 metrelik bir çan kulesi yükseliyor. Yedi yıl süren restorasyondan sonra 2018\'de yeniden açıldı.\n\n'
+        'Kilisenin duvarına elinizi koyun. Soğuk metal, Viyana\'dan Tuna ve Karadeniz yoluyla parça parça gelip burada birleştirilmiş bir kiliseyi anlatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sveti Stefan Kilisesi',
+        'https://tr.wikipedia.org/wiki/Sveti_Stefan_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Bulgarian St. Stephen Church',
+        'https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church',
+      ),
+    ],
+  ),
+  'osm-w165502587': UzunHikaye(
+    metin:
+        'Karaköy\'de Kemeraltı Caddesi\'nde, bir merdivenin tepesindeki terasta, eski bir kilise ve yanında bir lise var. Saint Benoît Kilisesi, İstanbul\'da hâlâ kullanılan en eski Katolik kilisesi.\n\n'
+        'Kilise İstanbul\'un fethinden önce kuruldu. 12 Mayıs 1427\'de Benedikten keşişi Dom Nicolas Meynet ve Cenovalı keşişler, Galata tepesinin güneydoğu yamacında bir manastır kurdu. Cenevizliler o yıllarda Galata\'yı koruyan surları altıncı ve son kez genişletmişti; manastır yeni surların hemen içine yapıldı. İtalyanca adı Santa Maria della Cisterna, yani Sarnıçlı Meryem. 1540\'ta burayı ziyaret eden Pierre Gilles, 300 sütunlu dev bir sarnıçtan söz eder; bu sütunlar sonradan sökülüp satıldı.\n\n'
+        'Kilisenin en zor anı Kanuni döneminde geldi. Kanuni, kiliseyi İspanya\'dan sürülüp Galata\'ya yerleşen Endülüslü Müslümanlar için camiye çevirmekle tehdit etti. Fransa Kralı I. François\'nın aracılığıyla keşişler kalabildi ve kilise, Fransa\'nın İstanbul büyükelçisinin kraliyet şapeli oldu. 1583\'te Cizvitler buraya geldi.\n\n'
+        'Kilisede yatanlardan biri ayrıca anılmaya değer. Macarların ulusal kahramanı sayılan sürgün Prens II. Ferenc Rákóczi, 6 Temmuz 1735\'te burada, annesi Ilona Zrínyi\'nin yanına gömüldü. Mezarları İstanbul\'a gelen Macar ziyaretçilerin sık uğradığı bir yer oldu; kalıntılar 1906\'da Macaristan\'a taşındı.\n\n'
+        '1783\'te Fransız Lazarist rahipleri yapıyı devraldı. 1804\'te mevcut okulu Saint-Benoît Fransız Lisesi\'ne dönüştürdüler; okul bugün de İstanbul\'un köklü özel okullarından biri. Merdivenleri çıkıp kilisenin terasında durun. Burası, İstanbul Osmanlı\'ya geçmeden yirmi altı yıl önce kurulmuş bir manastırın yeri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Saint Benoît Latin Katolik Kilisesi',
+        'https://tr.wikipedia.org/wiki/Saint_Beno%C3%AEt_Latin_Katolik_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saint Benoit, Istanbul',
+        'https://en.wikipedia.org/wiki/Church_of_Saint_Benoit%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-w261825033': UzunHikaye(
+    metin:
+        'Fener\'de, Haliç\'e bakan bir yamacın tepesinde, yüksek duvarların ardında küçük bir kilise saklanıyor. Kanlı Kilise ya da Moğolların Meryem Kilisesi, İstanbul\'da hiç camiye çevrilmeden, Bizans\'tan beri kesintisiz olarak Rum Ortodoks ibadetine açık kalan tek kilise.\n\n'
+        'Bu tepede 7. yüzyılın başında, İmparator Maurikios\'un kızı Prenses Sopatra ve arkadaşı Eustolia bir manastır kurmuştu. Manastır, Dördüncü Haçlı Seferi\'nden sonra kurulan Latin İmparatorluğu döneminde yıkıldı. 1261\'de şehir yeniden Bizanslıların eline geçince, aynı yerde basit bir manastır yapıldı.\n\n'
+        'Kilisenin asıl hikâyesi bir prensese ait. Maria Despina Palaiologina, İmparator VIII. Mikhail\'in kızıydı ve Moğol İlhanlı hükümdarı Abaka Han ile evlendirilmişti. Kocası ölünce 1281\'de İstanbul\'a döndü ve bugün gördüğümüz manastırı ve kiliseyi yaptırdı. Bu yüzden kiliseye "Muhliotissa", yani "Moğolların" Meryem\'i denir. Moğol hanının dul eşi, babasının şehrinde bir kilise kurmuştu.\n\n'
+        'Kilisenin camiye çevrilmemesinin de bir hikâyesi var. Fetihten sonra Fatih Sultan Mehmed kiliseyi, Fatih Camii\'nin mimarı Atik Sinan\'ın annesine bağışladı. II. Bayezid de kiliseyi Atik Sinan\'ın yeğenine verdi. Bu fermanlar sayesinde kilise Rum cemaatinin elinde kaldı; 17. yüzyılın sonunda Sadrazam Köprülü\'nün camiye çevirme girişimi de, kaynaklara göre Dimitrie Kantemir\'in araya girmesiyle önlendi.\n\n'
+        'Kilise Fener\'de çıkan yangınlarda 1633, 1640 ve 1729\'da hasar gördü ve onarıldı; 1892\'de küçük bir çan kulesi eklendi. 1955 olaylarında da zarar gördü, sonra onarıldı. Genellikle halka açık değil. Duvarın önünden geçerken düşünün: bu duvarların ardında, yedi yüz yılı aşkın süredir aynı dua okunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kanlı Kilise',
+        'https://tr.wikipedia.org/wiki/Kanl%C4%B1_Kilise',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saint Mary of the Mongols',
+        'https://en.wikipedia.org/wiki/Church_of_Saint_Mary_of_the_Mongols',
+      ),
+    ],
+  ),
 };
