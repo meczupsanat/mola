@@ -505,4 +505,52 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'arkeoloji-muzeleri': UzunHikaye(
+    metin:
+        'Gülhane Parkı\'nın yokuşunda, Topkapı Sarayı\'nın dış avlusunda, bir milyonu aşkın eseriyle dünyanın en büyük müzelerinden biri duruyor. İstanbul Arkeoloji Müzeleri, Türkiye\'de müze olarak inşa edilen en eski bina. Adı çoğul, çünkü üç müzeden oluşuyor: ana Arkeoloji Müzesi, Eski Şark Eserleri Müzesi ve Çinili Köşk.\n\n'
+        'Osmanlılarda tarihî eser toplama merakı Fatih Sultan Mehmed dönemine kadar uzanıyor. Ama müzecilik 1869\'da Maarif Nazırı Mehmed Esad Safvet Paşa\'nın Müze-i Hümayun\'u kurmasıyla resmîleşti. İlk koleksiyon Aya İrini Kilisesi\'nde toplanmıştı. Zamanla yer yetmedi; yeni bina yapacak para da yoktu. Bunun üzerine Fatih döneminden kalan Çinili Köşk müzeye çevrildi. Kapısındaki çini kitabeye göre 1472\'de yapılan köşk, II. Mehmed\'in İstanbul\'da yaptırdığı sivil yapıların en eskisi; bugün Türk çini ve seramikleri burada sergileniyor.\n\n'
+        'Müzenin asıl kaderi 1881\'de, ressam ve arkeolog Osman Hamdi Bey\'in müdür olmasıyla değişti. Osman Hamdi Bey Nemrut Dağı\'nda, Lagina Hekate Tapınağı\'nda ve Aiolis nekropollerinde kazılar yaptı. 1887-1888\'de Lübnan\'daki Sayda\'da yaptığı kazıda Krallar Nekropolü\'ne ulaştı ve dünyaca ünlü İskender Lahdi dahil birçok muhteşem lahitle İstanbul\'a döndü.\n\n'
+        'Bu lahitler için yeni bir bina gerekiyordu. Osman Hamdi Bey\'in isteğiyle mimar Alexandre Vallaury, Çinili Köşk\'ün karşısına ana müze binasını tasarladı. Bina 13 Haziran 1891\'de ziyarete açıldı; bu tarih bugün hâlâ Türkiye\'de Müzeciler Günü olarak kutlanıyor. Kuzey kanadı 1903\'te, güney kanadı 1907\'de eklendi.\n\n'
+        'Eski Şark Eserleri Müzesi\'nin binasının da kendi hikâyesi var. Osman Hamdi Bey onu 1883\'te Sanayi-i Nefise Mektebi olarak yaptırdı. Burası Osmanlı İmparatorluğu\'nda açılan ilk güzel sanatlar okuluydu ve bugünkü Mimar Sinan Güzel Sanatlar Üniversitesi\'nin temeli oldu. Okul 1917\'de taşınınca bina müzeye verildi ve Yakın Doğu\'nun antik kültürlerine ayrıldı.\n\n'
+        'Müzenin koleksiyonu Balkanlar\'dan Afrika\'ya, Mezopotamya\'dan Arap Yarımadası\'na ve Afganistan\'a kadar Osmanlı topraklarındaki uygarlıkların eserlerini kapsıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Arkeoloji Müzeleri',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_Arkeoloji_M%C3%BCzeleri',
+      ),
+    ],
+  ),
+  'aya-irini': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nın birinci avlusunda, Bab-ı Hümayun\'dan girer girmez solda, kırmızı tuğlalı sade bir kilise var. Aya İrini, "Kutsal Barış" demek. İstanbul\'da bilinen en eski kilise yapısı ve hiç camiye çevrilmeden bugüne ulaşan iki Bizans kilisesinden biri. Öteki, Fener\'deki Moğolların Meryemi Kilisesi.\n\n'
+        'Aya İrini, Bizans imparatorlarının Tanrı\'nın niteliklerine adadığı üç kiliseden biriydi. Öteki ikisi Ayasofya, yani Kutsal Bilgelik, ve Aya Dynamis, yani Kutsal Güç. Rivayete göre yapı, Hristiyanlık öncesi bir tapınağın yerinde duruyor. Geç dönem bir geleneğe göre ilk kiliseyi 4. yüzyılda I. Konstantin yaptırdı. Ayasofya 360\'ta tamamlanana kadar patrikhanenin kilisesi buydu. Konstantin\'in, avluda duran porfir lahitte yattığına inanılır.\n\n'
+        'Kilise 532\'deki Nika Ayaklanması\'nda yandı. Ayaklanmada neredeyse tahtını kaybeden Justinianus, onu 548\'de yeniden yaptırdı ve yanına yoksullar ve hastalar için bakımevleri ekletti. 740\'taki depremde yeniden zarar gördü; V. Konstantinos kiliseyi onarttı. Bu, ikona kırıcılık döneminin ortasıydı. Bu yüzden apsisin yarım kubbesinde insan figürü yerine altın zemin üzerine siyahla çizilmiş büyük bir haç mozaiği var; ikona kırıcılık döneminin sanatından bugüne kalan ender örneklerden biri.\n\n'
+        'Kilisenin içinde başka bir yerde göremeyeceğiniz bir şey daha var: apsiste yarım daire biçiminde, altı sıralı taş oturma basamakları. Synthronon denen bu sıralarda ayin sırasında din adamları otururdu. İstanbul\'da Bizans döneminden kalan tek synthronon bu.\n\n'
+        'Fetihten sonra kilise Topkapı Sarayı\'nın surları içinde kaldı ve camiye çevrilmedi; yeniçeriler onu silah deposu, Cebehane olarak kullandı. Burada savaşlarda alınan ganimet silahlar da saklanırdı. 1846\'da yapı askerî eski eserler müzesi oldu; 1908\'den 1978\'e kadar Askerî Müze olarak kullanıldı.\n\n'
+        'Bugün Aya İrini en çok akustiğiyle tanınıyor. 1980\'den beri her yaz İstanbul Uluslararası Müzik Festivali\'nin konserlerinin birçoğu burada veriliyor. Yapı Ocak 2014\'ten beri müze olarak her gün ziyarete açık.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Hagia Irene',
+        'https://en.wikipedia.org/wiki/Hagia_Irene',
+      ),
+    ],
+  ),
+  'turk-islam-eserleri-muzesi': UzunHikaye(
+    metin:
+        'Sultanahmet Meydanı\'nın batısında, Sultanahmet Camii\'nin tam karşısında duran taş saray, Kanuni Sultan Süleyman\'ın sadrazamı Pargalı İbrahim Paşa\'nındı. 1524\'te yapılan bu saray, 16. yüzyılın zengin özel saraylarından bugüne kalan tek örnek. Bugün Türk ve İslam Eserleri Müzesi.\n\n'
+        'Sarayın kaderi, sahibininki kadar çalkantılı. Binada yüzyıllar boyunca sadrazamlar oturdu; sonra sırasıyla kışla, elçilik sarayı, nüfus dairesi, mehterhane, dikimevi ve cezaevi olarak kullanıldı. Müzenin bulunduğu salon bir zamanlar sarayın tören salonuydu.\n\n'
+        'Müzenin kendisi daha önce kuruldu. 1914\'te Süleymaniye Külliyesi\'nde Evkaf-ı İslamiye Müzesi, yani İslami Vakıflar Müzesi olarak açıldı. Cumhuriyet\'in ilanından sonra adı Türk ve İslam Eserleri Müzesi oldu. Türkiye\'deki bütün İslam sanatlarını bir araya getiren ilk müze buydu. İbrahim Paşa Sarayı 1966-1983 arasında onarıldı ve müze 1983\'te buraya taşındı.\n\n'
+        'Bugün müzede 40 binden fazla eser var. Dünyanın en güzel halılarından bazıları, 17 binden fazla el yazması, 3 bin Kuran ve Şam\'daki Emevi Camii\'nden gelen 250 bin erken dönem Kuran parçası burada korunuyor. Hat, çini, ahşap ve taş eserlerinin yanında, Anadolu\'nun farklı kültürlerini, özellikle göçebe toplulukların hayatını anlatan etnografya bölümleri de var; farklı dönemlerden ve bölgelerden odalar ve konutlar yeniden kurulmuş. Birinci kat geleneksel Türk hayatına, ikinci kat İslam sanatına ayrılmış.\n\n'
+        'Müze 1984\'te Avrupa Konseyi\'nin Yılın Müzesi Yarışması\'nda Jüri Özel Ödülü\'nü aldı. Çocuklara kültürel mirası sevdirmek için yaptığı çalışmalar için ayrıca Avrupa Konseyi ve UNESCO\'nun bir ödülüne layık görüldü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Turkish and Islamic Arts Museum',
+        'https://en.wikipedia.org/wiki/Turkish_and_Islamic_Arts_Museum',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Sultanahmet Meydanı',
+        'https://tr.wikipedia.org/wiki/Sultanahmet_Meydan%C4%B1',
+      ),
+    ],
+  ),
 };
