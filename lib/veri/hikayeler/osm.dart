@@ -3326,6 +3326,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w697211997': UzunHikaye(
+    metin:
+        'Nişantaşı\'nda, Valikonağı Caddesi ile Süleyman Nazif Sokağı\'nın köşesinde, bir mimarın kendisi için tasarladığı bir ev duruyor: Vedat Tek Evi. Tanınmış Türk mimarı Vedat Tek bu evi 1913-1914\'te kendisi ve ailesi için yaptı.\n\n'
+        'Ev, köşeli ve dar bir şehir parselinin üzerine ustalıkla yerleştirilmiş. Eğimli arazi yüzünden üç katlı evin zemin seviyesinde dördüncü bir kat oluşmuş. Kaynağa göre ev ulusal mimarinin izlerini taşıyor, ama Vedat Tek\'in öbür eserlerinden bambaşka bir kompozisyona sahip. Yine de mimar, sevdiği çinilerden vazgeçmemiş: pencerelerin üstlerinde turkuaz çiniler var. İslam geometrisini izleyen kemerler ve klasik Osmanlı evlerine özgü çıkmalar, evin başlıca tasarım öğeleri.\n\n'
+        'Vedat Tek 1928\'de bu eve yerleşti ve 1942\'de burada hayatını kaybetti. Sonra kızı Selime Hanım ve eşi Yekta Işıtan, binayı "Yekta" adlı bir restoran olarak işletti. İngilizce kaynağa göre zemin kat bugün de restoran olarak kullanılıyor.\n\n'
+        'Evin karşısında Askerî Müze ve Cemal Reşit Rey Konser Salonu bulunuyor. Bir zamanlar karşısında, yine Vedat Tek\'in 1939\'da tasarladığı art deco Yayla Apartmanı da vardı; ama o bina 1989\'da yıkıldı. En yakın metro durağı, yaklaşık 500 metre kuzeydeki Osmanbey.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Vedat Tek Evi',
+        'https://tr.wikipedia.org/wiki/Vedat_Tek_Evi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Vedat Tek House',
+        'https://en.wikipedia.org/wiki/Vedat_Tek_House',
+      ),
+    ],
+  ),
+  'osm-w177436492': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Selamiçeşme semtinde, Göztepe Mahallesi sınırlarında büyük bir şehir parkı var: Özgürlük Parkı. Kadıköy Belediyesi parkı 2005\'te açtı ve kaynağa göre bölge halkı için önemli bir nefes alma yeri oldu.\n\n'
+        'Park daha çok etkinlikleriyle tanınıyor. Bir bölümü, özellikle bahar ve yaz aylarında yoğun kullanılan etkinlik alanlarına ve konserlere ayrılmış. Burada tiyatro gösterileri ve açık hava sinema geceleri yapılıyor; park pek çok festivale ev sahipliği yapıyor. Bir de amfitiyatrosu var.\n\n'
+        'Parkta çok sayıda ağaç türü bulunuyor; palmiyeler ve geniş çimenlik alanlar özellikle dikkat çekiyor. Parkın çevresini koşu ve yürüyüş için geniş bir parkur dolanıyor. Futbol ve basketbol sahaları, tenis kortu, çocuk oyun alanları, yetişkinler için spor aletleri, bisiklet yolu, süs havuzları, hayvan gezdirme alanları, piknik alanı ve bir kafeterya da var. Parka yerleştirilmiş heykeller, yürüyüşe küçük sanat durakları ekliyor.\n\n'
+        'Parkın bir de tartışmalı komşusu oldu: hemen yanındaki Meteoroloji Bölge Müdürlüğü arazisine üç kuleden oluşan bir rezidans yapılması kamuoyunda tartışmalara yol açtı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Özgürlük Parkı',
+        'https://tr.wikipedia.org/wiki/%C3%96zg%C3%BCrl%C3%BCk_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w734552094': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Sultantepe Mahallesi\'nde, apartmanların arasına sıkışmış küçük bir cami var: Hacı Hesna Hatun Camii. Bir saray dadısının adını yaşatıyor.\n\n'
+        'Hacı Hesna Hatun, Mihrimah Sultan\'ın dadısıydı. Camiyi onun adına eşi Arslan Ağa yaptırdı. Yapımına 1584\'te başlandı ve bir yıl sonra, 1585\'te ibadete açıldı. Önce yalnız bir cami olarak yapıldı; haziresi sonradan eklendi. Hacı Hesna Hatun da mihrabın önünde gömülü.\n\n'
+        'Cami 1900\'de bir yangın geçirdi ve II. Abdülhamid tarafından yeniden yaptırıldı. Zamanla harap olunca 1957\'de Hatice Hanım adında bir hayırsever onu onarttı. 1982\'de yeniden onarıldı, 2010\'da da kapsamlı bir onarımdan geçti.\n\n'
+        'Mahallenin adı 2008\'deki düzenlemeye kadar Hacı Hesna Hatun Mahallesi\'ydi; yani bir dadının adı, yüzyıllar boyunca bir mahallenin adı olarak yaşadı. Cami, Müderris Abdülbaki Efendi Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hacı Hesna Hatun Camii',
+        'https://tr.wikipedia.org/wiki/Hac%C4%B1_Hesna_Hatun_Camii',
+      ),
+    ],
+  ),
+  'osm-w106620854': UzunHikaye(
+    metin:
+        'Beyoğlu\'nun Küçük Piyale Mahallesi\'nde, iki minareli, tek kubbeli, süslü bir cami duruyor: Kasım Paşa Camii, öbür adıyla Güzelce Kasım Paşa Camii. Yaptıranı denizcilik tarihine bağlı bir isim.\n\n'
+        'Güzelce Kasım Paşa, Kanuni Sultan Süleyman döneminde Osmanlı donanmasının Gelibolu\'dan Haliç\'e taşınması görevini üstlenen kişiydi. Camiyi 1533-1534\'te Mimar Sinan\'a yaptırdı. Ahşaptan yapılan bu ilk cami 1722\'de tamamen yandı. Feyzullah Efendi onu yeniden yaptırdı. Ama 19. yüzyılda cami bir kez daha yandı ve son kez, tek kubbeli ve iki minareli olarak yeniden yapıldı.\n\n'
+        'Kaynakta bu son yapımla ilgili bir çelişki var: bir yerde caminin son hâlini Abdülaziz döneminde aldığı, bir yerde ise bugünkü yapının 1891\'de yapıldığı yazıyor. Kaynağa göre dönemin üslubuna uygun olarak yoğun süslemelere sahip.\n\n'
+        'Caminin çevresi küçük bir külliye gibi. Avluda 1737 tarihli Feyzullah Efendi Çeşmesi ve 1870 tarihli bir şadırvan var. Kıble tarafında bir muvakkithane ile bir sebil bulunuyor. Avlunun dışında ise Büyük Hamam yer alıyor; kadınlar ve erkekler bölümü olan, klasik hamam mimarisini taşıyan bu hamam hâlâ çalışıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kasım Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Kas%C4%B1m_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
