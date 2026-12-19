@@ -248,8 +248,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0648133, 37.3844388),
     ozet:
-        'Lala Mustafa Paşa\'nın 1571-72\'de yaptırdığı, bugün zanaat '
-        'atölyeleri ve Baklava Müzesi\'nin bulunduğu han.',
+        'Kökeni 16. yüzyıla uzanan, bugün zanaat atölyeleri ve Baklava '
+        'Müzesi\'nin bulunduğu han.',
     hikaye:
         'Han, sadrazam Lala Mustafa Paşa\'nın 1571-1572\'de yaptırdığı bir '
         'karanlık bedesten olarak başladı, sonra bugünkü hâline '

@@ -83,7 +83,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Tahmis Kahvesi is a coffeehouse opened in the 17th century, in the Ottoman period. The Culture Inventory records it as living cultural heritage: coffee has been brewed and drunk in the same place for centuries.',
   ),
   'millet-hani': MekanCevirisi(
-    ozet: 'A han built by Lala Mustafa Pasha in 1571-72, now home to craft workshops and the Baklava Museum.',
+    ozet: 'A han with roots in the 16th century, now home to craft workshops and the Baklava Museum.',
     hikaye: 'The han began as a closed bedesten built by grand vizier Lala Mustafa Pasha in 1571-1572 and was later enlarged into its present form. It was damaged by demolitions and in the war years; Mustafa Geylani, who bought it in 1996, restored it in 2001. Today masters who keep Antep\'s traditional crafts alive work and teach in its workshops. The Baklava Museum, founded by eye doctor Assoc. Prof. Oğuzhan Saygılı, has been in the han since 2018; every stage of baklava is made in front of visitors.',
   ),
   'gumruk-hani': MekanCevirisi(
