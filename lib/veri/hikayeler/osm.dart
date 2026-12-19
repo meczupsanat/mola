@@ -871,6 +871,78 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w865322627': UzunHikaye(
+    metin:
+        'Taksim Meydanı\'nın kenarında, İstiklal Caddesi\'nin başında, İstanbul\'un en yeni büyük camilerinden biri duruyor: Taksim Camii. Karşısında Atatürk Kültür Merkezi, hemen önünde 1731\'de I. Mahmud\'un yaptırdığı taş su dağıtım yapısı Taksim Maksemi var.\n\n'
+        'Bu caminin yapılması yarım yüzyıldan uzun sürdü. Taksim\'de bir cami yapma fikri 1950\'lerden ve 1960\'lardan beri gündemdeydi. 1977\'de imar planında alan cami olarak belirlendi, ama Danıştay 1983\'te projeyi "kamu yararına olmadığı" gerekçesiyle durdurdu. Proje 1980\'lerde ve 1990\'larda yeniden gündeme geldi. Taksim, Cumhuriyet ve laiklikle özdeşleşmiş bir meydan olduğu için proje her zaman tartışıldı ve mahkemelere taşındı. 2013 Gezi Parkı protestolarında da gündemdeki konulardan biriydi.\n\n'
+        'Yıllar içinde farklı tasarımlar hazırlandı. Bunlardan biri, mimar Ahmet Vefik Alp\'in "Taksim Cumhuriyet Camisi ve Dinler Müzesi" projesiydi; bu proje 2012\'de Uluslararası Mimarlar Birliği\'nden ödül aldı.\n\n'
+        'Sonunda mimarlar Şefik Birkiye ve Selim Dalaman\'ın tasarımı Ocak 2017\'de koruma kurulundan onay aldı. İnşaat Şubat 2017\'de başladı ve dört yıl sürdü. Cami 28 Mayıs 2021\'de Cumhurbaşkanı Recep Tayyip Erdoğan\'ın katıldığı bir cuma namazıyla ibadete açıldı.\n\n'
+        'Cami Art Deco üslubunda tasarlandı ve aynı anda 3000 kişi alabiliyor. İstiklal Caddesi\'nin öbür yanında Aya Triada Rum Ortodoks Kilisesi duruyor; bu köşede bir cami, bir kilise ve Cumhuriyet Anıtı birkaç adım mesafede.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Taksim Camii',
+        'https://tr.wikipedia.org/wiki/Taksim_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Taksim Mosque',
+        'https://en.wikipedia.org/wiki/Taksim_Mosque',
+      ),
+    ],
+  ),
+  'osm-r15977901': UzunHikaye(
+    metin:
+        'Üsküdar\'da, şehre hâkim Toptaşı sırtında, Mimar Sinan\'ın son büyük külliyelerinden biri duruyor: Atik Valide Camii, diğer adıyla Eski Valide Camii. Adı "eski anne camisi" demek.\n\n'
+        'Camiyi, Sultan II. Selim\'in eşi ve III. Murad\'ın annesi Nurbanu Sultan yaptırdı. İngilizce kaynaklara göre Venedik doğumlu olan Nurbanu, "Kadınlar Saltanatı" denen dönemde haremden imparatorluk yönetiminde etkili olan ilk valide sultandı. Külliye, Mimar Sinan\'ın yaptığı, eksiksiz ve tek parça kalabilmiş son külliye kabul ediliyor.\n\n'
+        'Caminin hikâyesi, Nurbanu\'nun yükselişiyle birlikte büyüyor. 1571\'de tek minareli küçük bir cami olarak planlandı. Sinan o yıllarda Edirne\'de Selimiye Camii\'ni yaptığı için ilk aşamayı başka bir saray mimarı yönetti; bu aşama 1574\'te bitti. Aynı yıl oğlu III. Murad tahta çıkınca Nurbanu valide sultan oldu. 1577-1578\'de camiye ikinci bir minare ve çift revak eklendi; bunun Nurbanu\'nun yükselen konumunun bir sonucu olduğu düşünülüyor. Nurbanu 1583\'te öldü. Üçüncü ve son aşama onun ölümünden sonra, 1584-1586 arasında yapıldı; cami iki yana doğru genişletildi. Bu son genişletmeyi Türkçe kaynaklar Sinan\'ın öğrencisi Davud Ağa\'ya bağlıyor.\n\n'
+        'Külliye çok genişti: cami, medrese, darülhadis, darülkurra, sıbyan mektebi, tekke, darüşşifa, misafirhane ve çifte kervansaraydan oluşan bir imaret, bir de hamam. Medresenin on beş odası öğrencilere, ikisi yardımcı hocalara, biri de kapıcıya ayrılmıştı.\n\n'
+        'İçeriye girince mihrap tarafındaki İznik çinilerine bakın. Mihrap sofasındaki çini yazı kuşağı ve son cemaat yerindeki pencere alınlıklarındaki celi sülüs yazılar, Şeyh Hamdullah ekolünün önemli hattatlarından Hasan Üsküdari\'nin elinden çıkma. II. Mahmud döneminde eklenen, eski İstanbul evlerini andıran hünkâr kasrının ayrı bir girişi var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Eski Valide Camii',
+        'https://tr.wikipedia.org/wiki/Eski_Valide_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Atik Valide Mosque',
+        'https://en.wikipedia.org/wiki/Atik_Valide_Mosque',
+      ),
+    ],
+  ),
+  'osm-w498861735': UzunHikaye(
+    metin:
+        'Ortaköy iskele meydanında, Boğaz\'ın tam kıyısında, arkasında Boğaziçi Köprüsü\'yle İstanbul\'un en çok fotoğraflanan manzaralarından birini oluşturan bir cami duruyor: Büyük Mecidiye Camii, herkesin bildiği adıyla Ortaköy Camii.\n\n'
+        'Yerinde önce 1720\'de yapılmış küçük bir cami vardı; o cami 1731\'de Patrona Halil İsyanı sırasında harap oldu. Bugünkü camiyi Sultan Abdülmecid yaptırdı. Yapım tarihi kaynaklara göre değişiyor: 1853, 1854 ya da 1856. Mimarları, yakındaki Dolmabahçe Sarayı\'nı ve Dolmabahçe Camii\'ni de tasarlayan Balyan ailesi; bazı kaynaklar yalnızca Nigoğos Balyan\'ı, bazıları baba oğul Garabet ve Nigoğos Balyan\'ı anıyor.\n\n'
+        'Cami, bütün selatin camileri gibi bir ibadet bölümü ve bir hünkâr bölümünden oluşuyor. Neobarok üslupta; Balyanlar o dönemin Avrupa akımlarını Osmanlı ayrıntılarıyla karıştırdı. Geniş ve yüksek pencereler, Boğaz\'ın değişen ışığını içeri taşıyacak biçimde tasarlandı. Duvarlar beyaz kesme taştan.\n\n'
+        'İçeri girince başınızı kaldırın: tek kubbenin duvarları pembe mozaikle kaplı. Mihrap mozaik ve mermerden, minber ise somaki kaplı mermerden, ince bir işçilikle yapılmış.\n\n'
+        'Bu zarif cami statik açıdan çok narin ve tarihi boyunca defalarca onarıldı. 1894 depreminde büyük zarar gördü; 1909\'daki onarımda eski yivli minarelerin yerine yivsiz minareler yapıldı. Tuğladan yapılan kubbesi zamanla çatladı; 1960\'larda bina eğilmeye başlamıştı ve kubbe çökmek üzereydi. Temeli güçlendirildi, kubbe betonla yeniden yapıldı ve cami 1969\'da yeniden açıldı. 1984\'te bir yangın geçirdi. Son büyük restorasyon 2011-2014 arasında yapıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Büyük Mecidiye Camii',
+        'https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Mecidiye_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ortaköy Mosque',
+        'https://en.wikipedia.org/wiki/Ortak%C3%B6y_Mosque',
+      ),
+    ],
+  ),
+  'osm-w571713421': UzunHikaye(
+    metin:
+        'İstiklal Caddesi\'nde, Çiçek Pasajı ile Solakzade Sokağı arasında, bugün bir iş hanı olan bir bina var. Burası bir zamanlar Avrupa\'nın ve Orta Doğu\'nun en lüks otellerinden biriydi: Tokatlıyan Oteli.\n\n'
+        'Hikâye bir lokantacıyla başlıyor. Tokatlı Ermeni Mıgırdiç Efendi, Tokat\'tan İstanbul\'a geldi ve "Tokatlı" anlamına gelen Tokatlıyan soyadını aldı. Kapalıçarşı\'da lokanta işletiyordu. Bu arsa Üç Horan Ermeni Kilisesi\'ne aitti; burada önce Şark Tiyatrosu vardı. Tiyatro binası 1892\'de yanınca Mıgırdiç Efendi kilise vakfına başvurdu ve aynı yerde Cafe-Restaurant Splendide adıyla bir lokanta açtı. Lokantanın açılış tarihi için kaynaklar farklı yıllar veriyor.\n\n'
+        'Kirayı ödemekte zorlanınca Tokatlıyan, vakıfla anlaşıp lokantayı otele dönüştürdü. 160 odalı otel, mimar Alexandre Vallaury\'nin elinden çıktı. Önce Hotel Splendide adıyla açıldı, sonra "Hotel M. Tokatlıyan" adını aldı. Neoklasik bina önce dört katlı ve kubbeliydi; sonradan üstüne iki kat çıkıldı. Eşyaları Avrupa\'dan getirildi. Otelin kendine ait armasını taşıyan gümüş takımları efsaneleşti. Girişteki kafe, caddeden geçenleri izlemek için şehrin en sevilen yerlerinden biriydi. Otel, İstanbul\'un Pera Palas\'tan sonraki en büyük oteliydi.\n\n'
+        'Konuk listesi etkileyiciydi. 1929\'da Rusya\'dan sürgün edilen Lev Troçki burada kaldı. Şarkıcı Josephine Baker, Arabistanlı Lawrence ve edebiyat kuramcısı Leo Spitzer otelin ünlü konuklarındandı. Mustafa Kemal de Tokatlıyan otellerine birkaç kez uğradı; İngilizce kaynaklara göre en sevdiği oteldi. İşgal yıllarında otelde İngiliz, Fransız ve İtalyan subaylar kaldı.\n\n'
+        '1919\'da işletme Tokatlıyan\'ın damadına geçti. Mıgırdiç Efendi hayatının geri kalanını Fransa\'nın Nice kentinde geçirdi. Otel sonraki yıllarda borçlar yüzünden el değiştirdi, 1950\'lerin başında adı "Konak" oldu ve 1958\'de boşaltılıp iş hanına dönüştürüldü. Otelin Tarabya\'daki görkemli yazlık şubesi ise 1954\'te yanarak yıkıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tokatlıyan Oteli',
+        'https://tr.wikipedia.org/wiki/Tokatl%C4%B1yan_Oteli',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tokatlıyan Hotels',
+        'https://en.wikipedia.org/wiki/Tokatl%C4%B1yan_Hotels',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
