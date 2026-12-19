@@ -3501,6 +3501,65 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w264995270': UzunHikaye(
+    metin:
+        'Cağaloğlu\'nda, eski Babıâli\'nin, bugünkü valilik binasının yakınında, küçük ama değerli bir külliye var: Hacı Beşir Ağa Külliyesi. 1744-1745\'te Kızlar Ağası Hacı Beşir Ağa tarafından yaptırıldı.\n\n'
+        'Yaptıranın hikâyesi etkileyici. Beşir Ağa İstanbul\'a bir köle olarak geldi ve Osmanlı sarayında çeşitli kademelerde görev aldı. 1717\'nin sonlarında Amber Mehmed Ağa\'nın yerine Darüssaade Ağası, yani Kızlar Ağası oldu. Bu görevde Sultan III. Ahmed döneminde 13 yıl kaldı; I. Mahmud tahta geçince de görevinde bırakıldı ve ölümüne kadar bu makamda kaldı. Yani köle olarak gelen bu adam, sarayın önemli makamlarından birinde yaklaşık otuz yıl görev yaptı. 1746 tarihli kabri, Eyüp Sultan Camii avlusunun sağ arka köşesinde.\n\n'
+        'Külliye cami, kütüphane, sebil, tekke, sıbyan mektebi ve medreseden oluşuyordu; sıbyan mektebi bugüne ulaşmadı. Ön cephesinde bir çeşme ve bir sebil var. Kaynağa göre bu külliye, Türk mimarisinde Batı etkileriyle ortaya çıkan yeni sanat akımının ilk eserlerinden biri; İngilizce kaynak üslubunu barok olarak tanımlıyor.\n\n'
+        'II. Mahmud külliyeyi 1826-1839 arasında esaslı bir biçimde onarttı. Cami bugün hâlâ ibadete açık; öbür bölümler başka amaçlarla kullanılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Beşir Ağa Külliyesi',
+        'https://tr.wikipedia.org/wiki/Be%C5%9Fir_A%C4%9Fa_K%C3%BClliyesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hacı Beşir Ağa Mosque',
+        'https://en.wikipedia.org/wiki/Hac%C4%B1_Be%C5%9Fir_A%C4%9Fa_Mosque',
+      ),
+    ],
+  ),
+  'osm-w984958429': UzunHikaye(
+    metin:
+        'Küçükçekmece Gölü ile Büyükçekmece Gölü arasında, eski Rumeli yolunun üzerinde, kesme taştan yapılmış tarihî bir köprü duruyor: Haramidere Köprüsü, öbür adıyla Kapıağası Köprüsü.\n\n'
+        'Köprünün ne zaman ve kim tarafından yapıldığı tam olarak bilinmiyor. Ama Mimar Sinan\'ın eserlerini sayan çeşitli tezkirelerde adı geçiyor.\n\n'
+        'Köprü üç sivri kemerli gözden oluşuyor. Büyük gözlerin açıklıkları 7,37, 8,79 ve 7,37 metre. Yanlarda taşkın gözleri var; gözlerin arasındaki 3 metre kalınlığındaki ayaklarda mahmuzlar bulunuyor.\n\n'
+        'Ölçüleri konusunda kaynaklar ayrışıyor: Orhan Bozkurt\'a göre köprü 74,40 metre uzunluğunda ve 6,29 metre genişliğinde, Gülgün Tunç\'a göre ise 69,90 metre uzunluğunda ve 6,20 metre genişliğinde.\n\n'
+        'Bugün köprü kullanılmıyor. Yeni şehirlerarası yol yapılırken güzergâhın dışında ve bir çukurda kaldı. Yani köprü bugün yol olarak değil, bir tarih parçası olarak duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Harâmidere Köprüsü',
+        'https://tr.wikipedia.org/wiki/Har%C3%A2midere_K%C3%B6pr%C3%BCs%C3%BC',
+      ),
+    ],
+  ),
+  'osm-w334023059': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Ahmediye Mahallesi\'nde, apartmanların arasında kalmış küçük bir cami var: Kurban Nasuh Baba Camii, öbür adıyla Şeyh Nuri Efendi ya da Çarşamba Tekkesi.\n\n'
+        'Camiyi Şeyh Kurban Nasuh Baba yaptırdı. Yapımına 1586\'da başlandı ve bir yıl sonra, 1587\'de ibadete açıldı. Kurban Nasuh Baba mihrabın önünde gömülü.\n\n'
+        'Yapının adlarından da anlaşılacağı gibi, burası uzun süre bir tekke olarak yaşadı. Haziresinde Kurban Nasuh Baba\'nın yanında Es-Seyyid Şeyh Mehmed Nuri Efendi (1766-1826), Es-Seyyid Tevfik Efendi (ö. 1899) ve Eş-Şerife Hediyetullah Hanım yatıyor.\n\n'
+        'Zamanla harap olan yapıya, 1600\'lerde El-Hac Ebu Bekir adında biri bir minber ekletti ve mescit camiye dönüştü. Sonra muvakkithane ve şadırvan eklendi. Cami daha sonra yıkıldı ve 1973\'te yeniden yapıldı.\n\n'
+        'Mahallenin adı 2008\'e kadar Tavaşi Hasan Ağa Mahallesi\'ydi. Cami, Tabaklar Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kurban Nasuh Baba Camii',
+        'https://tr.wikipedia.org/wiki/Kurban_Nasuh_Baba_Camii',
+      ),
+    ],
+  ),
+  'osm-w520334251': UzunHikaye(
+    metin:
+        'Fatih\'in Mercan Mahallesi\'nde, Mercan Caddesi ile Fuatpaşa Caddesi\'nin kesiştiği yerde, alışılmadık biçimli bir cami duruyor: Âlî Paşa Camii. Yakub Ağa Camii ya da kısaca Ağa Camii diye de biliniyor.\n\n'
+        'İlk camiyi, 1547 ya da 1548\'de ölen Eski Saray Ağası Yakub Ağa yaptırdı. Kitabesine göre cami, İstanbul\'un fethinin 85. yılında, yani 1538\'de yapıldı.\n\n'
+        'Bir yangında zarar görünce, 1869-1870\'te Sadrazam Mehmed Emin Âlî Paşa camiyi yeniden yaptırdı; caminin bugünkü adı da buradan geliyor. Mimarı hakkında küçük bir bilmece var. İstanbul Ansiklopedisi\'nde caminin mimarı için "İtalyan mimar Bariori" deniyor. Bu yüzden bazı kaynaklar mimarın Giovanni Battista Barborini olduğunu yazıyor, ama kaynağa göre buna dair bir belge bulunamadı.\n\n'
+        'Cami 1912\'deki yangında yine hasar gördü. 1949\'da onarımına başlandı ve 1953\'te yeniden ibadete açıldı.\n\n'
+        'Caminin biçimi de ilginç: ana ibadet alanı içeriden yuvarlak, dışarıdan sekizgen. Tek minaresi tek şerefeli, sarkıtlı ve yedi kenarlı; gövdesinde yedi pencere var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Âlî Paşa Camii (İstanbul)',
+        'https://tr.wikipedia.org/wiki/%C3%82l%C3%AE_Pa%C5%9Fa_Camii_%28%C4%B0stanbul%29',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'

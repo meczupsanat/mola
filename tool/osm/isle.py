@@ -255,7 +255,7 @@ for b, (la0, lo0, r0) in BOLGE.items():
                 cikti["elle"].append(k); say["elle"] += 1
             else:
                 cikti["harita"].append(k); say["harita"] += 1
-        elif ((s[2] in ("tarihi", "sahne", "sanat", "carsi") and wiki_var(t)) or (s[2] == "ibadet" and ("wikipedia" in t or "heritage" in t or (yil_bul(t) or 9999) < 1923))) and not re.search(r"tussaud|müdürlüğü|wax|avm|otel|hotel|sinema", ad, re.I):
+        elif ((s[2] in ("tarihi", "sahne", "sanat", "carsi") and wiki_var(t)) or (s[2] == "ibadet" and ("wikipedia" in t or "heritage" in t or (yil_bul(t) or 9999) < 1923))) and not re.search(r"tussaud|müdürlüğü|wax|avm|otel|hotel|sinema|file market|\bbim\b|migros|a101|carrefour", ad, re.I):
             cikti["harita"].append(k); say["harita"] += 1
         elif k["toplam"] >= 7:
             cikti["harita"].append(k); say["harita"] += 1

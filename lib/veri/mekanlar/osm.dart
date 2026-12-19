@@ -1250,22 +1250,6 @@ final List<Mekan> osmMekanlari = [
     adres: 'Birahane Sokak 1',
   ),
   Mekan(
-    id: 'osm-n12002547773',
-    ad: 'File Market',
-    tur: MekanTuru.carsiPazar,
-    konum: LatLng(41.0875669, 28.2491541),
-    ozet: 'Pazar yeri.',
-    hikaye: 'Pazar yeri. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
-    kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
-    puan: KulturPuani(
-      derinlik: 0,
-      resmiTaninirlik: 1,
-      yerelKimlik: 0,
-      hikayeGucu: 1,
-      ozgunluk: 0,
-    ),
-  ),
-  Mekan(
     id: 'osm-n12382547352',
     ad: 'Arkadyos Sütunu',
     tur: MekanTuru.tarihiAlan,
