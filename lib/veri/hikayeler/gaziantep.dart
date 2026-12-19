@@ -453,13 +453,17 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
   'ataturk-ani-muzesi': UzunHikaye(
     metin:
         'Atatürk 26 Ocak 1933\'te Gaziantep\'e geldiğinde, dönemin valisi Lütfi Bey ve belediye başkanı Hamdi Bey ona bir teklifte bulundu: şehrin nüfusuna kaydolmak. Atatürk kabul etti ve Bey Mahallesi\'nin nüfusuna kaydedildi, kendisine fahri hemşehrilik beratı verildi. Yani Atatürk resmî kayıtlarda bir Antepli, üstelik bu mahallenin bir sakini.\n\n'
-        'Gaziantep Büyükşehir Belediyesi bu bağı yaşatmak için tam da o mahallede bir müze kurmaya karar verdi. Konukoğlu ailesine ait tarihî bir ev belediyeye bağışlandı, restore edildi ve 2013\'te Atatürk Anı Müzesi olarak açıldı.\n\n'
+        'Gaziantep Büyükşehir Belediyesi bu bağı yaşatmak için tam da o mahallede bir müze kurmaya karar verdi. Bunun için Konukoğlu ailesine ait tarihî bir ev seçildi. Evin ilk sahibi bir Ermeni hekim, Dr. Avedis Cebeciyan\'dı; ev sonradan Konukoğlu ailesine geçmişti. Aile evi 2011\'de belediyeye bağışladı, ev restore edildi ve 2013\'te Atatürk Anı Müzesi olarak açıldı.\n\n'
         'Müze, geleneksel Antep evi düzeninde, ortak bir avluya bakan iki binadan oluşuyor. İçeride Atatürk\'ün Gaziantep ziyareti sırasında kaldığı oda özgün eşyalarla yeniden kurulmuş. Vitrinlerde onun bu ziyaretlerde kullandığı kişisel eşyaların özgünleri, kahve içip yemek yediği takımlar, Nutuk\'un ilk baskısı ve Kurtuluş Savaşı mevzilerini gösteren haritalar var. Belki de en ilgi çekici olanı, Atatürk\'ün Bey Mahallesi\'ne kaydını gösteren nüfus cüzdanı. Şehre verilen İstiklal Madalyası da burada sergileniyor.\n\n'
         'Avluya çıkınca bir an dur ve çevrene bak. Taş duvarları, cumbaları ve dar sokaklarıyla Bey Mahallesi, Atatürk\'ün nüfusuna yazıldığı günden bu yana pek değişmedi.',
     kaynaklar: [
       HikayeKaynagi(
         'Vikipedi: Atatürk Anı Müzesi',
         'https://tr.wikipedia.org/wiki/Atat%C3%BCrk_An%C4%B1_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Ümit Kurt, The Lost Armenians of Gaziantep, New Lines Magazine (23 Aralık 2021)',
+        'https://newlinesmag.com/first-person/the-lost-armenians-of-gaziantep/',
       ),
     ],
   ),
@@ -699,6 +703,100 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       HikayeKaynagi(
         'İstiklal (İHA): Türkülere konu olan Antep\'in hamamları müzede yaşatılıyor (7 Şubat 2021)',
         'https://www.istiklal.com.tr/foto-galeri/turkulere-konu-olan-antepin-hamamlari-muzede-yasatiliyor-924535h',
+      ),
+    ],
+  ),
+  'amerikan-hastanesi': UzunHikaye(
+    metin:
+        'Bu hastanenin hikâyesi, Amerikalı bir hekimin anısıyla başlıyor. Amerikan Board adlı misyoner örgütü 1820\'lerden sonra Osmanlı topraklarında okullar ve sağlık kuruluşları açmaya başladı. Antep\'te sağlık hizmeti önce 1876\'da kurulan küçük bir dispanserde verildi. Burada çalışmış olan Azariah Smith\'in Yale Üniversitesi\'nden sınıf arkadaşları, onun anısına bir hastane yapmak için bağış topladı. İnşaat 1879\'da başladı ve hastane 1880\'de tamamlandı.\n\n'
+        'Hastane, şehrin batısında kurulan Merkezi Türkiye Koleji\'nin tıp bölümünün uygulama hastanesiydi. Kolej 1874-1876 yıllarında açılmıştı; öğrencilerinin çoğu Ermeni Protestanlardı ama başka inançlardan öğrenciler de vardı. Kolej 1891\'de yandı ve yeniden yapıldı.\n\n'
+        'Hastane 1884\'te 10 yatakla hizmete başladı; kadın ve çocuk bölümleri eklenince yatak sayısı 42\'ye çıktı. Kayıtlara bakınca hastane, bölgenin bir aynası gibi: hastalar arasında Türkler, Ermeniler, Kürtler, Araplar, Rumlar, Çerkezler, Almanlar, Süryaniler ve Yahudiler var; Müslümanlar, Gregoryenler, Protestanlar, Katolikler, hatta Mormonlar. Hastanede din, ırk ya da cinsiyet ayrımı yapılmadığı yazılıyor. Hastanenin en tanınmış hekimlerinden biri, bölgede "Antep\'in Shepard\'ı" diye anılan Dr. Fred D. Shepard\'dı.\n\n'
+        '1915\'ten sonra kolej Halep\'e taşındı ve orada Halep Koleji adıyla devam etti. Hastane ise Antep\'te kaldı ve bugün de Gaziantep Amerikan Hastanesi adıyla hizmet veriyor. Yani yaklaşık yüz kırk yıldır aynı yerde hasta bakan bir hastane bu.\n\n'
+        'Bina Bey Mahallesi\'nin kıyısında duruyor. Önünden geçerken bir an dur: bu kapıdan 1880\'lerden bu yana, şehrin bütün dillerini konuşan hastalar girdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Taşkın ve Aksoy, Antep Amerikan Hastanesi ve Bölge Halkı Üzerindeki Etkisi (1880-1920), Turkish Studies (2015)',
+        'https://www.acarindex.com/turkish-studies-elektronik/antep-amerikan-hastanesi-ve-bolge-halki-uzerindeki-etkisi-1880-1920-145024',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Central Turkey College',
+        'https://en.wikipedia.org/wiki/Central_Turkey_College',
+      ),
+    ],
+  ),
+  'bey-mahallesi': UzunHikaye(
+    metin:
+        'Bey Mahallesi, Gaziantep\'in en eski yerleşimlerinden biri. Taş konakları, avluları ve dar sokaklarıyla şehrin eski sivil mimarisini en iyi saklayan yerlerden. Atatürk de 1933\'te Gaziantep\'e geldiğinde bu mahallenin nüfusuna kaydedildi; yani resmî kayıtlarda bir Bey Mahalleli.\n\n'
+        'Mahalle bir zamanlar Antep\'in çok kültürlü yüzünün aynasıydı. Bugün 66 yaşındaki mahalle sakini Süleyman Çelik, çocukluğunda mahallede Yahudilerin ve Ermenilerin de yaşadığını, ilkokuldaki sınıf arkadaşlarının farklı kökenlerden geldiğini anlatıyor. Mahallenin muhtarına göre 1970\'lerde burada çoğunlukla varlıklı aileler oturuyordu ve güçlü bir komşuluk kültürü vardı.\n\n'
+        'Sonra mahalle uzun yıllar bakımsız kaldı, pek çok ev boşaldı. 2007\'de Gaziantep Büyükşehir Belediyesi\'nin başlattığı sokak sağlıklaştırma projesiyle konaklar birer birer onarıldı. Muhtar, bu restorasyonun mahallenin yok olmasını önlediğini söylüyor. Bugün Bey Mahallesi birçok televizyon dizisine doğal plato oldu; gelinler ve damatlar düğün fotoğraflarını bu sokaklarda çektiriyor.\n\n'
+        'Mahallede yürürken birçok müzenin önünden geçeceksin: Atatürk Anı Müzesi, Oyun ve Oyuncak Müzesi, Hasan Süzer Etnografya Müzesi, Ali İhsan Göğüş Müzesi. Ama mahallenin asıl müzesi sokakların kendisi. Taş evlerin kapılarına ve aralık kalmış bir kapıdan görünen avlulara bakarak yavaş yürü; her köşede başka bir aileden kalmış bir konak var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'NTV (AA): Gaziantep\'in tarih kokan yerleşimi Bey Mahallesi (31 Aralık 2019)',
+        'https://www.ntv.com.tr/galeri/seyahat/gaziantepin-tarih-kokan-yerlesimi-bey-mahallesi,2CQjpto3TUKf7CHv9gvTHA',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Atatürk Anı Müzesi',
+        'https://tr.wikipedia.org/wiki/Atat%C3%BCrk_An%C4%B1_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'karanazar-nezaretyan-konagi': UzunHikaye(
+    metin:
+        'Bu konağı 19. yüzyılın ortasında, Antep\'in en varlıklı Ermeni ailelerinden Nazaretyanların büyüğü Kara Nazar Ağa yaptırdı. Kapının üstündeki harfler Ermenice ve ailenin soyadını yazıyor. Konakta bir dönem İran\'ın Antep fahri konsolosu Nazar Nazaretyan, çocukları ve torunlarıyla birlikte yaşadı. Ailenin şehirde başka mülkleri de vardı; Kara Nazar Hanı sonradan Büyük Pasaj oldu.\n\n'
+        '1915\'ten sonra konağın hikâyesi el değiştirmelerle sürdü. 1923\'te, İran Büyükelçiliği\'nin itirazına rağmen, ailenin eski bir çalışanı olan Daizâde Mahmut evi satın aldı. Daizâde ailesi konakta 1965\'e kadar yaşadı; o yıl ordu binayı jandarma karakolu olarak kullanmaya başladı. Ordu 1967\'de çıkınca ev, toptancı Abdülkadir Kimyazâde\'ye satıldı. Konak 1980\'lere kadar konut, depo ve kurutma yeri olarak kullanıldı, 1990\'larda kiraya verildi, sonra bir süre yurt oldu. 2000\'lerin ortasındaki restorasyondan sonra kafe olarak açıldı.\n\n'
+        'Konağın içi hâlâ süslemeleriyle dikkat çekiyor. Üst kattaki bir odanın büyük kubbesi meleklerle boyanmış; bir başka odada her köşede bir melek var. Yapının bir kısmı restore edilmiş, sol kanadı ise onarılmamış ama özgün ayrıntılarını koruyor. Üst kattaki üç oda ziyaretçilere açık.\n\n'
+        'Avluda bir zahter çayı iç, sonra merdivenlerden çık. Kubbedeki meleklere bakarken, bu odaların yüz elli yıl boyunca bir konsolosu, bir jandarma karakolunu, bir depoyu ve öğrencileri ağırladığını düşün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Ümit Kurt, The Lost Armenians of Gaziantep, New Lines Magazine (23 Aralık 2021)',
+        'https://newlinesmag.com/first-person/the-lost-armenians-of-gaziantep/',
+      ),
+      HikayeKaynagi(
+        'Atlas Obscura: Nazaretian House',
+        'https://www.atlasobscura.com/places/nazaretian-house',
+      ),
+    ],
+  ),
+  'hasan-suzer-etnografya-muzesi': UzunHikaye(
+    metin:
+        'Bey Mahallesi\'ndeki bu müze, tarihî bir Antep konağında. Konağın ilk sahibi bir Ermeni aileydi: Garuc Karamanukyan\'ın konağıydı. 1915\'ten sonra ev el değiştirdi ve 1924\'te Ali Api\'ye geçti. Yıllar sonra, 1985\'te işadamı Hasan Süzer konağı satın aldı, restore ettirdi ve Kültür ve Turizm Bakanlığı\'na bağışladı. Müze adını ondan alıyor.\n\n'
+        'Müzenin kuruluşunun bir başka hikâyesi de Gaziantep Arkeoloji Müzesi\'yle ilgili. Arkeoloji Müzesi\'nin içindeki etnografya bölümü yıllar içinde buraya taşındı. Böylece şehrin eski gündelik hayatına ait eşyalar, arkeolojik eserlerin arasından çıkıp bir Antep evinin odalarına yerleşti.\n\n'
+        'Müze, Antep\'te yaşamış insanların kullandığı eşyaları ve yaşayış biçimlerini anlatıyor.\n\n'
+        'Konağın avlusunda dur ve evin ölçüsüne bak. Bu ev, bir ailenin yaşadığı, sonra el değiştiren, sonunda bir bağışla bütün şehrin evi olan bir yapı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Ümit Kurt, The Lost Armenians of Gaziantep, New Lines Magazine (23 Aralık 2021)',
+        'https://newlinesmag.com/first-person/the-lost-armenians-of-gaziantep/',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Hasan Süzer Etnografya Müzesi',
+        'https://tr.wikipedia.org/wiki/Hasan_S%C3%BCzer_Etnografya_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Arkeoloji Müzesi',
+        'https://tr.wikipedia.org/wiki/Gaziantep_Arkeoloji_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'aziz-bedros-kilisesi': UzunHikaye(
+    metin:
+        'Bu yapı Surp Bedros, yani Aziz Petrus Kilisesi; Antep\'in Ermeni Katolik cemaatinin ikinci kilisesiydi. Yapım tarihi kaynaklarda farklı veriliyor: bazıları 1723\'ü, bazıları 1862\'yi gösteriyor. Kilisenin yanında Atenagan Okulu vardı.\n\n'
+        '1915\'ten sonra kilise ve okul boşaldı. 1933\'te ikisi de devlet mülküne geçti ve Cemil Alevli\'ye verilerek Veliç iplik ve dokuma fabrikasına dönüştürüldü. Yani bir zamanlar ilahilerin söylendiği bu taş salonlarda yıllarca dokuma tezgâhları çalıştı.\n\n'
+        'Yapının bir başka hikâyesi de yeniden ortaya çıkışı. Kaynakların aktardığına göre kilise 2005\'te belediyenin yol açma çalışmaları sırasında, üstünü örten yapılar arasından gün ışığına çıktı. 2008\'deki restorasyondan sonra Ömer Ersoy Kültür Merkezi adıyla açıldı ve bugün sergilere, etkinliklere ev sahipliği yapıyor.\n\n'
+        'İçeri girersen tavana ve duvarlara bak. Bir kilise, bir okul, bir dokuma fabrikası ve bir kültür merkezi, aynı taşların içinde üst üste duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Ümit Kurt, The Lost Armenians of Gaziantep, New Lines Magazine (23 Aralık 2021)',
+        'https://newlinesmag.com/first-person/the-lost-armenians-of-gaziantep/',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Aziz Bedros Kilisesi',
+        'https://tr.wikipedia.org/wiki/Aziz_Bedros_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: List of places of worship in Gaziantep',
+        'https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Gaziantep',
       ),
     ],
   ),
