@@ -3382,6 +3382,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w530509386': UzunHikaye(
+    metin:
+        'Hocapaşa Mahallesi\'ndeki Karaki Hüseyin Çelebi Camii, öbür adıyla Salkım Söğüt Camii, bugünkü hâliyle 1871 yapımı. Ama anlatılan hikâyesi, İstanbul\'un fethinden yarım asır öncesine gidiyor.\n\n'
+        'Rivayete göre Yıldırım Bayezid, İstanbul kuşatmasını kaldırırken şehirde iki mescit yapılmasını şart koştu. Burada daha önce duran tarihî mescidin bu iki mescitten biri olduğu düşünülüyor. Adının da, mescidin idaresi için İstanbul\'da kalan, Karaki doğumlu, kadılık yapmış Hüseyin Çelebi\'den geldiği sanılıyor. Yani bu küçük caminin kökü, şehir henüz Bizans\'ın elindeyken yapılmış bir mescide uzanıyor olabilir.\n\n'
+        'Adının yazılışı da bir bilmece. Kaynaklarda "Karaki", "Karaköy", "Karakadı" ve hatta "Kara Kedi" gibi çok farklı biçimlerde geçiyor. Ekrem Hakkı Ayverdi\'ye göre asıl adı "Kara Kadı" olmalı.\n\n'
+        'Tarihî yapı Hocapaşa yangınında büyük hasar gördü ve 1871\'de yıkıldı; yerine Devai Nazırı Mümtaz Ebubekir bugünkü camiyi yaptırdı. 1938\'de tramvay yolu geçirilirken, caddeye taşan minare içeri alındı. Kesme taş duvarlı yapının dış kaplaması 1960\'larda yapıldı; çürüyen tavanı da betonla yenilendi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Karaki Hüseyin Çelebi Camii',
+        'https://tr.wikipedia.org/wiki/Karaki_H%C3%BCseyin_%C3%87elebi_Camii',
+      ),
+    ],
+  ),
+  'osm-w334023718': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Ahmediye Mahallesi\'nde, bir köşe başında, Ahmediye Camii duruyor. Halk arasında Kefçe Dede Camii diye de anılıyor ve bu ikinci ad, onun yerinde daha önce ne olduğunu anlatıyor.\n\n'
+        'Kapısının üstündeki manzum kitabeye göre burada önce Kefçe Hoca ya da Kefçe Dede diye bilinen birine ait bir mescit vardı. Mescit harap olunca, yerine İbnü\'l-Emin Ahmed Ağa bugünkü camiyi yaptırdı. Yapımına 1721\'de başlandı ve bir yıl sonra, 1722\'de ibadete açıldı. Mahallenin adı da 2008\'e kadar Kefçe Dede Mahallesi\'ydi.\n\n'
+        'Cami önce yalnız başına yapıldı, sonra etrafında bütün bir külliye büyüdü: hazire, imaret, muvakkithane, çeşme, sıbyan mektebi, medrese, kütüphane ve sebil. Yani bir hayırseverin yaptırdığı cami, zamanla mahallenin eğitim, su ve yardım merkezine dönüştü.\n\n'
+        'Zamanla harap olan cami 1861 ve 1885\'te onarıldı. Yaptıran İbnü\'l-Emin Ahmed Ağa haziresinde yatıyor. Cami, Malatyalı İsmail Ağa Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ahmediye Camii (Üsküdar)',
+        'https://tr.wikipedia.org/wiki/Ahmediye_Camii_%28%C3%9Csk%C3%BCdar%29',
+      ),
+    ],
+  ),
+  'osm-w330902933': UzunHikaye(
+    metin:
+        'Eminönü\'nde, Yalıköşkü Caddesi\'nde, alışılmadık görünüşlü bir cami var: Hidayet Camii. Adı "doğru yol" anlamına geliyor ve bu ad bilerek seçildi.\n\n'
+        'Caminin yapıldığı yer, Eminönü ile Sirkeci arasındaki Bahçekapı\'ydı. İngilizce kaynağa göre burası cinayetleri, fuhşu ve kötü yaşam koşullarıyla bilinen bir semtti. Halk ona "Melek Girmez Sokağı" diyordu. Türkçe kaynağa göre bölge yeniçerilerin denetimindeydi. İngilizce kaynak, 1812\'deki veba salgınından sonra II. Mahmud\'un Bahçekapı da dahil birçok semti yıktırdığını yazıyor. Semtin kötü şöhretini unutturmak için de buraya yapılan camiye "Hidayet" adı verildi.\n\n'
+        'İlk cami ahşaptı ve 1813-1814\'te yapıldı; kaynaklar yılı farklı veriyor. 1887\'de II. Abdülhamid camiyi mimar Alexandre Vallaury\'ye yeniden yaptırdı. Avlu kapısındaki kitabe bu yenilemeden söz ediyor; kapının kendisi de geniş saçaklı, Batı süsleme tarzında.\n\n'
+        'İki katlı cami, karışık üslubu yüzünden belirli bir tarza bağlanamayan oryantalist bir deneme olarak tanımlanıyor. Doğu ve batı cephelerinde sivri kemerli iki büyük pencere, kubbesinde 21 pencere var. Merdivenle çıkılan üst katta son cemaat yeri ve kubbeli bir harim bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hidayet Camii',
+        'https://tr.wikipedia.org/wiki/Hidayet_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hidayet Mosque',
+        'https://en.wikipedia.org/wiki/Hidayet_Mosque',
+      ),
+    ],
+  ),
+  'osm-w330906436': UzunHikaye(
+    metin:
+        'Fatih\'in Mevlanakapı Mahallesi\'ndeki Arakiyeci Mehmed Ağa Camii, Takkeci Mehmed Ağa Camii ve Yeni Çeşme Camii adlarıyla da anılıyor.\n\n'
+        'Arakiyeci Mehmed Ağa burayı 1520\'de ahşap bir mescit olarak yaptırdı. Daha sonra Sadrazam Maktul İbrahim Paşa\'nın mühürdarı Reis Abdullah Efendi mescide bir minber koydurdu ve böylece mescit camiye dönüştü. Arakiyeci Mehmed Ağa da mihrabın önüne gömüldü.\n\n'
+        'Cami uzun yıllar bakımsız kaldı ve 1951-1958 arasında betonarme olarak yenilendi. 1958\'de eklenen mozaikli minare caminin sağında; tek şerefeli, külahı kurşun kaplı ve girişi içeriden.\n\n'
+        'Caminin içi 113, mezarlığı ve bahçesi 180 metrekare. On bir penceresi sahabe adlarıyla süslü. Bütün duvarlar pencerelerin üst hizasına kadar çiniyle kaplı; düz tavan beyaz. Minber ve kürsü ahşap, mihrap alçıdan.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Arakiyeci Mehmed Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Arakiyeci_Mehmed_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
