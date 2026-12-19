@@ -257,4 +257,146 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w530624261': UzunHikaye(
+    metin:
+        'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
+        'Selim 10 Ekim 1470\'te Amasya\'da doğdu, şehzadeliğini Trabzon\'da geçirdi. Tahta kolay çıkmadı; babası II. Bayezid\'e karşı ayaklanarak 1512\'de padişah oldu. Kayınpederi Kırım Hanı Mengli Giray ona askerî destek verdi.\n\n'
+        'Saltanatı sadece sekiz yıl sürdü, ama bu sekiz yılda imparatorluk yaklaşık yüzde yetmiş büyüdü. 1514\'te Çaldıran\'da Safevî hükümdarı Şah İsmail\'i yendi ve Tebriz\'e kadar ilerledi; "Yavuz" lakabı bu zaferden sonra ona yakıştırıldı. 1515\'te Dulkadiroğulları Beyliği\'ne son verdi. 1516-1517\'de Mısır Seferi\'yle Memlük Devleti\'ni yıktı; Suriye, Filistin, Hicaz ve Mısır Osmanlı topraklarına katıldı. "İki kutsal caminin hizmetkârı" anlamına gelen unvanı aldı ve Mekke ile Medine\'ye giden hac yollarının koruyucusu oldu. Öldüğünde imparatorluk yaklaşık 3,4 milyon kilometrekareye ulaşmıştı.\n\n'
+        'Sert bir hükümdar olarak tanınan Selim\'in bir de şair yanı vardı. Divan edebiyatında "Selîmî" mahlasıyla şiirler yazdı.\n\n'
+        'Selim 22 Eylül 1520\'de öldü; yerine oğlu Süleyman geçti. Türbenin önünde durup düşünün: bu kadar kısa sürede bu kadar geniş topraklar kazanan bir padişah, şiir yazacak zamanı da bulmuştu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: I. Selim',
+        'https://tr.wikipedia.org/wiki/I._Selim',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Selim I',
+        'https://en.wikipedia.org/wiki/Selim_I',
+      ),
+    ],
+  ),
+  'osm-n4506783904': UzunHikaye(
+    metin:
+        'Bu türbede, Osmanlı tahtında en uzun süre oturan padişah yatıyor: Kanuni Sultan Süleyman. Batı onu "Muhteşem Süleyman" diye anar; Doğu\'da ise adil yönetimi ve yaptığı kanunlar yüzünden "Kanuni" denir.\n\n'
+        'Süleyman 6 Kasım 1494\'te Trabzon\'da doğdu. Şehzadeyken Şebinkarahisar, Bolu, Kefe ve Saruhan\'da sancakbeyliği yaptı. Saruhan\'dayken, ileride sadrazamı olacak Pargalı İbrahim\'le yakın bir dostluk kurdu. Babası Yavuz Sultan Selim ölünce, 30 Eylül 1520\'de tahtın tek vârisi olarak padişah oldu.\n\n'
+        'Saltanatı yaklaşık 46 yıl sürdü. 13 kez sefere çıktı ve saltanatının on yıldan fazlasını seferlerde geçirdi. 1521\'de Belgrad\'ı, 1522\'de Rodos\'u aldı. 1526\'da Mohaç\'ta Macar ordusunu yendi; yaklaşık iki saat süren bu muharebe, tarihin en kısa meydan savaşlarından biri sayılır. 1529\'da Viyana\'yı kuşattı ama alamadı. Onun döneminde imparatorluğun ekonomik, askerî ve siyasi gücü zirveye ulaştı; tebaasının sayısı en az 25 milyona çıktı.\n\n'
+        'Süleyman\'ın da bir şair yanı vardı; "Muhibbî" mahlasıyla şiirler yazdı. Eşi Hürrem Sultan\'la ilişkisi de Osmanlı geleneklerini değiştirdi: onu azat edip nikâhladı.\n\n'
+        'Süleyman 1566\'da, son seferinde, Zigetvar Kalesi önünde öldü. Bu türbenin hemen yakınında Hürrem Sultan\'ın türbesi var. Türbenin önünde durup düşünün: Belgrad\'dan Bağdat\'a uzanan bir imparatorluğun hükümdarı, ömrünün sonunu bir sefer çadırında geçirdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: I. Süleyman',
+        'https://tr.wikipedia.org/wiki/I._S%C3%BCleyman',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Suleiman the Magnificent',
+        'https://en.wikipedia.org/wiki/Suleiman_the_Magnificent',
+      ),
+    ],
+  ),
+  'osm-n4506862293': UzunHikaye(
+    metin:
+        'Süleymaniye Camii\'nin haziresindeki bu türbede, Osmanlı tarihinin en güçlü ve en çok konuşulan kadınlarından biri yatıyor: Hürrem Sultan. Avrupa\'da Roksolana diye bilinir.\n\n'
+        'Hürrem 1502-1506 arasında, büyük olasılıkla o zamanki Lehistan Krallığı topraklarındaki Rohatyn\'de, Ruten kökenli bir ailede doğdu. Bir köle akını sırasında Kırım Tatarları tarafından esir alındı ve İstanbul\'a getirildi. Saraya, harem bölümüne girdi ve Sultan Süleyman\'ın en sevdiği kişi oldu. Süleyman ona "güler yüzlü, neşeli" anlamına gelen Hürrem adını verdi.\n\n'
+        'Hürrem, Osmanlı geleneklerini birçok kez bozdu. Eski geleneğe göre bir cariye padişaha yalnızca bir erkek çocuk verebilirdi; Hürrem\'in ise beş oğlu oldu: Mehmed, Abdullah, Selim, Bayezid ve Cihangir. Kızı Mihrimah da tarihte adını bırakan bir sultan oldu. Süleyman, eşi benzeri görülmemiş bir şekilde Hürrem\'i azat etti ve onunla nikâhlandı. Hürrem, onun için yaratılan "haseki sultan" unvanını alan ilk kişi oldu ve hayatının geri kalanını sarayda geçirdi. Onunla birlikte, Osmanlı tarihinde "Kadınlar Saltanatı" denen dönem başladı.\n\n'
+        'Hürrem 15 Nisan 1558\'de İstanbul\'da öldü ve yapımı yeni tamamlanan Süleymaniye Camii\'nin haziresine gömüldü. Oğlu Selim, Süleyman\'dan sonra II. Selim adıyla padişah oldu.\n\n'
+        'Bu türbeden birkaç adım ötede Kanuni\'nin türbesi var. Esir olarak getirilen bir genç kız ile dünyanın en güçlü hükümdarlarından biri, şimdi aynı bahçede yan yana yatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hürrem Sultan',
+        'https://tr.wikipedia.org/wiki/H%C3%BCrrem_Sultan',
+      ),
+    ],
+  ),
+  'osm-n1620494633': UzunHikaye(
+    metin:
+        'Eminönü\'nde, Yeni Cami\'nin yanındaki bu türbede, Osmanlı\'yı yıllarca fiilen yöneten bir kadın yatıyor: Hatice Turhan Sultan.\n\n'
+        'Kökeni kesin bilinmiyor. Ukraynalı ya da Rus bir köylü kızı olduğuna, Tatar esirciler tarafından kaçırıldığına dair rivayetler var; gezgin Tavernier ise onun Çerkes olduğunu yazar. Saraya gelen genç kız, Sultan İbrahim\'in eşlerinden biri oldu ve oğlu Mehmed\'i doğurdu.\n\n'
+        'Oğlu IV. Mehmed çok küçük yaşta tahta çıktı ve Turhan, sadece 21 yaşında, valide sultan oldu. Bu unvanı alan en genç kadın oydu; üstelik 35 yıl boyunca bu unvanı taşıdı, hiçbir valide sultan bu kadar uzun sürmedi. 1651-1656 arasında resmî naibe olarak imparatorluğu yönetti. Osmanlı tarihinde resmî naibe olarak devleti yöneten iki kadından biri oydu; diğeri Kösem Sultan\'dı. Turhan, "Kadınlar Saltanatı" denen dönemin son büyük temsilcisi sayılır.\n\n'
+        'Turhan\'ın en kalıcı izi yaptırdığı yapılar. 1660\'taki büyük İstanbul yangınından sonra, yarım kalmış Yeni Cami\'nin tamamlanmasını ve yanına Mısır Çarşısı\'nın yapılmasını o emretti. Çarşının dükkânlarının kira geliri caminin bakımına ayrıldı.\n\n'
+        'Turhan Sultan 4 Ağustos 1683\'te Edirne\'de öldü. Türbeden çıkınca Yeni Cami\'ye ve Mısır Çarşısı\'na bakın: üç yüz altmış yıldır Eminönü\'nün kalbi, bir valide sultanın kararıyla atıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hatice Turhan Sultan',
+        'https://tr.wikipedia.org/wiki/Hatice_Turhan_Sultan',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Turhan Sultan',
+        'https://en.wikipedia.org/wiki/Turhan_Sultan',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Mısır Çarşısı',
+        'https://tr.wikipedia.org/wiki/M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w530624263': UzunHikaye(
+    metin:
+        'Fatih\'te, Yavuz Selim Camii\'nin haziresindeki bu türbede, Tanzimat\'ı ilan eden padişah yatıyor: Sultan Abdülmecid.\n\n'
+        'Abdülmecid 25 Nisan 1823\'te İstanbul\'da doğdu; II. Mahmud ile Bezmialem Sultan\'ın oğluydu. Batı kültürüyle yetişti, iyi Fransızca konuşur ve Batı müziğini severdi. Babası gibi yenilik yanlısıydı. 1839 yazında, babasının ölümü üzerine tahta çıktı.\n\n'
+        'Saltanatının en önemli olayı tahta çıkışının hemen ardından geldi. Dışişleri bakanı Mustafa Reşid Paşa\'nın hazırladığı Tanzimat Fermanı ilan edildi ve Osmanlı\'da reformlar dönemi başladı. Abdülmecid, Mustafa Reşid, Âli ve Fuad paşalar gibi devlet adamlarına reform için alan tanıdı.\n\n'
+        'Abdülmecid\'in bir yardım hikâyesi bugün hâlâ anılıyor. 1840\'larda İrlanda\'da milyonu aşkın insanın öldüğü büyük kıtlık sırasında, İrlandalı bir doktor ona kendi ailesini de bu kıtlıkta kaybettiğini anlattı. Bunun üzerine padişah, gemiyle İrlanda\'ya gıda yardımı gönderilmesini sağladı. Türkçe kaynaklara göre bu yardım İrlanda\'da hâlâ takdirle anılıyor.\n\n'
+        'Abdülmecid, babası gibi verem hastalığına yakalandı ve 25 Haziran 1861\'de, sadece 38 yaşında, Ihlamur Kasrı\'nda öldü. Osmanlı\'nın son dört padişahı onun oğullarıydı; en çok oğlu padişah olan Osmanlı hükümdarı oydu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Abdülmecid',
+        'https://tr.wikipedia.org/wiki/Abd%C3%BClmecid',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Abdülmecid I',
+        'https://en.wikipedia.org/wiki/Abd%C3%BClmecid_I',
+      ),
+    ],
+  ),
+  'osm-w109836395': UzunHikaye(
+    metin:
+        'Bu türbede, hiç sefere çıkmadığı hâlde imparatorluğun en geniş sınırlarına ulaştığı dönemin padişahı yatıyor: Sultan III. Murad.\n\n'
+        'Murad 4 Temmuz 1546\'da, babası II. Selim\'in sancakbeyliği yaptığı Manisa\'da doğdu. Annesi Venedik asıllı Nurbanu Sultan\'dı. Dedesi Kanuni Sultan Süleyman onu genç yaşta Akşehir\'e sancakbeyi olarak atadı. Babası ölünce, 27 Aralık 1574\'te tahta çıktı.\n\n'
+        'Murad sarayından pek çıkmadı ve hiç sefere gitmedi, ama ordusu çok uzaklarda savaştı. Saltanatının ilk yıllarında Fas Osmanlı\'ya bağlandı. 1578\'de başlayan Osmanlı-Safevî savaşı on iki yıl sürdü ve Osmanlı zaferiyle bitti; imparatorluk doğuda en geniş sınırlarına ulaştı. Onun döneminde İngiltere Kraliçesi I. Elizabeth\'in İngilteresi ile ilişkiler gelişti; iki ülkenin ortak düşmanı İspanya\'ydı.\n\n'
+        'Saltanatının ilk yıllarında devleti büyük ölçüde sadrazam Sokollu Mehmed Paşa yönetti. 1579\'da Sokollu bir suikastla öldürüldü. Ondan sonra Murad\'ın eşi Safiye Sultan devlet yönetiminde etkili oldu.\n\n'
+        'Murad sanatın büyük bir hamisiydi. "Muradî" mahlasıyla şiirler yazdı ve Hz. Muhammed\'in hayatını anlatan resimli "Siyer-i Nebi" gibi büyük el yazmalarını yaptırdı.\n\n'
+        'Saltanatının sonlarında Avusturya ile uzun bir savaş başladı. Murad, bu savaş sürerken 16 Ocak 1595\'te felç geçirerek öldü. Türbenin önünde durup düşünün: sarayından hiç ayrılmayan bir padişahın döneminde imparatorluk Fas\'tan Kafkasya\'ya uzanıyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: III. Murad',
+        'https://tr.wikipedia.org/wiki/III._Murad',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Murad III',
+        'https://en.wikipedia.org/wiki/Murad_III',
+      ),
+    ],
+  ),
+  'osm-n13385771382': UzunHikaye(
+    metin:
+        'Burada, Avrupa\'ya resmî bir gezi yapan ilk Osmanlı padişahı yatıyor: Sultan Abdülaziz.\n\n'
+        'Abdülaziz 8 Şubat 1830\'da doğdu; II. Mahmud\'un oğluydu. Ağabeyi Abdülmecid 1861\'de ölünce tahta çıktı. Onun saltanatı, Kırım Savaşı\'ndan sonra imparatorluğun toparlandığı ve yirmi yıldır süren Tanzimat reformlarının devam ettiği bir döneme denk geldi. Ama imparatorluk artık giderek daha çok Avrupa\'dan alınan borçlara dayanıyordu.\n\n'
+        'Abdülaziz\'in saltanatının ilk on yılında devlet işlerini büyük ölçüde Fuad Paşa ve Âli Paşa yürüttü; reformlar hızlandı.\n\n'
+        'Saltanatının en dikkat çekici olayı 1867 yazında yaptığı yolculuktur. Abdülaziz, Batı Avrupa\'ya diplomatik bir gezi yapan ilk Osmanlı padişahı oldu; Paris, Londra ve Viyana gibi başkentleri ziyaret etti.\n\n'
+        'Saltanatı acı bir sonla bitti. 30 Mayıs 1876\'da bir hükümet darbesiyle tahttan indirildi ve birkaç gün sonra, 4 Haziran 1876\'da öldü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Abdulaziz',
+        'https://en.wikipedia.org/wiki/Abdulaziz',
+      ),
+    ],
+  ),
+  'osm-w473891834': UzunHikaye(
+    metin:
+        'Bu türbede, hayatının yarısını kapalı bir sarayda geçirdikten sonra 64 yaşında padişah olan bir hükümdar yatıyor: Sultan V. Mehmed Reşad.\n\n'
+        'Mehmed Reşad 2 Kasım 1844\'te eski Çırağan Sarayı\'nda doğdu; Sultan Abdülmecid\'in oğluydu. Annesi Gülcemal Kadın Efendi verem yüzünden öldüğünde yedi yaşındaydı. Babası ve amcası Abdülaziz\'in saltanatlarında rahat ve özgür bir şehzadelik yaşadı.\n\n'
+        'Her şey ağabeyi II. Abdülhamid tahta çıkınca değişti. 1876\'dan 1909\'a kadar, otuz üç yıl boyunca veliaht olarak Dolmabahçe Sarayı\'nın veliaht dairesinde kapalı bir hayat yaşamak zorunda kaldı. Sürekli denetim altındaydı; başkalarıyla görüşmesi ve İstanbul\'da gezmesi yasaktı. Rivayete göre Reşad\'ın gözleri maviydi ve Abdülhamid ona nazar değdireceğinden korktuğu için onunla yüz yüze görüşmekten kaçınırdı.\n\n'
+        'Reşad bu uzun yalnızlık yıllarını kitaplarla geçirdi. Fars edebiyatına, Mevleviliğe ve özellikle Mesnevi\'ye derin bir ilgi duyuyordu.\n\n'
+        '1909\'da Abdülhamid tahttan indirilince Reşad padişah oldu. Ama meşruti bir hükümdardı; devlet işlerinde etkisi azdı. Saltanatının ilk yarısı sert siyasi çekişmelerle, ikinci yarısı ise Birinci Dünya Savaşı ve İttihat ve Terakki\'nin üç paşasının egemenliğiyle geçti. Reşad, savaşın bitmesine birkaç ay kala, 3 Temmuz 1918\'de İstanbul\'da öldü.\n\n'
+        'Türbenin önünde durup düşünün: otuz üç yıl bir sarayın içinde bekleyen bir şehzade, sonunda tahta çıktığında imparatorluğun son büyük savaşının ortasında kaldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: V. Mehmed',
+        'https://tr.wikipedia.org/wiki/V._Mehmed',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mehmed V',
+        'https://en.wikipedia.org/wiki/Mehmed_V',
+      ),
+    ],
+  ),
 };
