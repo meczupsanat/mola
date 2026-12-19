@@ -800,4 +800,67 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       ),
     ],
   ),
+  'ahmet-celebi-camii': UzunHikaye(
+    metin:
+        'Bu cami, kapısındaki kitabeye göre 1672-1673\'te Hacı Osman oğlu Şeyh Ramazan Efendi tarafından yaptırıldı. Kaynaklar onu peygamber soyundan gelen bir seyyid olarak anar. Caminin bugünkü adı ise sonradan geldi: 1713\'te yanına bir medrese yaptıran Ahmed Çelebi\'den. Cami, medrese ve bir kastelle birlikte küçük bir külliye oluşturuyordu.\n\n'
+        'Dışarıdan bakınca sade bir yapı, ama içeride Antep\'in en ilginç ahşap işlerinden bazılarını saklıyor. Kadınlar mahfilinin ahşap işçiliği ve yazıları, köşk biçimli vaaz kürsüsü ve özellikle minberi. Bu minber de Şirvani\'ninki gibi müteharrik, yani hareketli: duvara yaslı duruyor ve cuma hutbesi için öne çekiliyor. Altı basamaklı, kapı kanadı geometrik desenlerle süslü. Minberin üstünde bir tarih yok, ama vaaz kürsüsünün korkuluğunda 1083 yılı, yani 1672-1673 okunuyor.\n\n'
+        'Sanat tarihçisi Nusret Çam\'ın bir gözlemi de ilginç: Şirvani Camii\'nin minberi bu minberin neredeyse bir kopyası, ama daha temiz ve özenli işlenmiş. Çam, Şirvani minberinin bundan yaklaşık dokuz yıl sonra, belki aynı usta tarafından yapıldığını düşünüyor. Yani bu iki caminin minberleri, aynı ustanın ilk denemesi ile ustalaşmış hâli olabilir.\n\n'
+        'İçeri girersen minberin yanında dur ve kadınlar mahfiline bak. Üç yüz elli yıllık ahşap yazılar hâlâ yerinde.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
+        'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+      HikayeKaynagi(
+        'Kültür ve Turizm Bakanlığı: Gaziantep',
+        'https://www.ktb.gov.tr/EN-99267/gaziantep.html',
+      ),
+      HikayeKaynagi(
+        'Gazete Vatan: Dünyada nadir görülen bir sanat, cuma günü hutbe okununca ortaya çıkıyor',
+        'https://www.gazetevatan.com/galeri/dunyada-sadece-gaziantepte-bulunuyor-dunyada-nadir-gorulen-bir-sanat-cuma-gunu-hutbe-okununca-ortaya-cikiyor-2318410',
+      ),
+    ],
+  ),
+  'nuri-mehmet-pasa-camii': UzunHikaye(
+    metin:
+        'Nuri Mehmet Paşa Camii 1785\'te yapıldı; 18. yüzyılın sonunda Antep\'te yükselen Osmanlı dönemi camilerinden biri. Plan olarak enine uzanan bir yapı: yaklaşık 9,60 metre derinliğinde ve 23,40 metre genişliğinde. Yani içeri girdiğinde karşına derin bir salon değil, mihrap duvarı boyunca uzanan geniş bir mekân çıkıyor.\n\n'
+        'Bu caminin Gaziantep\'in müzecilik tarihinde de özel bir yeri var. Şehirde müze kurma çalışmaları 1944\'te arkeolog Sabahat Göğüş\'le başladığında, bulunan eserler bir süre bu caminin içinde sergilendi. 1969\'da İstasyon Caddesi\'ndeki Arkeoloji Müzesi açılınca eserler oraya taşındı. Bir dönem Antep\'in tarihi, bir caminin halılarının yanında, vitrinlerde duruyordu.\n\n'
+        'Caminin minberinin hikâyesi ise biraz hüzünlü. Minber aslında klasik tipteydi. 1976\'da köşk tipine çevrildi; sanat tarihçisi Nusret Çam bu değişikliği büyük bir sorumsuzluk olarak anlatır. Eski hâlini 1973\'te çekilmiş bir fotoğraf gösteriyor.\n\n'
+        'İçeri girersen mekânın genişliğine bak ve bir zamanlar burada sergilenen eserleri düşün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep',
+        'https://islamansiklopedisi.org.tr/gaziantep',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep Arkeoloji Müzesi',
+        'https://tr.wikipedia.org/wiki/Gaziantep_Arkeoloji_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
+        'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+    ],
+  ),
+  'ali-nacar-camii': UzunHikaye(
+    metin:
+        'Ali Nacar, yani eski yazışıyla Ali Neccar Camii, Antep\'in en eski camilerinden biri olarak kabul edilir. Kesin yapım tarihi bilinmiyor; ama 17. yüzyılda Evliya Çelebi bu camiden söz eder ve uzmanlar bunu caminin eskiliğine bir işaret sayar. Bazı listeler onu Memlük dönemine bağlar.\n\n'
+        'Caminin adı Antep\'in ticaret tarihinde de geçiyor. 1557 tarihli Ayıntab vakıf defterinde, Ali Neccar Camii\'nin vakfına ait bir dükkân için "bakırcılar çarşısındaki dükkân" deniyor. Bu kayıt hem caminin o tarihte bir vakfa sahip olduğunu hem de Antep\'te 16. yüzyılda örgütlü bir bakırcılar çarşısı bulunduğunu gösteren en eski belgelerden biri. O dükkân yılda 192 akçe kira getiriyordu.\n\n'
+        'Cami 1816 ve 1952\'de onarıldı. Uzmanlara göre bu onarımlar yapının özgün biçimini büyük ölçüde değiştirdi. Minberi klasik tipte.\n\n'
+        'Önünden geçerken bir an dur. Bu caminin vakfına kira ödeyen bir bakırcının dükkânı, belki de bugün çekiç sesi duyduğun sokaklardan birindeydi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
+        'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+      HikayeKaynagi(
+        'Özdemir ve Kaya, Günümüzde Gaziantep İlinde Bakırcılık (2011)',
+        'https://dergipark.org.tr/tr/download/article-file/223402',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: List of places of worship in Gaziantep',
+        'https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Gaziantep',
+      ),
+    ],
+  ),
 };
