@@ -3207,6 +3207,69 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1033475871': UzunHikaye(
+    metin:
+        'Sultangazi\'de, Cebeci köyü yakınlarında, Alibey Deresi vadisinin üzerinde iki katlı dev bir su kemeri yükseliyor: Mağlova Kemeri, öbür adıyla Muallakkemer. Kaynağa göre dünya su mimarisinin başyapıtlarından biri sayılıyor.\n\n'
+        'Kemeri, Kanuni Sultan Süleyman\'ın emriyle Mimar Sinan 1555-1562 yılları arasında yaptı. 1563\'te bir sel kemere zarar verdi, ama aynı yıl onarılıp eski hâline getirildi. Ve bugün hâlâ İstanbul\'a su taşıyor.\n\n'
+        'Ölçüleri etkileyici: 35 metre yüksekliğinde ve 257 metre uzunluğunda. Alt katında 8 büyük, üst katında 8 küçük göz var. Alt kattaki gözlerden dördü ötekilerden daha büyük, her biri 18,4 metre genişliğinde; üst kattaki ortadaki dört göz ise 13,4 metre genişliğinde.\n\n'
+        'Bu kemerin bir de hüzünlü yanı var. Alibeyköy Barajı\'nın göl suyu bugün yapının dörtte birini kaplıyor; kemer ancak baraj suları çekildiğinde tam olarak görülebiliyor. Tarihçi Semavi Eyice bu konuda sert konuşmuştu: "Dini mimaride Süleymaniye ve Selimiye camileri neyse, sivil mimaride de Mağlova kemeri o derece önemli bir eserdir. Benim nazarımda onu baraj gölü içinde bırakmak Türk sanat tarihi açısından yapılmış en büyük cinayettir."\n\n'
+        'Kemerin değeri başka biçimlerde de tanındı: 2005\'te 20 lira değerinde, 1.250 adet Mağlova Kemeri hatıra parası basıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mağlova Kemeri',
+        'https://tr.wikipedia.org/wiki/Ma%C4%9Flova_Kemeri',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mağlova Aqueduct',
+        'https://en.wikipedia.org/wiki/Ma%C4%9Flova_Aqueduct',
+      ),
+    ],
+  ),
+  'osm-w697224044': UzunHikaye(
+    metin:
+        'Nişantaşı\'nın kalabalık sokaklarında, büyük beyaz sütunlu ön cephesiyle hemen fark edilen bir cami var: Teşvikiye Camii. İngilizce kaynağa göre semtin bir tür simgesi hâline gelmiş.\n\n'
+        'Caminin hikâyesi bir avcı padişahla başlıyor. 18. yüzyılın sonuna kadar burası ıssız, ormanlık bir araziydi. Sultan III. Selim 1790-1791\'de avlanmak ya da atış talimi yapmak için buraya geldi ve ilk nişan taşını dikti. Kendisi ve yanındakiler için bir mescide ihtiyaç duyuldu ve 1794-1795\'te burada bir mescit yapıldı.\n\n'
+        'Bugünkü yapı ise 1854\'te Sultan Abdülmecid döneminde tamamlandı. İngilizce kaynağa göre mimarı Balyan ailesinden Krikor Balyan. Cami, Ortaköy Camii ve Dolmabahçe Sarayı gibi Avrupa\'dan gelen üsluplarla yapılan yapıların yükseldiği bir dönemin ürünü; neobarok üslupta. Ona bugünkü kendine özgü görünüşünü veren dev beyaz sütunlu ön cephe ise 19. yüzyılın sonlarındaki bir onarımda eklendi.\n\n'
+        'Cami, ünlü kişilerin cenaze törenlerinin sık sık başladığı yer olarak da bilinir. Romancı Orhan Pamuk da anılarından birinde bu camiden söz eder.\n\n'
+        '2018\'de onarım için kapanan cami, Nisan 2021\'de yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Teşvikiye Camii',
+        'https://tr.wikipedia.org/wiki/Te%C5%9Fvikiye_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Teşvikiye Mosque',
+        'https://en.wikipedia.org/wiki/Te%C5%9Fvikiye_Mosque',
+      ),
+    ],
+  ),
+  'osm-w331401901': UzunHikaye(
+    metin:
+        'Fatih\'teki İsmailağa Camii\'ni 1723\'te Osmanlı Şeyhülislamı Ebu İshak İsmail Efendi yaptırdı. Kaynağa göre cami Kâbe ölçülerinde yapıldı. Çevresindeki darülhadis ile medreseyi ise oğlu, yine şeyhülislam olan Ebuishakzade Mehmed Esad Efendi yaptırdı.\n\n'
+        'Caminin hikâyesi iniş ve çıkışlarla dolu. 1894\'teki büyük İstanbul depreminde cami büyük hasar gördü ve minaresi yıkıldı. Cumhuriyet döneminde medreseler kapatılınca, 200 yıllık bir medreseye sahip olan cami uzun yıllar bakımsız kaldı; kaynağa göre atların bağlandığı terk edilmiş bir yapıya döndü.\n\n'
+        'Cami 1952\'de onarıldı. Bu onarımda ilginç bir para kaynağı da kullanıldı: II. Abdülhamid\'in Ali Haydar Efendi\'ye hediye ettiği altınlar. 1954\'te Mahmut Ustaosmanoğlu caminin imamı oldu ve bu görevi 1997\'ye kadar sürdürdü. Bugün cami, İsmailağa Cemaati\'nin merkezi olarak biliniyor.\n\n'
+        'Caminin haziresi bir aile mezarlığı gibi. Burada yaptıran Ebu İshak İsmail Efendi\'nin yanında oğulları Ebuishakzade İshak Efendi, Ebuishakzade Mehmed Esad Efendi, Şeyh Mehmed, Lütfullah ve Mesud ile ailenin başka üyeleri yatıyor. Yani burası, Osmanlı\'da birden fazla şeyhülislam yetiştiren bir ailenin izlerini taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İsmailağa Camii',
+        'https://tr.wikipedia.org/wiki/%C4%B0smaila%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-n4977947521': UzunHikaye(
+    metin:
+        'Saraçhane\'de, İstanbul Büyükşehir Belediyesi binasının yakınında eski kalıntılar görülebiliyor. Bunlar, bir zamanlar şehrin en görkemli kiliselerinden biri olan Hagios Polieuktos Kilisesi\'nden kalanlar.\n\n'
+        'Kilise, Hristiyan olduğu için öldürülen Romalı asker Polieuktos\'un anısına 524-527 yılları arasında yapıldı. Ayasofya\'dan önce, şehrin en büyük bazilikalarından biriydi. Bugünkü Saraçhane\'ye denk gelen bölgede, Tauri Forumu ile Konstantinos Martirionu arasında, 2.500 metrekarelik bir alanda duruyordu. Kaynağa göre eski Anikia Iuliana sarayının kilisesiydi.\n\n'
+        'Kilise süslemeleriyle ünlüydü. Sütun başlıkları geç Roma sanatının en önemli örnekleri arasında sayılıyor. Ama bu güzellik, kilisenin başına da iş açtı.\n\n'
+        'Kilise 12. yüzyılda terk edildi ve mimari süslemeleri Haçlılardan önce ve Haçlılar tarafından yağmalandı. Bu parçaların bir kısmı bugün çok uzakta: Venedik\'teki San Marco Kilisesi\'ndeki bazı parçalar ve Piazzetta\'daki süslü payandalar bu kiliseden götürüldü. Yani Venedik\'e gidenler, farkında olmadan İstanbul\'dan götürülmüş taşlara bakıyor.\n\n'
+        'Kilise yüzyıllarca toprağın altında unutuldu. Kalıntıları ancak 1960\'larda, bir yeraltı geçidi yapılırken ortaya çıktı. İstanbul Büyükşehir Belediyesi kalıntıları en son Ağustos 2020\'de temizledi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ayios Polieuktos Kilisesi',
+        'https://tr.wikipedia.org/wiki/Ayios_Polieuktos_Kilisesi',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
