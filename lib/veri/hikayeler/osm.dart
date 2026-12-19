@@ -2622,6 +2622,64 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w203119824': UzunHikaye(
+    metin:
+        'Cihangir Yokuşu\'ndaki Cihangir Camii, bir şehzadenin hatırasını taşıyor. İlk camiyi Kanuni Sultan Süleyman, oğlu Şehzade Cihangir için 1559\'da Mimar Sinan\'a yaptırdı. Cami sonra depremlerde ve yangınlarda defalarca yıkılıp yeniden yapıldı; en son 1889\'da II. Abdülhamid tarafından yenilendi. Yani bugün gördüğün yapı, Sinan\'ın değil, Abdülhamid döneminin camisi.\n\n'
+        'Cami eğimli bir arazide, dikdörtgen planlı olarak kurulmuş. İstinat duvarlı avlusunun iki kapısı var. 14 metre çaplı kubbeyi taşıyan dört kemerin köşelerinde kuleler yükseliyor. Kemer duvarları geniş yelpaze pencerelerle dolu, üst kısımları süslü. Kubbe ve pandantifler kurşunla kaplı. Caminin iki köşesinde tek şerefeli ikiz minareler var.\n\n'
+        'Haziresinde tekke şeyhi Hasan Cihangiri yatıyor. Duvara bitişik bir çeşmesi, doğu duvarında bir sarnıcı, kuzey duvarında da kabartmalı bir mermer levhası bulunuyor.\n\n'
+        'Caminin en değerli hazinelerinden biri hat levhalarıydı. Vakıflar Genel Müdürlüğü 2015\'te başlattığı üç yıllık onarımın ardından camiyi 2018\'de yeniden açtı. Onarım sırasında, 1868-1890 arasına tarihlenen otuz dokuz hat levhası, hırsızlık olayları yüzünden camiden alınıp müzeye kaldırıldı. Bu levhaları Mustafa İzzet, Sâmi, Râkım, Hasan Rızâ, Mehmed Tâhir ve Şevki gibi hattatlar yazmıştı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cihangir Camii',
+        'https://tr.wikipedia.org/wiki/Cihangir_Camii',
+      ),
+    ],
+  ),
+  'osm-w523879940': UzunHikaye(
+    metin:
+        'Fatih\'in İskenderpaşa Mahallesi\'nde, sekiz köşeli bir cami var: Ahmediye Camii, öbür adıyla Orta Camii. Bu ikinci ad, onun nasıl bir yerde doğduğunu anlatıyor.\n\n'
+        'Camiyi 1527\'de, Yeniçeri ortaları için Pargalı İbrahim Paşa yaptırdı. O dönemde buradaki yeniçeri odalarının tam ortasında yapıldığı için Orta Camii diye anıldı. Semtin adı da Etmeydanı. Yani burası bir zamanlar yeniçerilerin yaşadığı, toplandığı bir yerdi.\n\n'
+        'Yeniçerilerin sonu, caminin de sonu oldu. 1826\'da Yeniçeri Ocakları topa tutulduğunda cami de yıkıldı. Üzerindeki kitabeye göre ancak 1913\'te yeniden yapıldı.\n\n'
+        'Bugünkü cami kâgir ve sekizgen planlı; çatısı ve pencereleri ahşap. Her duvarda alt alta dörder pencere var. Alçak duvarları yüksek parmaklıklarla çevrili geniş bir bahçenin ortasında, caddeden 3 metre yüksekte duruyor. Bahçedeki çam ağaçları 15 metrelik minarenin boyuna ulaşmış. Çatısı ve tavanı koyu yeşil, dışı açık yeşil. Kıble kapısının alınlığında talik yazıyla bir ayet var.\n\n'
+        'Caminin karşısında, köşede, üzeri kitabelerle kaplı terk edilmiş bir bölüm duruyor. Kaynağa göre buradaki mermer kitabeler giderek yok oluyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ahmediye Camii (Fatih)',
+        'https://tr.wikipedia.org/wiki/Ahmediye_Camii_%28Fatih%29',
+      ),
+    ],
+  ),
+  'osm-n11978636718': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Sahrayıcedid Mahallesi\'nde, Şemsettin Günaltay Caddesi\'ndeki Sahrayıcedid Camii\'nin avlusunda, 20. yüzyılda yapılmış bir meydan çeşmesi duruyor: Kayışdağı Suyu Çeşmesi. Kaynağa göre 2017\'de hâlâ suyu akıyordu.\n\n'
+        'Çeşme tek yüzlü ve tepesinde alemi olan, saçaklı bir kubbeyle örtülü. Alınlığında, iki yandaki rozet kabartmalarının arasında kıvrım dallar ve bitkiler işlenmiş; ortadaki yuvarlak madalyonda celî sülüs yazıyla Enbiya Suresi\'nin 30. ayetinden bir bölüm yazılı. Cephenin iki yanında, saçağa kadar uzanan oluklu silindirik sütunçeler var. Ortadaki yuvarlak kemerin kilit taşında bir istiridye kabartması, kemerin çevresinde de kıvrım dal, palmet ve rumi motifleri bulunuyor.\n\n'
+        'Çeşmenin en sevimli yanı yazısı. Kemerin içindeki madalyonda "kayışdağı suyu" yazıyor. Altındaki çerçevede ise büyük harflerle şu dizeler var: "Allahın lütfü ile / Tamam oldu iş bu eser / Çek Besmeleyi Şerifi / İç abı hayatı deyi ver / Elhamdülillah / Girsin vücuduna / Eseri hayat." Yani çeşme, yoldan geçeni besmeleyle bu "hayat suyunu" içmeye çağırıyor.\n\n'
+        'Çeşmenin yan cephelerinde de yazılar var: sağda İnsan Suresi\'nin 21. ayetinden bir bölüm, solda bir hadis, ikisi de celî sülüs yazıyla. Musluğunu yaprak kabartmaları çevreliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kayışdağı Suyu Çeşmesi (Erenköy)',
+        'https://tr.wikipedia.org/wiki/Kay%C4%B1%C5%9Fda%C4%9F%C4%B1_Suyu_%C3%87e%C5%9Fmesi_%28Erenk%C3%B6y%29',
+      ),
+    ],
+  ),
+  'osm-w331897879': UzunHikaye(
+    metin:
+        'Galata Kulesi\'nin hemen altında, küçük, ahşap çatılı bir mahalle camisi var: Bereketzade Ali Efendi Camii. İstanbul\'un fethinden sonra Galata\'da yapılan ilk cami olarak biliniyor ve bulunduğu Bereketzade Mahallesi\'ne adını veriyor. Yaptıran, Galata Kulesi\'nin dizdarlarından, yani kule muhafızlarından Bereketzade Hacı Ali bin Hasan.\n\n'
+        'Caminin en ilginç hikâyesi bir sır. Kitabesine göre Galata Kulesi\'nden caminin minaresine, oradan da aşağıda Karaköy\'deki eski limana inen, ancak bir kişinin geçebileceği gizli bir geçit vardı.\n\n'
+        'Kaynaklar caminin bir medresesi ve çeşmesi olduğundan da söz ediyor. Medrese bugüne ulaşmadı. Harap olan çeşmenin yerine 1732\'de Defterdar Mehmed Efendi yeni bir çeşme yaptırdı.\n\n'
+        'Caminin 20. yüzyılı zor geçti. 1920\'lerde ibadete kapatıldı. 1939\'da korunması gereken yapı olarak tescil edildi, ama buna rağmen 1948-1952 yıllarında belediye tarafından tamamen yıkıldı ve arsası otoparka çevrildi. Çeşme yerinden sökülüp Galata Kulesi\'nin Beyoğlu yönündeki sur kalıntısının önüne taşındı.\n\n'
+        'Cami, 1990\'larda koruma kurulunun onayıyla İstanbul Büyükşehir Belediyesi tarafından aslına uygun olarak yeniden yapıldı. Hüseyin Ayvansarayî\'nin Hadikatü\'l-Cevami adlı eserinde, caminin çevresinde Bereketzade Ali Efendi\'ye ait, üzerinde yazı olmayan bir mezar taşından söz ediliyor; ama böyle bir mezar bugüne ulaşmadı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bereketzade Ali Efendi Camii',
+        'https://tr.wikipedia.org/wiki/Bereketzade_Ali_Efendi_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Bereketzade Ali Efendi Mosque',
+        'https://en.wikipedia.org/wiki/Bereketzade_Ali_Efendi_Mosque',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
