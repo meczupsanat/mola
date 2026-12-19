@@ -373,4 +373,51 @@ const Map<String, UzunHikaye> istanbulHattiHikayeleri = {
       ),
     ],
   ),
+  'istanbul-modern': UzunHikaye(
+    metin:
+        'Karaköy\'de, Galataport\'un kıyısında, cephesi gümüş renkli pullarla kaplı bir bina suyun hemen kenarında duruyor. Mimarı Renzo Piano onu "suyun üstünde uçan bir gemi"ye benzetiyor. Burası İstanbul Modern, Türkiye\'nin ilk modern ve çağdaş sanat müzesi.\n\n'
+        'Müzenin hikâyesi bir çiftin hayaliyle başlar. Dr. Nejat Eczacıbaşı ve eşi Oya Eczacıbaşı, 1987\'de düzenlenen ve sonradan İstanbul Bienali\'ne dönüşen ilk uluslararası çağdaş sanat sergisine gösterilen ilgiyi görünce şehre kalıcı bir modern sanat müzesi kazandırmak istedi. İlk deneme Haliç\'teki eski Feshane fabrikasında yapıldı, ama müze orada kurulamadı. Nejat Eczacıbaşı 1993\'te öldü; Oya Eczacıbaşı hayali sürdürdü.\n\n'
+        'Dönüm noktası 2003\'te geldi. 8. İstanbul Bienali, Karaköy rıhtımındaki eski bir gümrük antreposunda yapıldı. Ardından 1950\'lerde liman için yapılmış 4 numaralı antrepo müzeye ayrıldı. Bu 8.000 metrekarelik depo sade bir sanat mekânına dönüştürüldü; içinde sergi salonları, bir kütüphane ve bir sinema vardı. Müze 11 Aralık 2004\'te açıldı. İlk haftasında 17.500, ilk yılında yaklaşık yarım milyon kişi geldi.\n\n'
+        'Antrepo, Galataport projesi için yıkılınca müze 2018\'den 2022\'ye kadar Beyoğlu\'nda, Alexandre Vallaury\'nin 1896\'da tasarladığı tarihî bir binada misafir kaldı. Sonra eski yerinin yakınına, Renzo Piano\'nun tasarladığı yeni binaya taşındı ve 4 Mayıs 2023\'te açıldı. Renzo Piano, Paris\'teki Pompidou Merkezi\'nin mimarlarından biri; İstanbul Modern\'in Pompidou ile 2007\'den beri bir iş birliği de var.\n\n'
+        'Binanın cephesine dikkatle bakın. Cephede iç bükey ve dış bükey 300 alüminyum modül var; Piano bunu "sudan sıçrayan bir balığa" benzetiyor. Galvaniz çelik merdivenler ve yürüme yolları, bu kıyının liman ve sanayi geçmişini hatırlatıyor. Çatı terasında 5 santim derinliğinde bir yansıma havuzu var; gökyüzünü ve Tarihi Yarımada\'yı yansıtıyor.\n\n'
+        'Koleksiyon, 1950\'den bugüne Türk modern ve çağdaş sanatına odaklanıyor: resim, heykel, fotoğraf, video ve yerleştirme. Fahrelnissa Zeid, Bedri Rahmi Eyüboğlu, Nuri İyem, Erol Akyavaş, Semiha Berksoy ve Yıldız Moran gibi sanatçıların eserleri burada. Girişte sizi Tony Cragg\'in beyaz heykeli "Koşucu" karşılıyor. Terasa çıkmayı unutmayın: Galata Kulesi ve Tarihi Yarımada tam karşınızda.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Istanbul Modern',
+        'https://en.wikipedia.org/wiki/Istanbul_Modern',
+      ),
+    ],
+  ),
+  'selimpasa-eski-camii': UzunHikaye(
+    metin:
+        'Selimpaşa Tarihi Eski Cami, aslında Aziz Georgios\'a adanmış bir Rum kilisesiydi.\n\n'
+        'Selimpaşa, Bizans döneminde Epibates ya da Epivates adıyla bilinen bir kıyı kasabasıydı. 10. yüzyılda yaşamış Ortodoks azize Paraskevi\'nin memleketi olarak anılır. Kasaba 1920\'lerdeki nüfus mübadelesine kadar çoğunlukla Rumların yaşadığı bir yerdi. Mübadeleyle buradan ayrılan Rumların çoğu, Selanik yakınlarında yeni bir kasaba kurdu ve ona eski yurtlarının adını verdi: Nea Epivates, yani Yeni Epivates.\n\n'
+        'Kilisenin ne zaman yapıldığı tam olarak bilinmiyor. Kayıtlara göre en geç 1796\'dan beri bu yerde duruyordu. 1817 Ağustos\'unda çıkan büyük bir yangın yapıya zarar verdi. Ertesi yıl, 1818\'de, Boğdan prensinin, yani bugünkü Moldova topraklarındaki prensliğin yöneticisinin desteğiyle onarıldı. 1820\'de ise İstanbul\'daki ve Epivates\'teki Rum cemaatinin bağışlarıyla aynı yerde yeniden yapıldı. Uzak bir prensin ve iki şehrin insanlarının birlikte ayağa kaldırdığı bir yapı bu.\n\n'
+        'Yapı sonradan camiye çevrildi; ne zaman çevrildiği kaynaklarda yazmıyor. Bugün içinde namaz kılınıyor, ama tavandaki göbek süslemesi gibi ayrıntılar onun eski kimliğini hâlâ taşıyor.\n\n'
+        'İçeri girdiğinizde başınızı kaldırıp tavana bakın. İki yüzyıl önce yangından sonra yeniden yapılan bu tavanın altında, önce ilahiler, şimdi ezan yankılanıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Kültür Envanteri: Selimpaşa Tarihi Eski Cami',
+        'https://kulturenvanteri.com/en/yer/selimpasa-tarihi-eski-cami/',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Selimpaşa',
+        'https://en.wikipedia.org/wiki/Selimpa%C5%9Fa',
+      ),
+    ],
+  ),
+  'dunya-kostumleri-muzesi': UzunHikaye(
+    metin:
+        'Büyükçekmece\'de Mimarsinan\'da, Çarşı Sokağı\'nda, onarılmış tarihî bir binada dünyanın dört bir yanından gelen kıyafetler sergileniyor. Dünya Kostümleri Müzesi, küçük bir binada koca bir dünyayı topluyor.\n\n'
+        'Müzenin hikâyesi bir festivalle başlar. Büyükçekmece\'de 2000\'den beri her yıl Uluslararası Kültür ve Sanat Festivali düzenleniyor. Bu festivale dünyanın birçok ülkesinden halk dansı toplulukları geliyor. Topluluklar ayrılırken pek çok kostümü armağan olarak bıraktı. Festival, UNESCO ile bağlantılı Uluslararası Folklor Festivalleri Konseyi\'nin üyesi ve bu konseyden dört kez "En İyi Festival" ödülü aldı.\n\n'
+        'Biriken kostümler için Büyükçekmece Belediyesi Temmuz 2011\'de bu müzeyi açtı. Müzede 44 ülkeden 2.000\'den fazla eser var; eserler zaman zaman değiştirilerek sergileniyor. İspanya\'dan Özbekistan\'a, Meksika\'dan Etiyopya\'ya, Malezya\'dan Ukrayna\'ya kadar birçok ülkenin geleneksel kıyafetleri burada yan yana duruyor.\n\n'
+        'Zemin kat dünya kostümlerine, birinci kat ise Türkiye\'nin yöresel kıyafetlerine ayrılmış. Müzenin en eski eseri, yüz yılı aşkın bir gelinlik.\n\n'
+        'Vitrinler arasında dolaşırken o gelinliği bulmaya çalışın. Bir asır önce bir gelinin sevinçle giydiği bu kıyafet, bugün dünyanın dört bir yanından gelen kostümlerin arasında duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Museum of World Costumes',
+        'https://en.wikipedia.org/wiki/Museum_of_World_Costumes',
+      ),
+    ],
+  ),
 };
