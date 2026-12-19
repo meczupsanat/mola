@@ -342,4 +342,59 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'kapalicarsi': UzunHikaye(
+    metin:
+        'Kapalıçarşı\'ya girdiğinizde bir labirente adım atarsınız: 30.700 metrekarelik alanda 60\'ı aşkın sokak, 4.000\'den fazla dükkân. Sık sık dünyanın ilk alışveriş merkezi diye anılan çarşı, 2014\'te yılda 91 milyonu aşkın ziyaretçiyle dünyanın en çok ziyaret edilen turistik yeri olarak gösterildi.\n\n'
+        'Hikâye fetihten hemen sonra başladı. Fatih Sultan Mehmed, 1455-1456 kışında İstanbul\'un ekonomisini canlandırmak için kumaş ve mücevher ticaretine ayrılmış bir bedesten yaptırdı. Bedesten sözcüğü Farsçada "bez satıcılarının çarşısı" anlamına geliyor. Cevahir Bedesteni, ya da İç Bedesten denen bu yapı, gelirleri Ayasofya Camii\'nin vakfına bağlanarak 1460-1461 kışında tamamlandı. Doğu kapısının üstünde bir Komnenos kartalı kabartması var; bazı araştırmacılar bunu yapının aslında Bizans\'tan kaldığına kanıt sayıyor, ama duvar işçiliği yapının büyük bölümünün 15. yüzyıldan olduğunu gösteriyor.\n\n'
+        'Sonra ikinci bir bedesten yapıldı: Sandal Bedesteni. Adını, Bursa\'da dokunan ve sandal ağacı renginde olan bir kumaştan alıyor. Kumaş ticareti oraya taşınınca Cevahir Bedesteni değerli mallara ayrıldı. Başlangıçta iki yapı ayrı duruyordu. Zamanla esnaf aralarına ve çevrelerine dükkân açtı ve tamamen ticarete adanmış bir semt doğdu.\n\n'
+        '17. yüzyılın başında çarşı son biçimini almıştı. Evliya Çelebi 1638 civarında çarşıyı ayrıntılı anlatır: 3.000 dükkân, çevredeki hanlarda 300 dükkân daha. Her sokak belli bir mesleğe aitti; yorgancılar, terlikçiler, fesçiler kendi sokaklarında çalışırdı. Esnaf arasında rekabet yasaktı; bir usta tezgâhını dükkânın önüne çıkarıp kalabalığa göstererek iş yapamaz, devletin belirlediğinden yüksek fiyat koyamazdı. Esnafa duyulan güven o kadar büyüktü ki halk birikmiş parasını onlara bir bankaya verir gibi emanet ederdi.\n\n'
+        'Çarşı yüzyıllar boyunca yangınlar ve depremlerle sınandı. İlk büyük yangın 1515\'te çıktı; ardından onlarcası geldi. 1696\'da çıkarılan yangın yasasından sonra iki bedesten arasındaki birçok bölümün üstü tonozlarla örtüldü. 1894 depreminde bazı duvarlar ve bir kubbe çöktü; Sahaflar Çarşısı da bu depremden sonra bugünkü yerine, Beyazıt Camii\'nin yanına taşındı.\n\n'
+        'Bugün yorgancılar, terlikçiler ve fesçiler yalnızca sokak adlarında yaşıyor. Ana caddede mücevherciler, yan sokakta altıncılar var. Halılar, gümüş işleri, bakır ve seramikler, Kapalıçarşı\'yı hâlâ geleneksel el sanatlarının vitrini yapıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kapalıçarşı',
+        'https://tr.wikipedia.org/wiki/Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Grand Bazaar, Istanbul',
+        'https://en.wikipedia.org/wiki/Grand_Bazaar%2C_Istanbul',
+      ),
+    ],
+  ),
+  'misir-carsisi': UzunHikaye(
+    metin:
+        'Eminönü\'nde Yeni Cami\'nin arkasında, Çiçek Pazarı\'nın yanında, içeri adım atar atmaz baharat kokularının sizi karşıladığı bir çarşı var. Mısır Çarşısı, Kapalıçarşı\'dan sonra İstanbul\'un en ünlü kapalı çarşısı.\n\n'
+        'Çarşı, Yeni Cami Külliyesi\'nin bir parçası olarak yapıldı. 24 Temmuz 1660\'ta çıkan ve iki günü aşkın süren büyük İstanbul yangını şehrin birçok mahallesini yaktı. Yangından sonra başlayan yeniden yapım seferberliğinde, IV. Mehmed\'in annesi Turhan Hatice Sultan hem yarım kalmış Yeni Cami\'nin tamamlanmasını hem de yanına bu çarşının yapılmasını emretti. Çarşıdaki dükkânların kira geliri caminin bakımına ayrıldı.\n\n'
+        'Çarşının ilk adı Yeni Çarşı ya da Valide Çarşısı\'ydı. Mısır Çarşısı adını 18. yüzyıldan sonra almaya başladı. Rivayete göre çarşı, Osmanlı\'nın Mısır eyaletinden alınan vergilerle yapıldı ve adı da buradan geliyor. Türkçede "mısır" hem ülke hem de tahıl anlamına geldiği için adı bazen yanlışlıkla "Corn Bazaar", yani mısır tanesi çarşısı diye çevriliyor. Rivayete göre aynı yerde Bizans döneminde Makros Embolos adında bir çarşı vardı.\n\n'
+        'L biçimindeki yapının altı kapısı var. Bunlardan biri olan Haseki Kapısı\'nın üstündeki iki katlı bölümün üst katı, bir zamanlar mahkemeydi. Esnafın kendi arasındaki ve halkla olan anlaşmazlıkları burada çözülürdü.\n\n'
+        'Çarşı 1691\'de ve 1940\'ta iki büyük yangın atlattı; 1940-1943 arasında İstanbul Belediyesi tarafından onarıldı. Burası yüzyıllardır İstanbul\'un baharat ticaretinin merkezi. Aktarlarda hâlâ şifalı otlar, baharatlar, çiçek tohumları, nadir bitki kökleri ve kabukları satılıyor; yanlarında kuruyemişçiler, lokumcular ve şarküteriler var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mısır Çarşısı',
+        'https://tr.wikipedia.org/wiki/M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Spice Bazaar',
+        'https://en.wikipedia.org/wiki/Spice_Bazaar',
+      ),
+    ],
+  ),
+  'cagaloglu-hamami': UzunHikaye(
+    metin:
+        'Cağaloğlu Hamamı, Yerebatan\'ın yakınında, İstanbul\'un en büyük çifte hamamlarından biri. 1741\'de tamamlandı ve Osmanlı döneminde İstanbul\'da yapılan son büyük hamamlardan biri oldu. Bunun bir nedeni var: Sultan III. Mustafa, şehrin artan su ve odun ihtiyacı yüzünden 1768\'de büyük hamam yapılmasını yasakladı.\n\n'
+        'Hamam bir kütüphane için yapıldı. Sultan I. Mahmud, Ayasofya Camii\'nin içinde bir kütüphane kurmuştu ve bu hamamın geliri o kütüphanenin giderlerini karşılayacaktı. Yapıya dönemin baş mimarlarından Süleyman Ağa başladı, Abdullah Ağa tamamladı.\n\n'
+        'Hamam, kadınlar ve erkekler için ayrı bölümleri olan bir çifte hamam. Plan klasik Osmanlı hamamlarını izliyor, ama süslemeleri 18. yüzyılın Osmanlı barokunu yansıtıyor. Erkekler bölümünde büyük bir kubbeyle örtülü soyunmalıktan, küçük bir kubbe ve yedi tonozla örtülü soğukluğa geçiliyor. Sıcaklık bölümünü, sekiz mermer sütunu birbirine bağlayan kemerlere oturan büyük bir kubbe örtüyor. Ortada büyük bir göbek taşı, köşelerde kubbeli halvet hücreleri var.\n\n'
+        'Cağaloğlu Hamamı, ünlü konuklarıyla da tanınır. Hemşireliğin öncüsü Florence Nightingale, Mustafa Kemal Atatürk, İngiltere Kralı VIII. Edward, Alman İmparatoru II. Wilhelm, Barış Manço, Harrison Ford, John Travolta, Kate Moss ve bale yıldızı Rudolf Nureyev burada yıkananlar arasında sayılıyor.\n\n'
+        'Hamam bugün de çalışıyor. Konuklarının çoğunu artık turistler oluşturuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cağaloğlu Hamamı',
+        'https://tr.wikipedia.org/wiki/Ca%C4%9Falo%C4%9Flu_Hamam%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Cağaloğlu Hamam',
+        'https://en.wikipedia.org/wiki/Ca%C4%9Falo%C4%9Flu_Hamam',
+      ),
+    ],
+  ),
 };
