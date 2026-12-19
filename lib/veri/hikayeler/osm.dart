@@ -2038,6 +2038,69 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n5244807623': UzunHikaye(
+    metin:
+        'Çemberlitaş\'taki Basın Müzesi, Türkiye Gazeteciler Cemiyeti\'ne bağlı. Türkiye\'nin ilk, dünyanın dördüncü basın müzesi ve 9 Mayıs 1988\'de açıldı. Ama bu müzenin en etkileyici hikâyesi, içinde bulunduğu binanın kendisi.\n\n'
+        'Dört katlı, neoklasik bina 1865\'te Maarif Nazırı Safvet Paşa tarafından yaptırıldı ve önce Maarif-i Umumiye Nezareti ile Darülfünun, yani üniversite için kullanıldı. 1 Temmuz 1875\'te Türk resim sanatının ikinci sergisi burada açıldı. Şeker Ahmet Paşa\'nın öncülüğündeki bu karma sergide, onun kendi resimleriyle birlikte başka Türk ve yabancı ressamların eserleri vardı.\n\n'
+        'Sonra binanın kaderi tersine döndü. II. Abdülhamid döneminde burası Sansür Heyeti\'ne verildi. Her akşam gazetelerin yazı işleri müdürleri, ertesi gün çıkacak bütün yazıların provalarını buraya getirirdi. Sansür memurları kimi yazıları, paragrafları, bölümleri çıkarır, gazeteye ancak ondan sonra izin verilirdi. Yani bugün basının tarihini anlatan bu bina, bir zamanlar gazete yazılarının sansürden geçtiği yerdi.\n\n'
+        'Bina 1908\'de Şehremaneti\'ne, yani İstanbul Belediyesi\'ne devredildi ve 1983\'e kadar belediyenin çeşitli birimleri burada çalıştı. Sonra Gazeteciler Cemiyeti\'ne kiralandı, 1984-1988\'de onarıldı ve müze oldu.\n\n'
+        'İçeride, İbrahim Müteferrika\'nın kurduğu ilk Osmanlı matbaasının birebir maketi, o matbaada basılmış örnekler ve 1828 tarihli Vekayi-i Mısriye gazetesi var. Taşbaskı örnekleri, düz baskı makinesi, rotatif, giyotin, eski daktilolar, teleksler ve telefotolar basın teknolojisinin nasıl değiştiğini gösteriyor. 19. yüzyıldan kalma, hâlâ çalışabilir durumda bir cilt presi ile bir kabartma makinesi de sergileniyor. Bir bölümde de Türk basınında iz bırakmış gazetecilerin anı eşyaları duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Türkiye Gazeteciler Cemiyeti Basın Müzesi',
+        'https://tr.wikipedia.org/wiki/T%C3%BCrkiye_Gazeteciler_Cemiyeti_Bas%C4%B1n_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'osm-w573564519': UzunHikaye(
+    metin:
+        'Göztepe\'deki İstanbul Oyuncak Müzesi\'ni şair Sunay Akın kurdu. Fikir, Almanya\'nın Nürnberg kentindeki oyuncak müzesini gezdiğinde doğdu. Akın, ardından oyuncağın tarihini araştırdı ve 20 yıl boyunca 40\'tan fazla ülkeden, koleksiyonerlerden antika oyuncaklar satın aldı. Sonunda müzeyi, ailesinden kalma tarihî bir köşkte kurdu.\n\n'
+        'Müze 23 Nisan 2005\'te, yani Ulusal Egemenlik ve Çocuk Bayramı\'nda açıldı. 1990\'da Ankara Üniversitesi bünyesinde açılan müzeden sonra Türkiye\'nin ikinci oyuncak müzesi oldu. Yönetimini Sunay Akın\'ın eşi, felsefe öğretmeni Belgin Akın üstlendi; tasarımını sahne tasarımcısı Ayhan Doğan yaptı. İngilizce kaynağa göre müzede yurt içinden ve dışından yaklaşık 4.000 oyuncak ve minyatür var; bazıları neredeyse 200 yıllık. Birinci katta, 1950\'lerde kapanan ünlü Eyüp Oyuncakçısı yer alıyor.\n\n'
+        'Müzenin logosu bile bir hikâye anlatıyor: sallanan bir tahta eşeğin üzerine, Nasreddin Hoca gibi ters oturmuş bir Keloğlan. Bahçede Keloğlan ve Nasreddin Hoca heykelleri de var.\n\n'
+        'Bahçenin en ilginç konukları üç zürafa. Altın, gümüş ve bronz renkli, gerçek boyutta üç beton zürafa heykeli geceleri sokak lambası gibi ışık veriyor. Bunlar, aynı sokaktaki Münif Tahir Paşa Köşkü\'nde, bugünkü Kâzım Karabekir Köşkü\'nde, bir zamanlar bulunan zürafa heykelinin hatırasını yaşatıyor.\n\n'
+        'Müze 2012\'de Avrupa Müzeler Akademisi tarafından Avrupa\'nın en iyi 13 oyuncak müzesinden biri seçildi. Aynı yıl, Sunay Akın\'ın kurduğu Oyuncak ve Çocuk Müzeleri Birliği\'nin ilk buluşmasına ev sahipliği yaptı. Antalya, Ataşehir ve Gaziantep\'te açılan oyuncak müzelerine de örnek oldu. Hikâye bir daire çizerek kapandı: 2023\'te İstanbul Oyuncak Müzesi, kendisine ilham veren Nürnberg Oyuncak Müzesi\'nde bir yıl süren bir "Türkiye Oyuncakları" sergisi açtı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Oyuncak Müzesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_Oyuncak_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Istanbul Toy Museum',
+        'https://en.wikipedia.org/wiki/Istanbul_Toy_Museum',
+      ),
+    ],
+  ),
+  'osm-w1039501845': UzunHikaye(
+    metin:
+        'Harbiye\'deki Cemil Topuzlu Açıkhava Tiyatrosu, Dolmabahçe Vadisi\'nde, Hilton Oteli ile Lütfi Kırdar Kongre ve Sergi Sarayı\'nın yanında duruyor. İstanbul\'un yazın en sevilen açık hava sahnesi; yerli ve yabancı sanatçıların konserlerine ve yaz festivallerinin etkinliklerine ev sahipliği yapıyor.\n\n'
+        'Fikir, şehirci Henri Prost\'un 1930\'larda İstanbul için hazırladığı imar planından çıktı. Tiyatroyu Nihat Yücel ve Nahit Uysal tasarladı; temeli Temmuz 1946\'da, Lütfi Kırdar\'ın İstanbul valisi ve belediye başkanı olduğu dönemde atıldı. Cephelerde küfeki taşı ile Uzunköprü taşı karıştırılarak renk farkı yaratıldı, döşemeler Uzunköprü taşından yapıldı.\n\n'
+        'Tiyatro 9 Ağustos 1947\'de törenle açıldı, ama işi henüz bitmemişti. Son şeklini, Ankara Devlet Konservatuvarı\'nın yönetmenlerinden Alman sahne yönetmeni Carl Ebert\'in sahneye göre yaptırdığı değişikliklerle aldı. Bütün eksikler ancak 1950\'de tamamlandı ve maliyet 900.000 lirayı buldu. Sahnede oynanan ilk eser, Ankara Devlet Tiyatrosu sanatçılarının sergilediği Sofokles\'in Kral Oidipus\'uydu. 1958\'de tiyatroya, İstanbul\'un eski belediye başkanlarından Cemil Topuzlu\'nun adı verildi.\n\n'
+        'Yapı, antik amfitiyatroları hatırlatıyor: basamak basamak yükselen yarım daire biçimli oturma yerleri düz bir sahneye bakıyor. 4.532 kişilik; 80 kişilik bir orkestra yeri var. Sahne, 200-300 figüranın rahatça hareket edebileceği genişlikte tutuldu; geçitler ve kapılar sahnenin bir anda boşaltılabileceği biçimde yapıldı. 2009\'da önündeki Taşkışla Caddesi yerin altına alınınca, tiyatro ile Lütfi Kırdar arasındaki alan yayalara açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cemil Topuzlu Açıkhava Tiyatrosu',
+        'https://tr.wikipedia.org/wiki/Cemil_Topuzlu_A%C3%A7%C4%B1khava_Tiyatrosu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Cemil Topuzlu Open-Air Theatre',
+        'https://en.wikipedia.org/wiki/Cemil_Topuzlu_Open-Air_Theatre',
+      ),
+    ],
+  ),
+  'osm-w569917144': UzunHikaye(
+    metin:
+        'Galata\'da, Avusturya Sen Jorj Hastanesi\'nin arkasında, Felek Sokağı\'nda bir sinagog var: Terziler Sinagogu, öbür adlarıyla Tofre Begadim ya da Almanca Schneidertempel. Adı, cemaatinin kim olduğunu söylüyor.\n\n'
+        '19. yüzyılın sonunda Galata\'da yaşayan Aşkenaz cemaati bir ibadethane istedi ve II. Abdülhamid\'e başvurdu. 1893\'te bir fermanla izin çıktı. Yapım, cemaatin bağışları ve Osmanlı Bankası\'ndan alınan krediyle karşılandı. Bir yıllık inşaatın ardından sinagog 8 Eylül 1894\'te ibadete açıldı. 1940\'lara kadar yoğun biçimde kullanıldı; cemaati genellikle esnaf ve zanaatkârlardan oluşuyordu.\n\n'
+        'Sonra cemaat başka sinagoglara gitmeye ve bölgeden taşınmaya başladı. 1964\'te sinagog kapanmak zorunda kaldı; kalan az sayıdaki cemaat için Yüksekkaldırım\'daki Avusturya Sinagogu\'yla ortak ayin yapılmasına karar verildi. Binada yalnız cemaatin yönetim büroları kaldı.\n\n'
+        'Ardından uzun bir mahkeme süreci geldi. Kurucuları vâris bırakmadan ölünce bina mahkemelik oldu. Vakıflar Genel Müdürlüğü ile Yüksekkaldırım Aşkenaz Sinagogu Vakfı arasındaki mülkiyet davası, 21 Aralık 1983\'teki son duruşmada vakıf lehine sonuçlandı. Vakfın girişimiyle sinagog 1985\'te kapsamlı bir onarım gördü.\n\n'
+        '1998\'de, Galata Etkinlikleri kapsamında, bina bir sanat galerisi olarak yeniden hayata döndü. Bugün Schneidertempel Sanat Merkezi adıyla biliniyor. İki bina arasındaki yapının ön cephesi Felek Sokağı\'na, arka cephesi Banker Sokağı\'na bakıyor; eklektik cepheli yapıya üç basamaklı gösterişli bir kapıdan giriliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Terziler Sinagogu',
+        'https://tr.wikipedia.org/wiki/Terziler_Sinagogu',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
