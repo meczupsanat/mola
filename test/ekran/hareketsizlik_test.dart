@@ -323,6 +323,24 @@ void main() {
     expect(bildirimci.oneriYukleri, hasLength(1));
   });
 
+  testWidgets('akşam 21.00\'de o gün yürüyene tek bir gün sonu özeti '
+      'gelir', (tester) async {
+    await ac(tester, oturulan);
+    arkaPlan(tester);
+    final uzak = LatLng(oturulan.latitude - 0.02, oturulan.longitude);
+    await yuru(tester, oturulan, uzak);
+    simdi = DateTime(2026, 12, 16, 20, 58);
+    await bekle(tester, 1);
+    expect(bildirimci.gunSonlari, isEmpty);
+    await bekle(tester, 3);
+    expect(bildirimci.gunSonlari, hasLength(1));
+    expect(
+      bildirimci.gunSonlari.single,
+      startsWith('Günün özeti · Bugün 2,2 km yürüdün'),
+    );
+    expect(bildirimci.gunSonlari.single, contains('Bu hafta 1/5 gün.'));
+  });
+
   testWidgets('gece öneri gelmez', (tester) async {
     await ac(tester, oturulan);
     simdi = DateTime(2026, 12, 16, 22, 30);

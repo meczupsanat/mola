@@ -81,6 +81,7 @@ Sonraya kalanlar:
 - ✓ Bildirimlerde davet dili (19 Aralık): saatlik öneri ve yaklaşma bildirimi yerin elle yazılmış özetiyle açılır (230 yer); her saat başka yer öne çıkar; özeti tek kelime olan yerlerde genel cümle.
 - ✓ Elle başlatılan 45 dakikalık mola sayacı (sunumdaki Mekân İçi Mod) kaldırıldı (19 Aralık); oturma algılama aynı işi kendiliğinden yapıyor.
 - ✓ Üç mola (19 Aralık), ekrana düğme koymadan: yürüyüş molası (saatlik haber ve puan); keşif akışı (keşif puanından sonra ekranda sıradaki, farklı türden yakın yer); dinlenme molası (durmadan 3 km ya da 90 dakika yürüyene bir kez yakındaki açık lokanta, kafe ya da park; 15 dakika oturmak sayacı sıfırlar).
+- ✓ Gün sonu özeti, seri ve şehir defteri (19 Aralık): akşam 21.00'de o gün hareket olduysa tek özet; haftada 5 gün cezasız seri (en az 2 km ya da bir yer gezilen gün), Puanlarım'da yedi gün; şehir sayfasındaki günlük "Şehir defterim" oldu: kaç yerin gezildiği ve yerinde dinlenen hikâyeler.
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü

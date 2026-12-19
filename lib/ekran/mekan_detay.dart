@@ -19,7 +19,15 @@ class MekanDetayEkrani extends StatelessWidget {
     required this.listelerim,
     this.kapsulKurucu,
     this.testNotlari,
+    this.hikayeBitti,
   });
+
+  /// Hikâye sonuna kadar dinlenince; harita yerinde dinlenip
+  /// dinlenmediğine bakar.
+  final ValueChanged<Mekan>? hikayeBitti;
+
+  VoidCallback? get _bitince =>
+      hikayeBitti == null ? null : () => hikayeBitti!(mekan);
 
   /// Pilot testindeki "Bu yer hakkında" geri bildirimi; boşsa bölüm görünmez.
   final TestNotlari? testNotlari;
@@ -34,8 +42,12 @@ class MekanDetayEkrani extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => kapsulKurucu == null
-            ? SesliKapsulEkrani(mekan: mekan)
-            : SesliKapsulEkrani(mekan: mekan, kurucu: kapsulKurucu!),
+            ? SesliKapsulEkrani(mekan: mekan, bitince: _bitince)
+            : SesliKapsulEkrani(
+                mekan: mekan,
+                kurucu: kapsulKurucu!,
+                bitince: _bitince,
+              ),
       ),
     );
   }

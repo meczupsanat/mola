@@ -17,6 +17,7 @@ import '../durum/konum_kontrol.dart';
 import '../durum/dinlenme.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/rota_kontrol.dart';
+import '../durum/seri.dart';
 import '../durum/susma.dart';
 import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
@@ -131,6 +132,7 @@ class HaritaEkrani extends StatefulWidget {
     this.yolServisi,
     this.haritaDevri,
     this.puanlar,
+    this.seri,
     this.testNotlari,
     this.paylas,
     this.tanitimVar = false,
@@ -178,6 +180,9 @@ class HaritaEkrani extends StatefulWidget {
 
   /// Yürüyüş ve keşif puanı; boşsa ekran kendi (kaydedilmeyen) sayacını tutar.
   final Puanlar? puanlar;
+
+  /// Haftalık seri ve gün sonu özeti; boşsa ekran kendi sayacını tutar.
+  final Seri? seri;
 
   /// Araba ve toplu taşıma için yol tarifini telefonun harita uygulamasına
   /// devreder; boşsa bu düğmeler görünmez.
@@ -263,6 +268,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   bool _onPlanda = true;
 
   late final Puanlar _puanlar = widget.puanlar ?? Puanlar(saat: widget.saat);
+  late final Seri _seri = widget.seri ?? Seri();
   late final TestNotlari _testNotlari =
       widget.testNotlari ?? TestNotlari(saat: widget.saat);
   final _hareketsizlik = Hareketsizlik();
@@ -476,6 +482,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       // Bildirimdeki "sus" düğmesine arka planda basıldıysa okunur.
       unawaited(_susma.yenile());
       _hareketsizlikKontrol();
+      _gunSonuKontrol();
       _tasarrufGuncelle();
       _havaKontrol();
     });
@@ -834,6 +841,48 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               ),
       ),
     );
+  }
+
+  /// Hikâye sonuna kadar dinlenince: yerin 100 m yakınındaysa şehir
+  /// defterine "yerinde dinlendi" diye yazılır.
+  void _hikayeBitti(Mekan m) {
+    final k = _konum;
+    if (k == null || metreArasi(k, m.konum) > 100) return;
+    widget.listelerim.yerindeDinlendi(m.id);
+  }
+
+  /// Günü seriye işler; akşam 21.00'de o gün hareket olduysa özet verir.
+  void _gunSonuKontrol() {
+    if (!mounted) return;
+    final simdi = _simdi();
+    final gezilen = widget.listelerim.gunIcindeUgranan(simdi);
+    final metre = _puanlar.bugunkuMetre;
+    _seri.bugun(simdi, metre: metre, gezilen: gezilen);
+    if (geceMi(simdi) || _susma.susuyorMu(simdi)) return;
+    if (!_seri.ozetZamani(simdi)) return;
+    final metin = gunSonuOzeti(
+      metre: metre,
+      gezilen: gezilen,
+      puan: _puanlar.bugunkuPuan,
+      haftalik: _seri.haftalik(simdi),
+    );
+    if (metin == null) return;
+    final baslik = dil('Günün özeti', 'Your day');
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('gun-sonu-haberi'),
+          duration: const Duration(seconds: 10),
+          content: Text(metin),
+          action: SnackBarAction(
+            label: dil('Puanlarım', 'My points'),
+            onPressed: _puanlariGoster,
+          ),
+        ),
+      );
+    } else {
+      widget.bildirimci?.gunSonuGoster(baslik, metin);
+    }
   }
 
   /// Durmadan 3 km ya da 90 dakika yürüyene bir kez oturacak yer önerir.
@@ -1479,7 +1528,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _puanlariGoster() {
     molaPaneliAc<void>(
       context,
-      builder: (ctx) => PuanlarimSayfasi(puanlar: _puanlar),
+      builder: (ctx) =>
+          PuanlarimSayfasi(puanlar: _puanlar, seri: _seri, saat: _simdi),
     );
   }
 
@@ -1643,6 +1693,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     if (mekanId == dinlenmeYuku) {
       _dinlenmeYerleriniGoster();
+      return;
+    }
+    if (mekanId == gunSonuYuku) {
+      _puanlariGoster();
       return;
     }
     if (mekanId == varisYuku) {
@@ -1972,7 +2026,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _dinle(Mekan m) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SesliKapsulEkrani(mekan: m, kendiliginBasla: true),
+        builder: (_) => SesliKapsulEkrani(
+          mekan: m,
+          kendiliginBasla: true,
+          bitince: () => _hikayeBitti(m),
+        ),
       ),
     );
   }
@@ -2216,6 +2274,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       metre: metre,
       listelerim: widget.listelerim,
       testNotlari: _testNotlari,
+      hikayeBitti: _hikayeBitti,
       kesfet: () => _rotayaBasla(
         RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
       ),

@@ -182,12 +182,25 @@ class SehirEkrani extends StatelessWidget {
                 const SizedBox(height: 12),
               ],
               if ([for (final id in listelerim.gunluk) ?_bul(id)]
-                  case final gunluk when gunluk.isNotEmpty) ...[
+                  case final gunluk) ...[
                 Text(
-                  dil('Gezi günlüğüm', 'My travel log'),
+                  dil('Şehir defterim', 'My city notebook'),
                   style: yazi.titleLarge,
                 ),
                 const SizedBox(height: 4),
+                Text(
+                  defterOzeti(
+                    toplam: mekanlar.length,
+                    gezilen: gunluk.length,
+                    dinlenen: [
+                      for (final m in gunluk)
+                        if (listelerim.yerindeDinlendiMi(m.id)) m,
+                    ].length,
+                  ),
+                  key: const ValueKey('defter-ozeti'),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 2),
                 Text(
                   dil(
                     'Yalnız bu telefonda tutulur.',
@@ -196,7 +209,12 @@ class SehirEkrani extends StatelessWidget {
                   style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
                 ),
                 const SizedBox(height: 8),
-                _Gunluk(mekanlar: gunluk, zaman: listelerim.ugramaZamani),
+                if (gunluk.isNotEmpty)
+                  _Gunluk(
+                    mekanlar: gunluk,
+                    zaman: listelerim.ugramaZamani,
+                    dinlendi: listelerim.yerindeDinlendiMi,
+                  ),
                 const SizedBox(height: 24),
               ],
               CamKutu(
@@ -407,10 +425,17 @@ class _RotaKutusu extends StatelessWidget {
 
 /// Uğranan yerler, günlere ayrılmış ve en yenisi üstte.
 class _Gunluk extends StatelessWidget {
-  const _Gunluk({required this.mekanlar, required this.zaman});
+  const _Gunluk({
+    required this.mekanlar,
+    required this.zaman,
+    required this.dinlendi,
+  });
 
   final List<Mekan> mekanlar;
   final DateTime? Function(String id) zaman;
+
+  /// Hikâyesi yerinde dinlenen yerin yanında kulaklık görünür.
+  final bool Function(String id) dinlendi;
 
   static const _aylar = [
     'Ocak',
@@ -481,6 +506,20 @@ class _Gunluk extends StatelessWidget {
               Icon(turIkonu(m.tur), size: 18, color: turRengi(m.tur)),
               const SizedBox(width: 10),
               Expanded(child: Text(m.ad)),
+              if (dinlendi(m.id))
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Icon(
+                    Icons.headphones,
+                    key: ValueKey('dinlendi-${m.id}'),
+                    size: 16,
+                    color: MolaRenk.altin,
+                    semanticLabel: dil(
+                      'Hikâyesini yerinde dinledin',
+                      'You heard its story there',
+                    ),
+                  ),
+                ),
               if (z != null)
                 Text(
                   '${z.hour.toString().padLeft(2, '0')}:'
@@ -680,4 +719,29 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
       ),
     );
   }
+}
+
+/// Şehir defterinin özet satırı.
+String defterOzeti({
+  required int toplam,
+  required int gezilen,
+  required int dinlenen,
+}) {
+  if (gezilen == 0) {
+    return dil(
+      'Bu şehirde henüz bir yer gezmedin; gezdiğin yerler burada birikir.',
+      'You haven\'t visited a place in this city yet; the places you visit '
+          'will gather here.',
+    );
+  }
+  final dinleme = dinlenen == 0
+      ? ''
+      : dil(
+          ' · $dinlenen hikâyeyi yerinde dinledin',
+          ' · you heard ${sayili(dinlenen, 'story', 'stories')} on the spot',
+        );
+  return dil(
+    '$toplam yerin $gezilen tanesini gezdin$dinleme',
+    'You visited $gezilen of $toplam places$dinleme',
+  );
 }

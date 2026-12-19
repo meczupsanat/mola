@@ -21,7 +21,11 @@ class SesliKapsulEkrani extends StatefulWidget {
     required this.mekan,
     this.kurucu = _varsayilanKurucu,
     this.kendiliginBasla = false,
+    this.bitince,
   });
+
+  /// Hikâye sonuna kadar dinlenince bir kez çağrılır (şehir defteri için).
+  final VoidCallback? bitince;
 
   final Mekan mekan;
   final SesKontrolKurucu kurucu;
@@ -37,6 +41,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   late final SesKontrol _ses = widget.kurucu(widget.mekan);
   final _cumleAnahtarlari = <int, GlobalKey>{};
   int _sonOkunan = -1;
+  bool _bittiBildirildi = false;
 
   @override
   void initState() {
@@ -47,6 +52,10 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
 
   /// Okunan cümle ekranın dışına kayınca görünür yere getirilir.
   void _okunanaKaydir() {
+    if (_ses.durum == SesDurumu.bitti && !_bittiBildirildi) {
+      _bittiBildirildi = true;
+      widget.bitince?.call();
+    }
     final i = _ses.okunanParca;
     if (i == _sonOkunan || _ses.durum != SesDurumu.caliyor) return;
     _sonOkunan = i;

@@ -43,6 +43,14 @@ class Puanlar extends ChangeNotifier {
 
   int get toplam => _toplam;
 
+  /// Bugün kazanılan puan.
+  int get bugunkuPuan {
+    final simdi = _saat();
+    return _kayitlar
+        .where((k) => ayniGun(k.zaman, simdi))
+        .fold(0, (t, k) => t + k.puan);
+  }
+
   /// Bugüne kadar puan getiren toplam yürüyüş.
   double get yuruyusMetresi => _metre;
 

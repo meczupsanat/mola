@@ -22,6 +22,7 @@ Future<void> mekanPaneliAc(
   required Listelerim listelerim,
   required VoidCallback kesfet,
   TestNotlari? testNotlari,
+  ValueChanged<Mekan>? hikayeBitti,
 }) {
   return molaPaneliAc<void>(
     context,
@@ -43,6 +44,7 @@ Future<void> mekanPaneliAc(
                 mekan: mekan,
                 listelerim: listelerim,
                 testNotlari: testNotlari,
+                hikayeBitti: hikayeBitti,
               ),
             ),
           );
@@ -51,7 +53,10 @@ Future<void> mekanPaneliAc(
           Navigator.of(ctx).pop();
           Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => SesliKapsulEkrani(mekan: mekan),
+              builder: (_) => SesliKapsulEkrani(
+                mekan: mekan,
+                bitince: hikayeBitti == null ? null : () => hikayeBitti(mekan),
+              ),
             ),
           );
         },

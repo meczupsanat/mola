@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/puanlar.dart';
+import '../durum/seri.dart';
 import '../servis/kalori.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
@@ -10,8 +11,17 @@ import '../dil.dart';
 
 /// Puanlarım: toplam puan, nereden kazanıldığı ve gelecek ödüller.
 class PuanlarimSayfasi extends StatelessWidget {
-  const PuanlarimSayfasi({super.key, required this.puanlar});
+  const PuanlarimSayfasi({
+    super.key,
+    required this.puanlar,
+    this.seri,
+    this.saat,
+  });
   final Puanlar puanlar;
+
+  /// Haftada 5 gün hedefi; boşsa bölüm görünmez.
+  final Seri? seri;
+  final DateTime Function()? saat;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +71,14 @@ class PuanlarimSayfasi extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _BugunKutusu(puanlar: puanlar),
+                if (seri case final s?) ...[
+                  const SizedBox(height: 12),
+                  ListenableBuilder(
+                    listenable: s,
+                    builder: (context, _) =>
+                        _HaftaKutusu(seri: s, simdi: (saat ?? DateTime.now)()),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 _Kural(
                   ikon: Icons.directions_walk,
@@ -311,6 +329,80 @@ class _BugunKutusu extends StatelessWidget {
                       ),
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Haftada 5 gün hedefi: pazartesiden pazara yedi nokta. Kaçırılan gün
+/// için hiçbir uyarı yoktur.
+class _HaftaKutusu extends StatelessWidget {
+  const _HaftaKutusu({required this.seri, required this.simdi});
+
+  final Seri seri;
+  final DateTime simdi;
+
+  static const _gunler = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
+  static const _gunlerEn = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+  @override
+  Widget build(BuildContext context) {
+    final hafta = seri.hafta(simdi);
+    final sayi = hafta.where((g) => g).length;
+    final tamam = sayi >= Seri.haftalikHedef;
+    return CamKutu(
+      key: const ValueKey('hafta-kutusu'),
+      dolgu: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tamam
+                ? dil(
+                    'Bu haftanın hedefi tamam: $sayi gün',
+                    'This week\'s goal is done: ${sayili(sayi, 'day')}',
+                  )
+                : dil(
+                    'Bu hafta $sayi/${Seri.haftalikHedef} gün',
+                    'This week: $sayi/${Seri.haftalikHedef} days',
+                  ),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            dil(
+              'En az 2 km yürüdüğün ya da bir yer gezdiğin günler sayılır. '
+                  'Hafta pazartesi baştan başlar.',
+              'Days when you walk at least 2 km or visit a place count. '
+                  'The week starts again on Monday.',
+            ),
+            style: const TextStyle(color: MolaRenk.metinIkincil),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (var i = 0; i < 7; i++)
+                Column(
+                  children: [
+                    Icon(
+                      hafta[i] ? Icons.circle : Icons.circle_outlined,
+                      size: 18,
+                      color: hafta[i] ? MolaRenk.zumrut : MolaRenk.metinIkincil,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      ingilizceMi ? _gunlerEn[i] : _gunler[i],
+                      style: const TextStyle(
+                        color: MolaRenk.metinIkincil,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+            ],
           ),
         ],
       ),

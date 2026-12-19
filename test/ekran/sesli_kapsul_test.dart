@@ -25,6 +25,8 @@ class SahteSes extends SesKontrol {
 
   void hataVer() => guncelle(durum: SesDurumu.hata);
 
+  void bitir() => guncelle(durum: SesDurumu.bitti);
+
   @override
   Future<void> duraklat() async => guncelle(durum: SesDurumu.duraklatildi);
 
@@ -40,6 +42,7 @@ Future<SahteSes> ac(
   WidgetTester tester, {
   required bool kayitli,
   bool kendiliginden = false,
+  VoidCallback? bitince,
 }) async {
   tester.view.physicalSize = const Size(1200, 2400);
   tester.view.devicePixelRatio = 1;
@@ -52,6 +55,7 @@ Future<SahteSes> ac(
       home: SesliKapsulEkrani(
         mekan: kale,
         kendiliginBasla: kendiliginden,
+        bitince: bitince,
         kurucu: (m) => ses = SahteSes(m.hikaye, kayitli: kayitli),
       ),
     ),
@@ -61,6 +65,21 @@ Future<SahteSes> ac(
 }
 
 void main() {
+  testWidgets('hikâye sonuna kadar dinlenince bir kez haber verir', (
+    tester,
+  ) async {
+    var biten = 0;
+    final ses = await ac(tester, kayitli: false, bitince: () => biten++);
+    await ses.oynat();
+    await tester.pump();
+    expect(biten, 0);
+    ses.bitir();
+    await tester.pump();
+    ses.bitir();
+    await tester.pump();
+    expect(biten, 1);
+  });
+
   testWidgets('kayıt yokken cihaz sesiyle oynar; ileri ve geri kapalı', (
     tester,
   ) async {

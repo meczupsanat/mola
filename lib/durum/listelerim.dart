@@ -24,6 +24,28 @@ class Listelerim extends ChangeNotifier {
   /// tarih tutulmaya başlanmadan önceki uğramalarda zaman yoktur.
   final Map<String, DateTime> _ugramaZamani = {};
 
+  /// Hikâyesi yerinde, yerin yakınındayken sonuna kadar dinlenen yerler ve
+  /// ilk dinlenme zamanı. Şehir defterinde gösterilir.
+  final Map<String, DateTime> _yerindeDinlenen = {};
+
+  bool yerindeDinlendiMi(String id) => _yerindeDinlenen.containsKey(id);
+  Set<String> get yerindeDinlenenler => Set.unmodifiable(_yerindeDinlenen.keys);
+
+  /// Hikâye yerinde sonuna kadar dinlendi; ilk kezse doğru döner.
+  bool yerindeDinlendi(String id, {DateTime? zaman}) {
+    if (_yerindeDinlenen.containsKey(id)) return false;
+    _yerindeDinlenen[id] = zaman ?? uygulamaSaati();
+    notifyListeners();
+    return true;
+  }
+
+  /// [gun] içinde ilk kez uğranan yerlerin sayısı.
+  int gunIcindeUgranan(DateTime gun) => _ugramaZamani.values
+      .where(
+        (z) => z.year == gun.year && z.month == gun.month && z.day == gun.day,
+      )
+      .length;
+
   bool ugradiMi(String id) => _ugranan.contains(id);
   Set<String> get ugrananlar => Set.unmodifiable(_ugranan);
   DateTime? ugramaZamani(String id) => _ugramaZamani[id];
@@ -125,6 +147,14 @@ class Listelerim extends ChangeNotifier {
         _ugramaZamani.putIfAbsent(id, () => z);
       }
     }
+    for (final satir in okunan['yerinde-dinlenen'] ?? const <String>[]) {
+      final i = satir.indexOf('|');
+      if (i <= 0) continue;
+      final z = DateTime.tryParse(satir.substring(i + 1));
+      if (z != null) {
+        _yerindeDinlenen.putIfAbsent(satir.substring(0, i), () => z);
+      }
+    }
     for (final ad in okunan['hassasiyet'] ?? const <String>[]) {
       final a = Alerjen.adla(ad);
       if (a != null) _hassasiyet.add(a);
@@ -152,6 +182,13 @@ class Listelerim extends ChangeNotifier {
       'ugrama-zamani',
       [
         for (final e in _ugramaZamani.entries)
+          '${e.key}|${e.value.toIso8601String()}',
+      ]..sort(),
+    );
+    d.yaz(
+      'yerinde-dinlenen',
+      [
+        for (final e in _yerindeDinlenen.entries)
           '${e.key}|${e.value.toIso8601String()}',
       ]..sort(),
     );

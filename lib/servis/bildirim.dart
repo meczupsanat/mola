@@ -44,6 +44,9 @@ abstract class Bildirimci {
   /// semtine dönünce. [yuk] dokununca geri gelir.
   Future<void> karsilamaGoster(String baslik, String govde, String yuk);
 
+  /// Akşam 21.00'de günün özeti. Dokununca "gun-sonu" gelir.
+  Future<void> gunSonuGoster(String baslik, String govde);
+
   /// Hava: sabah hazırlık notu ya da gezerken hava zorlaşınca öneri.
   /// [yuk] dokununca geri gelir.
   Future<void> havaGoster(String baslik, String govde, String yuk);
@@ -63,6 +66,9 @@ const radarYuku = 'radar';
 
 /// Öneri bildirimine dokunulunca gelen yük.
 const oneriYuku = 'oneri';
+
+/// Gün sonu özetine dokunulunca gelen yük.
+const gunSonuYuku = 'gun-sonu';
 
 /// Uzun yürüyüşte dinlenme önerisine dokunulunca gelen yük.
 const dinlenmeYuku = 'dinlenme';
@@ -253,6 +259,34 @@ class CihazBildirimci implements Bildirimci {
           iOS: const DarwinNotificationDetails(),
         ),
         payload: yuk,
+      );
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> gunSonuGoster(String baslik, String govde) async {
+    if (!_hazir) return;
+    try {
+      await _eklenti.show(
+        id: 13,
+        title: baslik,
+        body: govde,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            'mola-gun-sonu',
+            dil('Gün sonu özeti', 'End of day summary'),
+            channelDescription: dil(
+              'Akşam, o gün yürüdüysen ya da bir yer gezdiysen bir kez',
+              'Once in the evening, if you walked or visited a place that day',
+            ),
+            importance: Importance.low,
+            priority: Priority.low,
+            category: AndroidNotificationCategory.status,
+            styleInformation: BigTextStyleInformation(govde),
+          ),
+          iOS: const DarwinNotificationDetails(),
+        ),
+        payload: gunSonuYuku,
       );
     } catch (_) {}
   }

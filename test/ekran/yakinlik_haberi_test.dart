@@ -65,6 +65,12 @@ class SahteBildirimci implements Bildirimci {
 
   final oneriYukleri = <String>[];
 
+  final gunSonlari = <String>[];
+
+  @override
+  Future<void> gunSonuGoster(String baslik, String govde) async =>
+      gunSonlari.add('$baslik · $govde');
+
   final susDugmeliler = <bool>[];
 
   final karsilamalar = <String>[];
