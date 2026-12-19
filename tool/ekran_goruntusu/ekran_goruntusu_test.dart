@@ -9,11 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/dil.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
 import 'package:mola/durum/test_notlari.dart';
 import 'package:mola/ekran/tanitim.dart';
-import 'package:mola/ekran/mola_modu.dart';
 import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
@@ -278,24 +276,6 @@ void main() {
     );
     await t.pump(const Duration(seconds: 1));
     await cek(t, '5_sesli_kapsul');
-  });
-
-  testWidgets('6 mola modu', (t) async {
-    telefon(t);
-    var simdi = DateTime(2026, 12, 15, 21);
-    final mola = MolaKontrol(saat: () => simdi)
-      ..baslat(mekanAdi: 'Emine Göğüş Mutfak Müzesi');
-    simdi = simdi.add(const Duration(minutes: 12, seconds: 48));
-    await t.pumpWidget(
-      MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: molaTemasi(),
-        home: MolaModuEkrani(mola: mola),
-      ),
-    );
-    await t.pump(const Duration(seconds: 1));
-    await cek(t, '6_mola_modu');
-    mola.dispose();
   });
 
   testWidgets('7 kapalı yer', (t) async {

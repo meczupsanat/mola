@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/timezone.dart' as tz;
 
 import '../durum/susma.dart';
 import '../model/mekan.dart';
@@ -47,26 +46,10 @@ abstract class Bildirimci {
   /// Hava: sabah hazırlık notu ya da gezerken hava zorlaşınca öneri.
   /// [yuk] dokununca geri gelir.
   Future<void> havaGoster(String baslik, String govde, String yuk);
-
-  /// Mola başlayınca bitiş saatine bildirim kurar; uygulama kapansa da
-  /// telefon haber verir. Yeniden kurulunca eskisinin yerine geçer.
-  Future<void> molaBitisiKur(DateTime bitis);
-
-  /// Mola durdurulunca ya da sıfırlanınca kurulu bildirimi kaldırır.
-  Future<void> molaBitisiIptal();
 }
 
-/// Mola bitişi bildiriminin numarası. Öneri bildirimi de aynı numarayı
-/// kullanır; uygulama açıkken öneriler gelince bu bildirimin yerine geçer.
-const molaBitisiNo = 8;
-
-/// Uygulama kapalıyken gelen mola bitişi bildiriminin sözleri.
-String get molaBitisiBasligi =>
-    dil('Mola süren doldu', 'Your break time is up');
-String get molaBitisiGovdesi => dil(
-  'Kalkıp biraz yürümeye ne dersin? Çevrendeki yerler seni bekliyor.',
-  'How about getting up for a short walk? The places around you are waiting.',
-);
+/// Öneri bildiriminin numarası; yeni öneri eskisinin yerine geçer.
+const oneriNo = 8;
 
 /// Hava hazırlık notuna dokunulunca gelen yük.
 const havaNotuYuku = 'hava-notu';
@@ -235,7 +218,7 @@ class CihazBildirimci implements Bildirimci {
     final uzun = [govde, ...satirlar].join('\n');
     try {
       await _eklenti.show(
-        id: molaBitisiNo,
+        id: oneriNo,
         title: baslik,
         body: govde,
         notificationDetails: NotificationDetails(
@@ -312,34 +295,6 @@ class CihazBildirimci implements Bildirimci {
         ),
         payload: yuk,
       );
-    } catch (_) {}
-  }
-
-  @override
-  Future<void> molaBitisiKur(DateTime bitis) async {
-    if (!_hazir) return;
-    try {
-      await _eklenti.zonedSchedule(
-        id: molaBitisiNo,
-        title: molaBitisiBasligi,
-        body: molaBitisiGovdesi,
-        scheduledDate: tz.TZDateTime.from(bitis.toUtc(), tz.UTC),
-        notificationDetails: NotificationDetails(
-          android: _oneriKanali,
-          iOS: const DarwinNotificationDetails(),
-        ),
-        // Tam saat izni istemeden: telefon birkaç dakika geciktirebilir.
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        payload: oneriYuku,
-      );
-    } catch (_) {}
-  }
-
-  @override
-  Future<void> molaBitisiIptal() async {
-    if (!_hazir) return;
-    try {
-      await _eklenti.cancel(id: molaBitisiNo);
     } catch (_) {}
   }
 }

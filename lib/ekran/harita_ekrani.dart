@@ -21,7 +21,6 @@ import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
 import '../harita/mapbox_zemin.dart';
 import '../harita/pin_resmi.dart';
-import '../durum/mola_kontrol.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
@@ -44,7 +43,6 @@ import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
-import 'mola_modu.dart';
 import 'puanlarim.dart';
 import 'sesli_kapsul.dart';
 import '../harita/cevrimdisi_harita.dart';
@@ -123,7 +121,6 @@ class HaritaEkrani extends StatefulWidget {
     required this.mekanlar,
     required this.konumKaynagi,
     required this.listelerim,
-    required this.mola,
     this.bolgeler,
     this.bildirimci,
     this.haberGunlugu,
@@ -192,7 +189,6 @@ class HaritaEkrani extends StatefulWidget {
   final List<Mekan> mekanlar;
   final KonumKaynagi konumKaynagi;
   final Listelerim listelerim;
-  final MolaKontrol mola;
 
   /// Açık pilot bölgeler; boşsa uygulamanın kendi listesi.
   final List<PilotBolge>? bolgeler;
@@ -293,8 +289,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// "1 saat sus" ve "Bugün sus".
   late final _susma = Susma(depo: widget.susmaDeposu);
 
-  /// Son öneri uzun oturuştan mı geldi (mola bitişinden değil); sus
-  /// düğmeleri yalnız onda gösterilir.
+  /// Son öneri uzun oturuştan mı geldi; sus düğmeleri yalnız onda
+  /// gösterilir.
   bool _sonOneriOturustan = false;
 
   /// Hareket sensörü son olarak araçta olunduğunu söyledi mi.
@@ -302,12 +298,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
   (PilotBolge, List<Mekan>)? _radarKarsilama;
-
-  // Masa kalkış ölçümü: mola başlayınca oturulan yer ve zaman.
-  bool _molaOlcumu = false;
-  LatLng? _molaCapasi;
-  DateTime? _molaBaslangici;
-  String? _molaYeri;
 
   DateTime _simdi() => (widget.saat ?? DateTime.now)();
 
@@ -390,7 +380,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   bool get _aramaVar => _arama.text.trim().isNotEmpty;
 
   /// Arama kutusuna dokununca ya da içinde yazı varken kutu bütün satırı
-  /// kaplar; menü ve mola düğmeleri o sırada çekilir.
+  /// kaplar; menü düğmesi o sırada çekilir.
   bool get _aramaGenis => _aramaOdak.hasFocus || _aramaVar;
 
   void _aramayiKapat() {
@@ -462,32 +452,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     return yakindakiler(_merkez!, _suzulenler, yaricapMetre: _etkinYaricap);
   }
 
-  /// Bir noktadan sonra yürünebilecek en yakın nokta, mola bitince önerilir.
-  /// Mola bitince önerilecek en yakın yer: önce henüz uğranmamış olanlar.
-  YakinMekan? _sonrakiYer(LatLng nokta, {String? haricId}) {
-    final digerleri = yakindakiler(
-      nokta,
-      _istenenler,
-    ).where((y) => y.mekan.id != haricId).toList();
-    if (digerleri.isEmpty) return null;
-    final ugranan = widget.listelerim.ugrananlar;
-    return digerleri.where((y) => !ugranan.contains(y.mekan.id)).firstOrNull ??
-        digerleri.first;
-  }
-
-  String? _sonrakiOneri(YakinMekan? y) => y == null
-      ? null
-      : dil(
-          '${y.mekan.ad}, yaklaşık ${yuruyusDakikasi(y.metre)} dk yürüme',
-          '${y.mekan.ad}, about ${yuruyusDakikasi(y.metre)} min walk',
-        );
-
-  VoidCallback? _sonrakiyeGit(YakinMekan? y) => y == null
-      ? null
-      : () => _rotayaBasla(
-          RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
-        );
-
   @override
   void initState() {
     super.initState();
@@ -498,7 +462,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     });
     widget.bildirimci?.hazirla(dokunuldu: _bildirimeDokunuldu);
     widget.listelerim.addListener(_listelerDegisti);
-    widget.mola.addListener(_molaDegisti);
     _rota.addListener(_kontrolDegisti);
     _konumKontrol.addListener(_kontrolDegisti);
     _aramaKontrol.addListener(_kontrolDegisti);
@@ -535,54 +498,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         _rota.yol = null;
       }
     });
-  }
-
-  /// Mola başlatılınca ölçüm açılır; sayaç sıfırlanırsa kalkış sayılmadan
-  /// kapanır.
-  /// Sayaç her saniye değişir; harita yalnız mola açılıp kapanınca yenilenir.
-  bool _molaAcikti = false;
-
-  /// Telefona kurulan mola bitişi bildiriminin saati.
-  DateTime? _kurulanBitis;
-
-  void _molaDegisti() {
-    final m = widget.mola;
-    if (m.calisiyor != _molaAcikti) {
-      _molaAcikti = m.calisiyor;
-      if (mounted) setState(() {});
-    }
-    if (m.bitisiAl()) _molaBitti();
-    _molaBitisiniKur();
-    _tasarrufGuncelle();
-    if (m.calisiyor && !_molaOlcumu) {
-      _molaOlcumu = true;
-      _molaCapasi = _konum;
-      _molaBaslangici = _simdi();
-      _molaYeri = m.mekanAdi;
-      _testNotlari.olay(OlayTuru.molaBasladi, mekanAdi: m.mekanAdi);
-    } else if (_molaOlcumu && !m.calisiyor && m.sayac.gecen == Duration.zero) {
-      _molaOlcumu = false;
-    }
-  }
-
-  /// Mola açıkken oturulan yerden 100 m uzaklaşmak masadan kalkmak sayılır.
-  void _molaKalkisi(LatLng k, DateTime simdi) {
-    if (!_molaOlcumu) return;
-    final capa = _molaCapasi;
-    if (capa == null) {
-      _molaCapasi = k;
-      return;
-    }
-    if (metreArasi(k, capa) <= yerindeCemberi) return;
-    _molaOlcumu = false;
-    _molaCapasi = null;
-    final bas = _molaBaslangici ?? simdi;
-    _testNotlari.olay(
-      OlayTuru.masadanKalkti,
-      mekanAdi: _molaYeri,
-      dakika: simdi.difference(bas).inMinutes,
-      sayacBitti: widget.mola.bitti,
-    );
   }
 
   void _menuyuAc() {
@@ -626,11 +541,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// arar. Ayarlardan dönünce de ([didChangeAppLifecycleState]) aranır.
   Future<void> _konumSorununuGider() => _konumKontrol.sorunuGider();
 
-  /// Kullanıcı bir süredir yerinden kalkmadıysa ya da mola sayacı
-  /// çalışıyorsa konum seyrek okunur; kalkınca hemen sıklaşır.
+  /// Kullanıcı bir süredir yerinden kalkmadıysa konum seyrek okunur;
+  /// kalkınca hemen sıklaşır.
   void _tasarrufGuncelle() {
     final sure = _hareketsizlik.sure(_simdi());
-    _konumKontrol.tasarrufIste(widget.mola.calisiyor || sure >= tasarrufEsigi);
+    _konumKontrol.tasarrufIste(sure >= tasarrufEsigi);
     if (sure >= beklemeEsigi) unawaited(_beklemeyeGec());
   }
 
@@ -713,7 +628,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final simdi = _simdi();
     _adimSay(k, simdi);
-    _molaKalkisi(k, simdi);
     _hareketsizlik.konum(k, simdi);
     _havaKontrol();
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
@@ -841,6 +755,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       switch (o.tur) {
         case OdulTuru.yuruyus:
           _puanlar.kalkis(o.puan);
+          _testNotlari.olay(OlayTuru.masadanKalkti);
         case OdulTuru.hizliKalkis:
           _puanlar.hizliKalkis(o.puan);
         case OdulTuru.kesif:
@@ -908,66 +823,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
-  /// Mola sayacı dolunca: titreşim, öneri listesi ve uygulama kapalıysa
-  /// telefon bildirimi. Mola ekranı açıksa kendi kartını gösterir.
-  /// Mola çalışırken bitiş saatine telefon bildirimi kurulu tutulur; süre
-  /// uzayınca yeniden kurulur, durdurulunca kaldırılır. Süre dolunca
-  /// uygulama açıksa kaldırılır (ekrandaki haber yeter), arka plandaysa
-  /// öneri bildirimi aynı numarayla onun yerine geçer.
-  void _molaBitisiniKur() {
-    final b = widget.bildirimci;
-    if (b == null) return;
-    final m = widget.mola;
-    if (m.calisiyor) {
-      final hedef = _simdi().add(m.sayac.kalan);
-      final eski = _kurulanBitis;
-      if (eski == null ||
-          hedef.difference(eski).abs() > const Duration(seconds: 5)) {
-        _kurulanBitis = hedef;
-        b.molaBitisiKur(hedef);
-      }
-    } else if (_kurulanBitis != null) {
-      _kurulanBitis = null;
-      if (!m.bitti || _onPlanda) b.molaBitisiIptal();
-    }
-  }
-
-  void _molaBitti() {
-    if (!mounted) return;
-    HapticFeedback.vibrate();
-    final capa = _molaCapasi ?? _konum ?? _merkez;
-    if (capa == null) return;
-    final oneriler = hareketOnerileri(
-      capa,
-      widget.mekanlar,
-      ugranan: widget.listelerim.ugrananlar,
-      istenmeyen: widget.listelerim.istenmeyenler,
-      favori: widget.listelerim.favoriler,
-      radar: widget.listelerim.radar,
-      hassasiyet: widget.listelerim.hassasiyetler,
-      simdi: _simdi(),
-    );
-    _oneriSun(
-      capa: capa,
-      oneriler: oneriler,
-      baslik: dil('Mola süren doldu', 'Your break time is up'),
-      haber: const ValueKey('mola-bitti-haberi'),
-      haritaGorunmuyorsaSus: true,
-    );
-  }
-
   void _oneriSun({
     required LatLng capa,
     required List<Mekan> oneriler,
     required String baslik,
     required Key haber,
-    bool haritaGorunmuyorsaSus = false,
     int? sira,
   }) {
     final simdi = _simdi();
     setState(() => _oneriler = oneriler);
     _molaPuani.haberVerildi(capa, simdi, sira: sira);
     _sonOneriOturustan = sira != null;
+    if (sira != null) _testNotlari.olay(OlayTuru.oturusHaberi);
     if (oneriler.isNotEmpty) {
       _testNotlari.olay(
         OlayTuru.oneriGosterildi,
@@ -976,16 +843,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final govde = oneriCumlesi(capa, oneriler, sira: sira ?? 1);
     if (_onPlanda) {
-      // Mola ekranı gibi başka bir sayfa açıksa o sayfa kendi kartını
-      // gösterir; alttaki haritada haber çıkmaz.
-      if (haritaGorunmuyorsaSus &&
-          !(ModalRoute.of(context)?.isCurrent ?? true)) {
-        return;
-      }
-      // Mola bitişi öncelikli: ekrandaki başka haberin arkasında beklemez.
-      if (haritaGorunmuyorsaSus) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           key: haber,
@@ -2007,20 +1864,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
-  void _molaModunuAc() {
-    final nokta = _merkez;
-    final sonraki = nokta == null ? null : _sonrakiYer(nokta);
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => MolaModuEkrani(
-          mola: widget.mola,
-          sonrakiOneri: _sonrakiOneri(sonraki),
-          sonrakiyeGit: _sonrakiyeGit(sonraki),
-        ),
-      ),
-    );
-  }
-
   /// Rotam: durakları sürükleyerek sırala, çıkar, en kısa sıraya diz,
   /// başla.
   /// Şu an bakılan yerin şehri; şehir dışındaysa son seçilen şehir.
@@ -2254,15 +2097,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   Future<void> _pineDokunuldu(YakinMekan y) async {
     setState(() => _seciliId = y.mekan.id);
     final metre = _merkez == null ? null : metreArasi(_merkez!, y.mekan.konum);
-    final sonraki = _sonrakiYer(y.mekan.konum, haricId: y.mekan.id);
     await mekanPaneliAc(
       context,
       mekan: y.mekan,
       metre: metre,
       listelerim: widget.listelerim,
-      mola: widget.mola,
-      sonrakiOneri: _sonrakiOneri(sonraki),
-      sonrakiyeGit: _sonrakiyeGit(sonraki),
       testNotlari: _testNotlari,
       kesfet: () => _rotayaBasla(
         RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
@@ -2407,7 +2246,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ..dispose();
     WidgetsBinding.instance.removeObserver(this);
     widget.listelerim.removeListener(_listelerDegisti);
-    widget.mola.removeListener(_molaDegisti);
     _rota
       ..removeListener(_kontrolDegisti)
       ..dispose();
@@ -2871,8 +2709,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _UstSerit(
-                  mola: widget.mola,
-                  molaAc: _molaModunuAc,
                   menuAc: _menuyuAc,
                   genis: _aramaGenis,
                   arama: Row(

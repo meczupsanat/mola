@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/servis/hareket_algilayici.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
@@ -80,7 +79,6 @@ void main() {
           mekanlar: ornekMekanlar,
           konumKaynagi: kaynak,
           listelerim: Listelerim(),
-          mola: MolaKontrol(),
           saat: () => simdi,
           karoGoster: false,
           canli: false,

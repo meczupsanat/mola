@@ -3,7 +3,6 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/hareketsizlik_puani.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
 import 'package:mola/durum/susma.dart';
 import 'package:mola/durum/test_notlari.dart';
@@ -54,7 +53,6 @@ void main() {
           mekanlar: pilotMekanlar,
           konumKaynagi: kaynak,
           listelerim: listelerim,
-          mola: MolaKontrol(),
           bildirimci: bildirimci,
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,

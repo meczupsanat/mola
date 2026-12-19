@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/ekran/hassasiyetlerim.dart';
 import 'package:mola/ekran/mekan_detay.dart';
 import 'package:mola/model/alerjen.dart';
@@ -15,11 +14,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(
       MaterialApp(
-        home: MekanDetayEkrani(
-          mekan: yer(id),
-          listelerim: l,
-          mola: MolaKontrol(),
-        ),
+        home: MekanDetayEkrani(mekan: yer(id), listelerim: l),
       ),
     );
     await t.pumpAndSettle();

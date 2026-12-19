@@ -3,7 +3,6 @@ import '../durum/test_notlari.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
-import '../durum/mola_kontrol.dart';
 import '../model/calisma_saatleri.dart';
 import '../model/mekan.dart';
 import '../servis/saat.dart';
@@ -21,10 +20,7 @@ Future<void> mekanPaneliAc(
   required Mekan mekan,
   required double? metre,
   required Listelerim listelerim,
-  required MolaKontrol mola,
   required VoidCallback kesfet,
-  String? sonrakiOneri,
-  VoidCallback? sonrakiyeGit,
   TestNotlari? testNotlari,
 }) {
   return molaPaneliAc<void>(
@@ -46,9 +42,6 @@ Future<void> mekanPaneliAc(
               builder: (_) => MekanDetayEkrani(
                 mekan: mekan,
                 listelerim: listelerim,
-                mola: mola,
-                sonrakiOneri: sonrakiOneri,
-                sonrakiyeGit: sonrakiyeGit,
                 testNotlari: testNotlari,
               ),
             ),

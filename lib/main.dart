@@ -4,7 +4,6 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'durum/listelerim.dart';
-import 'durum/mola_kontrol.dart';
 import 'durum/puanlar.dart';
 import 'durum/susma.dart';
 import 'durum/test_notlari.dart';
@@ -131,7 +130,6 @@ class MolaUygulamasi extends StatefulWidget {
 
 class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final _listelerim = Listelerim(depo: widget.listeDeposu);
-  late final _mola = MolaKontrol(saat: widget.saat);
   late final _puanlar = Puanlar(depo: widget.puanDeposu, saat: widget.saat);
   late final _testNotlari = TestNotlari(
     depo: widget.testDeposu,
@@ -168,7 +166,6 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   @override
   void dispose() {
     _listelerim.dispose();
-    _mola.dispose();
     _puanlar.dispose();
     _testNotlari.dispose();
     super.dispose();
@@ -196,7 +193,6 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           mekanlar: pilotMekanlar,
           konumKaynagi: widget.konumKaynagi,
           listelerim: _listelerim,
-          mola: _mola,
           puanlar: _puanlar,
           bildirimci: widget.bildirimci,
           haberGunlugu: widget.haberGunlugu,

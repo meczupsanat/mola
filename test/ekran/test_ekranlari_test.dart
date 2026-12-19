@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/dil.dart';
 import 'package:mola/durum/test_notlari.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
@@ -23,7 +22,6 @@ import '../yardimci/ust_arayuz.dart';
 void main() {
   late YuruyusKaynagi kaynak;
   late TestNotlari notlar;
-  late MolaKontrol mola;
   late DateTime simdi;
   late List<String> paylasilan;
 
@@ -34,7 +32,6 @@ void main() {
     kaynak = YuruyusKaynagi();
     simdi = DateTime(2026, 12, 16, 14);
     notlar = TestNotlari(saat: () => simdi);
-    mola = MolaKontrol(saat: () => simdi);
     paylasilan = [];
     await tester.pumpWidget(
       MaterialApp(
@@ -42,7 +39,6 @@ void main() {
           mekanlar: pilotMekanlar,
           konumKaynagi: kaynak,
           listelerim: Listelerim(),
-          mola: mola,
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,
           canli: false,
@@ -57,37 +53,32 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('mola açıkken 100 m uzaklaşmak masadan kalkış sayılır', (
-    tester,
-  ) async {
+  testWidgets('saatlik oturuş haberinden sonra kalkıp yürümek masa kalkışı '
+      'sayılır', (tester) async {
     await ac(tester);
-    mola.baslat(mekanAdi: 'Tahmis Kahvesi');
-    await tester.pump();
-    expect(notlar.sayi(OlayTuru.molaBasladi), 1);
-
-    // Masada birkaç metre kayma kalkış sayılmaz.
-    simdi = simdi.add(const Duration(minutes: 20));
-    kaynak.git(LatLng(oturulan.latitude + 0.0002, oturulan.longitude));
-    await tester.pump();
+    // Bir saat yerinde oturur; telefon birkaç metre kayar.
+    for (var i = 1; i <= 6; i++) {
+      simdi = simdi.add(const Duration(minutes: 10));
+      kaynak.git(
+        LatLng(
+          oturulan.latitude + (i.isEven ? 0.00002 : 0),
+          oturulan.longitude,
+        ),
+      );
+      await tester.pump();
+    }
+    expect(notlar.sayi(OlayTuru.oturusHaberi), 1);
     expect(notlar.sayi(OlayTuru.masadanKalkti), 0);
-
-    simdi = simdi.add(const Duration(minutes: 10));
-    final uzak = LatLng(oturulan.latitude + 0.002, oturulan.longitude);
-    expect(metreArasi(oturulan, uzak), greaterThan(150));
-    kaynak.git(uzak);
-    await tester.pump();
+    // Güneye 900 m yürür: saniyede 1,2 m, 20 m'lik adımlar.
+    for (var i = 1; i <= 45; i++) {
+      simdi = simdi.add(const Duration(milliseconds: 16667));
+      kaynak.git(LatLng(oturulan.latitude - 0.00018 * i, oturulan.longitude));
+      await tester.pump();
+    }
     expect(notlar.sayi(OlayTuru.masadanKalkti), 1);
-    final kalkis = notlar.olaylar.last;
-    expect(kalkis.dakika, 30);
-    expect(kalkis.mekanAdi, 'Tahmis Kahvesi');
-    expect(kalkis.sayacBitti, isFalse);
-
-    // Aynı mola için ikinci kez sayılmaz.
-    kaynak.git(LatLng(oturulan.latitude + 0.004, oturulan.longitude));
-    await tester.pump();
-    expect(notlar.sayi(OlayTuru.masadanKalkti), 1);
-    mola.sifirla();
-    await tester.pump();
+    expect(notlar.kalkisOrani, 100);
+    expect(notlar.disaAktar(), contains('Haberden sonra kalkıp yürüyen: 1'));
+    await tester.pumpAndSettle(const Duration(seconds: 15));
   });
 
   testWidgets('menüden eksik yer bildirilir ve notlar gönderilir', (
@@ -154,7 +145,6 @@ void main() {
           mekanlar: pilotMekanlar,
           konumKaynagi: kaynak,
           listelerim: listelerim,
-          mola: MolaKontrol(saat: () => simdi),
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,
           canli: false,
@@ -204,7 +194,6 @@ void main() {
         home: MekanDetayEkrani(
           mekan: m,
           listelerim: Listelerim(),
-          mola: MolaKontrol(),
           testNotlari: n,
         ),
       ),
@@ -321,7 +310,6 @@ void main() {
           mekanlar: pilotMekanlar,
           konumKaynagi: kaynak,
           listelerim: listelerim,
-          mola: MolaKontrol(),
           bildirimci: SahteBildirimci(),
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/ekran/sehir_ekrani.dart';
 import 'package:mola/servis/bildirim.dart';
@@ -53,7 +52,6 @@ void main() {
           mekanlar: pilotMekanlar,
           konumKaynagi: kaynak,
           listelerim: listelerim,
-          mola: MolaKontrol(),
           bildirimci: SahteBildirimci(),
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,

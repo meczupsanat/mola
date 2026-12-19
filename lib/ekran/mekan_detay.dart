@@ -5,12 +5,10 @@ import 'test_ekranlari.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/listelerim.dart';
-import '../durum/mola_kontrol.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
-import 'mola_modu.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
 
@@ -19,9 +17,6 @@ class MekanDetayEkrani extends StatelessWidget {
     super.key,
     required this.mekan,
     required this.listelerim,
-    required this.mola,
-    this.sonrakiOneri,
-    this.sonrakiyeGit,
     this.kapsulKurucu,
     this.testNotlari,
   });
@@ -31,9 +26,6 @@ class MekanDetayEkrani extends StatelessWidget {
 
   final Mekan mekan;
   final Listelerim listelerim;
-  final MolaKontrol mola;
-  final String? sonrakiOneri;
-  final VoidCallback? sonrakiyeGit;
 
   /// Testte sahte oynatıcı vermek için.
   final SesKontrolKurucu? kapsulKurucu;
@@ -44,19 +36,6 @@ class MekanDetayEkrani extends StatelessWidget {
         builder: (_) => kapsulKurucu == null
             ? SesliKapsulEkrani(mekan: mekan)
             : SesliKapsulEkrani(mekan: mekan, kurucu: kapsulKurucu!),
-      ),
-    );
-  }
-
-  void _molaVer(BuildContext context) {
-    mola.baslat(mekanAdi: mekan.ad);
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => MolaModuEkrani(
-          mola: mola,
-          sonrakiOneri: sonrakiOneri,
-          sonrakiyeGit: sonrakiyeGit,
-        ),
       ),
     );
   }
@@ -113,29 +92,13 @@ class MekanDetayEkrani extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(mekan.ad, style: yazi.displaySmall),
                     const SizedBox(height: 18),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: FilledButton.icon(
-                            onPressed: () => _dinle(context),
-                            icon: const Icon(Icons.headphones),
-                            label: Text(dil('Dinle', 'Listen')),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () => _molaVer(context),
-                            icon: const Icon(
-                              Icons.local_cafe_outlined,
-                              color: MolaRenk.altin,
-                            ),
-                            label: Text(
-                              dil('Burada mola ver', 'Take a break here'),
-                            ),
-                          ),
-                        ),
-                      ],
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: () => _dinle(context),
+                        icon: const Icon(Icons.headphones),
+                        label: Text(dil('Dinle', 'Listen')),
+                      ),
                     ),
                     const SizedBox(height: 22),
                     if (mekan.kapali) ...[

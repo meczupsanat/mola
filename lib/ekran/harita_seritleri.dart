@@ -1,17 +1,13 @@
 part of 'harita_ekrani.dart';
 
-/// Üst satır: menü (amblem), arama ve mola düğmesi.
+/// Üst satır: menü (amblem) ve arama.
 class _UstSerit extends StatelessWidget {
   const _UstSerit({
-    required this.mola,
-    required this.molaAc,
     required this.menuAc,
     required this.arama,
     this.genis = false,
   });
 
-  final MolaKontrol mola;
-  final VoidCallback molaAc;
   final VoidCallback menuAc;
   final Widget arama;
 
@@ -54,43 +50,6 @@ class _UstSerit extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         kutu,
-        const SizedBox(width: 8),
-        ListenableBuilder(
-          listenable: mola,
-          builder: (context, _) => CamKutu(
-            bulanik: false,
-            dolgu: EdgeInsets.zero,
-            child: mola.calisiyor
-                ? TextButton.icon(
-                    key: const ValueKey('mola-sayaci'),
-                    onPressed: molaAc,
-                    style: TextButton.styleFrom(
-                      foregroundColor: MolaRenk.bakir,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      minimumSize: const Size(0, 48),
-                    ),
-                    icon: const Icon(Icons.hourglass_bottom, size: 18),
-                    label: Text(
-                      mola.kalanYazisi,
-                      semanticsLabel: dil(
-                        'Mola: ${mola.kalanYazisi} kaldı',
-                        'Break: ${mola.kalanYazisi} left',
-                      ),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  )
-                : IconButton(
-                    key: const ValueKey('mola-sayaci'),
-                    tooltip: dil('Mola ver', 'Take a break'),
-                    onPressed: molaAc,
-                    color: MolaRenk.bakir,
-                    icon: const Icon(Icons.local_cafe_outlined),
-                  ),
-          ),
-        ),
       ],
     );
   }

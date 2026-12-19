@@ -579,11 +579,11 @@ class TestNotlariEkrani extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               _Satir(
-                dil('Başlatılan mola', 'Breaks started'),
-                '${testNotlari.sayi(OlayTuru.molaBasladi)}',
+                dil('Saatlik oturuş haberi', 'Hourly sitting notices'),
+                '${testNotlari.sayi(OlayTuru.oturusHaberi)}',
               ),
               _Satir(
-                dil('Masadan kalkış', 'Left the table'),
+                dil('Kalkıp yürüyen', 'Got up and walked'),
                 '${testNotlari.sayi(OlayTuru.masadanKalkti)}'
                 '${kalkis == null ? '' : '  (%$kalkis)'}',
               ),

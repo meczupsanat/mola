@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/model/mekan.dart';
@@ -75,15 +74,6 @@ class SahteBildirimci implements Bildirimci {
   @override
   Future<void> havaGoster(String baslik, String govde, String yuk) async =>
       havalar.add('$yuk · $baslik · $govde');
-
-  final molaBitisleri = <String>[];
-
-  @override
-  Future<void> molaBitisiKur(DateTime bitis) async =>
-      molaBitisleri.add('kur ${bitis.toIso8601String()}');
-
-  @override
-  Future<void> molaBitisiIptal() async => molaBitisleri.add('iptal');
 }
 
 class KayitGozcusu extends NavigatorObserver {
@@ -118,7 +108,6 @@ void main() {
           mekanlar: ornekMekanlar,
           konumKaynagi: kaynak,
           listelerim: Listelerim(),
-          mola: MolaKontrol(),
           bildirimci: bildirimci,
           haberGunlugu: BellekHaberGunlugu(),
           saat: () => simdi,

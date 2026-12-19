@@ -64,9 +64,9 @@ class TestNotlari extends ChangeNotifier {
 
   int sayi(OlayTuru tur) => _olaylar.where((o) => o.tur == tur).length;
 
-  /// Mola başlatıldıktan sonra masadan kalkılan oran (0-100).
+  /// Saatlik oturuş haberinden sonra kalkıp yürüyenlerin oranı (0-100).
   int? get kalkisOrani {
-    final b = sayi(OlayTuru.molaBasladi);
+    final b = sayi(OlayTuru.oturusHaberi);
     if (b == 0) return null;
     return (sayi(OlayTuru.masadanKalkti) * 100 / b).round().clamp(0, 100);
   }
@@ -88,9 +88,9 @@ class TestNotlari extends ChangeNotifier {
       ..writeln('Hazırlandı: ${_tarih(_saat())}')
       ..writeln()
       ..writeln('Masa kalkış ölçümü')
-      ..writeln('- Başlatılan mola: ${sayi(OlayTuru.molaBasladi)}')
+      ..writeln('- Saatlik oturuş haberi: ${sayi(OlayTuru.oturusHaberi)}')
       ..writeln(
-        '- Masadan kalkış: ${sayi(OlayTuru.masadanKalkti)}'
+        '- Haberden sonra kalkıp yürüyen: ${sayi(OlayTuru.masadanKalkti)}'
         '${kalkisOrani == null ? '' : ' (%$kalkisOrani)'}',
       )
       ..writeln('- Gösterilen öneri: ${sayi(OlayTuru.oneriGosterildi)}')
@@ -102,15 +102,6 @@ class TestNotlari extends ChangeNotifier {
         ' süreden ${sayi(OlayTuru.oneriyeGidildiSureden)}',
       )
       ..writeln('- Öneride keşif puanı alınan: ${sayi(OlayTuru.oneriTamam)}');
-    final kalkislar = _olaylar.where((o) => o.tur == OlayTuru.masadanKalkti);
-    if (kalkislar.isNotEmpty) {
-      final dk = [for (final k in kalkislar) k.dakika ?? 0];
-      final ort = (dk.reduce((a, b) => a + b) / dk.length).round();
-      final bitti = kalkislar.where((k) => k.sayacBitti == true).length;
-      s
-        ..writeln('- Ortalama kalkış: molanın $ort. dakikası')
-        ..writeln('- Sayaç bitince kalkan: $bitti / ${dk.length}');
-    }
     s
       ..writeln()
       ..writeln('Geri bildirimler (${_bildirimler.length})');
@@ -244,9 +235,12 @@ class GeriBildirim {
   }
 }
 
+/// [molaBasladi] kaldırılan mola sayacının eski kayıtları okunabilsin diye
+/// durur; artık yazılmaz.
 enum OlayTuru {
   molaBasladi('Mola başladı'),
-  masadanKalkti('Masadan kalktı'),
+  oturusHaberi('Saatlik oturuş haberi'),
+  masadanKalkti('Haberden sonra kalkıp yürüdü'),
   oneriGosterildi('Öneri gösterildi'),
   oneriRotasi('Öneriye rota başlatıldı'),
   oneriyeGidildi('Öneriye gidildi'),

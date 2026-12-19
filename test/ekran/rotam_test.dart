@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
-import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/servis/bildirim.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
@@ -33,7 +32,6 @@ void main() {
           mekanlar: pilotMekanlar,
           konumKaynagi: kaynak,
           listelerim: listelerim,
-          mola: MolaKontrol(),
           bildirimci: bildirimci,
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,
