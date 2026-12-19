@@ -4155,6 +4155,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1282378824': UzunHikaye(
+    metin:
+        'Sarıyer\'in İstinye Mahallesi\'nde, bir denizcinin yaptırdığı bir cami var: Osman Reis Camii. Onu, derya reislerinden El-Hac Osman bin Abdullah 1645\'te, yanındaki bir mektep binasıyla birlikte yaptırdı. Mektep bugüne ulaşmadı. Yaptıran Osman Reis caminin haziresinde gömülü.\n\n'
+        'Cami yıllar içinde birçok kez onarıldı. Ama bugünkü hâlini 20. yüzyılın başında aldı. Harim kapısının üzerindeki tarihe göre, 1903-1904\'te Ahmed Afif Paşa camiyi mimar Alexandre Vallaury\'ye eklektik üslupta yeniden yaptırdı.\n\n'
+        'Bugünkü cami kare planlı, ahşap çatılı ve kâgir bir yapı. Geniş saçaklı, camekânlı bir girişi var; minaresi sağ tarafında. İçerideki süslemeler ilginç: kalem işleri, uzaktan çini gibi görünecek biçimde yapılmış.\n\n'
+        'Yani 17. yüzyılda bir denizcinin yaptırdığı mütevazı bir cami, yaklaşık iki buçuk yüzyıl sonra Vallaury\'nin elinde yeni bir yüz kazandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Osman Reis Camii',
+        'https://tr.wikipedia.org/wiki/Osman_Reis_Camii',
+      ),
+    ],
+  ),
+  'osm-w330938448': UzunHikaye(
+    metin:
+        'Kumkapı\'da bir Ermeni kilisesi var: Surp Harutyun Kilisesi. Hikâyesi, bir ibadethanenin kiliseye dönüşmesi ve zanaatkârların kendi paralarıyla onu yeniden yapmasıyla şekilleniyor.\n\n'
+        '1832\'de padişah fermanıyla yapılan bir ibadethane, Harutyun Amira Bezciyan\'ın çabalarıyla kiliseye dönüştürüldü. Daha sonra, darphane ustaları kendi aralarında para topladı ve 1855\'te Surp Harutyun yeniden yapıldı. Kilise, İstanbul Ermeni Patriği III. Hagopos Seropyan tarafından ibadete açıldı. Yani bu kilise, darphanede çalışan zanaatkârların emeği ve birikimiyle ayakta duruyor.\n\n'
+        'Sonra, İstanbul Ermeni Patriği Madteos İzmirliyan döneminde, Hovhannes ve Mıgırdiç Esayan kardeşler kiliseyi kâgir olarak yeniden yaptı.\n\n'
+        'Kaynak, 1915\'ten sonra kilisenin cemaatinin küçüldüğünü ve ziyaretçilerin azaldığını yazıyor. Kilise bugün hâlâ ibadete açık.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Harutyun Ermeni Kilisesi (Fatih)',
+        'https://tr.wikipedia.org/wiki/Surp_Harutyun_Ermeni_Kilisesi_%28Fatih%29',
+      ),
+    ],
+  ),
+  'osm-w235498056': UzunHikaye(
+    metin:
+        'Kadıköy\'de bir Ermeni Apostolik kilisesi var: Surp Takavor Kilisesi. Geçmişi, bilinen ilk kaydından da eskiye uzanıyor olabilir.\n\n'
+        'İngilizce kaynağa göre kilisenin ilk kez 17. yüzyılda yapıldığı düşünülüyor; ama onun hakkındaki en eski kayıt 1722 tarihli. O zaman Surp Asdvadzadzin adıyla biliniyordu. Daha sonra yeniden yapıldı ve 4 Temmuz 1814\'te yeniden açıldı; İngilizce kaynağa göre bu yeniden yapımı Harutyun Amira Nordukyan finanse etti.\n\n'
+        'Kilise zorluklarla dolu bir yüzyıl geçirdi. 1840 depreminde hasar gördü. Kaynaklar sonrasını biraz farklı anlatıyor: Türkçe kaynağa göre kilise onarıldıktan sonra yandı ve 1855\'te kâgir olarak yeniden yapıldı; İngilizce kaynağa göre ise Erzurumlu Hacı Garabet Ağa Muradyan tarafından onarıldı. Her iki kaynak da kilisenin 1858\'de yeniden açıldığını söylüyor. Bugünkü adı Surp Takavor da o zaman verildi.\n\n'
+        'Yakın tarihte kilise yeniden yenilendi. 2006\'da onarılıp İstanbul Ermeni Patriği II. Mesrob tarafından ibadete açıldı. 2007\'de çan kulesi yeniden yapıldı ve son onarımını 2011\'de gördü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Takavor Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Takavor_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Surp Takavor Church',
+        'https://en.wikipedia.org/wiki/Surp_Takavor_Church',
+      ),
+    ],
+  ),
+  'osm-w733808427': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Aziz Mahmud Hüdayi Mahallesi\'nde, apartmanların arasında kalmış bir cami var: Ahmed Çelebi Camii. Onu, dönemin hayırseverlerinden Ahmed Çelebi yaptırdı. Yapımına 1566\'da başlandı ve bir yıl sonra, 1567\'de ibadete açıldı. Ahmed Çelebi mihrabın önünde gömülü.\n\n'
+        'Caminin hikâyesinde yangınlar önemli bir yer tutuyor. Cami 1771\'de ve yalnızca 25 yıl sonra, 1796\'da yine yandı; her seferinde yeniden yapıldı. Yani bugün gördüğün yapı, iki kez küllerinden doğmuş bir cami.\n\n'
+        'Bu caminin bir de mahalleyle güçlü bir bağı var. Bulunduğu bölge, 2008\'deki düzenlemeye kadar Ahmed Çelebi Mahallesi diye anılıyordu; yani bir hayırseverin adı, yüzyıllar boyunca bir mahallenin adı olarak yaşadı.\n\n'
+        'Cami, Aziz Mahmud Hüdayi Camii\'ne çok yakın; ikisini aynı kısa yürüyüşte görmek mümkün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ahmed Çelebi Camii',
+        'https://tr.wikipedia.org/wiki/Ahmed_%C3%87elebi_Camii',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
