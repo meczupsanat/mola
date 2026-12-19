@@ -2430,6 +2430,64 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w236009664': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Bahariye semtindeki Nâzım Hikmet Kültür Merkezi, adını şair Nâzım Hikmet\'ten alan bir kültür kurumu. Kaynak onu, sanatsal çalışmalara odaklanan ve Türkiye\'de alternatif düşünceyi geliştirmeyi amaçlayan sol odaklı bir kurum olarak tanımlıyor. Merkez, Nâzım Hikmet ve onun geleneği aracılığıyla ülkedeki genel kültür ortamını etkilemeyi kendine görev sayıyor.\n\n'
+        'Kurumun hikâyesi 1997\'de Kadıköy\'de açılan bir kültürevi ile başladı. Ekim 2004\'te adı Nâzım Hikmet Kültür Merkezi olarak değiştirildi. Bugün İstanbul\'da Kadıköy, Maltepe ve Bakırköy\'de, ayrıca Ankara, İzmir, Sakarya ve Kocaeli\'nde çalışıyor.\n\n'
+        'Merkezin içinde sinema, fotoğraf, tiyatro, edebiyat ve müzik alanlarında çalışan birimler ve atölyeler var. Yıllar içinde burada Nâzım Üniversitesi, öğrencilerin ücretsiz ders aldığı Nâzım Dershanesi, Onat Kutlar Sinema Okulu ve bir fotoğraf atölyesi kuruldu. Sanat Cephesi ve Yeni İnsan Yeni Sinema dergileri ile Kültürevi Kitap Dizisi yayımlandı. Tiyatro toplulukları, müzik grupları, gitar, bağlama ve koro çalışmaları, seminerler ve paneller de merkezin etkinlikleri arasında.\n\n'
+        'Yani burası bir anıt ya da müze değil; Nâzım Hikmet\'in adını yaşayan bir kültür ve sanat buluşma yeri olarak sürdüren bir mekân.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Nâzım Hikmet Kültür Merkezi',
+        'https://tr.wikipedia.org/wiki/N%C3%A2z%C4%B1m_Hikmet_K%C3%BClt%C3%BCr_Merkezi',
+      ),
+    ],
+  ),
+  'osm-w1096889355': UzunHikaye(
+    metin:
+        'Beykoz\'un Göksu Mahallesi\'nde, Küçüksu Kasrı\'nın karşısında, Küçüksu Mesire Yeri\'nin hemen yanında küçük bir cami var: Göksu Mihrişah Valide Sultan Camii, halk arasında Küçüksu Camii. Gördüğün yapı 2014\'te yapıldı, ama aslında 18. yüzyıldan kalma bir caminin yeniden doğuşu.\n\n'
+        '18. yüzyılda Göksu\'da Bostancı Ocağı\'na ait bir yapı ve bir cami bulunuyordu. Cami sonra III. Mustafa\'nın eşi Mihrişah Sultan tarafından yenilendi ve onun adını aldı. Kesin yapım tarihi bilinmiyor; II. Mahmud\'un fermanıyla 1835\'te onarıldığı biliniyor.\n\n'
+        'Sonra caminin talihi değişti. Minaresi bilinmeyen bir tarihte, bilinmeyen bir sebeple yıkıldı; İstanbul\'un işgal yıllarında yıkıldığı düşünülüyor. Minaresiz bina 1938-1948 arasında Anadoluhisarı İdman Yurdu, Anadoluhisarı Karakolu, Nahiye Müdürlüğü ve Cumhuriyet Halk Partisi\'nin ortak kullandığı bir yer oldu.\n\n'
+        'Çok partili döneme geçildikten sonra caminin yeniden ibadete açılması için Vakıflar Genel Müdürlüğü\'ne dilekçeler verildi, ama bir şey değişmedi. Kaynağa göre tartışmalara son vermek isteyen Celal Bayar, boş kalan binayı 1959\'da tamamen yıktırdı.\n\n'
+        'Yarım asır sonra cami geri döndü. 1997\'de koruma kurulu yapının restitüsyon projesinin hazırlanmasına karar verdi. Bülent ve Nihal Uluengin\'in hazırladığı proje 2004\'te onaylandı. Cami 2013-2014\'te yeniden yapıldı ve ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Göksu Mihrişah Valide Sultan Camii',
+        'https://tr.wikipedia.org/wiki/G%C3%B6ksu_Mihri%C5%9Fah_Valide_Sultan_Camii',
+      ),
+    ],
+  ),
+  'osm-w235463553': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Fenerbahçe Mahallesi\'ndeki Fenerbahçe Camii 1986\'da yapıldı. Ama caminin hikâyesi, onun yerinde duran bir köşkün ve o köşk için yıllarca süren bir hukuk kavgasının hikâyesi.\n\n'
+        'Burada eskiden konut olarak kullanılan bir köşk vardı. 1949\'da onu Ernestuğ Vapurci adında bir Rum vatandaş satın aldı. Vapurci 1971\'de ölünce köşk kardeşleri, Fener Patriği Maksimos Vapurci ve Yani Vapurci\'ye kaldı. Onlar da ölünce köşk Kornilla Vapurci\'ye geçti. Kornilla Vapurci de 1982\'de köşkü, evlat edindiği, Yunan kökenli Türk vatandaşı Stamatis Papamanolaki\'ye bıraktı.\n\n'
+        'Bunun üzerine Hazine, Bakanlar Kurulu\'nun Rumların Türkiye\'de mal alıp satmasını engelleyen 1964 tarihli kararına dayanarak dava açtı. Mahkeme veraset belgesini iptal etti; köşk ve arazi devlete geçti. 1986\'da köşk yıkıldı ve yerine bu cami yapıldı.\n\n'
+        'Dava burada bitmedi. Papamanolaki 2008\'de taşınmazın kendi adına tescili için dava açtı. Yerel mahkeme onu haklı buldu; Yargıtay bu kararı bozdu. Yerel mahkeme, 1964 kararının 1988\'de çıkan başka bir kararla değiştirildiğini belirtti. Sonunda Yargıtay Hukuk Genel Kurulu, iki ülke arasında mal edinmede karşılıklılık olup olmadığının araştırılmasını istedi. Resmî makamlardan karşılıklılığın bulunduğu öğrenildi ve mahkeme taşınmazın tapusunun Papamanolaki adına tesciline karar verdi.\n\n'
+        'Kaynağa göre Papamanolaki, caminin kutsal olduğunu söyleyerek, taşınmazın bedelini alıp onu Hazine\'ye devredebileceğini ifade etti.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Fenerbahçe Camii',
+        'https://tr.wikipedia.org/wiki/Fenerbah%C3%A7e_Camii',
+      ),
+    ],
+  ),
+  'osm-n4695996389': UzunHikaye(
+    metin:
+        'Gülhane Parkı\'nın Sarayburnu girişine yakın, yüksek ağaçların arasına saklanmış gibi duran bir sütun var: Gotlar Sütunu. Roma döneminden bugüne neredeyse hiç değişmeden ulaşan bu sütun, şehrin en eski anıtlarından biri sayılıyor.\n\n'
+        'Sütun 18,5 metre yüksekliğinde ve Prokonnesos mermerinden tek parça yapılmış. Tepesinde Korint üslubunda, kartal armasıyla süslü bir başlık var.\n\n'
+        'Adını kaidesindeki kısa Latince yazıttan alıyor: "FORTUNAE REDUCI OB DEVICTOS GOTHOS", yani "Gotların yenilmesi sayesinde geri dönen Fortuna\'ya". İngilizce kaynağa göre bu yazıt, daha önceki bir Latince yazıtın yerine konmuş. Sütunun kesin tarihi ve kime adandığı bilinmiyor. Büyük olasılıkla ya Gotlara karşı zaferler kazanan II. Claudius (268-270) ya da Büyük Konstantin (306-337) onuruna dikildi; Türkçe kaynak Konstantin\'in 331-332\'deki zaferlerini anıyor olabileceğini yazıyor.\n\n'
+        'Sütunun tepesinde bir zamanlar ne olduğu da bir bilmece. 6. yüzyıl tarihçisi Lidyalı Ioannes\'e göre başlık, Yunanların şans ve talih tanrıçası Tyche\'nin heykelini taşıyordu; pagan bir tanrıça olduğu için Hristiyanlık resmî din olduktan sonra kaldırılmış olabilir. Bizanslı tarihçi Nikeforos Gregoras ise sütunun üstünde, şehre adını veren yarı efsanevi kurucu Megaralı Byzas\'ın heykeli olduğunu söyler. Bu iddiayı destekleyen bir neden de var: şehrin kurucularının karaya çıktığı yerin bu sütunun çok yakınında olduğu düşünülüyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gotlar Sütunu',
+        'https://tr.wikipedia.org/wiki/Gotlar_S%C3%BCtunu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Column of the Goths',
+        'https://en.wikipedia.org/wiki/Column_of_the_Goths',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
