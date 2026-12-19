@@ -268,6 +268,63 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w237684224': UzunHikaye(
+    metin:
+        'Üsküdar\'da, dev Selimiye Kışlası\'nın yakınında, çınar ağaçlarıyla dolu geniş bir avlunun ortasında barok bir cami duruyor: Büyük Selimiye Camii. Bu cami, bir padişahın yenilik hayalinin taştan bir parçası.\n\n'
+        'Sultan III. Selim, "Nizam-ı Cedid", yani "Yeni Düzen" adıyla Batı tarzı yeni bir ordu kurmaya çalışıyordu. Bu ordunun askerleri için Selimiye Kışlası yapıldı. Yanına da bu cami ve çevresinde yeni bir mahalle kuruldu. Kaynaklara göre temel Nisan 1802\'de bir törenle atıldı ve cami 5 Nisan 1805\'te ibadete açıldı; bazı kaynaklar inşaatın 1801\'de başladığını yazıyor.\n\n'
+        'Bu mahalle, İstanbul\'da ilk kez şehir planlamasına göre, düzenli sokaklarla tasarlandı. Külliyede bir sıbyan mektebi, bir muvakkithane, bir çeşme ve bir hamamın yanında atölyeler, dükkânlar ve bir matbaa da vardı. Camiye gelir sağlamak için "Selimi" adıyla anılan ipekli ve kadife kumaş tezgâhları kuruldu. Tezgâhların olduğu alan 1894 depreminde yıkıldı ve bugün çocuk parkı. Eski sıbyan mektebi bugün çocuk kütüphanesi.\n\n'
+        'Caminin bir de gerilim dolu bir hikâyesi var. Kışlanın yanındaki camide yapılacak ilk cuma selamlığında yeniçerilerin yerini yeni askerlerin alacağı söylentisi çıktı. Yeniçeriler bunu ocaklarının kaldırılmasının ilk adımı olarak gördü; bazıları Üsküdar\'a geçip sağa sola ateş açtı ve yeni askerleri ortadan kaldırmakla tehdit etti. III. Selim geri adım attı, selamlığı erteledi ve yeniçerilere geleneksel yerlerinin korunacağı sözünü verdi.\n\n'
+        'Caminin mimarı kesin bilinmiyor. İngilizce kaynaklara göre asıl mimarın Hristiyan bir dülger ustası olan Foti Kalfa olduğu düşünülüyor. Cami, kendisinden önce yapılan Beylerbeyi Camii\'nden etkilenmiş; onun gibi cephesinde geniş bir hünkâr kasrı var.\n\n'
+        'Minarelerin de bir hikâyesi var. Türkçe kaynaklara göre ilk yıllarda minareler çok kalın görüldüğü için taşları yontulup inceltilmeye çalışıldı. 1823\'teki şiddetli bir lodos fırtınasında minarelerden biri tamamen, öteki kısmen çöktü ve yeniden yapıldı.\n\n'
+        'Mihraba ve minbere bakın: ikisi de somaki denen, çok sert, damarlı gri bir porfir mermerden yapılmış. Dış cephede kuş evlerini de arayın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Büyük Selimiye Camii',
+        'https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Selimiye_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Selimiye Mosque, Üsküdar',
+        'https://en.wikipedia.org/wiki/Selimiye_Mosque%2C_%C3%9Csk%C3%BCdar',
+      ),
+    ],
+  ),
+  'osm-n4889959434': UzunHikaye(
+    metin:
+        'Beyoğlu\'nun kalabalık sokaklarından birinde, 150 yıllık beş katlı bir binada duvarlara adanmış bir müze var: Doğançay Müzesi. İngilizce kaynaklar onu Türkiye\'nin ilk modern sanat müzesi olarak anıyor.\n\n'
+        'Müze, ressam Burhan Doğançay\'ın eserlerine adanmış. Doğançay\'ın sanatının merkezinde şehir duvarları vardı: hava koşullarıyla yıpranmış, kirlenmiş duvarlar. Ona göre duvarlar konuşuyor, gelip geçene bir şeyler söylüyordu.\n\n'
+        'Bina bir zamanlar bir Rum ailesinin şık eviydi. Doğançay onu 1999\'da harap bir halde satın aldı ve baştan beri müzesi olacağını düşündü. Dört yıllık bir onarımdan sonra müze 2004\'te açıldı. 2010\'dan beri Burhan-Angela Doğançay Sanat ve Kültür Vakfı tarafından yönetiliyor. Doğançay 2013\'te öldü.\n\n'
+        'Müzede 100\'den fazla eser sergileniyor. İlk katta 1970\'lerin başında ortaya çıkan "Koniler" ve "Kurdeleler" serileri var. Bu seriler, Doğançay\'ın yıpranmış duvarları gerçekçi biçimde resmetmekten, ışık ve gölgeyle oynayan daha soyut bir anlatıma geçişini gösteriyor. Aynı katta, adını New York\'lu bir grafiti sanatçısından alan "GREGO" serisi de yer alıyor. İkinci kattan itibaren duvardan esinlenen diğer seriler geliyor. Bir katta ise sanatçının babası, tanınmış izlenimci ressam Adil Doğançay\'ın eserleri ve Burhan Doğançay\'ın ilk figüratif çalışmaları sergileniyor.\n\n'
+        'Asansöre de dikkat edin: asansörün içi bile küçük bir sergi alanı; burada Doğançay\'ın "Demirciler Projesi" fotoğrafları duruyor. Giriş katındaki çay salonunda ziyaretçilere öğleden sonraları çay ikram edildiği yazıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Doğançay Müzesi',
+        'https://tr.wikipedia.org/wiki/Do%C4%9Fan%C3%A7ay_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Doğançay Museum',
+        'https://en.wikipedia.org/wiki/Do%C4%9Fan%C3%A7ay_Museum',
+      ),
+    ],
+  ),
+  'osm-w286321642': UzunHikaye(
+    metin:
+        'Kadıköy\'de, Hasanpaşa\'da, Kurbağalıdere\'nin yakınında bir kültür merkezi var. Bugün Müze Gazhane adıyla bilinen bu yer, yaklaşık bir asır boyunca Anadolu yakasına gaz üreten bir fabrikaydı.\n\n'
+        '19. yüzyılın sonunda İstanbul\'da dört gazhane vardı: Dolmabahçe, Yedikule, Kuzguncuk ve bu. Anadolu yakasının sokak lambaları 1860\'lardan beri Kuzguncuk Gazhanesi\'nin gazıyla yanıyordu, ama gaz yetmemeye başladı. 28 Temmuz 1891\'de imzalanan bir sözleşmeyle, Kadıköy\'den Beykoz\'a kadar bütün Anadolu kıyısını kömür gazıyla aydınlatma ve ısıtma hakkı 50 yıllığına Parisli demir fabrikatörü Charles Georges\'a verildi. Mimar ve müteahhit Guglielmo Semprini inşaata 1 Ağustos 1891\'de başladı ve gazhane 1892\'de çalışmaya başladı.\n\n'
+        'Çalışma düzeni şöyleydi: kömür dere yoluyla getiriliyor, raylı bir sistemle gazhaneye alınıyor ve havagazına dönüştürülüyordu. Gazhane Birinci Dünya Savaşı sırasında ve sonrasında kısa sürelerle durdu. Üretim durmasın diye zaman zaman taş kömürü yerine zeytin çekirdeğinden gaz üretildi.\n\n'
+        'Gazhane Cumhuriyet döneminde de çalıştı. 1945\'ten itibaren İETT\'nin elindeydi. Talep azalınca 13 Haziran 1993\'te kapandı. Sonra arazi otobüs garajı, hurdalık, çöplük ve kömür deposu olarak kullanıldı. 1994\'te kalan parçaların da sökülmesine karar verildi.\n\n'
+        'İşte burada mahalleli devreye girdi. Semt sakinleri yıkıma direndi, sivil toplum kuruluşları destek verdi; yıkım önlendi ve alan sit alanı ilan edildi. 1996\'da örgütlenen Gazhane Çevre Gönüllüleri, gazhanenin kültür merkezi olması için 2009\'a kadar dokuz festival düzenledi.\n\n'
+        'İTÜ\'nün hazırladığı restorasyon projesi mimar Afife Batur\'un danışmanlığında yürütüldü. 2014\'te başlayan çalışmalar 2021\'de bitti ve Müze Gazhane 9 Temmuz 2021\'de açıldı. İçinde bir iklim müzesi, bir karikatür müzesi, bir bilim merkezi, Afife Batur\'un adını taşıyan bir kütüphane ve şehir tiyatrolarına bağlı iki sahne var. 301 kişilik büyük sahneye 2022\'de Sevda Şener\'in adı verildi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hasanpaşa Gazhanesi',
+        'https://tr.wikipedia.org/wiki/Hasanpa%C5%9Fa_Gazhanesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hasanpaşa Gasworks',
+        'https://en.wikipedia.org/wiki/Hasanpa%C5%9Fa_Gasworks',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
