@@ -112,10 +112,6 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
         'Vikipedi: Sultanahmet Meydanı',
         'https://tr.wikipedia.org/wiki/Sultanahmet_Meydan%C4%B1',
       ),
-      HikayeKaynagi(
-        'Wikipedia: Hippodrome of Constantinople',
-        'https://en.wikipedia.org/wiki/Hippodrome_of_Constantinople',
-      ),
     ],
   ),
   'buyuk-valide-han': UzunHikaye(
@@ -130,6 +126,108 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       HikayeKaynagi(
         'Vikipedi: Büyük Valide Han',
         'https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Valide_Han',
+      ),
+    ],
+  ),
+  'rustem-pasa-camii': UzunHikaye(
+    metin:
+        'Mısır Çarşısı\'nın arkasındaki Hasırcılar Çarşısı\'nın kalabalığında, dükkânların arasındaki dar bir merdiven sizi yukarı çıkarır. Merdivenin sonunda İstanbul\'un en çinili camilerinden birine varırsınız. Rüstem Paşa Camii\'nin sokaktan pek görünmemesi, ziyaretçiye içeride bir sürpriz hazırlıyor.\n\n'
+        'Cami, Kanuni Sultan Süleyman\'ın sadrazamı ve kızı Mihrimah Sultan\'ın eşi Rüstem Paşa adına, Mimar Sinan tarafından yapıldı. Rüstem Paşa 1561\'de öldü. Kendi adına İstanbul\'da son bir cami yaptırmak istediği, bunu biraz da tartışmalı mirasını düzeltmek için istediği anlatılır. Kanuni projeye 1562\'de izin verdi. Kitabesi olmadığı için yapım tarihi tartışmalı; kaynaklara göre cami büyük olasılıkla 1561 ile 1563 arasında tamamlandı.\n\n'
+        'Caminin yerinde daha önce Halil Efendi Mescidi ya da Kenise Mescidi denen küçük bir mescit vardı. Yer çukurda kaldığı için Sinan alttan kubbeli dükkânlar yapıp camiyi bunların üstündeki yüksek bir terasa oturttu. Dükkânların kirası caminin giderlerini karşılayacaktı. Terasta abdest alacak yer kalmadığı için şadırvan sokak seviyesinde.\n\n'
+        'Caminin asıl ünü çinilerinden geliyor. Sinan\'ın camileri genellikle süslemeden çok yapının kendisini öne çıkarır; Rüstem Paşa ise bu çizginin dışında. İçeride neredeyse her dikey yüzey, mihrap, minber ve son cemaat yerinin cephesi İznik çinileriyle kaplı. Yaklaşık 80 farklı desende 2.300 kadar çini var. Bu çinilerde, sonradan İznik çiniciliğinin simgesi olacak domates kırmızısı rengin ilk kullanımlarından biri görülüyor. Özellikle lale motifli çiniler, Osmanlı çini sanatının en başarılı örnekleri arasında sayılıyor.\n\n'
+        'Çinilerin neden bu kadar bol kullanıldığına dair farklı görüşler var. Bazılarına göre Rüstem Paşa, çiçek desenleriyle tanınan saray nakkaşı Kara Memi\'yi desteklemek istedi. Bazılarına göre ise bu tercihte Mihrimah Sultan\'ın etkisi vardı.\n\n'
+        'Cami bir dönem film deposu olarak kullanıldı. Uzun bir restorasyondan sonra 2021\'de yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rüstem Paşa Camii',
+        'https://tr.wikipedia.org/wiki/R%C3%BCstem_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Rüstem Pasha Mosque',
+        'https://en.wikipedia.org/wiki/R%C3%BCstem_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'kucuk-ayasofya': UzunHikaye(
+    metin:
+        'Kumkapı\'da, Marmara kıyısına yakın, Sultanahmet\'in biraz aşağısında 1.500 yıllık bir yapı duruyor. Küçük Ayasofya, Bizans döneminde Aziz Sergios ve Bakkhos Kilisesi\'ydi. Bizans tarihçisi Prokopios onu bütün şehrin süsü olarak anmıştı.\n\n'
+        'Kilisenin yapılış hikâyesi bir rüyaya dayanıyor. Rivayete göre Justinianus henüz tahta çıkmadan önce imparatora karşı bir komploya karıştığı suçlamasıyla ölüme mahkûm edildi. İnfazdan önceki gece Aziz Sergios ve Aziz Bakkhos imparatorun rüyasına girip Justinianus\'un masum olduğuna tanıklık ettiler. İmparator kararından vazgeçti. Justinianus da tahta çıkınca, hayatını kurtaran azizlere şükran borcunu ödemek için bu kiliseyi yaptırdı. Rivayetin bir anlatımında imparator I. Anastasios, bir başkasında I. Justinus.\n\n'
+        'Kilise 527 ile 536 arasında, Justinianus\'un saltanatının ilk işlerinden biri olarak yapıldı. Bu yüzden uzun süre Ayasofya\'nın küçük bir provası olduğu, aynı mimarların elinden çıktığı düşünüldü ve "Küçük Ayasofya" adı da buradan geldi. Bugünkü araştırmacılar bu görüşe katılmıyor; iki yapı ayrıntılarda birbirinden çok farklı. Yine de kilise, mimarisinin özgünlüğü ve oymalarının zenginliğiyle Ayasofya\'dan sonra şehrin ikinci önemli Bizans yapısı sayılıyor.\n\n'
+        'Kilisenin tarihinde ilginç bölümler var. İmparatoriçe Theodora, doğudaki zulümden kaçan Monofizitlere yan taraftaki Hormisdas Sarayı\'nda sığınak sağladı. 551\'de, Justinianus\'un İstanbul\'a çağırdığı Papa Vigilius, onu yakalamaya çalışan askerlerden kaçıp bu kiliseye sığındı ve olay şehirde karışıklığa yol açtı.\n\n'
+        'Kilise, II. Bayezid döneminde Topkapı Sarayı\'nın Babüssaade ağası Hüseyin Ağa tarafından camiye çevrildi. Türkçe Vikipedi bunu 1497, İngilizce Vikipedi 1506-1513 olarak veriyor. Avlunun güneyinde Hüseyin Ağa\'nın yaptırdığı 24 odalı medrese var; bugün el sanatlarına ayrılmış. Yakınında da Hüseyin Ağa\'nın türbesi duruyor.\n\n'
+        'Demiryolunun yapılması, nem ve depremler yapıyı yıprattı. Balkan Savaşları sırasında göçmenlere konut olarak kullanılması da zarar verdi. Dünya Anıtlar Fonu, Küçük Ayasofya\'yı 2002, 2004 ve 2006\'da en çok tehlike altındaki 100 anıt listesine aldı. Kapsamlı bir restorasyondan sonra yapı bugün yeniden ayakta.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Küçük Ayasofya Camii',
+        'https://tr.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCk_Ayasofya_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Little Hagia Sophia',
+        'https://en.wikipedia.org/wiki/Little_Hagia_Sophia',
+      ),
+    ],
+  ),
+  'sehzade-camii': UzunHikaye(
+    metin:
+        'Şehzade Camii bir babanın yasından doğdu. Kanuni Sultan Süleyman\'ın oğlu Şehzade Mehmed, Manisa\'da Saruhan sancakbeyiyken 1543\'te, henüz 22 yaşında öldü. Kanuni oğlunun anısına bu camiyi Mimar Sinan\'a yaptırdı. Yapım 1543 ile 1548 arasında sürdü.\n\n'
+        'Sinan bu camiye kendi "çıraklık eserim" der. Bu söz, onun ustalık yolculuğunda Şehzade\'nin nerede durduğunu anlatıyor: önce Şehzade, sonra kalfalık eseri Süleymaniye, en son ustalık eseri Edirne\'deki Selimiye. Şehzade\'de denediği plan, sonraki büyük camilerinde geliştireceği fikirlerin erken bir hâli.\n\n'
+        'Caminin ortasındaki yaklaşık 18,4 metrelik kubbe, dört yanından dört büyük yarım kubbeye yaslanıyor. Bu dört yöne simetrik düzen, Sinan\'ın merkezî plan arayışının ilk büyük denemesi sayılıyor. İçeride kırmızı, mavi ve yeşilin öne çıktığı kalem işleri, 16. yüzyılın erken klasik dönemine özgü. Avlu revaklarla çevrili, ortasında mermer bir şadırvan var.\n\n'
+        'Cami tek başına bir yapı değildi. Çevresinde imaret, medrese, tabhane ve derviş hücrelerinden oluşan bir külliye kuruldu. İmaret, vakfiyelerde yazılı olduğu gibi her gün şehrin farklı kesimlerinden gelenlere yemek dağıtıyordu.\n\n'
+        'Caminin avlusunun güneydoğusunda Şehzade Mehmed\'in türbesi var. İçi rengârenk çinilerle dolu. Ortadaki sandukada Şehzade Mehmed yatıyor; sağında kardeşi Şehzade Cihangir, solunda kızı Hümaşah Sultan. Kanuni\'nin sadrazamı Rüstem Paşa\'nın türbesi de bu külliyenin içinde. Caminin dış duvarında Emine Hanım Çeşmesi\'ni görebilirsiniz.\n\n'
+        'Cami halk arasında Şehzadebaşı Camii diye de anılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şehzade Camii',
+        'https://tr.wikipedia.org/wiki/%C5%9Eehzade_Camii',
+      ),
+    ],
+  ),
+  'nuruosmaniye-camii': UzunHikaye(
+    metin:
+        'Kapalıçarşı\'nın Nuruosmaniye Kapısı\'ndan çıktığınızda karşınıza bambaşka bir cami çıkar. Kıvrımlı çizgileri, dalgalı saçakları ve at nalı biçimli avlusuyla Nuruosmaniye, İstanbul\'un ilk barok camisi. Osmanlı mimarisinde bir dönüm noktası sayılıyor.\n\n'
+        'Caminin yerinde daha önce Şeyhülislam Hoca Sâdeddin Efendi\'nin eşi Fatma Hatun\'un yaptırdığı küçük bir mescit vardı. 18. yüzyılda mescit yıkılmaya yüz tuttu, vakfı da artık gelir getirmiyordu. Mahalleli onarım için önce III. Ahmed\'e, sonra I. Mahmud\'a dilekçe verdi. I. Mahmud mescidi onarmak yerine yerine büyük bir cami yapmaya karar verdi. İnşaata 1748\'de başlandı. Mahmud cami bitmeden öldü; yapı 1755\'te kardeşi III. Osman döneminde tamamlandı ve onun adıyla "Nur-u Osmani", yani Osman\'ın nuru diye anıldı. Adın caminin pencerelerinden içeri dolan ışıkla da ilgili olduğu söylenir. Gerçekten de cami beş sıra hâlinde 174 pencereyle aydınlanıyor.\n\n'
+        'İnşaatta çalışan Osmanlı kâtibi Ahmed Efendi küçük bir hikâye anlatır. I. Mahmud inşaatı gezerken "mübarek" bir ihtiyarla karşılaşmış. İhtiyar, mahalleye sevinç getiren bu cami için sultanı övmüş ve Allah\'ın onu ödüllendirmesi için dua etmiş; bu da sultanı işi sürdürmeye yüreklendirmiş.\n\n'
+        'Caminin mimarı Simeon Kalfa adında Rum bir ustaydı. Büyük bir sultan yapısının başına ilk kez gayrimüslim bir mimar getiriliyordu. Yardımcısı Kozma ve taşçıların çoğu da Hristiyandı. Açılış töreninde sadrazam Simeon\'a ve Kozma\'ya hilat giydirdi. Araştırmacı Ünver Rüstem\'e göre bu, bir caminin açılışında Hristiyan mimarların resmen onurlandırıldığı ilk an olabilir.\n\n'
+        'Ana kubbe yaklaşık 26 metre çapında ve yerden 43,5 metre yüksekte; İstanbul\'un en büyük tarihî kubbelerinden biri. Kubbenin içinde Nur Suresi\'nin "Allah, göklerin ve yerin nurudur" diye başlayan 35. ayeti yazılı; caminin adıyla güzel bir uyum. Kurşun yerine taş alemler ilk kez bu camide kullanıldı. Çok köşeli, revaklı avlusu Osmanlı mimarisinde türünün tek örneği. Padişah, doğu tarafındaki rampadan atıyla doğrudan hünkâr mahfiline çıkabiliyordu.\n\n'
+        'Külliyede medrese, imaret, kütüphane, türbe, çeşme ve sebil var. Medrese, Osmanlı\'da sultanların yaptırdığı medreselerin sonuncusu. Barok kütüphanede 5.000\'den fazla yazma ve basma eser bulunuyor; okuyuculara ve padişaha ayrılmış iki ayrı kapısı var. Türbe I. Mahmud için yapılmaya başlanmıştı, ama ne Mahmud ne de III. Osman buraya gömüldü; ikisi de Yeni Cami\'deki Valide Sultan Türbesi\'nde yatıyor. Türbede III. Osman\'ın annesi Şehsuvar Sultan\'ın ve bazı şehzadelerin sandukaları var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Nuruosmaniye Camii',
+        'https://tr.wikipedia.org/wiki/Nuruosmaniye_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Nuruosmaniye Mosque',
+        'https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque',
+      ),
+    ],
+  ),
+  'yeni-cami': UzunHikaye(
+    metin:
+        'Eminönü\'nde, Galata Köprüsü\'nün ucunda güvercinlerle dolu meydana bakan Yeni Cami\'nin adı bir şaka gibi: cami 360 yıllık. Üstelik Osmanlı mimarisinde yapımı en uzun süren cami.\n\n'
+        'Hikâye 1597\'de başladı. Sultan III. Murad\'ın eşi ve oğlu III. Mehmed\'in tahta çıkmasıyla güçlenen Safiye Sultan, bu gücü Eminönü\'nde büyük bir camiyle göstermek istedi. Liman ve gümrüğe yakın bu bölge o zamanlar önemli bir ticaret yeriydi; caminin yerinde bir kilise, bir sinagog, dükkânlar ve çok sayıda ev vardı. Burada yaşayan Karay Yahudilerinin mülkleri istimlak edildi ve halk Hasköy\'e gönderildi.\n\n'
+        'Temel 1598\'de büyük törenle atıldı; Tophane\'den atılan toplarla İstanbul\'a haber verildi. Ama tören, sadrazamın tam o sırada görevden alınmasıyla yarım kaldı. Molla Futûhi Efendi\'nin hesapladığı uğurlu saatte ikinci bir tören yapıldı. Kazı başlayınca bu kez yerden çok su çıktı. Su tulumbalarla boşaltıldı, uçları kurşun kuşaklarla bağlanan kazıklar çakıldı, üzerlerine Rodos\'tan getirilen taşlar kondu.\n\n'
+        'Sonra talihsizlikler peş peşe geldi. Mimar Davud Ağa vebadan öldü; yerine Dalgıç Ahmed Ağa geçti. 1603\'te duvarlar ilk pencere hizasına varmışken III. Mehmed öldü, Safiye Sultan Eski Saray\'a gönderildi ve 1604\'te öldü. Yapı yarım kaldı. IV. Murad 1637\'de işi sürdürmeyi denedi ama masraf yüzünden vazgeçti. Ek vergilere yol açan ve yıllarca harabe duran bu yapıya İstanbullular "Zulmiye", yani zulüm camisi adını taktı.\n\n'
+        '1660\'taki büyük İstanbul yangını yarım yapıyı da yaktı. Bunun üzerine IV. Mehmed\'in annesi Turhan Hatice Sultan, Köprülü Mehmed Paşa\'nın tavsiyesiyle camiyi tamamlamaya karar verdi. Mimarbaşı Mustafa Ağa yönetiminde inşaat yeniden başladı ve 1665\'te bir cuma günü sarayın ve devlet erkânının katıldığı bir törenle bitti. Halkın "Zulmiye" dediği cami bu kez "Adliye", yani adalet camisi adını aldı.\n\n'
+        'Ana kubbe 16,2 metre çapında ve dört yanda yarım kubbelerle genişliyor. Dışarıdan bakınca kubbelerin piramit gibi yükselişi caminin en belirgin özelliği. İçeride duvarlar mavi, turkuaz ve yeşil çinilerle kaplı. Hünkâr mahfilinin altındaki kırmızımsı iki somaki mermer sütun, Girit\'in fethinden ganimet olarak getirildi. Avlu duvarının güneybatı köşesinde üç güneş saati var.\n\n'
+        'Külliyeyle birlikte Valide Sultan Türbesi, Hünkâr Kasrı, sebil, çeşme, sıbyan mektebi ve Mısır Çarşısı da yapıldı. Cami 2016\'da başlayan restorasyonun ardından 2023\'te yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yeni Cami',
+        'https://tr.wikipedia.org/wiki/Yeni_Cami',
+      ),
+    ],
+  ),
+  'laleli-camii': UzunHikaye(
+    metin:
+        'Laleli Camii, bulunduğu semte adını veren cami. Sultan III. Mustafa onu 1760 ile 1763 arasında yaptırdı. Padişahların yaptırdığı son külliye olan Laleli Külliyesi\'nin merkezinde duruyor.\n\n'
+        'Caminin adı bir derviş türbesinden geliyor. Yakınında, III. Mustafa\'nın veli saydığı Laleli Baba\'nın türbesi vardı ve sultan camiye onun adını verdi. Türbe 1950\'lerde yıkıldı, ama adı hem caminin hem de semtin adında yaşıyor.\n\n'
+        'Caminin mimarı Mehmed Tahir Ağa. Dönemin baş mimarı Hacı Ahmed Ağa\'nın da inşaata katkısı olabileceği düşünülüyor. Barok üslupta yapılan cami kare planlı ve mihrap çıkıntılı; ana kubbe sekiz sütuna oturuyor, çevresini altı yarım kubbe sarıyor. Bütün cami bir bodrum katın üstüne yükseltilmiş; caminin girişine merdivenle çıkılıyor. Sebili bronzdan.\n\n'
+        'Külliye zor günler gördü. 1783\'teki yangın yapıyı tahrip etti ve cami kısa sürede yeniden yapıldı. 1911\'deki yangın medreseyi yaktı. Sonraki yol yapım çalışmalarında caminin hamamı ve öbür ek yapılarının çoğu yıkıldı. 1950\'lerde yol genişletilirken caddedeki kapı da geri çekildi.\n\n'
+        'Caminin yanındaki türbede III. Mustafa ile oğlu III. Selim yatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Laleli Camii',
+        'https://tr.wikipedia.org/wiki/Laleli_Camii',
       ),
     ],
   ),
