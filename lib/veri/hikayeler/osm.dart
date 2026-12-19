@@ -489,6 +489,57 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w109874498': UzunHikaye(
+    metin:
+        'Sultanahmet Meydanı\'nda, Sultan I. Ahmed Türbesi\'nin karşısında, ne Avrupa çeşmelerine ne de Osmanlı meydan çeşmelerine benzeyen sekizgen bir çeşme duruyor. Alman Çeşmesi, bir imparatorun bir padişaha hediyesi.\n\n'
+        'Alman İmparatoru II. Wilhelm Osmanlı topraklarına üç kez geldi. 1889\'daki ilk ziyaretinde Osmanlı ordusuna Alman tüfeklerinin satışını sağladı. 1898\'deki ikinci ziyaretinde ise Bağdat Demiryolu\'nun Alman şirketlerine verilmesi sözünü aldı. Çeşme bu ikinci ziyaretin anısına yapıldı. Bir ziyaret hatırası, İstanbul halkına bir hediye olarak sunuldu; ama aslında büyük bir siyasi anlam taşıyordu. Wilhelm\'in çeşmenin şehrin merkezi sayılan Sultanahmet Meydanı\'na yapılması konusundaki ısrarı da bunu gösteriyordu. Çeşme, Birinci Dünya Savaşı\'ndaki ittifaka giden Osmanlı-Alman yakınlaşmasının bir simgesi oldu.\n\n'
+        'Çeşmenin tasarımı imparatorun kendi çizdiği bir desenden yola çıkıyor. Planlarını imparatorun danışmanı mimar Spitta çizdi, yapımını mimar Schoele üstlendi. Mermerler ve değerli taşlar Almanya\'da işlendi, parçalar gemiyle İstanbul\'a getirildi ve burada birleştirildi.\n\n'
+        'Yapımına 1899\'da başlandı. Çeşmenin 1 Eylül 1900\'de, II. Abdülhamid\'in tahta çıkışının 25. yıl dönümü törenlerine yetişmesi planlanmıştı, ama yetişmedi. Sonunda Wilhelm\'in doğum günü olan 27 Ocak 1901\'de bir törenle açıldı.\n\n'
+        'Kubbenin altına girip başınızı kaldırın: iç kısım altın mozaiklerle süslü; Bizans\'ı hatırlatan bu üsluba Neo-Bizans deniyor. Sekiz sütunu birbirine bağlayan kemerlerin üstündeki madalyonlara bakın: dördünde yeşil zemin üzerinde II. Abdülhamid\'in tuğrası, dördünde ise Prusya mavisi üzerinde Wilhelm\'in simgesi, "W" harfi ve altında "II" sayısı var. Tunç kitabede Almanca olarak, çeşmenin Wilhelm\'in 1898 sonbaharındaki ziyaretinin şükran hatırası olarak yaptırıldığı yazıyor. Bir de, Ahmet Muhtar Paşa\'nın şiirinin yazılı olduğu Osmanlıca bir kitabe var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Alman Çeşmesi',
+        'https://tr.wikipedia.org/wiki/Alman_%C3%87e%C5%9Fmesi',
+      ),
+    ],
+  ),
+  'osm-n5112732265': UzunHikaye(
+    metin:
+        'Beyazıt\'ta, Divanyolu Caddesi üzerinde, bir zamanlar İstanbul\'un en büyük hamamlarından biri olan bir yapı bugün hamam kültürünü anlatan bir müze: II. Bayezid Hamamı, yani Türk Hamam Kültürü Müzesi.\n\n'
+        'Hamam, yakındaki Beyazıt Camii\'nin külliyesinin bir parçasıydı. Külliye 1500-1505 arasında yapıldı; hamamın da 1507\'den önce bittiği biliniyor. Tarihi kaynaklarda "Hamam-ı Kebir", yani Büyük Hamam olarak da anılıyor. Klasik Osmanlı çifte hamamı düzeninde; erkekler ve kadınlar bölümlerinin büyük kubbeli soyunma yerleri caddeye bakıyor. Gelirinin, Yavuz Sultan Selim\'in annesi Gülbahar Hatun\'un vakfına bağlandığı yazılı.\n\n'
+        'Hamamın temelinde Bizans\'tan bir sürpriz var: yakında duran Theodosius Forumu\'ndaki antik zafer sütununun parçaları, hamamın temeline yerleştirilmiş.\n\n'
+        'Hamamın en ünlü hikâyesi bir isyana dayanıyor. 1730\'da Sultan III. Ahmed\'i tahttan indiren isyanın lideri Arnavut Patrona Halil\'in burada tellak olarak çalıştığı ve isyanın bu hamamda hazırlandığı anlatılır. İsyan sonrası I. Mahmud tahta çıktı; Patrona Halil binlerce taraftarıyla birlikte öldürüldü. Bundan sonra hükümet hamamlara şüpheyle bakmaya başladı. 1734-1735\'te bütün hamam çalışanlarının kayda geçirilmesine karar verildi ve Arnavut tellaklara karşı kısıtlamalar getirildi. Yeni çalışanların İstanbul ya da Anadolu\'dan olması istendi. Uzun vadede bunun sonucu, İstanbul hamamlarında Anadolu\'dan, özellikle Sivas ve Tokat\'tan gelen çalışanların çoğalması oldu; bu bugün de böyle.\n\n'
+        'Hamam 1714\'teki bir yangından sonra onarıldı. 20. yüzyılın ortasında deri deposu ve demirci atölyesi olarak kullanıldı ve harap oldu. 2000\'de İstanbul Üniversitesi\'ne devredildi; 2003-2010 arasında onarıldı ve Mayıs 2015\'te müze olarak açıldı. Onarım sırasında ortaya çıkan birkaç Bizans kilisesinin kalıntılarını da görebilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: II. Bayezid Hamamı',
+        'https://tr.wikipedia.org/wiki/II._Bayezid_Hamam%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Bayezid II Hamam',
+        'https://en.wikipedia.org/wiki/Bayezid_II_Hamam',
+      ),
+    ],
+  ),
+  'osm-w175517661': UzunHikaye(
+    metin:
+        'Kapalıçarşı\'nın yakınında, Mahmutpaşa semtinde, fetihten sonra İstanbul\'da baştan cami olarak yapılan ilk binalardan biri duruyor: Mahmut Paşa Camii.\n\n'
+        'O güne kadar şehirdeki camilerin çoğu, camiye çevrilmiş Bizans kiliseleriydi. Bu camiyi ise Fatih Sultan Mehmed\'in sadrazamı Mahmud Paşa yaptırdı ve 1464\'te tamamlandı. Mahmud Paşa Rum asıllıydı ve sonradan Müslüman olmuştu.\n\n'
+        'Caminin vakfı çevredeki semtte çok sayıda yapıyı kapsıyordu. Bu da Fatih\'in, şehrin ticaret merkezinin yakınındaki, Kapalıçarşı\'nın doğusundaki ve kuzeyindeki bu semti geliştirme işini Mahmud Paşa\'ya verdiğini düşündürüyor. Cami bu gelişmenin merkezindeydi. Semt bugün de onun adını taşıyor.\n\n'
+        'Caminin planı erken Osmanlı\'nın "Bursa tarzı". Ana mekân, her biri 12,5 metre çapında iki eş kubbeyle örtülü dikdörtgen bir alan. Bu tarz kısa süre sonra yerini tek büyük kubbeli camilere bıraktı. Girişi de bir Bizans kilisesine benziyor: beşer küçük kubbeyle örtülü bir dış ve bir iç revak var. Sahnın iki yanındaki koridorlarda medrese odaları sıralanıyor. Mihrap ve minber 18. yüzyılda, hünkâr mahfili ise 19. yüzyılda eklendi; bu yüzden caminin geri kalanından farklı bir üslupları var.\n\n'
+        'Avludaki sekizgen türbeyi kaçırmayın. Mahmud Paşa\'nın türbesi 1473-1474 tarihli. Dış cephesi turkuaz ve çivit mavisi çinilerden geometrik desenlerle kaplı; bu süsleme İstanbul\'daki Osmanlı mimarisinde başka hiçbir yerde görülmüyor.\n\n'
+        'Cami baştan sona onarılıp 2021\'de yeniden açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mahmud Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Mahmud_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mahmut Pasha Mosque, Eminönü',
+        'https://en.wikipedia.org/wiki/Mahmut_Pasha_Mosque%2C_Emin%C3%B6n%C3%BC',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
