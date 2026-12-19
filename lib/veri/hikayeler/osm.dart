@@ -2680,6 +2680,64 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w333931792': UzunHikaye(
+    metin:
+        'Üsküdar\'da, Boğaz\'ı gören bir tepede, iki dünyanın izlerini taşıyan bir cami var: Rum Mehmed Paşa Camii. İstanbul\'un fethinden sonra Anadolu yakasında yapılan ilk cami olarak biliniyor.\n\n'
+        'Yaptıranın adı da bir hikâye anlatıyor. Sadrazam Rum Mehmed Paşa Rum asıllıydı. İngilizce kaynağa göre "Rum" lakabı, Doğu Roma\'nın Yunanlarının kendilerine "Romalı" demesinden geliyordu. Caminin yapımına 1469\'da başlandı ve 1471\'de tamamlandı. Taş ve tuğladan yapılan cami, Bizans ve Osmanlı mimarisinin öğelerini bir arada taşıyor.\n\n'
+        'Paşa, camisinin bittiğini göremedi; yapım tamamlanmadan idam edildi. Naaşı, caminin kıble duvarına bitişik haziresindeki sekizgen, kesme taş bir türbeye gömüldü. Ondan sonra ölen yakınları da caminin arkasındaki küçük mezarlıkta yatıyor.\n\n'
+        'Cami ters T planlı, zaviyeli bir yapı. İki yanında ikişer, toplam dört oda var; sağdaki odalar birbirine geçişli, soldaki büyük oda mutfak olarak düzenlenmiş. Başlangıçta bir külliyenin parçasıydı, ama medresesi, hamamı ve imareti bugüne ulaşmadı; çevredeki bazı duvar kalıntılarının hamam ve imarete ait olduğu biliniyor. Son kapsamlı onarımı 1953\'te yapıldı.\n\n'
+        'Mahallenin adı 2008\'e kadar Rumi Mehmed Paşa Mahallesi\'ydi. Cami, ondan sonra yapılan Şemsi Paşa ve Hüsrev Ağa camilerine ve Marmaray\'a çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rum Mehmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Rum_Mehmed_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Rum Mehmed Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Rum_Mehmed_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w526163285': UzunHikaye(
+    metin:
+        'Cibali\'de, Salih Paşa Caddesi\'nde küçük bir cami var: Salih Paşa Camii. Ama asıl hikâyesi, onu ilk yaptıran ve İstanbul\'un fethine katılan bir âlime ait.\n\n'
+        'Camiyi Fatih Sultan Mehmed döneminde, İbn-i Meddas diye bilinen âlim Tokatlı Paşmakçı Hüsameddin Efendi yaptırdı. Hüsameddin Efendi 1442\'de Amasya müftüsü olmuş ve Amasya\'da Hüsamiye Medresesi\'ni yaptırmıştı. İstanbul\'un fethine katılmak için şehre geldi ve fetihten sonra Cibali\'de yaşadı. 1456\'da öldüğünde mescidin haziresine gömüldü. Mezar taşında ilginç bir unvan yazıyor: "Ebu\'l-feth Sultan Mehmed Han\'ın mestçibaşısı".\n\n'
+        'Caminin bugünkü adı ise iki yüzyıl sonrasından geliyor. 1647\'de Salih Paşa mescidin duvarlarından birine bir çeşme yaptırdı; cami de bu yüzden Salih Paşa Camii diye tanındı. Hâlâ Paşmakzade Mescidi ve İbn-i Meddas Mescidi adlarıyla da anılıyor.\n\n'
+        'Cami 1830\'da onarıldı. 1912\'de Zeynep Hanım adında bir hayırsever, Salih Paşa\'nın çeşmesini onarttı. 1977-1980 arasında yapılan onarımda caminin üstüne ikinci bir kat eklendi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Salih Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Salih_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w733806141': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Zeynep Kamil Mahallesi\'ndeki Nalçacı Halil Camii, aynı zamanda Şeyh Tului Tekkesi ve Nalçacı Camii diye de biliniyor. Onu Şeyh Halil Efendi yaptırdı. Kaynakta tarihler soru işaretiyle veriliyor: yapımına muhtemelen 1625\'te başlandı ve 1626\'da ibadete açıldı.\n\n'
+        'Önce bir mescit olarak yapıldı; sonra yanına haziresi ve dergâhı eklendi. 1750\'de dönemin Maraş valisi Abdullah Paşa mescide bir minber ekletti. 1874\'te Mehmed Namık Paşa\'nın oğlu Hüseyin Cemil Paşa yapıyı onarttı ve Nalçacı Halil Efendi\'nin türbesini yaptırdı. Yapı 1940\'larda yıkıldı ve 2011\'de kapsamlı bir onarımdan geçti.\n\n'
+        'Bu caminin asıl değeri, haziresinde yatanların hikâyesi. Burada kurucusu Şeyh Nalçacı Halil Efendi (ö. 1657) yatıyor; yanında tekkenin sonraki şeyhleri ve mahallenin insanları var. Aralarında İplikçi Ebubekir Efendi, Debbağ Hacı Hasan Ağa, Şeyh Mehmed Tului Efendi ve Bosnavî Muhammed Tevfik Efendi gibi adlar var. Adlardaki lakaplar, mahallenin esnaf hayatını hatırlatıyor; mahallenin adı da 2008\'e kadar Tabaklar Mahallesi\'ydi.\n\n'
+        'Hazirede yatan son kişi, 1946\'da ölen İhsan Efendi. Yani bu küçük mezarlık, yaklaşık üç yüz yıllık bir tekke hayatının izlerini taşıyor. Cami, Arakiyeci Hacı Cafer Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Nalçacı Halil Camii',
+        'https://tr.wikipedia.org/wiki/Nal%C3%A7ac%C4%B1_Halil_Camii',
+      ),
+    ],
+  ),
+  'osm-w498861887': UzunHikaye(
+    metin:
+        'Atatürk Köprüsü\'nün Galata ayağının dibinde, Azapkapı\'da, denize çok yakın bir Mimar Sinan eseri var: Sokollu Mehmed Paşa Camii. Sinan onu 1578\'de Sadrazam Sokollu Mehmed Paşa adına yaptı.\n\n'
+        'Caminin altı bir mahzen ve kaynağa göre denize yakın camiler arasında sağlam temelli olanlardan. Girişi köprü tarafında; caddeden gelen bir patikadan dönülerek giriliyor. Avlusu yok; son cemaat yerine iki yandan merdivenlerle çıkılıyor.\n\n'
+        'Bu caminin en ilginç ayrıntısı minaresi. Camilerde alışılanın aksine tek minaresi solda duruyor. Kaynağa göre bunun nedeni caminin denize çok yakın olması.\n\n'
+        'Cami Selimiye üslubunda yapılmış. Dikdörtgen planlı yapının ana kubbesi sekiz kemere dayanıyor; kubbenin çevresinde destek kuleleri ve sırayla biri büyük biri küçük sekiz yarım kubbe var. Mihrap önü dışa taşırılmış ve yarım kubbeyle örtülmüş. Kubbe U biçiminde bir koridorla çevrili. İçeride çini süslemeler görülüyor.\n\n'
+        'Caminin talihi pek iyi gitmedi. 1807 yangınında zarar gördü ve minaresi kısmen yıkıldı; kürsü kısmından itibaren yeniden yapıldı. Balkan Savaşları ve I. Dünya Savaşı\'ndan kısa süre önce bir onarım başladı, ama savaş yüzünden yarım kaldı ve cami uzun yıllar harabe hâlinde bekledi. Ancak 1938 civarında başlayan büyük bir onarımla 1941\'de yeniden ibadete açıldı. Kapılardan birinin üstündeki asıl kitabe kırık olduğu için, yine 1941\'de Kâmil Akdik tarafından eski kalıbına göre yeniden yazıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sokollu Mehmet Paşa Camii (Azapkapı)',
+        'https://tr.wikipedia.org/wiki/Sokollu_Mehmet_Pa%C5%9Fa_Camii_%28Azapkap%C4%B1%29',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
