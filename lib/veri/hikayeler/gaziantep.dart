@@ -122,13 +122,18 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
   ),
   'kurtulus-camii': UzunHikaye(
     metin:
-        'Bu yapı bir camiye dönüşmeden önce bir katedraldi. Asıl adı Surp Asdvadzadzin, yani Meryem Ana Kilisesi. Antep\'in Ermeni Apostolik cemaati için 1892-1893\'te yapıldı. Planını, İstanbul\'daki saray ve camileriyle bilinen Balyan ailesinden, Sultan II. Abdülhamid\'in mimarı Sarkis Balyan çizdi; inşaatı taş ustası Sarkis Taşçıyan yürüttü. Kilise; bir okul ve Antep piskoposluğunun yönetim binalarıyla birlikte bir yapı topluluğunun parçasıydı.\n\n'
+        'Bu yapı bir camiye dönüşmeden önce bir katedraldi. Asıl adı Surp Asdvadzadzin, yani Meryem Ana Kilisesi.\n\n'
+        'Antep Ermenilerinin ilk ibadet yeri, bugünkü yapının bulunduğu tepenin doğusundaki kayalık bölgede bir mağaraydı. Zamanla mağaranın kayaları oyulup üç sütun eklenerek bir kilise yapıldı. Rivayete göre Kudüs\'e hacca giden Bali adında bir Ermeni, insanların bu mağarada ibadet ettiğini görünce yolculuğundan vazgeçti, şehirde kaldı ve padişahtan izin alarak Meryem Ana adına bir kilise yaptırdı. Zamanla yıpranan bu kilisenin yerine 1873\'te yenisinin yapılmasına karar verildi. Osmanlı-Rus Savaşı ve salgınlar yüzünden inşaat uzadı ve kilise ancak 1893\'te tamamlandı. Planını, İstanbul\'daki saray ve camileriyle bilinen Balyan ailesinden, Sultan II. Abdülhamid\'in mimarı Sarkis Balyan çizdi; inşaatı taş ustası Sarkis Taşçıyan yürüttü. Kilise 31 metre yüksekliğinde, gotik üsluptaydı. Duvarlarında yöresel keymıh ve havara taşı ile bazalt kullanıldı; köşeler ve pencere çerçeveleri siyah ve beyaz taşla vurgulandı. Çanı, Londra\'da yaşayan Hrant Köşkeryan adlı bir Ermeni\'nin yaptırdığı, Brezilya\'da dökülmüş bir çandı. Kilise; bir okul ve Antep piskoposluğunun yönetim binalarıyla birlikte bir yapı topluluğunun parçasıydı. 1901\'de avlusuna çocuklar için Vartanyan Okulu yapıldı.\n\n'
         '1915\'te Antep\'in Ermenilerinin neredeyse tamamı tehcirle Suriye çöllerine sürüldü. Kilise 22 Ağustos 1915\'te mühürlendi, içindeki eşyalar önce büyük bir ahıra kondu, sonra açık artırmayla satıldı. Bina üç yılı aşkın süre askerî amaçlarla kullanıldı.\n\n'
-        '1920\'lerin başında yapı cezaevine çevrildi ve on yıllarca öyle kaldı. Eski gazeteler, 28 Şubat 1963\'te aftan yararlanamayan 340 mahkûmun burada açlık grevine başladığını yazar. Cezaevi taşınınca yapı 1980\'lerde camiye dönüştürüldü ve Kurtuluş Camii adını aldı. Çan kulesinin üst yarısı yıkıldı, kalan kısmı tek şerefeli bir minareye çevrildi. Kiliseden kalan 19. yüzyıl çanının Gaziantep Müzesi\'ne götürüldüğü söylenir.\n\n'
+        '1920\'lerin başında yapı cezaevine çevrildi ve on yıllarca öyle kaldı. Eski gazeteler, 28 Şubat 1963\'te aftan yararlanamayan 340 mahkûmun burada açlık grevine başladığını yazar. Cezaevi taşınınca yapı 1980\'lerde camiye dönüştürüldü ve Kurtuluş Camii adını aldı. Çan kulesinin üst yarısı yıkıldı, kalan kısmı tek şerefeli bir minareye çevrildi. O Brezilya\'da dökülmüş çan bugün Gaziantep Arkeoloji Müzesi\'nde korunuyor.\n\n'
         'Böylece tek bir bina, yüz yılı biraz aşan bir sürede katedral, depo, askerî yapı, cezaevi ve cami oldu. Vakıflar\'ın restorasyonundan sonra 17 Haziran 2017\'de yeniden ibadete açıldı.\n\n'
         '6 Şubat 2023 depremlerinde kubbesi ve minareleri çöktü. Minareler çelik ankrajlarla, duvarlar enjeksiyonla güçlendirildi, yapı özgün çizgileri korunarak onarıldı ve 8 Mayıs 2025\'te yeniden açıldı.\n\n'
         'Yapının önünde durunca cephesine dikkatle bak. Bir minarenin içinde hâlâ bir çan kulesinin oranlarını, bir caminin içinde bir katedralin planını görebilirsin.',
     kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kurtuluş Camii',
+        'https://tr.wikipedia.org/wiki/Kurtulu%C5%9F_Camii',
+      ),
       HikayeKaynagi(
         'Vikipedi: Liberation Mosque',
         'https://en.wikipedia.org/wiki/Liberation_Mosque',
@@ -221,6 +226,195 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       HikayeKaynagi(
         'Vikipedi: Gaziantep Mevlevi Culture and Foundation Works Museums',
         'https://en.wikipedia.org/wiki/Gaziantep_Mevlevi_Culture_and_Foundation_Works_Museums',
+      ),
+    ],
+  ),
+  'sirvani-camii': UzunHikaye(
+    metin:
+        'Antepliler bu camiye çoğu zaman "İki Şerefeli Cami" der. Sebebini görmek için minaresine bakmak yeter: şehrin tarihî camileri arasında minaresinde iki şerefe olan tek cami bu. Asıl adı Şirvani Mehmet Efendi Camii. Kalenin batısında, Seferpaşa Mahallesi\'nde duruyor. Kapısındaki inşa kitabesi 1681-1682 yıllarını veriyor. Gaziantep\'in tarihini araştıran Prof. Dr. Halil İbrahim Yakar\'a göre yapı daha da eski. Ona göre önce bir mevlevihaneydi ve sonradan camiye dönüştürüldü. Banisi Şirvani Mehmet Efendi\'nin Hz. Hüseyin soyundan geldiğine, yani seyyid olduğuna inanılır.\n\n'
+        'Ama Şirvani\'yi asıl ilginç kılan şey içeride, mihrabın yanında. Bu caminin minberi duvarın içindeki bir oyukta saklanıyor. Minber yalnızca cuma hutbesi için, kızaklı tabanı üstünde raylarda kayarak dışarı çekiliyor; hutbe bitince yine duvarın içine itiliyor. Tek bir kişi bile yerinden oynatabiliyor. Buna "müteharrik", yani hareketli minber deniyor.\n\n'
+        'Neden böyle bir şey yapılmış? Caminin imamı Mustafa Acem bunu şöyle anlatıyor: minber duvara girince ön saf boş kalıyor ve oraya 3-5 kişi daha sığıyor. İnanca göre ön safta namaz kılmanın sevabı daha çok; hareketli minber o ön safı cemaate geri veriyor. Yakar\'a göre Türkiye\'deki tarihî camiler arasında bu tür minbere yalnızca Gaziantep\'te rastlanıyor; şehirde bilinen altı örnekten dördü hâlâ kullanılıyor. Şirvani\'ninki bunlardan biri. Minberin üstü bir dönem boyanmıştı; restorasyonda özgün hâli yeniden ortaya çıktı.\n\n'
+        '6 Şubat 2023 depremlerinde caminin doğu duvarı, kubbesi ve o ünlü iki şerefeli minaresi yıkıldı.\n\n'
+        'Bir cuma öğlesi buradaysan hutbe vaktini bekle. Duvarın içinden yavaşça çıkan bir minberi görmek, dünyada çok az yerde yaşanabilecek bir an.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şirvani Mosque',
+        'https://en.wikipedia.org/wiki/%C5%9Eirvani_Mosque',
+      ),
+      HikayeKaynagi(
+        'Gazete Vatan: Dünyada nadir görülen bir sanat, cuma günü hutbe okununca ortaya çıkıyor',
+        'https://www.gazetevatan.com/galeri/dunyada-sadece-gaziantepte-bulunuyor-dunyada-nadir-gorulen-bir-sanat-cuma-gunu-hutbe-okununca-ortaya-cikiyor-2318410',
+      ),
+      HikayeKaynagi(
+        'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
+        'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+    ],
+  ),
+  'tahmis-kahvesi': UzunHikaye(
+    metin:
+        'Tahmis, Osmanlı\'da kahvenin kavrulup dövüldüğü ve satıldığı yere verilen ad. Bu kahvehaneyi Türkmen ağası ve Antep sancak beyi Mustafa Ağa bin Yusuf, 1635-1638 yıllarında, yaptırdığı mevlevihaneye gelir sağlamak için şehrin ticaret merkezi Buğday Arastası\'nda yaptırdı. Bugün dünyanın en eski kahvehaneleri arasında anılır. Antepliler yıllarca ona Löküslü Kahve ve Tömbekici Kahvesi de dedi. Yani burada içtiğin kahvenin parası yüzyıllar boyunca bir Mevlevi tekkesinin semahanesini, dervişlerini ayakta tuttu.\n\n'
+        'İpek Yolu üzerindeki Antep\'e gelen tüccarlar sayesinde kahvehanenin adı uzaklara yayıldı. Rivayete göre Sultan IV. Murad, Bağdat Seferi için Antep\'ten geçerken adını çok duyduğu bu kahvehanede dinlendi ve ona burada kahve ikram edildi.\n\n'
+        'Kahvehane uzun süre buğday ticaretinin kalbiydi. Simsarlar buğday örneklerini tepsilerde sergiler, esnaf burada pazarlık ederdi. Köyden gelenler sabah alışverişlerini yapar, öğleye kadar burada otururdu. Müdavimler birbirini öyle iyi tanırdı ki, biri birkaç gün görünmese hemen arayıp sorulurdu.\n\n'
+        'Çok partili hayata geçişte burası tartışmaların da merkeziydi. Anlatılanlara göre Halk Partili ve Demokrat Partili müdavimler masalarda kıyasıya tartışır, kavga etmeden, şakayla birbirine takılır, sonra çoğu zaman eve birlikte yürürdü. "Demokrasi"yi söyleyemeyen bazı Demokrat Partililer, partinin at amblemi yüzünden ona "Demirkırat" derdi. Masalarda basra, pişti ve domino oynanırdı. Ramazanlarda ve bayramlarda meddahlar Köroğlu gibi uzun hikâyeleri günlerce bölüm bölüm anlatırdı; yaşlılar burada Karagöz oynatıldığını da hatırlar.\n\n'
+        'Bir de ikindi sazı geleneği var. Hafta sonları ikindiden akşama kadar sazendeler masa masa dolaşıp Antep türküleri çalardı. İşletmecinin anlattığına göre bu gelenek Osmanlı\'dan 1950\'lere kadar sürdü; sonra yeniden canlandırılmaya çalışıldı.\n\n'
+        '1901 ve 1903\'te çıkan iki büyük yangında mevlevihanenin büyük bölümüyle birlikte kahvehane de yandı. Tekkenin şeyhi Mehmed Münib Efendi, kahvehaneyi ve çevresindeki 33 dükkânı kendi parasıyla yeniden yaptırdı. 2009\'da başlayıp iki yıl süren son restorasyonda tavanındaki tekne biçimli ahşap örtü sökülüp yeniden kuruldu ve verniklenmeden bırakıldı; bu yüzden zamanla dumandan kahverengiye dönüyor.\n\n'
+        'Burada bir menengiç kahvesi iste. Yabani fıstık ağacının meyvesinden yapılıyor, kafein içermiyor ve hâlâ makinesiz, bakır cezvede pişiriliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Taraz ve Yılmaz, A study on the daily life and coffeehouse culture in Gaziantep: Tahmis Coffeehouse, ITU A|Z (2016)',
+        'https://www.az.itu.edu.tr/jfa/article/download/43/279/425',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Tahmis Kahvesi',
+        'https://tr.wikipedia.org/wiki/Tahmis_Kahvesi',
+      ),
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep Mevlevîhânesi',
+        'https://islamansiklopedisi.org.tr/gaziantep-mevlevihanesi',
+      ),
+      HikayeKaynagi(
+        'Haberler.com (AA): Asırlık kahvehanede ikindi sazı geleneği (8 Nisan 2013)',
+        'https://www.haberler.com/asirlik-kahvehanede-ikindi-sazi-gelenegi-4505012-haberi/',
+      ),
+      HikayeKaynagi(
+        'Foodie: Tahmis Kahvesi',
+        'https://www.foodie.com/2021726/oldest-coffee-house-world-tahmis-kahvesi-turkey',
+      ),
+      HikayeKaynagi(
+        'CNBC-e: 391 yıllık kahvehane',
+        'https://www.cnbce.com/basari-hikayeleri/turistlerin-yeni-gozdesi-391-yillik-kahvehanenin-onunde-kuyruk-iste-sirri-g39679',
+      ),
+    ],
+  ),
+  'millet-hani': UzunHikaye(
+    metin:
+        'Millet Hanı\'nın geçmişi, kaynaklarda iki farklı biçimde anlatılıyor ve bu çelişki hanın kendisi kadar ilginç.\n\n'
+        'Bir anlatıya göre burası 16. yüzyılda, Kıbrıs\'ı fetheden Lala Mustafa Paşa\'nın yaptırdığı bir bedesten olarak başladı. Yapı o yüzden yüzyıllar boyunca Keçeciler Bedesteni, Bedesten-i Atik yani "eski bedesten" ve Karanlık Bedesten gibi adlarla anıldı.\n\n'
+        'Gaziantep hanlarını yerinde inceleyen Doç. Dr. Mehmet Özkarcı ise kapıdaki kitabeye dayanarak başka bir tarih veriyor: 1868-1869. Ona göre hanı Antep\'in Ermeni cemaatinden Aşçıoğlu Kesbar Kavrak yaptırdı. Parası da ilginç bir yerden geldi: kilisedeki gümüş takımlar satılarak. Han 1874-1875\'te Ermeni okullarına vakfedildi ve gelirinin öğretmen maaşlarına ve okul malzemelerine harcanması şart koşuldu. Özkarcı\'nın aktardığına göre hanın ilk adı Aziziye Hanı\'ydı. Yani eski bir bedestenin olduğu yerde, bir cemaatin çocuklarını okutmak için yapılmış bir han düşünebilirsin.\n\n'
+        'Yapı tek avlulu ve iki katlı. Alt katta dükkânlar, ahırlar ve hizmet odaları, üst katta yolcu odaları ve avluyu dört yandan saran revaklar var. 1985\'te cadde genişletilirken cümle kapısı içeri çekildi, bazı odaların duvarları yıkılıp caddeye açılan dükkânlara dönüştürüldü.\n\n'
+        'Bugünkü adının hikâyesi ise şehirde şöyle anlatılır: Atatürk Antep\'e geldiğinde yöneticiler hana onun adını vermeyi önermiş. Anlatılana göre Atatürk "Bu han benim değil, milletin hanı olsun" demiş ve han o günden beri Millet Hanı diye anılıyor.\n\n'
+        'Bugün han Kültür Yolu\'nun duraklarından biri. Atölyelerinde geleneksel Antep zanaatları sürüyor. Göz doktoru Doç. Dr. Oğuzhan Saygılı\'nın kurduğu Baklava Müzesi de burada. Saygılı, Almanya\'da ihtisas yaparken gördüğü çikolata müzesinden esinlenmiş; elde hamur açan ustalar azaldığı için bu zanaatı yaşatmak istemiş. Müzede baklavanın elde açılan yufkadan tepsiye nasıl yapıldığını izleyebilir, sonra tadına bakabilirsin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Özkarcı, Gaziantep\'de Dört Han',
+        'https://acikerisim.fsm.edu.tr/bitstreams/4324c5e5-16e6-4edf-b424-2e69aa828d4d/download',
+      ),
+      HikayeKaynagi(
+        'Yeni Ankara: Gaziantep Millet Hanı (30 Haziran 2026)',
+        'https://www.yeniankara.com.tr/turkiye-haberleri/gaziantep-millet-hani-ataturkun-adini-degistirdigi-tarihi-yapi-174033',
+      ),
+      HikayeKaynagi(
+        'TRT Haber (AA): Gaziantepli doktor Baklava Müzesi kurdu (25 Mart 2018)',
+        'https://www.trthaber.com/haber/yasam/gaziantepli-doktor-baklava-muzesi-kurdu-357035.html',
+      ),
+      HikayeKaynagi(
+        'Daily Sabah: Museum of baklava opens in Gaziantep (27 Mart 2018)',
+        'https://www.dailysabah.com/food/2018/03/27/museum-of-turkeys-signature-dessert-baklava-opens-in-gaziantep',
+      ),
+    ],
+  ),
+  'ulu-camii': UzunHikaye(
+    metin:
+        'Bu cami pek çok adla anılır: Ulu Cami, Boyacı Camii, Boyacıoğlu Camii, Kadı Camii, Kadı Kemalettin Camii. Adların bu kadar çok olması, yapının yüzyıllar boyunca farklı kişilerle, farklı onarımlarla anıldığını gösteriyor. Rivayete göre camiyi Kadı Kemaleddin ya da Boyacı Yusuf yaptırdı. Bazı kaynaklar yapımın 1211\'de başladığını ve 1357\'de bittiğini yazar; uzmanlar ise yapının Selçuklu izleri taşısa da Memlük döneminde, 14. yüzyılda yapıldığını söylüyor. Antep\'in Eyyubi dönemine bağlanan camileri arasında anılır ama bu bağlantı kesin değil.\n\n'
+        'Caminin asıl hazinesi ceviz ağacından minberi. Sanat tarihçisi Nusret Çam, eski kayıtlardaki kitabeye dayanarak minberin 1358\'de yapıldığını savunur; minberin bugünkü levhasında ise 1550 yazıyor. Parçaları çivi kullanmadan birbirine geçirilerek, kündekâri denen teknikle ve geometrik desenlerle işlendi; nakışların arasına sedef kakıldı. Zamanla dökülen sedefler 2015\'te onarıldı. Ama bu minberin asıl şaşırtıcı yanı hareket etmesi: duvarın içine gömülü duruyor ve yalnız cuma hutbesi için raylar üstünde dışarı çekiliyor. Böylece hem yer kazanılıyor hem de caminin kuzey yanındaki cemaat hutbe sırasında imamı görebiliyor. Bu ray sistemi hâlâ çalışıyor.\n\n'
+        'Minberin ustası da bir hikâyenin parçası. Anlatıya göre minberi marangoz Mehmet Ağa yaptı. Mehmet Ağa\'nın kendi sözlerine göre kalfalığını bu camide yaptı, ustalığını ise Manisa\'da kazandı. Bu minberden sonra Manisa\'ya çağrıldı ve oradaki bir camiye de benzer bir minber yaptı.\n\n'
+        'Harim kapısındaki kitabe ise camiyi 1575\'te Muhsin oğlu Hacı Mahmud\'un yaptırdığını söylüyor. Yani bugün gördüğün duvarlar büyük olasılıkla 16. yüzyıldan; minber ise daha da eski olabilir.\n\n'
+        'İçeri girersen mihrabın yanındaki duvara bak. Minber yerindeyse, ceviz oymaların arasında altı buçuk asırlık bir ustalığın sessizce cumayı beklediğini göreceksin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
+        'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+      HikayeKaynagi(
+        'DHA: 7 asırlık caminin minberi raylı (1 Eylül 2021)',
+        'https://www.dha.com.tr/yurt/7-asirlik-caminin-minberirayli/haber-1845808',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Boyacı Mosque',
+        'https://en.wikipedia.org/wiki/Boyac%C4%B1_Mosque',
+      ),
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep',
+        'https://islamansiklopedisi.org.tr/gaziantep',
+      ),
+    ],
+  ),
+  'panorama-muzesi': UzunHikaye(
+    metin:
+        'Bu müze kalenin kendisinin içinde, girişten başlayıp kalenin galerilerine, yani eski zindan bölümlerine doğru uzanıyor. Gaziantep Büyükşehir Belediyesi galerileri onarıp bu müzeye dönüştürdü. Yolunu kalenin taş koridorlarından bularak, adım adım bir savaşın içinden geçiyorsun.\n\n'
+        'Müzenin anlattığı hikâye kısaca şöyle. 1918\'deki ateşkesten sonra Antep önce İngilizlerin, Ekim 1919\'dan itibaren de Fransızların denetimine geçti. 1 Nisan 1920\'de şehirde çatışmalar başladı ve kuşatmalar, ateşkesler, yeniden kuşatmalarla yaklaşık on bir ay sürdü. Savunmanın önderlerinden Şahin Bey bu süre içinde öldürüldü. Türkiye Büyük Millet Meclisi 6 Şubat 1921\'de şehre "Gazi" unvanını verdi. Açlık içindeki şehirde direniş 8 Şubat 1921\'de sona erdi; Fransızlar ise 20 Ekim 1921\'deki Ankara Antlaşması\'ndan sonra şehirden çekildi ve 25 Aralık 1921\'de Antep\'ten ayrıldı. Bu tarih bugün şehrin kurtuluş günü olarak kutlanıyor.\n\n'
+        'Antepliler bu direnişin kıvılcımı olarak çoğu zaman bir çocuğun hikâyesini anlatır. 21 Ocak 1920\'de 14 yaşındaki Mehmet Kâmil, üvey annesi Hatice Hanım\'la birlikte sırtlarında kendir çubuklarıyla evlerine dönüyordu. Hatice Hanım, Fransız askerlerinin erzak deposu olarak kullandığı bir fırının önünde dinlenirken üç asker ona saldırıp peçesini açmak istedi. Kâmil koşarak askerlerin üstüne atıldı ve süngüyle öldürüldü. Olayı görenler fırına yüklendi; ertesi gün şehirde büyük bir miting yapıldı. Fransız komutan aileye taziyeye gelip tazminat teklif etti; Kâmil\'in babası Ökkeş Ağa bunu reddetti. Bugün Gaziantep\'in bir ilçesi, Şehitkamil, onun adını taşıyor.\n\n'
+        'Müzede bu on bir ayı savaş alanları, o alanlarda çarpışanlar, saldırılar ve halkın çektiği sıkıntılar üzerinden anlatan panolar, kahramanların heykelleri ve kabartmalar var. Kaynaklarda yaklaşık 2000 figürden söz ediliyor. Kalenin altındaki tünellerin de savunma sırasında kullanıldığı biliniyor.\n\n'
+        'Galerinin serin taş duvarlarına dokunarak yürü. Bu müzede anlatılanların bir kısmı, tam da bu duvarların arkasında yaşandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Gaziantep Savunması ve Kahramanlık Panorama Müzesi',
+        'https://gaziantep.ktb.gov.tr/EN-200810/museum-of-gaziantep-defense-and-heroism-panoroma.html',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Şehit Kâmil Olayı',
+        'https://tr.wikipedia.org/wiki/%C5%9Eehit_K%C3%A2mil_Olay%C4%B1',
+      ),
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep',
+        'https://islamansiklopedisi.org.tr/gaziantep',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Siege of Aintab',
+        'https://en.wikipedia.org/wiki/Siege_of_Aintab',
+      ),
+    ],
+  ),
+  'panorama-25-aralik-muzesi': UzunHikaye(
+    metin:
+        'Bu müzenin adı şehrin en önemli tarihinden geliyor: 25 Aralık 1921, Fransız birliklerinin Antep\'ten ayrıldığı ve bugün kurtuluş günü olarak kutlanan gün. Müze Seferpaşa\'da, eskiden redif yani yedek asker deposu olan, sonra jandarma alanı olarak kullanılan yerde kuruldu. Gaziantep Büyükşehir Belediyesi tarafından yapıldı.\n\n'
+        '1918\'deki ateşkesten sonra Antep önce İngilizlerin, Ekim 1919\'dan itibaren de Fransızların denetimine geçti. 1 Nisan 1920\'de şehirde çatışmalar başladı ve kuşatmalar, ateşkesler, yeniden kuşatmalarla yaklaşık on bir ay sürdü. Savunmanın önderlerinden Şahin Bey bu süre içinde öldürüldü. Türkiye Büyük Millet Meclisi 6 Şubat 1921\'de şehre "Gazi" unvanını verdi. Açlık içindeki şehirde direniş 8 Şubat 1921\'de sona erdi; Fransızlar ise 20 Ekim 1921\'deki Ankara Antlaşması\'ndan sonra şehirden çekildi ve 25 Aralık 1921\'de Antep\'ten ayrıldı. Bu tarih bugün şehrin kurtuluş günü olarak kutlanıyor.\n\n'
+        'Müzenin kalbi Rus ressam Alexander Samsonov\'un yağlıboya tabloları. Savaşın ayrı anlarını gösteren 14 tablo dört salona yayılıyor. Ana tablo 13 metre yüksekliğinde ve 120 metre genişliğinde; müze onu türünün belki de en büyüğü olarak tanıtıyor.\n\n'
+        'Müzenin bir de kişisel yüzü var. Açılıştan önce, 2018\'de, savunmaya katılanların torunları ellerindeki hatıraları müzeye bağışladı. Gazi Ökkeş Kuranel\'in torunu Aykut Kuranel, dedesinin İstiklal Madalyası\'nı ve beratını getirdi. Savunmanın kahramanlarından "Yıldırım Kamil"in torunu Kamil Gereçci, Mustafa Kemal imzalı madalya ve beratla birlikte 14 özgün belge bağışladı. Gazi "Nalbant Hasan Çavuş"un oğlu ve torunu da onun madalyasını getirdi. Bir topçu subayına ait, üstünde "Allah bizimledir" yazan bir kılıç da bağışlanan eşyalar arasında. Çatışmalarda hasar gören evlerin kapıları ve pencereleri ile 1920 tarihli bir harita da sergide.\n\n'
+        'Vitrinlerdeki madalyaların önünde biraz dur. Her biri, bir Antep ailesinin yüz yıldır evinde sakladığı bir hatıra.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Haber7: Gazi dedelerinin hatıralarını müzeye bağışladılar (6 Ekim 2018)',
+        'https://www.haber7.com/gaziantep/2729263-gazi-dedelerinin-hatiralarini-muzeye-bagisladilar',
+      ),
+      HikayeKaynagi(
+        'NEMO: Inauguration of Panorama December 25 (20 Nisan 2021)',
+        'https://www.ne-mo.org/news-events/news-from-our-members/article/inauguration-of-panorama-december-25-gaziantep-defense-heroism-panorama-and-museum/',
+      ),
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep',
+        'https://islamansiklopedisi.org.tr/gaziantep',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Siege of Aintab',
+        'https://en.wikipedia.org/wiki/Siege_of_Aintab',
+      ),
+    ],
+  ),
+  'milli-mucadele-muzesi': UzunHikaye(
+    metin:
+        'Ulucanlar\'daki bu tarihî yapı 12 oda ve altındaki mağaralardan oluşuyor. Şahinbey Belediyesi binayı onarıp müzeye dönüştürdü. Belediye başkanının anlattığına göre yapı, savunma örgütlenirken Heyet-i Merkeziye\'nin, yani şehri yöneten merkez kurulun kullandığı yerlerden biriydi; savaşın tünellerden ve baskınlarda kullanılan gizli çıkışlardan yönetildiğini söylüyor.\n\n'
+        'Müzenin anlattığı dönem kısaca şöyle. 1918\'deki ateşkesten sonra Antep önce İngilizlerin, Ekim 1919\'dan itibaren de Fransızların denetimine geçti. 1 Nisan 1920\'de şehirde çatışmalar başladı ve kuşatmalar, ateşkesler, yeniden kuşatmalarla yaklaşık on bir ay sürdü. Savunmanın önderlerinden Şahin Bey bu süre içinde öldürüldü. Türkiye Büyük Millet Meclisi 6 Şubat 1921\'de şehre "Gazi" unvanını verdi. Açlık içindeki şehirde direniş 8 Şubat 1921\'de sona erdi; Fransızlar ise 20 Ekim 1921\'deki Ankara Antlaşması\'ndan sonra şehirden çekildi ve 25 Aralık 1921\'de Antep\'ten ayrıldı. Bu tarih bugün şehrin kurtuluş günü olarak kutlanıyor.\n\n'
+        'Ziyaretçi sergiyi tarih sırasıyla dolaşıyor ve yol mağaranın girişinde bitiyor. Mağarada mekanik figürler, ışık ve ses efektleriyle o dönemin gündelik hayatı canlandırılıyor; sahnelerden biri bir sabunhane. Vitrinlerde İngiliz ve Fransız silahlarının yanında Anteplilerin kendi elindekiler duruyor: tabanca, av tüfeği, kılıç, hançer, et satırı, kazma, kürek, balta ve nacak. Bu liste, savunmanın büyük ölçüde sıradan insanların evlerindeki aletlerle yapıldığını anlatıyor.\n\n'
+        'Müzenin son mağara bölümü İhsan Bey Kasteli sokağına açılıyor ve geçici sergiler için kullanılıyor.\n\n'
+        'Mağaraya inerken bir et satırının ya da bir küreğin önünde dur. Bunlar bir zamanlar bir Antep mutfağında ya da tarlasında kullanılan aletlerdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Şahinbey Milli Mücadele Müzesi',
+        'https://gaziantep.ktb.gov.tr/EN-200821/sahinbey-museum-of-national-struggle.html',
+      ),
+      HikayeKaynagi(
+        'Gazete Vatan (İHA): Gaziantep\'in destanı Şahinbey Milli Mücadele Müzesi\'nde yaşıyor (2 Kasım 2025)',
+        'https://www.gazetevatan.com/galeri/gaziantepin-destani-sahinbey-milli-mucadele-muzesinde-yasiyor-2321886',
+      ),
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Gaziantep',
+        'https://islamansiklopedisi.org.tr/gaziantep',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Siege of Aintab',
+        'https://en.wikipedia.org/wiki/Siege_of_Aintab',
       ),
     ],
   ),
