@@ -3560,6 +3560,63 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w315742592': UzunHikaye(
+    metin:
+        'Karagümrük\'te, Fevzipaşa Caddesi üzerinde, sıra dışı bir cami duruyor: Vasat Atik Ali Paşa Camii. Şehirde yalnız iki çok kubbeli cami var ve bu onlardan biri; tek büyük kubbe yerine altı kubbe taşıyor. Öbürü Kasımpaşa\'daki Piyale Paşa Camii.\n\n'
+        'Camiyi, II. Bayezid\'in sadrazamı Hadım Atik Ali Paşa yaptırdı; Çemberlitaş\'taki Atik Ali Paşa Camii de onun eseri. Tarih konusunda kaynaklar ayrışıyor: Türkçe kaynak caminin 1502\'de ibadete açıldığını söylüyor, İngilizce kaynak ise yapımın 1502\'de emredildiğini ve paşanın ölümünden bir yıl sonra, 1512\'de tamamlandığını yazıyor.\n\n'
+        'Caminin uzun süre kullanılan bir lakabı var: Zincirlikuyu Camii. Bu ad, hemen yanındaki, "zincirli kuyu" diye bilinen bir kuyudan geliyordu. Camiye su tesisatı bağlanınca kuyu kapatıldı. Caminin İngilizce kaynakta geçen bir başka adı da Karagümrük Camii.\n\n'
+        'Minare Haziran 1648\'deki bir depremde yıkıldı. 2013\'te yaklaşık 2,2 milyon liralık bir onarıma başlandı; İngilizce kaynağa göre 2015 tarihli fotoğraflar onarımın bittiğini gösteriyor. Caminin cadde tarafında uzun süre boş kalan arazi bugün bir çay bahçesi olarak kullanılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Vasat Atik Ali Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Vasat_Atik_Ali_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Vasat Atik Ali Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Vasat_Atik_Ali_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w928019621': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Mimar Sinan Mahallesi\'nde, İstanbul\'un Anadolu yakasındaki erken Osmanlı camilerinden biri duruyor: Selman Ağa Camii.\n\n'
+        'Camiyi, II. Bayezid\'in kapı ağası ve Darüssaade Ağası olan Abdullah oğlu Selman Ağa yaptırdı. Yapımına 1506\'da başlandı ve aynı yılın Kasım ayında bitirildi. Ama yaptıranın sonu trajik oldu. Caminin yanındaki mezar taşına göre Selman Ağa, 1508\'de, yani camiyi bitirdikten yalnızca iki yıl sonra, II. Bayezid\'in fermanıyla idam edildi. Mezarı hâlâ caminin yanında duruyor.\n\n'
+        'Caminin duvarları taş ve tuğladan; çatısı, minberi ve son cemaat yeri ahşap. Kıble tarafında ve sağında ikişer, solunda üç pencere var. Kaynak mabedin mimari bakımdan pek değerli olmadığını açıkça söylüyor, ama sağındaki tuğla minarenin eski olduğunu özellikle belirtiyor.\n\n'
+        'Yapının en güzel ayrıntısı belki de dış köşesindeki üç yüzlü çeşme; üst kenarlarında çiniler görülüyor. Selman Ağa\'nın ölümünden sonra bir hayırsever camiyi onarttı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Selman Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Selman_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w1111166502': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Zeynep Kamil Mahallesi\'nde, apartmanların arasında kalmış küçük bir cami var: Tabaklar Camii. Konyalı Biraderler Camii ve Debbağlar Camii adlarıyla da biliniyor. Bu adlar, caminin hem yaptıranlarını hem de mahallesini anlatıyor.\n\n'
+        'Camiyi Hacı Ferhat Ağa ve Hacı Mehmed Ağa yaptırdı. Yapımına 1587\'de başlandı ve bir yıl sonra, 1588\'de ibadete açıldı. Mahallenin adı da 2008\'e kadar Tabaklar Mahallesi\'ydi; Caminin öbür adlarından Tabaklar ve Debbağlar da bu mahalleyle bağlantılı.\n\n'
+        'Cami önce tek başına yapıldı; haziresi sonradan eklendi. Hazirede Abdullah Efendi (ö. 1726), İmam Ali Efendi (ö. 1797) ve Serhalife-i Meczuban-ı İlahi Sadık Baba (ö. 1869) yatıyor. Kaynağa göre yaptıranlar Hacı Ferhat Ağa ve Hacı Mehmed Ağa ise başka bir yerde, Seyyid Ahmed Deresi denen yerde gömülü.\n\n'
+        'Zamanla harap olan cami 1803\'te, sonra da 1973\'te onarıldı. Kurban Nasuh Baba Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tabaklar Camii',
+        'https://tr.wikipedia.org/wiki/Tabaklar_Camii',
+      ),
+    ],
+  ),
+  'osm-w1087468138': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Toptaşı Meydanı\'nda, iki adı olan küçük bir cami duruyor: Hacı Bedel Mustafa Efendi Camii, öbür adıyla Osman Efendi Mescidi. Bu iki ad, caminin iki farklı dönemini anlatıyor.\n\n'
+        'Camiyi, dönemin Hüdayi Dergâhı şeyhi Şeyh Osman Efendi yaptırdı. Yapımına 1720\'de başlandı ve bir yıl sonra, 1721\'de ibadete açıldı. İlk adı Osman Efendi Mescidi bu yüzden.\n\n'
+        'Zamanla harap olan cami, 20. yüzyılın başlarında Hacı Bedel Mustafa Efendi adında biri tarafından onarıldı ve bugünkü adını bu onarımdan aldı. Kaynak Hacı Bedel Mustafa Efendi\'yi caminin banisi olarak da anıyor ve 1915\'te öldüğünü yazıyor.\n\n'
+        '1984\'te hayırsever Semiha Şakir camiyi yeniden yaptırdı.\n\n'
+        'Caminin batı yönüne sonradan bir kız mektebi yapıldı. Mahallenin adı 2008\'e kadar Hayrettin Çavuş Mahallesi\'ydi. Cami, Kurban Nasuh Baba Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hacı Bedel Mustafa Efendi Camii',
+        'https://tr.wikipedia.org/wiki/Hac%C4%B1_Bedel_Mustafa_Efendi_Camii',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
