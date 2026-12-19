@@ -459,7 +459,7 @@ const Map<String, UzunHikaye> osmHikayeleri = {
         'Mehmed 2 Ocak 1642\'de İstanbul\'da doğdu; Sultan İbrahim ile Hatice Turhan Sultan\'ın oğluydu. Babası 1648\'de bir darbeyle tahttan indirilince, henüz altı-yedi yaşındaki Mehmed padişah oldu.\n\n'
         'Saltanatının ilk yılları saray içi bir mücadeleyle geçti. Büyükannesi Kösem Sultan ile annesi Turhan Sultan devlet yönetiminde nüfuz için yarıştı. Kösem Sultan küçük padişahı tahttan indirmeyi planladı, ama plan öğrenildi ve Kösem 1651\'de Turhan Sultan\'ın adamları tarafından öldürüldü.\n\n'
         'Saltanatının orta yılları Köprülü sadrazamlarının dönemiydi ve imparatorluk yeniden güçlendi. Batıda en geniş sınırlara onun döneminde ulaşıldı. Bu dönemde altmış yıldır bitirilemeyen Yeni Cami ve külliyesi tamamlandı, Mısır Çarşısı yapıldı, Rumeli ve Anadolu hisarları onarıldı.\n\n'
-        'Mehmed, devletin en buhranlı zamanlarında bile ava gitmekten vazgeçmedi; lakabı buradan geliyor. Çağdaşları ise onu çok dindar bir hükümdar olarak tanıyordu. "Vefâî" mahlasıyla şiirler yazdı. 39 yıllık saltanatı 1687\'de tahttan indirilmesiyle bitti. 6 Ocak 1693\'te Edirne\'de öldü. Onun döneminde tamamlanan Yeni Cami\'nin yanında, annesi Turhan Sultan\'ın türbesindedir.',
+        'Mehmed, devletin en buhranlı zamanlarında bile ava gitmekten vazgeçmedi; lakabı buradan geliyor. Çağdaşları ise onu çok dindar bir hükümdar olarak tanıyordu. "Vefâî" mahlasıyla şiirler yazdı. 39 yıllık saltanatı 1687\'de tahttan indirilmesiyle bitti. 6 Ocak 1693\'te Edirne\'de öldü.',
     kaynaklar: [
       HikayeKaynagi(
         'Vikipedi: IV. Mehmed',
@@ -486,6 +486,85 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       HikayeKaynagi(
         'Wikipedia: Hafsa Sultan',
         'https://en.wikipedia.org/wiki/Hafsa_Sultan',
+      ),
+    ],
+  ),
+  'osm-w894905719': UzunHikaye(
+    metin:
+        'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
+        'Camiyi Kanuni Sultan Süleyman ve II. Selim dönemlerinin devlet adamlarından Gazi İskender Paşa yaptırdı. İskender Paşa "Mağusa Fatihi" diye tanınırdı. Caminin tasarımı Mimar Sinan\'a ait; Sinan\'ın eserlerini listeleyen tezkirelerde cami "Kanlıca\'da merhum İskender Paşa" diye kayıtlı. Kapının üstündeki kitabede 1559-60 tarihi yazıyor; bu, külliyenin tamamlandığı tarih kabul ediliyor. İskender Paşa\'nın türbesi de caminin avlusunda.\n\n'
+        'Cami zamanla bir külliyenin merkezi oldu. 19. yüzyılda Tanzimat devlet adamlarından Sadık Rıfat Paşa türbenin yanına bir muvakkithane, yani namaz vakitlerini hesaplayan bir zaman evi yaptırdı. Aynı yıllarda caminin doğusuna, zemin katı kahvehane olan iki katlı bir mektep eklendi.\n\n'
+        'Külliyenin başına en büyük felaket bir yol yüzünden geldi. 1925\'te Üsküdar\'ı Beykoz\'a bağlayan yolun genişletilmesi için, Kanlıca\'nın çekirdeğini oluşturan bu küçük külliye büyük ölçüde yıkıldı. 1916\'daki bir yangında harap olan hamam, camiyi üç yandan saran mezarlık, avlu duvarları ve kapıları, mektep, imam evi ve imaret ortadan kaldırıldı. Mezarlığı gölgeleyen asırlık ağaçların bir kısmı da kesildi.\n\n'
+        'Bugün cami, iskeleye gelen vapurları karşılayan küçük meydanda tek başına duruyor. Avludaki türbeye gidin ve düşünün: bir zamanlar bu caminin etrafında hamamı, mektebi, imareti ve gölgeli bir mezarlığıyla küçük bir mahalle merkezi vardı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İskenderpaşa Camii (Beykoz)',
+        'https://tr.wikipedia.org/wiki/%C4%B0skenderpa%C5%9Fa_Camii_%28Beykoz%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: İskender Pasha Mosque, Kanlıca',
+        'https://en.wikipedia.org/wiki/%C4%B0skender_Pasha_Mosque%2C_Kanl%C4%B1ca',
+      ),
+    ],
+  ),
+  'osm-w527404945': UzunHikaye(
+    metin:
+        'Fener\'de, Haliç kıyısına yakın bu yer, bir zamanlar Bulgar Ortodoks Kilisesi\'nin merkeziydi. Rum patriğinin oturduğu yere "patrikhane" dendiği gibi, Bulgar dinî liderinin oturduğu bu yere de "Eksarhhane" denirdi.\n\n'
+        'Osmanlı\'da uzun süre, "millet sistemi" denen düzene göre, Bulgarlar da Rum Ortodoks cemaatinin bir parçası sayılıyordu ve dinî işleri İstanbul\'daki Rum Patrikhanesi\'ne bağlıydı. 1840\'larda Bulgarlar, Rum patrikhanesinin yönetiminden ayrılmak için mücadele etmeye başladı. Bu mücadele, Sultan Abdülaziz\'in 1870 tarihli fermanıyla sonuçlandı. Ferman, Bulgarlar için ayrı bir kilise yönetimi, yani bir eksarhlık kurdu.\n\n'
+        'Bu ferman sadece dinî bir belge değildi. Fermanın onuncu maddesi eksarhlığın sınırlarını çizerken, aslında Bulgar milletinin sınırlarını da çiziyordu. Bu yüzden ferman, Bulgar milletinin ayrı bir varlığı olduğunu gösteren ilk resmî belge sayılır. O yıllarda İstanbul\'da yaklaşık 30.000 Bulgar kökenli Osmanlı vatandaşı yaşıyordu ve eksarhlığın merkezi İstanbul\'da kuruldu. 1872\'de eksarhlık Rum Patrikhanesi ile bağını kopardı.\n\n'
+        'Eksarhhane\'nin İstanbul\'daki hayatı Bulgaristan\'ın bağımsızlığıyla değişti. Bulgaristan 1908\'de bağımsızlığını ilan edince merkezin taşınması gündeme geldi. Balkan Savaşları\'ndan sonra, 1913\'te, Eksarh I. Josef döneminde merkez Sofya\'ya taşındı. İstanbul\'da yalnızca bir vekillik kaldı. 1945\'te bu vekillik de patrikhaneye bağlandı ve Eksarhhane\'nin İstanbul\'daki faaliyeti sona erdi.\n\n'
+        'Fener sokaklarında dolaşırken bu yeri hatırlayın: bir milletin ayrı kilise yönetimi için verdiği mücadele, bir İstanbul mahallesinde sonuçlandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bulgar Eksarhlığı',
+        'https://tr.wikipedia.org/wiki/Bulgar_Eksarhl%C4%B1%C4%9F%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Bulgarian Exarchate',
+        'https://en.wikipedia.org/wiki/Bulgarian_Exarchate',
+      ),
+    ],
+  ),
+  'osm-n9698150917': UzunHikaye(
+    metin:
+        'Dolapdere\'de, yokuşların ve eski atölyelerin arasında, çağdaş tasarımıyla göze çarpan büyük bir bina var. Arter, Vehbi Koç Vakfı\'nın çağdaş sanat müzesi.\n\n'
+        'Arter 2010\'da İstiklal Caddesi\'ndeki bir binada açıldı. Açılış sergisi "Starter", kurumun koleksiyonundan 87 sanatçının 160\'tan fazla eserini bir araya getirdi. 2010-2018 arasında burada 26 kişisel ve 9 grup sergisi düzenlendi. İstiklal\'deki bina, 13. ve 14. İstanbul Bienali ile 4. İstanbul Tasarım Bienali\'nin ana sergi mekânlarından biri oldu.\n\n'
+        'Eylül 2019\'da Arter, Grimshaw Mimarlık\'ın tasarladığı yeni binasına taşındı. Yeni bina 9 Eylül 2019\'da, dördü koleksiyondan olmak üzere yedi sergiyle açıldı. Arter, Dolapdere\'de açılan ilk kültür sanat kurumu oldu.\n\n'
+        'Arter sadece sergileyen değil, üreten bir yer olmayı amaçladı. Mayıs 2010 ile Eylül 2023 arasında 64 sergi düzenledi ve bu sergiler için 210\'dan fazla yeni eserin üretilmesine destek oldu. Yeni binada sergilerin yanında performanslar, konserler ve farklı sanat dallarından etkinlikler de yapılıyor.\n\n'
+        'Binaya girdiğinizde bir an durun: buradaki eserlerin bir kısmı, başka hiçbir yerde görülmeyen, bu kurumun desteğiyle üretilmiş yapıtlar.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Arter (sanat mekanı)',
+        'https://tr.wikipedia.org/wiki/Arter_%28sanat_mekan%C4%B1%29',
+      ),
+    ],
+  ),
+  'osm-w265741308': UzunHikaye(
+    metin:
+        'Şişli\'de, Halaskargazi Caddesi ile Abide-i Hürriyet Caddesi\'nin kesiştiği yerde, bir adacığın üstünde kubbeli bir cami duruyor. Şişli Camii, Cumhuriyet\'ten sonra İstanbul\'da yapılan ilk cami.\n\n'
+        'Hikâye iki kardeşin bağışıyla başlar. 1940\'larda Şişli\'den Tünel\'e kadar uzanan bölgede Hüseyin Ağa Camii dışında cami yoktu. 1944\'te Şükrü ve Yusuf Gürün adlı iki tüccar kardeş, Şişli\'de bir cami yapılması için 100 bin lira bağışladı. Uygun yer aranırken, Şişli Meydanı\'na bakan ve daha önce süvari kışlası olan belediye arazisi seçildi. Vali ve Belediye Başkanı Lütfi Kırdar\'ın onayıyla arazi camiye ayrıldı.\n\n'
+        'Camiyi Vakıflar\'ın başmimarı Vasfi Egeli tasarladı. Temeli 22 Haziran 1945\'te atıldı. İnşaatın bütün masrafı bağışlarla karşılandı. Cami henüz tamamlanmamışken, Ramazan ayına denk gelen Haziran 1949\'da ibadete açıldı; ertesi yıl inşaat bitti.\n\n'
+        'Cami, mimarlık tarihi açısından da özel. Neoklasik Osmanlı üslubunu yeniden canlandıran İkinci Ulusal Mimarlık akımının bir örneği. Kaynaklara göre, 1665\'te tamamlanan Yeni Cami\'den sonra klasik Türk mimarisi üslubunda yapılan ilk cami. Duvarları küfeki taşından, kubbesi ve üç yarım kubbesi ise betonarme; yani eski bir üslup, yeni bir malzemeyle yapıldı. Son cemaat yeri beş kubbeyle örtülü. Hat süslemelerini Hamit Aytaç, Macid Ayral ve Mustafa Halim Özyazıcı yaptı.\n\n'
+        'Avluya girip mermer şadırvana bakın, sonra kubbeyi izleyin. Yaklaşık üç yüz yıl aradan sonra, klasik bir caminin İstanbul\'a yeniden eklendiği yer burası.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şişli Camii',
+        'https://tr.wikipedia.org/wiki/%C5%9Ei%C5%9Fli_Camii',
+      ),
+    ],
+  ),
+  'osm-n554083364': UzunHikaye(
+    metin:
+        'Emirgan\'da, Boğaz\'a bakan bir bahçenin içinde, önünde bronz bir at heykeli duran zarif bir köşk var. Halk ona bu yüzden Atlı Köşk der. Bugün burası Sabancı Üniversitesi Sakıp Sabancı Müzesi.\n\n'
+        'Köşkün yerinde 19. yüzyılda bir yalı vardı. Sultan II. Abdülhamid bu yalıyı 1889\'da Karadağ Prensi Nikola\'ya armağan etti. Yalı bir süre Karadağ elçiliği olarak kullanıldı; prens de İstanbul\'a geldiğinde burada kalırdı. Nikola 1910\'da kral oldu; tahttan indirildikten sonra yalıyı sattı. Yalı 1913\'te Sultan Reşad\'ın torunu Behiye Sultan\'a geçti.\n\n'
+        '1923\'te Mısır Hidivi İsmail Paşa\'nın torunu Prens Mehmed Ali Hasan harap yalıyı satın alıp yıktırdı ve İtalyan mimar Edouard De Nari\'ye yeni bir köşk çizdirdi. Köşk 1927\'de tamamlandı. Ama hikâyenin hüzünlü bir yanı var: prens tam o sıralarda eşinden ayrıldı ve bir daha dönmemek üzere Mısır\'a gitti. Kendi yaptırdığı köşkte hiç oturmadı.\n\n'
+        '17 Eylül 1951\'de Hacı Ömer Sabancı köşkü, içindeki bazı değerli eşyalar ve mobilyalarla birlikte satın aldı. Bir yıl sonra, 1952\'de, Moda\'daki Mermer Konak\'ın müzayedesinden 1864\'te Fransız heykeltıraş Louis Daumas\'ın yaptığı bronz bir at heykeli alınıp bahçeye kondu. Köşkün adı bu heykelden geliyor. Girişteki ikinci at ise, 1204\'te Haçlılar tarafından İstanbul\'dan alınıp Venedik\'teki San Marco Kilisesi\'nin önüne konan dört bronz attan birinin kopyası.\n\n'
+        'Sakıp Sabancı 1970\'lerde ailesiyle köşke yerleşti. ABD Başkanı Jimmy Carter ve Singapur Başbakanı Lee Kuan Yew gibi devlet adamları burada ağırlandı. Aile 1998\'de köşkü, içindeki resim, kitap sanatları ve hat koleksiyonuyla birlikte müze yapılmak üzere Sabancı Üniversitesi\'ne verdi ve müze 2002\'de açıldı. Alt kattaki anı odalarında ailenin mobilyaları, üst katta hat ve kitap sanatları sergileniyor. Müzenin modern galerisinde Picasso, Rodin, Dalí, Monet ve Rembrandt gibi sanatçıların sergileri düzenlendi.\n\n'
+        'Bahçedeki at heykelinin yanında durun ve Boğaz\'a bakın. Bu toprak, yüz yılı aşkın bir sürede bir Karadağ prensine, bir Osmanlı sultanına, bir Mısır prensine ve bir İstanbul ailesine ev oldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sakıp Sabancı Müzesi',
+        'https://tr.wikipedia.org/wiki/Sak%C4%B1p_Sabanc%C4%B1_M%C3%BCzesi',
       ),
     ],
   ),
