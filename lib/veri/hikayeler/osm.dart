@@ -4317,6 +4317,57 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w526163616': UzunHikaye(
+    metin:
+        'Fatih\'te, Cibali\'de, adını taşıyan Üsküplü Caddesi üzerinde küçük bir cami duruyor: Üsküplü Çakır Ağa Camii. Kaynak onu Mimar Sinan\'a ait bir yapı olarak anıyor.\n\n'
+        'Caminin birden fazla adı var. Süleyman Çelebi Camii diye de, kısaca Üsküplü Camii diye de biliniyor. Yerini tarif etmenin en kolay yolu ise çevresindeki yapılar: Kadir Has Üniversitesi\'nin hemen arkasında, Unkapanı\'na yakın.\n\n'
+        'Bir uyarı da gerekiyor. Aynı Vikipedi maddesi, sözü Eyüpsultan\'ın Defterdar semtindeki başka bir Sinan camisine, Defterdar Camii\'ne getirip onun ayrıntılarını anlatıyor. O yüzden maddedeki 1541 tarihi, minaredeki hokka ve divit, açık türbe gibi ayrıntılar bu caminin değil, Eyüp\'teki yapının bilgileri. Üsküplü Çakır Ağa Camii hakkında kaynağın söyledikleri ise adı, yeri ve Sinan\'la bağıyla sınırlı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Üsküplü Çakır Ağa Camii',
+        'https://tr.wikipedia.org/wiki/%C3%9Csk%C3%BCpl%C3%BC_%C3%87ak%C4%B1r_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w307332872': UzunHikaye(
+    metin:
+        'Ayasofya\'dan Yerebatan Sarnıcı\'na uzanan yolda, adını taşıyan Yerebatan Caddesi üzerinde küçük bir cami var. Üskübiye Mescidi ya da Yerebatan Camii diye biliniyor; Fatih\'in Alemdar Mahallesi\'nde.\n\n'
+        'Cami, İstanbul\'un fethinden sonra, II. Mehmed döneminde Mehmet Ağa adında biri tarafından yaptırıldı. Banisi Mehmet Ağa\'nın kabri hâlâ caminin yanında.\n\n'
+        'Yapının bitişiğinde bir de sebil bulunuyor: Tavşan Ağa Sebili.\n\n'
+        'Caminin geniş gövdeli tek bir minaresi var, üstü kiremit çatıyla örtülü. Yüzyıllar içinde iki onarım kayda geçmiş. Birincisini 1735\'te hattat Şekerzâde Seyyid Mehmed yaptırdı; yani bir yazı ustası, bu küçük mescidin bakımını üstlendi. İkinci onarım 1953\'te yapıldı. Cami bugün de ibadete açık.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Üskübiye Mescidi',
+        'https://tr.wikipedia.org/wiki/%C3%9Csk%C3%BCbiye_Mescidi',
+      ),
+    ],
+  ),
+  'osm-w51774213': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Kalamış semtinde, Münir Nurettin Selçuk Caddesi üzerinde, Marmara Denizi\'nin kıyısında uzanan bir park var: Kalamış Atatürk Parkı.\n\n'
+        'Parkın içinde futbol, basketbol ve tenis sahaları, çocuk bahçesi ve köpek gezdirme alanı bulunuyor. Çeşitli spor karşılaşmaları da parka kurulan dev ekranlardan izleniyor.\n\n'
+        'Parkın yakın geçmişi ise tartışmalarla dolu. Fenerbahçe-Kalamış Yat Limanı\'nın özelleştirilmesiyle birlikte, parkın da yapılaşmaya açılacağı ve yapılacak mendireğin deniz manzarasını kapatacağı endişesi doğdu. Mimarlar Odası ve 32 vatandaş dava açtı; kaynağa göre dava 2024 itibarıyla sürüyordu.\n\n'
+        'Kadıköy Belediyesi\'nin park zeminini betonlaştıran bazı uygulamaları da yerel halkın tepkisini çekti.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kalamış Atatürk Parkı',
+        'https://tr.wikipedia.org/wiki/Kalam%C4%B1%C5%9F_Atat%C3%BCrk_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w330646707': UzunHikaye(
+    metin:
+        'Ayvansaray\'da, Kürkçü Çeşmesi Sokağı\'nda küçük bir cami var: Hacı İsa Camii. Kürkçü Mescidi diye de biliniyor.\n\n'
+        'Hikâyesi İstanbul\'un fethinin hemen sonrasına uzanıyor. Yapıyı, II. Mehmed\'in sancaktarı Hacı İsa, 1465-66\'da bir mescit olarak yaptırdı.\n\n'
+        'Mescit yaklaşık üç yüz yıl sonra camiye dönüştü. 1742\'de, dönemin sadrazamı Hekimoğlu Ali Paşa onu camiye çevirdi. Ama yapı 1894 İstanbul depreminde yıkıldı ve yeniden inşa edildi; bugün gördüğün bina bu yeniden yapımın ürünü.\n\n'
+        'Mihrabı çiniyle kaplı; minber ve kürsü cilalı ahşaptan. Çatısı kiremitle örtülü, tek şerefeli minaresi çimento sıvalı. Banisi Hacı İsa\'nın sade mezarı avluda duruyor. Caminin dış duvarında da adını taşıyan bir çeşme var: Hacı İsa Camii Çeşmesi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hacı İsa Camii',
+        'https://tr.wikipedia.org/wiki/Hac%C4%B1_%C4%B0sa_Camii',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
