@@ -3617,6 +3617,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w319030569': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Salacak Mahallesi\'nde, İmrahor Meydanı\'nın üstünde küçük bir cami duruyor: İmrahor Camii, öbür adıyla Mirahur Camii. Kaynağa göre yapıldığı günden bu yana özgün özelliklerini koruyor.\n\n'
+        'Caminin adı, yaptıranının görevinden geliyor. Camiyi, Sinan Paşa\'nın imrahoru, yani ahırlardan sorumlu görevlisi Mehmed Ağa yaptırdı. Yapımına 1597\'de başlandı ve bir yıl sonra, 1598\'de ibadete açıldı. Yaptıran Mehmed Ağa\'nın mezarının nerede olduğu ise bilinmiyor.\n\n'
+        'Cami, 10 Ekim 1970\'te korunması gereken kültür varlığı olarak tescil edildi. Mahallenin adı 2008\'e kadar İmrahor-Salacak Mahallesi\'ydi; yani caminin adı mahalleye de geçmişti.\n\n'
+        'Cami, Ayazma Camii\'ne çok yakın. 2023\'te burada onarım çalışmaları başladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İmrahor Camii (Üsküdar)',
+        'https://tr.wikipedia.org/wiki/%C4%B0mrahor_Camii_%28%C3%9Csk%C3%BCdar%29',
+      ),
+    ],
+  ),
+  'osm-w238749538': UzunHikaye(
+    metin:
+        'Balat\'ta küçük, tek minareli bir cami var: Hızır Çavuş Camii. Çavuş Mescidi ve Sefer Çavuş Mescidi adlarıyla da biliniyor. Bu fazla isim, caminin kökeni hakkındaki belirsizliği de gösteriyor.\n\n'
+        'Kesin yapım tarihi bilinmiyor. Kaynağa göre fetihten sonraki dönemde, Fatih Sultan Mehmed\'in divan çavuşu Hızır Ağa tarafından yaptırıldı. Caminin iç avlusunda Hızır Çavuş\'un mezarı bulunuyor.\n\n'
+        'Ama tarihçiler bu konuda aynı fikirde değil. Ekrem Hakkı Ayverdi, "Osmanlı Mimarisinde Fatih Devri" adlı eserinde avludaki mezarın Hızır Ağa\'ya ait olmadığını söylüyor. Tahsin Öz\'ün "İstanbul Camileri" adlı eserinde ise caminin adı ve yaptıranı "Sefer Çavuş" olarak geçiyor. Yani caminin kime ait olduğu hâlâ küçük bir tarih bilmecesi.\n\n'
+        'Cami 1854\'teki Büyük Balat Yangını\'nda yandı ve bir hayırsever onu yeniden yaptırdı. 1963-1964\'te betonarme olarak onarıldı. Bugün kâgir, kiremit düz çatılı bir yapı; iç ve dış duvarları çimento sıvalı, minberi ve kürsüsü ahşap, mihrabı mermer. Yanında aynı adı taşıyan bir Kuran kursu var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hızır Çavuş Camii',
+        'https://tr.wikipedia.org/wiki/H%C4%B1z%C4%B1r_%C3%87avu%C5%9F_Camii',
+      ),
+    ],
+  ),
+  'osm-w1305531124': UzunHikaye(
+    metin:
+        'Şişli\'de, Efe Sokağı\'nda, Türkiye\'nin en kalabalık cemaatli sinagogu duruyor: Bet İsrael Sinagogu. Neve Şalom Sinagogu ile birlikte Neve Şalom Vakfı tarafından yönetiliyor.\n\n'
+        'Sinagogun büyümesi, bir göç hikâyesiyle bağlı. İlk sinagog 1920\'lerde yapıldı. 1950\'lerin başında, Yahudi nüfusunun büyük kısmının bu bölgeye taşınması ve Nazi işgalindeki topraklardan gelen göçler yüzünden bugünkü büyüklüğüne genişletildi. Yani bu sinagog, savaştan kaçan insanların da yeni bir yuva bulduğu bir topluluğun merkezi oldu.\n\n'
+        'Sinagogun acı bir hatırası da var. 15 Kasım 2003\'te İstanbul\'daki bombalı saldırılarda hedef alınan yerlerden biri oldu.\n\n'
+        'Bugün Türkiye\'de en sık kullanılan sinagog. Ziyaret etmek isteyenler Neve Şalom Vakfı\'ndan randevu alarak gezebiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bet İsrael Sinagogu (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Bet_%C4%B0srael_Sinagogu_%28%C4%B0stanbul%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Bet Israel Synagogue (Istanbul)',
+        'https://en.wikipedia.org/wiki/Bet_Israel_Synagogue_%28Istanbul%29',
+      ),
+    ],
+  ),
+  'osm-w523095348': UzunHikaye(
+    metin:
+        'Kocamustafapaşa\'daki Abdi Çelebi Camii\'nin birkaç adı var: "Yeni Camii", Hadikatü\'l-Cevami\'de geçen adıyla "Çilingirler Mescidi" ve en ilginci, "Yedim İçtim Camii". Adını aldığı Abdi Çelebi hakkında ise kaynaklarda net bir bilgi yok.\n\n'
+        'Caminin ilk yapısı Kanuni Sultan Süleyman döneminde, 1533\'te tamamlandı ve Mimar Sinan\'ın eserleri arasında sayılıyor. Ama zamanla önemini yitirdi, bakımsız kaldı ve neredeyse bir harabeye döndü.\n\n'
+        'Caminin kurtuluşu beklenmedik bir yerden geldi. II. Abdülhamid döneminde semtte bir itfaiye karakolu yapılmasına karar verildi ve karakol bu caminin yanına yapıldı. Karakol yapılırken Mehmed Rıza Paşa camiyi de onarttı. Ama bu onarımla birlikte caminin ilk yapısından bugüne hiçbir şey kalmadı.\n\n'
+        'Sonra cami yine zor günler geçirdi. Trablusgarp, Balkan ve I. Dünya savaşları sırasında bakımsız kaldı ve sucuların deposu hâline geldi. Sonunda Süeda Hanım adında hayırsever bir kadının onarımıyla bugünkü hâlini aldı. Yani Sinan\'a atfedilen bu küçük caminin bugünkü yapısı, onu birkaç kez ayağa kaldıran insanların emeğini taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Abdi Çelebi Camii',
+        'https://tr.wikipedia.org/wiki/Abdi_%C3%87elebi_Camii',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
