@@ -231,4 +231,49 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'fatih-camii': UzunHikaye(
+    metin:
+        'Fatih Camii, İstanbul\'un yedi tepesinden birinin üstünde duruyor ve tarihinin her katmanı bir başka İstanbul\'u anlatıyor. Bizans döneminde bu tepede I. Konstantin döneminde yapılan Havariyun Kilisesi\'nin, yani Kutsal Havariler Kilisesi\'nin bulunduğu düşünülüyor. Bizans imparatorlarının burada gömüldüğüne inanılır; Konstantin\'in kendisinin de o zamanlar şehrin dışında kalan bu tepeye gömüldüğü biliniyor.\n\n'
+        'Fetihten sonra kilise bir süre Rum Patrikhanesi\'nin kilisesi oldu. Fatih Sultan Mehmed burada cami ve külliye yapmak isteyince patrikhane Pammakaristos Manastırı\'na, bugünkü Fethiye Camii\'ne taşındı. Bazı araştırmacılar ise caminin kilisenin tam üstüne yapılmadığını belirtiyor.\n\n'
+        'Cami 1462 ile 1470 arasında mimar Atik Sinan tarafından yapıldı. Külliyesi bir şehir kadar büyüktü: 16 medrese, darüşşifa, tabhane, imaret, kütüphane ve hamam. İlk caminin 26 metre çapındaki kubbesi, bir yüzyıl boyunca Osmanlı\'nın en büyük kubbesi olarak kaldı.\n\n'
+        'Ama bugün gördüğünüz cami o ilk cami değil. 1509\'daki büyük depremde zarar gördü ve onarıldı. 1766\'daki deprem ise yapıyı harabeye çevirdi. Sultan III. Mustafa camiyi 1767 ile 1771 arasında Mimar Mehmed Tahir Ağa\'ya yeniden yaptırdı. Tahir Ağa eski camiden kalan klasik parçalarla yeni barok parçaları ustalıkla birleştirdi. İlk yapıdan bugüne yalnızca şadırvan avlusunun üç duvarı, şadırvan, taç kapı, mihrap, minarelerin birinci şerefeye kadar olan kısmı ve çevre duvarının bir bölümü kaldı. Avludaki revak sütunlarının sekizi yeşil Eğriboz mermerinden.\n\n'
+        'Caminin tarihinde ilginç bir gün daha var: 30 Ocak 1932\'de ilk Türkçe ezan bu camide okundu.\n\n'
+        'Caminin arkasındaki hazire, Osmanlı tarihinin bir açık hava kitabı gibi. Fatih Sultan Mehmed\'in türbesi burada. Yanında II. Bayezid\'in annesi Gülbahar Hatun\'un türbesi, Plevne kahramanı Gazi Osman Paşa\'nın türbesi ve sadrazamların, şeyhülislamların, âlimlerin mezarları var. Ahmet Cevdet Paşa, yazar Ahmed Midhat Efendi ve tarihçi Halil İnalcık da burada yatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Fatih Camii',
+        'https://tr.wikipedia.org/wiki/Fatih_Camii',
+      ),
+    ],
+  ),
+  'suleymaniye-camii': UzunHikaye(
+    metin:
+        'Haliç\'e bakan üçüncü tepenin üstünde, dört minaresiyle İstanbul\'un siluetine hâkim olan Süleymaniye, Mimar Sinan\'ın en önemli eserlerinden biri ve şehrin en büyük Osmanlı camisi. Bir yazıta göre temeli 1550\'de atıldı ve 1557\'de açıldı; külliyenin inşaatı muhtemelen birkaç yıl daha sürdü.\n\n'
+        'Evliya Çelebi caminin yapılışını coşkuyla anlatır. Ona göre Osmanlı ülkesindeki bütün usta mimarlar, taşçılar ve mermer işçileri toplandı. Temel üç yılda yerin altına indirildi, üç yılda yeryüzüne çıktı. Duvarlar üç yılda kubbe hizasına yükseldi. Evliya, caminin iki yanındaki dört kırmızı somaki sütunun her birinin on Mısır hazinesi değerinde olduğunu, dünyanın dört köşesinde benzerinin bulunmadığını yazar. Mihrap ve minberin üstündeki renkli camları Sarhoş İbrahim adlı bir ustanın yaptığını da anlatır.\n\n'
+        'Ana kubbe yerden 53 metre yüksekte ve 27,5 metre çapında. Ayasofya\'daki gibi iki yarım kubbeyle destekleniyor. Sinan, ana kubbenin kemerine "kemer-i kübra", yani kudret kemeri adını verdi. Kubbenin ortasında Fatır Suresi\'nin göklerin ve yerin düzenini anlatan 41. ayeti yazılı; caminin hattatı Hasan Çelebi.\n\n'
+        'Süleymaniye hakkında anlatılan güzel hikâyeler var. Anlatılana göre cami, içindeki kandillerin isi tek bir noktada toplanacak biçimde, hava akımı hesaplanarak yapıldı. İsler ana kapının üstündeki bir odada birikiyor ve mürekkep yapımında kullanılıyordu. Dört minarenin, Kanuni\'nin İstanbul\'u alan padişahlardan dördüncüsü olduğunu, minarelerdeki on şerefenin de onun Osmanlı\'nın onuncu padişahı olduğunu simgelediği de anlatılır.\n\n'
+        'Süleymaniye Külliyesi, Fatih\'ten sonra Osmanlı\'nın ikinci büyük külliyesi. Medreseler, darüşşifa, darülhadis, imaret, hamam, kütüphane ve dükkânlar caminin çevresini sarıyor. Kıble duvarının arkasındaki hazirede Kanuni Sultan Süleyman\'ın ve eşi Hürrem Sultan\'ın sekizgen türbeleri var. Dış avlu duvarının karşısında ise küçük, mütevazı bir türbe duruyor: Mimar Sinan\'ın kendi türbesi.\n\n'
+        'Süleymaniye ve çevresi, UNESCO Dünya Mirası Listesi\'ndeki "İstanbul\'un Tarihî Alanları"nın dört bileşeninden biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Süleymaniye Camii',
+        'https://tr.wikipedia.org/wiki/S%C3%BCleymaniye_Camii',
+      ),
+    ],
+  ),
+  'fethiye-camii': UzunHikaye(
+    metin:
+        'Çarşamba semtinin sakin sokaklarında, bir yanı cami, bir yanı müze olan bir yapı var. Fethiye Camii, Bizans döneminde Theotokos Pammakaristos, yani "Tanrı\'nın Kutsal Annesi" Kilisesi\'ydi.\n\n'
+        'Kayıp bir kitabeye göre manastırı Komnenos döneminde İoannes Komnenos ve eşi Anna Dukaina kurdu. 1261\'de Bizanslılar şehri Latinlerden geri aldıktan sonra yapı, protostrator Mihail Glabas Tarkaniotes\'in eline geçti ve onun tarafından kapsamlı biçimde onarıldı. Glabas 1305 civarında öldü. Eşi Maria rahibe olup Martha adını aldı ve kocasının mezarı için kilisenin güneyine iki katlı küçük bir şapel, bir parekklesion yaptırdı. Bu şapel geç Bizans sanatının en güzel örneklerinden sayılıyor.\n\n'
+        'Fetihten sonra kilisenin kaderi beklenmedik bir yöne döndü. Fatih Sultan Mehmed, Havariyun Kilisesi\'nin yerine kendi camisini yapmak isteyince Rum Patrikhanesi buraya taşındı. Pammakaristos, 1455 civarından 1587\'ye kadar, yaklaşık 130 yıl Rum Ortodoks Patrikhanesi\'nin merkezi oldu.\n\n'
+        '1587 civarında III. Murad döneminde yapı camiye çevrildi. Osmanlıların İran savaşlarında Gürcistan ve Azerbaycan\'ı fethetmesinin anısına "Fethiye", yani fetih camisi adını aldı. Dönüşüm sırasında apsis yıkılarak yerine kıbleye bakan bir mihrap bölümü yapıldı, bir minare eklendi. Sadrazam Sinan Paşa burada bir medrese kurdu.\n\n'
+        'Şapelin mozaikleri yüzyıllarca sıva altında kaldı. 1950\'lerde Amerikan Bizans Enstitüsü bu mozaikleri gün ışığına çıkardı. İsa\'nın hayatından sahneler, aziz tasvirleri ve apsisteki Deisis kompozisyonu bugün yeniden görülebiliyor. Şapelin kornişlerinde Mihail Glabas\'ı öven şiirler ve şahlanmış aslan motifleri var.\n\n'
+        'Bugün yapının ana bölümü cami olarak kullanılıyor, mozaikli şapel ise müze. Kilisenin altında, yapıdan daha eski olduğu düşünülen, on iki Korint başlıklı sütunla taşınan küçük bir sarnıç da bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Fethiye Camii',
+        'https://tr.wikipedia.org/wiki/Fethiye_Camii',
+      ),
+    ],
+  ),
 };
