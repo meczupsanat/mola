@@ -863,4 +863,162 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       ),
     ],
   ),
+  'imam-cagdas': UzunHikaye(
+    metin:
+        'Uzun Çarşı\'da, 49 numaralı kapının önünde öğle saatlerinde kuyruk görürseniz şaşırmayın. Burası Gaziantep\'in en eski lokantalarından biri. Kökü 1887\'ye, yani şehirde ilk esnaf kayıtlarının tutulduğu yıllara uzanıyor.\n\n'
+        'Hikâye, Halep\'ten gelen Hacı Hüseyin Efendi\'yle başlıyor. Lokantanın kendi anlattığına göre Hacı Hüseyin Efendi, 1887\'de Maarif\'te şehrin 34. esnafı olarak bir dükkân açtı. O yıllarda kalenin çevresi kalabalıklaşmış, etrafa yeni hanlar yapılmış, şehrin ilk çarşısı olan Uzun Çarşı ticaretin merkezi olmuştu. Hacı Hüseyin Efendi de 1898\'de dükkânını buraya taşıdı. Lokanta bugün hâlâ aynı çarşıda.\n\n'
+        'Lokantaya adını veren kişi, ondan sonra işi devralan İmam Usta. 1878\'de doğan İmam Çağdaş, 1964\'teki ölümüne kadar ocağın başında bizzat çalıştı. Anlatılanlara göre titiz, temiz ve işine âşık bir ustaydı; en iyi malzemeden vazgeçmezdi ve bir kez gelen müşteriyi unutmazdı.\n\n'
+        'Bu son özelliği için anlatılan güzel bir hikâye var. Antep\'in eski ailelerinden Kazazlar, Bursa\'ya ipekli kumaş satarmış. Bir gün Bursalı bir ipek tüccarı Antep\'e gelmiş, Kazazlar da onu İmam Usta\'ya götürmüş. Tüccar kebabını acısız ve tuzsuz istemiş. Aradan on yedi yıl geçmiş, aynı tüccar bir kez daha Antep\'e gelip Kazazlarla lokantaya girmiş. İmam Usta onu görür görmez garsona dönüp "Kazazların misafirine acısız, tuzsuz kebap" demiş. Tüccarın şaşkınlığı hâlâ anlatılıyor.\n\n'
+        'İmam Usta\'ya atfedilen bir söz de lokantanın düsturu olmuş: "Akıl, göz yanılır, ama damak yanılmaz." Oğlu Talat Çağdaş babasından bu sözü şöyle aktarıyor: "Bir insanın aklını, gözünü kandırabilirsin. Ağzını asla!"\n\n'
+        'İmam Usta\'dan sonra işi oğlu Talat Çağdaş, ondan sonra da torunu Burhan Çağdaş aldı. Bugün beşinci kuşaktan, dedesinin adını taşıyan Talat Çağdaş da işin içinde. Lokantanın en eski çalışanlarından Rüstem Pehlivan ise kırk yılı aşkın süredir burada.\n\n'
+        'Duvardaki "Kebaplarımız koyun etindendir" levhası, burayı tanıyanların ilk fark ettiği şeylerden biri. Ayran kalaylı bakır çanakta geliyor. Lokanta aynı zamanda büyük bir baklava imalathanesi; her gün tepsi tepsi baklava İstanbul\'a, Ankara\'ya ve başka şehirlere yola çıkıyor. Lokantanın anlattığına göre müşterileri arasında cumhurbaşkanları, büyükelçiler, sanatçılar ve yazarlar var.\n\n'
+        '2010\'da buraya gelen bir yemek yazarı, Antep usulü sarımsaklı lahmacunu ve baklavayı anlatırken şehirde denediği en iyi lahmacunu burada bulduğunu yazmıştı. Baklava burada çatal bıçakla değil, elle ve ters çevrilerek yeniyor; böylece şerbetli taraf doğrudan damağa geliyor.\n\n'
+        'Aralık 2026\'da açıklanan 2027 Michelin Rehberi, İmam Çağdaş\'a Bib Gourmand verdi. Bu, iyi yemeği uygun fiyata sunan lokantalara verilen bir ayrım. Rehber çıtır Antep lahmacununu, közlenmiş patlıcanlı ve sarımsaklı yoğurtlu Ali Nazik\'i öne çıkarıyor ve favorisini açıkça söylüyor: havuç dilim baklava.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'İmam Çağdaş: Hakkımızda',
+        'https://www.imamcagdas.com/hakkimizda',
+      ),
+      HikayeKaynagi(
+        '100 Tarihi Lokanta: İmam Çağdaş 1887',
+        'https://www.100tarihilokanta.com/imam-cagdas/',
+      ),
+      HikayeKaynagi(
+        'MICHELIN Rehberi: İmam Çağdaş',
+        'https://guide.michelin.com/us/en/gaziantep-province/gaziantep_2842003/restaurant/imam-cagdas',
+      ),
+      HikayeKaynagi(
+        'Istanbul Eats: Kebab and baklava (2010)',
+        'https://istanbuleats.com/2010/10/istanbul-eats-on-the-road-it%e2%80%99s-never-too-early-for-kebab-and-baklava/print/',
+      ),
+      HikayeKaynagi(
+        'Endeks24: Gaziantep ilk Michelin yıldızını aldı',
+        'https://www.endeks24.com/gaziantep-ilk-michelin-yildizini-aldi-turkiye-seckisi-286-restorana-cikti',
+      ),
+    ],
+  ),
+  'firik-by-acioglu': UzunHikaye(
+    metin:
+        'Bey Mahallesi\'nin dar sokaklarında, 130 yılı aşkın geçmişi olan bir taş konak var. Kapısından girdiğinizde Gaziantep\'in ilk Michelin yıldızlı lokantasındasınız.\n\n'
+        'Lokantanın adı, Antep mutfağının vazgeçilmez malzemelerinden biri olan firikten geliyor. Firik, henüz yeşilken biçilip ateşte kavrulan buğdaydan yapılıyor ve yemeğe hafif bir is kokusu veriyor. Menüdeki firikli cevizli kıyma, adını taşıyan bu malzemeye bir selam gibi.\n\n'
+        'Lokantanın arkasında Acıoğlu ailesi duruyor. Aile 1961\'den bu yana Gaziantep\'te yemek işinde. Mutfağın başında ise Şef Kadir Boyacı var. Boyacı, fıstık bahçeleriyle bilinen Nizip\'te doğdu. Mesleğe 12 yaşında, okul tatillerinde bulaşıkçı olarak başladı. Antep yemeklerini önce annesinden öğrendi. Sonra İstanbul\'da, Muğla\'da ve Londra dahil yurt dışında çalıştı ve memleketine döndü. 38 yıllık meslek hayatına rağmen gününün en az yarısını hâlâ mutfakta geçiriyor.\n\n'
+        'Boyacı mutfağını "casual fine dining", yani rahat ama özenli bir sofra olarak tanımlıyor. Bölgenin küçük üreticilerinden gelen malzemeyi çağdaş tekniklerle işliyor ve menüyü mevsime göre yaklaşık üç ayda bir değiştiriyor. Bir yemek ise hiç değişmiyor: çıtır nohutlu kuru incirli humus, on sekiz ayda dört kez yenilenen menünün her birinde yerini korudu. Patlıcan yapma, kuzu kıymayı ve Antep peynirini içli köfte hamurunu andıran bir biçimde patlıcanla buluşturuyor. Bey Kebabı ise adını lokantanın bulunduğu mahalleden alıyor.\n\n'
+        '3 Aralık 2026 akşamı İstanbul\'da 2027 Michelin Rehberi Türkiye seçkisi açıklandı. Şefin anlattığına göre ekip, Bib Gourmand ve tavsiye listeleri okunurken adlarını duymayınca huzursuzlanmaya başlamıştı. İbrahim Acıoğlu ise sakindi ve şefe "Biz yıldıza gidiyoruz, önlük giyeceksin, hazırlan" diyordu. Yıldızlı lokantaların adları açılırken ekranda "Ğ" harfi belirince Boyacı kazandıklarını anladı. İlk telefonu eşine açtı. Heyecandan İbrahim Acıoğlu\'na öyle sıkı sarıldı ki, Acıoğlu sonradan nefes alamadığını söyleyerek gülmüş.\n\n'
+        'Böylece Firik by Acıoğlu, Gaziantep\'in tarihindeki ilk Michelin yıldızını aldı. Aynı gece şehirden İmam Çağdaş Bib Gourmand, Yesemek ve Hışvahan da rehberin tavsiye listesine girdi. Boyacı ödülü "Birlikte çok büyük bir iş başardık" diye anlatıyor ve yıldızın şehrin mutfağı için yeni bir dönemin başlangıcı olmasını umuyor.\n\n'
+        'Şefin 2027 için hayali, kullandıkları malzemenin bir kısmını kendi tarlalarında yetiştirmek. Yıldızdan sonra lokantayı baştan yaratmak yerine kimliğini korumayı seçiyorlar.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'OGGUSTO: Kadir Boyacı röportajı (13 Aralık 2026)',
+        'https://www.oggusto.com/gastronomi/roportajlar/kadir-boyaci-roportaj',
+      ),
+      HikayeKaynagi(
+        'Endeks24: Gaziantep ilk Michelin yıldızını aldı',
+        'https://www.endeks24.com/gaziantep-ilk-michelin-yildizini-aldi-turkiye-seckisi-286-restorana-cikti',
+      ),
+    ],
+  ),
+  'elmacipazari-gulluoglu': UzunHikaye(
+    metin:
+        'Elmacı Pazarı\'nda, baharatçılar ve kuru biber dükkânları arasında küçük bir baklavacı var. Dükkânı işleten kardeşler Cevdet ve Murat Güllü, baklava yapan ailenin altıncı kuşağı. Dükkânın 1871\'de açıldığını ve Türkiye\'nin en eski baklavacısı olduğunu söylüyorlar.\n\n'
+        'Aile anlatısına göre hikâye bir hac yolculuğuyla başlıyor. Ataları Güllü Çelebi hacca giderken Halep\'te ve Şam\'da cevizli baklava görmüş. Antep\'e dönünce bu tatlıyı kendi şehrinin malzemesiyle yeniden kurmuş. Katmanları inceltmiş, bal ve pekmez yerine şerbet kullanmış, cevizin yerine de şehirde bol bulunan fıstığı koymuş. Bugün dünyanın Antep baklavası diye bildiği tatlının fıstıklı hâli, ailenin anlatısına göre bu dükkânda şekillendi.\n\n'
+        'Murat Güllü\'ye göre bugün yaptıkları tarif, on yıllar boyunca geliştirilen ve 1940\'ta son hâlini alan tarif. Dükkânda yalnızca dört çeşit var: klasik baklava, dolama, şöbiyet ve bülbül yuvası. Az çeşit, aileye göre işin özü.\n\n'
+        'Bu dükkânda baklavanın nasıl yeneceği de öğretiliyor. Baklava ters çevrilip öyle ısırılıyor. İnce açılmış katmanlar ısırınca "hışş" diye ses çıkarır. Ustalara göre "çıt" diye ses çıkaran baklavanın hamuru kalındır ve o, Antep baklavası değildir.\n\n'
+        'Antep\'te baklava yalnızca bir tatlı değil, bir hediye ve bir saygı işareti. Düğüne, nişana, hatta taziyeye baklava götürülür. Fıstığı da özel: olgunlaşmasına yaklaşık bir ay kala, yağı en yüksek ve rengi en parlak yeşilken toplanan boz fıstık kullanılır.\n\n'
+        'Güllü ailesinin baklavası zamanla şehrin dışına da taşındı. Aynı aileden gelen kollar bugün başka şehirlerde ve yurt dışında da baklava yapıyor. 2013\'te Avrupa Birliği, Gaziantep baklavasını korunan coğrafi işaretler arasına aldı. Elmacı Pazarı\'ndaki bu küçük dükkân ise ailenin başladığı yer olarak duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'NPR: A baklava crawl in Gaziantep (2025)',
+        'https://www.npr.org/2025/06/07/nx-s1-5421290/turkey-gaziantep-baklava',
+      ),
+      HikayeKaynagi(
+        'Smithsonian: The sticky history of baklava',
+        'https://www.smithsonianmag.com/travel/the-sticky-history-of-baklava-180982771/',
+      ),
+    ],
+  ),
+  'tuz-hani': UzunHikaye(
+    metin:
+        'Tuz Hanı\'nın kapısında bir kitabe yok, vakfiyesi de bugüne ulaşmamış. Yine de hanın ne kadar eski olduğunu belgelerden biliyoruz. Adı 17. yüzyılın Antep şer\'iye sicillerinde, yani kadı mahkemesinin kayıtlarında geçiyor. 1648\'de Antep\'e gelen Evliya Çelebi de onu şehrin en bilinen hanları arasında sayıyor. Hanı inceleyen sanat tarihçisi Mehmet Özkarcı, yapının 16. yüzyılın ikinci yarısında inşa edildiğini düşünüyor.\n\n'
+        'Şehirde dolaşan bir rehber kitabı, hanı 19. yüzyılda Battal Bey\'in yaptırdığını yazar. Özkarcı bu bilgiye pek güvenmiyor. Ona göre Battal Bey hanı yaptırmadı, 1822 depreminden sonra onarttı; tıpkı 1834\'te Lala Mustafa Paşa Hanı\'nı onarttığı gibi.\n\n'
+        'Han, yolcular için yapılmış tek avlulu, iki katlı bir Osmanlı hanı. Planı düzensiz, yaklaşık 50 metreye 51 metre. Alt katta depolar, ahırlar ve hizmet bölümleri vardı. Üst katta yolcuların kaldığı odalar sıralanıyordu, sokağa bakan odalar ise dükkândı. Duvarlarda sarımtırak ve siyah taş kullanılmış. Genelde sade bir yapı; süsü yalnızca siyah beyaz taşlarla örülen kuzey kapısında. Avlunun yalnız bir yanında alt kat revakı bulunması, Özkarcı\'ya göre Antep hanlarına özgü bir özellik.\n\n'
+        'Tuz Hanı\'nın asıl şöhreti kuzeybatı köşesindeki kahvehaneden geliyor. Halk arasında Yüksek Kahve diye bilinen bu kahve, hanın üst katında ama hanın içiyle hiç bağlantısı olmayan bir bölümde. Özkarcı, böyle bir kahvehanesi olan pek az Antep hanı bulunduğunu yazıyor. Hanın geri kalanı yıllar içinde iş hanına dönüştü, avlu otoparka döndü, ama kahve hâlâ çalışıyor.\n\n'
+        'Tarihçi Halil İbrahim Yakar, Tuz Hanı\'nı 17. yüzyıldaki karışıklıklardan sonra Antep ticaretinin büyüdüğü dönemde yapılan büyük hanlar arasında sayıyor. Kemikli Bedesten, Mecidiye Hanı ve Şire Hanı da bu gruptan. Yan yana durmaları, bu bölgenin bir zamanlar şehrin ticaret merkezi olduğunu gösteriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Mehmet Özkarcı: Gaziantep Tuz Hanı',
+        'https://dergipark.org.tr/tr/download/article-file/30811',
+      ),
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Hanlar',
+        'https://gaziantep.ktb.gov.tr/TR-130351/hanlar.html',
+      ),
+      HikayeKaynagi(
+        'NTV: Gaziantep\'in tarihi han ve bedestenleri',
+        'https://www.ntv.com.tr/seyahat/galeri-gaziantepin-tarihi-han-ve-bedestenleri,IUIZEsGx00i7wP72Ng9jYg',
+      ),
+    ],
+  ),
+  'gumruk-hani': UzunHikaye(
+    metin:
+        'Gümrük Hanı, Şekeroğlu Mahallesi\'nde Gümrük Sokağı\'nın 14 numarasında duruyor. Adı gümrük olsa da yapı aslında yolcuları ağırlamak için yapıldı.\n\n'
+        'Kayıtlara göre hanı Hacı Ömer Efendi 1873 ile 1878 arasında yolcu hanı olarak yaptırdı. Plan, Antep hanlarının bilinen düzenini izliyor: alt katta yük hayvanlarının bağlandığı ahırlar ve malların konduğu depolar, üst katta yolcuların kaldığı odalar. Kervanla gelen tüccar, hayvanını ve yükünü aşağıya bırakır, kendisi yukarıda dinlenirdi.\n\n'
+        'Zamanla yolcu hanı olarak kullanılmaz oldu. Şahinbey Belediyesi onu onardı ve 2012\'de Yaşayan Müze olarak açtı. Buradaki fikir, hanı bir sergi salonuna çevirmek değil, içini yeniden zanaatkârla doldurmaktı.\n\n'
+        'Bugün odalarda gümüşçüler, tespihçiler, halı ve kilim dokuyanlar, mozaik ustaları, cam üfleyenler ve sedef kakmacılar çalışıyor. Antep işi işleme de burada yaşatılan zanaatlerden. Ziyaretçi bir ustanın tezgâhının başında durup işin nasıl yapıldığını izleyebiliyor, isterse ürünü oradan satın alabiliyor. Hanın kapısı şehrin en eski çarşısı olan Uzun Çarşı\'ya açılıyor; yani bakırcılardan, baharatçılardan geçerek buraya varılıyor.\n\n'
+        'Gümrük Hanı\'nı gezerken üst kata çıkıp avluya bakmayı unutmayın. Taş kemerlerin altındaki odalar bir zamanlar yolcu odalarıydı; bugün her birinde başka bir zanaat sürüyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Hanlar',
+        'https://gaziantep.ktb.gov.tr/TR-130351/hanlar.html',
+      ),
+      HikayeKaynagi(
+        'NTV: Gaziantep\'in tarihi han ve bedestenleri',
+        'https://www.ntv.com.tr/seyahat/galeri-gaziantepin-tarihi-han-ve-bedestenleri,IUIZEsGx00i7wP72Ng9jYg',
+      ),
+    ],
+  ),
+  'yuzukcu-hani': UzunHikaye(
+    metin:
+        'Yüzükçü Hanı\'nın kapısında 1315 tarihli bir kitabe var. Hicri 1315, miladi takvimde 1897 demek. Ama bu kitabe hanın yapıldığı tarihi değil, büyük bir yenilemeyi kaydediyor. Han ondan çok daha eski.\n\n'
+        'Bunu Antep mahkemesinin bir kaydından biliyoruz. 1735 tarihli bir şer\'iye sicilinde, bir diyet parasının Uzun Çarşı, İki Kapılı Han ve Yüzükçü Hanı tüccarlarından toplandığı yazıyor. Yani han 1735\'te zaten vardı ve içinde tüccarlar iş yapıyordu.\n\n'
+        'Kayıtlarda adı geçen ilk sahipleri iki kadın: Battal Bey\'in kızı Asiye ve Hacı Osman Bey\'in kızı Emine Hatun. İlginç bir rastlantı olarak, şehrin en eski hanlarından Yeni Han\'ın bilinen ilk sahipleri de aynı iki kadın. Osmanlı Antep\'inde hanların, dükkânların ve kervansarayların önemli bir kısmının kadınların mülkü olduğunu bu kayıtlar gösteriyor.\n\n'
+        '1897\'deki yenilemede han büyük ölçüde yeniden yapıldı. Kapıdaki kitabe de o zamandan kalma. Taç kapısı, hanın en dikkat çekici yeri olarak bugün de duruyor.\n\n'
+        'Han, çevresindeki çarşılarla birlikte eski Antep\'in ticaret dokusunun bir parçası. Uzun Çarşı\'dan bakırcılara doğru yürürken kapısının önünden geçerseniz, kitabesine bakıp bir yapının iki ayrı tarihini nasıl taşıyabildiğini düşünün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Hanlar',
+        'https://gaziantep.ktb.gov.tr/TR-130351/hanlar.html',
+      ),
+    ],
+  ),
+  'anadolu-hani': UzunHikaye(
+    metin:
+        'Anadolu Hanı, Antep\'in tarihî çarşı bölgesindeki çift avlulu hanlardan biri. Kapısında bir yapım kitabesi bulunmuyor, bu yüzden ne zaman yapıldığı kesin bilinmiyor. İl Kültür ve Turizm Müdürlüğü yapıyı büyük olasılıkla 19. yüzyılın başına, Kültür Envanteri ise yüzyılın sonuna tarihlendiriyor.\n\n'
+        'Han doğu-batı doğrultusunda uzanan, düzensiz planlı, iki avlulu ve iki katlı bir yapı. Çoğu Antep hanında olduğu gibi alt katta depolar ve ahırlar, üst katta yolcuların konakladığı odalar var. Yapım tekniği sade; süslemeden çok işe yarayacak biçimde yapılmış bir ticaret binası.\n\n'
+        'Han 1985\'te Vakıflar Bölge Müdürlüğü tarafından onarıldı. Bu onarımda sokağa bakan cephesi yeniden yapıldı. Bu yüzden bugün dışarıdan bakınca gördüğünüz cephe yeni, içerideki avlular ise eski.\n\n'
+        'Tarihçi Halil İbrahim Yakar\'ın belirttiği gibi Antep hanları güvenlik için genellikle kalenin yakınına ve iki katlı yapılmıştı. Anadolu Hanı da bu geleneğin içinde, bugün ayakta kalan on üç han arasında sayılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Hanlar',
+        'https://gaziantep.ktb.gov.tr/TR-130351/hanlar.html',
+      ),
+      HikayeKaynagi(
+        'NTV: Gaziantep\'in tarihi han ve bedestenleri',
+        'https://www.ntv.com.tr/seyahat/galeri-gaziantepin-tarihi-han-ve-bedestenleri,IUIZEsGx00i7wP72Ng9jYg',
+      ),
+    ],
+  ),
+  'seker-hani': UzunHikaye(
+    metin:
+        'Şeker Hanı, Arasta Çarşısı\'nın içinde duruyor. İnce yontulmuş taştan yapılmış iki katlı bir han; en çok gösterişli taç kapısıyla dikkat çekiyor.\n\n'
+        'Hanın ne zaman yapıldığı konusunda kaynaklar ayrışıyor. Kültür Envanteri onu 1850\'de yapılmış bir yolcu hanı olarak kaydediyor. İl Kültür ve Turizm Müdürlüğü ise yapım tarihinin bilinmediğini, ama şer\'iye sicillerinden hanın 16. yüzyılda zaten var olduğunun anlaşıldığını yazıyor. Bu iki bilgi birbirini dışlamıyor: Antep\'teki birçok han gibi Şeker Hanı da eski bir hanın yerinde yeniden yapılmış ya da büyük bir onarım görmüş olabilir.\n\n'
+        'Plan, klasik bir şehir hanının planı. Odalar ortadaki avlunun çevresine dizilmiş. Avluda revaklar ve sütunlar üst kattaki galeriyi taşıyor. Alt kattaki dükkânlar sokağa ve avluya açılıyor.\n\n'
+        'Han uzun süre yıpranmış hâlde kaldı. 2024\'te Gaziantep Büyükşehir Belediyesi onardı. Altındaki dükkânlar ise bütün bu süre boyunca hiç kapanmadı; esnaf hâlâ burada iş yapıyor. Yani Şeker Hanı, ziyaretçiler için korunmuş bir yapı olduğu kadar, bugün de çalışan bir çarşı binası.\n\n'
+        'Arasta\'da yürürken taç kapının önünde durup yukarı bakın. Taşın inceliği, bu hanın bir zamanlar şehrin önemli ticaret yapılarından biri olduğunu anlatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Hanlar',
+        'https://gaziantep.ktb.gov.tr/TR-130351/hanlar.html',
+      ),
+    ],
+  ),
 };
