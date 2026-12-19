@@ -3,7 +3,7 @@ import 'package:latlong2/latlong.dart';
 import '../../model/kultur_puani.dart';
 import '../../model/mekan.dart';
 
-// Elle tutulan veri: tool/veri/veri.py ile yeniden üretmeyin, eklemeler silinir.
+// Elle tutulan veri: yerler bu dosyada elle eklenir ve düzeltilir.
 // Hikâyeler kaynakların söylediğiyle sınırlı; koordinatlar kaynak alanındaki
 // sayfalardan.
 

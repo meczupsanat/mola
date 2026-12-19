@@ -9,6 +9,7 @@ import '../model/mekan.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
+import 'hikaye_kaynaklari.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
 
@@ -210,6 +211,8 @@ class MekanDetayEkrani extends StatelessWidget {
                         color: MolaRenk.metinIkincil,
                       ),
                     ),
+                    if (!ingilizceMi && mekan.uzunHikaye != null)
+                      HikayeKaynaklari(hikaye: mekan.uzunHikaye!),
                   ],
                 ),
               ),
