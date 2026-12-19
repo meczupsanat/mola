@@ -4042,6 +4042,59 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w468653131': UzunHikaye(
+    metin:
+        'Esenler\'in Havaalanı Mahallesi\'nde geniş bir park var: Esenler Bölge Parkı. Arazisinin hikâyesi, bir askerî kışladan bir şehir parkına uzanıyor.\n\n'
+        'Parkın yeri, eskiden Metris Kışlası\'nın bir parçasıydı. Kışlanın bu bölümü devralındıktan sonra arazi 2009\'da Kurban Bayramı için kurban pazarı olarak kullanıldı. 2010\'da parkın temeli atıldı ve 2011\'de, ilçe belediye başkanı Mehmet Tevfik Göksu, dönemin İstanbul Büyükşehir Belediye Başkanı Kadir Topbaş ve dönemin başbakanı Recep Tayyip Erdoğan\'ın katıldığı bir törenle açıldı. Parkın yaklaşık 3 milyon liraya mal olduğu tahmin ediliyor.\n\n'
+        '15 Temmuz Millet Bahçesi açılana kadar, Esenler\'in en büyük parkıydı. Bugün parkta iki futbol sahası var; bunlardan biri 2019\'da bir basketbol sahasının yerine yapıldı.\n\n'
+        'Parkın bir de gerçekleşmeyen bir planı var. Metris Kışlası\'nın kalan kısmına bir kent ormanı yapılması planlanmıştı. Ama 2016\'da devralınan bu araziye 15 Temmuz Mahallesi adıyla konutlar yapıldı ve kent ormanı hiçbir zaman hayata geçmedi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Esenler Bölge Parkı',
+        'https://tr.wikipedia.org/wiki/Esenler_B%C3%B6lge_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w330345672': UzunHikaye(
+    metin:
+        'Sultanahmet Mahallesi\'nde, yüksek bir kat üzerine kurulmuş bir Mimar Sinan camisi var: Kapı Ağası Camii. Onu, sarayın Babüssaade Ağası, yani kapı ağası Mahmud Ağa, Mimar Sinan\'a yaptırdı. Yapının Farsça kitabesine göre cami 1553\'te yapıldı.\n\n'
+        'Mahmud Ağa yalnız camiyi değil, yanına bir çeşme ve bir sıbyan mektebi de yaptırdı. Kendisi de caminin haziresinde gömülü.\n\n'
+        'Caminin kaderi yangınlarla şekillendi. 1766 ve 1825\'teki yangınlarda zarar gördü ve her ikisinden sonra yeniden yapıldı. Kaynağa göre bu yeniden yapımlar yüzünden cami özgün mimari karakterini büyük ölçüde yitirdi. Yani bugün gördüğün yapı, Sinan\'ın planının yangınlardan sonra yeniden kurulan bir yorumu.\n\n'
+        'Cami fevkani, yani zeminden yükseltilmiş bir planla yapılmış. Duvarları kesme taştan, dışı sıvalı; üstü kiremit çatıyla örtülü ve tek minareli.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kapı Ağası Camii',
+        'https://tr.wikipedia.org/wiki/Kap%C4%B1_A%C4%9Fas%C4%B1_Camii',
+      ),
+    ],
+  ),
+  'osm-n4630953457': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Göztepe semtinde, Taş Mektep Sokağı\'nda bir sinagog var: Caddebostan Sinagogu. Kaynağa göre İstanbul\'un Anadolu yakasındaki en kalabalık cemaatli sinagog.\n\n'
+        'Sinagogu Albert Arditi tasarladı ve 1954\'te tamamlandı. Yapılmasının nedeni, bölgede artan Yahudi nüfusuydu. İngilizce kaynağa göre sinagog, Hahambaşılığın Türk makamlarına yaptığı başvuruyla 1 Nisan 1961\'de faaliyete geçti.\n\n'
+        'Yani bu sinagog, 20. yüzyılın ortasında İstanbul\'un Anadolu yakasına, özellikle Caddebostan ve Göztepe çevresine yerleşen Yahudi ailelerin buluşma yeri olarak doğdu.\n\n'
+        'Sinagog bugün hâlâ etkin. Ziyaret etmek ya da dualara katılmak isteyenler, Hahambaşılık ile iletişime geçerek bunu yapabiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Caddebostan Synagogue',
+        'https://en.wikipedia.org/wiki/Caddebostan_Synagogue',
+      ),
+    ],
+  ),
+  'osm-w1321856803': UzunHikaye(
+    metin:
+        'Boğaziçi\'nde, Anadoluhisarı\'nın biraz kuzeyinde, eski bir yalı duruyor: Amcazade Hüseyin Paşa Yalısı. 1699\'da yapılan bu yalı, kaynağa göre İstanbul\'un en eski konutu.\n\n'
+        'Yalı, Köprülü ailesinden Sadrazam Amcazade Hüseyin Paşa için yapıldı. Bu evin tarihî bir önemi de var: Karlofça Antlaşması\'nın taslakları bu yalıda hazırlandı.\n\n'
+        'Yalı başlangıçta çok daha büyük bir yapı topluluğuydu. Harem ve selamlık olmak üzere iki bölümden oluşuyordu; aralarında bir bahçe vardı. Bugün yalnız selamlık bölümüne ait divanhane ayakta.\n\n'
+        'Haremin ne olduğunu ancak eski fotoğraflardan biliyoruz. Fotoğraflara göre harem iki katlı, iki sofalı ve 15-20 odalı bir yapıydı. 1877-1878 Osmanlı-Rus Savaşı sırasında buraya yerleştirilen göçmenler yüzünden harap oldu.\n\n'
+        'Yani bugün Boğaz\'dan geçerken gördüğün divanhane, üç yüz yılı aşkın bir geçmişin ve bir zamanlar çok daha büyük bir yapı topluluğunun son parçası.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Amcazâde Yalısı',
+        'https://tr.wikipedia.org/wiki/Amcaz%C3%A2de_Yal%C4%B1s%C4%B1',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
