@@ -3877,6 +3877,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w315745065': UzunHikaye(
+    metin:
+        'Fatih\'in Hırka-i Şerif Mahallesi\'nde, Melek Hoca Caddesi üzerinde, adı ilk duyuşta gülümseten bir cami var: Öküz Mehmed Paşa Camii. Yaptıranı, 17. yüzyılın sadrazamlarından ve Sultan I. Ahmed\'in damadı Öküz Mehmed Paşa. Paşa Karagümrük semtinde doğmuştu.\n\n'
+        'İlk cami 1617\'de ahşap olarak yapıldı. Ama 1729\'daki Büyük Balat Yangını\'nda tamamen yandı. Bundan sonra arsada yıllarca yalnız temel kalıntıları kaldı. Ancak 1987\'de, aynı yerde betonarme olarak yeniden yapıldı.\n\n'
+        'Bugünkü cami, bir ana kubbe ve etrafındaki dört küçük kubbeyle örtülü; son cemaat yerinde de üç küçük kubbe var. Kubbeleri ve tek şerefeli minaresi kurşunla kaplı. Minber ve kürsü ahşap, mihrap çini kaplı. Avlu, yol seviyesinden birkaç basamak yüksekte; şadırvan avlunun altında.\n\n'
+        'Caminin yanında, yine paşanın adını taşıyan Öküz Mehmed Paşa Çeşmesi duruyor. Kaynağa göre çeşme özgün yapısını korumuş, ama bakımsız durumda ve suyu akmıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Öküz Mehmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/%C3%96k%C3%BCz_Mehmed_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w733805502': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Ahmediye Mahallesi\'nde, apartmanların arasında kalmış bir cami var: Malatyalı İsmail Ağa Camii, kısaca Ağa Camii.\n\n'
+        'Camiyi, dönemin Babüssaade Ağası Malatyalı İsmail Ağa yaptırdı. Yapımına 1608\'de başlandı ve bir yıl sonra, 1609\'da ibadete açıldı. Önce yalnız cami olarak yapıldı; sonra yanına bir hamam ve bir çeşme eklendi.\n\n'
+        'Bu caminin en ilginç ayrıntısı, yaptıranının mezarının yeri. Malatyalı İsmail Ağa İstanbul\'da değil, çok uzakta, Rodos\'ta, Murat Reis Türbesi\'nin haziresinde gömülü. Yani bu Üsküdar camisinin hikâyesi, Ege\'deki bir adaya kadar uzanıyor.\n\n'
+        'Zamanla harap olan cami, 1902\'de Mahmud Şevket Paşa tarafından onarıldı. Mahallenin adı 2008\'e kadar Kefçe Dede Mahallesi\'ydi. Cami, Tavaşi Hasan Ağa Camii\'ne çok yakın; aynı mahallede Ahmediye Camii ve Kurban Nasuh Baba Camii de bulunuyor. Bu küçük Üsküdar sokaklarında birkaç dakikalık bir yürüyüşle dört yüz yıllık birkaç caminin önünden geçmek mümkün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Malatyalı İsmail Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Malatyal%C4%B1_%C4%B0smail_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w303491953': UzunHikaye(
+    metin:
+        'Gülhane Parkı\'nın köşesinde, Topkapı Sarayı\'nın dış surunun üzerinde, yuvarlak bir köşk duruyor: Alay Köşkü. Tam karşısında Babıâli var. Padişahlar bu köşkten, önünden geçen alayları seyrederdi; İngilizce kaynağa göre yeniçerilerin selamını burada kabul ederlerdi ve köşk aynı zamanda bir dinlenme yeriydi.\n\n'
+        'Bu yerde 16. yüzyılda ahşap bir köşk vardı. Bugünkü binayı II. Mahmud yaptırdı. Köşke Gülhane Parkı\'nın içinden geniş bir rampayla çıkılıyor. Yuvarlak bir hünkâr salonu, bir sofa ve üç odadan oluşuyor; yedi penceresi var. Pencere kemerlerinin üzerindeki on dört satırlık kitabeyi Keçecizade İzzet Molla yazdı.\n\n'
+        'Cumhuriyet döneminde köşkün hikâyesi sanata ve edebiyata döndü. Atatürk\'ün emriyle 1926\'da Güzel Sanatlar Birliği\'ne verildi. Bir süre Eminönü Halkevi\'nin oyun salonu olarak kullanıldı. 1938\'de Topkapı Sarayı Müdürlüğü\'ne bağlandı ve önemli bir onarımdan geçti.\n\n'
+        'Bugün köşk, Kültür ve Turizm Bakanlığı tarafından düzenlenen Ahmet Hamdi Tanpınar Edebiyat Müze Kütüphanesi; 12 Kasım 2011\'de açıldı. Yani padişahların alay seyrettiği köşk, bugün bir yazarın adını taşıyan bir edebiyat kütüphanesi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Alay Köşkü',
+        'https://tr.wikipedia.org/wiki/Alay_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Procession Kiosk',
+        'https://en.wikipedia.org/wiki/Procession_Kiosk',
+      ),
+    ],
+  ),
+  'osm-w733841841': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Mimar Sinan Mahallesi\'nde, Selam-ı Ali Efendi Caddesi ile Kassam Çeşme Sokağı\'nın kesiştiği yerde bugün betonarme bir cami duruyor: Karakadı Alâeddin Camii. Ama bu yerin asıl hikâyesi, burada bir zamanlar duran ahşap bir camiye ait.\n\n'
+        'O eski camiyi, 1591 ya da 1592\'de ölen Kadı Alâeddin Efendi yaptırdı. Minberini İmamzade Mustafa Efendi koydu. Daha sonra Diyarbakırlı Feyzullah Efendi camiyi bir tekkeye dönüştürdü. Ahşap yapının minaresi de ahşaptı.\n\n'
+        'Caminin birden fazla adı vardı ve her birinin bir hikâyesi var. En ilginci "Çingene Fırını Camii"; bu ad, yolun karşısındaki bir fırından geliyordu. Halk ona "Kara Kadı" da diyordu; bu ad zamanla "Kara Gazi"ye dönüştü.\n\n'
+        'Cami 1936 ile 1938 arasında bir tarihte yıkıldı. Minaresi sökülüp Geredeli Çelebi Camii\'ne taşındı; yani eski caminin bir parçası hâlâ başka bir camide yaşıyor. Arsa sonra hurda deposu olarak kullanıldı. 1988\'de buraya Karakadı Alâeddin Camii adıyla betonarme bir cami yapıldı. Eski caminin haziresinde, yaptıran Kadı Alâeddin Efendi\'nin kabri yer alıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çingene Fırını Camii',
+        'https://tr.wikipedia.org/wiki/%C3%87ingene_F%C4%B1r%C4%B1n%C4%B1_Camii',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
