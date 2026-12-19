@@ -991,6 +991,65 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w917106133': UzunHikaye(
+    metin:
+        'Kadıköy\'de, Osmanağa\'da, dükkânların arasında küçük bir taş çeşme duruyor: Hasan Rıza Paşa Çeşmesi. Hasan Rıza Paşa onu 1845 ya da 1846\'da yaptırdı.\n\n'
+        'Çeşme klasik Osmanlı mimarisine uygun, küfeki taşı ve tuğla hatıllı duvarlarla yapılmış. Ön cephesinin ortasındaki basık kemerli nişin içinde mermer bir ayna taşı ve bir musluk var. Üstteki mermer kitabeye bakın: yapılışını anlatan dört satırlık bir yazı kabartma olarak işlenmiş. Arkadaki yüksek yapı bir su terazisi; yüksekliği yaklaşık 7,8 metre.\n\n'
+        'Bu çeşmenin son elli yılı bir şehir hikâyesi gibi. 1970\'lerden itibaren çevresindeki dükkânların yaptığı eklemelerle zarar gördü ve işlevini yitirdi. Bir süre seyyar bir kitapçı çeşmenin teknesini kitap sergilemek, su deposunu da kitap deposu olarak kullandı. Kitapçı gidince çeşme çöp biriktirilen bir yere döndü.\n\n'
+        'Kadıköy Belediyesi 2011\'de bir restorasyon projesi hazırladı. Çalışmalar Mart 2014\'te bitti. Doldurulmuş teknesi açıldı, şehrin su şebekesine yeniden bağlandı ve pirinç bir musluk takıldı. Çimento sıvalar kaldırılıp yerine geleneksel Horasan harcı kullanıldı. Böylece yaklaşık 170 yıllık çeşme yeniden su vermeye başladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hasan Rıza Paşa Çeşmesi (Osmanağa)',
+        'https://tr.wikipedia.org/wiki/Hasan_R%C4%B1za_Pa%C5%9Fa_%C3%87e%C5%9Fmesi_%28Osmana%C4%9Fa%29',
+      ),
+    ],
+  ),
+  'osm-w312748715': UzunHikaye(
+    metin:
+        'Fatih\'te, Cerrahpaşa\'da, çam ve çınar ağaçlarıyla dolu bir avlunun ortasında bir cami duruyor: Hekimoğlu Ali Paşa Camii. Klasik Osmanlı mimarisinin son büyük eseri sayılıyor.\n\n'
+        'Camiyi, 1730\'lardan 1750\'lere kadar üç kez sadrazamlık yapan Hekimoğlu Ali Paşa yaptırdı. Cami 1734-1735\'te tamamlandı. Mimarları Çuhadar Ömer Ağa ile Hacı Mustafa Ağa.\n\n'
+        'Cami bir geçiş döneminde yapıldı. Planı 16. yüzyıl camilerini örnek alan klasik bir plan, ama zamanın yeni eğilimlerinden izler de taşıyor. Bir sonraki on yılda Osmanlı barok üslubu başlayacaktı. Merkezi kubbesi, altıgen biçiminde dizilmiş altı ayağa oturuyor; bu düzeni kullanan son klasik cami bu. Beşer sıra halinde dizilmiş pencerelerin sayısı yüzü aşıyor.\n\n'
+        'Cami bir külliyenin parçası: tekke, türbe, şadırvan, kütüphane, sebil ve çeşme. Ana kapının üstündeki bölüm kütüphaneydi; kitapları sonradan Süleymaniye Kütüphanesi\'ne taşındı. Şadırvanın hemen arkasında Ali Paşa\'nın iki kubbeli türbesi var. Sağdaki kubbenin altında Hekimoğlu Ali Paşa, eşi Muhsine Hatun ve ailesi; soldakinin altında tekkenin şeyhleri yatıyor. İki caddenin köşesindeki dilimli, beş pencereli sebili de kaçırmayın.\n\n'
+        'İçeride iki şeye bakın. Sol duvarda bir Kâbe resmi, sağ duvarda ise 16 parçadan oluşan, Kâbe\'yi gösteren bir çini pano var; İstanbul\'da Kâbe tasvirli çini pano bulunan cami sayısı çok az. Minarenin kaidesinde de Halifezade İsmail\'in yaptığı bir güneş saati duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hekimoğlu Ali Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Hekimo%C4%9Flu_Ali_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hekimoğlu Ali Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Hekimo%C4%9Flu_Ali_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w498785039': UzunHikaye(
+    metin:
+        'Balat\'ta, Mahkemealtı Caddesi\'nde, düz kiremit çatılı, mütevazı bir cami duruyor. Ferruh Kethüda Camii, diğer adıyla Balat Camii, bir Mimar Sinan eseri. Dışarıdan bakınca fark edilmez, ama çatının altında dışarıdan görünmeyen bir kubbe saklı.\n\n'
+        'Cami 1562-1563\'te, Kanuni Sultan Süleyman\'ın sadrazamı Semiz Ali Paşa\'nın kethüdası, yani kâhyası Ferruh Ağa tarafından Sinan\'a yaptırıldı. 16. yüzyılda birçok yönetici kendi saray ve konaklarının bahçesine Halvetiler için tekke yaptırıyordu; bu da onlardan biri. Vakfiyesine göre tekke, Ferruh Ağa\'nın sarayının karşısına yapıldı. Ferruh Ağa\'nın mezarı caminin önündeki hazirede.\n\n'
+        'Cami, Halveti tarikatının Sünbüli koluna ait bir tekkenin zikir salonu olarak da kullanıldı ve bu yüzden Balat Tekkesi diye bilindi. Tekkenin ilk üç şeyhi buradaki görevlerinden sonra tarikatın merkezi olan Koca Mustafa Paşa Tekkesi\'ne geçti; bu tekke, o merkeze giden yolun son basamağıydı.\n\n'
+        'Caddenin adının da bir hikâyesi var. Külliyede, caminin avlusundaki bir binada Balat Şeriye Mahkemesi çalışıyordu. Cadde "Mahkemealtı" adını buradan aldı. Külliyenin öbür yapıları yıkıldı; yalnızca cami ve çeşme kaldı.\n\n'
+        'Kıble duvarında bir güneş saati var. Mihrap, 18. yüzyılın başında Tekfur Sarayı\'ndaki atölyelerde yapıldığı düşünülen çinilerle kaplı. Evliya Çelebi\'ye göre kuzey duvarında hac yolundaki menzilleri gösteren manzara resimleri vardı, ama bunlar bugün yok. Cami 1925\'ten sonra uzun süre kapalı kaldı; 1960\'ta onarılıp yeniden açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ferruh Kethüda Camii',
+        'https://tr.wikipedia.org/wiki/Ferruh_Keth%C3%BCda_Camii',
+      ),
+    ],
+  ),
+  'osm-w1217159413': UzunHikaye(
+    metin:
+        'Topkapı\'da, surların dışında, E-5 yolunun kenarında, içi çinilerle bezeli küçük bir külliye var: Takkeci İbrahim Ağa Külliyesi. Bu caminin bir rüyadan doğduğu anlatılır.\n\n'
+        'Takkeci İbrahim Ağa hakkında pek az şey biliniyor. Geçimini arakiye, yani başa giyilen takke yaparak sağlıyordu. Anlatılana göre bir gece rüyasında, kısmetinde olan üç üzüm tanesini yemek için Bağdat\'a gitmesi gerektiğini gördü. Yola çıktı ve Bağdat\'a kadar gitti. Orada tanıştığı biri ona kendi gördüğü bir rüyayı anlattı: Topkapı surlarının dışındaki bir evin bodrumunda üç küp altın varmış. İbrahim Ağa bunun kendi evi olduğunu anladı. Evine dönüp altınları buldu ve 1572\'de camiyi yaptırmaya başladı. Rivayete göre caminin yapımı 20 yıl sürdü.\n\n'
+        'Külliyenin ilk yapısı 1578 tarihli sebil. Cami 1592\'de bitti. Sebilin arkasında Takkeci İbrahim Ağa ile oğlunun mezarları var. Avlunun köşesindeki Derviş Paşa Çeşmesi ise külliyeye 1819\'da eklenen son yapı.\n\n'
+        'Caminin asıl hazinesi içerideki çiniler. Harimin dört duvarı süpürgelikten üst sıra pencerelerin altına kadar 16. yüzyıl İznik çinileriyle kaplı. Çinilerde yeşil, mavi ve lacivertin yanında, ilk kez Süleymaniye Camii\'nde kullanılan mercan kırmızısı da görülüyor. Bu çiniler Rüstem Paşa ve Sokullu Mehmed Paşa camilerinin çinilerine benziyor.\n\n'
+        'Duvarlarda bir üzüm salkımı tasvirli pano arayın: bu panonun, caminin yapılmasına vesile olan rüyadaki üzümlere gönderme olduğu söylenir. Bir başka panonun eksik çinilerinin ise bugün Lizbon\'daki Gülbenkyan Koleksiyonu\'nda olduğu tespit edildi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Takkeci İbrahim Ağa Külliyesi',
+        'https://tr.wikipedia.org/wiki/Takkeci_%C4%B0brahim_A%C4%9Fa_K%C3%BClliyesi',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
