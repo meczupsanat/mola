@@ -1184,6 +1184,65 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w104061375': UzunHikaye(
+    metin:
+        'Gülhane Parkı\'nın karşısında, Alemdar Caddesi\'nde, tramvaydan da görünen küçük bir cami var. İlk bakışta bir Bizans kilisesi sanabilirsiniz: Zeynep Sultan Camii.\n\n'
+        'Camiyi 1769\'da Sultan III. Ahmed\'in kızı Zeynep Sultan yaptırdı. Mimarı, Ayazma Camii\'ni de yapan Mehmed Tahir Ağa. Barok üslupta bir cami, ama mimarisine bulunduğu yere göre karar verildi; üslubu ve malzemesi yüzünden Bizans kiliselerini hatırlatıyor. Duvarları kesme taş ve tuğlanın sırayla dizildiği almaşık örgüyle yapılmış.\n\n'
+        'Cami kare planlı ve tek kubbeli; kubbenin çapı 12,2 metre. Kubbe kasnağında 16 yuvarlak kemerli pencere var. Son cemaat yerinin altı porfir sütunu ve aralarındaki beş sivri kemer tamamen tuğladan. İçeride mihrap kırmızı mermerden, minber ahşaptan; duvarlar kalem işleriyle süslü. Tek minaresinin gövdesi yuvarlak ve tuğladan.\n\n'
+        'Caminin haziresinde iki önemli kişi yatıyor. Biri, Osmanlı\'nın tanınmış askerlerinden Alemdar Mustafa Paşa. Öteki, III. Selim\'in sadrazamı ve Zeynep Sultan\'ın eşi Melek Mehmed Paşa.\n\n'
+        'Caminin arkasında, bir zamanlar mektep olan ve bugün de ilkokul olarak kullanılan bir bina var. Caminin önündeki çeşmenin de ilginç bir yolculuğu var: aslında I. Abdülhamid\'in külliyesine aitti; 1920\'lerde Eminönü\'nde Dördüncü Vakıf Han yapılırken buraya taşındı, sonra yol çalışmaları sırasında Taya Hatun Sokağı\'ndaki bugünkü yerine götürüldü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Zeynep Sultan Camii',
+        'https://tr.wikipedia.org/wiki/Zeynep_Sultan_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Zeynep Sultan Mosque',
+        'https://en.wikipedia.org/wiki/Zeynep_Sultan_Mosque',
+      ),
+    ],
+  ),
+  'osm-w1214227895': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, Çırağan Sarayı\'nın karşısındaki yamaçta, ağaçların arasında binlerce mezar taşıyla çevrili küçük bir türbe var: Yahya Efendi Türbesi.\n\n'
+        'Yahya Efendi, Kanuni Sultan Süleyman döneminin ünlü mutasavvıfı, âlimi ve şairiydi. 4 Mayıs 1571\'de öldü ve dergâhının bulunduğu yere gömüldü. Ona büyük sevgi ve saygı duyan Sultan II. Selim\'in emriyle kabrinin üstüne bir türbe, dervişler için hücreler ve türbedar için küçük bir oda yapıldı. Türbe ve onu çevreleyen tekke, tevhidhane ve medreseden oluşan külliyenin ilk yapıları Mimar Sinan\'ın eseri.\n\n'
+        'Türbenin içinde Yahya Efendi\'nin yanında annesi, eşi, iki oğlu ve başka kişiler yatıyor. Aralarında en dikkat çekeni, Kanuni\'nin kızı ve Yahya Efendi\'nin manevi kızı "Tasasız" Raziye Sultan.\n\n'
+        'Yahya Efendi\'nin ölümünden kısa süre sonra, ona komşu olmak isteyen sevenleri türbenin ve tekkenin çevresine gömülmeye başladı. 16. yüzyılın ikinci yarısından itibaren tarikat ehli, devlet adamları, âlimler ve saray mensupları buraya gömüldü. 19. yüzyılın ikinci yarısında burası önce Osmanlı seçkinlerinin, sonra padişah ailesinin mezarlığına dönüştü. Mezarlıkta numaralandırılmış 2141 mezar taşı var. II. Abdülhamid\'in kızları ve eşleri ile Abdülmecid\'in ve V. Murad\'ın oğulları da burada yatıyor; 1903\'te yapılan "Şehzadeler Türbesi"nde de hanedan üyeleri gömülü.\n\n'
+        'Türbe II. Mahmud, Pertevniyal Valide Sultan ve II. Abdülhamid tarafından onarıldı; bugünkü şeklini Pertevniyal Valide Sultan\'ın onarımında aldı. Kalem işleriyle süslü iç mekânı görmeye değer. Mezar taşları arasında yürürken, yazıların ve başlıkların çeşitliliğine bakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yahya Efendi Türbesi',
+        'https://tr.wikipedia.org/wiki/Yahya_Efendi_T%C3%BCrbesi',
+      ),
+    ],
+  ),
+  'osm-w1508373585': UzunHikaye(
+    metin:
+        'Yeşilköy\'de, askerî havaalanının hemen yanında, açık havada sıralanmış uçaklar ve helikopterler göreceksiniz. Burası İstanbul Hava Kuvvetleri Müzesi.\n\n'
+        'Hava müzesi fikri bir asırdan daha eski. Birinci Dünya Savaşı\'nın sonunda hangarlarda, en eskisi 1912\'den kalma, farklı ülkelere ait uçaklar ve Almanların savaş sırasında yaptığı her tipten birkaç uçak vardı. Hava Kuvvetleri Müfettişliği bunlarla bir müze kurmaya karar verdi; düşmandan ele geçirilen uçaklar da toplandı. Ama Kurtuluş Savaşı sırasında uçaklar zarar görmesin diye Kartal-Maltepe\'ye taşınırken birçoğu ağır hasar gördü. Bu kayıplar müze fikrini uzun süre erteledi.\n\n'
+        'Fikir 1960\'ta Hava Kuvvetleri Komutanı İrfan Tansel\'in talimatıyla yeniden canlandı. 1963\'te kullanılan uçaklardan birer tanesinin korunması emredildi. Türkiye\'nin ilk hava müzesi 15 Mayıs 1971\'de İzmir\'de, Cumaovası Havaalanı\'nda açıldı. Ama yeri ziyaretçi çekmedi. Bu yüzden müze, ulaşımın kolay olduğu ve Türkiye\'nin ilk hava biriminin kurulduğu yer olan Yeşilköy\'e taşındı. Yeni bina 1977\'de yapılmaya başlandı ve müze 16 Ekim 1985\'te açıldı.\n\n'
+        'Müze 65 bin metrekarelik bir alana yayılıyor. Hangarda ve açık alanda Türk Hava Kuvvetleri\'nin kullandığı uçaklar ve helikopterler var. Anılar Salonu\'nda havacılık tarihinin tanınmış isimlerinin eşyaları, Motor bölümünde pervaneli ve jet motorları, Kıyafetler Salonu\'nda Osmanlı havacılarından bugüne havacı kıyafetlerinin kopyaları sergileniyor.\n\n'
+        'Uçakların arasında 1943 ABD yapımı bir Skytrain nakliye uçağını arayın; Türk Hava Kuvvetleri 1946-1998 arasında bu tipten 110 uçak kullandı. 1970 Almanya yapımı Dornier Do 28 "Skyservant" ise Türkiye\'de örneği nadir kalan uçaklardan biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Hava Kuvvetleri Müzesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_Hava_Kuvvetleri_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'osm-w1070946690': UzunHikaye(
+    metin:
+        'Yeniköy\'de, Boğaz\'ın kıyısında, rıhtımında iki aslan heykeli duran bir yalı var. Bu aslanlar yüzünden halk ona "Aslanlı Yalı" der. Asıl adı Said Halim Paşa Yalısı. Dışarıdan sakin, neoklasik bir yapı; ama içi ağır arabesk süslemeleriyle küçük bir Arap sarayını andırıyor.\n\n'
+        'Yalının bilinen ilk sahipleri Düzoğulları ailesi. Sonra Aristarhis ailesi eski yalıyı yıktırıp tahminen 1863\'te yenisini yaptırdı. 1876\'da yalı, Kavalalı Mehmed Ali Paşa\'nın dört oğlundan biri olan Prens Abdülhalim Paşa\'nın oldu. Yalı harap ve istenen büyüklükte olmadığı için Çanakkaleli mimar-kalfa Petraki Adamandidis\'e bugünkü biçimiyle yeniden yaptırıldı. Abdülhalim Paşa 1890\'da ölünce yalı dokuz çocuğuna kaldı. Oğlu Said Halim Paşa kardeşlerinin paylarını satın alıp 1894\'te yalının tamamına sahip oldu. Yalı adını ondan alıyor. Harem ve selamlık aynı çatı altında; kuzeyde harem, güneyde selamlık var.\n\n'
+        'Sonraki yıllarda yalı çok farklı hayatlar yaşadı. Özellikle Arap konuklara kiralandı; bir dönem Kral Faysal da burada kaldı. 1968\'de Turizm Bankası\'na geçti ve bir süre yalnızca yabancılara hizmet veren bir kumarhane oldu. Sonra Başbakanlık yazlık konutu olarak kullanıldı ve resmî toplantılara ev sahipliği yaptı.\n\n'
+        '1995\'te çıkan bir yangında büyük bölümü kül oldu. Prof. Dr. Doğan Kuban başkanlığında yapılan restorasyonda, yalının yangından önceki değil, 1890\'lardaki görünümü esas alındı. Çalışmalar 2002\'de bitti. Yalı Yeşilçam döneminde birçok filme de ev sahipliği yaptı. Bugün düğünler ve çeşitli etkinlikler için kiralanıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Said Halim Paşa Yalısı',
+        'https://tr.wikipedia.org/wiki/Said_Halim_Pa%C5%9Fa_Yal%C4%B1s%C4%B1',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
