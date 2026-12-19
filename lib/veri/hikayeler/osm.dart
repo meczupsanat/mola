@@ -593,6 +593,80 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w333931795': UzunHikaye(
+    metin:
+        'Üsküdar\'da, Boğaz\'a bakan bir yamaçta, geniş yarım daire biçiminde bir merdivenle çıkılan bir cami duruyor: Ayazma Camii. Adını, yerinde önceden bulunan Ayazma Sarayı ve bahçesinden alıyor.\n\n'
+        'Camiyi Sultan III. Mustafa, annesi Mihrişah Sultan ve ağabeyi Şehzade Süleyman adına yaptırdı. Padişahın ilk büyük eseriydi; sonradan Laleli Camii\'ni de yaptıracaktı. İnşaat 1757-1758\'de başladı, 1760-1761\'de bitti. Mimarının, sonradan baş mimar olan Mehmed Tahir Ağa olduğu düşünülüyor.\n\n'
+        'Ayazma Camii, Nuruosmaniye Camii\'nin küçük bir yorumu gibi. Nuruosmaniye o dönemde Osmanlı mimarlarının örnek aldığı yeni bir modeldi. Ayazma daha küçük ama oranlarına göre yüksek; bu yüksekliğe yönelme eğilimi sonraki camilerde, örneğin Nusretiye\'de sürdü.\n\n'
+        'Cami en çok ön cephesiyle ayrılıyor: geniş, yarım daire biçiminde bir merdivenle çıkılan beş kemerli bir revak. Bu düzen, 1756\'da Aydın\'da yapılan küçük Cihanoğlu Camii\'ne benziyor.\n\n'
+        'Dış duvarlarda küçük taş kuş evlerini arayın. Kuş evleri bir önceki yüzyılda da vardı, ama barok dönemde daha süslü hale geldi ve hem dinî hem sivil yapıların dışına konmaya başlandı. Güney cephesindeki kuş evi özellikle göze çarpıyor.\n\n'
+        'İçeride mihrabın içi kırmızı somaki mermerden, minber oymalı renkli mermerden. Hünkâr mahfilinin duvarlarında İtalyan çinileri var. Caminin haziresinde 43 mezar bulunuyor; aralarında III. Mustafa\'nın dadısı Ayşe Hatun, padişahın hat hocası Bosnalı Hattat Osman Efendi ve saray görevlileri var. Caminin minaresi yıldırım düşmesiyle yıkıldı ve 19. yüzyılda yeniden yapıldı. Cami uzun bir restorasyondan sonra Ağustos 2022\'de yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ayazma Camii',
+        'https://tr.wikipedia.org/wiki/Ayazma_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ayazma Mosque',
+        'https://en.wikipedia.org/wiki/Ayazma_Mosque',
+      ),
+    ],
+  ),
+  'osm-n3254460381': UzunHikaye(
+    metin:
+        'Saraçhane\'de, Fatih Parkı\'nın içinde, mermer bir kaidenin üstünde tepesi kırık bir sütun yükseliyor. Tayyare Şehitleri Anıtı, Osmanlı havacılığının ilk kayıplarının anısına dikildi. Kırık sütun, yarım kalan bir uçuşu simgeliyor.\n\n'
+        'Hikâye Balkan Savaşları\'ndan sonra başlıyor. Osmanlı hükümeti, imparatorluğun topraklarını aşan gösterişli bir uçuş düzenledi: dört tek kanatlı uçak İstanbul\'dan Kahire ve İskenderiye\'ye uçacaktı. Yaklaşık 2500 kilometrelik bu yolculuk için uçaklar 8 Şubat 1914\'te, bugünkü Yeşilköy\'deki havacılık okulundan, her birinde iki havacıyla havalandı.\n\n'
+        'Yolculuk trajediyle bitti. İlk ekibin Blériot XI uçağı 27 Şubat\'ta, Şam\'dan Kudüs\'e uçarken Taberiye Gölü yakınında düştü. Pilot Bahriye Yüzbaşısı Fethi Bey ve rasıtı Topçu Üsteğmen Sadık Bey öldü. İkinci ekibin Deperdussin uçağı 11 Mart\'ta Yafa açıklarında, kalkıştan kısa süre sonra denize düştü. Topçu Teğmen Nuri Bey öldü; yanındaki İsmail Hakkı Bey kurtuldu. Üç havacı Şam\'da, Emevi Camii\'nde Selahaddin Eyyubi\'nin türbesinin yanına gömüldü.\n\n'
+        'Anıtın temelini 2 Nisan 1914\'te Harbiye Nazırı Enver Paşa attı. Mimar Vedat Tek\'in tasarladığı anıt iki yılda tamamlandı ve 1916\'da açıldı. Yaklaşık 7,5 metre yüksekliğinde.\n\n'
+        'Anıtın kaidesine yakından bakın. İki yanında birer büyük tunç madalyon var. Bunlar, havacılar Kahire\'ye ulaşsaydı boyunlarına takılacak madalyanın büyütülmüş kopyaları. Birinde havacıların adları ve rütbeleri, öbüründe bir uçak, Beyazıt Kulesi ve İstanbul manzarası işlenmiş. Sütunun üstünde tunçtan bir defne dalı duruyor. Taberiye Gölü kıyısında, uçağın düştüğü yerin yakınında da bir anıt var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tayyare Şehitleri Anıtı',
+        'https://tr.wikipedia.org/wiki/Tayyare_%C5%9Eehitleri_An%C4%B1t%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Aviation Martyrs\' Monument',
+        'https://en.wikipedia.org/wiki/Aviation_Martyrs%27_Monument',
+      ),
+    ],
+  ),
+  'osm-w746788646': UzunHikaye(
+    metin:
+        'Beşiktaş\'ın Aşiyan semtinde, Boğaz\'ı gören bahçeli, üç katlı ahşap bir ev var. Şair Tevfik Fikret bu evin planını kendisi çizdi ve ona Farsça "yuva" anlamına gelen "Aşiyan" adını verdi.\n\n'
+        'Tevfik Fikret, Edebiyat-ı Cedide, yani "Yeni Edebiyat" akımının önde gelen şairlerindendi. Ev, öğretmenlik yaptığı Robert Kolej\'in yakınında yapıldı ve 1906\'da tamamlandı. Fikret 1906\'dan 1915\'teki ölümüne kadar burada yaşadı.\n\n'
+        'Şairin ölümünden sonra, Vali ve Belediye Başkanı Lütfi Kırdar\'ın girişimiyle belediye evi eşi Nazime Hanım\'dan satın aldı. Ev 19 Ağustos 1945\'te Edebiyat-ı Cedide Müzesi adıyla açıldı. Fikret önce Eyüp\'teki aile mezarlığına gömülmüştü. 1961\'de, çok sevdiği Boğaz manzarası yüzünden, mezarı bu evin bahçesine taşındı. Müze o zamandan beri Aşiyan Müzesi adını taşıyor.\n\n'
+        'Salonda şairin kendi eşyaları ve balmumu heykeli var. Burada üç tabloya bakın: Şehzade Abdülmecid Efendi\'nin, Fikret\'in "Sis" şiirinden etkilenerek yaptığı "Sis" tablosu ile Fikret\'in kendi yaptığı "Krizantemli Vazo" ve "Nazime Hanım Bebek Sırtlarında". Bir köşe, oğlu Haluk\'un fotoğraflarına ayrılmış.\n\n'
+        'Üst kattaki çalışma odasında Fikret\'in kütüphanesi, kendi portresi ve yazı masası duruyor. Yatak odası, şairin hayata gözlerini yumduğu oda; burada Mihri Müşfik Hanım\'ın ölümünden sonra aldığı yüz maskesi sergileniyor. Evde, şair Abdülhak Hamit Tarhan\'ın eşyalarına ve Edebiyat-ı Cedide\'nin öteki sanatçılarına ayrılmış bölümler de var.\n\n'
+        'Bahçeye çıkıp şairin mezarının başında durun ve Boğaz\'a bakın; Fikret\'in bu manzarayı neden bu kadar sevdiği belli oluyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Aşiyan Müzesi',
+        'https://tr.wikipedia.org/wiki/A%C5%9Fiyan_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Aşiyan Museum',
+        'https://en.wikipedia.org/wiki/A%C5%9Fiyan_Museum',
+      ),
+    ],
+  ),
+  'osm-w1044162287': UzunHikaye(
+    metin:
+        'Şişli ile Çağlayan arasında, üç büyük yolun ortasında kalan bir parkın tepesinde, gökyüzüne ateş eden bir topu andıran bir anıt yükseliyor. Abide-i Hürriyet, yani Hürriyet Anıtı, Şişli\'nin en yüksek noktası olan, deniz seviyesinden 130 metre yüksekteki Hürriyet-i Ebediye Tepesi\'nde duruyor.\n\n'
+        'Anıt, 1909\'daki 31 Mart Olayı\'nda Osmanlı Meclisi\'ni korurken ölen askerler için yapıldı. II. Abdülhamid 1876\'da ilk anayasayı kabul edip Meclis\'i açmış, ama 1878\'de Rus savaşını gerekçe göstererek Meclis\'i kapatmıştı. 1908\'de Meclis yeniden açıldı. 13 Nisan 1909\'da (Rumi takvimle 31 Mart 1325) başlayan isyan meşrutiyeti yeniden kesintiye uğrattı. Mahmud Şevket Paşa komutasında Rumeli\'den gelen Hareket Ordusu isyanı bastırdı. II. Abdülhamid tahttan indirildi ve Selanik\'e sürgün edildi.\n\n'
+        'Olayda ölen 74 asker 23 Temmuz 1911\'de devlet töreniyle anıta gömüldü. Anıtı, bir mimarlık yarışmasını kazanan mimar Muzaffer Bey tasarladı. Eşkenar üçgen biçimindeki mermer kaidenin her yüzünde gömülü askerlerin adları yazılı. Anıtın üstünde, o sırada padişah olan V. Mehmed Reşad\'ın tuğrası var.\n\n'
+        'Anıtın çevresine sonradan dört Osmanlı devlet adamı gömüldü: Taif\'te sürgündeyken ölen sadrazam Mithat Paşa; Hareket Ordusu\'nun komutanı, sonra sadrazam olan ve 1913\'te suikastla öldürülen Mahmud Şevket Paşa; 1921\'de Berlin\'de öldürülen ve naaşı 1943\'te getirilen sadrazam Talat Paşa; ve Orta Asya\'da ölen, naaşı 1996\'da bugünkü Tacikistan\'dan getirilen Enver Paşa.\n\n'
+        'Yukarıdan bakarsanız fark edersiniz: anıttan çıkan yollar, bir çemberin içinde beş köşeli bir yıldız gibi yayılıyor; bu düzen Türk bayrağındaki ay yıldızı simgeliyor. Anıt bugün de resmî törenlere ve kalabalık buluşmalara sahne oluyor. Hemen arkasında, 1908 devriminin önderlerinden Eyüp Sabri Akgöl\'ün mezarı var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Monument of Liberty, Istanbul',
+        'https://en.wikipedia.org/wiki/Monument_of_Liberty%2C_Istanbul',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Eyüp Sabri Akgöl',
+        'https://tr.wikipedia.org/wiki/Ey%C3%BCp_Sabri_Akg%C3%B6l',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
