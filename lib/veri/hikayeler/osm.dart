@@ -437,6 +437,58 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w508953834': UzunHikaye(
+    metin:
+        'Topkapı\'da, Vatan Caddesi\'nin kenarında, Topkapı Mezarlığı\'nın içinde bir anıt mezar duruyor. Burada 1950-1960 arasında Türkiye\'nin başbakanı olan Adnan Menderes ile iki bakanı, Fatin Rüştü Zorlu ve Hasan Polatkan yatıyor.\n\n'
+        'Hikâyesi Türkiye\'nin yakın tarihinin en ağır olaylarından birine dayanıyor. Menderes, 27 Mayıs 1960 darbesiyle görevden alındı ve Demokrat Parti\'nin birçok üyesiyle birlikte Yassıada\'da yargılandı. Verilen idam kararları sonrasında Dışişleri Bakanı Zorlu ve Maliye Bakanı Polatkan 16 Eylül 1961\'de, Menderes ise 17 Eylül 1961\'de İmralı Adası\'nda idam edildi. Üçü de İmralı\'da gömüldü.\n\n'
+        'Yaklaşık otuz yıl sonra, 1990\'da çıkarılan bir yasayla Menderes ve arkadaşlarının itibarları iade edildi. 16 Eylül 1990\'da İmralı\'daki mezarlarının başında bir tören yapıldı ve mezarlar açıldı. Türk bayrağına sarılı tabutlar Truva Feribotu\'yla İstanbul\'a getirildi.\n\n'
+        '17 Eylül 1990\'da, Menderes\'in ölümünün 29. yıl dönümünde, tabutlar Sarayburnu İskelesi\'nde karşılandı. Kortej Kennedy Caddesi\'nden Aksaray\'daki Murat Paşa Camii\'ne geldi; burada cenaze namazı kılındı. Ardından kalabalık bir halk topluluğu ve resmî kortej eşliğinde Vatan Caddesi\'nden geçilerek yeni yapılan anıt mezara gelindi. Cumhurbaşkanı Turgut Özal\'ın katıldığı devlet töreninde aileler mezara çelenk bıraktı.\n\n'
+        '2011\'de Menderes\'in oğlu Aydın Menderes de anıt mezara gömüldü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Adnan Menderes Anıt Mezarı',
+        'https://tr.wikipedia.org/wiki/Adnan_Menderes_An%C4%B1t_Mezar%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w499172507': UzunHikaye(
+    metin:
+        'Anadolu yakasında, Beylerbeyi\'nde, Boğaz\'ın kıyısında İstanbul\'un en güzel yalı camilerinden biri duruyor: Beylerbeyi Camii, diğer adıyla Hamid-i Evvel Camii.\n\n'
+        'Bu caminin mimarlık tarihinde özel bir yeri var. İstanbul\'da deniz kıyısında daha önce de camiler yapılmıştı, ama ana cephesini açıkça denize dönük olarak tasarlanan ilk cami bu. Padişah Boğaz\'daki saraylarından birinde kalırken burada namaz kılacaktı. Ana giriş deniz tarafında; girişin önünde, padişahın atına binmesini kolaylaştıran bir biniş taşı hâlâ duruyor. Son cemaat yerine denizden on bir basamaklı bir merdivenle çıkılıyor.\n\n'
+        'Camiyi Sultan I. Abdülhamid, annesi Rabia Şermi Kadın\'ın anısına, yakın zamanda yıkılan İstavroz Sarayı\'nın yerine yaptırdı. Cami 15 Ağustos 1778\'de ibadete açıldı. Mimarının dönemin baş mimarı Mehmed Tahir Ağa olabileceği düşünülüyor; bazı kaynaklar Edirneli Agop Ağa\'nın adını veriyor, bazıları ise mimarın belirsiz olduğunu söylüyor.\n\n'
+        'Deniz kenarında olmanın bedeli de vardı. Caminin zemini sürekli su akıntılarının etkisinde kaldığı için, yapılışından kısa süre sonra II. Mahmud döneminde değiştirildi. İlk caminin tek minaresi ve ahşap bir kubbesi vardı. II. Mahmud döneminde minare yıkıldı, yerine iki simetrik minare yapıldı; muvakkithane, deniz kıyısında dört cepheli bir çeşme ve bir hünkâr dairesi eklendi. Tarihçi Doğan Kuban\'a göre caminin bugünkü görünüşü büyük ölçüde bu değişikliklere borçlu. Değişikliklerin tarihi için kaynaklar 1810-1811 ve 1820-1821 diye iki farklı aralık veriyor.\n\n'
+        'İçeri girince 55 pencerenin içeriyi nasıl aydınlattığına bakın. Kalem işi süslü duvarlarda hem Osmanlı hem de Avrupa çinileri var. Kubbe kasnağında Allah\'ın güzel isimleri, hattat Yesarizade\'nin celi sülüs yazısıyla bir kuşak halinde dolanıyor.\n\n'
+        'Caminin felaketleri de oldu: 1894 depreminde büyük hasar gördü. 13 Mart 1983\'te bitişikteki Debreli İsmail Paşa Yalısı\'nda çıkan yangında kubbenin ahşap bölümü çöktü; hızla onarılıp 29 Mayıs 1983\'te yeniden açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Beylerbeyi Camii',
+        'https://tr.wikipedia.org/wiki/Beylerbeyi_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Beylerbeyi Mosque',
+        'https://en.wikipedia.org/wiki/Beylerbeyi_Mosque',
+      ),
+    ],
+  ),
+  'osm-w165574748': UzunHikaye(
+    metin:
+        'Tophane\'de, Galataport\'un karşısında, Mimar Sinan\'ın doksanlı yaşlarında yaptığı bir cami duruyor: Kılıç Ali Paşa Camii. Bugün çevresi binalarla dolu, ama bir zamanlar hemen Boğaz\'ın kıyısındaydı.\n\n'
+        'Caminin yerinin hikâyesi bir rivayete dayanıyor. Anlatılana göre Kaptan-ı Derya, yani Osmanlı donanmasının komutanı Kılıç Ali Paşa, cami yaptırmak için Sultan III. Murad\'dan yer istedi. Padişah da, kaptan-ı derya olduğu için ona camisini denize yapmasını söyledi. Bunun üzerine Kılıç Ali Paşa Mimar Sinan\'la anlaştı ve Tophane rıhtımının kenarına taş, toprak ve moloz yığdırarak denizi doldurup camiyi yaptırdı. Bu yüzden onun deniz üzerine kurulan ilk cami olduğu söylenir.\n\n'
+        'Caminin iki kitabesi de onu hicri 988, yani miladi 1580 yılına tarihliyor. Dış kapıdaki kitabede şair Ulvi\'nin dört dizelik şiiri var. Son dize, "Ehl-i imana ibadetgâh olsun bu makam", yani "Bu yer iman sahiplerine ibadet yeri olsun", harflerinin sayı değerleriyle toplandığında 988 ediyor. Külliye 1587\'ye kadar tamamlandı; cami, medrese, hamam, türbe ve bir çeşmeden oluşuyor.\n\n'
+        'Cami Ayasofya\'nın küçük bir yorumu gibi: kubbenin iki yanında yarım kubbeler, öbür iki yanında kemerler ve destek duvarları var. Ayasofya\'nın neden model alındığı bilinmiyor. Mihrap tarafındaki çiniler İznik çiniciliğinin en parlak döneminin ürünü. Tek minaresine rağmen, merkezi kubbedeki 24 pencere dahil 247 pencere içeriyi aydınlatıyor.\n\n'
+        'Bir ayrıntı: merkezi kubbeden sarkan 16. yüzyıldan kalma bir gemi feneri vardı. Fener 1948\'de Deniz Müzesi\'ne kaldırıldı.\n\n'
+        'Mezarlıkta Kılıç Ali Paşa\'nın Sinan\'ın yaptığı sekizgen türbesi duruyor; ahşap kapıları sedef kakmalı. Mezarlıkta denizcilerin mezarları da var. Bunların arasında Kaptan-ı Derya Ateş Mehmed Paşa\'nın, üzerinde yelkenli ve kırık direkli bir gemi bulunan mezarını arayın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kılıç Ali Paşa Camii',
+        'https://tr.wikipedia.org/wiki/K%C4%B1l%C4%B1%C3%A7_Ali_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Kılıç Ali Pasha Complex',
+        'https://en.wikipedia.org/wiki/K%C4%B1l%C4%B1%C3%A7_Ali_Pasha_Complex',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
