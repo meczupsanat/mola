@@ -3673,6 +3673,67 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1317516483': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Aziz Mahmud Hüdayi Mahallesi\'nde, sade görünümlü ama eski bir cami duruyor: Gülfem Hatun Camii. Onu 1539-1540\'ta Kanuni Sultan Süleyman\'ın hareminde bulunan Gülfem Hatun yaptırdı. Kaynağa göre bu yapı, Osmanlı\'da kadın banilerin yaptırdığı eserlerin erken örneklerinden biri.\n\n'
+        'Cami başlangıçta küçük bir külliyeydi; bir sıbyan mektebi ve bir türbe de vardı. Ama yüzyıllar boyunca büyük zorluklar atlattı. 1850\'deki büyük yangında ağır hasar gördü ve mahalle halkının yardımıyla yeniden onarıldı. 1930\'daki yol genişletme çalışmalarında ise mektep ve türbe tamamen kaldırıldı; külliyenin bütünlüğü bozuldu.\n\n'
+        'Yangınlar, yıkımlar ve onarımlar yüzünden cami özgün mimarisini büyük ölçüde yitirdi. Bugün düz ahşap bir çatısı ve sonradan yenilenmiş mütevazı bir minaresi var.\n\n'
+        'Ama caminin en önemli hatırası hâlâ yerinde: haziresinde, camiyi yaptıran Gülfem Hatun\'un kabri bulunuyor. Yani yaklaşık beş yüz yıl önce bir saray kadınının yaptırdığı bu cami, hem onun adını hem de mezarını bugüne taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gülfem Hatun Camii',
+        'https://tr.wikipedia.org/wiki/G%C3%BClfem_Hatun_Camii',
+      ),
+    ],
+  ),
+  'osm-n3254468506': UzunHikaye(
+    metin:
+        'Beyoğlu\'nun Dolapdere tarafında, Polonyalı büyük şair Adam Mickiewicz\'in hayatının son günlerini geçirdiği ve öldüğü ev, bugün onun adını taşıyan bir müze.\n\n'
+        'Mickiewicz İstanbul\'a Eylül 1855\'te geldi. Amacı, Osmanlı ordusu içindeki Polonyalı kuvvetlerin örgütlenmesine yardım etmekti. Burada, Polonyalı kuvvetlere komuta eden ve kendisi de Polonya kökenli olan Sadık Paşa, yani Michał Czajkowski ile dost oldu. Ama İstanbul\'daki günleri kısa sürdü: Mickiewicz geldikten yalnızca iki ay sonra, 26 Kasım 1855\'te hastalanarak öldü.\n\n'
+        'Evin bodrum katında, Mickiewicz\'in bir ay boyunca geçici olarak gömüldüğü mahzen hâlâ duruyor. Yani bu ev, bir şairin hem son durağı hem de ilk mezarı oldu.\n\n'
+        'Ev 1870\'teki yangından sonra yenilendi. Varşova\'daki Edebiyat Müzesi\'nin yardımıyla 1955\'te, yani Mickiewicz\'in ölümünün yüzüncü yılında müze olarak açıldı. Müzede şairin bazı el yazmaları, tarihî belgeler ve resimler sergileniyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Adam Mickiewicz Müzesi',
+        'https://tr.wikipedia.org/wiki/Adam_Mickiewicz_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Adam Mickiewicz Museum, Istanbul',
+        'https://en.wikipedia.org/wiki/Adam_Mickiewicz_Museum%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-n269497288': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, vapur iskelesinin yakınında, Sinan Paşa Camii\'nin karşısında, sekizgen bir türbe duruyor. Burada Osmanlı\'nın ünlü kaptan-ı deryası Barbaros Hayreddin Paşa yatıyor. İngilizce kaynağa göre deniz zaferleri, 16. yüzyılın ortalarında Osmanlı\'nın Akdeniz\'deki üstünlüğünü sağladı.\n\n'
+        'Yer rastgele seçilmedi. İngilizce kaynağa göre türbe, Barbaros\'un donanmasının toplandığı yerin yakınında. Türbeyi Mimar Sinan yaptı; kitabesine göre 1541-1542\'de. İngilizce kaynak, türbenin özgün özelliklerini hâlâ koruduğunu söylüyor.\n\n'
+        'Kesme taştan, sekizgen planlı, tek kubbeli bir yapı. Giriş dışındaki cephelerde alt ve üst sıra hâlinde ikişer pencere var. İçeride dört sanduka bulunuyor: Barbaros Hayreddin Paşa, eşi Bâlâ Hatun, Cafer Paşa ve Cezayirli Hasan Paşa. Zemini yeşil ipekten, iki yüzünde dört halifenin adları ve bir Zülfikar tasviri bulunan bir sancak, 1975\'e kadar sandukanın üzerinde asılı durdu.\n\n'
+        'Türbenin güzel bir geleneği de var. Osmanlı donanması büyük seferlerden önce türbeyi ziyaret eder, törenler yapar ve adaklar sunardı. İngilizce kaynağa göre Türk Deniz Kuvvetleri de bu geleneği sürdürüyor.\n\n'
+        'Türbe bugün Barbaros Meydanı\'nda, Barbaros Anıtı ve Deniz Müzesi ile aynı alanda; Barbaros Bulvarı da burada başlıyor. 1944 civarında anıtın yapılmasına karar verilince türbenin çevresindeki hazire kaldırıldı ve türbe onarıldı. İngilizce kaynağa göre türbe yalnız 1 Temmuz Denizcilik ve Kabotaj Bayramı ile 4 Nisan Deniz Şehitlerini Anma Günü gibi özel günlerde halka açılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Barbaros Hayreddin Paşa Türbesi',
+        'https://tr.wikipedia.org/wiki/Barbaros_Hayreddin_Pa%C5%9Fa_T%C3%BCrbesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tomb of Hayreddin Barbarossa',
+        'https://en.wikipedia.org/wiki/Tomb_of_Hayreddin_Barbarossa',
+      ),
+    ],
+  ),
+  'osm-w1364794831': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Sultantepe Mahallesi\'nde, apartmanların arasında kalmış bir cami var: Müderris Abdülbaki Efendi Camii, kısaca Baki Efendi Camii. Yaptıranının soyağacı, İstanbul\'un iki ünlü ismini bir araya getiriyor.\n\n'
+        'Camiyi Müderris Abdülbaki Efendi yaptırdı. Abdülbaki Efendi, Aziz Mahmud Hüdayi\'nin damadı ve Tiryaki Hasan Paşa\'nın oğluydu; İzmir ve Halep kadılığı yapmıştı. Yapımına 1644\'te başlandı ve aynı yıl ibadete açıldı.\n\n'
+        'Cami önce tek başına yapıldı; sonra haziresi, meşrutası ve bir mektebi eklendi. Abdülbaki Efendi 1659\'da öldü ve mihrabın önüne gömüldü.\n\n'
+        'Zamanla harap olan cami 1877 ve 1965\'te onarıldı. Mahallenin adı 2008\'e kadar Hacı Hesna Hatun Mahallesi\'ydi. Cami, Hacı Hesna Hatun Camii\'ne çok yakın; yani bu küçük Üsküdar sokaklarında, iki komşu cami iki farklı yüzyılın hikâyesini yan yana anlatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Müderris Abdülbaki Efendi Camii',
+        'https://tr.wikipedia.org/wiki/M%C3%BCderris_Abd%C3%BClbaki_Efendi_Camii',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
