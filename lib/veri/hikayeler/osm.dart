@@ -909,4 +909,100 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w112676117': UzunHikaye(
+    metin:
+        'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
+        'Bina 1893\'te Rum mimar Achilleas Manussos\'un elinden çıktı ve Bristol Oteli olarak açıldı. Tuğladan, kâgir olarak yapılan otel 1980\'lerin başına kadar üst düzey yabancı konukları ağırladı. Son sahibi Ömer Lütfi Bengü\'nün 1983\'teki ölümünden sonra mirasçılar binayı sattı. Önce bir lastik şirketi, sonra Esbank aldı. Mimar Doğan Hasol, oteli ve yanındaki beş katlı konutu birleştirip bankanın genel müdürlüğüne dönüştürdü; iki binanın caddeye bakan cepheleri korundu. Bina 2002\'ye kadar banka olarak kullanıldı.\n\n'
+        'Sonra Suna ve İnan Kıraç Vakfı binayı bir müzeye dönüştürmeye karar verdi. 2003-2005 arasında restoratör mimar Sinan Genim, Manussos\'un cephesini koruyup içini modern bir müzeye çevirdi. Pera Müzesi 8 Haziran 2005\'te açıldı.\n\n'
+        'Müzenin en ünlü eseri, Osman Hamdi Bey\'in en tanınmış tablosu olan "Kaplumbağa Terbiyecisi". Tablo, 17. ve 20. yüzyıllar arasında Osmanlı dünyasından esinlenen Avrupalı ve Osmanlı ressamların eserlerinden oluşan Oryantalist Resim Koleksiyonu\'nda yer alıyor.\n\n'
+        'Müzenin iki koleksiyonu daha var. Anadolu Ağırlık ve Ölçüleri Koleksiyonu, MÖ 2000\'den günümüze kullanılan terazi, tartı ve ölçü aletlerinden oluşan 10.000\'e yakın parça barındırıyor. Kütahya Çini ve Seramikleri Koleksiyonu ise 18. ve 20. yüzyıllar arasına ait yaklaşık 1000 parçayla bu sanatın gelişimini izlemeye imkân veriyor.\n\n'
+        'Pera Müzesi aynı zamanda büyük sergilerin adresi. Tate Britain ve Victoria ve Albert Müzesi gibi kurumlarla ortak projeler yaptı; Rembrandt, Picasso, Frida Kahlo, Chagall, Botero ve Kurosawa gibi isimlerin eserleri burada sergilendi. Müzede sergilerin yanında film gösterimleri de yapılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Pera Müzesi',
+        'https://tr.wikipedia.org/wiki/Pera_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Pera Museum',
+        'https://en.wikipedia.org/wiki/Pera_Museum',
+      ),
+    ],
+  ),
+  'osm-n5599994986': UzunHikaye(
+    metin:
+        'Samatya\'da, Marmara Caddesi\'nde yüksek bir duvarın ardında bir Ermeni kilisesi duruyor: Surp Kevork, yani Aziz Yorgi. Türkçe adı Sulu Manastır. Bu ad, yakındaki kutsal su kaynağından, ayazmadan geliyor. Bu kaynağın yakınında 5. yüzyılda bir kilise vardı ve kaynak bugün de duruyor.\n\n'
+        'Kilisenin altında çok daha eski bir hikâye yatıyor. 11. yüzyılda Bizans imparatoru III. Romanos Argyros, başarısız bir Suriye seferinden sonra burada Meryem Ana\'ya adanmış büyük bir manastır kurdurdu: Theotokos Peribleptos. Peribleptos "kolayca görülen" demek; manastır yedinci tepenin yamacında, tek başına, çevreye hâkim bir yerdeydi. İmparator inşaata o kadar çok para harcadı ki ağır biçimde eleştirildi. 1034\'te kendisi de buraya gömüldü.\n\n'
+        'Manastırın en ilginç sakinlerinden biri gönülsüz bir keşişti. Tahttan indirilen İmparator III. Nikephoros, yerine geçen I. Aleksios tarafından burada keşiş olmaya zorlandı ve kilisede gömüldü.\n\n'
+        '13. yüzyılın sonunda manastırın genç keşişi Hylarion, Bithynia\'daki manastır mülklerine bakmak için gönderildi. Bölgeyi akınlarla harap olmuş bulunca halkı örgütledi ve akıncıları püskürttü. Ama keşişlerin savaşması yasak olduğu için başkentte büyük bir skandal çıktı ve geri çağrıldı. O gidince akınlar yeniden başladı; halk onun dönmesi için başkente dilekçe gönderdi ve sonunda manastır başı razı olmak zorunda kaldı.\n\n'
+        '1422\'de II. Manuel, salgın ve Sultan II. Murad\'ın kuşatması sırasında bu manastırda yaşadı.\n\n'
+        'Fetihten sonra yapı Ermeni toplumuna verildi ve bir süre İstanbul Ermeni Patrikhanesi oldu. Ne zaman verildiği konusunda kaynaklar ayrılıyor: bir anlatıya göre 1461-1480 arasında Fatih Sultan Mehmed verdi; başka kaynaklara göre 1643\'te, Sultan İbrahim\'in gözdesi Ermeni bir kadın olan Şivekâr\'ın aracılığıyla verildi.\n\n'
+        '1782\'deki büyük Samatya yangınında her şey yandı. Bugünkü kilise, 1877\'deki bir başka yangından sonra 1866-1887 arasında Michael Hagopian\'ın bağışıyla yeniden yapıldı. Bizans kilisesinden yalnızca temeller ve ayazma kalıntıları korundu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Kevork Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Kevork_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of St. George of Samatya',
+        'https://en.wikipedia.org/wiki/Church_of_St._George_of_Samatya',
+      ),
+    ],
+  ),
+  'osm-w230687140': UzunHikaye(
+    metin:
+        'Anadolu yakasında, Göksu ile Küçüksu derelerinin arasında, Boğaz\'ın kıyısında süslü küçük bir saray duruyor. Küçüksu Kasrı, eski adıyla Göksu Kasrı. Kasırlar, sarayların dışında yapılan, köşkten büyük binalardı. Padişahlar burada sürekli oturmaz, gezi ve av sırasında kısa süre dinlenirdi.\n\n'
+        'Bu kıyının padişahları çekmesi çok eskiye gidiyor. Bugünkü Küçüksu Çayırı, 17. yüzyıldan beri kaynaklarda Bağçe-i Göksu adıyla anılan bir saray bahçesiydi; güzelliğiyle ilk olarak IV. Murad\'ın ilgisini çektiği biliniyor.\n\n'
+        'Lale Devri kanlı bir isyanla bitip Kâğıthane\'deki köşkler yağmalanınca, tahta çıkan I. Mahmud dinlenmek için Boğaz kıyılarını seçti. Küçüksu en sevdiği yerlerden biri oldu. Sadrazam Divittar Mehmed Paşa buraya iki katlı ahşap bir saray yaptırdı. Kandilli yamaçlarında kuyular kazıldı, su terazileriyle kasra su getirildi. Kasrın döşeme masrafları devletin büyük memurları arasında paylaştırıldı. III. Selim kasrı onarttı ve önüne annesi Mihrişah Sultan adına büyük bir çeşme yaptırdı.\n\n'
+        'Sultan Abdülmecid ahşap sarayı yıktırıp yerine bugünkü kâgir yapıyı yaptırdı. Kasır 1857\'de hizmete girdi. Mimarı Nigoğos Balyan; bazı kaynaklar babası Garabet Balyan\'ı da sayıyor.\n\n'
+        'Kasrı öbür saraylardan ayıran bir şey var: bahçesi yüksek duvarlarla değil, dört yanında birer kapı olan zarif dökme demir parmaklıklarla çevrili. İçerisi geleneksel Türk evinin planını izliyor: ortada bir sofa, köşelerde dört oda. Odalardaki şömineler renkli İtalyan mermerinden; avizeler Bohemya kristali, perdeler, döşemeler ve halılar Hereke dokuması. Odaların döşenmesi için Viyana Operası\'nın dekoratörü Sechan görevlendirildi.\n\n'
+        'Deniz cephesine bakın: at nalı biçiminde iki kollu mermer merdiven ve kollarının arasında fıskiyeli bir havuz var. Kabartmalarla süslü bu cephe, kasrın en hareketli yüzü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Küçüksu Kasrı',
+        'https://tr.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCksu_Kasr%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Küçüksu Pavilion',
+        'https://en.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCksu_Pavilion',
+      ),
+    ],
+  ),
+  'osm-w32396432': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nın Bab-ı Hümayun kapısı ile Ayasofya arasındaki meydanda, geniş saçaklı, süslü bir yapı duruyor. Bu yapı bir çeşme: III. Ahmed Çeşmesi.\n\n'
+        'Çeşme 1728\'de, Lale Devri\'nde, Sultan III. Ahmed\'in emri ve sadrazam Nevşehirli Damat İbrahim Paşa\'nın teşvikiyle yapıldı. Mimarı sarayın baş mimarlarından Ahmet Ağa. Eski bir Bizans çeşmesinin yerine kuruldu. Lale Devri\'nde tek başına duran büyük meydan çeşmeleri modası başladı; bu çeşme o yeni türün en eski ve en etkileyici örneği. Aynı yıl III. Ahmed Üsküdar\'da daha sade bir benzerini de yaptırdı.\n\n'
+        'Burası yalnızca su içilen bir yer değildi. Padişah saraydan çıkarken bu meydandan geçiyordu. Ayasofya\'ya gelen cemaat, seyyahlar, elçiler ve saray görevlileri burada karşılaşıyordu. Çeşme zamanla meydanın kimliği oldu.\n\n'
+        'Yapının her köşesinde parmaklıklı bir sebil var. Sebillerin arkasındaki görevliler, gelip geçenlere parmaklığın ardından bedava su ya da şerbet dağıtırdı. Dört cephenin her birinde de mihrap biçiminde nişler ve musluklu çeşmeler var. Su, içerideki sekizgen bir havuzdan geliyordu.\n\n'
+        'Çeşmenin üzerindeki yazılara bakın. Kayseri ve Halep kadılığı yapmış şair Seyyid Hüseyin Vehbi\'nin suya ve çeşmenin sahibine yazdığı on dört beyitlik şiiri, mavi ve kırmızı çinilerle çerçevelenmiş levhalara ta\'lik hatla yazılmış. Üstteki küçük kubbeler yalnızca görünüş için yapılmış.\n\n'
+        'Çeşme, Batı\'dan gelen rokoko etkisinin Osmanlı süsleme sanatıyla birleştiği Türk rokokosunun en güzel örneklerinden biri sayılır. 1947-1952 arasında basılan 10 liralık banknotların arka yüzünde bu çeşme vardı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: III. Ahmed Çeşmesi',
+        'https://tr.wikipedia.org/wiki/III._Ahmed_%C3%87e%C5%9Fmesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Fountain of Ahmed III',
+        'https://en.wikipedia.org/wiki/Fountain_of_Ahmed_III',
+      ),
+    ],
+  ),
+  'osm-w111002436': UzunHikaye(
+    metin:
+        'Vefa\'da, Süleymaniye Camii\'nin birkaç yüz metre güneyinde eski bir Bizans yapısı duruyor. Vefa Kilise Camii adını, bir zamanlar kilise olmasından alıyor. Diğer adı Molla Gürani Camii.\n\n'
+        'Yapının ilk hali hakkında kesin bilgi yok. Duvar işçiliğine bakan uzmanlar onu 10.-11. yüzyıla ya da 11. yüzyılın sonu ile 12. yüzyılın başına tarihliyor; kaynaklar bu konuda ayrılıyor. Aziz Theodoros\'a adanmış olabileceği düşünülüyor, ama bu da kesin değil. Bu tahmin, çevrenin Bizans döneminde "Karbounaria", yani kömür pazarı denen semt olduğu varsayımına dayanıyor. Alanda 5. yüzyıldan kalma yapı kalıntıları da bulundu.\n\n'
+        'Kilise, Dördüncü Haçlı Seferi\'nden sonra Latinlerin İstanbul\'u yönettiği yıllarda Katolik kilisesi olarak kullanıldı. 14. yüzyılın ilk yarısında yanına bir yan şapel eklendi.\n\n'
+        'Fetihten kısa süre sonra yapıyı, Fatih Sultan Mehmed\'in hocası, âlim Molla Gürani camiye çevirdi. Molla Gürani kısa süre sonra İstanbul\'un ilk müftüsü oldu. Cami de onun adıyla anılmaya başladı.\n\n'
+        'Yapı 19. yüzyılda yangınlardan zarar gördü. 1937\'de kısmi bir restorasyon geçirdi; bu sırada mozaikleri yeniden ortaya çıkarılıp temizlendi.\n\n'
+        'Vefa Kilise Camii, İstanbul\'daki Komnenos ve Paleologos dönemi Bizans mimarisinin en önemli örneklerinden biri sayılıyor. Vefa\'daki diğer büyük Bizans yapısı Kalenderhane Camii bir kilometreden daha yakında; ikisini aynı yürüyüşte görebilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Vefa Kilise Camii',
+        'https://tr.wikipedia.org/wiki/Vefa_Kilise_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church-Mosque of Vefa',
+        'https://en.wikipedia.org/wiki/Church-Mosque_of_Vefa',
+      ),
+    ],
+  ),
 };
