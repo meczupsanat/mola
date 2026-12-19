@@ -77,6 +77,7 @@ Sonraya kalanlar:
 - ✓ Yer verisinin şehir başına dosyalara taşınması
 - ✓ Bekleme modu: 10 dakika kıpırdamayınca GPS kapanır, hareket sensörü uyandırır (19 Aralık)
 - ✓ Hareketsizlik haberi ve puanı (19 Aralık): 1., 2. ve 3. saatte birer haber; 10 dakika yürüyüş 100/150/150, hemen kalkana 50, önerilen yeri seçip gezme süresinin üçte biri kalana 300 (seyir noktası gibi yerlerde gidiş-dönüş süresi). Hikâye yalnız kullanıcı başlatınca çalar.
+- ✓ Susma kuralları (19 Aralık): gece 22.00–08.00 haber yok; telefonun Rahatsız Etmeyin modu aşılmaz; araçtayken haber yok, inince oturuş baştan sayılır; bildirimde ve öneri listesinde "1 saat sus" ve "Bugün sus".
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü

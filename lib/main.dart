@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'durum/listelerim.dart';
 import 'durum/mola_kontrol.dart';
 import 'durum/puanlar.dart';
+import 'durum/susma.dart';
 import 'durum/test_notlari.dart';
 import 'ekran/harita_ekrani.dart';
 import 'ekran/tanitim.dart';
@@ -51,6 +52,7 @@ Future<void> main() async {
       paylas: cihazdaPaylas,
       karsilamaDeposu: CihazKarsilamaDeposu(),
       hareketAlgilayici: CihazHareketAlgilayici(),
+      susmaDeposu: CihazSusmaDeposu(),
     ),
   );
 }
@@ -76,6 +78,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.paylas,
     this.karsilamaDeposu,
     this.hareketAlgilayici,
+    this.susmaDeposu,
   });
 
   /// Radar karşılaması ve müdavim hatırlatıcısının kaydı.
@@ -115,6 +118,7 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Bekleme modunda yürümeyi anlayan hareket sensörü.
   final HareketAlgilayici? hareketAlgilayici;
+  final SusmaDeposu? susmaDeposu;
   final HaberGunlugu? haberGunlugu;
   final bool karoGoster;
 
@@ -210,6 +214,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           paylas: widget.paylas,
           tanitimVar: widget.tanitimDeposu != null,
           hareketAlgilayici: widget.hareketAlgilayici,
+          susmaDeposu: widget.susmaDeposu,
         ),
       },
     );

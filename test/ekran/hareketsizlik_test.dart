@@ -5,13 +5,16 @@ import 'package:mola/durum/hareketsizlik_puani.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/durum/mola_kontrol.dart';
 import 'package:mola/durum/puanlar.dart';
+import 'package:mola/durum/susma.dart';
 import 'package:mola/durum/test_notlari.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/hareket.dart';
+import 'package:mola/servis/hareket_algilayici.dart';
 import 'package:mola/servis/mesafe.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
+import 'konum_takibi_test.dart' show SahteAlgilayici;
 import 'varis_test.dart' show universite, yer;
 import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
 import '../yardimci/ust_arayuz.dart';
@@ -30,7 +33,12 @@ void main() {
   late DateTime simdi;
   late TestNotlari notlar;
 
-  Future<void> ac(WidgetTester tester, LatLng baslangic) async {
+  Future<void> ac(
+    WidgetTester tester,
+    LatLng baslangic, {
+    HareketAlgilayici? algilayici,
+    SusmaDeposu? susmaDeposu,
+  }) async {
     tester.view.physicalSize = const Size(1200, 2000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -54,6 +62,8 @@ void main() {
           saat: () => simdi,
           puanlar: puanlar,
           testNotlari: notlar,
+          hareketAlgilayici: algilayici,
+          susmaDeposu: susmaDeposu,
         ),
       ),
     );
@@ -87,6 +97,14 @@ void main() {
         ),
       );
       await tester.pump();
+    }
+  }
+
+  /// Dakika dakika bekler; uygulamanın dakika sayacı da işler.
+  Future<void> bekle(WidgetTester tester, int dakika) async {
+    for (var i = 0; i < dakika; i++) {
+      simdi = simdi.add(const Duration(minutes: 1));
+      await tester.pump(const Duration(minutes: 1));
     }
   }
 
@@ -224,6 +242,62 @@ void main() {
     await otur(tester, universite, 240);
     expect(bildirimci.oneriler, hasLength(3));
     expect(bildirimci.oneriler.last, startsWith('3 saattir buradasın'));
+  });
+
+  testWidgets('saatlik bildirimde sus düğmeleri var; "Bugün sus" o günün '
+      'kalan haberlerini susturur', (tester) async {
+    final depo = BellekSusmaDeposu();
+    await ac(tester, oturulan, susmaDeposu: depo);
+    arkaPlan(tester);
+    await otur(tester, oturulan, 60);
+    expect(bildirimci.oneriler, hasLength(1));
+    expect(bildirimci.susDugmeliler.single, isTrue);
+    bildirimci.dokun!(susBugunYuku);
+    await tester.pump();
+    expect(depo.veri, DateTime(2026, 12, 17));
+    await otur(tester, oturulan, 180);
+    expect(bildirimci.oneriler, hasLength(1));
+  });
+
+  testWidgets('arka planda basılan "1 saat sus" okunur; süre bitince haber '
+      'gelir', (tester) async {
+    // Düğmeye uygulama kapalıyken basılmış: bitiş telefona yazılmış.
+    final depo = BellekSusmaDeposu()..veri = DateTime(2026, 12, 16, 15, 30);
+    await ac(tester, oturulan, susmaDeposu: depo);
+    arkaPlan(tester);
+    await otur(tester, oturulan, 70);
+    expect(bildirimci.oneriler, isEmpty);
+    await otur(tester, oturulan, 20);
+    expect(bildirimci.oneriler, hasLength(1));
+    expect(bildirimci.oneriler.single, startsWith('1 saat 30 dakikadır'));
+  });
+
+  testWidgets('araçtayken haber gitmez; inince oturuş baştan sayılır', (
+    tester,
+  ) async {
+    final sensor = SahteAlgilayici();
+    await ac(tester, oturulan, algilayici: sensor);
+    arkaPlan(tester);
+    await bekle(tester, 11);
+    expect(sensor.izinSorulan, 1);
+    sensor.gonder(HareketDurumu.aracta);
+    await tester.pump();
+    // Trafikte 70 dakika aynı yerde.
+    for (var i = 0; i < 7; i++) {
+      kaynak.git(oturulan);
+      await bekle(tester, 10);
+    }
+    expect(bildirimci.oneriler, isEmpty);
+    // İndi; yeni oturuş 1 saat dolunca haber verir.
+    sensor.gonder(HareketDurumu.yuruyor);
+    await tester.pump();
+    kaynak.git(oturulan);
+    await tester.pump();
+    await bekle(tester, 50);
+    expect(bildirimci.oneriler, isEmpty);
+    kaynak.git(oturulan);
+    await bekle(tester, 15);
+    expect(bildirimci.oneriler, hasLength(1));
   });
 
   testWidgets('gece öneri gelmez', (tester) async {

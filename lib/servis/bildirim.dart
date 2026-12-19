@@ -3,8 +3,21 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../durum/susma.dart';
 import '../model/mekan.dart';
 import '../dil.dart';
+
+/// Uygulama arka plandayken ya da kapalıyken bildirimdeki "sus" düğmesine
+/// basılınca telefon bunu ayrı bir arka plan işinde çağırır. Susma bitişi
+/// telefona yazılır; uygulama onu bir dakika içinde okur.
+@pragma('vm:entry-point')
+Future<void> bildirimArkaPlanYaniti(NotificationResponse yanit) async {
+  final yuk = yanit.actionId;
+  if (yuk == null) return;
+  final bitis = susmaBitisi(yuk, DateTime.now());
+  if (bitis == null) return;
+  await CihazSusmaDeposu().yaz(bitis);
+}
 
 /// Uygulama arka plandayken "yanındasın" bildirimini gösteren servis.
 abstract class Bildirimci {
@@ -18,8 +31,14 @@ abstract class Bildirimci {
   Future<void> varisGoster(String hedefAd, int sayi);
 
   /// Uzun süre aynı yerde oturunca: kısa bir yürüyüş ve yakındaki yerler.
-  /// Dokununca "oneri" gelir.
-  Future<void> oneriGoster(String baslik, String govde, List<String> satirlar);
+  /// Dokununca "oneri" gelir. [susDugmeleri] açıksa bildirimde "1 saat sus"
+  /// ve "Bugün sus" düğmeleri olur; basılınca onların yükü gelir.
+  Future<void> oneriGoster(
+    String baslik,
+    String govde,
+    List<String> satirlar, {
+    bool susDugmeleri = false,
+  });
 
   /// Radarındaki yerlerin şehrine gelince ya da aylar sonra favori bir yerin
   /// semtine dönünce. [yuk] dokununca geri gelir.
@@ -142,9 +161,12 @@ class CihazBildirimci implements Bildirimci {
           iOS: DarwinInitializationSettings(),
         ),
         onDidReceiveNotificationResponse: (yanit) {
-          final id = yanit.payload;
+          // Düğmeye basıldıysa düğmenin yükü, bildirime dokunulduysa
+          // bildirimin yükü gelir.
+          final id = yanit.actionId ?? yanit.payload;
           if (id != null && id.isNotEmpty) dokunuldu(id);
         },
+        onDidReceiveBackgroundNotificationResponse: bildirimArkaPlanYaniti,
       );
       await _eklenti
           .resolvePlatformSpecificImplementation<
@@ -195,8 +217,9 @@ class CihazBildirimci implements Bildirimci {
   Future<void> oneriGoster(
     String baslik,
     String govde,
-    List<String> satirlar,
-  ) async {
+    List<String> satirlar, {
+    bool susDugmeleri = false,
+  }) async {
     if (!_hazir) return;
     final uzun = [govde, ...satirlar].join('\n');
     try {
@@ -213,6 +236,20 @@ class CihazBildirimci implements Bildirimci {
             priority: _oneriKanali.priority,
             category: _oneriKanali.category,
             styleInformation: BigTextStyleInformation(uzun),
+            actions: susDugmeleri
+                ? [
+                    AndroidNotificationAction(
+                      susBirSaatYuku,
+                      dil('1 saat sus', 'Quiet for 1 hour'),
+                      cancelNotification: true,
+                    ),
+                    AndroidNotificationAction(
+                      susBugunYuku,
+                      dil('Bugün sus', 'Quiet for today'),
+                      cancelNotification: true,
+                    ),
+                  ]
+                : null,
           ),
           iOS: const DarwinNotificationDetails(),
         ),

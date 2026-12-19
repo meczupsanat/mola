@@ -16,6 +16,7 @@ import '../durum/arama_kontrol.dart';
 import '../durum/konum_kontrol.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/rota_kontrol.dart';
+import '../durum/susma.dart';
 import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
 import '../harita/mapbox_zemin.dart';
@@ -141,7 +142,11 @@ class HaritaEkrani extends StatefulWidget {
     this.kesifIzi,
     this.cevrimdisi,
     this.hareketAlgilayici,
+    this.susmaDeposu,
   });
+
+  /// "1 saat sus" ve "Bugün sus" kaydı; yoksa yalnız bellekte tutulur.
+  final SusmaDeposu? susmaDeposu;
 
   /// Bekleme modunda GPS kapalıyken yürümeyi anlayan sensör; yoksa
   /// bekleme modu kapalıdır ve konum GPS'le seyrek okunmaya devam eder.
@@ -284,6 +289,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Öneri haberinden sonraki yürüyüş ve keşif puanları.
   final _molaPuani = HareketsizlikPuani();
+
+  /// "1 saat sus" ve "Bugün sus".
+  late final _susma = Susma(depo: widget.susmaDeposu);
+
+  /// Son öneri uzun oturuştan mı geldi (mola bitişinden değil); sus
+  /// düğmeleri yalnız onda gösterilir.
+  bool _sonOneriOturustan = false;
+
+  /// Hareket sensörü son olarak araçta olunduğunu söyledi mi.
+  bool _aracta = false;
 
   late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
   (PilotBolge, List<Mekan>)? _radarKarsilama;
@@ -490,11 +505,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _rotam.addListener(_kontrolDegisti);
     _puanlar.addListener(_listelerDegisti);
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
+      // Bildirimdeki "sus" düğmesine arka planda basıldıysa okunur.
+      unawaited(_susma.yenile());
       _hareketsizlikKontrol();
       _tasarrufGuncelle();
       _havaKontrol();
     });
     if (widget.karsilama == null) _karsilama.yukle();
+    unawaited(_susma.yenile());
     unawaited(
       _kesif.yukle().then((_) {
         if (mounted) setState(() {});
@@ -641,18 +659,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _sensorIzniSoruluyor = false;
     }
     if (_sensorIzni != true || !mounted || !_beklenebilir) return;
-    await _sensorAkis?.cancel();
-    _sensorAkis = algilayici.akis().listen((d) {
-      if (d == HareketDurumu.yuruyor || d == HareketDurumu.aracta) _uyan();
-    });
+    // İzin bir kez alındıktan sonra sensör açık kalır: GPS'i uyandırır ve
+    // araçta olunduğunu söyler. Çok az pil harcar.
+    _sensorAkis ??= algilayici.akis().listen(_sensorDurumu);
     _konumKontrol.bekle();
+  }
+
+  void _sensorDurumu(HareketDurumu d) {
+    final aractaydi = _aracta;
+    if (d != HareketDurumu.bilinmiyor) _aracta = d == HareketDurumu.aracta;
+    // Araca binince oturuş biter; inince baştan sayılır.
+    if (_aracta != aractaydi) _hareketsizlik.sifirla();
+    if (d == HareketDurumu.yuruyor || d == HareketDurumu.aracta) _uyan();
   }
 
   /// Bekleme modundan çıkar: GPS yeniden ve sık okunur.
   void _uyan() {
     if (!_konumKontrol.bekliyor) return;
-    unawaited(_sensorAkis?.cancel());
-    _sensorAkis = null;
     _uyanmaZamani = _simdi();
     _konumKontrol.uyan();
   }
@@ -853,7 +876,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // Bir yere giderken ya da Rotam'dayken zaten yoldasın.
     if (_rota.hedef != null || _rota.varisBekleyen != null) return;
     final simdi = _simdi();
-    if (simdi.hour < 8 || simdi.hour >= 22) return;
+    if (geceMi(simdi)) return;
+    // Kullanıcı susturduysa ya da araçtaysa haber gitmez.
+    if (_susma.susuyorMu(simdi) || _aracta) return;
     // Hava çok sıcak ya da soğukken yürüyüş önerilmez; hava önerisi
     // içeride dinlenilecek yerleri gösterir.
     final hava = _hava == null ? null : simdikiHava(_hava!, simdi);
@@ -942,6 +967,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final simdi = _simdi();
     setState(() => _oneriler = oneriler);
     _molaPuani.haberVerildi(capa, simdi, sira: sira);
+    _sonOneriOturustan = sira != null;
     if (oneriler.isNotEmpty) {
       _testNotlari.olay(
         OlayTuru.oneriGosterildi,
@@ -977,7 +1003,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       widget.bildirimci?.oneriGoster(baslik, govde, [
         for (final m in oneriler)
           oneriSatiri(capa, m, hassasiyet: widget.listelerim.hassasiyetler),
-      ]);
+      ], susDugmeleri: sira != null);
     }
   }
 
@@ -1189,6 +1215,50 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ),
       liste: _oneriler,
       capa: capa,
+      alttakiler: [
+        if (_sonOneriOturustan)
+          Builder(
+            builder: (ctx) => Wrap(
+              spacing: 8,
+              children: [
+                for (final (yuk, yazi) in [
+                  (susBirSaatYuku, dil('1 saat sus', 'Quiet for 1 hour')),
+                  (susBugunYuku, dil('Bugün sus', 'Quiet for today')),
+                ])
+                  TextButton.icon(
+                    key: ValueKey(yuk),
+                    icon: const Icon(Icons.notifications_paused_outlined),
+                    label: Text(yazi),
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _sus(yuk);
+                    },
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Hareketsizlik haberlerini bir süre susturur.
+  void _sus(String yuk) {
+    if (!_susma.uygula(yuk, _simdi()) || !mounted || !_onPlanda) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        key: const ValueKey('susma-haberi'),
+        content: Text(
+          yuk == susBirSaatYuku
+              ? dil(
+                  'Tamam, 1 saat yürüyüş önerisi göndermeyeceğim.',
+                  'OK, no walk suggestions for an hour.',
+                )
+              : dil(
+                  'Tamam, bugün yürüyüş önerisi göndermeyeceğim.',
+                  'OK, no walk suggestions for the rest of today.',
+                ),
+        ),
+      ),
     );
   }
 
@@ -1350,6 +1420,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     required String alt,
     required List<Mekan> liste,
     required LatLng capa,
+    List<Widget> alttakiler = const [],
   }) {
     molaPaneliAc<void>(
       context,
@@ -1430,6 +1501,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       ),
                     ),
                   ),
+                ...alttakiler,
               ],
             ),
           ),
@@ -1570,6 +1642,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _onPlanda = state == AppLifecycleState.resumed;
     if (!_onPlanda) unawaited(_kesif.kaydet());
+    if (_onPlanda) unawaited(_susma.yenile());
     // Telefonun ayarlarında konum açılıp dönülmüşse yeniden aranır.
     if (_onPlanda && _konum == null && !_konumKontrol.duraklatildi) {
       _konumuBaslat();
@@ -1598,6 +1671,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   void _bildirimeDokunuldu(String mekanId) {
     if (!mounted) return;
+    if (mekanId == susBirSaatYuku || mekanId == susBugunYuku) {
+      _sus(mekanId);
+      return;
+    }
     if (mekanId == varisYuku) {
       _varisGorunumu();
       return;

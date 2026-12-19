@@ -197,7 +197,7 @@ void main() {
     await tester.pump();
     expect(kaynak.dinleniyor, isTrue);
     expect(kaynak.istekler.last, isFalse, reason: 'Uyanınca sık okunur');
-    expect(sensor.dinleniyor, isFalse);
+    expect(sensor.dinleniyor, isTrue, reason: 'araç için açık kalır');
     // Hemen yeniden uyumaz; yine 10 dakika gerekir.
     await bekle(tester, 5);
     expect(kaynak.dinleniyor, isTrue);

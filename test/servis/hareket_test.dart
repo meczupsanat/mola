@@ -44,6 +44,15 @@ void main() {
       expect(h.haberSirasi(t0.add(const Duration(minutes: 180))), 3);
     });
 
+    test('araca binince oturuş biter, inince baştan sayılır', () {
+      final h = Hareketsizlik()..konum(oturulan, t0);
+      h.sifirla();
+      expect(h.capa, isNull);
+      h.konum(oturulan, t0.add(const Duration(minutes: 50)));
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 70))), isNull);
+      expect(h.haberSirasi(t0.add(const Duration(minutes: 110))), 1);
+    });
+
     test('yerinden kalkınca sayaç baştan başlar', () {
       final h = Hareketsizlik()..konum(oturulan, t0);
       h.konum(const LatLng(37.002, 37.38), t0.add(const Duration(minutes: 50)));

@@ -45,6 +45,14 @@ class Hareketsizlik {
     }
   }
 
+  /// Oturuşu bitirir; sonraki konum yeni bir oturuş başlatır (ör. araca
+  /// binince).
+  void sifirla() {
+    _capa = null;
+    _bas = null;
+    _verilenHaber = 0;
+  }
+
   /// Oturuş 1., 2. ya da 3. saatini yeni doldurduysa o sırayı (1-3) döner;
   /// değilse null. Telefon uykudayken birden fazla eşik geçtiyse yalnız en
   /// sonuncusu için bir kez haber verilir. Üçüncüden sonra o oturuşta susar.

@@ -55,8 +55,14 @@ class SahteBildirimci implements Bildirimci {
   Future<void> oneriGoster(
     String baslik,
     String govde,
-    List<String> satirlar,
-  ) async => oneriler.add([baslik, govde, ...satirlar].join('\n'));
+    List<String> satirlar, {
+    bool susDugmeleri = false,
+  }) async {
+    oneriler.add([baslik, govde, ...satirlar].join('\n'));
+    susDugmeliler.add(susDugmeleri);
+  }
+
+  final susDugmeliler = <bool>[];
 
   final karsilamalar = <String>[];
 
