@@ -2801,6 +2801,68 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-r15509376': UzunHikaye(
+    metin:
+        'Gaziantep\'in Şahinbey ilçesinde, Akkent Meydanı\'nda yükselen Şahinbey Millet Camii ve Külliyesi, kaynağa göre Türkiye\'nin en büyük ikinci camisi. 19.558 metrekarelik bir alana kurulu, altı minaresi var ve içiyle dışıyla toplam 34.000 kişi alıyor. Cami 4 Şubat 2024\'te açıldı.\n\n'
+        'Bu büyük yapının yapım sürecinde acı bir olay da yaşandı. 14 Kasım 2019\'da bir iskele çöktü ve inşaat mühendisi Korkut Küçükcan enkaz altında kaldı. 33 saat süren arama kurtarma çalışmalarının ardından bedenine ulaşıldı, ama kurtarılamadı.\n\n'
+        'Caminin hemen çevresinde Akkent Meydanı tramvay durağı ve Gaziantep Şehir Hastanesi bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şahinbey Millet Camii',
+        'https://tr.wikipedia.org/wiki/%C5%9Eahinbey_Millet_Camii',
+      ),
+    ],
+  ),
+  'osm-w109980654': UzunHikaye(
+    metin:
+        'Eminönü\'de, Yoğurtçular Sokağı\'nda, Zindan Han\'ın yakınında küçük bir cami var: Ahi Çelebi Camii. Kanlıfırın Mescidi ve Yemişçiler Camii diye de biliniyor. Küçük olabilir, ama İstanbul folklorunda ayrı bir yeri olan bir rüya burada görüldü.\n\n'
+        'Rivayete göre Evliya Çelebi bu camide bir rüya gördü. Rüyasında "şefaat ya Rasulullah" diyecekken "seyahat ya Rasulullah" dedi. Cami bu yüzden İstanbul folklorunda ayrı bir yer tutar.\n\n'
+        'Camiyi yaptıran Ahi Mehmed Çelebi, II. Bayezid ve Yavuz Sultan Selim dönemlerinde iki kez hekimbaşılık yapmış bir Türk hekimdi. Kaynaklarda adı Ahmed ve Mahmud olarak da geçiyor. Babası, Fatih ve II. Bayezid dönemlerinin ünlü hekimlerinden, Tebriz ya da Şirvan asıllı Mevlana Kemal\'di ve Ahi Çelebi hekimliği daha çok ondan öğrendi. Kaynaklara göre doksan yaşını geçmişken hacdan dönerken Kahire\'de öldü ve İmam Şafii\'nin kabrinin yakınına gömüldü.\n\n'
+        'Yapı, Mimar Sinan\'ın eserlerini sayan Tezkiretü\'l-Ebniye ve Tezkiretü\'l-Bünyan\'da Sinan\'ın eserleri arasında gösteriliyor. Cami 1539 ve 1653\'te iki kez yandı, 1892 depreminde büyük hasar gördü ve uzun yıllar harap kaldı. 1990\'larda onarılıp yeniden açıldı; bu sırada minaresi de yenilendi.\n\n'
+        'Dikdörtgen planlı, tek kubbeli, taş ve tuğladan bir yapı. Kubbe kasnağı demir bir çemberle sarılı ve kapısına merdivenlerle çıkılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ahi Çelebi Camii',
+        'https://tr.wikipedia.org/wiki/Ahi_%C3%87elebi_Camii',
+      ),
+    ],
+  ),
+  'osm-w533352553': UzunHikaye(
+    metin:
+        'Eyüpsultan\'daki Defterdar Camii\'nin tepesine bakarsan, alışılmış hilalin yanında başka bir şey görürsün: bir hokka ve bir divit, yani mürekkep hokkası ve kalem. Bu, yapıyı yaptıranın mesleğini ve tutkusunu anlatan küçük ama çok sevimli bir imza.\n\n'
+        'Camiyi 1542\'de Defterdar Nazlı Mahmud Efendi yaptırdı; mimarı Mimar Sinan. Defterdar, devletin mali işlerinden sorumlu kişiydi. İngilizce kaynağa göre bu unvan "defter" kelimesinden geliyor; tepedeki hokka ve kalem de bu mesleği temsil ediyor. Türkçe kaynak ise bir başka sebebi daha anlatıyor: Mahmud Çelebi, hat sanatında çığır açan Şeyh Hamdullah\'tan altı çeşit yazıyı meşk etmiş, hatta gönül vermiş biriydi. Çeşitli kaynaklara göre hokka ve diviti minaredeki çift hilalin üstüne bu sevgisi yüzünden koydurdu.\n\n'
+        'Hokka ve divitin kendi hikâyesi de var. 1997\'deki bir fırtınada düşüp kırıldılar. On yıl sonra, 30 Mayıs 2007\'de yerlerine yenileri kondu.\n\n'
+        'Caminin mektebi, medresesi ve çeşmesi de aynı yıl yapıldı. Mektep ve medrese bugüne ulaşmadı; çeşme giriş kapısının sağında duruyor. Mahmud Çelebi 1546\'da ölünce, caminin kıble tarafına onun için kubbeli, açık bir türbe yapıldı. Kaynağa göre türbedeki mezar taşı yakın zamanda kayboldu. Kapıdaki 1541 tarihli manzum kitabe de Mahmud Çelebi\'ye ait.\n\n'
+        'Kaynağa göre cami Kasım 2023 itibarıyla ibadete kapalıydı ve onarılıyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Defterdar Camii',
+        'https://tr.wikipedia.org/wiki/Defterdar_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Defterdar Mosque',
+        'https://en.wikipedia.org/wiki/Defterdar_Mosque',
+      ),
+    ],
+  ),
+  'osm-w110234148': UzunHikaye(
+    metin:
+        'Beyazıt Meydanı\'ndaki Türk Vakıf Hat Sanatları Müzesi, Vakıflar Genel Müdürlüğü\'ne bağlı bir hat müzesi. Müze, II. Bayezid Külliyesi\'nin medresesinde bulunuyor. Medrese, caminin 1505\'te bitmesinden sonra yapılmaya başlandı ve 1507\'de tamamlandı. Yani burada, beş yüz yıllık bir okulun odalarında yazı sanatının ustalarını görüyorsun.\n\n'
+        'Müzenin hikâyesi 1968\'de, Yavuz Selim Külliyesi\'nin medresesinde "Yazı Müzesi" adıyla başladı. 1984\'te bugünkü yerine taşındı ve Türk Vakıf Hat Sanatları Müzesi adını aldı. İngilizce kaynağa göre koleksiyonunda 3.121 eser var. Müze 2015\'te onarım için kapandı; Türkçe kaynağa göre 6 Mayıs 2026\'da yeniden açıldı.\n\n'
+        'Müzede eserler kronolojik sırayla sergileniyor. Mustafa Dede, Hâfız Osman, Yedikuleli Seyyid Abdullah, Râkım Efendi, Kazasker Mustafa İzzet Efendi, Sâmi Efendi, Hasan Rıza, Kâmil Akdik, Necmeddin Okyay ve Hamit Aytaç gibi hat ustalarının yanında, yazıya meraklı padişahların da eserleri var: III. Murad, III. Ahmed, II. Mahmud, Sultan Abdülmecid ve II. Abdülhamid.\n\n'
+        'Medresenin dershanesi "Kutsal Emanetler" bölümü olarak düzenlenmiş. Ortasında 1884 tarihli bir Kâbe kapısı örtüsü duruyor. Bu bölümün en değerli parçaları, bir sakal-ı şerif ve bir şişe içinde Hz. Peygamber\'in kabrinden alınmış toprak. Mekke, Medine, Mina ve Müzdelife\'yi gösteren minyatürler de var.\n\n'
+        'Avluda Ali, Sâmi Efendi ve Mustafa İzzet imzalı taş kitabeler, bahçede ise Ahmet Ziya Bey\'in yaptığı iki güneş saati bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Türk Vakıf Hat Sanatları Müzesi',
+        'https://tr.wikipedia.org/wiki/T%C3%BCrk_Vak%C4%B1f_Hat_Sanatlar%C4%B1_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Museum of Turkish Calligraphy Art',
+        'https://en.wikipedia.org/wiki/Museum_of_Turkish_Calligraphy_Art',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
