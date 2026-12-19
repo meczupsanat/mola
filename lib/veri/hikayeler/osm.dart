@@ -667,6 +667,79 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w165575977': UzunHikaye(
+    metin:
+        'Karaköy\'de, Kemeraltı Caddesi\'nde, konik çatılı kubbesiyle İstanbul\'daki öteki kiliselere hiç benzemeyen bir kilise duruyor: Surp Krikor Lusavoriç, yani Aydınlatıcı Aziz Krikor Kilisesi. İstanbul\'un geleneksel Ermeni kilise mimarisiyle yapılmış tek kilisesi bu.\n\n'
+        'Kilisenin kökü Bizans\'ın son yıllarına gidiyor. O dönemde Galata bir Ceneviz kolonisiydi ve Ermeniler burada Bizans\'tan daha çok koruma görüyordu. Bir anlatıya göre Kırım\'daki Kefe şehrinden gelen Kozma adında Ermeni bir tüccar, Cenevizlilerden bir arsa aldı ve 1391\'de bu kiliseyi kurdu. Demirci usta Aved de kilisenin mihrabını ve yanındaki Surp Haç şapelini yaptı. Kilisenin varlığına dair ilk kesin kanıt, üzerindeki 1431 tarihli iki kitabe; bu yüzden kuruluş tarihi bazen 1431 olarak verilir. İstanbul\'un 35 Ermeni kilisesinin en eskisi sayılıyor.\n\n'
+        'Fetihten sonra da kilise yaşamaya devam etti; 1455 tarihli bir Osmanlı sayımında kilise ve çevresindeki Ermeni mahallesi kayıtlı. Ama Galata\'nın yangınları kiliseyi defalarca vurdu. 1660 yangınından kurtuldu. 1731\'de neredeyse tamamen yandı; saray mimarı Kayserili Sarkis Kalfa onu üç ayda yeniden yaptı ve kilise 1733\'te açıldı. 1771\'de bir kez daha yandı ve 1799\'da temelinden yeniden inşa edildi.\n\n'
+        'Asıl büyük kayıp 20. yüzyılda geldi. 1956-1958\'deki sahil yolu çalışmaları sırasında büyük ve görkemli eski kilise kamulaştırılıp yıkıldı. Geriye kalan arsanın üçte biri üzerine mimar Bedros Zobyan yeni bir kilise yaptı. Yeni kilise 1961-1965 arasında inşa edildi ve 15 Mayıs 1966\'da büyük bir ayinle açıldı. Zobyan, bugün Kars\'taki Ani harabelerinde duran, 1215\'te yapılmış Tigran Honents Kilisesi\'ni örnek aldı.\n\n'
+        'Bugünkü kilise iki katlı: zemin katı kilise, bodrumu mezar şapeli. Eski kilisenin kitabesi hâlâ yerinde. 1886\'da kilisenin yanında Getronagan Ermeni Lisesi kuruldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Galata Surp Krikor Lusavoriç Kilisesi',
+        'https://tr.wikipedia.org/wiki/Galata_Surp_Krikor_Lusavori%C3%A7_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Saint Gregory the Illuminator Church of Galata',
+        'https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Church_of_Galata',
+      ),
+    ],
+  ),
+  'osm-n2329194003': UzunHikaye(
+    metin:
+        'Taksim Meydanı\'nın ortasında, İstiklal Caddesi\'nin başında, 11 metre yüksekliğinde iki yüzlü bir anıt duruyor: Cumhuriyet Anıtı. Bayram günlerindeki resmî törenler hep onun önünde yapılır.\n\n'
+        'Anıtı İtalyan heykeltıraş Pietro Canonica yaptı. Sunay Akın\'ın aktardığına göre Taksim, yeni Cumhuriyet\'in tören alanı olarak seçildi ve anıt için uluslararası bir yarışma düzenlendi; Canonica kazandı. 1925\'te İstanbul milletvekili Hakkı Şinasi Paşa başkanlığındaki bir komisyon anıtı sipariş etti. Para halktan bağış toplanarak bulundu; en yüksek bağışı Osmanlı bankacısı Berç Keresteciyan yaptı. 84 ton ağırlığındaki anıt iki buçuk yılda tamamlandı ve Roma\'dan gemiyle getirildi. 8 Ağustos 1928\'de açıldı.\n\n'
+        'Anıtın yapımına iki genç Türk sanatçı da katıldı: Hadi Bey (Bara) ve Sabiha Hanım (Bengütaş). Sabiha Ziya, bugünkü Mimar Sinan Güzel Sanatlar Üniversitesi\'nde açılan bir yarışmayı kazanıp Canonica\'nın atölyesinde çalışmak üzere İtalya\'ya gönderildi. 21 yaşında bekâr bir kadın olduğu için bazı çevreler yurt dışına gitmesine karşı çıktı, ama Milli Eğitim Bakanı Mustafa Necati\'nin desteğiyle gitti. Sunay Akın\'a göre anıtın yan yüzlerindeki kadın portreleri kazanan makette yoktu; Sabiha Hanım Roma\'ya gittikten sonra eklendi.\n\n'
+        'Anıtın iki yüzü iki ayrı dönemi anlatıyor. Kuzey yüzünde Mustafa Kemal, Kurtuluş Savaşı\'nın başkomutanı olarak askerlerinin önünde. İstiklal\'e bakan güney yüzünde ise sivil giysiler içinde, yanında İsmet İnönü ve Fevzi Çakmak\'la, yeni Cumhuriyet\'in devlet adamı olarak. Güney yüzünde, Kurtuluş Savaşı sırasında gelen Sovyet yardımını hatırlatan figürler de var. Türkçe kaynaklar bunları Sovyet generaller Mihail Frunze ve Kliment Voroşilov olarak anıyor; İngilizce kaynaklar ise Atatürk\'ün arkasında, İnönü\'nün gerisinde kasketli figürün Ankara\'daki Sovyet büyükelçisi Semyon Aralov olduğunu yazıyor.\n\n'
+        'Anıtın bir de yarım kalmış hikâyesi var. Canonica, Taksim\'in adının şehrin sularının buradan dağıtılmasından (taksim edilmesinden) geldiğini öğrenince anıtı bir çeşme gibi tasarladı. Dar yüzlerin altındaki mermer yalaklara akan sular, anıtın çevresindeki bir havuzda toplanacaktı. Ama Sunay Akın\'ın aktardığına göre heykeltıraşa yapılacak altı taksitlik ödemenin sonuncusu para olmadığı için verilemedi ve anıt havuzsuz kaldı. Yalakları hâlâ görebilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Taksim Cumhuriyet Anıtı',
+        'https://tr.wikipedia.org/wiki/Taksim_Cumhuriyet_An%C4%B1t%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Republic Monument',
+        'https://en.wikipedia.org/wiki/Republic_Monument',
+      ),
+    ],
+  ),
+  'osm-n3236233297': UzunHikaye(
+    metin:
+        'Fatih\'te, Saraçhane yakınında, yaklaşık 17 metre yüksekliğinde kırmızımsı gri bir granit sütun yükseliyor. Halk ona Kıztaşı der; aslında Bizans İmparatoru Marcianus için dikilmiş bir onur sütunu. Bizans\'tan bu kadar sağlam kalan az sayıdaki imparatorluk anıtından biri.\n\n'
+        'Sütunu, Marcianus\'un tahta çıkışından sonra, şehrin valisi Tatianus diktirdi; 450-452 civarında. İlginç olan şu: sütundan hiçbir Roma ya da Bizans kaynağında söz edilmiyor. Hikâyesi yerinden, üslubundan ve kaidesindeki yazıdan çıkarılıyor.\n\n'
+        'Kaidenin kuzey yüzündeki Latince yazıya bakın. Harflerin içi eskiden bronzla doluydu; bronz sonradan söküldü. Yazı şöyle diyor: "Prens Marcianus\'un bu heykeline ve kaidesine bak; vali Tatianus\'un adadığı bir eser." Sütunun tepesindeki Korint başlığının üzerinde bir zamanlar Marcianus\'un bronz heykeli duruyordu. Bazı araştırmacılar, bugün İtalya\'nın Barletta kentinde duran ünlü dev bronz heykelin aslında bu heykel olabileceğini düşünüyor. Başlık kuzey-güney doğrultusunda; heykelin belki de yakındaki Havariyun Kilisesi\'ne bakması için böyle yerleştirildi.\n\n'
+        'Peki neden "Kıztaşı"? Kaidenin bir yüzünde bir küreyi taşıyan iki figür var. İmparatorun heykeli kaybolduktan sonra Osmanlı döneminde sütunun en dikkat çeken yanı bu figürlerdi; adın onlardan geldiği düşünülüyor. Fetihten sonra kurulan ilk Türk mahallelerinden biri "Kıztaşı Mahallesi" adını aldı.\n\n'
+        'Sütun uzun süre bir evin bahçesinde kaldı. 1908\'deki büyük Çırçır yangınından sonra çevresi temizlendi ve bugünkü görünüşüne kavuştu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kıztaşı',
+        'https://tr.wikipedia.org/wiki/K%C4%B1zta%C5%9F%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Column of Marcian',
+        'https://en.wikipedia.org/wiki/Column_of_Marcian',
+      ),
+    ],
+  ),
+  'osm-w90845402': UzunHikaye(
+    metin:
+        'Millet Caddesi\'nin güney kenarında, Topkapı\'ya yakın, bir otobüs garajının duvarının içinde kalmış küçük bir Bizans yapısı var: Manastır Mescidi, diğer adıyla Mustafa Çavuş Mescidi.\n\n'
+        'Bu küçük yapının kökeni belirsiz. Ne kazılar ne de Orta Çağ kaynakları, onun ilk olarak hangi azize adanmış bir kilise olduğunu kesin olarak söyleyebiliyor. İki ihtimal var.\n\n'
+        'Birincisine göre yapı, bugünkü Topkapı\'nın, yani Bizans\'ın Aziz Romanos Kapısı\'nın yakınındaki, Şehit Azizeler Menodora, Metrodora ve Nymphodora\'ya adanmış bir manastırın küçük şapeliydi. 14. yüzyılın ilk yarısında imparatorluk sofrasından sorumlu Phokas Maroulas kiliseyi onarıp Meryem Ana\'ya adadı ve küçük bir manastır kurdu.\n\n'
+        'İkincisine göre yapı, Kyra Martha Manastırı\'nın bir ekiydi. Bu manastırı 1268\'de İmparator VIII. Mikhail Palaiologos\'un kız kardeşi Maria kurdu. Maria dul kalınca rahibe oldu, Martha adını aldı ve manastıra bu yeni adını verdi. Manastır Palaiologos hanedanının kişisel mülkü oldu.\n\n'
+        'Fetihten kısa süre sonra Fatih Sultan Mehmed\'in çavuşlarından Mustafa yapıyı mescide çevirdi. Mescit bu yüzden onun adıyla anılıyor. Sonradan eklenen ahşap minaresi bugün yok.\n\n'
+        '1956-1958\'de cadde açılırken mescidin çevresindeki yapılar yıkıldı ve mescit o zamandan beri ibadete kullanılmıyor. Bugün bir otobüs garajını koruyan duvarın içinde kalıyor; içini görmek için otobüs işletmesinden yazılı izin gerekiyor. Ama dışarıdan, caddeden geçerken bu küçük yapıyı görebilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Manastır Mescidi',
+        'https://tr.wikipedia.org/wiki/Manast%C4%B1r_Mescidi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Manastır Mosque, Istanbul',
+        'https://en.wikipedia.org/wiki/Manast%C4%B1r_Mosque%2C_Istanbul',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
