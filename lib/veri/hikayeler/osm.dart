@@ -381,6 +381,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n3360707037': UzunHikaye(
+    metin:
+        'İstiklal Caddesi\'nde, 215 numarada, sanatlı bir demir parmaklığın arkasından dik bir merdiven aşağı iniyor. Merdivenin dibinde İstanbul\'un en eski Katolik cemaatlerinden birinin kilisesi var: Santa Maria Draperis.\n\n'
+        'Kilisenin hikâyesi beş kez yanıp yeniden doğan bir kilisenin ve hep kurtarılan bir Meryem Ana heykelinin hikâyesi.\n\n'
+        '1453\'te, fetihten birkaç ay önce, Fransisken rahipler Sirkeci\'de, o zamanlar Venedikli tüccarların merkezi olan Haliç kıyısında bir kilise bitirdiler. Fetihten sonra orayı bırakmak zorunda kaldılar ve birkaç kez yer değiştirdiler. 1584\'te Galata\'nın Mumhane semtine taşındılar. Burada Levanten bir kadın, Clara Maria Draperis, onlara bir ev ve küçük bir şapel bağışladı. Kilise adını ondan alıyor. Şapelin sunağında tahtadan bir Meryem Ana tasviri vardı.\n\n'
+        'Şapel 1660\'ta tamamen yandı; Meryem Ana tasvirini Draperis ailesinden biri kurtardı. Osmanlı kanunlarına göre tamamen yanan bir yapının arsasına devlet el koyabiliyordu. Rahipler izin istedi, ama kilise yeniden yapılsa da 1663\'te yıkıldı. Fransiskenler bu kez Pera\'nın yukarısına taşındı ve 1678\'de yeni bir kilise yaptı. O da 1697\'de yandı, 1727 depreminde tamamen yıkıldı. 1767\'de bir kez daha yandı ve 1769\'da beşinci kez yeniden yapıldı. Her felaketten kurtulan Meryem Ana heykeli bugün hâlâ burada.\n\n'
+        '19. yüzyılda kilise bölgenin en saygın kilisesi oldu. 1803\'teki bir sayıma göre cemaatinde 470 Levanten, birkaç Arap ve birkaç Ermeni Katolik vardı.\n\n'
+        'Merdivenden inince girişte, duvardaki bir oyukta Meryem Ana heykeli sizi karşılar. İçeride sunak 1772\'de İtalya\'nın Carrara kentinden getirilen pembe mermerle süslendi. Duvarlardaki 18. ve 19. yüzyıl mezar taşları; zengin Levanten aileleri, kilisenin hayırseverlerini, piskoposları ve Avrupa devletlerinin konsoloslarını hatırlatıyor. Kilisede bugün de Fransisken rahipler her gün İtalyanca, pazar günleri İspanyolca ayin yapıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Santa Maria Draperis Kilisesi (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Santa_Maria_Draperis_Kilisesi_%28%C4%B0stanbul%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saint Mary Draperis, Istanbul',
+        'https://en.wikipedia.org/wiki/Church_of_Saint_Mary_Draperis%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-n3279398393': UzunHikaye(
+    metin:
+        'Çukurcuma\'nın antikacılarla dolu dar sokaklarında, Çukurcuma ile Dalgıç sokaklarının köşesinde, 19. yüzyıldan kalma ahşap bir ev duruyor. Bu ev, bir romanın içinden çıkmış bir müze: Orhan Pamuk\'un Masumiyet Müzesi.\n\n'
+        'Romanda hikâye şöyle: 1970\'lerin İstanbul\'unda zengin bir aileden gelen Kemal, daha yoksul kuzeni Füsun\'a âşık olur. Yıllarca Füsun\'un ailesinin evine gider ve her ziyarette Füsun\'a dokunmuş küçük eşyaları toplar: bir küpe teki, sarı ayakkabılar, sigara izmaritleri. Romanda bu ev, Füsun\'un ailesiyle yaşadığı ev.\n\n'
+        'Pamuk müzeyle romanı birlikte tasarladı. 1990\'ların ortasında eşya toplamaya başladı. Kendi sözleriyle amacı, "kurmaca bir hikâyenin gerçek eşyalarını bir müzede toplayıp sergilemek ve bu eşyalara dayanan bir roman yazmak"tı. Eşyaların bir kısmı aile ve dostlarından, bir kısmı İstanbul\'dan ve dünyanın başka yerlerinden geldi. Pamuk hangi eşyaların kendi hayatıyla bağlantılı olduğunu söylemiyor: "Burası Orhan Pamuk\'un müzesi değil" diyor.\n\n'
+        'Roman 2008\'de yayımlandı, müze Nisan 2012\'de açıldı. Bir romanın kurmaca evreninden yola çıkılarak kurulan ilk müze olarak anılıyor. 2014\'te Avrupa Yılın Müzesi Ödülü\'nü kazandı.\n\n'
+        'İçeride romanın 83 bölümünün her biri için bir vitrin var. En çok konuşulan vitrinde, her birini Füsun\'un içtiği 4213 sigara izmariti duruyor. Tuzluklar, eski İstanbul sokaklarının haritaları ve resimleri de var. Toplam bin parçadan fazla eşya, dört kata yayılmış.\n\n'
+        'Bir sürpriz: Pamuk romanın içine bu müzeye bir giriş bileti koydu. Türkçe kaynaklara göre bilet ve müzenin haritası kitabın 574. sayfasında. Pamuk\'a göre roman müzeyi gezmeden de, müze romanı okumadan da anlaşılabilir.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Masumiyet Müzesi (müze)',
+        'https://tr.wikipedia.org/wiki/Masumiyet_M%C3%BCzesi_%28m%C3%BCze%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: The Museum of Innocence (museum)',
+        'https://en.wikipedia.org/wiki/The_Museum_of_Innocence_%28museum%29',
+      ),
+    ],
+  ),
+  'osm-w698165879': UzunHikaye(
+    metin:
+        'Şişli\'de, Halaskârgazi Caddesi\'nde, üç katlı bir ev var. Mustafa Kemal, Samsun\'a gitmeden önceki aylarda bu evde oturdu.\n\n'
+        'Birinci Dünya Savaşı bitince Mustafa Kemal Suriye cephesinden ayrıldı ve 13 Kasım 1918\'de, işgal altındaki İstanbul\'a geldi. Bir süre Pera Palas\'ta kaldı, sonra dostu Salih Fansa\'nın Beyoğlu\'ndaki evinde misafir oldu. Bu arada Şişli\'de, Osep Kasabyan\'ın 1908\'de yaptırdığı bu üç katlı evi kiraladı.\n\n'
+        'Akaretler\'de oturan annesi Zübeyde Hanım\'ı ve kız kardeşi Makbule\'yi yanına aldı. Onlar üst katta, kendisi orta katta, yaveri alt katta kaldı. İngilizce kaynaklar evlatlığı Abdurrahim\'in de burada yaşadığını yazıyor. İşgal günlerinde Mustafa Kemal arkadaşlarıyla bu evde sık sık toplandı. 16 Mayıs 1919\'a, yani Bandırma Vapuru\'yla Samsun\'a doğru yola çıktığı güne kadar bu evde oturdu.\n\n'
+        'Mustafa Kemal Ankara\'ya yerleşince ailesini yanına aldı. Ev 1924\'te Hasan Tahsin Uzer tarafından satın alındı ve Atatürk\'ün burada oturduğunu gösteren bir tabela kondu. İstanbul Belediyesi binayı sonra Uzer\'den satın aldı ve Atatürk\'le ilgili eşya ve belgeleri burada toplamaya başladı. Ev 15 Haziran 1942\'de Atatürk İnkılabı Müzesi olarak açıldı. 1981\'de, Atatürk\'ün 100. doğum yılı yaklaşırken, kapı tokmaklarından camlara kadar 1910\'ların üslubuna uygun biçimde onarıldı.\n\n'
+        'Müzede onun hayatı doğumundan ölümüne kadar fotoğraflar, belgeler ve eşyalarla anlatılıyor. Sivas Kongresi\'nde giydiği jaketatayı, 1918\'de Karlsbad\'da aldığı ceketi, kalpağını ve potinlerini görebilirsiniz. Ressam İbrahim Çallı\'nın, Nikolaos Trikupis\'in kılıcını teslim edişini gösteren tablosu müzenin önemli eserlerinden biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Atatürk Müzesi (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Atat%C3%BCrk_M%C3%BCzesi_%28%C4%B0stanbul%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Atatürk Museum, Şişli',
+        'https://en.wikipedia.org/wiki/Atat%C3%BCrk_Museum%2C_%C5%9Ei%C5%9Fli',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
