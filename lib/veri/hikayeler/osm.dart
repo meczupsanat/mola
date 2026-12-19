@@ -4264,6 +4264,59 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1377881422': UzunHikaye(
+    metin:
+        'Cankurtaran\'da, Topkapı Sarayı surlarının dışında, bugünkü Kennedy Caddesi üzerinde, bir zamanlar küçük bir mescit vardı: Yedekçiler Mescidi. Bugün burası, kaybolmuş bir yapının yeniden doğmaya çalıştığı bir yer.\n\n'
+        'Mescit, Sultan II. Süleyman döneminde, Bostancılar Hastanesi\'nin bir parçası olarak yapıldı.\n\n'
+        'Kâgir olarak yapılan mescidin üstü kiremit çatıyla örtülüydü ve tek minaresi vardı.\n\n'
+        'Ama mescidin 20. yüzyılı zor geçti. 1930\'larda terk edildi. 1940\'larda minaresiyle birlikte büyük ölçüde yıkıldı. Geriye kalan harap bölümler de Kennedy Caddesi yapılırken tamamen ortadan kaldırıldı.\n\n'
+        'Hikâye burada bitmiyor. 2026\'da başlayan inşaatla, mescit tarihî haritalar ve fotoğraflar temel alınarak yeniden yapılıyor. Yani yok olmuş bir yapı, eski fotoğraflardan yola çıkılarak yeniden ayağa kaldırılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yedekçiler Mescidi',
+        'https://tr.wikipedia.org/wiki/Yedek%C3%A7iler_Mescidi',
+      ),
+    ],
+  ),
+  'osm-w421026097': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Yeldeğirmeni semtinde, eski Yeldeğirmeni Polis Karakolu\'nun yanında bir cami var: Rasim Paşa Camii. Hikâyesi bir eşin yaptırdığı hayırla başlıyor.\n\n'
+        'Camiyi 1902\'de, II. Abdülhamid\'in Bahriye Nazırı Rasim Paşa adına, eşi İkbal Hanım yaptırdı. Cami, II. Mahmud döneminde, 1835-1836\'da Yeldeğirmeni\'ne yapılmış ama harap olmuş bir mescidin yerine kuruldu.\n\n'
+        'Semtin adının da bir hikâyesi var ve bu cami o hikâyenin içinde duruyor. Caminin bulunduğu yer, I. Abdülhamid döneminde, semte adını veren yel değirmenlerinin bulunduğu yerlerden biriydi. Yani bugün caminin durduğu yerde, bir zamanlar rüzgârla dönen değirmenler vardı.\n\n'
+        'Cami kâgir duvarlı, ahşap çatılı; minaresi de kâgir. Bugün Kadıköy\'ün Kentsel ve Tarihi Sit Alanı içinde kalıyor ve 2012\'de onarıldı. Yeldeğirmeni\'nin eski sokaklarında yürürken, semtin adını veren değirmenlerin hatırasını taşıyan bir durak.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rasim Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Rasim_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w1202927901': UzunHikaye(
+    metin:
+        'Ayvansaray\'da, Ayvansaray Kuyusu Sokağı\'nda, dört yüz elli yılı aşkın bir çeşme duruyor: İskender Bey Çeşmesi, öbür adıyla İskender Paşa Çeşmesi. Onu, Kanlıca Camii\'nde türbesi bulunan İskender Bey yaptırdı.\n\n'
+        'Çeşme 1567 ya da 1568\'de yapıldı. Daha sonra yanına Korucu, yani Ayvansaray Mescidi de yapıldı; ama mescit bugüne ulaşmadı. Yani çeşme, yanındaki mescitten daha uzun yaşadı.\n\n'
+        'Klasik üsluptaki çeşme kesme küfeki taşından yapılmış; ayna taşı düz mermer. Eski fotoğraflarda üzerinde görülen kitabe bugün yerinde değil.\n\n'
+        'Bu çeşmenin güzel bir yeniden doğuş hikâyesi var. 2023\'te yapılan onarımdan sonra teknesi yerine kondu ve suyu yeniden akmaya başladı. Yani yüzyıllar sonra, Ayvansaray\'ın bu sokağında yeniden su akıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İskender Bey Çeşmesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0skender_Bey_%C3%87e%C5%9Fmesi',
+      ),
+    ],
+  ),
+  'osm-n6271794608': UzunHikaye(
+    metin:
+        'Beyoğlu\'nda, Haliç\'in kuzeyinde, Şair Ziya Paşa Caddesi üzerinde bir sinagog var: İtalyan Sinagogu. "Kal de los Frankos" adıyla da biliniyor.\n\n'
+        'Sinagogu, İstanbul\'un İtalyan Yahudi cemaati, resmî adıyla Comunità Israelitico-Italiana di Istanbul, 19. yüzyılda kurdu. Sinagogun adı da bu cemaatten geliyor.\n\n'
+        'Bugün gördüğün bina ise ilk sinagog değil. 1931\'de özgün bina yıkıldı ve yerine Neogotik üslupta yeni bir sinagog yapıldı. Yani bugünkü yapı yaklaşık yüz yıllık; arkasında ise bir önceki yüzyılda başlayan bir cemaat geçmişi var.\n\n'
+        'İngilizce kaynağa göre sinagog bugün de bir cemaatin ibadet yeri olarak yaşıyor. Şair Ziya Paşa Caddesi\'nden geçerken, Neogotik üslubuyla bu yapı, İstanbul\'daki İtalyan Yahudi cemaatinin hatırasını taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Italian Synagogue (Istanbul)',
+        'https://en.wikipedia.org/wiki/Italian_Synagogue_%28Istanbul%29',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
