@@ -126,6 +126,79 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1463718217': UzunHikaye(
+    metin:
+        'Şişli\'deki Abide-i Hürriyet\'in arkasında, 1908 devriminin kahramanlarından birinin mezarı var: Ohrili Eyüp Sabri, soyadı kanunundan sonraki adıyla Eyüp Sabri Akgöl. "Akgöl" soyadının kelime anlamı "beyaz göl".\n\n'
+        'Eyüp Sabri 1876\'da Ohri\'de, bugünkü Kuzey Makedonya\'da doğdu. Arnavut asıllıydı; ana dili Arnavutça\'nın yanında Türkçe de konuşuyordu. 1894\'te Harp Okulu\'nu bitirdi ve Balkanlar\'daki çete savaşlarına katıldı. Enver Bey onu İttihat ve Terakki hareketine kazandırdı.\n\n'
+        'Temmuz 1908\'de Resneli Niyazi Bey, Sultan II. Abdülhamid\'in yönetimine karşı çıkıp adamlarıyla dağa çıktı ve 1876 anayasasının yeniden yürürlüğe konmasını istedi. Onun örneğiyle Eyüp Sabri de Ohri\'de, Enver Bey de Tikveş\'te dağa çıktı. 23 Temmuz 1908\'de Eyüp Sabri, Niyazi Bey\'in birlikleriyle birlikte Manastır\'daki karargâhı basıp Müşir Tatar Osman Paşa\'yı kaçırdı ve Ohri\'ye götürdü. Ertesi gün padişah anayasayı yeniden yürürlüğe koydu ve II. Meşrutiyet ilan edildi. Eyüp Sabri, Niyazi ve Enver ile birlikte halk arasında "Hürriyet Kahramanı" olarak anıldı.\n\n'
+        '1909\'da 31 Mart Olayı\'nı bastırmak için İstanbul\'a gelen Hareket Ordusu\'nda yer aldı. 1910\'da ordudan istifa etti. 1914\'te görevle gönderildiği Rumeli\'de Fransızlar tarafından tutuklanıp Malta\'ya götürüldü. Dönünce Eskişehir\'e yerleşti ve Birinci TBMM\'ye Eskişehir milletvekili olarak girdi. Çocuk Esirgeme Kurumu\'nun kurucuları arasında yer aldı. 1926\'da İzmir Suikastı davasında yargılandı ama suçsuz bulundu. 1935-1950 arasında Çorum ve Erzurum milletvekili olarak yeniden Meclis\'te bulundu.\n\n'
+        'Anılarını "Bir Esirin Hatıraları" adıyla yayımladı. "Gaziantep\'te İngiliz Tecavüzünün Başlangıcı" başlıklı bir kitabı da var. 16 Ağustos 1950\'de İstanbul\'da öldü ve Abide-i Hürriyet\'in arkasında, Atıf Kamçıl\'ın mezarının yanına gömüldü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Eyüp Sabri Akgöl',
+        'https://tr.wikipedia.org/wiki/Ey%C3%BCp_Sabri_Akg%C3%B6l',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Eyüp Sabri Akgöl',
+        'https://en.wikipedia.org/wiki/Ey%C3%BCp_Sabri_Akg%C3%B6l',
+      ),
+    ],
+  ),
+  'osm-w309046224': UzunHikaye(
+    metin:
+        'Balat\'ta, Ayvansaray\'daki Kamış Sokağı\'nda, İstanbul\'un ayazması olan nadir Ermeni kiliselerinden biri duruyor: Surp Hıreşdagabed, yani Kutsal Başmelek Kilisesi.\n\n'
+        'Kilisenin ayazması olmasının sebebi geçmişinde saklı. Bu yerde 9. yüzyıldan kalma, Ayia Strati adında bir Rum kilisesi vardı. Ayazma geleneği Ortodoks Rumlara ait olduğu için ayazmalar yalnızca Rum geçmişi olan Ermeni kiliselerinde görülür. Rum kilisesi 17. yüzyılın başında terk edilince Ermeni cemaati onu kullanmak için başvurdu ve 1627\'de Sultan IV. Murad\'ın fermanıyla kilise Ermenilere verildi.\n\n'
+        'Kilise defalarca yandı ve yeniden yapıldı. 1628\'de onarılıp ibadete açıldı. 1692\'deki yangında büyük hasar gördü. 1729\'daki büyük Balat yangınında tamamen yandı ve 1730\'da ahşap olarak yeniden yapıldı. Zamanla eskiyince 1831\'de II. Mahmud\'un fermanıyla beşinci kez, bu sefer taştan inşa edilmeye başlandı ve 1835\'te açıldı. 2005 ve 2012\'de kapsamlı restorasyonlar gördü.\n\n'
+        'Kilisenin en ilginç yeri bodrumdaki Surp Ardem Ayazması. 1830\'lardaki inşaatın temel kazısında, 362\'de ölen Antakyalı Aziz Artemios\'un kemikleri bulundu ve kilisenin bodrumuna gömüldü. 2006\'daki ayazma restorasyonunda Aziz Artemios ve Azize Peprone\'nin kemiklerine yeniden ulaşıldı; bugün cam bir mahfazada sergileniyor. Ayazmada bir de antik bir mezar taşı var: Helenistik-Roma döneminden, genç bir kadınla iki küçük çocuğu gösteren bir stel. Bir çalışmaya göre figürler Meryem Ana\'ya benzediği için bu taş bir ikona gibi kullanılmış olabilir.\n\n'
+        'Ayazmaya inen koridorun kapısına da bakın. Demir kabartmalı dört panelden oluşan bu kapının üç panelinde İsa\'nın tapınaktaki satıcıları kovması, dördüncüsünde ise Aziz Yorgi\'nin ejderhayı öldürüp prensesi kurtarması anlatılıyor; altında Almanca bir yazı var.\n\n'
+        'Ana sunakta Meryem Ana ve İsa tablosu duruyor. Apsisin kemerinde Ermenice "Adiller sonsuza dek yaşayacak" yazıyor. Kilisenin karşısında, bugün terk edilmiş eski Balat Khorenyan Ermeni Okulu var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Hıreşdagabed Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_H%C4%B1re%C5%9Fdagabed_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w498861861': UzunHikaye(
+    metin:
+        'Beşiktaş ile Ortaköy arasında, Boğaz\'ın kıyısında mermer cepheli bir saray uzanıyor. Çırağan Sarayı\'nın adı, Farsça "ışıklar" anlamına gelen "çerağan" kelimesinden geliyor.\n\n'
+        'Bu adın kaynağı Lale Devri\'nin eğlenceleri. 17. yüzyılda burası "Kazancıoğlu Bahçeleri" diye bilinirdi. Sultan III. Ahmed bu araziyi sadrazamı Nevşehirli Damat İbrahim Paşa\'ya hediye etti. İbrahim Paşa burada eşi Fatma Sultan için bir yalı yaptırdı ve "Çırağan Şenlikleri" denen meşaleli şenlikler düzenletti. Alan bu ışıklar yüzünden "Çırağan" diye anılmaya başladı.\n\n'
+        '1834\'te II. Mahmud yalıyı yıktırıp yeni bir saray yaptırdı. Abdülmecid 1857\'de onu da yıktırıp Batı tarzında bir saray planladı, ama para sıkıntısı ve ölümü yüzünden iş yarım kaldı. Bugünkü sarayı Sultan Abdülaziz tamamlattı; inşaat 1863\'te başladı; kaynaklar bitiş için 1867 ile 1872 arasında farklı tarihler veriyor. Kaynaklar yapımı Balyan ailesine bağlıyor: İngilizce kaynaklara göre Nigoğos Balyan tasarladı, oğulları Sarkis ve Hagop Balyan yaptı; Türkçe kaynaklar müteahhit olarak Sarkis Balyan ile ortağı Kirkor Narsisyan\'ı anıyor. Saray, Osmanlı padişahlarının atalarının sarayları yerine kendi saraylarını yaptırdığı geleneğin son örneği.\n\n'
+        'Sarayın kapıları ünlüydü. Kapılardan biri bin altın değerindeydi. II. Abdülhamid bu kapılardan birini, çok beğenen dostu Alman İmparatoru II. Wilhelm\'e hediye etti. Dünyanın her yerinden mermer, porfir ve sedef getirildi; yalnızca kıyı duvarı için 400.000 Osmanlı lirası harcandı.\n\n'
+        'Sarayın talihi ise kötü oldu. Halk arasında, Beşiktaş Mevlevihanesi\'nin yıkılıp arsasının saraya katılmasının uğursuzluk getireceği söylenirdi. 1876\'da tahta çıkan V. Murad yalnızca 93 gün tahtta kaldı; akıl sağlığı gerekçesiyle tahttan indirildi ve 1904\'teki ölümüne kadar Çırağan\'da göz hapsinde yaşadı.\n\n'
+        '1909\'da saray Osmanlı Meclis-i Mebusanı\'na verildi. İki ay sonra, 19 Ocak 1910\'da çatıdaki bir kalorifer bacasından çıkan yangınla beş saatte yandı; yalnızca dış duvarları kaldı. Değerli antikalar, II. Abdülhamid\'in özel koleksiyonu ve V. Murad\'ın kütüphanesi kül oldu.\n\n'
+        'Harabe uzun yıllar boş kaldı. Bahçesi "Şeref Stadı" adıyla Beşiktaş\'ın futbol sahası oldu. 1987\'de bir Japon şirketi sarayı aldı ve onardı. Bahçesindeki modern otel 1990\'da, onarılan saray 1992\'de açıldı. Bugün lüks bir otelin parçası.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çırağan Sarayı',
+        'https://tr.wikipedia.org/wiki/%C3%87%C4%B1ra%C4%9Fan_Saray%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Çırağan Palace',
+        'https://en.wikipedia.org/wiki/%C3%87%C4%B1ra%C4%9Fan_Palace',
+      ),
+    ],
+  ),
+  'osm-w111002508': UzunHikaye(
+    metin:
+        'Çemberlitaş\'ta, Yeniçeriler Caddesi\'nde, Kapalıçarşı\'nın girişine ve Çemberlitaş sütununa birkaç adım mesafede, fetihten sonraki İstanbul\'un en eski camilerinden biri duruyor: Gazi Atik Ali Paşa Camii.\n\n'
+        'Caminin yeri bile tarihli. Burası Bizans döneminde, I. Konstantin\'in diktirdiği sütunun bulunduğu Konstantin Forumu\'nun sınırları içindeydi.\n\n'
+        'Camiyi yaptıran Atik Ali Paşa aslen Bosnalıydı. "Hadım", "Eski" ve "Şehit" lakaplarıyla anıldı. İki kez sadrazam oldu ve 1511\'de Şah Kulu İsyanı\'nı bastırırken öldü. Cami 1496\'da başladı, 1497\'de, II. Bayezid döneminde bitti. Caminin özgün bir kitabesi yok; kapının üzerindeki 1896 tarihli kitabenin köşesine sonradan eklenen 1496 sayısı inşa yılı kabul ediliyor.\n\n'
+        'Caminin bir sürü adı var: Sedefçiler, Eski Ali Paşa, Çemberlitaş, Dikilitaş, Vezirhanı ve Sandıkçılar Camii.\n\n'
+        'Külliye bir zamanlar cami, medrese, imaret, hankah ve kervansaraydan oluşuyordu. Bugün yalnızca camiyle medrese kaldı; medresenin bir kısmı da Divanyolu Caddesi açılırken kesildi. Kervansarayın, elçilerin konakladığı "Elçi Hanı" olduğu düşünülüyor. 1865 Hocapaşa yangınında harap olan han, 1880\'e doğru tamamen ortadan kalktı.\n\n'
+        'Cami depremlerle sınandı. 1648 depreminde kubbesi tamamen, minaresi şerefesine kadar yıkıldı. Sonraki depremlerden ve yangınlardan sonra da onarıldı.\n\n'
+        'Girişe bakın: beş kubbeli son cemaat yerinin altı sütunundan dördü mermer, ikisi porfir. Kapının önündeki kubbe ötekilerden yüksek ve içi baştan başa kabartma süslemeyle kaplı. Caminin doğu ve batı yanlarındaki hazirelerde, ana yol üzerinde olduğu için birçok tanınmış kişi gömülü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gazi Atik Ali Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Gazi_Atik_Ali_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Gazi Atik Ali Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Gazi_Atik_Ali_Pasha_Mosque',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
