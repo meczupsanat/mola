@@ -2488,6 +2488,75 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w165517351': UzunHikaye(
+    metin:
+        'Galata Kulesi\'nin yakınındaki Aşkenaz Sinagogu, İstanbul\'da bugün ziyarete ve ibadete açık tek Aşkenaz sinagogu. Avusturya-Macaristan\'dan Osmanlı topraklarına yerleşen Aşkenaz Yahudileri onu 1900\'de kurdu.\n\n'
+        'Bu toprağın sinagogla bağı daha da eski. İngilizce kaynağa göre bugünkü sinagogun yerinde, 1831\'de yapılan ve Avusturya Tapınağı diye bilinen bir sinagog vardı. 19. yüzyılda Aşkenaz cemaatinin buluşma yeriydi, ama 1866\'daki büyük bir yangında yok oldu. Bugünkü sinagog onun yerinde duruyor.\n\n'
+        'Aşkenazlar bugün Türkiye\'deki Yahudi nüfusunun yaklaşık yüzde 4\'ünü oluşturuyor. Kurdukları üç sinagogdan ayakta kalan tek sinagog bu.\n\n'
+        'İçerisi büyük bir avizenin aydınlattığı tek bir açık salon; bölümleri merdivenler birbirine bağlıyor. Mimari, Avrupa sinagoglarını örnek alıyor ve pencerelerde süslü vitraylar var.\n\n'
+        'Sinagogun hafızasında önemli isimler var. Bir Yahudi kuruluşu olan B\'nai B\'rith\'in de kurucusu olan Dr. David Marcus, 1938\'deki ölümüne kadar sinagogun ruhani lideriydi. 2003\'ten beri sinagogun hahamı Mendy Chitrik; kendisi İslam Ülkelerindeki Hahamlar Birliği\'nin de başkanı.\n\n'
+        'Sinagog hafta içi sabah dualarında ve cumartesi sabahı Şabat ayininde açık. Düğünler, bar mitsvalar ve öbür dinî törenler burada Aşkenaz geleneğine göre yapılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Aşkenaz Sinagogu',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_A%C5%9Fkenaz_Sinagogu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ashkenazi Synagogue of Istanbul',
+        'https://en.wikipedia.org/wiki/Ashkenazi_Synagogue_of_Istanbul',
+      ),
+    ],
+  ),
+  'osm-w499172486': UzunHikaye(
+    metin:
+        'Üsküdar\'da, tarihî Karacaahmet Mezarlığı\'nın girişlerinden birinde, üç yanı camla çevrili modern bir cami duruyor: Şakirin Camii. 7 Mayıs 2009\'da açıldı ve adı Arapçada "şükredenler, minnettar olanlar" anlamına geliyor.\n\n'
+        'Caminin hikâyesi bir aile yasıyla başlıyor. Semiha Şakir öldükten sonra Karacaahmet Mezarlığı\'na gömüldü. Çocukları, mezarlıktaki eski caminin yetersiz olduğunu düşündü ve anne babaları İbrahim ve Semiha Şakir\'in anısına yeni bir cami yaptırmaya karar verdi. İstanbul Büyükşehir Belediyesi\'nin verdiği arazide, Semiha Şakir Vakfı aracılığıyla cami 2005-2009 arasında yapıldı.\n\n'
+        'Mimarı, Ankara\'daki Kocatepe Camii ile tanınan Hüsrev Tayla. İç tasarımını ise Semiha Şakir\'in yeğeninin kızı olan mimar Zeynep Fadıllıoğlu yaptı. Cami bu yüzden "bir kadın tarafından tasarlanan ilk cami" diye tanıtıldı; ama Türkçe kaynak, caminin mimarının Tayla olduğunu, Fadıllıoğlu\'nun iç mimariyi yaptığını özellikle vurguluyor.\n\n'
+        'İçerideki her parçanın bir tasarımcısı var. Kubbe alüminyum kompozitten; içindeki hat yazılarını Semih İrteş yazdı. Üç yandaki büyük pencereleri Orhan Koçan, akrilik minberi Tayfun Erdoğmuş tasarladı. Süslemeler Selçuklu sanatından esinleniyor. En dikkat çekeni, Nahide Büyükkaymakçı\'nın su damlası biçimli cam kürelerden yaptığı büyük, asimetrik avize; İngilizce kaynağa göre bu avize, Allah\'ın nurunun ibadet edenlerin üzerine yağmur gibi yağması duasını yansıtıyor. Kadınlar bölümü avizeyi rahatça görecek biçimde tasarlandı. Avludaki çeşmeyi William Pye tasarladı.\n\n'
+        'Cami 3.000 metrekarelik bir zemine kurulu ve 500 kişi alıyor; her biri 35 metre yüksekliğinde iki minaresi var. Altında bir otopark ve bir sergi alanı bulunuyor. Gazete haberlerine göre Türkiye\'nin en karbon nötr camisi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şakirin Camii',
+        'https://tr.wikipedia.org/wiki/%C5%9Eakirin_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Şakirin Mosque',
+        'https://en.wikipedia.org/wiki/%C5%9Eakirin_Mosque',
+      ),
+    ],
+  ),
+  'osm-w516901046': UzunHikaye(
+    metin:
+        'Sarıyer\'de, Kemerburgaz-Bahçeköy yolu üzerinde, Belgrad Ormanı\'nın güneydoğu ucunda, ağaçların ve odunsu bitkilerin sergilendiği büyük bir bahçe var: Atatürk Arboretumu. 296 hektarlık alanı Orman Genel Müdürlüğü\'ne ait; İstanbul Üniversitesi Orman Fakültesi de yönetimin bilimsel ortağı.\n\n'
+        'Arboretum fikri 1949\'da doğdu. Orman Fakültesi\'nden Prof. Hayrettin Kayacık, Orman Genel Müdürlüğü\'ne bir arboretum kurulmasını önerdi; başlangıçta 38 hektarlık bir alan düşünüldü. Projeyi hazırlamak için Sorbonne Üniversitesi Botanik Bahçesi\'nin müfettişlerinden Camille Guinet İstanbul\'a davet edildi ve 1959-1961 arasında arboretumun yol ağını planladı. Para yetmediği için iş uzun sürdü; dikimler 1982\'ye kadar devam etti. Arboretum 12 Temmuz 1982\'de açıldı ve Atatürk\'ün doğumunun 100. yılı onuruna onun adını aldı.\n\n'
+        'Burası hem bir gezi yeri hem de bir araştırma alanı. Asıl amacı, orman fakültesinin öğretim üyelerine ve öğrencilerine, orman mühendislerine, peyzaj mimarlarına ve bilim insanlarına araştırma imkânı sunmak; ama doğa severler için de açık. Arboretumda Veymut çamı, Apaçi çamı, mamut ağacı, ak ladin, mavi ladin, İspanya göknarı, Uludağ göknarı ve Japon çamı gibi türler var.\n\n'
+        'İçinde tarihî parçalar da bulunuyor: 1818\'de yapılan Kirazlı Bent ve 1916\'da kurulan bir fidanlık. Göletler, yürüyüş yolları, gözlem kuleleri ve bir müze ile eğitim merkezi de arboretumun bölümleri arasında.\n\n'
+        '2019\'da arboretumu da içine alan bir projeyle burada konferans salonu ve sosyal tesisleri olan bir "Tabiat Bilimleri Bahçesi" kurulacağı duyuruldu. Buna karşı, arboretumun bugünkü hâlinin türleri görmek ve araştırmak için değerli olduğu, yapılaşmanın bu imkânları kısıtlayacağı eleştirisi dile getirildi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Atatürk Arboretumu',
+        'https://tr.wikipedia.org/wiki/Atat%C3%BCrk_Arboretumu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Atatürk Arboretum',
+        'https://en.wikipedia.org/wiki/Atat%C3%BCrk_Arboretum',
+      ),
+    ],
+  ),
+  'osm-w201141056': UzunHikaye(
+    metin:
+        'Fatih\'te, Horhor Caddesi ile Halit Ağa Sokağı\'nın köşesinde, kırmızı tuğla minaresiyle hemen fark edilen bir yapı var: Kızıl Minare Camii. Öbür adı Kiremitçibaşı Camii. Aslında yan yana iki yapı: kubbeli bir cami ve onun sağında, ondan daha alçak, ahşap bir mescit. Kırmızı tuğlalı, şerefeden yukarısı kısa kalmış minare bu ikisinin arasında duruyor.\n\n'
+        'Mescidin girişindeki levhaya göre yapıyı 1521\'de Mehmet bin İlyas yaptırdı. 1718\'deki Unkapanı yangını bu semte kadar yayıldı ve mescidi yok etti. Sonra Halil Ağa adında biri onu yeniden yaptırdı. 1965\'te mahalle halkı büyük bir onarım yaptırdı ve yapı caddeye doğru genişletildi.\n\n'
+        'Bu caminin en ilginç özelliği minaresi. Kaynağa göre burası, İstanbul\'da hatta Türkiye\'de minare kaidesinin cami içinde kaldığı tek cami.\n\n'
+        'Mescit, alçak tavanlı bir girişin ardından kıbleye doğru uzanan dikdörtgen bir salondan oluşuyor. Ortada mermer mihrap, sağda ahşap minber, solda ahşap kürsü var; girişin üstünde kadınlar balkonu bulunuyor. Sol duvardaki bir kapı eski camiye açılıyor ve oradan caminin içi görülebiliyor.\n\n'
+        'Kubbeli cami bölümü 7,65 x 11,60 metre ölçülerinde, kâgir bir yapı. İç duvarları boydan boya çinilerle kaplı. Uzun süre kullanılmayan bu bölüm Mayıs 2008\'de yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kızıl Minare Camii',
+        'https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l_Minare_Camii',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
