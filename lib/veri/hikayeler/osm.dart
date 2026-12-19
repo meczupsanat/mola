@@ -2161,6 +2161,73 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1087432624': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Osmanağa Mahallesi\'nde, Yoğurtçu Parkı yakınında, eski bir köşkün görünümünde bir sinema evi var: Sinematek/Sinema Evi. 2021\'in sonunda açıldı; içinde 160 kişilik bir sinema salonu, film arşivi, kitaplık, sergi ve film izleme alanları bulunuyor.\n\n'
+        'Hikâyesi 1965\'te kurulan Türk Sinematek Derneği\'ne uzanıyor. Derneğin 50. yılı için 2016\'da, Türkiye\'de ve Fransa\'da sinematek çalışmalarında görev almış Jak Şalom\'un fikriyle "Sinematek Yaşıyor! 50. yılda, 50 film, 50 sunum" adlı bir etkinlik düzenlendi. Etkinliği Kadıköy Belediyesi, Boğaziçi Üniversitesi Mithat Alam Film Merkezi ve Pera Müzesi küçük bir gönüllü ekiple birlikte yürüttü. Ocak 2017\'de bitince, gösterimlerin sürmesi için Kadıköy\'de kalıcı bir yer ayrılması gündeme geldi.\n\n'
+        'Bina da başlı başına bir geri dönüş hikâyesi. Burada 19. yüzyılın sonunda Celalettin ve Şadiye Erk\'in yaptırdığı bir köşk vardı; 1980\'lerde yıktırıldı. Köşk aslına uygun olarak yeniden yapıldı, eskiden limonluğun bulunduğu bölüme de binanın modern kısmı eklendi. İnşaat 2018-2019\'da bitti, ama salgın yüzünden açılış ertelendi. İlk toplu gösterimler 2019\'da Kadıköy Sineması\'nda yapıldı. Kendi binasındaki ilk gösterimler 13 Kasım 2021\'de, 1920\'lerin Alman Dışavurumcu sinemasını ele alan bir programla başladı.\n\n'
+        'Bina, mimari projesiyle Marmara Belediyeler Birliği\'nin Altın Karınca Ödülleri\'nde ve Tarihi Kentler Birliği\'nin miras koruma yarışmasında ödül aldı. Ekibe ayrıca 54. SİYAD Ödül Töreni\'nde Emek Ödülü verilmesine karar verildi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sinematek/Sinema Evi',
+        'https://tr.wikipedia.org/wiki/Sinematek/Sinema_Evi',
+      ),
+    ],
+  ),
+  'osm-n9062385906': UzunHikaye(
+    metin:
+        'Falih Rıfkı Atay Tabiat Parkı, Sarıyer\'de, Bahçeköy\'ün 7 kilometre kuzeybatısında, Belgrad Ormanı\'nın içindeki dokuz tabiat parkından biri. 16,33 hektarlık park 2011\'de kuruldu ve adını gazeteci, yazar ve siyasetçi Falih Rıfkı Atay\'dan (1894-1971) aldı. Hemen yanında Neşet Suyu Tabiat Parkı var.\n\n'
+        'Parkın geçmişinde bir sürgün hikâyesi var. 1521\'de Kanuni Sultan Süleyman Belgrad\'ı kuşattığında esir alınan Sırplar İstanbul\'a getirildi ve bugünkü park sınırları içinde kalan bir köye yerleştirildi. Parkta, Kasım 1999\'da kültür varlığı olarak tescil edilmiş bir kilisenin kalıntıları hâlâ duruyor.\n\n'
+        'Ormanın ağaçları ağırlıkla meşe ve gürgen. Aralarında sapsız meşe ve kasnak meşesi, daha seyrek olarak gümüş ıhlamur ve doğu kayını var. Çalılar arasında böğürtlen, tavşanmemesi, funda ve defne; çiçekler arasında yabani çilek, kedinanesi ve saparna yetişiyor.\n\n'
+        'Parkta kirpi, sincap, kaplumbağa, saksağan, karga, ağaçkakan, serçe ve ispinoz görülüyor. Parkın yakınında bir geyik üretme istasyonu da bulunuyor.\n\n'
+        'Park; yürüyüş, bisiklet ve piknik için açık. İngilizce kaynağa göre çocuk oyun alanları ve bir açık hava restoranı var; ziyaretçilerden ve araçlardan giriş ücreti alınıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Falih Rıfkı Atay Tabiat Parkı',
+        'https://tr.wikipedia.org/wiki/Falih_R%C4%B1fk%C4%B1_Atay_Tabiat_Park%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Falih Rıfkı Atay Nature Park',
+        'https://en.wikipedia.org/wiki/Falih_R%C4%B1fk%C4%B1_Atay_Nature_Park',
+      ),
+    ],
+  ),
+  'osm-n768706518': UzunHikaye(
+    metin:
+        'Karaköy\'deki Neve Şalom Sinagogu, İstanbul\'un en büyük sinagogu. Adı İbranicede "Barış Vahası" ya da "Barış Vadisi" anlamına geliyor.\n\n'
+        'Sinagog, 1930\'ların sonunda eski Galata semtinde artan Yahudi nüfusuna yer açmak için yapıldı. Bunun için 1949\'da bir Yahudi ilkokulu yıkıldı ve sinagog onun yerine kuruldu. Mimarları iki genç Türk Musevisi, Elyo Ventura ve Bernar Motola\'ydı. Açılış, Pazar, 25 Mart 1951\'de, İbrani takvimiyle 17 Adar 5711\'de, dönemin Türkiye Hahambaşısı Rav Rafael David Saban\'ın katılımıyla yapıldı.\n\n'
+        'Neve Şalom, İstanbul\'daki merkezî ve en büyük Sefarad sinagogu. Şehrin birçok sinagogundan farklı olarak çok canlı: Şabat ayinleri, düğünler, cenazeler, bar mitsvalar, sünnetler ve dinî bayramlar burada yapılıyor.\n\n'
+        'Bu binanın acı bir hafızası da var. Sinagog üç kez saldırıya uğradı. 6 Eylül 1986\'da bir Şabat ayini sırasında silahlı saldırganlar ateş açtı ve 22 kişi hayatını kaybetti. 1 Mart 1992\'de bir bombalı saldırı oldu, ama hasar ya da kayıp olmadı. Kasım 2003\'te ise İstanbul\'da o hafta yapılan dört bombalı araç saldırısından biri sinagogu hedef aldı; tarih Türkçe kaynakta 15, İngilizce kaynakta 16 Kasım olarak geçiyor.\n\n'
+        'Sinagog bugün de cemaatin en canlı buluşma yerlerinden biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Neve Şalom Sinagogu',
+        'https://tr.wikipedia.org/wiki/Neve_%C5%9Ealom_Sinagogu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Neve Shalom Synagogue',
+        'https://en.wikipedia.org/wiki/Neve_Shalom_Synagogue',
+      ),
+    ],
+  ),
+  'osm-w766654075': UzunHikaye(
+    metin:
+        'İTÜ\'nün Ayazağa Kampüsü\'ndeki Abdülhakim Sancak Camii, ya da İTÜ Camii, 7 Eylül 2019\'da açıldı. Kampüsün içinde olduğu için camiye girmek için İTÜ\'ye girmek gerekiyor; cami öğrencilerin, öğretim üyelerinin ve çalışanların kullanımı için yapıldı.\n\n'
+        'Caminin en dikkat çeken parçası minaresi. 39 metre yüksekliğindeki tek minare, bir üniversitenin parçası olduğunu vurgulamak için kalem biçiminde yapıldı.\n\n'
+        'Yapı modern ve alışılmadık bir üslupta. Dış cephede ağırlıkla beyaz mermer ve cam kullanıldı; dış merdivenler tamamen siyah mermer. Merdivenlerin yanında rampalar da var. Cami üç katlı: giriş katında mavi, kısmen yer altındaki alt katta sarı halı var. Daha küçük olan üst kat kadınlar bölümü. Tek avize giriş katında ve üst kattan da görülebiliyor.\n\n'
+        'Cami 11.500 metrekarelik bir alana kurulu; ibadet alanı 1.200 metrekare. Yaklaşık 2.500 kişi alıyor, avluyla bu sayı 5.000\'e çıkabiliyor. Beyaz mermer kaplı avlunun ortasında bir havuz var. Avlunun çevresindeki güneş panelleri caminin enerjisini sağlıyor.\n\n'
+        'Üniversiteye yakışan bir ayrıntı da içeride. Camide din ve din felsefesi kitaplarının yanında, öğrencilerin kullanması için başka derslerin kitapları ve birkaç çalışma masası bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Abdülhakim Sancak Camii',
+        'https://tr.wikipedia.org/wiki/Abd%C3%BClhakim_Sancak_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Abdulhakim Sanjak Mosque',
+        'https://en.wikipedia.org/wiki/Abdulhakim_Sanjak_Mosque',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
