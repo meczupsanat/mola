@@ -1021,4 +1021,87 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       ),
     ],
   ),
+  'naib-hamami': UzunHikaye(
+    metin:
+        'Naib Hamamı, Gaziantep Kalesi\'nin hemen güneyinde, kale eteğindeki eski mahallenin içinde duruyor. Vikipedi\'ye ve 2009 tarihli bir gazete yazısına göre 1640\'ta yapıldı. Evliya Çelebi\'nin Seyahatname\'sinde de adı geçiyor; yani hamam, Evliya\'nın 1648\'de Antep\'e geldiği yıllarda yeni sayılacak bir yapıydı.\n\n'
+        'Hamamı kimin yaptırdığı kaynaklarda yazmıyor.\n\n'
+        'Antep\'te hamam yalnızca yıkanılan bir yer değildi. Hasan Kurnaz ve F. Mete\'nin Antep hamamları üzerine çalışmasına göre eski Türk-İslam şehirlerinde camiden sonra en çok yapılan bina hamamdı. Antepli bir gelinin çeyiz sandığında hamam bohçası, peştamal, işlemeli havlu, hamam tası ve sürmedan bulunurdu. Hamam, düğün öncesinden doğum sonrasına kadar hayatın özel günlerine eşlik eden bir buluşma yeriydi.\n\n'
+        'Naib Hamamı yıllar içinde yıprandı. 2000\'lerin başında Avrupa Birliği\'nin desteklediği bir kültür mirası programı ve şehrin ödüllü Kültür Yolu Projesi kapsamında onarıldı. Kaynaklardan biri yeniden açılışını 2007, öteki 2009 olarak veriyor. Yaklaşık 742 metrekarelik hamam, onarımdan sonra kadınlara gündüz, erkeklere akşam hizmet vermeye başladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Naib Hamamı',
+        'https://tr.wikipedia.org/wiki/Naib_Hamam%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Milliyet: 6 tarihi hamam (2009)',
+        'https://www.milliyet.com.tr/pembenar/galeri/6-tarihi-hamam-1078494/6',
+      ),
+      HikayeKaynagi(
+        'Kurnaz ve Mete: Antep\'in Hamamları (2023)',
+        'https://avesis.istanbul.edu.tr/yayin/30c0eec1-0c32-4c7c-9ae7-d37829ea01cd/ozel-zamanlarin-sahidi-kultur-kokan-mekanlar-antepin-hamamlari',
+      ),
+    ],
+  ),
+  'kozluca-kasteli': UzunHikaye(
+    metin:
+        'Kozluca Kasteli\'ne ulaşmak için yerin altına, otuz kırk basamak aşağı inmek gerekir. Kastel, yalnızca Gaziantep\'te görülen bir su yapısı. Bu yüzden sanat tarihi terimleri arasında bile adı yoktur; yüzyıllar boyunca gözden uzakta, yerin altında kaldı.\n\n'
+        'Kastelleri anlamak için önce livasları bilmek lazım. Eski Antep\'in suyu, Suburcu denen bir toplama noktasında birikir, oradan livas adı verilen yer altı tünelleriyle şehre dağılırdı. Su yerin altından aktığı için buharlaşmaz, kaybolmazdı. Evler bu tünellerin üstüne yapılır, evin içinden livasa bir kuyu açılırdı. Bu kuyulardan su çekilir, yazın bozulacak yiyecekler serin kalsın diye kuyuya sarkıtılırdı.\n\n'
+        'Kastel ise suyun halka sunulduğu yerdi. Genellikle bir caminin altından geçen su yolunun üstüne kurulur, mağaraya benzeyen bir mekân olurdu. İçinde abdest yerleri, yıkanma yerleri, dinlenme köşeleri, çamaşır ve yün yıkama havuzları, bazılarında da namaz kılınacak bir bölüm bulunurdu. Su yaz kış 24 derece civarında kalırdı; temiz su ile kullanılmış su birbirinden ayrı akardı.\n\n'
+        'Tarihçi Halil İbrahim Yakar\'ın anlattığına göre kasteller şehrin sosyal hayatının merkeziydi. Genç kızlar evlenmeden önce yünlerini burada yıkar, çocuklar yazın burada serinlerdi. Şehrin eski adı Ayıntab\'ın "parlak su" anlamına geldiğini, Balıklı, Suburcu, Alleben ve Karagöz gibi semt adlarının da suyla ilgili olduğunu hatırlatıyor.\n\n'
+        'Kasteller ve livaslar 1935\'e kadar kullanıldı. O yıl şehre borulu su şebekesi döşenirken on kastel yok oldu. 13. ile 16. yüzyıllar arasında yapıldığı bilinen on altı kastelden bugün yalnızca altısı ayakta; Kozluca Kasteli de bunlardan biri. Kastel ve livaslar 2018\'de UNESCO Dünya Mirası Geçici Listesi\'ne alındı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Kastels and Fountains',
+        'https://gaziantep.ktb.gov.tr/EN-107706/kstels-and-fountains.html',
+      ),
+      HikayeKaynagi(
+        'Haber7: UNESCO listesindeki kasteller ve livaslar',
+        'https://www.haber7.com/seyahat/haber/3097038-unesco-listesindeki-kastelleri-ve-livaslari-canliligini-koruyor',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep kastelleri ve livasları',
+        'https://tr.wikipedia.org/wiki/Gaziantep_kastelleri_ve_livaslar%C4%B1',
+      ),
+    ],
+  ),
+  'medusa-cam-eserler-muzesi': UzunHikaye(
+    metin:
+        'Bu müze bugün kapalı. Vikipedi\'ye göre 2008\'de açılan Medusa Cam Eserler Müzesi, maddi nedenlerle 2019\'da kapandı. Ama hikâyesi, Antep\'in özel müzecilik tarihinde ayrı bir yer tutuyor.\n\n'
+        'Müzenin arkasında Gaziantepli bir çift var: Kamil ve Füsun İşsever. 2013\'te Anadolu Ajansı\'na anlattıklarına göre çift on beş yıl boyunca antik eser topladı. Koleksiyon büyüyünce onu evde saklamak yerine herkesin görebileceği bir müze açmaya karar verdiler. Kalenin yakınında geleneksel bir Antep evi satın alıp onardılar ve koleksiyonu oraya taşıdılar. Böylece şehrin ilk özel müzesi doğdu.\n\n'
+        'Müzeye adını Yunan mitolojisindeki Medusa verdi; bakışıyla insanları taşa çeviren Gorgon. Ama içeride insanı taşa çeviren şey camdı. Çiftin anlattığına göre koleksiyonda 4.000 kadar cam eser, 500\'ü aşkın başka arkeolojik eser ve çok sayıda antik sikke vardı. 2016\'da müzeden sorumlu küratör İbrahim Halil Algın, eser sayısını 6.000 civarında, bunların yüzde 70\'ini cam olarak veriyordu. Eserlerin çoğu Roma ve Bizans dönemine, özellikle MS 2. ve 3. yüzyıllara aitti.\n\n'
+        'Vitrinlerde parfüm ve kozmetik şişeleri, sürahiler, amforalar, kadehler ve kâseler sıralanıyordu. Cam bilezikler ve kolyeler, küratöre göre o dönemin kadınlarının takıya ne kadar düşkün olduğunu gösteriyordu. En şaşırtıcı parçalardan biri, yaklaşık 2.000 yıl önce kullanıldığı söylenen camdan bir süt pompasıydı. Algın müzeyi "dünyada sayılı, Türkiye\'de ise ilk ve tek" diye tanımlıyordu.\n\n'
+        'Füsun İşsever müzeyi "sevgimizin meyvesi" diye anlatmış, eserlerin onlar için paradan daha değerli olduğunu söylemişti. Kapısı bugün kapalı olsa da, bir ailenin tutkusunun bir şehre nasıl müze kazandırabileceğinin örneği olarak anılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Medusa Cam Müzesi',
+        'https://tr.wikipedia.org/wiki/Medusa_Cam_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Hürriyet Daily News: Antique glass pieces on display (2013)',
+        'https://www.hurriyetdailynews.com/antique-glass-pieces-on-display-in-gazianteps-private-museum-59135',
+      ),
+      HikayeKaynagi(
+        'Milliyet: Dünyada sayılı, Türkiye\'de ilk cam müzesi (2016)',
+        'https://www.milliyet.com.tr/yerel-haberler/gaziantep/dunyada-sayili-turkiye-de-ilk-cam-muzesi-11157616',
+      ),
+    ],
+  ),
+  'gaziantep-zooloji-muzesi': UzunHikaye(
+    metin:
+        'Burç Ormanı\'ndaki Gaziantep Hayvanat Bahçesi\'ni gezerken bir binanın kapısından içeri girip milyonlarca yıl geriye gidebilirsiniz. Zooloji ve Doğa Tarihi Müzesi, Kültür ve Turizm Müdürlüğü\'nün deyişiyle bir hayvanat bahçesinin içinde kurulmuş türünün ilk ve tek müzesi.\n\n'
+        'Müzenin yapımına 2015\'te başlandı ve 23 Nisan 2017\'de, yani Ulusal Egemenlik ve Çocuk Bayramı\'nda kapılarını açtı. Tarih tesadüf değildi; müze en çok öğrenciler düşünülerek tasarlandı. İlk altı ayında 820 binden fazla kişi gezdi.\n\n'
+        'Yaklaşık 750 metrekarelik müzede 550 kadar türü temsil eden 700 eser var. Hayvanlar vitrinde dimdik durmak yerine doğadaki hâlleriyle sergileniyor: bazısı avlanıyor, bazısı yem yiyor, bazısı kanat açmış uçuyor. Yılanlar, timsahlar, varanlar ve balıklar da kavanozlarda saklanıyor. Müze yönetimi, sergilenen hayvanların doğada ya da hayvanat bahçesinde doğal yollarla öldükten sonra tahnit edildiğini, hiçbir canlıya zarar verilmediğini vurguluyor.\n\n'
+        'Ziyaretçilerin en uzun durduğu yer iskeletler bölümü. Burada dinozorlardan bile eski bir sürüngen olan Dimetrodon, bir Tyrannosaurus rex, yaklaşık 4,5 metre uzunluğunda bir mamut ve yaklaşık 10 bin yıl önce yok olan kılıç dişli kaplan karşınıza çıkıyor. Bir de daha az bilinen ama hikâyesi şaşırtıcı bir hayvan var: Dorudon. Yaklaşık 33 milyon yıl önce yaşamış bu canlı, bugünkü balinaların erken akrabalarından biri.\n\n'
+        'Müzenin bir eğitim salonu da var; burada seminerler yapılıyor, belgeseller ve eğitim filmleri gösteriliyor. Hayvanat bahçesinde canlı hayvanları gördükten sonra buraya uğramak, aynı hayvanların atalarına ve akrabalarına bakmak gibi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Museum of Zoology and Natural History',
+        'https://gaziantep.ktb.gov.tr/EN-200818/gaziantep-museum-of-zoology-and-natural-history.html',
+      ),
+      HikayeKaynagi(
+        'Daily Sabah: Natural history of animal kingdom (2017)',
+        'https://www.dailysabah.com/science/2017/10/25/natural-history-of-animal-kingdom-on-display-at-gaziantep-museum',
+      ),
+    ],
+  ),
 };
