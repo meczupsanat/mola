@@ -3438,6 +3438,69 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w315747282': UzunHikaye(
+    metin:
+        'Fatih\'te, Çapa\'ya çıkan Başvekil Caddesi ile Mevlanakapı ve Ahmet Vefik Paşa caddelerinin kavşağında, bir semte adını vermiş bir Mimar Sinan camisi duruyor: Has Odabaşı Behruz Ağa Camii, kısaca Odabaşı Camii. Çevresindeki semt de Odabaşı diye anılıyor.\n\n'
+        'Camiyi 1562\'de Kanuni Sultan Süleyman\'ın odabaşısı Behruz Ağa yaptırdı. Yanında bir sıbyan mektebi, bir çeşme ve bugüne ulaşmayan bir hamam da vardı. Behruz Ağa\'nın yaptırdığı bir başka eser, İshak Ağa Çeşmesi diye biliniyor.\n\n'
+        'Cami 1782\'de yandı. 1836\'da II. Mahmud onu onarttı. Bugünkü hâlini 1983\'teki bir onarımdan sonra aldı.\n\n'
+        'Mevlanakapı Caddesi\'ndeki ana kapıdan avluya girince solda Has Odabaşı Behruz Ağa\'nın mezarı, sağda şadırvan ve imam odaları var. İkinci avlu kapısı kıble yönündeki caddeye açılıyor.\n\n'
+        'Cami ahşap, tek minareli, kırma çatılı ve dikdörtgen planlı. Tahta kapıdan girince sağlı sollu yüksek bir platform görülüyor; son cemaat yeri caminin içinde. İkinci kapıdan da asıl ibadet alanına geçiliyor. Yani dışarıdan sade görünen bu yapı, Sinan\'ın küçük mahalle camilerinden birinin izini yaşatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Odabaşı Camii',
+        'https://tr.wikipedia.org/wiki/Odaba%C5%9F%C4%B1_Camii',
+      ),
+    ],
+  ),
+  'osm-w48733129': UzunHikaye(
+    metin:
+        'Maslak\'ta, Büyükdere Caddesi üzerinde, İstinye ve Tarabya yollarının kesiştiği yerde, 170 hektarlık bir korunun içinde bir saray yapıları topluluğu var: Maslak Kasrı. Kasır, adını bulunduğu semtten alıyor.\n\n'
+        'Arazideki ilk yapılar II. Mahmud döneminde başladı, ama kasırların bugünkü hâlinin büyük kısmını Sultan Abdülaziz 1860\'larda yaptırdı.\n\n'
+        'Burası en çok II. Abdülhamid\'in hikâyesiyle bağlı. Abdülhamid şehzadeliğinde bu yeri kullandı; Türkçe kaynağa göre şehzadelik yıllarını ailesiyle burada geçirdi, İngilizce kaynağa göre burayı bir av köşkü olarak kullandı. Çevredeki arazileri de satın alarak burayı bir çiftliğe dönüştürdü. Ve 1876\'da, V. Murad\'ın tahttan indirildiğini ve kendisinin yeni padişah olduğunu burada öğrendi. Yani Abdülhamid\'in uzun saltanatı, bu kasırda gelen bir haberle başladı. Padişahlığı döneminde çiftlik "Maslak Çiflikât-ı Hümâyûnu" diye anıldı.\n\n'
+        'Kasır beş bölümden oluşuyor: Kasr-ı Hümayun, Mabeyn-i Hümayun, Paşa Dairesi, Çadır Köşk ve Limonluk. Geleneksel Türk evi plan tipine göre yapılmış.\n\n'
+        'Cumhuriyet döneminde burası 1937-1982 arasında askerî prevantoryum olarak kullanıldı. 1984\'teki onarımdan sonra Millî Saraylar\'a bağlı bir müze olarak ziyarete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Maslak Kasrı',
+        'https://tr.wikipedia.org/wiki/Maslak_Kasr%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Maslak Pavilion',
+        'https://en.wikipedia.org/wiki/Maslak_Pavilion',
+      ),
+    ],
+  ),
+  'osm-w1156290681': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Mimar Sinan Mahallesi\'nde, bir meydanın kenarında küçük bir mescit-tekke duruyor: Balaban Tekkesi Mescidi. İsfendiyar Tekkesi Mescidi ve Yağcızade Tekkesi adlarıyla da biliniyor.\n\n'
+        'Mescidi, İsfendiyar namıyla ünlü Balaban Ahmed Baba yaptırdı. Yapımına 1634\'te başlandı ve bir yıl sonra, 1635\'te ibadete açıldı. Balaban Ahmed Baba bundan iki yıl sonra, 1637\'de öldü ve yaptırdığı mescidin haziresine gömüldü.\n\n'
+        'Yapı hem mescit hem tekke olarak tasarlandı; haziresi sonradan eklendi. Kaynağa göre tekke, tarihte bir Cerrahî tekkesi olarak kullanıldı.\n\n'
+        'Mescit zamanla harap oldu. 1909\'da Şeyh Âşir Efendi ve eşi Ayşe Sıdıka Hanım onu onarttı. Sonra yine yıkıldı ve 2008\'de yeniden yapıldı. Yani bugün gördüğün yapı yeni, ama yaklaşık dört yüz yıllık bir tekke geleneğinin yerinde duruyor.\n\n'
+        'Mahallenin adı 2008\'e kadar Gülfem Hatun Mahallesi\'ydi. Mescit, Yeni Valide Camii\'ne çok yakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Balaban Tekkesi Mescidi',
+        'https://tr.wikipedia.org/wiki/Balaban_Tekkesi_Mescidi',
+      ),
+    ],
+  ),
+  'osm-w59595670': UzunHikaye(
+    metin:
+        'Harbiye\'deki Cemal Reşit Rey Konser Salonu, Türkiye\'de klasik müzik için tasarlanmış ilk konser salonu ve ülkenin büyük konser salonlarından biri. Adını Türk besteci Cemal Reşit Rey\'den (1904-1985) alıyor.\n\n'
+        'İlginç bir başlangıcı var: bina aslında bir evlendirme dairesi olarak planlanmıştı. Sonra konser salonuna dönüştürüldü ve Mart 1989\'da açıldı. 860 kişilik salon İstanbul Büyükşehir Belediyesi\'ne ait.\n\n'
+        '1994\'te opera sanatçısı Arda Aydoğan salonun müdürü ve genel sanat yönetmeni oldu. Aydoğan, 1995\'te Cemal Reşit Rey Opera Orkestrası ve Korosu\'nu, 1996\'da Cemal Reşit Rey Senfoni Orkestrası\'nı, 2003\'te de Cemal Reşit Rey Dans Tiyatrosu\'nu kurdu. Bugün salon CRR İstanbul Senfoni Orkestrası, Türk Musikisi Topluluğu, CRR Big Band Caz ve CRR Enstrümantal Solistler\'e ev sahipliği yapıyor.\n\n'
+        'Salonda her yıl Ekim\'den Mayıs\'a kadar konserler, bale ve dans gösterileri düzenleniyor. Ağustos 2007\'de sahne ve salon akustiği, fuaye, salon tasarımı ve iklimlendirme yenilendi; yaklaşık 4 milyon liraya mal olan bu çalışma yeni konser sezonu başlamadan tamamlandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cemal Reşit Rey Konser Salonu',
+        'https://tr.wikipedia.org/wiki/Cemal_Re%C5%9Fit_Rey_Konser_Salonu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Cemal Reşit Rey Concert Hall',
+        'https://en.wikipedia.org/wiki/Cemal_Re%C5%9Fit_Rey_Concert_Hall',
+      ),
+    ],
+  ),
   'osm-w525963959': UzunHikaye(
     metin:
         'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
