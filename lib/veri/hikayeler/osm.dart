@@ -4211,6 +4211,59 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w330653600': UzunHikaye(
+    metin:
+        'Topkapı Meydanı\'nda, fetih yılından kalma bir cami var: Bayezid Ağa Camii, öbür adıyla Arabacı Bayezid Ağa Camii. Onu, İstanbul\'un fethinden hemen sonra, 1453\'te Fatih Sultan Mehmed\'in sekbanbaşısı Bayezid Ağa yaptırdı. Yani bu cami, Osmanlı\'nın şehre girdiği yılın hatırasını taşıyor.\n\n'
+        'Bayezid Ağa\'nın mezarı caminin kıble tarafında bulunuyor.\n\n'
+        'Cami zamanla harap oldu ve kullanılamaz hâle geldi. 1954-1957 arasında cemaatin yardımlarıyla yeniden yapıldı. Bu yeniden yapımda duvarlar taş ve tuğladan, tavan betondan, çatı kiremitten yapıldı. Kadınlar bölümü ve müezzin mahfili var; kürsü ve minber ahşap, mihrap ise sarkıtlı, yani mukarnaslı süslemeli.\n\n'
+        'Avludaki şadırvanda, tarihî değeri olan bir abdest teknesi bulunuyor; yani yeniden yapılan caminin yanında eski dönemden kalan bir parça hâlâ duruyor.\n\n'
+        'Caminin tam karşısında Gazi Ahmed Paşa Camii\'nin külliyesi var. Topkapı\'da yapılacak kısa bir yürüyüşte bu iki camiyi birlikte görmek mümkün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bayezid Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Bayezid_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w1463718222': UzunHikaye(
+    metin:
+        'Şişli\'de, Abide-i Hürriyet Meydanı\'nda, anıtın yaklaşık 40 metre kuzeybatısında bir türbe duruyor: Mahmud Şevket Paşa Türbesi.\n\n'
+        'Mahmud Şevket Paşa, Osmanlı\'nın son dönem sadrazamlarındandı. İkinci Meşrutiyet\'in ilanından sonra İstanbul\'da yönetime karşı çıkan ve 31 Mart Vakası diye bilinen ayaklanmayı, 3. Ordu Komutanı olarak bastırdı. Bu yüzden halk arasında "Hürriyet Kahramanı" diye tanındı.\n\n'
+        'Sadrazamlığı yalnızca dört ay sürdü. 11 Haziran 1913\'te bir suikastle öldürüldü. Hükümet, türbesinin, 31 Mart ayaklanmasında ölenlerin anısına yapılan Abide-i Hürriyet Anıtı\'nın hemen yanına yapılmasına karar verdi. Yani paşa, bastırdığı ayaklanmada ölenler için dikilen anıtın yanında yatıyor.\n\n'
+        'Türbeyi, Evkaf Nezareti\'nin başmimarı Mimar Kemalettin Bey yaptı ve 1913\'ün sonlarına doğru tamamlandı. Abide-i Hürriyet\'i ziyaret edenler, birkaç adım ötede bu türbeyi de görebilir.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mahmud Şevket Paşa Türbesi',
+        'https://tr.wikipedia.org/wiki/Mahmud_%C5%9Eevket_Pa%C5%9Fa_T%C3%BCrbesi',
+      ),
+    ],
+  ),
+  'osm-w1364722191': UzunHikaye(
+    metin:
+        'Sultanahmet Mahallesi\'nde, yakın zamana kadar yalnız bir minaresi ve birkaç duvarı ayakta kalan tarihî bir mescit var: Güngörmez Mescidi. Adı bile gizemli; "gün görmez", yani güneş görmeyen.\n\n'
+        'Mescit, Fatih Sultan Mehmed dönemine kadar uzanıyor. Vakıf Tahrir Defteri\'nde "Mahalle-i mescid-i Mehmed Hanu\'ş-şehir bi-Güngörmez" diye kayıtlı olması, onun II. Mehmed döneminden kaldığını gösteriyor.\n\n'
+        'Ama mescidin kökü daha da eskiye gidiyor. Osmanlı döneminde bir Bizans yapısından dönüştürüldüğü biliniyor. Ancak bu Bizans yapısının ne olduğu, bir kilise mi, başka bir bina mı olduğu kesin olarak belirlenemedi. Yani bu küçük mescidin temelleri, adı bilinmeyen bir Bizans yapısının hatırasını taşıyor.\n\n'
+        'Uzun yıllar boyunca mescitten yalnız minare ve bazı duvar kalıntıları ayakta kaldı. Fatih Belediyesi\'nin başlattığı onarımla mescidin ana yapısı ve minaresi yeniden yapıldı. Mescit, 11 Temmuz 2025\'te kılınan cuma namazıyla yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Güngörmez Mescidi',
+        'https://tr.wikipedia.org/wiki/G%C3%BCng%C3%B6rmez_Mescidi',
+      ),
+    ],
+  ),
+  'osm-w330787973': UzunHikaye(
+    metin:
+        'Karagümrük\'te, Sofalı Çeşme Caddesi üzerinde, birkaç adı olan küçük bir cami var: Keçeci Piri Camii. Sarmaşık Mescidi ve Kazasker Abdülkadir Efendi Mescidi diye de biliniyor.\n\n'
+        'Caminin kökeni biraz belirsiz. 17. yüzyılda yapıldığı biliniyor, ama kesin yapım tarihi bilinmiyor. Genel olarak onu Keçeci Piri\'nin yaptırdığı biliniyor; ama bazı kaynaklar yaptıranın Kazasker Abdülkadir Efendi olduğunu söylüyor. Caminin ikinci adı da bu yüzden. "Sarmaşık Mescidi" adının nereden geldiği ise kaynakta açıklanmıyor.\n\n'
+        'Tamir kitabesine göre cami, II. Abdülhamid döneminde onarıldı.\n\n'
+        'Bugünkü cami kâgir ve kiremitle örtülü; tavanı ahşap. Son cemaat yeriyle birlikte yaklaşık 120 metrekarelik bir ibadet alanı var. Minberi, kürsüsü ve mihrabı ahşap. Tek şerefeli bir minaresi var; şadırvan yanındaki binada bulunuyor. Karagümrük\'ün sokaklarında, adının hikâyesini merak ettiren küçük bir mahalle camisi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Keçeci Piri Camii (Fatih)',
+        'https://tr.wikipedia.org/wiki/Ke%C3%A7eci_Piri_Camii_%28Fatih%29',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
