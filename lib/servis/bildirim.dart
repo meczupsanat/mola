@@ -37,6 +37,7 @@ abstract class Bildirimci {
     String govde,
     List<String> satirlar, {
     bool susDugmeleri = false,
+    String yuk = oneriYuku,
   });
 
   /// Radarındaki yerlerin şehrine gelince ya da aylar sonra favori bir yerin
@@ -62,6 +63,9 @@ const radarYuku = 'radar';
 
 /// Öneri bildirimine dokunulunca gelen yük.
 const oneriYuku = 'oneri';
+
+/// Uzun yürüyüşte dinlenme önerisine dokunulunca gelen yük.
+const dinlenmeYuku = 'dinlenme';
 
 /// Varış bildiriminin cümlesi (Müslüm'ün sözleriyle).
 String varisCumlesi(int sayi) => dil(
@@ -213,6 +217,7 @@ class CihazBildirimci implements Bildirimci {
     String govde,
     List<String> satirlar, {
     bool susDugmeleri = false,
+    String yuk = oneriYuku,
   }) async {
     if (!_hazir) return;
     final uzun = [govde, ...satirlar].join('\n');
@@ -247,7 +252,7 @@ class CihazBildirimci implements Bildirimci {
           ),
           iOS: const DarwinNotificationDetails(),
         ),
-        payload: oneriYuku,
+        payload: yuk,
       );
     } catch (_) {}
   }

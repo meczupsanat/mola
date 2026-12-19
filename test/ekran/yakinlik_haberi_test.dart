@@ -56,10 +56,14 @@ class SahteBildirimci implements Bildirimci {
     String govde,
     List<String> satirlar, {
     bool susDugmeleri = false,
+    String yuk = oneriYuku,
   }) async {
     oneriler.add([baslik, govde, ...satirlar].join('\n'));
     susDugmeliler.add(susDugmeleri);
+    oneriYukleri.add(yuk);
   }
+
+  final oneriYukleri = <String>[];
 
   final susDugmeliler = <bool>[];
 

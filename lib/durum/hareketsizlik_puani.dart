@@ -8,13 +8,14 @@ import '../servis/mesafe.dart';
 enum OdulTuru { yuruyus, hizliKalkis, kesif }
 
 class Odul {
-  const Odul(this.tur, this.puan, {this.yerAdi});
+  const Odul(this.tur, this.puan, {this.yerAdi, this.mekan});
 
   final OdulTuru tur;
   final int puan;
 
-  /// Yalnız keşif ödülünde: gezilen yerin adı.
+  /// Yalnız keşif ödülünde: gezilen yerin adı ve kendisi.
   final String? yerAdi;
+  final Mekan? mekan;
 
   @override
   String toString() => '$tur $puan ${yerAdi ?? ''}';
@@ -156,7 +157,9 @@ class HareketsizlikPuani {
       }
       if (_kesifTamam(hedef, capa, simdi)) {
         _kesifVerildi = true;
-        oduller.add(Odul(OdulTuru.kesif, kesifPuani, yerAdi: hedef.ad));
+        oduller.add(
+          Odul(OdulTuru.kesif, kesifPuani, yerAdi: hedef.ad, mekan: hedef),
+        );
       }
     }
 

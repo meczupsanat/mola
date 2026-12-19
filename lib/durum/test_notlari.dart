@@ -245,7 +245,9 @@ enum OlayTuru {
   oneriRotasi('Öneriye rota başlatıldı'),
   oneriyeGidildi('Öneriye gidildi'),
   oneriyeGidildiSureden('Öneriye gidildi (süreden)'),
-  oneriTamam('Öneride keşif tamamlandı');
+  oneriTamam('Öneride keşif tamamlandı'),
+  siradakiOnerildi('Keşiften sonra sıradaki yer önerildi'),
+  dinlenmeOnerildi('Uzun yürüyüşte dinlenme önerildi');
 
   const OlayTuru(this.etiket);
   final String etiket;

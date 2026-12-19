@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/listelerim.dart';
 import '../durum/arama_kontrol.dart';
 import '../durum/konum_kontrol.dart';
+import '../durum/dinlenme.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/rota_kontrol.dart';
 import '../durum/susma.dart';
@@ -295,6 +296,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Hareket sensörü son olarak araçta olunduğunu söyledi mi.
   bool _aracta = false;
+
+  /// Uzun yürüyüşte dinlenme önerisi ve son önerilen oturacak yerler.
+  final _dinlenme = DinlenmeIzleyici();
+  List<Mekan> _dinlenmeYerleri = const [];
 
   late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
   (PilotBolge, List<Mekan>)? _radarKarsilama;
@@ -585,6 +590,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (d != HareketDurumu.bilinmiyor) _aracta = d == HareketDurumu.aracta;
     // Araca binince oturuş biter; inince baştan sayılır.
     if (_aracta != aractaydi) _hareketsizlik.sifirla();
+    if (_aracta) _dinlenme.sifirla();
     if (d == HareketDurumu.yuruyor || d == HareketDurumu.aracta) _uyan();
   }
 
@@ -635,6 +641,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     _molaPuaniKonum(k, simdi);
     _hareketsizlikKontrol();
+    _dinlenme.oturus(_hareketsizlik.sure(simdi));
+    _dinlenmeKontrol(k, simdi);
     _karsilamaKontrol(k, simdi);
     _tasarrufGuncelle();
   }
@@ -721,6 +729,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       if (saniye > 0 && metre / saniye <= yuruyusHizSiniri) {
         _puanlar.yuruyus(metre);
         _molaPuani.yuruyus(metre);
+        _dinlenme.yuruyus(metre, simdi);
       }
     }
     _sonAdim = k;
@@ -781,8 +790,108 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         'You explored ${o.yerAdi}: you earned ${o.puan} points.',
       ),
     };
+    // Keşiften sonra gezmeyi sürdürmek isteyene sıradaki yer: az önce
+    // gezilenden farklı türde, yakındaki, uğranmamış bir yer.
+    final gezilen = o.mekan;
+    final sonraki = gezilen == null
+        ? null
+        : siradakiKesif(
+            gezilen,
+            _istenenler,
+            ugranan: widget.listelerim.ugrananlar,
+            istenmeyen: widget.listelerim.istenmeyenler,
+            simdi: _simdi(),
+          );
+    final sonrakiDk = sonraki == null
+        ? 0
+        : yuruyusDakikasi(metreArasi(gezilen!.konum, sonraki.konum));
+    if (sonraki != null) {
+      _testNotlari.olay(OlayTuru.siradakiOnerildi, mekanAdi: sonraki.ad);
+    }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(key: ValueKey('odul-${o.tur.name}'), content: Text(yazi)),
+      SnackBar(
+        key: ValueKey('odul-${o.tur.name}'),
+        duration: Duration(seconds: sonraki == null ? 4 : 12),
+        content: Text(
+          sonraki == null
+              ? yazi
+              : dil(
+                  '$yazi Sıradaki: ${sonraki.ad}, $sonrakiDk dk ötede.',
+                  '$yazi Next: ${sonraki.ad}, $sonrakiDk min away.',
+                ),
+        ),
+        action: sonraki == null
+            ? null
+            : SnackBarAction(
+                label: dil('Götür', 'Take me'),
+                onPressed: () => _rotayaBasla(
+                  RotaHedefi(
+                    ad: sonraki.ad,
+                    konum: sonraki.konum,
+                    mekanId: sonraki.id,
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+
+  /// Durmadan 3 km ya da 90 dakika yürüyene bir kez oturacak yer önerir.
+  void _dinlenmeKontrol(LatLng k, DateTime simdi) {
+    if (!mounted) return;
+    if (geceMi(simdi) || _susma.susuyorMu(simdi) || _aracta) return;
+    if (!_dinlenme.haberZamani(simdi)) return;
+    final yerler = dinlenmeYerleri(
+      k,
+      _istenenler,
+      istenmeyen: widget.listelerim.istenmeyenler,
+      hassasiyet: widget.listelerim.hassasiyetler,
+      simdi: simdi,
+    );
+    setState(() => _dinlenmeYerleri = yerler);
+    _dinlenmeCapasi = k;
+    final baslik = dinlenmeBasligi(_dinlenme.metre, _dinlenme.gecen(simdi));
+    final govde = dinlenmeCumlesi(k, yerler);
+    _testNotlari.olay(
+      OlayTuru.dinlenmeOnerildi,
+      mekanAdi: yerler.map((m) => m.ad).join(', '),
+    );
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          key: const ValueKey('dinlenme-haberi'),
+          duration: const Duration(seconds: 12),
+          content: Text('$baslik. $govde'),
+          action: yerler.isEmpty
+              ? null
+              : SnackBarAction(
+                  label: dil('Göster', 'Show'),
+                  onPressed: _dinlenmeYerleriniGoster,
+                ),
+        ),
+      );
+    } else {
+      widget.bildirimci?.oneriGoster(baslik, govde, [
+        for (final m in yerler)
+          oneriSatiri(k, m, hassasiyet: widget.listelerim.hassasiyetler),
+      ], yuk: dinlenmeYuku);
+    }
+  }
+
+  LatLng? _dinlenmeCapasi;
+
+  void _dinlenmeYerleriniGoster() {
+    final capa = _dinlenmeCapasi ?? _merkez;
+    if (_dinlenmeYerleri.isEmpty || capa == null) return;
+    _yerListesiGoster(
+      kok: 'dinlenme',
+      baslik: dil('Biraz dinlenmeye ne dersin?', 'How about a rest?'),
+      alt: dil(
+        'Yakındaki açık lokanta, kafe ve parklar.',
+        'Open restaurants, cafés and parks nearby.',
+      ),
+      liste: _dinlenmeYerleri,
+      capa: capa,
     );
   }
 
@@ -1530,6 +1639,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (!mounted) return;
     if (mekanId == susBirSaatYuku || mekanId == susBugunYuku) {
       _sus(mekanId);
+      return;
+    }
+    if (mekanId == dinlenmeYuku) {
+      _dinlenmeYerleriniGoster();
       return;
     }
     if (mekanId == varisYuku) {

@@ -80,6 +80,7 @@ Sonraya kalanlar:
 - ✓ Susma kuralları (19 Aralık): gece 22.00–08.00 haber yok; telefonun Rahatsız Etmeyin modu aşılmaz; araçtayken haber yok, inince oturuş baştan sayılır; bildirimde ve öneri listesinde "1 saat sus" ve "Bugün sus".
 - ✓ Bildirimlerde davet dili (19 Aralık): saatlik öneri ve yaklaşma bildirimi yerin elle yazılmış özetiyle açılır (230 yer); her saat başka yer öne çıkar; özeti tek kelime olan yerlerde genel cümle.
 - ✓ Elle başlatılan 45 dakikalık mola sayacı (sunumdaki Mekân İçi Mod) kaldırıldı (19 Aralık); oturma algılama aynı işi kendiliğinden yapıyor.
+- ✓ Üç mola (19 Aralık), ekrana düğme koymadan: yürüyüş molası (saatlik haber ve puan); keşif akışı (keşif puanından sonra ekranda sıradaki, farklı türden yakın yer); dinlenme molası (durmadan 3 km ya da 90 dakika yürüyene bir kez yakındaki açık lokanta, kafe ya da park; 15 dakika oturmak sayacı sıfırlar).
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü

@@ -175,6 +175,14 @@ void main() {
     expect(kesif, hasLength(1));
     expect(kesif.single.puan, HareketsizlikPuani.kesifPuani);
     expect(notlar.sayi(OlayTuru.oneriTamam), 1);
+    // Keşiften sonra sıradaki yer, gezilenden farklı türde önerilir.
+    final sonraki = notlar.olaylar
+        .where((o) => o.tur == OlayTuru.siradakiOnerildi)
+        .single;
+    final sonrakiYer = pilotMekanlar.firstWhere(
+      (m) => m.ad == sonraki.mekanAdi,
+    );
+    expect(sonrakiYer.id, isNot(hedef.id));
 
     // Puanlarım açılır; yeni kurallar ve ödüller yakında yazar.
     await tester.pumpAndSettle(const Duration(seconds: 15));
@@ -296,6 +304,23 @@ void main() {
     kaynak.git(oturulan);
     await bekle(tester, 15);
     expect(bildirimci.oneriler, hasLength(1));
+  });
+
+  testWidgets('durmadan 3 km yürüyene bir kez dinlenme önerilir', (
+    tester,
+  ) async {
+    await ac(tester, oturulan);
+    arkaPlan(tester);
+    // Güneye 3,2 km yürür, sonra 1 km daha.
+    final uzak = LatLng(oturulan.latitude - 0.029, oturulan.longitude);
+    await yuru(tester, oturulan, uzak);
+    expect(bildirimci.oneriYukleri, [dinlenmeYuku]);
+    expect(bildirimci.oneriler.single, startsWith('3 km yürüdün'));
+    expect(bildirimci.oneriler.single, contains('dinlenmeye ne dersin'));
+    expect(notlar.sayi(OlayTuru.dinlenmeOnerildi), 1);
+    final dahaUzak = LatLng(uzak.latitude - 0.009, uzak.longitude);
+    await yuru(tester, uzak, dahaUzak);
+    expect(bildirimci.oneriYukleri, hasLength(1));
   });
 
   testWidgets('gece öneri gelmez', (tester) async {
