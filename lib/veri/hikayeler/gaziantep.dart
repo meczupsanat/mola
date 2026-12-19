@@ -466,11 +466,16 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
   'hisvahan': UzunHikaye(
     metin:
         'Hışva Han, Gaziantep şehir merkezinde günümüze ulaşan en eski han. Gaziantep\'in tarihini araştıran Prof. Dr. Halil İbrahim Yakar da onu kentte yapım tarihi en eski yapı olarak anıyor. Hanı, Kıbrıs\'ı fetheden Osmanlı veziri Lala Mustafa Paşa yaptırdı; bu yüzden Lala Mustafa Paşa Hanı diye de bilinir. Bir inşa kitabesi yok, ama 1563 ile 1577 yılları arasında yapıldığı kabul ediliyor.\n\n'
-        'Han tek başına değildi. Lala Mustafa Paşa, kalenin eteğinde bir külliye kurmuştu: bir imaret, bir hamam ve bu han. Bugün Hamam Müzesi olan hamam da bu külliyenin parçası. Kalenin hemen güneyinde, Handan Bey Çarşısı\'nın kıyısında duran han, yüzyıllar boyunca tüccarların mallarını boşalttığı, hayvanlarını bağladığı ve geceyi geçirdiği bir yerdi.\n\n'
-        'Yapı tek katlı ve tek avlulu. Duvarları siyah ve beyaz kesme taşın sıra sıra dizilmesiyle örülmüş; Antep\'in eski yapılarında sık görülen bu iki renkli taş düzeni burada en yalın hâliyle duruyor.\n\n'
-        'Han zamanla harap oldu. Çevresindeki kamulaştırmalardan sonra belediye bir restorasyon projesi hazırladı; proje 2012\'de ihaleye çıktı. Önce müze olarak açılması planlandı, ama sonunda Ağustos 2016\'da bir otel, restoran ve dükkânlar olarak açıldı. Yani dört yüz elli yıl önce yolcuları ağırlamak için yapılan bir han, bugün yine yolcu ağırlıyor.\n\n'
+        'Han tek başına değildi. Lala Mustafa Paşa, kalenin eteğinde bir külliye kurmuştu: bir imaret, bir hamam ve bu han. Bugün Hamam Müzesi olan hamam da bu külliyenin parçası. Kalenin hemen güneyinde, Handan Bey Çarşısı\'nın kıyısında duran han hem bir pamuk pazarı hem de kervan yolcularının konakladığı bir yerdi. Adı da buradan geliyor: hışva, pamuk kozası demek. Eski mahkeme kayıtlarında ve Evliya Çelebi\'nin Seyahatname\'sinde ise \'Paşa Hanı\' diye geçer.\n\n'
+        'Yapı tek katlı ve tek avlulu, yaklaşık 2900 metrekarelik bir alanı kaplıyor. Sivri kemerli taç kapısında siyah ve beyaz taşlar sırayla dizilmiş ve kapının üstünde ince bir mukarnas, yani bal peteğini andıran bir süsleme kuşağı var. Batı kanadındaki odaların taşlarında spiral, delik ve üçgen biçiminde oymalar görebilirsin.\n\n'
+        '1822\'deki Antep depreminde han ağır hasar gördü. 1834\'teki onarımda sivri kemerler düz lentolara çevrildi, revaklar kaldırıldı. Hanın büyük bölümü uzun süre toprağın altında kaldı. Serin mahzenleri bir dönem erzak deposu olarak kullanıldı; Kurtuluş Savaşı yıllarında ise revaklı bölümün bazı yerlerinde silah saklandığı biliniyor.\n\n'
+        'Çevresindeki kamulaştırmalardan sonra Gaziantep Büyükşehir Belediyesi, Kültür Yolu projesi kapsamında hanı 2012-2015 yıllarında restore etti; proje 2015\'te Tarihi Kentler Birliği\'nin özel ödülünü aldı. Önce müze olarak açılması planlanmıştı, ama sonunda han butik bir otel olarak açıldı. Eski ahır bugün restoran, avlu ise bir buluşma yeri. Yani dört yüz elli yıl önce yolcuları ağırlamak için yapılan bir han, bugün yine yolcu ağırlıyor.\n\n'
         'Avluya girince başını kaldır ve siyah beyaz taş sıralarını izle. Lala Mustafa Paşa\'nın ustaları bu taşları Kıbrıs seferinden hemen önceki ya da sonraki yıllarda dizdi.',
     kaynaklar: [
+      HikayeKaynagi(
+        'Karaata Külekci ve Sarıman Özen, Anadolu\'da Yolcu Hanından Konaklama Yapısına Hışvahan, Kent Araştırmaları Dergisi (2022)',
+        'https://dergipark.org.tr/en/download/article-file/2354951',
+      ),
       HikayeKaynagi(
         'Vikipedi: Hışva Han',
         'https://tr.wikipedia.org/wiki/H%C4%B1%C5%9Fva_Han',
@@ -550,6 +555,46 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       HikayeKaynagi(
         'En Son Haber: Gaziantep\'te 400 yıllık tarihi handan geçmişe açılan kapı (16 Ağustos 2026)',
         'https://www.ensonhaber.com/gaziantepte-400-yillik-tarihi-handan-gecmise-acilan-kapi-sabun-ve-pekmezin-hiayesi-h1557980',
+      ),
+    ],
+  ),
+  'hamam-muzesi': UzunHikaye(
+    metin:
+        'Bu hamam, Lala Mustafa Paşa\'nın kalenin eteğinde kurduğu külliyenin bir parçası. Müzenin rehberi Sümerolog Tuğçe Yetkin, yapının 1571\'de Lala Mustafa Paşa tarafından yapıldığını anlatıyor. Hemen yanındaki Hışva Han ve imaretle birlikte, yolcuların yıkandığı, yemek yediği ve konakladığı bir bütünün parçasıydı. Gaziantep Büyükşehir Belediyesi\'nin onarımından sonra hamam kültürünü anlatan bir müzeye dönüştü; bugün 509 eser sergileniyor.\n\n'
+        'Antep\'te kaplıca yoktu. Bu yüzden hamamın suyu külhanda ateşte kaynatılır, toprak borularla içeri taşınırdı. Ateşi yakan ve suyun sıcaklığından sorumlu olan kişiye külhanbeyi denirdi. Hamam üç bölümden oluşuyor: dinlenilen, sohbet edilen ve yemek yenen soğukluk; bedenin sıcağa alıştığı ılıklık; en sonda da en sıcak bölüm olan sıcaklık. Yetkin\'e göre odaların bu sırayla dizilmesinin nedeni de termal suyun olmaması.\n\n'
+        'Hamam Antep\'te yalnızca yıkanılan bir yer değildi; hayatın dönüm noktaları burada kutlanırdı. Gelin hamamı, damat hamamı, sünnet hamamı, asker hamamı… Gelin hamamından günler önce kadınlar içli köfte ve dolma hazırlar, gelinin çeyizini düzenler, hepsi soğuklukta birlikte yenirdi.\n\n'
+        'En ilginç gelenek ise lohusa hamamıydı. Doğumdan sonraki kırkıncı gün anne ve bebek hamama gelir, kurt başı denen musluktan üzerlerine kırk kez su dökülürdü; buna kırklama deniyordu. Bebeğin vücudu, terlediğinde kötü kokmasın ve "şeker gibi tatlı olsun" diye şekerlenirdi. Anne için kırk çeşit baharattan bir karışım hazırlanır, bal ya da pekmezle karıştırılıp şifa olsun diye vücuduna sürülür, bir kısmı da misafirlere ikram edilirdi.\n\n'
+        'Müzede bu sahneleri canlandıran yıkanan kadın figürleri, sıcaklıkta dinlenen ve kese yaptıran erkekler, eski hamam giysileri ve su dökmeye yarayan tasları göreceksin. Sıcaklığa geçince bir an dur. Kırk günlük bebeklerin kırklandığı, gelinlerin uğurlandığı yer tam da burasıydı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'İstiklal (İHA): Türkülere konu olan Antep\'in hamamları müzede yaşatılıyor (7 Şubat 2021)',
+        'https://www.istiklal.com.tr/foto-galeri/turkulere-konu-olan-antepin-hamamlari-muzede-yasatiliyor-924535h',
+      ),
+      HikayeKaynagi(
+        'Daily Sabah: Museum preserves Gaziantep\'s hammam culture (10 Şubat 2021)',
+        'https://www.dailysabah.com/arts/museum-preserves-gazianteps-hammam-culture/news',
+      ),
+      HikayeKaynagi(
+        'Karaata Külekci ve Sarıman Özen, Hışvahan, Kent Araştırmaları Dergisi (2022)',
+        'https://dergipark.org.tr/en/download/article-file/2354951',
+      ),
+    ],
+  ),
+  'oyun-oyuncak-muzesi': UzunHikaye(
+    metin:
+        'Bey Mahallesi\'ndeki bu müze, üç katlı tarihî bir Antep evinde 2013\'te açıldı. Gaziantep Büyükşehir Belediyesi, şair ve koleksiyoncu Sunay Akın\'la birlikte proje üzerinde iki yıl çalıştı. İçeride 1700 ile 1990 arasında yapılmış yaklaşık 600 oyuncak sergileniyor.\n\n'
+        'Müzenin en eski oyuncağı, 1700\'lerden kalma ve Orta Asya\'dan geldiği bilinen tahta bir tavşan. İkinci katta oyuncakların tarihi anlatılıyor: ilk yapbozlardan biri, Alman Lehmann firmasının teneke oyuncakları ve gerçek saçlı bebekler burada. Birinci katta Türk oyuncakları, küçük bir sinema salonu ve eski bir mutfak var. Pinokyo\'dan Pamuk Prenses\'e, Mickey Mouse\'tan Temel Reis\'e, Şarlo\'dan Taş Devri ailesine kadar tanıdık yüzler, 1950\'lerin uzay oyuncakları, Apollo uzay aracı ve E.T. vitrinlerde yan yana duruyor.\n\n'
+        'Ama müzenin en büyük sürprizi yerin altında. Evin restorasyonu sırasında rastlantıyla iki katlı, 400 metrekarelik bir mağara bulundu. Mağara eskiden kiler olarak kullanılmıştı ve içinde Antep Savunması sırasında kullanılan tünellerin girişleri vardı. Bugün burası Dünya Çocukları Galerisi: 23 ülkeden çocukların yöresel kıyafetli maketleri, kendi ülkelerinin ünlü yapılarının önünde duruyor. Mağara bölümü bir 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı\'nda açıldı.\n\n'
+        'Müzenin rehberleri ilginç bir şey fark etmiş: buraya çocuklardan çok yetişkinler ilgi gösteriyor. Pek çok ziyaretçi çocuğu olmadan geliyor ve oyuncakları tek tek anlatmalarını istiyor. Müze sorumlusu da burayı "önce yetişkinlerin, sonra çocukların müzesi" diye tanımlıyor. Şanlıurfa\'dan gelen bir ziyaretçi bunu şöyle özetlemiş: "Biz nostalji yaşadık, çocuklarımız eğlendi."\n\n'
+        'Vitrinlerin arasında kendi çocukluğundan bir oyuncak ara. Büyük olasılıkla burada bir tanesi seni bekliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Daily Sabah: Gaziantep plays at the Toy Museum (3 Kasım 2014)',
+        'https://www.dailysabah.com/life/2014/11/03/gaziantep-plays-at-the-toy-museum',
+      ),
+      HikayeKaynagi(
+        'İstiklal: Mağarada yüzlerce yıllık oyuncaklar sergileniyor (1 Temmuz 2021)',
+        'https://www.istiklal.com.tr/foto-galeri/magarada-yuzlerce-yillik-oyuncaklar-sergileniyor-926150h',
       ),
     ],
   ),
