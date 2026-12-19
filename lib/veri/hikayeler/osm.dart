@@ -4095,6 +4095,66 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w237833975': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Salacak Mahallesi\'nde, apartmanların arasında kalmış bir cami var: Salacak Fatih Camii. Kaynağa göre onu İstanbul\'u fetheden padişah, Fatih Sultan Mehmed yaptırdı ve cami 1453\'te, yani fetih yılında yapılıp aynı yıl ibadete açıldı. Bu bilgi doğruysa, burası Osmanlı\'nın İstanbul\'daki en erken camilerinden biri olmalı.\n\n'
+        'Cami önce yalnız başına yapıldı; çeşmesi sonradan eklendi. Zamanla harap olunca, 1753\'te Sultan I. Mahmud onu onarttı. Daha sonra da çeşitli onarımlardan geçti.\n\n'
+        'Yaptıranı Fatih Sultan Mehmed, kendi adını taşıyan Fatih Sultan Mehmed Türbesi\'nde yatıyor.\n\n'
+        'Cami, aynı mahalledeki İmrahor Camii\'ne yakın; Salacak\'ta yapılacak kısa bir yürüyüşte ikisini birlikte görmek mümkün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Salacak Fatih Camii',
+        'https://tr.wikipedia.org/wiki/Salacak_Fatih_Camii',
+      ),
+    ],
+  ),
+  'osm-w1033475892': UzunHikaye(
+    metin:
+        'Sultangazi\'nin Cebeci Mahallesi sınırlarında, Alibeyköy Barajı\'nın havzasında, bir Mimar Sinan su kemeri duruyor: Güzelce Kemeri. Gözlüce Kemeri ya da Cebeciköy Kemeri diye de biliniyor.\n\n'
+        'Kemer 29,5 metre yüksekliğinde ve 155 metre uzunluğunda. Altta 8, üstte 11 gözü var. Duvarları en altta 5,4 metre, üstte 2,6 metre kalınlığında; tamamen kesme taştan yapılmış.\n\n'
+        'Bu kemerin ilginç bir kaderi var. Bugün neredeyse yarısına kadar baraj gölünün suları içinde kalıyor. Ama bu, onu korumuş da olabilir: kaynağa göre yakın çevresinde yerleşim olmadığı ve yarısına kadar su içinde kaldığı için bugün tahrip olma tehlikesi en düşük seviyede. Kemer, yapıldığı 16. yüzyılın mimari özelliklerini bozulmadan korumayı başarmış.\n\n'
+        'Onu yakından görmek isteyenler için bir ipucu: kaynağa göre kemer, yaz aylarında baraj gölünün suları çekildiğinde yakından incelenebiliyor. Aynı havzada, yine Sinan\'ın eseri olan Mağlova Kemeri de bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Güzelce Kemeri',
+        'https://tr.wikipedia.org/wiki/G%C3%BCzelce_Kemeri',
+      ),
+    ],
+  ),
+  'osm-n13231578877': UzunHikaye(
+    metin:
+        'Mersin\'in yaklaşık 30 kilometre batısında, Mezitli\'nin Cemilli Mahallesi\'nin doğusunda, Toros Dağları\'nın eteklerinde küçük bir Orta Çağ kalesi duruyor: Cemilli Kalesi, öbür adıyla Kaleburnu Kalesi. İngilizce kaynak onu bir kale ya da bir gözetleme kulesi olarak tanımlıyor.\n\n'
+        'Kale 540 metre yükseklikte. Hem köye hem de Mersin\'i Fındıkpınarı\'na bağlayan yola bakıyor. Bu konum, onun neden yapıldığını da açıklıyor: kaynağa göre muhtemelen kuzeye giden yolu denetlemek için yapıldı.\n\n'
+        'Kalenin asıl adı bilinmiyor. Bugünkü iki adı, Cemilli ve Kaleburnu, Türkçe adlar; asıl adını kimin, ne zaman verdiği ise unutulmuş.\n\n'
+        'Bugün kalenin büyük kısmı yıkılmış. Ama çevresinde kırık seramik parçaları bulunuyor ve bu parçalar Bizans, Selçuklu ve Osmanlı dönemlerine ait. Yani bu küçük kale, farklı uygarlıkların ardı ardına geçtiği bir yolun üzerinde, yüzyıllarca kullanılmış olabilir. Toroslar\'ın eteklerinde, manzaraya ve tarihe birlikte bakan bir yürüyüş durağı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kaleburnu Kalesi',
+        'https://tr.wikipedia.org/wiki/Kaleburnu_Kalesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Cemilli Castle',
+        'https://en.wikipedia.org/wiki/Cemilli_Castle',
+      ),
+    ],
+  ),
+  'osm-w601313633': UzunHikaye(
+    metin:
+        'Boğaz\'ın kuzeyinde, Yeniköy\'de, Köybaşı Caddesi üzerinde bir sinagog var: Yeniköy Sinagogu, öbür adıyla Tiferet İsrael Sinagogu.\n\n'
+        'Sinagogun yapılışına dair bir rivayet var. Anlatılana göre, 19. yüzyılda, İngilizce kaynağa göre bu yüzyılın sonlarında, Abraham Salomon Camondo tarafından yaptırıldı. Kaynak bunu kesin bir bilgi olarak değil, bir rivayet olarak veriyor.\n\n'
+        'Sinagogun hikâyesinde bir yeniden doğuş da var. Bölgeye yeniden taşınan Yahudi aileler, yani artan Yahudi nüfusu sayesinde sinagog yenilendi ve yeniden dualara açıldı.\n\n'
+        'Bugün sinagog yalnızca Şabat ayinleri için açılıyor. Köybaşı Caddesi\'nde 132 numarada bulunan yapıyı, Yeniköy\'de Boğaz kıyısı boyunca yapılan bir yürüyüşte dışarıdan görmek mümkün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yeniköy Sinagogu',
+        'https://tr.wikipedia.org/wiki/Yenik%C3%B6y_Sinagogu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Yeniköy Synagogue',
+        'https://en.wikipedia.org/wiki/Yenik%C3%B6y_Synagogue',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
