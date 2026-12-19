@@ -2557,6 +2557,71 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1338593489': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nın Marmara surları üzerinde, Değirmen ve Balıkhane kapıları arasında, taş kemerli bir altyapı duruyor. Bunlar, bir zamanlar sarayın en süslü köşklerinden birinin, İncili Köşk\'ün kalıntıları.\n\n'
+        'Köşkü Sultan III. Murad döneminde Sadrazam Koca Sinan Paşa, Mimar Davud Ağa\'ya yaptırdı. Yapım tarihi Türkçe kaynakta 1589-1591, İngilizce kaynakta 1590 olarak geçiyor. Bu yüzden Sinan Paşa Kasrı diye de anıldı.\n\n'
+        'Adı süslemelerinden geliyor. Köşkün orta sofası, yan odaları ve özellikle kubbesinden sarkan inci süslemeler yüzünden ona "İncili" dendi. Kara ve deniz yönüne çıkmaları olan, külahla örtülü bir orta sofası ve yanlarında hizmetkâr odaları vardı.\n\n'
+        'Padişahlar bu köşkü bir seyir yeri olarak kullandı. Deniz ve hasbahçe tarafındaki alayları, cirit ve güreş gibi spor karşılaşmalarını buradan izlerlerdi.\n\n'
+        'Köşkün sonu bir trenle geldi. 1871\'de Rumeli Demiryolu yapılırken, Sepetçiler Kasrı dışındaki bütün sahil köşkleri gibi İncili Köşk de ortadan kalktı. Bu zengin süslü yapıdan bugüne yalnız kesme taştan, kemerli ve konsollu altyapısı ulaştı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İncili Köşk',
+        'https://tr.wikipedia.org/wiki/%C4%B0ncili_K%C3%B6%C5%9Fk',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Pearl Kiosk',
+        'https://en.wikipedia.org/wiki/Pearl_Kiosk',
+      ),
+    ],
+  ),
+  'osm-w437709811': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, Barbaros Bulvarı\'nın kuzeyinde, Yıldız Sarayı\'na giden yol üzerinde, kendine özgü görünüşüyle bir cami duruyor. Asıl adı Hamidiye Camii, ama herkes onu Yıldız Camii diye biliyor.\n\n'
+        'Camiyi II. Abdülhamid, Yıldız Sarayı\'na yerleştikten sonra yaptırdı. Türkçe kaynak yapımı 1885-1886, İngilizce kaynak 1884-1886 olarak veriyor. Mimarı Sarkis Balyan. Cami, son dönem Osmanlı mimarisinin en tipik örneklerinden biri sayılıyor; ama süslemeleriyle klasik Osmanlı çizgisinden epey uzak. Neogotik üslup ile klasik Osmanlı motiflerini bir arada kullanıyor.\n\n'
+        'Küçük ve yüksek kubbesi, on altı pencereli çokgen bir kasnağa oturuyor. Neogotik pencereler ve mukarnas dizisi kasnağa ayrı bir hava veriyor. Kubbenin içindeki mavi zemin üzerine yıldız işlemeleri pek rastlanmayan bir süsleme; hünkâr kasrındaki altın varaklar da öyle. Minarenin gövdesi tepesine kadar yivli, şerefesi mukarnaslı.\n\n'
+        'Caminin bir de uzak bir ikizi var. Abdülhamid\'in Şam\'daki Merce Meydanı\'na diktirdiği bronz sütunun tepesinde, Yıldız Camii\'nin bir maketi duruyor.\n\n'
+        'Bu caminin önü, bir suikast girişimine de sahne oldu. 21 Temmuz 1905\'te Abdülhamid\'i öldürmek için cami önüne bombalı bir araba yerleştirildi. İngilizce kaynağa göre girişimi Ermeni Devrimci Federasyonu üyeleri düzenledi. Beklenmedik bir gecikme yüzünden padişah kurtuldu, ama patlamada 26 kişi öldü, 58 kişi yaralandı. Bu olay Yıldız Suikastı diye bilinir.\n\n'
+        'Cami, dört yıl süren ve 27 milyon liraya mal olan bir onarımın ardından 4 Ağustos 2017\'de yeniden açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yıldız Camii',
+        'https://tr.wikipedia.org/wiki/Y%C4%B1ld%C4%B1z_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Yıldız Hamidiye Mosque',
+        'https://en.wikipedia.org/wiki/Y%C4%B1ld%C4%B1z_Hamidiye_Mosque',
+      ),
+    ],
+  ),
+  'osm-w487484996': UzunHikaye(
+    metin:
+        'Çatalca\'nın yaklaşık 9 kilometre kuzeybatısındaki İnceğiz köyünde, Karasu Deresi\'ne bakan bir kayalığın içine oyulmuş dört katlı bir yapı var. İnceğiz Mağara Manastırı, kaya oyma mimarinin İstanbul\'daki şaşırtıcı örneklerinden biri. Kolay biçimlenen kireçtaşına oyulmuş bu yapıya, patikadaki ahşap bir merdivenle çıkılıyor.\n\n'
+        'Başlangıçta dört kat birbirine bağlıydı. Ama aşınma ve depremler yüzünden bazı bölümler çöktü ve bağlantılar koptu. Birinci katta üç oda var. Yukarı çıkan iç merdiven yıkılmış; ikinci katın altında yalnız birkaç basamak kalmış. İkinci kata dışarıdan ulaşılabiliyor.\n\n'
+        'Asıl etkileyici bölüm ikinci kattaki kilise. 4,50 x 7 metre ölçülerindeki bu odanın duvarında büyük bir haç kabartması var; haç biçimli odanın kubbesi 2,60 metre çapında. Üçüncü katta ikisi büyük üç oda, dördüncü katta ise 5 x 5 metrelik bir yaşam odası ve bir şapel bulunuyor.\n\n'
+        'Manastır 1950\'lerden beri biliniyor. Bir süre Hristiyanlar tarafından yoğun biçimde kullanıldığı, 4. yüzyıldan 12. yüzyılın sonuna kadar Bizans manastırı olarak yaşandığı düşünülüyor. Ama 1992-1995 arasındaki kazılar, bölgede çok daha eski yerleşim izleri olduğunu gösterdi.\n\n'
+        'Bugün kayalıktaki açıklıklar zincirlerle kapatılmış.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: İnceğiz Cave Monastery',
+        'https://en.wikipedia.org/wiki/%C4%B0nce%C4%9Fiz_Cave_Monastery',
+      ),
+    ],
+  ),
+  'osm-w1204498299': UzunHikaye(
+    metin:
+        'Kasımpaşa\'da, Şişhane\'ye yakın, kare planlı ve kubbeli küçük bir türbe var: Lohusa Sultan Türbesi. Rahime Hatun ya da Saliha Hatun Türbesi diye de biliniyor. Özellikle çocuğu olmayan kadınlar burayı ziyaret ediyor; bunun nedeni de türbenin efsanesinde saklı.\n\n'
+        'Evliya Çelebi\'nin Seyahatname\'sinin birinci cildindeki rivayete göre Lohusa Sultan, 1596\'da Sultan III. Mehmed\'in sefer çağrısıyla savaşa giden bir askerin eşiydi ve kocası dönmeden birkaç gün önce öldü. Asker döndüğünde karısının mezarını ziyaret etti ve mezardan bir bebek sesi duydu. Mezarı açınca, ölü annesini emen bebeğini buldu. Rivayete göre bu çocuk büyüyüp ünlü bir âlim oldu, anne ise bir evliya gibi anılmaya başlandı.\n\n'
+        'Başka bir rivayete göre Lohusa Sultan, I. Ahmed döneminde yaşadığı söylenen ve "Meyyit-zade", yani "ölünün oğlu" diye bilinen bir âlimin annesiydi. Ama kaynak, tarihî kayıtlarda bu âlimden söz edilmediğini belirtiyor.\n\n'
+        'Türbenin kendi yazıtları ise efsaneyle pek uyuşmuyor. Kitabeye göre Lohusa Sultan 1647\'de ölmüş biri. İçerideki dört sandukadan birinin mezar taşı 1537\'de ölen Hüma binti Havva\'ya, bir başkası 1535\'te ölen Kâtip Mehmed Çelebi\'ye ait. Güney penceresinin üstündeki kitabede ise "Saliha Hatun" yazıyor. Yani efsane, tarih ve taşlar burada birbirine karışıyor.\n\n'
+        'Türbe, I. Dünya Savaşı yıllarında ortadan kalkan Küçük Mezaristan\'ın içindeydi. 1940\'larda Şişhane yol ve park olarak düzenlenirken, Evliya Çelebi\'nin mezarı sanılarak yıkılmadan bırakıldı. 2020\'de, salgın sırasındaki sokağa çıkma yasağında kurşun çatı kaplaması çalındı. Türbe sonra onarıldı ve üstü özgün mimarisine uygun olarak kiremitle kaplandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Lohusa Sultan Türbesi',
+        'https://tr.wikipedia.org/wiki/Lohusa_Sultan_T%C3%BCrbesi',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
