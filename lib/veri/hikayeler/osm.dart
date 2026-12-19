@@ -1779,6 +1779,74 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1153649968': UzunHikaye(
+    metin:
+        'Panorama 1453 Tarih Müzesi, Topkapı Parkı\'nın içinde, İstanbul\'un fethini anlatan bir müze. Yeri bilerek seçilmiş: kuşatmanın geçtiği Topkapı-Edirnekapı surlarının tam karşısında, Osmanlıların surları yardığı noktaya yakın duruyor. Müzenin çevresinden, Konstantinopolis\'e ilk Türk askerinin girdiği Topkapı surları ve Silivrikapı\'daki surlar görülebiliyor.\n\n'
+        'Fikrin sahibi ve projenin koordinatörü ressam ve çizgi film yönetmeni Haşim Vatandaş. Tasarım 2003\'te, uygulama 2005\'te başladı; sekiz sanatçı dev resim üzerinde üç yıl çalıştı ve iş 2008\'de bitti. Müze 31 Ocak 2009\'da açıldı. Yaklaşık 5 milyon dolara mal oldu ve Türkiye\'nin ilk panoramik müzesi oldu.\n\n'
+        'Resim, 38 metre çaplı bir yarım kürenin iç yüzeyine çizilmiş; 2.350 metrekarelik bu yüzeyde 10.000 figür var. Resimle ziyaretçi platformu arasında, 650 metrekarelik bir alanda üç boyutlu nesneler duruyor. Resimde, 100 yılı aşkın süre eskimeden kalabilen pigment mürekkep kullanıldı.\n\n'
+        'Surlardaki yıkılmış bölümler hayal ürünü değil. Yıkıkların yeri ve büyüklüğü, İstanbul\'un ilk belediye başkanı Hızır Bey\'e surların onarımı için sunulan rapora göre çizildi.\n\n'
+        'Platforma çıkan ziyaretçi 10 saniye kadar süren bir şaşkınlık yaşayabilir. Gözün başlangıç ve bitiş gibi dayanak noktaları bulamaması yüzünden resmin gerçek boyutu ilk anda kavranamıyor. Kapalı bir binaya girdiğin hâlde yeniden açık havaya, savaşın ortasına çıkmış gibi hissediyorsun. Etrafını top sesleri, askerlerin tekbirleri ve Mehter Marşı sarıyor.\n\n'
+        'Müze, T1 ve T4 tramvay hatlarının Topkapı durağında.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Panorama 1453 Tarih Müzesi',
+        'https://tr.wikipedia.org/wiki/Panorama_1453_Tarih_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Panorama 1453 History Museum',
+        'https://en.wikipedia.org/wiki/Panorama_1453_History_Museum',
+      ),
+    ],
+  ),
+  'osm-w1458321039': UzunHikaye(
+    metin:
+        'Eminönü\'nde, eski adı Acımusluk Sokağı olan bugünkü Cemal Nadir Sokak\'ta, yerin altında Bizans\'tan kalma bir yapı var. Acımusluk Sokağı Sarnıcı\'nın, 1078\'de yapılan Botaneiates, diğer adıyla Kalamanos Sarayı\'nın mahzeni olduğu tahmin ediliyor. Bizans döneminde su deposu olarak kullanıldığı düşünülüyor; Osmanlı döneminde ne işe yaradığı ise net bilinmiyor.\n\n'
+        'Sarnıç yer üstünden de fark edilebiliyor: Osmanlı döneminde açılmış, sokağa bakan pencereleri kuzeydoğu duvarında duruyor. İçerisi tuğladan yapılmış, tonozlarla örtülü. Yan yana tonozlu odalar, bir salonun duvar dibinde her sırası altışar sütundan oluşan iki sıra mermer sütun, sağ tarafta sonradan eklendiği sanılan oval bir sarnıç ve bir dehlizle biten uzun bir koridor var. Sütunlu salonun gerisinde su dolu, beşik tonozlu ve mihrap biçiminde apsisi olan bir mekân bulunuyor. Yapı, sokaktaki Hoca Kasım Günani Camii hizasına kadar uzanıyor. İlk planı 1895\'te çizildi.\n\n'
+        'Bu sarnıcın hikâyesi biraz da kayboluşun hikâyesi. Bugün yapı şahısların mülkiyetinde; girilebilen bölümleri işyeri ve depo olarak, bir kısmı hurda deposu olarak kullanılıyor; yapının bir bölümü de otopark. Çatısındaki ağaçların kökleri içeri kadar uzanıp çatlaklar açıyor, yağmur suyu tonozlarda rutubet ve tuz bırakıyor. Kaynağa göre sarnıç korunmuyor ve onarımı için resmî bir girişim yok. Bugün içini gezmek mümkün değil; ama sokaktaki pencereleri, altında bir Bizans sarayının mahzeni olabileceğini hatırlatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Acımusluk Sokağı Sarnıcı',
+        'https://tr.wikipedia.org/wiki/Ac%C4%B1musluk_Soka%C4%9F%C4%B1_Sarn%C4%B1c%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w225989341': UzunHikaye(
+    metin:
+        'Karaköy\'deki Yeraltı Camii\'nin adı kendini anlatıyor: ibadet alanı ve asıl bölümleri yerin altında. Öbür adı Kurşunlu Mahzen. İngilizce kaynağa göre bu ad, esir alınan Emevî askerlerinin eşyalarının burada erimiş kurşunla mühürlenip saklandığı anlatısından geliyor. Osmanlı resmî kayıtlarında ise Mahzen-i Sultani diye geçiyor.\n\n'
+        'Yapının yaşı kesin bilinmiyor. Evliya Çelebi\'ye göre burası 711\'de Ömer bin Abdülaziz\'in yaptırdığı, sonra camiye çevrilen bir kuledir. Bizans kaynaklarına göre ise burası Kastellion ton Galatou adlı bir hisarın mahzeniydi. 10. yüzyıla ait bir kaynak, hisarı İmparator Tiberios\'un Konstantinopolis önlerine kadar gelen bir Bulgar kağanına karşı yaptırdığını söyler; Türkçe kaynak Arap akınlarına karşı yapıldığını da yazıyor. Kesin olan, buranın Haliç\'in girişini korumasıydı. Tarihçi Theophanes, 717-718\'deki Emevî kuşatmasında Haliç\'e gerilen zincirin bir ucunun buraya bağlandığını yazar. 15. yüzyılda Cristoforo Buondelmonti\'nin çizimlerinde, yüksek duvarlı bir avlu ve yüksek bir kule görülür.\n\n'
+        'Fetihten sonra mahzen cephane deposu ve su sarnıcı olarak kullanıldı. Vezir Köse Bahir Mustafa Paşa onu 1750\'lerde camiye dönüştürdü. 1754 depremi yapıya zarar verdi; I. Mahmud onu yeniden yaptırdı ve cami 1756\'da tamamlandı. Giriş kapısının üstündeki I. Mahmud tuğrası, İstanbul\'da bir kitabe üstünde görülen en eski tuğra.\n\n'
+        'Dikdörtgen planlı mahzende elli dört kalın paye tonozları taşıyor. Cami gün ışığını yalnız deniz tarafındaki duvarda açılmış pencerelerden alıyor.\n\n'
+        'Asıl hikâye mahzenin içindeki makam kabirlerinde. 1753\'te bir Nakşibendi dervişi, mahzende kabirler olduğunun rüyasında kendisine gösterildiğini söyledi; bunun üzerine sandukalar eklendi. Bir odada sahabeden Amr bin el-Âs\'a ve Vehb bin Hüşeyre\'ye adanmış iki ahşap sanduka, öbüründe Süfyan bin Uyeyne\'nin sandukası var. Yerel anlatılara göre bu kişiler Konstantinopolis\'e yapılan bir sefer sırasında esir düşüp işkenceyle öldürüldü. Kaynaklar burada açık: Amr bin el-Âs\'ın Mısır\'da, Süfyan bin Uyeyne\'nin Mekke\'de öldüğü biliniyor, Vehb bin Hüşeyre adında bir sahabeye dair ise neredeyse hiç kayıt yok. Bu yüzden bunlar mezar değil, hatıra için yapılmış makam kabirleri. Yine de cami, Eyüpsultan\'dan sonra İstanbul\'da en çok ziyaret edilen kutsal mekân olarak görülüyor.\n\n'
+        'Camiye Kemankeş Caddesi\'nden ya da Karantina Sokağı\'ndan merdivenlerle girilir; Karaköy vapur iskelesine yakındır.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yeraltı Camii',
+        'https://tr.wikipedia.org/wiki/Yeralt%C4%B1_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Yeraltı Mosque',
+        'https://en.wikipedia.org/wiki/Yeralt%C4%B1_Mosque',
+      ),
+    ],
+  ),
+  'osm-w183279512': UzunHikaye(
+    metin:
+        'Altunizade Camii, öbür adıyla İsmail Zühtü Paşa Camii, Üsküdar\'da adını mahalleye vermiş bir yapı. Onu Altunizade İsmail Zühtü Paşa yaptırdı. Yapımına 1865\'te başlandı; Türkçe kaynağa göre bir yıl sonra, 1866\'da ibadete açıldı. İngilizce kaynak onu muhtemelen İstanbul\'un Anadolu yakasındaki Osmanlı camilerinin son örneği sayıyor.\n\n'
+        'Cami başta bir külliyenin parçasıydı. Etrafına bir sıbyan mektebi ya da rüştiye, hamam, namaz vakitlerini belirleyen bir muvakkithane, çeşme, imam ve müezzin için konutlar, bir fırın ve sıra sıra dükkânlar yapıldı. Bugün bunlardan yalnız bazı dükkânlar kalmış. Yaptıran paşa da caminin haziresinde yatıyor.\n\n'
+        'Yapının üslubu dönemini ele veriyor. Cami, Osmanlı\'nın son döneminde görülen barok üslupla yapıldı; bunu en kolay alışılmadık büyüklükteki pencerelerinden anlamak mümkün. Kare planlı, kesme kalkerden bir yapı; tek kubbesi, köşelerdeki dört sütunun taşıdığı dört kemere oturuyor. Kubbenin içi 16 dilime bölünmüş, ortası dikkat çeksin diye maviye boyanmış ve bir ayet taşıyor. Mermer minberi, Hırka-i Şerif Camii\'ndeki gibi bir su bardağı biçiminde.\n\n'
+        'En ilginç ayrıntı minarenin tepesinde. Klasik Osmanlı camilerinde külahlar kurşunla kaplanırken burada külah taştan ve bir sadrazam kavuğu biçiminde yapılmış. Minarenin ortasında da süs olarak bir yıldız sırası dolaşıyor.\n\n'
+        'Zamanla harap olan cami 2005\'te kapsamlı bir onarımdan geçti ve bugün çok iyi durumda.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Altunizade Camii',
+        'https://tr.wikipedia.org/wiki/Altunizade_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Altunizade Mosque',
+        'https://en.wikipedia.org/wiki/Altunizade_Mosque',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
