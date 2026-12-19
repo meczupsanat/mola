@@ -1050,6 +1050,74 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n2892392880': UzunHikaye(
+    metin:
+        'Kadıköy\'de, Altıyol\'da, tunç bir boğa heykeli duruyor. Boğa, Kadıköy\'ün simgesi ve semtin en bilinen buluşma noktalarından biri oldu.\n\n'
+        'Heykel 1864\'te Fransa\'da yapıldı. Türkçe kaynaklar heykeltıraş olarak Isidore Jules Bonheur\'ü, İngilizce kaynaklar Pierre Louis Rouillard\'ı anıyor; tunç döküm Paris\'teki Thiebaut dökümhanesinde yapıldı.\n\n'
+        'Boğanın İstanbul\'a nasıl geldiği kesin bilinmiyor; iki anlatı var. Birincisine göre Sultan Abdülaziz, 1867\'deki Avrupa gezisinde Paris Dünya Sergisi\'ni ziyaret etti ve aralarında atlar, geyikler, aslanlar ve iki boğanın bulunduğu 24 parçalık bir heykel koleksiyonu sipariş etti. Heykeller önce Beylerbeyi Sarayı\'na, bir kısmı sonra Yıldız Sarayı\'ndaki Şale Köşkü\'nün bahçesine kondu. İkinci anlatıya göre boğa, Almanların Fransa\'dan aldığı bir savaş ganimetiydi ve Osmanlı-Alman dostluğunun bir işareti olarak Enver Paşa\'ya hediye edildi. Ama böyle bir hediyenin kaydı olmadığı için bu anlatı daha zayıf kabul ediliyor.\n\n'
+        'Bundan sonra boğanın yolculuğu uzun. 1910\'larda Yıldız\'dan alınıp Enver Paşa ve eşinin Bilezikçi Çiftliği\'ne götürüldü. Enver Paşa ülkeyi terk edince çiftlik ve heykeller satıldı; boğanın bundan sonraki durakları tam bilinmiyor. 1940\'larda Kadıköy\'de eski iskelenin karşısına, 1949\'da Spor ve Sergi Sarayı\'nın önüne kondu, sonra yine Kadıköy\'e döndü. 1987\'de bugünkü yeri Altıyol\'a taşındı. 1980\'lerde kalıbı alındı; bir kopyası Eskişehir\'deki Anadolu Üniversitesi\'nde duruyor.\n\n'
+        '2013\'te heykelin Milli Saraylar tarafından yerinden alınmak istenmesi tartışma yarattı. Boğa yerinde kaldı ve bugün de Altıyol\'un ortasında Kadıköylüleri bekliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kadıköy Boğa Heykeli',
+        'https://tr.wikipedia.org/wiki/Kad%C4%B1k%C3%B6y_Bo%C4%9Fa_Heykeli',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Kadıköy bull statue',
+        'https://en.wikipedia.org/wiki/Kad%C4%B1k%C3%B6y_bull_statue',
+      ),
+    ],
+  ),
+  'osm-w303803642': UzunHikaye(
+    metin:
+        'Kapalıçarşı\'nın içinde, yirmi kubbenin altında bir salon var: Sandal Bedesteni, diğer adlarıyla Yeni Bedesten ya da Küçük Bedesten.\n\n'
+        'Adını sandal denen eski ve lüks bir ipekli kumaştan alıyor. Bu kumaşlar Hindistan gibi uzak yerlerden getiriliyordu. Bedesten, daha önce yapılan Cevahir Bedesteni şehrin büyüyen ticaretine yetmeyince yapıldı. Ne zaman yapıldığı kesin bilinmiyor: bazı kaynaklar 1472-1478 arasında Fatih Sultan Mehmed dönemine, bazıları 1520 civarında Kanuni dönemine tarihliyor. Edirne ve Bursa bedestenlerine benzediği için genellikle Fatih dönemine bağlanıyor.\n\n'
+        'Bedesten dikdörtgen planlı, 20 kubbeli ve yaklaşık 1280 metrekare. Kurulduğunda dört kapısı ve 46 dükkânı vardı. Ayakları kesme taştan, duvarları molozdan, kemerleri ve kubbeleri tuğladan yapıldı.\n\n'
+        'Burası yüzyıllar boyunca değerli eşyaların el değiştirdiği bir yerdi. II. Mahmud döneminde kapanıp depo oldu; sonra yeniden açılıp mezat, yani açık artırma salonu olarak kullanıldı. İçi ahşap bölmelerle ayrılmıştı: mezat salonu, eşya salonu, mücevher salonu, halı salonu ve insanların değerli eşyalarını kira ödeyerek saklayabildiği, görevlilerin koruduğu kasalar. Bedestenin açılışı ve kapanışı bir bölükbaşının düzenlediği törenle yapılırdı; kapandıktan sonra bölükbaşı ve yardımcıları sabaha kadar nöbet tutardı.\n\n'
+        '1914\'ten 1980\'lere kadar Sandal Bedesteni bir mezat salonuydu. Değerli kumaşların yanında kılıçlar, halılar ve eyerler de açık artırmayla satılırdı. Bedesten 2015\'te özel sektöre kiralandı; bugün içinde bir lokanta var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sandal Bedesteni',
+        'https://tr.wikipedia.org/wiki/Sandal_Bedesteni',
+      ),
+    ],
+  ),
+  'osm-w112174319': UzunHikaye(
+    metin:
+        'Sarayburnu\'nda, Sirkeci sahilinde, Bizans deniz surlarının üzerinde bir köşk duruyor: Sepetçiler Kasrı. Topkapı Sarayı\'nın deniz kıyısındaki köşklerinden günümüze kalan tek yapı.\n\n'
+        'Köşkü Sultan İbrahim 1643\'te yaptırdı. 17. yüzyılda sarayın bahçesini çeviren surların dışına Sepetçiler Kasrı, Yalı Köşkü ve İncili Köşk gibi yeni köşkler yapıldı. Hepsinin arasından yalnızca bu köşk ayakta kaldı. Kapı kemerinin üstündeki kitabeye göre köşk 1739\'da, I. Mahmud döneminde yenilendi.\n\n'
+        'Bazı kaynaklara göre padişahlar donanmanın sefere çıkışını ve dönüşünü bu köşkten ya da Yalı Köşkü\'nden izlerdi. 17. yüzyılın sonlarında İstanbul\'a gelen Fransız gezgin ve ressam Guillaume-Joseph Grelot, burada kayıklar ve küçük kadırgalar için beş altı kayıkhane olduğunu yazdı.\n\n'
+        'Adının nereden geldiği konusunda farklı açıklamalar var. Bir anlatıya göre ad, bu bölgede çalışan sepetçi esnafından geliyor. Bir başka açıklamaya göre ise Edirne Sarayı\'ndaki yüksek saray yapıları için kullanılan "sepetçi" adından.\n\n'
+        'Köşk 1980\'deki restorasyondan sonra bir süre Uluslararası Basın Merkezi oldu. Sonra lokanta olarak ve 2011\'e kadar Avrupa Kültür Başkenti proje ofisi olarak kullanıldı. Bugün Yeşilay\'ın genel merkezi. Sahil yolundan geçerken bu köşkün, bir zamanlar sarayın denize açılan yüzü olduğunu hatırlayın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sepetçiler Kasrı',
+        'https://tr.wikipedia.org/wiki/Sepet%C3%A7iler_Kasr%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Basketmakers\' Kiosk',
+        'https://en.wikipedia.org/wiki/Basketmakers%27_Kiosk',
+      ),
+    ],
+  ),
+  'osm-w329234516': UzunHikaye(
+    metin:
+        'Fatih\'in Çarşamba semtinde, yeni binaların arasındaki küçük bir meydanda, İstanbul\'da ayakta kalan en küçük Bizans kilisesi duruyor. Hırami Ahmed Paşa Mescidi, eski adıyla Aya Yani, yani Kubbedeki Vaftizci Yahya Kilisesi.\n\n'
+        'İstanbul\'da Vaftizci Yahya\'ya adanmış 36 kiliseden biriydi ve aynı adı taşıyan bir manastırın parçasıydı. Adındaki "trullo", yani "kubbe" kelimesinin, yakında bir zamanlar bulunan kubbeli bir saraydan geldiği düşünülüyor. Fetihten önceki tarihi hakkında hiçbir şey bilinmiyor; yapım üslubu onu 11. ya da 12. yüzyıla tarihliyor.\n\n'
+        'Bu küçük kilisenin hikâyesi, birkaç yüz metre kuzeyindeki büyük Pammakaristos Kilisesi\'yle bağlantılı. Fetihten sonra Rum Ortodoks Patrikhanesi Havariyun Kilisesi\'nden Pammakaristos\'a taşınınca, Patrik Gennadios oradaki rahibeleri bu küçük manastıra yerleştirdi. Manastırın büyük olasılıkla bu vesileyle kurulduğu düşünülüyor.\n\n'
+        '16. yüzyılın sonunda, III. Murad döneminde, eski yeniçeri ağası Hırami Ahmed Paşa önce Pammakaristos\'u camiye çevirdi, ardından bu kiliseyi de; manastırı kapattı ve rahibeleri çıkardı. Bu, 1587-1588 ile paşanın öldüğü 1598 arasında olmuş olmalı.\n\n'
+        '20. yüzyılın başında yapı harap olmuştu. Dikkatle onarıldı ve 1961\'de yeniden ibadete açıldı. Tuğla ve taştan yapılmış, kapalı haç planlı bu kilisenin narteksiyle birlikte uzunluğu yalnızca 15 metre. Pencereli, yüksek kasnaklı kubbesine ve doğu yanındaki üç apsisine bakın. Bu küçük yapı hiç ayrıntılı olarak incelenmemiş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hirami Ahmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Hirami_Ahmed_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hirami Ahmet Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Hirami_Ahmet_Pasha_Mosque',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
