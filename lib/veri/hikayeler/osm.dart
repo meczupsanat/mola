@@ -199,6 +199,75 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w228042035': UzunHikaye(
+    metin:
+        'Topkapı\'da, kara surlarının dibinde, 354 bin metrekarelik bir park uzanıyor. Topkapı Parkı\'nın yeri İstanbul tarihinin en bilinen anlarından biriyle anılıyor: anlatılana göre Fatih Sultan Mehmed 1453\'te şehre, surlarda açılan gedikten burada girdi.\n\n'
+        'Bu tarihi alan uzun süre yeşil alan olarak kaldı. 1980\'lerde bölge Trakya ve Avrupa otogarıyla, seyyar satıcıların doldurduğu bir tür bit pazarıyla anılıyordu. Anıtlar Kurulu inşaat izni vermediği için arazi uzun yıllar terk edilmiş ve bakımsız kaldı. Evsizlerin uğrak yeri oldu, ısınmak için yakılan ateşler yangın tehlikesi yarattı; tarihi yapılar ve yandaki mezarlık zarar gördü, bölge halkı buradan geçmeye çekinir oldu.\n\n'
+        'İstanbul Büyükşehir Belediyesi araziyi kamulaştırdı. Park 1999\'da yapılmaya başlandı ve birkaç aşamadan sonra 2009\'da açıldı. Eski otogarların yerinde 180 bin metrekarelik ağaçlandırma yapıldı; yeşil alanların arasına havuz ve şelale kuruldu. Parktaki birçok tarihi yapı onarıldı.\n\n'
+        'Parkın içinde iki önemli durak var. Birincisi İbrahim Ağa Camii; çevresine Osmanlı mimarisini taklit eden 14 küçük el sanatları dükkânı yapıldı. İkincisi, eski Trakya Otogarı\'nın yerinde, İstanbul\'un fethini üç boyutlu canlandıran Fetih Panoramik Müzesi.\n\n'
+        'Park, kara surları, Merkez Efendi Mezarlığı ve Topkapı Mezarlığı arasında kalıyor. Yürüyüş ve koşu yolları, piknik alanları ve bir açık hava tiyatrosu var. Surların yanında yürürken, şehrin fethedildiği yerde, otogarın gürültüsünün yerini ağaçların aldığını düşünün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Topkapı Parkı',
+        'https://tr.wikipedia.org/wiki/Topkap%C4%B1_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w316903985': UzunHikaye(
+    metin:
+        'Aksaray\'da, Ordu Caddesi ile Atatürk Bulvarı\'nın kesiştiği kalabalık kavşakta, sokak seviyesinin altında kalmış süslü bir cami duruyor. Pertevniyal Valide Sultan Camii, halk arasında Aksaray Valide Camii, Osmanlı\'nın İstanbul\'da yaptığı son büyük camilerden biri.\n\n'
+        'Camiyi Sultan II. Mahmud\'un eşi, Sultan Abdülaziz\'in annesi Pertevniyal Sultan yaptırdı. Temeli Kasım 1869\'da devlet ileri gelenlerinin ve din âlimlerinin katıldığı büyük bir törenle atıldı. Pertevniyal Sultan töreni meydanı gören bir evin penceresinden izledi. Cami 1871\'de bitti. Pertevniyal Sultan 1883\'te öldü ve burada, kendisi için yaptırdığı türbeye gömüldü.\n\n'
+        'O dönemde Aksaray, bugünkü gibi bir kavşak değil, bahçeleri ve meyve bahçeleriyle güzelliği dillere düşen bir yerdi; aynı zamanda önemli bir ticaret merkeziydi. Valide Sultan\'ın camisinin burada olmasına bu yüzden önem verildi.\n\n'
+        'Caminin mimarisi klasik camilerden çok farklı. Tasarımı büyük olasılıkla Balyan ailesinden Sarkis Bey\'e ait; Türkçe kaynaklar mimar olarak Montani\'yi de anıyor. Yapıda Türk rokokosu, klasik Osmanlı, Fas, Gotik, Rönesans ve Ampir üslupları bir arada. Bazıları bu karışımı fazla gösterişli buldu; ama bu, geç Osmanlı\'da yaygın olan seçmeci anlayışın bir örneği. Türkçe kaynaklar özellikle neogotik süslemelerini vurguluyor.\n\n'
+        'İçeriye girince başınızı kaldırın. İç mekânı, altın yaldızla parlatılmış mavinin hâkim olduğu kalem işleri baştan sona süslüyor. Aksaray Meydanı\'na bakan avlu kapısı ise İstanbul camilerinde pek görülmeyen, göz kamaştırıcı bir taş oyma eseri.\n\n'
+        'Cami, sonraki yol çalışmalarıyla çevresindeki sokakların altında kaldı. 1956-1959\'daki Aksaray Meydanı düzenlemesinde sebil gibi bazı parçaları kaldırıldı ya da yeri değiştirildi. Kütüphanesi Süleymaniye Kütüphanesi\'ne taşındı. Yanındaki Pertevniyal Lisesi de 1872\'de yine Pertevniyal Sultan\'ın emriyle yapıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Pertevniyal Valide Sultan Camii',
+        'https://tr.wikipedia.org/wiki/Pertevniyal_Valide_Sultan_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Pertevniyal Valide Sultan Mosque',
+        'https://en.wikipedia.org/wiki/Pertevniyal_Valide_Sultan_Mosque',
+      ),
+    ],
+  ),
+  'osm-w112659195': UzunHikaye(
+    metin:
+        'Eminönü ile Kapalıçarşı arasında, Tahtakale\'de, Rüstem Paşa Camii\'nin yanında kubbeli bir yapının içine girebilirsiniz. Bugün dükkânlarla dolu olan bu yapı, İstanbul\'un ayakta kalan en eski hamamlarından biri: Tahtakale Hamamı.\n\n'
+        'Hamamın yaşını gösteren belge Fatih Camii\'nin 1470-1471 tarihli vakfiyesi. Hamam orada geçtiğine göre 1453 ile 1471 arasında yapıldı. Tarihçi Doğan Kuban, hamamın Fatih\'in fetihten hemen sonra yakında yaptırdığı Eski Saray\'la aynı zamanda yapıldığını düşünüyor. Bu doğruysa Tahtakale Hamamı şehrin ayakta kalan en eski hamamı. Fatih döneminden kalan belgeli diğer hamamlar, 1466\'daki Mahmut Paşa Hamamı ile 1475 civarındaki Gedik Ahmet Paşa Hamamı.\n\n'
+        'Hamam büyük olasılıkla 1900\'lerin başına kadar yıkanma yeri olarak kullanıldı. 1894 depreminde ve 1911\'deki büyük yangında zarar görmüş olabilir. Sonra yapının kaderi değişti: soğuk hava deposu ve peynir deposu oldu. Bu kullanım yapıya büyük zarar verdi. İç kısmın büyük bölümü yıkıldı, yerine beton katlar yapıldı; eski erkekler hamamının bir kısmıyla kadınlar hamamının soğukluğu dışında pek bir şey kalmadı.\n\n'
+        '1980\'lerde sahibi yapıyı onarmaya karar verdi. 1988\'de ya da 1989\'da başlayan restorasyon 1992\'ye kadar sürdü. Beton yapılar kaldırıldı ve hamamın özgün planı yeniden ortaya çıkarıldı. Yapının ayakta kalabilmesi için bir alışveriş merkezine dönüştürülmesine karar verildi. Kesin bilgi olmadan yeniden yapılamayacak kısımlar tahminle tamamlanmadı; ayakta kalan parçalar korundu.\n\n'
+        'En büyük kubbenin altına bakın. Burası eski erkekler hamamının soyunma yeriydi. Bugün yapının ana girişi; özgün düzene saygı olarak ortasına bir çeşme konuldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tahtakale Hamamı',
+        'https://tr.wikipedia.org/wiki/Tahtakale_Hamam%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tahtakale Hamam',
+        'https://en.wikipedia.org/wiki/Tahtakale_Hamam',
+      ),
+    ],
+  ),
+  'osm-w498879789': UzunHikaye(
+    metin:
+        'Yıldız Parkı\'nda, dik bir tepenin üstünde, sarı ve yeşil cepheli zarif bir köşk duruyor. Malta Köşkü adını, yapımında bolca kullanılan Malta kireçtaşından alıyor.\n\n'
+        'Köşkü Sultan Abdülaziz av köşkü olarak yaptırdı. Mimarı Sarkis Balyan ve kardeşleri. Neobarok üsluptaki iki katlı yapı 1870\'te tamamlandı. Yıldız Parkı\'ndaki bu türden iki köşkten biri; öteki Çadır Köşkü.\n\n'
+        'Köşk zarif görünse de iki karanlık olaya sahne oldu. Sultan V. Murad\'ı yeniden tahta çıkarma girişimi başarısız olunca, Murad güvenlik gerekçesiyle bu köşkte alıkonuldu. Mithat Paşa da köşkün arkasındaki düzlükte kurulan bir çadırda yargılandı.\n\n'
+        'Köşk 19. yüzyılın Batılılaşmış mimarisinin bir örneği. Duvarlarda doğa, çiçek, meyve ve av hayvanı motifleri var; S ve C biçimli kemerler rokokodan geliyor. Cephelerin ana öğesi üçlü, uzun ve dar, yuvarlak kemerli pencereler. Boğaz\'a bakan tarafta, üst katta balkonlar var.\n\n'
+        'İçeri girince alt salonun ortasındaki büyük mermer havuza bakın: oyma kuğu ve balık figürleriyle süslü. Salonla giriş holü arasında yine kuğu figürlü, beş katlı mermer çeşmeler var. Kubbe biçimli tavandan büyük bir avize sarkıyor. Türkçe kaynaklar tavan süslemelerini, mermer balık desenlerini ve altın varaklı aynasını görülmeye değer buluyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Malta Köşkü',
+        'https://tr.wikipedia.org/wiki/Malta_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Malta Kiosk',
+        'https://en.wikipedia.org/wiki/Malta_Kiosk',
+      ),
+    ],
+  ),
   'osm-w330645373': UzunHikaye(
     metin:
         'Haliç\'e bakan Ayakapı semtinde, yüksek bir bodrumun üstüne oturan, iri gövdeli eski bir yapı var. Gül Camii, Bizans döneminden kalma ve fetihten sonra camiye çevrilmiş bir kilise. Ama hangi kilise olduğu bugün bile tartışılıyor.\n\n'
