@@ -1376,6 +1376,71 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w176212512': UzunHikaye(
+    metin:
+        'Florya\'da, tren istasyonunun hemen yanında, yaklaşık 67 hektarlık bir orman uzanıyor: Florya Atatürk Kent Ormanı. Şehrin ortasında bu kadar büyük bir orman, bilinçli bir planın ürünü.\n\n'
+        'Hikâye 1936\'da başlıyor. Fransız mimar ve şehir plancısı Henri Prost, Atatürk\'ün talimatıyla Yenikapı-Yedikule yürüyüş yolundan Yeşilköy Havalimanı\'na ve Florya\'ya uzanan, yeşil alanlara ağırlık veren bir şehir planı hazırladı. 1937\'de Atatürk\'ün imzaladığı özel bir kararnameyle orman kuruldu. Kararnameye göre bu orman, bölgeyi rüzgâr ve fırtına gibi doğa etkilerinden korumak ve halkın sağlık, güzellik ve dinlenme ihtiyaçlarını karşılamak için kurulacaktı. Ağaçlandırma tekniklerini ve planlarını hazırlama ve uygulama görevi Ord. Prof. Mazhar Diker, İsmail Dağlı ve İsmail Sütmen\'e verildi.\n\n'
+        'O yıllarda "kent ormanı" kavramı henüz pek bilinmiyordu. Orman 1938\'den 1957\'ye kadar adım adım genişledi; 1960\'ta yaklaşık 23 hektara ulaştı. Ağaçlandırma sürdü ve bugünkü büyüklüğüne kavuştu. 1991-1992\'de ormanın içine bir hayvanat bahçesi yapılması planlandı; ama veteriner fakültesi ormanın buna uygun olmadığını bildirince proje iptal edildi.\n\n'
+        'Ormanda yürürken ağaçlara bakın: servi, mazı, sahil çamı, fıstık çamı ve karaçam gibi her zaman yeşil ağaçların yanında meşe, çitlembik, çınar ve sakız ağacı gibi yaprağını döken ağaçlar var. Bazıları çok yaşlı, anıt niteliğinde ağaçlar.\n\n'
+        '2021\'deki ekolojik düzenlemeyle ormanda 5350 metrelik doğal malzemeli bir yürüyüş yolu ve 2500 metrelik bir bisiklet yolu açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Florya Atatürk Kent Ormanı',
+        'https://tr.wikipedia.org/wiki/Florya_Atat%C3%BCrk_Kent_Orman%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Florya Atatürk Forest',
+        'https://en.wikipedia.org/wiki/Florya_Atat%C3%BCrk_Forest',
+      ),
+    ],
+  ),
+  'osm-w733805754': UzunHikaye(
+    metin:
+        'Üsküdar\'da, Ahmediye Mahallesi\'nde, apartmanların arasında kalmış küçük bir cami var: Tavaşi Hasan Ağa Camii, diğer adıyla İnadiye Camii.\n\n'
+        'Camiyi, Sokullu Mehmed Paşa\'nın hazinedarı Tavaşi Hasan Ağa yaptırdı. Yapımı 1587\'de başladı ve 1588\'de ibadete açıldı. Önce bir mescit olarak yapıldı; sonra Yenbu Seferi\'nde ordu kadılığı yapan Maraşlı Ramazan Ahmed Efendi bir minber koydurup onu camiye çevirdi. Tavaşi Hasan Ağa, mihrabın önünde gömülü.\n\n'
+        'Caminin bir de tekke geçmişi var. 1592\'de Yemen\'den gelen Şeyh Muhammed ibn-i Ukayl, camiyi bir süre Rufai tekkesi olarak kullandı. Şeyh de caminin haziresinde yatıyor. Sonra caminin karşısına bir asitane, yani tarikatın merkez tekkesi yapıldı; bu tekke Anadolu\'daki ve Rumeli\'deki Rufai tekkelerinin merkezi oldu ve ayinler orada yapılmaya başladı.\n\n'
+        'Zamanla harap olan cami 1892\'de Hatice Hanım adında bir hayırsever tarafından onarıldı. Bu onarımdan sonra şair İbrahim Refet Efendi manzum bir kitabe yazdı. Cami 1982\'de ve 2010\'da yeniden onarıldı.\n\n'
+        'Haziresinde 17. ve 18. yüzyıllardan birçok kişi yatıyor: kaptanlar, kapıcıbaşılar, toparabacıbaşılar ve bir Halveti şeyhi. Caminin mektebi bugün yok, ama önündeki sokaklardan birine adını vermiş. Yakınında Malatyalı İsmail Ağa Camii var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tavaşi Hasan Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Tava%C5%9Fi_Hasan_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-n5209904925': UzunHikaye(
+    metin:
+        'Kuzguncuk\'ta, Bağlarbaşı Korusu\'nun içinde, kapısı çinilerle süslü bir köşk var: Abdülmecid Efendi Köşkü. Burası bir zamanlar bir şehzadenin evi ve bir tür sanat akademisiydi.\n\n'
+        'Köşkün 1880-1885 arasında eski Mısır Hıdivi İsmail Paşa tarafından av köşkü olarak yapıldığı düşünülüyor. Mimarı belli değil; bazı kaynaklar Alexandre Vallaury\'nin adını veriyor, ama bu kesin değil. İsmail Paşa\'nın ölümünden sonra köşk oğlu Mahmud Hamdi Paşa\'ya geçti. Sultan II. Abdülhamid onu satın alıp Şehzade Abdülmecid Efendi\'ye verdi.\n\n'
+        'Abdülmecid Efendi ressam ve sanatseverdi. Köşkünü yazlık olarak kullandı ve dönemin sanatçılarının, edebiyatçılarının ve siyasetçilerinin toplandığı bir kültür merkezine dönüştürdü. Burada özellikle çarşamba günleri resim yaptığı biliniyor. 1918\'de Sultan Vahdettin tahta çıkınca Abdülmecid veliaht oldu ve Dolmabahçe Sarayı\'na taşındı.\n\n'
+        'Köşkün en ilginç eseri, doğu giriş sofasındaki "Aşk Çeşmesi" adlı duvar resmi. Abdülmecid Efendi ile ressam Avni Lifij birlikte tasarladı, Avni Lifij fresk tekniğiyle uyguladı. Resim, duvarın ortasındaki iki musluklu mermer çeşmenin etrafını çeviriyor ve köşkün önünde, çeşme başında karşılaşıp sohbet eden, çarıklı, renkli giysili kadınları gösteriyor.\n\n'
+        'Bahçe duvarındaki anıtsal giriş kapısına bakın: çini kitabede kûfi yazıyla "Allah\'tan başka galip yoktur" yazıyor. Köşkün kendi kapısının üstünde ise mavi zemin üzerinde başka bir kûfi yazı var. İçeride çiniler, çeşmeler, şömine, mermer havuzlu büyük salon ve üst kattaki vitraylı pencereler dikkat çekiyor.\n\n'
+        'Köşkün ahşap harem binaları bugün yok. Üç katlı selamlık binası 1942\'de satıldı, sonra Kazım Taşkent tarafından onarıldı. Bugün Koç Topluluğu tarafından sosyal tesis olarak kullanılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Abdülmecid Efendi Köşkü',
+        'https://tr.wikipedia.org/wiki/Abd%C3%BClmecid_Efendi_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+    ],
+  ),
+  'osm-w330787764': UzunHikaye(
+    metin:
+        'Karagümrük\'te, Eski Ali Paşa Caddesi\'nde, eğimli bir arazinin üzerinde bir cami duruyor: Mesih Mehmed Paşa Camii. Hırka-i Şerif Camii\'ne çok yakın.\n\n'
+        'Camiyi Sultan III. Murad\'ın vezirlerinden Hadım Mesih Mehmed Paşa yaptırdı. Mesih Paşa, İstanbul\'a dönmeden önce yaklaşık altı yıl Kahire\'de Mısır valisi olarak görev yapmıştı. Camiyi 1584\'te, üçüncü vezirken yaptırmaya başladı. 1 Aralık 1585\'ten 15 Nisan 1586\'ya kadar, yalnızca dört ay sadrazamlık yaptı. Cami 1585-1586\'da tamamlandı.\n\n'
+        'Mimarı tartışmalı. Mesih Paşa\'nın türbesindeki yazıya göre mimar Mimar Sinan. Ama Sinan 1584\'te hacca gitmişti ve yokluğunda yerine saray mimarı Mehmed Subaşı bakıyordu. Sinan camiyi otobiyografisinin bir taslağındaki eser listesine koydu, ama sonraki bir versiyonda çıkardı. Bazı kaynaklar ise camiyi Davud Ağa\'ya bağlıyor.\n\n'
+        'Caminin en sıra dışı yanı avlusunda. Avlunun ortasında, alışılmış şadırvanın yerinde Mesih Paşa\'nın mezarı var. Paşa 1587\'de camisinin yanına gömülmek için izin almıştı; 1589\'da öldü.\n\n'
+        'Arazi doğuya doğru yükseldiği için caminin batı tarafı tonozlu bir alt yapının üstüne oturuyor; bu alt yapıda bir dizi dükkân var. Avluya yandaki kubbeli bir kapıdan girilir. Kurşunla kaplı ana kubbenin çapı 12,8 metre ve 24 pencereli bir kasnağa oturuyor. Mihrap ve minber işçilikleriyle değerli. Çevre duvarının köşesindeki üç musluklu çeşme de caminin tarihini taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mesih Mehmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Mesih_Mehmed_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mesih Mehmed Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Mesih_Mehmed_Pasha_Mosque',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
