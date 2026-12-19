@@ -276,4 +276,70 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'kariye-camii': UzunHikaye(
+    metin:
+        'Edirnekapı\'da, Theodosius Surları\'na yaklaşık yüz metre uzaklıkta, dışarıdan sade tuğla duvarlarıyla pek dikkat çekmeyen bir yapı var. İçine girenler ise İstanbul\'un en güzel Bizans mozaikleri ve freskleriyle karşılaşır. Burası Bizans döneminde Hora Manastırı\'nın kilisesiydi; bugünkü adıyla Kariye Camii.\n\n'
+        'Manastırın kökü 6. yüzyıla uzanıyor. Kurulduğunda şehir surlarının dışında kaldığı için Yunanca "kırsal alan, kent dışı" anlamına gelen Hora adını aldı. Yüzyıllar içinde birçok kez yıkılıp yeniden yapıldı. Komnenos hanedanı imparatorluk sarayını yakındaki Blakherna Sarayı\'na taşıyınca manastırın önemi arttı. 1204\'te Haçlıların İstanbul\'u işgal etmesiyle yeniden harap oldu.\n\n'
+        'Kiliseye bugünkü ünlü hâlini veren kişi, 14. yüzyılın başında imparatordan sonra devletin en yüksek memuru olan Theodoros Metokhites. Büyük bir bilgin olan Metokhites servetini manastırın onarımına harcadı. Dış narteksi ve yan şapeli ekletti; bu bölümlerin içi 1310 ile 1317 arasında dönemin en güzel mozaikleri ve freskleriyle süslendi. Ünlü kütüphanesini de manastıra bağışladı. Hikâyenin sonu hüzünlü: Metokhites 1328 civarında gözden düşüp sürgüne gönderildi. 1330\'da rahip olarak, Theoleptos adıyla manastıra dönmesine izin verildi ve 1332\'de öldüğünde kendi yaptırdığı mezar şapeline gömüldü.\n\n'
+        'Bizans kaynaklarında Kariye\'nin anıldığı son olay, 1453 kuşatması sırasında şehri koruduğuna inanılan Meryem ikonasının buraya getirilmesi. Fetihte yapı zarar görmedi ve 58 yıl daha kilise olarak kullanıldı. 1511\'de II. Bayezid\'in sadrazamı Atik Ali Paşa onu camiye çevirdi. Çan kulesinin yerine minare yapıldı, mozaikler ve freskler ince bir boya ve kireç badanasıyla örtüldü. Yapıya zarar vermeden yapılan bu örtme, resimlerin bugüne ulaşmasını sağladı.\n\n'
+        '1945\'te müzeye çevrilen yapıda, Amerikan Bizans Enstitüsü ve Dumbarton Oaks adına Thomas Whittemore ile Paul A. Underwood\'un yönettiği çalışmalarla 1948-1958 arasında bütün mozaikler ve freskler gün ışığına çıkarıldı. Kariye uzun yıllar İstanbul\'un en çok ziyaret edilen müzelerinden biri oldu. 2019\'da Danıştay müze kararını iptal etti; yapı 2020\'de Diyanet\'e devredildi, uzun bir restorasyondan sonra 6 Mayıs 2024\'te ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kariye Camii',
+        'https://tr.wikipedia.org/wiki/Kariye_Camii',
+      ),
+    ],
+  ),
+  'zeyrek-camii': UzunHikaye(
+    metin:
+        'Haliç\'e bakan bir yamaçta, Fazilet Sokağı\'nda, Ayasofya\'dan sonra İstanbul\'da ayakta kalan en büyük Bizans dinî yapısı duruyor. Zeyrek Camii, Bizans döneminde Pantokrator Manastırı\'ydı; Pantokrator, "Evrenin Hâkimi İsa" demek.\n\n'
+        'Manastırın hikâyesi bir imparatoriçeyle başlıyor. İmparator II. İoannes Komnenos\'un eşi Macar asıllı İrini, 1124 civarında kilise, kütüphane ve hastaneden oluşan büyük bir manastır yaptırmaya başladı. Mimarının adı Nikeforos olarak biliniyor. İrini 1134\'te öldü. II. İoannes, ilk kilisenin kuzeyine "Şefkatli Meryem"e adanan ikinci bir kilise yaptırdı. Sonra iki kilisenin arasına Başmelek Mikail\'e adanan bir mezar şapeli ekleyip ikisini tek yapıda birleştirdi.\n\n'
+        'Bu şapel zamanla imparatorların mezar yeri oldu. Havariyun Kilisesi\'nden sonra en çok Bizans imparatorunun gömüldüğü yer burası. Manastırın kurucuları II. İoannes ve İrini, oğulları İmparator I. Manuel ve eşi Bertha, Palaiologos hanedanından II. Manuel ve VIII. İoannes burada yatıyordu.\n\n'
+        '1204\'teki Latin işgalinde manastır Venedikli din adamlarının eline geçti. Manastırdaki kutsal eşyaların çoğu Avrupa\'ya götürüldü. Venedik\'teki San Marco Bazilikası\'nın ünlü altın sunak panosu Pala d\'Oro\'daki yedi mine ikonanın buradan götürüldüğü düşünülüyor.\n\n'
+        'Fetihten sonra manastırın hücreleri medreseye çevrildi; burası İstanbul\'da Osmanlıların ilk eğitim kurumu oldu. Kiliseler de cami ve derslik olarak kullanıldı. Medresenin ilk müderrislerinden Molla Zeyrek Efendi, camiye bugünkü adını verdi. 1470\'te Fatih Külliyesi tamamlanınca medrese oraya taşındı. Pantokrator\'dan çıkan bir isim de tarihe geçti: fetihten sonra İstanbul\'un ilk patriği olan II. Gennadios, bu manastırın rahiplerindendi.\n\n'
+        'Yapı 1756 yangını ve 1766 depremiyle büyük zarar gördü. 20. yüzyılın ortasında bakımsız kalan cami, 2009\'da başlayıp dokuz yıl süren büyük bir restorasyondan sonra 29 Mayıs 2019\'da yeniden açıldı. Bugün yalnızca güney bölümü cami olarak kullanılıyor. Caminin doğusundaki onarılmış Osmanlı konağı Zeyrekhane, Haliç manzaralı bir çay bahçesi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Zeyrek Camii',
+        'https://tr.wikipedia.org/wiki/Zeyrek_Camii',
+      ),
+    ],
+  ),
+  'kalenderhane-camii': UzunHikaye(
+    metin:
+        'Bozdoğan Kemeri\'nin doğu ucunun hemen güneyinde, Vefa\'da, dışarıdan sıradan bir mahalle camisi gibi görünen bir yapı var. Ama Kalenderhane Camii, İstanbul\'un en şaşırtıcı keşiflerinden birine sahne oldu.\n\n'
+        'Bu yerde ilk önce bir Roma hamamı vardı. Sonra 6. yüzyılda Bozdoğan Kemeri\'ne yaslanan bir kilise, 7. yüzyılda onun güneyine daha büyük bir kilise yapıldı. Bugünkü yapı, 12. yüzyılın sonunda, Komnenos döneminde yapılan üçüncü kilise; Theotokos Kyriotissa\'ya, yani Meryem\'e adanmıştı. Kubbeli Yunan haçı planlı Orta Bizans kiliselerinin İstanbul\'da kalan birkaç örneğinden biri.\n\n'
+        '1204\'te Haçlılar İstanbul\'u alınca kilise Katolik kilisesi oldu ve kısmen Fransisken rahiplerce yönetildi. İşte bu dönemden kalan bir buluş, yapıyı dünya çapında önemli kılıyor. 1966-1975 arasında Harvard Üniversitesi ve İstanbul Teknik Üniversitesi\'nin ortak çalışmasında, Cecil L. Striker ve Doğan Kuban\'ın yönettiği kazıda, güneydoğu köşedeki bir şapelde Assisili Aziz Francesco\'nun hayatını anlatan 13. yüzyıl freskleri bulundu. Bu, azizin bilinen en eski tasviri. Freskler, azizin 1226\'daki ölümünden yalnızca birkaç yıl sonra yapılmış olabilir.\n\n'
+        'Bir başka buluş daha var: İsa\'nın tapınağa takdimini gösteren bir metrekarelik bir mozaik. Bu, İstanbul\'da ikona kırıcılık döneminden önce yapılıp dinî konu işleyen tek mozaik. Fresklerle birlikte bu mozaik de duvardan alınıp kısmen onarıldı; bugün İstanbul Arkeoloji Müzeleri\'nde sergileniyor.\n\n'
+        'Fetihten sonra Fatih Sultan Mehmed kiliseyi kalender dervişlerine verdi. Dervişler burayı zaviye ve imaret olarak kullandı; yapının adı da o zamandan beri Kalenderhane, yani kalenderlerin evi. 1746\'da Topkapı Sarayı\'nın Kızlarağası Hacı Beşir Ağa mihrap, minber ve mahfil yaptırarak yapıyı camiye dönüştürdü. 1930\'larda minaresine yıldırım düşüp yıkılınca terk edildi; 1970\'lerdeki restorasyondan sonra yeniden ibadete açıldı. İçerideki renkli mermer kaplamalar ve oymalı ikona çerçeveleri büyük ölçüde korunmuş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kalenderhane Camii',
+        'https://tr.wikipedia.org/wiki/Kalenderhane_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Kalenderhane Mosque',
+        'https://en.wikipedia.org/wiki/Kalenderhane_Mosque',
+      ),
+    ],
+  ),
+  'edirnekapi-mihrimah-sultan-camii': UzunHikaye(
+    metin:
+        'Edirnekapı\'da, kara surlarının dibinde, şehrin en yüksek noktalarından birinde, altıncı tepenin zirvesinde bir cami yükseliyor. Kanuni Sultan Süleyman\'ın ve Hürrem Sultan\'ın çok sevilen tek kızı Mihrimah Sultan\'ın yaptırdığı iki camiden ikincisi ve büyüğü bu.\n\n'
+        'Camiyi Mimar Sinan tasarladı. Kitabesi yok, ama elyazmalarından anlaşıldığına göre yapımına 1563\'te başlandı ve 1570\'e kadar tamamlandı.\n\n'
+        'Cami, dört yanında pencerelerle delinmiş kemerler bulunan bir küp ve üstünde yarım küre bir kubbeden oluşuyor. Kubbe 20 metre çapında ve 37 metre yüksekliğinde; dört köşedeki kulelere dayanıyor. Duvarların büyük bölümü pencerelerden oluşuyor, bazıları renkli camlı. Bu yüzden içerisi gün boyu ışıkla dolu. Caminin iç mekânı, Sinan\'ın yapıları arasında en aydınlık olanlardan biri sayılıyor. İngilizce Vikipedi\'deki Nuruosmaniye maddesi de klasik dönemde Nuruosmaniye\'nin kubbe düzenine en yakın örnek olarak bu camiyi gösteriyor.\n\n'
+        'Cami bir terasın üzerine yapıldı; terasın altındaki dükkânların kirası külliyenin giderlerini karşılıyordu. Geniş avlusu, odaları medrese olarak kullanılan revaklarla çevrili. Külliyede bir çifte hamam da var ve bugün hâlâ çalışıyor. Beyaz mermerden oyulmuş minber, caminin ilk yapımından kalma.\n\n'
+        'Depremler camiye çok zarar verdi. 1766 depreminde minare ve ana kubbe çöktü. 1894\'teki büyük depremde minare caminin kuzeybatı köşesinin üstüne yıkıldı. 1999 İzmit depreminde kubbe yeniden zarar gördü. 2007-2010 restorasyonunda cami ve minare onarıldı; avlu döşendi, şadırvan yenilendi ve zamanla yıkılan dış revak yeniden yapıldı.\n\n'
+        'Mihrimah Sultan kendisi Süleymaniye\'de yatıyor. Ama caminin arkasındaki harap türbede damadı Sadrazam Semiz Ali Paşa, kızı Ayşe Hümaşah Sultan, torunları ve ailesinden birçok kişi gömülü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Mihrimah Sultan Mosque, Edirnekapı',
+        'https://en.wikipedia.org/wiki/Mihrimah_Sultan_Mosque%2C_Edirnekap%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Nuruosmaniye Mosque',
+        'https://en.wikipedia.org/wiki/Nuruosmaniye_Mosque',
+      ),
+    ],
+  ),
 };
