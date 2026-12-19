@@ -64,6 +64,9 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   ),
   // Google Haritalar'daki saatler, Wanderlog sayfası üzerinden okundu
   // (Müslüm'ün kararı, 19 Aralık 2026). Kaynağın kopya tarihi yanında.
+  // 20 Aralık 2026: resmî sitelerde yeniden arandı. İstanbul Modern
+  // (istanbulmodern.org) ve İmam Çağdaş (MICHELIN Rehberi) resmî kaynaktan
+  // doğrulandı. Diğerlerinin resmî sitesinde saat yok; Google kaynağı kaldı.
   'panorama-25-aralik-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:00')]),
     kaynak: _google,
@@ -86,8 +89,8 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   ),
   'imam-cagdas': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '22:00')]),
-    kaynak: _google,
-    dogrulandi: '23 Ekim 2026',
+    kaynak: 'MICHELIN Rehberi (guide.michelin.com)',
+    dogrulandi: '20 Aralık 2026',
   ),
   'yesemek-gaziantep-mutfagi': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:30', '21:00')]),
@@ -164,6 +167,8 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Salı kapalı.',
     notEn: 'Closed on Tuesdays.',
   ),
+  // Millî Saraylar İdaresi: gişeler 13 Ekim 2026'dan beri 17.00'de
+  // kapanıyor (alomaliye.com, 7 Ekim 2026). Kapanış saati resmî kaynakta yok.
   'topkapi-sarayi': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:00', '17:00')], kapaliGunler: {2}),
     kaynak: _google,
@@ -178,20 +183,22 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Pazar kapalı.',
     notEn: 'Closed on Sundays.',
   ),
+  // istanbulmodern.org: pazartesi kapalı; giriş kapanıştan 30 dk önce biter.
   'istanbul-modern': CalismaSaatleri(
     kis: {
-      2: [Aralik.saat('10:00', '18:00')],
-      3: [Aralik.saat('10:00', '18:00')],
-      4: [Aralik.saat('10:00', '18:00')],
-      5: [Aralik.saat('10:00', '20:00')],
-      6: [Aralik.saat('10:00', '18:00')],
-      7: [Aralik.saat('10:00', '18:00')],
+      2: [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+      3: [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+      4: [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+      5: [Aralik.saat('10:00', '20:00', sonGiris: '19:30')],
+      6: [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+      7: [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
     },
-    kaynak: _google,
-    dogrulandi: '18 Aralık 2026',
+    kaynak: 'istanbulmodern.org',
+    dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı.',
     notEn: 'Closed on Mondays.',
   ),
+
   // Kapısı olmayan, her saat görülebilen açık alanlar.
   for (final id in [
     'sultanahmet-meydani',
