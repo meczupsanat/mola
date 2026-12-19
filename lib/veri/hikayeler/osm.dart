@@ -2292,6 +2292,65 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w333122079': UzunHikaye(
+    metin:
+        'Fatih\'in Molla Fenari Mahallesi\'ndeki Çorlulu Ali Paşa Camii\'ni, II. Mustafa\'nın damadı ve dönemin sadrazamı Çorlulu Ali Paşa 1707-1708\'de yaptırdı. Yapım tarihi, Sabit Efendi\'nin yazdığı kitabede kayıtlı.\n\n'
+        'Cami tek başına değil, bir külliyenin merkezinde duruyor. Çevresinde medrese, dershane, tekke, kütüphane, çeşme ve şadırvan var.\n\n'
+        'Bu caminin en çarpıcı hikâyesi, yaptıranının sonunda saklı. Çorlulu Ali Paşa Midilli\'de idam edildi. Başı İstanbul\'a getirilip caminin haziresine gömüldü; mezar taşı bugün de yerinde duruyor. Paşanın adını taşıyan bir cami daha var: Beyoğlu\'nda, Haliç kıyısındaki Çorlulu Ali Paşa Camii.\n\n'
+        'Cami kesme küfeki taşından, tek kubbeli ve tek minareli. Kare planlı harimin önünde beş gözlü bir son cemaat yeri var; burada taşıyıcılarda ve kemerlerde beyaz mermer kullanılmış. Kemerlerin oturduğu püsküllü başlıklar, değişik tasarımlarıyla dikkat çekiyor. Kaynağa göre bunlar, Lale Devri\'nden sonra Osmanlı mimarisinde ağırlığı hissedilecek barok etkilerin muhtemelen ilk belirtilerinden biri. Yani bu küçük ayrıntılar, büyük bir üslup değişiminin habercisi olabilir.\n\n'
+        'Cami 1766 depreminde zarar gördü, 1894 depreminde daha ağır hasar aldı. Vakıflar Genel Müdürlüğü 1961-1965 arasında onu kapsamlı biçimde onardı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çorlulu Ali Paşa Camii (Fatih)',
+        'https://tr.wikipedia.org/wiki/%C3%87orlulu_Ali_Pa%C5%9Fa_Camii_%28Fatih%29',
+      ),
+    ],
+  ),
+  'osm-w539314469': UzunHikaye(
+    metin:
+        'Vaniköy\'ün adı, bu caminin yaptıranından geliyor. Vani Mehmed Efendi, IV. Mehmed döneminde Köprülüzade Fazıl Ahmed Paşa\'nın himayesini kazanmış, dönemin ünlü müfessir ve vaizlerinden biriydi; aynı zamanda padişahın hocasıydı.\n\n'
+        'IV. Mehmed, Üsküdar yakınlarında o zaman Papaz Bahçesi ya da Papaz Korusu diye bilinen yeri hocasına hediye etti. Vani Mehmed Efendi semti imar etti ve 1665\'te buraya bir cami yaptırdı. Yanına kendisi için bir yalı ve bir medrese inşa ettirdi. Zamanla semt onun adıyla, Vaniköy diye anılmaya başladı.\n\n'
+        'Cami ahşap karkastı. Deniz tarafında bir duvar çeşmesi, koru tarafında yüksek sütunlu bir sundurma vardı. Cami ve yalı, yüzyıllar boyunca ayakta kalmayı başardı.\n\n'
+        'Sonra acı bir gün geldi. 15 Kasım 2020\'de elektrik tesisatından çıkan bir yangında caminin ahşap kısımları yandı; içerideki hat ve tezhip gibi eserler de zarar gördü. Bilirkişi raporu, camiyi yöneten vakfı sorumlu buldu.\n\n'
+        'Kasım 2022\'den sonra başlayan onarım yaklaşık iki buçuk yıl sürdü. Yanan ahşaplar ve sonradan eklenen betonarme kısımlar kaldırıldı, yapı güçlendirildi. Özgün kalem işi süslemeler korunarak yeniden yerine kondu, gereken yerler horasan harcıyla sıvandı, minarenin külahı yeniden yapıldı. Kaynakta onarımın süresi ile yeniden açılış tarihi birbiriyle uyuşmuyor; kaynağa göre cami 16 Haziran 2023\'te düzenlenen bir törenle yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Vaniköy Camii',
+        'https://tr.wikipedia.org/wiki/Vanik%C3%B6y_Camii',
+      ),
+    ],
+  ),
+  'osm-r7317847': UzunHikaye(
+    metin:
+        'Beşiktaş İskelesi\'nin karşısındaki Sinan Paşa Camii, çevresindeki mahalleye de adını vermiş. Mimar Sinan onu, Osmanlı donanmasının kaptan-ı deryası Sinan Paşa için yaptı. İngilizce kaynağa göre Sinan Paşa, Sadrazam Rüstem Paşa\'nın küçük kardeşiydi. Hemen caddenin karşısında, bir başka büyük denizcinin, Barbaros Hayreddin Paşa\'nın türbesi duruyor.\n\n'
+        'Ama Sinan Paşa camisinin bittiğini göremedi. Türkçe kaynağa göre cami 1550-1553 arasında yapılırken, 1553\'te öldü; İngilizce kaynak ölüm tarihini 1554 veriyor ve yapımın ölümünden sonra başladığını söylüyor. Paşa, Üsküdar\'daki Mihrimah Sultan Camii\'nin haziresine gömüldü. Cami 1555\'te tamamlandı; kapının üstündeki yaldızlı Arapça kitabe bitişi Kasım-Aralık 1555 olarak kaydediyor.\n\n'
+        'Caminin önündeki avlu üç yandan medreseyle çevrili; ortasında dikdörtgen bir şadırvan var. Şadırvanın üstü, havuzdaki suyun kirlenmemesi için mermer bir eteklikle kapatılmış. Yapı, kesme taş ve tuğla sıralarının dönüşümlü örülmesiyle yapıldı.\n\n'
+        'Plan dikdörtgen. 12,60 metre çapındaki merkezî kubbe, kemerlerle altıgen biçimde ayaklara oturuyor; iki yanda ikişer kubbe daha var. Caminin kuzey tarafında başlangıçta çift sıra revak vardı, ama 1749\'da içteki beş kubbeli revak ibadet alanına katıldı. Tek minareli caminin hünkâr mahfili bugün yok. Kaynak, Kulaksız Hamamı\'nın da bu camiye gelir sağlamak için yapıldığını hatırlatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sinan Paşa Camii (Beşiktaş)',
+        'https://tr.wikipedia.org/wiki/Sinan_Pa%C5%9Fa_Camii_%28Be%C5%9Fikta%C5%9F%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Sinan Pasha Mosque (Istanbul)',
+        'https://en.wikipedia.org/wiki/Sinan_Pasha_Mosque_%28Istanbul%29',
+      ),
+    ],
+  ),
+  'osm-w366439346': UzunHikaye(
+    metin:
+        'Üsküdar Bağlarbaşı\'ndaki Marmara İlahiyat Camii, tam adıyla Marmara Üniversitesi İlahiyat Fakültesi Abdullah Tivnikli Tatbikat Camii ve Kültür Merkezi, çağdaş Türk camilerinin önemli örneklerinden biri sayılıyor. Mimarı Hilmi Şenalp ve 23 Ekim 2015\'te ibadete açıldı.\n\n'
+        'Bu caminin yerinde daha önce 1982\'de yapılan Marmara Üniversitesi İlahiyat Vakfı Camii vardı. O bina depreme dayanıklı olmadığı için 2012\'de yıkıldı ve yerine bu yapı kuruldu. Hemen önünde M5 Bağlarbaşı metro istasyonu var.\n\n'
+        'Tasarımın çıkış noktası ilginç: cami, ilhamını kâinattaki dönme hareketinden alıyor. On iki kenarlı planı olan iki katlı yapının bir katı meydanın üstünde, öbürü yerin altında. Her iki kat da kubbeli, merkezî bir planla örtülü. Üst katın ortasında, kubbenin cam açıklığının altında, şadırvan havuzunun içinde cami biçiminde bir fıskiye duruyor.\n\n'
+        'Minareler de alışılmışın dışında. Kıble duvarı yönündeki iki minare 57,8 metre yüksekliğinde; şerefe yerine baklava dilimi biçimindeki Türk üçgenlerinden oluşan bir bölüm taşıyorlar.\n\n'
+        'Yapı, üçgen bir arazi üzerinde bir külliye gibi kurulu. Meydanı ve altındaki kültür merkeziyle birlikte yaklaşık 30.000 metrekarelik bir inşaat alanı var ve 3.600 kişi alıyor. Cadde seviyesinin altındaki dört katta fuaye, konferans salonu, sanat galerisi, derslikler, kütüphane ve kantinler bulunuyor. Aynı anda 134 kişinin abdest alabildiği abdesthaneler de var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Marmara İlahiyat Camii',
+        'https://tr.wikipedia.org/wiki/Marmara_%C4%B0lahiyat_Camii',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
