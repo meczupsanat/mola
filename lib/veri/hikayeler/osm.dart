@@ -1719,6 +1719,66 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w498861900': UzunHikaye(
+    metin:
+        'Kasımpaşa\'daki bu cami, Tersane Camii adıyla da bilinir. Mimar Sinan, onu vezir ve kaptan-ı derya Piyale Mehmed Paşa için 1565 ile 1573 yılları arasında yaptı.\n\n'
+        'Caminin asıl şaşırtıcı yanı örtüsü. İstanbul\'daki camilerin çoğu tek büyük kubbenin altında toplanırken burada üçerli iki sıra hâlinde, birbirinin aynı altı kubbe var. Her biri yaklaşık 9 metre çapında ve ortada iki ince granit ayağa yaslanıyor. İstanbul\'da böyle çok kubbeli yalnız iki cami bulunuyor; öbürü Vasat Atik Ali Paşa Camii.\n\n'
+        'Minare de alışılmış yerinde değil: kıbleye bakan duvarın karşısındaki duvarın tam ortasında yükseliyor ve 19. yüzyılın ortalarında yeniden yapılmış. İçeride üç duvarı, kobalt mavisi zemin üzerine beyaz sülüs yazılı bir İznik çinisi şeridi dolaşıyor. Duvarlar bugün badanalı, ama başlangıçta süslüymüş; kıble duvarındaki renkli camlar da özgün değil.\n\n'
+        'Caminin kuzeybatısındaki kubbeli, sekiz köşeli türbede Piyale Paşa oğulları ve kızlarıyla birlikte yatıyor; içeride toplam on üç sanduka var. Eşi Gevherhan Sultan, II. Selim\'in kızıydı. Paşadan sonra yeniden evlendi ve Ayasofya\'nın yanındaki II. Selim türbesine gömüldü.\n\n'
+        'Bir de kayıp çini hikâyesi var. Bugün Paris\'teki Louvre\'da, Lizbon\'daki Calouste Gulbenkian Müzesi\'nde ve Londra\'daki Victoria and Albert Müzesi\'nde sergilenen birbirinin aynı bazı İznik çinili alınlık panolarının, 19. yüzyılda bu camiden sökülmüş olabileceği düşünülüyor. Bu kesin değil, yalnız bir olasılık olarak anılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Piyale Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Piyale_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w883967369': UzunHikaye(
+    metin:
+        'Mihrabat Tabiat Parkı, Beykoz\'da, Kanlıca\'nın güneydoğusunda, Boğaz\'ın hemen yanında uzanan bir koru. 20,12 hektarlık alan 2011 yılında tabiat parkı ilan edildi.\n\n'
+        'Burası şehrin ortasında küçük bir orman gibi. Ağaçların çoğu yaprak döken türler: gürgen, Anadolu kestanesi, doğu çınarı, gümüş ıhlamur, meşeler ve akçaağaçlar. Aralarında erguvan, oya ağacı, puro ağacı, dişbudak, gümüş akasya, kiraz eriği ve güney manolyası da var.\n\n'
+        'Ağaçların arasında yalnız insanlar dolaşmıyor. Parkta serçe, kuzgun, ağaçkakan ve saka kuşu görülüyor; yerde de tavşan, sincap, kaplumbağa ve kertenkele yaşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mihrabat Tabiat Parkı',
+        'https://tr.wikipedia.org/wiki/Mihrabat_Tabiat_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-r13234926': UzunHikaye(
+    metin:
+        'Anadolu Hisarı, Göksu Deresi\'nin Boğaz\'a döküldüğü yerde duruyor. Eski adı Güzelce Hisar; yani "güzel kale". İstanbul\'da ayakta kalan en eski Türk yapısı olarak biliniyor.\n\n'
+        'Yeri rastgele seçilmemiş. Kale, Boğaz\'ın en dar noktasında, iki yakanın yalnızca 660 metre olduğu yerde, 7.000 metrekarelik bir alana kuruldu. Bu toprakta daha önce Uranüs\'e adanmış bir Roma tapınağının kalıntıları bulunuyordu. Kaleyi Yıldırım Bayezid, o zaman Bizans\'ın elindeki şehri kuşatmaya hazırlanırken yaptırdı. Tarih konusunda kaynaklar ayrışıyor: Türkçe kaynak 1395 diyor, İngilizce kaynak 1393-1394.\n\n'
+        'Boğaz\'dan geçmek o dönemde herkes için hayatiydi. Cenevizliler Bizans\'la birlik olup Karadeniz\'de Kefe, Sinop ve Amasra\'da koloniler kurmuşlardı; gemilerinin buradan geçmesi gerekiyordu. Osmanlılar için de aynı geçit önemliydi. Kale, öncelikle bir gözetleme kalesi olarak yükseldi.\n\n'
+        'İç kale, dikdörtgen biçimli, dört katlı bir kule; İngilizce kaynağa göre 25 metre boyunda. İlk yapıldığında giriş kapısı yoktu. Kuleye iç kale surlarına uzanan bir asma köprüden giriliyor, üst katlara içerideki ahşap merdivenlerle çıkılıyordu. İç kale surları üç metre kalınlığında; asıl kalenin surları doğu-batı yönünde 65, kuzey-güney yönünde 80 metre.\n\n'
+        'Bayezid\'in kuşatması 1394\'te başladı ama önce Niğbolu Haçlı Seferi, sonra da Ankara Savaşı\'ndaki yenilgiyle yarım kaldı. Ardından 11 yıl süren bir taht kavgası geldi. Yarım asır sonra Fatih Sultan Mehmed, karşı kıyıda Rumeli Hisarı\'nı yaptırırken bu kaleye de dış surlar, gözetleme kuleleri, bir depo ve yaşam alanları ekletti. 1453\'te iki kale birlikte çalışıp Boğaz\'daki gemi trafiğini kesti; bu, şehrin fethine giden yolda önemli bir adım oldu.\n\n'
+        'Fetihten sonra kale gümrük binası ve askerî cezaevi olarak kullanıldı, yüzyıllar içinde de harap oldu. Kültür Bakanlığı 1991-1993\'te onardı; son onarıma İstanbul Büyükşehir Belediyesi 2021\'de başladı. Bugün çevresindeki ahşap yalılarla birlikte Boğaz\'ın bu köşesine resim gibi bir görünüm veriyor. İngilizce kaynağa göre içi ziyarete açık değil, ama kıyıdan bakmak da yeterince etkileyici.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Anadolu Hisarı',
+        'https://tr.wikipedia.org/wiki/Anadolu_Hisar%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Anadoluhisarı',
+        'https://en.wikipedia.org/wiki/Anadoluhisar%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w312484207': UzunHikaye(
+    metin:
+        'Ihlamur Kasrı, Beşiktaş, Yıldız ve Nişantaşı arasındaki vadide, çok eskiden beri Ihlamur Mesiresi diye anılan bir dinlenme alanının içinde duruyor. Bugün çevresinin gürültüsünden ve karmaşasından kendini yüksek duvarlarla koruyor.\n\n'
+        'Mesire üç bölümden oluşuyordu: Havuzlu Ihlamur Mahalli, Muhabbet Bahçesi ve Hacı Hüseyin Bağı. III. Ahmed döneminde bir hasbahçeye, yani padişaha ait bir bahçeye dönüştürüldü; I. Abdülhamid ve III. Selim zamanında yeniden düzenlendi.\n\n'
+        'Burayı asıl seven Sultan Abdülmecid oldu. Bahçedeki sade bir bağ evine sık sık gelip dinlenir, bazı konuklarını burada kabul ederdi. Ünlü Fransız şair Lamartine de bunlardan biriydi. Sonra Abdülmecid bu küçük evin yerine, 1849-1855 yılları arasında Nigoğos Balyan\'a iki kasır yaptırdı.\n\n'
+        'Birincisi Merasim Köşkü; törenler için düşünüldü ve asıl Ihlamur Kasrı odur. Yüksek bir taban üzerinde tek katlı, dikdörtgen planlı, kesme taştan bir yapı. Biraz ilerideki Maiyet Köşkü daha sade ve iki katlı; padişahın maiyeti, kimi zaman da haremi için kullanıldı. Girişinde iki kollu bir merdiven, ortasında bir hol ve köşelerinde dört oda var.\n\n'
+        'Bahçenin daha hareketli günleri de oldu. Sultan Abdülaziz horoz ve koç dövüşlerini, güreşlerin bazılarını bu bahçede yaptırırdı. V. Mehmed de sık sık gelip dinlendi; onun zamanında İstanbul\'a gelen Bulgar ve Sırp kralları 1910\'da burada ağırlandı.\n\n'
+        'Cumhuriyet\'in ilanından sonra kasır İstanbul Belediyesi\'ne verildi ve Tanzimat Müzesi olarak düzenlendi. 1966\'da Millî Saraylar\'a devredildi, 1985\'te müze-saray olarak ziyarete açıldı. Bugün Cumhurbaşkanlığı Millî Saraylar Başkanlığı\'na bağlı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ihlamur Kasrı',
+        'https://tr.wikipedia.org/wiki/Ihlamur_Kasr%C4%B1',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
