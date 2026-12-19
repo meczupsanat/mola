@@ -2738,6 +2738,69 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w175523076': UzunHikaye(
+    metin:
+        'Dolmabahçe Sarayı\'nın Veliaht Dairesi\'nde, 2014\'te açılan bir müze var: Millî Saraylar Resim Müzesi. Burada 19. yüzyıl Osmanlı padişahlarının yaptırdığı ve satın aldığı resimler, 30 salonda konularına göre sergileniyor. Millî Saraylar\'a bağlı saraylardaki resimlerin yanında Topkapı Sarayı\'ndan ödünç alınan eserler de var; toplam 533 eser.\n\n'
+        'Binanın kendisi de bir sanat yuvası. 1856\'da yapılan bu yapıda 1937\'den 2010\'a kadar Mimar Sinan Güzel Sanatlar Üniversitesi\'ne bağlı İstanbul Resim ve Heykel Müzesi çalıştı. 2010-2014 arasındaki onarımla bina bugünkü müzeye dönüştü; Resim ve Heykel Müzesi ise Fındıklı\'daki Antrepo 5\'te yapılan yeni binasına taşındı.\n\n'
+        'Müzenin en büyük eseri, Türkiye\'nin en büyük oryantalist tablosu sayılıyor: Félix-Auguste Clément\'in "Gatah Çölü\'nde Prens Halim\'in Ceylan Avı: Tazı Payı" adlı resmi. Bu tablo eskiden Said Halim Paşa Yalısı\'ndaydı.\n\n'
+        'Salonlar, Osmanlı sarayının resme nasıl baktığını adım adım anlatıyor. Sultan Abdülmecid ve Sultan Abdülaziz salonu, Batılılaşma dönemi resimleri, Abdülmecid\'in kütüphane olarak kullandığı bölümdeki İstanbul görünümleri, Paris\'teki Goupil Galerisi\'nden satın alınan tablolar, Ayvazovski salonu, saray ressamları, oryantalist ressamlar ve yaver ressamlar salonları var. Son salonlar, 1870\'lerden 1930\'lara kadar etkin olan Türk ressamlarına ayrılmış. Yani burada dolaşırken, Osmanlı sarayında başlayan resim merakının Türk resim sanatına nasıl dönüştüğünü görebiliyorsun.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Millî Saraylar Resim Müzesi',
+        'https://tr.wikipedia.org/wiki/Mill%C3%AE_Saraylar_Resim_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'osm-n5599930452': UzunHikaye(
+    metin:
+        'Karaköy\'deki Surp Pırgiç Kilisesi, Osmanlı\'daki Katolik Ermenilerin İstanbul\'da yaptıkları ilk kilise. Hikâyesi, bir cemaatin resmî olarak tanınmasıyla başlıyor.\n\n'
+        'Sultan II. Mahmud 6 Nisan 1830\'da bir ferman yayımladı ve "Katolik Milleti" adıyla ayrı bir cemaat oluşturdu. Ardından 7 Ekim 1831 tarihli fermanla kilisenin yapımına izin verdi. Temeli 12 Mayıs 1832\'de Başpiskopos Andon Nuriciyan ve Nazır Agopos Çukuryan attı. Ermeni Katolik cemaatinin bağışlarıyla kâgir olarak yapılan kilise, 13 Ocak 1834\'te, İsa\'nın sünnet gününde ibadete açıldı.\n\n'
+        'Yapım sürerken Karaköy\'de bir veba salgını çıktı. Kaynağa göre 25 Mart günü sokaklarda Meryem Ana\'nın resmi dolaştırıldı. Bu, vebanın azalmasına etki edince Sultan II. Mahmud kiliseye elmas taşlı bir hediye verdi. O ikona hâlâ kilisede saklanıyor ve Paskalya döneminde nişin üzerine konuyor. Kaynak, bu olayın o zamandan beri 25 Mart\'ta "Ölüler Günü" olarak anıldığını yazıyor.\n\n'
+        'Kilisenin içinde, Lübnan Emiri Beşar Şıhabi\'nin mezarı da var.\n\n'
+        'Kilise 10 arşın yüksekliğinde, 45 arşın uzunluğunda ve 31 arşın genişliğinde. Avluya basamaklarla açılıyor; kare payelerle vurgulanan girişi anıtsal. Ana mihrabın yanında dört küçük mihrabı daha var. Batıdaki narteks üç bölümden oluşuyor, iç mekân üç nefli ve haç planlı. Dış cephesi, yarım yuvarlak kemerli pencereleri ve anıtsal girişi dışında sade.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Pırgiç Ermeni Katolik Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_P%C4%B1rgi%C3%A7_Ermeni_Katolik_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w330643681': UzunHikaye(
+    metin:
+        'Zeyrek\'te, Kırbacı Sokağı\'nda, apartmanların arasına sıkışmış küçük bir cami var. Ama adı, sevilen bir hikâyeyi taşıyor: Sanki Yedim Camii.\n\n'
+        'Rivayete göre Keçecizade Hayreddin adında orta hâlli bir esnaf, padişahların yaptırdığı büyük selatin camilerini görüp imrendi ve kendisi de bir cami yaptırmayı diledi. Bunun için para biriktirmeye başladı. Canı bir şey çektiğinde onu almadı; "sanki yedim" deyip o parayı bir kenara koydu. Yirmi yıl boyunca biriktirdiği parayla, küçük de olsa bir cami yaptırdı. Halk da camiye "Sanki Yedim" adını verdi.\n\n'
+        'Gerçek tarih ise biraz daha bulanık. Resmî kayıtlarda camiyi kimin yaptırdığına dair bilgi yok; Keçecizade Hayreddin\'in yanında Adanalı Şakir Efendi\'nin adı da anılıyor. Caminin 18. yüzyılda yapıldığı sanılıyor. Kaynaklar sonraki yangınları da farklı anlatıyor: Türkçe kaynağa göre bina I. Dünya Savaşı yıllarındaki büyük Unkapanı yangınında zarar gördü. İngilizce kaynağa göre ise bir yangından sonra İmamzade Hasan Efendi tarafından onarılıp 1868\'de yeniden açıldı, 1908\'deki Çırçır yangınında yine yandı.\n\n'
+        'Bina 1959\'a kadar terk edilmiş hâlde kaldı ve bir süre marangozhane olarak kullanıldı. Sonra yeniden yapıldı; Türkçe kaynak bunu mahalle halkının topladığı paralara, İngilizce kaynak 1959-1961\'de Türkiye Anıtlar Derneği\'ne bağlıyor. Bugünkü cami betonarme, yaklaşık 100 metrekarelik iç mekânında 200 kişi namaz kılabiliyor ve tek şerefeli, beyaz boyalı bir minaresi var.\n\n'
+        'Mimarisi gösterişli değil. Ama adı, canının çektiğinden vazgeçerek bir cami yaptıran bir esnafın hikâyesini yaşatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sanki Yedim Camii',
+        'https://tr.wikipedia.org/wiki/Sanki_Yedim_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Sanki Yedim Mosque',
+        'https://en.wikipedia.org/wiki/Sanki_Yedim_Mosque',
+      ),
+    ],
+  ),
+  'osm-w185428559': UzunHikaye(
+    metin:
+        'Mersin\'in şehir dokusu içinde, alçak bir tepenin üzerinde, üstünde hiçbir modern yapı olmayan bir höyük duruyor: Tırmıl Höyüğü. Yaklaşık 130 metre yarıçaplı dairesel bir alanı kaplıyor. Batısında toptancı halleri, doğusunda yeni konut mahalleleri var. Mersin\'in en eski ören yeri Yumuktepe\'ye kuş uçuşu yaklaşık 6 kilometre uzaklıkta.\n\n'
+        'Burada Bakır Çağı\'nda yerleşim olduğu düşünülüyor ve yerleşim Orta Çağ\'a kadar sürdü. Ama ilginç bir biçimde, Tırmıl hiçbir antik ya da Orta Çağ belgesinde geçmiyor.\n\n'
+        'Höyükle ilgili muhtemelen ilk kayıt Sir Francis Beaufort\'a ait. Beaufort, 1812\'de Türkiye\'nin güney kıyılarındaki görevi sırasında ölçüm aleti teodoliti bu tepeye kurdu. İngilizce kaynağa göre Beaufort, üzerinde durduğu tepenin tarihî önemini bilmiyordu. Höyük ancak 1951\'de Veronica Seton-Williams tarafından keşfedildi.\n\n'
+        'Höyüğün tepesinde eski bir kalenin kalıntıları görülebiliyor; kuzeydoğu ve kuzeybatıdaki iki burç kısmen ayakta. Höyüğün her yanında eski çanak çömlek parçalarının izleri var.\n\n'
+        'Adı bugün şehrin gündelik hayatında da yaşıyor. Kuzeyindeki sanayi sitesi Tırmıl Sanayi Sitesi diye anılıyor. Güneyinden geçen Mersin-Adana banliyö treninin ilk durağının adı da Tırmıl.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tırmıl',
+        'https://tr.wikipedia.org/wiki/T%C4%B1rm%C4%B1l',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tırmıl',
+        'https://en.wikipedia.org/wiki/T%C4%B1rm%C4%B1l',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
