@@ -1005,4 +1005,100 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w237833983': UzunHikaye(
+    metin:
+        'Üsküdar sahilinde, denizin hemen kıyısında, Mimar Sinan\'ın İstanbul\'daki en küçük eserlerinden biri duruyor: Şemsi Paşa Camii. Halk ona Kuşkonmaz Camii der.\n\n'
+        'Bu adın arkasında bir hikâye var. Anlatılana göre Şemsi Ahmed Paşa çok titiz bir adamdı ve Mimar Sinan\'dan, üzerine kuşların pislemeyeceği bir cami istedi. Sinan araştırdı ve camiyi kuzey ve güney rüzgârlarının kesiştiği noktaya kurdu. Rüzgârdan etkilenen kuşlar bu yüzden caminin üzerine konamaz oldu. Bu bir rivayet; ama caminin adı oradan geliyor.\n\n'
+        'Cami 1580\'de tamamlandı. Kapısındaki kitabe bu tarihi veriyor. Küçük boyutu ve deniz kıyısındaki konumu onu şehrin en çekici camilerinden biri yapıyor. Sinan\'ın mimariyi doğal çevreyle kaynaştırma ustalığının ünlü bir örneği sayılır.\n\n'
+        'Yapının sıra dışı bir özelliği var: Şemsi Paşa\'nın türbesi doğrudan camiye bitişik ve iç mekândan yalnızca bir parmaklıkla ayrılıyor. Şemsi Ahmed Paşa külliyenin inşaatı sırasında öldü.\n\n'
+        'Avluya girince denizi görün. Avlunun iki yanını L biçimli medrese, bir yanını cami, dördüncü yanını pencereli bir deniz duvarı çeviriyor. Bu pencerelerden bakınca, bir resim galerisinde çerçeveli Boğaz manzaralarına bakıyormuşsunuz gibi gelir.\n\n'
+        'Caminin talihi her zaman bu kadar iyi değildi. 1894 depreminde büyük hasar gördü, ertesi yıl onarıldı. Cumhuriyet\'e harap halde ulaştı, uzun süre yıkık durdu ve bir süre hayvan barınağı olarak bile kullanıldı. 1940\'ta mimar Süreyya Yücel\'in yönetiminde kapsamlı bir restorasyon gördü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şemsi Paşa Camii',
+        'https://tr.wikipedia.org/wiki/%C5%9Eemsi_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Şemsi Pasha Mosque',
+        'https://en.wikipedia.org/wiki/%C5%9Eemsi_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w329350072': UzunHikaye(
+    metin:
+        'Samatya\'da, Teberdar Sokağı\'nda, zanaatkâr dükkânlarının arasına sıkışmış küçük, sekizgen bir yapı var. Sancaktar Hayrettin Mescidi, bir zamanlar bir Bizans manastırının parçasıydı. Genellikle "Vazolar Manastırı" anlamına gelen Gastria Manastırı\'na ait olduğu düşünülüyor, ama bu herkesçe kabul edilmiş değil.\n\n'
+        'Adının hikâyesi bir efsaneye dayanıyor. Anlatılana göre 325 yılında İmparator I. Konstantin\'in annesi Helena, Kudüs\'ten Gerçek Haç\'la dönerken Samatya limanından şehre girdi. Yanında, İsa\'nın çarmıha gerildiği Golgota tepesinden toplanmış hoş kokulu bitkilerle dolu vazolar vardı. Vazoları burada bıraktı ve yerinde bir kadınlar manastırı kurdu. Ama İstanbul\'da 4. yüzyılın son çeyreğinden önce manastır olmadığı biliniyor; bu yüzden hikâye büyük olasılıkla bir şehir efsanesi.\n\n'
+        'Belgelerde manastırdan ilk kez 9. yüzyılın başında söz ediliyor. İmparator Theophilos\'un karısı Theodora\'nın annesi Theoktisti, Samatya\'da bir ev alıp burada manastır kurdu. Theodora tahttan indirilince kardeşi Bardas onu üç kızıyla birlikte bu manastıra kapattı. Burası Theodora\'nın aile mezarlığı gibi kullanıldı: kendisi, kardeşi Petronas, annesi ve üç kızı burada gömüldü.\n\n'
+        'Bugün ayakta kalan küçük yapının, manastırın kilisesinden çok önemli kişilerin gömüldüğü bir şapel olduğu düşünülüyor. 14. yüzyıl Paleologos dönemiyle ilişkilendiriliyor.\n\n'
+        'Fetihten kısa süre sonra, terk edilmiş yapıları şenlendirme politikasıyla, Fatih Sultan Mehmed\'in sancaktarı Hayrettin Efendi yapıyı mescide çevirdi. Öldükten sonra da buraya gömüldü. 1894 depreminde yapının bir kısmı çöktü; bunda doğu duvarındaki derin çatlağın payı olduğu düşünülüyor. Kapsamlı onarımı ancak 1973-1976 arasında yapıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sancaktar Hayreddin Camii',
+        'https://tr.wikipedia.org/wiki/Sancaktar_Hayreddin_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Sancaktar Hayrettin Mosque',
+        'https://en.wikipedia.org/wiki/Sancaktar_Hayrettin_Mosque',
+      ),
+    ],
+  ),
+  'osm-w198768798': UzunHikaye(
+    metin:
+        'Laleli\'de, üç yanını apartmanların sardığı bir köşede tuğladan güzel bir Bizans yapısı duruyor. Bodrum Camii, eski adıyla Myrelaion Kilisesi. Myrelaion, Yunanca "mür yağı yeri" demek.\n\n'
+        'Hikâyesi bir donanma komutanının aldığı evle başlıyor. 922\'den birkaç yıl önce droungarios, yani donanma komutanı Romanos Lekapenos, Marmara Denizi\'ne yakın bu yerde bir ev satın aldı. Tahta çıkınca bu ev, yakındaki Büyük Saray\'a rakip olacak yeni bir sarayın çekirdeği oldu.\n\n'
+        'Saray, çok daha eski ve dev bir yapının üstüne kuruldu: 5. yüzyıldan kalma, dış çapı 41,8 metre olan bir rotunda. Bu yuvarlak yapı, antik dünyada Roma\'daki Pantheon\'dan sonra ikinci büyüktü. 10. yüzyılda artık kullanılmayan rotunda, içine en az 70 sütunun taşıdığı tonozlar yapılarak sarnıca çevrildi.\n\n'
+        'Romanos sarayın yanına, baştan beri ailesinin mezar yeri olarak düşündüğü bu kiliseyi yaptırdı. Buraya ilk gömülen, Aralık 922\'de karısı Theodora oldu; ardından 931\'de oğlu Hristophoros. Romanos böylece altı yüzyıllık bir geleneği bozdu: Konstantin\'den beri neredeyse bütün imparatorlar Havariyun Kilisesi\'ne gömülüyordu. Romanos tahttan indirildi ve 948\'de Kınalıada\'da keşiş olarak sürgünde öldü. O da bu kiliseye gömüldü.\n\n'
+        'Fetihten sonra, 1500 yılı civarında, II. Bayezid döneminde Sadrazam Mesih Paşa yapıyı camiye çevirdi. Cami, altındaki yapıdan dolayı "Bodrum" adını aldı. 1930\'da yuvarlak sarnıç kazılarla ortaya çıktı. Yapı 1986\'da onarılıp yeniden cami olarak açıldı. Sarnıç 1990\'da restore edildi, bir süre alışveriş merkezi olarak kullanıldı; bugün kadınların namaz kıldığı bölüm.\n\n'
+        'Kubbesine bakın: kaynaklara göre kubbenin özgün hali korunmuş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bodrum Camii',
+        'https://tr.wikipedia.org/wiki/Bodrum_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Bodrum Mosque',
+        'https://en.wikipedia.org/wiki/Bodrum_Mosque',
+      ),
+    ],
+  ),
+  'osm-w569310851': UzunHikaye(
+    metin:
+        'Boğaz\'ın Avrupa yakasında, Emirgan\'da, yüksek duvarlarla çevrili, sırtlara ve yamaçlara yayılmış 47 hektarlık bir koru var. Emirgan Korusu, İstanbul\'un en büyük parklarından biri ve her nisan lalelerle dolan bir bahçe.\n\n'
+        'Bu yamaçların hikâyesi Bizans\'a kadar gidiyor. O dönemde bütün alan servi ağaçlarıyla kaplıydı ve "Servi Ormanı" anlamına gelen Kyparades adıyla anılıyordu. 16. yüzyılın ortasında arazi Osmanlı nişancısı Feridun Bey\'e verildi ve "Feridun Bey Bahçesi" oldu.\n\n'
+        'Bugünkü adın arkasında bir teslim hikâyesi var. 17. yüzyılda Sultan IV. Murad bu araziyi Emir Güne Han\'a armağan etti. İngilizce kaynaklara göre Emir Güne Han, kuşatılan kalesini direnmeden teslim edip padişahla birlikte İstanbul\'a gelen bir Safevi komutanıydı. Türkçe kaynaklar onu Emirgûneoğlu Yusuf Paşa olarak anıyor. Bahçenin adı "Emirgûne" oldu ve zamanla "Emirgan"a dönüştü.\n\n'
+        'Koru yüzyıllar boyunca birçok kez el değiştirdi. 1860\'ların sonunda Mısır Hıdivi İsmail Paşa\'nın oldu. İsmail Paşa tahttan indirilince önce Napoli\'de yaşadı, sonra Emirgan\'a yerleşti ve ölümüne kadar burada sürgünde kaldı. Koru, kıyıdaki büyük ahşap yalısının arka bahçesiydi. Korunun içindeki üç köşk de onun döneminden kalma.\n\n'
+        '1930\'larda mirasçıları araziyi Satvet Lütfi Tozan\'a sattı. 1940\'larda, Vali ve Belediye Başkanı Lütfi Kırdar döneminde koru şehre geçti ve 1943\'te halka açıldı.\n\n'
+        'Köşklere renklerine göre ad verilmiş: Sarı Köşk, Pembe Köşk ve Beyaz Köşk. 1979-1983 arasında Çelik Gülersoy yönetimindeki Turing ve Otomobil Kurumu onları onarıp kafe ve lokanta olarak açtı.\n\n'
+        'Yürürken ağaçlara bakın. Koruda 120\'den fazla türden bitki var: fıstık çamı, Lübnan sediri, Himalaya sediri, sekoya, mabet ağacı ve kâfur ağacı bunlardan birkaçı. Lale Devri\'ne adını veren lale de korunun simgesi; her nisan burada Lale Festivali düzenleniyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Emirgân Korusu',
+        'https://tr.wikipedia.org/wiki/Emirg%C3%A2n_Korusu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Emirgan Park',
+        'https://en.wikipedia.org/wiki/Emirgan_Park',
+      ),
+    ],
+  ),
+  'osm-w61736367': UzunHikaye(
+    metin:
+        'Üsküdar\'da, Boğaziçi Köprüsü\'nün hemen yanında, denizin kıyısında bir saray duruyor: Beylerbeyi Sarayı. Sultan Abdülaziz onu yazlık saray ve yabancı devlet konuklarını ağırlamak için yaptırdı.\n\n'
+        'Bu kıyıda önce başka bir saray vardı. II. Mahmud 1832\'de burada ahşap bir yazlık saray yaptırmıştı. 1851\'de Sultan Abdülmecid buradayken yangın çıktı. O günden sonra saray "uğursuz" sayılıp kullanılmadı ve 1861\'de Abdülaziz\'in emriyle yıkıldı.\n\n'
+        'Yeni sarayın inşaatı 6 Ağustos 1863\'te başladı. Mimarı Sarkis Balyan; bazı kaynaklar kardeşi Agop Balyan\'ı da sayıyor. Eşyalarının seçilip yerleştirilmesinden sonra resmî açılış 21 Nisan 1865\'te yapıldı.\n\n'
+        'Abdülaziz denizi çok severdi. Bu yüzden saray tavanlarındaki bazı çerçeve ve kartuşlara deniz ve gemi resimleri işlettirdi. Zemin katta suyu denizden gelen, üstü camla örtülü bir havuz var. Üst kattaki büyük salona Kabul Salonu deniyor. Odalarda Hereke halıları, Fransız Baccarat avizeleri ve Mısır hasırları bulunuyor.\n\n'
+        'Saray ünlü konuklar ağırladı. Fransa İmparatoriçesi Eugénie, 1869\'da Süveyş Kanalı\'nın açılışına giderken buraya uğradı. Anlatılana göre sarayı o kadar beğendi ki konuk odasının penceresinin bir kopyasını Paris\'teki Tuileries Sarayı\'ndaki yatak odasına yaptırdı. Avusturya-Macaristan İmparatoru Franz Joseph, Karadağ Kralı Nikola ve Alman İmparatoru II. Wilhelm de burada kaldı. 1934\'te Atatürk\'ün davetlisi olarak gelen İran Şahı Rıza Pehlevi de bu sarayda ağırlandı.\n\n'
+        'Sarayın hüzünlü bir hikâyesi de var. Tahttan indirilen II. Abdülhamid, hayatının son altı yılını burada ev hapsinde geçirdi ve 10 Şubat 1918\'de bu sarayda öldü.\n\n'
+        'Sarayı en iyi denizden görürsünüz. Kıyıda iki ayrı deniz köşkü var: biri harem, biri selamlık için. Saray bugün müze olarak gezilebiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Beylerbeyi Sarayı',
+        'https://tr.wikipedia.org/wiki/Beylerbeyi_Saray%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Beylerbeyi Palace',
+        'https://en.wikipedia.org/wiki/Beylerbeyi_Palace',
+      ),
+    ],
+  ),
 };
