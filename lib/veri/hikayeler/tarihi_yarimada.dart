@@ -397,4 +397,64 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'sirkeci-gari': UzunHikaye(
+    metin:
+        'Sirkeci Garı, bir zamanlar Avrupa\'dan gelen trenlerin son durağıydı. Paris\'ten kalkan ünlü Şark Ekspresi uzun yıllar yolcularını buraya indirdi, buradan yolcu aldı. Gar bu yüzden İstanbul\'un Avrupa\'ya açılan kapısı olarak anılır.\n\n'
+        'Bu yerdeki ilk gar binası 22 Temmuz 1872\'de Rumeli Demiryolları Şirketi tarafından hizmete açıldı. Artan trafiğe yetmeyince yerine bugünkü bina yapıldı. Planını Alman mimar August Jasmund çizdi. Temeli 11 Şubat 1888\'de atılan gar 1890\'da tamamlandı ve 3 Kasım 1890\'da Sultan II. Abdülhamid adına Ahmed Muhtar Paşa tarafından açıldı. Binanın yan cephesinde açılış tarihi hem Rumi hem de miladi takvimle yazılı. Yapımda granit, mermer ve Marsilya\'dan getirilen taşlar kullanıldı.\n\n'
+        'Bina dönemin Avrupa\'sındaki eğilimleri, özellikle yapım sürecinde egemen olan Alman etkisini yansıtıyor. Ön cephedeki anıtsal girişin iki yanında saat kuleleri var; kulelerin üç yüzündeki kare kadranlı saatler Paris\'ten getirildi. İnşa edildiği yıllarda gar denize çok yakındı; çevresi zamanla tamamen değişti.\n\n'
+        'Garın lokantası 1950\'lerde ve 1960\'larda tanınmış yazarların ve gazetecilerin buluşma yeri oldu. Gar, Türkiye\'den Avrupa\'ya göç eden işçilerin yolculuğa başladığı yer olarak da toplumsal hafızada yer tuttu. Bu yüzden burada bir Göç Müzesi kurulacağı açıklandı.\n\n'
+        '2013\'te Marmaray açılınca gar kapandı. Sirkeci ile Kazlıçeşme arasındaki eski demiryolu hattı tek hatta indirildi, yanı yürüyüş ve bisiklet yoluna dönüştürüldü. 26 Şubat 2024\'te, on bir yıl aradan sonra gara yeniden trenler gelmeye başladı; tarihî Şark Ekspresi de yeniden buraya ulaşabildi. Gar 2024\'te 29 yıllığına Kültür ve Turizm Bakanlığı\'na devredildi ve tarihî salonları 2025\'te restorasyon için yeniden kapatıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sirkeci Garı',
+        'https://tr.wikipedia.org/wiki/Sirkeci_Gar%C4%B1',
+      ),
+    ],
+  ),
+  'sokullu-camii': UzunHikaye(
+    metin:
+        'Sultanahmet\'teki At Meydanı\'ndan Kadırga\'ya doğru inen dik Şehit Mehmet Paşa Yokuşu\'nda, Mimar Sinan\'ın en güzel eserlerinden biri sayılan küçük bir cami saklı duruyor.\n\n'
+        'Camiyi, üç padişaha sadrazamlık yapan Sokollu Mehmed Paşa ile eşi İsmihan Sultan birlikte yaptırdı. İsmihan Sultan, Sultan II. Selim\'in kızı ve Kanuni\'nin torunuydu. Kuzey avlu kapısının üstündeki kitabeye göre cami hicri 979\'da, yani 1571-1572\'de tamamlandı. İlginç bir ayrıntı: cami ikisinin ortak vakfı olduğu hâlde kitabede yalnızca Sokollu\'nun adı yazıyor.\n\n'
+        'Sinan\'ın önünde zor bir arazi vardı: dik bir yamaç. Bu güçlüğü bir avantaja çevirdi. Camiyi iki katlı bir avlunun arkasına yerleştirdi. Alt katta dükkânlar var; kiraları caminin bakımına ayrılmıştı. Üst kattaki sütunlu avlunun üç yanında sütunların arası duvarla örülüp medrese odaları yapıldı; her odanın küçük bir penceresi, ocağı ve yatakların konacağı bir nişi var. Avluya üç ayrı sokaktan, üç farklı seviyeden merdivenlerle giriliyor.\n\n'
+        'Caminin iç mekânı İznik çinileriyle ünlü. Duvarlar mavi, kırmızı ve yeşil çiçek desenleriyle, mavi zemin üzerine beyaz sülüs yazılı panolarla kaplı. Beyaz mermer minberin konik külahı da çiniyle örtülü. Mihrabın üstündeki pencereler renkli camlı.\n\n'
+        'Caminin en şaşırtıcı ayrıntısı ise kutsal bir taş. Ana girişin üstünde, yaldızlı pirinç bir çerçeve içinde Mekke\'deki Kâbe\'nin Hacerülesved taşından bir parça var. Taşın öbür parçaları minberin ve mihrabın üstünde. Kubbe 13 metre çapında ve 22,8 metre yüksekliğinde; altıgen bir planın üstüne oturuyor. Sokollu Mehmed Paşa\'nın İstanbul\'da adını taşıyan iki camisinden biri bu; öteki Azapkapı\'da.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sokollu Mehmed Paşa Külliyesi',
+        'https://tr.wikipedia.org/wiki/Sokollu_Mehmed_Pa%C5%9Fa_K%C3%BClliyesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Sokollu Mehmed Pasha Mosque, Kadırga',
+        'https://en.wikipedia.org/wiki/Sokollu_Mehmed_Pasha_Mosque%2C_Kad%C4%B1rga',
+      ),
+    ],
+  ),
+  'tekfur-sarayi-muzesi': UzunHikaye(
+    metin:
+        'Edirnekapı\'da, Theodosius Surları\'nın kuzey ucunda, üç katlı tuğla ve taş cepheleriyle yükselen bir saray kalıntısı var. Tekfur Sarayı, Bizans imparatorlarının 11. ile 15. yüzyıllar arasında kullandığı Blakherna Sarayı kompleksinden bugüne sağlam ulaşan tek bölüm. Bütün dünyada geç Bizans saray mimarisinin görece bozulmadan kalmış örneklerinden biri.\n\n'
+        'Sarayın bir başka adı Porfirogennetos Sarayı. "Mor doğmuş" anlamına gelen bu söz, hüküm süren bir imparatorun çocuğu olarak doğanlar için kullanılırdı. Anlatıldığına göre İmparator VIII. Mihail Palaiologos\'un oğlu Konstantinos bu sarayda doğdu ve yapı adını bundan aldı. 14. yüzyılda şehre gelen gezginlere göre imparatorluğun son yıllarında, taht kavgaları sırasında Blakherna Sarayı harabeye dönmüştü ve imparatorlar artık burada oturuyordu.\n\n'
+        '1453 kuşatmasında surlara yakınlığı yüzünden saray büyük zarar gördü. Osmanlılar yapıyı saray olarak kullanmadı, ama Bizans\'ın son imparatorlarının evi olduğu için ona Tekfur Sarayı dendi. "Tekfur", Bizanslı yerel yöneticiler için kullanılan bir sözcük. Fetihten sonra çevresine Selanik\'ten gelen Yahudi aileler yerleşti. 17. yüzyılda saray yeniden harabeye döndü; bir dönem sultanın hayvanları burada barındırıldı.\n\n'
+        'Sarayın en ilginç dönemi 18. yüzyılda başladı. İznik ve Kütahya\'daki çini üretimi neredeyse durmuştu. 1719\'da Sadrazam Damat İbrahim Paşa, eski İznik çinilerini yeniden üretmek için sarayın avlusunda İznikli ustaların çalıştığı bir çini atölyesi kurdurdu. Burada üretilen çiniler III. Ahmed Çeşmesi\'nde, Kasım Paşa Camii\'nde ve Hekimoğlu Ali Paşa Camii\'nde kullanıldı. Atölye yaklaşık 15 yıl çalıştı ve 1735\'te kapandı. 19. yüzyılda sarayın kuzey kısmı cam fabrikası oldu; çevredeki Şişehane Mescidi\'nin ve Şişehane Sokağı\'nın adlarının bu fabrikadan geldiği düşünülüyor.\n\n'
+        '1864\'te çevredeki evlerde çıkan yangın saraya büyük zarar verdi. 20. yüzyılın başında yapı dört duvardan ibaret bir harabeydi. 1955\'te avlu molozlardan temizlendi; 1990\'larda çini fırınlarını bulmak için kazılar yapıldı. 2005-2014 arasındaki restorasyondan sonra Tekfur Sarayı, İstanbul Büyükşehir Belediyesi\'nin Osmanlı Çini Müzesi olarak açıldı. Müzede kazılarda bulunan çiniler, camlar ve çömlekler sergileniyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tekfur Sarayı',
+        'https://tr.wikipedia.org/wiki/Tekfur_Saray%C4%B1',
+      ),
+    ],
+  ),
+  'beyazit-camii': UzunHikaye(
+    metin:
+        'Beyazıt Meydanı\'nda, antik Theodosius Forumu\'nun kalıntılarının yanında duran Beyazıt Camii, İstanbul\'un özgün hâliyle bugüne ulaşan en eski sultan külliyesi. Fetihten sonra yapılan ilk büyük sultan camisi Fatih Camii\'ydi, ama o depremlerde yıkılıp farklı bir üslupla yeniden yapıldı. Bu yüzden Beyazıt, erken Osmanlı mimarisini görmek için eşsiz bir yer.\n\n'
+        'Camiyi Sultan II. Bayezid yaptırdı; 1500 ile 1505 arasında inşa edildi. Hemen ardından külliye eklendi: 1507\'de tamamlanan medrese, büyük bir hamam, imaret, kervansaray ve II. Bayezid\'in kendi türbesi de dahil birkaç türbe.\n\n'
+        'Caminin mimarının kim olduğu doğrudan bilinmiyor. Araştırmacı Rıfkı Melül Meriç, Osmanlı belgelerine dayanarak mimarın büyük olasılıkla Yakubşah bin İslamşah olduğunu ileri sürdü. Bir belgeye göre bu mimar, Fatih Camii\'nin Rum mimarı Atik Sinan\'ın, yani Hristodulos\'un yeğeniydi. Aynı belge, Fatih Sultan Mehmed\'in Hristodulos\'un annesine, iki mimarın emeğine karşılık Moğolların Meryemi Kilisesi\'ni bağışladığını doğruluyor. Bu kilise, İstanbul\'da hiç camiye çevrilmeyen tek kilise.\n\n'
+        'İçeride cami, Ayasofya\'nın küçük bir hâlini andırıyor. Yaklaşık 17 metre çapındaki ana kubbe, ana eksende iki yarım kubbeyle destekleniyor. Avlu neredeyse caminin kendisi kadar büyük; yirmi sütunlu revaklarla çevrili ve renkli mermerle döşeli. Sütunların ikisi porfir, onu yeşil somaki, altısı pembe granit.\n\n'
+        '19. ve 20. yüzyılda yazılan anlatılarda cami sık sık "Güvercinli Cami" diye anılırdı; çünkü cemaatin yem verdiği çok sayıda güvercin avluda toplanırdı. Kubbe 1509 depreminden sonra kısmen yeniden yapıldı, 1573-1574\'te Mimar Sinan da onarım yaptı. Son büyük restorasyon 2012\'de başladı, sekiz yıl sürdü ve cami 2020\'de yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Bayezid II Mosque, Istanbul',
+        'https://en.wikipedia.org/wiki/Bayezid_II_Mosque%2C_Istanbul',
+      ),
+    ],
+  ),
 };
