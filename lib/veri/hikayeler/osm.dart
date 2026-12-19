@@ -281,7 +281,7 @@ const Map<String, UzunHikaye> osmHikayeleri = {
         'Süleyman 6 Kasım 1494\'te Trabzon\'da doğdu. Şehzadeyken Şebinkarahisar, Bolu, Kefe ve Saruhan\'da sancakbeyliği yaptı. Saruhan\'dayken, ileride sadrazamı olacak Pargalı İbrahim\'le yakın bir dostluk kurdu. Babası Yavuz Sultan Selim ölünce, 30 Eylül 1520\'de tahtın tek vârisi olarak padişah oldu.\n\n'
         'Saltanatı yaklaşık 46 yıl sürdü. 13 kez sefere çıktı ve saltanatının on yıldan fazlasını seferlerde geçirdi. 1521\'de Belgrad\'ı, 1522\'de Rodos\'u aldı. 1526\'da Mohaç\'ta Macar ordusunu yendi; yaklaşık iki saat süren bu muharebe, tarihin en kısa meydan savaşlarından biri sayılır. 1529\'da Viyana\'yı kuşattı ama alamadı. Onun döneminde imparatorluğun ekonomik, askerî ve siyasi gücü zirveye ulaştı; tebaasının sayısı en az 25 milyona çıktı.\n\n'
         'Süleyman\'ın da bir şair yanı vardı; "Muhibbî" mahlasıyla şiirler yazdı. Eşi Hürrem Sultan\'la ilişkisi de Osmanlı geleneklerini değiştirdi: onu azat edip nikâhladı.\n\n'
-        'Süleyman 1566\'da, son seferinde, Zigetvar Kalesi önünde öldü. Bu türbenin hemen yakınında Hürrem Sultan\'ın türbesi var. Türbenin önünde durup düşünün: Belgrad\'dan Bağdat\'a uzanan bir imparatorluğun hükümdarı, ömrünün sonunu bir sefer çadırında geçirdi.',
+        'Süleyman 1566\'da, son seferinde, Zigetvar Kalesi önünde öldü. Bu türbenin hemen yakınında Hürrem Sultan\'ın türbesi var. Türbenin önünde durup düşünün: zirvedeki bir imparatorluğun hükümdarı, yetmiş yaşını geçmişken hâlâ seferdeydi ve son gününü bir kuşatmada geçirdi.',
     kaynaklar: [
       HikayeKaynagi(
         'Vikipedi: I. Süleyman',
@@ -354,7 +354,7 @@ const Map<String, UzunHikaye> osmHikayeleri = {
         'Murad sarayından pek çıkmadı ve hiç sefere gitmedi, ama ordusu çok uzaklarda savaştı. Saltanatının ilk yıllarında Fas Osmanlı\'ya bağlandı. 1578\'de başlayan Osmanlı-Safevî savaşı on iki yıl sürdü ve Osmanlı zaferiyle bitti; imparatorluk doğuda en geniş sınırlarına ulaştı. Onun döneminde İngiltere Kraliçesi I. Elizabeth\'in İngilteresi ile ilişkiler gelişti; iki ülkenin ortak düşmanı İspanya\'ydı.\n\n'
         'Saltanatının ilk yıllarında devleti büyük ölçüde sadrazam Sokollu Mehmed Paşa yönetti. 1579\'da Sokollu bir suikastla öldürüldü. Ondan sonra Murad\'ın eşi Safiye Sultan devlet yönetiminde etkili oldu.\n\n'
         'Murad sanatın büyük bir hamisiydi. "Muradî" mahlasıyla şiirler yazdı ve Hz. Muhammed\'in hayatını anlatan resimli "Siyer-i Nebi" gibi büyük el yazmalarını yaptırdı.\n\n'
-        'Saltanatının sonlarında Avusturya ile uzun bir savaş başladı. Murad, bu savaş sürerken 16 Ocak 1595\'te felç geçirerek öldü. Türbenin önünde durup düşünün: sarayından hiç ayrılmayan bir padişahın döneminde imparatorluk Fas\'tan Kafkasya\'ya uzanıyordu.',
+        'Saltanatının sonlarında Avusturya ile uzun bir savaş başladı. Murad, bu savaş sürerken 16 Ocak 1595\'te felç geçirerek öldü. Türbenin önünde durup düşünün: sarayından hiç ayrılmayan bir padişahın döneminde imparatorluk Fas\'tan doğudaki en geniş sınırlarına uzanıyordu.',
     kaynaklar: [
       HikayeKaynagi(
         'Vikipedi: III. Murad',
@@ -396,6 +396,96 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       HikayeKaynagi(
         'Wikipedia: Mehmed V',
         'https://en.wikipedia.org/wiki/Mehmed_V',
+      ),
+    ],
+  ),
+  'osm-w103953125': UzunHikaye(
+    metin:
+        'Bu türbede, adını İstanbul\'un en ünlü camilerinden birine veren padişah yatıyor: Sultan I. Ahmed. Sultanahmet Camii\'ni o yaptırdı.\n\n'
+        'Ahmed 18 Nisan 1590\'da Manisa\'da doğdu; babası sonradan III. Mehmed adıyla padişah olacak şehzade, annesi Handan Sultan\'dı. Babasının beklenmedik ölümünden sonra, 22 Aralık 1603\'te, henüz 13 yaşındayken tahta çıktı. O güne kadarki en genç Osmanlı padişahı ve bir sancakta yöneticilik yapmadan tahta çıkan ilk padişah oydu.\n\n'
+        'Ahmed\'in saltanatının tarihe geçen en önemli kararı, bir kardeşi öldürmemek oldu. Osmanlı\'da yıllardır uygulanan geleneğe göre tahta çıkan padişah, taht kavgasını önlemek için kardeşlerini öldürtürdü. Ahmed ise kardeşi Şehzade Mustafa\'yı öldürtmedi. Bu, kardeş katli geleneğindeki ilk büyük kırılmaydı. Tahta hanedanın en büyük erkek üyesinin geçmesini öngören usul de böylece başladı.\n\n'
+        'Saltanatının ilk yıllarında annesi Handan Sultan devlet işlerinde etkili oldu. O dönemde Avusturya ve Safevîlerle savaşlar sürüyordu. 1606\'da Avusturya ile imzalanan Zitvatorok Antlaşması\'yla, Avusturya arşidükü protokolde Osmanlı padişahıyla eşit sayıldı. Ahmed hiç bizzat sefere çıkmadı. "Bahtî" mahlasıyla şiirler yazdı.\n\n'
+        'Ahmed 22 Kasım 1617\'de, sadece 27 yaşında öldü. Türbeden çıkınca camiye dönüp bakın: genç yaşta ölen bu padişahın adı, dört yüz yıldır şehrin en ünlü meydanında ve camisinde yaşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: I. Ahmed',
+        'https://tr.wikipedia.org/wiki/I._Ahmed',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ahmed I',
+        'https://en.wikipedia.org/wiki/Ahmed_I',
+      ),
+    ],
+  ),
+  'osm-w109836394': UzunHikaye(
+    metin:
+        'Bu türbede, Kanuni\'den otuz yıl sonra ordusunun başında sefere çıkan ilk padişah yatıyor: Sultan III. Mehmed.\n\n'
+        'Mehmed 26 Mayıs 1566\'da Manisa Sarayı\'nda doğdu; III. Murad ile Safiye Sultan\'ın oğluydu. Doğduğunda Osmanlı tahtında hâlâ Kanuni Sultan Süleyman oturuyordu. Babası ölünce, 27 Ocak 1595\'te tahta çıktı.\n\n'
+        'Saltanatının başı karanlıktır. Tahta çıktığında, o dönemin geleneğine göre on dokuz kardeşini öldürttü; bu olay halk arasında büyük tepki uyandırdı. Ardından taht kavgalarını önlemek için şehzadelerin sancaklara gönderilmesi usulünü kaldırdı.\n\n'
+        'Tahta çıktığında Avusturya ile uzun bir savaş sürüyordu. Mehmed ordunun başına geçti ve Kanuni\'den otuz yıl sonra bizzat sefere çıkan ilk padişah oldu. 12 Ekim 1596\'da Eğri Kalesi\'ni aldı ve "Eğri Fatihi" unvanını kazandı. Ardından Haçova\'da Haçlı ordusuyla karşılaştı; bu savaş, Osmanlı\'nın kazandığı son büyük meydan savaşı oldu. Onun döneminde İngiltere Kraliçesi I. Elizabeth\'in sarayıyla da yazışmalar yapıldı.\n\n'
+        'Mehmed "Adlî" mahlasıyla şiirler yazdı. 21 Aralık 1603\'te İstanbul\'da öldü; yerine 13 yaşındaki oğlu Ahmed geçti. Oğlu Ahmed, kardeşini öldürtmeyerek bu geleneği kıracaktı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: III. Mehmed',
+        'https://tr.wikipedia.org/wiki/III._Mehmed',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mehmed III',
+        'https://en.wikipedia.org/wiki/Mehmed_III',
+      ),
+    ],
+  ),
+  'osm-w333112194': UzunHikaye(
+    metin:
+        'Bahçekapı\'daki bu türbede, halkın arasına karışmayı seven, iyi niyetiyle anılan bir padişah yatıyor: Sultan I. Abdülhamid.\n\n'
+        'Abdülhamid 20 Mart 1725\'te İstanbul\'da doğdu; III. Ahmed\'in oğlu, III. Mustafa\'nın kardeşiydi. Tahta 1774\'te çıktı. Devraldığı imparatorluk iflasın eşiğindeydi ve Rusya ile kaybedilen bir savaşın içindeydi. Aynı yıl imzalanan Küçük Kaynarca Antlaşması, Rusya\'ya önemli topraklar ve haklar verdi. Saltanatı sırasında Kırım da elden çıktı.\n\n'
+        'Abdülhamid bu zor koşullarda yenilik yapmaya çalıştı. Yeniçeri Ocağı\'nın sayımını yaptırdı ve hak etmediği hâlde fazla maaş alanları tespit ettirdi; donanmayı da yenilemeye çalıştı.\n\n'
+        'Halkın onu sevmesinin bir nedeni vardı. 1782\'deki büyük İstanbul yangınında bizzat yangın söndürme çalışmalarına katıldı. Kırk dokuz yıl saray duvarları arasında yaşadıktan sonra padişah olunca İstanbul\'u sık sık dolaştı, farklı semtleri ziyaret etti; kıyafet değiştirip kimliğini gizleyerek halkın arasına karıştı ve esnafın derdini dinledi. Kaynaklar onu merhametli, nazik ve şefkatli bir hükümdar olarak anlatır.\n\n'
+        'Abdülhamid Beylerbeyi\'nde bir cami ve okul, Emirgan\'da bir cami ve çeşme yaptırdı. Bahçekapı\'da da bir sebil, bir imaret, bir kütüphane ve bu türbeyi yaptırdı; o yapıların çoğunun yerinde bugün Dördüncü Vakıf Han duruyor. Abdülhamid 7 Nisan 1789\'da öldü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: I. Abdülhamid',
+        'https://tr.wikipedia.org/wiki/I._Abd%C3%BClhamid',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Abdul Hamid I',
+        'https://en.wikipedia.org/wiki/Abdul_Hamid_I',
+      ),
+    ],
+  ),
+  'osm-n13385771381': UzunHikaye(
+    metin:
+        'Bu türbede, Osmanlı tahtına en küçük yaşta çıkan ve Kanuni\'den sonra en uzun süre hüküm süren padişah yatıyor: Sultan IV. Mehmed. Ava düşkünlüğü yüzünden ona "Avcı Mehmed" denir.\n\n'
+        'Mehmed 2 Ocak 1642\'de İstanbul\'da doğdu; Sultan İbrahim ile Hatice Turhan Sultan\'ın oğluydu. Babası 1648\'de bir darbeyle tahttan indirilince, henüz altı-yedi yaşındaki Mehmed padişah oldu.\n\n'
+        'Saltanatının ilk yılları saray içi bir mücadeleyle geçti. Büyükannesi Kösem Sultan ile annesi Turhan Sultan devlet yönetiminde nüfuz için yarıştı. Kösem Sultan küçük padişahı tahttan indirmeyi planladı, ama plan öğrenildi ve Kösem 1651\'de Turhan Sultan\'ın adamları tarafından öldürüldü.\n\n'
+        'Saltanatının orta yılları Köprülü sadrazamlarının dönemiydi ve imparatorluk yeniden güçlendi. Batıda en geniş sınırlara onun döneminde ulaşıldı. Bu dönemde altmış yıldır bitirilemeyen Yeni Cami ve külliyesi tamamlandı, Mısır Çarşısı yapıldı, Rumeli ve Anadolu hisarları onarıldı.\n\n'
+        'Mehmed, devletin en buhranlı zamanlarında bile ava gitmekten vazgeçmedi; lakabı buradan geliyor. Çağdaşları ise onu çok dindar bir hükümdar olarak tanıyordu. "Vefâî" mahlasıyla şiirler yazdı. 39 yıllık saltanatı 1687\'de tahttan indirilmesiyle bitti. 6 Ocak 1693\'te Edirne\'de öldü. Onun döneminde tamamlanan Yeni Cami\'nin yanında, annesi Turhan Sultan\'ın türbesindedir.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: IV. Mehmed',
+        'https://tr.wikipedia.org/wiki/IV._Mehmed',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mehmed IV',
+        'https://en.wikipedia.org/wiki/Mehmed_IV',
+      ),
+    ],
+  ),
+  'osm-w530624260': UzunHikaye(
+    metin:
+        'Bu türbede, Kanuni Sultan Süleyman\'ın annesi yatıyor: Ayşe Hafsa Sultan. Osmanlı\'nın ilk fiilî valide sultanı sayılır.\n\n'
+        'Hafsa Sultan 1478 dolaylarında doğdu. Kökeni uzun süre yanlış bilindi. Yüzyıllar boyunca, Batılı kaynaklar da dahil olmak üzere, onun Kırım Hanı Mengli Giray\'ın kızı olduğu kabul edildi. Son araştırmalar ise başka bir şey söylüyor: Hafsa Sultan kökeni bilinmeyen bir cariyeydi. Mengli Giray\'ın kızı Ayşe Hatun ise Yavuz Sultan Selim\'in başka bir eşiydi. Kayıtlarda babasının adının "Abdülmuin" diye geçmesi de onun bir cariye olduğunun işareti sayılıyor.\n\n'
+        'Hafsa Sultan, Şehzade Selim\'in eşi oldu; ondan Süleyman ve en az dört kız çocuğu doğdu. Selim 1512\'de padişah oldu, 1520\'de öldü ve tahta oğlu Süleyman geçti. Böylece Hafsa, padişah annesi oldu.\n\n'
+        '1520\'den 1534\'teki ölümüne kadar Hafsa Sultan, Osmanlı İmparatorluğu\'nun en etkili kadınlarından biriydi. Bu yüzden "valide sultan" unvanının resmî olmayan ilk sahibi kabul edilir.\n\n'
+        'Hafsa Sultan 19 Mart 1534\'te öldü. Türbenin önünde durup düşünün: kökenini bile bilmediğimiz bir kadın, Osmanlı\'nın en güçlü padişahını yetiştirdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ayşe Hafsa Sultan',
+        'https://tr.wikipedia.org/wiki/Ay%C5%9Fe_Hafsa_Sultan',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hafsa Sultan',
+        'https://en.wikipedia.org/wiki/Hafsa_Sultan',
       ),
     ],
   ),
