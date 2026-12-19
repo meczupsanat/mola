@@ -457,4 +457,52 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'ayasofya': UzunHikaye(
+    metin:
+        'Ayasofya\'nın adı "Kutsal Bilgelik" demek. Yunanca "aya" kutsal, "sofya" ise bilgelik anlamına geliyor. Bugün gördüğünüz yapı, aynı yere yapılan üçüncü kilise; bu yüzden "Üçüncü Ayasofya" diye de anılır. İlk ikisi isyanlarda yandı.\n\n'
+        'İlk Ayasofya, I. Konstantin\'in başlattığı ve oğlu II. Constantius\'un 15 Şubat 360\'ta açtığı ahşap çatılı bir bazilikaydı; "Büyük Kilise" diye anılıyordu. 404\'te Patrik İoannes Khrysostomos\'un sürgüne gönderilmesi üzerine çıkan isyanda yakıldı. II. Theodosius\'un yaptırdığı ikinci kilise 10 Ekim 415\'te açıldı ve 532\'deki Nika Ayaklanması\'nda yandı. Bu ikinci kilisenin, 12 havariyi simgeleyen kuzu kabartmalı mermer blokları, bugün ana girişin yanında ve bahçede görülebiliyor.\n\n'
+        'Nika Ayaklanması\'ndan birkaç gün sonra İmparator I. Justinianus, öncekilerden çok daha görkemli bir kilise yaptırmaya karar verdi. İşi fizikçi Miletli İsidoros ile matematikçi Trallesli Anthemios\'a verdi. Bir efsaneye göre Justinianus kendisine sunulan hiçbir planı beğenmedi. İsidoros bir gece plan çizmeye çalışırken uyuyakaldı; sabah uyandığında önünde hazır bir plan buldu. Başka bir anlatıma göre planı rüyasında gördü ve uyanınca çizdi.\n\n'
+        'Yapım 23 Aralık 532\'de başladı ve beş yıl sonra, 27 Aralık 537\'de bitti. On binden fazla işçi çalıştı. Malzeme üretmek yerine imparatorluğun dört bir yanındaki tapınaklardan hazır sütunlar getirildi: Efes\'teki Artemis Tapınağı\'ndan, Mısır\'daki Heliopolis\'ten, Lübnan\'daki Baalbek\'ten. Kırmızı porfir Mısır\'dan, yeşil porfir Yunanistan\'dan, beyaz mermer Marmara Adası\'ndan geldi. Rivayete göre Justinianus açılışta "Ey Süleyman, seni yendim!" diye bağırdı. Bizanslılar Ayasofya\'yı "dünyada tek" diye anlattı.\n\n'
+        'Kubbenin hikâyesi kolay olmadı. 553 ve 557 depremlerinde çatlayan kubbe 7 Mayıs 558\'de tamamen çöktü. Miletli İsidoros\'un yeğeni Genç İsidoros, kubbeyi daha hafif malzemeyle ve 6,25 metre daha yüksek yeniden yaptı. 989 depreminden sonra kubbeyi Ermeni mimar Trdat onardı.\n\n'
+        'Ayasofya bin yıl boyunca Doğu Ortodoks Kilisesi\'nin merkezi oldu. 1054\'te Doğu ve Batı kiliselerinin ayrılığının başlangıcı sayılan aforoz da burada yaşandı. 1204\'te Haçlılar kiliseyi yağmaladı ve onu bir Katolik katedraline çevirdi. Üst galeride Venedik doçu Enrico Dandolo adına bir mezar taşı var; 1847-1849 restorasyonunda bunun gerçek bir mezar değil, onun anısına konmuş bir levha olduğu anlaşıldı.\n\n'
+        '1453\'te Fatih Sultan Mehmed Ayasofya\'yı camiye çevirdi ama adını değiştirmedi. İnsan figürlü mozaikler yok edilmedi, ince bir sıvayla örtüldü; böylece yüzyıllarca korunabildiler. Mimar Sinan, II. Selim döneminde yapıyı dışarıdan payandalarla güçlendirdi ve batı tarafındaki iki minareyi ekledi. III. Murad, Bergama\'da bulunan ve Helenistik dönemden kalan iki kaymaktaşı küpü ana salona yerleştirdi. Kanuni\'nin Macaristan\'dan getirttiği iki dev kandil bugün mihrabın iki yanında duruyor. Sütunlardaki dev yuvarlak levhalar ise 1847-1849\'da Fossati kardeşlerin yaptığı restorasyonda asıldı; hattat Kazasker Mustafa İzzed Efendi\'nin eseri.\n\n'
+        'Ayasofya 1935\'te müzeye çevrildi; mozaikler yeniden gün ışığına çıkarıldı. 2020\'de yeniden cami oldu. 2024\'ten beri caminin üst katı müze olarak ziyaret edilebiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ayasofya',
+        'https://tr.wikipedia.org/wiki/Ayasofya',
+      ),
+    ],
+  ),
+  'topkapi-sarayi': UzunHikaye(
+    metin:
+        'Topkapı Sarayı, Marmara Denizi, Boğaz ve Haliç\'in buluştuğu Sarayburnu\'nda, Bizans\'ın akropolünün üstünde kurulu. Osmanlı padişahları burada yaklaşık 380 yıl yaşadı ve devleti buradan yönetti. Bir zamanlar içinde 4.000\'e yakın insan yaşıyordu.\n\n'
+        'Sarayı Fatih Sultan Mehmed yaptırdı. İlk adı Saray-ı Cedid, yani Yeni Saray\'dı. Bugünkü adını, sahilde bulunan ve 19. yüzyılda bir yangında yok olan Top Kapısı Sahil Sarayı\'ndan aldı. Kuruluşunda yaklaşık 700 bin metrekarelik bir alana yayılan sarayın bugünkü alanı 80 bin metrekare.\n\n'
+        'Saraya, Ayasofya\'nın arkasındaki anıtsal Bab-ı Hümayun, yani Saltanat Kapısı\'ndan girilir. Kapının üstündeki kitabe, yapının hicri 883 yılının Ramazan ayında, yani Kasım-Aralık 1478\'de, "Konstantiniyye\'nin fatihi" Sultan Mehmed Han\'ın emriyle yapıldığını anlatır. Kapının üstünde bir zamanlar Fatih\'in kendisi için yaptırdığı küçük bir köşk vardı; 1866\'da yandı. Bu üst kat, varissiz ölenlerin mallarının yedi yıl emanet tutulduğu bir hazine olarak da kullanılıyordu.\n\n'
+        'Saray iki ana bölümden oluşur. Birinci ve ikinci avlulardaki hizmet ve yönetim yapılarına Birun, padişahın ve sarayın iç hayatına ayrılan bölüme Enderun denir. Birinci avlu, devlet erkânının atla girebildiği tek yerdi. Buradan Babüsselam\'a uzanan 300 metrelik ağaçlı yolda padişahların tahta çıkış, sefer ve cuma alayları geçerdi. Avludaki Kağıt Emini Kulesi\'ne her gün bir vezir gelir, halkın dilekçelerini toplayıp Divan\'a sunardı.\n\n'
+        'İkinci avluda, Osmanlı döneminde tavus kuşları ve ceylanlar dolaşırdı. Kuzeyde Divan-ı Hümayun\'un toplandığı Kubbealtı, güneyde saray mutfakları var. Mutfaklar Osmanlı İmparatorluğu\'nun en büyük mutfaklarıydı: 800\'e varan aşçı ve çalışan, yaklaşık 4.000 kişiye yemek yetiştirirdi. 1574 yangınından sonra mutfakları Mimar Sinan yeniden tasarladı. Bugün burada sarayın ünlü porselen koleksiyonu sergileniyor. Yanındaki dış hazinede, yeniçerilerin üç ayda bir aldıkları ulufe denen maaş saklanırdı; bugün silah ve zırh koleksiyonu burada.\n\n'
+        'Saray Dolmabahçe\'nin yapılmasıyla boşaldı, ama önemini hiç yitirmedi. Peygamber\'in hırkasının ve kutsal emanetlerin saklandığı Hırka-i Saadet Dairesi\'ni padişah ve ailesi her Ramazan ziyaret ederdi. Sarayın müze gibi ilk kez kapılarını açması Abdülmecid dönemine denk gelir; hazinedeki eserler İngiliz elçisine gösterildi. Abdülaziz döneminde hazine eşyaları yabancılara camlı vitrinlerde sergilenmeye başlandı.\n\n'
+        'Topkapı Sarayı, Atatürk\'ün emriyle 9 Ekim 1924\'te müze olarak açıldı. Bugün Türkiye\'nin en çok ziyaret edilen müzelerinden biri: 2024 yılında 4 milyon 683 bin kişi gezdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Topkapı Sarayı',
+        'https://tr.wikipedia.org/wiki/Topkap%C4%B1_Saray%C4%B1',
+      ),
+    ],
+  ),
+  'sultanahmet-camii': UzunHikaye(
+    metin:
+        'Avrupalılar ona "Mavi Cami" der. Bunun nedeni, iç duvarlarını kaplayan 20 binden fazla mavi, yeşil ve beyaz İznik çinisi ve kubbelerin içini süsleyen mavi ağırlıklı kalem işleri. Sultanahmet Camii, Ayasofya\'nın tam karşısında, eski Hipodromun kenarında duruyor.\n\n'
+        'Camiyi Sultan I. Ahmed yaptırdı; 1609 ile 1617 arasında, Mimar Sedefkâr Mehmed Ağa tarafından inşa edildi. Klasik dönemin son büyük camisi sayılıyor. Mimar, Osmanlı cami geleneğini komşusu Ayasofya\'dan alınan Bizans esintileriyle birleştirdi ve "boyutta büyüklük, heybet ve ihtişam" fikrini yansıtmayı başardı. Ana kubbe 23,5 metre çapında ve 43 metre yüksekliğinde; dört dev fil ayağına oturuyor ve dört yanından yarım kubbelerle destekleniyor.\n\n'
+        'Çinilerin hikâyesi ilginç. 50 farklı lale deseninde üretilen bu çiniler, İznik\'te çini ustası Kasap Hacı\'nın ve Barış Efendi\'nin yönetiminde yapıldı. Her çininin fiyatını padişahın fermanı belirlemişti; ama zamanla çini fiyatları arttı ve kullanılan çinilerin kalitesi zamanla düştü. Bu yüzden bazı çinilerin renkleri solgun, sırları mattır. Arka balkon duvarındaki çinilerin bir kısmı ise 1574 yangınında zarar gören Topkapı Sarayı\'nın hareminden getirilip yeniden kullanıldı.\n\n'
+        'Caminin içi 200\'den fazla pencereden süzülen ışıkla aydınlanıyor. Pencerelerin renkli camları Venedik\'ten sultana hediye edilmişti; bugün çoğunun yerini modern kopyalar aldı. Yazıların çoğu 17. yüzyılın büyük hattatı Diyarbakırlı Seyyid Kasım Gubari\'nin eseri. Anlatıldığına göre camiyi aydınlatan avizelere devekuşu yumurtaları asılırdı; bu yumurtaların örümcekleri uzak tuttuğu ve ağ kurulmasını önlediği söylenir.\n\n'
+        'Sultanahmet, Türkiye\'nin altı minareli ilk camisi. Anlatılan bir hikâyeye göre minare sayısı ortaya çıkınca sultan kibirle suçlandı; çünkü o sırada yalnızca Mekke\'deki Mescid-i Haram\'ın altı minaresi vardı. I. Ahmed bu sorunu, Mescid-i Haram\'a yedinci minareyi yaptırarak çözdü. Köşelerdeki dört minare üçer, avludaki iki minare ikişer şerefeli.\n\n'
+        'Cami büyük bir külliyenin merkeziydi: medreseler, hünkâr kasrı, arasta, hamam, sebiller, türbe, darüşşifa, sıbyan mektebi ve imaret. Caminin güneydoğu köşesindeki hünkâr mahfili, 1826\'da Yeniçeri Ocağı\'nın kaldırıldığı günlerde sadrazamın yönetim merkezi oldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sultanahmet Camii',
+        'https://tr.wikipedia.org/wiki/Sultanahmet_Camii',
+      ),
+    ],
+  ),
 };
