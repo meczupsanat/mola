@@ -39,6 +39,14 @@ class Listelerim extends ChangeNotifier {
     return true;
   }
 
+  /// Keşif puanı alınan yerler: türleri önerilerde iki kat öne çıkar.
+  final Set<String> _kesfedilen = {};
+  Set<String> get kesfedilenler => Set.unmodifiable(_kesfedilen);
+
+  void kesfedildi(String id) {
+    if (_kesfedilen.add(id)) notifyListeners();
+  }
+
   /// [gun] içinde ilk kez uğranan yerlerin sayısı.
   int gunIcindeUgranan(DateTime gun) => _ugramaZamani.values
       .where(
@@ -147,6 +155,7 @@ class Listelerim extends ChangeNotifier {
         _ugramaZamani.putIfAbsent(id, () => z);
       }
     }
+    _kesfedilen.addAll(okunan['kesfedilen'] ?? const []);
     for (final satir in okunan['yerinde-dinlenen'] ?? const <String>[]) {
       final i = satir.indexOf('|');
       if (i <= 0) continue;
@@ -185,6 +194,7 @@ class Listelerim extends ChangeNotifier {
           '${e.key}|${e.value.toIso8601String()}',
       ]..sort(),
     );
+    d.yaz('kesfedilen', sirali(_kesfedilen));
     d.yaz(
       'yerinde-dinlenen',
       [

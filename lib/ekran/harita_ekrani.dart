@@ -18,6 +18,7 @@ import '../durum/dinlenme.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/rota_kontrol.dart';
 import '../durum/seri.dart';
+import '../veri/ozel_gunler.dart';
 import '../durum/susma.dart';
 import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
@@ -776,6 +777,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           _puanlar.hizliKalkis(o.puan);
         case OdulTuru.kesif:
           _puanlar.kesif(o.yerAdi ?? '', o.puan);
+          if (o.mekan case final m?) widget.listelerim.kesfedildi(m.id);
           _testNotlari.olay(OlayTuru.oneriTamam, mekanAdi: o.yerAdi);
       }
       if (mounted && _onPlanda) _oduluGoster(o);
@@ -967,6 +969,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       radar: widget.listelerim.radar,
       hassasiyet: widget.listelerim.hassasiyetler,
       simdi: _simdi(),
+      kesfedilen: widget.listelerim.kesfedilenler,
+      oneCikan: {for (final g in bugunkuOzelGunler(simdi)) ...g.mekanlar},
+      hava: hava == null
+          ? OneriHavasi.bilinmiyor
+          : oneriHavasi(
+              yagisOlasiligi: hava.yagisOlasiligi,
+              ruzgar: hava.ruzgar,
+            ),
     );
     // 1., 2. ve 3. saatte birer haber; sonra bu oturuşta susulur. Çevrede
     // yer yoksa yalnız yürüyüş önerilir.
@@ -999,7 +1009,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         mekanAdi: oneriler.map((m) => m.ad).join(', '),
       );
     }
-    final govde = oneriCumlesi(capa, oneriler, sira: sira ?? 1);
+    final govde = oneriCumlesi(capa, oneriler, sira: sira ?? 1, simdi: simdi);
     if (_onPlanda) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

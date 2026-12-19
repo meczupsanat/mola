@@ -3,6 +3,8 @@ import 'package:latlong2/latlong.dart';
 import '../model/alerjen.dart';
 import '../model/mekan.dart';
 import 'alerjen.dart';
+import '../veri/ozel_gunler.dart';
+import 'gunes.dart';
 import 'mesafe.dart';
 import '../dil.dart';
 
@@ -92,8 +94,13 @@ class UgramaIzleyici {
 
 /// Uzun oturuştan sonra önerilecek yerler: her türden en uygun biri,
 /// en fazla üç tane, yakından uzağa. Kapalı, uğranmış ve istenmeyen yerler
-/// önerilmez. Kullanıcının sevdiği türler (favorileri ve uğradıkları)
-/// ve radarındaki yerler öne çıkar.
+/// önerilmez. Öne çıkanlar:
+/// - kullanıcının sevdiği türler (favorileri, uğradıkları ve iki kat
+///   ağırlıkla keşif puanı aldıkları),
+/// - radarındaki yerler,
+/// - bugün özel bir güne bağlı yerler ([oneCikan]),
+/// - yağmurda ya da sert rüzgârda kapalı yerler, güzel havada açık hava,
+/// - gün batımından önceki bir saatte seyir noktaları.
 List<Mekan> hareketOnerileri(
   LatLng k,
   Iterable<Mekan> mekanlar, {
@@ -104,17 +111,34 @@ List<Mekan> hareketOnerileri(
   Set<Alerjen> hassasiyet = const {},
   DateTime? simdi,
   double enUzak = oneriMesafesi,
+  Set<String> kesfedilen = const {},
+  Set<String> oneCikan = const {},
+  OneriHavasi hava = OneriHavasi.bilinmiyor,
 }) {
   final tumu = mekanlar.toList();
   final sevilen = <MekanTuru, int>{};
   for (final m in tumu) {
-    if (favori.contains(m.id) || ugranan.contains(m.id)) {
-      sevilen[m.tur] = (sevilen[m.tur] ?? 0) + 1;
-    }
+    var agirlik = 0;
+    if (favori.contains(m.id) || ugranan.contains(m.id)) agirlik++;
+    if (kesfedilen.contains(m.id)) agirlik++;
+    if (agirlik > 0) sevilen[m.tur] = (sevilen[m.tur] ?? 0) + agirlik;
   }
+  final gunBatimiYakin = simdi != null && gunBatimiYakinMi(k, simdi);
   double skor(Mekan m) {
     var s = metreArasi(k, m.konum) / (1 + 0.25 * (sevilen[m.tur] ?? 0));
     if (radar.contains(m.id)) s *= 0.4;
+    if (oneCikan.contains(m.id)) s *= 0.05;
+    final acikHava = !m.tur.kapisiVarMi && m.tur != MekanTuru.tarihiAlan;
+    switch (hava) {
+      case OneriHavasi.kapali:
+        if (m.tur.kapisiVarMi) s *= 0.5;
+        if (acikHava) s *= 1.5;
+      case OneriHavasi.guzel:
+        if (acikHava) s *= 0.7;
+      case OneriHavasi.bilinmiyor:
+        break;
+    }
+    if (gunBatimiYakin && m.tur == MekanTuru.seyirNoktasi) s *= 0.3;
     return s;
   }
 
@@ -137,6 +161,23 @@ List<Mekan> hareketOnerileri(
   final sirali = enIyi.values.toList()
     ..sort((a, b) => skor(a).compareTo(skor(b)));
   return sirali.take(enFazlaOneri).toList();
+}
+
+/// Önerilerde havanın etkisi.
+enum OneriHavasi {
+  /// Yağmur olasılığı yüksek ya da rüzgâr sert: önce kapalı yerler.
+  kapali,
+
+  /// Yağış yok, rüzgâr hafif: önce park ve seyir noktaları.
+  guzel,
+  bilinmiyor,
+}
+
+/// Saatlik tahminden önerinin havası.
+OneriHavasi oneriHavasi({required int yagisOlasiligi, required double ruzgar}) {
+  if (yagisOlasiligi >= 60 || ruzgar >= 40) return OneriHavasi.kapali;
+  if (yagisOlasiligi <= 20 && ruzgar < 25) return OneriHavasi.guzel;
+  return OneriHavasi.bilinmiyor;
 }
 
 /// Bir seferde en çok bu kadar yer önerilir; her biri ayrı türden.
@@ -178,7 +219,14 @@ String oneriBasligi(Duration sure) => dil(
 /// Öne çıkan yerin elle yazılmış özeti varsa cümle onunla açılır. [sira]
 /// oturuşun kaçıncı haberi olduğunu söyler: her saat listedeki başka bir
 /// yer öne çıkar, aynı cümle tekrar etmez.
-String oneriCumlesi(LatLng k, List<Mekan> oneriler, {int sira = 1}) {
+///
+/// Öne çıkan yer bugün özel bir güne bağlıysa cümle o günle açılır.
+String oneriCumlesi(
+  LatLng k,
+  List<Mekan> oneriler, {
+  int sira = 1,
+  DateTime? simdi,
+}) {
   final giris = dil(
     'Kısa bir yürüyüş iyi gelir.',
     'A short walk will do you good.',
@@ -204,11 +252,19 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler, {int sira = 1}) {
     '${diger > 0 ? 'Pick one and explore it' : 'Go and explore it'} '
         'to earn the most points.',
   );
+  final gun = simdi == null ? null : mekaninOzelGunu(one.id, simdi);
+  final onSoz = gun == null ? '' : '${gun.yazi} ';
   final davet = one.davetCumlesi;
   if (davet != null) {
     return dil(
-      '${one.ad}: $davet. $dk dk ötede$ek. $puan',
-      '${one.ad}: $davet. $dk min away$ek. $puan',
+      '$onSoz${one.ad}: $davet. $dk dk ötede$ek. $puan',
+      '$onSoz${one.ad}: $davet. $dk min away$ek. $puan',
+    );
+  }
+  if (gun != null) {
+    return dil(
+      '$onSoz$dk dk ötede ${one.ad} var$ek. $puan',
+      '$onSoz${one.ad} is $dk min away$ek. $puan',
     );
   }
   return dil(
