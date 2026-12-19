@@ -820,4 +820,93 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w355941429': UzunHikaye(
+    metin:
+        'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
+        'Hikâyesi bir aile isteğiyle başlıyor. Sancaklar ailesi, Büyükçekmece Gölü\'nü gören bir yerde, site evlerinin arasında bir cami yaptırmak istedi. Tasarımı mimar Emre Arolat üstlendi. Cami 1300 metrekarelik bir arsada yaklaşık 700 metrekare yer kaplıyor ve 2012-2013\'te ibadete açıldı.\n\n'
+        'Arolat klasik Osmanlı camisinin biçimlerini tekrar etmek yerine, bir ibadet yerinin "özüne" inmeyi denedi. Malzeme, doğa ve ışık yapının asıl dili oldu. Dış cephe ham betondan; yapı çevresindeki tepelerle kaynaşmak üzere düşünüldü.\n\n'
+        'İçeri girince bir mağaraya girmiş gibi olursunuz. İbadet alanı basamaklarla aşağı iniyor ve tek süs ışık: kıble duvarı boyunca açılan ince yarıklardan gün ışığı içeri süzülüyor. Kadınlar için ayrı bir giriş ve ayrı bir bölüm de var.\n\n'
+        'Bu sade yapı büyük ödüller aldı. 2015\'te ArchDaily\'nin Yılın Dini Yapısı ödülünü, 2018\'de RIBA Uluslararası Mükemmellik Ödülü\'nü kazandı. Tarihçi Mary Beard, BBC\'nin Civilisations belgeselinde onu "modern zamanların en çarpıcı dinî yaratımlarından biri" diye anlattı.\n\n'
+        'Orada durduğunuzda basamaklardan inip kıble duvarındaki ışık çizgisine bakın. Tasarımın amacı ibadet için sakin bir ortam yaratmaktı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sancaklar Camii',
+        'https://tr.wikipedia.org/wiki/Sancaklar_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Sancaklar Mosque',
+        'https://en.wikipedia.org/wiki/Sancaklar_Mosque',
+      ),
+    ],
+  ),
+  'osm-r7321116': UzunHikaye(
+    metin:
+        'Üsküdar iskelesinin hemen güneyinde, deniz kıyısına yakın, iki minareli büyük bir cami duruyor. Halk arasında Yeni Valide Camii, eski adıyla Valide-i Cedid Camii; yani "yeni anne camisi".\n\n'
+        'Adını kimin için yapıldığından alıyor. Sultan III. Ahmed bu külliyeyi annesi Emetullah Rabia Gülnuş Sultan\'ın onuruna yaptırdı. Gülnuş Sultan sarayın en güçlü isimlerinden biriydi; oğlundan sonra ikinci sırada geldiği, saray kadınlarını seçebildiği ve devlet işlerine karıştığı anlatılır. Cami, Osmanlı\'da hanedan kadınlarının büyük güç kazandığı "Kadınlar Saltanatı" döneminin sonuna doğru yapıldı ve Üsküdar\'da hanedan kadınlarının yaptırdığı camilerin sonuncusu oldu.\n\n'
+        'İnşaat 1708\'de başladı, 1710\'da bitti. Baş mimar Kayserili Mehmed Ağa\'nın yönetiminde yapıldı, ama işteki payının ne kadar olduğu kesin bilinmiyor. Klasik dönemin, "Sinan okulu" denen üslubun bir örneği: kare bir gövde, basık bir ana kubbe, dört yarım kubbe ve ikişer şerefeli iki minare. Şehzade Camii\'nden esinlendiği söylenir.\n\n'
+        'Yeni Valide bir camiden fazlası, bir külliye. Hünkâr kasrı, imaret, arasta, sıbyan mektebi, şadırvan, muvakkithane, sokak çeşmesi ve yönetim binaları bir aradaydı. Lale Devri\'nde saray kadınlarının siyasi gücünü ve hayırseverliğini gösteren bir yapı olarak görülür.\n\n'
+        'Külliyede Gülnuş Sultan\'ın türbesi de var. Cami uzun süre Üsküdar\'ın simgelerinden biri oldu; şehrin başka yerlerinden gelenler için hem ibadet hem dinlenme yeriydi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Yeni Valide Mosque',
+        'https://en.wikipedia.org/wiki/Yeni_Valide_Mosque',
+      ),
+    ],
+  ),
+  'osm-w664978669': UzunHikaye(
+    metin:
+        'Harbiye\'de, Cumhuriyet Caddesi\'nde yürürken onu fark etmeyebilirsiniz; cephesinin önünü Notre Dame de Sion Fransız Lisesi kapatıyor. Ama avluya girince karşınıza İstanbul\'un ikinci büyük Katolik kilisesi çıkar: Saint Esprit, yani Kutsal Ruh Katedrali. Şehirden büyüğü yalnızca İstiklal Caddesi\'ndeki Sent Antuan.\n\n'
+        'Katedrali, 1835-1855 arasında Papa\'nın İstanbul\'daki temsilcisi olan Fransız başpiskopos Julien Hillereau yaptırdı. Mimarı, Ayasofya\'yı da onaran Fossati kardeşlerden Gaspare Fossati. İnşaat 1845\'te başladı, 1846\'da kilise ibadete açıldı. Depremlerde zarar görünce 1865\'te onarıldı. Yapıldıktan sonra Hristiyan halk, o zamana kadar yaşadığı Pera ve Galata\'dan çıkıp kilisenin çevresine yerleşmeye başladı.\n\n'
+        'Kilisenin altında bir yeraltı mezarlığı var. Hillereau onu rahibeler ve cemaat için hazırlattı; definler 1920\'lere kadar sürdü. Burada kilisenin kurucusu Hillereau\'nun yanında, Osmanlı sarayının bandosu Mızıka-yı Hümayun\'u kuran İtalyan müzisyen Giuseppe Donizetti de yatıyor.\n\n'
+        'Kilisenin bir de sessiz bir iyilik hikâyesi var: 1939-1945 arasında Nazi Almanyası\'ndan kaçıp İstanbul\'a sığınan Yahudilere barınak oldu.\n\n'
+        'Avludaki bronz heykel Papa XV. Benedictus\'u gösteriyor. Ati gazetesinin başlattığı bir kampanyayla İtalyan heykeltıraş Quattrini\'ye yaptırıldı ve 11 Aralık 1921\'de açıldı. Heykelin 1980 liralık bedeline son Osmanlı padişahı VI. Mehmed\'in 500 lira bağışladığı iddia edilir.\n\n'
+        'Kilisenin çanının baktığı sokağın adı Papa Roncalli Sokağı. 1934-1944 arasında Türkiye\'de görev yapan ve sonradan Papa XXIII. Ioannes olan Angelo Roncalli\'nin anısına konmuş; yerel çevrelerde ona "Türk Papa" denirdi. Katedral, Türkiye\'yi ziyaret eden VI. Paulus, II. Ioannes Paulus, XVI. Benedictus ve Franciscus gibi papaları ağırladı. Son olarak Papa XIV. Leo 28 Kasım 2025\'te buraya geldi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Saint Esprit Katedrali',
+        'https://tr.wikipedia.org/wiki/Saint_Esprit_Katedrali',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Cathedral of the Holy Spirit, Istanbul',
+        'https://en.wikipedia.org/wiki/Cathedral_of_the_Holy_Spirit%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-w526875901': UzunHikaye(
+    metin:
+        'Fener\'de, Haliç\'e bakan yokuşların arasında, dünyadaki yaklaşık 300 milyon Ortodoks Hristiyanın manevi merkezi sayılan küçük bir kilise var: Aya Yorgi Patrikhane Kilisesi. Ortodoks dünyasında "Fener" kelimesi, doğrudan bu patrikhane anlamına gelecek kadar onunla özdeşleşmiş.\n\n'
+        'Patrikhane yaklaşık 1600\'den beri burada. 1453\'ten önce patrikhane kilisesi Ayasofya\'ydı. Kilisenin yerinde önceden Burç Kilisesi adıyla başka bir kilise vardı. Bugünkü yapı 1614\'te inşa edildi, 1720\'de elden geçirildi.\n\n'
+        'Bu kadar önemli bir kilisenin neden bu kadar küçük olduğunu merak edebilirsiniz. Osmanlı döneminde gayrimüslimlerin yapılarının camilerden daha küçük ve gösterişsiz olması gerekiyordu. Kilise dışarıdan sade, ama içi zengin bir biçimde süslenmiş.\n\n'
+        'İçeride değerli emanetler korunuyor. Bunların en bilineni, İsa\'nın Kudüs\'te bağlanıp kırbaçlandığına inanılan taş. Kilise, Hristiyan şehit Aziz Yorgi\'ye adanmış. Patrik, gerektiğinde Kutsal Perşembe günü burada kutsal yağı (mür) kutsuyor; bu yüzden kiliseye "Büyük Mür\'ün Patrikhane Kilisesi" de deniyor.\n\n'
+        'Avluda patrikhane binası, kütüphane ve Aya Haralambos Ayazması var. Kilise Yunanistan\'dan ve başka Ortodoks ülkelerinden gelen hacılar ile turistler tarafından ziyaret ediliyor; girişte sıkı bir güvenlik kontrolü yapılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Aya Yorgi Patrikhane Kilisesi',
+        'https://tr.wikipedia.org/wiki/Aya_Yorgi_Patrikhane_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: St. George\'s Cathedral, Istanbul',
+        'https://en.wikipedia.org/wiki/St._George%27s_Cathedral%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-n5081442512': UzunHikaye(
+    metin:
+        'Haliç\'in güney kıyısında, Cibali\'de, eski bir tütün fabrikası bugün üniversite olarak kullanılıyor. Rezan Has Müzesi bu binanın altında, bin yıllık bir Bizans sarnıcının içinde.\n\n'
+        'Müzenin hikâyesi tesadüfle başladı. 2002\'de Kadir Has Vakfı, 19. yüzyılda kurulan ve döneminin en büyük tütün işleme merkezlerinden biri olan Cibali Tütün ve Sigara Fabrikası\'nı üniversite binasına dönüştürmek için onarmaya başladı. Çalışmalar sırasında fabrikanın tütün deposunun temelinde bir Osmanlı hamamı ve bir Bizans sarnıcı bulundu.\n\n'
+        'Seferikos Sarnıcı adı verilen bu yapı, Haliç kıyısında surların dışında kalan birkaç Bizans yapısından biri. 11. yüzyılın sonlarına tarihleniyor. 540 metrekarelik alanı, kırk sekiz sütunun taşıdığı yirmi dört kubbeyle örtülü. "Karanlık Çeşme" adıyla da anılıyor. Sarnıç işlevini yitirince fabrikanın tütün deposu oldu, savaş yıllarında erzak ambarı olarak kullanıldı.\n\n'
+        'Sarnıcın bulunması bir müze fikrini doğurdu. Kadir Has\'ın isteğiyle, gelini Ahu Has\'ın öncülüğünde müze kuruldu ve Kadir Has\'ın eşi Rezan Has\'ın adını aldı. Mayıs 2007\'de açıldı. Fabrikanın dönüşümü Avrupa Birliği Kültürel Miras Ödülü aldı. Müze, Türkiye\'de arkeolojik bir zemin üzerine kurulmuş az sayıdaki müzeden biri.\n\n'
+        'Koleksiyonun yıldızı Urartu takıları. Van çevresinde yaklaşık 250 yıl hüküm süren Urartulara ait yaklaşık 1100 parçalık koleksiyon, Türkiye\'nin bu alandaki en kapsamlılarından biri; 74 parçası kemer. En dikkat çekeni, MÖ 7. yüzyıldan av sahneli geniş bir kemer. Restorasyon sırasında çok ince iki bronz levhanın birlikte işlendiği sıra dışı bir yapım tekniği ortaya çıktı. Koleksiyonda MÖ 7000\'e kadar giden arkeolojik eserler ve tütün fabrikasından kalan belge ve objeler de var.\n\n'
+        'Aşağı indiğinizde başınızı kaldırıp kubbelere bakın: üstünüzde bir üniversite, ayaklarınızın altında bin yıllık bir su deposu var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rezan Has Müzesi',
+        'https://tr.wikipedia.org/wiki/Rezan_Has_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Rezan Has Museum',
+        'https://en.wikipedia.org/wiki/Rezan_Has_Museum',
+      ),
+    ],
+  ),
 };
