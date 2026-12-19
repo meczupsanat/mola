@@ -2228,6 +2228,70 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w815893478': UzunHikaye(
+    metin:
+        'Boğaz\'ın hemen kıyısındaki Emirgan Camii\'nin resmî adı Hamid-i Evvel Camii, yani "Birinci Abdülhamid\'in Camii". Onu 1781\'de Sultan I. Abdülhamid, küçük yaşta ölen oğlu Şehzade Mehmed ve onun annesi Hümaşah Kadınefendi\'nin anısına yaptırdı. Yani bu cami, bir babanın yası üzerine kuruldu.\n\n'
+        'Başlangıçta bir külliyenin parçasıydı: bugün hâlâ duran kare bir çeşme, bir de artık var olmayan hamam, fırın ve değirmen. İngilizce kaynağa göre külliye, daha önce Emirgüneoğlu Yusuf Paşa\'ya ait bir sahil sarayının yerine kuruldu.\n\n'
+        'Bugünkü yapı ise aslında Abdülhamid\'in değil, oğlu II. Mahmud\'un eseri. Mahmud camiyi yeniden yaptırdı. Bu yüzden süslemeleri, Abdülhamid döneminin barok üslubuna değil, Mahmud döneminin Ampir üslubuna uyuyor. İngilizce kaynağa göre binanın ilk yapılışını belgeleyen kitabe dışında özgün bir parçası kalmamış; o kitabe de saygı gereği yerinde bırakılmış.\n\n'
+        'Cami kesme taştan, kare planlı ve ahşap çatılı. İki sıra hâlindeki geniş pencereler içeriyi aydınlatıyor. Kare bir kaide üzerinde yükselen ince, tek şerefeli minaredeki akantus yaprağı süslemeleri, onun 19. yüzyılda değiştirildiğini gösteriyor. Doğu duvarına bitişik, ayrı girişi olan iki katlı bir hünkâr kasrı var; altı sütunun taşıdığı cumbası padişahın dinlenme odasıydı.\n\n'
+        'Avlunun kuzey köşesindeki şadırvanın da kendi hikâyesi var. Üstündeki iki satırlık manzum kitabeye göre şadırvanı, Mısır Valisi Kavalalı Mehmed Ali Paşa\'nın eşi Mümtaz Kadın\'ın hizmetkârlarının başı Rebgigül Hanım yaptırdı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Emirgan Hamid-i Evvel Camii',
+        'https://tr.wikipedia.org/wiki/Emirgan_Hamid-i_Evvel_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Emirgan Mosque',
+        'https://en.wikipedia.org/wiki/Emirgan_Mosque',
+      ),
+    ],
+  ),
+  'osm-w260976707': UzunHikaye(
+    metin:
+        'Eminönü\'nde, Bankalar Caddesi\'nde, Haliç\'e 200 metre uzaklıkta bir banka müzesi var: Türkiye İş Bankası Müzesi. Burada hem bankanın tarihi, hem de Cumhuriyet\'ten bu yana Türkiye\'nin ekonomik bağımsızlık çabası anlatılıyor.\n\n'
+        'İş Bankası 1924\'te kuruldu; Cumhuriyet döneminde kurulan ilk banka oldu ve kurucuları arasında Atatürk de vardı. Müzenin binası ise bundan daha eski. Bina bir postane olarak yapıldı; Türkçe kaynak 1890, İngilizce kaynak 1892 diyor. İngilizce kaynağa göre 1917\'de yerel bir bankaya satıldı; İş Bankası o bankayı 1927\'de satın alınca bina da İş Bankası\'nın İstanbul şubesi oldu. 1950\'lerde şehirde başka şubeler açılınca, hemen yanındaki camiye atıfla Yeni Cami Şubesi adını aldı. Şube 2004\'e kadar çalıştı.\n\n'
+        '2005\'te banka burayı müzeye dönüştürmeye karar verdi. Müze 2007\'de açıldı; Türkçe kaynak açılışı 14 Kasım, İngilizce kaynak 14 Ekim olarak veriyor. 2011\'den beri öğrencilere atölyeler de düzenleniyor.\n\n'
+        'Müzenin güzel yanı, bankanın kendisinin sergi olması. Bodrum kattaki ana kasa ve kiralık kasalar olduğu gibi duruyor. Giriş katındaki banka kasası ve bankolar korunmuş; eski güvenlik odaları kitapçıya dönüştürülmüş. Birinci katta sekiz salon boyunca bankanın tarihi sırayla anlatılıyor: eski daktilolar, hesap makineleri, kumbaralar, promosyon malzemeleri, reklam filmleri, belgeler ve fotoğraflar. Atatürk\'ün bankada ağırlandığı oda da sergileniyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Türkiye İş Bankası Müzesi',
+        'https://tr.wikipedia.org/wiki/T%C3%BCrkiye_%C4%B0%C5%9F_Bankas%C4%B1_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: İşbank Museum',
+        'https://en.wikipedia.org/wiki/%C4%B0%C5%9Fbank_Museum',
+      ),
+    ],
+  ),
+  'osm-w1427911102': UzunHikaye(
+    metin:
+        'İstanbul Üniversitesi\'nin Beyazıt kapısından girip rektörlük binasına doğru yürürken, karşına bronz bir anıt çıkar: Atatürk ve Gençlik Anıtı. Üniversitenin simgelerinden biri ve 19 Mayıs 1955\'te açıldı.\n\n'
+        'Anıtta Atatürk, bilgeliği ve eğitimi temsil eden bir giysiyle, sol kolunu havaya kaldırmış hâlde duruyor. Sağında bir genç kız, solunda bir genç erkek var. Kızın elinde bilginin aydınlığını simgeleyen bir meşale, erkeğin elinde ulusal devleti simgeleyen bir bayrak var. İkisi de Atatürk\'ün bir adım önünde yürüyor.\n\n'
+        'Heykellerin modelleri de ünlü kişiler. Genç kıza 1952 Avrupa ve Türkiye Güzeli Günseli Başar, genç erkeğe 1953 Türkiye Halter Şampiyonu İbrahim Reşit Orer modellik yaptı.\n\n'
+        'Anıt, öğrencilerin emeğiyle yapıldı. Millî Türk Talebe Birliği 3 Mart 1951\'de böyle bir anıt dikilmesine karar verdi. Para, yurdun her yanından gelen bağışlarla, "Atatürk Heykeli\'nin Yapılması Menfaatine" düzenlenen spor karşılaşmaları ve kantinlerdeki çay partileriyle toplandı. Şubat 1952\'deki yarışmaya 28 eser katıldı; birinciliğe değer eser bulunamadı ve Yavuz Görey ile Hakkı Atamulu\'nun ortak tasarımı ikinci seçildi.\n\n'
+        'Bir de duygusal ayrıntı var. Şubat 1953\'te, anıtın harcında kullanılmak üzere, ses sanatçısı Gülter Biliş Atatürk\'ün Selanik\'teki evinden toprak getirdi.\n\n'
+        'Anıt zamanla siyasi bir anlam da kazandı. 28 Nisan 1960\'ta Tahkikat Komisyonu\'nu protesto eden öğrenciler onun önünde toplandı ve anıt, 1960 Gençlik Hareketi ile özdeşleşti. 2015\'te aslına uygun olarak onarıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Üniversitesi Atatürk ve Gençlik Anıtı',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_%C3%9Cniversitesi_Atat%C3%BCrk_ve_Gen%C3%A7lik_An%C4%B1t%C4%B1',
+      ),
+    ],
+  ),
+  'osm-n4833359922': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Bahariye semtindeki Baba Sahne, 1 Nisan 2017\'de açılan 236 koltuklu bir tiyatro. Kurucusu oyuncu Şevket Çoruh. Ama binanın tiyatroyla bağı çok daha eski: Türkiye\'de tapusunda "tiyatro" yazan tek sahne olarak biliniyor.\n\n'
+        'Hikâyesi bir hayranlıkla başlıyor. Müteahhit Mustafa Ekşioğlu binayı, hayranı olduğu oyuncu Yıldırım Önal için tiyatro olarak yaptırdı. 1967\'de Özel Kadıköy Tiyatrosu burada oyunlar sahneledi; ardından Abdurrahman Palay, Nezih Tuncay İl Tiyatrosu, Ani-Çetin İpekkaya ve Zafer Diper Tiyatrosu bu sahnede çalıştı.\n\n'
+        '1980\'den sonra bina sinema, atari salonu ve oyun alanı olarak kullanıldı. 2015-2017 arasındaki inşaatla ilk çizimlerine uygun biçimde yeniden tiyatroya dönüştürüldü.\n\n'
+        'Açılış günü bile bilerek seçildi. Baba Sahne, Şevket Çoruh\'un ustası Savaş Dinçel\'in 75. doğum günü olan 1 Nisan 2017\'de açıldı ve aynı gün burada 10. Savaş Dinçel Tiyatro Ödülleri verildi. Açılış töreninde anlamlı bir an da yaşandı: Müjdat Gezen, İsmail Dümbüllü\'den devraldığı tuluat fesini Şevket Çoruh\'a devretti.\n\n'
+        'Sahnede oynanan ilk oyun, 14 Nisan 2017\'de Günay Karacaoğlu\'nun tek kişilik "AşkÖlsün"ü oldu. İkincisi, Şevket Çoruh ve Murat Akkoyunlu\'nun oynadığı "Bir Baba Hamlet" adlı Hamlet uyarlamasıydı. Baba Sahne 2019\'da "Kadın" konulu bir oyun yazma yarışması da düzenledi. Bugün kendi oyunlarının yanında konuk toplulukları ve konserleri de ağırlıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Baba Sahne',
+        'https://tr.wikipedia.org/wiki/Baba_Sahne',
+      ),
+    ],
+  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
