@@ -1736,7 +1736,7 @@ const Map<String, UzunHikaye> osmHikayeleri = {
   'osm-w883967369': UzunHikaye(
     metin:
         'Mihrabat Tabiat Parkı, Beykoz\'da, Kanlıca\'nın güneydoğusunda, Boğaz\'ın hemen yanında uzanan bir koru. 20,12 hektarlık alan 2011 yılında tabiat parkı ilan edildi.\n\n'
-        'Burası şehrin ortasında küçük bir orman gibi. Ağaçların çoğu yaprak döken türler: gürgen, Anadolu kestanesi, doğu çınarı, gümüş ıhlamur, meşeler ve akçaağaçlar. Aralarında erguvan, oya ağacı, puro ağacı, dişbudak, gümüş akasya, kiraz eriği ve güney manolyası da var.\n\n'
+        'Burası şehrin ortasında küçük bir orman gibi. Ağaçların çoğu yaprak döken türler: gürgen, Anadolu kestanesi, doğu çınarı, gümüş ıhlamur, kermes meşesi ve sapsız meşe, Norveç akçaağacı ve Balkan akçaağacı. Akdeniz çitlembiği de bu ağaçların arasında. Aralarında erguvan, oya ağacı, puro ağacı, dişbudak, gümüş akasya, kiraz eriği ve güney manolyası da var.\n\n'
         'Ağaçların arasında yalnız insanlar dolaşmıyor. Parkta serçe, kuzgun, ağaçkakan ve saka kuşu görülüyor; yerde de tavşan, sincap, kaplumbağa ve kertenkele yaşıyor.',
     kaynaklar: [
       HikayeKaynagi(
