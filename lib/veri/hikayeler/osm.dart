@@ -2921,6 +2921,62 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w710990096': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Hasanpaşa Mahallesi\'nde, üçgen biçimli yolların arasında, ampir üslubunda bir cami duruyor: Hasan Paşa Camii, öbür adıyla Kaptan Hasan Paşa Camii.\n\n'
+        'Camiyi 1899\'da, Sultan II. Abdülhamid\'in Bahriye Nazırı Bozcaadalı Hasan Hüsnü Paşa yaptırdı. Daha önce burada bulunan ve yanan Divittar Camii\'nin yerine kuruldu; yanına bir sıbyan mektebi ve bir meydan çeşmesi de yapıldı.\n\n'
+        'Caminin en değerli parçası kubbesi. Kare planlı yapının kubbesi içten kubbe, dıştan kiremitli bir çatı gibi görünüyor. Bu ahşap kubbe, Osmanlı kaynaklarında "çarpuşta kubbe" diye anılan, ahşap iskeletli kubbelerin son örneklerinden biri.\n\n'
+        'İçerisi kalem işi süslemelerle bezeli. Mihrap, mermer sütunlar arasında yer alıyor. Son cemaat yerinden, iki direğin taşıdığı, dışarı doğru çıkma yapan ahşap korkuluklu kadınlar mahfiline, oradan da basık ikinci bir mahfile çıkılıyor.\n\n'
+        'Minaresi de dikkat çekiyor. Şerefe altındaki akantus yapraklı süslemeleri, antik Korint sütun başlıklarını hatırlatıyor; kaynağa göre son dönem Osmanlı minareleri arasında önemli bir yeri var. Minare 1961\'de yenilendi.\n\n'
+        '1993\'te daha fazla cemaat alabilmesi için camiye bir bodrum kat eklendi. 2023\'te başlayan onarımda, son cemaat yerinde ve harimde özgün kalem işi süslemeler ortaya çıkarıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hasan Paşa Camii (İstanbul)',
+        'https://tr.wikipedia.org/wiki/Hasan_Pa%C5%9Fa_Camii_%28%C4%B0stanbul%29',
+      ),
+    ],
+  ),
+  'osm-w552205507': UzunHikaye(
+    metin:
+        'Eyüp Sultan Camii meydanına çok yakın, Kalenderhane Caddesi üzerinde, 16. yüzyıldan kalma, tek kubbeli bir cami var: Saçlı Abdülkadir Efendi Camii. Ama bugün cami olarak kullanılan yapı, aslında ilk cami değil.\n\n'
+        'Hikâye karışık ve ilginç. Kanuni Sultan Süleyman döneminin şeyhülislamlarından, "Şeyhî" lakaplı Saçlı Abdülkadir Efendi, 1538\'de babası Sivasî Tekkesi şeyhi Abdürrahim Efendi\'nin türbesi üzerine bir cami yaptırdı. O asıl cami, bugünkü yapının sağına bitişik olan ve şimdi üstü açık duran bölümdü. Zamanla harap olup yıkıldı. Bugün cami olarak kullanılan yapı ise 1585-1590 arasında Şeyhülislam Hoca Sadeddin Efendi tarafından bir darülkurra, yani Kuran okuma okulu olarak yaptırılmıştı. Asıl cami yıkılınca, bu yapı camiye dönüştürüldü.\n\n'
+        'Caminin eski yerinde Şeyh Abdürrahim Efendi ile oğlu, yani caminin banisi Saçlı Abdülkadir Efendi\'nin kabirleri bulunuyor. Eyüp Sultan Camii tarafındaki bitişik türbede de üç kabir var.\n\n'
+        'Camiyi çevreleyen hazirede, 16. ile 19. yüzyıllar arasından kalma yüzden fazla tarihî mezar var. Bunlar arasında Hoca Sadeddin Efendi\'nin mezarı da bulunuyor. Bir de edebiyatla ilgili sürpriz var: Samiha Ayverdi\'nin "İbrahim Efendi Konağı" romanının kahramanı İbrahim Efendi de burada yatıyor.\n\n'
+        'Yapı fevkani, yani yüksek bir kat üzerine kurulmuş bir cami; klasik dönem mimarisinin özelliklerini kısmen yansıtıyor. Bugün hâlâ ibadete açık.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Saçlı Abdülkadir Efendi Cami',
+        'https://tr.wikipedia.org/wiki/Sa%C3%A7l%C4%B1_Abd%C3%BClkadir_Efendi_Cami',
+      ),
+    ],
+  ),
+  'osm-r3325490': UzunHikaye(
+    metin:
+        'Maçka\'daki büyük, üç katlı Maçka Silahhanesi, bugün bir üniversite binası. Ama adı, onun asıl görevini hatırlatıyor: burası bir silah deposu olarak yapıldı.\n\n'
+        'Osmanlı\'nın son döneminde orduyu yenilemek için silahları modernleştirme çabası vardı. Sultan Abdülaziz\'in emriyle, piyadenin kullanması için Amerika\'dan çok sayıda Martini-Henry tüfeği getirildi; kaynağa göre bazı kaynaklar bu sayıyı 600.000 ile 1.000.000 arasında veriyor. Maçka Silahhanesi, bu tüfekleri depolamak için 1873-1875 arasında yapıldı.\n\n'
+        'Bina sonra pek çok el değiştirdi. Osmanlı\'nın son döneminde Jandarma Kumandanlığı\'na verildi. Cumhuriyet\'ten sonra sırasıyla Nakliye, Topçu, İstihkam ve Jandarma okulu olarak kullanıldı. Kaynağa göre 1956\'da Millî Eğitim Bakanlığı\'na verildi, bir süre Teknik Okul olarak çalıştıktan sonra İstanbul Teknik Üniversitesi\'ne bırakıldı; kaynağın başka bir yerinde İTÜ\'ye verilişi 1955 olarak geçiyor.\n\n'
+        'Bugün İTÜ\'nün Maçka Yerleşkesi\'nin ana binası. Yerleşkede İşletme Fakültesi, Devlet Konservatuvarı ve Yabancı Diller Okulu bulunuyor. Kaynakta binanın bugünkü kullanımı iki farklı biçimde geçiyor: bir yerde Yabancı Diller Okulu, bir yerde İşletme Fakültesi olarak kullanıldığı yazıyor.\n\n'
+        'Yani bir zamanlar binlerce tüfeğin saklandığı koridorlarda, bugün öğrenciler ders çalışıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Maçka Silahhanesi',
+        'https://tr.wikipedia.org/wiki/Ma%C3%A7ka_Silahhanesi',
+      ),
+    ],
+  ),
+  'osm-w324022454': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, Yıldız Sarayı\'nın birinci avlusunda, Büyük Mabeyn Köşkü duruyor. Burası, Osmanlı\'nın son döneminde devletin en önemli konuklarının ağırlandığı yerlerden biriydi; bugün de Cumhurbaşkanlığı\'nın kabul sarayı olarak kullanılıyor.\n\n'
+        'Yıldız tepesinin hikâyesi çok eskiye gidiyor. Kanuni Sultan Süleyman\'dan beri padişahlar bu araziyi av sahası olarak kullandı. Buraya ilk kasrı Sultan I. Ahmed (1603-1617) yaptırdı. 18. yüzyılın sonunda III. Selim, annesi Mihrişah Valide Sultan için bir kasır ve babası III. Mustafa adına, bugüne ulaşan dört cepheli, rokoko üslubunda bir çeşme yaptırdı. Sonraki padişahlar da tepeye çeşitli köşkler ve kasırlar ekledi; burada barok, art nouveau ve neoklasik gibi farklı üsluplarda yapılar yükseldi.\n\n'
+        'Mabeyn Köşkü\'nü 1866\'da Sultan Abdülaziz, Sarkis Balyan\'a yaptırdı. Ama köşkün en parlak dönemi II. Abdülhamid zamanında geldi. Abdülhamid resmî toplantıları, bazı ziyaretleri ve davetleri burada yaptı.\n\n'
+        'Köşkün konuk defteri tarih kitaplarından çıkmış gibi. Avusturya-Macaristan Veliahtı Rudolf ve eşi 1884\'te, Alman İmparatoru II. Wilhelm 1889\'da burada II. Abdülhamid tarafından ağırlandı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Büyük Mabeyn Köşkü',
+        'https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Mabeyn_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+    ],
+  ),
   'osm-w329087345': UzunHikaye(
     metin:
         'Kocamustafapaşa\'da, avlusunda yüzyıllık ağaçların gölgelediği türbelerle çevrili bir cami var. Halk ona Sümbül Efendi Camii der; resmî adı Koca Mustafa Paşa Camii. Ama yapının temeli bundan çok daha eskiye, Bizans\'ın ilk yüzyıllarına uzanıyor.\n\n'
