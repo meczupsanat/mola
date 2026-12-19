@@ -734,4 +734,90 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w525963959': UzunHikaye(
+    metin:
+        'Zeyrek\'in dar sokaklarında, kubbesi ve tuğla duvarlarıyla eski bir yapı duruyor. Eski İmaret Camii, İstanbul\'da bütünüyle ayakta kalan, belgelerle bilinen tek 11. yüzyıl kilisesi. Ama şehrin en az incelenen yapılarından biri.\n\n'
+        'Kilise geleneksel olarak "Her Şeyi Gören İsa" anlamına gelen Pantepoptes Manastırı\'nın kilisesi sayılır. 1081-1087 arasında yapıldığı tahmin ediliyor. Kaynaklara göre onu Komnenos hanedanının kurucusu İmparator I. Aleksios yaptırdı. Orta Bizans mimarisinin anahtar eserlerinden biri kabul ediliyor.\n\n'
+        'Yapının adı Osmanlı dönemindeki görevinden geliyor. Fatih Sultan Mehmed döneminde, yakındaki Zeyrek Camii bir süre medrese olarak kullanılıyordu; bu yapı da onun imarethanesi, yani aşevi oldu. Fatih medreseleri yapılınca imaret işlevi bitti ve yapı camiye dönüştürüldü. "Eski İmaret" adı o günlerin hatırası.\n\n'
+        'Yapı iki restorasyon geçirdi. 1970\'lerde Mimar Fikret Çuhadaroğlu\'nun yaptığı restorasyonda, Osmanlı döneminde düz bir çatıyla örtülmüş olan dalgalı çatı çizgisi yeniden yapıldı. 1990\'larda ise izinsiz bir restorasyon yapıldı. 2015\'te başlayan ve 2019\'da bitirilmesi planlanan restorasyon bilinmeyen bir nedenle durdu; Türkçe kaynaklara göre çalışmalar 2026\'da hâlâ sürüyor.\n\n'
+        'Yapının dışından geçerken çatının dalgalı çizgisine bakın. Bu kıvrımlı çizgi Osmanlı döneminde düz bir çatının altında kaybolmuştu; yarım yüzyıl önceki restorasyonda yeniden yapıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Eski İmaret Camii',
+        'https://tr.wikipedia.org/wiki/Eski_%C4%B0maret_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Eski Imaret Mosque',
+        'https://en.wikipedia.org/wiki/Eski_Imaret_Mosque',
+      ),
+    ],
+  ),
+  'osm-w175518809': UzunHikaye(
+    metin:
+        'Karaköy\'de, Galata\'nın beton binaları arasında, sivri külahlı uzun, kare bir kule göreceksiniz. Bu kule bir minare olarak kullanılıyor ama aslında bir çan kulesiydi. Arap Camii, İstanbul\'da fetihten önceden kalan tek Gotik kilise.\n\n'
+        'Bu yerde 6. yüzyılda, belki Aziz İrini\'ye adanmış bir Bizans kilisesi vardı; ondan bugün sadece bir duvar parçası kaldı. Bugünkü yapıyı Dominiken rahipleri 1325\'te, Aziz Paolo\'ya adanmış daha eski bir şapelin yanında ya da üstünde yaptı. Ortaçağ Gotik dinî mimarisinin İstanbul\'daki tek örneği bu.\n\n'
+        'Yapının bir de efsanevi bir geçmişi var. Bir rivayete göre 717-718\'deki Arap kuşatması sırasında Emevî komutanı Mesleme bin Abdülmelik burada bir mescit yaptırdı ve İstanbul\'da ezanın ilk okunduğu yer burası oldu. Bu bir rivayet; tarihçiler arasında tartışmalı.\n\n'
+        'Kesin olan şu: Fatih Sultan Mehmed döneminde, 1475-1478 arasında kilise camiye çevrildi ve Galata Camii diye anılmaya başlandı. 1492\'de İspanya\'da Engizisyondan kaçan Endülüslü Müslümanlar İstanbul\'a geldi ve Galata\'ya yerleşti. Sultan II. Bayezid camiyi onlara verdi. Caminin "Arap Camii" adı, o göçmenlerden geliyor.\n\n'
+        'Kilisenin rahipleri ise uzağa gitmedi. Kiliseleri camiye çevrilince Dominikenler 1476\'da iki yüz metre doğuya, Galata Kulesi\'nin altına taşındı; orada bugünkü Sen Piyer ve Pol Kilisesi\'ni kurdular. Arap Camii bugün zanaatkâr dükkânlarıyla çevrili. Kulenin dibine gidip başınızı kaldırın: yedi yüz yıl önce bu kuleden çan sesi yükseliyordu, bugün ezan.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Arap Camii',
+        'https://tr.wikipedia.org/wiki/Arap_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Arap Mosque',
+        'https://en.wikipedia.org/wiki/Arap_Mosque',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Church of Saints Peter and Paul, Istanbul',
+        'https://en.wikipedia.org/wiki/Church_of_Saints_Peter_and_Paul%2C_Istanbul',
+      ),
+    ],
+  ),
+  'osm-r4465530': UzunHikaye(
+    metin:
+        'Karagümrük\'te, Nişanca Caddesi\'nde, Mimar Sinan\'ın son eserlerinden biri sayılan bir cami var. Nişancı Mehmed Paşa Camii, büyük ustanın son yıllarına ve öğrencilerinin elinde olgunlaşan üslubuna tanıklık ediyor.\n\n'
+        'Camiyi yaptıran Nişancı Mehmed Paşa, Osmanlı divanında kalemden yetişmiş bir devlet adamıydı. Önce reisülküttap, 1567\'de nişancı oldu. Nişancı, padişah adına yazılan belgelere tuğra çekmekle görevli yüksek bir devlet adamıydı. Bir süre Halep valiliği yaptı, 1580\'de III. Murad döneminde vezir oldu. Caminin kapısının üstündeki III. Murad tuğrasının tasarımını da bizzat Nişancı Mehmed Paşa\'nın yaptığı biliniyor.\n\n'
+        'Kapıdaki kitabeye göre caminin yapımı 1584\'te başladı ve 1589\'da bitti. Evliya Çelebi camiyi Mimar Sinan\'ın eseri olarak yazar. Ama Sinan 1588\'de öldü; cami ertesi yıl tamamlandı. Bu yüzden kaynakların çoğu, caminin Sinan tarafından başlanıp kalfalarından biri tarafından bitirildiğini söyler. Aptullah Kuran ve Doğan Kuban\'a göre en güçlü ihtimal, Sinan\'ın üslubunu sürdüren Mimar Davud Ağa\'nın camiyi tamamlamasıdır.\n\n'
+        'Cami bir külliye olarak tasarlandı; eskiden iki medresesi ve bir tekkesi vardı. Bugün kurucusu Nişancı Mehmed Paşa\'nın türbesi de külliyenin parçası. Kuzeydoğu tarafında Keskin Dede yatıyor. Deprem ve yangınlarda harap olan cami, 1766\'da III. Mustafa, 1835\'te II. Mahmud ve 1958\'de Cumhuriyet döneminde olmak üzere üç büyük onarım geçirdi.\n\n'
+        'Caminin kapısına gidip tuğraya bakın. O kıvrımlı imzayı, padişahın tuğrasını çekmekle görevli olan caminin sahibi kendi eliyle tasarlamıştı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Nişancı Mehmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Ni%C5%9Fanc%C4%B1_Mehmed_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Nışançı Mehmed Pasha Mosque',
+        'https://en.wikipedia.org/wiki/N%C4%B1%C5%9Fan%C3%A7%C4%B1_Mehmed_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-n5478162925': UzunHikaye(
+    metin:
+        'Sarayburnu\'nda, Boğaz\'ın Marmara\'ya açıldığı noktada, Gülhane Parkı\'nın ucunda bir heykel duruyor. Sarayburnu Atatürk Heykeli, Türkiye\'de dikilen ilk Atatürk anıtı.\n\n'
+        'Osmanlı döneminde heykel yapmak dinen günah sayılıyordu; heykel sanatı toplum hayatına ancak Kurtuluş Savaşı\'ndan sonra girebildi. Başkomutanlık Meydan Muharebesi\'nin kazanılmasından sonra Gazi Mustafa Kemal Paşa adına anıtlar yapılması için bir kampanya başladı. Mustafa Kemal 22 Ocak 1923\'te Bursa\'da yaptığı bir konuşmada, anıt ve heykel yapmanın İslam dinine aykırı olmadığını vurguladı.\n\n'
+        'İstanbul bu konuda diğer şehirlerden hızlı davrandı. İngilizce kaynaklara göre bunun bir nedeni, eski başkentin Kurtuluş Savaşı yıllarında zayıflayan Mustafa Kemal\'le bağını yeniden güçlendirme isteğiydi. Başkentin Ankara olacağı belli olunca İstanbul, kurtuluşun önderiyle ilişkisini pekiştirmenin yollarını aradı.\n\n'
+        'Heykeli İstanbul Şehremini Emin Erkul ısmarladı. Avusturyalı heykeltıraş Heinrich Krippel yaptı. Heykel 3 Ekim 1926\'da açıldı ve Türkiye\'de dikilen ilk Atatürk anıtı oldu.\n\n'
+        'Heykelin önünde durup çevrenize bakın. Boğaz\'ın Marmara\'ya açıldığı bu noktada, yeni Cumhuriyet\'in ilk anıtı 1926\'dan beri duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Statue of Atatürk (Sarayburnu)',
+        'https://en.wikipedia.org/wiki/Statue_of_Atat%C3%BCrk_%28Sarayburnu%29',
+      ),
+    ],
+  ),
+  'osm-n3360668134': UzunHikaye(
+    metin:
+        'Galata Kulesi\'nin hemen altında, Galata Kulesi Sokağı\'nda, bir avlunun içinde saklı bir kilise var. Sen Piyer ve Pol Kilisesi\'nin hikâyesi, iki yüz metre ötedeki Arap Camii ile başlar.\n\n'
+        '1475\'te Fatih Sultan Mehmed, Dominiken rahiplerinin Galata\'daki San Paolo Kilisesi\'ni camiye çevirdi; bu bina bugünkü Arap Camii. Yurtsuz kalan rahipler 1476\'da iki yüz metre doğuya, yine Galata Kulesi\'nin altına taşındı. Burada Cenevizli Zaccaria ailesine ait bir arazide, şapeli olan bir eve yerleştiler.\n\n'
+        'Zaccaria ailesi kiliseyi rahiplere sığınak olarak verdi, ama şartları vardı. Aile kilisenin hamisi olarak haklarını korudu; rahiplerin hesaplarını denetliyor ve gerekirse görevden alabiliyordu. Rahipler ise bütün onarımları karşılayacak, Mum Bayramı\'nda aileye kutsanmış bir mum sunacak ve ailenin ölüleri için ayin yapacaktı. Bu anlaşma her on iki yılda bir yenilenirdi.\n\n'
+        '1603-1604\'te şapel, bir manastırla birlikte daha büyük bir kilise olarak yeniden yapıldı. 1608\'de bir padişah fermanı kiliseyi Fransa Kralı\'nın korumasına verdi; kilise Venedik Cumhuriyeti\'nden de yıllık yardım alıyordu. 1640\'ta, aslen Kırım\'daki Kefe\'de bulunan büyük bir Hodegetria tipi Meryem ikonası bu kiliseye getirildi. Bu ikona bugün de kilisede.\n\n'
+        'Bugünkü bina, 1841-1843\'te Fossati kardeşler tarafından yeniden yapıldı. Kilisenin avlusuna girdiğinizde düşünün: buradaki rahipler, kiliseleri camiye çevrildiğinde sadece iki yüz metre yürüyüp yeniden başladılar ve beş yüz yıldır buradalar.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Church of Saints Peter and Paul, Istanbul',
+        'https://en.wikipedia.org/wiki/Church_of_Saints_Peter_and_Paul%2C_Istanbul',
+      ),
+    ],
+  ),
 };
