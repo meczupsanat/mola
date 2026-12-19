@@ -3988,6 +3988,60 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n5112750825': UzunHikaye(
+    metin:
+        'Balat\'ta, Hoca Çakır Caddesi üzerinde, ardında bina olmayan bir kapı ve birkaç dış duvar duruyor. Bunlar, bir zamanlar burada bulunan Kasturya Sinagogu\'ndan geriye kalanlar.\n\n'
+        'Sinagogu, bugün Yunanistan\'ın Makedonya bölgesinde bulunan Kastorya kentinden gelen birkaç Sefarad Yahudi ailesi kurdu; adı da bu kentten geliyor. Ne zaman yapıldığı kesin bilinmiyor, ama Fatih Sultan Mehmed döneminde yapıldığı sanılıyor.\n\n'
+        'Kapının üstündeki yazıt, sinagogun geçmişinden iki tarih veriyor: 1893\'te ana binanın, 1865\'te de midraş denen din okulunun onarıldığını söylüyor.\n\n'
+        'Ahşap bina 1937\'de terk edildi ve zamanla yıkılarak bugüne ulaşamadı. Ayakta kalan son parça olan avlu kapısı da 21 Mart 2021\'de kimliği belirsiz kişiler tarafından ateşe verildi.\n\n'
+        'Sokaktan geçerken bu kapıya bakmak, artık var olmayan bir ibadet yerinin hikâyesini hatırlamak demek.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kasturya Sinagogu',
+        'https://tr.wikipedia.org/wiki/Kasturya_Sinagogu',
+      ),
+    ],
+  ),
+  'osm-w308038550': UzunHikaye(
+    metin:
+        'Silivrikapı\'da, Cambaziye Mahallesi\'nde, dış duvarları Silivrikapı Caddesi boyunca uzanan bir Mimar Sinan camisi duruyor: Hadım İbrahim Paşa Camii.\n\n'
+        'Camiyi Hadım İbrahim Paşa 1551\'de Mimar Sinan\'a yaptırdı. Yapı aslında bir külliye olarak tasarlandı, ama bugüne yalnız camisi ulaştı. Yaptıran paşa da caminin yanındaki açık türbede yatıyor.\n\n'
+        'Kesme taş ve tuğladan yapılan cami, kare planlı, kübik bir yapı. Kubbenin tromplarının dayandığı payanda duvarları ve petek pencereli kasnağı, yapının dikkat çeken ayrıntıları. Minare yapıya bitişik; çeşme de duvara bitişik.\n\n'
+        'Caminin içindeki en özel parça, mavi-beyaz çinileriyle süslenmiş mihrabı. Minber ve müezzin mahfili mermerden. Beş kubbeli, altı sütunlu son cemaat yerinin revak araları bugün alüminyumla kapatılmış.\n\n'
+        'Avluya üç kapıyla giriliyor. Cami 2007\'de onarıldı ve bakımdan geçti; bugün ibadete açık.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hadım İbrahim Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Had%C4%B1m_%C4%B0brahim_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w165521220': UzunHikaye(
+    metin:
+        'Karaköy\'de, alt katında tonozlu dükkânlar bulunan küçük, iki katlı bir cami var. Adı, yaptıranının hayatını taşıyor: Makbul İbrahim Paşa Camii.\n\n'
+        'Camiyi 1536\'da Osmanlı sadrazamı Pargalı İbrahim Paşa yaptırdı. Paşanın yaşarken lakabı "Makbul", yani "sevilen, gözde" idi. Ölümünden sonra ise "Maktul", yani "öldürülmüş" İbrahim Paşa diye anılmaya başlandı. Cami de bu iki adı taşıyor: Makbul İbrahim Paşa Camii ve Maktul İbrahim Paşa Camii. Bugün Karaköy Pargalı İbrahim Paşa Camii diye de biliniyor.\n\n'
+        'Cami, bugüne ulaşana kadar birçok kez yangın geçirdi ve onarıldı. Son olarak Cumhuriyet\'in ilk yıllarında bir yangın geçirdi ve yeniden onarıldı. Bugünkü hâlini 1900\'lerin başında aldı.\n\n'
+        '225 metrekarelik bir arsa üzerindeki cami, iki katlı, taştan bir yapı. Tek şerefeli minaresi ahşap. 1990\'da süslemeleri betonla yenilendi. Caminin altındaki tonozlu dükkân gözleri, Karaköy\'ün ticaret hayatıyla iç içe bir yapı olduğunu gösteriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Makbul İbrahim Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Makbul_%C4%B0brahim_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w1114885979': UzunHikaye(
+    metin:
+        'Bahçelievler\'in Çobançeşme Mahallesi\'nde, E-5 otoyolu ile Basın Ekspres Yolu\'nun kesiştiği yerde, Roma döneminden kalma bir köprü duruyor: Çobançeşme Köprüsü. Adını, yanındaki Çoban Çeşmesi\'nden alıyor.\n\n'
+        'Köprünün ne zaman ve kim tarafından yapıldığı bilinmiyor. Ama tamamen kesme taştan yapılmış; altı kemerli gözü var. En büyük kemerin açıklığı 3,5 metre. Köprü 38,85 metre uzunluğunda ve 4,25 metre genişliğinde.\n\n'
+        'Bu köprünün bugünkü hâli, şehrin hızla büyümesinin bir hikâyesi. Bir zamanlar Ayamama Deresi\'nin üzerinde duruyordu; ama yol yapımı sırasında derenin yatağı değiştirildi ve köprünün dereyle bağı koptu. Yani bugün altından su akmayan bir köprü.\n\n'
+        'Bir uyarı da gerekli: köprü bugün otoyol kavşağının ortasında kaldığı için kaynağa göre yaya olarak ulaşmak mümkün değil. Bu yüzden onu yakından görmek yerine, ancak uzaktan, kavşağın kenarından fark etmek mümkün olabilir. Yine de yüzyıllardır ayakta duran bu taş kemerler, İstanbul\'un otoyollarının arasında saklı kalmış eski izlerden biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çobançeşme Köprüsü',
+        'https://tr.wikipedia.org/wiki/%C3%87oban%C3%A7e%C5%9Fme_K%C3%B6pr%C3%BCs%C3%BC',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
