@@ -3933,6 +3933,61 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w331838750': UzunHikaye(
+    metin:
+        'Beyoğlu\'nda, Sakızağacı\'nda, İstanbul\'un Ermeni Katolik katedrali duruyor: Surp Asdvadzadzin Kilisesi, yani Sakızağacı Kutsal Meryem Ana Katedrali.\n\n'
+        'Kilise 6 Kasım 1866\'da ibadete açıldı ve Bedros Bey Mısırlıyan\'ın bağışlarıyla yapıldı. 1880-1881\'de Ermeni Katolik Kilisesi Patriği Andon Hasun tarafından onarıldı.\n\n'
+        'Bu kilise, kendine özgü bir cemaatin merkezi. İngilizce kaynağa göre Ermeni Katolik Kilisesi, Ermeni ayinini sürdüren ama Papa ile tam birlik içinde olan bir kilise. Surp Asdvadzadzin, 1830\'da Papa VIII. Pius\'un bir papalık belgesiyle kurulan İstanbul Ermeni Katolik Başpiskoposluğu\'nun ana kilisesi.\n\n'
+        'İstanbul\'un aynı bölgesinde üç farklı Katolik katedrali var ve bunlar birbirine karıştırılmamalı: Latin ayinini izleyen Saint Esprit Katedrali, Rum Katolik ayininin Aya Triada Kilisesi ve Ermeni Katolik ayininin bu katedrali. Yani Beyoğlu\'nda birkaç sokak arasında, aynı inancın üç farklı geleneği yan yana yaşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Asdvadzadzin Ermeni Katolik Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Asdvadzadzin_Ermeni_Katolik_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: St. Mary of Sakızağaç Cathedral',
+        'https://en.wikipedia.org/wiki/St._Mary_of_Sak%C4%B1za%C4%9Fa%C3%A7_Cathedral',
+      ),
+    ],
+  ),
+  'osm-w163232377': UzunHikaye(
+    metin:
+        'Beşiktaş\'ın Akat Mahallesi\'nde, 48.000 metrekarelik bir alanda, sanatçılara adanmış bir park var: Cüneyt Arkın Sanatçılar Parkı. Burada sanatın farklı dallarında önemli eserler vermiş 250 sanatçının büstleri, kabartmaları ve sağ el izleri bulunuyor.\n\n'
+        'Parkın eski adı yalnızca Sanatçılar Parkı\'ydı. Türk sinemasının oyuncusu Cüneyt Arkın\'ın ölümünün hemen ardından, onun anısına Beşiktaş Belediye Meclisi kararıyla adı Cüneyt Arkın Sanatçılar Parkı olarak değiştirildi.\n\n'
+        'Parkın içinden 1,5 kilometrelik Alman Deresi Yürüyüş Parkı geçiyor; yani burası hem yürüyüş hem de sanatçıları anma yeri. Bölümlerinin adları bile sanatla ilgili: Sanat Meydanı, Yedi Sanat Meydanı, Hayal Bahçesi, Sanat Bulvarı, Yeşilçam Sokağı ve Gülizar Sokak. Bir amfitiyatro ve sanat duvarı, müzik ritimli bir havuz, imza günleri için bir alan, bir çocuk bahçesi ve bir sanat kafeteryası da var.\n\n'
+        'Park, yıllar içinde EtilerFest, PSM Caz Festivali, Bir Sıcak Aralık ve Farmina Pati Festivali gibi etkinliklere ev sahipliği yaptı. Yürürken el izlerinin arasında sevdiğin bir sanatçının izini aramak, bu parkta yapılabilecek güzel şeylerden biri.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cüneyt Arkın Sanatçılar Parkı',
+        'https://tr.wikipedia.org/wiki/C%C3%BCneyt_Ark%C4%B1n_Sanat%C3%A7%C4%B1lar_Park%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w309191786': UzunHikaye(
+    metin:
+        'Eyüpsultan\'da, Zalpaşa Caddesi üzerinde, beş yüz yılı aşkın bir cami duruyor: Cezeri Kasım Paşa Camii. Onu 1515\'te Cezerizade Nişancı Kasım Paşa yaptırdı. Paşanın Cağaloğlu\'nda ve Selanik\'te de birer camisi, Selanik\'te bir imareti, Bursa\'da da bir medresesi ve hamamı vardı.\n\n'
+        'Cami, tuğla hatıllı kesme taştan yapılmış; tek, sağır bir kubbeyle örtülü. Önünde üç kubbeli bir revak var. Tek minaresi ve bir şadırvanı bulunuyor; kıble yönünde küçük bir hazire yer alıyor.\n\n'
+        'Ama bu caminin en heyecanlı hikâyesi bir çini panoya ait. İstanbul\'da sayısı az olan Kâbe tasvirli çini panolardan biri, caminin kıble yönünde, mihrabın sağında duruyordu. 2003\'te çalındı ve yurt dışına kaçırıldı. Üç yıl sonra, 2006\'da, İngiltere\'de bir müzayedede satılırken fark edildi; gerekli girişimlerle Türkiye\'ye geri getirildi.\n\n'
+        'Bugün asıl pano Vakıflar Genel Müdürlüğü Müzesi\'nde sergileniyor; camideki boş kalan yerine bir kopyası asıldı. Yani camiyi ziyaret edenler panonun kopyasını, müzeyi ziyaret edenler ise asıl panoyu görüyor. Kaynağa göre cami 2023 itibarıyla onarım kapsamına alındı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cezeri Kasım Paşa Camii (Eyüpsultan)',
+        'https://tr.wikipedia.org/wiki/Cezeri_Kas%C4%B1m_Pa%C5%9Fa_Camii_%28Ey%C3%BCpsultan%29',
+      ),
+    ],
+  ),
+  'osm-w314677393': UzunHikaye(
+    metin:
+        'Fatih\'teki Reşat Nuri Sahnesi, İstanbul Şehir Tiyatroları\'nın sahnelerinden biri.\n\n'
+        'Sahne, Muhsin Ertuğrul\'un tiyatroyu geniş halk kitlelerine ulaştırma çabalarının bir parçası olarak açılan sahnelerden biri. 1961\'de "Fatih Tiyatrosu" adıyla açıldı; bugün "Fatih Reşat Nuri Sahnesi" adıyla anılıyor. Yani bu sahne, tiyatroyu daha geniş kitlelere ulaştırma düşüncesinin bir ürünü.\n\n'
+        'Sahnenin yakın tarihi bir yenilenme hikâyesi. İstanbul Büyükşehir Belediyesi 2024\'te, binanın yeniden yapılması, teknik altyapısının güçlendirilmesi ve depreme dayanıklı hâle getirilmesi için bir proje başlattı. Yeniden yapım için temel atma töreni 21 Mart 2024\'te yapıldı. Temmuz 2025\'te yenileme çalışmalarının ilk aşamasının tamamlandığı açıklandı. Proje bittiğinde sahnenin yeniden Şehir Tiyatroları bünyesinde hizmet vermesi planlanıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Fatih Reşat Nuri Sahnesi',
+        'https://tr.wikipedia.org/wiki/Fatih_Re%C5%9Fat_Nuri_Sahnesi',
+      ),
+    ],
+  ),
   'osm-w355941429': UzunHikaye(
     metin:
         'Büyükçekmece\'de, tepeler ve yeşilliklerle çevrili bir yamaçta, alışılmış cami görüntüsüne hiç benzemeyen bir yapı duruyor. Ne klasik bir kubbe arayın ne de süslü bir cephe. Sancaklar Camii, son yılların dünyada en çok konuşulan camilerinden biri.\n\n'
