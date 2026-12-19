@@ -598,4 +598,108 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       ),
     ],
   ),
+  'doliche-mithras-tapinagi': UzunHikaye(
+    metin:
+        'Gaziantep\'in yaklaşık 10 kilometre kuzeyindeki Dülük, Türkiye\'nin hâlâ yaşanan en eski yerleşimlerinden biri sayılıyor. Burada Bakır Çağı\'ndan kalma eserler ve bilinen en eski hesap izlerinden bazıları bulundu. Antik adı Doliche olan kent, tarih boyunca Hititlerden Asurlulara, Perslerden Büyük İskender\'e kadar pek çok elden geçti. Hitit döneminde Akdeniz\'i Mezopotamya\'ya bağlayan yolun üzerindeki önemli bir duraktı. Romalılar döneminde kendi sikkelerini bastı.\n\n'
+        'Bu tapınağın hikâyesi kentin altında, terk edilmiş bir taş ocağında başlıyor. Doliche\'nin kolay işlenen kireç taşı antik çağdan beri buradan çıkarıldı. Bu yeraltı ocağının içinde, 1997 ve 1998\'deki kazılarda yan yana, kayaya oyulmuş iki Mithras tapınağı bulundu. Bunlar bilinen en büyük Mithras mağara tapınakları arasında.\n\n'
+        'Mithras, Roma İmparatorluğu\'nda özellikle askerler arasında yayılan gizemli bir kültün tanrısıydı. İbadetleri yerin altında, mağara gibi karanlık mekânlarda yapılırdı ve bu mekânların kalbinde hep aynı sahne olurdu: Mithras\'ın bir boğayı öldürmesi. Dülük\'teki iki tapınakta da kayaya oyulmuş bu boğa öldürme kabartmaları var, ama ağır hasarlı. Birinci tapınaktaki kabartmanın, sonraki yüzyıllarda Hristiyanlar tarafından bilerek tahrip edildiği düşünülüyor. Tapınakların büyük olasılıkla 2. ya da 3. yüzyılda Roma askerleri tarafından yapıldığı sanılıyor.\n\n'
+        'Kentin altındaki taş ocağının bir başka sırrı da bir Roma su tüneli: kente su taşıyan bu tünel birkaç yüz metre boyunca korunmuş. Dülük 4. yüzyılda Hristiyanlaştı ve 11. yüzyıla kadar bir piskoposluk merkezi oldu. 1150\'lerde Halep atabeyi Nureddin Zengi kenti aldı ve yıktı; Doliche o günden sonra Antep\'e bağlı bir köye dönüştü. Dülük\'ün yerini Antep aldı.\n\n'
+        'Mağaraya girince gözlerin karanlığa alışana kadar bekle. Bu taş duvarların arasında, on sekiz yüzyıl önce Roma askerleri gizli ayinlerini yapıyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Dülük',
+        'https://tr.wikipedia.org/wiki/D%C3%BCl%C3%BCk',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Doliche (Commagene)',
+        'https://en.wikipedia.org/wiki/Doliche_(Commagene)',
+      ),
+      HikayeKaynagi(
+        'Münster Üniversitesi Doliche kazısı: Urban Area of Doliche',
+        'https://www.doliche.uni-muenster.de/en/about-the-excavation-project/urban-area-of-doliche/',
+      ),
+      HikayeKaynagi(
+        'Mithraeum.eu: Doliche',
+        'https://www.mithraeum.eu/monument/172',
+      ),
+    ],
+  ),
+  'duluk-baba-tepesi': UzunHikaye(
+    metin:
+        'Dülük kentinin yaklaşık üç kilometre kuzeyindeki bu tepe, Roma İmparatorluğu\'nun en önemli tanrılarından birinin ana kutsal alanıydı: Jupiter Dolichenus. Ama hikâye Romalılardan çok daha önce başlıyor.\n\n'
+        'Tepedeki kutsal alan en geç milattan önce 10. yüzyılda kullanılıyordu. Burada yerel bir fırtına ve hava tanrısına tapılıyordu. Milattan önce 7. ve 6. yüzyıllarda alan büyük bir duvarla çevrildi. Seleukoslar bu yerel tanrıyı Zeus Dolichenus adıyla benimsedi; Romalılar ise onu Jupiter Dolichenus olarak tüm imparatorluğa taşıdı. 2. yüzyılın ortalarından 3. yüzyılın ortalarına kadar bu tanrıya tapınma, özellikle Roma ordusu içinde, imparatorluğun dört bir yanına yayıldı. Ona adanan anıtlarda çoğu zaman "Kommagene\'nin tanrısı" diye anılır. Kazılarda bulunan eşyalar da bu tepeye yalnızca çevre halkının değil, imparatorluğun farklı bölgelerinden gelenlerin çıktığını gösteriyor.\n\n'
+        'Münster Üniversitesi\'nden bir ekip tepede 2001\'den 2014\'e kadar kazı yaptı. Buldukları şaşırtıcıydı: 600\'den fazla mühür ve muska. Kazı başkanı Engelbert Winter\'a göre benzer bir kutsal alanda daha önce hiç bu kadar çok mühür bulunmamıştı. Mühürlerin çoğu milattan önce 7. ile 4. yüzyıllar arasından; üzerlerinde yıldızlar, hayvanlar, tanrı simgelerinin önünde dua eden insanlar ve hayvanlarla dövüşen bir kahraman var. İnsanlar bu küçük nesneleri tanrıya adak olarak bırakmıştı; günlük hayatta ise kötülükten korunmak için boyunlarında taşırlardı. Buluntular Gaziantep\'teki müzeye teslim edildi.\n\n'
+        'Roma döneminde alan taş döşeli meydanlar ve salonlarla anıtsal bir hâle getirildi. Sonra bu kez bir Hristiyan manastırı tepeye yerleşti. Kaynaklardan adı bilinen ama yeri bilinmeyen Aziz Süleyman (Mar Solomon) Manastırı\'nın burası olduğu kazılarla anlaşıldı; en parlak dönemi 8. ile 11. yüzyıllar arasıydı. 2014\'te manastırın kalıntıları arasında, daha önce bilinmeyen bir tanrıyı gösteren bir stel bulundu.\n\n'
+        'Tepenin üstünde durup çevrene bak. Üç bin yıl boyunca bu tepeye önce bir fırtına tanrısı için, sonra Jupiter için, sonra da bir manastırda dua etmek için çıkıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Münster Üniversitesi: Project Dülük Baba Tepesi',
+        'https://www.doliche.uni-muenster.de/en/project-dueluek-baba-tepesi/',
+      ),
+      HikayeKaynagi(
+        'Münster Üniversitesi: More than 600 ancient seals and amulets found (Kasım 2013)',
+        'https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/2013/nov/PM_Ungewoehnlich_grosser_Siegelfund.shtml',
+      ),
+      HikayeKaynagi(
+        'Vikipedi: Doliche (Commagene)',
+        'https://en.wikipedia.org/wiki/Doliche_(Commagene)',
+      ),
+    ],
+  ),
+  'gaziantep-gari': UzunHikaye(
+    metin:
+        'Türkiye\'nin pek çok şehrine göre demiryolu Gaziantep\'e geç geldi. 1938\'deki ulusal demiryolu planı Adana\'yı ve Urfa\'yı birbirine bağladı ama Gaziantep\'i, belki de çevresindeki dağlık arazi yüzünden, dışarıda bıraktı. 1950\'lere kadar şehre en yakın istasyon 55 kilometre uzaktaki Narlı\'daydı. Yolcular Narlı\'da trenden iner, şehre otobüsle ya da özel arabayla yaklaşık beş saatte ulaşırdı. Yazar Ülkü Tamer\'in anlattığına göre bu yolculuğu yapanlar Başpınar\'da durup kebap yer, çay içerdi; gar açılınca bu gelenek de sona erdi.\n\n'
+        'Garın inşaatı 1951\'de başladı. Mimarı bilinmiyor; işi önce müteahhit Muammer Bozok üstlendi, inşaat mühendisi Şahap Sicimoğlu tamamladı. Resmî açılış 27 Ekim 1953\'te Başbakan Adnan Menderes\'in katıldığı bir törenle yapıldı. 1959\'da hat Karkamış\'a uzatılıp eski Bağdat Demiryolu\'na bağlandı ve Gaziantep\'ten Bağdat\'a, Halep\'e, Adana\'ya ve Malatya\'ya trenler kalkmaya başladı. Halep ve Bağdat seferleri sonradan kaldırıldı.\n\n'
+        'Garın ilk yıllarının tatlı bir hikâyesi var. Başlangıçta şehre yalnızca tek bir tren geliyordu ve trenin gelişi bir olaydı. Antepliler istasyona akın eder, piknik yapar, mangal yakar, treni seyrederdi. Ülkü Tamer\'e göre istasyon meydanı, Alleben Deresi kıyısındaki Kavaklık\'ın yerini alarak şehrin en gözde piknik yeri oldu. Zamanla bu merak geçti.\n\n'
+        'Bina, dönemin İkinci Ulusal Mimarlık akımının iddialı, sütunlu cephesini taşıyor. Dışı sert bir kireç taşı olan keymıh, içi ise yumuşak bir kireç taşı olan havara ile kaplı. Tavanı camdan; bu 1950\'lerde yeni bir teknikti. Zemin kattaki ana salon iki kat boyunca, sekiz metre yüksekliğe uzanıyor. 2012\'den beri gara tramvay da geliyor.\n\n'
+        'Garın önündeki ağaçlı İstasyon Caddesi\'ne dönüp bak. Yetmiş yıl önce Antepliler bu meydana, şehre gelen tek treni görmek için piknik sepetleriyle gelirdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Gaziantep railway station',
+        'https://en.wikipedia.org/wiki/Gaziantep_railway_station',
+      ),
+    ],
+  ),
+  'seyh-fethullah-camii': UzunHikaye(
+    metin:
+        'Bu cami, 16. yüzyılın ortasında Şeyh Abdüllatif\'in oğlu Şeyh Fethullah\'ın kurduğu bir külliyenin kalbi. Külliyenin bir kitabesi yok, ama 1559 ve 1564 tarihli iki vakfiyesi ve 1583 tarihli bir fermanı var; yapıların 1550\'lerde yapıldığı tahmin ediliyor. Eski mahkeme kayıtlarında cami, yakındaki Şah Veli Camii ile karışmasın diye "Aşağı Şeyh Camii" diye geçer.\n\n'
+        'Külliye bir zamanlar küçük bir mahalle merkeziydi: bir cami, ona bitişik bir zaviye, Bali Paşa adıyla anılan bir medrese, bir hamam, bir kastel ve çevresinde mezarlıklar. Medrese Cumhuriyet döneminde Orhaniye İlkokulu olarak kullanıldı, sonra yıkıldı. Evliya Çelebi de 17. yüzyılda cami, medrese ve hamamdan söz eder.\n\n'
+        'İçeri girersen başını kaldır. Caminin içi, ortadaki sekizgen bir ayaktan dört bir yana açılan yelpaze biçimli tonozlarla örtülü. Sanat tarihçileri bu örtüyü Anadolu ve Osmanlı mimarisinde benzerine az rastlanan gelişmiş bir örnek olarak anlatıyor. Zaviyenin zikir meydanı da aynı yelpaze tonozla örtülü. Mihraptaki ve minberdeki renkli taş işçiliği Memlük süslemelerini, tavan ise Selçuklu mimarisini hatırlatıyor.\n\n'
+        'Caminin içinde bir de kastel var; şehrin yeraltı su yollarından gelen su burada halka sunulurdu. L planlı kastelde on helâ bulunuyordu.\n\n'
+        'Caminin güneyindeki hazirede, halkın "Şıh Ocağı" dediği yerde Şeyh Fethullah açık bir mezarda yatıyor. Antep Savunması\'nın kahramanlarından Karayılan ve başka şehitlerin mezarları da bu caminin çevresinde.\n\n'
+        'Cami 1597\'de onarıldı. 6 Şubat 2023 depremlerinde ağır hasar gördü; Vakıflar\'ın üç yıl süren restorasyonundan sonra Eylül 2026\'da yeniden ibadete açıldı.\n\n'
+        'Avludan çıkarken hazirede bir an dur. Burada dört yüz yıl arayla bir şeyh ile bir savaş kahramanı yan yana yatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Şeyh Fethullah Külliyesi (Sevgi Parlak)',
+        'https://islamansiklopedisi.org.tr/seyh-fethullah-kulliyesi',
+      ),
+      HikayeKaynagi(
+        'DHA: Depremde hasar gören Şeyh Fettullah Camii ibadete açıldı (18 Eylül 2026)',
+        'https://www.dha.com.tr/foto-galeri/depremde-hasar-goren-seyh-fettullah-camii-ibadete-acildi-2947138',
+      ),
+      HikayeKaynagi(
+        'Çam, Gaziantep Câmilerinde Minber Problemi ve Müteharrik Minberler, Belleten 205 (1988)',
+        'https://belleten.gov.tr/tam-metin/2078/tur',
+      ),
+    ],
+  ),
+  'seyh-fethullah-hamami': UzunHikaye(
+    metin:
+        'Bu hamam, 16. yüzyılın ortasında Şeyh Fethullah\'ın kurduğu külliyenin bir parçası. Caminin avlusunun doğu kapısından çıkınca karşına çıkıyor. Külliyenin 1559 ve 1564 tarihli vakfiyeleri var ve yapıların 1550\'lerde yapıldığı tahmin ediliyor. Evliya Çelebi de 17. yüzyılda bu külliyeyi anlatırken caminin ve medresenin yanında hamamdan söz eder.\n\n'
+        'Külliye, Antep\'te bir mahallenin bütün ihtiyacını tek bir yerde karşılamak için kurulmuştu. Cami ve zaviye ibadet ve sohbet içindi, medrese öğrenim için, kastel suya ulaşmak için, hamam da temizlik ve buluşma için.\n\n'
+        'Hamam Antep hamamlarının bilinen düzenini izliyor: önce soğukluk, sonra ılıklık, en sonda üç eyvanlı sıcaklık. Şehirde kaplıca olmadığı için Antep hamamlarının suyu külhanda ateşte ısıtılır ve toprak borularla içeri taşınırdı.\n\n'
+        'Vakıflar Genel Müdürlüğü hamamı 1957, 1960 ve 1972\'de onardı. 2010\'da yazılan ansiklopedi maddesine göre yapı oldukça bakımsızdı.\n\n'
+        'Hamamın kapısının önünde dur ve külliyenin geri kalanına bak: cami, zaviye ve hamam, dört yüz yılı aşkın süredir aynı avlunun çevresinde birbirine yaslanıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Şeyh Fethullah Külliyesi (Sevgi Parlak)',
+        'https://islamansiklopedisi.org.tr/seyh-fethullah-kulliyesi',
+      ),
+      HikayeKaynagi(
+        'İstiklal (İHA): Türkülere konu olan Antep\'in hamamları müzede yaşatılıyor (7 Şubat 2021)',
+        'https://www.istiklal.com.tr/foto-galeri/turkulere-konu-olan-antepin-hamamlari-muzede-yasatiliyor-924535h',
+      ),
+    ],
+  ),
 };
