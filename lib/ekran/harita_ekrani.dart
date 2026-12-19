@@ -974,7 +974,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         mekanAdi: oneriler.map((m) => m.ad).join(', '),
       );
     }
-    final govde = oneriCumlesi(capa, oneriler);
+    final govde = oneriCumlesi(capa, oneriler, sira: sira ?? 1);
     if (_onPlanda) {
       // Mola ekranı gibi başka bir sayfa açıksa o sayfa kendi kartını
       // gösterir; alttaki haritada haber çıkmaz.

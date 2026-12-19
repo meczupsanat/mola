@@ -121,6 +121,16 @@ class Mekan {
   /// Seçili dildeki metinler. İngilizcesi yoksa Türkçesi gösterilir.
   String get ozetYazisi => _en?.ozet ?? ozet;
   String get hikayeYazisi => _en?.hikaye ?? hikaye;
+
+  /// Bildirimlerde davet cümlesi olarak kullanılan özet, sonundaki nokta
+  /// olmadan. Yalnız "Cami." gibi tür adından ibaret özetlerde null döner;
+  /// bildirim o zaman genel cümleyle kalır.
+  String? get davetCumlesi {
+    final o = ozetYazisi.trim();
+    final kisa = o.endsWith('.') ? o.substring(0, o.length - 1) : o;
+    return kisa.length < 25 ? null : kisa;
+  }
+
   String? get notYazisi => not == null ? null : (_en?.not ?? not);
   String? get kapaliNedeniYazisi =>
       kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/servis/bildirim.dart';
+import 'package:mola/veri/pilot_mekanlar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -20,5 +21,16 @@ void main() {
     final gun = DateTime(2026, 12, 15, 10);
     expect(await CihazHaberGunlugu().bugunIlkMi('kale', gun), isTrue);
     expect(await CihazHaberGunlugu().bugunIlkMi('kale', gun), isFalse);
+  });
+
+  test('yaklaşma bildirimi yerin özetiyle açılır; özeti olmayan yerde '
+      'yalnız davet', () {
+    final kale = pilotMekanlar.firstWhere((m) => m.id == 'gaziantep-kalesi');
+    expect(
+      yakinlikGovdesi(kale),
+      '${kale.davetCumlesi}. Hikâyesini dinlemek için dokun.',
+    );
+    final tekKelime = pilotMekanlar.firstWhere((m) => m.davetCumlesi == null);
+    expect(yakinlikGovdesi(tekKelime), 'Hikâyesini dinlemek için dokun.');
   });
 }

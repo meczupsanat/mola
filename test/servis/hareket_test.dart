@@ -137,6 +137,33 @@ void main() {
       'Kısa bir yürüyüş iyi gelir. 6 dk ötede Kale var. '
       'Gidip gezersen en çok puanı orada kazanırsın.',
     );
+    // Elle yazılmış özeti olan yer cümleyi açar; her saat başka yer.
+    final sarnic = Mekan(
+      id: 'sarnic',
+      ad: 'Sarnıç',
+      tur: MekanTuru.tarihiAlan,
+      konum: const LatLng(37.003, 37.38),
+      ozet: '6. yüzyıldan kalma, Medusa başlarıyla bilinen yeraltı sarnıcı.',
+      hikaye: '',
+      kaynak: '',
+    );
+    expect(
+      oneriCumlesi(oturulan, [sarnic, kale]),
+      'Sarnıç: 6. yüzyıldan kalma, Medusa başlarıyla bilinen yeraltı '
+      'sarnıcı. 5 dk ötede, yakınında 1 yer daha. Birini seçip gezersen en '
+      'çok puanı orada kazanırsın.',
+    );
+    expect(
+      oneriCumlesi(oturulan, [sarnic, kale], sira: 2),
+      startsWith('Kısa bir yürüyüş iyi gelir. 6 dk ötede Kale var'),
+      reason: 'Kale\'nin özeti yok; genel cümle kalır',
+    );
+    expect(
+      oneriCumlesi(oturulan, [sarnic, kale], sira: 3),
+      startsWith('Sarnıç:'),
+    );
+    expect(sarnic.davetCumlesi, isNotNull);
+    expect(kale.davetCumlesi, isNull);
     expect(
       oneriCumlesi(oturulan, []),
       contains('10 dakika yürürsen puan kazanırsın'),

@@ -174,7 +174,11 @@ String oneriBasligi(Duration sure) => dil(
 );
 
 /// Öneri bildiriminin cümlesi. Öneri yoksa yalnız yürüyüş önerilir.
-String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
+///
+/// Öne çıkan yerin elle yazılmış özeti varsa cümle onunla açılır. [sira]
+/// oturuşun kaçıncı haberi olduğunu söyler: her saat listedeki başka bir
+/// yer öne çıkar, aynı cümle tekrar etmez.
+String oneriCumlesi(LatLng k, List<Mekan> oneriler, {int sira = 1}) {
   final giris = dil(
     'Kısa bir yürüyüş iyi gelir.',
     'A short walk will do you good.',
@@ -185,8 +189,8 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
       '$giris Get up and walk for 10 minutes to earn points.',
     );
   }
-  final ilk = oneriler.first;
-  final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
+  final one = oneriler[(sira - 1) % oneriler.length];
+  final dk = yuruyusDakikasi(metreArasi(k, one.konum));
   final diger = oneriler.length - 1;
   final ek = diger > 0
       ? dil(
@@ -194,13 +198,22 @@ String oneriCumlesi(LatLng k, List<Mekan> oneriler) {
           ', and ${sayili(diger, 'more place')} nearby',
         )
       : '';
-  return dil(
-    '$giris $dk dk ötede ${ilk.ad} var$ek. '
-        '${diger > 0 ? 'Birini seçip' : 'Gidip'} gezersen en çok puanı '
+  final puan = dil(
+    '${diger > 0 ? 'Birini seçip' : 'Gidip'} gezersen en çok puanı '
         'orada kazanırsın.',
-    '$giris ${ilk.ad} is $dk min away$ek. '
-        '${diger > 0 ? 'Pick one and explore it' : 'Go and explore it'} '
+    '${diger > 0 ? 'Pick one and explore it' : 'Go and explore it'} '
         'to earn the most points.',
+  );
+  final davet = one.davetCumlesi;
+  if (davet != null) {
+    return dil(
+      '${one.ad}: $davet. $dk dk ötede$ek. $puan',
+      '${one.ad}: $davet. $dk min away$ek. $puan',
+    );
+  }
+  return dil(
+    '$giris $dk dk ötede ${one.ad} var$ek. $puan',
+    '$giris ${one.ad} is $dk min away$ek. $puan',
   );
 }
 

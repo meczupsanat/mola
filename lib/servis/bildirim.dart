@@ -87,6 +87,17 @@ String varisCumlesi(int sayi) => dil(
   'Come back to the real world and start exploring. ${sayili(sayi, 'MOLA place')} around you ${sayi == 1 ? 'is' : 'are'} waiting.',
 );
 
+/// Bir yerin 50 metre yakınına gelince bildirimin gövdesi: varsa yerin
+/// kendi özeti, ardından dinleme daveti.
+String yakinlikGovdesi(Mekan m) {
+  final davet = dil(
+    'Hikâyesini dinlemek için dokun.',
+    'Tap to hear its story.',
+  );
+  final ozet = m.davetCumlesi;
+  return ozet == null ? davet : '$ozet. $davet';
+}
+
 /// Varış bildirimine dokunulunca gelen yük.
 const varisYuku = 'varis';
 
@@ -186,7 +197,7 @@ class CihazBildirimci implements Bildirimci {
       await _eklenti.show(
         id: m.id.hashCode & 0x7fffffff,
         title: dil('${m.ad} yanındasın', 'You are next to ${m.ad}'),
-        body: dil('Hikâyesini dinlemek için dokun.', 'Tap to hear its story.'),
+        body: yakinlikGovdesi(m),
         notificationDetails: NotificationDetails(
           android: _kanal,
           iOS: const DarwinNotificationDetails(),
