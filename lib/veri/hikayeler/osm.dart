@@ -1308,6 +1308,74 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-r6390364': UzunHikaye(
+    metin:
+        'Fatih\'te, Haliç\'e inen bir yamaçta, sekizgen bir avlunun etrafına dizilmiş bir medrese var: Rüstem Paşa Medresesi. Dönemin sadrazamı Rüstem Paşa, Mimar Sinan\'a yaptırdı; 1550-1551\'de tamamlandı.\n\n'
+        'Medresenin planı sıra dışı. Sinan, avluyu sekizgen yaptı ama dış duvarları neredeyse kare tuttu; dış ölçüleri 42\'ye 43 metre. Bu sekizgen avlu fikri, 1488\'de yapılan Amasya\'daki Kapı Ağa Medresesi\'nde de vardı. Avlunun ortasında piramit çatılı bir şadırvan duruyor. Avluyu 24 mermer sütunun taşıdığı 24 kubbeli bir revak çeviriyor. Sütunlardan 16\'sı yuvarlak, sekizgenin köşelerindeki 8\'i ise çokgen. Revakın arkasında kubbeli 22 öğrenci odası ve dershane sıralanıyor.\n\n'
+        'Avluya girince başınızı kaldırıp kubbelerin ritmine bakın; sonra köşelerdeki çokgen sütunları yuvarlak olanlarla karşılaştırın.\n\n'
+        'Bina 1869\'a kadar medrese olarak kullanıldı. 1918 yangınında evsiz kalanlar burada barındı. Cumhuriyet\'in ilk yıllarında yetimhane, 1966\'dan sonra üniversite öğrencilerinin yurdu oldu; 1987\'den beri bir yardımlaşma vakfı tarafından kullanılıyor. Hava koşulları, çevredeki yangınlar ve tıkanan kanalizasyon cephelere zarar verdi; 2006\'da başlayan restorasyon 2011\'de bitti. Ekim 2012\'de medresenin iki odasında Said Nursi\'nin hayatına ve eserlerine ayrılmış Bediüzzaman Müzesi açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rüstem Paşa Medresesi (İstanbul)',
+        'https://tr.wikipedia.org/wiki/R%C3%BCstem_Pa%C5%9Fa_Medresesi_%28%C4%B0stanbul%29',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Rüstem Pasha Medrese',
+        'https://en.wikipedia.org/wiki/R%C3%BCstem_Pasha_Medrese',
+      ),
+    ],
+  ),
+  'osm-w499944875': UzunHikaye(
+    metin:
+        'Fatih\'te, adını verdiği Hırka-i Şerif Mahallesi\'nde, sekizgen, tek kubbeli bir cami duruyor: Hırka-i Şerif Camii. Bu cami, Hz. Muhammed\'in Veysel Karani\'ye hediye ettiği hırkayı korumak ve ziyaret ettirmek için yapıldı.\n\n'
+        'Hırkanın hikâyesi yüzyıllar boyunca bir ailenin elinde sürüyor. Veysel Karani 7. yüzyılda Yemen\'de yaşamış, Türklerin çok saygı duyduğu bir İslam büyüğü. Onun ölümünden sonra hırka, Üveysi ailesinin elinde kaldı. 17. yüzyılın başında ailenin reisi Şükrullah Üveysi, Sultan I. Ahmed\'in fermanıyla hırkayı İstanbul\'a getirdi. Aile Fatih\'e yerleşti ve hırka evlerinde ziyaret edildi.\n\n'
+        'Ziyaretçiler arttıkça hırkanın yeri de büyüdü. Önce Sadrazam Çorlulu Ali Paşa onun için taştan bir oda, yanına bir çeşme ve imaret yaptırdı. 1780\'de I. Abdülhamid yeni bir oda yaptırdı; bugün "Eski Hırka-i Şerif Odası" denen bu oda caminin avlusunda duruyor. II. Mahmud 1812\'de odayı yeniledi. O da yetmeyince Sultan Abdülmecid çevredeki binaları kamulaştırıp camiyi yaptırdı. İnşaat 1847\'de başladı, 1851\'de bitti.\n\n'
+        'Caminin çevresine hırkayı korumak için bütün bir düzen kuruldu: hünkâr kasrı, Üveysi ailesinin en yaşlı erkeği ve ailesi için bir konak, reis reşit değilse ona vekâlet eden kişi için bir daire ve hırkayı koruyan bir jandarma bölüğü için bir kışla. O kışla bugün Fatih Milli Eğitim Müdürlüğü binası.\n\n'
+        'İçeride mihraba, minbere ve kürsüye bakın: koyu kırmızı Hereke breş taşından, rokoko üslupta yapılmışlar. Bu taş Osmanlı süslemelerinde neredeyse hiç kullanılmamış. Minberin üstündeki levhalar Sultan Abdülmecid\'in kendi yazısı ve imzasını taşıyor. Pencerelerin üstündeki hatlar Kazasker Mustafa İzzet Efendi\'nin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hırka-i Şerif Camii',
+        'https://tr.wikipedia.org/wiki/H%C4%B1rka-i_%C5%9Eerif_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hırka-i Şerif Mosque',
+        'https://en.wikipedia.org/wiki/H%C4%B1rka-i_%C5%9Eerif_Mosque',
+      ),
+    ],
+  ),
+  'osm-w399303787': UzunHikaye(
+    metin:
+        'Moda Caddesi\'nde, 3 metre yüksekliğinde taş bir duvarla çevrili büyük bir bahçenin içinde, dört İon sütunlu anıtsal bir girişi olan bir köşk var: Arif Sarıca Köşkü, diğer adıyla "Sarıca Apartmanı".\n\n'
+        'Köşkün sahibi Arif Sarıca, yani Arif Paşa, Eğriboz\'da askerî kökenli bir ailede doğdu. Sultan II. Abdülhamid\'i iyileştirince Yıldız Sarayı\'nda padişahın saray hekimlerinden biri oldu. Kardeşi Ragıp Paşa da padişahın yaveriydi.\n\n'
+        'Moda, ancak 1870\'lerden sonra seçkin bir yerleşim yeri oldu. Önce banker Lorando ve Tubini aileleri, sonra Whittall ve Lafontaine aileleri burada köşkler yaptırdı. Arif Sarıca Köşkü 1903\'te, Rum mimar C. Pappa\'nın tasarımıyla yapıldı.\n\n'
+        'Köşk, Sarıca ailesinin üyeleri için bir apartman olarak tasarlandı. Arif Paşa sokak tarafındaki zemin kat dairesinde, ana kapıdan girerek yaşadı; öteki aile üyeleri üst katlarda oturdu ve ikinci girişi kullandı. Bodrumdaki hizmetçi, mutfağı ve her katın merdiven başını birbirine bağlayan bir servis merdiveni kullanıyordu. Döneminin konak ve yalılarında olduğu gibi, her katta odalar ortadaki bir sofaya açılıyor; duvarlar ve tavanlar fresklerle süslü.\n\n'
+        'Pencerelere bakın: "İstanbul tipi" denen, beyaz boyalı, indirilip çekilebilen ahşap jaluziler var. 1930\'larda caddeye tramvay hattı döşenirken bahçe duvarı geri çekildi ve ana kapı kaldırıldı.\n\n'
+        'İşgal yıllarında İngiliz kuvvetleri köşkü boşalttı; köşk iki yıldan fazla bir süre ilkokul olarak kullanıldı ve birçok eşyası kayboldu. Kurtuluş Savaşı\'ndan sonra Sarıca ailesi köşkü geri aldı. Köşk bugün de Sarıca ailesinin torunlarının elinde.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Arif Sarıca Mansion',
+        'https://en.wikipedia.org/wiki/Arif_Sar%C4%B1ca_Mansion',
+      ),
+    ],
+  ),
+  'osm-w329264309': UzunHikaye(
+    metin:
+        'Zeyrek\'te, büyük Zeyrek Camii\'nin, yani eski Pantokrator Kilisesi\'nin yaklaşık 120 metre güneybatısında, küçük, sekizgen bir yapı duruyor: Şeyh Süleyman Mescidi. Hiç minaresi olmayan bu mescidin ne olduğu bugün de tam bilinmiyor.\n\n'
+        '1453\'ten önceki tarihi hakkında hiçbir şey bilinmiyor. Yapının neredeyse kesin olarak, İmparatoriçe Eirene Komnena\'nın 1118-1124 arasında yaptırdığı büyük Pantokrator Manastırı\'nın bir parçası olduğu düşünülüyor. Ama manastırda neye yaradığı tartışmalı: bazı bilginlere göre bir mezar yeriydi, bazılarına göre manastırın kütüphanesi. Türkçe kaynaklarda bir de daha eski bir görüş anılıyor: yapının, Hristiyanlıktan önce bir devlet yöneticisine ait 1700 yıllık bir pagan mezarı olduğu.\n\n'
+        'Yapının altında bir sır daha var. Mescidin altında, tonozla örtülü sekiz nişli bir yer altı odası ve derin bir su kuyusu bulunuyor; kuyunun ne için yapıldığı bilinmiyor. Yapılan çalışmalarda çatısında amforalar da bulundu.\n\n'
+        'Fetihten kısa süre sonra, Fatih Sultan Mehmed döneminde, Şeyh Süleyman Halife yapıyı önce tekkeye, sonra mescide çevirdi. Haziredeki isimsiz mezarın ona ait olduğu düşünülüyor. 1756\'daki büyük Cibali yangınından sonra mescit, Sultan III. Mustafa döneminde onarıldı ve yakındaki medreseye bağlandı. 1700\'lerden bu yana birçok yangın atlatan mescide hiçbir dönemde minare eklenmedi.\n\n'
+        'Yapı kare planlı ve alçak, sekizgen bir kubbeyle örtülü; içerideki köşelerde dört niş var. Orta Bizans döneminin küçük ama ilginç bir örneği.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şeyh Süleyman Mescidi',
+        'https://tr.wikipedia.org/wiki/%C5%9Eeyh_S%C3%BCleyman_Mescidi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Şeyh Süleyman Mosque',
+        'https://en.wikipedia.org/wiki/%C5%9Eeyh_S%C3%BCleyman_Mosque',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
