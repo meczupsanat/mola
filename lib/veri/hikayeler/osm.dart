@@ -943,6 +943,54 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n6525497699': UzunHikaye(
+    metin:
+        'Moda\'da, İstanbul\'un tanınmış özel tiyatrolarından biri var: Oyun Atölyesi.\n\n'
+        'Tiyatroyu 1999\'da oyuncular Haluk Bilginer ve Zuhal Olcay kurdu. İkisi daha önce kurucuları arasında oldukları Tiyatro Stüdyosu\'ndan ayrılmışlardı. Topluluk ilk oyununu Kadıköy Halk Eğitim Merkezi\'nde sahneledi: Steven Berkoff\'un Türkiye\'de ilk kez oynanan "Dolu Düşün Boş Konuş" oyunu. Bu oyunla Zuhal Olcay hem Afife Tiyatro Ödülleri\'nde hem Avni Dilligil Tiyatro Ödülleri\'nde ödül aldı. Zuhal Olcay sonradan Haluk Bilginer\'den boşanınca topluluktan ayrıldı.\n\n'
+        'Oyun Atölyesi\'nin repertuvarı Shakespeare ağırlıklı. "Othello", "Atinalı Timon", "Hırçın Kız", "Macbeth", "Antonius ile Kleopatra" ve "Kral Lear" sahnede oynanan Shakespeare oyunlarından bazıları. 2009\'da "7" adlı bir Shakespeare müzikali de sahnelendi. Moliere\'in "Cimri"si, Edward Albee\'nin "Kim Korkar Hain Kurttan?"ı, Arthur Miller\'ın "Köprüden Görünüş"ü ve Georg Büchner\'in "Woyzeck"i de oynanan oyunlar arasında. Topluluk "Testosteron" gibi komedileri ve çocuk oyunlarını da sahneledi.\n\n'
+        'Oyunları ve oyuncuları yıllar içinde Afife ve Sadri Alışık gibi tiyatro ödüllerini birçok kez kazandı. Moda\'da yürürken o akşam sahnede ne oynandığına bir bakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Oyun Atölyesi',
+        'https://tr.wikipedia.org/wiki/Oyun_At%C3%B6lyesi',
+      ),
+    ],
+  ),
+  'osm-n5506396363': UzunHikaye(
+    metin:
+        'Beyoğlu\'nda, Türkiye Yahudilerinin beş asırlık hikâyesini anlatan bir müze var: 500. Yıl Vakfı Türk Musevileri Müzesi.\n\n'
+        'Müzenin adı bir yıl dönümünden geliyor. Sefarad Yahudileri İspanya\'dan Osmanlı topraklarına gelmişti. Bu gelişin 500. yılını kutlamak için 1989\'da 113 Türk vatandaşı, Yahudiler ve Müslümanlar birlikte, 500. Yıl Vakfı\'nı kurdu. Müze fikrini sonradan müzenin küratörü olan Naim Güleryüz ortaya attı; müze Kamhi ailesinin desteğiyle 25 Kasım 2001\'de açıldı.\n\n'
+        'Müze önce Galata\'daki tarihi Zülfaris Sinagogu\'nda açıldı. Orada 1671\'de bir sinagog olduğuna dair kanıt var; temelleri Ceneviz döneminde de bir yapı olduğunu düşündürüyor. "Zülfaris" adının Farsça "gelinin perçemi" anlamına gelen "Zülf-ü Arus"tan geldiği düşünülüyor. Bugünkü bina büyük olasılıkla 1823\'te eski temellerin üzerine yeniden yapıldı. Zülfaris\'te son düğün 1983\'te yapıldı; cemaat azalınca sinagog 1985\'te vakfa devredildi. Müze Eylül 2015\'te Şişhane\'deki Neve Şalom Sinagogu\'nun yanına taşındı ve 14 Ocak 2016\'da yeni yerinde açıldı.\n\n'
+        'Müze üç bölümden oluşuyor. İlki MÖ 4. yüzyıldan bugüne Anadolu\'daki Yahudi tarihini anlatıyor; Türk Yahudi basınına ait gazeteler ve matbaa objeleri de burada. Neve Şalom Sinagogu ile müzeyi birbirine bağlayan midraş holünden, sinagogda yapılan sünnet, düğün ve bar mitsva gibi törenleri canlı olarak izlemek mümkün. Dinî objeler bölümü, 1982\'de kapanan Apollon Sinagogu\'ndan getirilen midraşla canlandırıldı. Etnografya bölümünde ise doğumdan ölüme yaşam döngüsü; bayramlar, yemekler, müzik ve Ladino (Judeo-Espanyol) dili anlatılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: 500. Yıl Vakfı Türk Musevileri Müzesi',
+        'https://tr.wikipedia.org/wiki/500._Y%C4%B1l_Vakf%C4%B1_T%C3%BCrk_Musevileri_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Jewish Museum of Turkey',
+        'https://en.wikipedia.org/wiki/Jewish_Museum_of_Turkey',
+      ),
+    ],
+  ),
+  'osm-n5113620695': UzunHikaye(
+    metin:
+        'Gülhane Parkı\'nın içinde, eski Has Ahırlar binasında bir müze var: İstanbul İslam Bilim ve Teknoloji Tarihi Müzesi. Müze 25 Mayıs 2008\'de açıldı.\n\n'
+        'Müzeyi, Frankfurt Üniversitesi öğretim üyesi bilim tarihçisi Prof. Dr. Fuat Sezgin hazırladı. Müzede, 9. ve 16. yüzyıllar arasında Müslüman bilginlerin geliştirdiği bilim ve teknoloji aletlerinin modelleri sergileniyor. Bu modeller Frankfurt\'taki Johann Wolfgang Goethe Üniversitesi\'ne bağlı Arap-İslam Bilimleri Tarihi Enstitüsü\'nde, dönemin kitaplarındaki tarif ve çizimlerden yola çıkılarak yapıldı.\n\n'
+        'Burada şunu bilmekte fayda var: sergilenenlerin çok azı özgün eser; çoğu yeniden yapılmış modeller. İngilizce kaynaklara göre bazı modeller tamamen tasarlanmış; bazıları el yazmalarındaki benzer cihaz çizimlerine dayanıyor ve bu cihazların gerçekten yapılıp yapılmadığı bilinmiyor.\n\n'
+        'Müze on iki bölümden oluşuyor: astronomi, saat ve denizcilik, savaş teknolojisi, tıp, madencilik, fizik, matematik ve geometri, mimari ve şehircilik, kimya ve optik, coğrafya ve diğerleri. Duvarlarda yabancı düşünürlerin İslam dünyasındaki bilim üzerine sözleri yazılı. Bunlardan biri Alman yazar Goethe\'ye ait: "Bu harikulade akılların meyvelerinden nasibimizi almak istiyorsak, kendimizi doğuya kavuşturalım, onun kendisinin bize gelemeyeceğine göre."\n\n'
+        'Gülhane\'de yürürken bir mola verip, yüzyıllar önce gökyüzünü ölçmek ve zamanı saymak için düşünülmüş aletlere bakabilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İslam Bilim ve Teknoloji Tarihi Müzesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0slam_Bilim_ve_Teknoloji_Tarihi_M%C3%BCzesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Istanbul Museum of the History of Science and Technology in Islam',
+        'https://en.wikipedia.org/wiki/Istanbul_Museum_of_the_History_of_Science_and_Technology_in_Islam',
+      ),
+    ],
+  ),
   'osm-w530624261': UzunHikaye(
     metin:
         'Bu türbede, Osmanlı\'nın en kısa ama en hızlı büyüyen saltanatlarından birinin sahibi yatıyor: Yavuz Sultan Selim.\n\n'
