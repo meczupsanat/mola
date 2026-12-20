@@ -4916,6 +4916,60 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w522063062': UzunHikaye(
+    metin:
+        'Fatih\'te, Ordu Caddesi ile Gedikpaşa Yokuşu\'nun kesiştiği köşede bir cami var: Kaliçeci Hasan Ağa Camii. Mimar Hayrettin Mahallesi\'nde.\n\n'
+        'Caminin banisi Kaliçeci Hasan Ağa. "Kaliçeci", halıcı demek; yani caminin adı, onu yaptıranın mesleğini de taşıyor. Hasan Ağa 1519\'da öldü. Caminin kesin yapım tarihi ise bilinmiyor.\n\n'
+        'Cami yüzyıllar içinde iki kez yeniden ayağa kalktı. Önce zamanla harap oldu ve Gedikpaşa Yangını\'nda zarar gördü. Bunun üzerine 1751\'de Sadrazam Mustafa Paşa camiyi yeniden yaptırdı. Yaklaşık yüz yıl sonra, 1868\'de ise Mustafa Rıfat Efendi yapıyı bir kez daha yeniledi.\n\n'
+        'Yani cami, 16. yüzyılın başında ölen bir halıcının adını taşıyor; binası ise 1751 ve 1868\'de yenilenmiş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kaliçeci Hasan Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Kali%C3%A7eci_Hasan_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w908038645': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, bugünkü İnönü Stadyumu\'nun yerinde bir zamanlar bir tesis vardı: Dolmabahçe Gazhanesi.\n\n'
+        'Gazhane, Dolmabahçe Sarayı\'nın aydınlatılması ve ısıtılması için kullanılıyordu.\n\n'
+        'Ama havagazıyla aydınlatma yalnız sarayla sınırlı kalmadı. İstanbul\'un bazı semtleri de gazhaneden yararlandı.\n\n'
+        'Tesisin yönetimi de zaman içinde el değiştirdi. 1873\'e kadar sarayın hazinesi, yani Hazine-i Hassa tarafından yönetildi. Sonra Fransız Havagazı Şirketi\'ne devredildi. Bir süre sonra da şirketin yönetimi belediyeye geçti. Kaynak, gazhanenin ne zaman kurulduğunu ve ne zaman kapandığını ayrıca söylemiyor.\n\n'
+        'Yani tesis önce sarayın, sonra bir Fransız şirketinin, en son da belediyenin elinde kaldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Dolmabahçe Gazhanesi',
+        'https://tr.wikipedia.org/wiki/Dolmabah%C3%A7e_Gazhanesi',
+      ),
+    ],
+  ),
+  'osm-n5088190882': UzunHikaye(
+    metin:
+        'Samatya\'da bir Rum Ortodoks kilisesi var: Aya Analipsiz Kilisesi.\n\n'
+        'Kilisenin ilk ne zaman yapıldığı bilinmiyor. Ama bulunduğu yerde, Doğu Roma döneminde de bir kilise olduğu biliniyor.\n\n'
+        'Stephan Gerlach, 1578\'de yazdığı seyahatnamesinde burada bir kiliseyi ziyaret ettiğini anlatıyor. Trifon Karabeynikov ise kilisenin adını Panagia Psomatia Mahaletha olarak kaydediyor. Yani 16. yüzyılda da burada ziyaret edilen bir kilise vardı.\n\n'
+        'Ama eski kilise 1782\'de yandı. Bugün gördüğün yapı, yanan kilisenin yerine yapıldı; kaynak, yeni kilisenin hangi yıl bittiğini söylemiyor. Üç nefli bir bazilika.\n\n'
+        'Kilise bugün Samatya Aya Analipsiz Rum Ortodoks Kilisesi Vakfı tarafından yönetiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Samatya Aya Analipsiz Kilisesi',
+        'https://tr.wikipedia.org/wiki/Samatya_Aya_Analipsiz_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w1202955220': UzunHikaye(
+    metin:
+        'Ayvansaray\'da, İvaz Efendi Camii\'nin önündeki meydanda, İstanbul\'da başka bir eşi olmayan bir çeşme var: İvaz Efendi Çeşmesi. Mimar Mustafa Ağa Çeşmesi diye de biliniyor.\n\n'
+        'Çeşmeyi benzersiz yapan şekli. Altıgen biçimiyle, kaynağa göre İstanbul çeşmeleri arasında tek.\n\n'
+        'Çeşme kesme küfeki taşından yapılmış ve üzerinde kitabe yok; bu yüzden ne zaman yapıldığı yazılı değil. Suyu da artık akmıyor.\n\n'
+        'Çeşme aslında daha büyük bir bütünün parçasıydı. İvaz Efendi, caminin yanında bir medrese, bir sıbyan mektebi ve bu çeşmeyi de yaptırmıştı. Ama bunlardan günümüze yalnızca iki yapı ulaştı: cami ve çeşme. Medrese ve mektep kayboldu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İvaz Efendi Çeşmesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0vaz_Efendi_%C3%87e%C5%9Fmesi',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
