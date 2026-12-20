@@ -4562,6 +4562,61 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w498861672': UzunHikaye(
+    metin:
+        'Arnavutköy\'de, sahil yolunun kenarında, bir babanın oğlunun adını verdiği bir cami var: Tevfikiye Camii. Arnavutköy Camii ve Akıntı Burnu Camii diye de biliniyor.\n\n'
+        'Camiyi Sultan II. Mahmud, oğlu Şehzade Tevfik adına yaptırdı. Caminin adı da bu şehzadeden geliyor. Mimarının kim olduğu ise bilinmiyor.\n\n'
+        'Yapımı 1832\'de başladı ve cami 1838\'de ibadete açıldı. Yani inşaatı yaklaşık altı yıl sürdü.\n\n'
+        'Cami geniş bir avlunun içinde duruyor. Dikdörtgen planlı, kâgir duvarlı ve ahşap çatılı; tek minaresi ve dört giriş kapısı var. Tek şerefeli minaresi kesme taştan. Avlusuyla birlikte toplam alanı 3499 metrekare, ibadet edilen iç alanı ise 287 metrekare.\n\n'
+        'Yapının mülkiyeti bugün Vakıflar İdaresi\'ne ait.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tevfikiye Camii',
+        'https://tr.wikipedia.org/wiki/Tevfikiye_Camii',
+      ),
+    ],
+  ),
+  'osm-w1317515398': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Valide-i Atik Mahallesi\'nde, bir denizcinin adını taşıyan bir cami var: Murad Reis Camii.\n\n'
+        'Camiyi yaptıran, dönemin deniz komutanlarından Koca Murad Reis. Yapımına 1608\'de başlandı ve bir yıllık inşaatın ardından 1609\'da ibadete açıldı.\n\n'
+        'Caminin adı zamanla çevresine de yayıldı. Bulunduğu bölge bugün Murad Reis Mahallesi olarak anılıyor. Yani bir denizcinin yaptırdığı cami, bir mahalleye ad verdi.\n\n'
+        'Caminin banisi ise İstanbul\'da değil, Rodos\'taki türbesinde gömülü. Yani İstanbul\'da adını bir cami ve bir mahalle taşıyor, mezarı ise Rodos\'ta.\n\n'
+        'Cami zamanla harap oldu ve 1973\'te yeniden yapıldı. Bugünkü yapı o yeniden yapımın ürünü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Murad Reis Camii',
+        'https://tr.wikipedia.org/wiki/Murad_Reis_Camii',
+      ),
+    ],
+  ),
+  'osm-w440300607': UzunHikaye(
+    metin:
+        'Yenikapı\'da, denize doldurulmuş geniş bir alanın içinde bir park var. Bu park, Yenikapı Meydanı diye bilinen büyük dolgu alanında yer alıyor.\n\n'
+        'Meydanın resmî adı İstanbul Metropolü Miting ve Gösteri Alanı. Samatya\'dan Yenikapı\'daki feribot iskelesine kadar uzanan, 673 bin metrekarelik bir alanda denize dolgu yapılarak inşa edildi. Yani bu topraklar birkaç yıl öncesine kadar denizdi.\n\n'
+        'Yapımına 2012\'de başlandı, alan 2014\'te kullanıma hazır hâle geldi. Kaynak, meydanın ortalama 1,5 milyon, en fazla 2,5 milyon kişi alabildiğini söylüyor.\n\n'
+        'Meydandaki ilk miting 23 Mart 2014\'te, 2014 yerel seçimleri öncesinde Recep Tayyip Erdoğan tarafından düzenlendi. Erdoğan\'ın miting sırasında verdiği bilgiye göre mitinge 2 milyon kişi katıldı; bu sayı onun kendi açıklaması.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Yenikapı Meydanı',
+        'https://tr.wikipedia.org/wiki/Yenikap%C4%B1_Meydan%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w550086138': UzunHikaye(
+    metin:
+        'Erenköy\'de, Kurtuluş Savaşı komutanlarından birinin evi bugün bir müze: Kâzım Karabekir Paşa Müzesi.\n\n'
+        'Bu ev, Musa Kâzım Karabekir\'in İstanbul\'daki evi. Kâzım Karabekir Vakfı evi müzeye dönüştürdü ve müze 2005\'ten beri ziyaretçilere açık.\n\n'
+        'Dört katlı müzede 3500 eser sergileniyor ve bunların çoğu kitap. Kitapların yanında paşanın kişisel eşyaları da sergileniyor. Kemanı, madalyaları, üniforması, silahları ve hatıra fotoğrafları burada. Cephede giydiği kar ayakkabıları da var. Çadırına düşen bir şarapnel parçası da sergilenenler arasında.\n\n'
+        'Müzede bir de portre var. Bu Kâzım Karabekir portresi, Trabzon\'daki Ermeni yetimler tarafından ona hediye edildi.\n\n'
+        'Kaynağa göre müze Salı ve Perşembe günleri 09.30–16.30 arasında, ücretsiz ziyaret edilebiliyor. Gitmeden önce güncel saatleri kontrol etmek iyi olur.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kâzım Karabekir Paşa Müzesi',
+        'https://tr.wikipedia.org/wiki/K%C3%A2z%C4%B1m_Karabekir_Pa%C5%9Fa_M%C3%BCzesi',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
