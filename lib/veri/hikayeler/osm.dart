@@ -4686,7 +4686,7 @@ const Map<String, UzunHikaye> osmHikayeleri = {
   'osm-n5600096372': UzunHikaye(
     metin:
         'Sarıyer\'in Boyacıköy semtinde bir Ermeni kilisesi var: Surp Yerits Mangants Kilisesi.\n\n'
-        'Kilise 1840\'ta ahşap olarak yapılıp ibadete açıldı. Yani ilk hâli, İstanbul\'un pek çok eski yapısı gibi ahşaptı. 1885\'te ise kâgir olarak yeniden inşa edildi; bugün gördüğün yapı o yeniden yapımdan kalıyor.\n\n'
+        'Kilise 1840\'ta ahşap olarak yapılıp ibadete açıldı. Yani kilisenin ilk hâli ahşaptı. 1885\'te ise kâgir olarak yeniden inşa edildi; bugün gördüğün yapı o yeniden yapımdan kalıyor.\n\n'
         'Kilisenin avlusunda, onu kuran ve destekleyen hayırseverin mermer mezarı var: Misak Amira Misakyan.\n\n'
         'Kilise vakfının sorumluluğunda bir de mezarlık bulunuyor. Emirgan ile Boyacıköy arasındaki hatta, 18. yüzyıla tarihlenen tarihî Boyacıköy Ermeni Mezarlığı da bu vakfa bağlı. Mezarlık bugün yeni defnlere kapalı.\n\n'
         'Kilise 2005\'te restore edildi ve İstanbul Ermeni Patriği II. Mesrob tarafından yeniden ibadete açıldı.',
@@ -4721,6 +4721,45 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       HikayeKaynagi(
         'Vikipedi: Kamer Hatun Camii',
         'https://tr.wikipedia.org/wiki/Kamer_Hatun_Camii',
+      ),
+    ],
+  ),
+  'osm-w1212123798': UzunHikaye(
+    metin:
+        'Rumelihisarı\'nda, sahil yolunun kenarında, Ali Pertek Camii\'nin kıble duvarına yaslanmış bir çeşme var: Rakım Paşa Çeşmesi. İbrahim Efendi Çeşmesi diye de biliniyor.\n\n'
+        'İki adının ikisi de aynı aileden geliyor. Çeşmeyi Rakım Mehmed Paşa, babası Defterdar İbrahim Efendi\'nin ruhu için yaptırdı. Rakım Mehmed Paşa, Osmanlı\'da defterdarlık yapmış, Habeş ve Mısır valiliklerinde bulunmuş bir devlet adamıydı.\n\n'
+        'Baba da aynı kıyıda bir iz bırakmıştı. Defterdar İbrahim Efendi\'nin yaptırdığı cami, aynı sahil hattında, Kuruçeşme\'deki Defterdar İbrahim Paşa Camii. Yani baba ile oğlun hayırları, Boğaz kıyısında aynı yolun üzerinde duruyor.\n\n'
+        'Çeşme kesme küfeki taşından yapılmış ve suyu hâlâ akıyor. Ancak bir tadilatta üstü betonla kaplanmış, teknesi de değiştirilmiş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Rakım Paşa Çeşmesi',
+        'https://tr.wikipedia.org/wiki/Rak%C4%B1m_Pa%C5%9Fa_%C3%87e%C5%9Fmesi',
+      ),
+    ],
+  ),
+  'osm-w111861690': UzunHikaye(
+    metin:
+        'Kadırga Meydanı\'na bakan, camiyle aynı adı taşıyan çıkmaz bir sokakta küçük bir cami var: Aynul Hayat Hatun Camii. Fatih\'in Şehsuvar Bey Mahallesi\'nde.\n\n'
+        'Cami 18. yüzyılın ikinci yarısında yapıldı. Yani yaklaşık iki yüz elli yıllık bir yapı. Banisi, Sultan III. Mustafa\'nın hasekisi Aynülhayat Hatun. Caminin ve sokağın adı da ondan geliyor.\n\n'
+        'Aynülhayat Hatun\'un kabri ise burada değil. O, Laleli Camii\'ndeki Hasekiler Türbesi\'nde yatıyor.\n\n'
+        'Cami 1992\'de restorasyondan geçti. Kaynak, yapının sade mimarisiyle dikkat çektiğini söylüyor. Kare planlı; çatısı kiremit kaplı. Tavanı aslında beton ama üzeri ahşapla kaplanmış. Toplam alanı yaklaşık 120 metrekare.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Aynul Hayat Hatun Camii',
+        'https://tr.wikipedia.org/wiki/Aynul_Hayat_Hatun_Camii',
+      ),
+    ],
+  ),
+  'osm-n11345051694': UzunHikaye(
+    metin:
+        'Bahçelievler\'in Çobançeşme Mahallesi\'nde, Ayamama Deresi\'nin üzerinde Osmanlı döneminden kalan bir çeşme var: Çoban Çeşmesi. Yeşilköy Çeşmesi diye de biliniyor.\n\n'
+        'Çeşme bugün D-100 (E-5) karayolu ile Basın Ekspres Yolu\'nun kesiştiği noktada, kavşağın beton duvarına bitişik duruyor. Hemen yanında da tarihî Çobançeşme Köprüsü var; ikisi yan yana.\n\n'
+        'Çeşme, köprü ve mahalle aynı adı paylaşıyor: Çobançeşme. Kaynak, mahallenin adının çeşmeden gelip gelmediğini ayrıca söylemiyor.\n\n'
+        'Bugün çeşmenin su veren bir işlevi kalmamış. Kaynak, çeşmenin ne zaman ve kim tarafından yapıldığını da söylemiyor. Bugün otoyolların arasında, köprüyle birlikte Ayamama Deresi\'nin üzerinde duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çoban Çeşmesi',
+        'https://tr.wikipedia.org/wiki/%C3%87oban_%C3%87e%C5%9Fmesi',
       ),
     ],
   ),
