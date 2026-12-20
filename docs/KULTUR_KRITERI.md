@@ -66,14 +66,18 @@ simgesi, rengi ve filtresi var.
 - [Karar] Bakırcılar Çarşısı gibi büyük çarşılar tek pin olur; içindeki
   dükkânlar tek tek eklenmez. Bu merkezlerin dışında şehre değer katan
   atölyeler ayrı pin olur.
-- [Öneri] Aranacak üç şey: usta işini orada yapıyor ve üretim görülüyor;
-  zanaat geleneksel; ziyaretçi bir şey almadan izleyebiliyor. Güvenilir bir
-  kaynakta (belediye, Kültür Bakanlığı, UNESCO yaşayan miras listeleri) adı
-  geçmeli.
-- [Konuşulacak] Müslüm'ün önerisi: en az 50 yıllık olmak ve başka
-  platformlarda 5 üzerinden 4.5'in üstünde puan almak. Kuruluş yılı resmî
-  kaynaktan doğrulanır; puan otomatik çekilmez, elle bakılır ve uygulamada
-  yalnız "eşiği geçti" bilgisi ile kontrol tarihi tutulur.
+- [Karar, 20 Aralık 2026] Bir atölye beş ölçünün beşini de sağlarsa girer:
+  1. Usta işini orada yapıyor, üretim gözle görülüyor.
+  2. Zanaat geleneksel (bakırcılık, sedefkârlık, kutnu dokuma gibi).
+  3. Ziyaretçi bir şey almadan izleyebiliyor.
+  4. Geçmişi en az 50 yıl: dükkânın kendisi ya da ustadan çırağa geçen
+     aile geleneği. Kuruluş yılı güvenilir kaynaktan doğrulanır.
+  5. Başka platformlarda 5 üzerinden 4.5'in üstünde puan. Puan otomatik
+     çekilmez, elle bakılır; uygulamada yalnız "eşiği geçti" bilgisi ve
+     kontrol tarihi tutulur.
+- [Karar] Atölyenin adı güvenilir bir kaynakta geçmeli: belediye, Kültür
+  Bakanlığı, UNESCO yaşayan miras listeleri ya da bunlara denk bir kaynak.
+- [Karar] Aday listesi Müslüm'e gösterilir; haritaya onun onayıyla girer.
 
 ## OpenStreetMap'ten toplu çekim (18 Aralık 2026)
 
