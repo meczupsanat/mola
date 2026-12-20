@@ -4617,6 +4617,59 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w523880279': UzunHikaye(
+    metin:
+        'Fatih\'te, Fevzipaşa Caddesi\'nin geçtiği hat üzerinde beş yüz yılı aşkın bir cami var: Dülgerzade Camii. Dülgeroğlu Camii diye de biliniyor.\n\n'
+        'Camiyi 1482\'de Dülgerzade Ahmet Şemseddin Efendi yaptırdı. Caminin adı da ondan geliyor.\n\n'
+        'Yapının en ilginç özelliği medresenin caminin altında olması.\n\n'
+        'Kesme taştan yapılan cami yüzyıllar içinde onarılırken değişti; duvarların yalnız bir kısmı eski hâlini koruyor. 1846-1847\'de yapıya bir son cemaat yeri eklendi, çatıya da modern kiremitler kondu.\n\n'
+        'İçeride iki kadınlar mahfili var. Ana kapıdan girince sağdaki merdivenle üst kata çıkılıyor. Üstü kapalı küçük bir avlusu var; avludan aşağı inince abdesthane ve küçük bir mescit daha bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Dülgerzade Camii',
+        'https://tr.wikipedia.org/wiki/D%C3%BClgerzade_Camii',
+      ),
+    ],
+  ),
+  'osm-w111148008': UzunHikaye(
+    metin:
+        'Süleymaniye semtinde, Demirtaş Mahallesi\'ndeki Mehmetpaşa Yokuşu\'nda küçük bir cami var: Katip Şemseddin Camii. Cankurtaran Mescidi diye de biliniyor.\n\n'
+        'Caminin kesin yapım tarihi bilinmiyor. Kim yaptırdığı konusunda da kaynaklar tam anlaşmıyor. Bir görüşe göre camiyi II. Bayezid döneminde Kâtip Şemsüddin yaptırdı; caminin bugünkü adı da bu görüşten geliyor. Bazı kaynaklar ise yapıyı II. Bayezid\'in sır kâtibi Kâtip Kasım\'a bağlıyor.\n\n'
+        'Cami uzun süre harap kaldı. 1982\'de onarılıp yeniden ibadete açıldı.\n\n'
+        'Yapı kâgir ve kiremit kaplı düz bir çatıyla örtülü. Tek şerefeli minaresi tuğladan. İç ve dış duvarları çimento sıvalı, tavanı ahşap. Minberi ve kürsüsü ahşap, mihrabı mermer. Açık son cemaat yerinin çatısı ise dört ahşap sütunun üzerinde duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Katip Şemseddin Camii',
+        'https://tr.wikipedia.org/wiki/Katip_%C5%9Eemseddin_Camii',
+      ),
+    ],
+  ),
+  'osm-w249032274': UzunHikaye(
+    metin:
+        'Taksim\'de tarihî bir Ermeni kilisesi var: Taksim Surp Harutyun Ermeni Kilisesi.\n\n'
+        'Kilisenin ilk ne zaman yapıldığı tam olarak bilinmiyor. Kayıtlara geçen ilk tarih 1846: o yıl kilise yenilendi. 1890\'da ise yıkılma tehlikesi nedeniyle kapatıldı.\n\n'
+        'Bugünkü yapı 1895\'ten kalıyor. İstanbul Ermeni Patriği III. Madteos İzmirliyan döneminde, Hovhannes ve Mıgırdiç Esayan kardeşler kiliseyi kâgir olarak yeniden yaptırdı. Aynı yeniden yapım sırasında Esayan Ermeni Lisesi de inşa edildi.\n\n'
+        'Kaynak, 1915\'ten sonra, kendi ifadesiyle Ermeni Soykırımı\'nın ardından, kilisenin cemaati küçüldü ve ziyaretçi sayısının azaldığını yazıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Harutyun Ermeni Kilisesi (Beyoğlu)',
+        'https://tr.wikipedia.org/wiki/Surp_Harutyun_Ermeni_Kilisesi_%28Beyo%C4%9Flu%29',
+      ),
+    ],
+  ),
+  'osm-w87522379': UzunHikaye(
+    metin:
+        'Fatih\'in Muhsine Hatun Mahallesi\'nde tarihî bir mahalle camisi var: Tavaşi Süleyman Ağa Camii.\n\n'
+        'Caminin banisi Tavaşi Süleyman Ağa. Kaynak, caminin ne zaman yapıldığını ve Süleyman Ağa\'nın hayatını ayrıca anlatmıyor. Kendisi de caminin hazîresine, yani yanındaki küçük mezarlığa gömüldü. Ancak Süleyman Ağa\'nın kabri günümüze ulaşmadı. Cami onun adını taşımaya devam ediyor, mezarının yeri ise kaybolmuş.\n\n'
+        'Yapı kâgir olarak inşa edildi. Tek şerefeli minaresi ahşaptan. Kürsüsü ve mihrabı da ahşap; çatısı kiremitle örtülü.\n\n'
+        'Cami, Vakıflar Genel Müdürlüğü tarafından restorasyona alındı. Çalışmalar tamamlandı ve cami 28 Aralık 2018\'de yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Tavaşi Süleyman Ağa Camii',
+        'https://tr.wikipedia.org/wiki/Tava%C5%9Fi_S%C3%BCleyman_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
