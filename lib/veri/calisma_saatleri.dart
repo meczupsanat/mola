@@ -416,4 +416,123 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Pazartesi kapalı.',
     notEn: 'Closed on Mondays.',
   ),
+  // turkishmuseums.com (Mersin Müzesi): kış (1 ekim-1 nisan) 09.00-17.00, gişe 16.30;
+  // yaz (1 nisan-30 eylül) 09.00-19.00, gişe 18.30. Kapalı gün yazmıyor.
+  'mersin-arkeoloji-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '17:00', sonGiris: '16:30')]),
+    yaz: herGun([Aralik.saat('09:00', '19:00', sonGiris: '18:30')]),
+    yazIlkAy: 4,
+    yazSonAy: 9,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '21 Aralık 2026',
+  ),
+  // turkishmuseums.com: kış (1 kasım-31 mart) 09.00-17.00, gişe 16.30; yaz (1 nisan-1 kasım)
+  // hafta içi 09.00-17.00, cumartesi-pazar 10.00-18.00, gişe 17.30. Pazartesi kapalı.
+  'mersin-deniz-muzesi': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:00', sonGiris: '16:30')],
+      kapaliGunler: {1},
+    ),
+    yaz: {
+      for (final g in [2, 3, 4, 5]) g: [Aralik.saat('09:00', '17:00')],
+      for (final g in [6, 7])
+        g: [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+    },
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi, 1 Ocak ve dinî bayramların ilk günü kapalı.',
+    notEn:
+        'Closed on Mondays, 1 January and the first day of religious holidays.',
+  ),
+  // İBB Kütüphane ve Müzeler: pazartesi hariç her gün 09.00-17.00, gişe 16.30. Yaz ayrımı yok.
+  'tekfur-sarayi-muzesi': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:00', sonGiris: '16:30')],
+      kapaliGunler: {1},
+    ),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'ataturkkitapligi.ibb.gov.tr',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // turkishmuseums.com: yaz ve kış 09.00-17.00, gişe 17.00, pazartesi kapalı.
+  'florya-ataturk-deniz-kosku': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '17:00')], kapaliGunler: {1}),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // visit.istanbul: 09.00-16.00, pazartesi ve resmî tatillerde kapalı.
+  'baris-manco-evi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '16:00')], kapaliGunler: {1}),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'visit.istanbul',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi ve resmî tatillerde kapalı.',
+    notEn: 'Closed on Mondays and public holidays.',
+  ),
+  // turkishmuseums.com: kış (1 ekim-1 nisan) 09.00-18.30, gişe 17.30;
+  // yaz (1 nisan-1 ekim) 09.00-20.00, gişe 19.00. Kapalı gün yazmıyor.
+  'osm-n5113620695': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:30', sonGiris: '17:30')]),
+    yaz: herGun([Aralik.saat('09:00', '20:00', sonGiris: '19:00')]),
+    yazIlkAy: 4,
+    yazSonAy: 9,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '21 Aralık 2026',
+  ),
+  // İBB Kütüphane ve Müzeler: pazartesi hariç her gün 10.00-18.00.
+  'osm-w286321642': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '18:00')], kapaliGunler: {1}),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'ataturkkitapligi.ibb.gov.tr',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // İBB Kütüphane ve Müzeler: salı-pazar 09.00-17.00, pazartesi kapalı, giriş ücretsiz.
+  'osm-w698165879': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '17:00')], kapaliGunler: {1}),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'ibb.gov.tr',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi kapalı. Giriş ücretsiz.',
+    notEn: 'Closed on Mondays. Entry is free.',
+  ),
+  // turkishmuseums.com: salı-cuma 09.00-17.00, cumartesi-pazar 10.00-18.00,
+  // gişe 16.00, pazartesi kapalı.
+  'osm-w498861869': CalismaSaatleri(
+    kis: {
+      for (final g in [2, 3, 4, 5])
+        g: [Aralik.saat('09:00', '17:00', sonGiris: '16:00')],
+      for (final g in [6, 7])
+        g: [Aralik.saat('10:00', '18:00', sonGiris: '16:00')],
+    },
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // Yıldız Sarayı: çarşamba hariç her gün 09.00-17.30 (Milli Saraylar, Eylül 2024 duyurusu).
+  'osm-w324022454': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '17:30')], kapaliGunler: {3}),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'Milli Saraylar duyurusu (Türkiye gazetesi, Eylül 2024)',
+    dogrulandi: '21 Aralık 2026',
+    not: 'Çarşamba kapalı.',
+    notEn: 'Closed on Wednesdays.',
+  ),
 };

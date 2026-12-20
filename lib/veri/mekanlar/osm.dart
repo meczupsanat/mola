@@ -121,6 +121,8 @@ final List<Mekan> osmMekanlari = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'Restorasyon nedeniyle 1 Haziran 2026\'dan beri ziyarete kapalı (turkishmuseums.com).',
   ),
   Mekan(
     id: 'osm-n1352425761',

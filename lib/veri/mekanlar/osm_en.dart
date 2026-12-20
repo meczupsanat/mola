@@ -30,6 +30,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-n1346157990': MekanCevirisi(
     ozet: 'Museum.',
     hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'Closed to visitors for restoration since 1 June 2026 (turkishmuseums.com).',
   ),
   'osm-n1352425761': MekanCevirisi(
     ozet: 'Museum.',
