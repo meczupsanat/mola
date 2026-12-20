@@ -104,7 +104,7 @@ class MapboxYolServisi implements YolServisi {
     if (q.length < 3) return const [];
     final ortak = {
       'q': q,
-      'language': ingilizceMi ? 'en' : 'tr',
+      'language': arapcaMi ? 'ar' : (ingilizceMi ? 'en' : 'tr'),
       'limit': '5',
       if (yakin != null) 'proximity': '${yakin.longitude},${yakin.latitude}',
       'access_token': anahtar,
@@ -138,7 +138,7 @@ class MapboxYolServisi implements YolServisi {
         'geometries': 'geojson',
         'overview': 'full',
         'steps': 'true',
-        'language': ingilizceMi ? 'en' : 'tr',
+        'language': arapcaMi ? 'ar' : (ingilizceMi ? 'en' : 'tr'),
         'access_token': anahtar,
       },
     );

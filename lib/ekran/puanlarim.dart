@@ -346,6 +346,7 @@ class _HaftaKutusu extends StatelessWidget {
 
   static const _gunler = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
   static const _gunlerEn = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  static const _gunlerAr = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
 
   @override
   Widget build(BuildContext context) {
@@ -394,7 +395,9 @@ class _HaftaKutusu extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      ingilizceMi ? _gunlerEn[i] : _gunler[i],
+                      arapcaMi
+                          ? _gunlerAr[i]
+                          : (ingilizceMi ? _gunlerEn[i] : _gunler[i]),
                       style: const TextStyle(
                         color: MolaRenk.metinIkincil,
                         fontSize: 12,

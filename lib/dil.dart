@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'veri/arapca.dart';
+
 /// Uygulamanın dili. Türkçe asıl dildir; telefon başka bir dildeyse ya da
-/// kullanıcı menüden seçerse İngilizce gösterilir.
-enum Dil { tr, en }
+/// kullanıcı menüden seçerse İngilizce ya da Arapça gösterilir. Arapçada
+/// çevrilmemiş metin ve yer hikâyeleri İngilizce kalır.
+enum Dil { tr, en, ar }
 
 class DilAyari extends ValueNotifier<Dil> {
   DilAyari([super.value = Dil.tr]);
@@ -16,11 +19,14 @@ class DilAyari extends ValueNotifier<Dil> {
     try {
       final kayit = (await SharedPreferences.getInstance()).getString(_anahtar);
       final secilen = Dil.values.where((d) => d.name == kayit).firstOrNull;
+      final cihazDili = PlatformDispatcher.instance.locale.languageCode;
       value =
           secilen ??
-          (PlatformDispatcher.instance.locale.languageCode == 'tr'
-              ? Dil.tr
-              : Dil.en);
+          switch (cihazDili) {
+            'tr' => Dil.tr,
+            'ar' => Dil.ar,
+            _ => Dil.en,
+          };
     } catch (_) {}
   }
 
@@ -36,10 +42,46 @@ class DilAyari extends ValueNotifier<Dil> {
 /// Uygulamanın tek dil ayarı.
 final dilAyari = DilAyari();
 
-bool get ingilizceMi => dilAyari.value == Dil.en;
+/// Türkçe dışındaki her dil. Arapçada çevirisi olmayan içerik (yer
+/// hikâyeleri, kaynaklar) İngilizce gösterilir.
+bool get ingilizceMi => dilAyari.value != Dil.tr;
 
-/// Ekrandaki bir metnin Türkçesi ve İngilizcesi.
-String dil(String turkce, String ingilizce) => ingilizceMi ? ingilizce : turkce;
+/// Uygulama Arapça; ekran sağdan sola akar.
+bool get arapcaMi => dilAyari.value == Dil.ar;
+
+/// Ekrandaki bir metnin Türkçesi ve İngilizcesi. Arapçada önce çeviri
+/// tablosuna, sonra şablonlara bakılır; bulunamazsa İngilizce gösterilir.
+String dil(String turkce, String ingilizce) {
+  if (dilAyari.value == Dil.tr) return turkce;
+  if (dilAyari.value == Dil.en) return ingilizce;
+  return arapcaMetinler[turkce] ?? arapcaSablondan(turkce) ?? ingilizce;
+}
+
+final List<(RegExp, String)> _sablonlar = [
+  for (final e in arapcaSablonlar.entries)
+    (
+      RegExp(
+        '^${e.key.split(RegExp(r'\{\d\}')).map(RegExp.escape).join('(.*?)')}\$',
+        dotAll: true,
+      ),
+      e.value,
+    ),
+]..sort((a, b) => b.$1.pattern.length.compareTo(a.$1.pattern.length));
+
+/// Değişken içeren bir Türkçe metni Arapça şablona yerleştirir. Türkçe
+/// şablonda yer tutucular hep {0}, {1}… sırasıyla geçer.
+String? arapcaSablondan(String turkce) {
+  for (final (desen, arapca) in _sablonlar) {
+    final m = desen.firstMatch(turkce);
+    if (m == null) continue;
+    var sonuc = arapca;
+    for (var i = 0; i < m.groupCount; i++) {
+      sonuc = sonuc.replaceAll('{$i}', m.group(i + 1)!);
+    }
+    return sonuc;
+  }
+  return null;
+}
 
 /// İngilizce sayı + ad: "1 place", "3 places". Türkçede ad hep tekildir.
 String sayili(int n, String tekil, [String? cogul]) =>

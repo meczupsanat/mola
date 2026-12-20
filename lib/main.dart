@@ -194,6 +194,11 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       title: 'MOLA',
       debugShowCheckedModeBanner: false,
       theme: molaTemasi(),
+      // Arapçada ekran sağdan sola akar.
+      builder: (context, child) => Directionality(
+        textDirection: arapcaMi ? TextDirection.rtl : TextDirection.ltr,
+        child: child ?? const SizedBox.shrink(),
+      ),
       // Tanıtım, haritanın konum ve bildirim izni istemesinden önce gelir.
       home: switch (_tanitimGoruldu) {
         null => const Scaffold(),

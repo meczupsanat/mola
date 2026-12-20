@@ -1,0 +1,44 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mola/dil.dart';
+import 'package:mola/veri/arapca.dart';
+
+void main() {
+  tearDown(() => dilAyari.value = Dil.tr);
+
+  test('Arapçada sabit metin tablodan gelir', () {
+    dilAyari.value = Dil.ar;
+    expect(dil('Kaydet', 'Save'), 'حفظ');
+    expect(arapcaMi, isTrue);
+    expect(ingilizceMi, isTrue, reason: 'yer hikâyeleri İngilizce gösterilir');
+  });
+
+  test('Arapçada değişkenli metin şablona yerleşir', () {
+    dilAyari.value = Dil.ar;
+    expect(dil('${12} puan', '12 points'), '12 نقطة');
+    expect(
+      dil('Son giriş 16:30, ${20} dk kaldı', 'Last entry 16:30'),
+      'آخر دخول 16:30، بقي 20 دقيقة',
+    );
+  });
+
+  test('Çevirisi olmayan metin İngilizce kalır', () {
+    dilAyari.value = Dil.ar;
+    expect(dil('Böyle bir metin yok', 'No such text'), 'No such text');
+  });
+
+  test('Türkçe ve İngilizce değişmez', () {
+    expect(dil('Kaydet', 'Save'), 'Kaydet');
+    dilAyari.value = Dil.en;
+    expect(dil('Kaydet', 'Save'), 'Save');
+    expect(arapcaMi, isFalse);
+  });
+
+  test('şablonlarda Türkçe ve Arapça yer tutucular aynı', () {
+    final yer = RegExp(r'\{\d\}');
+    for (final e in arapcaSablonlar.entries) {
+      final tr = yer.allMatches(e.key).map((m) => m[0]).toSet();
+      final ar = yer.allMatches(e.value).map((m) => m[0]).toSet();
+      expect(ar, tr, reason: e.key);
+    }
+  });
+}

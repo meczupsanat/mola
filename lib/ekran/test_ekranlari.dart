@@ -225,6 +225,32 @@ class GeriBildirimBolumu extends StatelessWidget {
 }
 
 /// Üst şeritteki menü: test notları, eksik yer, gizlilik, tanıtım.
+/// Uygulamanın dilini seçtirir. Her dil kendi adıyla yazılır.
+Future<void> _dilSec(BuildContext context) => showModalBottomSheet<void>(
+  context: context,
+  builder: (ctx) => SafeArea(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (d, ad) in [
+          (Dil.tr, 'Türkçe'),
+          (Dil.en, 'English'),
+          (Dil.ar, 'العربية'),
+        ])
+          ListTile(
+            key: ValueKey('dil-${d.name}'),
+            title: Text(ad),
+            trailing: dilAyari.value == d ? const Icon(Icons.check) : null,
+            onTap: () {
+              Navigator.of(ctx).pop();
+              dilAyari.sec(d);
+            },
+          ),
+      ],
+    ),
+  ),
+);
+
 Future<void> menuAc(
   BuildContext context, {
   required TestNotlari testNotlari,
@@ -441,15 +467,15 @@ Future<void> menuAc(
             ListTile(
               key: const ValueKey('menu-dil'),
               leading: const Icon(Icons.translate),
-              title: Text(ingilizceMi ? 'Türkçe' : 'English'),
-              subtitle: Text(
-                ingilizceMi
-                    ? 'Uygulamayı Türkçe kullan'
-                    : 'Use MOLA in English',
-              ),
+              title: Text(dil('Dil', 'Language')),
+              subtitle: Text(switch (dilAyari.value) {
+                Dil.tr => 'Türkçe',
+                Dil.en => 'English',
+                Dil.ar => 'العربية',
+              }),
               onTap: () {
                 Navigator.of(ctx).pop();
-                dilAyari.sec(ingilizceMi ? Dil.tr : Dil.en);
+                _dilSec(context);
               },
             ),
             ListTile(

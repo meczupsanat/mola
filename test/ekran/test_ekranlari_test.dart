@@ -213,7 +213,9 @@ void main() {
     expect(n.bildirimler.single.not, 'Artık zincir mağaza');
   });
 
-  testWidgets('menüden İngilizceye ve geri Türkçeye geçilir', (tester) async {
+  testWidgets('menüden İngilizceye, Arapçaya ve geri Türkçeye geçilir', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     addTearDown(() => dilAyari.value = Dil.tr);
     tester.view.physicalSize = const Size(1200, 2000);
@@ -232,22 +234,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Filtre'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
-    expect(find.text('English'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('menu-dil')));
-    await tester.pumpAndSettle();
+    Future<void> sec(Dil d) async {
+      await tester.tap(find.byKey(const ValueKey('menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('menu-dil')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ValueKey('dil-${d.name}')));
+      await tester.pumpAndSettle();
+    }
+
+    await sec(Dil.en);
     expect(ingilizceMi, isTrue);
     expect(find.text('Filter'), findsOneWidget);
     expect(find.textContaining('Around me'), findsOneWidget);
     expect((await SharedPreferences.getInstance()).getString('mola.dil'), 'en');
 
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
-    expect(find.text('Privacy'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('menu-dil')));
-    await tester.pumpAndSettle();
+    await sec(Dil.ar);
+    expect(arapcaMi, isTrue);
+    expect(find.text('تصفية'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.text('تصفية'))),
+      TextDirection.rtl,
+    );
+
+    await sec(Dil.tr);
     expect(find.text('Filtre'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.text('Filtre'))),
+      TextDirection.ltr,
+    );
   });
 
   testWidgets('ilk açılışta tanıtım bir kez gösterilir, sonra harita gelir', (
