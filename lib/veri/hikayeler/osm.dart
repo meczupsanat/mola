@@ -4806,6 +4806,61 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w330779839': UzunHikaye(
+    metin:
+        'Fatih\'te, Mevlanakapı semtinde, Kalburcu Mehmed Çeşmesi Sokağı\'nda küçük bir mahalle camisi var: Çivizade Camii.\n\n'
+        'Sokağın adı ile caminin içindeki bir mezar birbirine bağlı. Caminin sağında Kalburcu Mehmed Efendi\'nin kabri var; sokağa adını veren çeşme de onun adını taşıyor.\n\n'
+        'Cami dikdörtgen planlı, kâgir bir yapı; minaresi tuğladan. Avluya iki kapıdan giriliyor. Kıble tarafındaki kapıdan girince bir sundurma ve ona bitişik bir çeşme karşılıyor.\n\n'
+        'İçeride son cemaat yeri kapalı ve camekânlı. İç kapıdan girince kürsü, klasik düzende sol köşede duruyor. Sağda ve solda müezzin mahfili, parmaklıklı bir setle ayrılmış.\n\n'
+        'Kaynağa göre burası kurban kesim yerlerinden biri; son cemaat yerinin kapısının karşısında da bir Kur\'an kursu binası var. Caminin duvarı alçak, üstü parmaklıklı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Çivizade Camii',
+        'https://tr.wikipedia.org/wiki/%C3%87ivizade_Camii',
+      ),
+    ],
+  ),
+  'osm-w309924610': UzunHikaye(
+    metin:
+        'Mersin\'de, Atatürk Parkı\'nın kuzeydoğu köşesinde, havuzun ortasında bir yapı var: Mersin Kongre ve Sergi Merkezi. Mersin Kongre ve Sergi Sarayı diye de anılıyor.\n\n'
+        'Merkez, bir havuzun içinde yapay bir ada gibi tasarlandı. Binanın oturduğu alan 3160 metrekare; ama havuz, otopark ve diğer açık alanlarla birlikte çok daha geniş bir alanı kaplıyor.\n\n'
+        'Merkez 2005 ile 2008 arasında yapıldı ve Mersin Belediyesi\'ne ait. Baş mimarı Celal Abdi Güzer.\n\n'
+        'İçeride üç konferans salonu var. En büyüğü 1000 kişilik. Yani 2008\'den beri, yaklaşık on sekiz yıldır şehrin kongre ve sergi binası. Kaynak, burada hangi etkinliklerin yapıldığını ayrıca anlatmıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Mersin Congress and Exhibition Center',
+        'https://en.wikipedia.org/wiki/Mersin_Congress_and_Exhibition_Center',
+      ),
+    ],
+  ),
+  'osm-w314676669': UzunHikaye(
+    metin:
+        'Fatih\'te, Atatürk Bulvarı\'nın kenarında, yolun seviyesinin altında kalmış bir cami var: Şepsefa Hatun Camii.\n\n'
+        'Cami 1787\'de yapıldı. Banisi, Sultan I. Abdülhamid\'in eşi Fatma Şepsefa Hatun. Şepsefa Hatun camiyi, oğlu Şehzade Mehmed\'in hatırası için yaptırdı.\n\n'
+        'Şepsefa Hatun da kendi yaptırdığı caminin bahçesinde, parmaklıkla çevrili bir mezarda yatıyor.\n\n'
+        'Cami tek başına düşünülmemişti. Yanındaki sıbyan mektebiyle ve çeşmeleriyle birlikte bir külliye olarak tasarlandı. Ama çeşmeler, yol çalışmaları sırasında eski yerlerinden kaldırıldı.\n\n'
+        'Yol çalışmalarının bıraktığı bir iz daha var. Cami aslında yüksek bir set üzerine oturtulmuştu. Yol çalışmalarından sonra ise cadde seviyesinin altında kaldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Şepsefa Hatun Camii',
+        'https://tr.wikipedia.org/wiki/%C5%9Eepsefa_Hatun_Camii',
+      ),
+    ],
+  ),
+  'osm-w111861701': UzunHikaye(
+    metin:
+        'Fatih\'in Şehsuvar Bey Mahallesi\'nde, bir başçavuşun adını taşıyan bir cami var: Behram Çavuş Camii.\n\n'
+        'Camiyi 1595-96\'da Başçavuş Behram Ağa yaptırdı. Behram Çavuş\'un kabri hâlâ caminin hazîresinde, yani yanındaki küçük mezarlıkta.\n\n'
+        'Ama bugün gördüğün yapı ilk cami değil. Hocapaşa Yangını\'nda cami tamamen yandı. Onu yeniden yaptıran Mısır Hidivi Mustafa Tevfik Paşa, camiyi 1881\'de yeniden inşa ettirdi. Yani 16. yüzyılda bir başçavuşun yaptırdığı cami, yaklaşık üç yüz yıl sonra bir Mısır hidivinin desteğiyle yeniden yapıldı.\n\n'
+        'Cami son olarak 1957\'de onarıldı.\n\n'
+        'İçerideki hat levhalarının bir bölümü, Hattat Sami Efendi\'nin elinden çıkma. Yapı taş ve tuğladan; tavanı ahşap kaplı, çatısı kiremitle örtülü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Behram Çavuş Camii',
+        'https://tr.wikipedia.org/wiki/Behram_%C3%87avu%C5%9F_Camii',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
