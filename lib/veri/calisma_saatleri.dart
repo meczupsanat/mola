@@ -167,14 +167,18 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Salı kapalı.',
     notEn: 'Closed on Tuesdays.',
   ),
-  // Millî Saraylar İdaresi: gişeler 13 Ekim 2026'dan beri 17.00'de
-  // kapanıyor (alomaliye.com, 7 Ekim 2026). Kapanış saati resmî kaynakta yok.
+  // millisaraylar.gov.tr Lokasyon/2: 09.00-17.30, gişe 17.00, salı kapalı;
+  // yılbaşı ve Ramazan Bayramı 1. günü kapalı, Kurban Bayramı açık.
   'topkapi-sarayi': CalismaSaatleri(
-    kis: herGun([Aralik.saat('09:00', '17:00')], kapaliGunler: {2}),
-    kaynak: _google,
-    dogrulandi: '18 Aralık 2026',
-    not: 'Salı kapalı.',
-    notEn: 'Closed on Tuesdays.',
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {2},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Salı, yılbaşı ve Ramazan Bayramı\'nın ilk günü kapalı.',
+    notEn:
+        'Closed on Tuesdays, New Year\'s Day and the first day of Eid al-Fitr.',
   ),
   'kapalicarsi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '19:00')], kapaliGunler: {7}),
@@ -213,4 +217,203 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       not: 'Açık alan, her saat görülebilir.',
       notEn: 'Open space, can be seen at any hour.',
     ),
+  // millisaraylar.gov.tr Lokasyon/4: 09.00-17.30, gişe 17.00, Pazartesi kapalı.
+  'osm-w61736367': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays. Closed on New Year\'s Day and the first day of both Eids.',
+  ),
+  // millisaraylar.gov.tr Lokasyon/6: 09.00-17.30, gişe 17.00, Pazartesi kapalı.
+  'osm-w230687140': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays. Closed on New Year\'s Day and the first day of both Eids.',
+  ),
+  // millisaraylar.gov.tr Lokasyon/7: 09.00-17.30, gişe 17.00, Pazartesi kapalı.
+  'osm-w312484207': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays. Closed on New Year\'s Day and the first day of both Eids.',
+  ),
+  // millisaraylar.gov.tr Lokasyon/10: 09.00-17.30, gişe 17.00, Pazartesi kapalı.
+  'osm-w48733129': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays. Closed on New Year\'s Day and the first day of both Eids.',
+  ),
+  // millisaraylar.gov.tr Lokasyon/11: 09.00-17.30, gişe 17.00, Pazartesi kapalı.
+  'osm-w175523076': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays. Closed on New Year\'s Day and the first day of both Eids.',
+  ),
+  // millisaraylar.gov.tr Lokasyon/15: 09.00-17.30, gişe 17.00, Pazartesi kapalı.
+  'osm-n6180706492': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays. Closed on New Year\'s Day and the first day of both Eids.',
+  ),
+  // muze.gov.tr GLT01 (sayfanın 27 Ekim 2026 kopyası): 09.00-18.30, gişe 17.30,
+  // pazartesi kapalı. Yaz saati sayfada yok.
+  'osm-w165718178': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '18:30', sonGiris: '17:30')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'muze.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    yazBilinmiyor: true,
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // muze.gov.tr MOZ01: 09.00-19.00, gişe 18.30, kapalı gün yazılmamış.
+  // Yaz saati sayfada yok.
+  'osm-w1153966162': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '19:00', sonGiris: '18:30')]),
+    kaynak: 'muze.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    yazBilinmiyor: true,
+  ),
+  // muze.gov.tr HIS01: 09.00-17.00, gişe 16.00, pazartesi kapalı.
+  // Yaz saati sayfada yok.
+  'osm-r7318154': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:00', sonGiris: '16:00')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'muze.gov.tr',
+    dogrulandi: '20 Aralık 2026',
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    yazBilinmiyor: true,
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // peramuzesi.org.tr/ziyaret: salı-cumartesi 10.00-19.00, cuma 10.00-22.00,
+  // pazar 12.00-18.00; pazartesi, 1 ocak ve bayramların ilk günü kapalı.
+  'osm-w112676117': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:00', '19:00')],
+      3: [Aralik.saat('10:00', '19:00')],
+      4: [Aralik.saat('10:00', '19:00')],
+      5: [Aralik.saat('10:00', '22:00')],
+      6: [Aralik.saat('10:00', '19:00')],
+      7: [Aralik.saat('12:00', '18:00')],
+    },
+    kaynak: 'peramuzesi.org.tr',
+    dogrulandi: '20 Aralık 2026',
+    not:
+        'Pazartesi, 1 Ocak ve Ramazan ile Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays, 1 January and the first day of both Eids.',
+  ),
+  // sakipsabancimuzesi.org/ziyaret: salı-pazar 10.00-18.00, bilet satışı
+  // kapanıştan 30 dk önce biter; pazartesi, 1 ocak ve bayramların ilk günü kapalı.
+  'osm-n554083364': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'sakipsabancimuzesi.org',
+    dogrulandi: '20 Aralık 2026',
+    not:
+        'Pazartesi, 1 Ocak ve Ramazan ile Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays, 1 January and the first day of both Eids.',
+  ),
+  // masumiyetmuzesi.org: salı-pazar 10.00-18.00, son giriş 17.30;
+  // pazartesi, 1 ocak ve bayramların ilk günü kapalı.
+  'osm-n3279398393': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
+      kapaliGunler: {1},
+    ),
+    kaynak: 'masumiyetmuzesi.org',
+    dogrulandi: '20 Aralık 2026',
+    not:
+        'Pazartesi, 1 Ocak ve Ramazan ile Kurban Bayramı\'nın ilk günü kapalı.',
+    notEn: 'Closed on Mondays, 1 January and the first day of both Eids.',
+  ),
+  // sadberkhanimmuzesi.org.tr/en/visit: 10.00-17.00; çarşamba, 1 ocak ve
+  // bayramların ilk günü kapalı.
+  'osm-w1112132469': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '17:00')], kapaliGunler: {3}),
+    kaynak: 'sadberkhanimmuzesi.org.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Çarşamba, 1 Ocak ve bayramların ilk günü kapalı.',
+    notEn: 'Closed on Wednesdays, 1 January and the first day of religious holidays.',
+  ),
+  // rhm.org.tr/ziyaret: haftanın her günü 09.00-18.00; dinî bayramların
+  // birinci günü ve 1 ocak kapalı.
+  'osm-n5081442512': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')]),
+    kaynak: 'rhm.org.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: '1 Ocak ve dinî bayramların ilk günü kapalı.',
+    notEn: 'Closed on 1 January and the first day of religious holidays.',
+  ),
+  // panoramikmuze.com/Home/Ziyaret: pazartesi hariç her gün 08.30-16.30.
+  'osm-w1153649968': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '16:30')], kapaliGunler: {1}),
+    kaynak: 'panoramikmuze.com',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // miniaturk.com.tr/Home/Ziyaret: pazartesi hariç her gün 10.00-18.00.
+  'osm-n1352425761': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '18:00')], kapaliGunler: {1}),
+    kaynak: 'miniaturk.com.tr',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // istanbuloyuncakmuzesi.com: pazartesi hariç hafta içi 10.00-18.00,
+  // hafta sonu 10.00-18.30.
+  'osm-w573564519': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:00', '18:00')],
+      3: [Aralik.saat('10:00', '18:00')],
+      4: [Aralik.saat('10:00', '18:00')],
+      5: [Aralik.saat('10:00', '18:00')],
+      6: [Aralik.saat('10:00', '18:30')],
+      7: [Aralik.saat('10:00', '18:30')],
+    },
+    kaynak: 'istanbuloyuncakmuzesi.com',
+    dogrulandi: '20 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
 };
