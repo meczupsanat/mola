@@ -84,6 +84,12 @@ simgesi, rengi ve filtresi var.
 - [Karar] Atölyenin adı güvenilir bir kaynakta geçmeli: belediye, Kültür
   Bakanlığı, UNESCO yaşayan miras listeleri ya da bunlara denk bir kaynak.
 - [Karar] Aday listesi Müslüm'e gösterilir; haritaya onun onayıyla girer.
+- [Karar, 21 Aralık 2026] Zanaat atölyelerinde ölçüler genel olarak
+  esnetilebilir. Müslüm'ün sözü: "Bu konuda kriterlerimizi biraz esnetmenin
+  zararı yok bence." Konum yine güvenilir bir kaynaktan gelmeli; konumu
+  belli olmayan atölyeye pin konmaz.
+- [Karar, 21 Aralık 2026] Haritaya giren ilk iki merkez: Caferağa Medresesi
+  ve İstanbul El Sanatları Çarşısı (OpenStreetMap zanaat kayıtlarından).
 
 ## OpenStreetMap'ten toplu çekim (18 Aralık 2026)
 

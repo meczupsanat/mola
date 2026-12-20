@@ -12,6 +12,16 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
 };
 
 const Map<String, MekanCevirisi> _elleCevirileri = {
+  'caferaga-medresesi': MekanCevirisi(
+    ozet: 'A madrasa built by Mimar Sinan in 1559; a centre for traditional crafts since 1989.',
+    hikaye: 'Mimar Sinan built it in 1559 for Cafer Ağa during the reign of Suleiman the Magnificent. In 1989 the Foundation for the Service of Turkish Culture turned it into a crafts centre. In the old madrasa rooms and garden, crafts such as calligraphy, ceramics and jewellery are taught, made and sold. Its courtyard also has a restaurant serving Turkish dishes.',
+    not: 'Opening hours are unverified. The source does not say whether visitors may watch the craftspeople.',
+  ),
+  'istanbul-el-sanatlari-carsisi': MekanCevirisi(
+    ozet: 'A bazaar in the Cedid Mehmed Efendi Madrasa, with a different traditional art practised in each room.',
+    hikaye: 'The Turkish Touring and Automobile Association restored the Cedid Mehmed Efendi Madrasa in Sultanahmet; since 1987 it has been open to visitors as the area\'s culture and art centre. A different art is practised in each room: calligraphy, illumination, paper marbling, tiles, paper filigree, fabric painting, Turkish art dolls and porcelain painting are among them.',
+    not: 'Opening hours are unverified. The source does not say whether visitors may watch the craftspeople.',
+  ),
   'gaziantep-kalesi': MekanCevirisi(
     ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
     hikaye: 'The castle stands on the mound that was the city\'s oldest settlement. Today\'s structure carries repairs and additions from many periods. Part of its walls was damaged in the earthquake of 6 February 2023.',
