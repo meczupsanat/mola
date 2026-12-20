@@ -2660,4 +2660,404 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Grove.',
     hikaye: 'Grove. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
+  'osm-n1055512571': MekanCevirisi(
+    ozet: 'A city gate dating from 450.',
+    hikaye: 'A city gate dating from 450. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n1652694014': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n2201720559': MekanCevirisi(
+    ozet: 'Castle.',
+    hikaye: 'Castle. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n2446513068': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n2517658756': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n2575834483': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n2585168071': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n4363666187': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n4651286997': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n4889905029': MekanCevirisi(
+    ozet: 'Fountain.',
+    hikaye: 'Fountain. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5110342142': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5112750009': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5113592202': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5113620677': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5115935414': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5586475050': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n5787843345': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n6190558860': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n6822252690': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n8615572144': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n9431350551': MekanCevirisi(
+    ozet: 'A fountain dating from 1844.',
+    hikaye: 'A fountain dating from 1844. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n10735111735': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13084855507': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13084855510': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13094040818': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13357454623': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13357454624': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13357454659': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13615790287': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13742016151': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13742069145': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13742073538': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n14007018311': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n14065280608': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n14168543801': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w23261412': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w23261483': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w23273457': MekanCevirisi(
+    ozet: 'City wall.',
+    hikaye: 'City wall. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w23276325': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w32396154': MekanCevirisi(
+    ozet: 'A historic building dating from 1450.',
+    hikaye: 'A historic building dating from 1450. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w149049165': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w177970923': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w201822204': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w223916821': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w224812590': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w224813106': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w224813107': MekanCevirisi(
+    ozet: 'Aqueduct. Architect: Mimar Sinan.',
+    hikaye: 'Aqueduct. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w226765777': MekanCevirisi(
+    ozet: 'A aqueduct dating from 1564. Architect: Mimar Sinan.',
+    hikaye: 'A aqueduct dating from 1564. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w233685826': MekanCevirisi(
+    ozet: 'Aqueduct. Architect: Mimar Sinan.',
+    hikaye: 'Aqueduct. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w236297825': MekanCevirisi(
+    ozet: 'Aqueduct. Architect: Mimar Sinan.',
+    hikaye: 'Aqueduct. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w236297826': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w237615662': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w329233138': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w329233152': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w329233495': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w331050716': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w335364925': MekanCevirisi(
+    ozet: 'A city gate dating from 1478.',
+    hikaye: 'A city gate dating from 1478. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w335402649': MekanCevirisi(
+    ozet: 'A historic building dating from 1450.',
+    hikaye: 'A historic building dating from 1450. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w438658753': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w509838983': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w519572403': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w586013144': MekanCevirisi(
+    ozet: 'A historic building dating from 1856.',
+    hikaye: 'A historic building dating from 1856. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w662138951': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w708327980': MekanCevirisi(
+    ozet: 'City wall.',
+    hikaye: 'City wall. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w882200685': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w936748766': MekanCevirisi(
+    ozet: 'A monument dating from 1092.',
+    hikaye: 'A monument dating from 1092. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w967006753': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w967006757': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w967006758': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w967006761': MekanCevirisi(
+    ozet: 'Aqueduct. Architect: Mimar Sinan.',
+    hikaye: 'Aqueduct. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w975228332': MekanCevirisi(
+    ozet: 'Aqueduct. Architect: Mimar Sinan.',
+    hikaye: 'Aqueduct. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1028142345': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1059942296': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1075801479': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1184851395': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1193101391': MekanCevirisi(
+    ozet: 'Castle.',
+    hikaye: 'Castle. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1248890696': MekanCevirisi(
+    ozet: 'Aqueduct.',
+    hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1271934199': MekanCevirisi(
+    ozet: 'A historic building dating from 1856.',
+    hikaye: 'A historic building dating from 1856. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1272160893': MekanCevirisi(
+    ozet: 'City gate.',
+    hikaye: 'City gate. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1291215947': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1317516482': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1327389168': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1374054548': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1415337774': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1416699707': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1423624915': MekanCevirisi(
+    ozet: 'A historic building dating from 1856.',
+    hikaye: 'A historic building dating from 1856. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1423624916': MekanCevirisi(
+    ozet: 'A historic building dating from 1856.',
+    hikaye: 'A historic building dating from 1856. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1558498240': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1564829862': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1569362821': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w91842981': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w92193988': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w1377268240': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n3153791089': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n8104631808': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n8104631809': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n8104631810': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n8104631812': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n9929929918': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w751134006': MekanCevirisi(
+    ozet: 'Archaeological site.',
+    hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
 };
