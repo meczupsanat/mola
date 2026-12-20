@@ -5120,6 +5120,38 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n278101742': UzunHikaye(
+    metin:
+        'Üsküdar\'da, dört yüz yılı aşkın geçmişi olan bir Ermeni kilisesi var: Surp Garabet Kilisesi.\n\n'
+        'Kilisenin tam yapım tarihi bilinmiyor, ama 1593\'ten önce yapıldığı biliniyor. Kaynak, kiliseyi kimin yaptırdığını söylemiyor. Sonra 1617\'de ve 1727\'de yenilendi. 1844\'te bir kez daha onarıldı.\n\n'
+        '1887\'de çıkan bir yangında kilise kül oldu. Bir yıl sonra, 1888\'de kilise bu kez kâgir olarak yeniden inşa edildi. Yani bugünkü kâgir yapı yaklaşık 140 yıllık.\n\n'
+        'Kilise 2006\'da yeniden onarıldı ve İstanbul Ermeni Patriği II. Mesrob tarafından ibadete açıldı.\n\n'
+        'Yapı 4 Ağustos 1983\'te birinci derece kentsel sit alanı olarak tescil edildi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Garabet Kilisesi (Üsküdar)',
+        'https://tr.wikipedia.org/wiki/Surp_Garabet_Kilisesi_%28%C3%9Csk%C3%BCdar%29',
+      ),
+    ],
+  ),
+  'osm-w1178529513': UzunHikaye(
+    metin:
+        'Mersin\'in Mezitli ilçesinde, Toros Dağları\'nın güney yamaçlarında, bir doğa parkı var: Kuyuluk Tabiat Parkı.\n\n'
+        'Park, Fındıkpınarı yolunun üzerinde; Mersin\'e uzaklığı yalnızca 25 kilometre.\n\n'
+        'Alan önce, 1984\'te piknik alanı ilan edildi. 2011\'de ise tabiat parkı statüsüne yükseltildi.\n\n'
+        'Parkın büyüklüğü konusunda kaynaklar birbirini tutmuyor. Türkçe kaynak alanı 1983 hektar olarak verirken, İngilizce kaynak 19,83 hektar diyor. Aradaki fark yüz kat; bu yüzden kesin büyüklüğü resmî kaynaktan doğrulamak gerekiyor.\n\n'
+        'Bitki örtüsü konusunda ise iki kaynak da aynı şeyi söylüyor. Parkın çevresi kızılçam ormanları (Pinus brutia) ve Akdeniz\'e özgü maki bitkileriyle kaplı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kuyuluk Tabiat Parkı',
+        'https://tr.wikipedia.org/wiki/Kuyuluk_Tabiat_Park%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Kuyuluk Nature Park',
+        'https://en.wikipedia.org/wiki/Kuyuluk_Nature_Park',
+      ),
+    ],
+  ),
   'osm-w237833983': UzunHikaye(
     metin:
         'Üsküdar sahilinde, denizin hemen kıyısında, Mimar Sinan\'ın İstanbul\'daki en küçük eserlerinden biri duruyor: Şemsi Paşa Camii. Halk ona Kuşkonmaz Camii der.\n\n'
