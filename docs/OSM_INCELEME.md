@@ -126,36 +126,7 @@ Kültür Kriteri'nden ve 4.5 puan kontrolünden geçmeden haritaya girmez.
 100 yer haritaya alındı; 21 kayıt çıkarıldı (seyir noktası diye işaretlenmiş
 fotoğraf ve tur noktaları, eczane, Madame Tussauds, müdürlük binası, yanındaki
 camiyle aynı kişinin ikinci kaydı, aynı kapının ya da surun ikinci kaydı).
-Müslüm'e sorulacak 31 kayıt:
-
-- Istanbul: Ancient Roman Ruins (kalıntı, 4 puan)
-- Istanbul: Süvari Birliği Nalbanthanesi (tabya, 4 puan)
-- Istanbul: Kuş Gözlemevi (seyir noktası, 1 puan)
-- Istanbul: Balıklı Havuz (kalıntı, 4 puan)
-- Istanbul: Eski Hamam (kalıntı, 4 puan)
-- Istanbul: Abu Ayb Al Ansari (türbe, 5 puan)
-- Istanbul: Sırrı Süreyya Önder (türbe, 4 puan)
-- Istanbul: Tower of Cannon (kalıntı, 4 puan)
-- Istanbul: Legacy Ottoman Hotel (tarihî yapı, 5 puan)
-- Istanbul: Eski Tekel Fabrikası (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Korugan (kalıntı, 4 puan)
-- Istanbul: Arkeopark (ören yeri, 4 puan)
-- Mersin: Ada 38 (türbe, 4 puan)
-- Mersin: Ada 36 (türbe, 4 puan)
-- Mersin: Ada 35 (türbe, 4 puan)
-- Mersin: Ada 37 (türbe, 4 puan)
-- Mersin: Ada 24 (türbe, 4 puan)
+21 Aralık 2026, Müslüm'ün kararı: 4. Vakıf Han, Eyüp Sultan Türbesi, Eski
+Tekel Fabrikası, Süvari Birliği Nalbanthanesi ve Kuş Gözlemevi haritaya alındı;
+15 korugan, Mersin'deki adsız 5 kayıt, adı genel 4 kalıntı, Tower of Cannon ve
+Sırrı Süreyya Önder'in kabri çıkarıldı. Bu liste bitti.

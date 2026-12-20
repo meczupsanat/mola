@@ -3060,4 +3060,24 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Archaeological site.',
     hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
+  'osm-n3842144057': MekanCevirisi(
+    ozet: 'Fortification.',
+    hikaye: 'Fortification. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n10116691429': MekanCevirisi(
+    ozet: 'Viewpoint.',
+    hikaye: 'Viewpoint. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-n13741907997': MekanCevirisi(
+    ozet: 'Tomb.',
+    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w61671158': MekanCevirisi(
+    ozet: 'Historic building. Architect: Ahmed Kemaleddin.',
+    hikaye: 'Historic building. Architect: Ahmed Kemaleddin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
+  'osm-w444944498': MekanCevirisi(
+    ozet: 'Ruin.',
+    hikaye: 'Ruin. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+  ),
 };
