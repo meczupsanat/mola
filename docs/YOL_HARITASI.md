@@ -83,6 +83,8 @@ Sonraya kalanlar:
 - ✓ Üç mola (19 Aralık), ekrana düğme koymadan: yürüyüş molası (saatlik haber ve puan); keşif akışı (keşif puanından sonra ekranda sıradaki, farklı türden yakın yer); dinlenme molası (durmadan 3 km ya da 90 dakika yürüyene bir kez yakındaki açık lokanta, kafe ya da park; 15 dakika oturmak sayacı sıfırlar).
 - ✓ Gün sonu özeti, seri ve şehir defteri (19 Aralık): akşam 21.00'de o gün hareket olduysa tek özet; haftada 5 gün cezasız seri (en az 2 km ya da bir yer gezilen gün), Puanlarım'da yedi gün; şehir sayfasındaki günlük "Şehir defterim" oldu: kaç yerin gezildiği ve yerinde dinlenen hikâyeler.
 - ✓ Kişiye ve güne göre öneri (19 Aralık): keşif puanı alınan türler iki kat öne çıkar; yağmurda ya da sert rüzgârda kapalı yerler, güzel havada açık hava önce; özel günlerde bağlı yer ilk sırada ve bildirim o günle açılır (Gaziantep 25 Aralık, Mersin 3 Ocak, İstanbul 6 Ekim; kaynaklar lib/veri/ozel_gunler.dart'ta); gün batımından önceki bir saatte seyir noktaları öne çıkar (gün batımı telefonda hesaplanır).
+- ✓ Uygulama simgesi (21 Aralık): pin ve ona varan patika, altın geçişli. Asıl logo dışarıda yapılacak (Müslüm).
+- Sonraya: penceresi değişen logo. Ana ekran simgesi ülkeye göre, uygulama içi pencere şehre ve özel güne göre değişir (Müslüm, 21 Aralık; ayrıntı docs/logo/README.md).
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü
