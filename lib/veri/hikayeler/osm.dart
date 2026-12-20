@@ -4670,6 +4670,60 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w588282831': UzunHikaye(
+    metin:
+        'Üsküdar\'da, üç yüz yılı aşkın geçmişi olan bir Ermeni kilisesi var: Surp Haç Kilisesi.\n\n'
+        'Semtteki ilk kilise 1689\'da yapıldı. 1727\'de Ermeni Patriği IX. Hovhannes Golod\'un emriyle yeniden inşa edildi. Sonra 1779, 1781, 1782, 1785, 1790 ve 1808\'de tekrar tekrar onarıldı. Yani otuz yıl içinde altı onarım.\n\n'
+        'Asıl büyük değişim Patrik Balatlı III. Garabed zamanında geldi. Kilise bu dönemde daha geniş bir alanda, kâgir olarak yeniden yapıldı. Bu yapımda dönemin önde gelen Ermeni amiraları destek verdi: hassa mimarı Krikor Amira Balyan, Kazaz Harutyun Amira Bezciyan, Harutyun Amira Noradungyan ve Mikayel Amira Pişmişyan.\n\n'
+        'Kilise 1892\'de yenilendi, en son 1998\'de onarıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Haç Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Ha%C3%A7_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-n5600096372': UzunHikaye(
+    metin:
+        'Sarıyer\'in Boyacıköy semtinde bir Ermeni kilisesi var: Surp Yerits Mangants Kilisesi.\n\n'
+        'Kilise 1840\'ta ahşap olarak yapılıp ibadete açıldı. Yani ilk hâli, İstanbul\'un pek çok eski yapısı gibi ahşaptı. 1885\'te ise kâgir olarak yeniden inşa edildi; bugün gördüğün yapı o yeniden yapımdan kalıyor.\n\n'
+        'Kilisenin avlusunda, onu kuran ve destekleyen hayırseverin mermer mezarı var: Misak Amira Misakyan.\n\n'
+        'Kilise vakfının sorumluluğunda bir de mezarlık bulunuyor. Emirgan ile Boyacıköy arasındaki hatta, 18. yüzyıla tarihlenen tarihî Boyacıköy Ermeni Mezarlığı da bu vakfa bağlı. Mezarlık bugün yeni defnlere kapalı.\n\n'
+        'Kilise 2005\'te restore edildi ve İstanbul Ermeni Patriği II. Mesrob tarafından yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Yerits Mangants Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Yerits_Mangants_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w551917593': UzunHikaye(
+    metin:
+        'Kâğıthane Deresi\'nin kenarında bir cami var: Sadabad Camii. Kâğıthane Camii diye de biliniyor.\n\n'
+        'Buradaki ilk cami III. Ahmed zamanında yapıldı. III. Selim ve I. Mahmud dönemlerinde onarım gördü. Ama Sultan Abdülaziz eski camiyi yıktırdı ve 1863\'te yenisini yaptırdı.\n\n'
+        'Yeni caminin mimarı saray başmimarı Sarkis Balyan. Duvarları kâgir, çatısı ahşap, tek minaresi var. Kaynak, caminin Ortaköy Camii\'ne benzediğini söylüyor.\n\n'
+        'Cümle kapısının üstünde Sultan Abdülaziz\'in tuğrası ve inşa kitabesi var. Kitabenin hattı, Ser-sikke-künân Abdülfettah Efendi\'ye ait.\n\n'
+        'Minarenin iki merdiveni ve iki ayrı kapısı var: biri içeriden, biri bahçeden giriliyor. İki merdivenden aynı anda çıkan iki kişi, şerefeye varana kadar birbirini göremiyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kâğıthane Camii',
+        'https://tr.wikipedia.org/wiki/K%C3%A2%C4%9F%C4%B1thane_Camii',
+      ),
+    ],
+  ),
+  'osm-w132270015': UzunHikaye(
+    metin:
+        'Tarlabaşı\'nda, bir padişahın süt annesi için yaptırdığı bir cami var: Kamer Hatun Camii.\n\n'
+        'Camiyi ilk olarak 1514\'te Yavuz Sultan Selim, süt annesi Kamer Hatun için yaptırdı. Cami bugün de onun adını taşıyor.\n\n'
+        '19. yüzyıla gelindiğinde cami harap bir hâldeydi. Sonra Vakıflar Genel Müdürlüğü, camiyi Mimar Kemalettin Bey\'e yeniden yaptırdı. Bugün gördüğün bina onun eseri. Kaynak, yeniden yapımın tarihini vermiyor; ama adı 16. yüzyıldan, binası ise Mimar Kemalettin\'in elinden çıkan bir cami bu.\n\n'
+        'Cami 565 metrekarelik bir arsanın 223 metrekaresini kaplıyor. Duvarları kâgir; çatısı ahşap bir taşıyıcı sistemin üstünde, saç kurşunla örtülü. Tek minaresi mihrabın solunda yükseliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kamer Hatun Camii',
+        'https://tr.wikipedia.org/wiki/Kamer_Hatun_Camii',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
