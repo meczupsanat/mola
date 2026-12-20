@@ -4763,6 +4763,49 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-n13201576549': UzunHikaye(
+    metin:
+        'Mersin kent merkezinin yaklaşık 18 kilometre kuzeydoğusunda, Hebilli köyünün içinde küçük bir kale kalıntısı var: Hebilli Kalesi. Köy bugün Mersin\'in bir banliyösü sayılıyor.\n\n'
+        'Kalenin hikâyesi 7. yüzyıla, Emeviler dönemine uzanıyor. O yıllarda Mersin ve çevresi Arap orduları tarafından ele geçirilmişti. Kaleyi, kaynaklara göre Kaleh Habellieh adında bir Arap komutan yaptırdı. İngilizce kaynak adı Kalah Habellieh diye yazıyor.\n\n'
+        'Hem kalenin hem de köyün adı bu komutandan geliyor. Köy ise kaleden çok sonra, 1902\'de Girit\'ten gelen göçmenler için kuruldu. Yani 20. yüzyılda kurulan bir köy, 7. yüzyıldan kalan bir adı taşıyor.\n\n'
+        'Kale küçük bir yapı; büyük olasılıkla gözetleme amacıyla yapıldı. İki katlı ve dış ölçüleri 14 metreye 20 metre. Dış duvarları kesme taştan, iç duvarları moloz taştan örülü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hebilli Kalesi',
+        'https://tr.wikipedia.org/wiki/Hebilli_Kalesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hebilli Castle',
+        'https://en.wikipedia.org/wiki/Hebilli_Castle',
+      ),
+    ],
+  ),
+  'osm-w549595422': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Suadiye semtine adını veren bir cami var: Suadiye Camii.\n\n'
+        'Camiyi Ahmed Reşad Paşa, genç yaşta ölen kızı Suad Hanım\'ın anısına yaptırdı. Cami 1909\'da inşa edildi. Caminin yapılmasından sonra çevreye "Suadiye" denmeye başlandı. Yani semtin adı, genç yaşta ölen bir kızın adından geliyor.\n\n'
+        'Ahmed Reşad Paşa\'nın Kozyatağı civarında bir de yazlık konağı vardı. Kaynağa göre bu konak bir süre restoran olarak da kullanıldı.\n\n'
+        'Cami kare plan üzerine tek kubbeli olarak yapıldı. Dış cephesi ve minaresi Malta taşından. İçeride duvarlar çiniyle kaplı; mihrap, minber ve kürsü mermerden. Tek minareli ve tek şerefeli caminin bahçesinde bir şadırvan ve bir çeşme var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Suadiye Camii',
+        'https://tr.wikipedia.org/wiki/Suadiye_Camii',
+      ),
+    ],
+  ),
+  'osm-w1336466506': UzunHikaye(
+    metin:
+        'Halkalı\'da, Ayamama Deresi\'nin üzerinde tarihî bir taş köprü var: Papaz Köprüsü. Halkalı Köprüsü ve Kanadilli Köprüsü diye de biliniyor.\n\n'
+        'Köprü, Küçükçekmece ile Bağcılar ilçelerini birbirinden ayıran Ayamama Deresi\'nin üstünde. Bugün çevresi tamamen değişmiş durumda; köprü, Basın Ekspres Yolu ile Halkalı Kavşağı arasında kalmış.\n\n'
+        '2009\'da Marmara\'yı etkileyen sel felaketinde Ayamama Deresi taştı ve köprü zarar gördü. Ardından bir restorasyon çalışması başladı ve 2021\'de tamamlandı.\n\n'
+        'Kaynak, köprünün ne zaman ve kim tarafından yapıldığını, "Papaz" adının nereden geldiğini söylemiyor. Bildiğimiz, üç ayrı adla anılan bu taş köprünün selden sonra onarılıp bugün yeniden ayakta olduğu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Papaz Köprüsü',
+        'https://tr.wikipedia.org/wiki/Papaz_K%C3%B6pr%C3%BCs%C3%BC',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
