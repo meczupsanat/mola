@@ -5093,6 +5093,33 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w1197813748': UzunHikaye(
+    metin:
+        'Fatih\'in Ayakapı semtinde, Aya Kapısı\'na bitişik bir çeşme var. Adı Cumhuriyet Çeşmesi.\n\n'
+        'Kitabesinde "Cumhuriyet Çeşmesi" yazıyor. Alınlığında ise hicrî takvimle 1341 tarihi var; bu, miladi takvimde 1923\'e denk geliyor. Yani çeşme hâlâ eski hicrî takvimle tarihlenmiş. Yani çeşme, Cumhuriyet\'in ilan edildiği yılın tarihini ve adını taşıyor.\n\n'
+        'Kaynak, çeşmeyi kimin yaptırdığını söylemiyor. Süslemeler yalnızca teknesinde görülüyor. Önündeki sekinin mermerleri ise kırık.\n\n'
+        'Çeşmenin karşısında Ayakapı Karakolu ile Sekbanbaşı Abdurrahman Ağa Türbesi duruyor. Yani bir kapı, bir karakol, bir türbe ve bir çeşme aynı küçük alanı paylaşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cumhuriyet Çeşmesi',
+        'https://tr.wikipedia.org/wiki/Cumhuriyet_%C3%87e%C5%9Fmesi',
+      ),
+    ],
+  ),
+  'osm-w846897431': UzunHikaye(
+    metin:
+        'Esenler\'de, bir zamanlar askerî bir kışlanın durduğu geniş alanda bugün bir park var: 15 Temmuz Millet Bahçesi.\n\n'
+        'Alanın geçmişi 1912\'ye uzanıyor. O yıl burada Metris Kışlası faaliyete başladı.\n\n'
+        'Değişim 2016\'daki 15 Temmuz darbe girişiminden sonra geldi. Darbe girişiminin ardından kışlaların şehir dışına taşınmasına karar verildi. Bu karar üzerine kışlanın yerine 2017\'de bir park yapıldı ve adı 15 Temmuz Şehitler Parkı oldu.\n\n'
+        'Park bir yıl sonra bir kez daha dönüştü. Recep Tayyip Erdoğan\'ın 2018 cumhurbaşkanlığı seçiminde verdiği millet bahçesi sözünün ardından, park 2018\'de millet bahçesine çevrildi ve yeniden açıldı.\n\n'
+        'Nisan 2019\'da parkta mangal yapılıp yapılmaması oylamaya sunuldu ve sonuç büyük oranda "evet" çıktı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: 15 Temmuz Millet Bahçesi',
+        'https://tr.wikipedia.org/wiki/15_Temmuz_Millet_Bah%C3%A7esi',
+      ),
+    ],
+  ),
   'osm-w237833983': UzunHikaye(
     metin:
         'Üsküdar sahilinde, denizin hemen kıyısında, Mimar Sinan\'ın İstanbul\'daki en küçük eserlerinden biri duruyor: Şemsi Paşa Camii. Halk ona Kuşkonmaz Camii der.\n\n'
