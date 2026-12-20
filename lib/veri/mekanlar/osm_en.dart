@@ -3148,10 +3148,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-n12766733734': MekanCevirisi(
-    ozet: 'An affordable city canteen opened by the Istanbul municipality in 2025.',
-    hikaye: 'An affordable city canteen opened by the Istanbul municipality in 2025. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-w927026847': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',

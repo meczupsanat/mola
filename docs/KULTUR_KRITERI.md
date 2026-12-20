@@ -114,8 +114,9 @@ Veri © OpenStreetMap katkıcıları, ODbL lisansı. Uygulamada bu kaynak yazıl
 
 ## Belediye ve bakanlık tesisleri (21 Aralık 2026)
 
-- [Karar] Belediye sosyal tesisleri, Beltur işletmeleri, kent lokantaları ve çay bahçeleri puan eşiği aranmadan haritaya girer. Müslüm'ün sözleriyle: "Belediyenin sosyal tesisleri çok güzel yerler. Örn: İBB Florya Sosyal Tesisi ... aynı zamanda yeşil alan burası. Bazıları tarihi yapıların restorasyonu ile yapılmış yerler. Ayrıca bunlar uygun fiyatlı ve doğru şekilde denetlenen yerler o yüzden kaşifler için bence çok değerli lokasyonlar."
+- [Karar] Belediye sosyal tesisleri, Beltur işletmeleri ve çay bahçeleri puan eşiği aranmadan haritaya girer. Müslüm'ün sözleriyle: "Belediyenin sosyal tesisleri çok güzel yerler. Örn: İBB Florya Sosyal Tesisi ... aynı zamanda yeşil alan burası. Bazıları tarihi yapıların restorasyonu ile yapılmış yerler. Ayrıca bunlar uygun fiyatlı ve doğru şekilde denetlenen yerler o yüzden kaşifler için bence çok değerli lokasyonlar."
 - [Karar] Gerekçe: Kullanıcı keşif sırasında dinlenmek istediğinde ya da MOLA mola önerdiğinde yakında her zaman bir yeme-içme yeri olmayabilir; belediye ve bakanlık yerleri çoğu zaman bu boşluğu doldurur (Müslüm, 21 Aralık 2026).
 - [Karar] Uygulamada bu yerler `kamuTesisi: true` ile işaretlenir; puanları yine hesaplanır ama eşik testi onları atlar.
 - [Karar] Adı OpenStreetMap'te yalnız "Beltur" ya da "Çay bahçesi" diye kayıtlı yerler de girer; aynı tesisin 150 metre içindeki ikinci kaydı alınmaz.
+- [Karar] Kent lokantaları girmez: dar gelirliler için kurulmuş, kuyruğu uzun yerler; kaşifleri oraya yönlendirmek ihtiyacı olanların yerini alır (Müslüm onayladı: "Çıkar", 21 Aralık 2026).
 - [Karar] Zincir kafeler (Kahve Dünyası, Caffè Nero, Espressolab gibi) bu kurala girmez.

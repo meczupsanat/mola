@@ -7,8 +7,9 @@ Bu listeler haritada değil. Müslüm'le birlikte bakılıp karar verilecek.
 Bitti (21 Aralık 2026). 113 adaydan:
 
 - 8 köklü lokanta Müslüm'ün onayıyla girdi (elle onaylı): Viktor Levi Şarap Evi, Koço, Kireçburnu Fırını, Köroğlu Pide, Pirenk Pastanesi, Refik, Beyti, İsmet Baba.
-- 77 belediye tesisi, Beltur işletmesi, kent lokantası ve çay bahçesi eşiksiz girdi (Kültür Kriteri, "Belediye ve bakanlık tesisleri").
+- 76 belediye tesisi, Beltur işletmesi ve çay bahçesi eşiksiz girdi (Kültür Kriteri, "Belediye ve bakanlık tesisleri").
 - 4 kayıt aynı tesisin ikinci kaydı olduğu için alınmadı.
+- İBB Eyüpsultan Kent Lokantası çıktı; kent lokantaları girmez.
 - 24 kayıt çıktı: zincirler, otel restoranları, yeni açılan yerler ve 50 yılı doldurmayanlar. Savoy (hangi Savoy olduğu belli değil) ve Bi' İşkembe (1978, 50 yıla iki yıl var) da şimdilik dışarıda; Müslüm isterse eklenir.
 
 ## Puanı sınırda kalan yerler

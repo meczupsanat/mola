@@ -100,8 +100,8 @@ class Mekan {
   /// Kriterden 6-7 alıp proje sahibinin elle onayladığı yer.
   final bool elleOnayli;
 
-  /// Belediye ya da bakanlık tesisi (sosyal tesis, Beltur, kent lokantası,
-  /// çay bahçesi). Uygun fiyatlı ve denetlendiği için puan eşiği aranmaz
+  /// Belediye ya da bakanlık tesisi (sosyal tesis, Beltur, çay bahçesi).
+  /// Kent lokantaları girmez. Uygun fiyatlı ve denetlendiği için puan eşiği aranmaz
   /// (Müslüm, 21 Aralık 2026).
   final bool kamuTesisi;
 

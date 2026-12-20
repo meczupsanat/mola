@@ -12826,23 +12826,6 @@ final List<Mekan> osmMekanlari = [
     kamuTesisi: true,
   ),
   Mekan(
-    id: 'osm-n12766733734',
-    ad: 'İBB Eyüpsultan Kent Lokantası',
-    tur: MekanTuru.molaNoktasi,
-    konum: LatLng(41.0792224, 28.9319747),
-    ozet: 'İBB\'nin 2025\'te açtığı uygun fiyatlı kent lokantası.',
-    hikaye: 'İBB\'nin 2025\'te açtığı uygun fiyatlı kent lokantası. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
-    kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
-    puan: KulturPuani(
-      derinlik: 0,
-      resmiTaninirlik: 0,
-      yerelKimlik: 0,
-      hikayeGucu: 1,
-      ozgunluk: 0,
-    ),
-    kamuTesisi: true,
-  ),
-  Mekan(
     id: 'osm-w927026847',
     ad: 'İBB Firuzköy Sosyal Tesisleri',
     tur: MekanTuru.molaNoktasi,
