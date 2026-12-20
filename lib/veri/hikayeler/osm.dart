@@ -4510,6 +4510,58 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w333931123': UzunHikaye(
+    metin:
+        'Üsküdar Meydanı\'nda, bir babanın kızı için yaptırdığı bir cami var: Mihrimah Sultan Camii.\n\n'
+        'Camiyi Kanuni Sultan Süleyman, Hürrem Sultan\'dan olan kızı Mihrimah Sultan için yaptırdı. Mimarı Mimar Sinan; kaynak onu Sinan\'ın erken dönem eserleri arasında sayıyor.\n\n'
+        'Caminin adı, onu yaptıran babadan değil kızından geliyor. Sultanın adı da bir anlam taşıyor: "Mihr-î Mah", Güneş ve Ay demek.\n\n'
+        'Yapının en dikkat çekici yanı kubbesinin taşınma biçimi. Ana kubbe, ön cephe dışındaki üç cephede yarım kubbelerle destekleniyor. Yani ana kubbenin yükünü üç yandan yarım kubbeler paylaşıyor; yalnız ön cephede böyle bir destek yok.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Mihrimah Sultan Camii (Üsküdar)',
+        'https://tr.wikipedia.org/wiki/Mihrimah_Sultan_Camii_%28%C3%9Csk%C3%BCdar%29',
+      ),
+    ],
+  ),
+  'osm-n9217099231': UzunHikaye(
+    metin:
+        'İstanbul Üniversitesi\'nin Vezneciler Kampüsü\'nde, Edebiyat Fakültesi Arkeoloji Bölümü\'nün içinde bir müze var: İstanbul Üniversitesi Rıdvan Çelikel Arkeoloji Müzesi. Kapılarını 1 Temmuz 2019\'da açtı. Müze, adını Rıdvan Çelikel\'den alıyor; kaynak onun kim olduğunu ayrıca anlatmıyor.\n\n'
+        'Bu bir üniversite müzesi: üniversitenin öğrencileri müzede etkinlikler düzenliyor ve sergiler hazırlıyor.\n\n'
+        'Koleksiyon, Türkiye\'nin farklı bölgelerinden gelen arkeolojik eserlerden oluşuyor ve Neolitik Çağ\'dan Bizans dönemine uzanıyor. Hitit, Frig, Urartu, Lidya, Pers, Helenistik, Roma ve Bizans dönemlerine ait eserler aynı çatı altında.\n\n'
+        'Vitrinlerde mücevherler, sikkeler, heykeller ve Anadolu\'nun farklı kültürlerinden başka eserler bulunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İstanbul Üniversitesi Rıdvan Çelikel Arkeoloji Müzesi',
+        'https://tr.wikipedia.org/wiki/%C4%B0stanbul_%C3%9Cniversitesi_R%C4%B1dvan_%C3%87elikel_Arkeoloji_M%C3%BCzesi',
+      ),
+    ],
+  ),
+  'osm-w1377155301': UzunHikaye(
+    metin:
+        'Küçükçekmece Meydanı\'nda, Fatih Mahallesi\'nde tarihî bir cami duruyor: Fatih Camii.\n\n'
+        'Yapının II. Mehmed döneminde inşa ettirildiği biliniyor. Evliya Çelebi de camiyi Seyahatnâme\'sine yazdı. Onun anlatımına göre burası kalabalık bir cemaati olan, tek minareli, kurşun kaplı ve dört kubbeyle örtülü bir çarşı camisiydi.\n\n'
+        '1894 İstanbul depremi camiye ciddi hasar verdi. II. Abdülhamid döneminde, Sadrazam Yusuf Ziyaeddin Paşa\'nın emriyle onarıldı.\n\n'
+        '1967\'de ise yapı genişletildi. Bu çalışmalarda camiye çeşitli eklemeler yapıldı; ama aynı süreçte özgün minaresi yıkıldı ve yerine betonarme bir minare dikildi. Yani bugünkü cami, Fatih döneminden kalan bir yapının deprem, onarım ve genişletmelerden geçmiş hâli.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Fatih Camii, Küçükçekmece',
+        'https://tr.wikipedia.org/wiki/Fatih_Camii%2C_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece',
+      ),
+    ],
+  ),
+  'osm-w740107550': UzunHikaye(
+    metin:
+        'Arnavutköy\'ün Boğazköy İstiklal Mahallesi\'nde, bugün cami olan ama hayatına kilise olarak başlamış bir yapı var: Arnavutköy Boğazköy Camii.\n\n'
+        'Yapı, 1924\'teki Türkiye-Yunanistan nüfus mübadelesine kadar bölgenin Rum Ortodoks cemaatinin kilisesiydi. Mübadeleyle Rumlar bölgeden ayrılınca bina işlevsiz kaldı.\n\n'
+        'Cumhuriyet döneminde yapı camiye dönüştürüldü. Bu dönüşümde kilisenin çan kulesi kaldırıldı, yerine bir minare yapıldı. Binanın kendisi aynı kaldı; değişen, silüetin en belirgin parçasıydı. Böylece tek bir yapı, iki ayrı cemaatin ibadet yeri oldu. Kaynak, kilisenin adını ve ilk yapım tarihini vermiyor.\n\n'
+        'Tarihî cami, 2019\'da kapsamlı bir restorasyondan geçti ve yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Arnavutköy Boğazköy Camii',
+        'https://tr.wikipedia.org/wiki/Arnavutk%C3%B6y_Bo%C4%9Fazk%C3%B6y_Camii',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
