@@ -6,6 +6,7 @@ import '../veri/pilot_mekanlar_en.dart';
 import 'calisma_saatleri.dart';
 import 'kultur_puani.dart';
 import 'uzun_hikaye.dart';
+import '../veri/arapca.dart';
 import '../dil.dart';
 
 enum MekanTuru {
@@ -127,14 +128,27 @@ class Mekan {
   MekanCevirisi? get _en => ingilizceMi ? mekanCevirileri[id] : null;
 
   /// Seçili dildeki metinler. İngilizcesi yoksa Türkçesi gösterilir.
-  String get ozetYazisi => _en?.ozet ?? ozet;
+  /// Arapçada özetin çevirisi varsa o, yoksa İngilizcesi gösterilir.
+  String get ozetYazisi {
+    final en = _en?.ozet;
+    if (arapcaMi && en != null) return arapcaOzetler[en] ?? en;
+    return en ?? ozet;
+  }
 
   /// Uzun hikâye Türkçe yazıldığı için yalnız Türkçede okunur; İngilizcede
   /// kısa çeviri ya da kısa hikâye kalır.
   UzunHikaye? get uzunHikaye => uzunHikayeler[id];
 
-  String get hikayeYazisi =>
-      _en?.hikaye ?? (ingilizceMi ? hikaye : uzunHikaye?.metin ?? hikaye);
+  String get hikayeYazisi {
+    final en = _en?.hikaye;
+    // Arapçada yalnız "özet + OpenStreetMap notu" biçimindeki kısa hikâyeler
+    // çevrilir; yazılmış uzun hikâyeler İngilizce kalır.
+    if (arapcaMi && en != null && _en!.ozet + osmHikayeEkiEn == en) {
+      final ar = arapcaOzetler[_en!.ozet];
+      if (ar != null) return ar + osmHikayeEkiAr;
+    }
+    return en ?? (ingilizceMi ? hikaye : uzunHikaye?.metin ?? hikaye);
+  }
 
   /// Bildirimlerde davet cümlesi olarak kullanılan özet, sonundaki nokta
   /// olmadan. Yalnız "Cami." gibi tür adından ibaret özetlerde null döner;

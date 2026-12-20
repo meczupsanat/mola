@@ -340,6 +340,25 @@ const Map<String, String> arapcaMetinler = {
   'Kötü': 'سيئ',
   'Bu yer kültürel değil': 'هذا المكان ليس ثقافيًا',
   'Eksik yer': 'مكان ناقص',
+  // Hazır rotalar ve şehirler.
+  'Hanlar ve bedestenler': 'الخانات والبدستانات',
+  'Kaleden çarşıya inen yol: kervanların konakladığı hanlar, bakırcıların çekiç sesi ve sonunda bir Tahmis kahvesi.': 'الطريق النازل من القلعة إلى السوق: خانات نزلت فيها القوافل، وصوت مطارق النحاسين، وفي الختام قهوة في تحميس.',
+  'Sultanahmet\'in kalbi': 'قلب السلطان أحمد',
+  'Ayasofya\'dan Küçük Ayasofya\'ya: iki sarnıç, Hipodrom ve Sultanahmet Camii birbirine birkaç dakikalık yürüyüşte.': 'من آيا صوفيا إلى آيا صوفيا الصغرى: صهريجان، وميدان السباق، ومسجد السلطان أحمد، كلها على بعد دقائق قليلة سيرًا.',
+  'Höyükten sahile': 'من التل إلى الشاطئ',
+  'Dokuz bin yıllık Yumuktepe\'den sahildeki iki müzeye, oradan Atatürk Evi\'ne ve şehrin hafızasını tutan Kent Tarihi Müzesi\'ne.': 'من يوموك تبه البالغ عمره تسعة آلاف عام إلى المتحفين على الشاطئ، ومنهما إلى بيت أتاتورك ومتحف تاريخ المدينة الذي يحفظ ذاكرتها.',
+  'Eski Mersin\'in sokakları': 'شوارع مرسين القديمة',
+  'Opera binasından Arap Kilisesi\'ne, Ulu Cami\'den Uray Caddesi\'ndeki Sen Antuan\'a: birkaç sokak içinde şehrin bütün yüzleri.': 'من دار الأوبرا إلى كنيسة العرب، ومن الجامع الكبير إلى كنيسة القديس أنطونيوس في شارع أوراي: كل وجوه المدينة في بضعة شوارع.',
+  'Gaziantep': 'غازي عنتاب',
+  'İstanbul': 'إسطنبول',
+  'Mersin': 'مرسين',
+  'Kültür Yolu ve çevresi': 'طريق الثقافة وما حوله',
+  'UNESCO Yaratıcı Şehirler Ağı\'nda 2015\'ten beri gastronomi şehri. Kale, hanlar ve bakırcılar çarşısı Kültür Yolu üzerinde yan yana.': 'مدينة فن الطهي في شبكة اليونسكو للمدن المبدعة منذ عام 2015. القلعة والخانات وسوق النحاسين متجاورة على طريق الثقافة.',
+  'Tarihi Yarımada ve Silivri-Moda hattı':
+      'شبه الجزيرة التاريخية وخط سيليفري–مودا',
+  'İstanbul\'un Tarihi Alanları 1985\'ten beri UNESCO Dünya Mirası Listesi\'nde. Silivri Kalesi\'nden Sinan\'ın köprülerine, Yedikule\'den Moda İskelesi\'ne bir kültür hattı.': 'المناطق التاريخية في إسطنبول مدرجة في قائمة التراث العالمي لليونسكو منذ عام 1985. خط ثقافي من قلعة سيليفري إلى جسور سنان، ومن يدي قله إلى رصيف مودا.',
+  'Şehir merkezi': 'وسط المدينة',
+  'Şehrin ortasında dokuz bin yıllık Yumuktepe Höyüğü, sahile yakın müzeler ve Uray Caddesi\'nin 19. yüzyıl kiliseleri.': 'تل يوموك تبه البالغ عمره تسعة آلاف عام وسط المدينة، ومتاحف قرب الشاطئ، وكنائس شارع أوراي من القرن التاسع عشر.',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
@@ -484,3 +503,452 @@ const Map<String, String> arapcaSablonlar = {
   'Keşif: {0}': 'الاستكشاف: {0}',
   '{0} yerin {1} tanesini gezdin{2}': 'زرت {1} من {0} أماكن{2}',
 };
+
+/// Yer özetleri: İngilizce özet → Arapça. Aynı özeti taşıyan bütün yerler
+/// (ör. "Mosque.") tek satırla çevrilir.
+const Map<String, String> arapcaOzetler = {
+  'The mansion where Atatürk stayed eleven days with Latife Hanım in 1925.':
+      'القصر الذي أقام فيه أتاتورك أحد عشر يومًا مع لطيفة هانم عام 1925.',
+  'Park.': 'حديقة.',
+  'Ruin.': 'أطلال.',
+  'Tomb.': 'ضريح.',
+  'Grove.': 'غابة.',
+  'Stage.': 'مسرح.',
+  'Bazaar.': 'سوق.',
+  'Bridge.': 'جسر.',
+  'Castle.': 'قلعة.',
+  'Church.': 'كنيسة.',
+  'Mosque.': 'مسجد.',
+  'Museum.': 'متحف.',
+  'Mansion.': 'قصر.',
+  'Aqueduct.': 'قناة مياه.',
+  'Fountain.': 'سبيل ماء.',
+  'Monument.': 'نصب تذكاري.',
+  'City gate.': 'بوابة المدينة.',
+  'City wall.': 'سور المدينة.',
+  'Synagogue.': 'كنيس.',
+  'Viewpoint.': 'نقطة مشاهدة.',
+  'Nature area.': 'منطقة طبيعية.',
+  'Market place.': 'ساحة سوق.',
+  'Fortification.': 'تحصين.',
+  'Historic site.': 'موقع تاريخي.',
+  'Cultural centre.': 'مركز ثقافي.',
+  'Place of worship.': 'دار عبادة.',
+  'Historic building.': 'مبنى تاريخي.',
+  'A 20th-century han.': 'خان من القرن العشرين.',
+  'Archaeological site.': 'موقع أثري.',
+  'A park dating from 2023.': 'حديقة يعود إلى عام 2023.',
+  'A church dating from 473.': 'كنيسة يعود إلى عام 473.',
+  'A church dating from 559.': 'كنيسة يعود إلى عام 559.',
+  'A castle dating from 1393.': 'قلعة يعود إلى عام 1393.',
+  'A church dating from 1281.': 'كنيسة يعود إلى عام 1281.',
+  'A church dating from 1334.': 'كنيسة يعود إلى عام 1334.',
+  'A church dating from 1569.': 'كنيسة يعود إلى عام 1569.',
+  'A church dating from 1811.': 'كنيسة يعود إلى عام 1811.',
+  'A church dating from 1836.': 'كنيسة يعود إلى عام 1836.',
+  'A church dating from 1846.': 'كنيسة يعود إلى عام 1846.',
+  'A church dating from 1851.': 'كنيسة يعود إلى عام 1851.',
+  'A church dating from 1858.': 'كنيسة يعود إلى عام 1858.',
+  'A church dating from 1861.': 'كنيسة يعود إلى عام 1861.',
+  'A church dating from 1880.': 'كنيسة يعود إلى عام 1880.',
+  'A church dating from 1962.': 'كنيسة يعود إلى عام 1962.',
+  'A mosque dating from 1059.': 'مسجد يعود إلى عام 1059.',
+  'A mosque dating from 1450.': 'مسجد يعود إلى عام 1450.',
+  'A mosque dating from 1452.': 'مسجد يعود إلى عام 1452.',
+  'A mosque dating from 1586.': 'مسجد يعود إلى عام 1586.',
+  'A mosque dating from 1650.': 'مسجد يعود إلى عام 1650.',
+  'A mosque dating from 1652.': 'مسجد يعود إلى عام 1652.',
+  'A mosque dating from 1745.': 'مسجد يعود إلى عام 1745.',
+  'A mosque dating from 1769.': 'مسجد يعود إلى عام 1769.',
+  'A mosque dating from 1855.': 'مسجد يعود إلى عام 1855.',
+  'A mosque dating from 1898.': 'مسجد يعود إلى عام 1898.',
+  'A mosque dating from 1917.': 'مسجد يعود إلى عام 1917.',
+  'A mosque dating from 2015.': 'مسجد يعود إلى عام 2015.',
+  'A mosque dating from 2019.': 'مسجد يعود إلى عام 2019.',
+  'A mosque dating from 2024.': 'مسجد يعود إلى عام 2024.',
+  'A city gate dating from 450.': 'بوابة المدينة يعود إلى عام 450.',
+  'A fountain dating from 1728.': 'سبيل ماء يعود إلى عام 1728.',
+  'A fountain dating from 1844.': 'سبيل ماء يعود إلى عام 1844.',
+  'A fountain dating from 1898.': 'سبيل ماء يعود إلى عام 1898.',
+  'A monument dating from 1092.': 'نصب تذكاري يعود إلى عام 1092.',
+  'A city gate dating from 1478.': 'بوابة المدينة يعود إلى عام 1478.',
+  'A nature area dating from 2013.': 'منطقة طبيعية يعود إلى عام 2013.',
+  'Bridge. Architect: Mimar Sinan.': 'جسر. المعماري: Mimar Sinan.',
+  'Mosque. Architect: Mimar Sinan.': 'مسجد. المعماري: Mimar Sinan.',
+  'A historic site dating from 1921.': 'موقع تاريخي يعود إلى عام 1921.',
+  'Aqueduct. Architect: Mimar Sinan.': 'قناة مياه. المعماري: Mimar Sinan.',
+  'A pide restaurant open since 1966.': 'مطعم بيدا مفتوح منذ عام 1966.',
+  'A historic building dating from 1450.': 'مبنى تاريخي يعود إلى عام 1450.',
+  'A historic building dating from 1610.': 'مبنى تاريخي يعود إلى عام 1610.',
+  'A historic building dating from 1856.': 'مبنى تاريخي يعود إلى عام 1856.',
+  'A historic building dating from 1897.': 'مبنى تاريخي يعود إلى عام 1897.',
+  'A archaeological site dating from 150.': 'موقع أثري يعود إلى عام 150.',
+  'A wine house in Moda, open since 1914.':
+      'حانة نبيذ في مودا، مفتوحة منذ عام 1914.',
+  'A tea garden; an open-air place to rest.':
+      'حديقة شاي؛ مكان في الهواء الطلق للاستراحة.',
+  'A bakery in Kireçburnu, baking since 1957.':
+      'مخبز في كيرتشبورنو يخبز منذ عام 1957.',
+  'A neighbourhood patisserie open since 1974.':
+      'حلواني حي مفتوح منذ عام 1974.',
+  'Atatürk\'s summer pavilion built over the sea.':
+      'جناح أتاتورك الصيفي المبني فوق البحر.',
+  'A costume museum in a mansion in Büyükçekmece.':
+      'متحف أزياء في قصر في بيوك تشكمجة.',
+  'A tomb shrine dedicated to Hızır, in Toroslar.':
+      'مقام مُكرَّس للخضر في طوروسلار.',
+  'Historic building. Architect: Ahmed Kemaleddin.':
+      'مبنى تاريخي. المعماري: Ahmed Kemaleddin.',
+  'A large two-minaret mosque north of Atatürk Park.':
+      'مسجد كبير بمئذنتين شمال حديقة أتاتورك.',
+  'A historic library next to an 18th-century masjid.':
+      'مكتبة تاريخية بجانب مسجد صغير من القرن الثامن عشر.',
+  'A tower dating from 1348. Architect: Köksal Anadol.':
+      'برج يعود إلى عام 1348. المعماري: Köksal Anadol.',
+  'The Valide Sultan Mosque in Eminönü, begun in 1597.':
+      'مسجد السلطانة الوالدة في أمينونو، بدأ بناؤه عام 1597.',
+  'A aqueduct dating from 1564. Architect: Mimar Sinan.':
+      'قناة مياه يعود إلى عام 1564. المعماري: Mimar Sinan.',
+  'A boza shop run by the fourth generation since 1876.':
+      'محل بوظة يديره الجيل الرابع منذ عام 1876.',
+  'An Ottoman village fountain with a basin, from 1895.':
+      'سبيل قرية عثماني بحوض، من عام 1895.',
+  'Early 16th century; its current use is not recorded.':
+      'أوائل القرن السادس عشر؛ استخدامه الحالي غير مسجل.',
+  'A fish restaurant on the Moda shore, open since 1928.':
+      'مطعم سمك على شاطئ مودا، مفتوح منذ عام 1928.',
+  'Once the Greek church of Saint George; a mosque today.':
+      'كانت كنيسة القديس جاورجيوس اليونانية؛ واليوم مسجد.',
+  'A mosque and madrasa built by Mufti Emin Efendi in 1884.':
+      'مسجد ومدرسة بناهما المفتي أمين أفندي عام 1884.',
+  'A small place in Bey Mahallesi that makes only lahmacun.':
+      'مكان صغير في حي بيه لا يصنع إلا اللحم بعجين.',
+  'A church full of icons, known locally as the Arab Church.':
+      'كنيسة مليئة بالأيقونات، تُعرف محليًا بكنيسة العرب.',
+  'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':
+      'مسجد محمد الفاتح؛ أُعيد بناؤه في عهد مصطفى الثالث.',
+  'The hill that was the sacred site of Doliche and Jupiter.':
+      'التل الذي كان الموقع المقدس لدوليخه وجوبيتر.',
+  'A 15th-century han; the page gives no further information.':
+      'خان من القرن الخامس عشر؛ لا تذكر الصفحة معلومات أخرى.',
+  'A 16th-century bathhouse; its current use is not recorded.':
+      'حمام من القرن السادس عشر؛ استخدامه الحالي غير مسجل.',
+  'A 16th-century masjid also known as the Hacı Hamza Masjid.':
+      'مسجد صغير من القرن السادس عشر يُعرف أيضًا بمسجد الحاج حمزة.',
+  'A 17th-century han; the page gives no further information.':
+      'خان من القرن السابع عشر؛ لا تذكر الصفحة معلومات أخرى.',
+  'A tomb shrine in Yenişehir, also known as Mikdad el-Esved.':
+      'مقام في يني شهير يُعرف أيضًا بمقام المقداد بن الأسود.',
+  'A 16th-century underground water structure unique to Antep.':
+      'منشأة مياه تحت الأرض من القرن السادس عشر خاصة بعنتاب.',
+  'An 18th-century Ottoman mosque, also known as Cami\'u\'n-Nur.':
+      'مسجد عثماني من القرن الثامن عشر يُعرف أيضًا بجامع النور.',
+  'A Baroque imperial mosque built by Mustafa III in 1760-1764.':
+      'مسجد سلطاني على الطراز الباروكي بناه مصطفى الثالث بين 1760 و1764.',
+  'A Sinan mosque built above shops, known for its İznik tiles.':
+      'مسجد لسنان مبني فوق المحلات، مشهور ببلاط إزنيق.',
+  'Remains of a Roman and Byzantine harbour just off the shore.':
+      'بقايا ميناء روماني وبيزنطي قرب الشاطئ.',
+  'The 1845 church of the saint who gave Yeşilköy its old name.':
+      'كنيسة عام 1845 للقديس الذي أعطى يشيل كوي اسمها القديم.',
+  'Traditional houses on a cobbled street; no recorded history.':
+      'بيوت تقليدية في شارع مرصوف بالحجارة؛ لا تاريخ مسجلًا لها.',
+  'A 6th-century underground cistern known for its Medusa heads.':
+      'صهريج تحت الأرض من القرن السادس مشهور برأسي ميدوسا.',
+  'A column from the time of Constantine, wrapped in iron hoops.':
+      'عمود من عهد قسطنطين ملفوف بأطواق حديدية.',
+  'A historic building dating from 1564. Architect: Mimar Sinan.':
+      'مبنى تاريخي يعود إلى عام 1564. المعماري: Mimar Sinan.',
+  'A bathhouse from 1727; most of it has turned into shops today.':
+      'حمام من عام 1727؛ تحول معظمه اليوم إلى محلات.',
+  'A church dating from 1833. Architect: Konstantis Yolasığmazis.':
+      'كنيسة يعود إلى عام 1833. المعماري: Konstantis Yolasığmazis.',
+  'A lighthouse built by the French in 1880 and repaired in 1955.':
+      'منارة بناها الفرنسيون عام 1880 ورُممت عام 1955.',
+  'A long-standing restaurant known for the kebab named after it.':
+      'مطعم عريق مشهور بالكباب الذي يحمل اسمه.',
+  'A mosque in the middle of Kadıköy market, first built in 1612.':
+      'مسجد وسط سوق قاضي كوي، بُني أول مرة عام 1612.',
+  'A 17th-century mosque; the source gives no further information.':
+      'مسجد من القرن السابع عشر؛ لا يذكر المصدر معلومات أخرى.',
+  'A factory founded in 1853, from Mersin\'s age of cotton and oil.':
+      'مصنع تأسس عام 1853، من عصر القطن والزيت في مرسين.',
+  'A long-standing Beyoğlu tavern with its own encyclopedia entry.':
+      'حانة عريقة في بيوغلو لها مدخل في الموسوعة.',
+  'A restaurant on Uzun Çarşı making kebab and baklava since 1887.':
+      'مطعم في السوق الطويل يصنع الكباب والبقلاوة منذ عام 1887.',
+  'Early 1900s, restored in 2004; its current use is not recorded.':
+      'أوائل القرن العشرين، رُمم عام 2004؛ استخدامه الحالي غير مسجل.',
+  'A liver kebab shop in Derekenarı making Antep-style liver kebab.':
+      'محل كباب كبدة في ديره كناري يصنع كباب الكبدة على طريقة عنتاب.',
+  'A mansion built by Master Ligor in 1900-1905; under restoration.':
+      'قصر بناه المعلم ليغور بين 1900 و1905؛ قيد الترميم.',
+  'A pier designed by Vedat Tek in 1916-17, now a library and café.':
+      'رصيف صممه وداد تك في 1916-1917، واليوم مكتبة ومقهى.',
+  'An 18th-century mosque; the source gives no further information.':
+      'مسجد من القرن الثامن عشر؛ لا يذكر المصدر معلومات أخرى.',
+  'An Ottoman-era market place in Mersin\'s historic bazaar quarter.':
+      'ساحة سوق من العهد العثماني في حي الأسواق التاريخي بمرسين.',
+  'The Istanbul head of the Anatolian railway, on the water\'s edge.':
+      'محطة رأس سكة حديد الأناضول في إسطنبول، على حافة الماء.',
+  'The complex\'s single-domed building; its purpose is not certain.':
+      'مبنى المجمع ذو القبة الواحدة؛ وظيفته غير مؤكدة.',
+  'A church built by Maronite Christians that later became a mosque.':
+      'كنيسة بناها المسيحيون الموارنة ثم تحولت إلى مسجد.',
+  'A monument to those who lost their lives in the defence of Antep.':
+      'نصب لمن فقدوا حياتهم في الدفاع عن عنتاب.',
+  'A roughly hewn 15-metre stone monument beside the old Roman road.':
+      'نصب حجري منحوت بخشونة بارتفاع 15 مترًا بجانب الطريق الروماني القديم.',
+  'Mersin\'s city memory in a bay-windowed house about 150 years old.':
+      'ذاكرة مدينة مرسين في بيت ذي شرفات بارزة عمره نحو 150 عامًا.',
+  'The dome Justinian built in 532, about fifteen hundred years old.':
+      'القبة التي بناها جستنيان عام 532، عمرها نحو ألف وخمسمئة عام.',
+  'The opera, theatre and concert venue on Taksim, reopened in 2021.':
+      'دار الأوبرا والمسرح والحفلات في تقسيم، أُعيد افتتاحها عام 2021.',
+  'A covered 19th-century market street named after its coppersmiths.':
+      'شارع سوق مسقوف من القرن التاسع عشر سُمي باسم النحاسين.',
+  'A mosque dating from 2021. Architect: Şefik Birkiye;Selim Dalaman.':
+      'مسجد يعود إلى عام 2021. المعماري: Şefik Birkiye;Selim Dalaman.',
+  'A municipal social facility; affordable and municipally inspected.':
+      'منشأة اجتماعية بلدية؛ بأسعار معقولة وتحت رقابة البلدية.',
+  'A historic building dating from 1906. Architect: Raimondo D\'Aronco.':
+      'مبنى تاريخي يعود إلى عام 1906. المعماري: Raimondo D\'Aronco.',
+  'A museum in Bey Mahallesi showing toys from the 1700s to the 1990s.': 'متحف في حي بيه يعرض ألعابًا من القرن الثامن عشر حتى تسعينيات القرن العشرين.',
+  'Famous for its katmer; its founding year is unclear in the sources.':
+      'مشهور بالكاتمر؛ سنة تأسيسه غير واضحة في المصادر.',
+  'The 1932 factory building that gave the city its first electricity.':
+      'مبنى المصنع الذي يعود إلى عام 1932 وأمد المدينة بأول كهرباء.',
+  'The church of the 12th-century Pantokrator Monastery, now a mosque.':
+      'كنيسة دير البانتوكراتور من القرن الثاني عشر، واليوم مسجد.',
+  'The only structure left standing from the ancient city of Anchiale.':
+      'البناء الوحيد الباقي من مدينة أنخيالي القديمة.',
+  'Turkey\'s fourth naval museum, right next to the Archaeology Museum.':
+      'رابع متحف بحري في تركيا، بجانب متحف الآثار مباشرة.',
+  'A 4th-century Roman aqueduct running through the middle of the city.':
+      'قناة مياه رومانية من القرن الرابع تمر وسط المدينة.',
+  'A staging inn on the Rumelia road, most likely built by Mimar Sinan.':
+      'خان استراحة على طريق الروملي، بناه على الأرجح المعمار سنان.',
+  'Mersin\'s stage centre with a 1,500-seat main hall and a ballet hall.':
+      'مركز المسرح في مرسين بقاعة رئيسية تتسع لـ1500 مقعد وقاعة باليه.',
+  'The largest historic han in Istanbul, with city views from its roof.':
+      'أكبر خان تاريخي في إسطنبول، يطل سطحه على المدينة.',
+  'A Cilician harbour city with a colonnaded street and an ancient port.':
+      'مدينة ميناء قيليقية بشارع ذي أعمدة وميناء قديم.',
+  'A Hellenistic tomb attributed to Aratus, poet and astronomer of Soli.':
+      'ضريح هلنستي يُنسب إلى أراتوس، شاعر سولي وفلكيها.',
+  'A mound north of the city, built up from layers of an old settlement.':
+      'تل شمال المدينة تكوّن من طبقات مستوطنة قديمة.',
+  'A seaside park running 1.2 km between the harbour and the old marina.':
+      'حديقة ساحلية تمتد 1.2 كم بين الميناء والمرسى القديم.',
+  'The hill above the Golden Horn, home to Pierre Loti\'s favourite café.':
+      'التل المطل على القرن الذهبي، وفيه مقهى بيير لوتي المفضل.',
+  'A 19th-century church on Uray Street, built under Abdülmecid\'s decree.':
+      'كنيسة من القرن التاسع عشر في شارع أوراي، بُنيت بفرمان من عبد المجيد.',
+  'A Roman temple uncovered in Doliche in excavations that began in 2015.':
+      'معبد روماني كُشف عنه في دوليخه في حفريات بدأت عام 2015.',
+  'A complex Sinan built for Mihrimah Sultan, just inside the land walls.':
+      'مجمع بناه سنان للسلطانة مهرماه، داخل الأسوار البرية مباشرة.',
+  'A shop on Tahmis Street where coffee has been roasted since the 1870s.':
+      'محل في شارع تحميس تُحمَّص فيه القهوة منذ سبعينيات القرن التاسع عشر.',
+  'A 14th-century mosque north of the castle, linked to the Mamluk period.':
+      'مسجد من القرن الرابع عشر شمال القلعة، مرتبط بالعهد المملوكي.',
+  'A building in Balat turned from a church into a mosque under Murad III.':
+      'مبنى في بلاط تحول من كنيسة إلى مسجد في عهد مراد الثالث.',
+  'A mound inside the city, settled from the Neolithic to Byzantine times.':
+      'تل داخل المدينة سُكن من العصر الحجري الحديث حتى العهد البيزنطي.',
+  'A museum showing the mosaics recovered from the ancient city of Zeugma.':
+      'متحف يعرض الفسيفساء المستخرجة من مدينة زيوغما القديمة.',
+  'Wall remains are all that is left of an Armenian school opened in 1880.':
+      'بقايا جدران هي كل ما تبقى من مدرسة أرمنية افتُتحت عام 1880.',
+  'A 5th-century Byzantine cistern also known as the Cistern of Philoxenos.':
+      'صهريج بيزنطي من القرن الخامس يُعرف أيضًا بصهريج فيلوكسينوس.',
+  'A double hamam built by Mahmud I in 1741 to fund Hagia Sophia\'s library.':
+      'حمام مزدوج بناه محمود الأول عام 1741 لتمويل مكتبة آيا صوفيا.',
+  'A kebab shop behind the Zeugma Museum, known for its küşleme since 1972.':
+      'محل كباب خلف متحف زيوغما، مشهور بالكوشلمه منذ عام 1972.',
+  'An opera and ballet stage in the building opened as the Halkevi in 1946.':
+      'مسرح أوبرا وباليه في المبنى الذي افتُتح دارًا للشعب عام 1946.',
+  'Ruins of a settlement from the Hellenistic, Roman and Byzantine periods.':
+      'أطلال مستوطنة من العصور الهلنستية والرومانية والبيزنطية.',
+  'The booksellers\' arcade between the Grand Bazaar and the Beyazıt Mosque.':
+      'رواق باعة الكتب بين السوق الكبير ومسجد بايزيد.',
+  'A historic railway station with a clock tower, opened on 3 November 1890.':
+      'محطة قطار تاريخية ببرج ساعة، افتُتحت في 3 نوفمبر 1890.',
+  'A kastel in Sam village, one of Antep\'s own underground water structures.':
+      'كاستل في قرية سام، إحدى منشآت المياه تحت الأرض الخاصة بعنتاب.',
+  'A private museum of ancient glass, opened as Turkey\'s first glass museum.':
+      'متحف خاص للزجاج القديم، افتُتح أول متحف للزجاج في تركيا.',
+  'An underground prayer room carved into the rock, with a kastel beside it.':
+      'مصلى تحت الأرض منحوت في الصخر، وبجانبه كاستل.',
+  'Designed in 1927 as a produce market, today a stage of the City Theatres.':
+      'صُمم عام 1927 سوقًا للخضار، واليوم مسرح من مسارح المدينة.',
+  'Istanbul\'s oldest public park, opened from Topkapı Palace\'s outer garden.':
+      'أقدم حديقة عامة في إسطنبول، فُتحت من الحديقة الخارجية لقصر طوب قابي.',
+  'A historic 17th-century coffeehouse where people still drink coffee today.':
+      'مقهى تاريخي من القرن السابع عشر لا يزال الناس يشربون فيه القهوة اليوم.',
+  'A primary school from the late 19th century, next to the Bekir Bey Mosque.':
+      'مدرسة ابتدائية من أواخر القرن التاسع عشر بجانب مسجد بكير بيه.',
+  'A 6th-century church dedicated to Saints Sergius and Bacchus, now a mosque.':
+      'كنيسة من القرن السادس مكرسة للقديسين سرجيوس وباخوس، واليوم مسجد.',
+  'The 16th-century bathhouse of the complex; its current use is not recorded.':
+      'حمام المجمع من القرن السادس عشر؛ استخدامه الحالي غير مسجل.',
+  'A late 19th-century han with two courtyards; its facade was rebuilt in 1985.':
+      'خان من أواخر القرن التاسع عشر بفناءين؛ أُعيد بناء واجهته عام 1985.',
+  'An Ottoman-period mosque in Çiftlikköy, with its graveyard and inscriptions.':
+      'مسجد من العهد العثماني في تشيفتليك كوي، بمقبرته ونقوشه.',
+  'A aqueduct dating from 1762. Architect: Hassa Başmimarı Kayserili Mehmed Ağa.': 'قناة مياه يعود إلى عام 1762. المعماري: Hassa Başmimarı Kayserili Mehmed Ağa.',
+  'A museum of more than 40,000 works in Pargalı İbrahim Pasha\'s palace of 1524.':
+      'متحف يضم أكثر من 40 ألف قطعة في قصر بارغالي إبراهيم باشا من عام 1524.',
+  'A private collection that includes coins from the Roman period; a new museum.':
+      'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
+  'Open since 1975; one of the places that made beyran known across the country.':
+      'مفتوح منذ عام 1975؛ من الأماكن التي عرّفت البلاد كلها بالبيران.',
+  'The house of Mersin\'s long-established Atat family, restored as a restaurant.':
+      'بيت عائلة آتات العريقة في مرسين، رُمم ليصبح مطعمًا.',
+  'Thousands of years of Mersin\'s finds, from Yumuktepe to Soli, under one roof.':
+      'آلاف السنين من لقى مرسين، من يوموك تبه إلى سولي، تحت سقف واحد.',
+  'A 16th-century mosque grand vizier Sokullu Mehmed Pasha had Mimar Sinan build.': 'مسجد من القرن السادس عشر كلّف الصدر الأعظم صوقللي محمد باشا المعمار سنان ببنائه.',
+  'A Catholic church built between 1898 and 1902 to a plan sent from the Vatican.':
+      'كنيسة كاثوليكية بُنيت بين 1898 و1902 وفق مخطط أُرسل من الفاتيكان.',
+  'A fountain built by Sheikh İsmail in 1906, whose inscription encodes its date.':
+      'سبيل بناه الشيخ إسماعيل عام 1906، ونقشه يخفي تاريخ بنائه.',
+  'A mosque built by the Dulkadir bey Alaüddevle Bozkurt Bey and rebuilt in 1901.':
+      'مسجد بناه بك ذي القدر علاء الدولة بوزقورت بك وأُعيد بناؤه عام 1901.',
+  'A museum set up in the Pekmezci family\'s old soap and grape molasses workshop.':
+      'متحف أُقيم في ورشة الصابون ودبس العنب القديمة لعائلة بكمزجي.',
+  'An 18th-century Armenian church, now a cultural centre; few details are known.': 'كنيسة أرمنية من القرن الثامن عشر، واليوم مركز ثقافي؛ التفاصيل المعروفة قليلة.',
+  'An 18th-century han with an inscribed monumental gate; no further information.':
+      'خان من القرن الثامن عشر ببوابة ضخمة منقوشة؛ لا معلومات أخرى.',
+  'The first monumental work of Ottoman Baroque, at the gate of the Grand Bazaar.':
+      'أول عمل ضخم من الباروك العثماني، عند بوابة السوق الكبير.',
+  'A complex mosque completed in 1564, unique for its vaults that open like a fan.':
+      'مسجد مجمع اكتمل عام 1564، فريد بقبوه المنفتح كالمروحة.',
+  'A former Byzantine church turned mosque, at the foot of the Aqueduct of Valens.':
+      'كنيسة بيزنطية سابقة تحولت إلى مسجد، عند سفح قناة فالنس.',
+  'A meat restaurant in Suyabatmaz known for its minced-meat and aubergine kebabs.':
+      'مطعم لحوم في سويا باتماز مشهور بكباب اللحم المفروم والباذنجان.',
+  'A stone bridge Mimar Sinan completed in 1560, on the site of Byzantine bridges.':
+      'جسر حجري أتمه المعمار سنان عام 1560 في موضع جسور بيزنطية.',
+  'A han about 500 years old facing the castle; today a restaurant and small hotel.':
+      'خان عمره نحو 500 عام مقابل القلعة؛ واليوم مطعم وفندق صغير.',
+  'A market of 4,000 shops founded under Mehmed the Conqueror to fund Hagia Sophia.':
+      'سوق من 4000 محل تأسس في عهد محمد الفاتح لتمويل آيا صوفيا.',
+  'A mosque going back to the Mamluk period, the 14th century, known by many names.':
+      'مسجد يعود إلى العهد المملوكي في القرن الرابع عشر، يُعرف بأسماء كثيرة.',
+  'A madrasa built in 1713; it has been used as a student dormitory since the 1950s.':
+      'مدرسة بُنيت عام 1713؛ تُستخدم سكنًا للطلاب منذ خمسينيات القرن العشرين.',
+  'A museum of foundation treasures and carpets in a four-century-old Mevlevi lodge.':
+      'متحف لكنوز الأوقاف والسجاد في تكية مولوية عمرها أربعة قرون.',
+  'A natural history museum inside the zoo, with some 700 exhibits from 550 species.': 'متحف للتاريخ الطبيعي داخل حديقة الحيوان، فيه نحو 700 معروضة من 550 نوعًا.',
+  'The city\'s historic railway station, from the architecture of the early Republic.':
+      'محطة القطار التاريخية في المدينة، من عمارة أوائل الجمهورية.',
+  'The palace Mehmed the Conqueror built between 1460 and 1478, a museum since 1924.':
+      'القصر الذي بناه محمد الفاتح بين 1460 و1478، متحف منذ عام 1924.',
+  'An old mosque at the foot of the castle, known for its minaret with two balconies.':
+      'مسجد قديم عند سفح القلعة، مشهور بمئذنته ذات الشرفتين.',
+  'The house in Moda where Barış Manço lived from 1984 until his death, now a museum.':
+      'البيت في مودا الذي عاش فيه باريش مانتشو من 1984 حتى وفاته، واليوم متحف.',
+  'A madrasa built by Mimar Sinan in 1559; a centre for traditional crafts since 1989.':
+      'مدرسة بناها المعمار سنان عام 1559؛ مركز للحرف التقليدية منذ عام 1989.',
+  'A mansion built in Bey Mahallesi in 1856 that was once the Iranian trade consulate.':
+      'قصر بُني في حي بيه عام 1856 وكان يومًا القنصلية التجارية الإيرانية.',
+  'A tradesmen\'s restaurant in Eyüpoğlu cooking lahmacun and kebab from early morning.':
+      'مطعم حرفيين في أيوب أوغلو يطهو اللحم بعجين والكباب منذ الصباح الباكر.',
+  'An open-air museum full of stone works inside the castle on the hill above the sea.': 'متحف في الهواء الطلق مليء بالأعمال الحجرية داخل القلعة على التل المطل على البحر.',
+  'Built as a han in 1909, it has told the city\'s story as its city museum since 2009.':
+      'بُني خانًا عام 1909، ويروي قصة المدينة بصفته متحفها منذ عام 2009.',
+  'Sultan Ahmed I\'s mosque, with six minarets and more than twenty-one thousand tiles.':
+      'مسجد السلطان أحمد الأول، بست مآذن وأكثر من واحد وعشرين ألف بلاطة.',
+  'The 17th-century market of the New Mosque complex, also known as the Valide Bazaar.':
+      'سوق مجمع الجامع الجديد من القرن السابع عشر، يُعرف أيضًا بسوق الوالدة.',
+  'The 636-metre stone bridge Mimar Sinan built across the mouth of Lake Büyükçekmece.': 'الجسر الحجري بطول 636 مترًا الذي بناه المعمار سنان عند مصب بحيرة بيوك تشكمجة.',
+  'Turkey\'s first museum of modern and contemporary art, in a building by Renzo Piano.':
+      'أول متحف للفن الحديث والمعاصر في تركيا، في مبنى صممه رينزو بيانو.',
+  'A baklava shop opened by Güllü Çelebi in 1871 and run today by the sixth generation.':
+      'محل بقلاوة افتتحه غوللو تشلبي عام 1871 ويديره اليوم الجيل السادس.',
+  'A cheese museum and restaurant set up in one of the city\'s oldest double bathhouses.':
+      'متحف ومطعم للجبن في أحد أقدم الحمامات المزدوجة في المدينة.',
+  'A fifteen-hundred-year-old building known for its 14th-century mosaics and frescoes.': 'مبنى عمره ألف وخمسمئة عام مشهور بفسيفساء ولوحات جدارية من القرن الرابع عشر.',
+  'A mosque named in a record from 1645, enlarged twice as its congregation outgrew it.':
+      'مسجد ورد ذكره في سجل من عام 1645، وُسّع مرتين حين ضاق بالمصلين.',
+  'The city\'s first museum, with a collection from the Palaeolithic to the Ottoman era.':
+      'أول متحف في المدينة، بمجموعة من العصر الحجري القديم حتى العهد العثماني.',
+  'The synagogue where Antep\'s Jewish community prayed for centuries, restored in 2012.':
+      'الكنيس الذي صلّت فيه الجالية اليهودية في عنتاب قرونًا، رُمم عام 2012.',
+  'A fortress enclosing the towers of the Golden Gate, first a treasury, then a dungeon.':
+      'حصن يحيط بأبراج البوابة الذهبية، كان خزانة ثم سجنًا.',
+  'A museum telling the history of Antep cuisine, in a 1904 mansion south of the castle.':
+      'متحف يروي تاريخ مطبخ عنتاب، في قصر من عام 1904 جنوب القلعة.',
+  'A tradesmen\'s restaurant on Hamdi Kutlar Street cooking 15-20 Antep dishes every day.':
+      'مطعم حرفيين في شارع حمدي كوتلار يطهو 15 إلى 20 طبقًا عنتابيًا كل يوم.',
+  'An ancient city of the Greek and Byzantine periods on the shore of Lake Küçükçekmece.':
+      'مدينة قديمة من العصرين اليوناني والبيزنطي على شاطئ بحيرة كوتشوك تشكمجة.',
+  'Recorded as the Nakip Han in 1756; shops line two of its sides; awaiting restoration.': 'سُجل باسم خان نقيب عام 1756؛ تصطف المحلات على جانبين منه؛ ينتظر الترميم.',
+  'A han built for travellers in 1873-78, now the Living Museum where craft masters work.': 'خان بُني للمسافرين بين 1873 و1878، واليوم المتحف الحي حيث يعمل الحرفيون.',
+  'A mosque in the middle of Silivri, built by Grand Vizier Piri Mehmed Pasha in 1530-31.':
+      'مسجد وسط سيليفري بناه الصدر الأعظم بيري محمد باشا في 1530-1531.',
+  'A restaurant below the castle, in the Eminoğlu Mansion, making liver and other kebabs.':
+      'مطعم أسفل القلعة في قصر أمين أوغلو، يصنع كباب الكبدة وأنواعًا أخرى.',
+  'A Byzantine church in the outer court of Topkapı Palace, never converted into a mosque.':
+      'كنيسة بيزنطية في الفناء الخارجي لقصر طوب قابي، لم تُحوَّل قط إلى مسجد.',
+  'A cistern in Binbirdirek; its date and builder are not recorded; there is a light show.':
+      'صهريج في بينبيرديرك؛ تاريخه وبانيه غير مسجلين؛ فيه عرض ضوئي.',
+  'A covered market built in the early 18th century, where butchers worked for many years.':
+      'سوق مسقوف بُني في أوائل القرن الثامن عشر، عمل فيه الجزارون سنوات طويلة.',
+  'A historic mansion in Bey Mahallesi where Atatürk is remembered to have stayed in 1933.':
+      'قصر تاريخي في حي بيه يُذكر أن أتاتورك أقام فيه عام 1933.',
+  'A long-standing fish restaurant on the Kuzguncuk shore with its own encyclopedia entry.':
+      'مطعم سمك عريق على شاطئ كوزغونجوك له مدخل في الموسوعة.',
+  'The first opera house on the Asian side; it worked as a cinema for nearly eighty years.':
+      'أول دار أوبرا في الجانب الآسيوي؛ عملت سينما قرابة ثمانين عامًا.',
+  'A Byzantine palace at the corner of the land walls, later a tile workshop, now a museum.':
+      'قصر بيزنطي عند زاوية الأسوار البرية، صار ورشة بلاط ثم متحفًا اليوم.',
+  'A listed bank building, an example of Antep\'s early 20th-century cut-stone architecture.': 'مبنى مصرف مسجل، مثال على عمارة الحجر المنحوت في عنتاب أوائل القرن العشرين.',
+  'One of Antep\'s historic neighbourhoods, with stone mansions, narrow streets and museums.':
+      'أحد أحياء عنتاب التاريخية، بقصوره الحجرية وأزقته الضيقة ومتاحفه.',
+  'A han with roots in the 16th century, now home to craft workshops and the Baklava Museum.': 'خان تعود جذوره إلى القرن السادس عشر، ويضم اليوم ورشًا حرفية ومتحف البقلاوة.',
+  'The museum founded as the Imperial Museum, home of the Sarcophagus of the Mourning Women.':
+      'المتحف الذي تأسس باسم المتحف السلطاني، وفيه تابوت النائحات.',
+  'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.': 'الباني والتاريخ مجهولان؛ رُمم عام 1741 وأُعيد بناؤه عام 1822؛ معظمه غير صالح للاستخدام.',
+  'One of the city\'s first modern hospitals, founded in 1879 and still working as a hospital.': 'من أوائل المستشفيات الحديثة في المدينة، تأسس عام 1879 ولا يزال يعمل مستشفى.',
+  'The largest complex of the 16th century, built by Mimar Sinan for Suleiman the Magnificent.':
+      'أكبر مجمع في القرن السادس عشر، بناه المعمار سنان لسليمان القانوني.',
+  'The Metropolitan Municipality\'s culinary centre keeping nearly forgotten Antep dishes alive.':
+      'مركز الطهي التابع لبلدية العاصمة، يحيي أطباق عنتاب المنسية تقريبًا.',
+  'An Ottoman bathhouse on Eski Saray Street, of which a small part of the hot room still stands.': 'حمام عثماني في شارع إسكي سراي، لا يزال قائمًا منه جزء صغير من الغرفة الساخنة.',
+  'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.': 'تديره بلتور، شركة مقاهي بلدية إسطنبول؛ بأسعار معقولة وتحت رقابة البلدية.',
+  'Sinan\'s small mosque at the east end of the bridge, with a minaret carved from a single stone.':
+      'مسجد سنان الصغير عند الطرف الشرقي للجسر، بمئذنة منحوتة من حجر واحد.',
+  'The 16th-century bathhouse of the Lala Mustafa Pasha complex, now a museum about bath culture.': 'حمام مجمع لالا مصطفى باشا من القرن السادس عشر، واليوم متحف عن ثقافة الحمام.',
+  'The cape with the lighthouse that has shone every night since 1837, facing the Sea of Marmara.':
+      'الرأس الذي فيه منارة تضيء كل ليلة منذ عام 1837، مطلًا على بحر مرمرة.',
+  'The mosque Suleiman the Magnificent had Sinan build for his son Şehzade Mehmed, who died young.': 'المسجد الذي كلّف سليمان القانوني سنانَ ببنائه لابنه الأمير محمد الذي توفي شابًا.',
+  'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.':
+      'قلعة تعلو التل في قلب المدينة، رُممت ووُسعت على مر القرون.',
+  'An ethnography museum in an Antep house built at the start of the last century in Bey Mahallesi.':
+      'متحف إثنوغرافيا في بيت عنتابي بُني مطلع القرن الماضي في حي بيه.',
+  'One of the city\'s oldest mosques, dating back to the Seljuk period according to its inscription.':
+      'من أقدم مساجد المدينة، يعود إلى العهد السلجوقي بحسب نقشه.',
+  'A restaurant in Derekenarı at the foot of the castle, known for its kelle paça and lamb kulbastı.': 'مطعم في ديره كناري عند سفح القلعة، مشهور بالكلة باتشا وكولباستي لحم الضأن.',
+  'A bedesten with 72 shops, built in 1865 and named after bones found while digging its foundations.': 'بدستان من 72 محلًا، بُني عام 1865 وسُمي باسم عظام وُجدت أثناء حفر أساساته.',
+  'A museum telling Antep\'s resistance in the War of Independence in a historic twelve-room building.': 'متحف يروي مقاومة عنتاب في حرب الاستقلال، في مبنى تاريخي من اثنتي عشرة غرفة.',
+  'Beltur\'s restaurant in a historic pavilion in Emirgan Grove; affordable and municipally inspected.': 'مطعم بلتور في جناح تاريخي في غابة أميرغان؛ بأسعار معقولة وتحت رقابة البلدية.',
+  'The mosque Bayezid II built between 1497 and 1506, with minarets standing apart from the building.': 'المسجد الذي بناه بايزيد الثاني بين 1497 و1506، بمآذن قائمة بمعزل عن المبنى.',
+  'The Göğüş family\'s seasonal Antep cuisine, in the same building as the Panorama December 25 Museum.': 'مطبخ عنتاب الموسمي لعائلة غوغوش، في المبنى نفسه مع متحف بانوراما 25 ديسمبر.',
+  'A bazaar in the Cedid Mehmed Efendi Madrasa, with a different traditional art practised in each room.':
+      'سوق في مدرسة جديد محمد أفندي، يُمارَس في كل غرفة منه فن تقليدي مختلف.',
+  'Gaziantep\'s first Michelin-starred restaurant, in a stone mansion over 130 years old in Bey Mahallesi.': 'أول مطعم حائز نجمة ميشلان في غازي عنتاب، في قصر حجري عمره أكثر من 130 عامًا في حي بيه.',
+  'A mosque mentioned in a document from 1557, called Tahtalı ("wooden") because it was first built of wood.': 'مسجد ورد في وثيقة من عام 1557، سُمي تختالي ("الخشبي") لأنه بُني أولًا من الخشب.',
+  'A building raised in the 19th century as the Church of the Virgin Mary, later used as a prison and a mosque.': 'مبنى شُيد في القرن التاسع عشر كنيسةً للسيدة العذراء، ثم استُخدم سجنًا ومسجدًا.',
+  'A museum named after Ali İhsan Göğüş, Turkey\'s first Minister of Tourism, in a restored house in Bey Mahallesi.': 'متحف يحمل اسم علي إحسان غوغوش، أول وزير سياحة في تركيا، في بيت مرمم في حي بيه.',
+  'The site of the Hippodrome of Constantinople; the Obelisk, the Walled Obelisk and the Serpent Column stand here.':
+      'موقع ميدان سباق القسطنطينية؛ وفيه المسلة والمسلة المبنية وعمود الأفاعي.',
+  'A museum on Derekenarı Street telling the defence of Antep through large oil paintings and objects donated by veterans.': 'متحف في شارع ديره كناري يروي الدفاع عن عنتاب بلوحات زيتية كبيرة وأشياء تبرع بها المحاربون القدامى.',
+  'An 1850 travellers\' han; restored by the Metropolitan Municipality in 2024, with shops below; little is known of its story.': 'خان للمسافرين من عام 1850؛ رممته بلدية العاصمة عام 2024، وفي أسفله محلات؛ لا يُعرف الكثير عن قصته.',
+  'A museum that starts at the castle entrance and continues into the gallery, telling the defence of Antep with paintings, sculptures and models.': 'متحف يبدأ عند مدخل القلعة ويمتد إلى الرواق، يروي الدفاع عن عنتاب باللوحات والمنحوتات والمجسمات.',
+};
+
+/// OpenStreetMap'ten gelen yerlerin kısa hikâyesine eklenen cümle.
+const osmHikayeEkiEn =
+    ' Its details come from OpenStreetMap contributors; its story has not been written yet.';
+const osmHikayeEkiAr = ' معلوماته من مساهمي OpenStreetMap؛ ولم تُكتب قصته بعد.';

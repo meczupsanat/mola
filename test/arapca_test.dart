@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/dil.dart';
 import 'package:mola/veri/arapca.dart';
+import 'package:mola/veri/pilot_mekanlar.dart';
+import 'package:mola/veri/pilot_mekanlar_en.dart';
 
 void main() {
   tearDown(() => dilAyari.value = Dil.tr);
@@ -40,5 +42,21 @@ void main() {
       final ar = yer.allMatches(e.value).map((m) => m[0]).toSet();
       expect(ar, tr, reason: e.key);
     }
+  });
+
+  test('Arapçada her yerin özeti Arapça', () {
+    dilAyari.value = Dil.ar;
+    final eksik = [
+      for (final m in pilotMekanlar)
+        if (mekanCevirileri[m.id] != null &&
+            !arapcaOzetler.containsKey(mekanCevirileri[m.id]!.ozet))
+          m.id,
+    ];
+    expect(eksik, isEmpty);
+    final cami = pilotMekanlar.firstWhere(
+      (m) => mekanCevirileri[m.id]?.ozet == 'Mosque.',
+    );
+    expect(cami.ozetYazisi, 'مسجد.');
+    expect(cami.hikayeYazisi, 'مسجد.$osmHikayeEkiAr');
   });
 }
