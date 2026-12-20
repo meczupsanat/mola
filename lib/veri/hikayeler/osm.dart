@@ -4970,6 +4970,33 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w707608848': UzunHikaye(
+    metin:
+        'Kadıköy\'de, dört yüz yılı aşkın bir geçmişi olan bir cami var: İbrahim Ağa Camii.\n\n'
+        'Yapı 1588\'de bir mescit olarak inşa edildi. Yaptıran, Sultan III. Murad\'ın Babüssaade Ağası İbrahim Ağa.\n\n'
+        'Bina hayatının uzun bir döneminde cami değil, tekke olarak kullanıldı. Kaynağa göre yapı uzun süre Kadiri Tekkesi olarak işlev gördü. Sonra Sultan I. Mahmud döneminde yeniden camiye dönüştürüldü.\n\n'
+        'Mimar Levent Ersun\'un araştırmalarına göre çatı ahşap, duvarlar kâgir, minare de tuğladan.\n\n'
+        'Caminin bugün iki minaresi var, ama ikincisi yeni. 2001\'de camiye ek bir mescit alanı yapılırken bir minare daha eklendi. Yani bugün yan yana duran iki minareden biri 16. yüzyıl yapısının parçası, diğeri ise 21. yüzyılda eklenmiş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: İbrahim Ağa Camii',
+        'https://tr.wikipedia.org/wiki/%C4%B0brahim_A%C4%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w878610649': UzunHikaye(
+    metin:
+        'Çengelköy\'de, yüzyıllık ağaçların gölgesinde bir park var: Havuzbaşı Parkı. Havuzbaşı Mesiresi diye de biliniyor.\n\n'
+        'Parkta yedi anıt ağaç bulunuyor; en genci 107, en yaşlısı 314 yaşında. Kaynak, parkın anıt çınar ve servi ağaçlarıyla tanındığını söylüyor. Yani en yaşlı ağaç üç yüz yılı aşkın süredir burada.\n\n'
+        'Parka adını veren havuzlar ise Sultan Abdülaziz dönemine uzanıyor. O dönemde burada havuzlar yapıldı ve alan bir mesire alanına dönüştü. Yani parkın gezinti yeri olarak geçmişi en az Abdülaziz dönemine kadar uzanıyor. Parkın bugünkü adı da bu havuzlardan geliyor.\n\n'
+        'Kurtlar Vadisi dizisinin bazı sahneleri burada çekildi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Havuzbaşı Parkı',
+        'https://tr.wikipedia.org/wiki/Havuzba%C5%9F%C4%B1_Park%C4%B1',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
