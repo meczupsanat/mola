@@ -4648,7 +4648,7 @@ const Map<String, UzunHikaye> osmHikayeleri = {
     metin:
         'Taksim\'de tarihî bir Ermeni kilisesi var: Taksim Surp Harutyun Ermeni Kilisesi.\n\n'
         'Kilisenin ilk ne zaman yapıldığı tam olarak bilinmiyor. Kayıtlara geçen ilk tarih 1846: o yıl kilise yenilendi. 1890\'da ise yıkılma tehlikesi nedeniyle kapatıldı.\n\n'
-        'Bugünkü yapı 1895\'ten kalıyor. İstanbul Ermeni Patriği III. Madteos İzmirliyan döneminde, Hovhannes ve Mıgırdiç Esayan kardeşler kiliseyi kâgir olarak yeniden yaptırdı. Aynı yeniden yapım sırasında Esayan Ermeni Lisesi de inşa edildi.\n\n'
+        'Bugünkü yapı 1895\'ten kalıyor. İstanbul Ermeni Patriği III. Madteos İzmirliyan döneminde, Hovhannes ve Mıgırdiç Esayan kardeşler kiliseyi kâgir olarak yeniden yaptırdı. Yani bugün gördüğün kâgir yapı yaklaşık 130 yıllık. Aynı yeniden yapım sırasında Esayan Ermeni Lisesi de inşa edildi.\n\n'
         'Kaynak, 1915\'ten sonra, kendi ifadesiyle Ermeni Soykırımı\'nın ardından, kilisenin cemaati küçüldü ve ziyaretçi sayısının azaldığını yazıyor.',
     kaynaklar: [
       HikayeKaynagi(
