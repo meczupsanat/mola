@@ -4861,6 +4861,61 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w330650365': UzunHikaye(
+    metin:
+        'Fatih\'te, adını bu caminin banisinden alan Katip Kasım Mahallesi\'nde bir cami var: Katip Kasım Camii.\n\n'
+        'Caminin banisi Kasım Bey bin Abdullahü\'l-Kâtib. Yani mahallenin adı bir kâtipten geliyor.\n\n'
+        'Caminin kesin yapım tarihi bilinmiyor. Caminin hazîresindeki mezar taşlarından, yapının 15. yüzyılın sonu ile 16. yüzyılın sonu arasında inşa edildiği anlaşılıyor. Yani yapının tarihini, yanındaki mezar taşları anlatıyor.\n\n'
+        'Cami 1691\'de yenilendi. Banisi Kasım Bey ve ailesi de bu hazîreye gömüldü.\n\n'
+        'Yapı kâgir ve tek şerefeli bir minaresi var. Mihrabı, minberi, kürsüsü ve tavanı ahşap; iç duvarları sıvalı, çatısı kiremitle örtülü. Caminin bir de bahçesi var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Katip Kasım Camii',
+        'https://tr.wikipedia.org/wiki/Katip_Kas%C4%B1m_Camii',
+      ),
+    ],
+  ),
+  'osm-n5600011543': UzunHikaye(
+    metin:
+        'Fatih\'in Altımermer semtinde bir Ermeni kilisesi var: Surp Hagop Kilisesi.\n\n'
+        'Kilisenin ne zaman yapıldığı bilinmiyor. Kayıtlara geçen ilk tarih 1839: o yıl onarıldı. Sonra İstanbul Ermeni Patriği III. Hagopos Seropyan döneminde restore edildi ve 1858\'de yeniden ibadete açıldı.\n\n'
+        'Ama kilise ahşaptı ve zamanla eskidi. 1891\'de yeni bir inşaat izni alındı. Kilise, Kayserili sarraf Parseğ İstanbulluyan\'ın desteğiyle yeniden yapıldı ve 1892\'de, Patrik I. Horen Aşıkyan zamanında açıldı. Yani bugünkü yapı yaklaşık 130 yıllık ve eskiyen ahşap kilisenin yerini aldı.\n\n'
+        'Kilise 2012\'de bir kez daha restore edildi ve Aram Ateşyan tarafından yeniden ibadete açıldı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Surp Hagop Kilisesi',
+        'https://tr.wikipedia.org/wiki/Surp_Hagop_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w523880524': UzunHikaye(
+    metin:
+        'Fatih\'te, Sofular Caddesi\'nde, Fatih Sultan Mehmed\'in hocasının yaptırdığı bir cami var: Molla Hüsrev Camii. Bulunduğu caddeden dolayı Sofular Camii diye de biliniyor.\n\n'
+        'Caminin banisi Molla Hüsrev, şeyhülislam ve Fatih Sultan Mehmed\'in hocası. Padişahın ona "zamanımızın İmam-ı Azam\'ı" dediği aktarılıyor.\n\n'
+        'Molla Hüsrev\'in İstanbul\'da kendi adını taşıyan iki camisi daha var: biri Eminönü\'nde Vefa Yokuşu\'nda, diğeri Küçükmustafapaşa\'da. Yani bu cami, aynı âlimin şehre bıraktığı üç camiden biri.\n\n'
+        'Kaynak, ahşap caminin ilk yapılış tarihini 1460 olarak veriyor; yani fetihten yedi yıl sonra.\n\n'
+        'Girişi doğrudan caddeye açılıyor. Dar caddenin yukarısında bir hamam, onun karşısında da Sofular Kız Kur\'an Kursu var. İçeride basamaklarla tek saflı bir son cemaat yerine çıkılıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Molla Hüsrev Camii',
+        'https://tr.wikipedia.org/wiki/Molla_H%C3%BCsrev_Camii',
+      ),
+    ],
+  ),
+  'osm-w1395835665': UzunHikaye(
+    metin:
+        'Yavuz Selim Camii\'nin avlusunda bir türbe var: Ayşe Hafsa Valide Sultan Türbesi.\n\n'
+        'Kaynak, türbenin 1538\'de yapıldığını yazıyor. Burada Ayşe Hafsa Valide Sultan yatıyor.\n\n'
+        'Yapı 1894\'te yıkıldı ve 1969\'da restore edildi. Yani bugünkü türbe, yıkıldıktan sonra yeniden ayağa kaldırılmış bir yapı. 2013\'te yeniden restorasyon yapılırken ise türbede Şah Sultan\'ın kabrinin de bulunduğu keşfedildi. Yani 2013 restorasyonu, türbede ikinci bir sultanın da yattığını ortaya çıkardı.\n\n'
+        'Bugün türbede hem Hafsa Valide Sultan\'ın hem de Şah Sultan\'ın kabri var.\n\n'
+        'Türbe sekiz kenarlı ve kesme küfeki taşından. Aynı avludaki Yavuz Sultan Selim Türbesi ile aynı biçimde yapılmış.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ayşe Hafsa Valide Sultan Türbesi',
+        'https://tr.wikipedia.org/wiki/Ay%C5%9Fe_Hafsa_Valide_Sultan_T%C3%BCrbesi',
+      ),
+    ],
+  ),
   'osm-w112676117': UzunHikaye(
     metin:
         'Tepebaşı\'nda, Meşrutiyet Caddesi\'nde, İstiklal Caddesi\'ne birkaç adım mesafede neoklasik bir cephe göreceksiniz. Bugün Pera Müzesi olan bu bina, bir zamanlar İstanbul\'un ünlü otellerinden biriydi.\n\n'
