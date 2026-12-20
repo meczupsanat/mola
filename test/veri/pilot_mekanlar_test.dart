@@ -26,6 +26,8 @@ void main() {
       expect(m.puan, isNotNull, reason: '${m.id} puansız');
       // Müzeler ve tarihî yerler bölgedeyse doğrudan girer (16 Aralık 2026).
       if (m.tur != MekanTuru.molaNoktasi) continue;
+      // Belediye ve bakanlık tesisleri eşiksiz girer (21 Aralık 2026).
+      if (m.kamuTesisi) continue;
       final karar = m.puan!.karar;
       expect(
         karar == KriterKarari.girer ||

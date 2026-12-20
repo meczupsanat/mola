@@ -63,6 +63,7 @@ class Mekan {
     this.sesYolu,
     this.not,
     this.elleOnayli = false,
+    this.kamuTesisi = false,
     this.kapali = false,
     this.kapaliNedeni,
     this.gezmeSuresiDk,
@@ -98,6 +99,11 @@ class Mekan {
 
   /// Kriterden 6-7 alıp proje sahibinin elle onayladığı yer.
   final bool elleOnayli;
+
+  /// Belediye ya da bakanlık tesisi (sosyal tesis, Beltur, kent lokantası,
+  /// çay bahçesi). Uygun fiyatlı ve denetlendiği için puan eşiği aranmaz
+  /// (Müslüm, 21 Aralık 2026).
+  final bool kamuTesisi;
 
   /// Yer şu an ziyarete kapalı. Kapalı yerler de haritada durur;
   /// kullanıcı dokununca kapalı olduğunu ve nedenini görür.

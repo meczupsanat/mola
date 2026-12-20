@@ -111,3 +111,11 @@ Veri © OpenStreetMap katkıcıları, ODbL lisansı. Uygulamada bu kaynak yazıl
 - [Öneri] Yeme içme: yalnız açık işareti olanlar çekilir (kuruluşu 50 yıldan
   eski, tescilli binada ya da ansiklopedide maddesi var). Doğrudan haritaya
   girmez; aday listesine düşer, Kültür Kriteri ile elle bakılır.
+
+## Belediye ve bakanlık tesisleri (21 Aralık 2026)
+
+- [Karar] Belediye sosyal tesisleri, Beltur işletmeleri, kent lokantaları ve çay bahçeleri puan eşiği aranmadan haritaya girer. Müslüm'ün sözleriyle: "Belediyenin sosyal tesisleri çok güzel yerler. Örn: İBB Florya Sosyal Tesisi ... aynı zamanda yeşil alan burası. Bazıları tarihi yapıların restorasyonu ile yapılmış yerler. Ayrıca bunlar uygun fiyatlı ve doğru şekilde denetlenen yerler o yüzden kaşifler için bence çok değerli lokasyonlar."
+- [Karar] Gerekçe: Kullanıcı keşif sırasında dinlenmek istediğinde ya da MOLA mola önerdiğinde yakında her zaman bir yeme-içme yeri olmayabilir; belediye ve bakanlık yerleri çoğu zaman bu boşluğu doldurur (Müslüm, 21 Aralık 2026).
+- [Karar] Uygulamada bu yerler `kamuTesisi: true` ile işaretlenir; puanları yine hesaplanır ama eşik testi onları atlar.
+- [Karar] Adı OpenStreetMap'te yalnız "Beltur" ya da "Çay bahçesi" diye kayıtlı yerler de girer; aynı tesisin 150 metre içindeki ikinci kaydı alınmaz.
+- [Karar] Zincir kafeler (Kahve Dünyası, Caffè Nero, Espressolab gibi) bu kurala girmez.
