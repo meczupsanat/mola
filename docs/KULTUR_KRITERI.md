@@ -75,6 +75,12 @@ simgesi, rengi ve filtresi var.
   5. Başka platformlarda 5 üzerinden 4.5'in üstünde puan. Puan otomatik
      çekilmez, elle bakılır; uygulamada yalnız "eşiği geçti" bilgisi ve
      kontrol tarihi tutulur.
+- [Karar, 21 Aralık 2026] Bakanlık onaylı ustalar (Kültür ve Turizm
+  Bakanlığı "Yaşayan İnsan Hazineleri" ve benzeri) için ölçüler esnetilir:
+  50 yıl şartı aranmaz. Müslüm'ün sözü: "Adam bakanlık onaylı ama böyle
+  durumlarda kriterleri esnet."
+- [Karar, 21 Aralık 2026] Puan ölçüsü (5.) şimdilik aranmaz, sonra kontrol
+  edilir.
 - [Karar] Atölyenin adı güvenilir bir kaynakta geçmeli: belediye, Kültür
   Bakanlığı, UNESCO yaşayan miras listeleri ya da bunlara denk bir kaynak.
 - [Karar] Aday listesi Müslüm'e gösterilir; haritaya onun onayıyla girer.
