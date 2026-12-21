@@ -1,0 +1,4106 @@
+{
+"agios-stefanos-yesilkoy": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"ahmet-celebi-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Kılınçoğlu Mahallesi"
+},
+"ahmet-celebi-medresesi": {
+"ilce": "Şahinbey",
+"mahalle": "Kılınçoğlu Mahallesi"
+},
+"alauddevle-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"ali-ihsan-gogus-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"ali-nacar-camii": {
+"ilce": "Şehitkamil",
+"mahalle": "Yaprak Mahallesi"
+},
+"amerikan-hastanesi": {
+"ilce": "Şahinbey",
+"mahalle": "Akyol Mahallesi"
+},
+"anadolu-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"aratos-anit-mezari": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"arkeoloji-muzeleri": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"arkeoloji-muzesi": {
+"ilce": "Şehitkamil",
+"mahalle": "Değirmiçem Mahallesi"
+},
+"ataturk-ani-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"ataturk-kultur-merkezi": {
+"ilce": "Beyoğlu",
+"mahalle": "Gümüşsuyu"
+},
+"aya-irini": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"ayasofya": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"aziz-bedros-kilisesi": {
+"ilce": "Şahinbey",
+"mahalle": "Kozanlı"
+},
+"bakircilar-carsisi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"balikli-mescidi-kutuphanesi": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"baris-manco-evi": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"bathonea": {
+"ilce": "Avcılar",
+"mahalle": "Firuzköy Mahallesi"
+},
+"bayazhan-kent-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Akyol Mahallesi"
+},
+"bekir-bey-mektebi": {
+"ilce": "Şahinbey",
+"mahalle": "Bekirbey Mahallesi"
+},
+"bey-mahallesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"beyazit-camii": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"beylikduzu-antik-liman": {
+"ilce": "Beylikdüzü"
+},
+"binbirdirek-sarnici": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"bozdogan-kemeri": {
+"ilce": "Fatih",
+"mahalle": "Zeyrek Mahallesi"
+},
+"budeyri-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"buyuk-valide-han": {
+"ilce": "Fatih",
+"mahalle": "Taya Hatun Mahallesi"
+},
+"buyukcekmece-kervansarayi": {
+"ilce": "Büyükçekmece",
+"mahalle": "Dizdariye Mahallesi"
+},
+"buyukcekmece-koprusu": {
+"ilce": "Büyükçekmece",
+"mahalle": "Dizdariye Mahallesi"
+},
+"buyukcekmece-sokullu-camii": {
+"ilce": "Büyükçekmece",
+"mahalle": "Dizdariye Mahallesi"
+},
+"caferaga-medresesi": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"cagaloglu-hamami": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"cemberlitas": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"ciftlikkoy-eski-camii": {
+"ilce": "Yenişehir",
+"mahalle": "Çiftlikköy Mahallesi"
+},
+"cigerci-mustafa-kalealti": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"citir-lahmacun": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"culcuoglu-et-lokantasi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"devr-i-alem-para-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"doliche-mithras-tapinagi": {
+"ilce": "Şehitkamil",
+"mahalle": "Dülük Mahallesi"
+},
+"duluk-baba-tepesi": {
+"ilce": "Şehitkamil",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"dunya-kostumleri-muzesi": {
+"ilce": "Büyükçekmece",
+"mahalle": "Mimarsinan Mahallesi"
+},
+"edirnekapi-mihrimah-sultan-camii": {
+"ilce": "Fatih",
+"mahalle": "Karagümrük Mahallesi"
+},
+"elektrik-fabrikasi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"elmacipazari-gulluoglu": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"emir-ali-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"emirler-oren-yeri": {
+"ilce": "Yenişehir",
+"mahalle": "Kocavilayet"
+},
+"fatih-camii": {
+"ilce": "Fatih",
+"mahalle": "Ali Kuşçu Mahallesi"
+},
+"fenerbahce-feneri": {
+"ilce": "Kadıköy",
+"mahalle": "Fenerbahçe Mahallesi"
+},
+"fethiye-camii": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"firik-by-acioglu": {
+"ilce": "Şahinbey",
+"mahalle": "Kozanlı"
+},
+"florya-ataturk-deniz-kosku": {
+"ilce": "Bakırköy",
+"mahalle": "Basınköy Mahallesi"
+},
+"gaziantep-gari": {
+"ilce": "Şehitkamil",
+"mahalle": "Yaprak Mahallesi"
+},
+"gaziantep-sinagogu": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"gaziantep-zooloji-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Çamtepe"
+},
+"gulhane-parki": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"gumruk-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"guven-han": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"haci-veli-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"haldun-taner-sahnesi": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"hamam-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"hanri-atat-evi": {
+"ilce": "Akdeniz",
+"mahalle": "Kültür Mahallesi"
+},
+"hasan-suzer-etnografya-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"havara-gogus-mutfagi": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"haydarpasa-gari": {
+"ilce": "Kadıköy",
+"mahalle": "Rasimpaşa Mahallesi"
+},
+"hisvahan": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"huseyin-pasa-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"huseyin-pasa-hamami": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"hz-hidir-turbesi-mersin": {
+"ilce": "Toroslar",
+"mahalle": "Demirtaş Mahallesi"
+},
+"imam-cagdas": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"ingiliz-yag-fabrikasi": {
+"ilce": "Akdeniz",
+"mahalle": "Üçocak Mahallesi"
+},
+"istanbul-el-sanatlari-carsisi": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"istanbul-modern": {
+"ilce": "Beyoğlu",
+"mahalle": "Kılıçali Paşa"
+},
+"kadir-usta": {
+"ilce": "Şahinbey",
+"mahalle": "Kozanlı"
+},
+"kalenderhane-camii": {
+"ilce": "Fatih",
+"mahalle": "Kalenderhane Mahallesi"
+},
+"kamiloba-havuzlu-cesme": {
+"ilce": "Büyükçekmece",
+"mahalle": "Kamiloba Mahallesi"
+},
+"kapalicarsi": {
+"ilce": "Fatih",
+"mahalle": "Beyazıt Mahallesi"
+},
+"karaduvar-su-kemeri": {
+"ilce": "Akdeniz",
+"mahalle": "Karaduvar"
+},
+"karahuyuk-hoyugu": {
+"ilce": "Şehitkamil",
+"mahalle": "Karahüyük Mahallesi"
+},
+"karanazar-nezaretyan-konagi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"kariye-camii": {
+"ilce": "Fatih",
+"mahalle": "Derviş Ali Mahallesi"
+},
+"katmerci-zekeriya-usta": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"kayna-sabun-pekmez-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"kebapci-halil-usta": {
+"ilce": "Şehitkamil",
+"mahalle": "Hacıbaba Mahallesi"
+},
+"kemikli-bedesten": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"kendirli-kilisesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"kozluca-kasteli": {
+"ilce": "Şahinbey",
+"mahalle": "Kozluca Mahallesi"
+},
+"kucuk-ayasofya": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"kucukcekmece-koprusu": {
+"ilce": "Küçükçekmece",
+"mahalle": "Fatih Mahallesi"
+},
+"kurkcu-han": {
+"ilce": "Fatih",
+"mahalle": "Taya Hatun Mahallesi"
+},
+"kurukahveci-mehmet-efendi": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"lala-mustafa-pasa-imareti": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"laleli-camii": {
+"ilce": "Fatih",
+"mahalle": "Kemalpaşa Mahallesi"
+},
+"lokus-ciger": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"mecidiye-han": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"medusa-cam-eserler-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"merkez-bankasi-binasi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"mersin-arkeoloji-muzesi": {
+"ilce": "Yenişehir",
+"mahalle": "Gazi Mahallesi"
+},
+"mersin-ataturk-evi": {
+"ilce": "Akdeniz",
+"mahalle": "Çankaya Mahallesi"
+},
+"mersin-ataturk-parki": {
+"ilce": "Akdeniz",
+"mahalle": "Çankaya Mahallesi"
+},
+"mersin-balik-pazari": {
+"ilce": "Akdeniz",
+"mahalle": "Çankaya Mahallesi"
+},
+"mersin-deniz-feneri": {
+"ilce": "Yenişehir",
+"mahalle": "Pirireis Mahallesi"
+},
+"mersin-deniz-muzesi": {
+"ilce": "Yenişehir",
+"mahalle": "Gazi Mahallesi"
+},
+"mersin-dikilitas": {
+"ilce": "Toroslar",
+"mahalle": "Yalınayak"
+},
+"mersin-kent-tarihi-muzesi": {
+"ilce": "Akdeniz",
+"mahalle": "Cami Şerif Mahallesi"
+},
+"mersin-opera": {
+"ilce": "Akdeniz",
+"mahalle": "Kültür Mahallesi"
+},
+"mersin-ortodoks-kilisesi": {
+"ilce": "Akdeniz",
+"mahalle": "Kültür Mahallesi"
+},
+"mersin-ulu-camii": {
+"ilce": "Akdeniz",
+"mahalle": "Çankaya Mahallesi"
+},
+"metanet-lokantasi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"mevlevihane-vakif-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"millet-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"milli-mucadele-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Kepenek Mahallesi"
+},
+"misir-carsisi": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"moda-iskelesi": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"muftu-camii-mersin": {
+"ilce": "Akdeniz",
+"mahalle": "Turgutreis Mahallesi"
+},
+"mugdat-dede-turbesi": {
+"ilce": "Yenişehir",
+"mahalle": "Gazi Mahallesi"
+},
+"mutfak-sanatlari-merkezi": {
+"ilce": "Şehitkamil",
+"mahalle": "Sarıgüllük Mahallesi"
+},
+"naib-hamami": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"nuri-mehmet-pasa-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"nuruosmaniye-camii": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"nusratiye-camii": {
+"ilce": "Akdeniz",
+"mahalle": "Cami Şerif Mahallesi"
+},
+"oksuzler-mescidi": {
+"ilce": "Şahinbey",
+"mahalle": "Kılınçoğlu Mahallesi"
+},
+"omeriye-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"osm-n10074415514": {
+"ilce": "Sarıyer",
+"mahalle": "PTT Evleri Mahallesi"
+},
+"osm-n10116691429": {
+"ilce": "Sarıyer",
+"mahalle": "Rumelikavağı Mahallesi"
+},
+"osm-n10159083732": {
+"ilce": "Eyüpsultan",
+"mahalle": "Çırçır Mahallesi"
+},
+"osm-n10276272703": {
+"ilce": "Kadıköy",
+"mahalle": "Göztepe Mahallesi"
+},
+"osm-n1035582478": {
+"ilce": "Fatih",
+"mahalle": "Sümbül Efendi Mahallesi"
+},
+"osm-n1055512571": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-n10735111735": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-n10942957525": {
+"ilce": "Eyüpsultan",
+"mahalle": "Rami Cuma Mahallesi"
+},
+"osm-n11112893749": {
+"ilce": "Üsküdar",
+"mahalle": "Küçük Çamlıca Mahallesi"
+},
+"osm-n11345051694": {
+"mahalle": "Yenibosna Merkez Mahallesi"
+},
+"osm-n11494512685": {
+"ilce": "Bakırköy",
+"mahalle": "Şenlikköy Mahallesi"
+},
+"osm-n11744988413": {
+"ilce": "Kadıköy",
+"mahalle": "Fenerbahçe Mahallesi"
+},
+"osm-n11813667091": {
+"ilce": "Şahinbey",
+"mahalle": "Güneykent Mahallesi"
+},
+"osm-n11978636718": {
+"ilce": "Kadıköy",
+"mahalle": "Sahrayıcedit Mahallesi"
+},
+"osm-n11985288314": {
+"ilce": "Şişli",
+"mahalle": "Bomonti"
+},
+"osm-n12040730668": {
+"ilce": "Silivri",
+"mahalle": "Selimpaşa Mahallesi"
+},
+"osm-n12091286721": {
+"ilce": "Eyüpsultan",
+"mahalle": "Mithatpaşa Mahallesi"
+},
+"osm-n12317262865": {
+"ilce": "Mezitli",
+"mahalle": "75.Yıl"
+},
+"osm-n12331417678": {
+"ilce": "Beyoğlu",
+"mahalle": "Gümüşsuyu"
+},
+"osm-n12382547352": {
+"ilce": "Fatih",
+"mahalle": "Haseki Sultan Mahallesi"
+},
+"osm-n12395478630": {
+"ilce": "Avcılar",
+"mahalle": "Gümüşpala Mahallesi"
+},
+"osm-n12650644076": {
+"ilce": "Beyoğlu",
+"mahalle": "Piri Paşa"
+},
+"osm-n12710222661": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-n13084855507": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-n13084855510": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-n13094040818": {
+"ilce": "Fatih",
+"mahalle": "Zeyrek Mahallesi"
+},
+"osm-n13120671401": {
+"ilce": "Beşiktaş",
+"mahalle": "Bebek Mahallesi"
+},
+"osm-n13201576549": {
+"ilce": "Akdeniz",
+"mahalle": "Hebilli"
+},
+"osm-n13206827714": {
+"ilce": "Yenişehir",
+"mahalle": "Emirler"
+},
+"osm-n13231578877": {
+"ilce": "Mezitli",
+"mahalle": "Cemilli"
+},
+"osm-n13252997753": {
+"ilce": "Sultangazi",
+"mahalle": "Cebeci Mahallesi"
+},
+"osm-n13329936299": {
+"ilce": "Yenişehir",
+"mahalle": "Emirler"
+},
+"osm-n13357454623": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n13357454624": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n13357454659": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n13385771381": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"osm-n13385771382": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"osm-n1346157990": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-n1352425761": {
+"ilce": "Beyoğlu",
+"mahalle": "Örnektepe"
+},
+"osm-n13593970980": {
+"ilce": "Gaziosmanpaşa",
+"mahalle": "Karayolları Mahallesi"
+},
+"osm-n13598186745": {
+"ilce": "Sarıyer",
+"mahalle": "Kireçburnu Mahallesi"
+},
+"osm-n13612631604": {
+"ilce": "Beyoğlu",
+"mahalle": "Firuzağa"
+},
+"osm-n13615790287": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"osm-n13695888967": {
+"ilce": "Arnavutköy",
+"mahalle": "Hacımaşlı Mahallesi"
+},
+"osm-n13741907997": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-n13742016151": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-n13742069145": {
+"ilce": "Büyükçekmece",
+"mahalle": "Çakmaklı Mahallesi"
+},
+"osm-n13742073538": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-n14007018311": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"osm-n14065280608": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"osm-n14078946401": {
+"ilce": "Beykoz",
+"mahalle": "Kanlıca Mahallesi"
+},
+"osm-n14168543801": {
+"ilce": "Fatih",
+"mahalle": "Ali Kuşçu Mahallesi"
+},
+"osm-n14237804101": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"osm-n14278342718": {
+"ilce": "Eyüpsultan",
+"mahalle": "Alibeyköy Mahallesi"
+},
+"osm-n14321353493": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-n1483978540": {
+"ilce": "Beşiktaş",
+"mahalle": "Bebek Mahallesi"
+},
+"osm-n1620494633": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"osm-n1652694014": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n2201720559": {
+"ilce": "Sarıyer",
+"mahalle": "Rumelikavağı Mahallesi"
+},
+"osm-n2329194003": {
+"ilce": "Beyoğlu",
+"mahalle": "Gümüşsuyu"
+},
+"osm-n2433671856": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-n2446513068": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-n2447596593": {
+"ilce": "Kadıköy",
+"mahalle": "Suadiye Mahallesi"
+},
+"osm-n2454972018": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-n2517658756": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Merkez Mahallesi"
+},
+"osm-n2575834483": {
+"ilce": "Arnavutköy",
+"mahalle": "Hacımaşlı Mahallesi"
+},
+"osm-n2585168071": {
+"ilce": "Arnavutköy",
+"mahalle": "Sazlıbosna Mahallesi"
+},
+"osm-n269497288": {
+"ilce": "Beşiktaş",
+"mahalle": "Akaretler"
+},
+"osm-n278101742": {
+"ilce": "Üsküdar",
+"mahalle": "Muratreis Mahallesi"
+},
+"osm-n2892392880": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-n3127714813": {
+"ilce": "Güngören",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-n3137358326": {
+"ilce": "Sarıyer",
+"mahalle": "Yeniköy Mahallesi"
+},
+"osm-n3153791089": {
+"ilce": "Akdeniz",
+"mahalle": "Bahçe Mahallesi"
+},
+"osm-n3194787808": {
+"ilce": "Üsküdar",
+"mahalle": "Kuzguncuk Mahallesi"
+},
+"osm-n3236233297": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-n3254460381": {
+"ilce": "Fatih",
+"mahalle": "Zeyrek Mahallesi"
+},
+"osm-n3254468506": {
+"ilce": "Beyoğlu",
+"mahalle": "Bostan"
+},
+"osm-n3279398393": {
+"ilce": "Beyoğlu",
+"mahalle": "Firuzağa"
+},
+"osm-n3360668134": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-n3360707037": {
+"ilce": "Beyoğlu",
+"mahalle": "Tomtom"
+},
+"osm-n3386270532": {
+"ilce": "Beyoğlu",
+"mahalle": "Asmalı Mescit"
+},
+"osm-n3597084430": {
+"ilce": "Beykoz",
+"mahalle": "Anadolu Hisarı Mahallesi"
+},
+"osm-n3842144057": {
+"ilce": "Sarıyer",
+"mahalle": "Huzur Mahallesi"
+},
+"osm-n4335689789": {
+"ilce": "Küçükçekmece",
+"mahalle": "Fatih Mahallesi"
+},
+"osm-n4349017704": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-n4363666187": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"osm-n4432304590": {
+"mahalle": "Bahçelievler"
+},
+"osm-n4494008806": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-n4504319791": {
+"ilce": "Zeytinburnu",
+"mahalle": "Seyitnizam Mahallesi"
+},
+"osm-n4506783904": {
+"ilce": "Fatih",
+"mahalle": "Süleymaniye Mahallesi"
+},
+"osm-n4506862293": {
+"ilce": "Fatih",
+"mahalle": "Süleymaniye Mahallesi"
+},
+"osm-n4511977590": {
+"ilce": "Silivri",
+"mahalle": "Yeni Mahalle"
+},
+"osm-n4630953457": {
+"ilce": "Kadıköy",
+"mahalle": "Göztepe Mahallesi"
+},
+"osm-n4651286997": {
+"ilce": "Üsküdar",
+"mahalle": "Kuzguncuk Mahallesi"
+},
+"osm-n4695996389": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n4735960522": {
+"ilce": "Sarıyer",
+"mahalle": "Büyükdere Mahallesi"
+},
+"osm-n4763681623": {
+"ilce": "Fatih",
+"mahalle": "Demirtaş Mahallesi"
+},
+"osm-n4833359922": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-n4864995845": {
+"ilce": "Üsküdar",
+"mahalle": "Salacak Mahallesi"
+},
+"osm-n4889905029": {
+"ilce": "Beyoğlu",
+"mahalle": "Şahkulu"
+},
+"osm-n4889959434": {
+"ilce": "Beyoğlu",
+"mahalle": "Hüseyinağa"
+},
+"osm-n4977947521": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-n5076115940": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-n5081442505": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-n5081442512": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-n5081445115": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-n5081610966": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"osm-n5088190882": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-n5094976121": {
+"ilce": "Silivri",
+"mahalle": "Piri Mehmet Paşa Mahallesi"
+},
+"osm-n5099040173": {
+"ilce": "Fatih",
+"mahalle": "Aksaray Mahallesi"
+},
+"osm-n5103810797": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-n5108828689": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n5110342142": {
+"ilce": "Fatih",
+"mahalle": "Molla Hüsrev Mahallesi"
+},
+"osm-n5112732265": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-n5112750009": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-n5112750825": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-n5113557371": {
+"ilce": "Fatih",
+"mahalle": "Haseki Sultan Mahallesi"
+},
+"osm-n5113592202": {
+"ilce": "Fatih",
+"mahalle": "Haseki Sultan Mahallesi"
+},
+"osm-n5113620677": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n5113620695": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n5115935414": {
+"ilce": "Fatih",
+"mahalle": "Seyyid Ömer Mahallesi"
+},
+"osm-n5209904925": {
+"ilce": "Üsküdar",
+"mahalle": "Kuzguncuk Mahallesi"
+},
+"osm-n5244801831": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"osm-n5244807623": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"osm-n5244807872": {
+"ilce": "Fatih",
+"mahalle": "Emin Sinan Mahallesi"
+},
+"osm-n5270794516": {
+"ilce": "Fatih",
+"mahalle": "Süleymaniye Mahallesi"
+},
+"osm-n5478162925": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n5506396363": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-n554083364": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-n5586475050": {
+"ilce": "Eyüpsultan",
+"mahalle": "Defterdar Mahallesi"
+},
+"osm-n5599930452": {
+"ilce": "Beyoğlu",
+"mahalle": "Müeyyedzade"
+},
+"osm-n5599994986": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-n5600011543": {
+"ilce": "Fatih",
+"mahalle": "Seyyid Ömer Mahallesi"
+},
+"osm-n5600096372": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-n5600243670": {
+"ilce": "Beşiktaş",
+"mahalle": "Cihannüma Mahallesi"
+},
+"osm-n5667641607": {
+"ilce": "Zeytinburnu",
+"mahalle": "Kazlıçeşme Mahallesi"
+},
+"osm-n5667661401": {
+"ilce": "Zeytinburnu",
+"mahalle": "Kazlıçeşme Mahallesi"
+},
+"osm-n5667684511": {
+"ilce": "Bağcılar",
+"mahalle": "Hürriyet Mahallesi"
+},
+"osm-n5718234621": {
+"ilce": "Beyoğlu",
+"mahalle": "Asmalı Mescit"
+},
+"osm-n5787843345": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-n6169990786": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-n6180706492": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-n6190558860": {
+"ilce": "Üsküdar",
+"mahalle": "Muratreis Mahallesi"
+},
+"osm-n6271751254": {
+"ilce": "Beyoğlu",
+"mahalle": "Hacımimi"
+},
+"osm-n6271794608": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-n6307790685": {
+"ilce": "Silivri",
+"mahalle": "Yeni Mahalle"
+},
+"osm-n6327118881": {
+"ilce": "Avcılar",
+"mahalle": "Tahtakale Mahallesi"
+},
+"osm-n6525497699": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-n6641239222": {
+"mahalle": "Bahçelievler"
+},
+"osm-n6731291717": {
+"ilce": "Beyoğlu",
+"mahalle": "Kılıçali Paşa"
+},
+"osm-n6731310714": {
+"ilce": "Üsküdar",
+"mahalle": "Kısıklı Mahallesi"
+},
+"osm-n6819427421": {
+"ilce": "Bayrampaşa",
+"mahalle": "Orta Mahallesi"
+},
+"osm-n6822252690": {
+"ilce": "Bayrampaşa",
+"mahalle": "Terazidere Mahallesi"
+},
+"osm-n7128155031": {
+"ilce": "Şişli",
+"mahalle": "Bomonti"
+},
+"osm-n7537267797": {
+"ilce": "Sarıyer",
+"mahalle": "Rumelihisarı Mahallesi"
+},
+"osm-n768706518": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-n7889339036": {
+"ilce": "Büyükçekmece",
+"mahalle": "Dizdariye Mahallesi"
+},
+"osm-n8104631808": {
+"ilce": "Mezitli",
+"mahalle": "Menderes Mahallesi"
+},
+"osm-n8104631809": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"osm-n8104631810": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"osm-n8104631811": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"osm-n8104631812": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"osm-n8145881589": {
+"ilce": "Üsküdar",
+"mahalle": "Salacak Mahallesi"
+},
+"osm-n8330028656": {
+"ilce": "Çatalca",
+"mahalle": "Bahşayiş Mahallesi"
+},
+"osm-n8615572144": {
+"ilce": "Kadıköy",
+"mahalle": "Hasanpaşa Mahallesi"
+},
+"osm-n9033978485": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-n9062385891": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-n9062385906": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Merkez Mahallesi"
+},
+"osm-n9071551524": {
+"ilce": "Arnavutköy",
+"mahalle": "Hacımaşlı Mahallesi"
+},
+"osm-n9099335181": {
+"ilce": "Üsküdar",
+"mahalle": "Kandilli Mahallesi"
+},
+"osm-n9217070484": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-n9217099231": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-n9366981517": {
+"ilce": "Beşiktaş",
+"mahalle": "Arnavutköy Mahallesi"
+},
+"osm-n9393846207": {
+"ilce": "Eyüpsultan",
+"mahalle": "İslambey Mahallesi"
+},
+"osm-n9431350551": {
+"ilce": "Eyüpsultan",
+"mahalle": "Rami Yeni Mahallesi"
+},
+"osm-n9473453941": {
+"ilce": "Silivri",
+"mahalle": "Piri Mehmet Paşa Mahallesi"
+},
+"osm-n9473460020": {
+"ilce": "Silivri",
+"mahalle": "Piri Mehmet Paşa Mahallesi"
+},
+"osm-n9698150917": {
+"ilce": "Beyoğlu",
+"mahalle": "Yenişehir Mahallesi"
+},
+"osm-n976474174": {
+"mahalle": "Siyavuşpaşa Mahallesi"
+},
+"osm-n9783089118": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-n9929929918": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"osm-n9963395908": {
+"ilce": "Kadıköy",
+"mahalle": "Erenköy Mahallesi"
+},
+"osm-r12038755": {
+"ilce": "Şahinbey",
+"mahalle": "Çamtepe"
+},
+"osm-r13234926": {
+"ilce": "Beykoz",
+"mahalle": "Anadolu Hisarı Mahallesi"
+},
+"osm-r15093125": {
+"ilce": "Üsküdar",
+"mahalle": "Kandilli Mahallesi"
+},
+"osm-r15509376": {
+"ilce": "Şahinbey",
+"mahalle": "Akkent Mahallesi"
+},
+"osm-r15868913": {
+"ilce": "Başakşehir",
+"mahalle": "Onurkent"
+},
+"osm-r15977901": {
+"ilce": "Üsküdar",
+"mahalle": "Valide-i Atik Mahallesi"
+},
+"osm-r16035107": {
+"ilce": "Avcılar",
+"mahalle": "Denizköşkler Mahallesi"
+},
+"osm-r18146776": {
+"ilce": "Fatih",
+"mahalle": "Seyyid Ömer Mahallesi"
+},
+"osm-r18639532": {
+"ilce": "Eyüpsultan",
+"mahalle": "Mithatpaşa Mahallesi"
+},
+"osm-r18639559": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-r18639560": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-r19366639": {
+"ilce": "Esenyurt",
+"mahalle": "Talatpaşa Mahallesi"
+},
+"osm-r20065162": {
+"ilce": "Arnavutköy",
+"mahalle": "Hacımaşlı Mahallesi"
+},
+"osm-r20234870": {
+"ilce": "Sarıyer",
+"mahalle": "Maslak Mahallesi"
+},
+"osm-r20234871": {
+"ilce": "Sarıyer",
+"mahalle": "PTT Evleri Mahallesi"
+},
+"osm-r20234872": {
+"ilce": "Sarıyer",
+"mahalle": "Ayazağa Mahallesi"
+},
+"osm-r20234873": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Yeni Mahalle"
+},
+"osm-r20383954": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-r20385142": {
+"ilce": "Eyüpsultan",
+"mahalle": "Göktürk Merkez Mahallesi"
+},
+"osm-r20611567": {
+"ilce": "Beşiktaş",
+"mahalle": "Levent Mahallesi"
+},
+"osm-r21475392": {
+"ilce": "Başakşehir",
+"mahalle": "Kayaşehir"
+},
+"osm-r22333955": {
+"ilce": "Avcılar",
+"mahalle": "Firuzköy Mahallesi"
+},
+"osm-r3325490": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-r4465530": {
+"ilce": "Fatih",
+"mahalle": "Atikali Mahallesi"
+},
+"osm-r5311145": {
+"ilce": "Şehitkamil",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-r6390364": {
+"ilce": "Fatih",
+"mahalle": "Sururi Mahallesi"
+},
+"osm-r7317847": {
+"ilce": "Beşiktaş",
+"mahalle": "Cihannüma Mahallesi"
+},
+"osm-r7318154": {
+"ilce": "Sarıyer",
+"mahalle": "Rumelihisarı Mahallesi"
+},
+"osm-r7318631": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-r7321116": {
+"ilce": "Üsküdar",
+"mahalle": "Mimar Sinan Mahallesi"
+},
+"osm-r7534888": {
+"ilce": "Üsküdar",
+"mahalle": "Ferah Mahallesi"
+},
+"osm-r7568501": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-r9948513": {
+"ilce": "Üsküdar",
+"mahalle": "Kısıklı Mahallesi"
+},
+"osm-w1015392049": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Yeni Mahalle"
+},
+"osm-w102190093": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w1022480204": {
+"ilce": "Silivri",
+"mahalle": "Yeni Mahalle"
+},
+"osm-w1028142345": {
+"ilce": "Eyüpsultan",
+"mahalle": "İslambey Mahallesi"
+},
+"osm-w103339340": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1033475871": {
+"ilce": "Eyüpsultan",
+"mahalle": "Mithatpaşa Mahallesi"
+},
+"osm-w1033475892": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w1035971733": {
+"ilce": "Eyüpsultan",
+"mahalle": "Rami Yeni Mahallesi"
+},
+"osm-w1037217033": {
+"ilce": "Beşiktaş",
+"mahalle": "Cihannüma Mahallesi"
+},
+"osm-w103907772": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w103907818": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1039302628": {
+"ilce": "Yenişehir",
+"mahalle": "Pirireis Mahallesi"
+},
+"osm-w1039501845": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-w103953125": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w103953128": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-w104061375": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"osm-w1044162287": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w1047086931": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"osm-w1059942296": {
+"ilce": "Arnavutköy",
+"mahalle": "Çilingir Mahallesi"
+},
+"osm-w1063660813": {
+"ilce": "Küçükçekmece",
+"mahalle": "Atakent Mahallesi"
+},
+"osm-w106620854": {
+"ilce": "Beyoğlu",
+"mahalle": "Camiikebir"
+},
+"osm-w1067129301": {
+"ilce": "Akdeniz",
+"mahalle": "Kültür Mahallesi"
+},
+"osm-w1070946690": {
+"ilce": "Sarıyer",
+"mahalle": "Yeniköy Mahallesi"
+},
+"osm-w1073977603": {
+"ilce": "Kâğıthane",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w1073977604": {
+"ilce": "Kâğıthane",
+"mahalle": "Nurtepe Mahallesi"
+},
+"osm-w1075801479": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w1076007366": {
+"ilce": "Gaziosmanpaşa",
+"mahalle": "Bağlarbaşı Mahallesi"
+},
+"osm-w1086495907": {
+"ilce": "Büyükçekmece",
+"mahalle": "Ekinoba Mahallesi"
+},
+"osm-w1087432624": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-w1087439794": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w1087468138": {
+"ilce": "Üsküdar",
+"mahalle": "Mimar Sinan Mahallesi"
+},
+"osm-w1087548432": {
+"ilce": "Beyoğlu",
+"mahalle": "Firuzağa"
+},
+"osm-w1090586094": {
+"ilce": "Kadıköy",
+"mahalle": "Feneryolu Mahallesi"
+},
+"osm-w109166402": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1091782699": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-w1093125525": {
+"ilce": "Kadıköy",
+"mahalle": "Feneryolu Mahallesi"
+},
+"osm-w1096889355": {
+"ilce": "Beykoz",
+"mahalle": "Göksu Mahallesi"
+},
+"osm-w109836394": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w109836395": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w109874498": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w1098835407": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w109980654": {
+"ilce": "Fatih",
+"mahalle": "Sarıdemir Mahallesi"
+},
+"osm-w110016988": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-w110016998": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-w110234148": {
+"ilce": "Fatih",
+"mahalle": "Balabanağa Mahallesi"
+},
+"osm-w110311531": {
+"ilce": "Fatih",
+"mahalle": "Süleymaniye Mahallesi"
+},
+"osm-w1105929382": {
+"ilce": "Beşiktaş",
+"mahalle": "Arnavutköy Mahallesi"
+},
+"osm-w111002436": {
+"ilce": "Fatih",
+"mahalle": "Hoca Gıyasettin Mahallesi"
+},
+"osm-w111002508": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"osm-w1111166502": {
+"ilce": "Üsküdar",
+"mahalle": "Zeynep Kamil Mahallesi"
+},
+"osm-w1111181701": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w111148008": {
+"ilce": "Fatih",
+"mahalle": "Demirtaş Mahallesi"
+},
+"osm-w1111615764": {
+"ilce": "Gaziosmanpaşa",
+"mahalle": "Karadeniz Mahallesi"
+},
+"osm-w1112132469": {
+"ilce": "Sarıyer",
+"mahalle": "Büyükdere Mahallesi"
+},
+"osm-w1112787964": {
+"ilce": "Beylikdüzü",
+"mahalle": "Kavaklı Mahallesi"
+},
+"osm-w1114848257": {
+"ilce": "Sarıyer",
+"mahalle": "PTT Evleri Mahallesi"
+},
+"osm-w1114885979": {
+"mahalle": "Yenibosna Merkez Mahallesi"
+},
+"osm-w111861690": {
+"ilce": "Fatih",
+"mahalle": "Şehsuvar Bey Mahallesi"
+},
+"osm-w111861701": {
+"ilce": "Fatih",
+"mahalle": "Şehsuvar Bey Mahallesi"
+},
+"osm-w112174257": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w112174316": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-w112174319": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"osm-w112619334": {
+"ilce": "Beyoğlu",
+"mahalle": "Tomtom"
+},
+"osm-w112659195": {
+"ilce": "Fatih",
+"mahalle": "Sarıdemir Mahallesi"
+},
+"osm-w112676117": {
+"ilce": "Beyoğlu",
+"mahalle": "Asmalı Mescit"
+},
+"osm-w1130850002": {
+"ilce": "Eyüpsultan",
+"mahalle": "Rami Yeni Mahallesi"
+},
+"osm-w1132669063": {
+"ilce": "Kadıköy",
+"mahalle": "Feneryolu Mahallesi"
+},
+"osm-w1132751949": {
+"ilce": "Şehitkamil",
+"mahalle": "Belkız Mahallesi"
+},
+"osm-w1134505180": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"osm-w1143925673": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w1144928028": {
+"ilce": "Esenyurt",
+"mahalle": "Zafer Mahallesi"
+},
+"osm-w1151345518": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w1152881820": {
+"ilce": "Avcılar",
+"mahalle": "Cihangir Mahallesi"
+},
+"osm-w1153649968": {
+"ilce": "Zeytinburnu",
+"mahalle": "Merkezefendi Mahallesi"
+},
+"osm-w1153966162": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-w1154212658": {
+"ilce": "Eyüpsultan",
+"mahalle": "Topçular Mahallesi"
+},
+"osm-w1154367786": {
+"ilce": "Eyüpsultan",
+"mahalle": "Nişancı Mahallesi"
+},
+"osm-w1156290681": {
+"ilce": "Üsküdar",
+"mahalle": "Mimar Sinan Mahallesi"
+},
+"osm-w1158599759": {
+"ilce": "Avcılar",
+"mahalle": "Cihangir Mahallesi"
+},
+"osm-w1159054863": {
+"ilce": "Üsküdar",
+"mahalle": "Ferah Mahallesi"
+},
+"osm-w1163670229": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w1173866158": {
+"ilce": "Küçükçekmece",
+"mahalle": "Fatih Mahallesi"
+},
+"osm-w1178159427": {
+"ilce": "Akdeniz",
+"mahalle": "Toroslar"
+},
+"osm-w1178529513": {
+"ilce": "Mezitli",
+"mahalle": "Çevlik"
+},
+"osm-w1178602629": {
+"ilce": "Eyüpsultan",
+"mahalle": "Mithatpaşa Mahallesi"
+},
+"osm-w1183739769": {
+"ilce": "Beyoğlu",
+"mahalle": "Camiikebir"
+},
+"osm-w1183800502": {
+"ilce": "Avcılar",
+"mahalle": "Ambarlı Mahallesi"
+},
+"osm-w1184468634": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w1184472253": {
+"ilce": "Üsküdar",
+"mahalle": "Çengelköy Mahallesi"
+},
+"osm-w1184851395": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"osm-w1186191832": {
+"ilce": "Avcılar",
+"mahalle": "Denizköşkler Mahallesi"
+},
+"osm-w1186289329": {
+"ilce": "Avcılar",
+"mahalle": "Denizköşkler Mahallesi"
+},
+"osm-w1193101391": {
+"ilce": "Büyükçekmece",
+"mahalle": "Ahmediye Mahallesi"
+},
+"osm-w1197779763": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w1197780727": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w1197813748": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w1198136928": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w1198409150": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-w1202927901": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w1202955220": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w1204011157": {
+"ilce": "Fatih",
+"mahalle": "Karagümrük Mahallesi"
+},
+"osm-w1204498299": {
+"ilce": "Beyoğlu",
+"mahalle": "Bedrettin"
+},
+"osm-w1204730276": {
+"ilce": "Üsküdar",
+"mahalle": "Çengelköy Mahallesi"
+},
+"osm-w1204746532": {
+"ilce": "Beyoğlu",
+"mahalle": "Çatma Mescit Mahallesi"
+},
+"osm-w1206724765": {
+"ilce": "Fatih",
+"mahalle": "Silivrikapı Mahallesi"
+},
+"osm-w1209127312": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w1209175967": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w1209843521": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w1209845848": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w1212120863": {
+"ilce": "Sarıyer",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w1212123798": {
+"ilce": "Sarıyer",
+"mahalle": "Rumelihisarı Mahallesi"
+},
+"osm-w1212990939": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-w1214153093": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w1214227895": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w1214228978": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w1215606084": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w1217159413": {
+"ilce": "Zeytinburnu",
+"mahalle": "Maltepe Mahallesi"
+},
+"osm-w1220597405": {
+"ilce": "Şişli",
+"mahalle": "İstiklal Mahallesi"
+},
+"osm-w1221917954": {
+"ilce": "Güngören",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w1224759769": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-w1224957888": {
+"ilce": "Şahinbey",
+"mahalle": "Mavikent Mahallesi"
+},
+"osm-w1229017309": {
+"ilce": "Kâğıthane",
+"mahalle": "Hamidiye Mahallesi"
+},
+"osm-w1229260937": {
+"ilce": "Sarıyer",
+"mahalle": "Baltalimanı Mahallesi"
+},
+"osm-w1237496971": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-w1238282129": {
+"ilce": "Eyüpsultan",
+"mahalle": "Sakarya Mahallesi"
+},
+"osm-w1243540508": {
+"ilce": "Avcılar",
+"mahalle": "Denizköşkler Mahallesi"
+},
+"osm-w1246037161": {
+"ilce": "Sarıyer",
+"mahalle": "Tarabya Mahallesi"
+},
+"osm-w1248890696": {
+"ilce": "Sultangazi",
+"mahalle": "50. Yıl Mahallesi"
+},
+"osm-w1248903213": {
+"ilce": "Bayrampaşa",
+"mahalle": "Kartaltepe Mahallesi"
+},
+"osm-w1256603244": {
+"ilce": "Bakırköy",
+"mahalle": "Ataköy 2-5-6. Kısım Mahallesi"
+},
+"osm-w1271934199": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w1272099585": {
+"ilce": "Şehitkamil",
+"mahalle": "Değirmiçem Mahallesi"
+},
+"osm-w1272160893": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1274399380": {
+"ilce": "Şahinbey",
+"mahalle": "Binevler Mahallesi"
+},
+"osm-w1282378824": {
+"ilce": "Sarıyer",
+"mahalle": "İstinye Mahallesi"
+},
+"osm-w1291215947": {
+"ilce": "Arnavutköy",
+"mahalle": "Yeşilbayır Mahallesi"
+},
+"osm-w1293290897": {
+"ilce": "Şişli",
+"mahalle": "Esentepe Mahallesi"
+},
+"osm-w1295530289": {
+"ilce": "Silivri",
+"mahalle": "Yeni Mahalle"
+},
+"osm-w1301847586": {
+"ilce": "Eyüpsultan",
+"mahalle": "Nişancı Mahallesi"
+},
+"osm-w1305531124": {
+"ilce": "Şişli",
+"mahalle": "Bomonti"
+},
+"osm-w1317437752": {
+"ilce": "Başakşehir",
+"mahalle": "Altınşehir Mahallesi"
+},
+"osm-w1317515398": {
+"ilce": "Üsküdar",
+"mahalle": "Valide-i Atik Mahallesi"
+},
+"osm-w1317516482": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w1317516483": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w1318604577": {
+"ilce": "Beşiktaş",
+"mahalle": "Bebek Mahallesi"
+},
+"osm-w1320333141": {
+"ilce": "Zeytinburnu",
+"mahalle": "Merkezefendi Mahallesi"
+},
+"osm-w1321856803": {
+"ilce": "Beykoz",
+"mahalle": "Anadolu Hisarı Mahallesi"
+},
+"osm-w1322491041": {
+"ilce": "Beyoğlu",
+"mahalle": "Piri Paşa"
+},
+"osm-w132270015": {
+"ilce": "Beyoğlu",
+"mahalle": "Kamer Hatun"
+},
+"osm-w1322881661": {
+"ilce": "Fatih",
+"mahalle": "Aksaray Mahallesi"
+},
+"osm-w1323107762": {
+"ilce": "Fatih",
+"mahalle": "Derviş Ali Mahallesi"
+},
+"osm-w1324981833": {
+"ilce": "Fatih",
+"mahalle": "Mercan Mahallesi"
+},
+"osm-w1327389168": {
+"ilce": "Bakırköy",
+"mahalle": "Sakızağacı Mahallesi"
+},
+"osm-w1330378819": {
+"ilce": "Şahinbey",
+"mahalle": "Bostancık Mahallesi"
+},
+"osm-w1331301709": {
+"ilce": "Başakşehir",
+"mahalle": "Onurkent"
+},
+"osm-w1336463525": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-w1336466506": {
+"ilce": "Küçükçekmece",
+"mahalle": "Halkalı Merkez Mahallesi"
+},
+"osm-w1336472875": {
+"ilce": "Zeytinburnu",
+"mahalle": "Maltepe Mahallesi"
+},
+"osm-w1338593489": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1355926686": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-w1356060150": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Merkez Mahallesi"
+},
+"osm-w1356062442": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-w1356062443": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-w1356063070": {
+"ilce": "Eyüpsultan",
+"mahalle": "Mithatpaşa Mahallesi"
+},
+"osm-w1356249623": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-w1356249624": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Merkez Mahallesi"
+},
+"osm-w1364722191": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-w1364794831": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w1365047639": {
+"ilce": "Başakşehir",
+"mahalle": "Şamlar Mahallesi"
+},
+"osm-w1374054548": {
+"ilce": "Başakşehir",
+"mahalle": "Tahtakale Mahallesi"
+},
+"osm-w1375097697": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w1375785342": {
+"ilce": "Büyükçekmece",
+"mahalle": "Kamiloba Mahallesi"
+},
+"osm-w1375786126": {
+"ilce": "Büyükçekmece",
+"mahalle": "Kamiloba Mahallesi"
+},
+"osm-w1377155301": {
+"ilce": "Küçükçekmece",
+"mahalle": "Fatih Mahallesi"
+},
+"osm-w1377268240": {
+"ilce": "Oğuzeli",
+"mahalle": "Yalnızbağ Mahallesi"
+},
+"osm-w1377852887": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1377881422": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1377906859": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w1379168992": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w1391771657": {
+"ilce": "Kâğıthane",
+"mahalle": "Hamidiye Mahallesi"
+},
+"osm-w1394090867": {
+"ilce": "Beşiktaş",
+"mahalle": "Konaklar Mahallesi"
+},
+"osm-w1395835665": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w1408517425": {
+"ilce": "Esenler",
+"mahalle": "Birlik Mahallesi"
+},
+"osm-w1410877917": {
+"ilce": "Arnavutköy",
+"mahalle": "Hicret Mahallesi"
+},
+"osm-w1413036630": {
+"ilce": "Güngören",
+"mahalle": "Güneştepe Mahallesi"
+},
+"osm-w1415337774": {
+"ilce": "Çatalca",
+"mahalle": "Kaleiçi Mahallesi"
+},
+"osm-w1415716334": {
+"ilce": "Esenyurt",
+"mahalle": "Yeşilkent Mahallesi"
+},
+"osm-w1416699707": {
+"ilce": "Kadıköy",
+"mahalle": "Fenerbahçe Mahallesi"
+},
+"osm-w1417149800": {
+"ilce": "Sultangazi",
+"mahalle": "Cebeci Mahallesi"
+},
+"osm-w1423624915": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w1423624916": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w1427911102": {
+"ilce": "Fatih",
+"mahalle": "Süleymaniye Mahallesi"
+},
+"osm-w1430815106": {
+"ilce": "Şehitkamil",
+"mahalle": "Karacaören Mahallesi"
+},
+"osm-w1433423400": {
+"ilce": "Başakşehir",
+"mahalle": "Başak Mahallesi"
+},
+"osm-w1451045101": {
+"ilce": "Çatalca",
+"mahalle": "Nakkaş Mahallesi"
+},
+"osm-w1454992412": {
+"ilce": "Esenler",
+"mahalle": "Birlik Mahallesi"
+},
+"osm-w1458321039": {
+"ilce": "Fatih",
+"mahalle": "Hobyar Mahallesi"
+},
+"osm-w1461854461": {
+"ilce": "Avcılar",
+"mahalle": "Gümüşpala Mahallesi"
+},
+"osm-w1463718217": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w1463718218": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w1463718219": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w1463718220": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w1463718222": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w1463745832": {
+"ilce": "Kadıköy",
+"mahalle": "Dumlupınar Mahallesi"
+},
+"osm-w149049165": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w1508373585": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-w1524447617": {
+"ilce": "Sarıyer",
+"mahalle": "Ayazağa Mahallesi"
+},
+"osm-w1526356619": {
+"ilce": "Toroslar",
+"mahalle": "Çağdaşkent Mahallesi"
+},
+"osm-w1529757372": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-w1533739472": {
+"mahalle": "Fevzi Çakmak Mahallesi"
+},
+"osm-w153690115": {
+"ilce": "Üsküdar",
+"mahalle": "Kuzguncuk Mahallesi"
+},
+"osm-w1558498240": {
+"ilce": "Başakşehir",
+"mahalle": "Altınşehir Mahallesi"
+},
+"osm-w1564829862": {
+"ilce": "Silivri",
+"mahalle": "Fatih Mahallesi"
+},
+"osm-w1569362821": {
+"ilce": "Avcılar",
+"mahalle": "Tahtakale Mahallesi"
+},
+"osm-w163232377": {
+"ilce": "Beşiktaş",
+"mahalle": "Akat Mahallesi"
+},
+"osm-w164328435": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w165484023": {
+"ilce": "Beyoğlu",
+"mahalle": "Kemankeş Karamustafa Paşa"
+},
+"osm-w165502587": {
+"ilce": "Beyoğlu",
+"mahalle": "Hacımimi"
+},
+"osm-w165517351": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-w165521220": {
+"ilce": "Beyoğlu",
+"mahalle": "Arap Cami"
+},
+"osm-w165521572": {
+"ilce": "Beyoğlu",
+"mahalle": "Arap Cami"
+},
+"osm-w165574748": {
+"ilce": "Beyoğlu",
+"mahalle": "Kılıçali Paşa"
+},
+"osm-w165575977": {
+"ilce": "Beyoğlu",
+"mahalle": "Müeyyedzade"
+},
+"osm-w165717590": {
+"ilce": "Beyoğlu",
+"mahalle": "Hacımimi"
+},
+"osm-w165718178": {
+"ilce": "Beyoğlu",
+"mahalle": "Şahkulu"
+},
+"osm-w175517661": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"osm-w175518809": {
+"ilce": "Beyoğlu",
+"mahalle": "Arap Cami"
+},
+"osm-w175519383": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w175519814": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w175519815": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w175520628": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w175523076": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w176212512": {
+"ilce": "Bakırköy",
+"mahalle": "Basınköy Mahallesi"
+},
+"osm-w177436492": {
+"ilce": "Kadıköy",
+"mahalle": "Göztepe Mahallesi"
+},
+"osm-w177970923": {
+"ilce": "Avcılar",
+"mahalle": "Firuzköy Mahallesi"
+},
+"osm-w177970926": {
+"ilce": "Avcılar",
+"mahalle": "Firuzköy Mahallesi"
+},
+"osm-w183279512": {
+"ilce": "Üsküdar",
+"mahalle": "Altunizade Mahallesi"
+},
+"osm-w185428559": {
+"ilce": "Akdeniz",
+"mahalle": "Özgürlük"
+},
+"osm-w198768798": {
+"ilce": "Fatih",
+"mahalle": "Mesihpaşa Mahallesi"
+},
+"osm-w201141056": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-w201822204": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-w203119824": {
+"ilce": "Beyoğlu",
+"mahalle": "Pürtelaş Hasan Efendi"
+},
+"osm-w203280255": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w203281636": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w206855035": {
+"ilce": "Beyoğlu",
+"mahalle": "Katip Mustafa Çelebi Mahallesi"
+},
+"osm-w218458917": {
+"ilce": "Esenyurt",
+"mahalle": "Mehterçeşme Mahallesi"
+},
+"osm-w218505071": {
+"ilce": "Beylikdüzü",
+"mahalle": "Cumhuriyet Mahallesi"
+},
+"osm-w218505568": {
+"ilce": "Beylikdüzü",
+"mahalle": "Büyükşehir Mahallesi"
+},
+"osm-w218505831": {
+"ilce": "Beylikdüzü",
+"mahalle": "Büyükşehir Mahallesi"
+},
+"osm-w218505853": {
+"ilce": "Beylikdüzü",
+"mahalle": "Barış Mahallesi"
+},
+"osm-w218507593": {
+"ilce": "Beylikdüzü",
+"mahalle": "Cumhuriyet Mahallesi"
+},
+"osm-w218508840": {
+"ilce": "Beylikdüzü",
+"mahalle": "Barış Mahallesi"
+},
+"osm-w218590720": {
+"ilce": "Büyükçekmece",
+"mahalle": "Pınartepe Mahallesi"
+},
+"osm-w218596106": {
+"ilce": "Beylikdüzü",
+"mahalle": "Adnan Kahveci Mahallesi"
+},
+"osm-w218714453": {
+"ilce": "Beylikdüzü",
+"mahalle": "Yakuplu Mahallesi"
+},
+"osm-w218997507": {
+"ilce": "Avcılar",
+"mahalle": "Üniversite Mahallesi"
+},
+"osm-w219009961": {
+"ilce": "Esenyurt",
+"mahalle": "Çınar Mahallesi"
+},
+"osm-w222638235": {
+"ilce": "Şahinbey",
+"mahalle": "Şahintepe Mahallesi"
+},
+"osm-w222641224": {
+"ilce": "Şehitkamil",
+"mahalle": "Sarıgüllük Mahallesi"
+},
+"osm-w222643846": {
+"ilce": "Şehitkamil",
+"mahalle": "Batıkent Mahallesi"
+},
+"osm-w223916821": {
+"ilce": "Sultangazi",
+"mahalle": "75. Yıl Mahallesi"
+},
+"osm-w224812590": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w224813106": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w224813107": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w224870845": {
+"ilce": "Kâğıthane",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w224944681": {
+"ilce": "Üsküdar",
+"mahalle": "Kuzguncuk Mahallesi"
+},
+"osm-w225610547": {
+"ilce": "Beyoğlu",
+"mahalle": "Hacımimi"
+},
+"osm-w225989341": {
+"ilce": "Beyoğlu",
+"mahalle": "Kemankeş Karamustafa Paşa"
+},
+"osm-w226765777": {
+"ilce": "Gaziosmanpaşa",
+"mahalle": "Kazım Karabekir Mahallesi"
+},
+"osm-w228042035": {
+"ilce": "Zeytinburnu",
+"mahalle": "Merkezefendi Mahallesi"
+},
+"osm-w230687140": {
+"ilce": "Beykoz",
+"mahalle": "Göksu Mahallesi"
+},
+"osm-w230833299": {
+"ilce": "Çatalca",
+"mahalle": "Ferhatpaşa Mahallesi"
+},
+"osm-w23236783": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-w23261412": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-w23261420": {
+"ilce": "Zeytinburnu",
+"mahalle": "Kazlıçeşme Mahallesi"
+},
+"osm-w23261483": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"osm-w23273457": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"osm-w23276325": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w233685826": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w234411332": {
+"ilce": "Fatih",
+"mahalle": "Derviş Ali Mahallesi"
+},
+"osm-w235253300": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w235253304": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w235392139": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w235398424": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w235463553": {
+"ilce": "Kadıköy",
+"mahalle": "Fenerbahçe Mahallesi"
+},
+"osm-w235463557": {
+"ilce": "Kadıköy",
+"mahalle": "Zühtüpaşa Mahallesi"
+},
+"osm-w235481669": {
+"ilce": "Kadıköy",
+"mahalle": "Suadiye Mahallesi"
+},
+"osm-w235498056": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w235683640": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w236009664": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-w236297825": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w236297826": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w236364674": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w236504054": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w236509904": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w236642397": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-w237058773": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w237058776": {
+"ilce": "Kadıköy",
+"mahalle": "Hasanpaşa Mahallesi"
+},
+"osm-w237615662": {
+"ilce": "Kadıköy",
+"mahalle": "Acıbadem Mahallesi"
+},
+"osm-w237684224": {
+"ilce": "Üsküdar",
+"mahalle": "Selimiye Mahallesi"
+},
+"osm-w237833975": {
+"ilce": "Üsküdar",
+"mahalle": "Salacak Mahallesi"
+},
+"osm-w237833983": {
+"ilce": "Üsküdar",
+"mahalle": "Mimar Sinan Mahallesi"
+},
+"osm-w238027309": {
+"ilce": "Üsküdar",
+"mahalle": "Valide-i Atik Mahallesi"
+},
+"osm-w238749538": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w245081006": {
+"ilce": "Şehitkamil",
+"mahalle": "Aşağıarıl"
+},
+"osm-w247443009": {
+"ilce": "Beyoğlu",
+"mahalle": "Firuzağa"
+},
+"osm-w24805102": {
+"ilce": "Beşiktaş",
+"mahalle": "Cihannüma Mahallesi"
+},
+"osm-w24807026": {
+"ilce": "Beyoğlu",
+"mahalle": "Ömer Avni"
+},
+"osm-w24826707": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w249032274": {
+"ilce": "Beyoğlu",
+"mahalle": "Katip Mustafa Çelebi Mahallesi"
+},
+"osm-w252180113": {
+"ilce": "Kadıköy",
+"mahalle": "Erenköy Mahallesi"
+},
+"osm-w25512785": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-w255538601": {
+"ilce": "Şahinbey",
+"mahalle": "Akkent Mahallesi"
+},
+"osm-w260612750": {
+"ilce": "Beylikdüzü",
+"mahalle": "Cumhuriyet Mahallesi"
+},
+"osm-w260976707": {
+"ilce": "Fatih",
+"mahalle": "Hobyar Mahallesi"
+},
+"osm-w261821356": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w261825033": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w263956600": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w264995270": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"osm-w264998558": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"osm-w265741308": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w26970150": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-w276462508": {
+"ilce": "Bakırköy",
+"mahalle": "Şenlikköy Mahallesi"
+},
+"osm-w281772475": {
+"ilce": "Küçükçekmece",
+"mahalle": "Halkalı Merkez Mahallesi"
+},
+"osm-w286321642": {
+"ilce": "Kadıköy",
+"mahalle": "Hasanpaşa Mahallesi"
+},
+"osm-w301906863": {
+"ilce": "Bakırköy",
+"mahalle": "Yeşilköy Mahallesi"
+},
+"osm-w303491953": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"osm-w303803638": {
+"ilce": "Fatih",
+"mahalle": "Beyazıt Mahallesi"
+},
+"osm-w303803642": {
+"ilce": "Fatih",
+"mahalle": "Beyazıt Mahallesi"
+},
+"osm-w307167463": {
+"ilce": "Sarıyer",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w307332872": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"osm-w308038550": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-w309046220": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w309046224": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w309046228": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w309046229": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w309052088": {
+"ilce": "Fatih",
+"mahalle": "Hırka-i Şerif Mahallesi"
+},
+"osm-w309052097": {
+"ilce": "Fatih",
+"mahalle": "Akşemsettin Mahallesi"
+},
+"osm-w309191780": {
+"ilce": "Eyüpsultan",
+"mahalle": "Sakarya Mahallesi"
+},
+"osm-w309191786": {
+"ilce": "Eyüpsultan",
+"mahalle": "Nişancı Mahallesi"
+},
+"osm-w309918064": {
+"ilce": "Toroslar",
+"mahalle": "Çağdaşkent Mahallesi"
+},
+"osm-w309924610": {
+"ilce": "Akdeniz",
+"mahalle": "Cami Şerif Mahallesi"
+},
+"osm-w312484207": {
+"ilce": "Beşiktaş",
+"mahalle": "Türkali Mahallesi"
+},
+"osm-w312748715": {
+"ilce": "Fatih",
+"mahalle": "Cerrahpaşa Mahallesi"
+},
+"osm-w312748721": {
+"ilce": "Fatih",
+"mahalle": "Akşemsettin Mahallesi"
+},
+"osm-w313347510": {
+"ilce": "Beyoğlu",
+"mahalle": "Örnektepe"
+},
+"osm-w314202173": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w314676669": {
+"ilce": "Fatih",
+"mahalle": "Hacı Kadın Mahallesi"
+},
+"osm-w314677393": {
+"ilce": "Fatih",
+"mahalle": "Molla Hüsrev Mahallesi"
+},
+"osm-w315607042": {
+"ilce": "Bakırköy",
+"mahalle": "Şenlikköy Mahallesi"
+},
+"osm-w315607050": {
+"ilce": "Küçükçekmece",
+"mahalle": "Fatih Mahallesi"
+},
+"osm-w315742592": {
+"ilce": "Fatih",
+"mahalle": "Atikali Mahallesi"
+},
+"osm-w315745065": {
+"ilce": "Fatih",
+"mahalle": "Hırka-i Şerif Mahallesi"
+},
+"osm-w315747282": {
+"ilce": "Fatih",
+"mahalle": "Şehremini Mahallesi"
+},
+"osm-w316903985": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-w316903986": {
+"ilce": "Fatih",
+"mahalle": "Molla Gürani Mahallesi"
+},
+"osm-w316903989": {
+"ilce": "Fatih",
+"mahalle": "Aksaray Mahallesi"
+},
+"osm-w317507205": {
+"ilce": "Arnavutköy",
+"mahalle": "İslambey Mahallesi"
+},
+"osm-w31790864": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-w319030569": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w322474489": {
+"ilce": "Küçükçekmece",
+"mahalle": "Halkalı Merkez Mahallesi"
+},
+"osm-w32394781": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w32396111": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w32396154": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w32396231": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w32396236": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w32396296": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w32396432": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w324022454": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w326743168": {
+"ilce": "Şahinbey",
+"mahalle": "Alleben Mahallesi"
+},
+"osm-w326750804": {
+"ilce": "Şehitkamil",
+"mahalle": "Sarıgüllük Mahallesi"
+},
+"osm-w326750814": {
+"ilce": "Şahinbey",
+"mahalle": "Fidanlık Mahallesi"
+},
+"osm-w329063100": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"osm-w329087345": {
+"ilce": "Fatih",
+"mahalle": "Sümbül Efendi Mahallesi"
+},
+"osm-w329093497": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sinan Mahallesi"
+},
+"osm-w329095050": {
+"ilce": "Fatih",
+"mahalle": "Akşemsettin Mahallesi"
+},
+"osm-w329233138": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w329233152": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w329233190": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w329233495": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w329233909": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w329233993": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w329234516": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w329264309": {
+"ilce": "Fatih",
+"mahalle": "Zeyrek Mahallesi"
+},
+"osm-w329350072": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-w330343768": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-w330344403": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w330345672": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"osm-w330346061": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"osm-w330346210": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w330502465": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w330643681": {
+"ilce": "Fatih",
+"mahalle": "Zeyrek Mahallesi"
+},
+"osm-w330645373": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w330646707": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w330647165": {
+"ilce": "Eyüpsultan",
+"mahalle": "Defterdar Mahallesi"
+},
+"osm-w330649507": {
+"ilce": "Fatih",
+"mahalle": "Nişanca Mahallesi"
+},
+"osm-w330650365": {
+"ilce": "Fatih",
+"mahalle": "Katip Kasım Mahallesi"
+},
+"osm-w330650398": {
+"ilce": "Fatih",
+"mahalle": "Nişanca Mahallesi"
+},
+"osm-w330653214": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w330653600": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w330654244": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w330774062": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"osm-w330779839": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-w330781663": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-w330787127": {
+"ilce": "Fatih",
+"mahalle": "Akşemsettin Mahallesi"
+},
+"osm-w330787764": {
+"ilce": "Fatih",
+"mahalle": "Karagümrük Mahallesi"
+},
+"osm-w330787973": {
+"ilce": "Fatih",
+"mahalle": "Karagümrük Mahallesi"
+},
+"osm-w330789444": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w330900993": {
+"ilce": "Fatih",
+"mahalle": "Silivrikapı Mahallesi"
+},
+"osm-w330902180": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"osm-w330902933": {
+"ilce": "Fatih",
+"mahalle": "Hobyar Mahallesi"
+},
+"osm-w330906436": {
+"ilce": "Fatih",
+"mahalle": "Mevlanakapı Mahallesi"
+},
+"osm-w330938341": {
+"ilce": "Fatih",
+"mahalle": "Şehsuvar Bey Mahallesi"
+},
+"osm-w330938448": {
+"ilce": "Fatih",
+"mahalle": "Şehsuvar Bey Mahallesi"
+},
+"osm-w331050716": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"osm-w331060552": {
+"ilce": "Fatih",
+"mahalle": "Derviş Ali Mahallesi"
+},
+"osm-w331194094": {
+"ilce": "Fatih",
+"mahalle": "Kemalpaşa Mahallesi"
+},
+"osm-w331196574": {
+"ilce": "Fatih",
+"mahalle": "Kalenderhane Mahallesi"
+},
+"osm-w331401901": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w331670339": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"osm-w331838750": {
+"ilce": "Beyoğlu",
+"mahalle": "Hüseyinağa"
+},
+"osm-w331897879": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-w333112194": {
+"ilce": "Fatih",
+"mahalle": "Hobyar Mahallesi"
+},
+"osm-w333122079": {
+"ilce": "Fatih",
+"mahalle": "Molla Fenari Mahallesi"
+},
+"osm-w333931123": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w333931792": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w333931795": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w334023059": {
+"ilce": "Üsküdar",
+"mahalle": "Ahmediye Mahallesi"
+},
+"osm-w334023718": {
+"ilce": "Üsküdar",
+"mahalle": "Ahmediye Mahallesi"
+},
+"osm-w335364925": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w335402649": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w342543166": {
+"ilce": "Küçükçekmece",
+"mahalle": "Fatih Mahallesi"
+},
+"osm-w350795061": {
+"ilce": "Şehitkamil",
+"mahalle": "Pancarlı Mahallesi"
+},
+"osm-w355412052": {
+"ilce": "Şehitkamil",
+"mahalle": "Gazikent Mahallesi"
+},
+"osm-w355941429": {
+"ilce": "Büyükçekmece",
+"mahalle": "Karaağaç Mahallesi"
+},
+"osm-w356260770": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-w356780542": {
+"ilce": "Bağcılar",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w361712268": {
+"ilce": "Sarıyer",
+"mahalle": "Ayazağa Mahallesi"
+},
+"osm-w366439346": {
+"ilce": "Üsküdar",
+"mahalle": "Altunizade Mahallesi"
+},
+"osm-w376849515": {
+"ilce": "Beşiktaş",
+"mahalle": "Levent Mahallesi"
+},
+"osm-w383957511": {
+"ilce": "Kâğıthane",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w384953012": {
+"ilce": "Başakşehir",
+"mahalle": "Başak Mahallesi"
+},
+"osm-w395572313": {
+"ilce": "Şahinbey",
+"mahalle": "İbn-i Sina Mahallesi"
+},
+"osm-w396129316": {
+"ilce": "Akdeniz",
+"mahalle": "Cami Şerif Mahallesi"
+},
+"osm-w399303787": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w401282988": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w403116671": {
+"ilce": "Üsküdar",
+"mahalle": "Kandilli Mahallesi"
+},
+"osm-w410544757": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w41724831": {
+"ilce": "Beşiktaş",
+"mahalle": "Bebek Mahallesi"
+},
+"osm-w41729578": {
+"ilce": "Beşiktaş",
+"mahalle": "Mecidiye Mahallesi"
+},
+"osm-w421026097": {
+"ilce": "Kadıköy",
+"mahalle": "Rasimpaşa Mahallesi"
+},
+"osm-w437709811": {
+"ilce": "Beşiktaş",
+"mahalle": "Cihannüma Mahallesi"
+},
+"osm-w438658753": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"osm-w440300607": {
+"ilce": "Fatih",
+"mahalle": "Cerrahpaşa Mahallesi"
+},
+"osm-w444731523": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w444944498": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w444944499": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w457941709": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w463029418": {
+"ilce": "Beşiktaş",
+"mahalle": "Ortaköy Mahallesi"
+},
+"osm-w46332545": {
+"ilce": "Beyoğlu",
+"mahalle": "Sururi Mehmet Efendi"
+},
+"osm-w463423529": {
+"ilce": "Bakırköy",
+"mahalle": "Osmaniye Mahallesi"
+},
+"osm-w465151276": {
+"ilce": "Zeytinburnu",
+"mahalle": "Kazlıçeşme Mahallesi"
+},
+"osm-w466714102": {
+"ilce": "Bakırköy",
+"mahalle": "Osmaniye Mahallesi"
+},
+"osm-w468653131": {
+"ilce": "Esenler",
+"mahalle": "Atışalanı Mahallesi"
+},
+"osm-w473891834": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w48733129": {
+"ilce": "Sarıyer",
+"mahalle": "Darüşşafaka Mahallesi"
+},
+"osm-w487484996": {
+"ilce": "Çatalca",
+"mahalle": "İnceğiz Mahallesi"
+},
+"osm-w48971970": {
+"ilce": "Beşiktaş",
+"mahalle": "Cihannüma Mahallesi"
+},
+"osm-w492705440": {
+"ilce": "Avcılar",
+"mahalle": "Tahtakale Mahallesi"
+},
+"osm-w498785039": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w498861672": {
+"ilce": "Beşiktaş",
+"mahalle": "Arnavutköy Mahallesi"
+},
+"osm-w498861682": {
+"ilce": "Beşiktaş",
+"mahalle": "Arnavutköy Mahallesi"
+},
+"osm-w498861735": {
+"ilce": "Beşiktaş",
+"mahalle": "Mecidiye Mahallesi"
+},
+"osm-w498861770": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w498861861": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w498861869": {
+"ilce": "Beşiktaş",
+"mahalle": "Akaretler"
+},
+"osm-w498861874": {
+"ilce": "Beyoğlu",
+"mahalle": "Ömer Avni"
+},
+"osm-w498861882": {
+"ilce": "Beyoğlu",
+"mahalle": "Kılıçali Paşa"
+},
+"osm-w498861887": {
+"ilce": "Beyoğlu",
+"mahalle": "Arap Cami"
+},
+"osm-w498861900": {
+"ilce": "Beyoğlu",
+"mahalle": "Kaptanpaşa Mahallesi"
+},
+"osm-w498879777": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-w498879789": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w499172486": {
+"ilce": "Üsküdar",
+"mahalle": "Barbaros Mahallesi"
+},
+"osm-w499172507": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w499172523": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w499941961": {
+"ilce": "Küçükçekmece",
+"mahalle": "Atakent Mahallesi"
+},
+"osm-w499944875": {
+"ilce": "Fatih",
+"mahalle": "Hırka-i Şerif Mahallesi"
+},
+"osm-w499944896": {
+"ilce": "Fatih",
+"mahalle": "Hacı Kadın Mahallesi"
+},
+"osm-w499944929": {
+"ilce": "Fatih",
+"mahalle": "Kemalpaşa Mahallesi"
+},
+"osm-w508953834": {
+"ilce": "Zeytinburnu",
+"mahalle": "Maltepe Mahallesi"
+},
+"osm-w509838983": {
+"ilce": "Bayrampaşa",
+"mahalle": "Yıldırım Mahallesi"
+},
+"osm-w516901046": {
+"ilce": "Sarıyer",
+"mahalle": "Bahçeköy Kemer Mahallesi"
+},
+"osm-w51774213": {
+"ilce": "Kadıköy",
+"mahalle": "Fenerbahçe Mahallesi"
+},
+"osm-w51814119": {
+"ilce": "Kadıköy",
+"mahalle": "Caddebostan Mahallesi"
+},
+"osm-w519572403": {
+"ilce": "Fatih",
+"mahalle": "Ali Kuşçu Mahallesi"
+},
+"osm-w520334251": {
+"ilce": "Fatih",
+"mahalle": "Mercan Mahallesi"
+},
+"osm-w520447847": {
+"ilce": "Fatih",
+"mahalle": "Haseki Sultan Mahallesi"
+},
+"osm-w522063062": {
+"ilce": "Fatih",
+"mahalle": "Mimar Hayrettin Mahallesi"
+},
+"osm-w523095348": {
+"ilce": "Fatih",
+"mahalle": "Koca Mustafapaşa Mahallesi"
+},
+"osm-w523879940": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-w523880279": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-w523880524": {
+"ilce": "Fatih",
+"mahalle": "İskenderpaşa Mahallesi"
+},
+"osm-w52405048": {
+"ilce": "Arnavutköy",
+"mahalle": "Bolluca Mahallesi"
+},
+"osm-w524726363": {
+"ilce": "Fatih",
+"mahalle": "Seyyid Ömer Mahallesi"
+},
+"osm-w524939969": {
+"ilce": "Fatih",
+"mahalle": "Seyyid Ömer Mahallesi"
+},
+"osm-w525083501": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w525963959": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-w525964267": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-w526163285": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-w526163616": {
+"ilce": "Fatih",
+"mahalle": "Cibali Mahallesi"
+},
+"osm-w526527048": {
+"ilce": "Fatih",
+"mahalle": "Emin Sinan Mahallesi"
+},
+"osm-w526875901": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w526875920": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w527404945": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w528265635": {
+"ilce": "Fatih",
+"mahalle": "Balat Mahallesi"
+},
+"osm-w528553751": {
+"ilce": "Fatih",
+"mahalle": "Derviş Ali Mahallesi"
+},
+"osm-w529971507": {
+"ilce": "Fatih",
+"mahalle": "Topkapı Mahallesi"
+},
+"osm-w530509386": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"osm-w530624260": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w530624261": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w530624263": {
+"ilce": "Fatih",
+"mahalle": "Yavuz Sultan Selim Mahallesi"
+},
+"osm-w533352553": {
+"ilce": "Eyüpsultan",
+"mahalle": "Nişancı Mahallesi"
+},
+"osm-w534077493": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w534079986": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w534113499": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"osm-w539314469": {
+"ilce": "Üsküdar",
+"mahalle": "Kandilli Mahallesi"
+},
+"osm-w543479410": {
+"ilce": "Kadıköy",
+"mahalle": "Göztepe Mahallesi"
+},
+"osm-w544512862": {
+"ilce": "Kadıköy",
+"mahalle": "Sahrayıcedit Mahallesi"
+},
+"osm-w549595422": {
+"ilce": "Kadıköy",
+"mahalle": "Suadiye Mahallesi"
+},
+"osm-w549714792": {
+"ilce": "Sarıyer",
+"mahalle": "Reşitpaşa Mahallesi"
+},
+"osm-w550086138": {
+"ilce": "Kadıköy",
+"mahalle": "Erenköy Mahallesi"
+},
+"osm-w551582373": {
+"ilce": "Beşiktaş",
+"mahalle": "Akat Mahallesi"
+},
+"osm-w551917593": {
+"ilce": "Kâğıthane",
+"mahalle": "Nurtepe Mahallesi"
+},
+"osm-w552205507": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w559113185": {
+"ilce": "Kâğıthane",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w566346994": {
+"ilce": "Zeytinburnu",
+"mahalle": "Kazlıçeşme Mahallesi"
+},
+"osm-w569310851": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-w569917144": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-w571702706": {
+"ilce": "Beyoğlu",
+"mahalle": "Camiikebir"
+},
+"osm-w571713421": {
+"ilce": "Beyoğlu",
+"mahalle": "Hüseyinağa"
+},
+"osm-w573564519": {
+"ilce": "Kadıköy",
+"mahalle": "Göztepe Mahallesi"
+},
+"osm-w583794968": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w586013144": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w588282831": {
+"ilce": "Üsküdar",
+"mahalle": "Selami Ali Mahallesi"
+},
+"osm-w589339000": {
+"ilce": "Arnavutköy",
+"mahalle": "Mustafa Kemal Paşa Mahallesi"
+},
+"osm-w59595670": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-w59595672": {
+"ilce": "Şişli",
+"mahalle": "Harbiye Mahallesi"
+},
+"osm-w601313633": {
+"ilce": "Sarıyer",
+"mahalle": "Yeniköy Mahallesi"
+},
+"osm-w61671158": {
+"ilce": "Fatih",
+"mahalle": "Hobyar Mahallesi"
+},
+"osm-w61736367": {
+"ilce": "Üsküdar",
+"mahalle": "Beylerbeyi Mahallesi"
+},
+"osm-w639161901": {
+"ilce": "Fatih",
+"mahalle": "Küçük Ayasofya Mahallesi"
+},
+"osm-w639965701": {
+"ilce": "Arnavutköy",
+"mahalle": "Anadolu Mahallesi"
+},
+"osm-w662138951": {
+"ilce": "Üsküdar",
+"mahalle": "Zeynep Kamil Mahallesi"
+},
+"osm-w66320564": {
+"ilce": "Kadıköy",
+"mahalle": "Caferağa Mahallesi"
+},
+"osm-w664978669": {
+"ilce": "Şişli",
+"mahalle": "İnönü Mahallesi"
+},
+"osm-w679212065": {
+"ilce": "Zeytinburnu",
+"mahalle": "Beştelsiz Mahallesi"
+},
+"osm-w685291099": {
+"ilce": "Eyüpsultan",
+"mahalle": "Emniyettepe Mahallesi"
+},
+"osm-w694317200": {
+"ilce": "Bakırköy",
+"mahalle": "Ataköy 7-8-9-10. Kısım Mahallesi"
+},
+"osm-w695627910": {
+"ilce": "Kadıköy",
+"mahalle": "Rasimpaşa Mahallesi"
+},
+"osm-w697211997": {
+"ilce": "Şişli",
+"mahalle": "Nişantaşı"
+},
+"osm-w697224044": {
+"ilce": "Şişli",
+"mahalle": "Nişantaşı"
+},
+"osm-w698165879": {
+"ilce": "Şişli",
+"mahalle": "Osmanbey"
+},
+"osm-w707608848": {
+"ilce": "Kadıköy",
+"mahalle": "Koşuyolu Mahallesi"
+},
+"osm-w708288298": {
+"ilce": "Büyükçekmece",
+"mahalle": "Mimaroba Mahallesi"
+},
+"osm-w708327980": {
+"ilce": "Beyoğlu",
+"mahalle": "Arap Cami"
+},
+"osm-w708327982": {
+"ilce": "Beyoğlu",
+"mahalle": "Bereketzade Mahallesi"
+},
+"osm-w709297499": {
+"ilce": "Kadıköy",
+"mahalle": "Rasimpaşa Mahallesi"
+},
+"osm-w709381141": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"osm-w709908145": {
+"ilce": "Üsküdar",
+"mahalle": "Selimiye Mahallesi"
+},
+"osm-w710990096": {
+"ilce": "Kadıköy",
+"mahalle": "Hasanpaşa Mahallesi"
+},
+"osm-w718189415": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w732403172": {
+"ilce": "Üsküdar",
+"mahalle": "Acıbadem Mahallesi"
+},
+"osm-w733805502": {
+"ilce": "Üsküdar",
+"mahalle": "Ahmediye Mahallesi"
+},
+"osm-w733805754": {
+"ilce": "Üsküdar",
+"mahalle": "Ahmediye Mahallesi"
+},
+"osm-w733806141": {
+"ilce": "Üsküdar",
+"mahalle": "Zeynep Kamil Mahallesi"
+},
+"osm-w733808427": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w733808431": {
+"ilce": "Üsküdar",
+"mahalle": "Aziz Mahmut Hüdayi Mahallesi"
+},
+"osm-w733841841": {
+"ilce": "Üsküdar",
+"mahalle": "Mimar Sinan Mahallesi"
+},
+"osm-w733998242": {
+"ilce": "Başakşehir",
+"mahalle": "Onurkent"
+},
+"osm-w734024484": {
+"ilce": "Başakşehir",
+"mahalle": "Onurkent"
+},
+"osm-w734024487": {
+"ilce": "Başakşehir",
+"mahalle": "Onurkent"
+},
+"osm-w734552094": {
+"ilce": "Üsküdar",
+"mahalle": "Sultantepe Mahallesi"
+},
+"osm-w736829688": {
+"ilce": "Kâğıthane",
+"mahalle": "Hamidiye Mahallesi"
+},
+"osm-w737926885": {
+"mahalle": "Yenibosna Merkez Mahallesi"
+},
+"osm-w738210613": {
+"ilce": "Eyüpsultan",
+"mahalle": "Düğmeciler Mahallesi"
+},
+"osm-w738210620": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"osm-w740107550": {
+"ilce": "Arnavutköy",
+"mahalle": "Boğazköy İstiklal Mahallesi"
+},
+"osm-w741851828": {
+"ilce": "Üsküdar",
+"mahalle": "Valide-i Atik Mahallesi"
+},
+"osm-w746788646": {
+"ilce": "Beşiktaş",
+"mahalle": "Bebek Mahallesi"
+},
+"osm-w751134006": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"osm-w751138467": {
+"ilce": "Akdeniz",
+"mahalle": "Barış Mahallesi"
+},
+"osm-w766654075": {
+"ilce": "Sarıyer",
+"mahalle": "Reşitpaşa Mahallesi"
+},
+"osm-w792165051": {
+"ilce": "Başakşehir",
+"mahalle": "Kayaşehir"
+},
+"osm-w815893478": {
+"ilce": "Sarıyer",
+"mahalle": "Emirgan Mahallesi"
+},
+"osm-w816399537": {
+"ilce": "Başakşehir",
+"mahalle": "Hoşdere"
+},
+"osm-w822888295": {
+"ilce": "Beylikdüzü",
+"mahalle": "Adnan Kahveci Mahallesi"
+},
+"osm-w836676034": {
+"ilce": "Kadıköy",
+"mahalle": "Acıbadem Mahallesi"
+},
+"osm-w846897431": {
+"ilce": "Esenler",
+"mahalle": "15 Temmuz Mahallesi"
+},
+"osm-w865322627": {
+"ilce": "Beyoğlu",
+"mahalle": "Şehit Muhtar"
+},
+"osm-w87522379": {
+"ilce": "Fatih",
+"mahalle": "Muhsine Hatun Mahallesi"
+},
+"osm-w878610649": {
+"ilce": "Üsküdar",
+"mahalle": "Çengelköy Mahallesi"
+},
+"osm-w880806758": {
+"ilce": "Kadıköy",
+"mahalle": "Hasanpaşa Mahallesi"
+},
+"osm-w882196032": {
+"ilce": "Kadıköy",
+"mahalle": "Koşuyolu Mahallesi"
+},
+"osm-w882200685": {
+"ilce": "Kadıköy",
+"mahalle": "Rasimpaşa Mahallesi"
+},
+"osm-w883967369": {
+"ilce": "Beykoz",
+"mahalle": "Kanlıca Mahallesi"
+},
+"osm-w884689846": {
+"ilce": "Kadıköy",
+"mahalle": "Acıbadem Mahallesi"
+},
+"osm-w892460472": {
+"ilce": "Büyükçekmece",
+"mahalle": "Atatürk Mahallesi"
+},
+"osm-w893930323": {
+"ilce": "Beyoğlu",
+"mahalle": "Kılıçali Paşa"
+},
+"osm-w894905719": {
+"ilce": "Beykoz",
+"mahalle": "Kanlıca Mahallesi"
+},
+"osm-w895150392": {
+"ilce": "Beşiktaş",
+"mahalle": "Yıldız Mahallesi"
+},
+"osm-w895555786": {
+"ilce": "Çatalca",
+"mahalle": "Bahşayiş Mahallesi"
+},
+"osm-w896244658": {
+"ilce": "Beykoz",
+"mahalle": "Göksu Mahallesi"
+},
+"osm-w897677482": {
+"ilce": "Bakırköy",
+"mahalle": "Ataköy 2-5-6. Kısım Mahallesi"
+},
+"osm-w908038645": {
+"ilce": "Beşiktaş",
+"mahalle": "Vişnezade Mahallesi"
+},
+"osm-w90843319": {
+"ilce": "Fatih",
+"mahalle": "Şehremini Mahallesi"
+},
+"osm-w90845402": {
+"ilce": "Fatih",
+"mahalle": "Şehremini Mahallesi"
+},
+"osm-w915140738": {
+"ilce": "Üsküdar",
+"mahalle": "Altunizade Mahallesi"
+},
+"osm-w917106133": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"osm-w91842981": {
+"ilce": "Oğuzeli",
+"mahalle": "Sazgın Mahallesi"
+},
+"osm-w92193988": {
+"ilce": "Şahinbey",
+"mahalle": "Küçükkızılhisar"
+},
+"osm-w927026847": {
+"ilce": "Avcılar",
+"mahalle": "Firuzköy Mahallesi"
+},
+"osm-w928019621": {
+"ilce": "Üsküdar",
+"mahalle": "Mimar Sinan Mahallesi"
+},
+"osm-w936361269": {
+"ilce": "Üsküdar",
+"mahalle": "Barbaros Mahallesi"
+},
+"osm-w936646276": {
+"ilce": "Üsküdar",
+"mahalle": "Zeynep Kamil Mahallesi"
+},
+"osm-w936748766": {
+"ilce": "Üsküdar",
+"mahalle": "Salacak Mahallesi"
+},
+"osm-w967006753": {
+"ilce": "Sultangazi",
+"mahalle": "Cebeci Mahallesi"
+},
+"osm-w967006757": {
+"ilce": "Sultangazi",
+"mahalle": "Cebeci Mahallesi"
+},
+"osm-w967006758": {
+"ilce": "Sultangazi",
+"mahalle": "Cebeci Mahallesi"
+},
+"osm-w967006761": {
+"ilce": "Esenler",
+"mahalle": "Kemer Mahallesi"
+},
+"osm-w967221755": {
+"ilce": "Küçükçekmece",
+"mahalle": "Halkalı Merkez Mahallesi"
+},
+"osm-w969327995": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"osm-w969480621": {
+"ilce": "Esenler",
+"mahalle": "Oruçreis Mahallesi"
+},
+"osm-w970738382": {
+"ilce": "Eyüpsultan",
+"mahalle": "5. Levent Mahallesi"
+},
+"osm-w973029770": {
+"ilce": "Eyüpsultan",
+"mahalle": "Mithatpaşa Mahallesi"
+},
+"osm-w975228332": {
+"ilce": "Sultangazi",
+"mahalle": "Zübeyde Hanım Mahallesi"
+},
+"osm-w98028258": {
+"ilce": "Bayrampaşa",
+"mahalle": "Yıldırım Mahallesi"
+},
+"osm-w984958429": {
+"ilce": "Beylikdüzü",
+"mahalle": "Yakuplu Mahallesi"
+},
+"osm-w989037101": {
+"ilce": "Sarıyer",
+"mahalle": "Çamlıtepe Mahallesi"
+},
+"osman-aga-camii-kadikoy": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"oyun-oyuncak-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"panorama-25-aralik-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"panorama-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"pierre-loti-tepesi": {
+"ilce": "Eyüpsultan",
+"mahalle": "Merkez Mahallesi"
+},
+"pisirici-mescidi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"rustem-pasa-camii": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"sahaflar-carsisi": {
+"ilce": "Fatih",
+"mahalle": "Beyazıt Mahallesi"
+},
+"sam-koyu-kasteli": {
+"ilce": "Şehitkamil",
+"mahalle": "Sam Mahallesi"
+},
+"sehitler-abidesi": {
+"ilce": "Şahinbey",
+"mahalle": "Bey Mahallesi"
+},
+"sehrekustu-konaklari": {
+"ilce": "Şahinbey",
+"mahalle": "Kepenek Mahallesi"
+},
+"sehzade-camii": {
+"ilce": "Fatih",
+"mahalle": "Kalenderhane Mahallesi"
+},
+"seker-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"selimpasa-eski-camii": {
+"ilce": "Silivri",
+"mahalle": "Selimpaşa Mahallesi"
+},
+"sen-antuan-kilisesi": {
+"ilce": "Akdeniz",
+"mahalle": "Yeni Mahallesi"
+},
+"serefiye-sarnici": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"seyh-fethullah-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Kepenek Mahallesi"
+},
+"seyh-fethullah-hamami": {
+"ilce": "Şahinbey",
+"mahalle": "Kepenek Mahallesi"
+},
+"silivri-kalepark": {
+"ilce": "Silivri",
+"mahalle": "Fatih Mahallesi"
+},
+"silivri-piri-mehmed-pasa-camii": {
+"ilce": "Silivri",
+"mahalle": "Piri Mehmet Paşa Mahallesi"
+},
+"sirkeci-gari": {
+"ilce": "Fatih",
+"mahalle": "Hocapaşa Mahallesi"
+},
+"sirvani-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"sokullu-camii": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"soli-pompeiopolis": {
+"ilce": "Mezitli",
+"mahalle": "Viranşehir Mahallesi"
+},
+"suleymaniye-camii": {
+"ilce": "Fatih",
+"mahalle": "Süleymaniye Mahallesi"
+},
+"sultanahmet-camii": {
+"ilce": "Fatih",
+"mahalle": "Sultan Ahmet Mahallesi"
+},
+"sultanahmet-meydani": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"sureyya-operasi": {
+"ilce": "Kadıköy",
+"mahalle": "Osmanağa Mahallesi"
+},
+"tabak-hamami": {
+"ilce": "Şahinbey",
+"mahalle": "Cabi Mahallesi"
+},
+"tahmis-kahvesi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"tahtani-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"tekfur-sarayi-muzesi": {
+"ilce": "Fatih",
+"mahalle": "Ayvansaray Mahallesi"
+},
+"tekke-cesmesi": {
+"ilce": "Şahinbey",
+"mahalle": "Suyabatmaz Mahallesi"
+},
+"topkapi-sarayi": {
+"ilce": "Fatih",
+"mahalle": "Cankurtaran Mahallesi"
+},
+"turk-islam-eserleri-muzesi": {
+"ilce": "Fatih",
+"mahalle": "Binbirdirek Mahallesi"
+},
+"tutlu-hamami": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"tutuncuzade-konagi": {
+"ilce": "Akdeniz",
+"mahalle": "Cami Şerif Mahallesi"
+},
+"tuz-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Alaybey Mahallesi"
+},
+"udma-peynir-muzesi": {
+"ilce": "Şahinbey",
+"mahalle": "Kozluca Mahallesi"
+},
+"ulu-camii": {
+"ilce": "Şahinbey",
+"mahalle": "Kozluca Mahallesi"
+},
+"vartanyan-okulu": {
+"ilce": "Şahinbey",
+"mahalle": "Kozanlı"
+},
+"vefa-bozacisi": {
+"ilce": "Fatih",
+"mahalle": "Molla Hüsrev Mahallesi"
+},
+"yedikule-hisari": {
+"ilce": "Fatih",
+"mahalle": "Yedikule Mahallesi"
+},
+"yener-usta": {
+"ilce": "Şahinbey",
+"mahalle": "Karagöz Mahallesi"
+},
+"yeni-cami": {
+"ilce": "Fatih",
+"mahalle": "Rüstempaşa Mahallesi"
+},
+"yenisehir-akm-mersin": {
+"ilce": "Yenişehir",
+"mahalle": "Limonluk Mahallesi"
+},
+"yerebatan-sarnici": {
+"ilce": "Fatih",
+"mahalle": "Alemdar Mahallesi"
+},
+"yesemek-gaziantep-mutfagi": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"yumuktepe-hoyugu": {
+"ilce": "Toroslar",
+"mahalle": "Alsancak Mahallesi"
+},
+"yuzukcu-hani": {
+"ilce": "Şahinbey",
+"mahalle": "Türktepe Mahallesi"
+},
+"zeyrek-camii": {
+"ilce": "Fatih",
+"mahalle": "Zeyrek Mahallesi"
+}
+}
