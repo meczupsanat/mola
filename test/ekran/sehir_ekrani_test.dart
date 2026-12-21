@@ -136,26 +136,25 @@ void main() {
   });
 
   testWidgets(
-    'gezi günlüğü uğranan yerleri tarihleriyle, yenisi üstte sıralar',
+    'şehir defteri uğranan yerlerin mühürlerini, yenisi önce gösterir',
     (tester) async {
       await ac(tester);
       listelerim
         ..ugrandi('gaziantep-kalesi', zaman: DateTime(2026, 12, 15, 10, 5))
-        ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30));
+        ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30))
+        ..yerindeDinlendi('gaziantep-kalesi');
       await menudenAc(tester, 'menu-sehir');
       await tester.pumpAndSettle();
-      final gunluk = find.byKey(const ValueKey('gezi-gunlugu'));
-      await tester.scrollUntilVisible(gunluk, 200);
-      expect(find.text('17 Aralık 2026'), findsOneWidget);
-      expect(find.text('15 Aralık 2026'), findsOneWidget);
-      expect(find.text('14:30'), findsOneWidget);
-      final ust = tester.getTopLeft(
-        find.byKey(const ValueKey('gunluk-zincirli-bedesten')),
+      final yeni = find.byKey(const ValueKey('muhur-zincirli-bedesten'));
+      await tester.scrollUntilVisible(yeni, 200);
+      final eski = find.byKey(const ValueKey('muhur-gaziantep-kalesi'));
+      expect(eski, findsOneWidget);
+      final a = tester.getTopLeft(yeni), b = tester.getTopLeft(eski);
+      expect(a.dy < b.dy || (a.dy == b.dy && a.dx < b.dx), isTrue);
+      expect(
+        find.bySemanticsLabel(RegExp('Gaziantep Kalesi: altın mühür')),
+        findsOneWidget,
       );
-      final alt = tester.getTopLeft(
-        find.byKey(const ValueKey('gunluk-gaziantep-kalesi')),
-      );
-      expect(ust.dy, lessThan(alt.dy));
     },
   );
 }

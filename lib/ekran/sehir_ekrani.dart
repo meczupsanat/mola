@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import '../dil.dart';
 import '../durum/listelerim.dart';
+import '../durum/semt_sayfalari.dart';
 import '../harita/cevrimdisi_harita.dart';
 import '../model/hazir_rota.dart';
 import '../model/mekan.dart';
@@ -14,6 +16,7 @@ import 'package:latlong2/latlong.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'muhur.dart';
 
 /// Bir hazır rotanın yürüme mesafesi (duraklar arası düz çizgi toplamı).
 double rotaMetresi(List<Mekan> duraklar) {
@@ -210,11 +213,16 @@ class SehirEkrani extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 if (gunluk.isNotEmpty)
-                  _Gunluk(
-                    mekanlar: gunluk,
-                    zaman: listelerim.ugramaZamani,
-                    dinlendi: listelerim.yerindeDinlendiMi,
-                  ),
+                  for (final sayfa in semtSayfalari(
+                    yerler: mekanlar,
+                    ugrama: listelerim.ugramaZamani,
+                    ugrandiMi: listelerim.ugradiMi,
+                  ))
+                    _SemtSayfasiKutusu(
+                      sayfa: sayfa,
+                      zaman: listelerim.ugramaZamani,
+                      dinlendi: listelerim.yerindeDinlendiMi,
+                    ),
                 const SizedBox(height: 24),
               ],
               CamKutu(
@@ -423,122 +431,100 @@ class _RotaKutusu extends StatelessWidget {
   }
 }
 
-/// Uğranan yerler, günlere ayrılmış ve en yenisi üstte.
-class _Gunluk extends StatelessWidget {
-  const _Gunluk({
-    required this.mekanlar,
+/// Şehir defterinde bir semtin sayfası: başlık, kaç yerin gezildiği ve
+/// mühürler. Gezilen yerler renkli mühürle, gezilmeyenler boş halkayla
+/// görünür; kalabalık semtte boş halkaların bir kısmı sayıyla özetlenir.
+class _SemtSayfasiKutusu extends StatelessWidget {
+  const _SemtSayfasiKutusu({
+    required this.sayfa,
     required this.zaman,
     required this.dinlendi,
   });
 
-  final List<Mekan> mekanlar;
+  final SemtSayfasi sayfa;
   final DateTime? Function(String id) zaman;
-
-  /// Hikâyesi yerinde dinlenen yerin yanında kulaklık görünür.
   final bool Function(String id) dinlendi;
 
-  static const _aylar = [
-    'Ocak',
-    'Şubat',
-    'Mart',
-    'Nisan',
-    'Mayıs',
-    'Haziran',
-    'Temmuz',
-    'Ağustos',
-    'Eylül',
-    'Ekim',
-    'Kasım',
-    'Aralık',
-  ];
-  static const _aylarEn = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-
-  static String gunYazisi(DateTime? z) {
-    if (z == null) return dil('Tarihi kayıtlı değil', 'No date recorded');
-    return dil(
-      '${z.day} ${_aylar[z.month - 1]} ${z.year}',
-      '${z.day} ${_aylarEn[z.month - 1]} ${z.year}',
-    );
-  }
+  /// Bir sayfada gösterilen en çok mühür sayısı.
+  static const enFazla = 12;
 
   @override
   Widget build(BuildContext context) {
-    final satirlar = <Widget>[];
-    String? sonGun;
-    for (final m in mekanlar) {
-      final z = zaman(m.id);
-      final gun = gunYazisi(z);
-      if (gun != sonGun) {
-        sonGun = gun;
-        satirlar.add(
-          Padding(
-            padding: EdgeInsets.only(top: satirlar.isEmpty ? 0 : 10, bottom: 4),
-            child: Text(
-              gun,
-              style: const TextStyle(
-                color: MolaRenk.altin,
-                fontWeight: FontWeight.w700,
-                fontSize: 13,
-              ),
-            ),
-          ),
-        );
-      }
-      satirlar.add(
-        Padding(
-          key: ValueKey('gunluk-${m.id}'),
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
+    final yazi = Theme.of(context).textTheme;
+    final bos = [
+      ...sayfa.gezilmeyen.take(math.max(0, enFazla - sayfa.gezilen.length)),
+    ];
+    final kalan = sayfa.gezilmeyen.length - bos.length;
+    return Padding(
+      key: ValueKey('semt-${sayfa.baslik}'),
+      padding: const EdgeInsets.only(bottom: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Icon(turIkonu(m.tur), size: 18, color: turRengi(m.tur)),
-              const SizedBox(width: 10),
-              Expanded(child: Text(m.ad)),
-              if (dinlendi(m.id))
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Icon(
-                    Icons.headphones,
-                    key: ValueKey('dinlendi-${m.id}'),
-                    size: 16,
-                    color: MolaRenk.altin,
-                    semanticLabel: dil(
-                      'Hikâyesini yerinde dinledin',
-                      'You heard its story there',
-                    ),
+              Flexible(
+                child: Text(
+                  sayfa.baslik,
+                  style: yazi.titleMedium?.copyWith(
+                    color: sayfa.tamam ? MolaRenk.altin : null,
                   ),
                 ),
-              if (z != null)
+              ),
+              if (sayfa.ilce case final ilce? when ilce != sayfa.ad) ...[
+                const SizedBox(width: 6),
                 Text(
-                  '${z.hour.toString().padLeft(2, '0')}:'
-                  '${z.minute.toString().padLeft(2, '0')}',
+                  ilce,
                   style: const TextStyle(
                     color: MolaRenk.metinIkincil,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    fontSize: 12.5,
                   ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            sayfa.sayi,
+            style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final m in sayfa.gezilen)
+                MolaMuhru(
+                  key: ValueKey('muhur-${m.id}'),
+                  mekan: m,
+                  tarih: zaman(m.id),
+                  dinlendi: dinlendi(m.id),
+                  cap: 84,
+                ),
+              for (final m in bos)
+                MolaMuhru(
+                  key: ValueKey('muhur-bos-${m.id}'),
+                  mekan: m,
+                  ugrandi: false,
+                  cap: 84,
                 ),
             ],
           ),
-        ),
-      );
-    }
-    return CamKutu(
-      key: const ValueKey('gezi-gunlugu'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: satirlar,
+          if (kalan > 0) ...[
+            const SizedBox(height: 6),
+            Text(
+              dil(
+                '+$kalan yer daha seni bekliyor',
+                '+$kalan more places to find',
+              ),
+              style: const TextStyle(
+                color: MolaRenk.metinIkincil,
+                fontSize: 13,
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

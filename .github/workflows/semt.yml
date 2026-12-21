@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths: ['tool/osm/semt.py']
 
+permissions:
+  contents: write
+
 jobs:
   semt:
     runs-on: ubuntu-latest
@@ -16,6 +19,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tool/osm/semt.py
+      - name: Sonucu osm-semt dalına koy
+        run: |
+          cd tool/osm/semt
+          git init -q -b osm-semt
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Semtler $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" osm-semt
       - uses: actions/upload-artifact@v4
         with:
           name: semt
