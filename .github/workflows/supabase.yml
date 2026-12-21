@@ -43,7 +43,7 @@ jobs:
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Tabloları kur
         if: steps.denetle.outputs.tamam == 'evet'
-        run: supabase db push --yes
+        run: supabase db push --linked --yes
       - name: Misafir girişi aç
         if: steps.denetle.outputs.tamam == 'evet'
         run: |
