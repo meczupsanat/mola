@@ -698,8 +698,8 @@ class GizlilikEkrani extends StatelessWidget {
       dil('Konumun telefonundan çıkmıyor', 'Your location stays on your phone'),
       dil(
         'Nerede olduğun, çitin, yakındaki yerler ve bildirimler telefonda '
-            "hesaplanır. MOLA'nın konumunu topladığı bir sunucusu yok.",
-        'Where you are, your fence, nearby places and notifications are worked out on the phone. MOLA has no server that collects your location.',
+            "hesaplanır. Konumunun koordinatları MOLA'nın sunucusuna gönderilmez.",
+        'Where you are, your fence, nearby places and notifications are worked out on the phone. Your location coordinates are never sent to the MOLA server.',
       ),
     ),
     (
@@ -735,12 +735,30 @@ class GizlilikEkrani extends StatelessWidget {
     ),
     (
       Icons.favorite_border,
-      dil('Listelerin ve puanların', 'Your lists and points'),
+      dil('Listelerin', 'Your lists'),
       dil(
-        'Favorilerin, radarın, uğradığın yerler, puanların, seçtiğin '
-            'alerjenler ve girdiğin kilo yalnız bu telefonda saklanır. '
-            'Uygulamayı silersen onlar da silinir.',
-        'Your favourites, radar, visited places, points, the allergens you pick and the weight you enter are kept only on this phone. If you delete the app, they are deleted too.',
+        'Favorilerin, radarın, seçtiğin alerjenler ve girdiğin kilo yalnız '
+            'bu telefonda saklanır. Uygulamayı silersen onlar da silinir.',
+        'Your favourites, radar, the allergens you pick and the weight you enter are kept only on this phone. If you delete the app, they are deleted too.',
+      ),
+    ),
+    (
+      Icons.cloud_outlined,
+      dil('Puanların sunucuda saklanır', 'Your points are kept on the server'),
+      dil(
+        'Puanların kaybolmasın diye MOLA sana adsız bir misafir hesap açar; '
+            'adın, e-postan ve telefon numaran istenmez. Sunucuda her puanın '
+            'türü ve miktarı, uğradığın yer, yürüdüğün mesafe ve günü tutulur.',
+        'So your points are not lost, MOLA opens an anonymous guest account for you; it does not ask for your name, email or phone number. The server keeps the type and amount of each point, the place you visited, the distance you walked and the day.',
+      ),
+    ),
+    (
+      Icons.delete_outline,
+      dil('Uygulamayı silersen', 'If you delete the app'),
+      dil(
+        'Uygulamayı silmek sunucudaki puan kaydını şimdilik silmez. Kayıt '
+            'adsızdır ve yeni kurulumda yeni bir misafir hesap açılır.',
+        'Deleting the app does not delete your point record on the server for now. The record is anonymous, and a new install opens a new guest account.',
       ),
     ),
     (
