@@ -169,11 +169,13 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     _puanlar.yukle().then((_) {
       final s = widget.sunucu;
       if (!mounted || s == null) return;
-      _esitleyici = PuanEsitleyici(
-        sunucu: s,
-        puanlar: _puanlar,
-        depo: widget.esitlemeDeposu,
-      )..baslat();
+      setState(() {
+        _esitleyici = PuanEsitleyici(
+          sunucu: s,
+          puanlar: _puanlar,
+          depo: widget.esitlemeDeposu,
+        )..baslat();
+      });
     });
     _seri.yukle();
     _testNotlari.yukle();
@@ -231,6 +233,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           konumKaynagi: widget.konumKaynagi,
           listelerim: _listelerim,
           puanlar: _puanlar,
+          esitleyici: _esitleyici,
           seri: _seri,
           bildirimci: widget.bildirimci,
           haberGunlugu: widget.haberGunlugu,

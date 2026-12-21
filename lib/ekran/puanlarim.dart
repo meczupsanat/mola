@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/hareketsizlik_puani.dart';
+import '../durum/puan_esitleyici.dart';
 import '../durum/puanlar.dart';
 import '../durum/seri.dart';
 import '../servis/kalori.dart';
@@ -9,15 +10,39 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import '../dil.dart';
 
+/// Ekranda gösterilen toplam: sunucu yanıt verdiyse ve gönderilmeyi
+/// bekleyen puan yoksa sunucudaki kayıt, yoksa telefondaki toplam.
+int gosterilenToplam(Puanlar puanlar, PuanEsitleyici? esitleyici) {
+  final s = esitleyici?.sunucuToplami;
+  if (s == null || esitleyici!.bekleyenSayisi > 0) return puanlar.toplam;
+  return s;
+}
+
+/// Toplamın altındaki küçük not; sunucu yoksa görünmez.
+String? kayitYazisi(PuanEsitleyici? esitleyici) {
+  if (esitleyici == null) return null;
+  if (esitleyici.sunucuToplami != null && esitleyici.bekleyenSayisi == 0) {
+    return dil('Puanların güvenle kayıtlı.', 'Your points are saved.');
+  }
+  return dil(
+    'İnternete bağlanınca puanların kaydedilecek.',
+    'Your points will be saved when you are online.',
+  );
+}
+
 /// Puanlarım: toplam puan, nereden kazanıldığı ve gelecek ödüller.
 class PuanlarimSayfasi extends StatelessWidget {
   const PuanlarimSayfasi({
     super.key,
     required this.puanlar,
+    this.esitleyici,
     this.seri,
     this.saat,
   });
   final Puanlar puanlar;
+
+  /// Varsa toplam sunucudaki kayıttan gösterilir.
+  final PuanEsitleyici? esitleyici;
 
   /// Haftada 5 gün hedefi; boşsa bölüm görünmez.
   final Seri? seri;
@@ -27,7 +52,7 @@ class PuanlarimSayfasi extends StatelessWidget {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return ListenableBuilder(
-      listenable: puanlar,
+      listenable: Listenable.merge([puanlar, ?esitleyici]),
       builder: (context, _) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
@@ -49,7 +74,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${puanlar.toplam}',
+                      '${gosterilenToplam(puanlar, esitleyici)}',
                       key: const ValueKey('puan-toplami'),
                       style: yazi.displaySmall?.copyWith(
                         color: MolaRenk.altin,
@@ -69,6 +94,17 @@ class PuanlarimSayfasi extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (kayitYazisi(esitleyici) case final k?) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    k,
+                    key: const ValueKey('puan-kayit-durumu'),
+                    style: const TextStyle(
+                      color: MolaRenk.metinIkincil,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 _BugunKutusu(puanlar: puanlar),
                 if (seri case final s?) ...[

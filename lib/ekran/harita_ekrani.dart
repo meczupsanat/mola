@@ -24,6 +24,7 @@ import '../durum/rotam_yuruyusu.dart';
 import '../harita/harita_icerigi.dart';
 import '../harita/mapbox_zemin.dart';
 import '../harita/pin_resmi.dart';
+import '../durum/puan_esitleyici.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
@@ -133,6 +134,7 @@ class HaritaEkrani extends StatefulWidget {
     this.yolServisi,
     this.haritaDevri,
     this.puanlar,
+    this.esitleyici,
     this.seri,
     this.testNotlari,
     this.paylas,
@@ -181,6 +183,9 @@ class HaritaEkrani extends StatefulWidget {
 
   /// Yürüyüş ve keşif puanı; boşsa ekran kendi (kaydedilmeyen) sayacını tutar.
   final Puanlar? puanlar;
+
+  /// Sunucuyla eşitleme; sunucu yoksa null.
+  final PuanEsitleyici? esitleyici;
 
   /// Haftalık seri ve gün sonu özeti; boşsa ekran kendi sayacını tutar.
   final Seri? seri;
@@ -1538,8 +1543,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _puanlariGoster() {
     molaPaneliAc<void>(
       context,
-      builder: (ctx) =>
-          PuanlarimSayfasi(puanlar: _puanlar, seri: _seri, saat: _simdi),
+      builder: (ctx) => PuanlarimSayfasi(
+        puanlar: _puanlar,
+        esitleyici: widget.esitleyici,
+        seri: _seri,
+        saat: _simdi,
+      ),
     );
   }
 
