@@ -50,7 +50,12 @@ def indir(q):
                     headers={"User-Agent": "MOLA-veri-cekici (github.com/meczupsanat/mola)"},
                 )
                 with urllib.request.urlopen(istek, timeout=600) as y:
-                    return json.loads(y.read())
+                    ham = y.read()
+                try:
+                    return json.loads(ham)
+                except ValueError:
+                    print(f"{uc} JSON değil: {ham[:400]!r}", file=sys.stderr)
+                    raise
             except Exception as e:  # noqa: BLE001
                 son = e
                 print(f"{uc}: {e}", file=sys.stderr)
@@ -58,7 +63,7 @@ def indir(q):
     raise RuntimeError(f"indirilemedi: {son}")
 
 
-PARTI = 80
+PARTI = 25
 
 
 def parti_sorgu(parti):
