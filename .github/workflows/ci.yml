@@ -20,7 +20,7 @@ jobs:
       - name: Sunucu adresi
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID || 'rsdgnraigiamxnkqpeqc' }}
         run: |
           # Sunucu ayarlı değilse uygulama yalnız telefonda çalışır.
           if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_PROJECT_ID" ]; then
@@ -69,7 +69,7 @@ jobs:
       - name: Sunucu adresi
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID || 'rsdgnraigiamxnkqpeqc' }}
         run: |
           # Sunucu ayarlı değilse uygulama yalnız telefonda çalışır.
           if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_PROJECT_ID" ]; then

@@ -3,7 +3,7 @@ name: Sunucu (Supabase)
 # Sunucudaki tabloları ve puan kurallarını kurar. supabase/ klasörü
 # değişince ya da elle (Actions > Sunucu (Supabase) > Run workflow)
 # çalışır. Üç gizli değer gerekir: SUPABASE_ACCESS_TOKEN,
-# SUPABASE_DB_PASSWORD, SUPABASE_PROJECT_ID.
+# SUPABASE_DB_PASSWORD. Proje kimliği gizli değil, aşağıda yazılı.
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID || 'rsdgnraigiamxnkqpeqc' }}
     steps:
       - name: Gizli değerleri denetle
         id: denetle

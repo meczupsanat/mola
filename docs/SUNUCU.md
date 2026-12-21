@@ -19,7 +19,7 @@ hesabıyla bir proje açtı.
 
 | Ad | Nereden |
 | --- | --- |
-| `SUPABASE_PROJECT_ID` | Supabase > Project Settings > General > Project ID |
+| `SUPABASE_PROJECT_ID` | Gizli değil; iş akışlarında `rsdgnraigiamxnkqpeqc` olarak yazılı (Mola projesi, Avrupa). Secret eklenirse o kullanılır. |
 | `SUPABASE_DB_PASSWORD` | Proje açılırken belirlenen veritabanı şifresi (unutulduysa Database > Settings > Reset database password) |
 | `SUPABASE_ACCESS_TOKEN` | supabase.com/dashboard/account/tokens > Generate new token |
 
