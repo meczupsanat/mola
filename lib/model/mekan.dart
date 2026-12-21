@@ -150,13 +150,20 @@ class Mekan {
     return en ?? (ingilizceMi ? hikaye : uzunHikaye?.metin ?? hikaye);
   }
 
-  /// Bildirimlerde davet cümlesi olarak kullanılan özet, sonundaki nokta
-  /// olmadan. Yalnız "Cami." gibi tür adından ibaret özetlerde null döner;
-  /// bildirim o zaman genel cümleyle kalır.
+  /// Bildirimlerde davet cümlesi, sonundaki nokta olmadan. Özet yeterince
+  /// uzunsa özet; "Cami." gibi kısa bir özette Türkçe uzun hikâyeden
+  /// ilgi çekici bir cümle. İkisi de yoksa null döner, bildirim genel
+  /// cümleyle kalır.
   String? get davetCumlesi {
     final o = ozetYazisi.trim();
     final kisa = o.endsWith('.') ? o.substring(0, o.length - 1) : o;
-    return kisa.length < 25 ? null : kisa;
+    if (kisa.length >= 25) return kisa;
+    if (dilAyari.value != Dil.tr) return null;
+    final metin = uzunHikaye?.metin;
+    if (metin == null) return null;
+    final c = hikayeKancasi(metin);
+    if (c == null) return null;
+    return c.endsWith('.') ? c.substring(0, c.length - 1) : c;
   }
 
   String? get notYazisi => not == null ? null : (_en?.not ?? not);
@@ -218,4 +225,55 @@ class MekanCevirisi {
   final String? kapaliNedeni;
   final String? ucret;
   final String? erisilebilirlik;
+}
+
+/// Hikâyede merak uyandıran kelimeler; bildirimde bunlardan birini taşıyan
+/// cümle tercih edilir.
+const _kancaKelimeleri = [
+  'anlatılır',
+  'anlatılana göre',
+  'rivayet',
+  'derler',
+  'efsane',
+  'söylenir',
+  'ilginç',
+  'şaşırtıcı',
+  'ilk ',
+  'en eski',
+  'en büyük',
+  'en uzun',
+  'en küçük',
+  'hâlâ',
+  'yüzyıldır',
+  'yıldır',
+];
+
+/// Önceki cümleye yaslanan, tek başına okununca anlamı eksik kalan
+/// başlangıçlar.
+final _bagliBaslangic = RegExp(
+  r'^(Yani|Ama|Ancak|Fakat|Ve|Bu yüzden|Bunun|Bu da|O da|Onun|Oysa|Üstelik|Sonra) ',
+);
+
+final _cumleSonu = RegExp(
+  r'(?<=[a-zçğıöşü0-9)"”][.!?])\s+(?=[A-ZÇĞİÖŞÜ"“0-9])',
+);
+
+/// Uzun hikâyeden bildirime uygun tek cümle: ilk on iki cümle içinde merak
+/// uyandıran kelime taşıyan ilki, yoksa uygun uzunluktaki ilk cümle.
+String? hikayeKancasi(String metin) {
+  final cumleler = [
+    for (final p in metin.split('\n'))
+      for (final c in p.split(_cumleSonu))
+        if (c.trim().length >= 40 &&
+            c.trim().length <= 170 &&
+            !c.trim().endsWith(':') &&
+            !_bagliBaslangic.hasMatch(c.trim()))
+          c.trim(),
+  ];
+  if (cumleler.isEmpty) return null;
+  for (final c in cumleler.take(12)) {
+    final k = c.toLowerCase();
+    if (_kancaKelimeleri.any(k.contains)) return c;
+  }
+  return cumleler.first;
 }
