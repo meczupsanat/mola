@@ -1,4 +1,5 @@
-"""MOLA yerlerinin semtini (mahalle) ve ilçesini OpenStreetMap sınırlarından bulur.
+"""MOLA yerlerinin semtini (mahalle) ve ilçesini OpenStreetMap'in adres
+servisinden (Nominatim, ters adres arama) bulur.
 
 GitHub Actions'da çalışır (geliştirme ortamı Overpass'a ulaşamıyor).
 Girdi: lib/veri/mekanlar/*.dart içindeki yer kimlikleri ve konumları.
@@ -63,44 +64,46 @@ def indir(q):
     raise RuntimeError(f"indirilemedi: {son}")
 
 
-PARTI = 25
+NOMINATIM = "https://nominatim.openstreetmap.org/reverse"
 
 
-def parti_sorgu(parti):
-    govde = []
-    for yid, (la, lo) in parti:
-        govde.append(
-            f"is_in({la},{lo})->.a;"
-            f'make ayrac yer="{yid}";out;'
-            'area.a["boundary"="administrative"]["admin_level"~"^(6|8)$"];out tags;'
-        )
-    return "[out:json][timeout:300];" + "".join(govde)
+def ters(la, lo):
+    q = urllib.parse.urlencode(
+        {"format": "jsonv2", "lat": la, "lon": lo, "zoom": 16,
+         "addressdetails": 1, "accept-language": "tr"}
+    )
+    istek = urllib.request.Request(
+        f"{NOMINATIM}?{q}",
+        headers={"User-Agent": "MOLA-semt (github.com/meczupsanat/mola)"},
+    )
+    for deneme in range(3):
+        try:
+            with urllib.request.urlopen(istek, timeout=60) as y:
+                return json.loads(y.read()).get("address", {})
+        except Exception as e:  # noqa: BLE001
+            print(f"{la},{lo}: {e}", file=sys.stderr)
+            time.sleep(5 * (deneme + 1))
+    return {}
 
 
 def main():
     hepsi = yerler()
     print("yer:", len(hepsi))
-    sonuc = {yid: {} for yid in hepsi}
-    liste = sorted(hepsi.items())
-    for i in range(0, len(liste), PARTI):
-        parti = liste[i:i + PARTI]
-        js = indir(parti_sorgu(parti))
-        simdiki = None
-        for e in js.get("elements", []):
-            if e.get("type") == "ayrac":
-                simdiki = e.get("tags", {}).get("yer")
-                continue
-            if simdiki is None or e.get("type") != "area":
-                continue
-            t = e.get("tags", {})
-            isim = t.get("name:tr") or t.get("name")
-            if not isim:
-                continue
-            anahtar = "ilce" if t.get("admin_level") == "6" else "mahalle"
-            sonuc[simdiki].setdefault(anahtar, isim)
-        print(f"{i + len(parti)}/{len(liste)}")
-        sys.stdout.flush()
-        time.sleep(5)
+    sonuc = {}
+    for n, (yid, (la, lo)) in enumerate(sorted(hepsi.items()), 1):
+        a = ters(la, lo)
+        bilgi = {}
+        mahalle = a.get("suburb") or a.get("quarter") or a.get("neighbourhood") or a.get("village")
+        ilce = a.get("town") or a.get("city_district") or a.get("county")
+        if mahalle:
+            bilgi["mahalle"] = mahalle
+        if ilce:
+            bilgi["ilce"] = ilce
+        sonuc[yid] = bilgi
+        if n % 50 == 0:
+            print(f"{n}/{len(hepsi)}")
+            sys.stdout.flush()
+        time.sleep(1.1)  # Nominatim kullanım kuralı: saniyede en çok bir istek.
     hedef = os.path.join(os.path.dirname(__file__), "semt")
     os.makedirs(hedef, exist_ok=True)
     with open(os.path.join(hedef, "semt.json"), "w", encoding="utf-8") as f:
