@@ -1,0 +1,273 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Derlemede verilen sunucu adresi ve herkese açık anahtar. İkisi de
+/// yoksa uygulama bugünkü gibi yalnız telefonda çalışır.
+class SunucuAyari {
+  const SunucuAyari({required this.adres, required this.anahtar});
+
+  static const derleme = SunucuAyari(
+    adres: String.fromEnvironment('SUPABASE_URL'),
+    anahtar: String.fromEnvironment('SUPABASE_KEY'),
+  );
+
+  final String adres;
+
+  /// Supabase'in herkese açık (publishable/anon) anahtarı; gizli değildir.
+  final String anahtar;
+
+  bool get acik => adres.isNotEmpty && anahtar.isNotEmpty;
+}
+
+/// Sunucudaki oturum. Misafir oturum telefona bağlıdır, e-posta istemez.
+class Oturum {
+  const Oturum({
+    required this.erisim,
+    required this.yenileme,
+    required this.bitis,
+    required this.kullaniciId,
+    required this.misafir,
+  });
+
+  final String erisim;
+  final String yenileme;
+  final DateTime bitis;
+  final String kullaniciId;
+  final bool misafir;
+
+  Map<String, dynamic> get json => {
+    'erisim': erisim,
+    'yenileme': yenileme,
+    'bitis': bitis.toUtc().toIso8601String(),
+    'kullanici': kullaniciId,
+    'misafir': misafir,
+  };
+
+  static Oturum? jsondan(Map<String, dynamic> j) {
+    final erisim = j['erisim'], yenileme = j['yenileme'];
+    final bitis = DateTime.tryParse('${j['bitis']}');
+    final id = j['kullanici'];
+    if (erisim is! String || yenileme is! String || bitis == null) {
+      return null;
+    }
+    if (id is! String) return null;
+    return Oturum(
+      erisim: erisim,
+      yenileme: yenileme,
+      bitis: bitis,
+      kullaniciId: id,
+      misafir: j['misafir'] != false,
+    );
+  }
+
+  /// Supabase Auth cevabından (access_token, refresh_token, user).
+  static Oturum? cevaptan(Map<String, dynamic> j, DateTime simdi) {
+    final erisim = j['access_token'], yenileme = j['refresh_token'];
+    final kullanici = j['user'];
+    if (erisim is! String || yenileme is! String) return null;
+    if (kullanici is! Map || kullanici['id'] is! String) return null;
+    final saniye = (j['expires_in'] as num?)?.toInt() ?? 3600;
+    return Oturum(
+      erisim: erisim,
+      yenileme: yenileme,
+      bitis: simdi.add(Duration(seconds: saniye)),
+      kullaniciId: kullanici['id'] as String,
+      misafir: kullanici['is_anonymous'] != false,
+    );
+  }
+}
+
+abstract class OturumDeposu {
+  Future<String?> oku();
+  Future<void> yaz(String? veri);
+}
+
+class CihazOturumDeposu implements OturumDeposu {
+  static const _anahtar = 'mola.oturum';
+
+  @override
+  Future<String?> oku() async =>
+      (await SharedPreferences.getInstance()).getString(_anahtar);
+
+  @override
+  Future<void> yaz(String? veri) async {
+    final t = await SharedPreferences.getInstance();
+    if (veri == null) {
+      await t.remove(_anahtar);
+    } else {
+      await t.setString(_anahtar, veri);
+    }
+  }
+}
+
+class BellekOturumDeposu implements OturumDeposu {
+  String? veri;
+
+  @override
+  Future<String?> oku() async => veri;
+
+  @override
+  Future<void> yaz(String? v) async => veri = v;
+}
+
+class SunucuHatasi implements Exception {
+  const SunucuHatasi(this.durum, this.mesaj);
+  final int durum;
+  final String mesaj;
+
+  @override
+  String toString() => 'SunucuHatasi($durum): $mesaj';
+}
+
+/// MOLA sunucusu (Supabase) ile konuşan ince katman. Ek paket gerekmez:
+/// giriş ve puan işlevleri düz HTTP ile çağrılır.
+class Sunucu {
+  Sunucu({
+    required this.ayar,
+    http.Client? istemci,
+    OturumDeposu? depo,
+    DateTime Function()? saat,
+  }) : _istemci = istemci ?? http.Client(),
+       _depo = depo ?? BellekOturumDeposu(),
+       _saat = saat ?? DateTime.now;
+
+  final SunucuAyari ayar;
+  final http.Client _istemci;
+  final OturumDeposu _depo;
+  final DateTime Function() _saat;
+
+  static const _zamanAsimi = Duration(seconds: 15);
+
+  Oturum? _oturum;
+  Oturum? get oturum => _oturum;
+  bool get girisli => _oturum != null;
+
+  Future<void>? _hazirlik;
+
+  /// Kayıtlı oturumu açar; yoksa misafir hesap kurar. İnternet yoksa
+  /// false döner, uygulama telefonda çalışmayı sürdürür.
+  Future<bool> hazirla() {
+    if (!ayar.acik) return Future.value(false);
+    _hazirlik ??= _hazirla().whenComplete(() => _hazirlik = null);
+    return _hazirlik!.then((_) => girisli);
+  }
+
+  Future<void> _hazirla() async {
+    if (_oturum == null) {
+      final ham = await _depo.oku();
+      if (ham != null) {
+        try {
+          _oturum = Oturum.jsondan(jsonDecode(ham) as Map<String, dynamic>);
+        } catch (_) {
+          _oturum = null;
+        }
+      }
+    }
+    if (_oturum != null) return;
+    try {
+      final j = await _auth('signup', const {});
+      await _oturumAc(j);
+    } catch (_) {
+      // İnternet yok ya da sunucu kapalı; sonra yeniden denenir.
+    }
+  }
+
+  Future<void> _oturumAc(Map<String, dynamic> cevap) async {
+    final o = Oturum.cevaptan(cevap, _saat());
+    if (o == null) throw const SunucuHatasi(0, 'Oturum cevabı okunamadı');
+    _oturum = o;
+    await _depo.yaz(jsonEncode(o.json));
+  }
+
+  Map<String, String> get _ortakBasliklar => {
+    'apikey': ayar.anahtar,
+    'Content-Type': 'application/json',
+  };
+
+  Uri _adres(String yol) {
+    final kok = ayar.adres.endsWith('/')
+        ? ayar.adres.substring(0, ayar.adres.length - 1)
+        : ayar.adres;
+    return Uri.parse('$kok$yol');
+  }
+
+  Future<Map<String, dynamic>> _auth(
+    String yol,
+    Map<String, dynamic> govde,
+  ) async {
+    final c = await _istemci
+        .post(
+          _adres('/auth/v1/$yol'),
+          headers: _ortakBasliklar,
+          body: jsonEncode(govde),
+        )
+        .timeout(_zamanAsimi);
+    if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    return jsonDecode(utf8.decode(c.bodyBytes)) as Map<String, dynamic>;
+  }
+
+  Future<void> _yenile() async {
+    final o = _oturum;
+    if (o == null) return;
+    try {
+      final j = await _auth('token?grant_type=refresh_token', {
+        'refresh_token': o.yenileme,
+      });
+      await _oturumAc(j);
+    } on SunucuHatasi catch (h) {
+      // Yenileme anahtarı geçersizse oturum biter; sonra yeni misafir
+      // hesap kurulur.
+      if (h.durum >= 400 && h.durum < 500) {
+        _oturum = null;
+        await _depo.yaz(null);
+      }
+      rethrow;
+    }
+  }
+
+  Future<Object?> _rpc(String islev, Map<String, dynamic> govde) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
+    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
+      await _yenile();
+    }
+    Future<http.Response> cagir() => _istemci
+        .post(
+          _adres('/rest/v1/rpc/$islev'),
+          headers: {
+            ..._ortakBasliklar,
+            'Authorization': 'Bearer ${_oturum!.erisim}',
+          },
+          body: jsonEncode(govde),
+        )
+        .timeout(_zamanAsimi);
+    var c = await cagir();
+    if (c.statusCode == 401) {
+      await _yenile();
+      c = await cagir();
+    }
+    if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    return jsonDecode(utf8.decode(c.bodyBytes));
+  }
+
+  /// Puanı sunucu hesaplar; dönen sayı hesabın yeni toplamıdır.
+  Future<int> puanEkle(
+    String tur, {
+    String? mekanId,
+    double? metre,
+    int? puan,
+  }) async {
+    final c = await _rpc('puan_ekle', {
+      'p_tur': tur,
+      'p_mekan_id': mekanId,
+      'p_metre': metre,
+      'p_puan': puan,
+    });
+    return (c as num).toInt();
+  }
+
+  Future<int> toplam() async =>
+      ((await _rpc('puan_toplam', const {})) as num).toInt();
+}

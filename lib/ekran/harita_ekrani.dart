@@ -776,7 +776,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         case OdulTuru.hizliKalkis:
           _puanlar.hizliKalkis(o.puan);
         case OdulTuru.kesif:
-          _puanlar.kesif(o.yerAdi ?? '', o.puan);
+          _puanlar.kesif(o.yerAdi ?? '', o.puan, mekanId: o.mekan?.id);
           if (o.mekan case final m?) widget.listelerim.kesfedildi(m.id);
           _testNotlari.olay(OlayTuru.oneriTamam, mekanAdi: o.yerAdi);
       }

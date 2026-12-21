@@ -1,0 +1,3 @@
+# MOLA sunucusu (Supabase). Tablolar migrations klasöründen GitHub
+# Actions ile kurulur (.github/workflows/supabase.yml).
+project_id = "mola"

@@ -85,6 +85,7 @@ Sonraya kalanlar:
 - ✓ Kişiye ve güne göre öneri (19 Aralık): keşif puanı alınan türler iki kat öne çıkar; yağmurda ya da sert rüzgârda kapalı yerler, güzel havada açık hava önce; özel günlerde bağlı yer ilk sırada ve bildirim o günle açılır (Gaziantep 25 Aralık, Mersin 3 Ocak, İstanbul 6 Ekim; kaynaklar lib/veri/ozel_gunler.dart'ta); gün batımından önceki bir saatte seyir noktaları öne çıkar (gün batımı telefonda hesaplanır).
 - ✓ Uygulama simgesi (21 Aralık): pin ve ona varan patika, altın geçişli. Asıl logo dışarıda yapılacak (Müslüm).
 - Sonraya: penceresi değişen logo. Ana ekran simgesi ülkeye göre, uygulama içi pencere şehre ve özel güne göre değişir (Müslüm, 21 Aralık; ayrıntı docs/logo/README.md).
+- ✓ Sunucu temeli (21 Aralık): Supabase, misafir hesap, puanlar sunucuda (docs/SUNUCU.md). Bekleyen: e-postayla giriş yolu, puan ekranında sunucu toplamı.
 - Fazladan hazır rotalar (kasteller, Bey Mahallesi konakları)
 - Topluluk: puan, yorum, herkese açık rotalar (sunucu gerekir, V2)
 - iOS sürümü

@@ -18,6 +18,9 @@ class Puanlar extends ChangeNotifier {
   static const metreBasina = 10.0;
   static const ugramaPuani = 50;
 
+  /// Kazanılan her puanın haberi; sunucuya eşitleme için.
+  void Function(PuanOlayi olay)? olaylar;
+
   int _toplam = 0;
   double _metre = 0;
   double _artanMetre = 0;
@@ -75,6 +78,9 @@ class Puanlar extends ChangeNotifier {
       return;
     }
     _artanMetre -= kazanilan * metreBasina;
+    olaylar?.call(
+      PuanOlayi(PuanTuru.yuruyus, kazanilan, metre: kazanilan * metreBasina),
+    );
     final simdi = _saat();
     final ilk = _kayitlar.firstOrNull;
     if (ilk != null &&
@@ -100,7 +106,7 @@ class Puanlar extends ChangeNotifier {
   /// Puan verildiyse true.
   bool ugrama(String yerAdi, {String? mekanId}) {
     if (mekanId != null && !_odulluYerler.add(mekanId)) return false;
-    _ekle(PuanTuru.ugrama, yerAdi, ugramaPuani);
+    _ekle(PuanTuru.ugrama, yerAdi, ugramaPuani, mekanId: mekanId ?? yerAdi);
     return true;
   }
 
@@ -111,9 +117,11 @@ class Puanlar extends ChangeNotifier {
   void hizliKalkis(int puan) => _ekle(PuanTuru.hizliKalkis, '', puan);
 
   /// Önerilen yeri seçip orada yeterince kalınca.
-  void kesif(String yerAdi, int puan) => _ekle(PuanTuru.kesif, yerAdi, puan);
+  void kesif(String yerAdi, int puan, {String? mekanId}) =>
+      _ekle(PuanTuru.kesif, yerAdi, puan, mekanId: mekanId ?? yerAdi);
 
-  void _ekle(PuanTuru tur, String aciklama, int puan) {
+  void _ekle(PuanTuru tur, String aciklama, int puan, {String? mekanId}) {
+    olaylar?.call(PuanOlayi(tur, puan, mekanId: mekanId));
     _toplam += puan;
     _kayitlar.insert(
       0,
@@ -171,6 +179,17 @@ class Puanlar extends ChangeNotifier {
       // Bozuk kayıt puanları sıfırlamaz; yalnız okunamaz.
     }
   }
+}
+
+/// Sunucuya gidecek tek puan olayı. Puanın kendisi bilgi içindir;
+/// sunucu kendi kurallarıyla hesaplar.
+class PuanOlayi {
+  const PuanOlayi(this.tur, this.puan, {this.mekanId, this.metre});
+
+  final PuanTuru tur;
+  final int puan;
+  final String? mekanId;
+  final double? metre;
 }
 
 bool ayniGun(DateTime a, DateTime b) =>

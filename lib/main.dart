@@ -4,6 +4,7 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'durum/listelerim.dart';
+import 'durum/puan_esitleyici.dart';
 import 'durum/puanlar.dart';
 import 'durum/seri.dart';
 import 'durum/susma.dart';
@@ -21,6 +22,7 @@ import 'servis/hava.dart';
 import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
+import 'servis/sunucu.dart';
 import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
@@ -47,6 +49,10 @@ Future<void> main() async {
           : null,
       haberGunlugu: CihazHaberGunlugu(),
       puanDeposu: CihazPuanDeposu(),
+      sunucu: SunucuAyari.derleme.acik
+          ? Sunucu(ayar: SunucuAyari.derleme, depo: CihazOturumDeposu())
+          : null,
+      esitlemeDeposu: CihazEsitlemeDeposu(),
       seriDeposu: CihazSeriDeposu(),
       testDeposu: CihazTestNotlariDeposu(),
       tanitimDeposu: CihazTanitimDeposu(),
@@ -74,6 +80,8 @@ class MolaUygulamasi extends StatefulWidget {
     this.kesifIzi,
     this.cevrimdisi,
     this.puanDeposu,
+    this.sunucu,
+    this.esitlemeDeposu,
     this.seriDeposu,
     this.testDeposu,
     this.tanitimDeposu,
@@ -97,6 +105,11 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Puanların kaydı; boşsa puanlar yalnız bellekte durur.
   final PuanDeposu? puanDeposu;
+
+  /// MOLA sunucusu; derlemede adresi verilmediyse null ve puanlar yalnız
+  /// telefonda kalır.
+  final Sunucu? sunucu;
+  final EsitlemeDeposu? esitlemeDeposu;
 
   /// Haftalık seri ve gün sonu özeti kaydı; boşsa yalnız bellekte durur.
   final SeriDeposu? seriDeposu;
@@ -137,6 +150,7 @@ class MolaUygulamasi extends StatefulWidget {
 class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final _listelerim = Listelerim(depo: widget.listeDeposu);
   late final _puanlar = Puanlar(depo: widget.puanDeposu, saat: widget.saat);
+  PuanEsitleyici? _esitleyici;
   late final _seri = Seri(depo: widget.seriDeposu);
   late final _testNotlari = TestNotlari(
     depo: widget.testDeposu,
@@ -152,7 +166,15 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   void initState() {
     super.initState();
     _listelerim.yukle();
-    _puanlar.yukle();
+    _puanlar.yukle().then((_) {
+      final s = widget.sunucu;
+      if (!mounted || s == null) return;
+      _esitleyici = PuanEsitleyici(
+        sunucu: s,
+        puanlar: _puanlar,
+        depo: widget.esitlemeDeposu,
+      )..baslat();
+    });
     _seri.yukle();
     _testNotlari.yukle();
     _karsilama.yukle();
@@ -174,6 +196,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   @override
   void dispose() {
     _listelerim.dispose();
+    _esitleyici?.dispose();
     _puanlar.dispose();
     _seri.dispose();
     _testNotlari.dispose();
