@@ -58,79 +58,44 @@ def indir(q):
     raise RuntimeError(f"indirilemedi: {son}")
 
 
-def sinirlar(kutu):
-    s, w, n, e = kutu
-    q = (
-        "[out:json][timeout:500];"
-        f'rel["boundary"="administrative"]["admin_level"~"^(6|8)$"]({s},{w},{n},{e});'
-        "out geom tags;"
-    )
-    return indir(q).get("elements", [])
+PARTI = 80
 
 
-def parcalar(rel):
-    """Sınırın bütün kenarları; çift-tek kuralı halkaları birleştirmeden çalışır."""
-    kenar = []
-    for uye in rel.get("members", []):
-        if uye.get("type") != "way" or "geometry" not in uye:
-            continue
-        g = [(p["lat"], p["lon"]) for p in uye["geometry"]]
-        kenar.extend(zip(g, g[1:]))
-    return kenar
-
-
-def icinde(nokta, kenarlar):
-    y, x = nokta
-    ic = False
-    for (y1, x1), (y2, x2) in kenarlar:
-        if (y1 > y) != (y2 > y):
-            kx = x1 + (y - y1) * (x2 - x1) / (y2 - y1)
-            if x < kx:
-                ic = not ic
-    return ic
-
-
-def ad(rel):
-    t = rel.get("tags", {})
-    return t.get("name:tr") or t.get("name")
+def parti_sorgu(parti):
+    govde = []
+    for yid, (la, lo) in parti:
+        govde.append(
+            f"is_in({la},{lo})->.a;"
+            f'make ayrac yer="{yid}";out;'
+            'area.a["boundary"="administrative"]["admin_level"~"^(6|8)$"];out tags;'
+        )
+    return "[out:json][timeout:300];" + "".join(govde)
 
 
 def main():
     hepsi = yerler()
     print("yer:", len(hepsi))
-    enl = [p[0] for p in hepsi.values()]
-    boy = [p[1] for p in hepsi.values()]
-    # Üç şehri ayrı kutularla sor; aradaki boş alanı indirme.
-    kumeler = {
-        "istanbul": (40.80, 27.90, 41.35, 29.40),
-        "gaziantep": (36.85, 37.10, 37.30, 37.70),
-        "mersin": (36.60, 34.30, 37.10, 34.90),
-    }
-    rels = []
-    for isim, kutu in kumeler.items():
-        if not any(kutu[0] <= a <= kutu[2] and kutu[1] <= b <= kutu[3] for a, b in zip(enl, boy)):
-            continue
-        r = sinirlar(kutu)
-        print(isim, "sınır:", len(r))
-        rels.extend(r)
-        time.sleep(20)
-    hazir = []
-    for r in rels:
-        k = parcalar(r)
-        if not k:
-            continue
-        ys = [p[0] for e in k for p in e]
-        xs = [p[1] for e in k for p in e]
-        hazir.append((r["tags"].get("admin_level"), ad(r), (min(ys), min(xs), max(ys), max(xs)), k))
-    sonuc = {}
-    for yid, p in hepsi.items():
-        bilgi = {}
-        for seviye, isim, (s, w, n, e), k in hazir:
-            if not isim or not (s <= p[0] <= n and w <= p[1] <= e):
+    sonuc = {yid: {} for yid in hepsi}
+    liste = sorted(hepsi.items())
+    for i in range(0, len(liste), PARTI):
+        parti = liste[i:i + PARTI]
+        js = indir(parti_sorgu(parti))
+        simdiki = None
+        for e in js.get("elements", []):
+            if e.get("type") == "ayrac":
+                simdiki = e.get("tags", {}).get("yer")
                 continue
-            if icinde(p, k):
-                bilgi["ilce" if seviye == "6" else "mahalle"] = isim
-        sonuc[yid] = bilgi
+            if simdiki is None or e.get("type") != "area":
+                continue
+            t = e.get("tags", {})
+            isim = t.get("name:tr") or t.get("name")
+            if not isim:
+                continue
+            anahtar = "ilce" if t.get("admin_level") == "6" else "mahalle"
+            sonuc[simdiki].setdefault(anahtar, isim)
+        print(f"{i + len(parti)}/{len(liste)}")
+        sys.stdout.flush()
+        time.sleep(5)
     hedef = os.path.join(os.path.dirname(__file__), "semt")
     os.makedirs(hedef, exist_ok=True)
     with open(os.path.join(hedef, "semt.json"), "w", encoding="utf-8") as f:
