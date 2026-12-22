@@ -173,9 +173,9 @@ class PuanlarimSayfasi extends StatelessWidget {
                       Expanded(
                         child: Text(
                           dil(
-                            'Ödüller yakında: puanların anlaşmalı mola '
-                                'noktalarında hediye ve indirime dönüşecek.',
-                            'Rewards coming soon: your points will turn into gifts and discounts at partner break spots.',
+                            'Ödüller yakında: puanların anlaşmalı yerlerde '
+                                'hediye ve indirime dönüşecek.',
+                            'Rewards coming soon: your points will turn into gifts and discounts at partner places.',
                           ),
                           key: const ValueKey('oduller-yakinda'),
                           style: yazi.bodyMedium,

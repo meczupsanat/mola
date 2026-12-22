@@ -17,6 +17,7 @@ import '../veri/eski_fotograflar.dart';
 import '../veri/gezgin_notlari.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
+import '../veri/yemek_turleri.dart';
 
 class MekanDetayEkrani extends StatelessWidget {
   const MekanDetayEkrani({
@@ -94,7 +95,7 @@ class MekanDetayEkrani extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          buyukHarf(mekan.tur.etiket),
+                          buyukHarf(turYazisi(mekan)),
                           style: TextStyle(
                             color: renk,
                             fontWeight: FontWeight.w700,

@@ -12,7 +12,7 @@ import '../dil.dart';
 enum MekanTuru {
   tarihiAlan('Tarihî alan', 'Historic site'),
   muze('Müze', 'Museum'),
-  molaNoktasi('Mola noktası', 'Break spot'),
+  molaNoktasi('Yeme içme', 'Food and drink'),
   dogaAlani('Park ve doğa', 'Park & nature'),
   seyirNoktasi('Seyir noktası', 'Viewpoint'),
   sanatSahne('Sanat ve sahne', 'Arts & stage'),

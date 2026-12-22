@@ -44,6 +44,7 @@ import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/pin_fotolari.dart';
 import '../veri/semtler.dart';
+import '../veri/yemek_turleri.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../servis/yol_servisi.dart';
@@ -1453,9 +1454,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   title: Text(m.ad),
                   subtitle: Text(
                     capa == null
-                        ? m.tur.etiket
+                        ? turYazisi(m)
                         : '${mesafeYazisi(metreArasi(capa, m.konum))} · '
-                              '${m.tur.etiket}',
+                              '${turYazisi(m)}',
                   ),
                   trailing: IconButton(
                     key: ValueKey('$kok-cikar-${m.id}'),
@@ -1579,8 +1580,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   Text(
                                     dil(
                                       '${yuruyusDakikasi(metreArasi(capa, m.konum))} '
-                                          'dk yürüme · ${m.tur.etiket}',
-                                      '${yuruyusDakikasi(metreArasi(capa, m.konum))} min walk · ${m.tur.etiket}',
+                                          'dk yürüme · ${turYazisi(m)}',
+                                      '${yuruyusDakikasi(metreArasi(capa, m.konum))} min walk · ${turYazisi(m)}',
                                     ),
                                     style: const TextStyle(
                                       color: MolaRenk.metinIkincil,
@@ -2298,7 +2299,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               ),
                             ),
                             title: Text(duraklar[i].ad),
-                            subtitle: Text(duraklar[i].tur.etiket),
+                            subtitle: Text(turYazisi(duraklar[i])),
                             trailing: IconButton(
                               key: ValueKey('rotadan-cikar-${duraklar[i].id}'),
                               tooltip: dil(
@@ -2386,7 +2387,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 ListTile(
                   leading: Icon(turIkonu(m.tur), color: turRengi(m.tur)),
                   title: Text(m.ad),
-                  subtitle: Text(m.tur.etiket),
+                  subtitle: Text(turYazisi(m)),
                   trailing: TextButton(
                     key: ValueKey('geri-getir-${m.id}'),
                     onPressed: () => widget.listelerim.geriGetir(m.id),
@@ -2427,7 +2428,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     color: turRengi(y.mekan.tur),
                   ),
                   title: Text(y.mekan.ad),
-                  subtitle: Text(y.mekan.tur.etiket),
+                  subtitle: Text(turYazisi(y.mekan)),
                   onTap: () => Navigator.pop(ctx, y),
                 ),
               const SizedBox(height: 8),

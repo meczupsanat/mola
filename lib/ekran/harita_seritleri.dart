@@ -193,7 +193,7 @@ class _CipSirasi extends StatelessWidget {
 /// Ekran okuyucunun bir pin için söylediği cümle.
 String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
   final m = y.mekan;
-  final parca = <String>[m.ad, m.tur.etiket];
+  final parca = <String>[m.ad, turYazisi(m)];
   if (y.metre >= 0) {
     parca.add(
       dil('${mesafeYazisi(y.metre)} uzakta', '${mesafeYazisi(y.metre)} away'),

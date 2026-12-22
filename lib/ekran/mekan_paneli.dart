@@ -14,6 +14,7 @@ import 'sesli_kapsul.dart';
 import '../dil.dart';
 import 'panel.dart';
 import '../veri/muzekart.dart';
+import '../veri/yemek_turleri.dart';
 
 /// Pine dokununca alttan açılan, sürüklenebilir önizleme kartı.
 Future<void> mekanPaneliAc(
@@ -152,7 +153,7 @@ class MekanPaneli extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
-                                  buyukHarf(mekan.tur.etiket),
+                                  buyukHarf(turYazisi(mekan)),
                                   style: TextStyle(
                                     color: renk,
                                     fontWeight: FontWeight.w700,
