@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
 import '../durum/listelerim.dart';
+import '../servis/ors_yol.dart';
 import '../model/alerjen.dart';
 import '../servis/alerjen.dart';
 import '../tema.dart';
@@ -10,6 +11,9 @@ import 'panel.dart';
 
 /// "Hassasiyetlerim": kullanıcı alerjenlerini seçer. Seçim yalnız bu
 /// telefonda kalır; öneriler ve yemek kartları buna göre konuşur.
+/// Basamaksız yol yalnız OpenRouteService anahtarı varken seçilebilir.
+bool get basamaksizVar => OrsYolServisi.ortamAnahtari.isNotEmpty;
+
 Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
   return molaPaneliAc<void>(
     context,
@@ -103,6 +107,23 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                     style: const TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
+                if (basamaksizVar)
+                  SwitchListTile(
+                    key: const ValueKey('basamaksiz'),
+                    contentPadding: EdgeInsets.zero,
+                    value: listelerim.basamaksiz,
+                    onChanged: listelerim.basamaksizDegistir,
+                    title: Text(dil('Basamaksız yol', 'Step-free route')),
+                    subtitle: Text(
+                      dil(
+                        'Yol tarifinde basamaklardan ve bozuk zeminden '
+                            'kaçınan yolu seçerim.',
+                        'I pick a route that avoids steps and rough '
+                            'surfaces.',
+                      ),
+                      style: const TextStyle(color: MolaRenk.metinIkincil),
+                    ),
+                  ),
                 const SizedBox(height: 10),
                 Text(dil('Alerjenler', 'Allergens'), style: yazi.titleMedium),
                 const SizedBox(height: 8),

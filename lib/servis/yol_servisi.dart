@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import 'ors_yol.dart';
 import 'yol_tarifi.dart';
 import 'yokus.dart';
 
@@ -63,7 +64,11 @@ class Yol {
     required this.saniye,
     this.adimlar = const [],
     this.yokus,
+    this.zemin,
   });
+
+  /// Basamak ve zemin bilgisi; yalnız OpenRouteService yollarında var.
+  final YolZemini? zemin;
 
   /// Yürüyüş yolunun yokuş özeti; ölçülemediyse boş.
   final YokusOzeti? yokus;
@@ -74,6 +79,7 @@ class Yol {
     saniye: saniye,
     adimlar: adimlar,
     yokus: o,
+    zemin: zemin,
   );
 
   /// Dönüş dönüş yol tarifi; servis vermediyse boştur.

@@ -16,12 +16,13 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     çipi veri gelene kadar gizli
   - ✓ umumi tuvaletler: yalnız "Tuvalet" seçilince ve rota yakınında
   - ✓ rota kartında oturacak yer ve tuvalet sayısı
-  - ○ rota kartında basamak ve zemin (OpenRouteService ile)
+  - ✓ rota kartında basamak, Arnavut kaldırımı ve bozuk zemin (OpenRouteService; anahtar gelince çalışır)
   - ✓ yer penceresinde tekerlekli sandalye girişi (68 yer, OSM)
-  - ○ OpenRouteService ile "basamaksız yol" (Müslüm: "kesin kullanalım"; anahtar gerekir)
+  - ✓ OpenRouteService ile "basamaksız yol" kodu (Müslüm: "kesin kullanalım");
+    ○ ORS_KEY anahtarının GitHub'a eklenmesi (Müslüm)
   - ✓ Ulaşım türü: otogarlar, havalimanları, minibüs ve dolmuş durakları
     (puan yok, yakında ya da "Ulaşım" çipiyle görünür)
-  - ○ Ulaşım noktalarının aramada çıkması
+  - ✓ Ulaşım noktaları aramada (Mapbox Search Box otogar ve havalimanını buluyor)
 - ○ Göster kartı: esnafa gösterilecek büyük yazılı hazır cümleler
 - ○ Güvenlik: akşam aydınlık yol ve açık dükkânlar, "rotamı ve varış saatimi
   birine gönder", menüde 112. Mahalle suç puanı yok.
@@ -58,7 +59,8 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)
-- OpenRouteService anahtarı (Yolun gerçekleri adımında)
+- OpenRouteService anahtarı: GitHub'da ORS_KEY adıyla (basamaksız yol, basamak bilgisi)
+- Akülü sandalye şarj noktaları için bir kaynak (İBB açık verisi buradan açılmıyor)
 - E-posta girişi (posta servisi gerekiyor)
 - Gerçek ses kayıtları
 - iPhone (Apple geliştirici hesabı)

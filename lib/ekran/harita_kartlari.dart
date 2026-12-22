@@ -280,6 +280,34 @@ class _RotaKarti extends StatelessWidget {
                           ],
                         ),
                       ),
+                    if (y?.zemin case final z?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(
+                          children: [
+                            Icon(
+                              z.temizMi ? Icons.accessible : Icons.stairs,
+                              size: 16,
+                              color: z.temizMi
+                                  ? MolaRenk.zumrut
+                                  : MolaRenk.bakir,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                z.yazi,
+                                key: const ValueKey('rota-zemin'),
+                                style: TextStyle(
+                                  color: z.temizMi
+                                      ? MolaRenk.zumrut
+                                      : MolaRenk.bakir,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     if (yolNotu case final n?)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),

@@ -144,6 +144,17 @@ class Listelerim extends ChangeNotifier {
   }
 
   bool _yokussuz = false;
+  bool _basamaksiz = false;
+
+  /// "Basamaksız yol": yürüyüş yolu basamaksız ve düzgün zeminli seçilir
+  /// (OpenRouteService tekerlekli sandalye profili).
+  bool get basamaksiz => _basamaksiz;
+
+  void basamaksizDegistir(bool v) {
+    if (_basamaksiz == v) return;
+    _basamaksiz = v;
+    notifyListeners();
+  }
 
   /// "Yokuşlardan kaçın": yürüyüş yolu en az tırmanılandan seçilir.
   bool get yokussuz => _yokussuz;
@@ -221,6 +232,9 @@ class Listelerim extends ChangeNotifier {
     if ((okunan['yokussuz'] ?? const <String>[]).contains('evet')) {
       _yokussuz = true;
     }
+    if ((okunan['basamaksiz'] ?? const <String>[]).contains('evet')) {
+      _basamaksiz = true;
+    }
     _radar.removeAll(_istenmeyen);
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
@@ -260,6 +274,7 @@ class Listelerim extends ChangeNotifier {
     d.yaz('beslenme', [?_beslenme?.name]);
     d.yaz('alkolsuz', [if (_alkolsuz) 'evet']);
     d.yaz('yokussuz', [if (_yokussuz) 'evet']);
+    d.yaz('basamaksiz', [if (_basamaksiz) 'evet']);
   }
 
   @override

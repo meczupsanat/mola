@@ -41,9 +41,10 @@ jobs:
       - name: Web
         env:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
+          ORS_KEY: ${{ secrets.ORS_KEY }}
         run: |
           if [ -z "$MAPBOX_TOKEN" ]; then echo "::warning::MAPBOX_TOKEN bulunamadı; harita yedek OpenStreetMap ile çalışır."; fi
-          flutter build web --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
+          flutter build web --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY" --dart-define=ORS_KEY="$ORS_KEY"
       - uses: actions/upload-artifact@v4
         with:
           name: mola-web
@@ -88,10 +89,11 @@ jobs:
       - name: Android APK
         env:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
+          ORS_KEY: ${{ secrets.ORS_KEY }}
         run: |
           # Test APK'sı Mapbox haritasız çıkmasın: anahtar yoksa derleme durur.
           if [ -z "$MAPBOX_TOKEN" ]; then echo "::error::MAPBOX_TOKEN bulunamadı. Depo > Settings > Secrets and variables > Actions > Repository secrets altına MAPBOX_TOKEN adıyla ekle."; exit 1; fi
-          flutter build apk --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
+          flutter build apk --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY" --dart-define=ORS_KEY="$ORS_KEY"
       - uses: actions/upload-artifact@v4
         with:
           name: mola-android

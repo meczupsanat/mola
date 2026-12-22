@@ -24,6 +24,7 @@ import 'servis/hava.dart';
 import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
+import 'servis/ors_yol.dart';
 import 'servis/sunucu.dart';
 import 'durum/ziyaret_sayaci.dart';
 import 'durum/geri_bildirim_gonderici.dart';
@@ -168,7 +169,18 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   );
   bool? _tanitimGoruldu;
   late final _karsilama = Karsilama(depo: widget.karsilamaDeposu);
-  late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
+  late final YolServisi? _yolServisi = () {
+    if (widget.yolServisi != null) return widget.yolServisi;
+    final mapbox = MapboxYolServisi.varsa();
+    // OpenRouteService anahtarı varsa yürüyüş yolları ondan gelir: basamak
+    // ve zemin bilgisi, basamaksız yol seçeneği.
+    if (mapbox == null || OrsYolServisi.ortamAnahtari.isEmpty) return mapbox;
+    return OrsYolServisi(
+      OrsYolServisi.ortamAnahtari,
+      ic: mapbox,
+      basamaksiz: () => _listelerim.basamaksiz,
+    );
+  }();
   late final _yukseklik = OpenMeteoYukseklik();
   late final HavaServisi _havaServisi =
       widget.havaServisi ?? OpenMeteoHavaServisi();
