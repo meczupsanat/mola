@@ -26,8 +26,10 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ Göster kartı (23 Aralık): menüde; hazır cümleler (yemek, erişim, iletişim,
   yol, yardım), Hassasiyetlerim'den alerji ve beslenme cümlesi, kendi cümlesi;
   kart her zaman Türkçe büyük, altta kullanıcının dili
-- ○ Güvenlik: akşam aydınlık yol ve açık dükkânlar, "rotamı ve varış saatimi
-  birine gönder", menüde 112. Mahalle suç puanı yok.
+- ✓ Güvenlik (23 Aralık): akşam ve gece rota kartında aydınlatma satırı ve en
+  aydınlık yol (OSM lit; İstanbul ve Mersin, Gaziantep'te kayıt yok),
+  "Rotamı gönder" (tek mesaj, varış saati), menüde "Acil durum: 112".
+  Mahalle suç puanı yok. Açık dükkân bilgisi için kaynak yok.
 
 ## 2. 12 nottan kalan
 

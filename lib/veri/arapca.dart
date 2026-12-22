@@ -284,6 +284,10 @@ const Map<String, String> arapcaMetinler = {
   'Tarihi yer': 'موقع تاريخي',
   'Müze': 'متحف',
   'Yeme içme': 'طعام وشراب',
+  'Acil durum: 112': 'الطوارئ: 112',
+  'Arama ekranı 112 yazılı açılır, aramayı sen başlatırsın':
+      'تُفتح شاشة الاتصال وعليها 112، وأنت من يبدأ المكالمة',
+  'Rotamı gönder': 'أرسل مساري',
   'Göster kartı': 'بطاقة العرض',
   'Esnafa ya da görevliye göstereceğin hazır cümleler':
       'جمل جاهزة تعرضها على البائع أو الموظف',
@@ -478,6 +482,12 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Yolun çoğu aydınlatılmış sokaklardan geçiyor (%{0})':
+      'معظم الطريق في شوارع مضاءة ({0}٪)',
+  'Yolun %{0} kadarı aydınlatmasız olarak kayıtlı':
+      'نحو {0}٪ من الطريق مسجل بلا إضاءة',
+  'Yolun bir kısmında aydınlatma bilinmiyor; aydınlık kısım %{0}':
+      'الإضاءة غير معروفة في جزء من الطريق؛ الجزء المضاء {0}٪',
   'Haritadaki {0} yer, en yakından uzağa.':
       '{0} مكانًا على الخريطة، من الأقرب إلى الأبعد.',
   'Ücret: {0}': 'الرسوم: {0}',

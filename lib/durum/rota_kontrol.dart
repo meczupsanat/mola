@@ -38,7 +38,12 @@ class TarifAdimi {
 /// türü ve tarifin ilerleyişi burada tutulur. Kamera, ses ve kartlar ekranda
 /// kalır; ekran bu nesneyi dinler.
 class RotaKontrol extends ChangeNotifier {
-  RotaKontrol({this.servis, this.yukseklik, this.yokussuzMu});
+  RotaKontrol({
+    this.servis,
+    this.yukseklik,
+    this.yokussuzMu,
+    this.aydinlikOrani,
+  });
 
   final YolServisi? servis;
 
@@ -48,6 +53,11 @@ class RotaKontrol extends ChangeNotifier {
   /// "Yokuşlardan kaçın" seçili mi? Seçiliyse seçenekli yollar arasından
   /// en az tırmanılanı seçilir.
   final bool Function()? yokussuzMu;
+
+  /// Akşam ve gece bir yürüyüş yolunun aydınlatılmış kısmının oranı (0-1);
+  /// gündüzse ya da bilinmiyorsa boş. Doluysa birkaç yol arasından en
+  /// aydınlık olanı seçilir.
+  final double? Function(Yol)? aydinlikOrani;
 
   bool _kapandi = false;
 
@@ -101,6 +111,8 @@ class RotaKontrol extends ChangeNotifier {
     Yol? bulunan;
     if (yokussuz && y != null) {
       bulunan = await _enAzYokusluYol(s, y, baslangic, yeni.konum);
+    } else if (istenen == UlasimTuru.yuruyus && aydinlikOrani != null) {
+      bulunan = await _enAydinlikYol(s, baslangic, yeni.konum);
     } else {
       bulunan = await s.yolBul(baslangic, yeni.konum, istenen);
     }
@@ -139,6 +151,27 @@ class RotaKontrol extends ChangeNotifier {
     if (olculen.isEmpty) return yollar.first;
     final i = enAzYokuslu([for (final x in olculen) (x.metre, x.yokus!)]);
     return olculen[i < 0 ? 0 : i];
+  }
+
+  /// Akşamları en aydınlık yol; yol %30'dan fazla uzarsa kısa yolda kalınır.
+  /// Gündüzse ilk yol döner.
+  Future<Yol?> _enAydinlikYol(YolServisi s, LatLng a, LatLng b) async {
+    final yollar = await s.yollarBul(a, b, UlasimTuru.yuruyus);
+    if (yollar.isEmpty) return null;
+    final ilk = yollar.first;
+    final ilkOran = aydinlikOrani!(ilk);
+    if (ilkOran == null) return ilk;
+    var enIyi = ilk;
+    var enIyiOran = ilkOran;
+    for (final y in yollar.skip(1).take(2)) {
+      if (y.metre > ilk.metre * 1.3) continue;
+      final o = aydinlikOrani!(y);
+      if (o != null && o > enIyiOran + 0.1) {
+        enIyi = y;
+        enIyiOran = o;
+      }
+    }
+    return enIyi;
   }
 
   /// Hedefi ve yolu bırakır; tarif ve varış durumuna dokunmaz.

@@ -75,6 +75,7 @@ flutter:
   assets:
     - assets/eski_foto/
     - assets/ses/
+    - assets/aydinlatma/
 
   fonts:
     - family: Cormorant

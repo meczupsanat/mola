@@ -33,6 +33,9 @@ import '../durum/ziyaret_sayaci.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
 import '../model/hizmet.dart';
+import '../servis/aydinlatma_verisi.dart';
+import '../servis/guvenlik.dart';
+import '../harita/gun_isigi.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import '../servis/bildirim.dart';
@@ -169,6 +172,7 @@ class HaritaEkrani extends StatefulWidget {
     this.yolServisi,
     this.yukseklikServisi,
     this.hizmetler = hizmetNoktalari,
+    AydinlatmaVerisi? aydinlatma,
     this.haritaDevri,
     this.puanlar,
     this.esitleyici,
@@ -184,7 +188,8 @@ class HaritaEkrani extends StatefulWidget {
     this.cevrimdisi,
     this.hareketAlgilayici,
     this.susmaDeposu,
-  });
+    // ignore: prefer_initializing_formals
+  }) : _aydinlatma = aydinlatma;
 
   /// "1 saat sus" ve "Bugün sus" kaydı; yoksa yalnız bellekte tutulur.
   final SusmaDeposu? susmaDeposu;
@@ -240,6 +245,10 @@ class HaritaEkrani extends StatefulWidget {
   final YolServisi? yolServisi;
 
   /// Yürüyüş yolunun yokuşunu ölçer; boşsa yokuş gösterilmez.
+  /// Sokak aydınlatma ızgaraları; uygulama açılınca yüklenir.
+  AydinlatmaVerisi get aydinlatma => _aydinlatma ?? AydinlatmaVerisi.ortak;
+  final AydinlatmaVerisi? _aydinlatma;
+
   /// Ulaşım, şarj ve tuvalet noktaları (OpenStreetMap).
   final List<HizmetNoktasi> hizmetler;
 
@@ -381,6 +390,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     servis: widget.yolServisi,
     yukseklik: widget.yukseklikServisi,
     yokussuzMu: () => widget.listelerim.yokussuz,
+    aydinlikOrani: (y) {
+      final k = y.noktalar.first;
+      final isik = gunIsigi(uygulamaSaati(), k.latitude, k.longitude);
+      if (isik != GunIsigi.aksam && isik != GunIsigi.gece) return null;
+      return aydinlatmaOlc(y.noktalar, widget.aydinlatma.izgaralar)?.aydinlik;
+    },
   );
 
   /// Adres arama ve seçilen adres.
@@ -555,6 +570,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void initState() {
     super.initState();
     PinFotolari.ortak.addListener(_fotoGeldi);
+    unawaited(widget.aydinlatma.yukle());
     uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
     _aramaOdak.addListener(() {
@@ -1107,6 +1123,28 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         ),
       ),
     );
+  }
+
+  /// Akşam ve gece yürüyüş rotasının aydınlatma özeti.
+  String? _aydinlatmaYazisi(List<LatLng> yol) {
+    if (_rota.yol == null || _rota.ulasim != UlasimTuru.yuruyus) return null;
+    final k = yol.first;
+    final isik = gunIsigi(uygulamaSaati(), k.latitude, k.longitude);
+    if (isik != GunIsigi.aksam && isik != GunIsigi.gece) return null;
+    return aydinlatmaOlc(yol, widget.aydinlatma.izgaralar)?.yazi;
+  }
+
+  void _rotamiGonder(RotaHedefi rota) {
+    final saniye =
+        _rota.yol?.saniye ??
+        yuruyusDakikasi(metreArasi(_merkez ?? rota.konum, rota.konum)) * 60;
+    final metin = rotaMesaji(
+      hedefAd: rota.ad,
+      hedef: rota.konum,
+      konum: _konum,
+      varis: uygulamaSaati().add(Duration(seconds: saniye.round())),
+    );
+    unawaited((widget.paylas ?? cihazdaPaylas)(metin));
   }
 
   /// Ekran okuyucu açıkken haritadaki pinlere dokunulamaz; aynı yerler
@@ -3734,6 +3772,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     sonrakiDurak: kalanDuraklar.length > 1
                         ? _sonrakiDurak
                         : null,
+                    aydinlatma: _aydinlatmaYazisi(rotaCizgisi),
+                    rotamiGonder: () => _rotamiGonder(rota),
                     yolNotu:
                         _rota.yol != null && _rota.ulasim == UlasimTuru.yuruyus
                         ? yolNotu(

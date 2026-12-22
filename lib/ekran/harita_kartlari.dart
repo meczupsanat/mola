@@ -152,7 +152,15 @@ class _RotaKarti extends StatelessWidget {
     this.uzunOneri = false,
     this.yolaCik,
     this.yolNotu,
+    this.aydinlatma,
+    this.rotamiGonder,
   });
+
+  /// Akşam ve gece: yolun aydınlatma özeti; gündüz ya da bilinmiyorsa boş.
+  final String? aydinlatma;
+
+  /// Hedefi ve tahmini varış saatini birine gönderir.
+  final VoidCallback? rotamiGonder;
 
   /// "Yol boyunca 4 oturacak yer ve 1 tuvalet"; bilinmiyorsa boş.
   final String? yolNotu;
@@ -308,6 +316,30 @@ class _RotaKarti extends StatelessWidget {
                           ],
                         ),
                       ),
+                    if (aydinlatma case final a?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.light_outlined,
+                              size: 16,
+                              color: MolaRenk.altinSoluk,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                a,
+                                key: const ValueKey('rota-aydinlatma'),
+                                style: const TextStyle(
+                                  color: MolaRenk.altinSoluk,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     if (yolNotu case final n?)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
@@ -346,11 +378,26 @@ class _RotaKarti extends StatelessWidget {
             const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: FilledButton.icon(
-                key: const ValueKey('yola-cik'),
-                onPressed: yolaCik,
-                icon: const Icon(Icons.navigation),
-                label: Text(dil('Yola çık', 'Start')),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const ValueKey('yola-cik'),
+                      onPressed: yolaCik,
+                      icon: const Icon(Icons.navigation),
+                      label: Text(dil('Yola çık', 'Start')),
+                    ),
+                  ),
+                  if (rotamiGonder != null) ...[
+                    const SizedBox(width: 8),
+                    OutlinedButton.icon(
+                      key: const ValueKey('rotami-gonder'),
+                      onPressed: rotamiGonder,
+                      icon: const Icon(Icons.send_outlined),
+                      label: Text(dil('Rotamı gönder', 'Send my route')),
+                    ),
+                  ],
+                ],
               ),
             ),
           ],

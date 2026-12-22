@@ -1,5 +1,6 @@
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../durum/test_notlari.dart';
@@ -16,12 +17,7 @@ import '../veri/muzekart.dart';
 typedef Paylasici = Future<void> Function(String metin);
 
 Future<void> cihazdaPaylas(String metin) async {
-  await SharePlus.instance.share(
-    ShareParams(
-      text: metin,
-      subject: dil('MOLA test notları', 'MOLA test notes'),
-    ),
-  );
+  await SharePlus.instance.share(ShareParams(text: metin, subject: 'MOLA'));
 }
 
 /// Eksik yer bildirirken seçilen türler.
@@ -539,6 +535,24 @@ Future<void> menuAc(
                 value: kartVar,
                 onChanged: (v) => muzekartAyari.sec(v),
               ),
+            ),
+            ListTile(
+              key: const ValueKey('menu-112'),
+              leading: const Icon(
+                Icons.emergency_outlined,
+                color: MolaRenk.uyari,
+              ),
+              title: Text(dil('Acil durum: 112', 'Emergency: 112')),
+              subtitle: Text(
+                dil(
+                  'Arama ekranı 112 yazılı açılır, aramayı sen başlatırsın',
+                  'Opens the dialler with 112; you start the call',
+                ),
+              ),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                launchUrl(Uri(scheme: 'tel', path: '112'));
+              },
             ),
             ListTile(
               key: const ValueKey('menu-gizlilik'),
