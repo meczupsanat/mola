@@ -72,6 +72,12 @@ class AltinBina {
 /// Harita ekranının kamerayı yönettiği nesne; iki harita motoru için de
 /// aynı üç iş: taşı, sığdır, ortayı söyle.
 class MapboxKamera {
+  /// Telefonda "animasyonları kaldır" açıksa kamera kaymadan atlar.
+  static bool hareketAzalt = false;
+
+  static mb.MapAnimationOptions _sure(int ms) =>
+      mb.MapAnimationOptions(duration: hareketAzalt ? 0 : ms);
+
   mb.MapboxMap? _harita;
   LatLng? _merkez;
   double? _yakinlik;
@@ -92,7 +98,7 @@ class MapboxKamera {
         zoom: mapboxYakinligi(yakinlik),
         pitch: egim(yakinlik),
       ),
-      mb.MapAnimationOptions(duration: 600),
+      _sure(600),
     );
   }
 
@@ -109,7 +115,7 @@ class MapboxKamera {
         bearing: yon,
         padding: mb.MbxEdgeInsets(top: 320, left: 0, bottom: 0, right: 0),
       ),
-      mb.MapAnimationOptions(duration: 900),
+      _sure(900),
     );
   }
 
@@ -123,7 +129,7 @@ class MapboxKamera {
         pitch: egim(_yakinlik ?? 16),
         padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
       ),
-      mb.MapAnimationOptions(duration: 700),
+      _sure(700),
     );
   }
 
@@ -146,7 +152,7 @@ class MapboxKamera {
       mapboxYakinligi(enFazla),
       null,
     );
-    await h.easeTo(kamera, mb.MapAnimationOptions(duration: 700));
+    await h.easeTo(kamera, _sure(700));
   }
 }
 

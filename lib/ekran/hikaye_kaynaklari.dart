@@ -31,18 +31,21 @@ class HikayeKaynaklari extends StatelessWidget {
           const SizedBox(height: 4),
           Text('Hikâyenin kaynakları:', style: soluk),
           for (final k in hikaye.kaynaklar)
-            InkWell(
-              onTap: () => launchUrl(
-                Uri.parse(k.adres),
-                mode: LaunchMode.externalApplication,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Text(
-                  k.ad,
-                  style: soluk?.copyWith(
-                    color: MolaRenk.altin,
-                    decoration: TextDecoration.underline,
+            Semantics(
+              link: true,
+              child: InkWell(
+                onTap: () => launchUrl(
+                  Uri.parse(k.adres),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(
+                    k.ad,
+                    style: soluk?.copyWith(
+                      color: MolaRenk.altin,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ),
               ),

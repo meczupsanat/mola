@@ -342,6 +342,7 @@ Future<void> menuAc(
                 leading: Badge.count(
                   count: gizliSayisi,
                   backgroundColor: MolaRenk.nar,
+                  textColor: MolaRenk.zemin,
                   child: const Icon(Icons.visibility_off_outlined),
                 ),
                 title: Text(

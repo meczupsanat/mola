@@ -39,18 +39,21 @@ class EskiFotoKutusu extends StatelessWidget {
           const SizedBox(height: 6),
           Text(foto.aciklama, style: yazi.bodyMedium),
           Text(foto.imza, style: soluk),
-          InkWell(
-            onTap: () => launchUrl(
-              Uri.parse(foto.commons),
-              mode: LaunchMode.externalApplication,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(
-                dil('Kaynak: ${foto.kaynak}', 'Source: ${foto.kaynak}'),
-                style: soluk?.copyWith(
-                  color: MolaRenk.altin,
-                  decoration: TextDecoration.underline,
+          Semantics(
+            link: true,
+            child: InkWell(
+              onTap: () => launchUrl(
+                Uri.parse(foto.commons),
+                mode: LaunchMode.externalApplication,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text(
+                  dil('Kaynak: ${foto.kaynak}', 'Source: ${foto.kaynak}'),
+                  style: soluk?.copyWith(
+                    color: MolaRenk.altin,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
             ),

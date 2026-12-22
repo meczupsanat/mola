@@ -296,9 +296,15 @@ class _NabizNoktaState extends State<NabizNokta>
   );
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.canli) _kontrol.repeat();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Telefonda "animasyonları kaldır" açıksa nabız durur, nokta sabit kalır.
+    final dur = MediaQuery.disableAnimationsOf(context);
+    if (widget.canli && !dur) {
+      if (!_kontrol.isAnimating) _kontrol.repeat();
+    } else {
+      _kontrol.stop();
+    }
   }
 
   @override
@@ -312,7 +318,7 @@ class _NabizNoktaState extends State<NabizNokta>
     return AnimatedBuilder(
       animation: _kontrol,
       builder: (context, _) {
-        final t = widget.canli ? _kontrol.value : 0.45;
+        final t = widget.canli && _kontrol.isAnimating ? _kontrol.value : 0.45;
         return Stack(
           alignment: Alignment.center,
           children: [

@@ -73,7 +73,9 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
       Scrollable.ensureVisible(
         c,
         alignment: 0.3,
-        duration: const Duration(milliseconds: 350),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 350),
         alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
       );
     });

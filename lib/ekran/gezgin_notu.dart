@@ -36,18 +36,21 @@ class GezginNotuKutusu extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text('— ${not.imza}', style: soluk),
-          InkWell(
-            onTap: () => launchUrl(
-              Uri.parse(not.kaynakAdres),
-              mode: LaunchMode.externalApplication,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(
-                dil('Kaynak: ${not.kaynakAd}', 'Source: ${not.kaynakAd}'),
-                style: soluk?.copyWith(
-                  color: MolaRenk.altin,
-                  decoration: TextDecoration.underline,
+          Semantics(
+            link: true,
+            child: InkWell(
+              onTap: () => launchUrl(
+                Uri.parse(not.kaynakAdres),
+                mode: LaunchMode.externalApplication,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text(
+                  dil('Kaynak: ${not.kaynakAd}', 'Source: ${not.kaynakAd}'),
+                  style: soluk?.copyWith(
+                    color: MolaRenk.altin,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
             ),

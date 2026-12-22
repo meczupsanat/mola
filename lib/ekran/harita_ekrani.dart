@@ -58,6 +58,7 @@ import 'sesli_kapsul.dart';
 import '../harita/cevrimdisi_harita.dart';
 import '../servis/kesif_izi.dart';
 import '../servis/seslendirici.dart';
+import '../servis/titresim.dart';
 import '../servis/suruklen.dart';
 import '../servis/yol_tarifi.dart';
 import 'hatira_karti.dart';
@@ -998,6 +999,32 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   LatLng? _dinlenmeCapasi;
+
+  /// Ekran okuyucu açıkken haritadaki pinlere dokunulamaz; aynı yerler
+  /// uzaklığa göre sıralı bir liste olarak da açılır.
+  void _yakindakileriListele() {
+    final capa = _konum ?? _merkez ?? _bolge.merkez;
+    final liste = [for (final y in _gorunenler) y.mekan]
+      ..sort(
+        (a, b) =>
+            metreArasi(capa, a.konum).compareTo(metreArasi(capa, b.konum)),
+      );
+    _yerListesiGoster(
+      kok: 'yakindaki',
+      baslik: dil('Yakındaki yerler', 'Places nearby'),
+      alt: liste.isEmpty
+          ? dil(
+              'Şu an çevrende gösterilecek bir yer yok.',
+              'There are no places to show around you right now.',
+            )
+          : dil(
+              'Haritadaki ${liste.length} yer, en yakından uzağa.',
+              '${liste.length} places on the map, nearest first.',
+            ),
+      liste: liste.take(40).toList(),
+      capa: capa,
+    );
+  }
 
   void _dinlenmeYerleriniGoster() {
     final capa = _dinlenmeCapasi ?? _merkez;
@@ -2539,6 +2566,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final ses = widget.seslendirici;
     if (sonSoz != null) {
       unawaited(ses?.soyle(sonSoz));
+      unawaited(titresim(uzun: true));
     } else {
       unawaited(ses?.sus());
     }
@@ -2560,7 +2588,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _tarifiBitir(sonSoz: adim.varisSozu);
       return;
     }
-    if (adim.soz != null) unawaited(widget.seslendirici?.soyle(adim.soz!));
+    if (adim.soz != null) {
+      unawaited(widget.seslendirici?.soyle(adim.soz!));
+      // Ses kapalıyken ya da duyulmadığında da dönüş anlaşılsın: iki kısa
+      // titreşim.
+      unawaited(titresim(ikiKez: true));
+    }
     if (!_rota.tarifSerbest) _tarifKamerasi(k);
   }
 
@@ -2711,48 +2744,56 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       else if (rota != null && !_rota.araniyor)
         HaritaCizgisi(noktalar: rotaCizgisi, desen: CizgiDeseni.kesik),
     ];
-    return MapboxZemin(
-      kamera: _kamera3b,
-      baslangic: _bolge.merkez,
-      yakinlik: _bolge.yakinlik,
-      icerik: HaritaIcerigi(
-        pinler: pinler,
-        isaretler: isaretler,
-        cizgiler: cizgiler,
-        cit: _merkez != null && _etkinYaricap != null
-            ? HaritaCiti(merkez: _merkez!, yaricap: _etkinYaricap!)
-            : null,
-        sis: _kesif.sisGeoJson(),
+    return Semantics(
+      label: dil(
+        'Harita. Yerleri liste olarak dinlemek için '
+            'Yakındaki yerler düğmesini kullan.',
+        'Map. Use the Places nearby button to hear the places as a list.',
       ),
-      gorunumler: gorunumler,
-      altinBinalar: [
-        for (final y in gorunenler)
-          AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
-      ],
-      pineDokunuldu: (id) {
-        for (final k in _sonKumeler) {
-          if (k.bas.mekan.id == id) {
-            _kumeyeDokunuldu(k);
-            return;
+      child: MapboxZemin(
+        kamera: _kamera3b,
+        baslangic: _bolge.merkez,
+        yakinlik: _bolge.yakinlik,
+        icerik: HaritaIcerigi(
+          pinler: pinler,
+          isaretler: isaretler,
+          cizgiler: cizgiler,
+          cit: _merkez != null && _etkinYaricap != null
+              ? HaritaCiti(merkez: _merkez!, yaricap: _etkinYaricap!)
+              : null,
+          sis: _kesif.sisGeoJson(),
+        ),
+        gorunumler: gorunumler,
+        altinBinalar: [
+          for (final y in gorunenler)
+            AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
+        ],
+        pineDokunuldu: (id) {
+          for (final k in _sonKumeler) {
+            if (k.bas.mekan.id == id) {
+              _kumeyeDokunuldu(k);
+              return;
+            }
           }
-        }
-      },
-      elleOynatildi: _tarifteKaydirildi,
-      kameraDegisti: (_, yakinlik) {
-        // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
-        // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
-        // kamera kısa bir süre durunca yenilenir.
-        if ((yakinlik - _yakinlik).abs() <= 0.25) return;
-        _yakinlikZamanlayici?.cancel();
-        _yakinlikZamanlayici = Timer(const Duration(milliseconds: 220), () {
-          if (mounted) setState(() => _yakinlik = yakinlik);
-        });
-      },
+        },
+        elleOynatildi: _tarifteKaydirildi,
+        kameraDegisti: (_, yakinlik) {
+          // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
+          // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
+          // kamera kısa bir süre durunca yenilenir.
+          if ((yakinlik - _yakinlik).abs() <= 0.25) return;
+          _yakinlikZamanlayici?.cancel();
+          _yakinlikZamanlayici = Timer(const Duration(milliseconds: 220), () {
+            if (mounted) setState(() => _yakinlik = yakinlik);
+          });
+        },
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    MapboxKamera.hareketAzalt = MediaQuery.disableAnimationsOf(context);
     final cevredekiler = _gorunenler;
     final rota = _rota.hedef;
     final rotaBaslangici = _merkez ?? _bolge.merkez;
@@ -3429,6 +3470,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   width: double.infinity,
                   child: DinlenenCubugu(ac: _dinleneniAc),
                 ),
+                if (MediaQuery.accessibleNavigationOf(context))
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4, bottom: 8),
+                    child: FloatingActionButton.extended(
+                      key: const ValueKey('yakindaki-yerler'),
+                      heroTag: 'yakindaki',
+                      backgroundColor: MolaRenk.yuzey,
+                      foregroundColor: MolaRenk.altin,
+                      onPressed: _yakindakileriListele,
+                      icon: const Icon(Icons.list),
+                      label: Text(dil('Yakındaki yerler', 'Places nearby')),
+                    ),
+                  ),
                 Padding(
                   padding: EdgeInsets.only(
                     right: 4,

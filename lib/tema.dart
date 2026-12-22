@@ -41,7 +41,7 @@ class MolaRenk {
   static const erguvan = Color(0xFFB07CC6);
 
   /// Nar kırmızısı: küçük, seyrek vurgular.
-  static const nar = Color(0xFFC0493A);
+  static const nar = Color(0xFFE36A57);
 
   /// Uyarı yazısı: koyu zeminde okunacak kadar parlak nar tonu
   /// (zemine karşı yaklaşık 6:1 kontrast).
