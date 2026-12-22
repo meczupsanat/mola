@@ -347,34 +347,51 @@ class _MapboxZeminState extends State<MapboxZemin> {
     } catch (_) {
       // Sokak verisi gelmezse harita onsuz çalışır.
     }
-    // Keşfedilmemiş yerler hafif bir sisin altında; yürüdükçe açılır.
-    // Uzaktan bakınca sis kaybolur, şehir bütün görünür.
+    // Keşfedilmemiş yerler hafif bir gölgenin altında; yürüdükçe açılır.
+    // Açık renkli sis uzaktan haritayı puslu gösteriyordu (22 Aralık):
+    // gölge artık koyu ve ince, şehir ölçeğinde hiç yok; yalnız sokak
+    // ölçeğinde fark edilir.
     await katman({
       'id': 'mola-sis',
       'type': 'fill',
       'source': _sisKaynagi,
       'slot': 'middle',
       'paint': {
-        'fill-color': '#C9D8D2',
+        'fill-color': '#0A1230',
         'fill-opacity': [
           'interpolate',
           ['linear'],
           ['zoom'],
-          11.5,
+          14,
           0,
-          13.5,
-          0.2,
+          15.5,
+          0.1,
+          17,
+          0.14,
         ],
-        'fill-emissive-strength': 0.6,
       },
     });
-    // Çitin dışı hafifçe kararır, içi aydınlık kalır.
+    // Çitin dışı yakında hafifçe kararır, içi aydınlık kalır. Uzaklaşınca
+    // karartma kalkar; bütün şehir bir örtünün altında görünmesin.
     await katman({
       'id': 'mola-cit-disi',
       'type': 'fill',
       'source': _citDisiKaynagi,
       'slot': 'middle',
-      'paint': {'fill-color': '#0A1230', 'fill-opacity': 0.38},
+      'paint': {
+        'fill-color': '#0A1230',
+        'fill-opacity': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          12.5,
+          0,
+          14,
+          0.16,
+          15.5,
+          0.3,
+        ],
+      },
     });
     await katman({
       'id': 'mola-cit-ici',
