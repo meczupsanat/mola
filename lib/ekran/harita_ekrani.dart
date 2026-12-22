@@ -58,6 +58,8 @@ import '../servis/yol_tarifi.dart';
 import 'hatira_karti.dart';
 import 'tanitim.dart';
 import 'kuculen_bilgi.dart';
+import 'dinlenen_cubugu.dart';
+import '../durum/calan_hikaye.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
 import 'panel.dart';
@@ -2159,6 +2161,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  void _dinleneniAc() {
+    final m = calanHikaye.mekan;
+    if (m == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => SesliKapsulEkrani(mekan: m)),
+    );
+  }
+
   void _dinle(Mekan m) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -3371,6 +3381,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
+                // Sayfadan çıkınca da süren hikâye: duraklat, durdur.
+                SizedBox(
+                  width: double.infinity,
+                  child: DinlenenCubugu(ac: _dinleneniAc),
+                ),
                 Padding(
                   padding: EdgeInsets.only(
                     right: 4,

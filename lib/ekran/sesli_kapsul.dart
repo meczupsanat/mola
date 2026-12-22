@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../durum/calan_hikaye.dart';
 import '../model/mekan.dart';
 import '../servis/gercek_ses_kontrol.dart';
 import '../servis/ses_kontrol.dart';
@@ -42,24 +43,27 @@ class SesliKapsulEkrani extends StatefulWidget {
 }
 
 class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
-  late final SesKontrol _ses = widget.kurucu(widget.mekan);
+  // Oynatıcı sayfada değil, uygulamanın ortak dinleme yerinde durur:
+  // sayfadan çıkınca, ekran kapanınca dinleme sürer.
+  late final SesKontrol _ses = calanHikaye.al(
+    widget.mekan,
+    widget.kurucu,
+    bitince: widget.bitince,
+  );
   final _cumleAnahtarlari = <int, GlobalKey>{};
   int _sonOkunan = -1;
-  bool _bittiBildirildi = false;
 
   @override
   void initState() {
     super.initState();
     _ses.addListener(_okunanaKaydir);
-    if (widget.kendiliginBasla) _ses.oynat();
+    if (widget.kendiliginBasla && _ses.durum != SesDurumu.caliyor) {
+      _ses.oynat();
+    }
   }
 
   /// Okunan cümle ekranın dışına kayınca görünür yere getirilir.
   void _okunanaKaydir() {
-    if (_ses.durum == SesDurumu.bitti && !_bittiBildirildi) {
-      _bittiBildirildi = true;
-      widget.bitince?.call();
-    }
     final i = _ses.okunanParca;
     if (i == _sonOkunan || _ses.durum != SesDurumu.caliyor) return;
     _sonOkunan = i;
@@ -78,7 +82,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   @override
   void dispose() {
     _ses.removeListener(_okunanaKaydir);
-    _ses.dispose();
+    calanHikaye.sayfaKapandi(_ses);
     super.dispose();
   }
 

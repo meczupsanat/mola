@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
     show MapboxOptions;
@@ -31,11 +33,14 @@ import 'veri/pilot_mekanlar.dart';
 import 'dil.dart';
 import 'veri/muzekart.dart';
 import 'servis/hareket_algilayici.dart';
+import 'servis/arka_plan_ses.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dilAyari.yukle();
   await muzekartAyari.yukle();
+  // Hikâye ekran kapalıyken de dinlensin: bildirim ve kilit ekranı.
+  unawaited(arkaPlanSesiKur());
   // Telefondaki 3B harita anahtarı buradan alır.
   if (!kIsWeb && HaritaKaynagi.anahtar.isNotEmpty) {
     MapboxOptions.setAccessToken(HaritaKaynagi.anahtar);

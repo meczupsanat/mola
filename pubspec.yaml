@@ -47,6 +47,7 @@ dependencies:
   share_plus: ^13.3.1
   mapbox_maps_flutter: ^3.37.1
   flutter_activity_recognition: ^4.0.0
+  audio_service: ^0.18.19
 
 dev_dependencies:
   flutter_test:
