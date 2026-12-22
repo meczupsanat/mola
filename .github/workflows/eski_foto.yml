@@ -1,0 +1,33 @@
+name: Eski fotoğraf adayları
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/eski_foto/ara.py']
+
+permissions:
+  contents: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/eski_foto/ara.py
+      - name: Adayları eski-foto dalına koy
+        run: |
+          cd tool/eski_foto/ham
+          git init -q -b eski-foto
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Eski fotoğraf adayları $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" eski-foto
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eski-foto
+          path: tool/eski_foto/ham
+          retention-days: 14

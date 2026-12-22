@@ -50,3 +50,4 @@ app.*.map.json
 # Başarısız ekran görüntüsü karşılaştırmaları
 tool/ekran_goruntusu/failures/
 tool/kaynak/metin/
+tool/eski_foto/ham/
