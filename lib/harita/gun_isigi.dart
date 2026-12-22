@@ -96,9 +96,10 @@ Map<String, String> yolRenkleri(GunIsigi isik) => switch (isik) {
     'colorTrunks': '#6B5B5A',
     'colorRoads': '#7A6A66',
   },
+  // Gece yolları uygulamanın gece mavisine yakın, lacivert tonda.
   GunIsigi.gece => const {
-    'colorMotorways': '#2A3542',
-    'colorTrunks': '#2A3542',
-    'colorRoads': '#33404E',
+    'colorMotorways': '#2B3A6B',
+    'colorTrunks': '#2B3A6B',
+    'colorRoads': '#34467A',
   },
 };

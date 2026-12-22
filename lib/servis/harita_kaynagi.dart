@@ -39,10 +39,12 @@ class HaritaKaynagi {
   /// Derlemede verilen Mapbox anahtarı; yoksa boş.
   static String get anahtar => _anahtar;
 
-  /// Mapbox Studio'da hazırlanacak zümrüt tema gelene kadar koyu tema.
+  /// Telefon dışındaki düz haritada (web) kullanılan hazır stil. Mapbox
+  /// Studio'da MOLA'nın kendi stili hazırlanana kadar mavi gece stili;
+  /// uygulamanın gece mavisine yakın.
   static const _stil = String.fromEnvironment(
     'MAPBOX_STYLE',
-    defaultValue: 'mapbox/dark-v11',
+    defaultValue: 'mapbox/navigation-night-v1',
   );
 
   static HaritaKaynagi sec({String anahtar = _anahtar, String stil = _stil}) {

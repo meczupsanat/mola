@@ -41,6 +41,6 @@ void main() {
 
   test('gündüz yolları açık, gece koyu', () {
     expect(yolRenkleri(GunIsigi.gunduz)['colorRoads'], '#DADDE1');
-    expect(yolRenkleri(GunIsigi.gece)['colorRoads'], '#33404E');
+    expect(yolRenkleri(GunIsigi.gece)['colorRoads'], '#34467A');
   });
 }
