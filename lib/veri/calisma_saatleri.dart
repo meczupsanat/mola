@@ -658,4 +658,26 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Pazar 11.00-19.00.',
     notEn: 'Sunday 11:00-19:00.',
   ),
+  // İBB Florya Sosyal Tesisleri: her gün 08.30-23.00.
+  'osm-n6169990786': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // Kireçburnu Fırını: pazar-perşembe 06.30-23.00, cuma-cumartesi 06.30-24.00.
+  'osm-n13598186745': CalismaSaatleri(
+    kis: {
+      for (final g in [1, 2, 3, 4, 7]) g: [Aralik.saat('06:30', '23:00')],
+      5: [Aralik.saat('06:30', '00:00')],
+      6: [Aralik.saat('06:30', '00:00')],
+    },
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // Moda Aile Çay Bahçesi: her gün 07.00-24.00.
+  'osm-n14321353493': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
 };
