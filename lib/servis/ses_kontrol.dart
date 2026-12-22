@@ -20,6 +20,31 @@ abstract class SesKontrol extends ChangeNotifier {
 
   final List<String> parcalar;
 
+  /// Anlatımdan önce bir kez çalan ses imzası; yoksa doğrudan başlar.
+  Future<void> Function()? acilis;
+  bool _acilisCalindi = false;
+
+  bool _acilisSuruyor = false;
+
+  /// İlk oynatmada açılış sesini çalar, sonrakilerde hiçbir şey yapmaz.
+  /// Açılış sürerken gelen ikinci dokunuşta ya da ekran kapandıysa false
+  /// döner; o zaman çağıran anlatımı başlatmaz.
+  @protected
+  Future<bool> acilisiCal() async {
+    if (_acilisSuruyor) return false;
+    final a = acilis;
+    if (!_acilisCalindi && a != null) {
+      _acilisCalindi = true;
+      _acilisSuruyor = true;
+      try {
+        await a();
+      } finally {
+        _acilisSuruyor = false;
+      }
+    }
+    return !_kapandi;
+  }
+
   SesDurumu _durum = SesDurumu.hazir;
   int _okunanParca = 0;
   Duration _konum = Duration.zero;

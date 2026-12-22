@@ -58,6 +58,7 @@ class AkisSesKontrol extends SesKontrol {
 
   @override
   Future<void> oynat() async {
+    if (!await acilisiCal()) return;
     await _yuklendi;
     if (durum == SesDurumu.hata) return;
     if (durum == SesDurumu.bitti) await _calar.seek(Duration.zero);
@@ -142,6 +143,7 @@ class CihazSesiKontrol extends SesKontrol {
   @override
   Future<void> oynat() async {
     if (parcalar.isEmpty) return;
+    if (!await acilisiCal()) return;
     _durduruldu = false;
     final bas = durum == SesDurumu.bitti ? 0 : okunanParca;
     _basladigiKarakter = parcalar
@@ -167,7 +169,12 @@ class CihazSesiKontrol extends SesKontrol {
 }
 
 /// Mekânın kaydı varsa akış, yoksa cihaz sesi.
-SesKontrol sesKontrolKur({required String? sesUrl, required String metin}) =>
-    sesUrl == null
-    ? CihazSesiKontrol(metin: metin)
-    : AkisSesKontrol(url: sesUrl, metin: metin);
+SesKontrol sesKontrolKur({
+  required String? sesUrl,
+  required String metin,
+  Future<void> Function()? acilis,
+}) =>
+    (sesUrl == null
+          ? CihazSesiKontrol(metin: metin)
+          : AkisSesKontrol(url: sesUrl, metin: metin))
+      ..acilis = acilis;

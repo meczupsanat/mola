@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../model/mekan.dart';
 import '../servis/gercek_ses_kontrol.dart';
 import '../servis/ses_kontrol.dart';
+import '../servis/ses_imzasi.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import '../dil.dart';
@@ -10,8 +11,11 @@ import '../dil.dart';
 /// Testte gerçek oynatıcı yerine sahtesi verilir.
 typedef SesKontrolKurucu = SesKontrol Function(Mekan mekan);
 
-SesKontrol _varsayilanKurucu(Mekan m) =>
-    sesKontrolKur(sesUrl: m.sesYolu, metin: m.hikayeYazisi);
+SesKontrol _varsayilanKurucu(Mekan m) => sesKontrolKur(
+  sesUrl: m.sesYolu,
+  metin: m.hikayeYazisi,
+  acilis: () => sesImzasiCal(m),
+);
 
 /// Sunumdaki "Sesli Kapsül": üstte büyük görsel alan, ortada ses dalgası
 /// ve düğmeler, altta okunan cümleyle birlikte akan metin.
