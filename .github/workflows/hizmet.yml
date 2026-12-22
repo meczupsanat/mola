@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tool/osm/hizmet.py']
+    paths: ['tool/osm/hizmet.py', 'tool/osm/acik_veri.py']
 
 permissions:
   contents: write
@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tool/osm/hizmet.py
+      - run: python tool/osm/acik_veri.py
       - name: Veriyi osm-hizmet dalına koy
         run: |
           cd tool/osm/hizmet

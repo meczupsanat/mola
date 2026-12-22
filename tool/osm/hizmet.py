@@ -17,11 +17,18 @@ SECICILER = {
     "tuvalet": ['nwr["amenity"="toilets"]'],
     "ulasim": [
         'nwr["amenity"="bus_station"]',
-        'nwr["aeroway"="aerodrome"]["iata"]',
         'nwr["aeroway"="terminal"]["name"]',
         'nwr["public_transport"="station"]["bus"="yes"]["name"]',
     ],
     "bank": ['node["amenity"="bench"]', 'node["leisure"="picnic_table"]'],
+}
+
+
+# Havalimanları şehrin dışında olabilir; daha geniş alanda aranır.
+HAVALIMANI_ALANI = {
+    "istanbul": "(40.80,27.90,41.40,29.50)",
+    "gaziantep": "(around:40000,37.0662,37.3833)",
+    "mersin": "(around:80000,36.7955,34.62)",
 }
 
 
@@ -43,6 +50,17 @@ def main():
             print(bolge, tur, len(sonuc[tur] or []))
             sys.stdout.flush()
             time.sleep(10)
+        q = (
+            "[out:json][timeout:240];"
+            f'(nwr["aeroway"="aerodrome"]["iata"]{HAVALIMANI_ALANI[bolge]};);'
+            "out center tags;"
+        )
+        try:
+            sonuc["havalimani"] = indir(q).get("elements", [])
+        except RuntimeError as e:
+            print(bolge, "havalimani", e, file=sys.stderr)
+            sonuc["havalimani"] = None
+        print(bolge, "havalimani", len(sonuc["havalimani"] or []))
         with open(os.path.join(hedef, f"{bolge}.json"), "w", encoding="utf-8") as f:
             json.dump(sonuc, f, ensure_ascii=False)
 
