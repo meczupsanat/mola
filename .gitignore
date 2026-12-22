@@ -51,3 +51,4 @@ app.*.map.json
 tool/ekran_goruntusu/failures/
 tool/kaynak/metin/
 tool/eski_foto/ham/
+tool/ses/ham/

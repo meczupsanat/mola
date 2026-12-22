@@ -1,0 +1,33 @@
+name: Ortam sesi adayları
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/ses/ara.py']
+
+permissions:
+  contents: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/ses/ara.py
+      - name: Adayları ses-aday dalına koy
+        run: |
+          cd tool/ses/ham
+          git init -q -b ses-aday
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Ortam sesi adayları $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ses-aday
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ses-aday
+          path: tool/ses/ham
+          retention-days: 14
