@@ -10,7 +10,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 
 - ✓ Herkese açık temel (23 Aralık, 80f941d): ekran okuyucu listesi, kontrast,
   büyük yazı, hareket azaltma, dönüşte titreşim
-- ✱ Yolun gerçekleri
+- ✓ Yolun gerçekleri (ORS anahtarı ve akülü şarj kaynağı bekliyor)
   - ○ akülü sandalye ve scooter şarj noktaları: OSM'dekiler yalnız otomobil
     şarjı; İBB açık veri sitesine ulaşılamadı. Kaynak bekleniyor, "Şarj"
     çipi veri gelene kadar gizli
@@ -23,7 +23,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   - ✓ Ulaşım türü: otogarlar, havalimanları, minibüs ve dolmuş durakları
     (puan yok, yakında ya da "Ulaşım" çipiyle görünür)
   - ✓ Ulaşım noktaları aramada (Mapbox Search Box otogar ve havalimanını buluyor)
-- ○ Göster kartı: esnafa gösterilecek büyük yazılı hazır cümleler
+- ✓ Göster kartı (23 Aralık): menüde; hazır cümleler (yemek, erişim, iletişim,
+  yol, yardım), Hassasiyetlerim'den alerji ve beslenme cümlesi, kendi cümlesi;
+  kart her zaman Türkçe büyük, altta kullanıcının dili
 - ○ Güvenlik: akşam aydınlık yol ve açık dükkânlar, "rotamı ve varış saatimi
   birine gönder", menüde 112. Mahalle suç puanı yok.
 

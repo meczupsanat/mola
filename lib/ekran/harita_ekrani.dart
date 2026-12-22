@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'goster_karti.dart';
 import 'sehir_ekrani.dart';
 import '../model/calisma_saatleri.dart';
 import '../servis/saat.dart';
@@ -610,6 +611,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       },
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
+      gosterKartiAc: () => gosterKartlariniAc(context, widget.listelerim),
       listelerimAc: _listelerimiGoster,
       puan: _puanlar.toplam,
       puanlarAc: _puanlariGoster,

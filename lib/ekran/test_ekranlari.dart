@@ -262,6 +262,7 @@ Future<void> menuAc(
   VoidCallback? tanitimiAc,
   VoidCallback? havaAc,
   VoidCallback? hassasiyetAc,
+  VoidCallback? gosterKartiAc,
   VoidCallback? listelerimAc,
   int? puan,
   VoidCallback? puanlarAc,
@@ -369,6 +370,23 @@ Future<void> menuAc(
                   Navigator.of(ctx).pop();
                   isaretle();
                   hassasiyetAc();
+                },
+              ),
+            if (gosterKartiAc != null)
+              ListTile(
+                key: const ValueKey('menu-goster'),
+                leading: const Icon(Icons.record_voice_over_outlined),
+                title: Text(dil('Göster kartı', 'Show card')),
+                subtitle: Text(
+                  dil(
+                    'Esnafa ya da görevliye göstereceğin hazır cümleler',
+                    'Ready sentences to show to staff or passers-by',
+                  ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  isaretle();
+                  gosterKartiAc();
                 },
               ),
             if (havaAc != null)
