@@ -63,6 +63,15 @@ const Map<String, EskiFoto> eskiFotograflar = {
     commons:
         '${_c}Tour_de_Galata_-_DPLA_-_4bb09cf261ef4e72ba4d845081787b3f.jpg',
   ),
+  'sultanahmet-camii': EskiFoto(
+    tarih: '1890',
+    tr: 'Hipodromdan Sultanahmet Camii; solda Dikilitaş. Renklendirilmiş fotokrom baskı.',
+    en: 'The Sultan Ahmed Mosque from the Hippodrome, with the Obelisk on the left; a coloured photochrom print.',
+    ceken: 'Library of Congress',
+    lisans: 'Kamu malı',
+    commons:
+        '${_c}Mosque_of_Sultan_Ahmet_I,_Istanbul,_Turkey_LOC_4210471537.jpg',
+  ),
   'yeni-cami': EskiFoto(
     tarih: '1890',
     tr: 'Yeni Cami ve Eminönü çarşısı; renklendirilmiş fotokrom baskı.',
