@@ -25,6 +25,14 @@ double pikselBasinaMetre(double enlem, double yakinlik) =>
 
 /// [ogeler] önem sırasıyla verilmeli (en önemli ilk).
 /// Yakınlık [birlesmeyiBirak] ve üstündeyse hiçbir yer birleşmez.
+/// Pinleri birleştirme mesafesi (ekran pikseli). Sokak ölçeğinde pinler
+/// ayrı durur; şehir ölçeğine uzaklaştıkça daha büyük gruplar oluşur.
+double kumeEsigi(double yakinlik) {
+  if (yakinlik >= 15) return 40;
+  if (yakinlik <= 12) return 64;
+  return 40 + (15 - yakinlik) * 8;
+}
+
 List<Kume<T>> kumele<T>(
   List<T> ogeler,
   LatLng Function(T) konum, {

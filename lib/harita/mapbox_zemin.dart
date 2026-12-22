@@ -166,12 +166,12 @@ class _MapboxZeminState extends State<MapboxZemin> {
   mb.MapboxMap? _harita;
   bool _stilHazir = false;
   final _eklenenResimler = <String>{};
-  String? _sonSis;
   Timer? _binaZamanlayici;
   Timer? _isikZamanlayici;
   GunIsigi? _isik;
   final _hareketler = <StreamSubscription<Object?>>[];
   final _altinBinalar = <mb.FeaturesetFeature>[];
+  int _binaTuru = 0;
 
   @override
   void dispose() {
@@ -254,7 +254,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
       }
     }
     _isik = null;
-    _sonSis = null;
+    _sonVeri.clear();
     await _isigiGuncelle();
     _isikZamanlayici?.cancel();
     _isikZamanlayici = Timer.periodic(
@@ -576,37 +576,47 @@ class _MapboxZeminState extends State<MapboxZemin> {
     }
   }
 
+  /// Kaynaklara en son gönderilen veri. Ekran her yenilendiğinde aynı
+  /// veriyi yeniden göndermek haritayı yoruyordu (22 Aralık, kasma);
+  /// yalnız değişen kaynak gönderilir.
+  final _sonVeri = <String, String>{};
+  bool _guncelleniyor = false;
+  bool _yineGuncelle = false;
+
+  Future<void> _gonder(mb.MapboxMap h, String kaynak, String veri) async {
+    if (_sonVeri[kaynak] == veri) return;
+    await h.setStyleSourceProperty(kaynak, 'data', veri);
+    _sonVeri[kaynak] = veri;
+  }
+
   Future<void> _icerigiGuncelle() async {
     final h = _harita;
     if (h == null || !mounted) return;
-    final i = widget.icerik;
+    // Bir güncelleme sürerken yenisi gelirse araya girmez; biten
+    // güncellemeden sonra en son içerikle bir kez daha çalışır.
+    if (_guncelleniyor) {
+      _yineGuncelle = true;
+      return;
+    }
+    _guncelleniyor = true;
     try {
-      await _resimleriEkle(h);
-      await h.setStyleSourceProperty(_pinKaynagi, 'data', i.pinlerGeoJson());
-      await h.setStyleSourceProperty(
-        _isaretKaynagi,
-        'data',
-        i.isaretlerGeoJson(),
-      );
-      await h.setStyleSourceProperty(
-        _cizgiKaynagi,
-        'data',
-        i.cizgilerGeoJson(),
-      );
-      await h.setStyleSourceProperty(_citKaynagi, 'data', i.citGeoJson());
-      final sis = i.sisGeoJson();
-      if (sis != _sonSis) {
-        await h.setStyleSourceProperty(_sisKaynagi, 'data', sis);
-        _sonSis = sis;
-      }
-      await h.setStyleSourceProperty(
-        _citDisiKaynagi,
-        'data',
-        i.citDisiGeoJson(),
-      );
+      do {
+        _yineGuncelle = false;
+        final i = widget.icerik;
+        await _resimleriEkle(h);
+        await _gonder(h, _pinKaynagi, i.pinlerGeoJson());
+        await _gonder(h, _isaretKaynagi, i.isaretlerGeoJson());
+        await _gonder(h, _cizgiKaynagi, i.cizgilerGeoJson());
+        await _gonder(h, _citKaynagi, i.citGeoJson());
+        await _gonder(h, _sisKaynagi, i.sisGeoJson());
+        await _gonder(h, _citDisiKaynagi, i.citDisiGeoJson());
+      } while (_yineGuncelle && mounted);
     } catch (_) {
       // Stil yeniden yüklenirken gelen güncelleme atlanır; sonraki çizim
       // tamamlar.
+      _sonVeri.clear();
+    } finally {
+      _guncelleniyor = false;
     }
   }
 
@@ -614,10 +624,23 @@ class _MapboxZeminState extends State<MapboxZemin> {
   /// bir kez çalışır; kamera dururken tekrar sorgulamaz.
   void _binalariVurgula() {
     _binaZamanlayici?.cancel();
+    final tur = ++_binaTuru;
     _binaZamanlayici = Timer(const Duration(milliseconds: 400), () async {
       final h = _harita;
       if (h == null || !_stilHazir || !mounted) return;
       try {
+        // Binalar uzaktan zaten seçilmiyor; şehir ölçeğinde sorgu yapılmaz.
+        final kamera = await h.getCameraState();
+        if (kamera.zoom < 14.5) {
+          for (final eski in _altinBinalar) {
+            await h.removeFeatureStateForFeaturesetFeature(
+              feature: eski,
+              stateKey: 'select',
+            );
+          }
+          _altinBinalar.clear();
+          return;
+        }
         final binalar = mb.StandardBuildings();
         for (final eski in _altinBinalar) {
           await h.removeFeatureStateForFeaturesetFeature(
@@ -641,7 +664,10 @@ class _MapboxZeminState extends State<MapboxZemin> {
         }
         adaylar.sort((a, b) => a.$3.compareTo(b.$3));
         final tutulan = <String>{};
-        for (final (yer, p, _) in adaylar.take(60)) {
+        for (final (yer, p, _) in adaylar.take(40)) {
+          // Harita yeniden kıpırdadıysa bu tur bırakılır; durunca yenisi
+          // başlar. Eski sorgular kaydırmayı yavaşlatmasın.
+          if (tur != _binaTuru || !mounted) return;
           for (final b in await _binaBul(h, binalar, p, genis: yer.genis)) {
             final kimlik = '${b.id?.id}';
             if (!tutulan.add(kimlik)) continue;
@@ -704,6 +730,8 @@ class _MapboxZeminState extends State<MapboxZemin> {
         widget.kamera._merkez = merkez;
         widget.kamera._yakinlik = yakinlik;
         widget.kameraDegisti(merkez, yakinlik);
+        // Kamera kıpırdayınca süren altın boyama turu bırakılır.
+        _binaTuru++;
       },
       onMapIdleListener: (_) => _binalariVurgula(),
     );

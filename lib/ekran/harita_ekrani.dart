@@ -240,6 +240,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Son çizimdeki pin kümeleri; 3B haritada dokunulan pini bulmak için.
   var _sonKumeler = const <Kume<YakinMekan>>[];
+  Timer? _yakinlikZamanlayici;
 
   /// Telefonda harita Mapbox'ın 3B motoruyla çizilir; web ve testler düz
   /// karo haritayı kullanır.
@@ -443,6 +444,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       sirali,
       (y) => y.mekan.konum,
       yakinlik: _yakinlik,
+      // Uzaktayken gruplar büyür: ekranda daha az, daha okunur pin kalır,
+      // harita da daha az şey çizer.
+      pikselEsigi: kumeEsigi(_yakinlik),
     );
     // Önemli olan en üstte çizilsin diye ters sırada döner.
     return kumeler.reversed.toList();
@@ -2558,6 +2562,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();
     unawaited(_sensorAkis?.cancel());
+    _yakinlikZamanlayici?.cancel();
     _konumKontrol
       ..removeListener(_kontrolDegisti)
       ..dispose();
@@ -2682,9 +2687,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       },
       elleOynatildi: _tarifteKaydirildi,
       kameraDegisti: (_, yakinlik) {
-        if ((yakinlik - _yakinlik).abs() > 0.25) {
-          setState(() => _yakinlik = yakinlik);
-        }
+        // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
+        // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
+        // kamera kısa bir süre durunca yenilenir.
+        if ((yakinlik - _yakinlik).abs() <= 0.25) return;
+        _yakinlikZamanlayici?.cancel();
+        _yakinlikZamanlayici = Timer(const Duration(milliseconds: 220), () {
+          if (mounted) setState(() => _yakinlik = yakinlik);
+        });
       },
     );
   }

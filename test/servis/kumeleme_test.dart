@@ -32,4 +32,12 @@ void main() {
     final k = kumele(['b', 'a'], (s) => {'a': a, 'b': b}[s]!, yakinlik: 14);
     expect(k.single.bas, 'b');
   });
+
+  test('uzaklaştıkça gruplar büyür, sokak ölçeğinde değişmez', () {
+    expect(kumeEsigi(16), 40);
+    expect(kumeEsigi(15), 40);
+    expect(kumeEsigi(13.5), greaterThan(40));
+    expect(kumeEsigi(11), 64);
+    expect(kumeEsigi(13), lessThan(kumeEsigi(12.5)));
+  });
 }
