@@ -5281,4 +5281,41 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w25512785': UzunHikaye(
+    metin:
+        'Sultanahmet Camii\'nin güneydoğusunda, iki yanı dükkânlarla dolu uzun ve dar bir sokak uzanıyor. Halılar, kilimler, çiniler arasında yürürken çoğu kişi bu sokağın camiyle birlikte doğduğunu bilmez. Burası Arasta Çarşısı.\n\n'
+        '"Arasta", bir caminin yanında ya da içinde sıralanan dükkânlara verilen ad. Dükkânların kirası camiye gelir olarak bağlanır; bu para caminin bakımı ve onarımı için kullanılır. Sultan Ahmed Külliyesi\'nin arastası da bu amaçla, dış avlunun güney tarafında, sokağın iki yanında dükkânlar dizilerek yapıldı ve 1617\'de tamamlandı. Külliyenin yapımı mimarbaşı Sedefkâr Mehmed Ağa\'ya verilmişti.\n\n'
+        'Bir zamanlar arastada 200 kadar dükkân bulunduğu biliniyor. Çarşı 1912\'deki bir yangında harap oldu ve uzun süre yarı terk edilmiş hâlde kaldı. Vakıflar İdaresi 1982-1985 arasında arastayı onarıp bir turistik çarşı olarak düzenledi. Bugün yaklaşık seksen dükkân ayakta; Atmeydanı\'na bakan duvarda da yedi dükkândan beşi duruyor.\n\n'
+        'Çarşının bir sürprizi daha var: hemen altında, Bizans\'ın Büyük Saray\'ından kalma zemin mozaiklerinin sergilendiği Büyük Saray Mozaikleri Müzesi bulunuyor. Yani dört yüz yıllık bir Osmanlı çarşısında yürürken ayaklarınızın altında çok daha eski bir sarayın döşemesi uzanıyor.\n\n'
+        'Bugün arasta Türkiye\'nin dört bir yanından gelen el dokuması halılar, kilimler, çiniler ve hediyelik eşyalarla dolu. Pazarlık da hâlâ alışverişin bir parçası.\n\n'
+        'Sokağın ortasında durun ve dükkânların üstündeki kubbeli ve kemerli sıraya bakın; sonra camiye doğru dönün: bu dükkânların kirası dört yüz yıldır o kubbelerin bakımına gidiyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Sultan Ahmed Camii ve Külliyesi',
+        'https://islamansiklopedisi.org.tr/sultan-ahmed-camii-ve-kulliyesi',
+      ),
+      HikayeKaynagi(
+        'istanbul.com: Arasta Çarşısı',
+        'https://istanbul.com/tr/blog/historical-bazaars-markets/arasta-bazaar',
+      ),
+    ],
+  ),
+  'osm-w314202173': UzunHikaye(
+    metin:
+        'Kadıköy\'de, 60. Yıl Göztepe Parkı\'nın içindeki iki katlı bir bina, Türk sinemasının en sevilen yüzlerinden birine ayrıldı: Kemal Sunal Müzesi.\n\n'
+        'Bina eskiden İstanbul Büyükşehir Belediyesi\'nin Anadolu Parklar ve Bahçeler Şube Müdürlüğü\'ydü. Belediye onu bir müzeye dönüştürdü ve müze Mart 2024\'te, Sunal\'ın ailesi, dostları ve sanat dünyasından isimlerin katıldığı bir törenle açıldı. Haberlere göre müzenin hayata geçmesinde şair ve yazar Sunay Akın\'ın da emeği var.\n\n'
+        'Kemal Sunal, kökleri Yeşilçam\'a uzanan bir oyuncuydu. Hababam Sınıfı, Kapıcılar Kralı ve Davaro gibi filmlerle milyonların sevgisini kazandı; birçok filminde canlandırdığı "Şaban" karakteri neredeyse kendi adı kadar tanındı. 2000 yılında hayatını kaybetti.\n\n'
+        'Müzede film afişleri, filmlerde giydiği kostümler, kişisel eşyaları ve bir balmumu heykeli sergileniyor. Geçici sergiler için ayrılmış alanlar ve sinema tarihine ayrılmış bir kütüphane de var. Eşi Gül Sunal\'ın açılışta anlattığına göre sergilenenler, onun biriktirdiklerinin yalnızca küçük bir kısmı. Kemal Sunal oyunculuğa başladığı günden beri kullandığı takma sakalını, bıyığını ve kaş kalemini saklamış. Gül Sunal, eşinin bir gün "Belki bir gün bir müze olur" dediğini de hatırlatıyor; müze, onun bu dileğinin gerçekleşmesi.\n\n'
+        'Kostümlerin önünde bir an durun ve takma bıyığa, kaş kalemine yakından bakın: perdede bir yüzü "Şaban" yapan şeylerin ne kadar küçük olduğunu görmek insanı şaşırtıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Hürriyet Daily News: Museum honoring Turkish comedy legend opens in Istanbul (19 Mart 2024)',
+        'https://hurriyetdailynews.com/museum-honoring-turkish-comedy-legend-opens-in-istanbul-191725',
+      ),
+      HikayeKaynagi(
+        'İBB Atatürk Kitaplığı: Kemal Sunal Müzesi',
+        'https://ataturkkitapligi.ibb.gov.tr/en/Kitaplik/Muzelerimiz/Kemal-Sunal-Muzesi/33',
+      ),
+    ],
+  ),
 };
