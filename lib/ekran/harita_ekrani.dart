@@ -25,6 +25,7 @@ import '../harita/harita_icerigi.dart';
 import '../harita/mapbox_zemin.dart';
 import '../harita/pin_resmi.dart';
 import '../durum/puan_esitleyici.dart';
+import '../durum/ziyaret_sayaci.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
@@ -657,6 +658,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _hareketsizlik.konum(k, simdi);
     _havaKontrol();
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
+      ziyaretSayaci?.ugradi(m.id, simdi);
       _ugrandi(m);
     }
     for (final m in _bakma.konum(k, simdi, _istenenler)) {

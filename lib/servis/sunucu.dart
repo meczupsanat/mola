@@ -249,6 +249,8 @@ class Sunucu {
       c = await cagir();
     }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    // Değer döndürmeyen işlevlerin cevabı boş gelir.
+    if (c.bodyBytes.isEmpty) return null;
     return jsonDecode(utf8.decode(c.bodyBytes));
   }
 
@@ -270,4 +272,15 @@ class Sunucu {
 
   Future<int> toplam() async =>
       ((await _rpc('puan_toplam', const {})) as num).toInt();
+
+  /// Bugün bu yerde durulduğunu bildirir; aynı gün ikinci kez sayılmaz.
+  Future<void> ziyaretEt(String mekanId) async {
+    await _rpc('ziyaret_et', {'p_mekan_id': mekanId});
+  }
+
+  /// Bugün bu yerde duran kişi sayısı; 3'ten azsa 0.
+  Future<int> bugunBuradaydilar(String mekanId) async =>
+      ((await _rpc('bugun_buradaydilar', {'p_mekan_id': mekanId})) as num?)
+          ?.toInt() ??
+      0;
 }

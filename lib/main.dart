@@ -23,6 +23,7 @@ import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
 import 'servis/sunucu.dart';
+import 'durum/ziyaret_sayaci.dart';
 import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
@@ -168,6 +169,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   void initState() {
     super.initState();
     _listelerim.yukle();
+    if (widget.sunucu case final s?) ziyaretSayaci = ZiyaretSayaci(s);
     _puanlar.yukle().then((_) {
       final s = widget.sunucu;
       if (!mounted || s == null) return;

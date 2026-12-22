@@ -770,6 +770,17 @@ class GizlilikEkrani extends StatelessWidget {
       ),
     ),
     (
+      Icons.people_alt_outlined,
+      dil('Bugün buradaydılar', 'Here today'),
+      dil(
+        'Bir yerde birkaç dakika durunca sunucuya yalnız yerin adı ve gün '
+            'gider; konumun, saatin ve kim olduğun gitmez. Bu kayıtlar 7 gün '
+            'sonra silinir. Başkalarına yalnız o gün en az 3 kişi uğradıysa '
+            'sayı gösterilir.',
+        'When you stay at a place for a few minutes, only the place and the day go to the server; not your location, the time or who you are. These records are deleted after 7 days. Others see only a count, and only if at least 3 people visited that day.',
+      ),
+    ),
+    (
       Icons.delete_outline,
       dil('Uygulamayı silersen', 'If you delete the app'),
       dil(

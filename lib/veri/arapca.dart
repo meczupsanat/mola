@@ -9,6 +9,7 @@ const Map<String, String> arapcaMetinler = {
   'İnternete bağlanınca puanların kaydedilecek.':
       'ستُحفظ نقاطك عند الاتصال بالإنترنت.',
   'Dil': 'اللغة',
+  'Bugün buradaydılar': 'كانوا هنا اليوم',
   'Gezgin notu': 'ملاحظة رحّالة',
   'Müzekart\'ım var': 'لدي بطاقة المتاحف (Müzekart)',
   'Geçtiği yerlerde ücretsiz girişi gösteririm':
@@ -398,6 +399,7 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Bugün {0} kişi buradaydı': 'كان هنا اليوم {0} أشخاص',
   'O zaman · {0}': 'في ذلك الزمن · {0}',
   'Müzekart ile ücretsiz giriş ({0})': 'دخول مجاني ببطاقة المتاحف ({0})',
   'Müzekart geçerli ({0})': 'تُقبل بطاقة المتاحف ({0})',

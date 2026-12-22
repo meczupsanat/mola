@@ -12,6 +12,7 @@ import 'mekan_paneli.dart';
 import 'hikaye_kaynaklari.dart';
 import 'gezgin_notu.dart';
 import 'eski_foto.dart';
+import 'bugun_buradaydilar.dart';
 import '../veri/eski_fotograflar.dart';
 import '../veri/gezgin_notlari.dart';
 import 'sesli_kapsul.dart';
@@ -123,6 +124,7 @@ class MekanDetayEkrani extends StatelessWidget {
                       const SizedBox(height: 16),
                     ],
                     ZiyaretBilgisi(mekan: mekan),
+                    BugunBuradaydilar(mekanId: mekan.id),
                     const SizedBox(height: 16),
                     if (eskiFotograflar[mekan.id] case final ef?)
                       EskiFotoKutusu(id: mekan.id, foto: ef),
