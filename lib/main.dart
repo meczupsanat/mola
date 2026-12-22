@@ -170,7 +170,10 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   void initState() {
     super.initState();
     _listelerim.yukle();
-    if (widget.sunucu case final s?) ziyaretSayaci = ZiyaretSayaci(s);
+    if (widget.sunucu case final s?) {
+      uygulamaSunucusu = s;
+      ziyaretSayaci = ZiyaretSayaci(s);
+    }
     _puanlar.yukle().then((_) {
       final s = widget.sunucu;
       if (!mounted || s == null) return;

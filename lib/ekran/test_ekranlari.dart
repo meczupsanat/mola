@@ -8,6 +8,8 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import '../dil.dart';
 import 'panel.dart';
+import 'oneri_oylama.dart';
+import '../servis/sunucu.dart';
 import '../veri/muzekart.dart';
 
 /// Test notlarını telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
@@ -417,6 +419,30 @@ Future<void> menuAc(
                   takipDegistir();
                 },
               ),
+            if (uygulamaSunucusu case final sunucu?)
+              ListTile(
+                key: const ValueKey('menu-oylama'),
+                leading: const Icon(Icons.how_to_vote_outlined),
+                title: Text(dil('Yer önerilerini oyla', 'Vote on suggestions')),
+                subtitle: Text(
+                  dil(
+                    'Yakındaki kâşiflerin önerdiği yerler',
+                    'Places explorers suggested nearby',
+                  ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  final k = bakilanNokta();
+                  if (k == null) return;
+                  molaSayfasiAc(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          OneriOylamaEkrani(sunucu: sunucu, konum: k),
+                    ),
+                  );
+                },
+              ),
             ListTile(
               key: const ValueKey('menu-eksik-yer'),
               leading: const Icon(Icons.add_location_alt_outlined),
@@ -796,9 +822,11 @@ class GizlilikEkrani extends StatelessWidget {
       dil(
         'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA '
             'ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin '
-            'nokta ve yazdığın not da gider. Mola ölçümü telefonda kalır; '
-            'onu yalnız sen "Gönder"e dokunursan paylaşırsın.',
-        'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The break measurement stays on the phone; it is shared only if you tap "Send".',
+            'nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık '
+            'konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim '
+            'olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen '
+            '"Gönder"e dokunursan paylaşırsın.',
+        'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap "Send".',
       ),
     ),
   ];

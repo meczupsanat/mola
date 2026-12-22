@@ -9,6 +9,14 @@ const Map<String, String> arapcaMetinler = {
   'İnternete bağlanınca puanların kaydedilecek.':
       'ستُحفظ نقاطك عند الاتصال بالإنترنت.',
   'Dil': 'اللغة',
+  'Yer önerilerini oyla': 'صوّت على اقتراحات الأماكن',
+  'Yakındaki kâşiflerin önerdiği yerler': 'أماكن اقترحها مستكشفون بالقرب منك',
+  'Yer önerileri': 'اقتراحات الأماكن',
+  'Yakınında oylanacak öneri yok.': 'لا توجد اقتراحات للتصويت بالقرب منك.',
+  'Öneriler yüklenemedi; internet bağlantını kontrol et.':
+      'تعذّر تحميل الاقتراحات؛ تحقّق من اتصالك بالإنترنت.',
+  'Oyun gönderilemedi; internet bağlantını kontrol et.':
+      'تعذّر إرسال صوتك؛ تحقّق من اتصالك بالإنترنت.',
   'Bugün buradaydılar': 'كانوا هنا اليوم',
   'Gezgin notu': 'ملاحظة رحّالة',
   'Müzekart\'ım var': 'لدي بطاقة المتاحف (Müzekart)',
@@ -335,7 +343,7 @@ const Map<String, String> arapcaMetinler = {
   'Uygulamayı silersen': 'إذا حذفت التطبيق',
   'Uygulamayı silmek sunucudaki puan kaydını şimdilik silmez. Kayıt adsızdır ve yeni kurulumda yeni bir misafir hesap açılır.': 'حذف التطبيق لا يحذف سجل نقاطك على الخادم حاليًا. السجل بلا اسم، وعند التثبيت من جديد يُفتح حساب ضيف جديد.',
   'Test notların': 'ملاحظات اختبارك',
-  'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Mola ölçümü telefonda kalır; onu yalnız sen "Gönder"e dokunursan paylaşırsın.': 'تُرسل اقتراحاتك للأماكن الناقصة وبلاغاتك عن الأماكن إلى الخادم بحسابك المجهول كي يراجعها فريق MOLA، ومعها النقطة التي اخترتها وملاحظتك. يبقى قياس الاستراحة على الهاتف؛ لا يُشارَك إلا إذا لمست "إرسال".',
+  'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen "Gönder"e dokunursan paylaşırsın.': 'تُرسل اقتراحاتك للأماكن الناقصة وبلاغاتك عن الأماكن إلى الخادم بحسابك المجهول كي يراجعها فريق MOLA، ومعها النقطة التي اخترتها وملاحظتك. يُعرض اسم المكان الذي تقترحه وموقعه التقريبي على المستكشفين القريبين للتصويت؛ ولا تُعرض ملاحظتك ولا هويتك. يبقى قياس الاستراحة على الهاتف؛ لا يُشارَك إلا إذا لمست "إرسال".',
   'Biraz oturup dinlenmeye ne dersin?': 'ما رأيك في الجلوس للاستراحة قليلًا؟',
   'Bu haftanın hedefi tamam.': 'اكتمل هدف هذا الأسبوع.',
   'Mola yürüyüşü': 'مشي الاستراحة',
@@ -399,6 +407,9 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Olmalı · {0}': 'نعم · {0}',
+  'Olmamalı · {0}': 'لا · {0}',
+  'Senin önerin · {0} olmalı, {1} olmamalı': 'اقتراحك · {0} نعم، {1} لا',
   'Bugün {0} kişi buradaydı': 'كان هنا اليوم {0} أشخاص',
   'O zaman · {0}': 'في ذلك الزمن · {0}',
   'Müzekart ile ücretsiz giriş ({0})': 'دخول مجاني ببطاقة المتاحف ({0})',

@@ -297,9 +297,67 @@ class Sunucu {
     });
   }
 
+  /// Yakındaki (yaklaşık 10 km) bekleyen eksik yer önerileri.
+  Future<List<YerOnerisi>> yakinOneriler(double enlem, double boylam) async {
+    final c = await _rpc('yakin_oneriler', {
+      'p_enlem': enlem,
+      'p_boylam': boylam,
+    });
+    return [
+      for (final r in (c as List? ?? const []))
+        YerOnerisi.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  /// Öneriye oy verir: 1 "haritada olmalı", -1 "olmamalı".
+  Future<void> oneriOyla(int oneri, int deger) async {
+    await _rpc('oneri_oyla', {'p_oneri': oneri, 'p_deger': deger});
+  }
+
   /// Bugün bu yerde duran kişi sayısı; 3'ten azsa 0.
   Future<int> bugunBuradaydilar(String mekanId) async =>
       ((await _rpc('bugun_buradaydilar', {'p_mekan_id': mekanId})) as num?)
           ?.toInt() ??
       0;
+}
+
+/// Uygulamanın sunucusu; derlemede adresi verilmediyse null.
+Sunucu? uygulamaSunucusu;
+
+/// Oylamada gösterilen bir eksik yer önerisi.
+class YerOnerisi {
+  const YerOnerisi({
+    required this.id,
+    required this.ad,
+    required this.enlem,
+    required this.boylam,
+    required this.evet,
+    required this.hayir,
+    this.oyum,
+    this.benim = false,
+  });
+
+  final int id;
+  final String ad;
+  final double enlem;
+  final double boylam;
+  final int evet;
+  final int hayir;
+
+  /// Bu hesabın oyu: 1, -1 ya da henüz yok.
+  final int? oyum;
+
+  /// Öneriyi bu hesap mı yaptı.
+  final bool benim;
+
+  factory YerOnerisi.jsondan(Map<String, dynamic> j) => YerOnerisi(
+    id: (j['id'] as num).toInt(),
+    ad: '${j['ad'] ?? ''}',
+    enlem: (j['enlem'] as num).toDouble(),
+    boylam: (j['boylam'] as num).toDouble(),
+    evet: (j['evet'] as num? ?? 0).toInt(),
+    hayir: (j['hayir'] as num? ?? 0).toInt(),
+    oyum: (j['oyum'] as num?)?.toInt(),
+    benim: j['benim'] == true,
+  );
 }
