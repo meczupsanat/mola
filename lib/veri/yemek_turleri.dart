@@ -34,6 +34,10 @@ const Map<String, (String, String)> yemekTurleri = {
   'vefa-bozacisi': ('Bozacı', 'Boza shop'),
 };
 
+/// Alkol servisi işinin merkezinde olan yerler (meyhane, şarap evi).
+/// "Alkol servis edilen yerleri önerme" seçiliyken önerilmez.
+const alkolluYerler = {'osm-n5718234621', 'osm-n2433671856'};
+
 /// Yerin pinde ve pencerede yazan türü. Yeme-içme yerlerinde yerin
 /// kendi türü, öbürlerinde genel tür adı.
 String turYazisi(Mekan m) {

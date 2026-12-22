@@ -18,7 +18,8 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
       child: ListenableBuilder(
         listenable: listelerim,
         builder: (ctx, _) {
-          final secili = listelerim.hassasiyetler;
+          final secili = listelerim.seciliAlerjenler;
+          final yazi = Theme.of(ctx).textTheme;
           return SingleChildScrollView(
             key: const ValueKey('hassasiyet-sayfasi'),
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -39,18 +40,65 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                   ),
                   style: const TextStyle(color: MolaRenk.metinIkincil),
                 ),
+                const SizedBox(height: 18),
+                Text(dil('Beslenme', 'Diet'), style: yazi.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      key: const ValueKey('beslenme-hepsi'),
+                      label: Text(dil('Her şey', 'Everything')),
+                      selected: listelerim.beslenme == null,
+                      onSelected: (_) => listelerim.beslenmeSec(null),
+                    ),
+                    for (final b in Beslenme.values)
+                      ChoiceChip(
+                        key: ValueKey('beslenme-${b.name}'),
+                        label: Text(b.etiket),
+                        selected: listelerim.beslenme == b,
+                        onSelected: (_) => listelerim.beslenmeSec(b),
+                      ),
+                  ],
+                ),
                 const SizedBox(height: 14),
+                SwitchListTile(
+                  key: const ValueKey('alkolsuz'),
+                  contentPadding: EdgeInsets.zero,
+                  value: listelerim.alkolsuz,
+                  onChanged: listelerim.alkolsuzDegistir,
+                  title: Text(
+                    dil(
+                      'Alkol servis edilen yerleri önerme',
+                      'Don\'t suggest places that serve alcohol',
+                    ),
+                  ),
+                  subtitle: Text(
+                    dil(
+                      'Meyhane ve şarap evi gibi yerler önerilere ve '
+                          'haberlere girmez; haritada görünmeye devam eder.',
+                      'Places like taverns and wine houses stay out of '
+                          'suggestions and alerts; they still show on the map.',
+                    ),
+                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(dil('Alerjenler', 'Allergens'), style: yazi.titleMedium),
+                const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
                     for (final a in Alerjen.values)
-                      FilterChip(
-                        key: ValueKey('hassasiyet-${a.name}'),
-                        label: Text(a.etiket),
-                        selected: secili.contains(a),
-                        onSelected: (_) => listelerim.hassasiyetDegistir(a),
-                      ),
+                      if (a.secilebilir)
+                        FilterChip(
+                          key: ValueKey('hassasiyet-${a.name}'),
+                          label: Text(a.etiket),
+                          selected: secili.contains(a),
+                          onSelected: (_) => listelerim.hassasiyetDegistir(a),
+                        ),
                   ],
                 ),
                 const SizedBox(height: 14),
@@ -171,21 +219,18 @@ class YemekBolumu extends StatelessWidget {
     if (h.isNotEmpty) {
       if (d.genelde.isNotEmpty) {
         uyari = dil(
-          'Seçtiğin ${alerjenListesi(d.genelde)} genelde var',
-          'Usually has your ${alerjenListesi(d.genelde)}',
+          'Genelde ${alerjenListesi(d.genelde)} içerir',
+          'Usually contains ${alerjenListesi(d.genelde)}',
         );
         renk = MolaRenk.uyari;
       } else if (d.olabilir.isNotEmpty) {
         uyari = dil(
-          'Seçtiğin ${alerjenListesi(d.olabilir)} bazen olur',
-          'Sometimes has your ${alerjenListesi(d.olabilir)}',
+          'Bazen ${alerjenListesi(d.olabilir)} içerir',
+          'Sometimes contains ${alerjenListesi(d.olabilir)}',
         );
         renk = MolaRenk.altin;
       } else {
-        uyari = dil(
-          'Seçtiklerini genelde içermez',
-          'Usually has none of your picks',
-        );
+        uyari = dil('Seçtiklerine genelde uyar', 'Usually fits your picks');
         renk = MolaRenk.zumrut;
       }
     }

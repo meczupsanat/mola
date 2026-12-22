@@ -19,7 +19,14 @@ enum Alerjen {
   kereviz('Kereviz', 'Celery'),
   hardal('Hardal', 'Mustard'),
   sulfit('Sülfit', 'Sulphites'),
-  acibakla('Acı bakla (lüpen)', 'Lupin');
+  acibakla('Acı bakla (lüpen)', 'Lupin'),
+
+  /// Alerjen değil: et ve tavuk. Vejetaryen ve vegan seçimi bunu kullanır;
+  /// alerjen listesinde seçenek olarak görünmez.
+  et('Et ve tavuk', 'Meat and poultry');
+
+  /// Alerjen listesinde seçilebilir mi?
+  bool get secilebilir => this != Alerjen.et;
 
   const Alerjen(this._etiket, this._etiketEn);
   final String _etiket;
@@ -43,11 +50,48 @@ enum Alerjen {
     Alerjen.hardal => dil('hardal', 'mustard'),
     Alerjen.sulfit => dil('sülfit', 'sulphites'),
     Alerjen.acibakla => dil('acı bakla', 'lupin'),
+    Alerjen.et => dil('et', 'meat'),
   };
 
   static Alerjen? adla(String ad) {
     for (final a in values) {
       if (a.name == ad) return a;
+    }
+    return null;
+  }
+}
+
+/// Beslenme tercihi.
+enum Beslenme {
+  vejetaryen('Vejetaryen', 'Vegetarian'),
+  vegan('Vegan', 'Vegan');
+
+  const Beslenme(this._etiket, this._etiketEn);
+  final String _etiket;
+  final String _etiketEn;
+  String get etiket => dil(_etiket, _etiketEn);
+
+  /// Bu tercihte kaçınılan içerikler.
+  Set<Alerjen> get kacinilan => switch (this) {
+    Beslenme.vejetaryen => const {
+      Alerjen.et,
+      Alerjen.balik,
+      Alerjen.kabuklular,
+      Alerjen.yumusakcalar,
+    },
+    Beslenme.vegan => const {
+      Alerjen.et,
+      Alerjen.balik,
+      Alerjen.kabuklular,
+      Alerjen.yumusakcalar,
+      Alerjen.sut,
+      Alerjen.yumurta,
+    },
+  };
+
+  static Beslenme? adla(String ad) {
+    for (final b in values) {
+      if (b.name == ad) return b;
     }
     return null;
   }

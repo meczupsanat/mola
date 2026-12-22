@@ -30,14 +30,14 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('yemek-baklava')),
-          matching: find.text('Seçtiğin kuruyemiş genelde var'),
+          matching: find.text('Genelde kuruyemiş içerir'),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('yemek-patlican-kebabi')),
-          matching: find.text('Seçtiklerini genelde içermez'),
+          matching: find.text('Seçtiklerine genelde uyar'),
         ),
         findsOneWidget,
       );

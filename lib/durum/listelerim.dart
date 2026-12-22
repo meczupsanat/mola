@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../model/alerjen.dart';
 import '../servis/liste_deposu.dart';
 import '../servis/saat.dart';
+import '../veri/yemek_turleri.dart';
 
 /// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler,
 /// Gitmek İstemiyorum, Rotam (sıralı duraklar) ve uğranan yerler. Depo verilirse her değişiklik telefona yazılır ve
@@ -118,12 +119,44 @@ class Listelerim extends ChangeNotifier {
   /// Seçilen alerjen hassasiyetleri; yalnız bu telefonda saklanır.
   final Set<Alerjen> _hassasiyet = {};
 
-  Set<Alerjen> get hassasiyetler => Set.unmodifiable(_hassasiyet);
+  Beslenme? _beslenme;
+  bool _alkolsuz = false;
+
+  /// Öneri ve yemek kartlarında dikkate alınanlar: seçilen alerjenler ve
+  /// beslenme tercihinin kaçındıkları.
+  Set<Alerjen> get hassasiyetler =>
+      Set.unmodifiable({..._hassasiyet, ...?_beslenme?.kacinilan});
+
+  /// Yalnız kullanıcının seçtiği alerjenler.
+  Set<Alerjen> get seciliAlerjenler => Set.unmodifiable(_hassasiyet);
 
   void hassasiyetDegistir(Alerjen a) {
     if (!_hassasiyet.remove(a)) _hassasiyet.add(a);
     notifyListeners();
   }
+
+  Beslenme? get beslenme => _beslenme;
+
+  void beslenmeSec(Beslenme? b) {
+    if (_beslenme == b) return;
+    _beslenme = b;
+    notifyListeners();
+  }
+
+  /// "Alkol servis edilen yerleri önerme".
+  bool get alkolsuz => _alkolsuz;
+
+  void alkolsuzDegistir(bool v) {
+    if (_alkolsuz == v) return;
+    _alkolsuz = v;
+    notifyListeners();
+  }
+
+  /// Önerilere ve haberlere girmeyecek yerler: istenmeyenler ve seçiliyse
+  /// alkol servisi işinin merkezinde olan yerler. Haritada görünmeye
+  /// devam ederler.
+  Set<String> get onerilmeyecekler =>
+      Set.unmodifiable({..._istenmeyen, if (_alkolsuz) ...alkolluYerler});
 
   bool favorideMi(String id) => _favori.contains(id);
   bool radardaMi(String id) => _radar.contains(id);
@@ -168,6 +201,12 @@ class Listelerim extends ChangeNotifier {
       final a = Alerjen.adla(ad);
       if (a != null) _hassasiyet.add(a);
     }
+    for (final ad in okunan['beslenme'] ?? const <String>[]) {
+      _beslenme ??= Beslenme.adla(ad);
+    }
+    if ((okunan['alkolsuz'] ?? const <String>[]).contains('evet')) {
+      _alkolsuz = true;
+    }
     _radar.removeAll(_istenmeyen);
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
@@ -204,6 +243,8 @@ class Listelerim extends ChangeNotifier {
     );
     d.yaz('rota', List.of(_rota));
     d.yaz('hassasiyet', [for (final a in _hassasiyet) a.name]..sort());
+    d.yaz('beslenme', [?_beslenme?.name]);
+    d.yaz('alkolsuz', [if (_alkolsuz) 'evet']);
   }
 
   @override

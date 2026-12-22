@@ -1,6 +1,8 @@
 import '../model/alerjen.dart';
 
-/// Yemek kataloğu. Yalnız verimizdeki yerlerin kendi metinlerinde adı geçen
+/// Yemek kataloğu. Etli yemeklerde "et" (Alerjen.et) genel tarife göre
+/// işaretli; vejetaryen ve vegan seçimi bunu kullanır.
+/// Yalnız verimizdeki yerlerin kendi metinlerinde adı geçen
 /// yemekler var. Alerjenler yemeğin bilinen genel tarifinden; mekânın
 /// kendi tarifi farklı olabilir.
 const _lavas = {Alerjen.gluten};
@@ -15,13 +17,14 @@ const yemekKatalogu = <String, Yemek>{
     id: 'alinazik',
     ad: 'Alinazik',
     adEn: 'Alinazik',
-    genelde: {Alerjen.sut},
+    genelde: {Alerjen.et, Alerjen.sut},
     olabilir: _lavas,
   ),
   'patlican-kebabi': Yemek(
     id: 'patlican-kebabi',
     ad: 'Patlıcan kebabı',
     adEn: 'Aubergine kebab',
+    genelde: {Alerjen.et},
     olabilir: _lavas,
   ),
   'baklava': Yemek(
@@ -35,7 +38,7 @@ const yemekKatalogu = <String, Yemek>{
     id: 'bey-kebabi',
     ad: 'Bey kebabı',
     adEn: 'Bey kebab',
-    genelde: {Alerjen.gluten},
+    genelde: {Alerjen.et, Alerjen.gluten},
     olabilir: {Alerjen.sut},
   ),
   'humus': Yemek(
@@ -48,54 +51,61 @@ const yemekKatalogu = <String, Yemek>{
     id: 'kusleme',
     ad: 'Küşleme',
     adEn: 'Küşleme (lamb fillet)',
+    genelde: {Alerjen.et},
     olabilir: _lavas,
   ),
   'simit-kebabi': Yemek(
     id: 'simit-kebabi',
     ad: 'Simit kebabı',
     adEn: 'Simit kebab (with fine bulgur)',
-    genelde: {Alerjen.gluten},
+    genelde: {Alerjen.et, Alerjen.gluten},
   ),
   'kiyma-kebabi': Yemek(
     id: 'kiyma-kebabi',
     ad: 'Kıyma kebabı',
     adEn: 'Minced meat kebab',
+    genelde: {Alerjen.et},
     olabilir: _lavas,
   ),
   'beyran': Yemek(
     id: 'beyran',
     ad: 'Beyran',
     adEn: 'Beyran (lamb and rice soup)',
+    genelde: {Alerjen.et},
   ),
   'sogan-kebabi': Yemek(
     id: 'sogan-kebabi',
     ad: 'Soğan kebabı',
     adEn: 'Onion kebab',
+    genelde: {Alerjen.et},
     olabilir: _lavas,
   ),
   'lahmacun': Yemek(
     id: 'lahmacun',
     ad: 'Lahmacun',
     adEn: 'Lahmacun',
-    genelde: {Alerjen.gluten},
+    genelde: {Alerjen.et, Alerjen.gluten},
     olabilir: {Alerjen.sut},
   ),
   'kelle-paca': Yemek(
     id: 'kelle-paca',
     ad: 'Kelle paça çorbası',
     adEn: 'Kelle paça soup',
+    genelde: {Alerjen.et},
     olabilir: {Alerjen.gluten, Alerjen.yumurta},
   ),
   'kulbasti': Yemek(
     id: 'kulbasti',
     ad: 'Kuzu kulbastı',
     adEn: 'Lamb cutlet',
+    genelde: {Alerjen.et},
     olabilir: _lavas,
   ),
   'ciger-kebabi': Yemek(
     id: 'ciger-kebabi',
     ad: 'Ciğer kebabı',
     adEn: 'Liver kebab',
+    genelde: {Alerjen.et},
     olabilir: _lavas,
   ),
   'katmer': Yemek(

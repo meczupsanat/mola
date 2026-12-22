@@ -49,8 +49,8 @@ String? alerjenIpucu(String mekanId, Set<Alerjen> hassasiyet) {
   }
   final y = icermeyenYemekler(mekanId, hassasiyet).first;
   return dil(
-    '${y.ad} genelde seçtiklerini içermez, yine de sor',
-    '${y.adEn} usually has none of your picks, still ask',
+    '${y.ad} genelde sana uyar, yine de sor',
+    '${y.adEn} usually suits you, still ask',
   );
 }
 

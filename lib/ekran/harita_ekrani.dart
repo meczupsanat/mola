@@ -861,7 +861,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             gezilen,
             _istenenler,
             ugranan: widget.listelerim.ugrananlar,
-            istenmeyen: widget.listelerim.istenmeyenler,
+            istenmeyen: widget.listelerim.onerilmeyecekler,
             simdi: _simdi(),
           );
     final sonrakiDk = sonraki == null
@@ -948,7 +948,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final yerler = dinlenmeYerleri(
       k,
       _istenenler,
-      istenmeyen: widget.listelerim.istenmeyenler,
+      istenmeyen: widget.listelerim.onerilmeyecekler,
       hassasiyet: widget.listelerim.hassasiyetler,
       simdi: simdi,
     );
@@ -1023,7 +1023,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       capa,
       widget.mekanlar,
       ugranan: widget.listelerim.ugrananlar,
-      istenmeyen: widget.listelerim.istenmeyenler,
+      istenmeyen: widget.listelerim.onerilmeyecekler,
       favori: widget.listelerim.favoriler,
       radar: widget.listelerim.radar,
       hassasiyet: widget.listelerim.hassasiyetler,
@@ -1047,7 +1047,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             capa,
             widget.mekanlar,
             ugranan: widget.listelerim.ugrananlar,
-            istenmeyen: widget.listelerim.istenmeyenler,
+            istenmeyen: widget.listelerim.onerilmeyecekler,
             simdi: simdi,
           )
         : null;
@@ -1200,7 +1200,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final siginaklar = havaSiginaklari(
       k,
       widget.mekanlar,
-      istenmeyen: widget.listelerim.istenmeyenler,
+      istenmeyen: widget.listelerim.onerilmeyecekler,
       hassasiyet: widget.listelerim.hassasiyetler,
       simdi: _simdi(),
     );
