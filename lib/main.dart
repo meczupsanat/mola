@@ -24,6 +24,7 @@ import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
 import 'servis/sunucu.dart';
 import 'durum/ziyaret_sayaci.dart';
+import 'durum/geri_bildirim_gonderici.dart';
 import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
@@ -182,7 +183,11 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       });
     });
     _seri.yukle();
-    _testNotlari.yukle();
+    _testNotlari.yukle().then((_) {
+      if (widget.sunucu case final s?) {
+        GeriBildirimGonderici(sunucu: s, notlar: _testNotlari).baslat();
+      }
+    });
     _karsilama.yukle();
     final t = widget.tanitimDeposu;
     if (t == null) {

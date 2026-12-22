@@ -15,6 +15,9 @@ class TestNotlari extends ChangeNotifier {
   final TestNotlariDeposu? depo;
   final DateTime Function() _saat;
 
+  /// Yeni bir bildirim yapılınca çağrılır; sunucuya göndermek için.
+  void Function(GeriBildirim)? gonderici;
+
   final List<GeriBildirim> _bildirimler = [];
   final List<OlcumOlayi> _olaylar = [];
 
@@ -29,19 +32,18 @@ class TestNotlari extends ChangeNotifier {
     double? boylam,
     String not = '',
   }) {
-    _bildirimler.insert(
-      0,
-      GeriBildirim(
-        tur: tur,
-        mekanId: mekanId,
-        mekanAdi: mekanAdi,
-        enlem: enlem,
-        boylam: boylam,
-        not: not.trim(),
-        zaman: _saat(),
-      ),
+    final b = GeriBildirim(
+      tur: tur,
+      mekanId: mekanId,
+      mekanAdi: mekanAdi,
+      enlem: enlem,
+      boylam: boylam,
+      not: not.trim(),
+      zaman: _saat(),
     );
+    _bildirimler.insert(0, b);
     _kaydet();
+    gonderici?.call(b);
   }
 
   void bildirimSil(GeriBildirim b) {

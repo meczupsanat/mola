@@ -282,8 +282,8 @@ const Map<String, String> arapcaMetinler = {
       'اكتب اسم المكان في النقطة التي اخترتها واختر نوعه.',
   'Yerin adı': 'اسم المكان',
   'Notun (isteğe bağlı)': 'ملاحظتك (اختيارية)',
-  'Teşekkürler, notun test notlarına eklendi.':
-      'شكرًا، أُضيفت ملاحظتك إلى ملاحظات الاختبار.',
+  'Teşekkürler, notun MOLA ekibine iletildi.':
+      'شكرًا، أُرسلت ملاحظتك إلى فريق MOLA.',
   'Bu yer hakkında': 'عن هذا المكان',
   'Kültürel değil': 'ليس ثقافيًا',
   'Bilgi yanlış': 'معلومة خاطئة',
@@ -313,7 +313,7 @@ const Map<String, String> arapcaMetinler = {
   'Sil': 'حذف',
   'Notları sil': 'حذف الملاحظات',
   'Gönder': 'إرسال',
-  'Bu notlar yalnız bu telefonda durur. "Gönder"e dokununca paylaşacağın yeri sen seçersin.': 'تبقى هذه الملاحظات على هذا الهاتف فقط. عند لمس "إرسال" تختار أنت مكان مشاركتها.',
+  'Bildirimlerin incelensin diye MOLA ekibine de gider. Mola ölçümü yalnız bu telefonda durur; "Gönder"e dokununca paylaşacağın yeri sen seçersin.': 'تصل بلاغاتك أيضًا إلى فريق MOLA لمراجعتها. يبقى قياس الاستراحة على هذا الهاتف فقط؛ عند لمس "إرسال" تختار أنت مكان مشاركته.',
   'Masa kalkış ölçümü': 'قياس القيام عن الطاولة',
   'Saatlik oturuş haberi': 'تنبيهات الجلوس كل ساعة',
   'Kalkıp yürüyen': 'قام ومشى',
@@ -335,7 +335,7 @@ const Map<String, String> arapcaMetinler = {
   'Uygulamayı silersen': 'إذا حذفت التطبيق',
   'Uygulamayı silmek sunucudaki puan kaydını şimdilik silmez. Kayıt adsızdır ve yeni kurulumda yeni bir misafir hesap açılır.': 'حذف التطبيق لا يحذف سجل نقاطك على الخادم حاليًا. السجل بلا اسم، وعند التثبيت من جديد يُفتح حساب ضيف جديد.',
   'Test notların': 'ملاحظات اختبارك',
-  'Geri bildirimlerin ve mola ölçümü de telefonda durur. Yalnız sen "Gönder"e dokunup bir yer seçersen paylaşılır.': 'تبقى بلاغاتك وقياس الاستراحة على الهاتف أيضًا. لا تُشارَك إلا إذا لمست "إرسال" واخترت مكانًا.',
+  'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Mola ölçümü telefonda kalır; onu yalnız sen "Gönder"e dokunursan paylaşırsın.': 'تُرسل اقتراحاتك للأماكن الناقصة وبلاغاتك عن الأماكن إلى الخادم بحسابك المجهول كي يراجعها فريق MOLA، ومعها النقطة التي اخترتها وملاحظتك. يبقى قياس الاستراحة على الهاتف؛ لا يُشارَك إلا إذا لمست "إرسال".',
   'Biraz oturup dinlenmeye ne dersin?': 'ما رأيك في الجلوس للاستراحة قليلًا؟',
   'Bu haftanın hedefi tamam.': 'اكتمل هدف هذا الأسبوع.',
   'Mola yürüyüşü': 'مشي الاستراحة',

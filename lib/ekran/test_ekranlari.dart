@@ -160,8 +160,8 @@ Future<bool> geriBildirimAc(
         key: ValueKey('geri-bildirim-tamam'),
         content: Text(
           dil(
-            'Teşekkürler, notun test notlarına eklendi.',
-            'Thanks, your note was added to the test notes.',
+            'Teşekkürler, notun MOLA ekibine iletildi.',
+            'Thanks, your note was sent to the MOLA team.',
           ),
         ),
       ),
@@ -609,9 +609,10 @@ class TestNotlariEkrani extends StatelessWidget {
             children: [
               Text(
                 dil(
-                  'Bu notlar yalnız bu telefonda durur. "Gönder"e dokununca '
+                  'Bildirimlerin incelensin diye MOLA ekibine de gider. Mola '
+                      'ölçümü yalnız bu telefonda durur; "Gönder"e dokununca '
                       'paylaşacağın yeri sen seçersin.',
-                  'These notes stay only on this phone. When you tap "Send", you choose where to share them.',
+                  'Your reports also go to the MOLA team for review. The break measurement stays only on this phone; when you tap "Send", you choose where to share it.',
                 ),
                 style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
               ),
@@ -793,9 +794,11 @@ class GizlilikEkrani extends StatelessWidget {
       Icons.fact_check_outlined,
       dil('Test notların', 'Your test notes'),
       dil(
-        'Geri bildirimlerin ve mola ölçümü de telefonda durur. Yalnız sen '
-            '"Gönder"e dokunup bir yer seçersen paylaşılır.',
-        'Your reports and the break measurement also stay on the phone. They are shared only if you tap "Send" and choose a place.',
+        'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA '
+            'ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin '
+            'nokta ve yazdığın not da gider. Mola ölçümü telefonda kalır; '
+            'onu yalnız sen "Gönder"e dokunursan paylaşırsın.',
+        'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The break measurement stays on the phone; it is shared only if you tap "Send".',
       ),
     ),
   ];

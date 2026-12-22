@@ -1,0 +1,101 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../servis/sunucu.dart';
+import 'test_notlari.dart';
+
+/// Eksik yer ve yer hakkındaki bildirimleri sunucuya taşır. İnternet
+/// yoksa sıraya alır, sonraki bildirimde ya da açılışta yeniden dener.
+class GeriBildirimGonderici {
+  GeriBildirimGonderici({
+    required this.sunucu,
+    required this.notlar,
+    SiraDeposu? depo,
+  }) : _depo = depo ?? CihazSiraDeposu();
+
+  final Sunucu sunucu;
+  final TestNotlari notlar;
+  final SiraDeposu _depo;
+  final List<Map<String, dynamic>> _sira = [];
+  bool _gonderiliyor = false;
+
+  int get bekleyenSayisi => _sira.length;
+
+  Future<void> baslat() async {
+    final ham = await _depo.oku();
+    if (ham != null) {
+      try {
+        for (final b in jsonDecode(ham) as List) {
+          _sira.add(Map<String, dynamic>.from(b as Map));
+        }
+      } catch (_) {}
+    }
+    notlar.gonderici = ekle;
+    await gonder();
+  }
+
+  void ekle(GeriBildirim b) {
+    _sira.add(b.json);
+    _depo.yaz(jsonEncode(_sira));
+    gonder();
+  }
+
+  Future<void> gonder() async {
+    if (_gonderiliyor) return;
+    _gonderiliyor = true;
+    try {
+      if (!await sunucu.hazirla()) return;
+      while (_sira.isNotEmpty) {
+        final b = _sira.first;
+        await sunucu.geriBildirimGonder(
+          tur: b['tur'] as String,
+          mekanId: b['mekanId'] as String?,
+          mekanAdi: b['mekanAdi'] as String?,
+          enlem: (b['enlem'] as num?)?.toDouble(),
+          boylam: (b['boylam'] as num?)?.toDouble(),
+          not: '${b['not'] ?? ''}',
+        );
+        _sira.removeAt(0);
+        await _depo.yaz(jsonEncode(_sira));
+      }
+    } on SunucuHatasi catch (h) {
+      // Sunucunun reddettiği bildirim sırayı kilitlemesin.
+      if (h.durum >= 400 && h.durum < 500 && h.durum != 401) {
+        if (_sira.isNotEmpty) _sira.removeAt(0);
+        await _depo.yaz(jsonEncode(_sira));
+      }
+    } catch (_) {
+      // İnternet yok; bildirimler sırada bekler.
+    } finally {
+      _gonderiliyor = false;
+    }
+  }
+}
+
+abstract class SiraDeposu {
+  Future<String?> oku();
+  Future<void> yaz(String veri);
+}
+
+class CihazSiraDeposu implements SiraDeposu {
+  static const _anahtar = 'mola.geri_bildirim.sira';
+
+  @override
+  Future<String?> oku() async =>
+      (await SharedPreferences.getInstance()).getString(_anahtar);
+
+  @override
+  Future<void> yaz(String veri) async =>
+      (await SharedPreferences.getInstance()).setString(_anahtar, veri);
+}
+
+class BellekSiraDeposu implements SiraDeposu {
+  String? veri;
+
+  @override
+  Future<String?> oku() async => veri;
+
+  @override
+  Future<void> yaz(String v) async => veri = v;
+}

@@ -278,6 +278,25 @@ class Sunucu {
     await _rpc('ziyaret_et', {'p_mekan_id': mekanId});
   }
 
+  /// Eksik yer, yanlış bilgi ya da "kültürel değil" bildirimi.
+  Future<void> geriBildirimGonder({
+    required String tur,
+    String? mekanId,
+    String? mekanAdi,
+    double? enlem,
+    double? boylam,
+    String not = '',
+  }) async {
+    await _rpc('geri_bildirim_gonder', {
+      'p_tur': tur,
+      'p_mekan_id': mekanId,
+      'p_mekan_adi': mekanAdi,
+      'p_enlem': enlem,
+      'p_boylam': boylam,
+      'p_not': not,
+    });
+  }
+
   /// Bugün bu yerde duran kişi sayısı; 3'ten azsa 0.
   Future<int> bugunBuradaydilar(String mekanId) async =>
       ((await _rpc('bugun_buradaydilar', {'p_mekan_id': mekanId})) as num?)
