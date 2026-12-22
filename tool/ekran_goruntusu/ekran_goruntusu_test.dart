@@ -22,6 +22,9 @@ import 'package:mola/servis/liste_deposu.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/tema.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
+import 'package:mola/veri/pilot_mekanlar.dart';
+import 'package:mola/ekran/mekan_detay.dart';
+import 'package:mola/durum/listelerim.dart';
 
 import '../../test/yardimci/ust_arayuz.dart';
 
@@ -276,6 +279,28 @@ void main() {
     );
     await t.pump(const Duration(seconds: 1));
     await cek(t, '5_sesli_kapsul');
+  });
+
+  testWidgets('35 o zaman ve şimdi', (t) async {
+    telefon(t);
+    final yer = pilotMekanlar.firstWhere((m) => m.id == 'yeni-cami');
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: molaTemasi(),
+        home: MekanDetayEkrani(mekan: yer, listelerim: Listelerim()),
+      ),
+    );
+    await t.runAsync(() async {
+      for (final e in find.byType(Image).evaluate()) {
+        final img = e.widget as Image;
+        await precacheImage(img.image, e);
+      }
+    });
+    await t.pump(const Duration(seconds: 1));
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -420));
+    await t.pumpAndSettle();
+    await cek(t, '35_o_zaman_ve_simdi');
   });
 
   testWidgets('7 kapalı yer', (t) async {
