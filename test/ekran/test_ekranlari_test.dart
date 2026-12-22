@@ -280,11 +280,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Ekrana değil, şehre bak'), findsOneWidget);
+    expect(find.text('Yürü ve keşfet'), findsOneWidget);
     expect(find.byKey(const ValueKey('menu')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('tanitim-ileri')));
     await tester.pumpAndSettle();
-    expect(find.text('Konumun neden lazım'), findsOneWidget);
+    expect(find.text('Dinle'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('tanitim-ileri')));
     await tester.pumpAndSettle();
     expect(find.text('Keşfetmeye başla'), findsOneWidget);
