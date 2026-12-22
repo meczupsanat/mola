@@ -243,8 +243,8 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'showPlaceLabels': true,
       'showRoadLabels': true,
       'show3dObjects': true,
-      'colorBuildingSelect': '#F2C14E',
-      'colorBuildingHighlight': '#F2C14E',
+      'colorBuildingSelect': '#F0B055',
+      'colorBuildingHighlight': '#F0B055',
     };
     for (final a in ayarlar.entries) {
       try {
@@ -357,7 +357,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'source': _sisKaynagi,
       'slot': 'middle',
       'paint': {
-        'fill-color': '#0A1230',
+        'fill-color': '#03192A',
         'fill-opacity': [
           'interpolate',
           ['linear'],
@@ -379,7 +379,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'source': _citDisiKaynagi,
       'slot': 'middle',
       'paint': {
-        'fill-color': '#0A1230',
+        'fill-color': '#03192A',
         'fill-opacity': [
           'interpolate',
           ['linear'],
@@ -410,13 +410,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'source': _citKaynagi,
       'slot': 'middle',
       'paint': {
-        'line-color': '#F2C14E',
+        'line-color': '#F0B055',
         'line-opacity': 0.6,
         'line-width': 1.4,
         'line-emissive-strength': 1,
       },
     });
-    const altin = '#F2C14E';
+    const altin = '#F0B055';
     await katman({
       'id': 'mola-rota-duz',
       'type': 'line',
@@ -515,7 +515,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
           18,
           110,
         ],
-        'circle-stroke-color': '#F2C14E',
+        'circle-stroke-color': '#F0B055',
         'circle-stroke-width': 2,
         'circle-stroke-opacity': 0.7,
         'circle-emissive-strength': 1,
@@ -533,7 +533,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
         true,
       ],
       'paint': {
-        'circle-color': '#F2C14E',
+        'circle-color': '#F0B055',
         'circle-opacity': 0.2,
         'circle-blur': 1,
         'circle-pitch-alignment': 'map',

@@ -62,7 +62,10 @@ class PuanlarimSayfasi extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(dil('Puanlarım', 'My points'), style: yazi.headlineSmall),
+                AltinYazi(
+                  dil('Puanlarım', 'My points'),
+                  stil: yazi.headlineSmall,
+                ),
                 const SizedBox(height: 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -73,11 +76,10 @@ class PuanlarimSayfasi extends StatelessWidget {
                       size: 34,
                     ),
                     const SizedBox(width: 8),
-                    Text(
+                    AltinYazi(
                       '${gosterilenToplam(puanlar, esitleyici)}',
-                      key: const ValueKey('puan-toplami'),
-                      style: yazi.displaySmall?.copyWith(
-                        color: MolaRenk.altin,
+                      metinAnahtari: const ValueKey('puan-toplami'),
+                      stil: yazi.displaySmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),

@@ -389,17 +389,19 @@ class PuanRozeti extends StatelessWidget {
         border: Border.all(color: MolaRenk.altin),
         color: MolaRenk.altin.withValues(alpha: 0.12),
       ),
-      child: Text(
-        dil('MOLA $puan/10', 'MOLA $puan/10'),
-        semanticsLabel: dil(
+      child: Semantics(
+        label: dil(
           'MOLA kültür puanı 10 üzerinden $puan',
           'MOLA culture score $puan out of 10',
         ),
-        style: const TextStyle(
-          color: MolaRenk.altin,
-          fontWeight: FontWeight.w700,
-          fontSize: 13,
-          letterSpacing: 0.5,
+        excludeSemantics: true,
+        child: AltinYazi(
+          dil('MOLA $puan/10', 'MOLA $puan/10'),
+          stil: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 13,
+            letterSpacing: 0.5,
+          ),
         ),
       ),
     );
@@ -748,6 +750,9 @@ class DesenliUst extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
+        const Positioned.fill(
+          child: DecoratedBox(decoration: BoxDecoration(gradient: zeminGecisi)),
+        ),
         Positioned.fill(
           key: const ValueKey('desenli-ust'),
           child: IgnorePointer(
@@ -776,6 +781,22 @@ class DesenliUst extends StatelessWidget {
                           MolaRenk.bakir.withValues(alpha: 0.16),
                           MolaRenk.bakir.withValues(alpha: 0),
                         ],
+                      ),
+                    ),
+                  ),
+                  // Sağdan hafif çam yeşili ışık; logodaki kuşların
+                  // arkasındaki geçişli yeşil gibi.
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        center: const Alignment(1, -0.2),
+                        radius: 1.1,
+                        colors: [
+                          MolaRenk.camParlak.withValues(alpha: 0.45),
+                          MolaRenk.cam.withValues(alpha: 0.15),
+                          MolaRenk.cam.withValues(alpha: 0),
+                        ],
+                        stops: const [0, 0.5, 1],
                       ),
                     ),
                   ),
@@ -810,12 +831,69 @@ class DesenliSayfa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: appBar,
-      backgroundColor: backgroundColor,
-      floatingActionButton: floatingActionButton,
-      bottomNavigationBar: bottomNavigationBar,
-      body: DesenliUst(child: body),
+    // Desen ve geçişli zemin başlık çubuğunun arkasından başlar; çubuk
+    // saydam olur, sayfada ek bir çizgi kalmaz.
+    final tema = Theme.of(context);
+    return DesenliUst(
+      child: Theme(
+        data: tema.copyWith(
+          appBarTheme: tema.appBarTheme.copyWith(
+            backgroundColor: const Color(0x00000000),
+            surfaceTintColor: const Color(0x00000000),
+            scrolledUnderElevation: 0,
+          ),
+        ),
+        child: Scaffold(
+          appBar: appBar,
+          backgroundColor: backgroundColor ?? const Color(0x00000000),
+          floatingActionButton: floatingActionButton,
+          bottomNavigationBar: bottomNavigationBar,
+          body: body,
+        ),
+      ),
+    );
+  }
+}
+
+/// Logodaki gibi üç boyutlu, parlak altın yazı: altında koyu bir gölge,
+/// üstünde ışıktan bakıra inen altın.
+class AltinYazi extends StatelessWidget {
+  const AltinYazi(this.yazi, {super.key, this.stil, this.metinAnahtari});
+
+  final String yazi;
+  final TextStyle? stil;
+  final Key? metinAnahtari;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = DefaultTextStyle.of(context).style.merge(stil);
+    return Stack(
+      children: [
+        // Gölge katmanı: yazı yüzeyden kabarık dursun.
+        Transform.translate(
+          offset: const Offset(0, 1.6),
+          child: RichText(
+            text: TextSpan(
+              text: yazi,
+              style: s.copyWith(
+                color: const Color(0xE6000000),
+                shadows: const [
+                  Shadow(color: Color(0x99000000), blurRadius: 4),
+                ],
+              ),
+            ),
+          ),
+        ),
+        ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (r) => altinMetal.createShader(r),
+          child: Text(
+            yazi,
+            key: metinAnahtari,
+            style: s.copyWith(color: const Color(0xFFFFFFFF)),
+          ),
+        ),
+      ],
     );
   }
 }

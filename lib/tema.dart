@@ -1,25 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Gece mavisi ve parlak altın (Müslüm'ün seçimi, 22 Aralık 2026): parlak
-/// lacivert zemin, canlı altın vurgu; sıcaklık için bakır, nar ve fildişi.
-/// Zümrüt yalnız doğa ve onay işaretlerinde kalır.
+/// MOLA logosunun renkleri (Müslüm'ün seçimi, 22 Aralık 2026): geçişli,
+/// koyu petrol laciverdi zemin ve üç boyutlu, parlak eski altın. Sıcaklık
+/// için bakır, nar ve fildişi; zümrüt yalnız doğa ve onay işaretlerinde.
 class MolaRenk {
-  static const zemin = Color(0xFF0A1230);
-  static const yuzey = Color(0xFF131F4A);
-  static const yuzeyAcik = Color(0xFF1D2D63);
+  static const zemin = Color(0xFF03192A);
+  static const yuzey = Color(0xFF072536);
+  static const yuzeyAcik = Color(0xFF0C3047);
   static const zumrut = Color(0xFF3FC7A0);
 
-  /// Seçili çip: zeminden belirgin, parlak lacivert.
-  static const secili = Color(0xFF2A4BA8);
-  static const altin = Color(0xFFF2C14E);
-  static const altinSoluk = Color(0xFFD9B36A);
+  /// Seçili çip: zeminden belirgin petrol mavisi.
+  static const secili = Color(0xFF125A78);
+
+  /// Düz altın: simgeler ve ince çizgiler. Yazı ve düğmelerde
+  /// [altinMetal] geçişi kullanılır.
+  static const altin = Color(0xFFE6A24A);
+  static const altinSoluk = Color(0xFFCB8F40);
+
+  /// Logodaki altının ışık ve gölge tonları.
+  static const altinIsik = Color(0xFFF7E3A3);
+  static const altinParlak = Color(0xFFFDC062);
+  static const altinGolge = Color(0xFF9A5A22);
   static const mercan = Color(0xFFE07A5F);
 
   /// Bakır cezve rengi: mola noktaları ve sayaç.
   static const bakir = Color(0xFFE08A4F);
 
-  /// Park ve doğa yerleri: taze yaprak yeşili.
-  static const yaprak = Color(0xFF8FBF5A);
+  /// Park ve doğa yerleri: logodaki kuşların arkasındaki çam yeşilinin
+  /// biraz parlak hâli.
+  static const yaprak = Color(0xFF2FA67C);
+
+  /// Logodaki koyu çam yeşili: zeminde hafif ışık olarak.
+  static const cam = Color(0xFF0E4A3C);
+  static const camParlak = Color(0xFF14684F);
 
   /// Seyir noktaları: açık gök mavisi.
   static const gok = Color(0xFF6FA8DC);
@@ -38,6 +51,30 @@ class MolaRenk {
   static const metin = Color(0xFFFFF4DD);
   static const metinIkincil = Color(0xFFC4C1D6);
 }
+
+/// Logodaki gibi üç boyutlu altın: üstte ışık, ortada parlak altın,
+/// altta koyu bakır gölge.
+const altinMetal = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [
+    MolaRenk.altinIsik,
+    MolaRenk.altinParlak,
+    Color(0xFFF0B055),
+    Color(0xFFD99A45),
+    Color(0xFFB0732F),
+  ],
+  stops: [0, 0.3, 0.6, 0.85, 1],
+);
+
+/// Logodaki zemin gibi geçişli petrol laciverdi: üstte biraz açık,
+/// aşağı doğru koyulaşır.
+const zeminGecisi = LinearGradient(
+  begin: Alignment.topRight,
+  end: Alignment.bottomLeft,
+  colors: [Color(0xFF06283A), MolaRenk.zemin, Color(0xFF011220)],
+  stops: [0, 0.45, 1],
+);
 
 /// Türkçe büyük harf: i → İ (Dart'ın toUpperCase'i noktasız I verir).
 String buyukHarf(String s) => s.replaceAll('i', 'İ').toUpperCase();
@@ -128,9 +165,31 @@ ThemeData molaTemasi() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: MolaRenk.altin,
-        foregroundColor: MolaRenk.zemin,
+        backgroundColor: const Color(0x00000000),
+        disabledBackgroundColor: MolaRenk.yuzeyAcik,
+        foregroundColor: const Color(0xFF2A1808),
         shape: sekil,
+        backgroundBuilder: (context, durum, child) {
+          if (durum.contains(WidgetState.disabled)) return child!;
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: altinMetal,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: MolaRenk.altinIsik.withValues(alpha: 0.6),
+                width: 0.8,
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x99000000),
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: child,
+          );
+        },
         minimumSize: const Size(0, 52),
         textStyle: yazi.labelLarge?.copyWith(
           fontWeight: FontWeight.w700,
