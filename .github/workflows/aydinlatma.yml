@@ -1,0 +1,28 @@
+name: OSM aydınlatma çekimi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/osm/aydinlatma.py']
+
+permissions:
+  contents: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/osm/aydinlatma.py
+      - name: Veriyi osm-aydinlatma dalına koy
+        run: |
+          cd tool/osm/aydinlatma
+          git init -q -b osm-aydinlatma
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "OSM aydınlatma $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" osm-aydinlatma
