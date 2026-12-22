@@ -734,34 +734,35 @@ class MekanFotografKutusu extends StatelessWidget {
   }
 }
 
-/// Pencerelerin ve sayfaların üstündeki ızgaralı desen.
+/// Pencerelerin ve sayfaların zeminindeki ızgaralı desen.
 ///
-/// Desen üstte durur, sol üstten hafif bakır bir ışık alır ve aşağı doğru
-/// zemine karışır; yazının arkasında okumayı zorlaştırmaz. Haritaya
-/// konmaz, yalnız pencere ve sayfaların zemininde kullanılır.
+/// Desen üstte belirgindir, sol üstten hafif bakır bir ışık alır ve
+/// sayfanın sonuna doğru yavaş yavaş silikleşerek kaybolur; yazının
+/// arkasında okumayı zorlaştırmaz. Haritaya konmaz.
 class DesenliUst extends StatelessWidget {
-  const DesenliUst({super.key, required this.child, this.yukseklik = 260});
+  const DesenliUst({super.key, required this.child});
 
   final Widget child;
-  final double yukseklik;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Positioned(
+        Positioned.fill(
           key: const ValueKey('desenli-ust'),
-          left: 0,
-          right: 0,
-          top: 0,
-          height: yukseklik,
           child: IgnorePointer(
             child: ShaderMask(
               blendMode: BlendMode.dstIn,
               shaderCallback: (r) => const LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+                colors: [
+                  Color(0xFFFFFFFF),
+                  Color(0x99FFFFFF),
+                  Color(0x33FFFFFF),
+                  Color(0x00FFFFFF),
+                ],
+                stops: [0, 0.3, 0.65, 1],
               ).createShader(r),
               child: Stack(
                 fit: StackFit.expand,
@@ -770,15 +771,15 @@ class DesenliUst extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: RadialGradient(
                         center: const Alignment(-0.9, -1),
-                        radius: 1.2,
+                        radius: 1.3,
                         colors: [
-                          MolaRenk.bakir.withValues(alpha: 0.14),
+                          MolaRenk.bakir.withValues(alpha: 0.16),
                           MolaRenk.bakir.withValues(alpha: 0),
                         ],
                       ),
                     ),
                   ),
-                  const GirihDeseni(aralik: 56, saydamlik: 0.1),
+                  const GirihDeseni(aralik: 56, saydamlik: 0.2),
                 ],
               ),
             ),

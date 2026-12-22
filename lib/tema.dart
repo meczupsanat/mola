@@ -108,8 +108,10 @@ ThemeData molaTemasi() {
         agirlik: FontWeight.w700,
       )?.copyWith(fontSize: 26),
     ),
+    // Pencereler sayfalarla aynı koyu lacivertte (22 Aralık, Müslüm
+    // Gizlilik sayfasının rengini beğendi; açık lacivert kalktı).
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: MolaRenk.yuzey,
+      backgroundColor: MolaRenk.zemin,
       showDragHandle: true,
       dragHandleColor: MolaRenk.altinSoluk,
       shape: RoundedRectangleBorder(
