@@ -16,11 +16,11 @@ UA = 'MOLA-ses/1.0 (https://github.com/meczupsanat/mola)'
 CIKTI = os.path.join(os.path.dirname(__file__), 'ham')
 
 TURLER = {
-    'sahil': ['seagulls waves sea ambience', 'Bosphorus ferry horn', 'seagull sound', 'sea waves sound'],
-    'park': ['birdsong park ambience', 'birds singing morning', 'blackbird song'],
-    'carsi': ['market ambience crowd', 'bazaar ambience', 'street market sounds'],
-    'su': ['fountain water sound', 'water fountain ambience', 'stream water sound'],
-    'kahve': ['coffee cups clinking cafe', 'tea glass spoon', 'cafe ambience'],
+    'sahil': ['seagull', 'gulls', 'Larus', 'sea waves', 'waves beach', 'Bosphorus', 'ferry'],
+    'park': ['birdsong', 'Turdus merula', 'Erithacus rubecula', 'Fringilla coelebs', 'dawn chorus', 'birds forest'],
+    'carsi': ['market', 'bazaar', 'crowd ambience', 'Istanbul street', 'souk'],
+    'su': ['fountain', 'stream water', 'water trickle'],
+    'kahve': ['cafe', 'teaspoon glass', 'coffee shop'],
 }
 
 IZINLI = re.compile(r'public domain|cc0|^cc by(?!-nc)(-sa)? ?[0-9.]*$|^cc-by(-sa)?-[0-9.]+$', re.I)
@@ -75,7 +75,7 @@ def main():
                 })
             time.sleep(1)
         adaylar.sort(key=lambda a: (not re.search('public domain|cc0', a['lisans'], re.I), a['sure']))
-        adaylar = adaylar[:6]
+        adaylar = adaylar[:10]
         os.makedirs(os.path.join(CIKTI, tur), exist_ok=True)
         for i, a in enumerate(adaylar):
             uzanti = os.path.splitext(a['adres'])[1].lower() or '.ogg'
