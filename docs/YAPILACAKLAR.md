@@ -10,14 +10,18 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 
 - ✓ Herkese açık temel (23 Aralık, 80f941d): ekran okuyucu listesi, kontrast,
   büyük yazı, hareket azaltma, dönüşte titreşim
-- ○ Yolun gerçekleri
-  - akülü sandalye ve scooter şarj noktaları, ücretiyle (OSM + belediye açık verisi)
-  - umumi tuvaletler: yalnız sorulunca ve rota yakınında
-  - rota kartında basamak, bozuk ya da toprak zemin, oturacak yer
-  - yer penceresinde tekerlekli sandalye girişi
-  - OpenRouteService ile "basamaksız yol" (Müslüm: "kesin kullanalım"; anahtar gerekir)
-  - Ulaşım türü: otogarlar, havalimanları, ilçe ve köy garajları (puan yok,
-    yakında ya da filtrede görünür, aramada her zaman)
+- ✱ Yolun gerçekleri
+  - ○ akülü sandalye ve scooter şarj noktaları: OSM'dekiler yalnız otomobil
+    şarjı; İBB açık veri sitesine ulaşılamadı. Kaynak bekleniyor, "Şarj"
+    çipi veri gelene kadar gizli
+  - ✓ umumi tuvaletler: yalnız "Tuvalet" seçilince ve rota yakınında
+  - ✓ rota kartında oturacak yer ve tuvalet sayısı
+  - ○ rota kartında basamak ve zemin (OpenRouteService ile)
+  - ✓ yer penceresinde tekerlekli sandalye girişi (68 yer, OSM)
+  - ○ OpenRouteService ile "basamaksız yol" (Müslüm: "kesin kullanalım"; anahtar gerekir)
+  - ✓ Ulaşım türü: otogarlar, havalimanları, minibüs ve dolmuş durakları
+    (puan yok, yakında ya da "Ulaşım" çipiyle görünür)
+  - ○ Ulaşım noktalarının aramada çıkması
 - ○ Göster kartı: esnafa gösterilecek büyük yazılı hazır cümleler
 - ○ Güvenlik: akşam aydınlık yol ve açık dükkânlar, "rotamı ve varış saatimi
   birine gönder", menüde 112. Mahalle suç puanı yok.

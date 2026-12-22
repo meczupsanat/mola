@@ -1,6 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../veri/calisma_saatleri.dart';
+import '../veri/osm_erisim.dart';
 import '../veri/hikayeler/hikayeler.dart';
 import '../veri/pilot_mekanlar_en.dart';
 import 'calisma_saatleri.dart';
@@ -178,9 +179,38 @@ class Mekan {
   String? get kapaliNedeniYazisi =>
       kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
   String? get ucretYazisi => ucret == null ? null : (_en?.ucret ?? ucret);
-  String? get erisilebilirlikYazisi => erisilebilirlik == null
-      ? null
-      : (_en?.erisilebilirlik ?? erisilebilirlik);
+  String? get erisilebilirlikYazisi {
+    if (erisilebilirlik != null) {
+      return _en?.erisilebilirlik ?? erisilebilirlik;
+    }
+    final w = osmTekerlekli[id];
+    if (w == null) return null;
+    final tuvalet = osmUygunTuvalet.contains(id)
+        ? dil(
+            ' Tekerlekli sandalyeye uygun tuvaleti var.',
+            ' Has a wheelchair-accessible toilet.',
+          )
+        : '';
+    final giris = switch (w) {
+      'yes' => dil(
+        'Girişi tekerlekli sandalyeye uygun.',
+        'Wheelchair-accessible entrance.',
+      ),
+      'limited' => dil(
+        'Girişi kısmen uygun: bir basamak ya da dar bir geçiş olabilir.',
+        'Partly accessible entrance: there may be a step or a narrow way in.',
+      ),
+      _ => dil(
+        'Girişte basamak var; tekerlekli sandalyeyle girilemiyor.',
+        'There are steps at the entrance; not wheelchair accessible.',
+      ),
+    };
+    return '$giris$tuvalet ${dil('(OpenStreetMap)', '(OpenStreetMap)')}';
+  }
+
+  /// Erişim bilgisi elle yazılmış ya da OpenStreetMap'ten gelmiş mi.
+  bool get erisimBiliniyor =>
+      erisilebilirlik != null || osmTekerlekli.containsKey(id);
 
   /// Çalışma saatleri: kaynağından bulunduysa o; bulunamayan resmî yerde
   /// (müze, kültür merkezi) ve MOLA noktasında standart tahmini saat

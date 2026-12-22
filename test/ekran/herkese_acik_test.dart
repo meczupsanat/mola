@@ -51,4 +51,27 @@ void main() {
     await ac(tester, gaziantepMerkez);
     expect(MapboxKamera.hareketAzalt, isTrue);
   });
+
+  testWidgets(
+    'Tuvalet çipi seçilince tuvaletler görünür, dokununca bilgisi açılır',
+    (tester) async {
+      await ac(tester, gaziantepMerkez);
+      await tester.tap(find.byKey(const ValueKey('filtre')));
+      await tester.pumpAndSettle();
+      final cip = find.byKey(const ValueKey('kategori-tuvalet'));
+      await tester.ensureVisible(cip);
+      await tester.tap(cip);
+      await tester.pumpAndSettle();
+      final isaretler = find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('hizmet-osm-'),
+      );
+      expect(isaretler, findsWidgets);
+      await tester.tap(isaretler.first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('hizmet-git')), findsOneWidget);
+      expect(find.text('Kaynak: OpenStreetMap katkıcıları'), findsOneWidget);
+    },
+  );
 }

@@ -284,6 +284,31 @@ const Map<String, String> arapcaMetinler = {
   'Tarihi yer': 'موقع تاريخي',
   'Müze': 'متحف',
   'Yeme içme': 'طعام وشراب',
+  'Ulaşım': 'المواصلات',
+  'Şarj': 'الشحن',
+  'Tuvalet': 'دورات المياه',
+  'Yakındaki yerler': 'أماكن قريبة',
+  'Havalimanı': 'المطار',
+  'Otogar': 'محطة الحافلات',
+  'Minibüs ve dolmuş durağı': 'موقف الحافلات الصغيرة',
+  'Umumi tuvalet': 'دورة مياه عامة',
+  'Ücretli': 'مدفوع',
+  'Ücretsiz': 'مجاني',
+  'Ücret bilgisi yok': 'لا توجد معلومات عن الرسوم',
+  'Tekerlekli sandalyeye uygun': 'مناسب للكراسي المتحركة',
+  'Tekerlekli sandalyeye kısmen uygun': 'مناسب جزئيًا للكراسي المتحركة',
+  'Tekerlekli sandalyeye uygun değil': 'غير مناسب للكراسي المتحركة',
+  'Bebek bakım yeri var': 'يوجد مكان لتغيير حفاضات الأطفال',
+  'Her zaman açık': 'مفتوح دائمًا',
+  'Kaynak: OpenStreetMap katkıcıları': 'المصدر: المساهمون في OpenStreetMap',
+  'Girişi tekerlekli sandalyeye uygun.': 'المدخل مناسب للكراسي المتحركة.',
+  'Girişi kısmen uygun: bir basamak ya da dar bir geçiş olabilir.':
+      'المدخل مناسب جزئيًا: قد توجد درجة أو ممر ضيق.',
+  'Girişte basamak var; tekerlekli sandalyeyle girilemiyor.':
+      'توجد درجات عند المدخل؛ لا يمكن الدخول بكرسي متحرك.',
+  ' Tekerlekli sandalyeye uygun tuvaleti var.':
+      ' توجد دورة مياه مناسبة للكراسي المتحركة.',
+  'Şu an çevrende gösterilecek bir yer yok.': 'لا توجد أماكن لعرضها حولك الآن.',
   'Yokuşlardan kaçın': 'تجنّب المنحدرات الشديدة',
   'Yol tarifinde birkaç yol arasından en az tırmanılanı seçerim; çok uzarsa kısa yolda kalırım.': 'أختار من بين عدة طرق الطريق الأقل صعودًا؛ وإن طال كثيرًا أبقى على الطريق الأقصر.',
   'Yokuşsuz, düz bir yol': 'طريق مستوٍ بلا منحدرات شديدة',
@@ -440,6 +465,13 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Haritadaki {0} yer, en yakından uzağa.':
+      '{0} مكانًا على الخريطة، من الأقرب إلى الأبعد.',
+  'Ücret: {0}': 'الرسوم: {0}',
+  'Saatler: {0}': 'الساعات: {0}',
+  'Yol boyunca {0}': 'على طول الطريق: {0}',
+  '{0} oturacak yer': '{0} أماكن للجلوس',
+  '{0} tuvalet': '{0} دورات مياه',
   'Olmalı · {0}': 'نعم · {0}',
   'Olmamalı · {0}': 'لا · {0}',
   'Senin önerin · {0} olmalı, {1} olmamalı': 'اقتراحك · {0} نعم، {1} لا',

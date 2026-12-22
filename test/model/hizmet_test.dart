@@ -1,0 +1,100 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:mola/model/hizmet.dart';
+import 'package:mola/servis/mesafe.dart';
+
+const _merkez = LatLng(41.0086, 28.9802);
+
+const _tuvalet = HizmetNoktasi(
+  id: 't1',
+  tur: HizmetTuru.tuvalet,
+  alt: 'tuvalet',
+  ad: '',
+  konum: LatLng(41.0090, 28.9806),
+  ucretli: true,
+  tekerlekli: 'yes',
+  bebekBakim: true,
+);
+const _uzakTuvalet = HizmetNoktasi(
+  id: 't2',
+  tur: HizmetTuru.tuvalet,
+  alt: 'tuvalet',
+  ad: '',
+  konum: LatLng(41.03, 29.02),
+);
+const _otogar = HizmetNoktasi(
+  id: 'o1',
+  tur: HizmetTuru.ulasim,
+  alt: 'otogar',
+  ad: 'Harem Otogarı',
+  konum: LatLng(41.0100, 28.9820),
+);
+
+List<HizmetNoktasi> _gor({
+  double yakinlik = 16,
+  HizmetTuru? secili,
+  List<LatLng> rota = const [],
+}) => gorunenHizmetler(
+  const [_tuvalet, _uzakTuvalet, _otogar],
+  merkez: _merkez,
+  yaricapMetre: 1000,
+  yakinlik: yakinlik,
+  secili: secili,
+  rota: rota,
+  metre: metreArasi,
+);
+
+void main() {
+  test('çip seçili değilken tuvalet gösterilmez, ulaşım yakında görünür', () {
+    expect(_gor().map((h) => h.id), ['o1']);
+  });
+
+  test('uzaktan bakarken ulaşım da gizlenir', () {
+    expect(_gor(yakinlik: 13), isEmpty);
+  });
+
+  test('rotanın yanındaki tuvalet görünür, uzaktaki görünmez', () {
+    final ids = _gor(rota: const [LatLng(41.0089, 28.9805)]).map((h) => h.id);
+    expect(ids, containsAll(['t1', 'o1']));
+    expect(ids, isNot(contains('t2')));
+  });
+
+  test('Tuvalet çipi seçilince yalnız çevredeki tuvaletler görünür', () {
+    expect(_gor(yakinlik: 12, secili: HizmetTuru.tuvalet).map((h) => h.id), [
+      't1',
+    ]);
+  });
+
+  test('pencerede yalnız bilinen bilgiler yazar', () {
+    expect(_tuvalet.gorunenAd, 'Umumi tuvalet');
+    expect(_tuvalet.bilgiler, [
+      'Ücretli',
+      'Tekerlekli sandalyeye uygun',
+      'Bebek bakım yeri var',
+    ]);
+    expect(_uzakTuvalet.bilgiler, ['Ücret bilgisi yok']);
+    expect(_otogar.bilgiler, isEmpty);
+  });
+
+  test('yol boyunca oturacak yer ve tuvalet sayılır', () {
+    const yol = [LatLng(41.0080, 28.9800), LatLng(41.0095, 28.9810)];
+    expect(
+      yolNotu(
+        yol,
+        oturmaYerleri: const [(41.0081, 28.9801), (41.05, 29.05)],
+        hizmetler: const [_tuvalet, _uzakTuvalet, _otogar],
+        metre: metreArasi,
+      ),
+      'Yol boyunca 1 oturacak yer ve 1 tuvalet',
+    );
+    expect(
+      yolNotu(
+        yol,
+        oturmaYerleri: const [],
+        hizmetler: const [],
+        metre: metreArasi,
+      ),
+      isNull,
+    );
+  });
+}

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'sehir_ekrani.dart';
 import '../model/calisma_saatleri.dart';
 import '../servis/saat.dart';
@@ -29,6 +31,7 @@ import '../durum/puan_esitleyici.dart';
 import '../durum/ziyaret_sayaci.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
+import '../model/hizmet.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import '../servis/bildirim.dart';
@@ -44,6 +47,7 @@ import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/pin_fotolari.dart';
 import '../servis/yokus.dart';
+import '../veri/hizmet_noktalari.dart';
 import '../veri/semtler.dart';
 import '../veri/yemek_turleri.dart';
 import '../servis/mesafe.dart';
@@ -94,19 +98,37 @@ enum Kategori {
   tumu('Tümü', null, 'All'),
   miras('Miras', MekanTuru.tarihiAlan, 'Heritage'),
   muze('Müze', MekanTuru.muze, 'Museums'),
-  mola('Mola', MekanTuru.molaNoktasi, 'Breaks'),
+  mola('Yeme içme', MekanTuru.molaNoktasi, 'Food and drink'),
   doga('Doğa', MekanTuru.dogaAlani, 'Nature'),
   manzara('Manzara', MekanTuru.seyirNoktasi, 'Views'),
   sanat('Sanat', MekanTuru.sanatSahne, 'Arts'),
   carsi('Çarşı', MekanTuru.carsiPazar, 'Bazaars'),
-  zanaat('Zanaat', MekanTuru.zanaatAtolyesi, 'Crafts');
+  zanaat('Zanaat', MekanTuru.zanaatAtolyesi, 'Crafts'),
+  ulasim('Ulaşım', null, 'Transport', HizmetTuru.ulasim),
+  sarj('Şarj', null, 'Charging', HizmetTuru.sarj),
+  tuvalet('Tuvalet', null, 'Toilets', HizmetTuru.tuvalet);
 
-  const Kategori(this._etiket, this.tur, this._etiketEn);
+  const Kategori(this._etiket, this.tur, this._etiketEn, [this.hizmet]);
   final String _etiket;
   final String _etiketEn;
   String get etiket => dil(_etiket, _etiketEn);
   final MekanTuru? tur;
+
+  /// Ulaşım, şarj ya da tuvalet çipi; seçilince yalnız o noktalar görünür.
+  final HizmetTuru? hizmet;
 }
+
+IconData hizmetIkonu(HizmetTuru t) => switch (t) {
+  HizmetTuru.ulasim => Icons.directions_bus_outlined,
+  HizmetTuru.sarj => Icons.electric_bolt,
+  HizmetTuru.tuvalet => Icons.wc,
+};
+
+Color hizmetRengi(HizmetTuru t) => switch (t) {
+  HizmetTuru.ulasim => MolaRenk.gok,
+  HizmetTuru.sarj => MolaRenk.zumrut,
+  HizmetTuru.tuvalet => MolaRenk.metinIkincil,
+};
 
 /// Başka uygulamayla gidilen hedefe bu kadar yaklaşınca haber verilir.
 const double varisMesafesi = 200;
@@ -145,6 +167,7 @@ class HaritaEkrani extends StatefulWidget {
     this.canli = true,
     this.yolServisi,
     this.yukseklikServisi,
+    this.hizmetler = hizmetNoktalari,
     this.haritaDevri,
     this.puanlar,
     this.esitleyici,
@@ -216,6 +239,9 @@ class HaritaEkrani extends StatefulWidget {
   final YolServisi? yolServisi;
 
   /// Yürüyüş yolunun yokuşunu ölçer; boşsa yokuş gösterilmez.
+  /// Ulaşım, şarj ve tuvalet noktaları (OpenStreetMap).
+  final List<HizmetNoktasi> hizmetler;
+
   final YukseklikServisi? yukseklikServisi;
 
   final List<Mekan> mekanlar;
@@ -444,6 +470,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   List<Mekan> get _suzulenler {
     final aranan = aramaBicimi(_arama.text);
     final tur = _kategori.tur;
+    // Ulaşım, şarj ya da tuvalet seçiliyken kültür yerleri gizlenir.
+    if (_kategori.hizmet != null) return const [];
     return _istenenler
         .where((m) => !_uzaktan || _aramaVar || _bolge.iceriyorMu(m.konum))
         .where((m) => tur == null || m.tur == tur)
@@ -999,6 +1027,85 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   LatLng? _dinlenmeCapasi;
+
+  /// Haritada görünen ulaşım, şarj ve tuvalet noktaları.
+  List<HizmetNoktasi> _gorunenHizmetler(List<LatLng> rotaCizgisi) {
+    final merkez = _merkez ?? _bolge.merkez;
+    return gorunenHizmetler(
+      widget.hizmetler,
+      merkez: merkez,
+      // Çit 50 metre olsa da en yakın tuvalet ya da durak bulunabilsin.
+      yaricapMetre: math.max(_etkinYaricap ?? 5000, 2000),
+      yakinlik: _yakinlik,
+      secili: _kategori.hizmet,
+      rota: _rota.hedef == null ? const [] : rotaCizgisi,
+      metre: metreArasi,
+    );
+  }
+
+  void _hizmeteDokunuldu(HizmetNoktasi h) {
+    final k = _konum ?? _merkez;
+    molaPaneliAc<void>(
+      context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            key: ValueKey('hizmet-paneli-${h.id}'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Icon(hizmetIkonu(h.tur), color: hizmetRengi(h.tur)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      h.turYazisi,
+                      style: TextStyle(color: hizmetRengi(h.tur)),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(h.gorunenAd, style: Theme.of(ctx).textTheme.titleLarge),
+              if (k != null)
+                Text(
+                  mesafeYazisi(metreArasi(k, h.konum)),
+                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                ),
+              const SizedBox(height: 10),
+              for (final b in h.bilgiler)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(b),
+                ),
+              Text(
+                h.kaynak ??
+                    dil(
+                      'Kaynak: OpenStreetMap katkıcıları',
+                      'Source: OpenStreetMap contributors',
+                    ),
+                style: const TextStyle(
+                  color: MolaRenk.metinIkincil,
+                  fontSize: 12,
+                ),
+              ),
+              const SizedBox(height: 14),
+              FilledButton(
+                key: const ValueKey('hizmet-git'),
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                  _rotayaBasla(RotaHedefi(ad: h.gorunenAd, konum: h.konum));
+                },
+                child: Text(dil('Beni oraya götür', 'Take me there')),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   /// Ekran okuyucu açıkken haritadaki pinlere dokunulamaz; aynı yerler
   /// uzaklığa göre sıralı bir liste olarak da açılır.
@@ -2056,22 +2163,31 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 runSpacing: 8,
                 children: [
                   for (final k in Kategori.values)
-                    ChoiceChip(
-                      key: ValueKey('kategori-${k.name}'),
-                      avatar: k.tur == null
-                          ? null
-                          : Icon(
-                              turIkonu(k.tur!),
-                              size: 16,
-                              color: turRengi(k.tur!),
-                            ),
-                      label: Text(k.etiket),
-                      selected: _kategori == k,
-                      onSelected: (_) {
-                        setState(() => _kategori = k);
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
+                    // Verisi olmayan hizmet çipi gösterilmez (ör. şarj).
+                    if (k.hizmet == null ||
+                        widget.hizmetler.any((h) => h.tur == k.hizmet))
+                      ChoiceChip(
+                        key: ValueKey('kategori-${k.name}'),
+                        avatar: k.hizmet != null
+                            ? Icon(
+                                hizmetIkonu(k.hizmet!),
+                                size: 16,
+                                color: hizmetRengi(k.hizmet!),
+                              )
+                            : k.tur == null
+                            ? null
+                            : Icon(
+                                turIkonu(k.tur!),
+                                size: 16,
+                                color: turRengi(k.tur!),
+                              ),
+                        label: Text(k.etiket),
+                        selected: _kategori == k,
+                        onSelected: (_) {
+                          setState(() => _kategori = k);
+                          Navigator.of(ctx).pop();
+                        },
+                      ),
                 ],
               ),
             ],
@@ -2694,6 +2810,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             ),
           ),
         ),
+      for (final h in _gorunenHizmetler(rotaCizgisi))
+        HaritaPini(
+          id: 'hizmet:${h.id}',
+          konum: h.konum,
+          gorsel: kaydet(
+            PinGorunumu.hizmet(
+              simge: hizmetIkonu(h.tur),
+              renk: hizmetRengi(h.tur),
+            ),
+          ),
+        ),
     ];
     final isaretler = [
       if (_konum != null)
@@ -2769,6 +2896,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
         ],
         pineDokunuldu: (id) {
+          if (id.startsWith('hizmet:')) {
+            final hid = id.substring(7);
+            for (final h in widget.hizmetler) {
+              if (h.id == hid) return _hizmeteDokunuldu(h);
+            }
+            return;
+          }
           for (final k in _sonKumeler) {
             if (k.bas.mekan.id == id) {
               _kumeyeDokunuldu(k);
@@ -2976,6 +3110,37 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                             key: ValueKey('uye-${u.mekan.id}'),
                                           ),
                                     ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          for (final h in _gorunenHizmetler(rotaCizgisi))
+                            Marker(
+                              point: h.konum,
+                              width: 40,
+                              height: 40,
+                              child: Semantics(
+                                button: true,
+                                label: '${h.turYazisi}: ${h.gorunenAd}',
+                                onTap: () => _hizmeteDokunuldu(h),
+                                excludeSemantics: true,
+                                child: GestureDetector(
+                                  key: ValueKey('hizmet-${h.id}'),
+                                  onTap: () => _hizmeteDokunuldu(h),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: MolaRenk.zemin,
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.all(
+                                        color: hizmetRengi(h.tur),
+                                        width: 2,
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      hizmetIkonu(h.tur),
+                                      size: 20,
+                                      color: hizmetRengi(h.tur),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -3283,10 +3448,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       ),
                       _Hap(
                         anahtar: const ValueKey('filtre'),
-                        ikon: _kategori.tur == null
+                        ikon: _kategori.hizmet != null
+                            ? hizmetIkonu(_kategori.hizmet!)
+                            : _kategori.tur == null
                             ? Icons.tune
                             : turIkonu(_kategori.tur!),
-                        ikonRengi: _kategori.tur == null
+                        ikonRengi: _kategori.hizmet != null
+                            ? hizmetRengi(_kategori.hizmet!)
+                            : _kategori.tur == null
                             ? MolaRenk.altin
                             : turRengi(_kategori.tur!),
                         yazi: _kategori == Kategori.tumu
@@ -3562,6 +3731,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           ),
                     sonrakiDurak: kalanDuraklar.length > 1
                         ? _sonrakiDurak
+                        : null,
+                    yolNotu:
+                        _rota.yol != null && _rota.ulasim == UlasimTuru.yuruyus
+                        ? yolNotu(
+                            _rota.yol!.noktalar,
+                            oturmaYerleri: oturmaYerleri,
+                            hizmetler: widget.hizmetler,
+                            metre: metreArasi,
+                          )
                         : null,
                     kapat: _rotayiKapat,
                     yolaCik: _rota.yol == null ? null : _tarifeBasla,

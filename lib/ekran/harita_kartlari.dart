@@ -151,7 +151,11 @@ class _RotaKarti extends StatelessWidget {
     this.sonrakiDurak,
     this.uzunOneri = false,
     this.yolaCik,
+    this.yolNotu,
   });
+
+  /// "Yol boyunca 4 oturacak yer ve 1 tuvalet"; bilinmiyorsa boş.
+  final String? yolNotu;
 
   /// Dönüş dönüş yol tarifini başlatır; yol bulunmadıysa boştur.
   final VoidCallback? yolaCik;
@@ -269,6 +273,30 @@ class _RotaKarti extends StatelessWidget {
                                   color: yk.duzMu
                                       ? MolaRenk.zumrut
                                       : MolaRenk.bakir,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (yolNotu case final n?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.event_seat_outlined,
+                              size: 16,
+                              color: MolaRenk.metinIkincil,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                n,
+                                key: const ValueKey('rota-yol-notu'),
+                                style: const TextStyle(
+                                  color: MolaRenk.metinIkincil,
                                   fontSize: 13,
                                 ),
                               ),

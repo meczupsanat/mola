@@ -38,6 +38,14 @@ class PinGorunumu {
       foto = null,
       fotoId = null;
 
+  /// Ulaşım, şarj ya da tuvalet: küçük, sade bir kare.
+  const PinGorunumu.hizmet({required this.simge, required this.renk})
+    : tur = PinTuru.hizmet,
+      secili = false,
+      adet = 1,
+      foto = null,
+      fotoId = null;
+
   final PinTuru tur;
   final Color renk;
   final IconData? simge;
@@ -68,6 +76,7 @@ class PinGorunumu {
     PinTuru.mekan => _fotoluMu ? const Size(80, 80) : const Size(64, 64),
     PinTuru.konum => const Size(48, 48),
     PinTuru.igne => const Size(44, 44),
+    PinTuru.hizmet => const Size(36, 36),
   };
 
   Future<Uint8List> png(double olcek) async {
@@ -98,6 +107,20 @@ class PinGorunumu {
           40,
           renk,
         );
+      case PinTuru.hizmet:
+        final kutu = RRect.fromRectAndRadius(
+          const Rect.fromLTWH(3, 3, 30, 30),
+          const Radius.circular(9),
+        );
+        c.drawRRect(kutu, Paint()..color = MolaRenk.zemin);
+        c.drawRRect(
+          kutu,
+          Paint()
+            ..color = renk
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
+        _simgeCiz(c, simge!, const Offset(18, 18), 18, renk);
     }
   }
 
@@ -240,4 +263,4 @@ class PinGorunumu {
 }
 
 /// Pinin çeşidi.
-enum PinTuru { mekan, konum, igne }
+enum PinTuru { mekan, konum, igne, hizmet }
