@@ -6,6 +6,14 @@
 const Map<String, String> arapcaMetinler = {
   // MOLA mührü, semt sayfaları ve hatıra kartı.
   'Diğer yerler': 'أماكن أخرى',
+  'kuzeye': 'الشمال',
+  'kuzeydoğuya': 'الشمال الشرقي',
+  'doğuya': 'الشرق',
+  'güneydoğuya': 'الجنوب الشرقي',
+  'güneye': 'الجنوب',
+  'güneybatıya': 'الجنوب الغربي',
+  'batıya': 'الغرب',
+  'kuzeybatıya': 'الشمال الغربي',
   'Günün hatırası': 'ذكرى اليوم',
   'Kartı gör': 'اعرض البطاقة',
   'Paylaş': 'مشاركة',
@@ -377,6 +385,8 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Bugün bir yer seçmek yerine {0} yönüne yürü; {1} dakikada {2} MOLA yerinin önünden geçeceksin.': 'بدل اختيار مكان اليوم، امشِ باتجاه {0}؛ ستمر خلال {1} دقيقة بـ{2} من أماكن MOLA.',
+  'Bugün bir yer seçmek yerine {0} doğru yürü; {1} dakikada {2} MOLA yerinin önünden geçeceksin.': 'بدل اختيار مكان اليوم، امشِ نحو {0}؛ ستمر خلال {1} دقيقة بـ{2} من أماكن MOLA.',
   // MOLA mührü, semt sayfaları, yeşil mola ve hatıra kartı.
   '{0} yerin {1} tanesi': '{1} من {0} أماكن',
   '{0} yerin hepsi tamam': 'اكتملت الأماكن الـ{0} كلها',

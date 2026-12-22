@@ -52,6 +52,7 @@ import 'sesli_kapsul.dart';
 import '../harita/cevrimdisi_harita.dart';
 import '../servis/kesif_izi.dart';
 import '../servis/seslendirici.dart';
+import '../servis/suruklen.dart';
 import '../servis/yol_tarifi.dart';
 import 'hatira_karti.dart';
 import 'tanitim.dart';
@@ -998,12 +999,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // yer yoksa yalnız yürüyüş önerilir.
     final sira = _hareketsizlik.haberSirasi(simdi);
     if (sira == null) return;
+    // Sürüklen: oturuşun ikinci haberi bir yer yerine bir yön önerir.
+    final yon = sira == 2
+        ? yonOnerisi(
+            capa,
+            widget.mekanlar,
+            ugranan: widget.listelerim.ugrananlar,
+            istenmeyen: widget.listelerim.istenmeyenler,
+            simdi: simdi,
+          )
+        : null;
     _oneriSun(
       capa: capa,
-      oneriler: oneriler,
+      oneriler: yon?.yerler.take(enFazlaOneri).toList() ?? oneriler,
       baslik: oneriBasligi(_hareketsizlik.sure(simdi)),
       haber: const ValueKey('oneri-haberi'),
       sira: sira,
+      govdeYerine: yon == null ? null : yonCumlesi(yon),
     );
   }
 
@@ -1013,6 +1025,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     required String baslik,
     required Key haber,
     int? sira,
+    String? govdeYerine,
   }) {
     final simdi = _simdi();
     setState(() => _oneriler = oneriler);
@@ -1026,13 +1039,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       );
     }
     final yesil = yesilEsler(oneriler, widget.mekanlar, simdi: simdi);
-    final govde = oneriCumlesi(
-      capa,
-      oneriler,
-      sira: sira ?? 1,
-      simdi: simdi,
-      yesil: yesil,
-    );
+    final govde =
+        govdeYerine ??
+        oneriCumlesi(
+          capa,
+          oneriler,
+          sira: sira ?? 1,
+          simdi: simdi,
+          yesil: yesil,
+        );
     if (_onPlanda) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
