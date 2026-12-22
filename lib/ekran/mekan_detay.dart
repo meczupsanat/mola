@@ -10,6 +10,8 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'hikaye_kaynaklari.dart';
+import 'gezgin_notu.dart';
+import '../veri/gezgin_notlari.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
 
@@ -120,6 +122,8 @@ class MekanDetayEkrani extends StatelessWidget {
                     ],
                     ZiyaretBilgisi(mekan: mekan),
                     const SizedBox(height: 16),
+                    if (gezginNotlari[mekan.id] case final gn?)
+                      GezginNotuKutusu(not: gn),
                     Text(
                       mekan.hikayeYazisi,
                       style: yazi.bodyLarge?.copyWith(height: 1.6),

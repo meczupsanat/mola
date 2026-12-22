@@ -1,0 +1,59 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../dil.dart';
+import '../tema.dart';
+import '../veri/gezgin_notlari.dart';
+
+/// Yerin hikâyesinin başında bir gezginin bu yer hakkındaki sözü.
+class GezginNotuKutusu extends StatelessWidget {
+  const GezginNotuKutusu({super.key, required this.not});
+
+  final GezginNotu not;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final soluk = yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil);
+    return Container(
+      key: const ValueKey('gezgin-notu'),
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+      decoration: const BoxDecoration(
+        border: Border(left: BorderSide(color: MolaRenk.altin, width: 3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(dil('Gezgin notu', 'Traveller\'s note'), style: soluk),
+          const SizedBox(height: 4),
+          Text(
+            not.metin,
+            style: yazi.bodyLarge?.copyWith(
+              fontStyle: FontStyle.italic,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text('— ${not.imza}', style: soluk),
+          InkWell(
+            onTap: () => launchUrl(
+              Uri.parse(not.kaynakAdres),
+              mode: LaunchMode.externalApplication,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(
+                dil('Kaynak: ${not.kaynakAd}', 'Source: ${not.kaynakAd}'),
+                style: soluk?.copyWith(
+                  color: MolaRenk.altin,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -9,6 +9,7 @@ const Map<String, String> arapcaMetinler = {
   'İnternete bağlanınca puanların kaydedilecek.':
       'ستُحفظ نقاطك عند الاتصال بالإنترنت.',
   'Dil': 'اللغة',
+  'Gezgin notu': 'ملاحظة رحّالة',
   'Müzekart\'ım var': 'لدي بطاقة المتاحف (Müzekart)',
   'Geçtiği yerlerde ücretsiz girişi gösteririm':
       'أُظهر الدخول المجاني حيث تُقبل البطاقة',
