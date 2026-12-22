@@ -27,11 +27,13 @@ import 'servis/yol_servisi.dart';
 import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
 import 'dil.dart';
+import 'veri/muzekart.dart';
 import 'servis/hareket_algilayici.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dilAyari.yukle();
+  await muzekartAyari.yukle();
   // Telefondaki 3B harita anahtarı buradan alır.
   if (!kIsWeb && HaritaKaynagi.anahtar.isNotEmpty) {
     MapboxOptions.setAccessToken(HaritaKaynagi.anahtar);

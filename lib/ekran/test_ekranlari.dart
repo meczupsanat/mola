@@ -8,6 +8,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import '../dil.dart';
 import 'panel.dart';
+import '../veri/muzekart.dart';
 
 /// Test notlarını telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
 typedef Paylasici = Future<void> Function(String metin);
@@ -477,6 +478,22 @@ Future<void> menuAc(
                 Navigator.of(ctx).pop();
                 _dilSec(context);
               },
+            ),
+            ValueListenableBuilder<bool>(
+              valueListenable: muzekartAyari,
+              builder: (_, kartVar, _) => SwitchListTile(
+                key: const ValueKey('menu-muzekart'),
+                secondary: const Icon(Icons.card_membership_outlined),
+                title: Text(dil('Müzekart\'ım var', 'I have a Müzekart')),
+                subtitle: Text(
+                  dil(
+                    'Geçtiği yerlerde ücretsiz girişi gösteririm',
+                    'I show free entry where it is accepted',
+                  ),
+                ),
+                value: kartVar,
+                onChanged: (v) => muzekartAyari.sec(v),
+              ),
             ),
             ListTile(
               key: const ValueKey('menu-gizlilik'),

@@ -9,6 +9,13 @@ const Map<String, String> arapcaMetinler = {
   'İnternete bağlanınca puanların kaydedilecek.':
       'ستُحفظ نقاطك عند الاتصال بالإنترنت.',
   'Dil': 'اللغة',
+  'Müzekart\'ım var': 'لدي بطاقة المتاحف (Müzekart)',
+  'Geçtiği yerlerde ücretsiz girişi gösteririm':
+      'أُظهر الدخول المجاني حيث تُقبل البطاقة',
+  'Müzekart ile ücretsiz giriş': 'دخول مجاني ببطاقة المتاحف',
+  'Müzekart geçerli': 'تُقبل بطاقة المتاحف',
+  'Harem hariç': 'باستثناء الحرملك',
+  'Selamlık hariç': 'باستثناء السلاملك',
   // MOLA mührü, semt sayfaları ve hatıra kartı.
   'Diğer yerler': 'أماكن أخرى',
   'kuzeye': 'الشمال',
@@ -390,6 +397,8 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Müzekart ile ücretsiz giriş ({0})': 'دخول مجاني ببطاقة المتاحف ({0})',
+  'Müzekart geçerli ({0})': 'تُقبل بطاقة المتاحف ({0})',
   '{0} Yanında {1} var; önce parkta yürüyüp sonra burada dinlenebilirsin.':
       '{0} بجانبه {1}؛ تمشَّ في الحديقة أولًا ثم استرح هنا.',
   '{0}{1}: {2}. {3} dk ötede{4}. {5}': '{0}{1}: {2}. على بعد {3} دقيقة{4}. {5}',

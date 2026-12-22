@@ -13,6 +13,7 @@ import 'mekan_detay.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
 import 'panel.dart';
+import '../veri/muzekart.dart';
 
 /// Pine dokununca alttan açılan, sürüklenebilir önizleme kartı.
 Future<void> mekanPaneliAc(
@@ -456,6 +457,8 @@ class ZiyaretBilgisi extends StatelessWidget {
         ),
         if (mekan.ucret != null)
           satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
+        if (muzekartYazisi(mekan) case final mk?)
+          satir(Icons.card_membership_outlined, mk),
         if (mekan.erisilebilirlik != null)
           satir(Icons.accessible, mekan.erisilebilirlikYazisi!),
         if (durum == null && eksikGoster)
