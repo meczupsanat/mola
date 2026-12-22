@@ -158,10 +158,49 @@ List<Mekan> hareketOnerileri(
       enIyi[m.tur] = m;
     }
   }
+  // Yeşil mola: MOLA noktasının eşi olan park ayrıca önerilmez, eşiyle
+  // birlikte gelir; işletme öneride yerini korur.
+  final isletme = enIyi[MekanTuru.molaNoktasi];
+  final park = enIyi[MekanTuru.dogaAlani];
+  if (isletme != null && park != null) {
+    final es = yesilEs(isletme, tumu, simdi: simdi);
+    if (es?.id == park.id) enIyi.remove(MekanTuru.dogaAlani);
+  }
   final sirali = enIyi.values.toList()
     ..sort((a, b) => skor(a).compareTo(skor(b)));
   return sirali.take(enFazlaOneri).toList();
 }
+
+/// Yeşil mola eşleşmesinde bir MOLA noktasıyla park arasındaki en uzak
+/// mesafe (yaklaşık 3 dk yürüme).
+const double yesilEsMesafesi = 200;
+
+/// Bir MOLA noktasının yanındaki park ya da doğa alanı: en yakın, açık,
+/// [yesilEsMesafesi] içinde olan. Yalnız MOLA noktaları için aranır;
+/// başka türde ya da yakında park yoksa null.
+Mekan? yesilEs(Mekan isletme, Iterable<Mekan> mekanlar, {DateTime? simdi}) {
+  if (isletme.tur != MekanTuru.molaNoktasi) return null;
+  Mekan? enYakin;
+  var enKisa = double.infinity;
+  for (final m in mekanlar) {
+    if (m.tur != MekanTuru.dogaAlani || m.kapali) continue;
+    if (simdi != null && !m.onerilirMi(simdi)) continue;
+    final d = metreArasi(isletme.konum, m.konum);
+    if (d <= yesilEsMesafesi && d < enKisa) {
+      enKisa = d;
+      enYakin = m;
+    }
+  }
+  return enYakin;
+}
+
+/// Önerilen yerlerdeki MOLA noktalarının yeşil eşleri, işletmenin
+/// kimliğine göre.
+Map<String, Mekan> yesilEsler(
+  Iterable<Mekan> oneriler,
+  Iterable<Mekan> mekanlar, {
+  DateTime? simdi,
+}) => {for (final o in oneriler) o.id: ?yesilEs(o, mekanlar, simdi: simdi)};
 
 /// Önerilerde havanın etkisi.
 enum OneriHavasi {
@@ -226,6 +265,26 @@ String oneriCumlesi(
   List<Mekan> oneriler, {
   int sira = 1,
   DateTime? simdi,
+  Map<String, Mekan> yesil = const {},
+}) {
+  final govde = _oneriCumlesi(k, oneriler, sira: sira, simdi: simdi);
+  if (oneriler.isEmpty) return govde;
+  final one = oneriler[(sira - 1) % oneriler.length];
+  final park = yesil[one.id];
+  if (park == null) return govde;
+  return dil(
+    '$govde Yanında ${park.ad} var; önce parkta yürüyüp sonra burada '
+        'dinlenebilirsin.',
+    '$govde ${park.ad} is right next to it; walk in the park first, then '
+        'rest here.',
+  );
+}
+
+String _oneriCumlesi(
+  LatLng k,
+  List<Mekan> oneriler, {
+  int sira = 1,
+  DateTime? simdi,
 }) {
   final giris = dil(
     'Kısa bir yürüyüş iyi gelir.',
@@ -278,7 +337,12 @@ int oneriBeklenenDakika(LatLng capa, Mekan m) =>
     2 * yuruyusDakikasi(metreArasi(capa, m.konum)) + m.gezmeSuresi;
 
 /// Önerilen bir yerin tek satırlık özeti: yürüme, gezme süresi, varsa ücret.
-String oneriSatiri(LatLng k, Mekan m, {Set<Alerjen> hassasiyet = const {}}) {
+String oneriSatiri(
+  LatLng k,
+  Mekan m, {
+  Set<Alerjen> hassasiyet = const {},
+  Mekan? yesil,
+}) {
   final dk = yuruyusDakikasi(metreArasi(k, m.konum));
   final parcalar = [
     dil('$dk dk yürüme', '$dk min walk'),
@@ -288,6 +352,7 @@ String oneriSatiri(LatLng k, Mekan m, {Set<Alerjen> hassasiyet = const {}}) {
     ),
     if (m.ucretYazisi != null) m.ucretYazisi!,
     ?alerjenIpucu(m.id, hassasiyet),
+    if (yesil != null) dil('yanında ${yesil.ad}', 'next to ${yesil.ad}'),
   ];
   return '${m.ad}: ${parcalar.join(' · ')}';
 }

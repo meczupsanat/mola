@@ -907,7 +907,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     setState(() => _dinlenmeYerleri = yerler);
     _dinlenmeCapasi = k;
     final baslik = dinlenmeBasligi(_dinlenme.metre, _dinlenme.gecen(simdi));
-    final govde = dinlenmeCumlesi(k, yerler);
+    final yesil = yesilEsler(yerler, widget.mekanlar, simdi: simdi);
+    final govde = dinlenmeCumlesi(k, yerler, yesil: yesil);
     _testNotlari.olay(
       OlayTuru.dinlenmeOnerildi,
       mekanAdi: yerler.map((m) => m.ad).join(', '),
@@ -929,7 +930,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     } else {
       widget.bildirimci?.oneriGoster(baslik, govde, [
         for (final m in yerler)
-          oneriSatiri(k, m, hassasiyet: widget.listelerim.hassasiyetler),
+          oneriSatiri(
+            k,
+            m,
+            hassasiyet: widget.listelerim.hassasiyetler,
+            yesil: yesil[m.id],
+          ),
       ], yuk: dinlenmeYuku);
     }
   }
@@ -1014,7 +1020,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         mekanAdi: oneriler.map((m) => m.ad).join(', '),
       );
     }
-    final govde = oneriCumlesi(capa, oneriler, sira: sira ?? 1, simdi: simdi);
+    final yesil = yesilEsler(oneriler, widget.mekanlar, simdi: simdi);
+    final govde = oneriCumlesi(
+      capa,
+      oneriler,
+      sira: sira ?? 1,
+      simdi: simdi,
+      yesil: yesil,
+    );
     if (_onPlanda) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -1032,7 +1045,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     } else {
       widget.bildirimci?.oneriGoster(baslik, govde, [
         for (final m in oneriler)
-          oneriSatiri(capa, m, hassasiyet: widget.listelerim.hassasiyetler),
+          oneriSatiri(
+            capa,
+            m,
+            hassasiyet: widget.listelerim.hassasiyetler,
+            yesil: yesil[m.id],
+          ),
       ], susDugmeleri: sira != null);
     }
   }

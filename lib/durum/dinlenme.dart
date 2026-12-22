@@ -84,6 +84,10 @@ List<Mekan> dinlenmeYerleri(
   adaylar.sort((a, b) {
     final ua = uymaz(a), ub = uymaz(b);
     if (ua != ub) return ua ? 1 : -1;
+    // Yeşil mola: oturacak yer olarak önce MOLA noktaları, sonra parklar.
+    final ia = a.tur == MekanTuru.molaNoktasi;
+    final ib = b.tur == MekanTuru.molaNoktasi;
+    if (ia != ib) return ia ? -1 : 1;
     return metreArasi(k, a.konum).compareTo(metreArasi(k, b.konum));
   });
   return adaylar.take(3).toList();
@@ -110,7 +114,11 @@ String dinlenmeBasligi(double metre, Duration gecen) {
 }
 
 /// Dinlenme önerisinin cümlesi.
-String dinlenmeCumlesi(LatLng k, List<Mekan> yerler) {
+String dinlenmeCumlesi(
+  LatLng k,
+  List<Mekan> yerler, {
+  Map<String, Mekan> yesil = const {},
+}) {
   final giris = dil(
     'Biraz oturup dinlenmeye ne dersin?',
     'How about sitting down for a rest?',
@@ -125,9 +133,13 @@ String dinlenmeCumlesi(LatLng k, List<Mekan> yerler) {
           ', and ${sayili(diger, 'more place')} nearby',
         )
       : '';
+  final park = yesil[ilk.id];
+  final parkEki = park == null
+      ? ''
+      : dil(' Yanında ${park.ad} da var.', ' ${park.ad} is right next to it.');
   return dil(
-    '$giris $dk dk ötede ${ilk.ad} var$ek.',
-    '$giris ${ilk.ad} is $dk min away$ek.',
+    '$giris $dk dk ötede ${ilk.ad} var$ek.$parkEki',
+    '$giris ${ilk.ad} is $dk min away$ek.$parkEki',
   );
 }
 
