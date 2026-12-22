@@ -197,7 +197,7 @@ class HatiraKarti extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF13233F), MolaRenk.zemin],
+          colors: [Color(0xFF3550B0), MolaRenk.zemin],
         ),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.6)),

@@ -1,19 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Sunumdaki koyu zümrüt estetik: gece yeşili zemin, zümrüt vurgu,
-/// eski kitap altını; sıcaklık için bakır, nar ve fildişi.
+/// Gece mavisi ve parlak altın (Müslüm'ün seçimi, 22 Aralık 2026): parlak
+/// lacivert zemin, canlı altın vurgu; sıcaklık için bakır, nar ve fildişi.
+/// Zümrüt yalnız doğa ve onay işaretlerinde kalır.
 class MolaRenk {
-  static const zemin = Color(0xFF071A15);
-  static const yuzey = Color(0xFF0E2A22);
-  static const yuzeyAcik = Color(0xFF16392F);
-  static const zumrut = Color(0xFF10B981);
-  static const zumrutKoyu = Color(0xFF047857);
-  static const altin = Color(0xFFD4AF37);
-  static const altinSoluk = Color(0xFFB8A16A);
+  static const zemin = Color(0xFF0A1230);
+  static const yuzey = Color(0xFF131F4A);
+  static const yuzeyAcik = Color(0xFF1D2D63);
+  static const zumrut = Color(0xFF3FC7A0);
+
+  /// Seçili çip: zeminden belirgin, parlak lacivert.
+  static const secili = Color(0xFF2A4BA8);
+  static const altin = Color(0xFFF2C14E);
+  static const altinSoluk = Color(0xFFD9B36A);
   static const mercan = Color(0xFFE07A5F);
 
   /// Bakır cezve rengi: mola noktaları ve sayaç.
-  static const bakir = Color(0xFFD08A54);
+  static const bakir = Color(0xFFE08A4F);
 
   /// Park ve doğa yerleri: taze yaprak yeşili.
   static const yaprak = Color(0xFF8FBF5A);
@@ -32,8 +35,8 @@ class MolaRenk {
   static const uyari = Color(0xFFF07167);
 
   /// Eski kâğıt fildişisi: ana yazı.
-  static const metin = Color(0xFFF2EADB);
-  static const metinIkincil = Color(0xFFB7B9A3);
+  static const metin = Color(0xFFFFF4DD);
+  static const metinIkincil = Color(0xFFC4C1D6);
 }
 
 /// Türkçe büyük harf: i → İ (Dart'ın toUpperCase'i noktasız I verir).
@@ -54,10 +57,10 @@ const ColorFilter zumrutFiltresi = ColorFilter.matrix(<double>[
 ThemeData molaTemasi() {
   final renkler =
       ColorScheme.fromSeed(
-        seedColor: MolaRenk.zumrut,
+        seedColor: MolaRenk.altin,
         brightness: Brightness.dark,
       ).copyWith(
-        primary: MolaRenk.zumrut,
+        primary: MolaRenk.altin,
         onPrimary: MolaRenk.zemin,
         secondary: MolaRenk.altin,
         onSecondary: MolaRenk.zemin,
@@ -104,7 +107,7 @@ ThemeData molaTemasi() {
     ),
     chipTheme: ChipThemeData(
       backgroundColor: MolaRenk.yuzey.withValues(alpha: 0.92),
-      selectedColor: MolaRenk.zumrutKoyu,
+      selectedColor: MolaRenk.secili,
       side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.35)),
       labelStyle: yazi.labelLarge?.copyWith(color: MolaRenk.metin),
       shape: const StadiumBorder(),
@@ -112,7 +115,7 @@ ThemeData molaTemasi() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: MolaRenk.zumrut,
+        backgroundColor: MolaRenk.altin,
         foregroundColor: MolaRenk.zemin,
         shape: sekil,
         minimumSize: const Size(0, 52),

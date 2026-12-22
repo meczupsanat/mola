@@ -2947,7 +2947,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   gradient: RadialGradient(
                     center: Alignment(0, 0.15),
                     radius: 1.05,
-                    colors: [Color(0x00071A15), Color(0x99071A15)],
+                    colors: [Color(0x000A1230), Color(0x990A1230)],
                     stops: [0.55, 1],
                   ),
                 ),
@@ -2965,7 +2965,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   gradient: RadialGradient(
                     center: Alignment(0.6, 1.2),
                     radius: 1.1,
-                    colors: [Color(0x33D08A54), Color(0x00D08A54)],
+                    colors: [Color(0x33E08A4F), Color(0x00E08A4F)],
                   ),
                 ),
               ),
@@ -2982,7 +2982,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xE6071A15), Color(0x00071A15)],
+                    colors: [Color(0xE60A1230), Color(0x000A1230)],
                   ),
                 ),
               ),

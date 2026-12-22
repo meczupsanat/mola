@@ -459,7 +459,10 @@ void main() {
     await t.pumpAndSettle();
     await menudenAc(t, 'menu-sehir');
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(find.byKey(const ValueKey('gezi-gunlugu')), 300);
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('muhur-gaziantep-kalesi')),
+      300,
+    );
     await t.pumpAndSettle();
     await cek(t, '29_gezi_gunlugu');
   });
