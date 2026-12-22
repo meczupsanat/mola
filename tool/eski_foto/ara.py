@@ -18,24 +18,24 @@ CIKTI = os.path.join(os.path.dirname(__file__), 'ham')
 
 # Yer kimliği: Commons aramaları (İngilizce adlar ve dönem fotoğrafçıları).
 YERLER = {
-    'ayasofya': ['Hagia Sophia Sebah Joaillier', 'Hagia Sophia Abdullah Freres', 'Hagia Sophia 1890'],
-    'sultanahmet-camii': ['Sultan Ahmed Mosque Sebah', 'Sultan Ahmed Mosque Abdullah Freres', 'Blue Mosque 1890 photograph'],
-    'suleymaniye-camii': ['Suleymaniye Mosque Abdullah Freres', 'Suleymaniye Sebah Joaillier', 'Suleymaniye 1890'],
-    'topkapi-sarayi': ['Topkapi Palace Abdullah Freres', 'Topkapi Palace 1890 photograph', 'Seraglio Point photograph 1880'],
-    'kapalicarsi': ['Grand Bazaar Constantinople photograph', 'Grand Bazaar Istanbul Sebah', 'Grand Bazaar Abdullah Freres'],
-    'osm-w23236783': ['Galata Tower Abdullah Freres', 'Galata Tower 1890 photograph', 'Galata Tower Sebah'],
-    'yerebatan-sarnici': ['Basilica Cistern photograph 19th century', 'Yerebatan Sebah'],
-    'binbirdirek-sarnici': ['Binbirdirek cistern old photograph', 'Cistern of Philoxenos photograph'],
-    'misir-carsisi': ['Spice Bazaar Istanbul old photograph', 'Egyptian Bazaar Constantinople'],
-    'yeni-cami': ['Yeni Cami Abdullah Freres', 'New Mosque Constantinople 1890', 'Yeni Valide Mosque Sebah'],
-    'sultanahmet-meydani': ['Hippodrome Constantinople photograph 1880', 'Hippodrome Istanbul Abdullah Freres'],
-    'osm-r7318154': ['Rumeli Hisari Abdullah Freres', 'Rumelihisari 1890 photograph'],
-    'osm-w24826707': ['Dolmabahce Palace Abdullah Freres', 'Dolmabahce Sebah Joaillier'],
-    'osm-w61736367': ['Beylerbeyi Palace Abdullah Freres', 'Beylerbeyi Palace 1890'],
-    'buyukcekmece-koprusu': ['Buyukcekmece bridge old photograph', 'Buyukcekmece Abdullah Freres'],
-    'gaziantep-kalesi': ['Aintab castle old photograph', 'Gaziantep castle 1900'],
-    'kucuk-ayasofya': ['Little Hagia Sophia old photograph', 'Kucuk Ayasofya Abdullah Freres'],
-    'rustem-pasa-camii': ['Rustem Pasha Mosque old photograph'],
+    'ayasofya': ['Ayasofya LCCN', 'Sainte Sophie Sebah', 'Hagia Sophia Abdullah Freres', 'Hagia Sophia 19th century photograph'],
+    'sultanahmet-camii': ['Sultan Ahmed LCCN', 'Mosquee Sultan Ahmed Sebah', 'Sultan Ahmet Abdullah Freres', 'Sultan Ahmed Mosque 19th century photograph'],
+    'suleymaniye-camii': ['Suleymaniye LCCN', 'Mosquee Suleymanie Sebah', 'Suleymaniye Abdullah Freres', 'Suleymaniye 19th century photograph'],
+    'topkapi-sarayi': ['Topkapi LCCN', 'Vieux Serail Sebah', 'Topkapi Abdullah Freres'],
+    'kapalicarsi': ['Grand Bazar LCCN', 'Grand bazar Constantinople Sebah', 'Grand Bazaar Istanbul 19th century photograph', 'Kapali Carsi old photograph'],
+    'osm-w23236783': ['Galata LCCN tower', 'Tour de Galata Sebah', 'Galata tower Abdullah Freres', 'Galata Tower 19th century photograph'],
+    'yerebatan-sarnici': ['Yere Batan LCCN', 'Citerne Basilique Sebah', 'Basilica Cistern 19th century'],
+    'binbirdirek-sarnici': ['Binbirdirek', 'Mille et une colonnes Sebah'],
+    'misir-carsisi': ['Misir Carsisi old', 'Bazar Egyptien Sebah', 'Spice Bazaar 19th century'],
+    'yeni-cami': ['Yeni Cami LCCN', 'Yeni Djami Sebah', 'Yeni Valide Abdullah Freres', 'New Mosque Constantinople 19th century'],
+    'sultanahmet-meydani': ['Hippodrome LCCN Constantinople', 'Hippodrome Sebah', 'Obelisk Theodosius 19th century photograph'],
+    'osm-r7318154': ['Roumeli Hissar LCCN', 'Roumeli Hissar Sebah', 'Rumelihisari Abdullah Freres', 'Rumeli Hisari 19th century'],
+    'osm-w24826707': ['Dolma Bagtche LCCN', 'Dolma Bagtche Sebah', 'Dolmabahce Abdullah Freres', 'Dolmabahce 19th century photograph'],
+    'osm-w61736367': ['Beylerbey LCCN', 'Beylerbey Sebah', 'Beylerbeyi Abdullah Freres'],
+    'buyukcekmece-koprusu': ['Buyukcekmece', 'Buyuk Tchekmedje', 'Buyukcekmece bridge'],
+    'gaziantep-kalesi': ['Aintab', 'Gaziantep castle old', 'Antep 1900'],
+    'kucuk-ayasofya': ['Petite Ste Sophie', 'Little Hagia Sophia 19th century'],
+    'rustem-pasa-camii': ['Rustem Pacha', 'Rustem Pasha Mosque 19th century'],
 }
 
 TELIFSIZ = re.compile(r'public domain|pd-|cc0|no restrictions', re.I)
@@ -70,7 +70,7 @@ def main():
             try:
                 d = iste({
                     'action': 'query', 'generator': 'search', 'gsrsearch': a,
-                    'gsrnamespace': 6, 'gsrlimit': 12, 'prop': 'imageinfo',
+                    'gsrnamespace': 6, 'gsrlimit': 40, 'prop': 'imageinfo',
                     'iiprop': 'url|size|extmetadata', 'iiurlwidth': 900,
                 })
             except Exception as e:  # noqa: BLE001
@@ -101,6 +101,7 @@ def main():
                     'kaynak': temiz(m.get('Credit', {}).get('value', ''))[:200],
                 })
             time.sleep(1)
+        adaylar.sort(key=lambda a: ('LCCN' not in a['dosya'], 'Sebah' not in a['dosya'] and 'Abdullah' not in a['dosya']))
         adaylar = adaylar[:8]
         os.makedirs(os.path.join(CIKTI, yer), exist_ok=True)
         for i, a in enumerate(adaylar):
