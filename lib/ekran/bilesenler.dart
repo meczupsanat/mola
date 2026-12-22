@@ -343,6 +343,7 @@ class MolaAmblemi extends StatelessWidget {
       'MOLA',
       style: TextStyle(
         fontFamily: molaBaslikYazisi,
+        fontFamilyFallback: molaYaziYedegi,
         fontWeight: FontWeight.w700,
         fontSize: boyut,
         letterSpacing: boyut * 0.28,

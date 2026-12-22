@@ -45,6 +45,11 @@ String buyukHarf(String s) => s.replaceAll('i', 'İ').toUpperCase();
 /// Başlıklarda kullanılan zarif, tırnaklı yazı (Cormorant Garamond).
 const molaBaslikYazisi = 'Cormorant';
 
+/// Gövde yazısı: IBM Plex Sans. Arapçada hem başlık hem gövde aynı ailenin
+/// Arapçasıyla (IBM Plex Sans Arabic) görünür. İkisi de OFL lisanslı.
+const molaGovdeYazisi = 'IBMPlexSans';
+const molaYaziYedegi = ['IBMPlexSansArabic'];
+
 /// Harita karolarını gece zümrüdüne boyar: gri koyu harita yeşile,
 /// beyaz yazılar nane rengine döner.
 const ColorFilter zumrutFiltresi = ColorFilter.matrix(<double>[
@@ -68,10 +73,16 @@ ThemeData molaTemasi() {
         onSurface: MolaRenk.metin,
         surfaceContainerHighest: MolaRenk.yuzeyAcik,
       );
-  final temel = ThemeData(colorScheme: renkler, brightness: Brightness.dark);
+  final temel = ThemeData(
+    colorScheme: renkler,
+    brightness: Brightness.dark,
+    fontFamily: molaGovdeYazisi,
+    fontFamilyFallback: molaYaziYedegi,
+  );
   TextStyle? baslik(TextStyle? s, {FontWeight agirlik = FontWeight.w600}) =>
       s?.copyWith(
         fontFamily: molaBaslikYazisi,
+        fontFamilyFallback: molaYaziYedegi,
         fontWeight: agirlik,
         color: MolaRenk.metin,
       );

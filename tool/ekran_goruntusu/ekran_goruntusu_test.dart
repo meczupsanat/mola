@@ -98,6 +98,14 @@ void main() {
     ]);
     await yaziYukle('MaterialIcons', ['$k/MaterialIcons-Regular.otf']);
     await yaziYukle('Cormorant', ['assets/fonts/CormorantGaramond.ttf']);
+    await yaziYukle('IBMPlexSans', [
+      for (final w in ['Regular', 'Italic', 'Medium', 'SemiBold', 'Bold'])
+        'assets/fonts/IBMPlexSans-$w.ttf',
+    ]);
+    await yaziYukle('IBMPlexSansArabic', [
+      for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold'])
+        'assets/fonts/IBMPlexSansArabic-$w.ttf',
+    ]);
   });
 
   void telefon(WidgetTester t) {
