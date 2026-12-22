@@ -12,6 +12,10 @@ const _acikAlan = 'Açık alan, kapısı yok';
 
 const _google = 'Google Haritalar (wanderlog.com üzerinden)';
 
+const _osm = 'OpenStreetMap katkıcıları';
+
+const _tarih22 = '22 Aralık 2026';
+
 final Map<String, CalismaSaatleri> calismaSaatleri = {
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
   // turkishmuseums.com: yaz (haziran-ekim) 08.30-21.00, gişe 20.30.
@@ -534,5 +538,124 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     dogrulandi: '21 Aralık 2026',
     not: 'Çarşamba kapalı.',
     notEn: 'Closed on Wednesdays.',
+  ),
+  // MOLA noktaları (22 Aralık 2026). Beltur ve İBB tesis sayfaları buradan
+  // açılmadı; saatler Google Haritalar ya da OpenStreetMap kaydından.
+  // Her gün 08.00-19.30.
+  'kurukahveci-mehmet-efendi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:30')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // Her gün 08.00-24.00.
+  'vefa-bozacisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // Beyti (Florya): pazartesi kapalı, öbür günler 11.30-23.30.
+  'osm-w276462508': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:30', '23:30')], kapaliGunler: {1}),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // Her gün 07.30-19.30.
+  'katmerci-zekeriya-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:30', '19:30')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // İsmet Baba (Kuzguncuk): her gün 12.00-24.00.
+  'osm-n3194787808': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // Her gün 09.00-24.00.
+  'cigerci-mustafa-kalealti': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih22,
+  ),
+  // Viktor Levi Şarap Evi: her gün 11.00-02.00.
+  'osm-n2433671856': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:00', '02:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Koço: her gün 12.00-24.00.
+  'osm-n12710222661': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '00:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // İBB Altınboynuz Sosyal Tesisi: her gün 08.30-23.00.
+  'osm-w1098835407': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Çatladıkapı Sosyal Tesisleri: her gün 08.30-22.00.
+  'osm-n5244801831': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '22:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Cihangir Sosyal Tesisleri: her gün 08.30-23.00.
+  'osm-n6731291717': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Beltur Beyaz Köşk (Emirgan): her gün 09.00-23.00.
+  'osm-w498879777': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '23:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Beltur Sarı Köşk (Emirgan): her gün 09.00-22.00.
+  'osm-n4494008806': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Kale Cafe Çay Bahçesi: her gün 06.00-01.00.
+  'osm-n7537267797': CalismaSaatleri(
+    kis: herGun([Aralik.saat('06:00', '01:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Beltur Restaurant: her gün 12.00-22.00.
+  'osm-w880806758': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '22:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Beltur Kafe: her gün 07.00-22.00.
+  'osm-w1238282129': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '22:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+  ),
+  // Beltur: pazartesi kapalı, öbür günler 10.00-22.00.
+  'osm-w1256603244': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '22:00')], kapaliGunler: {1}),
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // Beltur Cafe: pazartesi-cumartesi 08.00-20.00, pazar 11.00-19.00.
+  'osm-w1293290897': CalismaSaatleri(
+    kis: {
+      for (var g = 1; g <= 6; g++) g: [Aralik.saat('08:00', '20:00')],
+      7: [Aralik.saat('11:00', '19:00')],
+    },
+    kaynak: _osm,
+    dogrulandi: _tarih22,
+    not: 'Pazar 11.00-19.00.',
+    notEn: 'Sunday 11:00-19:00.',
   ),
 };
