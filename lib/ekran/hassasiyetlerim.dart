@@ -85,6 +85,25 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                   ),
                 ),
                 const SizedBox(height: 10),
+                Text(dil('Yürüyüş', 'Walking'), style: yazi.titleMedium),
+                SwitchListTile(
+                  key: const ValueKey('yokussuz'),
+                  contentPadding: EdgeInsets.zero,
+                  value: listelerim.yokussuz,
+                  onChanged: listelerim.yokussuzDegistir,
+                  title: Text(dil('Yokuşlardan kaçın', 'Avoid steep hills')),
+                  subtitle: Text(
+                    dil(
+                      'Yol tarifinde birkaç yol arasından en az tırmanılanı '
+                          'seçerim; çok uzarsa kısa yolda kalırım.',
+                      'I pick the route with the least climbing among a '
+                          'few options; if it gets much longer I keep the '
+                          'short one.',
+                    ),
+                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Text(dil('Alerjenler', 'Allergens'), style: yazi.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(

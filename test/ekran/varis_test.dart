@@ -38,7 +38,7 @@ class SahteHaritaDevri implements HaritaDevri {
 }
 
 /// Yolu üniversiteden Zincirli Bedesten'in önünden geçirerek kaleye çizer.
-class BedestendenGecenYol implements YolServisi {
+class BedestendenGecenYol extends YolServisi {
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
 

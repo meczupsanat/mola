@@ -58,7 +58,7 @@ const _kale = LatLng(37.0662, 37.3832);
 
 /// Ekran görüntüsü için elle çizilmiş örnek yol; gerçek yol cihazda
 /// Mapbox'tan gelir.
-class _OrnekYolServisi implements YolServisi {
+class _OrnekYolServisi extends YolServisi {
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => const [
     Adres(

@@ -1,0 +1,55 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:mola/dil.dart';
+import 'package:mola/servis/mesafe.dart';
+import 'package:mola/servis/yokus.dart';
+
+void main() {
+  setUp(() => dilAyari.value = Dil.tr);
+
+  // Kuzeye doğru 1 km'lik düz bir hat.
+  final yol = [const LatLng(41.0, 29.0), const LatLng(41.009, 29.0)];
+
+  test('yol eşit aralıklı noktalara bölünür, en çok 100 nokta', () {
+    final o = yoluOrnekle(yol);
+    expect(o.first, yol.first);
+    expect(o.last, yol.last);
+    expect(o.length, inInclusiveRange(20, 100));
+    final uzun = yoluOrnekle([
+      const LatLng(41.0, 29.0),
+      const LatLng(41.1, 29.0),
+    ]);
+    expect(uzun.length, lessThanOrEqualTo(100));
+  });
+
+  test('düz yol düz sayılır', () {
+    final o = yoluOrnekle(yol);
+    final oz = yokusOzeti(o, [for (final _ in o) 20.0]);
+    expect(oz.duzMu, isTrue);
+    expect(oz.yazi, 'Yokuşsuz, düz bir yol');
+  });
+
+  test('dik yokuş ölçülür', () {
+    final o = yoluOrnekle(yol);
+    // İlk 300 metrede %12 tırmanış, sonra düz.
+    var toplam = 0.0;
+    final h = <double>[];
+    for (var i = 0; i < o.length; i++) {
+      if (i > 0) toplam += metreArasi(o[i - 1], o[i]);
+      h.add(toplam <= 300 ? toplam * 0.12 : 36);
+    }
+    final oz = yokusOzeti(o, h);
+    expect(oz.duzMu, isFalse);
+    expect(oz.dikYokusMetre, closeTo(300, 60));
+    expect(oz.enDikEgim, closeTo(12, 1));
+    expect(oz.tirmanis, closeTo(36, 3));
+    expect(oz.yazi, contains('dik yokuş'));
+  });
+
+  test('en az yokuşlu yol seçilir, çok uzunsa seçilmez', () {
+    const dik = YokusOzeti(tirmanis: 40, dikYokusMetre: 300, enDikEgim: 12);
+    const duz = YokusOzeti(tirmanis: 5, dikYokusMetre: 0, enDikEgim: 2);
+    expect(enAzYokuslu([(1000, dik), (1200, duz)]), 1);
+    expect(enAzYokuslu([(1000, dik), (1600, duz)]), 0);
+  });
+}

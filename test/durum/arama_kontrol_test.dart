@@ -4,7 +4,7 @@ import 'package:mola/durum/arama_kontrol.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
-class _SayanServis implements YolServisi {
+class _SayanServis extends YolServisi {
   final sorgular = <String>[];
 
   @override

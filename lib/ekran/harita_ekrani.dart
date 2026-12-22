@@ -43,6 +43,7 @@ import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/pin_fotolari.dart';
+import '../servis/yokus.dart';
 import '../veri/semtler.dart';
 import '../veri/yemek_turleri.dart';
 import '../servis/mesafe.dart';
@@ -142,6 +143,7 @@ class HaritaEkrani extends StatefulWidget {
     this.karoGoster = true,
     this.canli = true,
     this.yolServisi,
+    this.yukseklikServisi,
     this.haritaDevri,
     this.puanlar,
     this.esitleyici,
@@ -211,6 +213,9 @@ class HaritaEkrani extends StatefulWidget {
   /// Adres arama ve yol tarifi; boşsa (anahtar yoksa) arama yalnız MOLA
   /// yerlerinde yapılır ve rota düz çizgi olarak çizilir.
   final YolServisi? yolServisi;
+
+  /// Yürüyüş yolunun yokuşunu ölçer; boşsa yokuş gösterilmez.
+  final YukseklikServisi? yukseklikServisi;
 
   final List<Mekan> mekanlar;
   final KonumKaynagi konumKaynagi;
@@ -344,7 +349,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   late final KesifIzi _kesif = widget.kesifIzi ?? KesifIzi();
 
   /// Rota ve sesli tarifin durumu.
-  late final RotaKontrol _rota = RotaKontrol(servis: widget.yolServisi);
+  late final RotaKontrol _rota = RotaKontrol(
+    servis: widget.yolServisi,
+    yukseklik: widget.yukseklikServisi,
+    yokussuzMu: () => widget.listelerim.yokussuz,
+  );
 
   /// Adres arama ve seçilen adres.
   late final AramaKontrol _aramaKontrol = AramaKontrol(

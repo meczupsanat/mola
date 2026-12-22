@@ -143,6 +143,17 @@ class Listelerim extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _yokussuz = false;
+
+  /// "Yokuşlardan kaçın": yürüyüş yolu en az tırmanılandan seçilir.
+  bool get yokussuz => _yokussuz;
+
+  void yokussuzDegistir(bool v) {
+    if (_yokussuz == v) return;
+    _yokussuz = v;
+    notifyListeners();
+  }
+
   /// "Alkol servis edilen yerleri önerme".
   bool get alkolsuz => _alkolsuz;
 
@@ -207,6 +218,9 @@ class Listelerim extends ChangeNotifier {
     if ((okunan['alkolsuz'] ?? const <String>[]).contains('evet')) {
       _alkolsuz = true;
     }
+    if ((okunan['yokussuz'] ?? const <String>[]).contains('evet')) {
+      _yokussuz = true;
+    }
     _radar.removeAll(_istenmeyen);
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
@@ -245,6 +259,7 @@ class Listelerim extends ChangeNotifier {
     d.yaz('hassasiyet', [for (final a in _hassasiyet) a.name]..sort());
     d.yaz('beslenme', [?_beslenme?.name]);
     d.yaz('alkolsuz', [if (_alkolsuz) 'evet']);
+    d.yaz('yokussuz', [if (_yokussuz) 'evet']);
   }
 
   @override

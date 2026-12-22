@@ -62,7 +62,7 @@ Future<void> yereDokun(WidgetTester tester, String id) async {
   fail('$id için panel açılmadı');
 }
 
-class SahteYolServisi implements YolServisi {
+class SahteYolServisi extends YolServisi {
   final istenenler = <UlasimTuru>[];
 
   @override

@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
 import 'yol_tarifi.dart';
+import 'yokus.dart';
 
 /// Adres aramasında bulunan bir yer (sokak, semt, kurum...).
 class Adres {
@@ -61,7 +62,19 @@ class Yol {
     required this.metre,
     required this.saniye,
     this.adimlar = const [],
+    this.yokus,
   });
+
+  /// Yürüyüş yolunun yokuş özeti; ölçülemediyse boş.
+  final YokusOzeti? yokus;
+
+  Yol yokusla(YokusOzeti? o) => Yol(
+    noktalar: noktalar,
+    metre: metre,
+    saniye: saniye,
+    adimlar: adimlar,
+    yokus: o,
+  );
 
   /// Dönüş dönüş yol tarifi; servis vermediyse boştur.
   final List<YolAdimi> adimlar;
@@ -81,11 +94,17 @@ abstract class YolServisi {
 
   /// Yol bulunamazsa boş döner; ekran düz çizgiye geri düşer.
   Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur);
+
+  /// Seçenekli yollar (ilk en iyisi). Servis seçenek vermiyorsa tek yol.
+  Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    final y = await yolBul(a, b, tur);
+    return y == null ? const [] : [y];
+  }
 }
 
 /// Mapbox'ın arama ve yol tarifi servisleri. Anahtar derlemede verilir
 /// (GitHub'daki MAPBOX_TOKEN gizli değeri); koda yazılmaz.
-class MapboxYolServisi implements YolServisi {
+class MapboxYolServisi extends YolServisi {
   MapboxYolServisi(this.anahtar, {http.Client? istemci})
     : _istemci = istemci ?? http.Client();
 
@@ -130,6 +149,20 @@ class MapboxYolServisi implements YolServisi {
 
   @override
   Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    final y = await _yollar(a, b, tur, alternatif: false);
+    return y.isEmpty ? null : y.first;
+  }
+
+  @override
+  Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) =>
+      _yollar(a, b, tur, alternatif: true);
+
+  Future<List<Yol>> _yollar(
+    LatLng a,
+    LatLng b,
+    UlasimTuru tur, {
+    required bool alternatif,
+  }) async {
     final adres = Uri.https(
       'api.mapbox.com',
       '/directions/v5/mapbox/${tur.mapboxAdi}/'
@@ -138,23 +171,27 @@ class MapboxYolServisi implements YolServisi {
         'geometries': 'geojson',
         'overview': 'full',
         'steps': 'true',
+        if (alternatif) 'alternatives': 'true',
         'language': arapcaMi ? 'ar' : (ingilizceMi ? 'en' : 'tr'),
         'access_token': anahtar,
       },
     );
     try {
       final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
-      if (c.statusCode != 200) return null;
-      final yol = yoluOku(utf8.decode(c.bodyBytes));
-      if (yol == null || tur.sureCarpani == 1) return yol;
-      return Yol(
-        noktalar: yol.noktalar,
-        metre: yol.metre,
-        saniye: yol.saniye * tur.sureCarpani,
-        adimlar: yol.adimlar,
-      );
+      if (c.statusCode != 200) return const [];
+      final yollar = yollariOku(utf8.decode(c.bodyBytes));
+      if (tur.sureCarpani == 1) return yollar;
+      return [
+        for (final yol in yollar)
+          Yol(
+            noktalar: yol.noktalar,
+            metre: yol.metre,
+            saniye: yol.saniye * tur.sureCarpani,
+            adimlar: yol.adimlar,
+          ),
+      ];
     } catch (_) {
-      return null;
+      return const [];
     }
   }
 }
@@ -183,13 +220,23 @@ List<Adres> adresleriOku(String govde) {
   return sonuc;
 }
 
-/// Mapbox Directions v5 yanıtını okur.
+/// Mapbox Directions v5 yanıtını okur (ilk yol).
 Yol? yoluOku(String govde) {
+  final y = yollariOku(govde);
+  return y.isEmpty ? null : y.first;
+}
+
+/// Mapbox Directions v5 yanıtındaki bütün yollar.
+List<Yol> yollariOku(String govde) {
   final veri = jsonDecode(govde);
-  if (veri is! Map || veri['routes'] is! List) return null;
-  final yollar = veri['routes'] as List;
-  if (yollar.isEmpty || yollar.first is! Map) return null;
-  final y = yollar.first as Map;
+  if (veri is! Map || veri['routes'] is! List) return const [];
+  return [
+    for (final y in veri['routes'] as List)
+      if (y is Map) ?_yolOku(y),
+  ];
+}
+
+Yol? _yolOku(Map y) {
   final geo = y['geometry'];
   if (geo is! Map || geo['coordinates'] is! List) return null;
   final noktalar = [

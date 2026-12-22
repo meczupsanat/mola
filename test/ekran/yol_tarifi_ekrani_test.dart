@@ -27,7 +27,7 @@ LatLng arasi(LatLng a, LatLng b, double oran) => LatLng(
 );
 
 /// Üniversiteden Zincirli Bedesten'in önünde sola dönerek kaleye giden yol.
-class DonusluYol implements YolServisi {
+class DonusluYol extends YolServisi {
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
 

@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/durum/rota_kontrol.dart';
+import 'package:mola/servis/yokus.dart';
 import 'package:mola/servis/yol_servisi.dart';
 
-class _BekleyenYol implements YolServisi {
+class _BekleyenYol extends YolServisi {
   final istekler = <Completer<Yol?>>[];
 
   @override
@@ -17,6 +18,32 @@ class _BekleyenYol implements YolServisi {
     istekler.add(c);
     return c.future;
   }
+}
+
+/// İki yol verir: ilki kısa ama yokuşlu (doğuya), ikincisi biraz uzun düz.
+class _IkiYol extends YolServisi {
+  _IkiYol(this.dik, this.duz);
+  final Yol dik, duz;
+
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async => dik;
+
+  @override
+  Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async => [
+    dik,
+    duz,
+  ];
+}
+
+/// Doğuya gidildikçe yükselen arazi: boylamla artan yükseklik.
+class _EgimliArazi implements YukseklikServisi {
+  @override
+  Future<List<double>?> yukseklikler(List<LatLng> n) async => [
+    for (final x in n) (x.longitude - 37.38) * 12000,
+  ];
 }
 
 void main() {
@@ -79,5 +106,46 @@ void main() {
     rota.dispose();
     servis.istekler.single.complete(yol);
     expect(await g, isNull);
+  });
+
+  group('yokuş', () {
+    const bas = LatLng(37.0600, 37.3800);
+    const son = LatLng(37.0600, 37.3840);
+    const dik = Yol(noktalar: [bas, son], metre: 360, saniye: 300);
+    const duz = Yol(
+      noktalar: [bas, LatLng(37.0630, 37.3800), LatLng(37.0630, 37.3801)],
+      metre: 420,
+      saniye: 360,
+    );
+
+    test('yürüyüş yolunun yokuşu ölçülür', () async {
+      final rota = RotaKontrol(
+        servis: _IkiYol(dik, duz),
+        yukseklik: _EgimliArazi(),
+      );
+      final y = await rota.basla(
+        const RotaHedefi(ad: 'Tepe', konum: son),
+        baslangic: bas,
+        uzun: false,
+      );
+      expect(y?.yokus, isNotNull);
+      expect(y!.yokus!.duzMu, isFalse);
+      expect(rota.yol?.yokus, isNotNull);
+    });
+
+    test('Yokuşlardan kaçın seçiliyse düz yol seçilir', () async {
+      final rota = RotaKontrol(
+        servis: _IkiYol(dik, duz),
+        yukseklik: _EgimliArazi(),
+        yokussuzMu: () => true,
+      );
+      final y = await rota.basla(
+        const RotaHedefi(ad: 'Tepe', konum: son),
+        baslangic: bas,
+        uzun: false,
+      );
+      expect(y?.metre, 420);
+      expect(y?.yokus?.duzMu, isTrue);
+    });
   });
 }

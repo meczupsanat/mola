@@ -34,6 +34,7 @@ import 'dil.dart';
 import 'veri/muzekart.dart';
 import 'servis/hareket_algilayici.dart';
 import 'servis/arka_plan_ses.dart';
+import 'servis/yokus.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -168,6 +169,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   bool? _tanitimGoruldu;
   late final _karsilama = Karsilama(depo: widget.karsilamaDeposu);
   late final _yolServisi = widget.yolServisi ?? MapboxYolServisi.varsa();
+  late final _yukseklik = OpenMeteoYukseklik();
   late final HavaServisi _havaServisi =
       widget.havaServisi ?? OpenMeteoHavaServisi();
 
@@ -258,6 +260,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           karoGoster: widget.karoGoster,
           canli: widget.karoGoster,
           yolServisi: _yolServisi,
+          yukseklikServisi: widget.karoGoster ? _yukseklik : null,
           havaServisi: _havaServisi,
           haritaDevri: widget.haritaDevri,
           seslendirici: widget.seslendirici,

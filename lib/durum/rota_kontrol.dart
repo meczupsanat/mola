@@ -5,6 +5,7 @@ import '../dil.dart';
 import '../servis/mesafe.dart';
 import '../servis/yol_servisi.dart';
 import '../servis/yol_tarifi.dart';
+import '../servis/yokus.dart';
 
 /// Yol tarifinin gideceği yer: bir MOLA yeri ya da aranan bir adres.
 class RotaHedefi {
@@ -37,9 +38,16 @@ class TarifAdimi {
 /// türü ve tarifin ilerleyişi burada tutulur. Kamera, ses ve kartlar ekranda
 /// kalır; ekran bu nesneyi dinler.
 class RotaKontrol extends ChangeNotifier {
-  RotaKontrol({this.servis});
+  RotaKontrol({this.servis, this.yukseklik, this.yokussuzMu});
 
   final YolServisi? servis;
+
+  /// Yürüyüş yolunun yokuşunu ölçmek için; yoksa yokuş bilinmez.
+  final YukseklikServisi? yukseklik;
+
+  /// "Yokuşlardan kaçın" seçili mi? Seçiliyse seçenekli yollar arasından
+  /// en az tırmanılanı seçilir.
+  final bool Function()? yokussuzMu;
 
   bool _kapandi = false;
 
@@ -87,13 +95,50 @@ class RotaKontrol extends ChangeNotifier {
     notifyListeners();
     if (uzun || s == null || baslangic == null) return null;
     final istenen = ulasim;
-    final bulunan = await s.yolBul(baslangic, yeni.konum, istenen);
+    final y = yukseklik;
+    final yokussuz =
+        istenen == UlasimTuru.yuruyus && (yokussuzMu?.call() ?? false);
+    Yol? bulunan;
+    if (yokussuz && y != null) {
+      bulunan = await _enAzYokusluYol(s, y, baslangic, yeni.konum);
+    } else {
+      bulunan = await s.yolBul(baslangic, yeni.konum, istenen);
+    }
     if (_kapandi || hedef != yeni || ulasim != istenen) return null;
     yol = bulunan;
     araniyor = false;
     if (tarif != null && bulunan != null) tarif = YolTarifi(bulunan.adimlar);
     notifyListeners();
+    // Yokuş ayrıca ölçülür; ekran yolu beklemeden gösterir.
+    if (bulunan != null &&
+        bulunan.yokus == null &&
+        y != null &&
+        istenen == UlasimTuru.yuruyus) {
+      final o = await yokusOlc(y, bulunan);
+      if (_kapandi || yol != bulunan || o == null) return bulunan;
+      yol = bulunan.yokusla(o);
+      notifyListeners();
+      return yol;
+    }
     return bulunan;
+  }
+
+  Future<Yol?> _enAzYokusluYol(
+    YolServisi s,
+    YukseklikServisi y,
+    LatLng a,
+    LatLng b,
+  ) async {
+    final yollar = await s.yollarBul(a, b, UlasimTuru.yuruyus);
+    if (yollar.isEmpty) return null;
+    final olculen = <Yol>[];
+    for (final yol in yollar.take(3)) {
+      final o = await yokusOlc(y, yol);
+      if (o != null) olculen.add(yol.yokusla(o));
+    }
+    if (olculen.isEmpty) return yollar.first;
+    final i = enAzYokuslu([for (final x in olculen) (x.metre, x.yokus!)]);
+    return olculen[i < 0 ? 0 : i];
   }
 
   /// Hedefi ve yolu bırakır; tarif ve varış durumuna dokunmaz.
@@ -178,4 +223,13 @@ class RotaKontrol extends ChangeNotifier {
     notifyListeners();
     return TarifAdimi(soz: soz);
   }
+}
+
+/// Yolun yokuşunu ölçer; servis cevap vermezse boş döner.
+Future<YokusOzeti?> yokusOlc(YukseklikServisi y, Yol yol) async {
+  final ornek = yoluOrnekle(yol.noktalar);
+  if (ornek.length < 2) return null;
+  final h = await y.yukseklikler(ornek);
+  if (h == null) return null;
+  return yokusOzeti(ornek, h);
 }

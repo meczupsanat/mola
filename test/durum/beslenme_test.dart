@@ -10,10 +10,7 @@ void main() {
     expect(l.hassasiyetler, contains(Alerjen.et));
     expect(l.seciliAlerjenler, isEmpty);
     // Löküs Ciğer: yalnız ciğer kebabı biliniyor, et içerir.
-    expect(
-      mekanUyumu('lokus-ciger', l.hassasiyetler),
-      MekanUyumu.hepsiIcerir,
-    );
+    expect(mekanUyumu('lokus-ciger', l.hassasiyetler), MekanUyumu.hepsiIcerir);
     // Firik: bey kebabı ve humus; humus vejetaryene uyar.
     expect(
       mekanUyumu('firik-by-acioglu', l.hassasiyetler),

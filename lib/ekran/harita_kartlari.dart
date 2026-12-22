@@ -246,6 +246,36 @@ class _RotaKarti extends StatelessWidget {
                       key: const ValueKey('rota-bilgi'),
                       style: const TextStyle(color: MolaRenk.metinIkincil),
                     ),
+                    if (y?.yokus case final yk?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(
+                          children: [
+                            Icon(
+                              yk.duzMu
+                                  ? Icons.trending_flat
+                                  : Icons.trending_up,
+                              size: 16,
+                              color: yk.duzMu
+                                  ? MolaRenk.zumrut
+                                  : MolaRenk.bakir,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                yk.yazi,
+                                key: const ValueKey('rota-yokus'),
+                                style: TextStyle(
+                                  color: yk.duzMu
+                                      ? MolaRenk.zumrut
+                                      : MolaRenk.bakir,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),
