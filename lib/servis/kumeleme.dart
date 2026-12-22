@@ -65,3 +65,108 @@ List<Kume<T>> kumele<T>(
   }
   return kumeler;
 }
+
+/// Haritanın hangi ölçekte nasıl toplandığı.
+enum GrupOlcegi {
+  /// Şehir ölçeği: yerler ilçelerine göre toplanır.
+  ilce,
+
+  /// Semt ölçeği: yerler mahallelerine göre toplanır.
+  mahalle,
+
+  /// Sokak ölçeği: yerler tek tek görünür, yalnız üst üste binenler birleşir.
+  tek,
+}
+
+GrupOlcegi grupOlcegi(double yakinlik) {
+  if (yakinlik < 13) return GrupOlcegi.ilce;
+  if (yakinlik < 15) return GrupOlcegi.mahalle;
+  return GrupOlcegi.tek;
+}
+
+/// Yerleri uzaktayken ilçelerine, biraz yaklaşınca mahallelerine göre
+/// toplar; yakından bakarken [kumele] gibi tek tek bırakır.
+///
+/// [ogeler] önem sırasıyla verilmeli; her grubun pininde en değerli yer
+/// durur. Kalabalık bir grubun ikinci değerli yeri de, ilkinden yeterince
+/// uzaksa, kendi başına görünür kalır. Semti bilinmeyen yerler ekrandaki
+/// yakınlıklarına göre toplanır. Sonunda üst üste binen grup pinleri de
+/// birleşir; ekranda okunmayan pin kalmaz.
+List<Kume<T>> semtleKumele<T>(
+  List<T> ogeler,
+  LatLng Function(T) konum,
+  (String?, String?)? Function(T) semt, {
+  required double yakinlik,
+  double pikselEsigi = 40,
+  int ikinciIcinEnAz = 6,
+}) {
+  final olcek = grupOlcegi(yakinlik);
+  if (olcek == GrupOlcegi.tek) {
+    return kumele(ogeler, konum, yakinlik: yakinlik, pikselEsigi: pikselEsigi);
+  }
+  final sira = <T, int>{};
+  for (var i = 0; i < ogeler.length; i++) {
+    sira[ogeler[i]] = i;
+  }
+  final gruplar = <String, List<T>>{};
+  final sahipsiz = <T>[];
+  for (final o in ogeler) {
+    final s = semt(o);
+    final ilce = s?.$2;
+    if (ilce == null) {
+      sahipsiz.add(o);
+      continue;
+    }
+    final anahtar = olcek == GrupOlcegi.ilce ? ilce : '$ilce|${s?.$1 ?? '-'}';
+    (gruplar[anahtar] ??= []).add(o);
+  }
+
+  const mesafe = Distance();
+  double piksel(T a, T b) {
+    final ka = konum(a);
+    return mesafe(ka, konum(b)) / pikselBasinaMetre(ka.latitude, yakinlik);
+  }
+
+  final adaylar = <Kume<T>>[];
+  for (final uyeler in gruplar.values) {
+    final bas = uyeler.first;
+    if (uyeler.length >= ikinciIcinEnAz) {
+      final ikinci = uyeler[1];
+      if (piksel(bas, ikinci) > pikselEsigi * 2) {
+        adaylar.add(
+          Kume(bas, [
+            for (final u in uyeler)
+              if (u != ikinci) u,
+          ]),
+        );
+        adaylar.add(Kume(ikinci, [ikinci]));
+        continue;
+      }
+    }
+    adaylar.add(Kume(bas, [...uyeler]));
+  }
+  adaylar.addAll(
+    kumele(sahipsiz, konum, yakinlik: yakinlik, pikselEsigi: pikselEsigi),
+  );
+  adaylar.sort((a, b) => sira[a.bas]!.compareTo(sira[b.bas]!));
+
+  // Üst üste binen pinler birleşir; daha değerli olan baş kalır.
+  final sonuc = <Kume<T>>[];
+  for (final k in adaylar) {
+    Kume<T>? komsu;
+    for (final s in sonuc) {
+      if (piksel(s.bas, k.bas) < pikselEsigi * 0.8) {
+        komsu = s;
+        break;
+      }
+    }
+    if (komsu == null) {
+      sonuc.add(Kume(k.bas, [...k.uyeler]));
+    } else {
+      komsu.uyeler
+        ..addAll(k.uyeler)
+        ..sort((a, b) => sira[a]!.compareTo(sira[b]!));
+    }
+  }
+  return sonuc;
+}

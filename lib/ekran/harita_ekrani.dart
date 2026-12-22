@@ -4,6 +4,7 @@ import '../servis/saat.dart';
 import '../veri/hazir_rotalar.dart';
 
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -41,6 +42,8 @@ import 'hassasiyetlerim.dart';
 import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
+import '../servis/pin_fotolari.dart';
+import '../veri/semtler.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../servis/yol_servisi.dart';
@@ -439,12 +442,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Seçili yer ve yüksek puanlı yerler önce gelir; küme başı olurlar.
   List<Kume<YakinMekan>> _kumeler(List<YakinMekan> liste) {
+    final l = widget.listelerim;
     int agirlik(YakinMekan y) =>
-        (y.mekan.id == _seciliId ? 100 : 0) + (y.mekan.puan?.toplam ?? 0);
+        (y.mekan.id == _seciliId ? 100 : 0) +
+        (l.favorideMi(y.mekan.id) ? 50 : 0) +
+        (l.radardaMi(y.mekan.id) ? 40 : 0) +
+        (y.mekan.puan?.toplam ?? 0);
     final sirali = [...liste]..sort((a, b) => agirlik(b).compareTo(agirlik(a)));
-    final kumeler = kumele<YakinMekan>(
+    // Uzaktayken ilçe, biraz yaklaşınca mahalle grupları; yakında tek tek.
+    final kumeler = semtleKumele<YakinMekan>(
       sirali,
       (y) => y.mekan.konum,
+      (y) => yerSemtleri[y.mekan.id],
       yakinlik: _yakinlik,
       // Uzaktayken gruplar büyür: ekranda daha az, daha okunur pin kalır,
       // harita da daha az şey çizer.
@@ -452,6 +461,24 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
     // Önemli olan en üstte çizilsin diye ters sırada döner.
     return kumeler.reversed.toList();
+  }
+
+  /// Pindeki yerin fotoğrafı; henüz yoksa istenir, gelince pin yenilenir.
+  ui.Image? _pinFotosu(Mekan m) {
+    final f = PinFotolari.ortak.resim(m.id);
+    if (f == null) PinFotolari.ortak.iste(m);
+    return f;
+  }
+
+  Timer? _fotoZamanlayici;
+
+  /// Fotoğraflar birer birer gelir; ekran her biri için ayrı ayrı değil,
+  /// kısa bir aralıkla toplu yenilenir.
+  void _fotoGeldi() {
+    _fotoZamanlayici ??= Timer(const Duration(milliseconds: 400), () {
+      _fotoZamanlayici = null;
+      if (mounted) setState(() {});
+    });
   }
 
   void _kumeyeDokunuldu(Kume<YakinMekan> k) {
@@ -487,6 +514,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   void initState() {
     super.initState();
+    PinFotolari.ortak.addListener(_fotoGeldi);
     uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
     _aramaOdak.addListener(() {
@@ -2555,6 +2583,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   @override
   void dispose() {
+    PinFotolari.ortak.removeListener(_fotoGeldi);
+    _fotoZamanlayici?.cancel();
     unawaited(_kesif.kaydet());
     _aramaKontrol
       ..removeListener(_kontrolDegisti)
@@ -2616,6 +2646,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               simge: mekanSimgesi(k.bas.mekan),
               secili: _seciliId == k.bas.mekan.id,
               adet: k.uyeler.length,
+              foto: _pinFotosu(k.bas.mekan),
+              fotoId: k.bas.mekan.id,
             ),
           ),
         ),
@@ -2882,6 +2914,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                           secili: _seciliId == k.bas.mekan.id,
                                           adet: k.uyeler.length,
                                           simge: mekanSimgesi(k.bas.mekan),
+                                          foto: _pinFotosu(k.bas.mekan),
                                         ),
                                       ),
                                       // Kümedeki öbür yerler için görünmez işaret;

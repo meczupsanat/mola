@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
@@ -138,9 +139,13 @@ class MolaPini extends StatelessWidget {
     this.secili = false,
     this.adet = 1,
     this.simge,
+    this.foto,
   });
 
   final MekanTuru tur;
+
+  /// Yerin küçük fotoğrafı; varsa simgenin yerine görünür.
+  final ui.Image? foto;
 
   /// Yerin kendi simgesi ([mekanSimgesi]); boşsa tür simgesi.
   final IconData? simge;
@@ -165,8 +170,8 @@ class MolaPini extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: 38,
-                  height: 38,
+                  width: foto != null ? 52 : 38,
+                  height: foto != null ? 52 : 38,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: MolaRenk.zemin,
@@ -180,19 +185,36 @@ class MolaPini extends StatelessWidget {
                     ],
                   ),
                   child: Center(
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: renk,
-                      ),
-                      child: Icon(
-                        simge ?? turIkonu(tur),
-                        size: 16,
-                        color: MolaRenk.zemin,
-                      ),
-                    ),
+                    child: foto != null
+                        ? Container(
+                            width: 44,
+                            height: 44,
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: renk,
+                            ),
+                            child: ClipOval(
+                              child: RawImage(
+                                key: const ValueKey('pin-foto'),
+                                image: foto,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          )
+                        : Container(
+                            width: 28,
+                            height: 28,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: renk,
+                            ),
+                            child: Icon(
+                              simge ?? turIkonu(tur),
+                              size: 16,
+                              color: MolaRenk.zemin,
+                            ),
+                          ),
                   ),
                 ),
                 if (adet > 1)
@@ -606,31 +628,49 @@ class MekanFotografKutusu extends StatelessWidget {
     this.yedek = const SizedBox.shrink(),
     this.dolgu = false,
     this.yukseklik = 170,
+    this.kunyeUstte = false,
   });
 
   final Mekan mekan;
   final Widget yedek;
 
+  /// Fotoğrafın kaynağı üstte yazar; alt kısım başka yazıya kalır.
+  final bool kunyeUstte;
+
   /// Üst alanın tamamını kaplar (detay ekranının başlığı gibi).
   final bool dolgu;
   final double yukseklik;
 
+  /// Önizleme görüntüleri için: ağa çıkmadan gösterilecek fotoğraf.
+  @visibleForTesting
+  static MekanFotografi? onizlemeFotografi;
+  @visibleForTesting
+  static ImageProvider? onizlemeResmi;
+
   @override
   Widget build(BuildContext context) {
+    final onizleme = onizlemeFotografi;
     final servis = FotoServisi.ortak;
-    if (!servis.varMi(mekan)) return yedek;
+    // İşletmelerin fotoğrafı izinleri olmadan gösterilmez.
+    if (mekan.tur.isletmeMi) return yedek;
+    if (onizleme == null && !servis.varMi(mekan)) return yedek;
     return FutureBuilder<MekanFotografi?>(
-      future: servis.getir(mekan),
+      future: onizleme != null ? Future.value(onizleme) : servis.getir(mekan),
+      initialData: onizleme,
       builder: (context, durum) {
         final foto = durum.data;
         if (foto == null) return yedek;
-        final resim = Image.network(
-          foto.adres,
+        final resim = Image(
+          image:
+              onizlemeResmi ??
+              NetworkImage(
+                foto.adres,
+                headers: const {'User-Agent': wikimediaKimligi},
+              ),
           fit: BoxFit.cover,
           width: double.infinity,
           height: dolgu ? double.infinity : yukseklik,
           semanticLabel: mekan.ad,
-          headers: const {'User-Agent': wikimediaKimligi},
           frameBuilder: (context, child, kare, hemen) => AnimatedOpacity(
             opacity: kare == null ? 0 : 1,
             duration: const Duration(milliseconds: 400),
@@ -640,7 +680,8 @@ class MekanFotografKutusu extends StatelessWidget {
         );
         final kunye = Positioned(
           right: 8,
-          bottom: 6,
+          bottom: kunyeUstte ? null : 6,
+          top: kunyeUstte ? 6 : null,
           left: 8,
           child: Text(
             foto.kunye,

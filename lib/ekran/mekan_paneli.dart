@@ -29,8 +29,8 @@ Future<void> mekanPaneliAc(
     context,
     builder: (_) => DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.46,
-      minChildSize: 0.25,
+      initialChildSize: 0.4,
+      minChildSize: 0.2,
       maxChildSize: 1,
       builder: (ctx, kaydirma) => MekanPaneli(
         mekan: mekan,
@@ -114,127 +114,177 @@ class MekanPaneli extends StatelessWidget {
         final radar = listelerim.radardaMi(mekan.id);
         final ugradi = listelerim.ugradiMi(mekan.id);
         final favori = listelerim.favorideMi(mekan.id);
-        return Stack(
+        return ListView(
+          controller: kaydirma,
+          padding: const EdgeInsets.only(bottom: 28),
           children: [
-            // Kartın üstünde soluk yıldız deseni ve sol üstten bakır ışık;
-            // aşağı doğru zemine karışır.
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              height: 220,
-              child: IgnorePointer(
-                child: ShaderMask(
-                  blendMode: BlendMode.dstIn,
-                  shaderCallback: (r) => const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
-                  ).createShader(r),
+            // Üstte yerin fotoğrafı; adı ve kısa özeti fotoğrafın üstünde.
+            // Fotoğrafı olmayan yerde (işletmeler gibi) desenli zemin durur.
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: SizedBox(
+                  key: ValueKey('panel-baslik-${mekan.id}'),
+                  height: 172,
                   child: Stack(
                     fit: StackFit.expand,
-                    children: [const GirihDeseni(aralik: 56, saydamlik: 0.09)],
-                  ),
-                ),
-              ),
-            ),
-            ListView(
-              controller: kaydirma,
-              padding: const EdgeInsets.fromLTRB(22, 0, 22, 28),
-              children: [
-                Row(
-                  children: [
-                    Icon(turIkonu(mekan.tur), size: 18, color: renk),
-                    const SizedBox(width: 6),
-                    Text(
-                      buyukHarf(mekan.tur.etiket),
-                      style: TextStyle(
-                        color: renk,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.6,
-                        fontSize: 12,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      tooltip: dil('Kapat', 'Close'),
-                      visualDensity: VisualDensity.compact,
-                      onPressed: kapat,
-                      icon: const Icon(
-                        Icons.close,
-                        color: MolaRenk.metinIkincil,
-                      ),
-                    ),
-                  ],
-                ),
-                Text(
-                  mekan.ad,
-                  style: yazi.headlineMedium?.copyWith(height: 1.05),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 6,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (m != null)
-                      Text(
-                        dil(
-                          '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk yürüme',
-                          '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} min walk',
-                        ),
-                        style: const TextStyle(color: MolaRenk.metinIkincil),
-                      ),
-                    if (mekan.puan != null)
-                      PuanRozeti(puan: mekan.puan!.toplam),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                ZiyaretBilgisi(mekan: mekan, eksikGoster: false),
-                const SizedBox(height: 14),
-                MekanFotografKutusu(mekan: mekan, yukseklik: 150),
-                if (mekan.kapali) ...[
-                  KapaliUyarisi(mekan: mekan),
-                  const SizedBox(height: 12),
-                ],
-                Text(
-                  mekan.ozetYazisi,
-                  style: yazi.bodyLarge?.copyWith(height: 1.45),
-                ),
-                if (mekan.not != null) ...[
-                  const SizedBox(height: 10),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
-                        Icons.info_outline,
-                        size: 16,
-                        color: MolaRenk.altin,
+                      MekanFotografKutusu(
+                        mekan: mekan,
+                        dolgu: true,
+                        kunyeUstte: true,
+                        yedek: _DesenliZemin(renk: renk),
                       ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          mekan.notYazisi!,
-                          style: yazi.bodySmall?.copyWith(
-                            color: MolaRenk.altin,
+                      Positioned(
+                        left: 16,
+                        right: 16,
+                        bottom: 12,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  turIkonu(mekan.tur),
+                                  size: 15,
+                                  color: renk,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  buyukHarf(mekan.tur.etiket),
+                                  style: TextStyle(
+                                    color: renk,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 1.6,
+                                    fontSize: 11,
+                                    shadows: _golge,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              mekan.ad,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: yazi.headlineSmall?.copyWith(
+                                height: 1.05,
+                                color: MolaRenk.metin,
+                                shadows: _golge,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              mekan.ozetYazisi,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: yazi.bodyMedium?.copyWith(
+                                color: MolaRenk.metin.withValues(alpha: 0.9),
+                                shadows: _golge,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Positioned(
+                        top: 6,
+                        right: 6,
+                        child: IconButton.filled(
+                          tooltip: dil('Kapat', 'Close'),
+                          visualDensity: VisualDensity.compact,
+                          style: IconButton.styleFrom(
+                            backgroundColor: MolaRenk.zemin.withValues(
+                              alpha: 0.7,
+                            ),
                           ),
+                          onPressed: kapat,
+                          icon: const Icon(Icons.close, color: MolaRenk.metin),
                         ),
                       ),
                     ],
                   ),
-                ],
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton.icon(
-                        onPressed: kesfet,
-                        icon: const Icon(Icons.directions_walk),
-                        label: Text(dil('Beni oraya götür', 'Take me there')),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  KisaZiyaretSatiri(mekan: mekan, metre: m),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: kesfet,
+                          style: FilledButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            minimumSize: const Size(0, 56),
+                          ),
+                          icon: const Icon(Icons.directions_walk, size: 20),
+                          label: Text(
+                            dil('Beni oraya götür', 'Take me there'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ),
+                      const SizedBox(width: 8),
+                      _KucukDugme(
+                        anahtar: const ValueKey('panel-dinle'),
+                        ikon: Icons.headphones,
+                        yazi: dil('Dinle', 'Listen'),
+                        basildi: dinle,
+                      ),
+                      const SizedBox(width: 8),
+                      _KucukDugme(
+                        anahtar: const ValueKey('panel-detay'),
+                        ikon: Icons.article_outlined,
+                        yazi: dil('Detaylar', 'Details'),
+                        basildi: detay,
+                      ),
+                    ],
+                  ),
+                  // Buradan aşağısı pencere yukarı çekilince görünür.
+                  const SizedBox(height: 22),
+                  if (mekan.kapali) ...[
+                    KapaliUyarisi(mekan: mekan),
+                    const SizedBox(height: 12),
+                  ],
+                  Text(
+                    mekan.ozetYazisi,
+                    style: yazi.bodyLarge?.copyWith(height: 1.45),
+                  ),
+                  if (mekan.not != null) ...[
+                    const SizedBox(height: 10),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.info_outline,
+                          size: 16,
+                          color: MolaRenk.altin,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            mekan.notYazisi!,
+                            style: yazi.bodySmall?.copyWith(
+                              color: MolaRenk.altin,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    OutlinedButton.icon(
+                  ],
+                  const SizedBox(height: 14),
+                  ZiyaretBilgisi(mekan: mekan, eksikGoster: false),
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
                       key: const ValueKey('panel-rota'),
                       onPressed: () => listelerim.rotaDegistir(mekan.id),
                       icon: Icon(
@@ -249,109 +299,204 @@ class MekanPaneli extends StatelessWidget {
                             : dil('Rotama ekle', 'Add to my route'),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: dinle,
-                        icon: const Icon(
-                          Icons.headphones,
-                          color: MolaRenk.altin,
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 4,
+                    alignment: WrapAlignment.spaceBetween,
+                    children: [
+                      TextButton.icon(
+                        key: const ValueKey('panel-favori'),
+                        onPressed: () => listelerim.favoriDegistir(mekan.id),
+                        icon: Icon(
+                          favori ? Icons.favorite : Icons.favorite_border,
+                          size: 18,
                         ),
-                        label: Text(dil('Dinle', 'Listen')),
+                        label: Text(
+                          favori
+                              ? dil('Favorimde', 'In favourites')
+                              : dil('Favorime ekle', 'Add to favourites'),
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: favori
+                              ? MolaRenk.zumrut
+                              : MolaRenk.metinIkincil,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: detay,
-                        child: Text(dil('Detayları gör', 'See details')),
+                      TextButton.icon(
+                        key: const ValueKey('panel-radar'),
+                        onPressed: () => listelerim.radarDegistir(mekan.id),
+                        icon: Icon(
+                          radar ? Icons.radar : Icons.add_location_alt,
+                          size: 18,
+                        ),
+                        label: Text(
+                          radar
+                              ? dil('Radarımda', 'On my radar')
+                              : dil('Radarıma ekle', 'Add to my radar'),
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: radar
+                              ? MolaRenk.zumrut
+                              : MolaRenk.metinIkincil,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 4,
-                  alignment: WrapAlignment.spaceBetween,
-                  children: [
-                    TextButton.icon(
-                      key: const ValueKey('panel-favori'),
-                      onPressed: () => listelerim.favoriDegistir(mekan.id),
-                      icon: Icon(
-                        favori ? Icons.favorite : Icons.favorite_border,
-                        size: 18,
+                      TextButton.icon(
+                        key: const ValueKey('panel-ugradim'),
+                        onPressed: () => listelerim.ugramaDegistir(mekan.id),
+                        icon: Icon(
+                          ugradi
+                              ? Icons.check_circle
+                              : Icons.check_circle_outline,
+                          size: 18,
+                        ),
+                        label: Text(
+                          ugradi
+                              ? dil('Uğradın', 'Visited')
+                              : dil('Uğradım', 'I was here'),
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: ugradi
+                              ? MolaRenk.zumrut
+                              : MolaRenk.metinIkincil,
+                        ),
                       ),
-                      label: Text(
-                        favori
-                            ? dil('Favorimde', 'In favourites')
-                            : dil('Favorime ekle', 'Add to favourites'),
+                      TextButton.icon(
+                        key: const ValueKey('gitmek-istemiyorum'),
+                        onPressed: gizle,
+                        icon: const Icon(Icons.block, size: 18),
+                        label: Text(
+                          dil('Gitmek istemiyorum', 'I don\'t want to go'),
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: MolaRenk.metinIkincil,
+                        ),
                       ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: favori
-                            ? MolaRenk.zumrut
-                            : MolaRenk.metinIkincil,
-                      ),
-                    ),
-                    TextButton.icon(
-                      key: const ValueKey('panel-radar'),
-                      onPressed: () => listelerim.radarDegistir(mekan.id),
-                      icon: Icon(
-                        radar ? Icons.radar : Icons.add_location_alt,
-                        size: 18,
-                      ),
-                      label: Text(
-                        radar
-                            ? dil('Radarımda', 'On my radar')
-                            : dil('Radarıma ekle', 'Add to my radar'),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: radar
-                            ? MolaRenk.zumrut
-                            : MolaRenk.metinIkincil,
-                      ),
-                    ),
-                    TextButton.icon(
-                      key: const ValueKey('panel-ugradim'),
-                      onPressed: () => listelerim.ugramaDegistir(mekan.id),
-                      icon: Icon(
-                        ugradi
-                            ? Icons.check_circle
-                            : Icons.check_circle_outline,
-                        size: 18,
-                      ),
-                      label: Text(
-                        ugradi
-                            ? dil('Uğradın', 'Visited')
-                            : dil('Uğradım', 'I was here'),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: ugradi
-                            ? MolaRenk.zumrut
-                            : MolaRenk.metinIkincil,
-                      ),
-                    ),
-                    TextButton.icon(
-                      key: const ValueKey('gitmek-istemiyorum'),
-                      onPressed: gizle,
-                      icon: const Icon(Icons.block, size: 18),
-                      label: Text(
-                        dil('Gitmek istemiyorum', 'I don\'t want to go'),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: MolaRenk.metinIkincil,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         );
       },
+    );
+  }
+}
+
+const _golge = [Shadow(blurRadius: 8, color: Color(0xCC000000))];
+
+/// Fotoğrafı olmayan yerin başlığında türün renginde desenli zemin.
+class _DesenliZemin extends StatelessWidget {
+  const _DesenliZemin({required this.renk});
+  final Color renk;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(MolaRenk.zemin, renk, 0.35)!, MolaRenk.zemin],
+        ),
+      ),
+      child: const Stack(
+        fit: StackFit.expand,
+        children: [GirihDeseni(aralik: 56, saydamlik: 0.12)],
+      ),
+    );
+  }
+}
+
+/// Önizlemedeki küçük, yazılı düğme (Dinle, Detaylar).
+class _KucukDugme extends StatelessWidget {
+  const _KucukDugme({
+    required this.anahtar,
+    required this.ikon,
+    required this.yazi,
+    required this.basildi,
+  });
+
+  final Key anahtar;
+  final IconData ikon;
+  final String yazi;
+  final VoidCallback basildi;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 64,
+      height: 56,
+      child: OutlinedButton(
+        key: anahtar,
+        onPressed: basildi,
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(ikon, size: 19, color: MolaRenk.altin),
+            const SizedBox(height: 2),
+            Text(yazi, maxLines: 1, style: const TextStyle(fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Önizlemenin tek satırı: uzaklık, MOLA puanı, gezme süresi ve açık mı.
+class KisaZiyaretSatiri extends StatelessWidget {
+  const KisaZiyaretSatiri({super.key, required this.mekan, this.metre});
+
+  final Mekan mekan;
+  final double? metre;
+
+  @override
+  Widget build(BuildContext context) {
+    final kucuk = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: MolaRenk.metinIkincil);
+    final m = metre;
+    final durum = mekan.saatler?.durum(uygulamaSaati());
+    final parcalar = <Widget>[
+      if (mekan.puan != null) PuanRozeti(puan: mekan.puan!.toplam),
+      if (m != null)
+        Text(
+          dil(
+            '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk',
+            '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} min',
+          ),
+          style: kucuk,
+        ),
+      Text(
+        dil('~${mekan.gezmeSuresi} dk gezi', '~${mekan.gezmeSuresi} min visit'),
+        style: kucuk,
+      ),
+      if (durum != null)
+        Text(
+          key: ValueKey('kisa-saat-${mekan.id}'),
+          durum.yazi,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: kucuk?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: switch (durum.acik) {
+              Acik.acik => MolaRenk.zumrut,
+              Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
+              Acik.kapali => MolaRenk.uyari,
+            },
+          ),
+        ),
+    ];
+    return Wrap(
+      spacing: 10,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: parcalar,
     );
   }
 }

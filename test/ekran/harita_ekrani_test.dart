@@ -57,7 +57,7 @@ Future<void> yereDokun(WidgetTester tester, String id) async {
       await tester.tap(secim);
       await tester.pumpAndSettle();
     }
-    if (find.text('Detayları gör').evaluate().isNotEmpty) return;
+    if (find.text('Detaylar').evaluate().isNotEmpty) return;
   }
   fail('$id için panel açılmadı');
 }
@@ -146,12 +146,12 @@ void main() {
     await ac(tester, gaziantepMerkez);
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await yereDokun(tester, 'gaziantep-kalesi');
-    expect(find.text('Detayları gör'), findsOneWidget);
+    expect(find.text('Detaylar'), findsOneWidget);
     expect(find.text('Beni oraya götür'), findsOneWidget);
     expect(find.byTooltip('Kapat'), findsOneWidget);
     await tester.tap(find.byTooltip('Kapat'));
     await tester.pumpAndSettle();
-    expect(find.text('Detayları gör'), findsNothing);
+    expect(find.text('Detaylar'), findsNothing);
   });
 
   testWidgets('önizleme kartından favoriye eklenir ve çıkarılır', (
@@ -203,7 +203,7 @@ void main() {
     await ac(tester, gaziantepMerkez);
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await yereDokun(tester, 'gaziantep-kalesi');
-    await tester.tap(find.text('Detayları gör'));
+    await tester.tap(find.text('Detaylar'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Kalkolitik Çağ'), findsOneWidget);
     expect(find.byKey(const Key('hikaye-kaynaklari')), findsOneWidget);
@@ -360,7 +360,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(hapYazisi('İstanbul'), findsOneWidget);
     expect(pin('gaziantep-kalesi'), findsNothing);
-    expect(pin('ayasofya'), findsOneWidget);
+    expect(find.byKey(const ValueKey('uye-gaziantep-kalesi')), findsNothing);
+    // Şehir ölçeğinde Ayasofya kendi pininde ya da Fatih grubunda durur.
+    expect(
+      pin('ayasofya').evaluate().length +
+          find.byKey(const ValueKey('uye-ayasofya')).evaluate().length,
+      1,
+    );
   });
 
   testWidgets('İstanbul\'da açılınca çit oradadır, göz atma notu çıkmaz', (
@@ -417,7 +423,7 @@ void main() {
     expect(sonuc, findsOneWidget);
     await tester.tap(sonuc);
     await tester.pumpAndSettle();
-    expect(find.text('Detayları gör'), findsOneWidget);
+    expect(find.text('Detaylar'), findsOneWidget);
   });
 }
 

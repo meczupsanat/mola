@@ -16,6 +16,8 @@ class PinGorunumu {
     required this.simge,
     this.secili = false,
     this.adet = 1,
+    this.foto,
+    this.fotoId,
   }) : tur = PinTuru.mekan;
 
   /// Bulunduğun yer; [simge] ulaşım türü (yürüyen, bisikletli...).
@@ -23,20 +25,33 @@ class PinGorunumu {
     : tur = PinTuru.konum,
       renk = MolaRenk.zumrut,
       secili = false,
-      adet = 1;
+      adet = 1,
+      foto = null,
+      fotoId = null;
 
   /// Aranan adres ya da seçilen nokta gibi bakır renkli iğne.
   const PinGorunumu.igne({required this.simge})
     : tur = PinTuru.igne,
       renk = MolaRenk.bakir,
       secili = false,
-      adet = 1;
+      adet = 1,
+      foto = null,
+      fotoId = null;
 
   final PinTuru tur;
   final Color renk;
   final IconData? simge;
   final bool secili;
   final int adet;
+
+  /// Yerin küçük fotoğrafı; varsa simgenin yerine çizilir.
+  final ui.Image? foto;
+
+  /// Fotoğrafın ait olduğu yer; aynı görünüm tekrar çizilmesin diye
+  /// anahtara girer.
+  final String? fotoId;
+
+  bool get _fotoluMu => foto != null && fotoId != null;
 
   String get anahtar => [
     'mola',
@@ -45,11 +60,12 @@ class PinGorunumu {
     simge?.codePoint ?? 0,
     if (secili) 's',
     if (adet > 1) (adet > 9 ? '9+' : '$adet'),
+    if (_fotoluMu) 'f:$fotoId',
   ].join('-');
 
   /// Mantıksal boyut (dp); resim [olcek] katı piksel olarak çizilir.
   Size get boyut => switch (tur) {
-    PinTuru.mekan => const Size(64, 64),
+    PinTuru.mekan => _fotoluMu ? const Size(80, 80) : const Size(64, 64),
     PinTuru.konum => const Size(48, 48),
     PinTuru.igne => const Size(44, 44),
   };
@@ -86,8 +102,9 @@ class PinGorunumu {
   }
 
   void _mekanCiz(Canvas c) {
-    final o = Offset(boyut.width / 2, boyut.height - 26);
-    final dis = secili ? 23.0 : 19.0;
+    final fotolu = _fotoluMu;
+    final o = Offset(boyut.width / 2, boyut.height - (fotolu ? 33 : 26));
+    final dis = fotolu ? (secili ? 30.0 : 26.0) : (secili ? 23.0 : 19.0);
     // Işıltı
     c.drawCircle(
       o,
@@ -112,9 +129,31 @@ class PinGorunumu {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
-    c.drawCircle(o, dis - 5, Paint()..color = renk);
-    if (simge != null) {
-      _simgeCiz(c, simge!, o, secili ? 20 : 16, MolaRenk.zemin);
+    if (fotolu) {
+      // Fotoğraf daireye ortadan kırpılır; çevresinde türün rengi kalır.
+      c.drawCircle(o, dis - 4, Paint()..color = renk);
+      final r = dis - 6.5;
+      final f = foto!;
+      final kenar = f.width < f.height ? f.width : f.height;
+      final kaynak = Rect.fromCenter(
+        center: Offset(f.width / 2, f.height / 2),
+        width: kenar.toDouble(),
+        height: kenar.toDouble(),
+      );
+      c.save();
+      c.clipPath(Path()..addOval(Rect.fromCircle(center: o, radius: r)));
+      c.drawImageRect(
+        f,
+        kaynak,
+        Rect.fromCircle(center: o, radius: r),
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      c.restore();
+    } else {
+      c.drawCircle(o, dis - 5, Paint()..color = renk);
+      if (simge != null) {
+        _simgeCiz(c, simge!, o, secili ? 20 : 16, MolaRenk.zemin);
+      }
     }
     if (adet > 1) {
       final yazi = adet > 9 ? '9+' : '$adet';
@@ -122,6 +161,7 @@ class PinGorunumu {
         text: TextSpan(
           text: yazi,
           style: const TextStyle(
+            fontFamily: molaGovdeYazisi,
             color: MolaRenk.zemin,
             fontSize: 11,
             fontWeight: FontWeight.w700,

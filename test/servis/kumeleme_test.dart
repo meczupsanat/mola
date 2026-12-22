@@ -40,4 +40,83 @@ void main() {
     expect(kumeEsigi(11), 64);
     expect(kumeEsigi(13), lessThan(kumeEsigi(12.5)));
   });
+
+  group('semtlere göre toplama', () {
+    // Fatih'te iki mahalle, Beyoğlu'nda bir yer, semti bilinmeyen bir yer.
+    final yerler = <String, LatLng>{
+      'ayasofya': const LatLng(41.0086, 28.9802),
+      'sultanahmet': const LatLng(41.0054, 28.9768),
+      'suleymaniye': const LatLng(41.0162, 28.9639),
+      'galata': const LatLng(41.0256, 28.9742),
+      'bilinmeyen': const LatLng(41.0400, 29.0300),
+    };
+    final semtler = <String, (String?, String?)>{
+      'ayasofya': ('Cankurtaran', 'Fatih'),
+      'sultanahmet': ('Cankurtaran', 'Fatih'),
+      'suleymaniye': ('Süleymaniye', 'Fatih'),
+      'galata': ('Bereketzade', 'Beyoğlu'),
+    };
+    List<Kume<String>> topla(double yakinlik) => semtleKumele<String>(
+      yerler.keys.toList(),
+      (s) => yerler[s]!,
+      (s) => semtler[s],
+      yakinlik: yakinlik,
+      pikselEsigi: 30,
+    );
+
+    test('ölçekler', () {
+      expect(grupOlcegi(11), GrupOlcegi.ilce);
+      expect(grupOlcegi(14), GrupOlcegi.mahalle);
+      expect(grupOlcegi(16), GrupOlcegi.tek);
+    });
+
+    test('şehir ölçeğinde ilçeler birer grup olur', () {
+      final k = topla(12);
+      final fatih = k.firstWhere((x) => x.bas == 'ayasofya');
+      expect(fatih.uyeler, ['ayasofya', 'sultanahmet', 'suleymaniye']);
+      expect(k.any((x) => x.bas == 'galata' && x.tekMi), isTrue);
+      expect(k.any((x) => x.bas == 'bilinmeyen'), isTrue);
+    });
+
+    test('semt ölçeğinde mahalleler ayrılır', () {
+      final k = topla(14);
+      final cankurtaran = k.firstWhere((x) => x.bas == 'ayasofya');
+      expect(cankurtaran.uyeler, ['ayasofya', 'sultanahmet']);
+      expect(k.any((x) => x.bas == 'suleymaniye'), isTrue);
+    });
+
+    test('yakından bakınca hepsi tek tek', () {
+      expect(topla(17).every((x) => x.tekMi), isTrue);
+    });
+
+    test('kalabalık ilçenin ikinci değerli yeri ayrıca görünür', () {
+      final ad = ['a', 'b', 'c', 'd', 'e', 'f'];
+      final konumlar = {
+        'a': const LatLng(41.00, 28.90),
+        'b': const LatLng(41.00, 29.00),
+        for (final x in ['c', 'd', 'e', 'f']) x: const LatLng(41.001, 28.901),
+      };
+      final k = semtleKumele<String>(
+        ad,
+        (s) => konumlar[s]!,
+        (s) => ('M', 'İlçe'),
+        yakinlik: 12,
+      );
+      expect(k.length, 2);
+      expect(k.first.bas, 'a');
+      expect(k.first.uyeler, ['a', 'c', 'd', 'e', 'f']);
+      expect(k.last.bas, 'b');
+      expect(k.last.tekMi, isTrue);
+    });
+
+    test('üst üste binen grup pinleri birleşir', () {
+      final k = semtleKumele<String>(
+        ['a', 'b'],
+        (s) => const LatLng(41.0, 29.0),
+        (s) => s == 'a' ? ('M1', 'İlçe A') : ('M2', 'İlçe B'),
+        yakinlik: 11,
+      );
+      expect(k.single.uyeler, ['a', 'b']);
+    });
+  });
 }
