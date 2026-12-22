@@ -1187,4 +1187,41 @@ const Map<String, UzunHikaye> gaziantepHikayeleri = {
       ),
     ],
   ),
+  'devr-i-alem-para-muzesi': UzunHikaye(
+    metin:
+        'Kale\'nin yakınında, on sekiz odalı eski bir Antep konağının kapısından girince kendinizi tuhaf bir hazinenin içinde bulursunuz: duvar boyu dizilmiş kavanozlar, kavanozların içinde dünyanın dört bir yanından gelmiş madenî paralar. Devr-i Âlem Para Müzesi, bir müzeden çok bir adamın ömür boyu süren tutkusunun hikâyesidir.\n\n'
+        'O adam Esat Kaplan. Gençliğinde Hollanda\'da kaçak işçi olarak çalışırken bir nümismatla, yani para koleksiyoncusuyla tanışır. Dünyanın her yerinden insanın gelip geçtiği liman şehri Rotterdam\'da para alıp satmaya, takas etmeye başlar; koleksiyon yavaş yavaş büyür. Türkiye\'ye kesin dönüş yaptıktan sonra paraları 2002\'de Gaziantep Ticaret Odası\'na hediye olarak götürdüğü de anlatılır; ama sonunda koleksiyon kendi evine yerleşir.\n\n'
+        'Ev de koleksiyon kadar emek ister. Kendini temel eğitimli bir inşaat ustası olarak tanıtan Kaplan, yarı yıkık konağı kendi elleriyle onarır. Bir gün yağmurda çatı çöker; koleksiyonunu enkazın altından tek tek çıkarır. İki şömineli, iki şadırvanlı konak bugün bir para arşivine dönüşmüş durumda.\n\n'
+        'Koleksiyonun ne kadar büyük olduğunu sahibi de tam bilmiyor. 2019\'da verdiği bir röportajda yaklaşık 3,5 ton, belki 4 ton para olduğunu, yaklaşık iki yüz ülkeden paraların bulunduğunu söylüyor. Aralarında Roma, Bizans, Sasani, Emevi, Abbasi, Selçuklu ve Osmanlı paraları da var. Paraların önemli bir kısmı müzeyi sosyal medyada gören dış hat pilotlarından geliyor; uçuşlarda ellerinde kalan bozuklukları buraya bağışlıyorlar. Kaplan bir ara "ülkeler bitti, artık adalardan geliyor" diyerek gülüyordu.\n\n'
+        'Anlatılana göre biri ona bu kadar parayla ne yapacağını sorduğunda, gastronomi şehri Gaziantep\'e yakışır bir cevap vermiş: "Turşusunu kuracağım." Ona göre para bir ansiklopedi gibi: üzerindeki resimler, yazılar ve madenler bir ülkenin coğrafyası, tarihi ve yaşayışı hakkında ipucu veriyor.\n\n'
+        'Odalardan birinde durun ve bir kavanoza yakından bakın: kenarlarında hangi alfabelerin, hangi hükümdarların yüzlerinin karıştığını saymaya çalışın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'CNN Türk: Para Müzesi ziyaretçilerini bekliyor (2 Mayıs 2018)',
+        'https://www.cnnturk.com/yasam/para-muzesi-ziyaretcilerini-bekliyor-792916',
+      ),
+      HikayeKaynagi(
+        'Türkiye Gazetesi: 4 ton parası var! (6 Ekim 2019)',
+        'https://www.turkiyegazetesi.com.tr/yasam/4-ton-parasi-var-654635',
+      ),
+    ],
+  ),
+  'ali-ihsan-gogus-muzesi': UzunHikaye(
+    metin:
+        'Valiliğin arkasında, 100. Yıl Atatürk Kültür Parkı\'nın yanındaki bu müze, Gaziantep\'in yetiştirdiği bir gazeteci ve siyasetçinin hayatını, kitaplarını ve eşyalarını saklıyor: Türkiye\'nin ilk Turizm Bakanı Ali İhsan Göğüş.\n\n'
+        'Ali İhsan Göğüş 1923\'te Gaziantep\'te doğdu. İstanbul\'da Kabataş Lisesi\'ni bitirdi, İstanbul Üniversitesi Edebiyat Fakültesi\'nden mezun oldu. Hayatının büyük kısmı gazete masalarında geçti: Türk Haberler Ajansı\'nın genel yayın yönetmenliğini yaptı, Dünya, Akşam ve Cumhuriyet gazetelerinde editörlük yaptı, Kim dergisini yönetti.\n\n'
+        '1945\'te Cumhuriyet Halk Partisi\'ne katıldı ve 1961\'den 1977\'ye kadar üç dönem Gaziantep milletvekili olarak Meclis\'e girdi. 25 Aralık 1963\'te İsmet İnönü\'nün kurduğu hükümette Turizm Bakanı oldu; Türkiye\'nin bu adı taşıyan ilk bakanıydı. 1971-1972\'de Nihat Erim hükümetinde devlet bakanlığı yaptı. 1984-1990 arasında Radyo ve Televizyon Üst Kurulu\'nun başkan yardımcısıydı. Kızı Zeynep Göğüş da babası gibi gazeteci oldu. Ali İhsan Göğüş 22 Temmuz 2011\'de İstanbul\'da hayatını kaybetti.\n\n'
+        'Müzede Göğüş\'ün kütüphanesi ve kişisel eşyaları sergileniyor. İkinci katta, şehrin tarihi ve kültürü üzerine çalışmalar için kurulan Gaziantep Araştırmaları Merkezi var. Üçüncü kattaki kafe ise başka bir şey sunuyor: pencereden geleneksel Antep evlerinin damlarına bakan bir manzara.\n\n'
+        'Merdivenleri üçüncü kata kadar çıkın ve camın önünde durun: aşağıdaki taş evlerin avlularını ve damlarını, bir zamanlar buradan İstanbul\'a giden bir çocuğun gördüğü şehir gibi seyredin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü: Ali İhsan Göğüş Museum and Gaziantep Research Centre',
+        'https://gaziantep.ktb.gov.tr/EN-200814/ali-ihsan-gogus-museum-and-gaziantep-research-centre.html',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ali İhsan Göğüş',
+        'https://en.wikipedia.org/wiki/Ali_%C4%B0hsan_G%C3%B6%C4%9F%C3%BC%C5%9F',
+      ),
+    ],
+  ),
 };

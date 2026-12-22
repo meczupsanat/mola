@@ -5248,4 +5248,37 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w685291099': UzunHikaye(
+    metin:
+        'Haliç\'in en üst ucunda, Alibeyköy ve Kağıthane derelerinin birleştiği yerde, tuğla duvarlı büyük bir yapı duruyor. Bugün bir üniversite kampüsünün içindeki bu bina, İstanbul\'un ilk ışıklarının yandığı yer: Silahtarağa Elektrik Santrali.\n\n'
+        'Hikâye 1910\'da başlar. Budapeşteli Ganz şirketi, bir Belçika ve bir Macar bankasıyla birlikte Osmanlı Anonim Elektrik Şirketi\'ni kurar ve elli yıllık bir imtiyaz alır. Santral 11 Şubat 1914\'te çalışmaya başlar. Osmanlı topraklarındaki ilk şehir ölçeğinde elektrik santralidir; ondan önce yalnız Tarsus yakınında 1902\'de kurulmuş küçük bir hidroelektrik santrali vardı. Ürettiği elektrik önce İstanbul\'un tramvaylarını yürüttü, sonra Dolmabahçe Sarayı\'nı aydınlattı; ardından şehrin varlıklı semtlerine yayıldı. 1950\'lere kadar İstanbul\'un elektriğini üreten tek yer burasıydı.\n\n'
+        'Santral başta altışar megavatlık üç jeneratörle çalışıyordu, gücü zamanla 80 megavata çıktı. 1937\'de devletleştirildi, 1938\'de İstanbul Belediyesi\'ne ve İETT\'ye geçti, sonra Etibank\'ın ve Türkiye Elektrik Kurumu\'nun oldu. 13 Mart 1983\'te artık kârlı olmadığı için kapatıldı ve yaklaşık yirmi yıl kaderine terk edildi. 1991\'de korunması gereken kültür varlığı olarak tescil edildi.\n\n'
+        '2002\'de İstanbul Bilgi Üniversitesi\'nin kurucularından Oğuz Özerden, alanı iki müzesi olan bir kampüse dönüştürmeyi önerdi. Proje üç yılda tamamlandı; adı "santral" kelimesinden gelen santralistanbul, 8 Eylül 2007\'de açıldı.\n\n'
+        'Enerji Müzesi\'nde mimar Han Tümertekin eski türbinleri, jeneratörleri ve makineleri neredeyse ilk hâlleriyle türbin salonunda bıraktı. Eskiden kömürü taşıyan bantların yerine cam yürüyen merdivenler kondu. On iki metre yükseklikte asılı bir platform salona tepeden bakmayı sağlıyor ve sizi kontrol odasına götürüyor. Kontrol odası ise yalnız temizlenerek bırakıldı: kadranlar, düğmeler ve kollar yerli yerinde.\n\n'
+        'Kontrol odasına girince bir an durun ve panolara bakın: 1914\'te İstanbul\'un tramvaylarını yürüten ve sarayın lambalarını yakan elektrik, tam bu odadan yönetiliyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Silahtarağa Power Station',
+        'https://en.wikipedia.org/wiki/Silahtara%C4%9Fa_Power_Station',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: SantralIstanbul',
+        'https://en.wikipedia.org/wiki/SantralIstanbul',
+      ),
+    ],
+  ),
+  'osm-n6180706492': UzunHikaye(
+    metin:
+        'Dolmabahçe Sarayı\'nın yanındaki Saray Koleksiyonları Müzesi, sarayların vitrinlerine sığmayan bir dünyayı saklıyor: padişahların ve saray halkının günlük hayatında kullandığı eşyalar. Müze, Cumhurbaşkanlığı Milli Saraylar İdaresi\'ne bağlı.\n\n'
+        'Buradaki eşyalar Dolmabahçe ve Beylerbeyi saraylarından, Küçüksu, Maslak, Ihlamur ve Aynalıkavak kasırlarından geliyor; sarayların kendi odalarında sergilenemeyen parçalar burada toplanıyor. Müze küratörü Güller Karahüseyin\'in 2019\'da anlattığına göre koleksiyonda 60 bine yakın obje var. Depolar 18 ile 22 derece arasında tutuluyor. Koleksiyon, gündelik araçların yaklaşık iki yüz yıllık değişimini gösteriyor.\n\n'
+        'Vitrinlerdeki her parçanın bir hikâyesi var. Sultan Abdülhamid\'e ilk telefon 1880\'de Yıldız Şale\'de geldi; İstanbul\'a 1881\'de telefon hattı döşendi. Sultan Reşad döneminden kalma santral, aynı anda yirmi aboneyi bağlayabiliyordu. Fotoğrafa meraklı olan Abdülhamid\'in her yeri fotoğraflattığı bilinir; müzedeki panoramik makine çift mercekle çekim yapıyor ve iki görüntü birlikte bakılınca üç boyutlu görünüyor.\n\n'
+        'Sultan Abdülaziz\'in 1870\'te sarayları yangından korumak için aldığı yangın tulumbası hâlâ çalışıyor. İstanbul\'un yangınlarla geçen yüzyıllarında tulumbacı teşkilatının III. Ahmed döneminde kurulduğunu da hatırlatıyor. Abdülhamid\'in Cuma namazından sonra bindiği, iki beyaz atın çektiği fayton da burada sergileniyor. Kâğıt kırpma makinesi gibi bugün sıradan görünen eşyaların erken örneklerini görmek de ayrı bir şaşkınlık.\n\n'
+        'Telefon santralinin önünde durun ve kabloların takıldığı küçük deliklere bakın: aynı anda yalnız yirmi kişinin konuşabildiği bir saray, bugünkü telefonlarımızdan çok uzak değil.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'NTV: Saray Koleksiyonları Müzesi ziyaretçilerini bekliyor (24 Eylül 2019)',
+        'https://www.ntv.com.tr/sanat/saray-koleksiyonlari-muzesi-ziyaretcilerini-bekliyor,nLmxcYTBU0a78ihavyvU9Q',
+      ),
+    ],
+  ),
 };

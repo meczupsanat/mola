@@ -589,4 +589,32 @@ const Map<String, UzunHikaye> tarihiYarimadaHikayeleri = {
       ),
     ],
   ),
+  'caferaga-medresesi': UzunHikaye(
+    metin:
+        'Ayasofya\'nın hemen arkasında, küçük bir sokaktan birkaç basamakla inilen sessiz bir avlu var. Etrafını eski medrese odaları çeviriyor; odalardan birinde biri hat yazıyor, ötekinde biri çini boyuyor. Burası Caferağa Medresesi.\n\n'
+        'Medrese 1559\'da, Kanuni Sultan Süleyman\'ın saltanatında, Mimar Sinan tarafından yapıldı. Yaptıran Cafer Ağa\'dır; kaynaklarda adı ve ağalık unvanı dışında hayatı hakkında fazla bilgi yok. Plan, Sinan\'ın medreselerindeki klasik düzeni izler: ana kapıdan bir iç avluya girilir, avlunun çevresinde öğrencilerin ders gördüğü ve kaldığı odalar sıralanır.\n\n'
+        'Medresenin yüzyıllar sonra yeni bir hayatı oldu. Türk Kültürüne Hizmet Vakfı 1989\'da yapıyı bir kültür merkezine dönüştürdü. Bugün on beş ders ve sergi odası, büyük bir salon ve bir bahçesi var. Odalarda hat, çini, mücevher gibi geleneksel sanatlar öğretiliyor, yapılıyor ve satılıyor. Her yıl öğrenciler, hocalarının seçtiği eserlerle bir sergi açıyor. Avluda Türk yemekleri sunan bir lokanta da var. Medrese, Sultanahmet\'i kapsayan UNESCO Dünya Mirası koruma alanının içinde.\n\n'
+        'Dört yüz altmış yılı aşkın bir süre önce bu odalarda öğrenciler ders çalışıyordu; bugün aynı odalarda ustalar çırak yetiştiriyor. Bir binanın eski işine bu kadar yakın bir işle yaşamaya devam etmesi az rastlanan bir şey.\n\n'
+        'Avluya inince bir odanın kapısında durun ve içeride çalışan ustanın elini izleyin: fırçanın ya da kalemin hareketi, bu odalarda yüzyıllardır süren öğrenme geleneğinin bugünkü hâli.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Caferağa Medrese',
+        'https://en.wikipedia.org/wiki/Cafera%C4%9Fa_Medrese',
+      ),
+    ],
+  ),
+  'istanbul-el-sanatlari-carsisi': UzunHikaye(
+    metin:
+        'Sultanahmet Meydanı\'nın kıyısında, Yeşil Ev\'in yanında, dokuz sütunlu revakların çevirdiği küçük bir avlu var. Önünde yedi dükkân, revakların ardında on iki oda sıralanıyor. Bugün her odada başka bir sanat yaşıyor: İstanbul El Sanatları Çarşısı.\n\n'
+        'Yapı aslında Cedid Mehmed Efendi Medresesi. Kapısında kitabe olmadığı için ne zaman yapıldığı kesin bilinmiyor; yapım tekniği 18. yüzyılı gösteriyor. Yaptıran Cedid Mehmed Efendi\'nin adı Osmanlı\'nın ünlü kişilerini kaydeden Sicil-i Osmani\'de geçmiyor; bu yüzden hakkında çok az şey biliniyor, büyük olasılıkla tanınmış bir devlet adamı değil, bir hayırseverdi. Eski kayıtlar medresenin ileri düzeyde eğitim veren bir okul olduğunu gösteriyor.\n\n'
+        'Medrese 1924\'te Tevhid-i Tedrisat Kanunu ile kapandı. Vakıflar İdaresi\'ne geçti, odaları kiraya verildi; zamanla harap oldu ve evsizlerin sığındığı bir yere dönüştü. Türkiye Turing ve Otomobil Kurumu yapıyı onarıp bir çarşıya çevirdi; çarşı 1987\'den beri çalışıyor.\n\n'
+        'Bugün odalarda hat, tezhip, ebru, çini, kâğıt kesme, kumaş boyama, Türk sanat bebekleri ve porselen boyama gibi sanatlar icra ediliyor. Yaşlı ustalar klasik üsluba bağlı kalırken yeni kuşak ustalar da aralarına katıldı. Ustalar eserlerini öndeki iki dükkânda satıyor; avluda ve iki dükkânda bir kahvehane çalışıyor. Onarım yapıldığında bu sanatların bir kısmının unutulmak üzere olduğu anlatılır.\n\n'
+        'Revakların altında yürüyün ve bir ebru ustasının teknesinin başında durun: suyun üstünde açılan boyaların bir kâğıda geçtiği o anı izleyin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Türkiye Turing ve Otomobil Kurumu: İstanbul El Sanatları Çarşısı',
+        'https://turing.tr/en/istanbul-handicrafts-center/',
+      ),
+    ],
+  ),
 };
