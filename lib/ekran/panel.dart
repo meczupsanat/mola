@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
+import 'bilesenler.dart';
 
 /// Menüden açılan panel ve sayfaların menüye dönebilmesi için.
 ///
@@ -53,7 +54,7 @@ Future<T?> molaPaneliAc<T>(
     useSafeArea: true,
     backgroundColor: backgroundColor,
     builder: (ctx) {
-      final icerik = builder(ctx);
+      final icerik = DesenliUst(child: builder(ctx));
       if (donus == null) return icerik;
       return PopScope(
         canPop: false,

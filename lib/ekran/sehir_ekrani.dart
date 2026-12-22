@@ -122,7 +122,7 @@ class SehirEkrani extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    return Scaffold(
+    return DesenliSayfa(
       appBar: AppBar(backgroundColor: MolaRenk.zemin, title: Text(sehir.ad)),
       body: ListenableBuilder(
         listenable: listelerim,

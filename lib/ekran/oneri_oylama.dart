@@ -5,6 +5,7 @@ import '../dil.dart';
 import '../servis/mesafe.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 
 /// Yakındaki eksik yer önerilerine oy verme. Oylar karar vermez; öneri
 /// haritaya yalnız MOLA ekibi onaylarsa girer.
@@ -73,7 +74,7 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
     final yazi = Theme.of(context).textTheme;
     final soluk = yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil);
     final l = _liste;
-    return Scaffold(
+    return DesenliSayfa(
       appBar: AppBar(title: Text(dil('Yer önerileri', 'Place suggestions'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

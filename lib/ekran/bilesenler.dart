@@ -733,3 +733,88 @@ class MekanFotografKutusu extends StatelessWidget {
     );
   }
 }
+
+/// Pencerelerin ve sayfaların üstündeki ızgaralı desen.
+///
+/// Desen üstte durur, sol üstten hafif bakır bir ışık alır ve aşağı doğru
+/// zemine karışır; yazının arkasında okumayı zorlaştırmaz. Haritaya
+/// konmaz, yalnız pencere ve sayfaların zemininde kullanılır.
+class DesenliUst extends StatelessWidget {
+  const DesenliUst({super.key, required this.child, this.yukseklik = 260});
+
+  final Widget child;
+  final double yukseklik;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Positioned(
+          key: const ValueKey('desenli-ust'),
+          left: 0,
+          right: 0,
+          top: 0,
+          height: yukseklik,
+          child: IgnorePointer(
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (r) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+              ).createShader(r),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        center: const Alignment(-0.9, -1),
+                        radius: 1.2,
+                        colors: [
+                          MolaRenk.bakir.withValues(alpha: 0.14),
+                          MolaRenk.bakir.withValues(alpha: 0),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const GirihDeseni(aralik: 56, saydamlik: 0.1),
+                ],
+              ),
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+/// Üstü ızgaralı desenli sayfa; [Scaffold] yerine kullanılır.
+class DesenliSayfa extends StatelessWidget {
+  const DesenliSayfa({
+    super.key,
+    this.appBar,
+    required this.body,
+    this.floatingActionButton,
+    this.bottomNavigationBar,
+    this.backgroundColor,
+  });
+
+  final PreferredSizeWidget? appBar;
+  final Widget body;
+  final Widget? floatingActionButton;
+  final Widget? bottomNavigationBar;
+  final Color? backgroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: appBar,
+      backgroundColor: backgroundColor,
+      floatingActionButton: floatingActionButton,
+      bottomNavigationBar: bottomNavigationBar,
+      body: DesenliUst(child: body),
+    );
+  }
+}

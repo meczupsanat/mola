@@ -10,6 +10,7 @@ import '../durum/seri.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
 import 'muhur.dart';
+import 'bilesenler.dart';
 
 /// Kartın resmini telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
 typedef ResimPaylasici = Future<void> Function(Uint8List png, String metin);
@@ -78,7 +79,7 @@ class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return DesenliSayfa(
       appBar: AppBar(title: Text(dil('Günün hatırası', 'Your day'))),
       body: SafeArea(
         child: ListView(

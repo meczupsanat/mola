@@ -602,7 +602,7 @@ class TestNotlariEkrani extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    return Scaffold(
+    return DesenliSayfa(
       appBar: AppBar(
         title: Text(dil('Test notlarım', 'My test notes')),
         actions: [
@@ -834,7 +834,7 @@ class GizlilikEkrani extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    return Scaffold(
+    return DesenliSayfa(
       appBar: AppBar(title: Text(dil('Gizlilik', 'Privacy'))),
       body: ListView(
         padding: EdgeInsets.fromLTRB(

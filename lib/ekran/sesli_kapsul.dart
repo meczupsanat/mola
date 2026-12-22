@@ -96,7 +96,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     final yukseklik = MediaQuery.sizeOf(context).height;
-    return Scaffold(
+    return DesenliSayfa(
       body: ListenableBuilder(
         listenable: _ses,
         builder: (context, _) {
