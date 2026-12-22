@@ -159,6 +159,23 @@ String hatiraTarihi(DateTime z) {
     'November',
     'December',
   ];
+  if (arapcaMi) {
+    const aylarAr = [
+      'يناير',
+      'فبراير',
+      'مارس',
+      'أبريل',
+      'مايو',
+      'يونيو',
+      'يوليو',
+      'أغسطس',
+      'سبتمبر',
+      'أكتوبر',
+      'نوفمبر',
+      'ديسمبر',
+    ];
+    return '${z.day} ${aylarAr[z.month - 1]} ${z.year}';
+  }
   return dil(
     '${z.day} ${aylar[z.month - 1]} ${z.year}',
     '${z.day} ${aylarEn[z.month - 1]} ${z.year}',

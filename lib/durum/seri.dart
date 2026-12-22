@@ -94,6 +94,9 @@ String? gunSonuOzeti({
   ];
   final cumle = switch (parcalar.length) {
     1 => parcalar.first,
+    _ when arapcaMi =>
+      '${parcalar.sublist(0, parcalar.length - 1).join('، ')} و'
+          '${parcalar.last}',
     _ => dil(
       '${parcalar.sublist(0, parcalar.length - 1).join(', ')} ve '
           '${parcalar.last}',

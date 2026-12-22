@@ -4,6 +4,11 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
+  'Yere bak': 'انظر إلى المكان',
+  'Puanların güvenle kayıtlı.': 'نقاطك محفوظة بأمان.',
+  'İnternete bağlanınca puanların kaydedilecek.':
+      'ستُحفظ نقاطك عند الاتصال بالإنترنت.',
+  'Dil': 'اللغة',
   // MOLA mührü, semt sayfaları ve hatıra kartı.
   'Diğer yerler': 'أماكن أخرى',
   'kuzeye': 'الشمال',
@@ -385,6 +390,11 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '{0} Yanında {1} var; önce parkta yürüyüp sonra burada dinlenebilirsin.':
+      '{0} بجانبه {1}؛ تمشَّ في الحديقة أولًا ثم استرح هنا.',
+  '{0}{1}: {2}. {3} dk ötede{4}. {5}': '{0}{1}: {2}. على بعد {3} دقيقة{4}. {5}',
+  '{0}{1} dk ötede {2} var{3}. {4}': '{0}على بعد {1} دقيقة يوجد {2}{3}. {4}',
+  '{0} {1} dk ötede {2} var{3}.{4}': '{0} على بعد {1} دقيقة يوجد {2}{3}.{4}',
   'Bugün bir yer seçmek yerine {0} yönüne yürü; {1} dakikada {2} MOLA yerinin önünden geçeceksin.': 'بدل اختيار مكان اليوم، امشِ باتجاه {0}؛ ستمر خلال {1} دقيقة بـ{2} من أماكن MOLA.',
   'Bugün bir yer seçmek yerine {0} doğru yürü; {1} dakikada {2} MOLA yerinin önünden geçeceksin.': 'بدل اختيار مكان اليوم، امشِ نحو {0}؛ ستمر خلال {1} دقيقة بـ{2} من أماكن MOLA.',
   // MOLA mührü, semt sayfaları, yeşil mola ve hatıra kartı.

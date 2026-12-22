@@ -23,6 +23,25 @@ void main() {
     );
   });
 
+  test('bu haftanın yeni cümleleri Arapça', () {
+    dilAyari.value = Dil.ar;
+    expect(dil('Yere bak', 'Open'), 'انظر إلى المكان');
+    expect(
+      dil(
+        'Giriş 5 dk ötede Kale var, yakınında 2 yer daha. Yanında Park da var.',
+        'x',
+      ),
+      startsWith('Giriş على بعد 5 دقيقة يوجد Kale'),
+    );
+    expect(
+      dil(
+        'Ö Yanında Park var; önce parkta yürüyüp sonra burada dinlenebilirsin.',
+        'x',
+      ),
+      'Ö بجانبه Park؛ تمشَّ في الحديقة أولًا ثم استرح هنا.',
+    );
+  });
+
   test('Çevirisi olmayan metin İngilizce kalır', () {
     dilAyari.value = Dil.ar;
     expect(dil('Böyle bir metin yok', 'No such text'), 'No such text');
