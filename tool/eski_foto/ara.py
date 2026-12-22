@@ -18,24 +18,12 @@ CIKTI = os.path.join(os.path.dirname(__file__), 'ham')
 
 # Yer kimliği: Commons aramaları (İngilizce adlar ve dönem fotoğrafçıları).
 YERLER = {
-    'ayasofya': ['Ayasofya LCCN', 'Sainte Sophie Sebah', 'Hagia Sophia Abdullah Freres', 'Hagia Sophia 19th century photograph'],
-    'sultanahmet-camii': ['Sultan Ahmed LCCN', 'Mosquee Sultan Ahmed Sebah', 'Sultan Ahmet Abdullah Freres', 'Sultan Ahmed Mosque 19th century photograph'],
-    'suleymaniye-camii': ['Suleymaniye LCCN', 'Mosquee Suleymanie Sebah', 'Suleymaniye Abdullah Freres', 'Suleymaniye 19th century photograph'],
-    'topkapi-sarayi': ['Topkapi LCCN', 'Vieux Serail Sebah', 'Topkapi Abdullah Freres'],
-    'kapalicarsi': ['Grand Bazar LCCN', 'Grand bazar Constantinople Sebah', 'Grand Bazaar Istanbul 19th century photograph', 'Kapali Carsi old photograph'],
-    'osm-w23236783': ['Galata LCCN tower', 'Tour de Galata Sebah', 'Galata tower Abdullah Freres', 'Galata Tower 19th century photograph'],
-    'yerebatan-sarnici': ['Yere Batan LCCN', 'Citerne Basilique Sebah', 'Basilica Cistern 19th century'],
-    'binbirdirek-sarnici': ['Binbirdirek', 'Mille et une colonnes Sebah'],
-    'misir-carsisi': ['Misir Carsisi old', 'Bazar Egyptien Sebah', 'Spice Bazaar 19th century'],
-    'yeni-cami': ['Yeni Cami LCCN', 'Yeni Djami Sebah', 'Yeni Valide Abdullah Freres', 'New Mosque Constantinople 19th century'],
-    'sultanahmet-meydani': ['Hippodrome LCCN Constantinople', 'Hippodrome Sebah', 'Obelisk Theodosius 19th century photograph'],
-    'osm-r7318154': ['Roumeli Hissar LCCN', 'Roumeli Hissar Sebah', 'Rumelihisari Abdullah Freres', 'Rumeli Hisari 19th century'],
-    'osm-w24826707': ['Dolma Bagtche LCCN', 'Dolma Bagtche Sebah', 'Dolmabahce Abdullah Freres', 'Dolmabahce 19th century photograph'],
-    'osm-w61736367': ['Beylerbey LCCN', 'Beylerbey Sebah', 'Beylerbeyi Abdullah Freres'],
-    'buyukcekmece-koprusu': ['Buyukcekmece', 'Buyuk Tchekmedje', 'Buyukcekmece bridge'],
-    'gaziantep-kalesi': ['Aintab', 'Gaziantep castle old', 'Antep 1900'],
-    'kucuk-ayasofya': ['Petite Ste Sophie', 'Little Hagia Sophia 19th century'],
-    'rustem-pasa-camii': ['Rustem Pacha', 'Rustem Pasha Mosque 19th century'],
+    'sultanahmet-camii': ['Sultan Ahmed Mosque Photochrom', 'Mosque of Sultan Ahmed Constantinople 1890', 'Blue Mosque Constantinople 1900', 'Mosquee bleue Constantinople', 'Sultan Ahmet Camii 1900'],
+    'topkapi-sarayi': ['Topkapi Palace Photochrom', 'Seraglio Point Constantinople 1890', 'Topkapi Palace 1880 photograph', 'Gate of Felicity Topkapi old', 'Bab-i Humayun Constantinople'],
+    'kapalicarsi': ['Grand Bazaar Constantinople Photochrom', 'Grand Bazaar Constantinople interior 1890', 'Le grand bazar Constantinople', 'Covered bazaar Constantinople', 'Bazaar Stamboul 1900'],
+    'misir-carsisi': ['Egyptian Bazaar Constantinople', 'Spice Bazaar Constantinople 1900', 'Bazar egyptien Stamboul', 'Misir Carsisi 1900'],
+    'gaziantep-kalesi': ['Aintab citadel', 'Ayntab castle', 'Aintab 1900 photograph', 'Gaziantep Kalesi eski fotograf', 'Aintab Syria old photograph'],
+    'buyukcekmece-koprusu': ['Buyuk Tchekmedje bridge', 'Buyukcekmece bridge old photograph', 'Kanuni Sultan Suleyman Bridge Buyukcekmece'],
 }
 
 TELIFSIZ = re.compile(r'public domain|pd-|cc0|no restrictions', re.I)
