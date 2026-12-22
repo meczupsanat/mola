@@ -175,10 +175,13 @@ class Mekan {
       : (_en?.erisilebilirlik ?? erisilebilirlik);
 
   /// Çalışma saatleri: kaynağından bulunduysa o; bulunamayan resmî yerde
-  /// (müze, kültür merkezi) standart tahmini saat; öbür yerlerde boş.
+  /// (müze, kültür merkezi) ve MOLA noktasında standart tahmini saat
+  /// (09.30–17.30); öbür yerlerde boş.
   CalismaSaatleri? get saatler =>
       calismaSaatleri[id] ??
-      (tur.resmiMi && !kapali ? const CalismaSaatleri.tahmini() : null);
+      ((tur.resmiMi || tur == MekanTuru.molaNoktasi) && !kapali
+          ? const CalismaSaatleri.tahmini()
+          : null);
 
   /// O an gidilip gezilebilir mi: kapalı değil ve saati biliniyorsa
   /// açık, kapanışa da en az yarım saat var. Kapısı olan yer (müze, sahne,
