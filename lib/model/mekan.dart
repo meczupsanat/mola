@@ -137,6 +137,14 @@ class Mekan {
 
   /// Uzun hikâye Türkçe yazıldığı için yalnız Türkçede okunur; İngilizcede
   /// kısa çeviri ya da kısa hikâye kalır.
+  /// "Yerinde yavaş bak" bildiriminin cümlesi. Uzun hikâyeler yalnız
+  /// Türkçe olduğu için başka dillerde ve ayrıntısı olmayan yerde null.
+  String? get bakmaCumlesi {
+    if (ingilizceMi) return null;
+    final metin = uzunHikaye?.metin;
+    return metin == null ? null : bakmaAyrintisi(metin);
+  }
+
   UzunHikaye? get uzunHikaye => uzunHikayeler[id];
 
   String get hikayeYazisi {
@@ -260,6 +268,120 @@ final _bagliBaslangic = RegExp(
 final _cumleSonu = RegExp(
   r'(?<=[a-zçğıöşü0-9)"”][.!?])\s+(?=[A-ZÇĞİÖŞÜ"“0-9])',
 );
+
+/// Yerinde bakılabilecek, gözle görülen ayrıntıları anlatan kelimeler.
+const _bakmaKelimeleri = [
+  'kapı',
+  'kitabe',
+  'çini',
+  'kubbe',
+  'minare',
+  'mihrap',
+  'minber',
+  'pencere',
+  'sütun',
+  'kemer',
+  'avlu',
+  'şadırvan',
+  'duvar',
+  'tavan',
+  'oyma',
+  'kabartma',
+  'motif',
+  'süsleme',
+  'mozaik',
+  'fresk',
+  'mermer',
+  'revak',
+  'sebil',
+  'çeşme',
+  'burç',
+  'vitray',
+  'kakma',
+  'sedef',
+  'işleme',
+  'yazıt',
+  'armayı',
+  'arması',
+  'merdiven',
+  'balkon',
+  'cephesi',
+];
+
+/// Bakma kelimeleri yalnız kelime başında aranır ("Marmara" içindeki
+/// "arma" gibi yanlış eşleşmeler olmasın).
+final _bakmaDeseni = RegExp(
+  '(^|[^a-zçğıöşüâîû])(${_bakmaKelimeleri.join('|')})',
+);
+
+/// Artık orada görülemeyen ya da olmayan bir şeyi anlatan cümleler bakma
+/// haberine konmaz.
+const _bakmaDisi = [
+  ' yok',
+  'değil',
+  'kaldırıldı',
+  'yıkıldı',
+  'yıktırıl',
+  'kayboldu',
+  'taşındı',
+  'götürüldü',
+  'sergileniyor',
+  'maddede',
+  'ydü',
+  'ydı',
+  'vardı',
+  ' var:',
+  'urdu',
+  'bilinmiyor',
+];
+
+/// Geçmiş zamanla biten cümle ("kondu.", "verdi."): bugün görülene
+/// işaret etmiyorsa bakma haberine konmaz.
+final _gecmisSonu = RegExp(r'[dt][ıiuü][.!]?$');
+final _bugunIsareti = RegExp('hâlâ|bugün|görül');
+
+/// Şimdi orada görülebileceğini anlatan, bakmaya çağıran ifadeler.
+const _bakmaIpuclari = [
+  'hâlâ',
+  'bugün',
+  'görül',
+  'dikkat',
+  'bak',
+  'durur',
+  'yer alır',
+  'üzerinde',
+  'üstünde',
+];
+
+/// Uzun hikâyeden "yerinde yavaş bak" bildirimi için tek cümle: gözle
+/// görülen bir ayrıntıyı (kapı, kitabe, çini...) anlatan, tek başına
+/// okunabilen cümle. Böyle bir cümle yoksa null.
+String? bakmaAyrintisi(String metin) {
+  String? enIyi;
+  var enIyiPuan = 0;
+  for (final p in metin.split('\n')) {
+    for (final ham in p.split(_cumleSonu)) {
+      final c = ham.trim();
+      if (c.length < 40 ||
+          c.length > 190 ||
+          c.endsWith(':') ||
+          _bagliBaslangic.hasMatch(c)) {
+        continue;
+      }
+      final k = c.toLowerCase();
+      if (_bakmaDisi.any(k.contains)) continue;
+      if (_gecmisSonu.hasMatch(k) && !_bugunIsareti.hasMatch(k)) continue;
+      final gorsel = _bakmaDeseni.allMatches(k).length;
+      if (gorsel == 0) continue;
+      final puan = gorsel * 2 + _bakmaIpuclari.where(k.contains).length;
+      if (puan > enIyiPuan) {
+        enIyi = c;
+        enIyiPuan = puan;
+      }
+    }
+  }
+  return enIyi;
+}
 
 /// Uzun hikâyeden bildirime uygun tek cümle: ilk on iki cümle içinde merak
 /// uyandıran kelime taşıyan ilki, yoksa uygun uzunluktaki ilk cümle.

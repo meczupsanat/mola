@@ -285,6 +285,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       widget.testNotlari ?? TestNotlari(saat: widget.saat);
   final _hareketsizlik = Hareketsizlik();
   final _ugrama = UgramaIzleyici();
+  final _bakma = YavasBakmaIzleyici();
   Timer? _dakika;
   // Hava: son tahmin, alındığı an, hazırlık notunun ve son önerinin günü.
   List<HavaSaati>? _hava;
@@ -657,6 +658,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _havaKontrol();
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
       _ugrandi(m);
+    }
+    for (final m in _bakma.konum(k, simdi, _istenenler)) {
+      unawaited(_yavasBak(m, simdi));
     }
     _molaPuaniKonum(k, simdi);
     _hareketsizlikKontrol();
@@ -1769,8 +1773,49 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
   }
 
+  /// Bir yerde iki dakika kalınca hikâyesinden gözle görülen bir ayrıntıyı
+  /// gösterir: aynı yer için günde bir kez, susulduysa ya da araçtayken hiç.
+  Future<void> _yavasBak(Mekan m, DateTime simdi) async {
+    final cumle = m.bakmaCumlesi;
+    if (cumle == null || _susma.susuyorMu(simdi) || _aracta) return;
+    if (!await _gunluk.bugunIlkMi('$bakmaYukOneki${m.id}', simdi)) return;
+    if (!mounted) return;
+    if (_onPlanda) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(bakmaGovdesi(cumle)),
+          action: SnackBarAction(
+            label: dil('Yere bak', 'Open'),
+            onPressed: () => _bakmaSayfasiniAc(m),
+          ),
+          persist: false,
+          duration: const Duration(seconds: 12),
+        ),
+      );
+    } else {
+      await widget.bildirimci?.bakmaGoster(m, cumle);
+    }
+  }
+
+  /// Yavaş bakma bildiriminden gelince yerin sayfası açılır; dinleme
+  /// kendiliğinden başlamaz.
+  void _bakmaSayfasiniAc(Mekan m) {
+    final metre = _merkez == null ? 0.0 : metreArasi(_merkez!, m.konum);
+    unawaited(_pineDokunuldu(YakinMekan(m, metre)));
+  }
+
   void _bildirimeDokunuldu(String mekanId) {
     if (!mounted) return;
+    if (mekanId.startsWith(bakmaYukOneki)) {
+      final id = mekanId.substring(bakmaYukOneki.length);
+      for (final m in widget.mekanlar) {
+        if (m.id == id) {
+          _bakmaSayfasiniAc(m);
+          return;
+        }
+      }
+      return;
+    }
     if (mekanId == susBirSaatYuku || mekanId == susBugunYuku) {
       _sus(mekanId);
       return;

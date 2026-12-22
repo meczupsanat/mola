@@ -22,6 +22,11 @@ const double yerindeCemberi = 100;
 const double ugramaMesafesi = 50;
 const ugramaSuresi = Duration(minutes: 5);
 
+/// Bir yerin bu kadar yakınında [bakmaSuresi] kalınca "yerinde yavaş bak"
+/// haberi gelir.
+const double bakmaMesafesi = 60;
+const bakmaSuresi = Duration(minutes: 2);
+
 /// Öneri bildiriminde aranan en uzak yer (yaklaşık 20 dk yürüme).
 const double oneriMesafesi = 1500;
 
@@ -87,6 +92,30 @@ class UgramaIzleyici {
     for (final m in yakin.values) {
       final bas = _yaninda.putIfAbsent(m.id, () => simdi);
       if (simdi.difference(bas) >= ugramaSuresi) dolan.add(m);
+    }
+    return dolan;
+  }
+}
+
+/// Bir yerin yanında iki dakika kalınca o yeri bir kez döner; kullanıcı
+/// uzaklaşıp yeniden gelmedikçe aynı yer tekrar dönmez.
+class YavasBakmaIzleyici {
+  final Map<String, DateTime> _yaninda = {};
+  final Set<String> _verilen = {};
+
+  List<Mekan> konum(LatLng k, DateTime simdi, Iterable<Mekan> mekanlar) {
+    final yakin = {
+      for (final m in mekanlar)
+        if (metreArasi(k, m.konum) <= bakmaMesafesi) m.id: m,
+    };
+    _yaninda.removeWhere((id, _) => !yakin.containsKey(id));
+    _verilen.removeWhere((id) => !yakin.containsKey(id));
+    final dolan = <Mekan>[];
+    for (final m in yakin.values) {
+      final bas = _yaninda.putIfAbsent(m.id, () => simdi);
+      if (simdi.difference(bas) >= bakmaSuresi && _verilen.add(m.id)) {
+        dolan.add(m);
+      }
     }
     return dolan;
   }

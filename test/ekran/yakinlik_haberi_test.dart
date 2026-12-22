@@ -84,6 +84,12 @@ class SahteBildirimci implements Bildirimci {
   @override
   Future<void> havaGoster(String baslik, String govde, String yuk) async =>
       havalar.add('$yuk · $baslik · $govde');
+
+  final bakmalar = <String>[];
+
+  @override
+  Future<void> bakmaGoster(Mekan m, String cumle) async =>
+      bakmalar.add('${m.id} · $cumle');
 }
 
 class KayitGozcusu extends NavigatorObserver {
@@ -186,6 +192,45 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(d);
     }
     await tester.pump();
+  });
+
+  testWidgets('yerde iki dakika kalınca bakma haberi gelir, dinleme başlamaz', (
+    tester,
+  ) async {
+    await ac(tester);
+    for (final d in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(d);
+    }
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    expect(bildirimci.bakmalar, isEmpty);
+    simdi = simdi.add(const Duration(minutes: 3));
+    await yuru(tester, const LatLng(37.06601, 37.38351));
+    expect(bildirimci.bakmalar, hasLength(1));
+    expect(bildirimci.bakmalar.single, startsWith('gaziantep-kalesi · '));
+    // Aynı gün yeniden gelince tekrar haber verilmez.
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    simdi = simdi.add(const Duration(minutes: 3));
+    await yuru(tester, const LatLng(37.06601, 37.38351));
+    expect(bildirimci.bakmalar, hasLength(1));
+    for (final d in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(d);
+    }
+    await tester.pump();
+    final once = gozcu.itilenler.length;
+    bildirimci.dokun!('bak:gaziantep-kalesi');
+    await tester.pumpAndSettle();
+    expect(find.byType(SesliKapsulEkrani), findsNothing);
+    expect(gozcu.itilenler.length, greaterThan(once));
   });
 
   testWidgets('bildirime dokununca o yerin sesli kapsülü açılır', (

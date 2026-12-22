@@ -50,6 +50,10 @@ abstract class Bildirimci {
   /// Hava: sabah hazırlık notu ya da gezerken hava zorlaşınca öneri.
   /// [yuk] dokununca geri gelir.
   Future<void> havaGoster(String baslik, String govde, String yuk);
+
+  /// Bir yerde iki dakika kalınca: hikâyesinden gözle görülen bir ayrıntı.
+  /// Dokununca [bakmaYukOneki] ve yerin kimliği gelir; dinleme başlamaz.
+  Future<void> bakmaGoster(Mekan m, String cumle);
 }
 
 /// Öneri bildiriminin numarası; yeni öneri eskisinin yerine geçer.
@@ -321,6 +325,23 @@ class CihazBildirimci implements Bildirimci {
   }
 
   @override
+  Future<void> bakmaGoster(Mekan m, String cumle) async {
+    if (!_hazir) return;
+    try {
+      await _eklenti.show(
+        id: (m.id.hashCode ^ 0x2b1d) & 0x7fffffff,
+        title: m.ad,
+        body: bakmaGovdesi(cumle),
+        notificationDetails: NotificationDetails(
+          android: _kanal,
+          iOS: const DarwinNotificationDetails(),
+        ),
+        payload: '$bakmaYukOneki${m.id}',
+      );
+    } catch (_) {}
+  }
+
+  @override
   Future<void> karsilamaGoster(String baslik, String govde, String yuk) async {
     if (!_hazir) return;
     try {
@@ -337,6 +358,13 @@ class CihazBildirimci implements Bildirimci {
     } catch (_) {}
   }
 }
+
+/// "Yerinde yavaş bak" bildirimine dokununca gelen yükün öneki; ardından
+/// yerin kimliği gelir.
+const bakmaYukOneki = 'bak:';
+
+/// "Yerinde yavaş bak" bildiriminin gövdesi.
+String bakmaGovdesi(String cumle) => 'Bir dakika dur ve bak: $cumle';
 
 /// Aynı yerin haberi günde bir kez verilsin diye son haber gününü tutar.
 abstract class HaberGunlugu {
