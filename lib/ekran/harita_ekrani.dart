@@ -57,6 +57,7 @@ import '../servis/suruklen.dart';
 import '../servis/yol_tarifi.dart';
 import 'hatira_karti.dart';
 import 'tanitim.dart';
+import 'kuculen_bilgi.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
 import 'panel.dart';
@@ -2667,7 +2668,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         sis: _kesif.sisGeoJson(),
       ),
       gorunumler: gorunumler,
-      altinBinalar: [for (final y in gorunenler) y.mekan.konum],
+      altinBinalar: [
+        for (final y in gorunenler)
+          AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
+      ],
       pineDokunuldu: (id) {
         for (final k in _sonKumeler) {
           if (k.bas.mekan.id == id) {
@@ -3314,30 +3318,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 else if (_uzaktan)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: CamKutu(
+                    child: KuculenBilgi(
                       key: const ValueKey('bolge-disi-bilgi'),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.info_outline,
-                            size: 18,
-                            color: MolaRenk.altin,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              _konum == null
-                                  ? _konumYoksaMetin()
-                                  : dil(
-                                      '${_bolge.ad} yerlerine uzaktan '
-                                          'bakıyorsun. Konum düğmesi seni '
-                                          'kendi çevrene döndürür.',
-                                      'You are looking at ${_bolge.ad} from afar. The location button brings you back to your own area.',
-                                    ),
+                      metin: _konum == null
+                          ? _konumYoksaMetin()
+                          : dil(
+                              '${_bolge.ad} yerlerine uzaktan '
+                                  'bakıyorsun. Konum düğmesi seni '
+                                  'kendi çevrene döndürür.',
+                              'You are looking at ${_bolge.ad} from afar. The location button brings you back to your own area.',
                             ),
-                          ),
-                          if (_konum == null && !_konumKontrol.araniyor)
-                            TextButton(
+                      kisa: _konum != null
+                          ? dil('Uzaktan bakıyorsun', 'Looking from afar')
+                          : _konumKontrol.araniyor
+                          ? dil('Konum aranıyor', 'Finding location')
+                          : dil('Konum yok', 'No location'),
+                      eylem: _konum == null && !_konumKontrol.araniyor
+                          ? TextButton(
                               key: const ValueKey('konum-coz'),
                               onPressed: _konumSorununuGider,
                               child: Text(switch (_konumKontrol.sorun) {
@@ -3349,9 +3346,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 ),
                                 null => dil('Tekrar dene', 'Try again'),
                               }),
-                            ),
-                        ],
-                      ),
+                            )
+                          : null,
                     ),
                   ),
               ],

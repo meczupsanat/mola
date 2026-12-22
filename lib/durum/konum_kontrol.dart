@@ -31,6 +31,9 @@ class KonumKontrol extends ChangeNotifier {
   /// Konum gelmiyorsa bilinen nedeni (kapalı, izin yok).
   KonumSorunu? sorun;
 
+  /// İlk konum en çok bu kadar beklenir.
+  static const ilkKonumSiniri = Duration(seconds: 25);
+
   /// Oturulurken ya da molada konum seyrek okunur.
   bool tasarruf = false;
 
@@ -50,9 +53,20 @@ class KonumKontrol extends ChangeNotifier {
     araniyor = true;
     sorun = null;
     notifyListeners();
-    final ilk = await kaynak.ilkKonum();
+    // İzin penceresi açılmaz ya da telefon hiç cevap vermezse "aranıyor"
+    // yazısı sonsuza dek kalmasın: belli bir süre sonra aramadan vazgeçilir,
+    // akış kurulur; konum gelince akış getirir.
+    final ilk = await kaynak.ilkKonum().timeout(
+      ilkKonumSiniri,
+      onTimeout: () => null,
+    );
     if (_kapandi) return;
-    final neden = ilk == null && konum == null ? await kaynak.sorun() : null;
+    final neden = ilk == null && konum == null
+        ? await kaynak.sorun().timeout(
+            const Duration(seconds: 5),
+            onTimeout: () => null,
+          )
+        : null;
     if (_kapandi) return;
     araniyor = false;
     sorun = neden;
@@ -114,6 +128,7 @@ class KonumKontrol extends ChangeNotifier {
   void guncelle(LatLng k) {
     konum = k;
     sorun = null;
+    araniyor = false;
     notifyListeners();
   }
 

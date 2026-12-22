@@ -45,13 +45,28 @@ class MapboxZemin extends StatefulWidget {
   final VoidCallback? elleOynatildi;
 
   /// Binası altın renkte vurgulanacak MOLA yerleri.
-  final List<LatLng> altinBinalar;
+  final List<AltinBina> altinBinalar;
 
   /// Işığın seçildiği saat; testlerde sabitlenebilir.
   final DateTime Function() saat;
 
   @override
   State<MapboxZemin> createState() => _MapboxZeminState();
+}
+
+/// Adından büyük bir yapı olduğu anlaşılan yer: kale, sur, hisar, saray,
+/// külliye, bedesten, çarşı, han. Bunların binası birkaç parçadan oluşur.
+bool buyukYapiMi(String ad) => RegExp(
+  r'(kale|sur(lar[ıi])?\b|hisar|saray|külliye|bedesten|çarşı|kervansaray|\bhan[ıi]?\b|kasteli|kışla)',
+  caseSensitive: false,
+).hasMatch(ad.toLowerCase());
+
+/// Binası altına boyanacak yer. [genis] kale, sur, saray gibi büyük
+/// yapılardır; bunlarda çevredeki birkaç bina parçası birlikte boyanır.
+class AltinBina {
+  const AltinBina(this.konum, {this.genis = false});
+  final LatLng konum;
+  final bool genis;
 }
 
 /// Harita ekranının kamerayı yönettiği nesne; iki harita motoru için de
@@ -594,14 +609,25 @@ class _MapboxZeminState extends State<MapboxZemin> {
           );
         }
         _altinBinalar.clear();
-        for (final yer in widget.altinBinalar.take(40)) {
-          final p = await h.pixelForCoordinate(_nokta(yer));
-          if (p.x < 0 || p.y < 0) continue;
-          final bulunan = await h.queryRenderedFeaturesForFeatureset(
-            featureset: binalar,
-            geometry: mb.RenderedQueryGeometry.fromScreenCoordinate(p),
-          );
-          for (final b in bulunan.take(1)) {
+        // Ekranın ortasına yakın yerler önce boyanır; çok yer görünürken
+        // sınır yüzünden kenardakiler kalır, ortadakiler değil.
+        final boyut = await h.getSize();
+        final orta = (boyut.width / 2, boyut.height / 2);
+        final adaylar = <(AltinBina, mb.ScreenCoordinate, double)>[];
+        for (final yer in widget.altinBinalar) {
+          final p = await h.pixelForCoordinate(_nokta(yer.konum));
+          if (p.x < 0 || p.y < 0 || p.x > boyut.width || p.y > boyut.height) {
+            continue;
+          }
+          final dx = p.x - orta.$1, dy = p.y - orta.$2;
+          adaylar.add((yer, p, dx * dx + dy * dy));
+        }
+        adaylar.sort((a, b) => a.$3.compareTo(b.$3));
+        final tutulan = <String>{};
+        for (final (yer, p, _) in adaylar.take(60)) {
+          for (final b in await _binaBul(h, binalar, p, genis: yer.genis)) {
+            final kimlik = '${b.id?.id}';
+            if (!tutulan.add(kimlik)) continue;
             await h.setFeatureStateForFeaturesetFeature(
               b,
               mb.StandardBuildingsState(select: true),
@@ -613,6 +639,38 @@ class _MapboxZeminState extends State<MapboxZemin> {
         // Bina vurgusu süs; olmazsa harita yine çalışır.
       }
     });
+  }
+
+  /// Pinin altındaki binayı bulur. Pin binanın avlusuna, sur içine ya da
+  /// kaldırıma düştüyse çevresine bakılır: önce dar, sonra biraz daha geniş
+  /// bir kutu. Kale, sur, saray gibi büyük yapılarda birkaç parça birden
+  /// boyanır, çünkü tek bir parça yapıyı göstermez.
+  Future<List<mb.FeaturesetFeature>> _binaBul(
+    mb.MapboxMap h,
+    mb.FeaturesetDescriptor binalar,
+    mb.ScreenCoordinate p, {
+    required bool genis,
+  }) async {
+    final nokta = await h.queryRenderedFeaturesForFeatureset(
+      featureset: binalar,
+      geometry: mb.RenderedQueryGeometry.fromScreenCoordinate(p),
+    );
+    if (nokta.isNotEmpty && !genis) return nokta.take(1).toList();
+    for (final yaricap in genis ? const [28.0, 56.0] : const [16.0, 32.0]) {
+      final kutu = await h.queryRenderedFeaturesForFeatureset(
+        featureset: binalar,
+        geometry: mb.RenderedQueryGeometry.fromScreenBox(
+          mb.ScreenBox(
+            min: mb.ScreenCoordinate(x: p.x - yaricap, y: p.y - yaricap),
+            max: mb.ScreenCoordinate(x: p.x + yaricap, y: p.y + yaricap),
+          ),
+        ),
+      );
+      if (kutu.isNotEmpty) {
+        return [...nokta, ...kutu].take(genis ? 6 : 1).toList();
+      }
+    }
+    return nokta.take(1).toList();
   }
 
   @override

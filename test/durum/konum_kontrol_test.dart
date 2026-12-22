@@ -30,8 +30,42 @@ class _SahteKaynak implements KonumKaynagi {
   Future<void> gider(KonumSorunu s) async => giderilen.add(s);
 }
 
+class _AsiliKaynak extends _SahteKaynak {
+  @override
+  Future<LatLng?> ilkKonum() => Completer<LatLng?>().future;
+}
+
 void main() {
   const k = LatLng(37.06, 37.38);
+
+  testWidgets('telefon hiç cevap vermezse "aranıyor" sonsuza dek kalmaz', (
+    t,
+  ) async {
+    final kaynak = _AsiliKaynak();
+    final kontrol = KonumKontrol(
+      kaynak: kaynak,
+      konumGeldi: (_, {ilkMi = false}) {},
+    );
+    unawaited(kontrol.baslat());
+    await t.pump(const Duration(seconds: 5));
+    expect(kontrol.araniyor, isTrue);
+    await t.pump(KonumKontrol.ilkKonumSiniri);
+    await t.pump(const Duration(seconds: 1));
+    expect(kontrol.araniyor, isFalse);
+    // Akış yine kurulur; konum sonradan gelebilir.
+    expect(kaynak.akislar, isNotEmpty);
+    kontrol.dispose();
+  });
+
+  test('akıştan konum gelince "aranıyor" kalkar', () {
+    final kontrol = KonumKontrol(
+      kaynak: _SahteKaynak(),
+      konumGeldi: (_, {ilkMi = false}) {},
+    );
+    kontrol.araniyor = true;
+    kontrol.guncelle(k);
+    expect(kontrol.araniyor, isFalse);
+  });
 
   test(
     'ilk konum gelir, akış kurulur, yeni konumlar ekrana iletilir',
