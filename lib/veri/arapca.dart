@@ -4,6 +4,16 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
+  // MOLA mührü, semt sayfaları ve hatıra kartı.
+  'Diğer yerler': 'أماكن أخرى',
+  'Günün hatırası': 'ذكرى اليوم',
+  'Kartı gör': 'اعرض البطاقة',
+  'Paylaş': 'مشاركة',
+  'km yürüdün': 'كم مشيتها',
+  'yer keşfettin': 'أماكن اكتشفتها',
+  'puan': 'نقطة',
+  'Bugün bedenini yürüttün; yarın bir mühür seni bekliyor.':
+      'حرّكت جسدك اليوم؛ ختمٌ ينتظرك غدًا.',
   'süt': 'حليب',
   'yumurta': 'بيض',
   'kuruyemiş': 'مكسرات',
@@ -367,6 +377,20 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  // MOLA mührü, semt sayfaları, yeşil mola ve hatıra kartı.
+  '{0} yerin {1} tanesi': '{1} من {0} أماكن',
+  '{0} yerin hepsi tamam': 'اكتملت الأماكن الـ{0} كلها',
+  '+{0} yer daha seni bekliyor': '+{0} أماكن أخرى بانتظارك',
+  've {0} yer daha': 'و{0} أماكن أخرى',
+  '{0}: henüz mühür yok': '{0}: لا ختم بعد',
+  '{0}: altın mühür, hikâyesi yerinde dinlendi':
+      '{0}: ختم ذهبي، استُمعت قصته في المكان',
+  '{0}: mühür': '{0}: ختم',
+  'yanında {0}': 'بجانب {0}',
+  ' Yanında {0} da var.': ' وبجانبه {0} أيضًا.',
+  'Bugün MOLA ile {0} km yürüdüm.': 'مشيت اليوم {0} كم مع MOLA.',
+  'Bugün MOLA ile {0} km yürüdüm ve {1} yer keşfettim.':
+      'مشيت اليوم {0} كم مع MOLA واكتشفت {1} أماكن.',
   'Şu an açık · kapanış {0}': 'مفتوح الآن · يغلق {0}',
   'Son giriş {0}, {1} dk kaldı': 'آخر دخول {0}، بقي {1} دقيقة',
   '{0} dk sonra kapanıyor': 'يغلق بعد {0} دقيقة',

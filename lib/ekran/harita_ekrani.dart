@@ -53,6 +53,7 @@ import '../harita/cevrimdisi_harita.dart';
 import '../servis/kesif_izi.dart';
 import '../servis/seslendirici.dart';
 import '../servis/yol_tarifi.dart';
+import 'hatira_karti.dart';
 import 'tanitim.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
@@ -138,6 +139,7 @@ class HaritaEkrani extends StatefulWidget {
     this.seri,
     this.testNotlari,
     this.paylas,
+    this.resimPaylas,
     this.tanitimVar = false,
     this.karsilama,
     this.havaServisi,
@@ -177,6 +179,9 @@ class HaritaEkrani extends StatefulWidget {
 
   /// Test notlarını göndermek için.
   final Paylasici? paylas;
+
+  /// Hatıra kartının resmini paylaşır; boşsa telefonun paylaş menüsü.
+  final ResimPaylasici? resimPaylas;
 
   /// Menüde "MOLA nedir?" görünsün mü.
   final bool tanitimVar;
@@ -882,8 +887,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           duration: const Duration(seconds: 10),
           content: Text(metin),
           action: SnackBarAction(
-            label: dil('Puanlarım', 'My points'),
-            onPressed: _puanlariGoster,
+            label: dil('Kartı gör', 'See card'),
+            onPressed: _hatiraKartiniAc,
           ),
         ),
       );
@@ -1558,6 +1563,33 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  /// Günün hatıra kartı: bugün uğranan yerlerin mühürleri, yol ve puan.
+  void _hatiraKartiniAc() {
+    final simdi = _simdi();
+    final bul = {for (final m in widget.mekanlar) m.id: m};
+    final yerler = <(Mekan, DateTime?)>[
+      for (final id in widget.listelerim.gunluk)
+        if (widget.listelerim.ugramaZamani(id) case final z?
+            when z.year == simdi.year &&
+                z.month == simdi.month &&
+                z.day == simdi.day)
+          if (bul[id] case final m?) (m, z),
+    ];
+    molaSayfasiAc(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => HatiraKartiSayfasi(
+          gun: simdi,
+          yerler: yerler,
+          dinlendi: widget.listelerim.yerindeDinlendiMi,
+          metre: _puanlar.bugunkuMetre,
+          puan: _puanlar.bugunkuPuan,
+          paylas: widget.resimPaylas ?? cihazdaResimPaylas,
+        ),
+      ),
+    );
+  }
+
   void _puanlariGoster() {
     molaPaneliAc<void>(
       context,
@@ -1733,7 +1765,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       return;
     }
     if (mekanId == gunSonuYuku) {
-      _puanlariGoster();
+      _hatiraKartiniAc();
       return;
     }
     if (mekanId == varisYuku) {
