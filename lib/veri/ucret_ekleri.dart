@@ -5,6 +5,12 @@
 
 /// Yerin kimliği: (Türkçe, İngilizce) ücret yazısı.
 const Map<String, (String, String)> ucretEkleri = {
+  'zeugma-antik-kenti': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 5 €. 8-18 yaş ve 65 yaş üstü T.C. '
+        'vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €5. Free for Turkish citizens aged 8 to '
+        '18 and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
   'mersin-deniz-muzesi': (
     'Yetişkin 90 TL. 65 yaş üstü T.C. vatandaşı ve bazı ziyaretçi grupları '
         'ücretsiz. (turkishmuseums.com, Aralık 2026)',

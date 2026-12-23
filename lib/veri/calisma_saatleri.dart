@@ -23,6 +23,19 @@ const _tarih23 = '23 Aralık 2026';
 
 final Map<String, CalismaSaatleri> calismaSaatleri = {
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
+  // turkishmuseums.com: yaz (1 mayıs-1 ekim) 08.30-19.00, gişe 18.30;
+  // kış 08.00-17.00; pazartesi kapalı.
+  'zeugma-antik-kenti': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '17:00')], kapaliGunler: {1}),
+    yaz: herGun(
+      [Aralik.saat('08:30', '19:00', sonGiris: '18:30')],
+      kapaliGunler: {1},
+    ),
+    yazIlkAy: 5,
+    yazSonAy: 9,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '23 Aralık 2026',
+  ),
   // turkishmuseums.com: yaz (haziran-ekim) 08.30-21.00, gişe 20.30.
   'zeugma-mozaik-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:00', sonGiris: '16:30')]),

@@ -928,6 +928,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'zeugma-antik-kenti': MekanCevirisi(
     ozet: 'A Seleucid and Roman city named after its bridge of boats on the Euphrates, famous for its mosaics.',
     hikaye: 'Seleucus I, one of Alexander the Great\'s generals, founded the city as Seleucia soon after 300 BC, beside the first bridge he had built over the Euphrates. The name Zeugma comes from the Greek word for a bridge of boats; one crossed the Euphrates here. After Rome took it in 64 BC it grew into a military and trade centre with up to 70,000 people. The Sasanians destroyed it in AD 253, and it was later rebuilt. In 2000 the waters of the Birecik Dam flooded part of the city; the mosaics saved in rescue excavations are now in the Zeugma Mosaic Museum in the city. Part of the city is still under water.',
-    not: 'Archaeological site; opening hours and fee are unverified.',
+    not: 'Archaeological site; some of the excavated houses can be visited under a protective roof.',
   ),
 };

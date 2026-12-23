@@ -2208,7 +2208,7 @@ final List<Mekan> gaziantepEkleri = [
     ozet: 'Fırat\'taki tekne köprüsünden adını alan, mozaikleriyle ünlü Seleukos ve Roma kenti.',
     hikaye: 'Kenti, Büyük İskender\'in komutanlarından I. Seleukos, MÖ 300\'den kısa süre sonra Fırat üzerine kurdurduğu ilk köprünün yanında Seleucia adıyla kurdu. Zeugma adı, Yunancada teknelerden yapılmış köprü anlamına gelen sözcükten geliyor; Fırat\'ı burada böyle bir köprü geçiyordu. MÖ 64\'te Roma\'nın eline geçince askerî ve ticari bir merkeze dönüştü, nüfusu 70 bine kadar çıktı. MS 253\'te Sasaniler kenti yıktı, sonra yeniden kuruldu. 2000\'de Birecik Barajı\'nın suları kentin bir bölümünü bastı; kurtarma kazılarında çıkarılan mozaikler bugün şehirdeki Zeugma Mozaik Müzesi\'nde. Kentin bir kısmı hâlâ su altında.',
     kaynak: 'Vikipedi (Zeugma, Commagene, wikipedia.org)',
-    not: 'Ören yeri; ziyaret saatleri ve ücreti doğrulanmadı.',
+    not: 'Ören yeri; kazılan evlerin bir bölümü koruma çatısı altında gezilebiliyor.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,
