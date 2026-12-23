@@ -1,0 +1,28 @@
+name: Araştırma
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/arastir/calistir.py']
+
+permissions:
+  contents: write
+
+jobs:
+  calistir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/arastir/calistir.py
+      - name: Çıktıyı arastir dalına koy
+        run: |
+          cd tool/arastir/cikti
+          git init -q -b arastir
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Araştırma $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastir
