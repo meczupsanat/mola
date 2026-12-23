@@ -51,12 +51,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'alauddevle-camii': MekanCevirisi(
     ozet: 'A mosque built by the Dulkadir bey Alaüddevle Bozkurt Bey and rebuilt in 1901.',
-    hikaye: 'The first mosque was built before 1515 by Alaüddevle Bozkurt Bey, the last bey of the Dulkadir dynasty. Over time only its minaret survived, and in 1901 the mosque was rebuilt by the architect Armenek and the master builder Kirkor. Its black and white stone facade, mihrab with a triangular pediment and round windows carry traces of church architecture.',
+    hikaye: 'According to Evliya Çelebi, the mosque was built by Alaüddevle Bozkurt Bey, the last Dulkadirid ruler (reigned 1479-1515); locally its name became Ali Dovla Mosque. Over time it fell into ruin and only the minaret stood. Then each neighbourhood in turn gave a day of communal labour for five years, and in 1901 the mosque reopened, rebuilt by the architect Armenek and the master builder Kirkor. The text of the mihrab inscription was written by Hacı Abdullah Edib Efendi, and the pulpit and preacher\'s chair were renewed in those years. Its single dome, about 15.3 m across, rests on squinches. The minaret stands a small gap apart from the mosque, its shaft ringed by a chain-motif band. The courtyard\'s black and white paving draws nested rectangles, and the shell-shaped mihrab niche, triangular pediment and round windows carry traces of church architecture.',
     not: 'Affected by the earthquake of 6 February 2023; under restoration.',
   ),
   'omeriye-camii': MekanCevirisi(
     ozet: 'One of the city\'s oldest mosques, dating back to the Seljuk period according to its inscription.',
-    hikaye: 'According to its inscription, Ömeriye Mosque dates to the Great Seljuk period, the 12th century. Locals also call it Ömereyn, Cami-i Atik and Cami-i Köhne; these names, all meaning "old mosque", speak of its age.',
+    hikaye: 'It is one of the city\'s oldest known religious buildings. The Cultural Inventory dates it to the Great Seljuk period, and three repair inscriptions on it are dated 1210, 1785 and 1850. Because the 1210 inscription does not mention the name Ömeriye, the stone may have been brought from another building. People also call it Ömereyn, "the two Omars", and the Old Mosque. Tradition says it was built in the time of Caliph Omar or repaired by his descendant Omar bin Abdülaziz, though no record proves it. Its façade is an early example of Antep stonework, with alternating courses of white limestone and black basalt. The single-balcony minaret on the north side still bears bullet and shrapnel marks from the 1920 Defence of Antep. A folk belief says the mosque sinks a little into the ground each year, and that the world will end when it is fully buried.',
     not: 'Among the buildings under restoration.',
   ),
   'kendirli-kilisesi': MekanCevirisi(
@@ -77,7 +77,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'sirvani-camii': MekanCevirisi(
     ozet: 'An old mosque at the foot of the castle, known for its minaret with two balconies.',
-    hikaye: 'Şirvani Mosque\'s history reaches back to the Mamluk, Dulkadir and Ottoman periods; it is also called the Mosque with Two Balconies. Its minaret and eastern wall fell in the earthquake of 6 February 2023, and it was badly damaged again in the second quake.',
+    hikaye: 'It takes its name from Şirvani Mehmet Efendi, who was believed to descend from Hüseyin, and it is said to have been a Mevlevi lodge before it became a mosque. West of the castle in the Seferpaşa quarter, it is among the city\'s oldest mosques; its history reaches back through the Mamluk, Dulkadirid and Ottoman periods, and it is known to predate 1677. Because its minaret has two balconies, people call it the Two-Balcony Mosque. Its real surprise is the pulpit: a minbar built into the wall that slides out on rails. On Fridays one person pulls it out, and after the sermon it is pushed back into the wall, leaving more room in the front rows. In the earthquake of 6 February 2023 its minaret and east wall collapsed, and the second quake damaged it badly.',
     not: 'Badly damaged in the earthquake; you may not be able to go inside.',
   ),
   'panorama-muzesi': MekanCevirisi(

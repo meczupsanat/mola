@@ -39,14 +39,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Dulkadiroğlu beyi Alaüddevle Bozkurt Bey\'in yaptırdığı, 1901\'de '
         'yeniden kurulan cami.',
-    hikaye:
-        'Caminin ilk yapısını Dulkadiroğulları\'nın son beyi Alaüddevle '
-        'Bozkurt Bey, 1515\'ten önce yaptırdı. Zamanla yalnız minaresi '
-        'ayakta kaldı ve cami 1901\'de mimar Armenek ile usta Kirkor\'un '
-        'elinden yeniden yapıldı. Siyah beyaz taş cephesi, üçgen alınlıklı '
-        'mihrabı ve yuvarlak pencereleriyle kilise mimarisinden izler '
-        'taşır.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Evliya Çelebi\'ye göre camiyi 1479-1515 arasında hüküm süren Dulkadiroğulları\'nın son beyi Alaüddevle Bozkurt Bey yaptırdı; halk arasında adı Ali Dovla Camii\'ne döner. Zamanla harap oldu, yalnız minaresi ayakta kaldı. Sonra mahallelerin her biri sırayla birer gün imece yaparak beş yıl boyunca çalıştı ve cami 1901\'de mimar Armenek ile usta Kirkor\'un elinden yeniden ibadete açıldı. Mihraptaki kitabenin metnini Hacı Abdullah Edib Efendi yazdı; minber ve vaiz kürsüsü de o yıllarda yenilendi. Yaklaşık 15,3 metrelik tek kubbesi tromplar üzerine oturur. Minaresi camiden küçük bir boşlukla ayrılır, gövdesini zincir motifli bir kuşak sarar. Avlunun siyah beyaz taş döşemesi iç içe dikdörtgenler çizer; mihrabın istiridye kabuğu biçimli nişi, üçgen alınlığı ve yuvarlak pencereleriyle kilise mimarisinden izler taşır.',
+    kaynak: 'Ara Altun, "Alâüddevle Camii", TDV İslâm Ansiklopedisi (islamansiklopedisi.org.tr); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -64,12 +58,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Kitabesine göre Selçuklu dönemine uzanan, şehrin en eski '
         'camilerinden biri.',
-    hikaye:
-        'Ömeriye Camii, kitabesine göre Büyük Selçuklu dönemine, 12. '
-        'yüzyıla tarihlenir. Halk arasında Ömereyn, Cami-i Atik ve Cami-i '
-        'Köhne gibi adlarla da anılır; "eski cami" anlamındaki bu adlar '
-        'yaşını anlatır.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Şehrin bilinen en eski dinî yapılarından biridir. Kültür Envanteri onu Büyük Selçuklu dönemine bağlar; üzerindeki üç onarım kitabesi 1210, 1785 ve 1850 tarihlidir. 1210 kitabesinde Ömeriye adı geçmediği için taşın başka bir yapıdan getirilmiş olabileceği düşünülür. Halk arasında Ömereyn, yani "iki Ömer", Cami-i Atik ve Cami-i Köhne diye de anılır. Rivayete göre Hz. Ömer zamanında yapıldı ya da torunu Ömer bin Abdülaziz onardı; bunu belgeleyen bir kayıt yok. Cephesi Antep taş işçiliğinin erken örneklerinden: beyaz kalker ve siyah bazalt sıralar art arda dizilir. Kuzeydeki tek şerefeli minarenin gövdesinde 1920 Antep Savunması\'ndan kalma kurşun ve şarapnel izleri hâlâ görülür. Bir halk inanışına göre cami her yıl biraz daha toprağa gömülür ve tamamen gömüldüğünde kıyamet kopacaktır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Serpil Sungur, "Ömeriye Camii", Türkiye Turizm Ansiklopedisi, 2019 (Küre Ansiklopedi üzerinden); Gaziantep İl Kültür ve Turizm Müdürlüğü',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -157,12 +147,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0659218, 37.3817863),
     ozet: 'Kalenin dibindeki, iki şerefeli minaresiyle bilinen eski cami.',
-    hikaye:
-        'Şirvani Camii\'nin geçmişi Memlük, Dulkadiroğlu ve Osmanlı '
-        'dönemlerine uzanır; İki Şerefeli Camii diye de anılır. 6 Şubat '
-        '2023 depreminde minaresi ve doğu duvarı yıkıldı, ikinci depremde '
-        'de ağır hasar gördü.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Adını, Hz. Hüseyin soyundan geldiğine inanılan Şirvani Mehmet Efendi\'den alır; cami olmadan önce bir Mevlevi tekkesi olduğu anlatılır. Kalenin batısında, Seferpaşa Mahallesi\'ndeki yapı şehrin en eski camilerinden; geçmişi Memlük, Dulkadiroğlu ve Osmanlı dönemlerine uzanır ve 1677\'den önce yapıldığı biliniyor. Minaresinin iki şerefesi olduğu için halk ona İki Şerefeli Camii der. Asıl şaşırtıcı olan minberidir: duvarın içine yapılmış, raylar üzerinde kayan bir minber. Cuma günleri tek kişinin gücüyle dışarı çekilir, hutbe okunduktan sonra yeniden duvara itilir; böylece cemaat ön saflarda daha geniş yer bulur. 6 Şubat 2023 depreminde minaresi ve doğu duvarı yıkıldı, ikinci depremde de ağır hasar gördü.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (Şirvani Mosque, wikipedia.org); Gazete Vatan (gazetevatan.com)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
