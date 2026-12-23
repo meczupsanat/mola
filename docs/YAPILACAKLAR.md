@@ -3,6 +3,24 @@
 Tek liste. Her yeni sohbet buradan devam eder; bir iş bitince ✓, başlayınca ✱ olur.
 Son güncelleme: 23 Aralık 2026.
 
+## 0. 23 Aralık sırası (Müslüm onayladı)
+
+- ✓ Ziyaretçi puanı (Müslüm: "evet yapalım"): MOLA'nın kültür puanı
+  başlangıç puanıdır; son 7 gün içinde yere uğrayanlar Kültür ve tarih,
+  Deneyim, Erişilebilirlik, Fiyatına değer (yeme-içmede Lezzet de) için
+  Kötü / İdare eder / İyi / Çok iyi der. Puan = (5 × başlangıç + n ×
+  ziyaretçi) / (5 + n). Özet en az 3 kişiyle görünür. Google puanı yalnız
+  işletme seçerken bakılır, uygulamaya yazılmaz.
+  - ○ Sonra: düşük puanlı işletme önce askıya alınır, düzelmezse çıkar
+    (Müslüm'ün 19 Aralık kuralı); eşik konuşulacak
+  - ○ Sonra: harita sıralamasında birleşik puan (şimdi yalnız detay sayfası)
+- ✱ Kalan ~35 müzenin ücret ve saatleri (Google ve Haritalar + resmî site)
+- ○ Gaziantep kontrolü (Müslüm: "Başlasın"): OpenStreetMap görüntülerindeki
+  yerler (Devr-i Alem Para Müzesi, Sinagog, zeytin değirmenleri, Gümrük Hanı,
+  Millet Hanı vb.) listeyle karşılaştırılıp eksikler eklenecek. Görüntüler:
+  /mnt/project-files/mola-gaziantep-osm/
+- ○ Refik ve Pirenk: kapalı etiketiyle kalsın mı, çıkarılsın mı (Müslüm'e soruldu)
+
 ## 1. Şu an sırada: Herkes için MOLA (Müslüm: "hepsini yapalım")
 
 Kurallar: kimseye durumu sorulmaz; uygulama baştan herkese göre çalışır; insan

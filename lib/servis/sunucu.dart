@@ -314,6 +314,21 @@ class Sunucu {
     await _rpc('oneri_oyla', {'p_oneri': oneri, 'p_deger': deger});
   }
 
+  /// Bir yeri başlık başlık değerlendirir (1-4; 0 siler). Son 7 gün içinde
+  /// o yerde ziyaret kaydı yoksa sunucu reddeder.
+  Future<int> degerlendir(String mekanId, Map<String, int> puanlar) async =>
+      ((await _rpc('degerlendir', {
+        'p_mekan_id': mekanId,
+        'p_puanlar': puanlar,
+      })) as num?)?.toInt() ??
+      0;
+
+  /// Yerin değerlendirme özeti (ham JSON).
+  Future<Map<String, dynamic>> degerlendirmeOzeti(String mekanId) async {
+    final c = await _rpc('degerlendirme_ozeti', {'p_mekan_id': mekanId});
+    return c is Map ? Map<String, dynamic>.from(c) : const {};
+  }
+
   /// Bugün bu yerde duran kişi sayısı; 3'ten azsa 0.
   Future<int> bugunBuradaydilar(String mekanId) async =>
       ((await _rpc('bugun_buradaydilar', {'p_mekan_id': mekanId})) as num?)

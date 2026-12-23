@@ -841,6 +841,16 @@ class GizlilikEkrani extends StatelessWidget {
       ),
     ),
     (
+      Icons.rate_review_outlined,
+      dil('Değerlendirmelerin', 'Your ratings'),
+      dil(
+        'Bir yeri değerlendirirsen seçtiğin başlıklar adsız hesabınla '
+            'sunucuda saklanır. Başkalarına yalnız en az 3 kişinin '
+            'değerlendirmesinin özeti gösterilir; kimin ne dediği gösterilmez.',
+        'If you rate a place, the headings you pick are kept on the server with your anonymous account. Others see only a summary, and only once at least 3 people have rated it; nobody sees who said what.',
+      ),
+    ),
+    (
       Icons.delete_outline,
       dil('Uygulamayı silersen', 'If you delete the app'),
       dil(

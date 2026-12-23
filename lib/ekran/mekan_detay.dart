@@ -14,6 +14,7 @@ import 'gezgin_notu.dart';
 import '../veri/yer_sarkilari.dart';
 import 'eski_foto.dart';
 import 'bugun_buradaydilar.dart';
+import 'degerlendirme.dart';
 import '../veri/eski_fotograflar.dart';
 import '../veri/gezgin_notlari.dart';
 import 'sesli_kapsul.dart';
@@ -105,8 +106,7 @@ class MekanDetayEkrani extends StatelessWidget {
                           ),
                         ),
                         const Spacer(),
-                        if (mekan.puan != null)
-                          PuanRozeti(puan: mekan.puan!.toplam),
+                        MolaPuanRozeti(mekan: mekan),
                       ],
                     ),
                     const SizedBox(height: 6),
@@ -127,6 +127,10 @@ class MekanDetayEkrani extends StatelessWidget {
                     ],
                     ZiyaretBilgisi(mekan: mekan),
                     BugunBuradaydilar(mekanId: mekan.id),
+                    ZiyaretciDegerlendirmesi(
+                      mekan: mekan,
+                      ugrandi: listelerim.ugrananlar.contains(mekan.id),
+                    ),
                     const SizedBox(height: 16),
                     if (eskiFotograflar[mekan.id] case final ef?)
                       EskiFotoKutusu(id: mekan.id, foto: ef),

@@ -27,6 +27,7 @@ import 'servis/liste_deposu.dart';
 import 'servis/arka_muzik.dart';
 import 'servis/ors_yol.dart';
 import 'servis/sunucu.dart';
+import 'durum/degerlendirmeler.dart';
 import 'durum/ziyaret_sayaci.dart';
 import 'durum/geri_bildirim_gonderici.dart';
 import 'servis/yol_servisi.dart';
@@ -194,6 +195,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     if (widget.sunucu case final s?) {
       uygulamaSunucusu = s;
       ziyaretSayaci = ZiyaretSayaci(s);
+      degerlendirmeDeposu = DegerlendirmeDeposu(s);
     }
     _puanlar.yukle().then((_) {
       final s = widget.sunucu;
