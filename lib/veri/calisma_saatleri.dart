@@ -178,6 +178,19 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   ),
   // millisaraylar.gov.tr Lokasyon/2: 09.00-17.30, gişe 17.00, salı kapalı;
   // yılbaşı ve Ramazan Bayramı 1. günü kapalı, Kurban Bayramı açık.
+  // Aya İrini, Topkapı Sarayı'nın birinci avlusunda; gişesi ve kapalı
+  // günleri sarayla aynı (millisaraylar.gov.tr, Topkapı sayfası).
+  'aya-irini': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {2},
+    ),
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '23 Aralık 2026',
+    not: 'Salı, yılbaşı ve Ramazan Bayramı\'nın ilk günü kapalı.',
+    notEn:
+        'Closed on Tuesdays, New Year\'s Day and the first day of Eid al-Fitr.',
+  ),
   'topkapi-sarayi': CalismaSaatleri(
     kis: herGun(
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],

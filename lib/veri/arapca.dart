@@ -24,7 +24,7 @@ const Map<String, String> arapcaMetinler = {
       'أُظهر الدخول المجاني حيث تُقبل البطاقة',
   'Müzekart ile ücretsiz giriş': 'دخول مجاني ببطاقة المتاحف',
   'Müzekart geçerli': 'تُقبل بطاقة المتاحف',
-  'Harem hariç': 'باستثناء الحرملك',
+  'Harem ve Aya İrini hariç': 'باستثناء الحرملك وآيا إيريني',
   'Selamlık hariç': 'باستثناء السلاملك',
   // MOLA mührü, semt sayfaları ve hatıra kartı.
   'Diğer yerler': 'أماكن أخرى',

@@ -16,11 +16,11 @@ void main() {
     final topkapi = pilotMekanlar.firstWhere((m) => m.id == 'topkapi-sarayi');
     expect(
       muzekartYazisi(topkapi, kartVar: true),
-      'Müzekart ile ücretsiz giriş (Harem hariç)',
+      'Müzekart ile ücretsiz giriş (Harem ve Aya İrini hariç)',
     );
     expect(
       muzekartYazisi(topkapi, kartVar: false),
-      'Müzekart geçerli (Harem hariç)',
+      'Müzekart geçerli (Harem ve Aya İrini hariç)',
     );
     final baska = pilotMekanlar.firstWhere(
       (m) => !muzekartYerleri.containsKey(m.id),
@@ -33,7 +33,7 @@ void main() {
     final topkapi = pilotMekanlar.firstWhere((m) => m.id == 'topkapi-sarayi');
     expect(
       muzekartYazisi(topkapi, kartVar: true),
-      'دخول مجاني ببطاقة المتاحف (باستثناء الحرملك)',
+      'دخول مجاني ببطاقة المتاحف (باستثناء الحرملك وآيا إيريني)',
     );
     dilAyari.value = Dil.tr;
   });

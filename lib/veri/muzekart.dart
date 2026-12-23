@@ -26,7 +26,10 @@ const Map<String, (String, String)?> muzekartYerleri = {
   'arkeoloji-muzesi': null, // Gaziantep
   'mersin-arkeoloji-muzesi': null,
   // Millî Saraylar
-  'topkapi-sarayi': ('Harem hariç', 'except the Harem'),
+  'topkapi-sarayi': (
+    'Harem ve Aya İrini hariç',
+    'except the Harem and Hagia Irene',
+  ),
   'osm-w24826707': ('Selamlık hariç', 'except the Selamlık'), // Dolmabahçe
   'osm-w61736367': null, // Beylerbeyi Sarayı
   'osm-w230687140': null, // Küçüksu Kasrı
