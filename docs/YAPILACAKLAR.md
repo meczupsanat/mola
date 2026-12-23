@@ -24,7 +24,12 @@ A. Şu an:
    Ciğerci Mustafa) ve Şehreküstü Konakları yalnız Google Haritalar kaydındaki
    bilgiyle kaldı. Google üzerinden okunan saatler 20 Aralık'ta resmî
    sitelerde yeniden aranmıştı; resmî saati olmayanlarda Google kaynağı duruyor.
-2. ✱ "Bu mola nasıl geldi?" (Müslüm, 24 Aralık: "bu şekilde mantıklı")
+2. ✓ "Bu mola nasıl geldi?" (24 Aralık; Müslüm: "bu şekilde mantıklı"):
+   uğranan yerden 150 m uzaklaşınca, uygulama öndeyken, günde en çok bir kez
+   şerit (Daha iyi / Aynı / Daha yorgun; bildirim değil). Cevaplar yalnız
+   telefonda (KVKK metnine eklendi; Verilerimi sil sıfırlar). Puanlarım'da
+   haftalık cümle, gün sonu özetinde bugünkü iyi molalar. Öneri: iyi gelen
+   türler öne; "Daha yorgun"dan sonra 3 saat 600 m içi ve oturulacak yerler.
 
 B. Benim yapabileceklerim (veri işleri):
 3. ○ Tahmini saatte kalan ~30 yeme-içme yeri
@@ -38,7 +43,8 @@ B. Benim yapabileceklerim (veri işleri):
    Yemiş hanları)
 8. ○ Fotoğrafı olmayan 24 Gaziantep yeri; Kapalıçarşı ve Mısır Çarşısı için
    eski fotoğraf
-9. ○ İstanbul'da konumu bulunamayan 24 şarj noktası
+9. ○ İstanbul'da konumu bulunamayan 24 şarj noktası (Müslüm, 24 Aralık: adrese göre
+   yaklaşık yerleştir ya da haritalardan kontrol et; uygun olmayanı ekleme)
 10. ○ Yer şarkıları (kaynak bulundukça)
 11. ○ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
 

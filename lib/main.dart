@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'durum/listelerim.dart';
 import 'durum/puan_esitleyici.dart';
 import 'durum/puanlar.dart';
+import 'durum/mola_hissi.dart';
 import 'durum/seri.dart';
 import 'durum/susma.dart';
 import 'durum/test_notlari.dart';
@@ -70,6 +71,7 @@ Future<void> main() async {
           : null,
       esitlemeDeposu: CihazEsitlemeDeposu(),
       seriDeposu: CihazSeriDeposu(),
+      molaHissiDeposu: CihazMolaHissiDeposu(),
       testDeposu: CihazTestNotlariDeposu(),
       tanitimDeposu: CihazTanitimDeposu(),
       paylas: cihazdaPaylas,
@@ -99,6 +101,7 @@ class MolaUygulamasi extends StatefulWidget {
     this.sunucu,
     this.esitlemeDeposu,
     this.seriDeposu,
+    this.molaHissiDeposu,
     this.testDeposu,
     this.tanitimDeposu,
     this.paylas,
@@ -129,6 +132,9 @@ class MolaUygulamasi extends StatefulWidget {
 
   /// Haftalık seri ve gün sonu özeti kaydı; boşsa yalnız bellekte durur.
   final SeriDeposu? seriDeposu;
+
+  /// "Bu mola nasıl geldi?" cevaplarının kaydı; yalnız telefonda durur.
+  final MolaHissiDeposu? molaHissiDeposu;
 
   /// Adres arama ve yol tarifi; testlerde sahtesi verilir.
   final YolServisi? yolServisi;
@@ -168,6 +174,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final _puanlar = Puanlar(depo: widget.puanDeposu, saat: widget.saat);
   PuanEsitleyici? _esitleyici;
   late final _seri = Seri(depo: widget.seriDeposu);
+  late final _hisler = MolaHisleri(depo: widget.molaHissiDeposu);
   late final _testNotlari = TestNotlari(
     depo: widget.testDeposu,
     saat: widget.saat,
@@ -212,6 +219,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       });
     });
     _seri.yukle();
+    _hisler.yukle();
     _testNotlari.yukle().then((_) {
       if (widget.sunucu case final s?) {
         _gonderici = GeriBildirimGonderici(sunucu: s, notlar: _testNotlari)
@@ -220,6 +228,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     });
     telefondakiKaydiSifirla = () async {
       _puanlar.sifirla();
+      _hisler.sifirla();
       await _esitleyici?.sifirla();
       await _gonderici?.temizle();
     };
@@ -245,6 +254,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     _esitleyici?.dispose();
     _puanlar.dispose();
     _seri.dispose();
+    _hisler.dispose();
     _testNotlari.dispose();
     super.dispose();
   }
@@ -279,6 +289,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
           puanlar: _puanlar,
           esitleyici: _esitleyici,
           seri: _seri,
+          molaHisleri: _hisler,
           bildirimci: widget.bildirimci,
           haberGunlugu: widget.haberGunlugu,
           saat: widget.saat,

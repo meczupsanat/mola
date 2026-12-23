@@ -80,6 +80,7 @@ String? gunSonuOzeti({
   required int gezilen,
   required int puan,
   required int haftalik,
+  String? molaCumlesi,
 }) {
   if (metre < 100 && gezilen == 0) return null;
   final parcalar = <String>[
@@ -110,7 +111,8 @@ String? gunSonuOzeti({
           'Bu hafta $haftalik/${Seri.haftalikHedef} gün.',
           'This week: $haftalik/${Seri.haftalikHedef} days.',
         );
-  return dil('Bugün $cumle. $hafta', 'Today $cumle. $hafta');
+  final mola = molaCumlesi == null ? '' : ' $molaCumlesi';
+  return dil('Bugün $cumle.$mola $hafta', 'Today $cumle.$mola $hafta');
 }
 
 /// 4200 → "4,2"; 3000 → "3".

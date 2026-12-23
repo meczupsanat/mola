@@ -143,14 +143,22 @@ List<Mekan> hareketOnerileri(
   Set<String> kesfedilen = const {},
   Set<String> oneCikan = const {},
   OneriHavasi hava = OneriHavasi.bilinmiyor,
+  Map<MekanTuru, int> iyiGelen = const {},
+  bool yorgun = false,
 }) {
   final tumu = mekanlar.toList();
+  // "Daha yorgun" dendikten sonra öneriler yakına ve oturulacak yere kayar.
+  if (yorgun && enUzak > yorgunMesafesi) enUzak = yorgunMesafesi;
   final sevilen = <MekanTuru, int>{};
   for (final m in tumu) {
     var agirlik = 0;
     if (favori.contains(m.id) || ugranan.contains(m.id)) agirlik++;
     if (kesfedilen.contains(m.id)) agirlik++;
     if (agirlik > 0) sevilen[m.tur] = (sevilen[m.tur] ?? 0) + agirlik;
+  }
+  // Molası iyi gelen türler iki kat ağırlıkla öne çıkar.
+  for (final e in iyiGelen.entries) {
+    sevilen[e.key] = (sevilen[e.key] ?? 0) + 2 * e.value;
   }
   final gunBatimiYakin = simdi != null && gunBatimiYakinMi(k, simdi);
   double skor(Mekan m) {
@@ -168,6 +176,7 @@ List<Mekan> hareketOnerileri(
         break;
     }
     if (gunBatimiYakin && m.tur == MekanTuru.seyirNoktasi) s *= 0.3;
+    if (yorgun && dinlenmeTurleriOneri.contains(m.tur)) s *= 0.6;
     return s;
   }
 
@@ -247,6 +256,12 @@ OneriHavasi oneriHavasi({required int yagisOlasiligi, required double ruzgar}) {
   if (yagisOlasiligi <= 20 && ruzgar < 25) return OneriHavasi.guzel;
   return OneriHavasi.bilinmiyor;
 }
+
+/// Yorgunken önerilen en uzak yer (yaklaşık 7 dk yürüme).
+const double yorgunMesafesi = 600;
+
+/// Yorgunken öne çıkan, oturulacak yer türleri.
+const dinlenmeTurleriOneri = {MekanTuru.molaNoktasi, MekanTuru.dogaAlani};
 
 /// Bir seferde en çok bu kadar yer önerilir; her biri ayrı türden.
 const int enFazlaOneri = 5;

@@ -21,6 +21,7 @@ import '../durum/konum_kontrol.dart';
 import '../durum/dinlenme.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/rota_kontrol.dart';
+import '../durum/mola_hissi.dart';
 import '../durum/seri.dart';
 import '../veri/ozel_gunler.dart';
 import '../durum/susma.dart';
@@ -186,6 +187,7 @@ class HaritaEkrani extends StatefulWidget {
     this.puanlar,
     this.esitleyici,
     this.seri,
+    this.molaHisleri,
     this.testNotlari,
     this.paylas,
     this.resimPaylas,
@@ -244,6 +246,10 @@ class HaritaEkrani extends StatefulWidget {
 
   /// Haftalık seri ve gün sonu özeti; boşsa ekran kendi sayacını tutar.
   final Seri? seri;
+
+  /// "Bu mola nasıl geldi?" cevapları; boşsa ekran kendi (kaydedilmeyen)
+  /// listesini tutar.
+  final MolaHisleri? molaHisleri;
 
   /// Araba ve toplu taşıma için yol tarifini telefonun harita uygulamasına
   /// devreder; boşsa bu düğmeler görünmez.
@@ -341,6 +347,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   late final Puanlar _puanlar = widget.puanlar ?? Puanlar(saat: widget.saat);
   late final Seri _seri = widget.seri ?? Seri();
+  late final MolaHisleri _hisler = widget.molaHisleri ?? MolaHisleri();
   late final TestNotlari _testNotlari =
       widget.testNotlari ?? TestNotlari(saat: widget.saat);
   final _hareketsizlik = Hareketsizlik();
@@ -792,6 +799,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
       ziyaretSayaci?.ugradi(m.id, simdi);
       _ugrandi(m);
+      _hisler.izleyici.ugradi(m, simdi);
+    }
+    // Uygulama öndeyken uğranan yerden ayrılınca bir kez sorulur; arkadayken
+    // izlenen yer bekler, uygulama açılınca sorulur.
+    if (_onPlanda) {
+      if (_hisler.izleyici.konum(k, simdi) case final ayrilan?) {
+        _molaHissiSor(ayrilan);
+      }
     }
     for (final m in _bakma.konum(k, simdi, _istenenler)) {
       unawaited(_yavasBak(m, simdi));
@@ -899,6 +914,49 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (_molaPuani.suruyor && _oneriler.any((o) => o.id == m.id)) {
       _testNotlari.olay(OlayTuru.oneriyeGidildi, mekanAdi: m.ad);
     }
+  }
+
+  /// Bir yerden ayrılınca "Bu mola nasıl geldi?" şeridi. Bildirim değildir;
+  /// cevap verilmezse kendiliğinden kaybolur.
+  void _molaHissiSor(Mekan m) {
+    _hisler.soruSoruldu();
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(
+      SnackBar(
+        key: const ValueKey('mola-hissi'),
+        duration: const Duration(seconds: 20),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              dil(
+                '${m.ad}: bu mola nasıl geldi?',
+                '${m.ad}: how was this break?',
+              ),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final h in MolaHissi.values)
+                  TextButton(
+                    key: ValueKey('mola-hissi-${h.name}'),
+                    onPressed: () {
+                      _hisler.ekle(
+                        MolaHissiKaydi(zaman: _simdi(), tur: m.tur, his: h),
+                      );
+                      messenger.hideCurrentSnackBar();
+                    },
+                    child: Text(h.etiket),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Önerilerden birine "Beni oraya götür" denince keşif puanı için o yer
@@ -1016,6 +1074,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       gezilen: gezilen,
       puan: _puanlar.bugunkuPuan,
       haftalik: _seri.haftalik(simdi),
+      molaCumlesi: gunlukMolaCumlesi(_hisler.bugun(simdi)),
     );
     if (metin == null) return;
     final baslik = dil('Günün özeti', 'Your day');
@@ -1253,6 +1312,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       simdi: _simdi(),
       kesfedilen: widget.listelerim.kesfedilenler,
       oneCikan: {for (final g in bugunkuOzelGunler(simdi)) ...g.mekanlar},
+      iyiGelen: _hisler.iyiGelenTurler(),
+      yorgun: _hisler.yorgunMu(simdi),
       hava: hava == null
           ? OneriHavasi.bilinmiyor
           : oneriHavasi(
@@ -1877,6 +1938,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         puanlar: _puanlar,
         esitleyici: widget.esitleyici,
         seri: _seri,
+        molaHisleri: _hisler,
         saat: _simdi,
       ),
     );

@@ -826,12 +826,12 @@ Future<bool> verilerimiSilAc(BuildContext context, Sunucu sunucu) async {
         dil(
           'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, '
               'oyların, bildirimlerin ve bildirim fotoğrafların silinir; '
-              'adsız hesabın kapanır. Telefondaki puanların da sıfırlanır. '
+              'adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. '
               'Bu geri alınamaz.\n\nFavorilerin, listelerin, Hassasiyetlerim '
               'seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.',
           'Your points on the server, the places you stopped at, your '
               'ratings, votes, reports and report photos are deleted, and '
-              'your anonymous account is closed. Your points on the phone are '
+              'your anonymous account is closed. Your points and break answers on the phone are '
               'reset too. This cannot be undone.\n\nYour favourites, lists, '
               'Sensitivities choices and weight stay only on this phone; they '
               'are kept.',
@@ -932,9 +932,10 @@ class GizlilikEkrani extends StatelessWidget {
       Icons.favorite_border,
       dil('Listelerin', 'Your lists'),
       dil(
-        'Favorilerin, radarın, seçtiğin alerjenler ve girdiğin kilo yalnız '
+        'Favorilerin, radarın, seçtiğin alerjenler, girdiğin kilo ve '
+            '"Bu mola nasıl geldi?" cevapların yalnız '
             'bu telefonda saklanır. Uygulamayı silersen onlar da silinir.',
-        'Your favourites, radar, the allergens you pick and the weight you enter are kept only on this phone. If you delete the app, they are deleted too.',
+        'Your favourites, radar, the allergens you pick, the weight you enter and your answers to "How was this break?" are kept only on this phone. If you delete the app, they are deleted too.',
       ),
     ),
     (

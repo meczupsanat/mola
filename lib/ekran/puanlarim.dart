@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/puan_esitleyici.dart';
 import '../durum/puanlar.dart';
+import '../durum/mola_hissi.dart';
 import '../durum/seri.dart';
 import '../servis/kalori.dart';
 import '../servis/mesafe.dart';
@@ -37,6 +38,7 @@ class PuanlarimSayfasi extends StatelessWidget {
     required this.puanlar,
     this.esitleyici,
     this.seri,
+    this.molaHisleri,
     this.saat,
   });
   final Puanlar puanlar;
@@ -46,6 +48,9 @@ class PuanlarimSayfasi extends StatelessWidget {
 
   /// Haftada 5 gün hedefi; boşsa bölüm görünmez.
   final Seri? seri;
+
+  /// "Bu mola nasıl geldi?" cevapları; cevap yoksa bölüm görünmez.
+  final MolaHisleri? molaHisleri;
   final DateTime Function()? saat;
 
   @override
@@ -117,6 +122,36 @@ class PuanlarimSayfasi extends StatelessWidget {
                         _HaftaKutusu(seri: s, simdi: (saat ?? DateTime.now)()),
                   ),
                 ],
+                if (molaHisleri case final h?)
+                  ListenableBuilder(
+                    listenable: h,
+                    builder: (context, _) {
+                      final c = haftalikMolaCumlesi(
+                        h.hafta((saat ?? DateTime.now)()),
+                      );
+                      if (c == null) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.self_improvement,
+                              color: MolaRenk.altin,
+                              size: 20,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                c,
+                                key: const ValueKey('mola-hissi-ozeti'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
                 const SizedBox(height: 14),
                 _Kural(
                   ikon: Icons.directions_walk,
