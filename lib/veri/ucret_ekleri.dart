@@ -98,6 +98,10 @@ const Map<String, (String, String)> ucretEkleri = {
     'Gişede tam 550 TL, indirimli 440 TL (7-25 yaş öğrenci, 3 yaş üstü çocuk); internetten 330 TL. (istanbulrobotmuzesi.com, Aralık 2026)',
     'At the desk 550 TL, reduced 440 TL (students aged 7-25, children over 3); 330 TL online. (istanbulrobotmuzesi.com, December 2026)',
   ),
+  'osm-n5112732265': (
+    'Ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Free. (turkishmuseums.com, December 2026)',
+  ),
   'osm-w260976707': (
     'Ücretsiz. (isbank.com.tr, Aralık 2026)',
     'Free. (isbank.com.tr, December 2026)',

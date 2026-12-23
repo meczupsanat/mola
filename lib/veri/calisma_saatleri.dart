@@ -284,6 +284,27 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Kütüphanenin saatleri; resmî tatillerde kapalı. Gösterimlere bilet mobilet.com\'dan alınır.',
     notEn: 'Library hours; closed on public holidays. Screening tickets are sold on mobilet.com.',
   ),
+  'osm-w1508373585': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '16:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'osm-n3254468506': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('10:00', '16:00', sonGiris: '15:30')],
+      kapaliGunler: {1},
+    ),
+    yaz: herGun([Aralik.saat('09:00', '17:30')], kapaliGunler: {1}),
+    yazIlkAy: 4,
+    yazSonAy: 10,
+    kaynak: 'istanbul.ktb.gov.tr',
+    dogrulandi: _tarih23,
+  ),
+  'osm-n5112732265': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '16:30')], kapaliGunler: {6, 7}),
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: _tarih23,
+  ),
   'kayna-sabun-pekmez-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:30')]),
     kaynak: _googleHaritalar,
