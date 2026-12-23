@@ -1262,4 +1262,9 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Mersin Water Museum was set up in the city\'s disused water distribution centre. It received the award of the Union of Historic Towns of Türkiye in 2016.',
     not: 'Visiting hours are unverified.',
   ),
+  'zeugma-akropolis': MekanCevirisi(
+    ozet: 'The hill at the edge of Zeugma, home of the sanctuary of Tyche, goddess of fortune.',
+    hikaye: 'The acropolis of Zeugma stood on the hill at the edge of the city, today called Belkıs Tepe. The sanctuary of Tyche, which added to the city\'s wealth, was here. Shown with a wheel of fortune, the goddess must have been very popular in Zeugma. Two large reliefs found in the area suggest that the kingdom of Commagene also took an interest in the site.',
+    not: 'Part of the Zeugma site; visiting conditions are unverified.',
+  ),
 };

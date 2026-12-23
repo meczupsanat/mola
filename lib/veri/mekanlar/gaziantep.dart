@@ -2325,4 +2325,22 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'zeugma-akropolis',
+    ad: 'Zeugma Akropolisi (Belkıs Tepe)',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0528461, 37.8662091),
+    adres: 'Belkıs, Nizip',
+    ozet: 'Zeugma\'nın kent kenarındaki tepesi; Talih tanrıçası Tyche\'nin kutsal alanı buradaydı.',
+    hikaye: 'Zeugma\'nın akropolisi, kentin kenarındaki tepede, bugün Belkıs Tepe denen yerdeydi. Kentin zenginliğine katkıda bulunan Tyche kutsal alanı da buradaydı. Talih çarkıyla gösterilen tanrıça Zeugma\'da çok sevilmiş olmalı. Bölgede bulunan iki büyük kabartma, Kommagene krallığının da bu yere ilgi gösterdiğini düşündürüyor.',
+    kaynak: 'Livius.org ("Zeugma (Belkis)"); konum OpenStreetMap ve Kahve Tabela · Türkiye Kültürel Miras Atlası',
+    not: 'Zeugma ören yerinin bir parçası; ziyaret koşulları doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
 ];
