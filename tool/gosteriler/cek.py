@@ -27,10 +27,16 @@ AYLAR = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 
          "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12}
 
 
-def getir(adres):
+def getir(adres, deneme=3):
     istek = urllib.request.Request(adres, headers={"User-Agent": "MOLA-gosteriler/1.0"})
-    with urllib.request.urlopen(istek, timeout=40) as y:
-        return y.read().decode("utf-8", "replace")
+    for i in range(deneme):
+        try:
+            with urllib.request.urlopen(istek, timeout=40) as y:
+                return y.read().decode("utf-8", "replace")
+        except Exception:
+            if i == deneme - 1:
+                raise
+            time.sleep(10)
 
 
 def metin(h):
@@ -203,7 +209,11 @@ def gaziantep_sehir_tiyatrosu(bugun):
 def main():
     os.makedirs(os.path.join(CIKTI, "ham"), exist_ok=True)
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
-    liste = getir(f"{KOK}/sahneler")
+    try:
+        liste = getir(f"{KOK}/sahneler")
+    except Exception as h:
+        print("İBB sahne listesi alınamadı:", h)
+        liste = ""
     open(os.path.join(CIKTI, "ham", "sahneler.html"), "w").write(liste)
     sluglar = sorted(set(re.findall(r'href="(?:https://sehirtiyatrolari\.ibb\.istanbul)?/sahne/([a-z0-9-]+)"', liste)))
     print("sahne sayısı:", len(sluglar))
