@@ -8,17 +8,18 @@ def al(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as y:
         return y.read().decode('utf-8', 'replace')
 KOK = 'https://www.devtiyatro.gov.tr'
-h = al(KOK + '/genel-program')
-open(os.path.join(CIKTI, 'genel-program.html'), 'w').write(h)
-betikler = sorted(set(re.findall(r'(?:src|href)="(/[^"]+\.js)"', h)))
-print('betik', len(betikler))
-bulgu = []
-for b in betikler:
+out = []
+for b in ['6f402b57f9fbe511', 'ebc1202ea18c6463']:
+    j = al(f'{KOK}/_next/static/chunks/{b}.js')
+    for kel in ['/api/v1', 'program-schedule', '/program/schedule', 'NEXT_PUBLIC', 'baseURL', 'kultur.gov.tr']:
+        for m in re.finditer(re.escape(kel), j):
+            out.append(f'== {b} {kel}: ' + j[max(0, m.start()-300):m.end()+300])
+open(os.path.join(CIKTI, 'dt_kesit.txt'), 'w').write('\n\n'.join(out))
+# olası uç noktaları dene
+for u in ['https://devtiyatro-api.dev.kultur.gov.tr/api/v1/program/schedule',
+          'https://devtiyatro-api.kultur.gov.tr/api/v1/program/schedule',
+          KOK + '/api/v1/program/schedule']:
     try:
-        j = al(KOK + b)
+        t = al(u); open(os.path.join(CIKTI, 'dene_' + re.sub(r'\W+', '_', u)[-60:] + '.txt'), 'w').write(t[:200000]); print('tamam', u, len(t))
     except Exception as e:
-        print('hata', b, e); continue
-    for m in re.finditer(r'https?://[a-z0-9.-]*kultur\.gov\.tr[^"\'`\s]*|["\'`](/api/[^"\'`]+)["\'`]|["\'`]([a-z/-]*(?:program|takvim|schedule|event|seans|play)[a-z/-]*)["\'`]', j, re.I):
-        bulgu.append(b + ' :: ' + m.group(0)[:200])
-open(os.path.join(CIKTI, 'dt_bulgu.txt'), 'w').write('\n'.join(sorted(set(bulgu))))
-print(len(bulgu))
+        print('hata', u, e)
