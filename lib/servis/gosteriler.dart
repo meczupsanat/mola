@@ -15,6 +15,16 @@ const sahneKaynaklari = <String, String>{
   'osm-w1039501845': 'harbiye-cemil-topuzlu-acikhava-tiyatrosu',
   'osm-w314677393': 'fatih-resat-nuri-sahnesi',
   'osm-w286321642': 'muze-gazhane-prof-dr-sevda-sener-sahnesi',
+  // Devlet Tiyatroları (dt- önekli, genel program verisinden)
+  'ataturk-kultur-merkezi': 'dt-akm-tiyatro-salonu',
+  'cennet-kultur-sanat-merkezi': 'dt-kucukcekmece-cksm',
+  'mustafa-saffet-kultur-merkezi':
+      'dt-atasehir-mustafa-saffet-kultur-merkezi-halit-akcatepe-sahnesi',
+  'inal-aydinoglu-kultur-merkezi':
+      'dt-atasehir-inal-aydinoglu-kultur-merkezi-sener-sen-sahnesi',
+  'aksemsettin-kultur-merkezi': 'dt-aksemsettin-kultur-merkezi',
+  'nurettin-topcu-kultur-merkezi':
+      'dt-bahcelievler-belediyesi-nurettin-topcu-kultur-merkezi',
 };
 
 /// Gazhane'de iki sahne var; ikisinin programı birlikte gösterilir.

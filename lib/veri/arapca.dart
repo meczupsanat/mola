@@ -1126,6 +1126,14 @@ const Map<String, String> arapcaOzetler = {
   'A pilgrimage site on the hill overlooking the Black Sea mouth of the Bosphorus, known for its 17-metre grave.': 'مزار على التلة المطلة على مدخل البوسفور من البحر الأسود، يُعرف بقبره البالغ طوله 17 مترًا.',
   'A tomb in Boyacı quarter attributed to the Prophet Joshua and Pir Sefa, one of the city\'s places of pilgrimage.':
       'ضريح في حي بوياجي يُنسب إلى النبي يوشع وبير صفا، من مزارات المدينة.',
+  'A stage born from the old Mıstık Cinema in Beşiktaş; one of the key names of Turkish comedy and cinema.': 'مسرح وُلد من سينما مِستِك القديمة في بشكتاش؛ من أهم عناوين الكوميديا والسينما التركية.',
+  'Küçükçekmece\'s culture centre; State Theatres plays are also staged here.': 'المركز الثقافي في كوتشوك تشكمجة؛ تُعرض فيه أيضًا مسرحيات المسارح الحكومية.',
+  'Ataşehir\'s culture centre; its Halit Akçatepe Stage also hosts State Theatres plays.': 'المركز الثقافي في أتاشهير؛ يستضيف مسرح خالد أكتشاتبه أيضًا مسرحيات المسارح الحكومية.',
+  'A culture centre in İçerenköy; its Şener Şen Stage also hosts State Theatres plays.': 'مركز ثقافي في إيتشيرنكوي؛ يستضيف مسرح شنر شن أيضًا مسرحيات المسارح الحكومية.',
+  'A culture centre in Fatih named after Akşemsettin, teacher of Sultan Mehmed the Conqueror.':
+      'مركز ثقافي في الفاتح يحمل اسم آق شمس الدين، معلّم السلطان محمد الفاتح.',
+  'Bahçelievler\'s culture centre and theatre stage, named after the thinker Nurettin Topçu.':
+      'المركز الثقافي ومسرح بهتشه ليفلر، يحمل اسم المفكر نور الدين طوبتشو.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

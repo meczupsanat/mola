@@ -220,6 +220,14 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - Ortak isteyen fikirler: belediye içerik ortaklığı, menzil ağı, askıda puan,
   yerel anlatıcı sesleri
 
+- ✓ Devlet Tiyatroları programı (23 Aralık): günlük çekim sitenin kendi program
+  verisinden; İstanbul'da 8 sahne. AKM, Cennet KSM, Mustafa Saffet KM, İnal
+  Aydınoğlu KM, Akşemsettin KM, Nurettin Topçu KM bağlandı; BKM eklendi.
+  - ○ Mecidiyeköy Büyük Sahne ve Stüdyo Sahne: programı geliyor ama binanın
+    konumu doğrulanamadı; bulununca eklenip bağlanacak.
+  - ○ Gaziantep Şehir Tiyatrosu (Büyükşehir) programı: resmî belediye
+    sayfasından (bilet sitesinden değil).
+
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)

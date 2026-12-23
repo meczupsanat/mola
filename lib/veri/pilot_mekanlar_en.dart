@@ -1277,4 +1277,28 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'The Gaziantep provincial directorate of culture and tourism lists the tombs of Yuşa (Joshua) and Pir Sefa in the Boyacı quarter among the city\'s saints\' tombs. The sign on the door reads "Tomb of Joshua, peace be upon him, and Pir Sefa". It is a cut-stone building on Boyacı Street, opposite the Pir Sefa arcade. It is not the only grave attributed to Joshua: graves bearing his name are found in many places, from Joshua\'s Hill in Beykoz, Istanbul, to Palestine.',
     not: 'Opposite the Pir Sefa arcade; the location is approximate.',
   ),
+  'bkm-besiktas-kultur-merkezi': MekanCevirisi(
+    ozet: 'A stage born from the old Mıstık Cinema in Beşiktaş; one of the key names of Turkish comedy and cinema.',
+    hikaye: 'Beşiktaş Municipality restored the old Mıstık Cinema as a theatre and handed its running to two young men, Yılmaz Erdoğan and Necati Akpınar. The mayor of the day, Ayfer Atay, named it Beşiktaş Kültür Merkezi, BKM for short. It opened on 24 February 1995 with a concert by Sertab Erener. Its first play, "Otogargara", ran for four years and almost 500 performances. In 2001 BKM moved into film with "Vizontele", which broke box-office records. BKM Mutfak, opened in the basement, became the stage of young performers trained in the master-apprentice tradition and launched many actors.',
+  ),
+  'cennet-kultur-sanat-merkezi': MekanCevirisi(
+    ozet: 'Küçükçekmece\'s culture centre; State Theatres plays are also staged here.',
+    hikaye: 'The Küçükçekmece Municipality culture and arts centre in the Cennet quarter. The State Theatres stage part of their Istanbul plays here; that evening\'s play shows from the programme.',
+  ),
+  'mustafa-saffet-kultur-merkezi': MekanCevirisi(
+    ozet: 'Ataşehir\'s culture centre; its Halit Akçatepe Stage also hosts State Theatres plays.',
+    hikaye: 'The Ataşehir Municipality culture centre. Its hall is named after Halit Akçatepe, the actor known for the Yeşilçam "Hababam Sınıfı" films. The State Theatres stage part of their Istanbul plays here.',
+  ),
+  'inal-aydinoglu-kultur-merkezi': MekanCevirisi(
+    ozet: 'A culture centre in İçerenköy; its Şener Şen Stage also hosts State Theatres plays.',
+    hikaye: 'Ataşehir\'s culture centre in İçerenköy. Its hall is named after Şener Şen, master actor of Turkish theatre and cinema. The State Theatres stage part of their Istanbul plays here.',
+  ),
+  'aksemsettin-kultur-merkezi': MekanCevirisi(
+    ozet: 'A culture centre in Fatih named after Akşemsettin, teacher of Sultan Mehmed the Conqueror.',
+    hikaye: 'The culture centre in Fatih\'s Akşemsettin quarter. Both the quarter and the centre are named after Akşemsettin, teacher of Sultan Mehmed the Conqueror. The State Theatres stage part of their Istanbul plays here.',
+  ),
+  'nurettin-topcu-kultur-merkezi': MekanCevirisi(
+    ozet: 'Bahçelievler\'s culture centre and theatre stage, named after the thinker Nurettin Topçu.',
+    hikaye: 'The Bahçelievler Municipality culture centre, named after the thinker and writer Nurettin Topçu. The hall is the stage of the Bahçelievler Theatre, and the State Theatres also play here.',
+  ),
 };
