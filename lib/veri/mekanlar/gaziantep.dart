@@ -530,12 +530,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Bey Mahallesi\'nde 1856\'da yapılan, bir dönem İran ticaret '
         'konsolosluğu olan konak.',
-    hikaye:
-        'Konağı Ermeni sarraf Karanazar Nezaretyan 1856\'da Bey '
-        'Mahallesi\'nde yaptırdı. Bir dönem İran ticaret konsolosluğu oldu, '
-        'kubbeli odası kilise olarak kullanıldı. 1965\'te Kimya ailesi satın '
-        'aldı; bugün avlusu kafe olarak çalışır.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Bey Mahallesi\'ndeki iki katlı konağı 1856\'da Ermeni sarraf Karanazar Nezaretyan yaptırdı; avlunun öbür yanındaki müştemilat 1894\'te eklendi. Ev, zamanında İran Ticaret Konsolosluğu olarak kullanıldı; "Cennet" adı verilen kubbeli odası bir dönem kilise işlevi gördü. 1896\'dan 1915\'e kadar burada Guertasirats adlı bir Ermeni kız okulu çalıştı. Kurtuluş Savaşı\'ndan sonra konağı varlıklı bir Antep ailesi satın aldı, 1965\'te de Kimya ailesine geçti; bu yüzden Abdülkadir Kimya Evi diye de bilinir. Taş duvarlı evin içi baştan sona ahşap kaplıdır. Duvar ve tavanlarda doğal boyalarla yapılmış resimler var: İstanbul, Kız Kulesi, aslanı öldüren Samson, kuzularıyla bir çoban, çiçek arabalı bir kız, Paris\'teki Trocadero Sarayı ve eski bir Antep köyü manzarası. Çiçek arabalı kızın resmi 1913 tarihli. 1935-1940 arasında ressam Cevdet Bey resimlerin bakımını yaptı ve tanınmış Türk büyüklerinin portrelerinin bulunduğu madalyonlar ekledi. Eyvan duvarı boyunca uzun bir Ermenice yazı kuşağı uzanır. Bugün avlusu kafe olarak kullanılıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com; Esra Yıldız Bakan, Gaziantep Kent Merkezinde Bulunan Gayrimüslim Yapıları ve Katalog Çalışması, yüksek lisans tezi, 2022)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,

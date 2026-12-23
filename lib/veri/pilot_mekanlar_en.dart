@@ -158,7 +158,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'karanazar-nezaretyan-konagi': MekanCevirisi(
     ozet: 'A mansion built in Bey Mahallesi in 1856 that was once the Iranian trade consulate.',
-    hikaye: 'The Armenian banker Karanazar Nezaretyan had the mansion built in Bey Mahallesi in 1856. For a time it was the Iranian trade consulate, and its domed room was used as a church. The Kimya family bought it in 1965; today its courtyard works as a café.',
+    hikaye: 'This two-storey mansion in the Bey quarter was built in 1856 by the Armenian money-changer Karanazar Nezaretyan; the service wing across the courtyard was added in 1894. In its time the house served as the Iranian Commercial Consulate, and its domed room, called "Paradise", was once used as a church. From 1896 to 1915 an Armenian girls\' school named Guertasirats operated here. After the War of Independence a wealthy Antep family bought the mansion, and in 1965 it passed to the Kimya family, so it is also known as the Abdülkadir Kimya House. Behind its stone walls the interior is panelled throughout in wood. Walls and ceilings carry paintings in natural pigments: Istanbul, the Maiden\'s Tower, Samson slaying a lion, a shepherd with lambs, a girl with a flower cart, the Trocadéro Palace in Paris and an old Antep village scene. The flower-cart painting is dated 1913. Between 1935 and 1940 the painter Cevdet Bey looked after the paintings and added medallions with portraits of notable Turkish figures. A long band of Armenian inscription runs along the iwan wall. Today its courtyard is a café.',
   ),
   'kozluca-kasteli': MekanCevirisi(
     ozet: 'A 16th-century underground water structure unique to Antep.',
