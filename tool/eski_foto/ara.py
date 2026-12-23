@@ -18,12 +18,18 @@ CIKTI = os.path.join(os.path.dirname(__file__), 'ham')
 
 # Yer kimliği: Commons aramaları (İngilizce adlar ve dönem fotoğrafçıları).
 YERLER = {
-    'sultanahmet-camii': ['Sultan Ahmed Mosque Photochrom', 'Mosque of Sultan Ahmed Constantinople 1890', 'Blue Mosque Constantinople 1900', 'Mosquee bleue Constantinople', 'Sultan Ahmet Camii 1900'],
-    'topkapi-sarayi': ['Topkapi Palace Photochrom', 'Seraglio Point Constantinople 1890', 'Topkapi Palace 1880 photograph', 'Gate of Felicity Topkapi old', 'Bab-i Humayun Constantinople'],
-    'kapalicarsi': ['Grand Bazaar Constantinople Photochrom', 'Grand Bazaar Constantinople interior 1890', 'Le grand bazar Constantinople', 'Covered bazaar Constantinople', 'Bazaar Stamboul 1900'],
-    'misir-carsisi': ['Egyptian Bazaar Constantinople', 'Spice Bazaar Constantinople 1900', 'Bazar egyptien Stamboul', 'Misir Carsisi 1900'],
-    'gaziantep-kalesi': ['Aintab citadel', 'Ayntab castle', 'Aintab 1900 photograph', 'Gaziantep Kalesi eski fotograf', 'Aintab Syria old photograph'],
-    'buyukcekmece-koprusu': ['Buyuk Tchekmedje bridge', 'Buyukcekmece bridge old photograph', 'Kanuni Sultan Suleyman Bridge Buyukcekmece'],
+    'topkapi-sarayi': ['Topkapi Palace Photochrom', 'Seraglio Point Constantinople 1890', 'Topkapi Palace Sebah Joaillier', 'Topkapi Palace Abdullah Freres', 'Gate of Salutation Topkapi 19th century', 'Ancien serail Constantinople photographie'],
+    'kapalicarsi': ['Grand Bazaar Constantinople Photochrom', 'Grand Bazaar Sebah Joaillier', 'Grand Bazaar Abdullah Freres', 'Grand Bazar Stamboul', 'Bazar Constantinople 1880', 'Covered bazaar Constantinople'],
+    'misir-carsisi': ['Egyptian Bazaar Constantinople', 'Egyptian Bazaar Sebah', 'Spice Bazaar Istanbul 19th century', 'Bazar egyptien Stamboul', 'Yeni Cami bazaar Constantinople 1890'],
+    'gaziantep-kalesi': ['Aintab citadel', 'Aintab castle photograph', 'Ayntab castle', 'Aintab 1900', 'Aintab American Mission', 'Antep kalesi'],
+}
+
+# Commons kategorileri: içindeki dosyalar da aday olarak taranır.
+KATEGORILER = {
+    'topkapi-sarayi': ['Category:Topkapı Palace in the 19th century', 'Category:Topkapı Palace in the 1900s'],
+    'kapalicarsi': ['Category:Grand Bazaar, Istanbul in the 19th century', 'Category:Grand Bazaar, Istanbul in the 1900s', 'Category:Grand Bazaar, Istanbul in the 1910s'],
+    'misir-carsisi': ['Category:Spice Bazaar in the 19th century', 'Category:Spice Bazaar in the 1900s'],
+    'gaziantep-kalesi': ['Category:Gaziantep Castle', 'Category:History of Gaziantep', 'Category:Gaziantep in the 1900s', 'Category:Gaziantep in the 1910s'],
 }
 
 TELIFSIZ = re.compile(r'public domain|pd-|cc0|no restrictions', re.I)
@@ -54,11 +60,17 @@ def main():
     sonuc = {}
     for yer, aramalar in YERLER.items():
         gorulen, adaylar = set(), []
-        for a in aramalar:
+        istekler = [
+            {'generator': 'search', 'gsrsearch': a, 'gsrnamespace': 6, 'gsrlimit': 40}
+            for a in aramalar
+        ] + [
+            {'generator': 'categorymembers', 'gcmtitle': k, 'gcmtype': 'file', 'gcmlimit': 100}
+            for k in KATEGORILER.get(yer, [])
+        ]
+        for a in istekler:
             try:
                 d = iste({
-                    'action': 'query', 'generator': 'search', 'gsrsearch': a,
-                    'gsrnamespace': 6, 'gsrlimit': 40, 'prop': 'imageinfo',
+                    'action': 'query', **a, 'prop': 'imageinfo',
                     'iiprop': 'url|size|extmetadata', 'iiurlwidth': 900,
                 })
             except Exception as e:  # noqa: BLE001
@@ -90,7 +102,7 @@ def main():
                 })
             time.sleep(1)
         adaylar.sort(key=lambda a: ('LCCN' not in a['dosya'], 'Sebah' not in a['dosya'] and 'Abdullah' not in a['dosya']))
-        adaylar = adaylar[:8]
+        adaylar = adaylar[:12]
         os.makedirs(os.path.join(CIKTI, yer), exist_ok=True)
         for i, a in enumerate(adaylar):
             if not a['onizleme']:
