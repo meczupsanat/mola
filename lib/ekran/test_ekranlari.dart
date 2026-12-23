@@ -12,6 +12,7 @@ import 'panel.dart';
 import 'oneri_oylama.dart';
 import '../servis/sunucu.dart';
 import '../veri/muzekart.dart';
+import '../harita/harita_gorunumu.dart';
 
 /// Test notlarını telefonun paylaş menüsüyle gönderir; testte sahtesi verilir.
 typedef Paylasici = Future<void> Function(String metin);
@@ -534,6 +535,27 @@ Future<void> menuAc(
                 ),
                 value: kartVar,
                 onChanged: (v) => muzekartAyari.sec(v),
+              ),
+            ),
+            ValueListenableBuilder<bool>(
+              valueListenable: haritaGorunumuAyari,
+              builder: (_, mola, _) => SwitchListTile(
+                key: const ValueKey('menu-harita-gorunumu'),
+                secondary: const Icon(Icons.map_outlined),
+                title: Text(
+                  dil(
+                    'MOLA harita görünümü (deneme)',
+                    'MOLA map style (trial)',
+                  ),
+                ),
+                subtitle: Text(
+                  dil(
+                    'OpenStreetMap ile çizilen kendi haritamız',
+                    'Our own map, drawn with OpenStreetMap',
+                  ),
+                ),
+                value: mola,
+                onChanged: (v) => haritaGorunumuAyari.sec(v),
               ),
             ),
             ListTile(

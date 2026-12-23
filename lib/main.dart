@@ -35,6 +35,7 @@ import 'tema.dart';
 import 'veri/pilot_mekanlar.dart';
 import 'dil.dart';
 import 'veri/muzekart.dart';
+import 'harita/harita_gorunumu.dart';
 import 'servis/hareket_algilayici.dart';
 import 'servis/arka_plan_ses.dart';
 import 'servis/yokus.dart';
@@ -43,6 +44,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dilAyari.yukle();
   await muzekartAyari.yukle();
+  await haritaGorunumuAyari.yukle();
   await muzikAyari.yukle();
   // Hikâye ekran kapalıyken de dinlensin: bildirim ve kilit ekranı.
   unawaited(arkaPlanSesiKur());

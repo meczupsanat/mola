@@ -151,8 +151,11 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   açık sisteme (MapLibre + OpenStreetMap karoları) geçilir, 3B önemli yerler
   için dışarıdan satın alınır. Kural: yeni işlerde yalnız Mapbox'a özgü
   özellik kullanılmaz; aylık kullanıcı 20 bine yaklaşınca geçiş hazırlanır.
-- ◐ Kendi harita stilimiz: açık standartta (stil JSON) yazılır, uygulamanın
-  içinde durur; Mapbox anahtarı gerekmez. Başlamak için onay bekliyor.
+- ✓ Kendi harita stilimiz (23 Aralık): açık standartta, OpenFreeMap'in
+  OpenStreetMap karolarıyla; menüde "MOLA harita görünümü (deneme)". Bugünkü
+  Mapbox Standard görünümü varsayılan kalır. Önizleme resimleri GitHub
+  Actions'ta (harita-onizleme dalı). Sonra: ışık geçişleri telefonda
+  denenecek, dil değişince yazılar, kendi 3B modeller (ileride).
 - ◐ "Genelde sakin saatler": Müslüm: bir kerelik standart veriyle başla,
   zamanla kendi verimizle değişsin. Öneri: yer türüne göre "tahmini" kurallar
   (camide namaz vakitleri, müzede kapalı gün ve hafta içi sabah); onay bekliyor.
@@ -172,6 +175,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - Test kullanıcıları
 
 ## 6. Telefonda denenecekler (sonraki APK)
+
+- MOLA harita görünümü (menüden aç): renkler, 3B binalar, altın binalar,
+  gün ışığı geçişi, yazılar
 
 Altın işaret, konum kutusu, puslu harita, kasma, arka planda dinleme,
 fotoğraflı pinler ve gruplar, küçük pencere, ızgara, renkler, tanıtım,

@@ -5,8 +5,11 @@ import 'package:latlong2/latlong.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mb;
 import 'package:material_ui/material_ui.dart';
 
+import '../dil.dart';
 import 'gun_isigi.dart';
+import 'harita_gorunumu.dart';
 import 'harita_icerigi.dart';
+import 'mola_stili.dart';
 import 'pin_resmi.dart';
 
 /// Haritanın 3B Mapbox görünümü: telefonda kullanılır.
@@ -27,6 +30,7 @@ class MapboxZemin extends StatefulWidget {
     this.elleOynatildi,
     this.altinBinalar = const [],
     this.saat = DateTime.now,
+    this.gorunum,
   });
 
   final MapboxKamera kamera;
@@ -49,6 +53,9 @@ class MapboxZemin extends StatefulWidget {
 
   /// Işığın seçildiği saat; testlerde sabitlenebilir.
   final DateTime Function() saat;
+
+  /// Görünüm ayarı; verilmezse menüdeki ortak ayar.
+  final HaritaGorunumuAyari? gorunum;
 
   @override
   State<MapboxZemin> createState() => _MapboxZeminState();
@@ -167,6 +174,7 @@ const _citDisiKaynagi = 'mola-cit-disi';
 const _pinKatmani = 'mola-pinler';
 const _sokakKaynagi = 'mola-sokak';
 const _sisKaynagi = 'mola-sis';
+const _altinBinaKaynagi = 'mola-altin-bina';
 
 class _MapboxZeminState extends State<MapboxZemin> {
   mb.MapboxMap? _harita;
@@ -179,8 +187,47 @@ class _MapboxZeminState extends State<MapboxZemin> {
   final _altinBinalar = <mb.FeaturesetFeature>[];
   int _binaTuru = 0;
 
+  HaritaGorunumuAyari get _gorunum => widget.gorunum ?? haritaGorunumuAyari;
+
+  /// Yüklü stil MOLA'nın kendi görünümü mü.
+  bool _molaStili = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _gorunum.addListener(_gorunumDegisti);
+  }
+
+  /// Menüden görünüm değişince stil yeniden yüklenir; katmanlar ve
+  /// resimler stil yüklenince yeniden kurulur.
+  void _gorunumDegisti() {
+    final h = _harita;
+    if (h == null || _gorunum.molaMi == _molaStili) return;
+    _stilHazir = false;
+    unawaited(_stiliYukle(h));
+  }
+
+  Future<void> _stiliYukle(mb.MapboxMap h) async {
+    try {
+      if (_gorunum.molaMi) {
+        final yer = widget.kamera.merkez ?? widget.baslangic;
+        final isik = gunIsigi(widget.saat(), yer.latitude, yer.longitude);
+        await h.setStyleJSON(
+          molaStiliJson(_molaIsigi(isik), dilKodu: dilAyari.value.name),
+        );
+      } else {
+        await h.setStyleURI(mb.MapboxStyles.STANDARD);
+      }
+    } catch (_) {
+      // Stil yüklenemezse eski görünüm kalır.
+    }
+  }
+
+  static MolaIsik _molaIsigi(GunIsigi i) => MolaIsik.values[i.index];
+
   @override
   void dispose() {
+    _gorunum.removeListener(_gorunumDegisti);
     _binaZamanlayici?.cancel();
     _isikZamanlayici?.cancel();
     for (final a in _hareketler) {
@@ -193,6 +240,11 @@ class _MapboxZeminState extends State<MapboxZemin> {
   @override
   void didUpdateWidget(MapboxZemin eski) {
     super.didUpdateWidget(eski);
+    if (eski.gorunum != widget.gorunum) {
+      (eski.gorunum ?? haritaGorunumuAyari).removeListener(_gorunumDegisti);
+      _gorunum.addListener(_gorunumDegisti);
+      _gorunumDegisti();
+    }
     if (_stilHazir) unawaited(_icerigiGuncelle());
   }
 
@@ -223,6 +275,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
         ),
       ),
     );
+    if (_gorunum.molaMi) unawaited(_stiliYukle(h));
     // Ölçek çubuğu ve pusula sade dursun; logo ve atıf Mapbox'ın şartı.
     unawaited(h.scaleBar.updateSettings(mb.ScaleBarSettings(enabled: false)));
     unawaited(h.compass.updateSettings(mb.CompassSettings(marginTop: 150)));
@@ -241,6 +294,29 @@ class _MapboxZeminState extends State<MapboxZemin> {
   Future<void> _stilYuklendi(mb.StyleLoadedEventData _) async {
     final h = _harita;
     if (h == null) return;
+    // Yeni stil eski resimleri, kaynakları ve seçili binaları taşımaz.
+    _eklenenResimler.clear();
+    _sonVeri.clear();
+    _altinBinalar.clear();
+    _isik = null;
+    _molaStili = false;
+    try {
+      _molaStili = (await h.getStyleJSON()).contains('mola:isik');
+    } catch (_) {}
+    if (_gorunum.molaMi != _molaStili) {
+      // Seçilen görünüm henüz yüklenmedi (ör. Standard önce açıldı).
+      await _stiliYukle(h);
+      return;
+    }
+    if (_molaStili) {
+      await _isigiGuncelle();
+      _isikZamanlayiciKur();
+      await _katmanlariKur(h);
+      _stilHazir = true;
+      await _icerigiGuncelle();
+      _binalariVurgula();
+      return;
+    }
     // Sade harita: işletme adları gizli; sokak, semt, park, su ve
     // metro/tramvay durakları kalır. Işık günün saatine göre ayrıca kurulur.
     const ayarlar = <String, Object>{
@@ -259,18 +335,39 @@ class _MapboxZeminState extends State<MapboxZemin> {
         // Stilin bu ayarı yoksa harita yine çalışır.
       }
     }
-    _isik = null;
-    _sonVeri.clear();
     await _isigiGuncelle();
+    _isikZamanlayiciKur();
+    await _katmanlariKur(h);
+    _stilHazir = true;
+    await _icerigiGuncelle();
+    _binalariVurgula();
+  }
+
+  void _isikZamanlayiciKur() {
     _isikZamanlayici?.cancel();
     _isikZamanlayici = Timer.periodic(
       const Duration(minutes: 5),
       (_) => unawaited(_isigiGuncelle()),
     );
-    await _katmanlariKur(h);
-    _stilHazir = true;
-    await _icerigiGuncelle();
-    _binalariVurgula();
+  }
+
+  /// MOLA görünümünde ışık değişince stil yeniden yüklenmez; katmanların
+  /// renkleri yeni ışığın paletine çekilir.
+  Future<void> _molaIsiginiUygula(mb.MapboxMap h, GunIsigi isik) async {
+    final stil = molaStili(_molaIsigi(isik), dilKodu: dilAyari.value.name);
+    final katmanlar = [
+      ...(stil['layers']! as List).cast<Map<String, Object>>(),
+      altinBinaKatmani(_molaIsigi(isik), _altinBinaKaynagi),
+    ];
+    for (final k in katmanlar) {
+      final boya = k['paint'] as Map<String, Object>?;
+      if (boya == null) continue;
+      for (final b in boya.entries) {
+        try {
+          await h.setStyleLayerProperty(k['id']! as String, b.key, b.value);
+        } catch (_) {}
+      }
+    }
   }
 
   /// Haritanın ışığını o anki saate ve yere göre ayarlar: şafak, gündüz,
@@ -281,7 +378,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final yer = widget.kamera.merkez ?? widget.baslangic;
     final isik = gunIsigi(widget.saat(), yer.latitude, yer.longitude);
     if (isik == _isik) return;
+    final ilk = _isik == null;
     _isik = isik;
+    if (_molaStili) {
+      // İlk yüklemede stil zaten o ışıkla yazıldı.
+      if (!ilk) await _molaIsiginiUygula(h, isik);
+      return;
+    }
     final ayarlar = <String, Object>{
       'lightPreset': isik.mapboxAdi,
       ...yolRenkleri(isik),
@@ -308,50 +411,72 @@ class _MapboxZeminState extends State<MapboxZemin> {
         jsonEncode({'type': 'geojson', 'data': jsonDecode(bos)}),
       );
     }
-    Future<void> katman(Map<String, Object> tarif) =>
-        h.addStyleLayer(jsonEncode(tarif), null);
-    // Yürüyen öncelikli yollar: yaya yolları ve patikalar açık altınla
-    // çizilir, araç yollarının önüne geçer.
-    try {
-      await h.addStyleSource(
-        _sokakKaynagi,
-        jsonEncode({
-          'type': 'vector',
-          'url': 'mapbox://mapbox.mapbox-streets-v8',
-        }),
+    // MOLA görünümünde "slot" yok: katmanlar yazıların altına, pinler en
+    // üste eklenir.
+    Future<void> katman(Map<String, Object> tarif) {
+      if (!_molaStili) return h.addStyleLayer(jsonEncode(tarif), null);
+      final t = Map<String, Object>.of(tarif);
+      final slot = t.remove('slot');
+      return h.addStyleLayer(
+        jsonEncode(t),
+        slot == 'top' ? null : mb.LayerPosition(below: molaIlkYaziKatmani),
       );
-      await katman({
-        'id': 'mola-yaya-yollari',
-        'type': 'line',
-        'source': _sokakKaynagi,
-        'source-layer': 'road',
-        'slot': 'middle',
-        'minzoom': 13,
-        'filter': [
-          'match',
-          ['get', 'class'],
-          ['pedestrian', 'path'],
-          true,
-          false,
-        ],
-        'layout': {'line-cap': 'round', 'line-join': 'round'},
-        'paint': {
-          'line-color': '#E6C77A',
-          'line-opacity': 0.5,
-          'line-width': [
-            'interpolate',
-            ['exponential', 1.5],
-            ['zoom'],
-            13,
-            0.8,
-            18,
-            4,
+    }
+
+    if (_molaStili) {
+      await h.addStyleSource(
+        _altinBinaKaynagi,
+        jsonEncode({'type': 'geojson', 'data': jsonDecode(bos)}),
+      );
+      await katman(
+        altinBinaKatmani(_molaIsigi(_isik ?? GunIsigi.gece), _altinBinaKaynagi),
+      );
+    }
+    // Yürüyen öncelikli yollar: yaya yolları ve patikalar açık altınla
+    // çizilir, araç yollarının önüne geçer. MOLA görünümünde bu zaten
+    // stilin içinde.
+    if (!_molaStili) {
+      try {
+        await h.addStyleSource(
+          _sokakKaynagi,
+          jsonEncode({
+            'type': 'vector',
+            'url': 'mapbox://mapbox.mapbox-streets-v8',
+          }),
+        );
+        await katman({
+          'id': 'mola-yaya-yollari',
+          'type': 'line',
+          'source': _sokakKaynagi,
+          'source-layer': 'road',
+          'slot': 'middle',
+          'minzoom': 13,
+          'filter': [
+            'match',
+            ['get', 'class'],
+            ['pedestrian', 'path'],
+            true,
+            false,
           ],
-          'line-emissive-strength': 1,
-        },
-      });
-    } catch (_) {
-      // Sokak verisi gelmezse harita onsuz çalışır.
+          'layout': {'line-cap': 'round', 'line-join': 'round'},
+          'paint': {
+            'line-color': '#E6C77A',
+            'line-opacity': 0.5,
+            'line-width': [
+              'interpolate',
+              ['exponential', 1.5],
+              ['zoom'],
+              13,
+              0.8,
+              18,
+              4,
+            ],
+            'line-emissive-strength': 1,
+          },
+        });
+      } catch (_) {
+        // Sokak verisi gelmezse harita onsuz çalışır.
+      }
     }
     // Keşfedilmemiş yerler hafif bir gölgenin altında; yürüdükçe açılır.
     // Açık renkli sis uzaktan haritayı puslu gösteriyordu (22 Aralık):
@@ -634,6 +759,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     _binaZamanlayici = Timer(const Duration(milliseconds: 400), () async {
       final h = _harita;
       if (h == null || !_stilHazir || !mounted) return;
+      if (_molaStili) return _molaBinalariniBoya(h, tur);
       try {
         // Binalar uzaktan zaten seçilmiyor; şehir ölçeğinde sorgu yapılmaz.
         final kamera = await h.getCameraState();
@@ -688,6 +814,70 @@ class _MapboxZeminState extends State<MapboxZemin> {
         // Bina vurgusu süs; olmazsa harita yine çalışır.
       }
     });
+  }
+
+  /// MOLA görünümünde altın binalar: yerin altındaki 3B binaların şekli
+  /// haritadan sorgulanır ve ayrı bir katmanda altın renkte çizilir.
+  /// Hiçbir harita motoruna özgü "seçili bina" özelliği gerekmez.
+  Future<void> _molaBinalariniBoya(mb.MapboxMap h, int tur) async {
+    try {
+      final kamera = await h.getCameraState();
+      final ozellikler = <Map<String, Object?>>[];
+      if (kamera.zoom >= 14.5) {
+        final boyut = await h.getSize();
+        final orta = (boyut.width / 2, boyut.height / 2);
+        final adaylar = <(AltinBina, mb.ScreenCoordinate, double)>[];
+        for (final yer in widget.altinBinalar) {
+          final p = await h.pixelForCoordinate(_nokta(yer.konum));
+          if (p.x < 0 || p.y < 0 || p.x > boyut.width || p.y > boyut.height) {
+            continue;
+          }
+          final dx = p.x - orta.$1, dy = p.y - orta.$2;
+          adaylar.add((yer, p, dx * dx + dy * dy));
+        }
+        adaylar.sort((a, b) => a.$3.compareTo(b.$3));
+        final secenek = mb.RenderedQueryOptions(layerIds: [molaBinaKatmani]);
+        final tutulan = <String>{};
+        for (final (yer, p, _) in adaylar.take(40)) {
+          if (tur != _binaTuru || !mounted) return;
+          for (final yaricap
+              in yer.genis ? const [28.0, 56.0] : const [6.0, 18.0]) {
+            final bulunan = await h.queryRenderedFeatures(
+              mb.RenderedQueryGeometry.fromScreenBox(
+                mb.ScreenBox(
+                  min: mb.ScreenCoordinate(x: p.x - yaricap, y: p.y - yaricap),
+                  max: mb.ScreenCoordinate(x: p.x + yaricap, y: p.y + yaricap),
+                ),
+              ),
+              secenek,
+            );
+            final yeni = [
+              for (final b in bulunan)
+                if (b != null) b.queriedFeature.feature,
+            ];
+            if (yeni.isEmpty) continue;
+            for (final o in yeni.take(yer.genis ? 6 : 1)) {
+              final anahtar = jsonEncode(o['geometry']);
+              if (!tutulan.add(anahtar)) continue;
+              ozellikler.add({
+                'type': 'Feature',
+                'geometry': o['geometry'],
+                'properties': o['properties'] ?? const {},
+              });
+            }
+            break;
+          }
+        }
+      }
+      if (tur != _binaTuru || !mounted) return;
+      await _gonder(
+        h,
+        _altinBinaKaynagi,
+        jsonEncode({'type': 'FeatureCollection', 'features': ozellikler}),
+      );
+    } catch (_) {
+      // Bina vurgusu süs; olmazsa harita yine çalışır.
+    }
   }
 
   /// Pinin altındaki binayı bulur. Pin binanın avlusuna, sur içine ya da
