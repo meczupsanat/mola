@@ -1,0 +1,6315 @@
+{
+ "besiktas-dilek-sabanci": [
+  {
+   "id": "n9393838443",
+   "ad": "Dilek Sabancı Meslek Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9848864,
+    29.1163823
+   ]
+  },
+  {
+   "id": "n11664767041",
+   "ad": "Dilek Sabancı Mesleki Ve Teknik Anadolu Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.985056,
+    29.116613
+   ]
+  },
+  {
+   "id": "n11664767049",
+   "ad": "Dilek Sabancı Mesleki Ve Teknik Anadolu Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.985016,
+    29.116228
+   ]
+  },
+  {
+   "id": "w174194391",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9859364,
+    29.1196557
+   ]
+  },
+  {
+   "id": "w174194392",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9861877,
+    29.1210677
+   ]
+  },
+  {
+   "id": "w174194394",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9848405,
+    29.1175328
+   ]
+  },
+  {
+   "id": "w174194395",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9860317,
+    29.1209657
+   ]
+  },
+  {
+   "id": "w174194398",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9849149,
+    29.1173723
+   ]
+  },
+  {
+   "id": "w363639839",
+   "ad": "Dilek Sabancı Mesleki ve Teknik Anadolu Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9853946,
+    29.1158218
+   ]
+  },
+  {
+   "id": "w834016097",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9860251,
+    29.1198392
+   ]
+  },
+  {
+   "id": "w1162409083",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9860585,
+    29.1196775
+   ]
+  },
+  {
+   "id": "w1235656377",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9861456,
+    29.1222432
+   ]
+  },
+  {
+   "id": "w1556574051",
+   "ad": "Dilek Sabancı Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9859053,
+    29.1197896
+   ]
+  }
+ ],
+ "beykoz-gumussuyu": [
+  {
+   "id": "n4996615330",
+   "ad": "Gümüşsuyu",
+   "tur": {},
+   "konum": [
+    41.1274751,
+    29.1019054
+   ]
+  },
+  {
+   "id": "n11536395041",
+   "ad": "Gümüşsuyu Mahallesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.124916,
+    29.098542
+   ]
+  },
+  {
+   "id": "n11536460876",
+   "ad": "Gümüşsuyu Mahallesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.125557,
+    29.098407
+   ]
+  },
+  {
+   "id": "n11802074670",
+   "ad": "Gümüşsuyu Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    41.1275688,
+    29.1017502
+   ]
+  },
+  {
+   "id": "w75210771",
+   "ad": "Gümüşsuyu Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.1281731,
+    29.1003414
+   ]
+  },
+  {
+   "id": "w103594760",
+   "ad": "Gümüşsuyu Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.1278112,
+    29.0972681
+   ]
+  },
+  {
+   "id": "w308711452",
+   "ad": "Gümüşsuyu Vakfı Merkez Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    41.1273254,
+    29.1021518
+   ]
+  },
+  {
+   "id": "w376364393",
+   "ad": "Gümüşsuyu Bağlık Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    41.1247662,
+    29.1081692
+   ]
+  },
+  {
+   "id": "w376364394",
+   "ad": "Gümüşsuyu Ayazma Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    41.1277515,
+    29.1098494
+   ]
+  },
+  {
+   "id": "w734443920",
+   "ad": "Beykoz Gümüşsuyu Kemerüstü Mezarlığı",
+   "tur": {},
+   "konum": [
+    41.1315399,
+    29.0965766
+   ]
+  },
+  {
+   "id": "r9493939",
+   "ad": "Gümüşsuyu Mahallesi",
+   "tur": {},
+   "konum": [
+    41.1267073,
+    29.112366
+   ]
+  }
+ ],
+ "buyukcekmece-tepecik": [
+  {
+   "id": "n2392887329",
+   "ad": "Tepecik",
+   "tur": {},
+   "konum": [
+    41.0308795,
+    28.5486932
+   ]
+  },
+  {
+   "id": "n8853238931",
+   "ad": "Tepecik",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İBB;İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0295006,
+    28.5544583
+   ]
+  },
+  {
+   "id": "n9662884458",
+   "ad": "Tepecik İlkokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İBB;İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.032343,
+    28.55355
+   ]
+  },
+  {
+   "id": "n9662884459",
+   "ad": "Tepecik İlkokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İBB;İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0328216,
+    28.5537197
+   ]
+  },
+  {
+   "id": "n9662884467",
+   "ad": "Tepecik",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İBB;İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0295519,
+    28.554806
+   ]
+  },
+  {
+   "id": "n13168198439",
+   "ad": "Tepecik KİPTAŞ Konutları",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.026078,
+    28.513604
+   ]
+  },
+  {
+   "id": "n13168198492",
+   "ad": "Tepecik KİPTAŞ Konutları",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.025925,
+    28.513532
+   ]
+  },
+  {
+   "id": "n13168204677",
+   "ad": "Tepecik KİPTAŞ Blokları",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.024787,
+    28.515982
+   ]
+  },
+  {
+   "id": "n13168204695",
+   "ad": "Tepecik KİPTAŞ Blokları",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.024996,
+    28.515845
+   ]
+  },
+  {
+   "id": "n13174033205",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.049792,
+    28.514259
+   ]
+  },
+  {
+   "id": "n13174033354",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.049839,
+    28.514126
+   ]
+  },
+  {
+   "id": "n14162286601",
+   "ad": "Tepecik Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    41.030446,
+    28.548499
+   ]
+  },
+  {
+   "id": "w229423415",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.0493755,
+    28.5116537
+   ]
+  },
+  {
+   "id": "w230853552",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.0538097,
+    28.5214488
+   ]
+  },
+  {
+   "id": "w230853584",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.0538097,
+    28.5214488
+   ]
+  },
+  {
+   "id": "w317622073",
+   "ad": "Tepecik Yeni Cami",
+   "tur": {
+    "building": "mosque"
+   },
+   "konum": [
+    41.0313599,
+    28.5452369
+   ]
+  },
+  {
+   "id": "w317622074",
+   "ad": "Tepecik Yeni Mezarlığı",
+   "tur": {},
+   "konum": [
+    41.0390082,
+    28.5497101
+   ]
+  },
+  {
+   "id": "w838728646",
+   "ad": "Tepecik Aksa Cami",
+   "tur": {
+    "building": "mosque"
+   },
+   "konum": [
+    41.0283586,
+    28.5524708
+   ]
+  },
+  {
+   "id": "w838728647",
+   "ad": "Tepecik Yeni Cami",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    41.0311174,
+    28.5490486
+   ]
+  },
+  {
+   "id": "w1197455863",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.0512818,
+    28.5162873
+   ]
+  },
+  {
+   "id": "w1197455865",
+   "ad": "Tepecik Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.0483558,
+    28.5064084
+   ]
+  },
+  {
+   "id": "w1455043765",
+   "ad": "Tepecik",
+   "tur": {},
+   "konum": [
+    41.0235656,
+    28.5291851
+   ]
+  }
+ ],
+ "buyukcekmece-sahil-zabita": [],
+ "esenler-dortyol-camii": [
+  {
+   "id": "w621225880",
+   "ad": "Dörtyol Meydanı",
+   "tur": {
+    "highway": "pedestrian"
+   },
+   "konum": [
+    41.0383635,
+    28.8824172
+   ]
+  }
+ ],
+ "esenler-mehmet-emin-sarac": [
+  {
+   "id": "w582399786",
+   "ad": "Şemsi Saracoğlu",
+   "tur": {
+    "building": "house"
+   },
+   "konum": [
+    41.0327219,
+    28.8894823
+   ]
+  }
+ ],
+ "silivri-kale-park": [],
+ "sancaktepe-kiz-aihl": [
+  {
+   "id": "n7593718548",
+   "ad": "Sarıgazi İmam Hatip Ortaokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.004419,
+    29.213175
+   ]
+  },
+  {
+   "id": "n7842876078",
+   "ad": "Nermin Ahmet Hasoğlu İmam Hatip Ortaokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.99258,
+    29.248558
+   ]
+  },
+  {
+   "id": "n7842876079",
+   "ad": "Nermin Ahmet Hasoğlu İmam Hatip Ortaokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.992674,
+    29.248365
+   ]
+  },
+  {
+   "id": "w158475196",
+   "ad": "İmam Hatip Caddesi",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    40.9807077,
+    29.2236599
+   ]
+  },
+  {
+   "id": "w733167118",
+   "ad": "Şehit Vahit Kaşçıoğlu İmam Hatip Ortaokulu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9820615,
+    29.2555886
+   ]
+  },
+  {
+   "id": "w733262829",
+   "ad": "Sancaktepe Abdurrahman Gazi İmam Hatip Ortaokulu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9892591,
+    29.2281181
+   ]
+  },
+  {
+   "id": "w733262831",
+   "ad": "Samandıra Kız Anadolu İmam Hatip Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9890697,
+    29.2272332
+   ]
+  },
+  {
+   "id": "w737151804",
+   "ad": "Samandıra İmam Hatip Ortaokulu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9869358,
+    29.227675
+   ]
+  },
+  {
+   "id": "w741016527",
+   "ad": "Fatma Zehra Kız Anadolu İmam Hatip Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0287517,
+    29.2385299
+   ]
+  },
+  {
+   "id": "w812646745",
+   "ad": "Sarıgazi İmam Hatip Ortaokulu İnşaatı",
+   "tur": {
+    "operator": "T.C. Milli Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0048433,
+    29.2134506
+   ]
+  },
+  {
+   "id": "w884281353",
+   "ad": "Ertuğrul Gazi İmam Hatip Ortaokulu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0174444,
+    29.2397917
+   ]
+  },
+  {
+   "id": "w924794148",
+   "ad": "Yunus Emre İmam Hatip Ortaokulu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9806998,
+    29.2624316
+   ]
+  },
+  {
+   "id": "w931804701",
+   "ad": "Muhsin Yazıcıoğlu İmam Hatip Ortakolu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0129815,
+    29.194549
+   ]
+  },
+  {
+   "id": "w1067294631",
+   "ad": "Sancaktepe Musa Efendi Anadolu İmam Hatip Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0010975,
+    29.2447762
+   ]
+  },
+  {
+   "id": "w1386543285",
+   "ad": "Sancaktepe Hüma Hatun Kız Anadolu İmam Hatip Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9849982,
+    29.2478515
+   ]
+  }
+ ],
+ "sancaktepe-samandira": [
+  {
+   "id": "n26443346",
+   "ad": "Samandıra",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9824911,
+    29.2080316
+   ]
+  },
+  {
+   "id": "n29190676",
+   "ad": "Samandıra",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9836477,
+    29.2017144
+   ]
+  },
+  {
+   "id": "n248569958",
+   "ad": "Samandıra",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9795816,
+    29.2071442
+   ]
+  },
+  {
+   "id": "n248570478",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9722182,
+    29.2153536
+   ]
+  },
+  {
+   "id": "n251364889",
+   "ad": "Samandıra",
+   "tur": {},
+   "konum": [
+    40.9855214,
+    29.2296005
+   ]
+  },
+  {
+   "id": "n593759557",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9689449,
+    29.217959
+   ]
+  },
+  {
+   "id": "n593759683",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9685294,
+    29.2174737
+   ]
+  },
+  {
+   "id": "n1535240742",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9711967,
+    29.2197648
+   ]
+  },
+  {
+   "id": "n1535240832",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9688875,
+    29.2171266
+   ]
+  },
+  {
+   "id": "n1535241050",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9711213,
+    29.2159935
+   ]
+  },
+  {
+   "id": "n5052766502",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9694063,
+    29.2175814
+   ]
+  },
+  {
+   "id": "n5639658351",
+   "ad": "Samandıra Kültür Merkezi",
+   "tur": {
+    "amenity": "cultural center"
+   },
+   "konum": [
+    40.9665413,
+    29.2434511
+   ]
+  },
+  {
+   "id": "n6863421822",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9674594,
+    29.2162633
+   ]
+  },
+  {
+   "id": "n6932303066",
+   "ad": "Samandıra Merkez",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9836831,
+    29.2314094
+   ]
+  },
+  {
+   "id": "n7837337153",
+   "ad": "Samandıra Kültür Merkezi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9856421,
+    29.2286644
+   ]
+  },
+  {
+   "id": "n7837337154",
+   "ad": "Samandıra",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.982471,
+    29.2312883
+   ]
+  },
+  {
+   "id": "n7837337155",
+   "ad": "Samandıra Merkez Metro",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9844809,
+    29.2322175
+   ]
+  },
+  {
+   "id": "n7837337156",
+   "ad": "Samandıra",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.986292,
+    29.232376
+   ]
+  },
+  {
+   "id": "n7837337157",
+   "ad": "Samandıra Mesleki ve Teknik Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.98843,
+    29.231627
+   ]
+  },
+  {
+   "id": "n7837337158",
+   "ad": "Samandıra Kız Anadolu İHL",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9900351,
+    29.2295254
+   ]
+  },
+  {
+   "id": "n7842726083",
+   "ad": "Samandıra Yolu Sokak",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.97155,
+    29.204113
+   ]
+  },
+  {
+   "id": "n7842726084",
+   "ad": "Samandıra Yolu Sokak",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9709567,
+    29.2035269
+   ]
+  },
+  {
+   "id": "n9010866013",
+   "ad": "Samandıra Merkez",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    40.983812,
+    29.2312915
+   ]
+  },
+  {
+   "id": "n9010866014",
+   "ad": "Samandıra Merkez",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9837016,
+    29.2316374
+   ]
+  },
+  {
+   "id": "n9190684330",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9683689,
+    29.2151671
+   ]
+  },
+  {
+   "id": "n10303139384",
+   "ad": "Samandıra Sapağı",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9681255,
+    29.2163304
+   ]
+  },
+  {
+   "id": "n11956136723",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9667824,
+    29.218873
+   ]
+  },
+  {
+   "id": "n11956136727",
+   "ad": "Samandıra 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    40.9640266,
+    29.2199856
+   ]
+  },
+  {
+   "id": "n12804213457",
+   "ad": "Samandıra Metro",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9830109,
+    29.232759
+   ]
+  },
+  {
+   "id": "n13163076246",
+   "ad": "Samandıra Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.980533,
+    29.205924
+   ]
+  },
+  {
+   "id": "n14365151886",
+   "ad": "Pizzabulls Samandıra",
+   "tur": {
+    "amenity": "fast_food"
+   },
+   "konum": [
+    40.9931903,
+    29.2320019
+   ]
+  },
+  {
+   "id": "w23040354",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9809717,
+    29.2066805
+   ]
+  },
+  {
+   "id": "w23040362",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9808853,
+    29.2095237
+   ]
+  },
+  {
+   "id": "w23040368",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9816473,
+    29.2043272
+   ]
+  },
+  {
+   "id": "w23040369",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9836957,
+    29.2058629
+   ]
+  },
+  {
+   "id": "w23040389",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9810126,
+    29.206521
+   ]
+  },
+  {
+   "id": "w23040394",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.982618,
+    29.2060787
+   ]
+  },
+  {
+   "id": "w23040400",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9839149,
+    29.2030144
+   ]
+  },
+  {
+   "id": "w23040402",
+   "ad": "Samandıra Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9826027,
+    29.2061938
+   ]
+  },
+  {
+   "id": "w23040440",
+   "ad": "Samandıra - Kartal Bağlantısı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    40.9769912,
+    29.2105587
+   ]
+  },
+  {
+   "id": "w23227229",
+   "ad": "K21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.970225,
+    29.2165066
+   ]
+  },
+  {
+   "id": "w45880086",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9682237,
+    29.2191189
+   ]
+  },
+  {
+   "id": "w46430505",
+   "ad": "Samandıra 1 Köprüsü",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9688249,
+    29.2175947
+   ]
+  },
+  {
+   "id": "w46430506",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9686338,
+    29.2186814
+   ]
+  },
+  {
+   "id": "w46430508",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9671455,
+    29.2176697
+   ]
+  },
+  {
+   "id": "w140125023",
+   "ad": "Samandıra 1 Köprüsü",
+   "tur": {
+    "highway": "trunk"
+   },
+   "konum": [
+    40.9689119,
+    29.2175453
+   ]
+  },
+  {
+   "id": "w140125027",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9699174,
+    29.2153033
+   ]
+  },
+  {
+   "id": "w140125030",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9708107,
+    29.2181534
+   ]
+  },
+  {
+   "id": "w140125033",
+   "ad": "Samandıra - Kartal Bağlantısı",
+   "tur": {
+    "highway": "trunk"
+   },
+   "konum": [
+    40.9677431,
+    29.2177432
+   ]
+  },
+  {
+   "id": "w140125040",
+   "ad": "Samandıra - Kartal Bağlantısı",
+   "tur": {
+    "highway": "trunk"
+   },
+   "konum": [
+    40.9682362,
+    29.2177001
+   ]
+  },
+  {
+   "id": "w140125045",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9693184,
+    29.2163248
+   ]
+  },
+  {
+   "id": "w140125054",
+   "ad": "Samandıra 1 Köprüsü",
+   "tur": {
+    "highway": "trunk"
+   },
+   "konum": [
+    40.9690065,
+    29.2174915
+   ]
+  },
+  {
+   "id": "w140126355",
+   "ad": "Samandıra Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9759437,
+    29.2102605
+   ]
+  },
+  {
+   "id": "w230457714",
+   "ad": "Samandıra Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9798095,
+    29.2062266
+   ]
+  },
+  {
+   "id": "w308022131",
+   "ad": "Samandıra Selimiye Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.9696673,
+    29.2404734
+   ]
+  },
+  {
+   "id": "w420276897",
+   "ad": "Samandıra Mezarlığı",
+   "tur": {},
+   "konum": [
+    40.9820791,
+    29.2329181
+   ]
+  },
+  {
+   "id": "w457961591",
+   "ad": "Samandıra Hava Üssü",
+   "tur": {
+    "aeroway": "aerodrome"
+   },
+   "konum": [
+    40.9930961,
+    29.2143802
+   ]
+  },
+  {
+   "id": "w499387972",
+   "ad": "Samandıra Hacı Bayramı Veli Cami",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.9616796,
+    29.2196433
+   ]
+  },
+  {
+   "id": "w517857367",
+   "ad": "K-21 Samandıra 1 Köprülü Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9698287,
+    29.2181557
+   ]
+  },
+  {
+   "id": "w517857391",
+   "ad": "Samandıra Merkez Cami",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.9852815,
+    29.2269117
+   ]
+  }
+ ],
+ "sancaktepe-semerkant": [],
+ "sariyer-ayazaga-meydan": [
+  {
+   "id": "n687472249",
+   "ad": "İTÜ-Ayazağa",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.1079102,
+    29.0210014
+   ]
+  },
+  {
+   "id": "n1826896994",
+   "ad": "Ayazağa",
+   "tur": {},
+   "konum": [
+    41.1157496,
+    28.9985596
+   ]
+  },
+  {
+   "id": "n3661543942",
+   "ad": "Ayazağa Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.11116,
+    28.999928
+   ]
+  },
+  {
+   "id": "n3661543943",
+   "ad": "Ayazağa Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.11125,
+    29.00016
+   ]
+  },
+  {
+   "id": "n5095251335",
+   "ad": "Ayazağa Yolu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1085969,
+    29.0178048
+   ]
+  },
+  {
+   "id": "n7725394066",
+   "ad": "İTÜ-Ayazağa",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.1080715,
+    29.0209695
+   ]
+  },
+  {
+   "id": "n7725394067",
+   "ad": "İTÜ-Ayazağa",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.1082049,
+    29.0209202
+   ]
+  },
+  {
+   "id": "n9164286592",
+   "ad": "Ayazağa Et ve Tavuk Pazarı",
+   "tur": {
+    "shop": "butcher"
+   },
+   "konum": [
+    41.1153674,
+    28.9983648
+   ]
+  },
+  {
+   "id": "n9164320475",
+   "ad": "Ayazağa Optik",
+   "tur": {
+    "shop": "optician"
+   },
+   "konum": [
+    41.1147405,
+    28.9980317
+   ]
+  },
+  {
+   "id": "n9166902594",
+   "ad": "Ayazağa Veteriner",
+   "tur": {
+    "amenity": "veterinary"
+   },
+   "konum": [
+    41.1158266,
+    28.9994252
+   ]
+  },
+  {
+   "id": "n9166929200",
+   "ad": "Ayazağa Merkez Fırın",
+   "tur": {
+    "shop": "bakery"
+   },
+   "konum": [
+    41.1159851,
+    28.9980372
+   ]
+  },
+  {
+   "id": "n9166929211",
+   "ad": "Ayazağa Sürücü Kursu",
+   "tur": {
+    "amenity": "driving_school"
+   },
+   "konum": [
+    41.1156702,
+    28.9981911
+   ]
+  },
+  {
+   "id": "n9739749798",
+   "ad": "Ayazağa Meydanı",
+   "tur": {},
+   "konum": [
+    41.1153614,
+    28.9987033
+   ]
+  },
+  {
+   "id": "n10863322222",
+   "ad": "Ayazağa İlkokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.11262,
+    28.997599
+   ]
+  },
+  {
+   "id": "n11140001356",
+   "ad": "Ayazağa İlkokulu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1129811,
+    28.997835
+   ]
+  },
+  {
+   "id": "n11140867166",
+   "ad": "Ayazağa Cendere",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1077553,
+    28.9942761
+   ]
+  },
+  {
+   "id": "n11140867167",
+   "ad": "Ayazağa Cendere",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1079544,
+    28.9943955
+   ]
+  },
+  {
+   "id": "n13165849592",
+   "ad": "Ayazağa",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1225601,
+    29.0013273
+   ]
+  },
+  {
+   "id": "n13165849595",
+   "ad": "Ayazağa Dereboyu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.122576,
+    28.996
+   ]
+  },
+  {
+   "id": "n13165849596",
+   "ad": "Ayazağa Garajı Çıkışı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.111652,
+    28.974383
+   ]
+  },
+  {
+   "id": "n13165878402",
+   "ad": "Ayazağa Garajı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1124239,
+    28.9828745
+   ]
+  },
+  {
+   "id": "n13165878423",
+   "ad": "Ayazağa Anadolu İmam Hatip Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.110029,
+    29.015855
+   ]
+  },
+  {
+   "id": "n13165878428",
+   "ad": "Ayazağa Mezarlığı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1257229,
+    28.9841288
+   ]
+  },
+  {
+   "id": "n13165878432",
+   "ad": "Yeni Ayazağa Mezarlığı 4.Kapı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1237178,
+    28.9866521
+   ]
+  },
+  {
+   "id": "n13165878436",
+   "ad": "Yeni Ayazağa Mezarlığı 3.Kapı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.121498,
+    28.990313
+   ]
+  },
+  {
+   "id": "n13165878437",
+   "ad": "Ayazağa Garajı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.112625,
+    28.982494
+   ]
+  },
+  {
+   "id": "n13165878439",
+   "ad": "Yeni Ayazağa Mezarlığı 3.Kapı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.121461,
+    28.990286
+   ]
+  },
+  {
+   "id": "n13165878445",
+   "ad": "Yeni Ayazağa Mezarlığı 4.Kapı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1233359,
+    28.9869337
+   ]
+  },
+  {
+   "id": "n13165878452",
+   "ad": "Ayazağa Garajı Çıkışı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.111493,
+    28.974526
+   ]
+  },
+  {
+   "id": "n13339910535",
+   "ad": "Ayazağa Anadolu İmam Hatip Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.1100431,
+    29.0152046
+   ]
+  },
+  {
+   "id": "n14490028692",
+   "ad": "Ayazağa Köyü",
+   "tur": {
+    "public_transport": "station",
+    "railway": "proposed",
+    "station": "proposed"
+   },
+   "konum": [
+    41.1158521,
+    29.000002
+   ]
+  },
+  {
+   "id": "w163614260",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1071003,
+    29.0138677
+   ]
+  },
+  {
+   "id": "w163614263",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1077408,
+    29.0143081
+   ]
+  },
+  {
+   "id": "w163614268",
+   "ad": "Maslak Ayazağa Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.1080844,
+    29.0126875
+   ]
+  },
+  {
+   "id": "w163614269",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1068633,
+    29.0146308
+   ]
+  },
+  {
+   "id": "w163614270",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1084781,
+    29.0112801
+   ]
+  },
+  {
+   "id": "w163614770",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1068427,
+    29.0139202
+   ]
+  },
+  {
+   "id": "w163614772",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1080644,
+    29.0125683
+   ]
+  },
+  {
+   "id": "w163614773",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1092216,
+    29.0143374
+   ]
+  },
+  {
+   "id": "w163614774",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1051792,
+    29.0127423
+   ]
+  },
+  {
+   "id": "w163614775",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1082221,
+    29.0131663
+   ]
+  },
+  {
+   "id": "w163628906",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1074572,
+    29.0167281
+   ]
+  },
+  {
+   "id": "w217111394",
+   "ad": "Ayazağa 170. Sokak Çıkmazı",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.1180719,
+    29.0028774
+   ]
+  },
+  {
+   "id": "w227612570",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1072296,
+    29.0145495
+   ]
+  },
+  {
+   "id": "w231050965",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1092205,
+    29.0144213
+   ]
+  },
+  {
+   "id": "w231050968",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1079027,
+    29.0135795
+   ]
+  },
+  {
+   "id": "w231050972",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1085943,
+    29.0138408
+   ]
+  },
+  {
+   "id": "w249591365",
+   "ad": "Ayazağa Kız Öğrenci Yurdu",
+   "tur": {
+    "building": "dormitory"
+   },
+   "konum": [
+    41.1020295,
+    29.0208669
+   ]
+  },
+  {
+   "id": "w361707973",
+   "ad": "Eski Ayazağa Mezarlığı",
+   "tur": {},
+   "konum": [
+    41.1123989,
+    29.0000017
+   ]
+  },
+  {
+   "id": "w361710640",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1240561,
+    29.007083
+   ]
+  },
+  {
+   "id": "w361710641",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1204678,
+    29.005569
+   ]
+  },
+  {
+   "id": "w361710643",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1118511,
+    28.9953426
+   ]
+  },
+  {
+   "id": "w463027354",
+   "ad": "Ayazağa İlkokulu",
+   "tur": {
+    "amenity": "school"
+   },
+   "konum": [
+    41.1134462,
+    28.9982401
+   ]
+  },
+  {
+   "id": "w498879520",
+   "ad": "Ayazağa İlkokulu",
+   "tur": {
+    "building": "school"
+   },
+   "konum": [
+    41.1135888,
+    28.9982007
+   ]
+  },
+  {
+   "id": "w509747927",
+   "ad": "Ayazağa Ticaret Merkezi",
+   "tur": {
+    "building": "commercial"
+   },
+   "konum": [
+    41.1096739,
+    29.0167887
+   ]
+  },
+  {
+   "id": "w537275450",
+   "ad": "Ayazağa Köprülü Kavşağı",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.1083888,
+    29.0138506
+   ]
+  },
+  {
+   "id": "w723121819",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1098598,
+    28.9873068
+   ]
+  },
+  {
+   "id": "w723121820",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1104074,
+    28.9887602
+   ]
+  },
+  {
+   "id": "w730102572",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1225218,
+    29.0065325
+   ]
+  },
+  {
+   "id": "w730102575",
+   "ad": "Ayazağa Deresi",
+   "tur": {},
+   "konum": [
+    41.1451742,
+    29.0017771
+   ]
+  }
+ ],
+ "silivri-corlu-duragi": [],
+ "silivri-degirmen-duragi": [
+  {
+   "id": "r20157886",
+   "ad": "300D TÜYAP → Silivri Değirmenköy",
+   "tur": {
+    "network": "İETT",
+    "operator": "İETT"
+   },
+   "konum": [
+    41.0533452,
+    28.3109866
+   ]
+  },
+  {
+   "id": "r20157889",
+   "ad": "300D Silivri Değirmenköy→ TÜYAP",
+   "tur": {
+    "network": "İETT",
+    "operator": "İETT"
+   },
+   "konum": [
+    41.0531936,
+    28.3108595
+   ]
+  }
+ ],
+ "silivri-gumusyaka": [],
+ "silivri-kiptas-1": [
+  {
+   "id": "w454663510",
+   "ad": "Kiptaş Ş. Akıncı Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    41.0798322,
+    28.24919
+   ]
+  },
+  {
+   "id": "w1232760703",
+   "ad": "Kiptaş 1",
+   "tur": {},
+   "konum": [
+    41.0822899,
+    28.2483186
+   ]
+  }
+ ],
+ "silivri-kultur-salonlari": [],
+ "silivri-sahil": [
+  {
+   "id": "w83266827",
+   "ad": "Mustafa Oğuzhan Sokağı",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.0777753,
+    28.2374273
+   ]
+  },
+  {
+   "id": "w319687292",
+   "ad": "Mustafa Oğuzhan Sokağı",
+   "tur": {
+    "highway": "pedestrian"
+   },
+   "konum": [
+    41.0763008,
+    28.2392198
+   ]
+  },
+  {
+   "id": "w632813569",
+   "ad": "Mustafa Oğuzhan Sokağı",
+   "tur": {
+    "highway": "pedestrian"
+   },
+   "konum": [
+    41.0737453,
+    28.2428483
+   ]
+  },
+  {
+   "id": "w1518978464",
+   "ad": "Mustafa Oğuzhan Sokağı",
+   "tur": {
+    "highway": "pedestrian"
+   },
+   "konum": [
+    41.0747048,
+    28.2425035
+   ]
+  },
+  {
+   "id": "w1518978466",
+   "ad": "Mustafa Oğuzhan Sokağı",
+   "tur": {
+    "highway": "pedestrian"
+   },
+   "konum": [
+    41.0736291,
+    28.2430373
+   ]
+  }
+ ],
+ "silivri-selimpasa": [],
+ "silivri-seykom": [],
+ "sultanbeyli-engelsiz-yasam": [],
+ "tuzla-aydintepe-muhtarlik": [
+  {
+   "id": "n4816147328",
+   "ad": "Aydıntepe Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    40.8531977,
+    29.2979455
+   ]
+  },
+  {
+   "id": "n4819725647",
+   "ad": "Aydıntepe",
+   "tur": {},
+   "konum": [
+    40.8532761,
+    29.2976839
+   ]
+  },
+  {
+   "id": "n5084128477",
+   "ad": "Aydıntepe",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop"
+   },
+   "konum": [
+    40.8522895,
+    29.2931015
+   ]
+  },
+  {
+   "id": "n5084128493",
+   "ad": "Aydıntepe",
+   "tur": {
+    "network": "Marmaray",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.8522949,
+    29.2931959
+   ]
+  },
+  {
+   "id": "n5951156404",
+   "ad": "Aydıntepe Mahallesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.8529969,
+    29.2979152
+   ]
+  },
+  {
+   "id": "n6116920849",
+   "ad": "İSMEK Tuzla Aydıntepe Kurs Merkezi",
+   "tur": {
+    "office": "government"
+   },
+   "konum": [
+    40.8552733,
+    29.3002121
+   ]
+  },
+  {
+   "id": "n6157156213",
+   "ad": "Aydıntepe İstasyon",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.8528076,
+    29.2945424
+   ]
+  },
+  {
+   "id": "n6157227815",
+   "ad": "Aydıntepe İstasyon",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.8526507,
+    29.294149
+   ]
+  },
+  {
+   "id": "n7716752881",
+   "ad": "Aydıntepe",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop"
+   },
+   "konum": [
+    40.8523581,
+    29.2932504
+   ]
+  },
+  {
+   "id": "n11674186482",
+   "ad": "Aydıntepe İstasyonu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.852414,
+    29.292813
+   ]
+  },
+  {
+   "id": "w227690117",
+   "ad": "Aydıntepe Mezarlığı",
+   "tur": {},
+   "konum": [
+    40.8604708,
+    29.3034251
+   ]
+  },
+  {
+   "id": "w624641234",
+   "ad": "Aydıntepe",
+   "tur": {},
+   "konum": [
+    40.8579144,
+    29.3196924
+   ]
+  },
+  {
+   "id": "w630120925",
+   "ad": "Aydıntepe Mahallesi",
+   "tur": {},
+   "konum": [
+    40.8537264,
+    29.3138644
+   ]
+  },
+  {
+   "id": "w630123447",
+   "ad": "Aydıntepe Mahallesi",
+   "tur": {},
+   "konum": [
+    40.8462159,
+    29.2937787
+   ]
+  },
+  {
+   "id": "w637830566",
+   "ad": "Aydıntepe Merkez Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.8534616,
+    29.295149
+   ]
+  },
+  {
+   "id": "w1145061894",
+   "ad": "Cemal (Aydıntepe)",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    40.8513746,
+    29.3015133
+   ]
+  },
+  {
+   "id": "r8767843",
+   "ad": "Aydıntepe Mahallesi",
+   "tur": {},
+   "konum": [
+    40.8540437,
+    29.3050188
+   ]
+  },
+  {
+   "id": "r9984721",
+   "ad": "Aydıntepe",
+   "tur": {
+    "public_transport": "stop_area"
+   },
+   "konum": [
+    40.8522842,
+    29.2931964
+   ]
+  }
+ ],
+ "umraniye-asude": [
+  {
+   "id": "w215406240",
+   "ad": "Asude Sokağı",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.0249127,
+    29.0725104
+   ]
+  }
+ ],
+ "uskudar-cengelkoy": [
+  {
+   "id": "n251358459",
+   "ad": "Çengelköy",
+   "tur": {},
+   "konum": [
+    41.0509178,
+    29.0538023
+   ]
+  },
+  {
+   "id": "n3479751304",
+   "ad": "Çengelköy Yoğurtçusu",
+   "tur": {
+    "shop": "food"
+   },
+   "konum": [
+    41.0499744,
+    29.0535467
+   ]
+  },
+  {
+   "id": "n4569187389",
+   "ad": "BabilMekan Çengelköy",
+   "tur": {},
+   "konum": [
+    41.0503844,
+    29.0536507
+   ]
+  },
+  {
+   "id": "n5111529904",
+   "ad": "Çengelköy İskelesi",
+   "tur": {
+    "amenity": "ferry_terminal",
+    "public_transport": "station"
+   },
+   "konum": [
+    41.0509857,
+    29.0514125
+   ]
+  },
+  {
+   "id": "n9401097317",
+   "ad": "Kai Çengelköy",
+   "tur": {
+    "amenity": "cafe"
+   },
+   "konum": [
+    41.0486401,
+    29.0524105
+   ]
+  },
+  {
+   "id": "n11513725956",
+   "ad": "Çengelköy Kadıköy Minibüs Kalkış Durağı",
+   "tur": {
+    "amenity": "shelter"
+   },
+   "konum": [
+    41.0493693,
+    29.0582978
+   ]
+  },
+  {
+   "id": "n11536935363",
+   "ad": "Çengelköy",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0512108,
+    29.0522538
+   ]
+  },
+  {
+   "id": "n11536952840",
+   "ad": "Çengelköy",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.052295,
+    29.052151
+   ]
+  },
+  {
+   "id": "n12956674119",
+   "ad": "Çengelköy Waffle",
+   "tur": {
+    "amenity": "cafe"
+   },
+   "konum": [
+    41.050115,
+    29.0533117
+   ]
+  },
+  {
+   "id": "n14184657202",
+   "ad": "Çengelköy Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    41.0503232,
+    29.0530899
+   ]
+  },
+  {
+   "id": "w53538404",
+   "ad": "Çengelköy Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0516502,
+    29.0531398
+   ]
+  },
+  {
+   "id": "w215556958",
+   "ad": "Çengelköy Maslağı Sokağı",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.051212,
+    29.059456
+   ]
+  },
+  {
+   "id": "w215556968",
+   "ad": "Çengelköy Bostanı Sokağı",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.0500967,
+    29.0561314
+   ]
+  },
+  {
+   "id": "w216740052",
+   "ad": "Çengelköy MESA Evleri 2011",
+   "tur": {},
+   "konum": [
+    41.0598288,
+    29.0672632
+   ]
+  },
+  {
+   "id": "w225776311",
+   "ad": "İspark Çengelköy Açık Otoparkı",
+   "tur": {
+    "amenity": "parking",
+    "operator": "İSPARK"
+   },
+   "konum": [
+    41.0484709,
+    29.0534155
+   ]
+  },
+  {
+   "id": "w229826483",
+   "ad": "Çengelköy İskelesi",
+   "tur": {
+    "amenity": "ferry_terminal",
+    "building": "yes",
+    "public_transport": "station"
+   },
+   "konum": [
+    41.0510189,
+    29.0514816
+   ]
+  },
+  {
+   "id": "w230092405",
+   "ad": "Çengelköy Hamam Arkası Sokağı",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    41.0510082,
+    29.0535945
+   ]
+  },
+  {
+   "id": "w317363786",
+   "ad": "Çengelköy Mezarlığı",
+   "tur": {},
+   "konum": [
+    41.0553396,
+    29.0589042
+   ]
+  },
+  {
+   "id": "w344819653",
+   "ad": "Arnavutköy - Çengelköy",
+   "tur": {
+    "operator": "Şehir Hatları"
+   },
+   "konum": [
+    41.0588111,
+    29.0472981
+   ]
+  },
+  {
+   "id": "w401123340",
+   "ad": "Beylerbeyi - Çengelköy (Boğaz Hattı)",
+   "tur": {
+    "operator": "Şehir Hatları"
+   },
+   "konum": [
+    41.0480208,
+    29.0479133
+   ]
+  },
+  {
+   "id": "w440088707",
+   "ad": "Çengelköy Heliport",
+   "tur": {
+    "aeroway": "helipad"
+   },
+   "konum": [
+    41.0549796,
+    29.0558461
+   ]
+  },
+  {
+   "id": "w440234305",
+   "ad": "Cumhurbaşkanlığı Çengelköy Çalışma Ofisi",
+   "tur": {
+    "office": "government"
+   },
+   "konum": [
+    41.0539988,
+    29.0555922
+   ]
+  },
+  {
+   "id": "w452512216",
+   "ad": "Cengelkoy Yalısı",
+   "tur": {
+    "building": "house"
+   },
+   "konum": [
+    41.0512238,
+    29.0515485
+   ]
+  },
+  {
+   "id": "w525436003",
+   "ad": "Çengelköy - Anadolu Hisarı (Boğaz Hattı)",
+   "tur": {
+    "operator": "Şehir Hatları"
+   },
+   "konum": [
+    41.0671268,
+    29.0581729
+   ]
+  },
+  {
+   "id": "w726803743",
+   "ad": "Çengelköy Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0492316,
+    29.054421
+   ]
+  },
+  {
+   "id": "w726803745",
+   "ad": "Çengelköy Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0487778,
+    29.0543849
+   ]
+  },
+  {
+   "id": "w727681500",
+   "ad": "Çengelköy Şehit Okan Altıparmak Anadolu Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0555332,
+    29.0686972
+   ]
+  },
+  {
+   "id": "w878610649",
+   "ad": "Çengelköy Havuzbaşı Parkı",
+   "tur": {
+    "leisure": "park"
+   },
+   "konum": [
+    41.0467465,
+    29.0537615
+   ]
+  },
+  {
+   "id": "w958094103",
+   "ad": "Mesa Çengelköy Evleri",
+   "tur": {},
+   "konum": [
+    41.0566102,
+    29.0650117
+   ]
+  },
+  {
+   "id": "w958094268",
+   "ad": "Çengelköy Konakları",
+   "tur": {},
+   "konum": [
+    41.0553534,
+    29.0605883
+   ]
+  },
+  {
+   "id": "w1321443063",
+   "ad": "Çengelköy İskelesi",
+   "tur": {
+    "building": "commercial"
+   },
+   "konum": [
+    41.0510804,
+    29.0516359
+   ]
+  },
+  {
+   "id": "w1321443393",
+   "ad": "Çengelköy Sabancı Polis Merkezi Amirliği",
+   "tur": {
+    "amenity": "police",
+    "building": "yes"
+   },
+   "konum": [
+    41.0506948,
+    29.0523742
+   ]
+  },
+  {
+   "id": "w1425575016",
+   "ad": "Yeşil Çengelköy Sitesi",
+   "tur": {},
+   "konum": [
+    41.0659378,
+    29.0708354
+   ]
+  },
+  {
+   "id": "w1545752036",
+   "ad": "Çengelköy Tarihi Çınaraltı",
+   "tur": {
+    "amenity": "cafe;restaurant"
+   },
+   "konum": [
+    41.0502781,
+    29.0524073
+   ]
+  },
+  {
+   "id": "w1565264798",
+   "ad": "Çengelköy Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0496154,
+    29.0544978
+   ]
+  },
+  {
+   "id": "w1565264799",
+   "ad": "Çengelköy Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0496919,
+    29.0544385
+   ]
+  },
+  {
+   "id": "w1565264800",
+   "ad": "Çengelköy Caddesi",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0496538,
+    29.0543915
+   ]
+  },
+  {
+   "id": "r9463376",
+   "ad": "Çengelköy Mahallesi",
+   "tur": {},
+   "konum": [
+    41.0493617,
+    29.0623261
+   ]
+  }
+ ],
+ "bagcilar-feyzullah-kiyiklar": [],
+ "beyoglu-ozgem": [
+  {
+   "id": "w24830006",
+   "ad": "Karabaş Mektebi Sokağı",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.0272705,
+    28.9796889
+   ]
+  }
+ ],
+ "esenyurt-nazim-hikmet": [
+  {
+   "id": "n8834238817",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.024841,
+    28.659844
+   ]
+  },
+  {
+   "id": "n10798973297",
+   "ad": "Nazım Hikmet",
+   "tur": {
+    "network": "Hızray",
+    "public_transport": "station",
+    "railway": "proposed",
+    "station": "proposed"
+   },
+   "konum": [
+    41.0278083,
+    28.6848186
+   ]
+  },
+  {
+   "id": "n12899365003",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.025081,
+    28.659735
+   ]
+  },
+  {
+   "id": "n12899365034",
+   "ad": "Nazım Hikmet Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.022932,
+    28.656473
+   ]
+  },
+  {
+   "id": "n12899365035",
+   "ad": "Nazım Hikmet Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.022984,
+    28.657133
+   ]
+  },
+  {
+   "id": "n13168234933",
+   "ad": "Nazım Hikmet Parkı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.027061,
+    28.683214
+   ]
+  },
+  {
+   "id": "n13168236210",
+   "ad": "Nazım Hikmet Parkı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.027296,
+    28.68306
+   ]
+  },
+  {
+   "id": "n14465761465",
+   "ad": "Nazım Hikmet",
+   "tur": {
+    "public_transport": "station",
+    "railway": "proposed",
+    "station": "proposed"
+   },
+   "konum": [
+    41.0276956,
+    28.6845128
+   ]
+  },
+  {
+   "id": "w28166620",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0163033,
+    28.6455733
+   ]
+  },
+  {
+   "id": "w28166665",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0154429,
+    28.6449962
+   ]
+  },
+  {
+   "id": "w28166697",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.017769,
+    28.6461939
+   ]
+  },
+  {
+   "id": "w192680764",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0176171,
+    28.6464386
+   ]
+  },
+  {
+   "id": "w192683730",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0186839,
+    28.647999
+   ]
+  },
+  {
+   "id": "w322428899",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0279972,
+    28.6661841
+   ]
+  },
+  {
+   "id": "w326382370",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0256639,
+    28.6613477
+   ]
+  },
+  {
+   "id": "w460745792",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0231274,
+    28.6567614
+   ]
+  },
+  {
+   "id": "w460745794",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0255593,
+    28.6614982
+   ]
+  },
+  {
+   "id": "w493669318",
+   "ad": "Nazım Hikmet Parkı",
+   "tur": {
+    "leisure": "park"
+   },
+   "konum": [
+    41.025685,
+    28.6825826
+   ]
+  },
+  {
+   "id": "w613371259",
+   "ad": "Nazim Hikmet Bulvari",
+   "tur": {
+    "highway": "residential"
+   },
+   "konum": [
+    41.0229006,
+    28.657391
+   ]
+  },
+  {
+   "id": "w679405200",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0280096,
+    28.6657369
+   ]
+  },
+  {
+   "id": "w747862678",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0229705,
+    28.6569479
+   ]
+  },
+  {
+   "id": "w877479649",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0272638,
+    28.6646402
+   ]
+  },
+  {
+   "id": "w877479651",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0273252,
+    28.6644962
+   ]
+  },
+  {
+   "id": "w877479652",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0277218,
+    28.6666645
+   ]
+  },
+  {
+   "id": "w1034263122",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0188438,
+    28.6503332
+   ]
+  },
+  {
+   "id": "w1034263123",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.01871,
+    28.6504965
+   ]
+  },
+  {
+   "id": "w1046607109",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0192897,
+    28.6533292
+   ]
+  },
+  {
+   "id": "w1096359604",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.0162945,
+    28.6457025
+   ]
+  },
+  {
+   "id": "w1096359613",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0200018,
+    28.6553298
+   ]
+  },
+  {
+   "id": "w1096359615",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0196295,
+    28.6540294
+   ]
+  },
+  {
+   "id": "w1213125405",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0186898,
+    28.6493468
+   ]
+  },
+  {
+   "id": "w1290612726",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0189341,
+    28.6521607
+   ]
+  },
+  {
+   "id": "w1290612727",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.021029,
+    28.6548577
+   ]
+  },
+  {
+   "id": "w1290612728",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0209225,
+    28.6551259
+   ]
+  },
+  {
+   "id": "w1314183753",
+   "ad": "Nazım Hikmet Bulvarı",
+   "tur": {
+    "highway": "primary"
+   },
+   "konum": [
+    41.015787,
+    28.6450769
+   ]
+  }
+ ],
+ "kagithane-m7": [
+  {
+   "id": "n288732939",
+   "ad": "Boss Turizm - Kağıthane",
+   "tur": {
+    "amenity": "bus_station",
+    "public_transport": "station"
+   },
+   "konum": [
+    41.0839597,
+    28.9786363
+   ]
+  },
+  {
+   "id": "n3816318580",
+   "ad": "Kağıthane",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0790505,
+    28.9736539
+   ]
+  },
+  {
+   "id": "n3816318581",
+   "ad": "Kağıthane Park",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0766073,
+    28.9697929
+   ]
+  },
+  {
+   "id": "n3816318582",
+   "ad": "Kağıthane Belediyesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.072693,
+    28.966927
+   ]
+  },
+  {
+   "id": "n4839814966",
+   "ad": "Kağıthane Sağlık Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    41.0815017,
+    28.9711674
+   ]
+  },
+  {
+   "id": "n6507303868",
+   "ad": "Kağıthane",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0796544,
+    28.9731198
+   ]
+  },
+  {
+   "id": "n6508688856",
+   "ad": "Kağıthane",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0796289,
+    28.9731331
+   ]
+  },
+  {
+   "id": "n6508688857",
+   "ad": "Kağıthane",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.079665,
+    28.9731572
+   ]
+  },
+  {
+   "id": "n6911865546",
+   "ad": "Kağıthane Kaymakamlığı",
+   "tur": {
+    "office": "government"
+   },
+   "konum": [
+    41.0795116,
+    28.9763806
+   ]
+  },
+  {
+   "id": "n6912451517",
+   "ad": "Kağıthane Nazmi Arıkan Fen Bilimleri Okullari",
+   "tur": {
+    "amenity": "school"
+   },
+   "konum": [
+    41.08499,
+    28.977677
+   ]
+  },
+  {
+   "id": "n8853285393",
+   "ad": "Kağıthane",
+   "tur": {
+    "network": "M11",
+    "operator": "TCDD Taşımacılık A.Ş.",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.080086,
+    28.9765616
+   ]
+  },
+  {
+   "id": "n9230312080",
+   "ad": "Kağıthane",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0793734,
+    28.9749686
+   ]
+  },
+  {
+   "id": "n9652648641",
+   "ad": "Kağıthane Park",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0779505,
+    28.9712471
+   ]
+  },
+  {
+   "id": "n10167775311",
+   "ad": "Kağıthane",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0800228,
+    28.9764623
+   ]
+  },
+  {
+   "id": "n10167775312",
+   "ad": "Kağıthane",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0801857,
+    28.9766216
+   ]
+  },
+  {
+   "id": "n11043676779",
+   "ad": "Kağıthane Nostaljik Tren İstasyonu",
+   "tur": {
+    "operator": "Kağıthane Belediyesi",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0798143,
+    28.9707871
+   ]
+  },
+  {
+   "id": "n11088666316",
+   "ad": "Kağıthane Belediyesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0721491,
+    28.9666384
+   ]
+  },
+  {
+   "id": "n12346575318",
+   "ad": "Kağıthane",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0793846,
+    28.9747393
+   ]
+  },
+  {
+   "id": "n12346575319",
+   "ad": "Kağıthane",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0796977,
+    28.9736862
+   ]
+  },
+  {
+   "id": "n13165864753",
+   "ad": "Kağıthane Anadolu Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.083162,
+    28.983493
+   ]
+  },
+  {
+   "id": "n13165864768",
+   "ad": "Kağıthane Barbaros Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0888108,
+    28.9873851
+   ]
+  },
+  {
+   "id": "n13165864783",
+   "ad": "Kağıthane Barbaros Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0885079,
+    28.9873956
+   ]
+  },
+  {
+   "id": "n13165886008",
+   "ad": "Kağıthane Anadolu Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.083118,
+    28.982819
+   ]
+  },
+  {
+   "id": "n13165935000",
+   "ad": "Kağıthane Su Sarnıcı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.070959,
+    28.962461
+   ]
+  },
+  {
+   "id": "n13165945910",
+   "ad": "Kağıthane Belediye Sarayı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.072341,
+    28.96447
+   ]
+  },
+  {
+   "id": "n13165945913",
+   "ad": "Kağıthane Emniyet Müdürlüğü",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.074741,
+    28.969269
+   ]
+  },
+  {
+   "id": "n13165945940",
+   "ad": "Kağıthane",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.082472,
+    28.972363
+   ]
+  },
+  {
+   "id": "n13165945942",
+   "ad": "Kağıthane Belediye Sarayı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.072252,
+    28.964568
+   ]
+  },
+  {
+   "id": "n13165945944",
+   "ad": "Kağıthane",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.082092,
+    28.972772
+   ]
+  },
+  {
+   "id": "n13165945952",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.076318,
+    28.97116
+   ]
+  },
+  {
+   "id": "n13165945957",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.075731,
+    28.971199
+   ]
+  },
+  {
+   "id": "n13165945988",
+   "ad": "Kağıthane Su Sarnıcı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.0713081,
+    28.9623432
+   ]
+  },
+  {
+   "id": "n13456769405",
+   "ad": "Kağıthane Meydanı",
+   "tur": {
+    "tourism": "information"
+   },
+   "konum": [
+    41.0805653,
+    28.9710331
+   ]
+  },
+  {
+   "id": "n14188832301",
+   "ad": "Kağıthane Metro Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    41.0790055,
+    28.9735088
+   ]
+  },
+  {
+   "id": "n14286855801",
+   "ad": "İstanbul Kent Üniversitesi Kağıthane Kapüsü",
+   "tur": {
+    "amenity": "university"
+   },
+   "konum": [
+    41.085531,
+    28.980493
+   ]
+  },
+  {
+   "id": "n14296987553",
+   "ad": "YENİ Parti Kağıthane İlçe Başkanlığı",
+   "tur": {
+    "office": "political_party",
+    "operator": "YENİ Parti"
+   },
+   "konum": [
+    41.0810047,
+    28.9729708
+   ]
+  },
+  {
+   "id": "n14490028696",
+   "ad": "Kağıthane",
+   "tur": {
+    "public_transport": "station",
+    "railway": "proposed",
+    "station": "proposed"
+   },
+   "konum": [
+    41.0804257,
+    28.9778448
+   ]
+  },
+  {
+   "id": "w43644775",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0731795,
+    28.9773103
+   ]
+  },
+  {
+   "id": "w43644776",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.076079,
+    28.9747201
+   ]
+  },
+  {
+   "id": "w375231868",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.0711433,
+    28.9787372
+   ]
+  },
+  {
+   "id": "w447623277",
+   "ad": "Kağıthane Anadolu Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0828335,
+    28.9837127
+   ]
+  },
+  {
+   "id": "w489295656",
+   "ad": "Kağıthane Bağlantı Yolu Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.0897115,
+    28.9609055
+   ]
+  },
+  {
+   "id": "w498633989",
+   "ad": "Kağıthane Belediyesi Spor Tesisleri",
+   "tur": {
+    "leisure": "pitch"
+   },
+   "konum": [
+    41.0752377,
+    28.9622594
+   ]
+  },
+  {
+   "id": "w498837606",
+   "ad": "Kağıthane Süleymaniye Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    41.087271,
+    28.9735615
+   ]
+  },
+  {
+   "id": "w543658817",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0756137,
+    28.971911
+   ]
+  },
+  {
+   "id": "w543658820",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0755893,
+    28.9720786
+   ]
+  },
+  {
+   "id": "w546794681",
+   "ad": "Kağıthane Bağlantı Yolu Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.0901668,
+    28.9603957
+   ]
+  },
+  {
+   "id": "w551917594",
+   "ad": "Kağıthane Belediyesi",
+   "tur": {
+    "amenity": "townhall",
+    "building": "yes"
+   },
+   "konum": [
+    41.0712003,
+    28.9637558
+   ]
+  },
+  {
+   "id": "w730273465",
+   "ad": "Kağıthane İtfaiye İstasyonu",
+   "tur": {
+    "amenity": "fire_station",
+    "building": "yes",
+    "operator": "İstanbul Büyükşehir Belediyesi İtfaiye Daire Başkanlığı"
+   },
+   "konum": [
+    41.0862764,
+    28.9649305
+   ]
+  },
+  {
+   "id": "w738156454",
+   "ad": "Kağıthane Mezarlığı",
+   "tur": {},
+   "konum": [
+    41.0781953,
+    28.972283
+   ]
+  },
+  {
+   "id": "w738174320",
+   "ad": "Era Koleji Kağıthane Kampüsü",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.0848824,
+    28.9840891
+   ]
+  },
+  {
+   "id": "w738174323",
+   "ad": "Kağıthane Rafet Angın İmam Hatip Ortaokulu",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    41.074806,
+    28.9852404
+   ]
+  },
+  {
+   "id": "w738229394",
+   "ad": "Haliç Üniversitesi Kağıthane Yerleşkesi",
+   "tur": {
+    "amenity": "college"
+   },
+   "konum": [
+    41.0847612,
+    28.9773413
+   ]
+  },
+  {
+   "id": "w749040455",
+   "ad": "Kağıthane-Silahtarağa Nostaljik Tren Hattı",
+   "tur": {
+    "operator": "Kağıthane Belediyesi",
+    "railway": "miniature"
+   },
+   "konum": [
+    41.0725437,
+    28.9593934
+   ]
+  },
+  {
+   "id": "w760836610",
+   "ad": "Kağıthane OfisPark",
+   "tur": {
+    "building": "commercial"
+   },
+   "konum": [
+    41.0848402,
+    28.9735608
+   ]
+  },
+  {
+   "id": "w820530516",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    41.0710681,
+    28.978602
+   ]
+  },
+  {
+   "id": "w826257406",
+   "ad": "İETT Kağıthane Peronları",
+   "tur": {
+    "amenity": "bus_station",
+    "public_transport": "station"
+   },
+   "konum": [
+    41.0792098,
+    28.9750007
+   ]
+  },
+  {
+   "id": "w826443469",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0731961,
+    28.9773524
+   ]
+  },
+  {
+   "id": "w865665774",
+   "ad": "İski Kağıthane Şube Müdürlüğü",
+   "tur": {
+    "building": "yes",
+    "office": "water_utility",
+    "operator": "İSKİ"
+   },
+   "konum": [
+    41.0856953,
+    28.9821224
+   ]
+  },
+  {
+   "id": "w899793210",
+   "ad": "Kağıthane Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    41.0770141,
+    28.9705745
+   ]
+  }
+ ],
+ "kartal-yakacik-kultur": [
+  {
+   "id": "n251364886",
+   "ad": "Yakacık",
+   "tur": {},
+   "konum": [
+    40.9190971,
+    29.2247675
+   ]
+  },
+  {
+   "id": "n4876032098",
+   "ad": "İspark Yakacık Zemin Altı Otoparkı",
+   "tur": {
+    "amenity": "parking",
+    "operator": "İSPARK"
+   },
+   "konum": [
+    40.9186514,
+    29.2250231
+   ]
+  },
+  {
+   "id": "n4997099590",
+   "ad": "Yakacık Yeni",
+   "tur": {},
+   "konum": [
+    40.9204738,
+    29.2246565
+   ]
+  },
+  {
+   "id": "n5240436921",
+   "ad": "Yakacık İnci Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    40.9200146,
+    29.2170213
+   ]
+  },
+  {
+   "id": "n5276647123",
+   "ad": "Yakacık Yaşam Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    40.9217967,
+    29.2207946
+   ]
+  },
+  {
+   "id": "n5276675922",
+   "ad": "Yakacık Derman Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    40.9164693,
+    29.2207895
+   ]
+  },
+  {
+   "id": "n6080394568",
+   "ad": "Yakacık Kırtasiye",
+   "tur": {
+    "shop": "copyshop"
+   },
+   "konum": [
+    40.9191803,
+    29.224161
+   ]
+  },
+  {
+   "id": "n6081007878",
+   "ad": "Yakacık Eczanesi",
+   "tur": {
+    "amenity": "pharmacy"
+   },
+   "konum": [
+    40.9182379,
+    29.2245424
+   ]
+  },
+  {
+   "id": "n6081007879",
+   "ad": "Yakacık Merkez Kıraathanesi",
+   "tur": {
+    "amenity": "cafe"
+   },
+   "konum": [
+    40.9183178,
+    29.2245063
+   ]
+  },
+  {
+   "id": "n6081019523",
+   "ad": "Öz Yakacık Sürücü Kursu",
+   "tur": {
+    "amenity": "driving_school"
+   },
+   "konum": [
+    40.9180597,
+    29.2239443
+   ]
+  },
+  {
+   "id": "n6321763296",
+   "ad": "Twinstar Yakacık",
+   "tur": {},
+   "konum": [
+    40.9115429,
+    29.2321064
+   ]
+  },
+  {
+   "id": "n7589801840",
+   "ad": "Yakacık'ın Tarihi Balkan Dondurması",
+   "tur": {
+    "amenity": "ice_cream"
+   },
+   "konum": [
+    40.9184901,
+    29.2258575
+   ]
+  },
+  {
+   "id": "n7842726041",
+   "ad": "Yakacık Yolu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.91446,
+    29.218937
+   ]
+  },
+  {
+   "id": "n7842726042",
+   "ad": "Yakacık Yolu",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9139644,
+    29.2187325
+   ]
+  },
+  {
+   "id": "n7842726043",
+   "ad": "Yakacık Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9167707,
+    29.2208164
+   ]
+  },
+  {
+   "id": "n7842726044",
+   "ad": "Yakacık Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.915986,
+    29.22193
+   ]
+  },
+  {
+   "id": "n7842726045",
+   "ad": "Yakacık",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.919242,
+    29.223678
+   ]
+  },
+  {
+   "id": "n7842726047",
+   "ad": "Yakacık",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9199023,
+    29.224849
+   ]
+  },
+  {
+   "id": "n7863069655",
+   "ad": "Yakacık Çarşı",
+   "tur": {},
+   "konum": [
+    40.9184915,
+    29.2257746
+   ]
+  },
+  {
+   "id": "n9022649922",
+   "ad": "Yakacık Gurme",
+   "tur": {
+    "amenity": "restaurant"
+   },
+   "konum": [
+    40.9196285,
+    29.225045
+   ]
+  },
+  {
+   "id": "n11480675626",
+   "ad": "Yakacık Lisesi",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.9173421,
+    29.2230785
+   ]
+  },
+  {
+   "id": "n11668680686",
+   "ad": "Yakacık Spor",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.914989,
+    29.22196
+   ]
+  },
+  {
+   "id": "n11668680699",
+   "ad": "Yakacık Spor",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    40.915331,
+    29.221742
+   ]
+  },
+  {
+   "id": "w35152718",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9068847,
+    29.2495418
+   ]
+  },
+  {
+   "id": "w35152719",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9074704,
+    29.2450243
+   ]
+  },
+  {
+   "id": "w139299754",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9012874,
+    29.206519
+   ]
+  },
+  {
+   "id": "w139299756",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9009193,
+    29.2063431
+   ]
+  },
+  {
+   "id": "w139299759",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.8994598,
+    29.2037076
+   ]
+  },
+  {
+   "id": "w139299769",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9011828,
+    29.2066675
+   ]
+  },
+  {
+   "id": "w139299775",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "primary_link"
+   },
+   "konum": [
+    40.9022777,
+    29.2073995
+   ]
+  },
+  {
+   "id": "w139299793",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9027696,
+    29.2078926
+   ]
+  },
+  {
+   "id": "w227281785",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9006771,
+    29.205954
+   ]
+  },
+  {
+   "id": "w227281795",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9003723,
+    29.2057202
+   ]
+  },
+  {
+   "id": "w316381004",
+   "ad": "Yakacık Aydoğan Niyaziye Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.9223431,
+    29.2393775
+   ]
+  },
+  {
+   "id": "w323412687",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9025836,
+    29.2073974
+   ]
+  },
+  {
+   "id": "w388720621",
+   "ad": "Yakacık Kadın, Doğum ve Çocuk Hastalıkları Hastanesi",
+   "tur": {
+    "amenity": "hospital"
+   },
+   "konum": [
+    40.9177882,
+    29.219018
+   ]
+  },
+  {
+   "id": "w446770463",
+   "ad": "Yakacık Mezarlığı",
+   "tur": {},
+   "konum": [
+    40.9156461,
+    29.2236397
+   ]
+  },
+  {
+   "id": "w466704810",
+   "ad": "Yakacık D-100 Kuzey Yanyol",
+   "tur": {
+    "highway": "steps"
+   },
+   "konum": [
+    40.9009793,
+    29.2195315
+   ]
+  },
+  {
+   "id": "w485212647",
+   "ad": "Yakacık Ulu Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.9176248,
+    29.2257667
+   ]
+  },
+  {
+   "id": "w499699591",
+   "ad": "Yakacık Spor Halı Sahası",
+   "tur": {
+    "building": "yes",
+    "leisure": "pitch"
+   },
+   "konum": [
+    40.9146456,
+    29.2221912
+   ]
+  },
+  {
+   "id": "w548728974",
+   "ad": "Yakacık İTO Spor Salonu",
+   "tur": {
+    "building": "yes"
+   },
+   "konum": [
+    40.9071287,
+    29.2205327
+   ]
+  },
+  {
+   "id": "w647453119",
+   "ad": "Darüşşafaka Yakacık Rezidans",
+   "tur": {
+    "building": "residential"
+   },
+   "konum": [
+    40.9213712,
+    29.2245951
+   ]
+  },
+  {
+   "id": "w647453125",
+   "ad": "Yakacık Tıp Merkezi",
+   "tur": {
+    "amenity": "hospital",
+    "building": "yes"
+   },
+   "konum": [
+    40.9200673,
+    29.2243537
+   ]
+  },
+  {
+   "id": "w647453964",
+   "ad": "Yakacık Özel Eğitim Yerleri Merkezi",
+   "tur": {
+    "building": "yes",
+    "office": "educational_institution"
+   },
+   "konum": [
+    40.9189887,
+    29.2244308
+   ]
+  },
+  {
+   "id": "w653527371",
+   "ad": "Yakacık Polis Merkezi",
+   "tur": {
+    "amenity": "police",
+    "building": "yes",
+    "operator": "Yakacık Şehit Aydın Barış Polis Merkezi"
+   },
+   "konum": [
+    40.9166848,
+    29.2225155
+   ]
+  },
+  {
+   "id": "w657173256",
+   "ad": "Yakacık Stadı",
+   "tur": {
+    "leisure": "pitch"
+   },
+   "konum": [
+    40.9129856,
+    29.214182
+   ]
+  },
+  {
+   "id": "w657222714",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "steps"
+   },
+   "konum": [
+    40.9012156,
+    29.2063721
+   ]
+  },
+  {
+   "id": "w659497943",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9027277,
+    29.2073227
+   ]
+  },
+  {
+   "id": "w659497944",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9051054,
+    29.2088096
+   ]
+  },
+  {
+   "id": "w659786401",
+   "ad": "Yakacık D100 Kuzey Yanyol",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.8964445,
+    29.2263586
+   ]
+  },
+  {
+   "id": "w660087328",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9020677,
+    29.2071891
+   ]
+  },
+  {
+   "id": "w660087329",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "tertiary"
+   },
+   "konum": [
+    40.9034876,
+    29.2078471
+   ]
+  },
+  {
+   "id": "w675033479",
+   "ad": "Twinstar Yakacık",
+   "tur": {},
+   "konum": [
+    40.9115348,
+    29.232155
+   ]
+  },
+  {
+   "id": "w675040792",
+   "ad": "Yakacık Mesleki Ve Teknik Anadolu Lisesi",
+   "tur": {
+    "amenity": "school",
+    "operator": "Millî Eğitim Bakanlığı"
+   },
+   "konum": [
+    40.9115692,
+    29.223729
+   ]
+  },
+  {
+   "id": "w729449210",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "secondary"
+   },
+   "konum": [
+    40.9075292,
+    29.2449838
+   ]
+  },
+  {
+   "id": "w729833062",
+   "ad": "Yakacık Merkez Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "mosque"
+   },
+   "konum": [
+    40.9188568,
+    29.226562
+   ]
+  },
+  {
+   "id": "w808195048",
+   "ad": "Yakacık Çarşı Mahallesi Muhtarlığı",
+   "tur": {
+    "building": "residential"
+   },
+   "konum": [
+    40.9178297,
+    29.226909
+   ]
+  },
+  {
+   "id": "w810544593",
+   "ad": "Yakacık Akdamla Camii",
+   "tur": {
+    "amenity": "place_of_worship",
+    "building": "yes"
+   },
+   "konum": [
+    40.9222446,
+    29.2305024
+   ]
+  },
+  {
+   "id": "w812676140",
+   "ad": "Yakacık Aile Sağlığı Merkezi",
+   "tur": {
+    "amenity": "clinic",
+    "building": "yes",
+    "operator": "Sağlık Bakanlığı"
+   },
+   "konum": [
+    40.9186468,
+    29.2255884
+   ]
+  },
+  {
+   "id": "w839053127",
+   "ad": "Yakacık Caddesi",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    40.9027363,
+    29.2075072
+   ]
+  }
+ ],
+ "iga-havalimani": [
+  {
+   "id": "n5586937449",
+   "ad": "Terminal 2",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2505655,
+    28.7388639
+   ]
+  },
+  {
+   "id": "n5592644483",
+   "ad": "Terminal 2",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2450621,
+    28.7465796
+   ]
+  },
+  {
+   "id": "n5932770561",
+   "ad": "Terminal 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2420816,
+    28.75764
+   ]
+  },
+  {
+   "id": "n6069357066",
+   "ad": "Terminal 2",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2431438,
+    28.7322206
+   ]
+  },
+  {
+   "id": "n6069357068",
+   "ad": "Terminal 2",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2427302,
+    28.7545493
+   ]
+  },
+  {
+   "id": "n7086164837",
+   "ad": "İstanbul Havalimanı",
+   "tur": {
+    "amenity": "bus_station",
+    "public_transport": "station"
+   },
+   "konum": [
+    41.2594763,
+    28.7405668
+   ]
+  },
+  {
+   "id": "n7246055799",
+   "ad": "İstanbul Havalimanı",
+   "tur": {
+    "network": "M11",
+    "operator": "TCDD Taşımacılık A.Ş.",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2559331,
+    28.7425561
+   ]
+  },
+  {
+   "id": "n7515976693",
+   "ad": "Terminal 2",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2452607,
+    28.7586376
+   ]
+  },
+  {
+   "id": "n8071687535",
+   "ad": "İstanbul Havalimanı Müzesi",
+   "tur": {
+    "tourism": "museum"
+   },
+   "konum": [
+    41.2613157,
+    28.7418358
+   ]
+  },
+  {
+   "id": "n8872525888",
+   "ad": "Terminal 2",
+   "tur": {
+    "network": "M11",
+    "operator": "TCDD Taşımacılık"
+   },
+   "konum": [
+    41.2564325,
+    28.7684235
+   ]
+  },
+  {
+   "id": "n8872578520",
+   "ad": "Kargo Terminali",
+   "tur": {
+    "network": "M11",
+    "operator": "TCDD Taşımacılık A.Ş.",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2554335,
+    28.7126953
+   ]
+  },
+  {
+   "id": "n8913633428",
+   "ad": "İstanbul Havalimanı",
+   "tur": {
+    "public_transport": "stop_position"
+   },
+   "konum": [
+    41.259226,
+    28.7425495
+   ]
+  },
+  {
+   "id": "n9832398262",
+   "ad": "İstanbul Havalimanı İç Hatlar",
+   "tur": {
+    "highway": "services"
+   },
+   "konum": [
+    41.2587351,
+    28.745341
+   ]
+  },
+  {
+   "id": "n9832398263",
+   "ad": "İstanbul Havalimanı Dış Hatlar",
+   "tur": {
+    "highway": "services"
+   },
+   "konum": [
+    41.2587168,
+    28.7444886
+   ]
+  },
+  {
+   "id": "n9832398264",
+   "ad": "İstanbul Havalimanı Giden Yolcu",
+   "tur": {
+    "highway": "services"
+   },
+   "konum": [
+    41.2587077,
+    28.7427797
+   ]
+  },
+  {
+   "id": "n9832398265",
+   "ad": "İstanbul Havalimanı Gelen Yolcu",
+   "tur": {
+    "highway": "services"
+   },
+   "konum": [
+    41.2589361,
+    28.7427181
+   ]
+  },
+  {
+   "id": "n10118759818",
+   "ad": "AVEC Rent a Car - İstanbul Havalimanı",
+   "tur": {
+    "amenity": "car_rental",
+    "operator": "Replease Turizm"
+   },
+   "konum": [
+    41.2573792,
+    28.7437002
+   ]
+  },
+  {
+   "id": "n10167775297",
+   "ad": "Kargo Terminali",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2553423,
+    28.712731
+   ]
+  },
+  {
+   "id": "n10167775298",
+   "ad": "Kargo Terminali",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2555309,
+    28.7127283
+   ]
+  },
+  {
+   "id": "n10167775299",
+   "ad": "İstanbul Havalimanı",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2558497,
+    28.7426107
+   ]
+  },
+  {
+   "id": "n10167775300",
+   "ad": "İstanbul Havalimanı",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2560325,
+    28.7426028
+   ]
+  },
+  {
+   "id": "n10167775301",
+   "ad": "Terminal 2",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2563349,
+    28.7683989
+   ]
+  },
+  {
+   "id": "n10167775302",
+   "ad": "Terminal 2",
+   "tur": {
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+   },
+   "konum": [
+    41.2565281,
+    28.7683976
+   ]
+  },
+  {
+   "id": "n11359750624",
+   "ad": "Terminal 1",
+   "tur": {
+    "highway": "motorway_junction"
+   },
+   "konum": [
+    41.2418375,
+    28.7739502
+   ]
+  },
+  {
+   "id": "n11391520080",
+   "ad": "Terminal 2 Yanyol A",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.2421464,
+    28.7583652
+   ]
+  },
+  {
+   "id": "n11394453855",
+   "ad": "Terminal 1 Yanyol A",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.241788,
+    28.7756893
+   ]
+  },
+  {
+   "id": "n11394453856",
+   "ad": "Terminal 1 Yanyol B",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.2410397,
+    28.7750156
+   ]
+  },
+  {
+   "id": "n11394453971",
+   "ad": "Terminal 2 Yanyol B",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.2428694,
+    28.7582921
+   ]
+  },
+  {
+   "id": "n11515891861",
+   "ad": "İstanbul Havalimanı",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.258818,
+    28.742579
+   ]
+  },
+  {
+   "id": "n11515930477",
+   "ad": "Vıp Terminal-mülki İdare-emniyet",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.2488312,
+    28.7497963
+   ]
+  },
+  {
+   "id": "n11515930481",
+   "ad": "İstanbul Havalimanı Garaj",
+   "tur": {
+    "highway": "bus_stop",
+    "network": "İETT",
+    "operator": "İETT",
+    "public_transport": "platform"
+   },
+   "konum": [
+    41.251535,
+    28.759056
+   ]
+  },
+  {
+   "id": "n11614879121",
+   "ad": "Terminal B",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.2425825,
+    28.7583252
+   ]
+  },
+  {
+   "id": "n11614879122",
+   "ad": "Terminal A",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.2423815,
+    28.7582849
+   ]
+  },
+  {
+   "id": "n12335587326",
+   "ad": "İstanbul Havalimanı Pasaport Kontrolü",
+   "tur": {},
+   "konum": [
+    41.261102,
+    28.7426321
+   ]
+  },
+  {
+   "id": "n12644300520",
+   "ad": "Terminal 2 Yanyol A",
+   "tur": {
+    "highway": "toll_gantry"
+   },
+   "konum": [
+    41.2420813,
+    28.7583648
+   ]
+  },
+  {
+   "id": "n13288773062",
+   "ad": "İstanbul Havalimanı YHT",
+   "tur": {
+    "network": "YHT"
+   },
+   "konum": [
+    41.2563289,
+    28.7425658
+   ]
+  },
+  {
+   "id": "w496342659",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2452793,
+    28.7714104
+   ]
+  },
+  {
+   "id": "w496342660",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.245417,
+    28.7663068
+   ]
+  },
+  {
+   "id": "w496342661",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2453181,
+    28.741879
+   ]
+  },
+  {
+   "id": "w496342662",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2447634,
+    28.7647091
+   ]
+  },
+  {
+   "id": "w553344205",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.2425256,
+    28.741848
+   ]
+  },
+  {
+   "id": "w572705707",
+   "ad": "Terminal Contact Apron",
+   "tur": {
+    "aeroway": "apron"
+   },
+   "konum": [
+    41.2626788,
+    28.7424536
+   ]
+  },
+  {
+   "id": "w585182336",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2440025,
+    28.7655099
+   ]
+  },
+  {
+   "id": "w594583488",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2440172,
+    28.7483527
+   ]
+  },
+  {
+   "id": "w612279731",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.2412649,
+    28.7624702
+   ]
+  },
+  {
+   "id": "w612279732",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.2428308,
+    28.7403894
+   ]
+  },
+  {
+   "id": "w612279733",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.2424521,
+    28.7388767
+   ]
+  },
+  {
+   "id": "w622477277",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2475431,
+    28.7709399
+   ]
+  },
+  {
+   "id": "w625988997",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2470814,
+    28.7466352
+   ]
+  },
+  {
+   "id": "w625988998",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2454249,
+    28.7466563
+   ]
+  },
+  {
+   "id": "w625988999",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.247139,
+    28.7461886
+   ]
+  },
+  {
+   "id": "w625989000",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.2454702,
+    28.7453579
+   ]
+  },
+  {
+   "id": "w625989003",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2465732,
+    28.7693988
+   ]
+  },
+  {
+   "id": "w625989004",
+   "ad": "Terminal 1 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2451375,
+    28.7646162
+   ]
+  },
+  {
+   "id": "w625989005",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2468068,
+    28.7353584
+   ]
+  },
+  {
+   "id": "w625989006",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "motorway_link"
+   },
+   "konum": [
+    41.2458108,
+    28.7389387
+   ]
+  },
+  {
+   "id": "w625989007",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2477308,
+    28.7388688
+   ]
+  },
+  {
+   "id": "w625989009",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2458331,
+    28.7384839
+   ]
+  },
+  {
+   "id": "w625989010",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2447838,
+    28.7377336
+   ]
+  },
+  {
+   "id": "w627163062",
+   "ad": "Terminal 2 Kavşağı",
+   "tur": {
+    "highway": "trunk_link"
+   },
+   "konum": [
+    41.2457937,
+    28.7456187
+   ]
+  }
+ ],
+ "m1-istasyonlar": [
+  {
+   "id": "n251733019",
+   "ad": "Zeytinburnu-Fişekhane",
+   "tur": {
+    "network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9858638,
+    28.9054568
+   ]
+  },
+  {
+   "id": "n1184766559",
+   "ad": "Yenimahalle",
+   "tur": {
+    "network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9817239,
+    28.8810386
+   ]
+  },
+  {
+   "id": "n1302508988",
+   "ad": "Emniyet - Fatih",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0174183,
+    28.9396007
+   ]
+  },
+  {
+   "id": "n2511296163",
+   "ad": "Yenikapı",
+   "tur": {
+    "network": "Marmaray",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    41.0051614,
+    28.9515608
+   ]
+  },
+  {
+   "id": "n3219831134",
+   "ad": "Mahmutbey",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0551119,
+    28.8306332
+   ]
+  },
+  {
+   "id": "n3305442183",
+   "ad": "Kazlıçeşme",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9926732,
+    28.9168903
+   ]
+  },
+  {
+   "id": "n3892496903",
+   "ad": "Vezneciler-İstanbul Üniversitesi",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0122525,
+    28.9597006
+   ]
+  },
+  {
+   "id": "n4304511881",
+   "ad": "Yeni Mahalle",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0404044,
+    28.8359881
+   ]
+  },
+  {
+   "id": "n5885475439",
+   "ad": "Bakırköy",
+   "tur": {
+    "network": "Marmaray",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9803568,
+    28.8724292
+   ]
+  },
+  {
+   "id": "n6325698566",
+   "ad": "Ataköy",
+   "tur": {
+    "network": "Marmaray",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9802283,
+    28.8562288
+   ]
+  },
+  {
+   "id": "n6763426868",
+   "ad": "Kirazlı",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0318236,
+    28.8422874
+   ]
+  },
+  {
+   "id": "n6763426869",
+   "ad": "Davutpaşa - YTÜ",
+   "tur": {
+    "network": "İstanbul M1A Metro Hattı",
+    "operator": "İBB",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0202193,
+    28.900375
+   ]
+  },
+  {
+   "id": "n6763426870",
+   "ad": "Bakırköy-İncirli",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9966207,
+    28.8753616
+   ]
+  },
+  {
+   "id": "n7597279541",
+   "ad": "Yenikapı",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0056529,
+    28.9514872
+   ]
+  },
+  {
+   "id": "n7673925409",
+   "ad": "Kirazlı",
+   "tur": {
+    "network": "M3",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.03199,
+    28.8429812
+   ]
+  },
+  {
+   "id": "n7722103243",
+   "ad": "Bağcılar Meydan",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0346825,
+    28.8566398
+   ]
+  },
+  {
+   "id": "n7722103244",
+   "ad": "Üçyüzlü",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0367017,
+    28.8706993
+   ]
+  },
+  {
+   "id": "n7722103245",
+   "ad": "Menderes",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0427411,
+    28.8784952
+   ]
+  },
+  {
+   "id": "n7722103246",
+   "ad": "Esenler",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0375744,
+    28.8885873
+   ]
+  },
+  {
+   "id": "n7722103247",
+   "ad": "Otogar",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0402205,
+    28.8946029
+   ]
+  },
+  {
+   "id": "n7722103248",
+   "ad": "Kocatepe",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0484359,
+    28.8954925
+   ]
+  },
+  {
+   "id": "n7722103249",
+   "ad": "Sağmalcılar",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0408573,
+    28.9072178
+   ]
+  },
+  {
+   "id": "n7722103250",
+   "ad": "Bayrampaşa-Maltepe",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0341072,
+    28.9202627
+   ]
+  },
+  {
+   "id": "n7722103251",
+   "ad": "Topkapı Ulubatlı",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0239057,
+    28.9305575
+   ]
+  },
+  {
+   "id": "n7722103254",
+   "ad": "Aksaray",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0119976,
+    28.9481445
+   ]
+  },
+  {
+   "id": "n7722103255",
+   "ad": "Yenikapı",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0057787,
+    28.9505178
+   ]
+  },
+  {
+   "id": "n7722103256",
+   "ad": "Terazidere",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0304621,
+    28.8978698
+   ]
+  },
+  {
+   "id": "n7722103257",
+   "ad": "Zeytinburnu",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0017169,
+    28.8899747
+   ]
+  },
+  {
+   "id": "n7722103258",
+   "ad": "Merter",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.007618,
+    28.8961837
+   ]
+  },
+  {
+   "id": "n7722103259",
+   "ad": "Bahçelievler",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9954814,
+    28.8633136
+   ]
+  },
+  {
+   "id": "n7722103260",
+   "ad": "Ataköy-Şirinevler",
+   "tur": {
+    "network": "M1",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9913785,
+    28.8457709
+   ]
+  },
+  {
+   "id": "n7722103261",
+   "ad": "Yenibosna",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9893998,
+    28.8368204
+   ]
+  },
+  {
+   "id": "n7722103262",
+   "ad": "DTM-İstanbul Fuar Merkezi",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.986602,
+    28.8284735
+   ]
+  },
+  {
+   "id": "n7722103263",
+   "ad": "Atatürk Havalimanı",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9797455,
+    28.8211267
+   ]
+  },
+  {
+   "id": "n7726686093",
+   "ad": "Göztepe",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.056831,
+    28.8479795
+   ]
+  },
+  {
+   "id": "n7974014819",
+   "ad": "Molla Gürani",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0259439,
+    28.8479604
+   ]
+  },
+  {
+   "id": "n7974014820",
+   "ad": "Yıldıztepe",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0194161,
+    28.8577509
+   ]
+  },
+  {
+   "id": "n7974014821",
+   "ad": "İlkyuva",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0116361,
+    28.8655579
+   ]
+  },
+  {
+   "id": "n7974014822",
+   "ad": "Haznedar",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0046217,
+    28.8716807
+   ]
+  },
+  {
+   "id": "n7974014823",
+   "ad": "İncirli",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9976332,
+    28.8750558
+   ]
+  },
+  {
+   "id": "n7974014824",
+   "ad": "Özgürlük Meydanı",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.981628,
+    28.8740542
+   ]
+  },
+  {
+   "id": "n7974014825",
+   "ad": "Bakırköy Sahil",
+   "tur": {
+    "network": "İstanbul Metrosu",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9736492,
+    28.8680322
+   ]
+  },
+  {
+   "id": "n8768427078",
+   "ad": "Halkalı Caddesi",
+   "tur": {
+    "network": "M9",
+    "operator": "Metro İstanbul",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0450113,
+    28.8065121
+   ]
+  },
+  {
+   "id": "n8768427079",
+   "ad": "15 Temmuz",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.036891,
+    28.814003
+   ]
+  },
+  {
+   "id": "n8768427080",
+   "ad": "Mimar Sinan",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0250887,
+    28.8165787
+   ]
+  },
+  {
+   "id": "n8768427081",
+   "ad": "Doğu Sanayi",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0149413,
+    28.8179193
+   ]
+  },
+  {
+   "id": "n8768427082",
+   "ad": "29 Ekim Cumhuriyet",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    41.0061738,
+    28.8186101
+   ]
+  },
+  {
+   "id": "n8768427083",
+   "ad": "Çobançeşme",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9997399,
+    28.8226129
+   ]
+  },
+  {
+   "id": "n8768427084",
+   "ad": "Yenibosna",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9894427,
+    28.8379196
+   ]
+  },
+  {
+   "id": "n8768427085",
+   "ad": "Ataköy",
+   "tur": {
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+   },
+   "konum": [
+    40.9799289,
+    28.8562809
+   ]
+  },
+  {
+   "id": "n12660716153",
+   "ad": "Yedikule",
+   "tur": {
+    "network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9935264,
+    28.9269188
+   ]
+  },
+  {
+   "id": "n12660716198",
+   "ad": "Kocamustafapaşa",
+   "tur": {
+    "network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    40.9999287,
+    28.9331768
+   ]
+  },
+  {
+   "id": "n12660718806",
+   "ad": "Cerrahpaşa",
+   "tur": {
+    "network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    41.0028107,
+    28.9402407
+   ]
+  },
+  {
+   "id": "n12660718807",
+   "ad": "Yenikapı",
+   "tur": {
+    "network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+    "operator": "TCDD Taşımacılık",
+    "public_transport": "station",
+    "railway": "station"
+   },
+   "konum": [
+    41.004765,
+    28.9524013
+   ]
+  }
+ ]
+}
