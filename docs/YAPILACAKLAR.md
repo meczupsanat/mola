@@ -1,7 +1,66 @@
 # MOLA: kararlaştırılan ve bekleyen işler
 
 Tek liste. Her yeni sohbet buradan devam eder; bir iş bitince ✓, başlayınca ✱ olur.
-Son güncelleme: 23 Aralık 2026.
+Son güncelleme: 24 Aralık 2026.
+
+## Kalan işler, sıralı (24 Aralık kontrolü)
+
+Bütün listeler (19 Aralık listesi, 22 Aralık listesi, bu dosya, kanal notları)
+24 Aralık'ta yeniden karşılaştırıldı. 19 Aralık listesinin 1-9. maddeleri
+kodda yapılmış (öneri güvenliği, harita ekranının bölünmesi, bekleme modu,
+hareketsizlik puanı, susma, davet dili, üç mola, gün sonu ve seri, kişiye ve
+güne göre öneri; Vikipedi atfı ve eski veri betiğinin silinmesi de). Rahatsız
+Etme modunda bildirimleri telefonun kendisi susturuyor. Telefon yeniden
+açılınca kurulacak zamanlanmış bildirim yok (hepsi o an gönderiliyor): madde
+kapandı.
+
+A. Şu an:
+1. ✱ Wanderlog yerine resmî kaynak (31 yerin kaynağı, 26 yerin saati)
+2. ○ "Bu mola nasıl geldi?" (Müslüm, 24 Aralık: "bu şekilde mantıklı")
+
+B. Benim yapabileceklerim (veri işleri):
+3. ○ Tahmini saatte kalan ~30 yeme-içme yeri
+4. ○ Kalan müze saat ve ücretleri: köşkler, üniversite müzeleri, Gaziantep
+   belediye müzelerinin ücretleri; Zeugma'nın çelişen saatleri
+5. ○ Hikâyesi kısa kalan ~500 yer (çoğu çay bahçesi, park, sosyal tesis) ve
+   Gaziantep'te ~10 yer
+6. ○ Kahve Tabela'dan kalan ~1.050 aday
+7. ○ Konumu doğrulanamayan 5 Hrant Dink yapısı; kaynağı bulunamayan Gaziantep
+   yerleri (Karagöz Camii, zeytin değirmenleri, İhsan Bey Camii, Pürsefa ve
+   Yemiş hanları)
+8. ○ Fotoğrafı olmayan 24 Gaziantep yeri; Kapalıçarşı ve Mısır Çarşısı için
+   eski fotoğraf
+9. ○ İstanbul'da konumu bulunamayan 24 şarj noktası
+10. ○ Yer şarkıları (kaynak bulundukça)
+11. ○ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
+
+C. Müslüm'ün kararını bekleyenler:
+12. ○ Engelsiz Şarj derneğine e-posta taslağı hazırlansın mı
+13. ○ Kuruluş yılı bulunamayan 4 yemek yeri (Kahveci Seddar Bey, Kare Baklava
+    Kale Altı, Şerif Usta, Çavuşoğlu Kebap)
+14. ○ Konuşulacak: şehir rahatlık puanı; ortak isteyen fikirler (belediye
+    içerik ortaklığı, menzil ağı, askıda puan, yerel anlatıcı sesleri)
+15. ○ Şarkı önerileri
+
+D. Müslüm'ün adımını bekleyenler:
+16. ○ İmza anahtarı; Mapbox anahtarını uygulamaya kısıtlamak
+17. ○ E-posta girişi (posta servisi)
+18. ○ Gerçek ses kayıtları
+19. ○ iPhone (Apple geliştirici hesabı)
+20. ○ KVKK hukukçu okuması (adres ya da KEP, yurt dışına aktarım)
+21. ○ Test kullanıcıları; Arapça çevirileri kontrol edecek biri
+22. ○ Logo
+
+E. Sunucuya, anlaşmalara ya da büyümeye bağlı:
+23. ○ Puan harcama, işletme teklifleri, kasada QR, kültür ödülleri
+24. ○ Bağlantıyla rota paylaşımı (web sürümünün sabit adresi gerekiyor)
+25. ○ Yer verisinin uzaktan güncellenmesi (tiyatro programı zaten uzaktan)
+26. ○ Onaylı bildirim fotoğraflarını yer sayfasına koymak
+27. ○ ~20 bin aylık kullanıcıda MapLibre'ye geçiş; Supabase ve
+    OpenRouteService kotası; 3B dışarıdan
+28. ○ Yalnız yerel anlatımla bilinen yerler (Kuştam vb.)
+
+F. Telefonda denenecekler: bölüm 6.
 
 ## 0. 23 Aralık sırası (Müslüm onayladı)
 
