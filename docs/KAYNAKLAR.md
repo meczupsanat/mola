@@ -27,17 +27,20 @@ Kurallar:
 | Devlet ve şehir tiyatroları programları | O akşamki gösteriler | Günlük çekim | |
 | OpenRouteService (HeiGIT) | Basamaksız ve tekerlekli sandalye rotası | API, ORS_KEY | Ücretsiz kota |
 
-## Bakılacaklar (Müslüm'ün gönderdiği liste ve benzerleri)
+## Bakılanlar ve adaylar (23 Aralık taraması)
 
-| Kaynak | Ne verebilir | Durum |
+| Kaynak | Ne verir | Durum |
 |---|---|---|
-| Atlas Anatolia | Anadolu'daki yerleşim ve kültür varlıkları | Bakılmadı |
-| Vetus Maps | Eski haritalar, eski yer adları | Bakılmadı |
-| Harita Genel Müdürlüğü (HGM) | Resmî haritalar, yer adları | Bakılmadı |
-| UMAY | | Bakılmadı |
-| HistorIQly | Tarihî yerler | Bakılmadı |
-| Farklı inanç ve mezhep gruplarının kendi haritaları (Süryani, Alevi, Rum, Yahudi, Ezidi vb.) | Kilise, manastır, cemevi, sinagog, ziyaret yerleri | Aranacak |
-| Hrant Dink Vakfı'nın il il "Kültürel Miras" raporları | İl bazında ayrıntılı envanter | Diğer iller için |
+| Kahve Tabela, Türkiye Kültürel Miras Atlası (kahvetabela.com/tr/acik-veri) | 32.483 miras noktası; açık dökümde 15.824 nokta: ad, tür, il, ilçe, konum, Vikiveri kimliği. Anahtarsız ücretsiz API (/api/locations, /api/nearby) | En değerli aday. Derleme kendilerinin, ham veri kaynakların lisansıyla (Bakanlık kamuya açık, Vikiveri CC0, OSM ODbL). Atıf: "Kahve Tabela · Türkiye Kültürel Miras Atlası, kahvetabela.com". Bu oturumun ağı siteye izin vermiyor; indirmek için onay gerekiyor |
+| Anatolian Atlas, Chicago Üniversitesi ISAC (isac.uchicago.edu) | Arkeolojik yerleşimler, yazıtlar, kabartmalar; çoğu Tunç ve Demir Çağı | Lisans ve indirme biçimi bulunamadı; arkeoloji için ipucu |
+| ÇEKÜL Vakfı "Rota Miras" | Anıtlar, sivil mimari, ören yerleri, kırsal miras; tematik rotalar | Haber metinlerinde var, adresi bulunamadı |
+| ÇEKÜL "Ortak Bellek" | 20.000'i aşkın fotoğraf ve belge (Anadolu Kent Arşivi) | Harita değil; hikâye ve eski fotoğraf için |
+| Eski haritalar: Wikimedia Commons "Old maps of Turkey", İTÜ Dijital Koleksiyonlar, Old Maps Online (TimeMap) | Eski haritalar ve yer adları | Vetus Maps bulunamadı; bunlar yerine |
+| JewishGen mezarlık veri tabanı, Jewish Heritage Europe | Sinagoglar ve Yahudi mezarlıkları | Bakılacak |
+| Tur Abdin Süryani köy, kilise ve manastır kaynakları | Mardin ve çevresi | Mardin eklenince |
+| Harita Genel Müdürlüğü (HGM) | Resmî yer adları, haritalar | Bakılmadı |
+| UMAY, HistorIQly | | Bu adlarla bir harita bulunamadı; Müslüm'den adres istenebilir |
+| Alevi cemevleri ve ziyaret yerleri haritası | | Bulunamadı; akademik çalışmalar var (ör. İstanbul cemevleri) |
 
 ## Kaynağı olmayan, yerel anlatım bekleyenler
 
