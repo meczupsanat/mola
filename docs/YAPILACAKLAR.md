@@ -125,9 +125,16 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     Panorama, Milli Mücadele, Oyun ve Oyuncak müzeleri, Tekke Çeşmesi, Şeker
     Hanı, Hüseyin Paşa Camii, Şehitler Abidesi, Elektrik Fabrikası, Karanazar
     Nezaretyan Konağı, Ahmet Çelebi Medresesi.
-    Yaklaşık 17 yer kaldı (çoğu küçük mescit, kastel ve okul binası; Kültür
-    Envanteri kaydı boş ya da sayfası açılmıyor). Google araması robot
-    doğrulamasına takılıyor.
+    Sonra İl Kültür ve Turizm Müdürlüğü'nün "Hanlar" ve "Tarihi Gaziantep
+    Camileri" sayfalarından: Tuz Hanı, Güven Han, Ağa, Alaybey, Handan Bey,
+    Karatarla, Hacı Nasır, Nuri Mehmet Paşa camileri. Toplam 38 yer.
+    Yaklaşık 10 yer kaldı (küçük mescit, kastel ve okul binaları; kaydı boş).
+    Google bu tarayıcıyı engelliyor; Müslüm'ün kendisi geçse de açılmadı.
+  - ○ Hz. Yuşa Türbesi için kaynak bulundu (İl Kültür ve Turizm Müdürlüğü,
+    "Gaziantep Evliyaları ve Türbeleri": Boyacı Mahallesi, Pir Sefa; Yuşa ve
+    Pirsefa türbeleri); konumu OpenStreetMap'ten alınınca eklenecek.
+  - ○ Yemiş Hanı: İl Kültür ve Turizm Müdürlüğü'ne göre Büdeyri Hanı'yla aynı
+    yapı olabilir; ayrı eklenmedi.
   - ○ 1 Nisan 2027: Bakanlık müze ücretleri değişiyor (yabancı tarifesi avro);
     Ayasofya Tarih ve Deneyim Müzesi 1 Ocak 2027. Müzekart+ 1 Aralık 2026'dan
     beri 300 TL.
