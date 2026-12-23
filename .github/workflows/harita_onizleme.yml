@@ -1,0 +1,48 @@
+name: Harita önizleme
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/harita/mola_stili.dart'
+      - 'tool/harita/**'
+      - '.github/workflows/harita_onizleme.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  onizle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+      - run: flutter pub get
+      - run: dart run tool/harita/stil_yaz.dart build/harita
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Önizleme araçları
+        run: |
+          mkdir -p /tmp/onizleme && cd /tmp/onizleme
+          npm init -y >/dev/null
+          npm i -s maplibre-gl@5 @maplibre/maplibre-gl-style-spec@23 playwright@1
+          npx playwright install --with-deps chromium
+      - name: Resimleri çiz
+        run: |
+          cp tool/harita/onizle.mjs /tmp/onizleme/
+          cd /tmp/onizleme
+          node onizle.mjs "$GITHUB_WORKSPACE/build/harita" "$GITHUB_WORKSPACE/build/onizleme"
+      - name: Resimleri harita-onizleme dalına koy
+        run: |
+          cp build/harita/*.json build/onizleme/
+          cd build/onizleme
+          git init -q -b harita-onizleme
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Harita önizleme $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" harita-onizleme
