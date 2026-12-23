@@ -2199,4 +2199,22 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'zeugma-antik-kenti',
+    ad: 'Zeugma Antik Kenti',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.05861, 37.86583),
+    adres: 'Belkıs, Nizip',
+    ozet: 'Fırat\'taki tekne köprüsünden adını alan, mozaikleriyle ünlü Seleukos ve Roma kenti.',
+    hikaye: 'Kenti, Büyük İskender\'in komutanlarından I. Seleukos, MÖ 300\'den kısa süre sonra Fırat üzerine kurdurduğu ilk köprünün yanında Seleucia adıyla kurdu. Zeugma adı, Yunancada teknelerden yapılmış köprü anlamına gelen sözcükten geliyor; Fırat\'ı burada böyle bir köprü geçiyordu. MÖ 64\'te Roma\'nın eline geçince askerî ve ticari bir merkeze dönüştü, nüfusu 70 bine kadar çıktı. MS 253\'te Sasaniler kenti yıktı, sonra yeniden kuruldu. 2000\'de Birecik Barajı\'nın suları kentin bir bölümünü bastı; kurtarma kazılarında çıkarılan mozaikler bugün şehirdeki Zeugma Mozaik Müzesi\'nde. Kentin bir kısmı hâlâ su altında.',
+    kaynak: 'Vikipedi (Zeugma, Commagene, wikipedia.org)',
+    not: 'Ören yeri; ziyaret saatleri ve ücreti doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
 ];

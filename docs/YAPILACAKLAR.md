@@ -178,6 +178,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   Girmeyenler: özel konutlar, Öztürkler ve Fayat Ağa konakları (özel mülk),
   Belören kilise kalıntısı (yerinde görünür bir şey yok).
   ✓ Rumkale eklendi (Vikipedi)
+  ✓ Zeugma Antik Kenti eklendi (Müslüm hatırlattı; Vikipedi)
   ○ İstanbul için aynı tarama (Hrant Dink Vakfı haritası, Atlas Anatolia)
 
 ## 4. Konuşulacaklar
