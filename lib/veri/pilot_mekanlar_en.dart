@@ -1267,4 +1267,9 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'The acropolis of Zeugma stood on the hill at the edge of the city, today called Belkıs Tepe. The sanctuary of Tyche, which added to the city\'s wealth, was here. Shown with a wheel of fortune, the goddess must have been very popular in Zeugma. Two large reliefs found in the area suggest that the kingdom of Commagene also took an interest in the site.',
     not: 'Part of the Zeugma site; visiting conditions are unverified.',
   ),
+  'yusa-tepesi': MekanCevirisi(
+    ozet: 'A pilgrimage site on the hill overlooking the Black Sea mouth of the Bosphorus, known for its 17-metre grave.',
+    hikaye: 'Joshua\'s Hill, about 200 metres high, was a landmark for ships coming from the Black Sea and was held sacred in many faiths. In antiquity a temple of Zeus stood on top; Justinian turned it into a church of Saint Michael in the 6th century, and the church was destroyed in the earthquake of 1509. The 17-metre grave on the hill was called "the Giant\'s Grave" by Europeans and earlier "the Bed of Heracles". Yahya Efendi of Beşiktaş is said to have found the grave in the 16th century and declared it to be that of Joshua; other graves are also attributed to Joshua, from Palestine to North Africa. The mosque and dervish lodge were built in 1755 by the grand vizier Yirmisekizçelebizade Mehmed Said Pasha and, after a fire, rebuilt in their original form under Abdülaziz in 1863. Evliya Çelebi visited in the 17th century and described its dervishes. It is still an important place of pilgrimage, where people pray for healing, and one of the finest viewpoints over the Bosphorus.',
+    not: 'A tomb and mosque open to visitors; hours unverified.',
+  ),
 };

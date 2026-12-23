@@ -1123,6 +1123,7 @@ const Map<String, String> arapcaOzetler = {
       'متحف أُقيم في مركز توزيع المياه القديم في المدينة.',
   'The hill at the edge of Zeugma, home of the sanctuary of Tyche, goddess of fortune.':
       'التلة على طرف زيوغما، وفيها كان حرم تيخي إلهة الحظ.',
+  'A pilgrimage site on the hill overlooking the Black Sea mouth of the Bosphorus, known for its 17-metre grave.': 'مزار على التلة المطلة على مدخل البوسفور من البحر الأسود، يُعرف بقبره البالغ طوله 17 مترًا.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

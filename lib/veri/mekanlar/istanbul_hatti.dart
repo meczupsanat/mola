@@ -1584,4 +1584,22 @@ final List<Mekan> istanbulHattiMekanlari = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'yusa-tepesi',
+    ad: 'Yuşa Tepesi ve Hz. Yuşa Türbesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(41.16226, 29.084795),
+    adres: 'Anadolukavağı, Beykoz',
+    ozet: 'Boğaz\'ın Karadeniz ağzına bakan tepede, 17 metrelik kabriyle bilinen ziyaret yeri.',
+    hikaye: 'Yaklaşık 200 metrelik Yuşa Tepesi, Karadeniz\'den gelen gemiler için bir yön işaretiydi ve pek çok inançta kutsal sayıldı. Antik çağda tepede bir Zeus tapınağı vardı; Jüstinyen onu 6. yüzyılda Aziz Mikhail Kilisesi\'ne çevirdi, kilise 1509 depreminde yıkıldı. Tepedeki 17 metre uzunluğundaki mezar Avrupalılarca "Devin Mezarı", daha önce "Herakles\'in Yatağı" diye anılıyordu. 16. yüzyılda Beşiktaşlı Yahya Efendi\'nin bu kabri bulduğu ve Hz. Yuşa\'ya ait olduğunu söylediği anlatılır; Yuşa\'ya atfedilen başka kabirler de var, Filistin\'den Kuzey Afrika\'ya kadar. Cami ve tekkeyi 1755\'te Sadrazam Yirmisekizçelebizade Mehmed Said Paşa yaptırdı; yanınca 1863\'te Abdülaziz döneminde aslına uygun yeniden yapıldı. Evliya Çelebi 17. yüzyılda burayı ziyaret edip dervişlerini anlatır. Bugün de şifa için dua edilen önemli bir ziyaretgâh ve Boğaz\'ın en güzel seyir noktalarından biri.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    not: 'Ziyarete açık bir türbe ve cami; saatleri doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
 ];
