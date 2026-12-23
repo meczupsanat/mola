@@ -26,6 +26,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
     hikaye: 'The castle stands on the mound that was the city\'s oldest settlement. Today\'s structure carries repairs and additions from many periods. Part of its walls was damaged in the earthquake of 6 February 2023.',
     not: 'Visiting conditions may have changed after the earthquake; check it is open before you go.',
+    kapaliNedeni: 'Shown as temporarily closed on Google Maps; no reason given (23 December 2026).',
   ),
   'zeugma-mozaik-muzesi': MekanCevirisi(
     ozet: 'A museum showing the mosaics recovered from the ancient city of Zeugma.',
@@ -67,6 +68,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A museum of foundation treasures and carpets in a four-century-old Mevlevi lodge.',
     hikaye: 'The museum is in the 17th-century Mevlevi lodge of the Tekke Mosque complex. One section shows objects of Mevlevi culture, handwritten Qurans and calligraphy; the other shows kilims and carpets.',
     not: 'Under restoration; check it is open to visitors before you go.',
+    kapaliNedeni: 'Shown as temporarily closed on Google Maps; no reason given (23 December 2026).',
   ),
   'ulu-camii': MekanCevirisi(
     ozet: 'A mosque going back to the Mamluk period, the 14th century, known by many names.',
@@ -82,6 +84,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A museum that starts at the castle entrance and continues into the gallery, telling the defence of Antep with paintings, sculptures and models.',
     hikaye: 'The museum tells how the people of Antep defended their city during the War of Independence. The exhibition of paintings, sculptures and models brings to life the resistance that earned the city the title "Gazi" (veteran). Gaziantep Metropolitan Municipality built the museum.',
     ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
+    kapaliNedeni: 'Gaziantep Castle, where it is housed, is shown as temporarily closed on Google Maps (23 December 2026).',
   ),
   'panorama-25-aralik-muzesi': MekanCevirisi(
     ozet: 'A museum on Derekenarı Street telling the defence of Antep through large oil paintings and objects donated by veterans.',

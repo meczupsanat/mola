@@ -128,6 +128,8 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
     not: 'Restorasyonda; gitmeden önce ziyarete açık olup olmadığına bak.',
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (23 Aralık 2026).',
   ),
   Mekan(
     id: 'ulu-camii',
@@ -194,6 +196,8 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'İçinde bulunduğu Gaziantep Kalesi Google Haritalar\'da geçici olarak kapalı görünüyor (23 Aralık 2026).',
   ),
   Mekan(
     id: 'panorama-25-aralik-muzesi',

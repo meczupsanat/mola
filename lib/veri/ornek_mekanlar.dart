@@ -32,6 +32,8 @@ final List<Mekan> ornekMekanlar = [
       ozgunluk: 1,
     ),
     not: 'Depremden sonra ziyaret koşulları değişmiş olabilir; gitmeden önce açık olup olmadığına bak.',
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (23 Aralık 2026).',
   ),
   Mekan(
     id: 'zeugma-mozaik-muzesi',

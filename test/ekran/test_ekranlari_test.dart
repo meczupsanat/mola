@@ -366,7 +366,7 @@ void main() {
   });
 
   test('pin etiketi kapalı, uğranmış ve kümeyi söyler', () {
-    final m = yer('gaziantep-kalesi');
+    final m = yer('pierre-loti-tepesi');
     expect(
       pinEtiketi(YakinMekan(m, 120), digerSayisi: 2, ugrandi: true),
       '${m.ad}, ${m.tur.etiket}, 120 m uzakta, uğradın, yanında 2 yer daha',

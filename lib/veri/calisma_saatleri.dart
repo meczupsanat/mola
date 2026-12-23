@@ -234,6 +234,34 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Yalnız salı, perşembe ve cumartesi açık.',
     notEn: 'Open only on Tuesdays, Thursdays and Saturdays.',
   ),
+  // Google Haritalar'daki haftalık saatler (23 Aralık 2026).
+  'kayna-sabun-pekmez-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'udma-peynir-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '17:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  'milli-mucadele-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'ataturk-ani-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'devr-i-alem-para-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
   'aya-irini': CalismaSaatleri(
     kis: herGun(
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],

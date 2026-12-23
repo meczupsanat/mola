@@ -25,6 +25,7 @@ const Map<String, (String, String)?> muzekartYerleri = {
   'zeugma-mozaik-muzesi': null,
   'arkeoloji-muzesi': null, // Gaziantep
   'mersin-arkeoloji-muzesi': null,
+  'osm-w103339340': null, // Eski Şark Eserleri (Arkeoloji Müzeleri)
   // Millî Saraylar
   'topkapi-sarayi': (
     'Harem ve Aya İrini hariç',
