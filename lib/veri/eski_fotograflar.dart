@@ -144,4 +144,28 @@ const Map<String, EskiFoto> eskiFotograflar = {
     lisans: 'Kamu malı',
     commons: '${_c}Palais_de_Dolma-Bagtch%C3%A9_-_Barth_Hermann_-_1913.jpg',
   ),
+  'topkapi-sarayi': EskiFoto(
+    tarih: '1880',
+    tr:
+        'Süleymaniye minaresinden Sarayburnu: solda ağaçlar arasında Topkapı '
+        'Sarayı, sağda Ayasofya ve Nuruosmaniye.',
+    en:
+        'Seraglio Point from a Süleymaniye minaret: Topkapı Palace among the '
+        'trees on the left, Hagia Sophia and Nuruosmaniye on the right.',
+    ceken: 'Abdullah Frères',
+    lisans: 'Kamu malı',
+    commons:
+        '${_c}Aerial_view_of_Istanbul_showing_Topkap%C4%B1_Saray%C4%B1_(palace),_and_Ayasofya_and_Nuruosmaniye_mosques;_probably_taken_from_a_minaret_of_the_S%C3%BCleymaniye_Camii_(mosque)_LCCN2003677080.jpg',
+  ),
+  'gaziantep-kalesi': EskiFoto(
+    tarih: '1850',
+    tr: 'Ovadan Ayıntap ve höyüğün üstündeki kale; fotoğraf değil, gravür.',
+    en:
+        'Ayntab and the citadel on its mound, seen from the plain; an '
+        'engraving, not a photograph.',
+    ceken: 'F. R. Chesney, London',
+    lisans: 'Kamu malı',
+    commons:
+        '${_c}Ayntab_in_the_19th_century,_from_F._R._Chesney,_The_Expedition_for_the_Survey_of_the_Rivers_Euphrates_and_Tigris,_London_1850.jpg',
+  ),
 };

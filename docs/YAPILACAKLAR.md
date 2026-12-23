@@ -49,7 +49,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ◐ Ücret bilgileri: Sakıp Sabancı, Pera, Masumiyet, Miniatürk, Panorama 1453
   eklendi (müzelerin kendi siteleri, Aralık 2026). Milli Saraylar fiyatları
   Excel dosyasında, okunamadı; diğer özel müzeler sırada.
-- ○ Eski fotoğraflar: Kapalıçarşı, Topkapı, Mısır Çarşısı, Gaziantep Kalesi
+- ◐ Eski fotoğraflar: Topkapı (Abdullah Frères, 1880) ve Gaziantep Kalesi
+  (Chesney'in kitabından 1850 gravür) eklendi. Kapalıçarşı ve Mısır Çarşısı için
+  Commons'ta telifsiz ve tarihli aday çıkmadı.
 - ○ Fotoğrafı olmayan Gaziantep yerleri (Vikiveri kaydı yok)
 - ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,
   Şahinbey Kongre ve Sanat Merkezi (OSM). Park zaten 18 tane; OSM'de Gaziantep
