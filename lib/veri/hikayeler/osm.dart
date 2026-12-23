@@ -5346,4 +5346,23 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w23261420': UzunHikaye(
+    metin:
+        'Yedikule\'nin yanında, Marmara kıyısından kuzeye doğru tepe tepe tırmanan kalın taş ve tuğla duvarlar başlıyor. Bunlar Konstantinopolis\'in kara surları; şehri bin yıl boyunca koruyan savunma hattının en güçlü parçası.\n\n'
+        'Şehri çeviren surların toplam uzunluğu 22 kilometre: 5,5 kilometresi Haliç kıyısında, 9 kilometresi Marmara kıyısında, 7,5 kilometresi de karada. Kara surları adını İmparator II. Theodosius\'tan alıyor. İlk aşama, imparator henüz çocukken Doğu\'nun valisi Anthemius\'un yönetiminde yapıldı ve bir yasaya göre 413\'te tamamlandı. 1993\'te bulunan bir yazıt ise işin dokuz yıl sürdüğünü söylüyor; yani yapım 404-405 civarında, Arcadius döneminde başlamış olmalı.\n\n'
+        '447\'de büyük bir deprem duvarın büyük kısmını, 57 kulesiyle birlikte yıktı. Tam o sırada Attila Balkanlar\'daydı ve şehir tehdit altındaydı. Bizans vakanüvislerine ve yerinde bulunan üç yazıta göre, onarımda şehrin araba yarışı takımlarının taraftarları çalıştırıldı ve surlar 60 günde yeniden ayağa kaldırıldı.\n\n'
+        'Kara surları üç kattan oluşur. En dışta 20 metreden geniş, 10 metreye yakın derinlikte bir hendek vardı. Onun ardında 8,5-9 metrelik dış duvar, en içte ise 12 metre yüksekliğinde, 4,5-6 metre kalınlığında ana duvar yükselir. Ana duvarda 96 kule var. Kireçtaşı blokların arasına düzenli aralıklarla tuğla şeritler örülmüş; bu şeritler hem süs hem de taş cepheyi harç çekirdeğe bağlayıp duvarı depreme karşı güçlendirmek için. Hendekle birlikte bütün savunma hattının eni 70 metreyi buluyor.\n\n'
+        'Surlar yüzyıllar boyunca depremlerden ve Lykos deresinin taşkınlarından zarar gördü ve defalarca onarıldı; onarımı yaptıran imparatorların adları yazıtlarda duruyor. 1204\'teki Latin işgalinden sonra bakımsız kaldılar. 1422 ve 1453 kuşatmalarında Bizanslılar iki duvarı birden tutacak kadar kalabalık olmadığından savunmayı dış duvarda topladı. Osmanlı döneminde de ayakta kalan surlar, şehre gelen yabancıların seyahatnamelerine girdi. 16. yüzyıldan bir Çin coğrafya kitabı bile "Şehrin iki duvarı vardır" diye yazıyor.\n\n'
+        'Bugün hendeklerin bir kısmı bostana dönüşmüş. Duvarın dibinde yürürken kulelerin arasındaki mesafeye bakın: çoğu 40 ile 60 metre arasında. Her kulenin üst odasında gözetleme ve atış pencereleri vardı; nöbetçiler şehri buradan bekliyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Konstantinopolis Surları',
+        'https://tr.wikipedia.org/wiki/Konstantinopolis_Surlar%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Walls of Constantinople',
+        'https://en.wikipedia.org/wiki/Walls_of_Constantinople',
+      ),
+    ],
+  ),
 };
