@@ -1,0 +1,26 @@
+name: Belge metinleri
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/belge/indir.sh']
+
+permissions:
+  contents: write
+
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: bash tool/belge/indir.sh
+      - name: Metinleri belge-metin dalına koy
+        run: |
+          cd tool/belge/metin
+          git init -q -b belge-metin
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Belge metinleri $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" belge-metin
