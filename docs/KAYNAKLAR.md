@@ -1,0 +1,44 @@
+# MOLA veri kaynakları
+
+Türkiye geneline genişlerken yeniden kullanmak için, yer, hikâye, saat, ücret ve
+hizmet verisi için bulduğumuz kaynaklar. Her yeni kaynak buraya eklenir.
+
+Kurallar:
+- Metin kopyalanmaz; hikâyeler kendi cümlelerimizle yazılır, kaynak satırına kaynağın adı girer.
+- Google puanı, yorumu ve fotoğrafı kopyalanmaz (kullanım şartları).
+- Bir kaynağın kullanım şartı varsa (ör. ücretsiz erişim zorunluluğu) burada yazılı durur.
+- Kaynak yoksa bilgi girmez; yerel anlatım ancak "yerel anlatım" diye işaretlenerek girer.
+
+## Kullanılanlar
+
+| Kaynak | Ne verir | Nasıl erişildi | Not |
+|---|---|---|---|
+| OpenStreetMap (Overpass, Nominatim) | Konum, yapı, tür, hizmet noktası | GitHub Actions üzerinden | ODbL; "© OpenStreetMap katkıcıları" yazılır |
+| Vikipedi / Vikiveri / Wikimedia Commons | Tarihçe, konum, fotoğraf | Vikiveri adayları iş akışı | Lisanslı fotoğraf; yazar ve lisans gösterilir |
+| Kültür Envanteri (kulturenvanteri.com) | Tescilli yapılar, tarihçe | Sayfa sayfa | Gaziantep ve İstanbul'da kullanıldı |
+| Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası (turkiyekulturvarliklari.hrantdink.org) | 9.727 Ermeni, Rum, Süryani, Yahudi vb. kültür varlığı; kaynakçalı | Harita verisi `/a/mapPois`, ayrıntı `/m/poi-view/ID` | Kayıtların çoğu 1915 öncesi envanterden; bugünkü durumu ayrıca doğrulanır. Eksik yer bulmak için çok değerli |
+| Anadolu Kültür, "Antep: Risk Altındaki Mimari Mirasın Deprem Sonrası Değerlendirmesi" (2025) | 123 yapı, GPS ve tarihçe | PDF, belge iş akışı | Gaziantep |
+| İl Kültür ve Turizm Müdürlükleri (ör. gaziantep.ktb.gov.tr) | Camiler, hanlar, türbeler | Sayfa sayfa | Her ilde benzeri var |
+| turkishmuseums.com, muze.gov.tr | Bakanlık müze ve ören yeri saatleri, ücretler, Müzekart | Sayfa sayfa | |
+| Müzelerin ve kurumların kendi siteleri | Saat ve ücret | Sayfa sayfa | Google Haritalar yalnız ipucu |
+| Archaeology Magazine (archaeology.org) | Kazı ve arkeoloji yazıları | Sayfa | Zeugma kaya mezarları |
+| Belediye duyuruları | Akülü sandalye şarj noktaları vb. | Sayfa | Gaziantep şarj noktaları |
+| Engelsiz Şarj uygulaması | İstanbul akülü sandalye şarj istasyonları | Ekran görüntüleri | Şart: bu veriyle yapılan şeye erişim ücretli olamaz |
+| Devlet ve şehir tiyatroları programları | O akşamki gösteriler | Günlük çekim | |
+| OpenRouteService (HeiGIT) | Basamaksız ve tekerlekli sandalye rotası | API, ORS_KEY | Ücretsiz kota |
+
+## Bakılacaklar (Müslüm'ün gönderdiği liste ve benzerleri)
+
+| Kaynak | Ne verebilir | Durum |
+|---|---|---|
+| Atlas Anatolia | Anadolu'daki yerleşim ve kültür varlıkları | Bakılmadı |
+| Vetus Maps | Eski haritalar, eski yer adları | Bakılmadı |
+| Harita Genel Müdürlüğü (HGM) | Resmî haritalar, yer adları | Bakılmadı |
+| UMAY | | Bakılmadı |
+| HistorIQly | Tarihî yerler | Bakılmadı |
+| Farklı inanç ve mezhep gruplarının kendi haritaları (Süryani, Alevi, Rum, Yahudi, Ezidi vb.) | Kilise, manastır, cemevi, sinagog, ziyaret yerleri | Aranacak |
+| Hrant Dink Vakfı'nın il il "Kültürel Miras" raporları | İl bazında ayrıntılı envanter | Diğer iller için |
+
+## Kaynağı olmayan, yerel anlatım bekleyenler
+
+- Kuştam (Nizip, Güder Mahallesi) ırmağının Zerdüştler için kutsal sayılması: yazılı kaynak yok; köylülerin anlatımı.
