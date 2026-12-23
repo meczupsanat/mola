@@ -28,6 +28,8 @@ class HizmetNoktasi {
     this.saat,
     this.bebekBakim = false,
     this.kaynak,
+    this.tarif,
+    this.not,
   });
 
   final String id;
@@ -59,6 +61,13 @@ class HizmetNoktasi {
   /// OpenStreetMap dışında bir kaynaktan geldiyse adı.
   final String? kaynak;
 
+  /// Kaynağın yazdığı yer tarifi (ör. "SANKO Park yanı"), Türkçe ve İngilizce.
+  final (String, String)? tarif;
+
+  /// Pencerede gösterilecek not (ör. konumun yaklaşık olduğu), Türkçe ve
+  /// İngilizce.
+  final (String, String)? not;
+
   String get gorunenAd {
     if (ad.isNotEmpty) return ad;
     return switch (tur) {
@@ -82,6 +91,7 @@ class HizmetNoktasi {
   /// Pencerede gösterilecek bilinen bilgiler; bilinmeyen satır yazılmaz,
   /// tahmin yürütülmez.
   List<String> get bilgiler => [
+    if (tarif case (final tr, final en)) dil('Yeri: $tr', 'Where: $en'),
     if (ucretYazisi != null)
       dil('Ücret: $ucretYazisi', 'Fee: $ucretYazisi')
     else if (ucretli == true)
@@ -101,6 +111,8 @@ class HizmetNoktasi {
       saat == '24/7'
           ? dil('Her zaman açık', 'Open 24 hours')
           : dil('Saatler: $saat', 'Hours: $saat'),
+    if (not case (final tr, final en)) dil(tr, en),
+    if (kaynak != null) dil('Kaynak: $kaynak', 'Source: $kaynak'),
   ];
 }
 

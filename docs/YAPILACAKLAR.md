@@ -48,9 +48,12 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ Herkese açık temel (23 Aralık, 80f941d): ekran okuyucu listesi, kontrast,
   büyük yazı, hareket azaltma, dönüşte titreşim
 - ✓ Yolun gerçekleri (ORS anahtarı ve akülü şarj kaynağı bekliyor)
-  - ○ akülü sandalye ve scooter şarj noktaları: OSM'dekiler yalnız otomobil
-    şarjı; İBB açık veri sitesine ulaşılamadı. Kaynak bekleniyor, "Şarj"
-    çipi veri gelene kadar gizli
+  - ◐ akülü sandalye ve scooter şarj noktaları: Gaziantep'te 6 nokta eklendi
+    (Müslüm'ün derlediği belediye duyuruları, 23 Aralık). Konum tarif edilen
+    yerin OSM konumu, pencerede "yaklaşık" notu var; "Şarj" çipi açıldı.
+    Karataş Vakıfbank önü ve Karşıyaka Emniyet önü OSM'de bulunamadı.
+    İstanbul için en iyi kaynak "Engelsiz Şarj" uygulaması (İstanbul Valiliği
+    ve Açık Veri ve Teknoloji Derneği, 175 istasyon); verisi açıkta yok
   - ✓ umumi tuvaletler: yalnız "Tuvalet" seçilince ve rota yakınında
   - ✓ rota kartında oturacak yer ve tuvalet sayısı
   - ✓ rota kartında basamak, Arnavut kaldırımı ve bozuk zemin (OpenRouteService; anahtar gelince çalışır)
@@ -192,7 +195,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)
-- Akülü sandalye şarj noktaları için bir kaynak (İBB açık verisi buradan açılmıyor)
+- Akülü sandalye şarj noktaları: İstanbul için Engelsiz Şarj verisi (derneğe sorulabilir)
 - E-posta girişi (posta servisi gerekiyor)
 - Gerçek ses kayıtları
 - iPhone (Apple geliştirici hesabı)

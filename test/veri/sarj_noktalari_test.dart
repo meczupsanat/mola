@@ -1,0 +1,26 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mola/model/hizmet.dart';
+import 'package:mola/veri/sarj_noktalari.dart';
+
+void main() {
+  test('şarj noktaları kaynaklı, tarifli ve Gaziantep ilinde', () {
+    expect(sarjNoktalari, hasLength(6));
+    final idler = <String>{};
+    for (final s in sarjNoktalari) {
+      expect(idler.add(s.id), isTrue, reason: s.id);
+      expect(s.tur, HizmetTuru.sarj);
+      expect(s.kaynak, isNotNull);
+      expect(s.tarif, isNotNull);
+      expect(s.not, isNotNull);
+      expect(s.konum.latitude, inInclusiveRange(36.9, 37.2));
+      expect(s.konum.longitude, inInclusiveRange(36.5, 37.6));
+    }
+  });
+
+  test('pencerede tarif, not ve kaynak satırı var', () {
+    final b = sarjNoktalari.first.bilgiler;
+    expect(b.first, 'Yeri: Demokrasi Meydanı');
+    expect(b.any((x) => x.startsWith('Konum, tarif edilen yere göre')), isTrue);
+    expect(b.last, 'Kaynak: Gaziantep Büyükşehir Belediyesi duyurusu');
+  });
+}

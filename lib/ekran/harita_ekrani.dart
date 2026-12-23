@@ -55,6 +55,7 @@ import '../servis/kumeleme.dart';
 import '../servis/pin_fotolari.dart';
 import '../servis/yokus.dart';
 import '../veri/hizmet_noktalari.dart';
+import '../veri/sarj_noktalari.dart';
 import '../veri/semtler.dart';
 import '../veri/yemek_turleri.dart';
 import '../servis/mesafe.dart';
@@ -174,7 +175,7 @@ class HaritaEkrani extends StatefulWidget {
     this.canli = true,
     this.yolServisi,
     this.yukseklikServisi,
-    this.hizmetler = hizmetNoktalari,
+    this.hizmetler = const [...hizmetNoktalari, ...sarjNoktalari],
     AydinlatmaVerisi? aydinlatma,
     this.haritaDevri,
     this.puanlar,
