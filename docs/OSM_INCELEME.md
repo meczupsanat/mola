@@ -22,3 +22,19 @@ camiyle aynı kişinin ikinci kaydı, aynı kapının ya da surun ikinci kaydı)
 Tekel Fabrikası, Süvari Birliği Nalbanthanesi ve Kuş Gözlemevi haritaya alındı;
 15 korugan, Mersin'deki adsız 5 kayıt, adı genel 4 kalıntı, Tower of Cannon ve
 Sırrı Süreyya Önder'in kabri çıkarıldı. Bu liste bitti.
+
+## Vikiveri bağlantısı yanlış görünen yerler (23 Aralık 2026)
+
+OpenStreetMap kaydındaki Vikiveri kimliği başka bir yere ya da kişiye
+gidiyor. Bu yerlerin hikâyesi yazılırken o maddeye dayanılmamalı:
+
+- Sinan Paşa Türbesi (osm-w329063100, Divanyolu): Vikiveri kaptan-ı derya
+  Sinan Paşa'yı gösteriyor; o Üsküdar'da Mihrimah Sultan Camii'ne gömülü.
+  Divanyolu'ndaki türbe büyük olasılıkla Koca Sinan Paşa'nın; doğrulanmalı.
+- Aziz Yahya Türk Ortodoks Kilisesi (osm-n6271751254): madde Karaköy Aya
+  Nikola Kilisesi.
+- Khalkedon Kilisesi (osm-w709297499): madde kilise değil, antik Kalkedon
+  şehri.
+
+Diğer 90 kadar farklılık yalnız adın başka dildeki ya da başka bir yazılışı
+(örneğin Kızıltaş / Column of Marcian); sorun değil.

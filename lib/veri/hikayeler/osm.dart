@@ -5318,4 +5318,32 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w177970926': UzunHikaye(
+    metin:
+        'Avcılar\'da, Küçükçekmece Gölü\'nün kıyısında yüzyıllardır görünen kalıntılar var. Bugün çoğu yerde "Bathonea" adıyla, hatta "kayıp şehir" diye anılıyorlar; ama hikâyesi bu kadar kesin değil.\n\n'
+        'Kalıntılar hiçbir zaman gözden kaybolmadı. 1930\'da İsviçreli arkeolog Ernest Mamboury burayı ayrıntılı olarak inceledi ve bazı antik kaynaklara dayanarak Rhegion kasabası olarak tanımladı. 2009\'da ise yeni bir öneri geldi: burası Helenistik ve Roma dönemine ait Bathonea olabilirdi. Bu öneri kısa sürede kesin bilgi gibi yayıldı ve büyük ilgi gördü. Kazılar Kocaeli Üniversitesi\'nden Doç. Dr. Şengül Aydıngün yönetiminde sürüyor.\n\n'
+        'Peki "Bathonea" adı nereden geliyor? Klasik ya da Bizans döneminden hiçbir kaynak burada bir şehirden söz etmiyor. Ad, iki eski kayda dayanılarak konmuş bir isim: Yaşlı Plinius\'un Doğa Tarihi\'nde göle dökülen bir dere "Bathynias" diye geçiyor, keşiş Theophanes de bölgeyi "Bathyasos" diye anıyor. Bunların, Byzantion ya da Rhegion\'a bağlı küçük bir yerleşim biriminin adının farklı söylenişleri olduğu düşünülüyor.\n\n'
+        'Anlatılana göre burası bir dönem Bizans imparatorlarının seçkin İskandinav muhafızları Varegler\'in de yurduydu; ama bu iddia bilimsel yayınlardan çok popüler kaynaklarda geçiyor. Arkeologlar da, hiçbir tarihî kaynak burayı anlatmadığı için kesin sonuç çıkarmakta temkinli.\n\n'
+        'Gölün kıyısında yürürken kalıntılara bakın ve bir soruyu aklınızda tutun: adı bile tam bilinmeyen bir yer, kim bilir daha neler saklıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Bathonea',
+        'https://en.wikipedia.org/wiki/Bathonea',
+      ),
+    ],
+  ),
+  'osm-w401282988': UzunHikaye(
+    metin:
+        'Beylerbeyi Sarayı\'nın bahçelerinde, kuzeydoğu köşede, taş bir köşk Boğaz\'a ve Çamlıca\'ya bakıyor. Adı Sarı Köşk; ama bu adı kendisinden önceki bir yapıdan miras aldı.\n\n'
+        'Bugünkü sarayın yerinde daha önce ahşap bir saray vardı. O sarayın köşklerinden biri, dış cephesi sarıya boyandığı için Sarı Köşk diye anılıyordu. Eski saray kısmen ya da tamamen yıkılınca, bugünkü köşk yeni sarayla birlikte 1863-1864 yıllarında yapıldı ve eski adı yaşattı. Sanat tarihçisi Hakan Gülsün, köşkün haremle aynı doğrultuda olmasından yola çıkarak sultanın özel hayatı için yapılmış olabileceğini düşünür. Tavanlardaki gemi resimleri, Sultan Abdülaziz\'in isteğiyle 1868\'de Mason Bey tarafından yapıldı.\n\n'
+        'Köşk, sarayın ardından bahçedeki en büyük yapı. Yukarıdan bakıldığında haç biçiminde bir planı var: doğu-batı uzanan bir kütleyi ortadan dik bir kütle kesiyor. Kesme taştan, bodrumun üstünde iki katlı. Cephelerde Neoklasik ve Neobarok üslupları bir arada; tavanlarda çıtalarla çizilmiş geometrik çerçevelerin içinde Moresk ve Barok kalem işleri var.\n\n'
+        'Cumhuriyetle birlikte saray 1924\'te millîleştirildi, ertesi yıl Millî Saraylar\'a bağlandı. Saray 1964\'te ziyarete açıldı, 1971\'de "sabotaj ihtimali" gerekçesiyle kapatıldı, 1985\'te müze oldu. Sarı Köşk 1986\'da restore edilerek birinci katı müze, ikinci katı kültür merkezi olarak kullanılmaya başladı. 2013\'ten beri ise Başbakanlık, ardından Cumhurbaşkanlığı çalışma ofisi olarak kullanılıyor; bu yüzden içi ziyarete açık değil.\n\n'
+        'Beylerbeyi Sarayı\'nı gezerken bahçenin yukarı setlerine doğru bakın: adını yüz elli yıl önce yıkılan sarı boyalı bir köşkten alan bu taş yapı, sarayın en sessiz komşusu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Sarı Köşk (Üsküdar)',
+        'https://tr.wikipedia.org/wiki/Sar%C4%B1_K%C3%B6%C5%9Fk_(%C3%9Csk%C3%BCdar)',
+      ),
+    ],
+  ),
 };

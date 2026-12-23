@@ -56,8 +56,11 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,
   Şahinbey Kongre ve Sanat Merkezi (OSM). Park zaten 18 tane; OSM'de Gaziantep
   için kayıtlı seyir noktası yok.
-- ○ Hikâyesi kısa kalan ~320 yer (kaynak bulundukça)
-- ○ OSM inceleme listesi (docs/OSM_INCELEME.md)
+- ◐ Hikâyesi kısa kalan yerler: 23 Aralık'ta Bathonea ve Sarı Köşk yazıldı.
+  Kaynak metinleri (kaynak-metin dalı) çoğu yer için yalnız arama sonucu;
+  kaynağı olan yerler bitti. Kalanlar için yeni kaynak taraması gerekiyor.
+- ✓ OSM inceleme listesi bitti (21 Aralık). 23 Aralık: Vikiveri bağlantısı
+  yanlış görünen 3 yer listeye eklendi (Sinan Paşa Türbesi vb.).
 
 ## 4. Konuşulacaklar
 
