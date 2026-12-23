@@ -42,13 +42,20 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 
 ## 3. Süren veri işleri
 
-- ○ 69 yeme-içme yerinin gerçek saatleri (şimdilik 09.30–17.30 tahmini).
-  23 Aralık: OSM'de yalnız 2 yerde saat var (Pirenk "7/24", Beltur Caddebostan
-  "7/24"), ikisi de şüpheli, eklenmedi. Beltur'un sitesi açılmadı. Başka
-  güvenilir kaynak bulunamadı; Müslüm'e soruldu.
+- ◐ Yeme-içme saatleri: 23 Aralık'ta Müslüm'ün isteğiyle Google Haritalar'dan
+  30 yerin saati eklendi. Refik ve Pertev Paşa Sk.'taki Pirenk kalıcı, Kurtkemeri
+  geçici kapalı görünüyor; kapalı işaretlendi. Zeytinburnu ve Hıdiv Kasrı
+  Beltur'da Google'da saat yok. Kalan ~30 yer (çoğu küçük çay bahçesi ve adsız
+  Beltur noktası) Google'da bulunamadı ya da eşleşmesi kesin değil; tahmini
+  saat duruyor.
 - ◐ Ücret bilgileri: Sakıp Sabancı, Pera, Masumiyet, Miniatürk, Panorama 1453
-  eklendi (müzelerin kendi siteleri, Aralık 2026). Milli Saraylar fiyatları
-  Excel dosyasında, okunamadı; diğer özel müzeler sırada.
+  (müzelerin kendi siteleri) ve 23 Aralık'ta Millî Saraylar'a bağlı 8 yer
+  (Topkapı, Aya İrini, Beylerbeyi, Küçüksu, Ihlamur, Maslak, Resim Müzesi,
+  Saray Koleksiyonları; millisaraylar.gov.tr) ile Adam Mickiewicz (ücretsiz)
+  eklendi. Bakanlık müzelerinin T.C. vatandaşı ücreti listede boş (Müzekart);
+  yabancı ücretleri 1 Nisan 2027'de değişiyor, eklenmedi. Sadberk Hanım, Rezan
+  Has, Ara Güler, ARTER vb. özel müzelerin siteleri aramada çıkmadı ya da bot
+  engeli var; sırada.
 - ◐ Eski fotoğraflar: Topkapı (Abdullah Frères, 1880) ve Gaziantep Kalesi
   (Chesney'in kitabından 1850 gravür) eklendi. Kapalıçarşı ve Mısır Çarşısı için
   Commons'ta telifsiz ve tarihli aday çıkmadı.
@@ -58,7 +65,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   için kayıtlı seyir noktası yok.
 - ◐ Hikâyesi kısa kalan yerler: 23 Aralık'ta Bathonea ve Sarı Köşk yazıldı.
   Kaynak metinleri (kaynak-metin dalı) çoğu yer için yalnız arama sonucu;
-  kaynağı olan yerler bitti. Kalanlar için yeni kaynak taraması gerekiyor.
+  kaynağı olan yerler bitti. 23 Aralık: önceki taramada Vikipedi metinlerinin
+  çoğu boş gelmişti; hikâyesi yazılmamış 517 yer için tarama yeniden başlatıldı
+  (kaynak-metin-2 dalı).
 - ✓ OSM inceleme listesi bitti (21 Aralık). 23 Aralık: Vikiveri bağlantısı
   yanlış görünen 3 yer listeye eklendi (Sinan Paşa Türbesi vb.).
 
