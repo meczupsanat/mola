@@ -6,6 +6,12 @@ plugins {
 
 android {
     namespace = "com.meczupsanat.mola"
+    // image_picker_android'in kaynağında lint aracı çöküyor (lint hatası,
+    // bizim kodumuz değil); sürüm derlemesinde lint denetimi atlanır.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
     // flutter_local_notifications ve androidx.core 1.19 en az 37 istiyor.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
