@@ -788,12 +788,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'doliche-mithras-tapinagi': MekanCevirisi(
     ozet: 'A Roman temple uncovered in Doliche in excavations that began in 2015.',
-    hikaye: 'A Roman-period temple of Mithras from the 1st century. It was documented in excavations that began in 2015 in the ancient city of Doliche. Doliche, at Dülük north of Gaziantep, carries traces of many cultures from the Hittites to Byzantium; most of the city is still underground.',
+    hikaye: 'The underground Mithras temple in ancient Doliche was in use in the Roman period, in the 1st century, and was documented by excavations that began in 2015. Mithras was the god of a mystery cult that spread among Roman soldiers; its rites were usually held in cave-like underground rooms. Doliche, at Dülük north of Gaziantep, is an ancient city bearing traces of many cultures from the Hittites to Byzantium. It passed through many hands from the Hittites to Alexander the Great and minted its own coins from Marcus Aurelius to Caracalla; as nearby Antiochia ad Taurum, today\'s Gaziantep, grew, Doliche faded. Around it are rock tombs and quarries that produced giant stone blocks, and most of the city is still underground.',
     not: 'An excavation site; visiting conditions are unverified.',
   ),
   'duluk-baba-tepesi': MekanCevirisi(
     ozet: 'The hill that was the sacred site of Doliche and Jupiter.',
-    hikaye: 'The Cultural Inventory records it as the sacred site of Doliche and Jupiter. It carries traces of the Hittite, Ancient Greek, Roman and Byzantine periods. Today it is a picnic hill covered in pine forest.',
+    hikaye: 'The hill is the sanctuary of the ancient city of Doliche, recorded in the Cultural Inventory as the sacred precinct of Doliche and Jupiter. In the Hittite period the temple of the storm god Teshub stood just north of the village. The Seleucids adopted this local god as Zeus Dolichenus, and under Rome he became Jupiter Dolichenus. From the mid-2nd to the mid-3rd century his cult spread across the empire, above all in the Roman army, and monuments call him "the god of the Commagenians". A University of Münster team led by Engelbert Winter and Michael Blömer has excavated the main sanctuary since 2001. In 2010 it uncovered the medieval monastery of Mar Solomon, previously known only from texts, and in 2014 a stele from there showing a previously unknown Iron Age deity. Today it is a picnic hill covered in pine forest.',
   ),
   'sam-koyu-kasteli': MekanCevirisi(
     ozet: 'A kastel in Sam village, one of Antep\'s own underground water structures.',
@@ -862,7 +862,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'osm-n1654249476': MekanCevirisi(
     ozet: 'A city theatre stage.',
-    hikaye: 'A city theatre stage in Gaziantep. See the municipality\'s announcements for the programme; its story has not been written yet.',
+    hikaye: 'A city theatre stage in Gaziantep. It bears the name of Onat Kutlar, the writer, poet and film man who grew up in Gaziantep. His first book, Ishak, stories told through a child\'s eyes, won the Turkish Language Association Short Story Award in 1960; he founded the Turkish Sinematek, was among the founders of the Istanbul Film Festival and wrote the screenplay of A Season in Hakkâri. He was injured in a bomb attack on a cafeteria in Taksim on 30 December 1994 and died on 11 January 1995. See the municipality\'s announcements for the programme.',
   ),
   'osm-r15579379': MekanCevirisi(
     ozet: 'Arts centre.',

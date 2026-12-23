@@ -1918,8 +1918,8 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.15475, 37.3644),
     adres: 'Dülük, Şehitkamil',
     ozet: 'Antik Doliche\'de, 2015\'te başlayan kazılarda ortaya çıkan Roma tapınağı.',
-    hikaye: '1. yüzyıldan bir Roma dönemi Mithras tapınağı. Antik Doliche kentinde 2015\'te başlayan kazılarla belgelendi. Doliche, Gaziantep\'in kuzeyindeki Dülük\'te, Hitit\'ten Bizans\'a pek çok kültürün izini taşıyan bir antik kent; kentin büyük bölümü hâlâ toprak altında.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Antik Doliche kentindeki yeraltı Mithras tapınağı, Roma döneminde, 1. yüzyılda kullanılıyordu ve 2015\'te başlayan kazılarla belgelendi. Mithras, Roma askerleri arasında yayılmış gizemli bir kültün tanrısıydı; törenleri genellikle mağarayı andıran yeraltı mekânlarında yapılırdı. Doliche, Gaziantep\'in kuzeyindeki Dülük\'te, Hitit\'ten Bizans\'a pek çok kültürün izini taşıyan bir antik kent. Hititlerden Büyük İskender\'e pek çok gücün eline geçti, Marcus Aurelius\'tan Caracalla\'ya kadar kendi sikkesini bastı; yakınında kurulan Antiochia ad Taurum, yani bugünkü Gaziantep büyüdükçe önemini yitirdi. Çevresinde kaya mezarları ve dev taş blokların çıkarıldığı taş ocakları var; kentin büyük bölümü hâlâ toprak altında.',
+    kaynak: 'Vikipedi (Doliche (Commagene), wikipedia.org); Kültür Envanteri (kulturenvanteri.com)',
     not: 'Kazı alanı; ziyaret koşulları doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 3,
@@ -1936,8 +1936,8 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.1277428, 37.3449669),
     adres: 'Şehitkamil',
     ozet: 'Doliche\'nin ve Jüpiter\'in kutsal alanı olan tepe.',
-    hikaye: 'Kültür Envanteri\'nde Doliche ve Iupiter\'in kutsal alanı olarak kayıtlı. Hitit, Antik Yunan, Roma ve Bizans dönemlerinin izlerini taşıyor. Bugün çam ormanıyla kaplı bir mesire tepesi.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Tepe, antik Doliche kentinin kutsal alanıdır ve Kültür Envanteri\'nde Doliche ve Iupiter\'in kutsal alanı olarak kayıtlıdır. Hitit döneminde köyün hemen kuzeyinde fırtına tanrısı Teşup\'un tapınağı vardı. Seleukoslar bu yerel tanrıyı Zeus Dolichenus olarak benimsedi; Roma döneminde adı Iupiter Dolichenus oldu. Bu tanrının kültü 2. yüzyılın ortasından 3. yüzyılın ortasına kadar başta Roma ordusu olmak üzere imparatorluğun dört bir yanına yayıldı ve anıtlarda "Kommagenelilerin tanrısı" diye anıldı. Münster Üniversitesi ekibi Engelbert Winter ve Michael Blömer önderliğinde 2001\'den beri ana kutsal alanı kazıyor. 2010\'da, daha önce yalnız yazılı kaynaklardan bilinen ortaçağ manastırı Mar Solomon\'un kalıntıları bulundu; 2014\'te buradan, daha önce bilinmeyen bir Demir Çağı tanrısını gösteren bir stel çıktı. Bugün çam ormanıyla kaplı bir mesire tepesi.',
+    kaynak: 'Vikipedi (Doliche (Commagene), wikipedia.org); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -2022,8 +2022,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.sanatSahne,
     konum: LatLng(37.0659686, 37.372998),
     ozet: 'Şehir tiyatrosu sahnesi.',
-    hikaye: 'Gaziantep\'te şehir tiyatrosu sahnesi. Oyun programı için belediyenin duyurularına bakılabilir; hikâyesi henüz yazılmadı.',
-    kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
+    hikaye: 'Gaziantep\'te şehir tiyatrosu sahnesi. Gaziantep\'te büyüyen yazar, şair ve sinemacı Onat Kutlar\'ın adını taşır. Kutlar, çocuk gözünden anlattığı öykülerden oluşan ilk kitabı İshak ile 1960\'ta Türk Dil Kurumu Öykü Ödülü\'nü aldı; Türk Sinematek Derneği\'ni kurdu, İstanbul Film Festivali\'nin kurucuları arasında yer aldı ve Hakkâri\'de Bir Mevsim\'in senaryosunu yazdı. 30 Aralık 1994\'te Taksim\'deki bir kafeteryaya düzenlenen bombalı saldırıda yaralandı ve 11 Ocak 1995\'te hayatını kaybetti. Oyun programı için belediyenin duyurularına bakılabilir.',
+    kaynak: 'Vikipedi (Onat Kutlar, wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 2,
