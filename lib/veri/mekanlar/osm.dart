@@ -7098,6 +7098,8 @@ final List<Mekan> osmMekanlari = [
       ozgunluk: 1,
     ),
     adres: 'Beşiktaş, İstanbul',
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (23 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-w766654075',

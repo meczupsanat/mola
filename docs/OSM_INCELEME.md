@@ -38,3 +38,4 @@ gidiyor. Bu yerlerin hikâyesi yazılırken o maddeye dayanılmamalı:
 
 Diğer 90 kadar farklılık yalnız adın başka dildeki ya da başka bir yazılışı
 (örneğin Kızıltaş / Column of Marcian); sorun değil.
+- osm-n3386270532 "Galatasaray Müzesi" Beyoğlu'nda (41.0335, 28.9769) duruyor; Google'daki Galatasaray Müzesi RAMS Park'ta (Şişli). Bu nokta lisenin ya da başka bir müzenin olabilir; kulüp müzesinin saat ve ücreti (gsmuze.com: 1.000 TL, öğrenci 700 TL; salı-pazar 10-17) bu noktaya yazılmadı. Kontrol edilmeli.

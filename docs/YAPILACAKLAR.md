@@ -53,9 +53,15 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   (Topkapı, Aya İrini, Beylerbeyi, Küçüksu, Ihlamur, Maslak, Resim Müzesi,
   Saray Koleksiyonları; millisaraylar.gov.tr) ile Adam Mickiewicz (ücretsiz)
   eklendi. Bakanlık müzelerinin T.C. vatandaşı ücreti listede boş (Müzekart);
-  yabancı ücretleri 1 Nisan 2027'de değişiyor, eklenmedi. Sadberk Hanım, Rezan
-  Has, Ara Güler, ARTER vb. özel müzelerin siteleri aramada çıkmadı ya da bot
-  engeli var; sırada.
+  yabancı ücretleri 1 Nisan 2027'de değişiyor, eklenmedi. 23 Aralık'ta
+  Müslüm'ün yöntemiyle (Google'da ara, resmî siteden doğrula): Sadberk Hanım,
+  Rezan Has, ARTER, İstanbul Oyuncak Müzesi ücretleri; Ara Güler, İş Bankası,
+  Enerji Müzesi ücretsiz; ARTER, Ara Güler, Enerji, Kazım Karabekir saatleri.
+  Aşiyan Google'da geçici kapalı, kapalı işaretlendi. Aya İrini'nin Müzekart
+  satırı düzeltildi (Topkapı'da "Harem ve Aya İrini hariç"). Kalan ~35 müze
+  (Gaziantep ve Mersin belediye müzeleri, Basın, Musevi, Eczacılık, Hat
+  Sanatları, Robot, Havacılık, Sinematek vb.) sırada: Google aramaları kısa
+  sürede robot doğrulamasına takılıyor, Haritalar'dan tek tek bakılıyor.
 - ◐ Eski fotoğraflar: Topkapı (Abdullah Frères, 1880) ve Gaziantep Kalesi
   (Chesney'in kitabından 1850 gravür) eklendi. Kapalıçarşı ve Mısır Çarşısı için
   Commons'ta telifsiz ve tarihli aday çıkmadı.

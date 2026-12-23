@@ -221,6 +221,19 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Resmî tatillerde ve 1 Ocak\'ta kapalı.',
     notEn: 'Closed on public holidays and 1 January.',
   ),
+  // Google Haritalar'daki kapı levhası ve kureansiklopedi.com: salı, perşembe,
+  // cumartesi 10.00-12.30 ve 13.30-16.30.
+  'osm-w550086138': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:00', '12:30'), Aralik.saat('13:30', '16:30')],
+      4: [Aralik.saat('10:00', '12:30'), Aralik.saat('13:30', '16:30')],
+      6: [Aralik.saat('10:00', '12:30'), Aralik.saat('13:30', '16:30')],
+    },
+    kaynak: 'Google Haritalar; kureansiklopedi.com',
+    dogrulandi: '23 Aralık 2026',
+    not: 'Yalnız salı, perşembe ve cumartesi açık.',
+    notEn: 'Open only on Tuesdays, Thursdays and Saturdays.',
+  ),
   'aya-irini': CalismaSaatleri(
     kis: herGun(
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
