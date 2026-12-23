@@ -11,9 +11,11 @@ Son güncelleme: 23 Aralık 2026.
   Kötü / İdare eder / İyi / Çok iyi der. Puan = (5 × başlangıç + n ×
   ziyaretçi) / (5 + n). Özet en az 3 kişiyle görünür. Google puanı yalnız
   işletme seçerken bakılır, uygulamaya yazılmaz.
-  - ○ Sonra: düşük puanlı işletme önce askıya alınır, düzelmezse çıkar
-    (Müslüm'ün 19 Aralık kuralı); eşik konuşulacak
-  - ○ Sonra: harita sıralamasında birleşik puan (şimdi yalnız detay sayfası)
+  - ✓ Askıya alma (23 Aralık): 10 kişiden fazla değerlendirmeyle puanı 5'in
+    altındaki işletme askıya alınır (sayfasında not); son 30 gün ve önceki 60
+    gün ikisi de 5'in altındaysa haritadan çıkar. Eşikler telefonda bakılınca
+    değişebilir.
+  - ✓ Harita sıralamasında birleşik puan (askıdaki işletme geriye düşer)
 - ✓ Müze ücret ve saatleri, ilk tur (23 Aralık): özel müzelerin ücretleri
   (Sadberk, Rezan Has, ARTER, Oyuncak vb.), Gaziantep belediye müzeleri,
   Zooloji, Fıstık, Hat Sanatları, Kemal Sunal, Musevi saatleri. Gaziantep
@@ -35,7 +37,7 @@ Son güncelleme: 23 Aralık 2026.
   - ○ Yemek yerleri ölçüt bekliyor (50 yıl, kuruluş yılı bulunamadı):
     Kahveci Seddar Bey, Kare Baklava Kale Altı, Şerif Usta, Çavuşoğlu Kebap
   - Oteller (Rahmibey Konağı, Anadolu Evleri) MOLA'ya girmiyor
-- ○ Refik ve Pirenk: kapalı etiketiyle kalsın mı, çıkarılsın mı (Müslüm'e soruldu)
+- ✓ Refik ve Pirenk: Müslüm, 23 Aralık: "kapalı dersin"; kalıcı kapalı etiketiyle kalıyor
 
 ## 1. Şu an sırada: Herkes için MOLA (Müslüm: "hepsini yapalım")
 
@@ -141,9 +143,12 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 23 Aralık kararları (Müslüm):
 - ✓ Zanaat atölyesi ölçüsü: en az 50 yıllık ya da Bakanlığın tanıdığı usta;
   Google'ın 4,5 puanına yalnız seçerken bakılır, sonra MOLA değerlendirmesi.
-- ✓ Anlaşmalı işletmelerin adı: "MOLA dostu".
-- ✓ Sahne sayfasında o akşamki gösteri: resmî tiyatro programlarından günlük
-  çekim, bilet sitelerinden değil (sırada).
+- ✓ Anlaşmalı işletmelerin adı: "MOLA dostu" (tanıtım ve Puanlarım ekranı).
+- ✓ Sahne sayfasında o akşamki gösteri: İBB Şehir Tiyatroları'nın resmî
+  sahne sayfaları her sabah çekiliyor (gosteriler dalı); Harbiye, Açıkhava,
+  Reşat Nuri ve Gazhane'de "Bugün: oyun, saat" ya da "Sıradaki gösteri".
+  - ○ Devlet Tiyatroları ve Gaziantep Şehir Tiyatrosu: resmî sitelerinde
+    okunabilir program bulunamadı; bulununca eklenecek
 - ✓ Değişen logo: Müslüm logoyu yapınca gönderecek, acelesi yok.
 - ✓ Gerçekçi 3B görünüm: şimdilik yapılmayacak, ileri plan.
 - ✓ Harita altyapısı (Müslüm, 23 Aralık): "masraflı olmaya başlayana kadar
@@ -156,9 +161,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   Mapbox Standard görünümü varsayılan kalır. Önizleme resimleri GitHub
   Actions'ta (harita-onizleme dalı). Sonra: ışık geçişleri telefonda
   denenecek, dil değişince yazılar, kendi 3B modeller (ileride).
-- ◐ "Genelde sakin saatler": Müslüm: bir kerelik standart veriyle başla,
-  zamanla kendi verimizle değişsin. Öneri: yer türüne göre "tahmini" kurallar
-  (camide namaz vakitleri, müzede kapalı gün ve hafta içi sabah); onay bekliyor.
+- ✓ "Genelde sakin saatler" (23 Aralık): yer türüne göre "tahmini" kurallar;
+  camide o günün namaz vakitleri hesaplanıp vakte yakınken uyarı. Zamanla
+  kendi ziyaret verimizle değişecek.
 - Şehir rahatlık puanı (yeşil alan, engelli park yeri); suç verisi kullanılmaz
 - Ortak isteyen fikirler: belediye içerik ortaklığı, menzil ağı, askıda puan,
   yerel anlatıcı sesleri
