@@ -24,10 +24,15 @@ Son güncelleme: 23 Aralık 2026.
     Havacılık, II. Bayezid Hamam, Adam Mickiewicz, Doğançay, Eski Şark
   - ○ Kalan ücretler: Gaziantep belediye müzeleri (resmî tarife bulunamadı),
     Mersin Deniz Müzesi (resmî site robot doğrulaması istiyor)
-- ○ Gaziantep kontrolü (Müslüm: "Başlasın"): OpenStreetMap görüntülerindeki
-  yerler (Devr-i Alem Para Müzesi, Sinagog, zeytin değirmenleri, Gümrük Hanı,
-  Millet Hanı vb.) listeyle karşılaştırılıp eksikler eklenecek. Görüntüler:
-  /mnt/project-files/mola-gaziantep-osm/
+- ✓ Gaziantep kontrolü (Müslüm: "Başlasın"), 23 Aralık: OpenStreetMap
+  görüntülerindeki yerlerden Millet Hanı, Gümrük Hanı, Devr-i Alem, Sinagog,
+  Şirvani, Alaüddevle, İmam Çağdaş, Ciğerci Mustafa, Yesemek zaten vardı.
+  Kaleoğlu Mağarası eklendi (500 yıllık taş ocağı, bugün kafe).
+  - ○ Kaynağı bulunamayanlar: Karagöz Camii (tarih yok), kale altındaki
+    "Zeytin değirmenleri" (ne olduğu belirsiz)
+  - ○ Yemek yerleri ölçüt bekliyor (50 yıl, kuruluş yılı bulunamadı):
+    Kahveci Seddar Bey, Kare Baklava Kale Altı, Şerif Usta, Çavuşoğlu Kebap
+  - Oteller (Rahmibey Konağı, Anadolu Evleri) MOLA'ya girmiyor
 - ○ Refik ve Pirenk: kapalı etiketiyle kalsın mı, çıkarılsın mı (Müslüm'e soruldu)
 
 ## 1. Şu an sırada: Herkes için MOLA (Müslüm: "hepsini yapalım")
