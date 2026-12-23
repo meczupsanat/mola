@@ -5365,4 +5365,244 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w32396296': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nın içinde, revaklarla çevrili sekizgen, kubbeli küçük bir köşk duruyor: Bağdat Köşkü.\n\n'
+        'Köşkün yapımına IV. Murad Bağdat seferine giderken başlandı ve 1639\'da bitti. Tarihçi Naima\'nın yazdıklarına göre içerideki süslemelere padişahın ölümünden sonra da bir süre devam edildi. Planı, yine IV. Murad\'ın yaptırdığı Revan Köşkü\'ne benziyor: kubbeli bir orta mekân, dört yana açılan dört eyvanla genişliyor. Eyvanlar hem yer kazandırıyor hem de manzarayı dört yöne çoğaltıyor.\n\n'
+        'İçerisi kapı ve pencere söveleri ile dolap kapakları dışında yerden kubbe kasnağına kadar çiniyle kaplı. Duvarlar boyunca uzanan çini yazı kuşağında Besmele ile başlayan Ayetü\'l-Kürsi var. Kapılar, pencereler ve dolap kapakları abanozdan; ana kapı dışındakiler fildişi, sedef ve bağa kakmalı. Dış cephede Türkiye\'den Mısır\'a, İtalya\'dan İspanya\'ya pek çok antik taş ocağından gelmiş renkli mermerler yan yana duruyor.\n\n'
+        'Köşk, padişahın sabah namazından sonra kahvesini içtiği dinlenme yeriydi. I. Abdülhamid ve III. Selim dönemlerinde has odanın kütüphanesi olarak kullanıldı. Revakların arası zaman zaman camekânla kapatıldı, 1972\'de bu camlar kaldırılarak köşk bugünkü açık görünümüne kavuştu. Revaktan içeri bakın: çinilerin, abanoz kapakların ve sedef kakmaların hepsi bu küçük odanın içine sığdırılmış.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bağdat Köşkü',
+        'https://tr.wikipedia.org/wiki/Ba%C4%9Fdat_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+    ],
+  ),
+  'osm-w103907818': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nın üçüncü avlusuna Bâbüssaâde\'den geçer geçmez tam karşınızda bir köşk çıkar: Arz Odası. Osmanlı padişahları devlet işlerini burada yürütür, resmî kabulleri burada yapardı.\n\n'
+        'Divan toplantısı bittikten sonra, ikindi vakti sadrazam buraya gelir ve gündemi padişaha arz ederdi; bu görüşmeye Arz Divanı ya da İkindi Divanı denirdi. Yabancı elçiler burada kabul edilir, sefere çıkan komutanlara Sancak-ı Şerif burada törenle teslim edilirdi.\n\n'
+        'Yapının kökü II. Mehmed dönemine uzanıyor, bugünkü düzeni ise büyük ölçüde I. Süleyman\'ın 1526-1528 yılları arasında yaptırdığı yeniden inşadan geliyor. Taht kubbesindeki manzum tarihlere göre sedir biçimindeki taht 1597-1598\'de, III. Mehmed döneminde yenilendi. Ahşap iç kubbe lacivert zemin üzerine altın yıldızlarla süslüydü; mavi ve altın, elçilere hanedanın gücünü ve zenginliğini göstermek için seçilmiş renklerdi.\n\n'
+        'Önde iki, arkada bir kapı var. Padişah arka kapıyı kullanırdı, devlet adamları ve elçiler öndeki kapılardan girerdi. Soldaki kapı ile demir parmaklıklı pencerenin olduğu bölümde elçilerin getirdiği hediyeler sunulduğu için buraya "pişkeş kapısı" da dendi. 1856 yangınında çinilerin, sedef ve bağa kakmalı kanatların önemli bir kısmı zarar gördü; Abdülmecid döneminde ampir üslupta yeniden düzenlenen yapı bugüne o hâliyle geldi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Arz Odası',
+        'https://tr.wikipedia.org/wiki/Arz_Odas%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w103907772': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nın ikinci avlusunda, arkasında yükselen yüksek kulesiyle sarayın her yerinden görülen kubbeli bir yapı var: Kubbealtı, yani Divan-ı Hümayun\'un toplandığı yer. Osmanlı devletinin işleri burada konuşulur, burada karara bağlanırdı.\n\n'
+        'İlk yapı II. Mehmed döneminde ahşaptan yapıldı. I. Süleyman döneminde Mimarbaşı Alaeddin onu 1527-1529 yıllarında yeniden inşa etti ve Kubbealtı bugünkü görünümünü kazandı. 1792\'de III. Selim döneminde, 1819\'da da II. Mahmud döneminde onarıldı; cephedeki iki kitabe bu iki padişahın dönemine ait. Yapı kubbelerden oluştuğu için altındaki odalara kubbealtı, burada görevli vezirlere de kubbealtı veziri denirdi.\n\n'
+        'Divan haftada dört gün, cumartesi, pazar, pazartesi ve salı toplanırdı. Ortada sadrazam, çevredeki sedirlerde kubbealtı vezirleri ile Anadolu ve Rumeli kazaskerleri otururdu. Padişah ise sadrazamın yerinin üstündeki Kasr-ı Adil adlı kafesli pencereden toplantıyı izlerdi. 16. yüzyıldan itibaren padişahın toplantılara doğrudan katılması azaldı; görünmeden izlemek saray teşrifatının bir parçası oldu. Toplantıdan sonra üç sofra kurulur, yemekten sonra sadrazam padişaha arza giderdi. Padişah kızlarının nikâhları da burada kıyılırdı.\n\n'
+        'Yan salon Divan-ı Hümayun Kalemi\'ydi; üçüncü kubbenin altındaki salonda devletin defterleri sandıklarda saklanır, her divan günü mühr-i hümayunla mühürlenirdi. Devlet işleri Bâbıâli\'de görülmeye başlayınca Kubbealtı işlevini kısmen yitirdi. Kafesli pencereye bakın: padişah divanı oradan, görünmeden dinlerdi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kubbealtı',
+        'https://tr.wikipedia.org/wiki/Kubbealt%C4%B1',
+      ),
+    ],
+  ),
+  'osm-w32396111': UzunHikaye(
+    metin:
+        'Topkapı Sarayı\'nda Divan Avlusu\'nun sonunda gösterişli bir kapı açılıyor: Bâbüssaâde, yani Saadet Kapısı. İkinci avludan üçüncü avluya geçilen bu kapı, sarayın en önemli kapısı sayılırdı.\n\n'
+        'Kapı, devlet işlerinin yürüdüğü dış saray, yani Birun ile padişahın daireleri ve Enderun okulunun bulunduğu iç sarayın buluştuğu yerdi. Bu yüzden bir geçitten çok bir eşikti: ötesine yalnız belirli görevliler ve özel izinle kabul edilenler geçebilirdi. Akağalar Kapısı ya da Arz Kapısı diye de anılırdı.\n\n'
+        'Kapı ve önündeki revak Fatih Sultan Mehmed döneminde yapıldı. Tahta çıkış ve bayram törenlerinde padişah bu kapının önünde otururdu ve törenler yüzyıllar boyunca hep aynı yerde yapıldı. Savaşa çıkacak sadrazama Sancak-ı Hümayun da burada törenle teslim edilirdi.\n\n'
+        'Kapının önünde durun ve arkanıza bakın: Divan meydanı arkada kalıyor, önünüzde ise yalnız seçilmişlerin girebildiği iç dünya başlıyor. Yüzyıllarca bu adımı atabilen pek az insan vardı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Bâbüssaâde',
+        'https://tr.wikipedia.org/wiki/B%C3%A2b%C3%BCssa%C3%A2de',
+      ),
+    ],
+  ),
+  'osm-w329233909': UzunHikaye(
+    metin:
+        'Ayvansaray\'da, surların hemen içinde, Haliç\'e yakın Çember Sokak\'ta küçük, kubbeli bir cami var. Mahallede Hazreti Cabir Camii diye bilinen bu yapının resmî adı Atik Mustafa Paşa Camii; aslında bir Bizans kilisesi.\n\n'
+        'Kilisenin kime adandığı uzun süre belirsiz kaldı. Bugün en olası görüş, buranın Blakhernai Sarayı\'nın Aziz Thekla Kilisesi olduğu. 9. yüzyılın ortasında İmparator Theophilos\'un büyük kızı Prenses Thekla, adını taşıdığı azize adanmış küçük bir dua yerini genişletti. 1059\'da İmparator I. İsaakios Komnenos bir av kazasından sağ kurtulduğu için şükran olarak burada daha büyük bir kilise yaptırdı. Kilise güzelliğiyle ünlüydü; Anna Komnena, büyükannesi Anna Dalassena\'nın burada sık sık dua ettiğini yazar.\n\n'
+        '1509 depreminde kubbe yıkıldı. Kapıcıbaşı, sonra sadrazam olan Koca Mustafa Paşa hasarı onartıp yapıyı camiye çevirdi. 1729\'daki büyük Balat yangınında, ardından 1894 depreminde yeniden zarar gördü; deprem minareyi yıktı ve cami ancak 1906\'da yeniden ibadete açıldı. 1957\'de güney cephedeki badananın altında Aziz Kosmas, Aziz Damianos ve Başmelek Mikail\'i gösteren freskler bulundu.\n\n'
+        'Caminin apsisinde Hazreti Cabir\'e atfedilen bir türbe var. Anlatılana göre Cabir, Eyüp Sultan\'ın arkadaşlarından biriydi ve 678\'deki ilk Arap kuşatmasında burada şehit düştü; cami adını ondan alıyor. Kemerlere ve onları taşıyan ayaklara bakın: kubbe Osmanlı, ama altındaki taşıyıcılar Bizans\'tan kalma.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Atik Mustafa Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Atik_Mustafa_Pa%C5%9Fa_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Atik Mustafa Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Atik_Mustafa_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'osm-w165717590': UzunHikaye(
+    metin:
+        'Beyoğlu\'nda İstanbul\'a pek benzemeyen sivri pencereli, Viktorya dönemi Gotik üslubunda bir kilise yükseliyor: Kırım Anıt Kilisesi, resmî adıyla Galata Christ Church.\n\n'
+        'Kilise, Sultan Abdülmecid\'in bağışladığı arazi üzerine, Kırım Savaşı\'nda ölen İngiliz askerlerinin anısına yapıldı. Fikir 1856\'da ortaya atıldı ve bir yarışma açıldı; kazanan mimar William Burges\'ti. Ama onay komitesindeki çekişmeler ve tasarımın "İngiliz olmadığı" kaygısı yüzünden Burges 1863\'te görevden alındı, yerine George Edmund Street getirildi. Kilise 1864-1868 yılları arasında inşa edildi.\n\n'
+        'Cemaat azalınca kilise 1978\'de kapandı. Restorasyonun büyük kısmını, Irak\'ın Kuveyt\'i işgali sırasında İstanbul\'a kaçan bir grup Sri Lankalı mülteci yaptı ve kilise Eylül 1991\'de yeniden açıldı. Bodrum katı o günden beri İstanbul\'a sığınan mültecilere ve göçmenlere yardımın merkezi; kilise son yıllarda 2000\'den fazla evsize kapısını açtı.\n\n'
+        'İçeride 1911\'de İngiltere\'de yapılmış bir org, Londra\'dan getirilmiş ferforje bir merdiven ve org odasında son padişah VI. Mehmed\'i sürgüne götüren savaş gemisinin bayrağı var. 1923\'te Gelibolu\'da ölenlerin anısına dikilen ahşap paravanı İskoç ressam Mungo McCosh 1995-2005 arasında İstanbul silueti önünde azizlerle süsledi. Paravana yakından bakın: bir resimde çocuk İsa\'nın elinde simit var.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kırım Kilisesi',
+        'https://tr.wikipedia.org/wiki/K%C4%B1r%C4%B1m_Kilisesi',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Crimea Memorial Church',
+        'https://en.wikipedia.org/wiki/Crimea_Memorial_Church',
+      ),
+    ],
+  ),
+  'osm-w61671158': UzunHikaye(
+    metin:
+        'Sirkeci\'de, Hamidiye Caddesi boyunca uzanan, iki köşesinde kuleleri olan taş cepheli büyük bir bina var: 4. Vakıf Han. Yüz yıl önce İstanbul\'un en modern iş hanlarından biriydi.\n\n'
+        'Bina, I. Abdülhamid\'in Hamidiye Külliyesi\'nin yerine yapıldı. Tasarlayan, Evkaf Nezareti\'nde inşaat ve onarım dairesinin başında bulunan Mimar Kemaleddin Bey\'di ve bina Birinci Ulusal Mimarlık Akımı\'nın, yani Osmanlı mimarisini yeniden yorumlayan üslubun önemli örneklerinden. 20. yüzyılın başında bölgede büro ihtiyacı çok büyüktü; han bu ihtiyaca cevap vermek için yapıldı.\n\n'
+        'Balkan Savaşları ve Birinci Dünya Savaşı inşaatı uzattı; han ancak 1925-1926\'da tamamlanabildi. İşgal yıllarında, 1920\'den 1923\'e kadar, henüz bitmemiş binayı Fransız askerleri "Caserne Victor" adıyla kışla olarak kullandı. Çelik iskeletli binanın yukarıdaki dört katında her katta 37 olmak üzere eşit büyüklükte 148 kiralık büro vardı. İki merdiven arasındaki 30 metrelik mesafe dönemin yangın kurallarına göre belirlenmişti.\n\n'
+        '20. yüzyılın son on yıllarında han İstanbul Menkul Kıymetler Borsası\'na ve bankerlerin bürolarına ev sahipliği yaptı. Borsa 1995\'te taşındı, bina bir süre boş kaldı ve 2006\'da otel olarak açıldı. Cepheye bakın: taş ve mermer kaplama ile iki köşe kulesi, Kemaleddin Bey\'in eski mimariyi çelik iskeletli bir iş hanına nasıl giydirdiğini gösteriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: 4. Vakıf Hanı',
+        'https://tr.wikipedia.org/wiki/4._Vak%C4%B1f_Han%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Istanbul 4th Vakıf Han',
+        'https://en.wikipedia.org/wiki/Istanbul_4th_Vak%C4%B1f_Han',
+      ),
+    ],
+  ),
+  'osm-w235392139': UzunHikaye(
+    metin:
+        'Caddebostan\'da, Cemil Topuzlu Caddesi\'nde, Marmara kıyısında yüksek ferforje kapısının ardında ahşap kaplı, saat kuleli büyük bir köşk duruyor: Ragıp Paşa Köşkü. Halk arasında "Küçük Dolmabahçe" ya da "Perili Köşk" diye anıldı.\n\n'
+        'Ragıp Paşa (1857-1920) Eğriboz\'da doğdu, Mülkiye\'yi bitirip devlet hizmetine girdi ve Yıldız Sarayı\'nda II. Abdülhamid\'in mabeyincisi oldu. Aynı zamanda tüccardı: Tekirdağ\'da rakı fabrikası kurdu, İstiklal Caddesi\'ndeki Afrika, Anadolu ve Rumeli hanlarını yaptırdı. 1908\'de Jön Türk Devrimi\'nin ardından Rodos\'a sürüldü; dönüşünden sonra bu köşkte yaşadı.\n\n'
+        'Köşk 1906\'da yapıldı. Mimarı, Sirkeci Garı\'nı da tasarlayan Prusyalı August Jasmund\'du. Üç yapıdan oluşuyordu: paşa için gösterişli bir köşk, kızı Tevhide için daha sade bir köşk ve cadde tarafında tek katlı bir kabul köşkü. Duvarlar kâgir ama dışı ahşap kaplı, bu yüzden ahşap ev gibi görünüyor. İçerideki ahşap tavanlar Rum ustaların varak altın işçiliğiyle süslendi; mermerler İtalya\'dan, parkeler Viyana\'dan getirildi.\n\n'
+        'Paşanın ölümünden sonra köşk satıldı; yelken kulübü, askerî cezaevi oldu, kiracıları arasında Vehbi Koç ve Abidin Dino vardı. Sonra uzun süre bakımsız kaldı. Sahil yolundan bakın: saat kulesi ve tahta panjurlu balkonlar, yüz yılı aşkın süredir bu kıyının en tanınan siluetlerinden.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ragıp Paşa Köşkü',
+        'https://tr.wikipedia.org/wiki/Rag%C4%B1p_Pa%C5%9Fa_K%C3%B6%C5%9Fk%C3%BC',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Ragıp Pasha Mansion',
+        'https://en.wikipedia.org/wiki/Rag%C4%B1p_Pasha_Mansion',
+      ),
+    ],
+  ),
+  'osm-w46332545': UzunHikaye(
+    metin:
+        'Beyoğlu\'nun Aynalıçeşme semtinde, Kamer Hatun Mahallesi\'nde, aşı boyası rengindeki cephesiyle dikkat çeken iki katlı bir bina var: Alman Protestan Kilisesi, Almanca adıyla Kreuzkirche, yani Haç Kilisesi.\n\n'
+        'İstanbul\'daki Almanca konuşan Protestan cemaat 14 Temmuz 1843\'te Prusya Krallığı\'nın himayesinde kuruldu. İlk üyeleri şehirde yaşayan Alman zanaatkârlar, tüccarlar, Osmanlı hizmetindeki Prusyalı subaylar ve elçilik mensuplarıydı. Cemaat 1856\'da bu arsayı aldı; 1857\'de alt katı okul ve lojman olacak bina yapıldı, üst kata eklenen ibadet salonu 17 Kasım 1861\'de açıldı. Ocak 1884\'te Alman org yapımcısı Carl Eduard Gesell\'in yaptığı org, 1887\'de de çan geldi. 1889\'da İstanbul\'a gelen Alman İmparatoru II. Wilhelm kiliseyi de ziyaret etti.\n\n'
+        'Kilisenin hayatı savaşlarla sarsıldı. 1920\'de Fransız elçiliği binaya el koydu, 1925\'te cemaate geri verildi. 1944\'te ikinci kez el konuldu, 1954\'te iade edildi. Ardından iç mekân yenilendi ve 1958\'te cam sanatçısı Hermann Oetken\'in, haçı on farklı Hristiyan sembolüyle anlatan vitrayları takıldı.\n\n'
+        'Bugün yaklaşık 200 üyeli cemaat çoğunlukla İstanbul\'daki Alman şirketlerinde ve okullarında çalışanlardan oluşuyor. İçeri girebilirseniz orga bakın: 1884\'te yapılan Gesell orgu, sütun başlıkları ve oymalı ahşap sıralarla birlikte ilk dönemden bugüne kalanlardan.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Alman Protestan Kilisesi',
+        'https://tr.wikipedia.org/wiki/Alman_Protestan_Kilisesi',
+      ),
+    ],
+  ),
+  'osm-w316903989': UzunHikaye(
+    metin:
+        'Aksaray\'da, İstanbul\'un yedi tepesinden birinin üzerinde, tek minareli klasik bir Osmanlı camisi yükseliyor: Cerrah Mehmed Paşa Camii, kısaca Cerrahpaşa Camii.\n\n'
+        'Camiyi 1594\'te Cerrah Mehmed Paşa yaptırdı, mimarı Davud Ağa\'ydı. Cami aslında bir külliyenin parçasıydı; diğer yapılar zamanla yok olunca geriye cami ve müştemilatı kaldı. Kare planlı caminin büyük kubbesi altı fil ayağına oturuyor, kuzeyde ve güneyde iki yarım kubbe onu destekliyor. Dört yarım kubbedeki pencereler içeriye bol ışık alıyor.\n\n'
+        'Mermer taçkapının üstü mukarnaslı, iki yanında kum saatine benzeyen ince somaki sütunlar var. Mihrapta yeşil renkte, çok değerli özgün bir İznik çinisi, mihrap cephesinin altında da benekli mavi-beyaz İznik bordürü duruyor. Üst sıradaki yuvarlak vitray pencereler özgün; alttakiler 1979\'da yenilendi.\n\n'
+        '1820\'de minareye yıldırım düştü; minare yeniden yapıldı ve külahı taştan örüldü, bugün de taş. Minare ve kubbe alemleri ise ilk yapımdan kalma. Son cemaat yerinin kubbeleri ve kemerleri 1979 onarımında yeniden yapıldı. İçeri girince mihraba yaklaşın: yeşil İznik çinisi caminin en değerli parçası.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cerrah Mehmed Paşa Camii',
+        'https://tr.wikipedia.org/wiki/Cerrah_Mehmed_Pa%C5%9Fa_Camii',
+      ),
+    ],
+  ),
+  'osm-w695627910': UzunHikaye(
+    metin:
+        'Kadıköy\'ün Yeldeğirmeni semtinde, İzzettin Sokak\'ta, Haydarpaşa\'nın eski Yahudi mahallesinde bir sinagog var: Hemdat İsrael Sinagogu. 2017\'de Condé Nast Traveler dergisinin "dünyanın en güzel sinagogları" listesine girdi.\n\n'
+        'Hikâyesi bir yangınla başlar. 1872\'de Kuzguncuk\'taki büyük yangından sonra Haydarpaşa tarafına göçen Yahudiler burada sinagog yapmak için arsa aldı. Bölgede yaşayan Rumlar ve Ermeniler buna karşı çıktı; çatışmalar, II. Abdülhamid\'in Selimiye Kışlası\'ndan asker göndermesiyle sona erdi. Sinagogun adındaki "Hemdat" kelimesinin Abdülhamid\'e bir teşekkür olduğu söylenir. 1894 tarihli fermanla izin resmen verildi.\n\n'
+        'Sinagogu Avusturyalı mimar Boris Lekav tasarladı, Belçikalı iş insanı Clara de Hirsch bağışta bulundu. İnşaat 1898\'de bitti, içerideki eksikler bir yıl sürdü ve resmî açılış 3 Eylül 1899\'da yapıldı. Ortadaki büyük avize, açılış töreni için Yıldız Sarayı\'nın baş mücevhercisi Aronaci Efendi\'nin Moda\'daki evinden getirildi. Kadınlar bölümü üst katta, ahşaptan.\n\n'
+        'Ana kapının üstünde İbranice bir yazı var: "Benim evim dua evidir, bütün milletlere açıktır." Sinagog, Hahambaşılık\'tan izin alınarak ziyaret edilebiliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Hemdat İsrael Sinagogu',
+        'https://tr.wikipedia.org/wiki/Hemdat_%C4%B0srael_Sinagogu',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Hemdat Israel Synagogue',
+        'https://en.wikipedia.org/wiki/Hemdat_Israel_Synagogue',
+      ),
+    ],
+  ),
+  'osm-w498861770': UzunHikaye(
+    metin:
+        'Beşiktaş\'ta, Çırağan Sarayı\'nın karşısında, Çırağan Caddesi ile Yıldız Parkı\'nı bağlayan kısa yolun üstünde küçük, tek minareli, barok bir cami duruyor: Küçük Mecidiye Camii, öbür adıyla Teşrifiye Camii.\n\n'
+        'Camiyi 1848\'de Sultan Abdülmecid, saray mimarları Garabet Amira Balyan ve Nigoğos Balyan\'a yaptırdı. Minaresi de dahil olmak üzere geleneksel Osmanlı camilerinden farklı, Avrupa etkisinde bir yapı. Kayıtlara göre temeline Kâbe\'den getirilen toprak karıştırıldı.\n\n'
+        'Avlu kapısının üstünde 1848 tarihli bir dörtlük var; dörtlük, camiyi Abdülmecid Han\'ın sarayın yanında yaptırdığını anlatıyor. Cami yaklaşık 400 metrekarelik bir alana oturuyor, avlusuyla birlikte 1600 metrekare tutuyor.\n\n'
+        'Çırağan\'da yerleşik bir mahalle olmadığı için caminin sabit bir cemaati yok; gelenler hep yoldan geçenler. Bu yüzden halk arasında "Misafir Camii" diye anılıyor. Yıldız Parkı\'na çıkarken kapının üstündeki yazıya bir bakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Küçük Mecidiye Camii',
+        'https://tr.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCk_Mecidiye_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Küçük Mecidiye Mosque',
+        'https://en.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCk_Mecidiye_Mosque',
+      ),
+    ],
+  ),
+  'osm-w457941709': UzunHikaye(
+    metin:
+        'Eyüp Sultan\'dan Pierre Loti Kahvesi\'ne çıkan İdrisköşkü Caddesi\'nde, iki sokağa birden açılan avlusuyla ahşap bir cami var: Kaşgari Murtaza Efendi Camii.\n\n'
+        'Mescit ve tekkenin yapımına Türkistan kökenli Yekçeşm Ahmed Murteza Efendi 1744\'te başladı ve bir yılda bitirdi. Murteza Efendi 1747\'de öldü; eşiyle birlikte caminin önündeki hazirede yatıyor. Cami ve müştemilatı ahşap, minaresi kesme taştan. Yanında kitabesiz, mermer, çıkrıklı bir kuyu, iki cephede de birer çeşme var.\n\n'
+        'Caminin bir adı banisinden, öbür adı tekkeden geliyor: burada bulunan tekkenin ilk şeyhi Kaşgarlı Abdullah Nidayi\'ydi ve oğlu Ubeydullah ile birlikte hazirede yatıyor. Tekkenin son şeyhi, Necip Fazıl Kısakürek\'in de şeyhi olan Abdülhakim Arvasi\'ydi. Hazirede Cemal Paşa ve Ahmet Bican Paşa gibi dönemin devlet adamlarının mezarları da var.\n\n'
+        'Cami 2014\'te restorasyona alındı ve 2018\'de yeniden ibadete açıldı. Pierre Loti\'ye yürürken avlu kapısından içeri bir bakın: ahşap cami, taş minare ve kuyu, 18. yüzyıl tekke düzenini bugüne taşıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Kaşgari Murtaza Efendi Cami',
+        'https://tr.wikipedia.org/wiki/Ka%C5%9Fgari_Murtaza_Efendi_Cami',
+      ),
+    ],
+  ),
+  'osm-w331196574': UzunHikaye(
+    metin:
+        'Saraçhane Parkı\'nda, Şehzade Camii\'nin avlu duvarının önünde, ağaçların arasında tek başına kalmış küçük bir cami var. Minaresi burgu gibi yivli olduğu için adı Burmalı Mescid.\n\n'
+        'Girişteki kitabeye göre camiyi 1540\'ta Mısır kadısı Emin Nureddin Osman yaptırdı; mezarı caminin sol yanında. Tuğladan burmalı minare bir Selçuklu tasarımının kopyası ve İstanbul\'da başka örneği yok. Caminin kubbesi yok; dört devşirme Bizans sütununa oturan çatılı bir revağı var. Giriş, alışılmadık biçimde, ortada değil bir sütunun arkasında.\n\n'
+        'Cumhuriyetten önce cami aynı zamanda zikir ve sohbetlerin yapıldığı bir Nakşi dergâhıydı. Zamanla bakımsız kaldı, bir dönem marangoz atölyesi olarak kullanıldı, 1930\'larda harap olduğu için kapalı kaldı. 1955\'te onarılıp yeniden ibadete açıldı.\n\n'
+        '1940\'larda Atatürk Bulvarı açılırken çevresindeki pek çok tarihî yapı yıkıldı, Burmalı Mescid ise ayakta kaldı. Bu yüzden bugün parkın ortasında yalnız duruyor. Minareye yakından bakın: tuğlaların oluşturduğu spiral, İstanbul\'da yalnızca burada.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Burmalı Mescid Camii',
+        'https://tr.wikipedia.org/wiki/Burmal%C4%B1_Mescid_Camii',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Burmalı Mosque',
+        'https://en.wikipedia.org/wiki/Burmal%C4%B1_Mosque',
+      ),
+    ],
+  ),
+  'osm-w1111181701': UzunHikaye(
+    metin:
+        'Üsküdar\'ın Aziz Mahmud Hüdayi Mahallesi\'nde küçük, ahşap bir türbe var: Cennet Efendi Türbesi. Burada Aziz Mahmud Hüdayi\'nin müridi Cennet Muhammed Efendi yatıyor.\n\n'
+        'Cennet Muhammed Efendi (1574-1665) burayı zaviye olarak yaptırdı ve 1665\'ten beri burada gömülü. Türbe 1800\'lerde yandı. 1870\'te Rabia Adviye Hanım onu ahşap olarak yeniden yaptırdı ve girişine Şeyh Osman Şems Efendi\'nin yazdığı dört beyitlik kitabeyi koydurdu; kitabe Mehmed Mısri tarafından ta\'lik hatla kazındı.\n\n'
+        'Türbe 1961\'de bir yangınla bir kez daha yandı. 2012\'de İstanbul Ticaret Odası ile Vakıflar Genel Müdürlüğü\'nün ortak çalışmasıyla aslına uygun olarak yeniden yapıldı.\n\n'
+        'İçeride Cennet Muhammed Efendi\'nin yanında eşi ve halifesi, türbeyi yeniden yaptıran Rabia Adviye Hanım ve iki oğlu da yatıyor: Üsküdar Başkomiseri Vehbi Bey ve Miralay Tevfik Bey. İki yangın geçirmiş bu küçük yapı, bir aileyle bir dervişin hikâyesini yan yana saklıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Cennet Efendi Türbesi',
+        'https://tr.wikipedia.org/wiki/Cennet_Efendi_T%C3%BCrbesi',
+      ),
+    ],
+  ),
+  'osm-n2454972018': UzunHikaye(
+    metin:
+        'Haydarpaşa Garı\'nın karşısında, denize uzanan dalgakıranın üstünde beyaz mermerden bir anıt duruyor: II. Abdülhamid Anıtı.\n\n'
+        'Anıt, II. Abdülhamid\'in tahta çıkışının 25. yılı için yapıldı. Mimarı Alexandre Vallaury\'ydi. Tamamı mermer olan anıt 1902\'de bitti ve padişahın doğum günü olan 21 Eylül\'de açıldı. Üzerindeki kitabeye göre anıtı Anadolu Demiryolu Şirketi diktirdi; yani bir demiryolu şirketinin, garın tam karşısına diktiği bir hatıra.\n\n'
+        'Anıtın kara tarafında tuğra ile kitabe, deniz tarafında bir arma var. Bugün gördüğünüz tuğra, arma ve kitabe ise özgün değil, sonradan yapılmış.\n\n'
+        'Kadıköy\'den gara yürürken dalgakırana bakın: anıtın kara tarafındaki tuğra gara, deniz tarafındaki arma açık denize dönük.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: II. Abdülhamid Anıtı',
+        'https://tr.wikipedia.org/wiki/II._Abd%C3%BClhamid_An%C4%B1t%C4%B1',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Abdul Hamid II Monument',
+        'https://en.wikipedia.org/wiki/Abdul_Hamid_II_Monument',
+      ),
+    ],
+  ),
 };

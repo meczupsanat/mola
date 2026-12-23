@@ -66,8 +66,14 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ◐ Hikâyesi kısa kalan yerler: 23 Aralık'ta Bathonea ve Sarı Köşk yazıldı.
   Kaynak metinleri (kaynak-metin dalı) çoğu yer için yalnız arama sonucu;
   kaynağı olan yerler bitti. 23 Aralık: önceki taramada Vikipedi metinlerinin
-  çoğu boş gelmişti; hikâyesi yazılmamış 517 yer için tarama yeniden başlatıldı
-  (kaynak-metin-2 dalı).
+  çoğu boş gelmişti; hikâyesi yazılmamış 517 yer için tarama yeniden yapıldı
+  (kaynak-metin-2 dalı). Yalnız 23 yerde kullanılabilir metin çıktı; 17'sinin
+  hikâyesi yazıldı (İstanbul Surları, Topkapı'nın Bağdat Köşkü, Arz Odası,
+  Kubbealtı, Bâbüssaâde; Hz. Cabir Camii, Kırım Kilisesi, 4. Vakıf Han, Ragıp Paşa
+  Köşkü, Alman Protestan Kilisesi, Cerrahpaşa Camii, Hemdat İsrael Sinagogu,
+  Küçük Mecidiye, Kaşgari Murtaza Efendi, Burmalı Mescid, Cennet Efendi Türbesi,
+  II. Abdülhamid Anıtı). Kalan ~500 yerin çoğu (çay bahçesi, park, sosyal tesis,
+  küçük mescit) Vikipedi'de yok; başka kaynak gerekiyor.
 - ✓ OSM inceleme listesi bitti (21 Aralık). 23 Aralık: Vikiveri bağlantısı
   yanlış görünen 3 yer listeye eklendi (Sinan Paşa Türbesi vb.).
 
