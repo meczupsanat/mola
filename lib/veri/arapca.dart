@@ -980,6 +980,11 @@ const Map<String, String> arapcaOzetler = {
   'One of the historic hans around the castle; it still stands after restoration.':
       'أحد الخانات التاريخية حول القلعة؛ لا يزال قائمًا بعد الترميم.',
   'A historic fountain at the foot of the castle in Tabakhane, in the shade of a 150-year-old mulberry tree.': 'سبيل تاريخي عند سفح القلعة في حي الدباغة، في ظل شجرة توت عمرها 150 عامًا.',
+  'A two-storey travellers\' inn built in 1800–1801, according to the inscription over its gate.':
+      'خان للمسافرين من طابقين بُني عام 1800–1801 بحسب النقش فوق بوابته.',
+  'A 16th-century stone bathhouse that still works as a hamam today.':
+      'حمّام حجري من القرن السادس عشر لا يزال يعمل حمّامًا حتى اليوم.',
+  'A bathhouse built between 1543 and 1557, named after the tanners, and still in use today.': 'حمّام بُني بين 1543 و1557، سُمّي باسم الدبّاغين، ولا يزال يعمل حتى اليوم.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

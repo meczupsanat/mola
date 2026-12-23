@@ -109,8 +109,16 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     9 yer eklendi (Ağa, Alaybey, Hacı Nasır, Handan Bey, Karatarla, Kozluca
     camileri; Kürkçü, Yeni, Şire hanları). Boyacı Camii zaten "Ulu Camii"
     adıyla vardı, fotoğrafı bağlandı.
-  - ○ Kaynağı bulunamayan 6 yer: İhsan Bey Camii, Pürsefa, Tütün ve Yemiş
-    hanları, Hz. Yuşa Türbesi, Kumandan Çeşmesi
+  - ✓ Tütün Hanı ve Kumandan Çeşmesi kaynağıyla eklendi (23 Aralık).
+  - ○ Kaynağı bulunamayan 4 yer: İhsan Bey Camii, Pürsefa ve Yemiş hanları,
+    Hz. Yuşa Türbesi
+  - ◐ Gaziantep'te kısa hikâyeler: 7'si uzatıldı (Yüzükçü, Büdeyri, Emir Ali,
+    Anadolu hanları; Naib, Tabak, Hüseyin Paşa hamamları). Yaklaşık 46 yer kaldı.
+  - ○ 1 Nisan 2027: Bakanlık müze ücretleri değişiyor (yabancı tarifesi avro);
+    Ayasofya Tarih ve Deneyim Müzesi 1 Ocak 2027. Müzekart+ 1 Aralık 2026'dan
+    beri 300 TL.
+  - ○ Küçük çay bahçeleri ve Beltur kafelerinin çoğunda Google'da saat yok;
+    tahmini saatle kalıyor.
 - ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,
   Şahinbey Kongre ve Sanat Merkezi (OSM). Park zaten 18 tane; OSM'de Gaziantep
   için kayıtlı seyir noktası yok.

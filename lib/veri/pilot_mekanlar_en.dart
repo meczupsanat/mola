@@ -194,7 +194,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'huseyin-pasa-hamami': MekanCevirisi(
     ozet: 'A bathhouse from 1727; most of it has turned into shops today.',
-    hikaye: 'A market bathhouse built in 1727. Over time most of it turned into shops; traces of the building can still be read inside the bazaar.',
+    hikaye: 'The bath was built in 1727 as a charitable work by Hüseyin Paşa, a prominent figure of the Ottoman period. It is made of stone and brick. The cool room has a square dome, the warm room a rectangular dome and the hot room a star-shaped dome; the hot room has six alcoves. It no longer works as a bath; over time most of it became shops and storage, and it has been left neglected.',
   ),
   'guven-han': MekanCevirisi(
     ozet: 'A 20th-century han.',
@@ -324,8 +324,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'A bathhouse built in the 16th century as part of the Sheikh Fethullah complex. The source does not say how it is used today.',
   ),
   'tabak-hamami': MekanCevirisi(
-    ozet: 'A 16th-century bathhouse; its current use is not recorded.',
-    hikaye: 'A bathhouse from the 16th century. The source does not record how it is used today.',
+    ozet: 'A bathhouse built between 1543 and 1557, named after the tanners, and still in use today.',
+    hikaye: 'The bath was built between 1543 and 1557 and takes its name from the leather tanners who used it. It still works as a hamam today. The cool and hot rooms have four-armed domes and the warm room a rectangular dome; the hot room has four alcoves. Algae marks can be seen on the surfaces that touch the water.',
   ),
   'lala-mustafa-pasa-imareti': MekanCevirisi(
     ozet: 'The complex\'s single-domed building; its purpose is not certain.',
@@ -337,7 +337,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'anadolu-hani': MekanCevirisi(
     ozet: 'A late 19th-century han with two courtyards; its facade was rebuilt in 1985.',
-    hikaye: 'A han with two courtyards built at the end of the 19th century. Its facade was rebuilt in 1985.',
+    hikaye: 'Because it has no inscription and is not named in old sources, nobody knows who built the han or when; it is thought to date from between the late 19th and early 20th centuries. It stands on Alaüddevle Street, an irregular two-storey han with two courtyards. It is a plain building entirely of white cut stone, decorated only on the window arches and the staircase. A pool sits in the middle of the first courtyard. When the Foundations Directorate repaired the han in 1985, the old street front was demolished and replaced with a new two-storey facade matching the neighbouring buildings.',
   ),
   'aziz-bedros-kilisesi': MekanCevirisi(
     ozet: 'An 18th-century Armenian church, now a cultural centre; few details are known.',
@@ -410,7 +410,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'emir-ali-hani': MekanCevirisi(
     ozet: 'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.',
-    hikaye: 'Its builder and construction date are unknown. It is recorded as repaired in 1741 and rebuilt in 1822.',
+    hikaye: 'When and by whom the han was built is unknown; the surviving documents suggest it may date from before the Ottomans, from the Mamluk or Ayyubid period. The Hüseyin Paşa endowment deed of 1719 mentions a "Han-ı Sebil" built by Seyyid Ali. The han was repaired by Emir Ali in 1741 and, after the fire of 1791, rebuilt by Hacı Arif Efendi in 1822. It is also called the Sirkeci, Sebil, Seyyid Ali and Çekirdekçi Han. Built on sloping ground, it is an irregular, single-courtyard, two-storey travellers\' inn; old records list three large caves, a pool, twelve shops and a house. Today it is badly dilapidated.',
     not: 'Most of it is not usable.',
   ),
   'tuz-hani': MekanCevirisi(
@@ -419,12 +419,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
         'A han from the 17th century. The source gives no further information.',
   ),
   'yuzukcu-hani': MekanCevirisi(
-    ozet: 'An 18th-century han with an inscribed monumental gate; no further information.',
-    hikaye: 'A han from the 18th century. It has a monumental gate with an inscription.',
+    ozet: 'A two-storey travellers\' inn built in 1800–1801, according to the inscription over its gate.',
+    hikaye: 'The one-line inscription over the main gate reads "Year 1215", which corresponds to 1800–1801. Who commissioned the han is unknown. Shaped by the road and the plot, it is an irregular, single-courtyard, two-storey Ottoman travellers\' inn: storerooms, vaulted recesses, a well and a two-part stable cut into the rock on the ground floor, and nine travellers\' rooms behind a seven-bay arcade on wooden piers upstairs. The walls are yellowish cut stone; its only decoration is the main gate, with black and yellow stones in alternating rows. Today it is in poor condition, and a few ground-floor rooms are used as shops and storage.',
   ),
   'naib-hamami': MekanCevirisi(
-    ozet: 'Early 16th century; its current use is not recorded.',
-    hikaye: 'A bathhouse built at the start of the 16th century. The source does not record how it is used today.',
+    ozet: 'A 16th-century stone bathhouse that still works as a hamam today.',
+    hikaye: 'Built at the start of the 16th century, the Naib Bath is one of Gaziantep\'s stone bathhouses still in use as a hamam. The cool room has a four-armed dome, the warm room a rectangular dome and the hot room a star-shaped dome; the hot room has six alcoves. The water of the nearby Kumandan Fountain once came from a spring beneath this bath. Algae marks can be seen on the surfaces that touch the water.',
   ),
   'mecidiye-han': MekanCevirisi(
     ozet: 'Recorded as the Nakip Han in 1756; shops line two of its sides; awaiting restoration.',
@@ -433,7 +433,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'budeyri-hani': MekanCevirisi(
     ozet: 'Early 1900s, restored in 2004; its current use is not recorded.',
-    hikaye: 'A han built in the early 1900s. It was restored in 2004.',
+    hikaye: 'Also known as İnceoğlu Hanı and Elbeyli Hanı, the han has no certain construction date; it is thought to have been built in the early 1900s. It is a two-storey, single-courtyard han, but unlike classic Ottoman hans its courtyard is enclosed only on the south and north, not on all four sides. The south wing has fifteen rooms opening onto the courtyard; the north wing has shops facing the street below and travellers\' rooms behind an arcade above. Its stable consists of 32 cross-vaulted bays in three rows. Bullet marks from the Defence of Gaziantep can be seen on its walls.',
   ),
   'ayasofya': MekanCevirisi(
     ozet: 'The dome Justinian built in 532, about fifteen hundred years old.',

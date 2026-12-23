@@ -761,10 +761,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.061012, 37.384399),
     ozet: '1727\'den kalma hamam; bugün büyük kısmı dükkânlara dönüşmüş.',
-    hikaye:
-        '1727\'de yapılan bir çarşı hamamı. Zamanla büyük kısmı dükkânlara '
-        'dönüştü; yapının izleri çarşının içinde okunur.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Hamamı 1727\'de Osmanlı döneminin önde gelen isimlerinden Hüseyin Paşa hayır işi olarak yaptırdı. Taş ve tuğladan yapılmıştır. Soğukluk bölümünün kubbesi kare, ılıklığınki dikdörtgen, sıcaklığınki yıldız biçimlidir; sıcaklıkta altı eyvan vardır. Hamam artık çalışmıyor; zamanla büyük kısmı dükkânlara ve depoya dönüştü, bakımsız kalmıştır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); İ. Ay, Ş. Ergin, M. Dal, "Gaziantep Taş Hamamlarındaki Alterasyonların Analizi", Yakın Mimarlık Dergisi (2025)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1393,11 +1391,9 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Tabak Hamamı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0668983, 37.3853264),
-    ozet: '16. yüzyıl hamamı; kullanım durumu yazmıyor.',
-    hikaye:
-        '16. yüzyıldan kalma bir hamam. Bugünkü kullanım durumu kaynakta '
-        'yazmıyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ozet: '1543–1557 arasında yapılan, adını tabaklardan alan ve bugün de çalışan hamam.',
+    hikaye: 'Hamam 1543–1557 yılları arasında yapıldı ve adını onu kullanan deri tabaklarından aldı. Bugün de hamam olarak çalışır. Soğukluk ve sıcaklık bölümlerinin kubbeleri dört kollu, ılıklığınki dikdörtgendir; sıcaklıkta dört eyvan vardır. Suyla temas eden yüzeylerinde yosun izleri görülür.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); İ. Ay, Ş. Ergin, M. Dal, "Gaziantep Taş Hamamlarındaki Alterasyonların Analizi", Yakın Mimarlık Dergisi (2025)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -1449,10 +1445,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.063260473, 37.384405211),
     ozet: '19. yüzyıl sonu, çift avlulu han; cephesi 1985\'te yeniden yapıldı.',
-    hikaye:
-        '19. yüzyılın sonunda yapılan, iki avlulu bir han. Cephesi 1985\'te '
-        'yeniden yapıldı.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Kitabesi olmadığı ve eski kaynaklarda adı geçmediği için hanı kimin, ne zaman yaptırdığı bilinmiyor; 19. yüzyılın sonu ile 20. yüzyılın başı arasında yapıldığı düşünülür. Alaüddevle Sokağı\'nda, iki avlulu, iki katlı ve düzensiz planlı bir handır. Tamamen beyaz kesme taştan, sade bir yapıdır; süs yalnızca pencere kemerlerinde ve merdivende görülür. Birinci avlunun ortasında bir havuz vardır. Vakıflar 1985\'te hanı onarırken sokağa bakan eski ön cephe yıkıldı ve yerine yandaki binalara uyan iki katlı yeni bir cephe yapıldı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Alper Altın, Gaziantep Türk İslam Mimarisi (Palet Yayınları, 2025)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1827,10 +1821,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Yapanı ve tarihi bilinmiyor, 1741 onarım, 1822 yeniden yapım; '
         'büyük kısmı kullanılamaz.',
-    hikaye:
-        'Yapanı ve yapım tarihi bilinmiyor. 1741\'de onarıldığı, 1822\'de '
-        'yeniden yapıldığı kayıtlı.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Hanın ne zaman ve kimin tarafından yapıldığı bilinmiyor; eldeki belgeler onun Osmanlı öncesinden, Memlük ya da Eyyubi döneminden kalmış olabileceğini düşündürür. 1719 tarihli Hüseyin Paşa vakfiyesi, Seyyid Ali\'nin yaptırdığı bir "Han-ı Sebil"den söz eder. Han 1741\'de Emir Ali tarafından onarıldı; 1791 yangınından sonra 1822\'de Hacı Arif Efendi tarafından yeniden yaptırıldı. Sirkeci, Sebil, Seyyid Ali ve Çekirdekçi Hanı adlarıyla da anılır. Eğimli arazide düzensiz planlı, tek avlulu, iki katlı bir yolcu hanıdır; eski kayıtlarda üç büyük mağara, bir havuz, on iki dükkân ve bir ev sayılır. Bugün oldukça harap durumdadır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Alper Altın, Gaziantep Türk İslam Mimarisi (Palet Yayınları, 2025)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1863,9 +1855,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Yüzükçü Hanı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0636902, 37.3851051),
-    ozet: '18. yüzyıl hanı; kitabeli taç kapısı var, başka bilgi yok.',
-    hikaye: '18. yüzyıldan kalma bir han. Kitabeli bir taç kapısı var.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ozet:
+        'Kapısındaki kitabeye göre 1800–1801\'de yapılan iki katlı yolcu hanı.',
+    hikaye: 'Ana kapının üstündeki tek satırlık kitabe "Sene 1215" der; bu, 1800–1801 yılına denk gelir. Hanı kimin yaptırdığı bilinmiyor. Yol ve arsa yüzünden düzensiz planlı, tek avlulu, iki katlı bir Osmanlı yolcu hanıdır: alt katta depolar, eyvanlar, bir kuyu ve kayaya oyulmuş iki bölmeli bir ahır, üst katta ahşap ayaklı yedi gözlü bir revakın arkasında dokuz yolcu odası vardır. Duvarları sarımsı kesme taştır; tek süsü, siyah ve sarı taşların sırayla dizildiği ana kapıdır. Bugün bakımsız durumdadır, alt kattaki birkaç oda dükkân ve depo olarak kullanılır.',
+    kaynak: 'Mehmet Özkarcı, "Gaziantep\'de Dört Han" (Fatih Sultan Mehmet Vakıf Üniversitesi açık arşivi)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1880,11 +1873,9 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Naib Hamamı',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0676498, 37.3834),
-    ozet: '16. yüzyılın başı; kullanım durumu yazmıyor.',
-    hikaye:
-        '16. yüzyılın başında yapılan bir hamam. Bugünkü kullanım durumu '
-        'kaynakta yazmıyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ozet: '16. yüzyıldan kalma, bugün de hamam olarak çalışan bir taş hamam.',
+    hikaye: '16. yüzyılın başında yapılan Naib Hamamı, Gaziantep\'in hâlâ hamam olarak kullanılan taş hamamlarındandır. Soğukluk bölümünün kubbesi dört kollu, ılıklığınki dikdörtgen, sıcaklığınki yıldız biçimlidir; sıcaklıkta altı eyvan vardır. Yakındaki Kumandan Çeşmesi\'nin suyu eskiden bu hamamın altındaki bir kaynaktan gelirdi. Suyla temas eden yüzeylerinde yosun izleri görülür.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); İ. Ay, Ş. Ergin, M. Dal, "Gaziantep Taş Hamamlarındaki Alterasyonların Analizi", Yakın Mimarlık Dergisi (2025)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -1922,7 +1913,7 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0655174, 37.3846359),
     ozet: '1900\'lerin başı, 2004 restorasyonu; bugünkü kullanımı yazmıyor.',
-    hikaye: '1900\'lerin başında yapılan bir han. 2004\'te restore edildi.',
+    hikaye: 'İnceoğlu Hanı ve Elbeyli Hanı adlarıyla da bilinen hanın yapım tarihi kesin değil; 1900\'lerin başında yapıldığı düşünülür. İki katlı, tek avlulu bir handır, ama avlusu klasik Osmanlı hanlarından farklı olarak dört yandan değil yalnızca güneyden ve kuzeyden çevrilidir. Güney kanatta avluya açılan on beş oda, kuzey kanadın altında caddeye açılan dükkânlar, üstünde bir revakın arkasında yolcu odaları vardır. Ahırı, üç sıra hâlinde dizilmiş 32 çapraz tonozlu bölmeden oluşur. Duvarlarında Gaziantep Savunması\'ndan kalma kurşun izleri görülür.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
