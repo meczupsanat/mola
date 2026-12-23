@@ -206,6 +206,26 @@ def gaziantep_sehir_tiyatrosu(bugun):
     return sahneler
 
 
+ONCEKI = "https://raw.githubusercontent.com/meczupsanat/mola/gosteriler/gosteriler.json"
+
+
+def onceki_sahneler(onek):
+    """O sabah cevap vermeyen kaynağın dünkü programını korur (geçmiş günler düşer)."""
+    try:
+        eski = json.loads(getir(ONCEKI)).get("sahneler", {})
+    except Exception as h:
+        print("önceki program alınamadı:", h)
+        return {}
+    bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date().isoformat()
+    sonuc = {}
+    for k, v in eski.items():
+        if k.startswith(onek):
+            v["gosteriler"] = [g for g in v.get("gosteriler", []) if g.get("tarih", "") >= bugun]
+            sonuc[k] = v
+    print("önceki gün korundu:", onek, len(sonuc))
+    return sonuc
+
+
 def main():
     os.makedirs(os.path.join(CIKTI, "ham"), exist_ok=True)
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
@@ -236,10 +256,12 @@ def main():
         sahneler.update(devlet_tiyatrolari(bugun))
     except Exception as h:
         print("Devlet Tiyatroları alınamadı:", h)
+        sahneler.update(onceki_sahneler("dt-"))
     try:
         sahneler.update(gaziantep_sehir_tiyatrosu(bugun))
     except Exception as h:
         print("Gaziantep Şehir Tiyatrosu alınamadı:", h)
+        sahneler.update(onceki_sahneler("gbb-"))
     json.dump({
         "guncellendi": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "kaynak": "İBB Şehir Tiyatroları (sehirtiyatrolari.ibb.istanbul)",  # dt- sahneleri kendi kaynağını taşır
