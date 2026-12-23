@@ -31,6 +31,7 @@ import '../harita/pin_resmi.dart';
 import '../durum/puan_esitleyici.dart';
 import '../durum/ziyaret_sayaci.dart';
 import '../durum/degerlendirmeler.dart';
+import '../servis/gosteriler.dart';
 import '../model/ziyaretci_puani.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
@@ -612,6 +613,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _puanlar.addListener(_listelerDegisti);
     puanGidisleri.addListener(_listelerDegisti);
     unawaited(puanGidisleriniYenile());
+    gosteriProgrami.addListener(_listelerDegisti);
+    unawaited(gosteriPrograminiYenile());
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
       // Bildirimdeki "sus" düğmesine arka planda basıldıysa okunur.
       unawaited(_susma.yenile());
@@ -620,6 +623,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _tasarrufGuncelle();
       _havaKontrol();
       unawaited(puanGidisleriniYenile());
+      unawaited(gosteriPrograminiYenile());
     });
     if (widget.karsilama == null) _karsilama.yukle();
     unawaited(_susma.yenile());
@@ -2828,6 +2832,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ..dispose();
     _puanlar.removeListener(_listelerDegisti);
     puanGidisleri.removeListener(_listelerDegisti);
+    gosteriProgrami.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();

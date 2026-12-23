@@ -6,6 +6,7 @@ import '../durum/listelerim.dart';
 import '../model/calisma_saatleri.dart';
 import '../model/mekan.dart';
 import '../model/sakin_saatler.dart';
+import '../servis/gosteriler.dart';
 import '../servis/saat.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
@@ -516,6 +517,52 @@ class ZiyaretBilgisi extends StatelessWidget {
   final bool eksikGoster;
   final Mekan mekan;
 
+  /// Sahnenin o akşamki ya da sıradaki gösterisi (resmî programdan).
+  List<Widget> _gosteriSatirlari(
+    Widget Function(IconData, String) satir,
+    TextStyle? kucuk,
+  ) {
+    final program = gosteriProgrami.value;
+    final g = yerinGosterileri(mekan.id, program, uygulamaSaati());
+    if (g.isEmpty) return const [];
+    final simdi = uygulamaSaati();
+    final ilk = g.first;
+    String saat(DateTime t) =>
+        '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+    final bugun =
+        ilk.zaman.year == simdi.year &&
+        ilk.zaman.month == simdi.month &&
+        ilk.zaman.day == simdi.day;
+    final bugunkuler = [
+      for (final x in g)
+        if (x.zaman.year == simdi.year &&
+            x.zaman.month == simdi.month &&
+            x.zaman.day == simdi.day)
+          x,
+    ];
+    final String yazi;
+    if (bugun) {
+      final saatler = bugunkuler.map((x) => saat(x.zaman)).join(', ');
+      final tukendi = bugunkuler.every((x) => x.tukendi);
+      yazi = dil(
+        'Bugün: ${ilk.oyun}, $saatler${tukendi ? ' (biletler tükendi)' : ''}',
+        'Today: ${ilk.oyun}, $saatler${tukendi ? ' (sold out)' : ''}',
+      );
+    } else {
+      yazi = dil(
+        'Sıradaki gösteri: ${ilk.zaman.day} ${_ayTr[ilk.zaman.month - 1]} ${saat(ilk.zaman)}, ${ilk.oyun}',
+        'Next show: ${_ayEn[ilk.zaman.month - 1]} ${ilk.zaman.day}, ${saat(ilk.zaman)}, ${ilk.oyun}',
+      );
+    }
+    return [
+      Padding(
+        key: ValueKey('gosteri-${mekan.id}'),
+        padding: EdgeInsets.zero,
+        child: satir(Icons.theater_comedy_outlined, yazi),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final kucuk = Theme.of(context).textTheme.bodySmall
@@ -590,6 +637,7 @@ class ZiyaretBilgisi extends StatelessWidget {
               'Hours: ${saatler.kaynak}, checked ${saatler.dogrulandi}',
             ),
           ),
+        ..._gosteriSatirlari(satir, kucuk),
         if (sakinlikTahmini(mekan, uygulamaSaati()) case final st?) ...[
           if (st.simdiTr != null)
             satir(Icons.groups, dil(st.simdiTr!, st.simdiEn ?? st.simdiTr!)),
@@ -643,3 +691,32 @@ class ZiyaretBilgisi extends StatelessWidget {
     );
   }
 }
+
+const _ayTr = [
+  'Ocak',
+  'Şubat',
+  'Mart',
+  'Nisan',
+  'Mayıs',
+  'Haziran',
+  'Temmuz',
+  'Ağustos',
+  'Eylül',
+  'Ekim',
+  'Kasım',
+  'Aralık',
+];
+const _ayEn = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];

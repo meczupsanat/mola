@@ -70,7 +70,7 @@ def sahne_coz(slug, sayfa, bugun):
         gosteriler.append({
             "tarih": tarih.isoformat(),
             "saat": m.group(3).replace(".", ":"),
-            "oyun": re.sub(r"\s*-\s*İBB\s*$", "", son_oyun),
+            "oyun": re.sub(r"[\s-]*(İBB|ibb|IBB)\s*$", "", son_oyun).strip(),
             "tukendi": bool(re.search(r"tükendi", cevre, re.I)),
         })
     return gosteriler
@@ -91,8 +91,8 @@ def main():
             print("alınamadı:", slug, h)
             continue
         open(os.path.join(CIKTI, "ham", f"{slug}.html"), "w").write(sayfa)
-        ad_m = re.search(r"<h1[^>]*>(.*?)</h1>", sayfa, re.S)
-        ad = html.unescape(re.sub(r"<[^>]+>|\s+", " ", ad_m.group(1))).strip() if ad_m else slug
+        ad_m = re.search(r"<title>(.*?)</title>", sayfa, re.S)
+        ad = html.unescape(ad_m.group(1)).split(" - ")[0].strip() if ad_m else slug
         g = [x for x in sahne_coz(slug, sayfa, bugun) if x["tarih"] >= bugun.isoformat()]
         g.sort(key=lambda x: (x["tarih"], x["saat"]))
         sahneler[slug] = {"ad": ad, "adres": f"{KOK}/sahne/{slug}", "gosteriler": g[:40]}
