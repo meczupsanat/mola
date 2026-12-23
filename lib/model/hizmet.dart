@@ -30,6 +30,7 @@ class HizmetNoktasi {
     this.kaynak,
     this.tarif,
     this.not,
+    this.kurum,
   });
 
   final String id;
@@ -67,6 +68,9 @@ class HizmetNoktasi {
   /// Pencerede gösterilecek not (ör. konumun yaklaşık olduğu), Türkçe ve
   /// İngilizce.
   final (String, String)? not;
+
+  /// Kaynağın yazdığı sorumlu kurum (ör. "Beşiktaş Belediyesi").
+  final String? kurum;
 
   String get gorunenAd {
     if (ad.isNotEmpty) return ad;
@@ -111,6 +115,7 @@ class HizmetNoktasi {
       saat == '24/7'
           ? dil('Her zaman açık', 'Open 24 hours')
           : dil('Saatler: $saat', 'Hours: $saat'),
+    if (kurum != null) dil('Sorumlu kurum: $kurum', 'Responsible body: $kurum'),
     if (not case (final tr, final en)) dil(tr, en),
     if (kaynak != null) dil('Kaynak: $kaynak', 'Source: $kaynak'),
   ];

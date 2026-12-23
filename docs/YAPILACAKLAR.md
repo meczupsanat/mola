@@ -52,8 +52,14 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     (Müslüm'ün derlediği belediye duyuruları, 23 Aralık). Konum tarif edilen
     yerin OSM konumu, pencerede "yaklaşık" notu var; "Şarj" çipi açıldı.
     Karataş Vakıfbank önü ve Karşıyaka Emniyet önü OSM'de bulunamadı.
-    İstanbul için en iyi kaynak "Engelsiz Şarj" uygulaması (İstanbul Valiliği
-    ve Açık Veri ve Teknoloji Derneği, 175 istasyon); verisi açıkta yok
+    İstanbul: 48 nokta eklendi (23 Aralık). Liste, Müslüm'ün "Engelsiz Şarj"
+    uygulamasından (İstanbul Valiliği, Açık Veri ve Teknoloji Derneği) aldığı
+    ekran görüntüleri; 76 istasyon, 72 nokta. Konumu OSM'de bulunan 48'i
+    girdi, yalnız sokak adı verenler (24) girmedi. Pencerede kaynak yerine
+    listedeki sorumlu kurum yazar (Müslüm'ün tercihi).
+    KURAL (uygulamanın kullanım koşulları, madde 1): bu verilerle yapılan
+    şeye erişim ücretli olamaz; şarj noktaları MOLA'da hep ücretsiz kalır.
+    Uygulamadaki toplam ~175; açık ve kapalı listeleri eksik olabilir
   - ✓ umumi tuvaletler: yalnız "Tuvalet" seçilince ve rota yakınında
   - ✓ rota kartında oturacak yer ve tuvalet sayısı
   - ✓ rota kartında basamak, Arnavut kaldırımı ve bozuk zemin (OpenRouteService; anahtar gelince çalışır)
