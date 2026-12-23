@@ -26,8 +26,9 @@ Son güncelleme: 23 Aralık 2026.
     Sepetçiler Kasrı, Alay Köşkü, Sarı Köşk, Mermer ve Ahır Köşkü (çoğu
     yalnız etkinlikte açılıyor), Abdülmecid Efendi Köşkü (sergi dönemleri),
     Rıdvan Çelikel ve Eczacılık (üniversite müzeleri), Doğançay, Eski Şark
-  - ○ Kalan ücretler: Gaziantep belediye müzeleri (resmî tarife bulunamadı),
-    Mersin Deniz Müzesi (resmî site robot doğrulaması istiyor)
+  - ✓ Mersin Deniz Müzesi: yetişkin 90 TL (turkishmuseums.com, 23 Aralık)
+  - ○ Kalan ücretler: Gaziantep belediye müzeleri (resmî tarife hâlâ yok).
+    Doğançay ve Rıdvan Çelikel'in resmî saati bulunamadı.
 - ✓ Gaziantep kontrolü (Müslüm: "Başlasın"), 23 Aralık: OpenStreetMap
   görüntülerindeki yerlerden Millet Hanı, Gümrük Hanı, Devr-i Alem, Sinagog,
   Şirvani, Alaüddevle, İmam Çağdaş, Ciğerci Mustafa, Yesemek zaten vardı.
@@ -115,7 +116,8 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   - ○ Kaynağı bulunamayan 4 yer: İhsan Bey Camii, Pürsefa ve Yemiş hanları,
     Hz. Yuşa Türbesi
   - ◐ Gaziantep'te kısa hikâyeler: 7'si uzatıldı (Yüzükçü, Büdeyri, Emir Ali,
-    Anadolu hanları; Naib, Tabak, Hüseyin Paşa hamamları). Yaklaşık 46 yer kaldı.
+    Anadolu hanları; Naib, Tabak, Hüseyin Paşa hamamları); 23 Aralık akşamı
+    Gaziantep Garı ve Amerikan Hastanesi. Yaklaşık 44 yer kaldı.
   - ○ 1 Nisan 2027: Bakanlık müze ücretleri değişiyor (yabancı tarifesi avro);
     Ayasofya Tarih ve Deneyim Müzesi 1 Ocak 2027. Müzekart+ 1 Aralık 2026'dan
     beri 300 TL.

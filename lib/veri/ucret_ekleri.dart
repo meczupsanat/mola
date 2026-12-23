@@ -5,6 +5,12 @@
 
 /// Yerin kimliği: (Türkçe, İngilizce) ücret yazısı.
 const Map<String, (String, String)> ucretEkleri = {
+  'mersin-deniz-muzesi': (
+    'Yetişkin 90 TL. 65 yaş üstü T.C. vatandaşı ve bazı ziyaretçi grupları '
+        'ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 90 TL. Free for Turkish citizens aged 65 and over and some other '
+        'visitor groups. (turkishmuseums.com, December 2026)',
+  ),
   'osm-n554083364': (
     'Tam 450 TL, indirimli (öğretmen, 65 yaş üstü, 18 yaş üstü öğrenci) '
         '330 TL, öğrenci 225 TL. Salı günleri, 12 yaş ve altı ile engelli '

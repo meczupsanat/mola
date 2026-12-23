@@ -797,13 +797,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '1879\'da kurulan, bugün de hastane olarak çalışan şehrin ilk modern '
         'hastanelerinden biri.',
-    hikaye:
-        '1848\'de Antep\'e yerleşen Dr. Azariah Smith\'in Yale\'deki sınıf '
-        'arkadaşlarının bağışlarıyla 1879\'da kuruldu; ilk adı Dr. Azariah '
-        'Smith Anma Hastanesi\'ydi. Bugün acil servisin ve yönetimin '
-        'bulunduğu bina 1905\'te yapıldı. Hastane tarihî dokusu korunarak '
-        'bugün de hizmet veriyor.',
-    kaynak: 'doktorsitesi.com; DergiPark',
+    hikaye: '1848\'de Antep\'e yerleşen Dr. Azariah Smith\'in Yale\'deki sınıf arkadaşları, onun anısına bir hastane kurmak için bağış topladı. Amerikan Board misyonerlerinin yaptırdığı Azariah Smith Anma Hastanesi\'nin yapımı 1879\'da başladı, 1880\'de bitti. Hastane 1884\'te 10 yatakla hasta kabul etmeye başladı; sonra eklenen kadın ve çocuk koğuşlarıyla yatak sayısı 42\'ye çıktı. Merkezî Türkiye Koleji\'nin tıp bölümünün uygulama hastanesiydi. Din, ırk ya da cinsiyet ayrımı yapmadan Türk, Ermeni, Kürt, Arap, Rum ve Yahudi hastalara bakıldı. Bugün acil servisin ve yönetimin bulunduğu bina 1905\'te yapıldı. Hastane tarihî dokusu korunarak bugün de Gaziantep Amerikan Hastanesi adıyla hizmet veriyor.',
+    kaynak: 'Faruk Taşkın ve Metin Aksoy, "Antep Amerikan Hastanesi ve Bölge Halkı Üzerindeki Etkisi (1880-1920)", Turkish Studies, 2015; doktorsitesi.com',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -2054,8 +2049,8 @@ final List<Mekan> gaziantepEkleri = [
     adres: 'Şehitkamil',
     ozet:
         'Cumhuriyet\'in ilk yıllarının mimarisinden, şehrin tarihî tren garı.',
-    hikaye: '20. yüzyılda yapılmış gar binası, İkinci Ulusal Mimarlık Akımı\'nın ve Cumhuriyet döneminin modern mimari mirasının örneklerinden. Kültür Envanteri\'nin Cumhuriyet\'in 100 Yapısı listesinde yer alıyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: '1950\'lere kadar Gaziantep\'e en yakın tren istasyonu 55 kilometre ötedeki Narlı\'daydı; yolcular kalan yolu otobüs ya da otomobille, beş saate yakın sürede alırdı. 1938\'deki ulusal demiryolu planı Adana ile Urfa\'yı içine alıp Gaziantep\'i dışarıda bırakmıştı. Gar binasının yapımı 1951\'de başladı ve hat 27 Ekim 1953\'te Başbakan Adnan Menderes\'in katıldığı törenle açıldı. İlk günlerde şehre yalnız bir tren geliyordu ve trenin gelişi Antepliler için başlı başına bir olaydı. Binanın mimarı bilinmiyor; işe yüklenici Muammer Bozok başladı, inşaat mühendisi Şahap Sicimoğlu tamamladı ve yapı 1959\'da bitti. İkinci Ulusal Mimarlık Akımı\'nın sütunlu, anıtsal cephesine sahip; dışında keymıh taşı, içinde Gaziantep\'in beyaz havara taşı kullanıldı. Bekleme salonu iki katı birden kaplayan 8 metrelik bir yükseklikte ve tavanı, 1950\'ler için yeni bir teknik olan camla örtülü. Hat sonra Karkamış\'a uzatılıp eski Bağdat Demiryolu\'na bağlandı; bir dönem buradan Halep\'e ve Bağdat\'a trenler kalkardı. 2012\'de tramvay garın önüne geldi. Kültür Envanteri garı Cumhuriyet\'in 100 Yapısı arasında sayıyor.',
+    kaynak: 'Vikipedi (Gaziantep railway station, wikipedia.org); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,

@@ -202,7 +202,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'amerikan-hastanesi': MekanCevirisi(
     ozet: 'One of the city\'s first modern hospitals, founded in 1879 and still working as a hospital.',
-    hikaye: 'It was founded in 1879 with donations from the Yale classmates of Dr. Azariah Smith, who settled in Antep in 1848; its first name was the Dr. Azariah Smith Memorial Hospital. The building that now houses the emergency department and administration was built in 1905. The hospital still serves today, with its historic fabric preserved.',
+    hikaye: 'Dr. Azariah Smith settled in Antep in 1848, and after his death his Yale classmates raised donations to found a hospital in his memory. Built by American Board missionaries, the Azariah Smith Memorial Hospital was begun in 1879 and finished in 1880. It admitted its first patients in 1884 with 10 beds; later women\'s and children\'s wards brought it to 42. It was the teaching hospital of the medical department of Central Turkey College. It treated Turkish, Armenian, Kurdish, Arab, Greek and Jewish patients without regard to religion, race or sex. The building that now houses the emergency department and administration was built in 1905. The hospital still serves today, with its historic fabric preserved, as the Gaziantep American Hospital.',
     not: 'A working hospital; the historic building is seen from outside.',
   ),
   'ali-ihsan-gogus-muzesi': MekanCevirisi(
@@ -811,7 +811,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'gaziantep-gari': MekanCevirisi(
     ozet: 'The city\'s historic railway station, from the architecture of the early Republic.',
-    hikaye: 'The 20th-century station building is an example of the Second National Architecture Movement and of the Republic\'s modern architectural heritage. The Cultural Inventory includes it among the Republic\'s 100 Buildings.',
+    hikaye: 'Until the 1950s the nearest railway station to Gaziantep was at Narlı, 55 km away; travellers covered the rest by bus or car in about five hours. The 1938 national railway plan included Adana and Urfa but bypassed Gaziantep. Work on the station began in 1951, and the line opened on 27 October 1953 at a ceremony attended by Prime Minister Adnan Menderes. At first only one train arrived, and its arrival was an event for the city. The architect is not known; the contractor Muammer Bozok began the work, civil engineer Şahap Sicimoğlu finished it, and the building was completed in 1959. It has the monumental colonnaded façade of the Second National Architecture Movement, keymıh stone outside and Gaziantep\'s white havara stone inside. The main hall rises 8 metres through both floors under a glass ceiling, a new technique in the 1950s. The line was later extended to Karkamış to join the old Baghdad Railway, and trains once left here for Aleppo and Baghdad. The tram reached the station in 2012. The Cultural Inventory lists it among the Republic\'s 100 Buildings.',
   ),
   'gulhane-parki': MekanCevirisi(
     ozet: 'Istanbul\'s oldest public park, opened from Topkapı Palace\'s outer garden.',
