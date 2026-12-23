@@ -121,7 +121,13 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     Ömeriye, Ulu, Ahmet Çelebi, Ali Nacar, Şeyh Fethullah camileri, Şeyh
     Fethullah Hamamı, Mevlevihane (TDV İslâm Ansiklopedisi, Vakıflar Dergisi).
     Hışvahan, Medusa Cam, Atatürk Anı ve Arkeoloji müzeleri de uzatıldı.
-    Yaklaşık 31 yer kaldı. Google araması robot doğrulamasına takılıyor.
+    Sonra: Dülük Baba Tepesi, Mithras tapınağı, Onat Kutlar sahnesi, Hamam,
+    Panorama, Milli Mücadele, Oyun ve Oyuncak müzeleri, Tekke Çeşmesi, Şeker
+    Hanı, Hüseyin Paşa Camii, Şehitler Abidesi, Elektrik Fabrikası, Karanazar
+    Nezaretyan Konağı, Ahmet Çelebi Medresesi.
+    Yaklaşık 17 yer kaldı (çoğu küçük mescit, kastel ve okul binası; Kültür
+    Envanteri kaydı boş ya da sayfası açılmıyor). Google araması robot
+    doğrulamasına takılıyor.
   - ○ 1 Nisan 2027: Bakanlık müze ücretleri değişiyor (yabancı tarifesi avro);
     Ayasofya Tarih ve Deneyim Müzesi 1 Ocak 2027. Müzekart+ 1 Aralık 2026'dan
     beri 300 TL.

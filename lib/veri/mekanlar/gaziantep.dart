@@ -939,12 +939,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '1713 yapımı medrese; 1950\'lerden beri öğrenci yurdu olarak '
         'kullanılıyor.',
-    hikaye:
-        'Ahmet Çelebi Camii\'nin yanındaki medrese 1713\'te yapıldı. Üç yüz '
-        'yıl sonra hâlâ öğrencilere ev sahipliği yapıyor; 1950\'lerden beri '
-        'yurt olarak kullanıldığı için içi değişmiş olsa da avlu düzeni '
-        'okunur.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Ramazaniye Medresesi diye de bilinen yapı, Ahmet Çelebi Camii\'nin güney ve doğu cephelerine yaslanır. Kapısının üstündeki on beyitlik talik kitabeye göre 1713\'te, Şeyh Ramazan Efendi\'nin oğlu Ahmet Çelebi tarafından yaptırıldı; camiyi 1673\'te yaptıran da babası Şeyh Ramazan\'dı. Kitabe kurucuyu ve yapının güzelliğini över, okulun ilmi yaymak için kurulduğunu söyler; son beyitteki Ramazaniyye adı medresenin öbür adını verir. Vakfiyesine göre külliyede bir sıbyan mektebi, bir mutfak ve dükkânlar da vardı; dükkânlar bugün yok. L planlı medresenin öğrenci odaları avlunun güney ve doğu yanlarını çevirir. İlk hâlinde tek katlıydı; 20. yüzyılda üstüne betonarme bir kat eklendi, 1950\'lerde yurt olarak kullanılmaya başladı ve odaları değiştirildi. 1980\'lerde özgün girişi kaldırıldı, sonra daha içeride ve farklı biçimde yeniden yapıldı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com; Alper Altın, Gaziantep Türk İslam Mimarisi, 2025); H. Kâmil Biçici, Vakıflar Dergisi 34, 2010',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,

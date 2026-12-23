@@ -245,7 +245,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'ahmet-celebi-medresesi': MekanCevirisi(
     ozet: 'A madrasa built in 1713; it has been used as a student dormitory since the 1950s.',
-    hikaye: 'The madrasa next to the Ahmet Çelebi Mosque was built in 1713. Three hundred years later it still houses students; used as a dormitory since the 1950s, its interior has changed, but the courtyard plan can still be read.',
+    hikaye: 'Also known as the Ramazaniye Madrasa, the building leans against the south and east walls of the Ahmet Çelebi Mosque. According to the ten-couplet inscription in talik over its door it was built in 1713 by Ahmet Çelebi, son of Şeyh Ramazan Efendi; it was his father Şeyh Ramazan who built the mosque in 1673. The inscription praises the founder and the building and says the school was founded to spread learning; its last couplet gives the name Ramazaniyye. According to its endowment deed the complex also had a primary school room, a kitchen and shops; the shops are gone. The L-shaped madrasa has student cells along the south and east sides of its courtyard. It was originally single-storey; in the 20th century a concrete floor was added on top, in the 1950s it became a dormitory and its rooms were altered, and in the 1980s its original entrance was removed and later rebuilt further in, in a different form.',
     not: 'A student dormitory; you may need permission to go inside.',
   ),
   'balikli-mescidi-kutuphanesi': MekanCevirisi(
