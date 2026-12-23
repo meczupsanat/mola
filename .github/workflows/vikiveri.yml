@@ -1,0 +1,28 @@
+name: Vikiveri adayları
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/vikiveri/ara.py']
+
+permissions:
+  contents: write
+
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/vikiveri/ara.py
+      - name: Adayları vikiveri-aday dalına koy
+        run: |
+          cd tool/vikiveri/aday
+          git init -q -b vikiveri-aday
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Vikiveri adayları $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vikiveri-aday
