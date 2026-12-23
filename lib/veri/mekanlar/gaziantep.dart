@@ -720,10 +720,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.059498, 37.384758),
     ozet: '20. yüzyıldan kalma bir han.',
-    hikaye:
-        'Basmacı Hanı adıyla da bilinen 20. yüzyıl hanı. Kaynaklarda başka '
-        'bilgi yok.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Basmacı Hanı diye de bilinen Güven Han\'ın 19. yüzyılda yapıldığı düşünülüyor. İlk hâlinde yolcuların konakladığı bir handı: alt katta dükkânlar, depolar ve ahırlar, üst katta konaklama odaları vardı. Sonradan yapılan eklerle biçimi değişti; bugün dükkân ve depo olarak kullanılıyor.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Hanlar" (gaziantep.ktb.gov.tr)',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -1753,8 +1751,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0603523, 37.3864975),
     ozet: '17. yüzyıl hanı; sayfada başka bilgi yok.',
-    hikaye: '17. yüzyıldan kalma bir han. Kaynakta başka bilgi yok.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Hanın kitabesi ya da vakfiyesi günümüze ulaşmadı. 17. yüzyıl kadı sicillerinde adı geçtiği ve Evliya Çelebi 1648\'de şehri gezdiğinde onu andığı için 16. yüzyılın sonunda yapıldığı düşünülüyor. Tek avlulu, iki katlı bir handır: alt katta depolar, ahırlar ve dükkânlar, üst katta yolcu odaları vardı. Hanın kuzeybatı köşesinde şehrin ünlü kahvehanelerinden Yüksek Kahve bulunur.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Hanlar" (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,

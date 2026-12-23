@@ -198,7 +198,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'guven-han': MekanCevirisi(
     ozet: 'A 20th-century han.',
-    hikaye: 'A 20th-century han also known as the Basmacı Han. The sources give no further information.',
+    hikaye: 'Güven Han, also known as the Basmacı Han, is thought to date from the 19th century. It began as a travellers\' inn, with shops, storerooms and stables below and lodging rooms above. Later additions changed its form, and today it is used for shops and storage.',
   ),
   'amerikan-hastanesi': MekanCevirisi(
     ozet: 'One of the city\'s first modern hospitals, founded in 1879 and still working as a hospital.',
@@ -415,8 +415,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'tuz-hani': MekanCevirisi(
     ozet: 'A 17th-century han; the page gives no further information.',
-    hikaye:
-        'A han from the 17th century. The source gives no further information.',
+    hikaye: 'Neither the han\'s inscription nor its endowment deed survives. Because it appears in 17th-century court records and Evliya Çelebi mentions it on his visit in 1648, it is thought to date from the late 16th century. It is a two-storey han around a single courtyard: storerooms, stables and shops below, travellers\' rooms above. In its northwest corner is the Yüksek Kahve, one of the city\'s famous coffeehouses.',
   ),
   'yuzukcu-hani': MekanCevirisi(
     ozet: 'A two-storey travellers\' inn built in 1800–1801, according to the inscription over its gate.',
