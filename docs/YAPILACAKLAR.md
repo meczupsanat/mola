@@ -223,7 +223,6 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)
-- Akülü sandalye şarj noktaları: İstanbul için Engelsiz Şarj verisi (derneğe sorulabilir)
 - E-posta girişi (posta servisi gerekiyor)
 - Gerçek ses kayıtları
 - iPhone (Apple geliştirici hesabı)
