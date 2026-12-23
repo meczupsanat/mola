@@ -177,7 +177,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   kulesi, Kesik Köprü. Gaziantep bölgesi 65 km'ye genişledi.
   Girmeyenler: özel konutlar, Öztürkler ve Fayat Ağa konakları (özel mülk),
   Belören kilise kalıntısı (yerinde görünür bir şey yok).
-  ○ Rumkale (Yavuzeli) MOLA'da yok; eklenecek
+  ✓ Rumkale eklendi (Vikipedi)
   ○ İstanbul için aynı tarama (Hrant Dink Vakfı haritası, Atlas Anatolia)
 
 ## 4. Konuşulacaklar

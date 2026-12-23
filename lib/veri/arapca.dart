@@ -1017,6 +1017,8 @@ const Map<String, String> arapcaOzetler = {
       'جسر حجري بستة أقواس فوق جدول مرزيمن قرب يافوزلي، لا يزال قيد الاستخدام.',
   'A surviving watchtower of those that guarded the Roman road from Doliche to Samosata.': 'أحد أبراج المراقبة الباقية التي كانت تحرس الطريق الروماني من دولوك إلى سميساط.',
   'A single-arched bridge on the Doliche to Samosata Roman road in Yavuzeli, with cart-wheel ruts in its stone.': 'جسر بقوس واحد على الطريق الروماني بين دولوك وسميساط في يافوزلي، وعلى حجارته آثار عجلات العربات.',
+  'A castle on the Euphrates that served for a century as the seat of the Armenian Catholicos.':
+      'قلعة على ضفة الفرات كانت لقرن من الزمن مقراً للكاثوليكوس الأرمني.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

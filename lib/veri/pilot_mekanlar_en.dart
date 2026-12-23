@@ -920,4 +920,9 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'About 1.7 km south-east of Yarımca, in the middle of fields, a single-arched Roman bridge crosses the Merzimen stream, the ancient Marsyas. Heritage board records also call it the Sultan Murat Bridge; it has no inscription. It stands on the Doliche to Samosata Roman road, dated to the 1st and 2nd centuries, and Yarımca may be the place marked "Aquae" on the Tabula Peutingeriana map of Roman roads. Its side walls have largely gone, but the main arch of about 6 metres still stands, and the stones on its back still show ruts worn by cart wheels.',
     not: 'Among fields, far from the village; the way there is unverified.',
   ),
+  'rumkale': MekanCevirisi(
+    ozet: 'A castle on the Euphrates that served for a century as the seat of the Armenian Catholicos.',
+    hikaye: 'Rumkale stands on a rocky height above the Euphrates, turned into a peninsula by the Birecik Dam reservoir. Its foundations go back to Byzantine times; it probably guarded the Byzantine frontier and a Roman road, and in the 5th and 6th centuries it housed a Syriac Orthodox bishopric. Between 1148 and 1150 the Armenian Catholicos Grigor III Pahlavuni bought the castle; his brother Nerses IV was elected Catholicos here in 1166. From 1203 to 1293 it was the seat of the Catholicos of the Armenian Church. A siege in 1280 failed; in 1292 the Mamluks took the castle after a long siege and renamed it Qal\'at al-Muslimin. It is reached by boat from Halfeti or from near Zeugma.',
+    not: 'Reached by boat; check before going whether landing is possible.',
+  ),
 };
