@@ -118,7 +118,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'ataturk-ani-muzesi': MekanCevirisi(
     ozet: 'A historic mansion in Bey Mahallesi where Atatürk is remembered to have stayed in 1933.',
-    hikaye: 'This stone mansion in Bey Mahallesi is remembered as the house where Atatürk stayed when he came to Gaziantep in 1933. Today it is the Atatürk Memorial Museum; the household items and the bed Atatürk used are on display.',
+    hikaye: 'This stone mansion in the Bey quarter is remembered as the house where Atatürk stayed when he came to Gaziantep in 1933. The museum consists of two buildings sharing a courtyard. The first holds a faithful copy of the room he stayed in, with original belongings such as the bed he used, a cup he drank from and books he read. The second houses the Atatürk Research Library and an oral history room on the Defence of Antep, with a film about the defence\'s heroes, objects used by the people of the time and hundreds of publications on the city\'s history.',
   ),
   'arkeoloji-muzesi': MekanCevirisi(
     ozet: 'The city\'s first museum, with a collection from the Palaeolithic to the Ottoman era.',
@@ -189,7 +189,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'medusa-cam-eserler-muzesi': MekanCevirisi(
     ozet: 'A private museum of ancient glass, opened as Turkey\'s first glass museum.',
-    hikaye: 'Born from a private collection, the museum opened to show glass works from ancient times and was presented as Turkey\'s first glass museum.',
+    hikaye: 'Füsun and Kamil İşsever, a couple from Gaziantep, collected ancient glass for fifteen years, then bought and restored an old Antep house near the castle and opened their collection there. The museum holds some 4,000 glass pieces, mostly Roman and Byzantine, more than 500 other objects, porcelain, old handmade quilts and covers, and many ancient coins. The couple present it as Turkey\'s first glass museum and Gaziantep\'s first private museum; they named it after Medusa of Greek mythology.',
     kapaliNedeni: 'Opened in 2008, the museum closed in 2019 for financial reasons (Wikipedia).',
   ),
   'huseyin-pasa-hamami': MekanCevirisi(

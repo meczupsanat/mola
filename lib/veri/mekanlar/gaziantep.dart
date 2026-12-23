@@ -351,11 +351,8 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.061493, 37.377186),
     ozet:
         'Bey Mahallesi\'nde, Atatürk\'ün 1933\'te kaldığı anılan tarihî konak.',
-    hikaye:
-        'Bey Mahallesi\'ndeki bu taş konak, Atatürk\'ün 1933\'te Gaziantep\'e '
-        'geldiğinde kaldığı ev olarak anılır. Bugün Atatürk Anı Müzesi\'dir; '
-        'evin eşyaları ve Atatürk\'ün kullandığı karyola sergilenir.',
-    kaynak: 'Kültür Envanteri; OpenStreetMap (Mapcarta); Wanderlog',
+    hikaye: 'Bey Mahallesi\'ndeki bu taş konak, Atatürk\'ün 1933\'te Gaziantep\'e geldiğinde kaldığı ev olarak anılır. Müze, ortak bir avluyu paylaşan iki yapıdan oluşur. Birincisinde Atatürk\'ün ziyaretinde kaldığı odanın aslına uygun bir kopyası var; içinde onun kullandığı karyola, su içtiği bir fincan ve okuduğu kitaplar gibi özgün eşyaları duruyor. İkinci yapıda Atatürk Araştırma Kütüphanesi ve Antep Savunması üzerine bir sözlü tarih odası bulunur; savunmanın kahramanlarını anlatan bir film, dönemin halkının kullandığı eşyalar ve şehrin tarihi üzerine yüzlerce yayın sergilenir.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); Kültür Envanteri; Wanderlog',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -712,11 +709,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Türkiye\'nin ilk cam müzesi olarak açılan, antik cam eserleri '
         'sergileyen özel müze.',
-    hikaye:
-        'Özel bir koleksiyondan doğan müze, antik çağlardan kalma cam '
-        'eserleri sergilemek için açıldı ve Türkiye\'nin ilk cam müzesi '
-        'olarak tanıtıldı.',
-    kaynak: 'Hürriyet Daily News; Wanderlog',
+    hikaye: 'Gaziantepli Füsun ve Kamil İşsever çifti on beş yıl boyunca antik cam topladı, sonra kalenin yakınındaki eski bir Antep evini satın alıp onarttı ve koleksiyonu burada açtı. Müzede çoğu Roma ve Bizans dönemine ait yaklaşık 4 bin cam eser, 500\'ü aşkın başka eser, porselenler, el işi eski yorgan ve örtüler ile çok sayıda antik sikke var. Çift, müzeyi Türkiye\'nin ilk cam müzesi ve Gaziantep\'in ilk özel müzesi olarak tanıtıyor; adını Yunan mitolojisindeki Medusa\'dan aldılar.',
+    kaynak: 'Anadolu Ajansı, Hürriyet Daily News üzerinden ("Antique glass pieces on display in Gaziantep\'s private museum", 6 Aralık 2013); Wanderlog',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
