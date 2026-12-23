@@ -138,8 +138,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'The museum occupies a historic twelve-room building on Şehitler Street in Ulucanlar and the caves beneath it. It tells the story of Antep\'s resistance in the War of Independence through documents in chronological order. Beside British and French weapons it displays the pistols, hunting rifles, swords, daggers, cleavers, axes and shovels the people fought with. In the caves, scenes come alive with light and sound; one recreates a soap workshop with a multi-dimensional light show. The last cave is a temporary exhibition space and leads to an exit onto İhsan Bey Kasteli street. The neighbouring buildings hold a museum workshop, a library and meeting rooms.',
   ),
   'bayazhan-kent-muzesi': MekanCevirisi(
-    ozet: 'Built as a han in 1909, it has told the city\'s story as its city museum since 2009.',
-    hikaye: 'Bayaz Ahmet Efendi had this building raised as a han in 1909; it is said to be inspired by Aleppo architecture. For a time it was used as a tobacco depot. Since 2009 it has been the Gaziantep City Museum, telling the city\'s cultural and social life since the Republic. Inside the han there is also a restaurant serving Antep cuisine and a hotel.',
+    ozet: 'A building raised in 1909 by the tobacco merchant Bayaz Ahmet Efendi, the city museum since 2009.',
+    hikaye: 'The tobacco merchant Bayaz Ahmet Efendi had this building raised in 1909; for a time it was used as a tobacco depot. Since 2009 it has been the Gaziantep City Museum, covering the city\'s history, sights, nature, economy, handcrafts and cuisine. The building also has a restaurant serving Antep dishes, a café and handcraft shops.',
     not: 'The city museum section is shown as temporarily closed on maps; the restaurant in the han is open.',
     ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
   ),
@@ -170,8 +170,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     not: 'Under restoration; affected by the earthquake of 6 February 2023.',
   ),
   'imam-cagdas': MekanCevirisi(
-    ozet: 'A restaurant on Uzun Çarşı making kebab and baklava since 1887.',
-    hikaye: 'İmam Çağdaş opened in 1887 as Hacı Hüseyin Efendi\'s shop and moved to Uzun Çarşı in 1898; its founder\'s roots are said to reach back to Aleppo. It is known for alinazik, aubergine kebab and its baklava.',
+    ozet: 'A restaurant in the bazaar making baklava and kebab since 1887.',
+    hikaye: 'İmam Çağdaş has been open since 1887 in the old bazaar. Its syrupy baklava is the most praised dish; alinazik, lahmacun and vegetable kebab also stand out.',
   ),
   'firik-by-acioglu': MekanCevirisi(
     ozet: 'Gaziantep\'s first Michelin-starred restaurant, in a stone mansion over 130 years old in Bey Mahallesi.',
@@ -206,8 +206,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     not: 'A working hospital; the historic building is seen from outside.',
   ),
   'ali-ihsan-gogus-muzesi': MekanCevirisi(
-    ozet: 'A museum named after Ali İhsan Göğüş, Turkey\'s first Minister of Tourism, in a restored house in Bey Mahallesi.',
-    hikaye: 'The museum shows the belongings, documents and photographs of Ali İhsan Göğüş, Turkey\'s first Minister of Tourism; the Gaziantep Research Centre is also here. It is in one of the restored houses of Bey Mahallesi, and the café upstairs looks out over the city.',
+    ozet: 'A museum and research centre with the books and belongings of Ali İhsan Göğüş, Turkey\'s first Minister of Tourism.',
+    hikaye: 'Ali İhsan Göğüş, from Gaziantep, was Turkey\'s first Minister of Tourism. The museum shows his library and personal belongings, and the Gaziantep Research Centre is on the second floor. The café on the third floor looks out over traditional Antep houses.',
   ),
   'bey-mahallesi': MekanCevirisi(
     ozet: 'One of Antep\'s historic neighbourhoods, with stone mansions, narrow streets and museums.',
@@ -286,25 +286,25 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     not: 'Closed on Sundays.',
   ),
   'kadir-usta': MekanCevirisi(
-    ozet: 'A tradesmen\'s restaurant in Eyüpoğlu cooking lahmacun and kebab from early morning.',
-    hikaye: 'The restaurant on Eblehan Street opens at six in the morning; with its lahmacun, küşleme and alinazik it is one of the neighbourhood\'s favourite places.',
+    ozet: 'A tradesmen\'s restaurant in Eyüpoğlu making lahmacun and kebab.',
+    hikaye: 'A tradesmen\'s restaurant on Eblehan Street in Eyüpoğlu making lahmacun and kebab.',
   ),
   'citir-lahmacun': MekanCevirisi(
-    ozet: 'A small place in Bey Mahallesi that makes only lahmacun.',
-    hikaye: 'There is one thing on the menu: thin Antep-style lahmacun. It is eaten with yoghurt and roasted aubergine.',
+    ozet: 'A small place in Bey Mahallesi making Antep-style lahmacun.',
+    hikaye: 'A small place in Bey Mahallesi making thin Antep-style lahmacun.',
   ),
   'yener-usta': MekanCevirisi(
     ozet: 'A restaurant in Derekenarı at the foot of the castle, known for its kelle paça and lamb kulbastı.',
-    hikaye: 'Open day and night on Derekenarı Street in the old city, the restaurant is known for its kelle paça soup and generous portions of lamb kulbastı (grilled cutlet).',
+    hikaye: 'A restaurant on Derekenarı Street in the old city making kelle paça soup and lamb kulbastı (grilled cutlet).',
   ),
   'lokus-ciger': MekanCevirisi(
     ozet: 'A liver kebab shop in Derekenarı making Antep-style liver kebab.',
-    hikaye: 'A stop on the row of liver kebab shops at the foot of the castle. It keeps up Antep\'s tradition of eating liver kebab from the morning on.',
+    hikaye: 'A liver kebab shop in Derekenarı, at the foot of the castle, making Antep-style liver kebab.',
     not: 'Closed on Mondays.',
   ),
   'cigerci-mustafa-kalealti': MekanCevirisi(
     ozet: 'A restaurant below the castle, in the Eminoğlu Mansion, making liver and other kebabs.',
-    hikaye: 'Serving in the historic Eminoğlu Mansion in Seferpaşa, the restaurant is known for its liver kebab; it also makes katmer and lahmacun.',
+    hikaye: 'A restaurant in the Eminoğlu Mansion below the castle in Seferpaşa making liver kebab; it also makes katmer and lahmacun.',
   ),
   'mutfak-sanatlari-merkezi': MekanCevirisi(
     ozet: 'The Metropolitan Municipality\'s culinary centre keeping nearly forgotten Antep dishes alive.',
@@ -344,8 +344,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'An Armenian church from the 18th century. Today it is used as the Ömer Ersoy Cultural Centre.',
   ),
   'devr-i-alem-para-muzesi': MekanCevirisi(
-    ozet: 'A private collection that includes coins from the Roman period; a new museum.',
-    hikaye: 'A private collection that includes coins from the Roman period. A recently opened museum.',
+    ozet: 'A museum in a collector\'s home showing tonnes of banknotes and coins.',
+    hikaye: 'The Gaziantep collector Esat Kaplan began collecting money in the Netherlands and carried on after returning to Turkey. Over more than thirty years he gathered tonnes of banknotes and coins from many countries and periods, most of them brought to him by airline pilots. In 2018 the collection weighed about 3 tonnes; later reports say it reached 4 tonnes from 200 countries. The museum is in his own house, which has 18 rooms, two fireplaces and two fountains.',
   ),
   'kaleoglu-magarasi': MekanCevirisi(
     ozet: 'An old quarry about 500 years old at the foot of the castle; today a cool café serving menengiç coffee.',
@@ -401,12 +401,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Traditional Antep houses lined up along a cobbled street. The sources give no detailed history.',
   ),
   'metanet-lokantasi': MekanCevirisi(
-    ozet: 'Open since 1975; one of the places that made beyran known across the country.',
-    hikaye: 'A restaurant open since 1975. It is remembered as one of the places that made beyran known nationwide.',
+    ozet: 'A Gaziantep restaurant that guidebooks recommend for beyran.',
+    hikaye: 'Beyran is a lamb and rice soup turned deep red with plenty of pepper flakes, eaten in Gaziantep for breakfast and lunch. Metanet is among the places guidebooks recommend for trying it.',
   ),
   'katmerci-zekeriya-usta': MekanCevirisi(
-    ozet: 'Famous for its katmer; its founding year is unclear in the sources.',
-    hikaye: 'A shop known for its katmer. Its founding year is unclear in the sources.',
+    ozet: 'A shop known for its katmer filled with pistachio and kaymak.',
+    hikaye: 'Katmer is like a large folded pancake; here it is filled with crushed Antep pistachio and kaymak (clotted cream). Fodor\'s calls the shop something of a local institution. The sources give no founding year.',
   ),
   'emir-ali-hani': MekanCevirisi(
     ozet: 'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.',
@@ -559,11 +559,11 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'mersin-deniz-muzesi': MekanCevirisi(
     ozet:
         'Turkey\'s fourth naval museum, right next to the Archaeology Museum.',
-    hikaye: 'Building began on 16 September 2009 and the museum opened on 14 July 2011. It is Turkey\'s fourth naval museum. Inside are portraits of admirals and sections on the ships Hamidiye, Yavuz and Nusret.',
+    hikaye: 'Building began on 16 September 2009 and the museum opened on 14 July 2011. It is Turkey\'s fourth naval museum. The main hall has portraits of Çaka Bey, Umur Bey, Piri Reis and Cezayirli Gazi Hasan Pasha, and in the interactive hall visitors can watch films about the ships Hamidiye, Yavuz and Nusret.',
   ),
   'yumuktepe-hoyugu': MekanCevirisi(
     ozet: 'A mound inside the city, settled from the Neolithic to Byzantine times.',
-    hikaye: 'Yumuktepe is a mound settled layer upon layer from the Neolithic to Byzantine and medieval times. John Garstang made the first excavations in 1936-1938; later Veli Sevin and Isabella Caneva continued them. The top looks out over the city.',
+    hikaye: 'Yumuktepe is a mound settled layer upon layer from the Neolithic to Byzantine and medieval times. John Garstang made the first excavations in 1936-1938; later Veli Sevin and Isabella Caneva continued them. Outside the city in 1936, the mound is now surrounded by the buildings of Toroslar.',
   ),
   'mersin-ataturk-evi': MekanCevirisi(
     ucret: 'Free (muze.gov.tr).',
@@ -584,12 +584,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'The decision to build the church was taken in 1853; Sultan Abdülmecid\'s decree is dated 18 September 1855. Capuchin friars run it. Today it is a co-cathedral of the Apostolic Vicariate of Anatolia.',
   ),
   'mersin-ortodoks-kilisesi': MekanCevirisi(
-    ozet: 'A church full of icons, known locally as the Arab Church.',
-    hikaye: 'A Greek Orthodox church dedicated to Saints Gabriel and Michael, known locally as the Arab Church. The present building dates from 1949. Inside are icons of Mary, Jesus, the apostles and saints; visitors ring the bell on the west side to enter.',
+    ozet: 'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.',
+    hikaye: 'The church was built in 1870, in the Ottoman period, by Christians who had moved to Mersin from Syria and Lebanon. Today it belongs to the Greek Orthodox Patriarchate of Antioch. An inscription dedicates it to the Archangel Michael; some sources also name Gabriel.',
   ),
   'mersin-opera': MekanCevirisi(
     ozet: 'An opera and ballet stage in the building opened as the Halkevi in 1946.',
-    hikaye: 'The building opened in 1946 as the Halkevi (People\'s House) and later became a cultural centre. Today Mersin State Opera and Ballet performs in its 638-seat hall; it is also a venue of the Mersin International Music Festival.',
+    hikaye: 'The Mersin Halkevi (People\'s House) was founded in 1933, and its present building opened on 29 October 1946, planned with a theatre, a concert hall, classrooms and workshops. When the Halkevleri closed in 1951, one wing became a cinema and the rest a library and a girls\' vocational school; for a while it also housed the Mersin Archaeological Museum. It passed to the Ministry of Culture in 1977. Today Mersin opera and ballet perform in its main hall, and most performances of the Mersin International Music Festival are held there.',
   ),
   'silivri-piri-mehmed-pasa-camii': MekanCevirisi(
     ozet: 'A mosque in the middle of Silivri, built by Grand Vizier Piri Mehmed Pasha in 1530-31.',
@@ -614,7 +614,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'florya-ataturk-deniz-kosku': MekanCevirisi(
     ozet: 'Atatürk\'s summer pavilion built over the sea.',
-    hikaye: 'The pavilion Atatürk used as his summer retreat is a museum today. It is on the Bakırköy shore, near the Florya stop of the Marmaray.',
+    hikaye: 'The pavilion was commissioned by the Istanbul municipality from the architect Seyfi Arkan and opened on 14 August 1935. It stands about 70 metres offshore on steel piles driven into the seabed and is joined to the beach by a wooden pier. Atatürk spent the summer of 1936 here, holding political and scientific meetings, and received King Edward VIII of Britain and Mrs Simpson. He last used it on 28 May 1938. It passed to the National Palaces in 1988 and became a museum after restoration; it holds the photo exhibition "Atatürk in Istanbul".',
     kapaliNedeni: 'Shown as temporarily closed on maps; no reason given.',
   ),
   'yedikule-hisari': MekanCevirisi(

@@ -130,9 +130,16 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.972592, 28.782644),
     ozet: 'Atatürk\'ün denizin üstüne kurulmuş yazlık köşkü.',
     hikaye:
-        'Atatürk\'ün yazlık dinlenme yeri olarak kullandığı köşk bugün '
-        'müzedir. Bakırköy kıyısında, Marmaray\'ın Florya durağına yakındır.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Köşk, İstanbul Belediyesi\'nin isteğiyle Mimar Seyfi Arkan\'a '
+        'yaptırıldı ve 14 Ağustos 1935\'te açıldı. Kıyıdan yaklaşık 70 metre '
+        'açıkta, deniz dibine çakılmış çelik kazıklar üstünde durur; karaya '
+        'ahşap bir iskeleyle bağlanır. Atatürk 1936 yazını burada geçirdi, '
+        'siyasi ve bilimsel toplantılar yaptı; İngiltere Kralı VIII. '
+        'Edward\'ı ve Bayan Simpson\'ı burada ağırladı. Köşkü son kez 28 '
+        'Mayıs 1938\'de kullandı. 1988\'de Millî Saraylar\'a devredildi, '
+        'onarımdan sonra müze oldu; içinde "İstanbul\'da Atatürk" fotoğraf '
+        'sergisi var.',
+    kaynak: 'Kültür ve Turizm Bakanlığı; Vikipedi (Florya Atatürk Deniz Köşkü)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -227,7 +234,8 @@ final List<Mekan> istanbulHattiMekanlari = [
         'İstanbul Büyükşehir Belediyesi onardı ve 19 Ağustos 2022\'de kitap '
         'kafe ve kütüphane olarak açtı.',
     kaynak:
-        'İBB Atatürk Kitaplığı (ataturkkitapligi.ibb.gov.tr); konum Wanderlog',
+        'İBB Atatürk Kitaplığı (ataturkkitapligi.ibb.gov.tr); konum Google '
+        'Haritalar',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,

@@ -322,7 +322,9 @@ final List<Mekan> gaziantepEkleri = [
         'Bey Mahallesi\'nde, 1700\'lerden 1990\'lara oyuncakları sergileyen '
         'müze.',
     hikaye: 'Müze 6 Nisan 2013\'te, şehrin en eski semtlerinden Bey Mahallesi\'nde belediyenin onardığı üç katlı tarihî bir yapıda açıldı. Gaziantep Kent Konseyi\'nin kurduğu müze, Türkiye\'de açılan dördüncü oyuncak müzesi; küratörü yazar Sunay Akın\'dır. 1700\'lerden 1990\'lara uzanan yaklaşık 600 el yapımı oyuncak, çizgi film kahramanlarından oyuncaklar ve bebek evleri sekiz galeride sergilenir. Yapının altındaki iki katlı mağara da müzenin parçasıdır.',
-    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); OpenStreetMap (Mapcarta); turkeyora.com; Wanderlog',
+    kaynak:
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); '
+        'OpenStreetMap (Mapcarta); turkeyora.com',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -339,7 +341,9 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Bey Mahallesi\'nde, Atatürk\'ün 1933\'te kaldığı anılan tarihî konak.',
     hikaye: 'Bey Mahallesi\'ndeki bu taş konak, Atatürk\'ün 1933\'te Gaziantep\'e geldiğinde kaldığı ev olarak anılır. Müze, ortak bir avluyu paylaşan iki yapıdan oluşur. Birincisinde Atatürk\'ün ziyaretinde kaldığı odanın aslına uygun bir kopyası var; içinde onun kullandığı karyola, su içtiği bir fincan ve okuduğu kitaplar gibi özgün eşyaları duruyor. İkinci yapıda Atatürk Araştırma Kütüphanesi ve Antep Savunması üzerine bir sözlü tarih odası bulunur; savunmanın kahramanlarını anlatan bir film, dönemin halkının kullandığı eşyalar ve şehrin tarihi üzerine yüzlerce yayın sergilenir.',
-    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); Kültür Envanteri; Wanderlog',
+    kaynak:
+        'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); '
+        'Kültür Envanteri',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -357,7 +361,9 @@ final List<Mekan> gaziantepEkleri = [
         'Paleolitik çağdan Osmanlı\'ya uzanan koleksiyonuyla şehrin ilk '
         'müzesi.',
     hikaye: 'Müzenin kuruluş çalışmaları 1944\'te Sabahat Göğüş\'ün öncülüğünde başladı; ilk buluntular Nuri Mehmet Paşa Camii\'nde toplandı. Bugünkü binası 1969\'da açıldı. Koleksiyon Paleolitik çağdan Osmanlı dönemine uzanır; eserler Dülük, Zincirli Höyük, Karkamış, Tilmen Höyük ve Yesemek gibi bölgenin önemli kazılarından gelir. Zemin katta tarih öncesinden Demir Çağı\'na, üst katlarda Hitit\'ten Bizans\'a uzanan eserler var. Müzenin simgesi, "dünyanın en eski gülücüğü" diye anılan küçük bir Neolitik pişmiş toprak yüz. Yesemek\'teki taş atölyesinden gelen yarım kalmış bazalt heykeller Geç Hitit ustalarının nasıl çalıştığını gösterir; bir mamut iskeleti de sergilenir. Müze yenilendikten sonra 18 Mayıs 2017\'de yeniden açıldı.',
-    kaynak: 'Anadolu Ajansı ("Dünyanın en eski gülücüğü Gaziantep Arkeoloji Müzesi\'nde sergilenecek"); Küre Ansiklopedi; turkeyora.com; Wanderlog',
+    kaynak:
+        'Anadolu Ajansı ("Dünyanın en eski gülücüğü Gaziantep Arkeoloji '
+        'Müzesi\'nde sergilenecek"); Küre Ansiklopedi; turkeyora.com',
     ucret:
         'T.C. vatandaşına 200 TL; 18 yaş altı ve 65 yaş üstü ücretsiz. '
         'Pazartesi kapalı. (Bakanlık müze sayfası, Aralık 2026)',
@@ -436,16 +442,16 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.muze,
     konum: LatLng(37.061746, 37.370799),
     ozet:
-        '1909\'da han olarak yapılan, 2009\'dan beri şehrin hikâyesini '
-        'anlatan kent müzesi.',
+        'Tütün tüccarı Bayaz Ahmet Efendi\'nin 1909\'da yaptırdığı, 2009\'dan '
+        'beri kent müzesi olan yapı.',
     hikaye:
-        'Bayaz Ahmet Efendi bu yapıyı 1909\'da han olarak yaptırdı; Halep '
-        'mimarisinden esinlendiği anlatılır. Bir dönem tütün deposu olarak '
-        'kullanıldı. 2009\'dan beri Gaziantep Kent Müzesi\'dir ve '
-        'Cumhuriyet\'ten bu yana şehrin kültürel ve toplumsal yaşamını '
-        'anlatır. Hanın içinde Antep mutfağı sunan bir lokanta ve otel de '
-        'var.',
-    kaynak: 'turkeyora.com; Wanderlog',
+        'Tütün tüccarı Bayaz Ahmet Efendi bu yapıyı 1909\'da yaptırdı; bir '
+        'dönem tütün deposu olarak kullanıldı. 2009\'dan beri Gaziantep Kent '
+        'Müzesi\'dir. Müze şehrin tarihini, gezilecek yerlerini, doğasını, '
+        'ekonomisini, el sanatlarını ve mutfağını anlatır. Yapıda Antep '
+        'yemekleri sunan bir lokanta, bir kafe ve el sanatları dükkânları '
+        'da var.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü; turkeyora.com',
     ucret:
         'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
         'doğrulanmadı.',
@@ -551,7 +557,7 @@ final List<Mekan> gaziantepEkleri = [
         'buharlaşmadan halka ulaştırmak için yapılır. Kozluca Kasteli 16. '
         'yüzyıldan kalmadır; Kültür Envanteri onu UNESCO Dünya Mirası '
         'Geçici Listesi temasıyla kaydeder.',
-    kaynak: 'Kültür Envanteri; Wanderlog',
+    kaynak: 'Kültür Envanteri',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -587,13 +593,12 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'İmam Çağdaş',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.063467, 37.385224),
-    ozet: '1887\'den beri kebap ve baklava yapan, Uzun Çarşı\'daki lokanta.',
+    ozet: '1887\'den beri çarşıda baklava ve kebap yapan lokanta.',
     hikaye:
-        'İmam Çağdaş 1887\'de Hacı Hüseyin Efendi\'nin dükkânıyla açıldı, '
-        '1898\'de Uzun Çarşı\'ya taşındı; kurucusunun kökeninin Halep\'e '
-        'uzandığı anlatılır. Alinazik, patlıcan kebabı ve baklavasıyla '
-        'bilinir.',
-    kaynak: 'Table Journey; Wanderlog',
+        'İmam Çağdaş 1887\'den beri açık; eski çarşının içindedir. En çok '
+        'övülen yemeği şerbetli baklavası; alinazik, lahmacun ve sebzeli '
+        'kebap da öne çıkar.',
+    kaynak: 'Fodor\'s',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 0,
@@ -686,7 +691,9 @@ final List<Mekan> gaziantepEkleri = [
         'Türkiye\'nin ilk cam müzesi olarak açılan, antik cam eserleri '
         'sergileyen özel müze.',
     hikaye: 'Gaziantepli Füsun ve Kamil İşsever çifti on beş yıl boyunca antik cam topladı, sonra kalenin yakınındaki eski bir Antep evini satın alıp onarttı ve koleksiyonu burada açtı. Müzede çoğu Roma ve Bizans dönemine ait yaklaşık 4 bin cam eser, 500\'ü aşkın başka eser, porselenler, el işi eski yorgan ve örtüler ile çok sayıda antik sikke var. Çift, müzeyi Türkiye\'nin ilk cam müzesi ve Gaziantep\'in ilk özel müzesi olarak tanıtıyor; adını Yunan mitolojisindeki Medusa\'dan aldılar.',
-    kaynak: 'Anadolu Ajansı, Hürriyet Daily News üzerinden ("Antique glass pieces on display in Gaziantep\'s private museum", 6 Aralık 2013); Wanderlog',
+    kaynak:
+        'Anadolu Ajansı, Hürriyet Daily News üzerinden ("Antique glass '
+        'pieces on display in Gaziantep\'s private museum", 6 Aralık 2013)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -755,14 +762,14 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.muze,
     konum: LatLng(37.061005, 37.376589),
     ozet:
-        'Türkiye\'nin ilk Turizm Bakanı Ali İhsan Göğüş\'ün adını taşıyan, '
-        'Bey Mahallesi\'nde onarılmış bir evde müze.',
+        'Türkiye\'nin ilk Turizm Bakanı Ali İhsan Göğüş\'ün kitapları ve '
+        'eşyalarıyla müze ve araştırma merkezi.',
     hikaye:
-        'Müze, Türkiye\'nin ilk Turizm Bakanı Ali İhsan Göğüş\'ün eşyalarını, '
-        'belgelerini ve fotoğraflarını sergiler; Gaziantep Araştırmaları '
-        'Merkezi de buradadır. Bey Mahallesi\'nin onarılmış evlerinden '
-        'birindedir ve üst kattaki kafeden şehir görünür.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Gaziantepli Ali İhsan Göğüş, Türkiye\'nin ilk Turizm Bakanı\'dır. '
+        'Müzede onun kütüphanesi ve kişisel eşyaları sergilenir; ikinci '
+        'katta Gaziantep Araştırmaları Merkezi bulunur. Üçüncü kattaki '
+        'kafeden geleneksel Antep evlerine bakılır.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -785,7 +792,7 @@ final List<Mekan> gaziantepEkleri = [
         'Atatürk Anı Müzesi, Hasan Süzer Etnografya Müzesi, Ali İhsan Göğüş '
         'Müzesi ve Karanazar Nezaretyan Konağı bu mahallede ya da hemen '
         'yanındadır.',
-    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü; Wanderlog',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1016,8 +1023,8 @@ final List<Mekan> gaziantepEkleri = [
     hikaye:
         'Antep\'in kuzuya özgü küşleme ustalarından biri. 1972\'den beri aynı '
         'işi yapan dükkân, simit kebabı ve geldiğinizde masaya konan '
-        'sumaklı salatasıyla tanınır. Öğleden sonra erken kapanır.',
-    kaynak: 'bizevdeyokuz.com; Wanderlog',
+        'sumaklı salatasıyla tanınır.',
+    kaynak: 'bizevdeyokuz.com',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1064,7 +1071,7 @@ final List<Mekan> gaziantepEkleri = [
         'Yeni kuşak bir Antep esnaf lokantası. Beyran, soğan kebabı ve '
         'sebzeli Antep yemekleri her gün değişir; dört kişilik karışık '
         'tepsiyle birçok yemeği bir arada tatmak mümkün.',
-    kaynak: 'bizevdeyokuz.com; TasteAtlas; Wanderlog',
+    kaynak: 'bizevdeyokuz.com; TasteAtlas',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1108,7 +1115,7 @@ final List<Mekan> gaziantepEkleri = [
         'Tahmis Kahvesi\'ne yakın Kalender Sokak\'taki lokanta, kıyma kebabı, '
         'patlıcan kebabı ve simit kebabıyla tanınır; yemeğin yanında '
         'mezeler ve çorba ikram edilir.',
-    kaynak: 'bizevdeyokuz.com; Wanderlog',
+    kaynak: 'bizevdeyokuz.com',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1124,13 +1131,11 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Kadir Usta Kebap ve Lahmacun',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.061168, 37.375704),
-    ozet:
-        'Eyüpoğlu\'nda sabahın erken saatinden lahmacun ve kebap pişiren '
-        'esnaf lokantası.',
+    ozet: 'Eyüpoğlu\'nda lahmacun ve kebap yapan esnaf lokantası.',
     hikaye:
-        'Eblehan Caddesi\'ndeki lokanta sabah altıda açılır; lahmacunu, '
-        'küşlemesi ve alinaziğiyle mahallenin sevdiği yerlerden biridir.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Eyüpoğlu\'nda, Eblehan Caddesi\'nde lahmacun ve kebap yapan bir '
+        'esnaf lokantası.',
+    kaynak: 'Google Haritalar kaydı',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1145,11 +1150,10 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Çıtır Lahmacun Salonu',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.063901, 37.377825),
-    ozet: 'Bey Mahallesi\'nde yalnız lahmacun yapan küçük salon.',
+    ozet: 'Bey Mahallesi\'nde Antep usulü lahmacun yapan küçük salon.',
     hikaye:
-        'Menüde tek şey var: Antep usulü ince lahmacun. Yanında yoğurt ve '
-        'közlenmiş patlıcanla yenir.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Bey Mahallesi\'nde Antep usulü ince lahmacun yapan küçük bir salon.',
+    kaynak: 'Google Haritalar kaydı',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1168,10 +1172,9 @@ final List<Mekan> gaziantepEkleri = [
         'Kale eteğinde, Derekenarı\'nda kelle paça ve kuzu kulbastısıyla '
         'bilinen lokanta.',
     hikaye:
-        'Eski şehrin içindeki Derekenarı Caddesi\'nde gece gündüz açık olan '
-        'lokanta, kelle paça çorbası ve bol porsiyon kuzu kulbastısıyla '
-        'tanınır.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Eski şehrin içinde, Derekenarı Caddesi\'nde kelle paça çorbası ve '
+        'kuzu kulbastısı yapan bir lokanta.',
+    kaynak: 'Google Haritalar kaydı',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1188,9 +1191,9 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.066841, 37.380699),
     ozet: 'Derekenarı\'nda Antep usulü ciğer kebabı yapan ciğerci.',
     hikaye:
-        'Kalenin dibindeki ciğerciler sırasının durağı. Antep\'in sabahtan '
-        'yenen ciğer kebabı geleneğini sürdürür.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Kalenin dibindeki Derekenarı\'nda Antep usulü ciğer kebabı yapan '
+        'bir ciğerci.',
+    kaynak: 'Google Haritalar kaydı',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1208,9 +1211,9 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.067381, 37.382012),
     ozet: 'Kalenin altında, Eminoğlu Konağı\'nda ciğer ve kebap yapan lokanta.',
     hikaye:
-        'Seferpaşa\'daki tarihî Eminoğlu Konağı\'nda hizmet veren lokanta, '
-        'ciğer kebabıyla bilinir; katmer ve lahmacun da yapar.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Seferpaşa\'da, kalenin altındaki Eminoğlu Konağı\'nda ciğer kebabı '
+        'yapan lokanta; katmer ve lahmacun da yapar.',
+    kaynak: 'Google Haritalar kaydı',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1235,7 +1238,7 @@ final List<Mekan> gaziantepEkleri = [
         'yemek kültürü üzerine atölyeler ve mutfak eğitimi de verilir. '
         'Kültür Yolu\'nun yaklaşık 3 km batısında, Zübeyde Hanım Bulvarı '
         'üzerinde.',
-    kaynak: 'Wanderlog (wanderlog.com); Yeni Akit; Culinary Heritage',
+    kaynak: 'Yeni Akit; Culinary Heritage',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -1392,11 +1395,18 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Devr-i Alem Para Müzesi',
     tur: MekanTuru.muze,
     konum: LatLng(37.064562, 37.382085),
-    ozet: 'Roma döneminden paralar da olan özel koleksiyon; yeni bir müze.',
+    ozet:
+        'Bir koleksiyonerin evinde, tonlarca kâğıt ve madenî paranın '
+        'sergilendiği müze.',
     hikaye:
-        'Roma döneminden paraların da bulunduğu özel bir koleksiyon. Yakın '
-        'zamanda açılmış bir müze.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Gaziantepli koleksiyoner Esat Kaplan para toplamaya Hollanda\'da '
+        'başladı, Türkiye\'ye dönünce sürdürdü. Otuz yılı aşkın sürede pek '
+        'çok ülke ve dönemden tonlarca kâğıt ve madenî para biriktirdi; '
+        'paraların çoğunu ona havayolu pilotları getirdi. 2018\'de '
+        'koleksiyon yaklaşık 3 tondu, sonraki haberlerde 200 ülkeden 4 tona '
+        'ulaştığı yazıyor. Müze, 18 odalı, iki ocaklı ve iki çeşmeli kendi '
+        'evindedir.',
+    kaynak: 'CNN Türk (2 Mayıs 2018); Haber7',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -1655,7 +1665,7 @@ final List<Mekan> gaziantepEkleri = [
     hikaye:
         'Arnavut kaldırımlı bir sokakta sıralanan geleneksel Antep evleri. '
         'Kaynaklarda ayrıntılı bir tarihçe yok.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+    kaynak: 'Google Haritalar kaydı',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1670,11 +1680,13 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Metanet Lokantası',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.060901, 37.388433),
-    ozet: '1975\'ten beri; beyranı ülkeye tanıtan yerlerden.',
+    ozet: 'Rehberlerin beyran için önerdiği Gaziantep lokantası.',
     hikaye:
-        '1975\'ten beri açık bir lokanta. Beyranı ülke çapında tanıtan '
-        'yerlerden biri olarak anılıyor.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Beyran, kuzu eti ve pirinçle yapılan, bol pul biberle kıpkırmızı '
+        'olan bir çorbadır; Gaziantep\'te kahvaltıda ve öğle yemeğinde '
+        'içilir. Metanet, rehberlerin beyranı denemek için önerdiği '
+        'yerlerin başında gelir.',
+    kaynak: 'Lonely Planet; Culture Trip',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,
@@ -1689,9 +1701,12 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Katmerci Zekeriya Usta',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(37.062232, 37.382734),
-    ozet: 'Katmeriyle ünlü; kuruluş yılı kaynaklarda belirsiz.',
-    hikaye: 'Katmeriyle tanınan bir dükkân. Kuruluş yılı kaynaklarda belirsiz.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+    ozet: 'Fıstıklı ve kaymaklı katmeriyle bilinen dükkân.',
+    hikaye:
+        'Katmer, büyük ve katlanmış bir yufka gibidir; burada içi dövülmüş '
+        'Antep fıstığı ve kaymakla doldurulur. Fodor\'s dükkânı şehrin '
+        'bilinen duraklarından biri sayar. Kuruluş yılı kaynaklarda yok.',
+    kaynak: 'Fodor\'s',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 0,

@@ -22,7 +22,7 @@ final List<Mekan> mersinMekanlari = [
         'Bugünkü binası 18 Mayıs 2017\'de açıldı. Bir zaman tünelinde '
         'Paleolitik dönemden başlayan eserler sergileniyor; Yumuktepe, Soli '
         've Elaiussa Sebaste buluntuları bunların arasında.',
-    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    kaynak: 'Vikipedi (wikipedia.org)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,
@@ -41,10 +41,11 @@ final List<Mekan> mersinMekanlari = [
         'yanında.',
     hikaye:
         'Yapımı 16 Eylül 2009\'da başladı, müze 14 Temmuz 2011\'de açıldı. '
-        'Türkiye\'nin dördüncü deniz müzesidir. İçinde amirallerin '
-        'portreleri ve Hamidiye, Yavuz ve Nusret gemilerine ayrılmış '
-        'bölümler var.',
-    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+        'Türkiye\'nin dördüncü deniz müzesidir. Ana salonda Çaka Bey, Umur '
+        'Bey, Piri Reis ve Cezayirli Gazi Hasan Paşa\'nın portreleri var; '
+        'etkileşimli salonda Hamidiye, Yavuz ve Nusret gemileri üzerine '
+        'filmler izlenebilir.',
+    kaynak: 'Vikipedi (wikipedia.org)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -65,8 +66,9 @@ final List<Mekan> mersinMekanlari = [
         'Yumuktepe, Neolitik dönemden Bizans ve Orta Çağ\'a kadar katman '
         'katman yerleşim görmüş bir höyüktür. İlk kazıları 1936-1938 '
         'yıllarında John Garstang yaptı; daha sonra Veli Sevin ve Isabella '
-        'Caneva kazıları sürdürdü. Tepeden şehre bakan bir manzarası var.',
-    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+        'Caneva kazıları sürdürdü. 1936\'da şehrin dışında kalan höyük bugün '
+        'Toroslar\'ın yapıları arasında kalıyor.',
+    kaynak: 'Vikipedi (wikipedia.org)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,
@@ -85,7 +87,7 @@ final List<Mekan> mersinMekanlari = [
         'Konağı 1897\'de Alman konsolosu H. Christman yaptırdı. Atatürk, 20 '
         'Ocak 1925\'te Latife Hanım\'la birlikte buraya geldi ve on bir gün '
         'kaldı. Ev 12 Ekim 1992\'de müze olarak açıldı.',
-    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    kaynak: 'Vikipedi (wikipedia.org); Kültür ve Turizm Bakanlığı',
     ucret: 'Ücretsiz (muze.gov.tr).',
     puan: KulturPuani(
       derinlik: 2,
@@ -151,7 +153,7 @@ final List<Mekan> mersinMekanlari = [
         'Kilisenin yapımına 1853\'te karar verildi; Sultan Abdülmecid\'in '
         'fermanı 18 Eylül 1855 tarihlidir. Kiliseyi Kapuçin rahipleri '
         'işletiyor. Bugün Anadolu Apostolik Vikaryası\'nın eş katedrali.',
-    kaynak: 'Vikipedi (wikipedia.org), Wanderlog (wanderlog.com)',
+    kaynak: 'Vikipedi (wikipedia.org)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -165,13 +167,15 @@ final List<Mekan> mersinMekanlari = [
     ad: 'Mersin Ortodoks Kilisesi',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(36.793159, 34.624674),
-    ozet: 'Halk arasında Arap Kilisesi diye bilinen, ikonalarla dolu kilise.',
+    ozet:
+        'Suriye ve Lübnan\'dan gelen Hristiyanların 1870\'te yaptırdığı '
+        'Ortodoks kilisesi.',
     hikaye:
-        'Aziz Gabriel ve Aziz Mikail adına bir Rum Ortodoks kilisesidir; '
-        'halk arasında Arap Kilisesi diye bilinir. Bugünkü yapı 1949 '
-        'tarihlidir. İçi Meryem, İsa, havariler ve azizleri gösteren '
-        'ikonalarla dolu; ziyaret için batı yüzündeki zil çalınır.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Kilise 1870\'te, Osmanlı döneminde, Suriye ve Lübnan\'dan Mersin\'e '
+        'göç eden Hristiyanlar tarafından yaptırıldı. Bugün Antakya Rum '
+        'Ortodoks Patrikliği\'ne bağlıdır. Yapıdaki yazıt kiliseyi Başmelek '
+        'Mikail\'e adar; bazı kaynaklar Cebrail\'i de anar.',
+    kaynak: 'Vikipedi (Mersin Ortodoks Kilisesi)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -187,11 +191,15 @@ final List<Mekan> mersinMekanlari = [
     konum: LatLng(36.793747, 34.62493),
     ozet: '1946\'da Halkevi olarak açılan binada opera ve bale sahnesi.',
     hikaye:
-        'Bina 1946\'da Halkevi olarak açıldı, sonra kültür merkezi oldu. '
-        'Bugün 638 kişilik salonunda Mersin Devlet Opera ve Balesi '
-        'sahneleniyor; Mersin Uluslararası Müzik Festivali\'nin de '
-        'mekânlarından.',
-    kaynak: 'Wanderlog (wanderlog.com)',
+        'Mersin Halkevi 1933\'te kuruldu; bugünkü binası 29 Ekim 1946\'da '
+        'açıldı. Tiyatrosu, konser salonu, derslikleri ve atölyeleriyle '
+        'düşünülmüştü. Halkevleri 1951\'de kapanınca bir kanadı sinema, '
+        'kalanı kütüphane ve kız meslek okulu oldu; bir süre Mersin '
+        'Arkeoloji Müzesi\'ne de ev sahipliği yaptı. 1977\'de Kültür '
+        'Bakanlığı\'na devredildi. Bugün büyük salonunda Mersin opera ve '
+        'balesi sahneleniyor; Mersin Uluslararası Müzik Festivali\'nin '
+        'gösterilerinin çoğu da burada yapılıyor.',
+    kaynak: 'Vikipedi (Mersin Halkevi)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,

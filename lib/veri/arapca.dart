@@ -797,10 +797,10 @@ const Map<String, String> arapcaOzetler = {
       'كانت كنيسة القديس جاورجيوس اليونانية؛ واليوم مسجد.',
   'A mosque and madrasa built by Mufti Emin Efendi in 1884.':
       'مسجد ومدرسة بناهما المفتي أمين أفندي عام 1884.',
-  'A small place in Bey Mahallesi that makes only lahmacun.':
-      'مكان صغير في حي بيه لا يصنع إلا اللحم بعجين.',
-  'A church full of icons, known locally as the Arab Church.':
-      'كنيسة مليئة بالأيقونات، تُعرف محليًا بكنيسة العرب.',
+  'A small place in Bey Mahallesi making Antep-style lahmacun.':
+      'مكان صغير في حي بيه يصنع اللحم بعجين على الطريقة العنتابية.',
+  'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.':
+      'كنيسة أرثوذكسية بناها عام 1870 مسيحيون قدموا من سوريا ولبنان.',
   'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':
       'مسجد محمد الفاتح؛ أُعيد بناؤه في عهد مصطفى الثالث.',
   'The hill that was the sacred site of Doliche and Jupiter.':
@@ -851,8 +851,8 @@ const Map<String, String> arapcaOzetler = {
       'مصنع تأسس عام 1853، من عصر القطن والزيت في مرسين.',
   'A long-standing Beyoğlu tavern with its own encyclopedia entry.':
       'حانة عريقة في بيوغلو لها مدخل في الموسوعة.',
-  'A restaurant on Uzun Çarşı making kebab and baklava since 1887.':
-      'مطعم في السوق الطويل يصنع الكباب والبقلاوة منذ عام 1887.',
+  'A restaurant in the bazaar making baklava and kebab since 1887.':
+      'مطعم في السوق يصنع البقلاوة والكباب منذ عام 1887.',
   'Early 1900s, restored in 2004; its current use is not recorded.':
       'أوائل القرن العشرين، رُمم عام 2004؛ استخدامه الحالي غير مسجل.',
   'A liver kebab shop in Derekenarı making Antep-style liver kebab.':
@@ -890,8 +890,8 @@ const Map<String, String> arapcaOzetler = {
   'A historic building dating from 1906. Architect: Raimondo D\'Aronco.':
       'مبنى تاريخي يعود إلى عام 1906. المعماري: Raimondo D\'Aronco.',
   'A museum in Bey Mahallesi showing toys from the 1700s to the 1990s.': 'متحف في حي بيه يعرض ألعابًا من القرن الثامن عشر حتى تسعينيات القرن العشرين.',
-  'Famous for its katmer; its founding year is unclear in the sources.':
-      'مشهور بالكاتمر؛ سنة تأسيسه غير واضحة في المصادر.',
+  'A shop known for its katmer filled with pistachio and kaymak.':
+      'محل معروف بالكاتمر المحشو بالفستق والقشطة.',
   'The 1932 factory building that gave the city its first electricity.':
       'مبنى المصنع الذي يعود إلى عام 1932 وأمد المدينة بأول كهرباء.',
   'The church of the 12th-century Pantokrator Monastery, now a mosque.':
@@ -1135,10 +1135,10 @@ const Map<String, String> arapcaOzetler = {
   'Bahçelievler\'s culture centre and theatre stage, named after the thinker Nurettin Topçu.':
       'المركز الثقافي ومسرح بهتشه ليفلر، يحمل اسم المفكر نور الدين طوبتشو.',
   'The Istanbul State Theatre\'s Main Stage and Studio Stage at Torun Center.': 'المسرح الكبير ومسرح الاستوديو التابعان لمسرح إسطنبول الحكومي في مركز تورون.',
-  'A private collection that includes coins from the Roman period; a new museum.':
-      'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
-  'Open since 1975; one of the places that made beyran known across the country.':
-      'مفتوح منذ عام 1975؛ من الأماكن التي عرّفت البلاد كلها بالبيران.',
+  'A museum in a collector\'s home showing tonnes of banknotes and coins.':
+      'متحف في بيت جامع عملات يعرض أطنانًا من الأوراق والعملات المعدنية.',
+  'A Gaziantep restaurant that guidebooks recommend for beyran.':
+      'مطعم في غازي عنتاب توصي به الأدلة لتذوق البيران.',
   'The house of Mersin\'s long-established Atat family, restored as a restaurant.':
       'بيت عائلة آتات العريقة في مرسين، رُمم ليصبح مطعمًا.',
   'Thousands of years of Mersin\'s finds, from Yumuktepe to Soli, under one roof.':
@@ -1188,11 +1188,10 @@ const Map<String, String> arapcaOzetler = {
       'مدرسة بناها المعمار سنان عام 1559؛ مركز للحرف التقليدية منذ عام 1989.',
   'A mansion built in Bey Mahallesi in 1856 that was once the Iranian trade consulate.':
       'قصر بُني في حي بيه عام 1856 وكان يومًا القنصلية التجارية الإيرانية.',
-  'A tradesmen\'s restaurant in Eyüpoğlu cooking lahmacun and kebab from early morning.':
-      'مطعم حرفيين في أيوب أوغلو يطهو اللحم بعجين والكباب منذ الصباح الباكر.',
+  'A tradesmen\'s restaurant in Eyüpoğlu making lahmacun and kebab.':
+      'مطعم شعبي في أيوب أوغلو يصنع اللحم بعجين والكباب.',
   'An open-air museum full of stone works inside the castle on the hill above the sea.': 'متحف في الهواء الطلق مليء بالأعمال الحجرية داخل القلعة على التل المطل على البحر.',
-  'Built as a han in 1909, it has told the city\'s story as its city museum since 2009.':
-      'بُني خانًا عام 1909، ويروي قصة المدينة بصفته متحفها منذ عام 2009.',
+  'A building raised in 1909 by the tobacco merchant Bayaz Ahmet Efendi, the city museum since 2009.': 'مبنى شيده تاجر التبغ بياض أحمد أفندي عام 1909، وهو متحف المدينة منذ 2009.',
   'Sultan Ahmed I\'s mosque, with six minarets and more than twenty-one thousand tiles.':
       'مسجد السلطان أحمد الأول، بست مآذن وأكثر من واحد وعشرين ألف بلاطة.',
   'The 17th-century market of the New Mosque complex, also known as the Valide Bazaar.':
@@ -1276,7 +1275,7 @@ const Map<String, String> arapcaOzetler = {
   'Gaziantep\'s first Michelin-starred restaurant, in a stone mansion over 130 years old in Bey Mahallesi.': 'أول مطعم حائز نجمة ميشلان في غازي عنتاب، في قصر حجري عمره أكثر من 130 عامًا في حي بيه.',
   'A mosque mentioned in a document from 1557, called Tahtalı ("wooden") because it was first built of wood.': 'مسجد ورد في وثيقة من عام 1557، سُمي تختالي ("الخشبي") لأنه بُني أولًا من الخشب.',
   'A building raised in the 19th century as the Church of the Virgin Mary, later used as a prison and a mosque.': 'مبنى شُيد في القرن التاسع عشر كنيسةً للسيدة العذراء، ثم استُخدم سجنًا ومسجدًا.',
-  'A museum named after Ali İhsan Göğüş, Turkey\'s first Minister of Tourism, in a restored house in Bey Mahallesi.': 'متحف يحمل اسم علي إحسان غوغوش، أول وزير سياحة في تركيا، في بيت مرمم في حي بيه.',
+  'A museum and research centre with the books and belongings of Ali İhsan Göğüş, Turkey\'s first Minister of Tourism.': 'متحف ومركز أبحاث يضم كتب علي إحسان غوغوش، أول وزير سياحة في تركيا، ومقتنياته.',
   'The site of the Hippodrome of Constantinople; the Obelisk, the Walled Obelisk and the Serpent Column stand here.':
       'موقع ميدان سباق القسطنطينية؛ وفيه المسلة والمسلة المبنية وعمود الأفاعي.',
   'A museum on Derekenarı Street telling the defence of Antep through large oil paintings and objects donated by veterans.': 'متحف في شارع ديره كناري يروي الدفاع عن عنتاب بلوحات زيتية كبيرة وأشياء تبرع بها المحاربون القدامى.',

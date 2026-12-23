@@ -15,8 +15,16 @@ açılınca kurulacak zamanlanmış bildirim yok (hepsi o an gönderiliyor): mad
 kapandı.
 
 A. Şu an:
-1. ✱ Wanderlog yerine resmî kaynak (31 yerin kaynağı, 26 yerin saati)
-2. ○ "Bu mola nasıl geldi?" (Müslüm, 24 Aralık: "bu şekilde mantıklı")
+1. ✓ Wanderlog yerine resmî kaynak (24 Aralık): 31 yerin hepsinde Wanderlog
+   kaynaktan çıktı. Vikipedi, Bakanlık, İl Kültür ve Turizm, Fodor's, Lonely
+   Planet ve haberlerle doğrulanmayan cümleler silindi ya da düzeltildi
+   (Mersin Ortodoks Kilisesi 1949 değil 1870; Devr-i Alem'de Roma parası yok,
+   koleksiyoner Esat Kaplan'ın evi; Metanet'in 1975'i kaynaksız). Kaynağı
+   bulunamayan 5 küçük lokanta (Kadir Usta, Çıtır, Yener Usta, Lokus,
+   Ciğerci Mustafa) ve Şehreküstü Konakları yalnız Google Haritalar kaydındaki
+   bilgiyle kaldı. Google üzerinden okunan saatler 20 Aralık'ta resmî
+   sitelerde yeniden aranmıştı; resmî saati olmayanlarda Google kaynağı duruyor.
+2. ✱ "Bu mola nasıl geldi?" (Müslüm, 24 Aralık: "bu şekilde mantıklı")
 
 B. Benim yapabileceklerim (veri işleri):
 3. ○ Tahmini saatte kalan ~30 yeme-içme yeri
@@ -35,9 +43,9 @@ B. Benim yapabileceklerim (veri işleri):
 11. ○ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
 
 C. Müslüm'ün kararını bekleyenler:
-12. ○ Engelsiz Şarj derneğine e-posta taslağı hazırlansın mı
-13. ○ Kuruluş yılı bulunamayan 4 yemek yeri (Kahveci Seddar Bey, Kare Baklava
-    Kale Altı, Şerif Usta, Çavuşoğlu Kebap)
+12. ✓ Engelsiz Şarj derneğine e-posta: gerek yok (Müslüm, 24 Aralık)
+13. ✓ Kuruluş yılı bulunamayan 4 yemek yeri (Kahveci Seddar Bey, Kare Baklava
+    Kale Altı, Şerif Usta, Çavuşoğlu Kebap): eklenmeyecek (Müslüm, 24 Aralık)
 14. ○ Konuşulacak: şehir rahatlık puanı; ortak isteyen fikirler (belediye
     içerik ortaklığı, menzil ağı, askıda puan, yerel anlatıcı sesleri)
 15. ○ Şarkı önerileri
@@ -304,9 +312,8 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ○ 19 Aralık listesinden kalanlar (24 Aralık kontrolünde görüldü):
   - ○ Mola bitince tek dokunuşla "nasıl hissediyorsun?" sorusu (Claude'un
     önerisiydi; yapılmadı, Müslüm'e soruldu)
-  - ○ Kaynaklarda Wanderlog yerine resmî kaynak (31 yerde ve saatlerin bir
-    kısmında Wanderlog geçiyor)
-  - ○ Telefon yeniden açılınca zamanlanmış bildirimlerin geri kurulması
+  - ✓ Kaynaklarda Wanderlog yerine resmî kaynak (24 Aralık)
+  - ✓ Telefon yeniden açılınca: zamanlanmış bildirim yok, madde kapandı
 
 ## 5. Müslüm'ün adımını bekleyenler
 
