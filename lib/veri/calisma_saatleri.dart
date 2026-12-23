@@ -25,6 +25,11 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
   // turkishmuseums.com: yaz (1 mayıs-1 ekim) 08.30-19.00, gişe 18.30;
   // kış 08.00-17.00; pazartesi kapalı.
+  'yusa-pir-sefa-turbesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '17:00')]),
+    kaynak: 'Müslüm\'ün aktarımı (Google Haritalar kaydı)',
+    dogrulandi: '23 Aralık 2026',
+  ),
   'zeugma-antik-kenti': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '17:00')], kapaliGunler: {1}),
     yaz: herGun(

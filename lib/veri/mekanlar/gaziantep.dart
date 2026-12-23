@@ -2343,4 +2343,22 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'yusa-pir-sefa-turbesi',
+    ad: 'Hz. Yuşa ve Pir Sefa Türbesi',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.06231, 37.37694),
+    adres: 'Boyacı Sokak, Boyacı Mahallesi, Şahinbey',
+    ozet: 'Boyacı Mahallesi\'nde, Hz. Yuşa\'ya ve Pir Sefa\'ya atfedilen türbe; şehrin ziyaret yerlerinden.',
+    hikaye: 'Gaziantep İl Kültür ve Turizm Müdürlüğü\'nün "Gaziantep Evliyaları ve Türbeleri" listesinde Boyacı Mahallesi\'ndeki Yuşa ve Pir Sefa türbeleri anılıyor. Kapısındaki tabelada "Yuşa Aleyhisselam ve Pir Sefa Türbesi" yazıyor. Türbe, Boyacı Sokak\'ta Pir Sefa Pasajı\'nın karşısında duran kesme taş bir yapı. Hz. Yuşa\'ya atfedilen tek kabir burası değil: İstanbul\'da Beykoz\'daki Yuşa Tepesi\'nden Filistin\'e kadar pek çok yerde onun adını taşıyan kabirler var.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Gaziantep Evliyaları ve Türbeleri"; konum ve saat Müslüm\'ün aktarımı',
+    not: 'Pir Sefa Pasajı\'nın karşısında; konum yaklaşık.',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
 ];

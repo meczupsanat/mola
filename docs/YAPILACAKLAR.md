@@ -141,7 +141,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     Karatarla, Hacı Nasır, Nuri Mehmet Paşa camileri. Toplam 38 yer.
     Yaklaşık 10 yer kaldı (küçük mescit, kastel ve okul binaları; kaydı boş).
     Google bu tarayıcıyı engelliyor; Müslüm'ün kendisi geçse de açılmadı.
-  - ○ Hz. Yuşa Türbesi için kaynak bulundu (İl Kültür ve Turizm Müdürlüğü,
+  - ✓ Hz. Yuşa Türbesi eklendi (23 Aralık; konum ve saat Müslüm'den). Kaynak: (İl Kültür ve Turizm Müdürlüğü,
     "Gaziantep Evliyaları ve Türbeleri": Boyacı Mahallesi, Pir Sefa; Yuşa ve
     Pirsefa türbeleri); konumu OpenStreetMap'ten alınınca eklenecek.
   - ○ Yemiş Hanı: İl Kültür ve Turizm Müdürlüğü'ne göre Büdeyri Hanı'yla aynı

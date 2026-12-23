@@ -1272,4 +1272,9 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Joshua\'s Hill, about 200 metres high, was a landmark for ships coming from the Black Sea and was held sacred in many faiths. In antiquity a temple of Zeus stood on top; Justinian turned it into a church of Saint Michael in the 6th century, and the church was destroyed in the earthquake of 1509. The 17-metre grave on the hill was called "the Giant\'s Grave" by Europeans and earlier "the Bed of Heracles". Yahya Efendi of Beşiktaş is said to have found the grave in the 16th century and declared it to be that of Joshua; other graves are also attributed to Joshua, from Palestine to North Africa. The mosque and dervish lodge were built in 1755 by the grand vizier Yirmisekizçelebizade Mehmed Said Pasha and, after a fire, rebuilt in their original form under Abdülaziz in 1863. Evliya Çelebi visited in the 17th century and described its dervishes. It is still an important place of pilgrimage, where people pray for healing, and one of the finest viewpoints over the Bosphorus.',
     not: 'A tomb and mosque open to visitors; hours unverified.',
   ),
+  'yusa-pir-sefa-turbesi': MekanCevirisi(
+    ozet: 'A tomb in Boyacı quarter attributed to the Prophet Joshua and Pir Sefa, one of the city\'s places of pilgrimage.',
+    hikaye: 'The Gaziantep provincial directorate of culture and tourism lists the tombs of Yuşa (Joshua) and Pir Sefa in the Boyacı quarter among the city\'s saints\' tombs. The sign on the door reads "Tomb of Joshua, peace be upon him, and Pir Sefa". It is a cut-stone building on Boyacı Street, opposite the Pir Sefa arcade. It is not the only grave attributed to Joshua: graves bearing his name are found in many places, from Joshua\'s Hill in Beykoz, Istanbul, to Palestine.',
+    not: 'Opposite the Pir Sefa arcade; the location is approximate.',
+  ),
 };
