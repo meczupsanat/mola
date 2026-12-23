@@ -77,16 +77,16 @@ class MolaPaleti {
 /// Gece: uygulamanın gece mavisi ve parlak altını. Yaya yolları altın
 /// ışık gibi; araç yolları lacivertte geri çekilir.
 const _gece = MolaPaleti(
-  kara: '#061E30',
-  su: '#021422',
-  suKiyi: '#0A2A40',
+  kara: '#0A2438',
+  su: '#020E19',
+  suKiyi: '#CB8F40',
   park: '#0B3A33',
   orman: '#0A332E',
   mezarlik: '#0B2F2C',
-  bina: '#0C2A40',
-  binaUst: '#16405C',
-  binaKenar: '#12364F',
-  araYol: '#183450',
+  bina: '#10304A',
+  binaUst: '#1B4766',
+  binaKenar: '#163C58',
+  araYol: '#1B3A58',
   anaYol: '#22406A',
   otoyol: '#2B3A6B',
   yolKenar: '#04182A',
@@ -102,15 +102,15 @@ const _gece = MolaPaleti(
 
 /// Akşam: gece mavisine dönen mor tonlu alacakaranlık.
 const _aksam = MolaPaleti(
-  kara: '#232741',
-  su: '#141E38',
-  suKiyi: '#2A3352',
+  kara: '#22263F',
+  su: '#0F1730',
+  suKiyi: '#CB8F40',
   park: '#2A443F',
   orman: '#263E3A',
   mezarlik: '#283A3A',
-  bina: '#34344E',
-  binaUst: '#4A4566',
-  binaKenar: '#3E3B58',
+  bina: '#2E3050',
+  binaUst: '#45426A',
+  binaKenar: '#383858',
   araYol: '#3E4062',
   anaYol: '#4C4B72',
   otoyol: '#5A4F78',
@@ -130,7 +130,7 @@ const _aksam = MolaPaleti(
 const _gunduz = MolaPaleti(
   kara: '#EFE6D2',
   su: '#A6CADB',
-  suKiyi: '#8DB7CC',
+  suKiyi: '#C27A2C',
   park: '#CADDB5',
   orman: '#B7D19E',
   mezarlik: '#D3DDC2',
@@ -155,7 +155,7 @@ const _gunduz = MolaPaleti(
 const _safak = MolaPaleti(
   kara: '#E2D3CC',
   su: '#93B2C8',
-  suKiyi: '#7FA1B8',
+  suKiyi: '#C27A2C',
   park: '#BACAAE',
   orman: '#A9BE9C',
   mezarlik: '#C6CEBA',
@@ -344,7 +344,33 @@ Map<String, Object> molaStili(MolaIsik isik, {String dilKodu = 'tr'}) {
           ['get', 'brunnel'],
           'tunnel',
         ],
-        'paint': {'fill-color': p.su, 'fill-outline-color': p.suKiyi},
+        'paint': {'fill-color': p.su},
+      },
+      // Kıyılar ince bir altın çizgiyle: şehir uzaktan da MOLA'nın
+      // renginde okunur.
+      {
+        'id': 'mola-kiyi',
+        'type': 'line',
+        'source': molaKaynak,
+        'source-layer': 'water',
+        'filter': [
+          '!=',
+          ['get', 'brunnel'],
+          'tunnel',
+        ],
+        'paint': {
+          'line-color': p.suKiyi,
+          'line-opacity': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            8,
+            0.25,
+            14,
+            0.45,
+          ],
+          'line-width': _yakinlikla([8, 0.4, 16, 1.4]),
+        },
       },
       {
         'id': 'mola-dere',
@@ -449,16 +475,50 @@ Map<String, Object> molaStili(MolaIsik isik, {String dilKodu = 'tr'}) {
         'layout': {'line-cap': 'round', 'line-join': 'round'},
         'paint': {
           'line-color': p.yaya,
+          // Yaya sokakları belirgin; kaldırım ve patikalar daha soluk,
+          // harita bir devre kartı gibi görünmesin.
           'line-opacity': [
             'interpolate',
             ['linear'],
             ['zoom'],
             13,
-            0.35,
+            [
+              'match',
+              ['get', 'class'],
+              'pedestrian',
+              0.5,
+              0.2,
+            ],
             16,
-            0.85,
+            [
+              'match',
+              ['get', 'class'],
+              'pedestrian',
+              0.95,
+              0.55,
+            ],
           ],
-          'line-width': _yakinlikla([13, 0.8, 18, 5]),
+          'line-width': [
+            'interpolate',
+            ['exponential', 1.5],
+            ['zoom'],
+            13,
+            [
+              'match',
+              ['get', 'class'],
+              'pedestrian',
+              1.2,
+              0.5,
+            ],
+            18,
+            [
+              'match',
+              ['get', 'class'],
+              'pedestrian',
+              7,
+              3,
+            ],
+          ],
         },
       },
       {
