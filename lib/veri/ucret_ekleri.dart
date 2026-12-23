@@ -82,4 +82,32 @@ const Map<String, (String, String)> ucretEkleri = {
     'Ücretsiz. (Kültür ve Turizm Bakanlığı tarife listesi, Aralık 2026)',
     'Free. (Ministry of Culture and Tourism price list, December 2026)',
   ),
+  'osm-w1112132469': (
+    'Yetişkin 450 TL; Müzekart+ ve Museum Pass sahiplerine 300 TL; öğrenci 100 TL. Öğretmen, 65 yaş üstü, engelli ziyaretçi ve 7 yaş altına ücretsiz. (sadberkhanimmuzesi.org.tr, Aralık 2026)',
+    'Adults 450 TL; 300 TL for Müzekart+ and Museum Pass holders; students 100 TL. Free for teachers, over-65s, disabled visitors and children under 7. (sadberkhanimmuzesi.org.tr, December 2026)',
+  ),
+  'osm-n5081442512': (
+    'Tam 300 TL, indirimli 150 TL. Perşembe günleri tüm öğrencilere ücretsiz; Müzekart+ ile yılda bir kez ücretsiz. (rhm.org.tr, Aralık 2026)',
+    'Full 300 TL, discounted 150 TL. Free for all students on Thursdays; free once a year with Müzekart+. (rhm.org.tr, December 2026)',
+  ),
+  'osm-n9698150917': (
+    'Sergi girişi tam 450 TL, 65 yaş üstü ve öğretmene 250 TL. 24 yaş altına ve engelli ziyaretçiye ücretsiz; Perşembe günleri herkese ücretsiz. (arter.org.tr, Aralık 2026)',
+    'Exhibition entry 450 TL, 250 TL for over-65s and teachers. Free under 24 and for disabled visitors; free for everyone on Thursdays. (arter.org.tr, December 2026)',
+  ),
+  'osm-w260976707': (
+    'Ücretsiz. (isbank.com.tr, Aralık 2026)',
+    'Free. (isbank.com.tr, December 2026)',
+  ),
+  'osm-w685291099': (
+    'Ücretsiz; yalnız rehberli turlar ücretli. (santralistanbul.org, Aralık 2026)',
+    'Free; only guided tours are paid. (santralistanbul.org, December 2026)',
+  ),
+  'osm-n11985288314': (
+    'Ücretsiz. (aragulermuzesi.com, Aralık 2026)',
+    'Free. (aragulermuzesi.com, December 2026)',
+  ),
+  'osm-w573564519': (
+    'Tam 350 TL; 3 yaş üstü çocuk, öğrenci, öğretmen ve 65 yaş üstüne 200 TL. (istanbuloyuncakmuzesi.com, Aralık 2026)',
+    'Full 350 TL; 200 TL for children over 3, students, teachers and over-65s. (istanbuloyuncakmuzesi.com, December 2026)',
+  ),
 };

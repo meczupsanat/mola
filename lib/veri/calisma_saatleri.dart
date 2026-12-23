@@ -180,6 +180,47 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // yılbaşı ve Ramazan Bayramı 1. günü kapalı, Kurban Bayramı açık.
   // Aya İrini, Topkapı Sarayı'nın birinci avlusunda; gişesi ve kapalı
   // günleri sarayla aynı (millisaraylar.gov.tr, Topkapı sayfası).
+  // arter.org.tr/saatler-bilet-bilgileri: salı-pazar 11.00-19.00, perşembe
+  // 11.00-20.00; pazartesi ve 1 ocak kapalı.
+  'osm-n9698150917': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('11:00', '19:00')],
+      3: [Aralik.saat('11:00', '19:00')],
+      4: [Aralik.saat('11:00', '20:00')],
+      5: [Aralik.saat('11:00', '19:00')],
+      6: [Aralik.saat('11:00', '19:00')],
+      7: [Aralik.saat('11:00', '19:00')],
+    },
+    kaynak: 'arter.org.tr',
+    dogrulandi: '23 Aralık 2026',
+    not: 'Pazartesi ve 1 Ocak kapalı.',
+    notEn: 'Closed on Mondays and 1 January.',
+  ),
+  // aragulermuzesi.com: salı-cumartesi 10.00-18.00, pazar 12.00-18.00,
+  // pazartesi kapalı.
+  'osm-n11985288314': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:00', '18:00')],
+      3: [Aralik.saat('10:00', '18:00')],
+      4: [Aralik.saat('10:00', '18:00')],
+      5: [Aralik.saat('10:00', '18:00')],
+      6: [Aralik.saat('10:00', '18:00')],
+      7: [Aralik.saat('12:00', '18:00')],
+    },
+    kaynak: 'aragulermuzesi.com',
+    dogrulandi: '23 Aralık 2026',
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
+  ),
+  // santralistanbul.org/en/visit: her gün 08.30-17.00; resmî tatiller ve
+  // 1 ocak kapalı.
+  'osm-w685291099': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:00')]),
+    kaynak: 'santralistanbul.org',
+    dogrulandi: '23 Aralık 2026',
+    not: 'Resmî tatillerde ve 1 Ocak\'ta kapalı.',
+    notEn: 'Closed on public holidays and 1 January.',
+  ),
   'aya-irini': CalismaSaatleri(
     kis: herGun(
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
