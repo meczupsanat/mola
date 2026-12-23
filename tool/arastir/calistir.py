@@ -1,26 +1,22 @@
-"""Tek seferlik araştırma: Hrant Dink Vakfı Kültür Varlıkları Haritası'nda
-MOLA'da karşılığı olmayan yerlerin ayrıntı sayfalarını okur (aday_idler.txt).
-Yalnız eksik yer tespiti için; uygulamaya kopyalanmaz."""
-import html, json, os, re, time, urllib.request
+"""Tek seferlik araştırma: aday yerlerin (adaylar.json) 150 m çevresindeki
+OpenStreetMap ibadet yerleri ve tarihî kayıtları."""
+import json, os, time, urllib.parse, urllib.request
 
 CIKTI = os.path.join(os.path.dirname(__file__), 'cikti')
 os.makedirs(CIKTI, exist_ok=True)
-KOK = 'https://turkiyekulturvarliklari.hrantdink.org'
-idler = open(os.path.join(os.path.dirname(__file__), 'aday_idler.txt')).read().split()
+adaylar = json.load(open(os.path.join(os.path.dirname(__file__), 'adaylar.json')))
 sonuc = {}
-for i in idler:
-    for _ in range(3):
+for a in adaylar:
+    q = (f'[out:json][timeout:60];(nwr["amenity"="place_of_worship"](around:180,{a["la"]},{a["lo"]});'
+         f'nwr["historic"](around:180,{a["la"]},{a["lo"]});nwr["amenity"="grave_yard"](around:180,{a["la"]},{a["lo"]});'
+         f'nwr["landuse"="cemetery"](around:180,{a["la"]},{a["lo"]}););out center tags;')
+    for _ in range(4):
         try:
-            istek = urllib.request.Request(f'{KOK}/m/poi-view/{i}', headers={'User-Agent': 'MOLA-veri/1.0', 'X-Requested-With': 'XMLHttpRequest'})
-            with urllib.request.urlopen(istek, timeout=60) as y:
-                t = y.read().decode('utf-8', 'replace')
-            break
+            with urllib.request.urlopen(urllib.request.Request('https://overpass-api.de/api/interpreter', data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': 'MOLA-veri/1.0'}), timeout=90) as y:
+                el = json.load(y)['elements']; break
         except Exception as h:
-            print('hata', i, h); t = ''; time.sleep(5)
-    t = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>', ' ', t)
-    t = html.unescape(re.sub(r'<[^>]+>', '\n', t))
-    t = re.sub(r'\n\s*\n+', '\n', t).strip()
-    sonuc[i] = t[:6000]
-    time.sleep(0.8)
-json.dump(sonuc, open(os.path.join(CIKTI, 'hd_ayrinti.json'), 'w'), ensure_ascii=False, indent=0)
-print(len(sonuc))
+            print('tekrar', h); el = []; time.sleep(15)
+    sonuc[a['id']] = [{'id': f"{e['type'][0]}{e['id']}", 'tags': e.get('tags', {}),
+                       'konum': [e.get('lat') or e.get('center', {}).get('lat'), e.get('lon') or e.get('center', {}).get('lon')]} for e in el]
+    print(a['id'], len(el)); time.sleep(3)
+json.dump(sonuc, open(os.path.join(CIKTI, 'osm_cevre.json'), 'w'), ensure_ascii=False, indent=0)

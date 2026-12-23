@@ -2217,4 +2217,22 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'zeugma-kaya-mezarlari',
+    ad: 'Zeugma Kaya Mezarları (Nekropol)',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0512259, 37.8685927),
+    adres: 'Belkıs, Nizip',
+    ozet: 'Zeugma\'nın çevresindeki kireç taşına oyulmuş binlerce mezardan oluşan nekropol.',
+    hikaye: 'Zeugma\'nın ölüleri kentin dışında, yumuşak kireç taşına oyulmuş mezarlara gömülürdü; kentin çevresine dağılmış binlerce mezar var. Kimi tek kişilik ya da bir aileye ait küçük odalar, kimi sunakları ve 64\'e kadar mezar yeri olan büyük odalar. Mezar yazıtlarında ölülerin adları, yaşları ve meslekleri Latince, Grekçe ve Sami dillerinde yazılı; bu da kentin karma nüfusunu gösteriyor. İnsan figürü az; genellikle bir sepet kadın, bir kartal erkek mezarını işaret ediyor, anlamları hâlâ bilinmiyor. Ankara Üniversitesi\'nden Hüseyin Yaman\'ın incelediği mezarlarda henüz pek kazı yapılmadı.',
+    kaynak: 'Archaeology Magazine ("Zeugma: Inside the Tombs", archaeology.org); konum OpenStreetMap',
+    not: 'Açık arazide; konum mezarlardan birini gösteriyor, ziyaret koşulları doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
 ];

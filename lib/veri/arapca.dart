@@ -1020,6 +1020,8 @@ const Map<String, String> arapcaOzetler = {
   'A castle on the Euphrates that served for a century as the seat of the Armenian Catholicos.':
       'قلعة على ضفة الفرات كانت لقرن من الزمن مقراً للكاثوليكوس الأرمني.',
   'A Seleucid and Roman city named after its bridge of boats on the Euphrates, famous for its mosaics.': 'مدينة سلوقية ورومانية سُمّيت بجسر القوارب على الفرات، وتشتهر بفسيفسائها.',
+  'The necropolis of Zeugma: thousands of tombs cut into the limestone around the city.':
+      'مقبرة زيوغما: آلاف القبور المنحوتة في الحجر الجيري حول المدينة.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

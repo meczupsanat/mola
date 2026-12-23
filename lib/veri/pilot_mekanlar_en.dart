@@ -930,4 +930,9 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Seleucus I, one of Alexander the Great\'s generals, founded the city as Seleucia soon after 300 BC, beside the first bridge he had built over the Euphrates. The name Zeugma comes from the Greek word for a bridge of boats; one crossed the Euphrates here. After Rome took it in 64 BC it grew into a military and trade centre with up to 70,000 people. The Sasanians destroyed it in AD 253, and it was later rebuilt. In 2000 the waters of the Birecik Dam flooded part of the city; the mosaics saved in rescue excavations are now in the Zeugma Mosaic Museum in the city. Part of the city is still under water.',
     not: 'Archaeological site; some of the excavated houses can be visited under a protective roof.',
   ),
+  'zeugma-kaya-mezarlari': MekanCevirisi(
+    ozet: 'The necropolis of Zeugma: thousands of tombs cut into the limestone around the city.',
+    hikaye: 'Zeugma buried its dead outside the city in tombs cut into the soft limestone; thousands of them are scattered around its outskirts. Some are small rooms for one person or a family, others huge chambers with altars and up to 64 graves. Inscriptions give the names, ages and professions of the dead in Latin, Greek and Semitic languages, a sign of the city\'s mixed population. Human figures are rare; usually a basket marks a woman\'s tomb and an eagle a man\'s, and their meaning is still unknown. The tombs, studied by Hüseyin Yaman of Ankara University, have seen little excavation so far.',
+    not: 'In open country; the pin marks one of the tombs, and visiting conditions are unverified.',
+  ),
 };
