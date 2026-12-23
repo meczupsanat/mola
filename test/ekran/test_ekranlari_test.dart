@@ -181,6 +181,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Konumun telefonundan çıkmıyor'), findsOneWidget);
     expect(find.text('Harita görüntüsü internetten gelir'), findsOneWidget);
+    final kvkk = find.byKey(const ValueKey('gizlilik-kvkk'));
+    await tester.scrollUntilVisible(kvkk, 300);
+    await tester.tap(kvkk);
+    await tester.pumpAndSettle();
+    expect(find.text('1. Veri sorumlusu'), findsOneWidget);
+    expect(find.textContaining('6698 sayılı'), findsOneWidget);
   });
 
   testWidgets('yerin sayfasından "kültürel değil" bildirilir', (tester) async {

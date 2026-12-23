@@ -8,6 +8,7 @@ import '../model/mekan.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'bildirim_fotograflari.dart';
+import 'kvkk.dart';
 import '../dil.dart';
 import 'panel.dart';
 import 'oneri_oylama.dart';
@@ -842,10 +843,11 @@ class GizlilikEkrani extends StatelessWidget {
       Icons.search,
       dil('Arama ve yol tarifi', 'Search and directions'),
       dil(
-        'Bir adres aradığında ya da yol tarifi istediğinde, yazdığın kelime '
-            've rotanın iki ucu harita servisine gider. Araba ve toplu taşımada '
-            'rota telefonunun harita uygulamasında açılır.',
-        'When you search for an address or ask for directions, the words you type and the two ends of the route go to the map service. For cars and public transport, the route opens in your phone\'s maps app.',
+        'Bir adres aradığında yazdığın kelimeler harita servisine (Mapbox) '
+            'gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e, '
+            'yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. '
+            'Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.',
+        'When you search for an address, the words you type go to the map service (Mapbox). For walking directions, the two ends of the route go to OpenRouteService, and points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone\'s maps app.',
       ),
     ),
     (
@@ -919,6 +921,17 @@ class GizlilikEkrani extends StatelessWidget {
         'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap "Send".',
       ),
     ),
+    (
+      Icons.photo_camera_outlined,
+      dil('Bildirimdeki fotoğraflar', 'Photos in reports'),
+      dil(
+        'Bildirime eklediğin fotoğraflar telefonda küçültülür; konum ve cihaz '
+            'bilgisi silinir. Kapalı bir depoda durur, yalnız MOLA ekibi görür. '
+            'İzin verdiysen ve ekip onaylarsa yerin sayfasında gösterilebilir; '
+            'yüz ya da plaka görünen fotoğraflar yayımlanmaz.',
+        'Photos you add to a report are shrunk on the phone and their location and device details are removed. They sit in a closed store that only the MOLA team can see. If you gave permission and the team approves, they may be shown on the place page; photos showing faces or number plates are not published.',
+      ),
+    ),
   ];
 
   @override
@@ -961,6 +974,29 @@ class GizlilikEkrani extends StatelessWidget {
                 ],
               ),
             ),
+          if (uygulamaSunucusu?.oturum?.kullaniciId case final id?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SelectableText(
+                dil(
+                  'Adsız hesap numaran: $id',
+                  'Your anonymous account number: $id',
+                ),
+                key: const ValueKey('gizlilik-hesap-no'),
+                style: const TextStyle(
+                  color: MolaRenk.metinIkincil,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          OutlinedButton.icon(
+            key: const ValueKey('gizlilik-kvkk'),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const KvkkEkrani())),
+            icon: const Icon(Icons.gavel_outlined),
+            label: Text(dil('KVKK aydınlatma metni', 'Privacy notice (KVKK)')),
+          ),
         ],
       ),
     );

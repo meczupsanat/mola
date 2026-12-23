@@ -232,7 +232,11 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ Bildirimlere fotoğraf (24 Aralık, Müslüm "Yap"): en çok 3 fotoğraf,
   telefonda küçültülür, konum/cihaz bilgisi silinir; kapalı depoda
   (bildirim-fotograflari), yalnız ekip görür; gönderen kullanım iznini işaretler.
-  - ○ KVKK metnine fotoğraf maddesi eklenecek (yüz ve plaka kuralı dahil).
+  - ✓ KVKK aydınlatma metni yazıldı (Gizlilik > KVKK aydınlatma metni),
+    fotoğraf maddesi dahil. Açık: veri sorumlusunun adı/adresi/e-postası
+    (lib/ekran/kvkk.dart, VeriSorumlusu) Müslüm'den; yayından önce hukukçu
+    okuması (özellikle yurt dışına aktarım, KVKK m.9); uygulamada
+    "Verilerimi sil" düğmesi önerildi.
   - ○ Onaylanan fotoğrafı yerin sayfasına koyma işi (panelden elle) sonra.
 
 ## 5. Müslüm'ün adımını bekleyenler
