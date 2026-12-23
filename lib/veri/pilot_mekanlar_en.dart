@@ -692,7 +692,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'dunya-kostumleri-muzesi': MekanCevirisi(
     ozet: 'A costume museum in a mansion in Büyükçekmece.',
     hikaye: 'The Cultural Inventory lists it as an exhibition space in a mansion-type building. It is in Mimarsinan, within walking distance of the Büyükçekmece Bridge.',
-    not: 'Opening hours and fee are unverified.',
+    kapaliNedeni: 'Shown as temporarily closed on Google Maps; no reason is given (23 December 2026).',
   ),
   'buyukcekmece-kervansarayi': MekanCevirisi(
     ozet:

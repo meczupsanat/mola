@@ -313,8 +313,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     adres: 'Mimarsinan, Büyükçekmece',
     ozet: 'Büyükçekmece\'de bir köşkte açılmış kostüm müzesi.',
     hikaye: 'Kültür Envanteri\'nde köşk türünde bir yapıda sergi alanı olarak kayıtlı. Mimarsinan\'da, Büyükçekmece Köprüsü\'ne yürüme mesafesinde.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
-    not: 'Açılış saatleri ve ücret doğrulanmadı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Büyükçekmece Belediyesi',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -322,6 +321,10 @@ final List<Mekan> istanbulHattiMekanlari = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni '
+        'açıklanmamış (23 Aralık 2026).',
   ),
   Mekan(
     id: 'buyukcekmece-kervansarayi',
