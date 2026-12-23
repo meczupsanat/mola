@@ -33,8 +33,11 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 
 ## 2. 12 nottan kalan
 
-- ○ Müzik: şehre göre telifsiz müzik, hikâye dinlerken altta müzik, yer için
-  yazılmış şarkılar hikâyeye not ve öneri olarak
+- ✓ Müzik: MOLA için üretilmiş 3 şehir müziği (İstanbul Hicaz, Gaziantep Kürdi,
+  Mersin Rast; telifsiz, tool/ses/muzik_uret.py). Yalnız "Dinle"ye basılınca,
+  anlatımın altında çok kısık çalar; dinleme penceresinde "Arkada müzik"
+  düğmesi. "Bu yerin şarkısı" notu: şimdilik Üsküdar için Kâtibim (kaynaklı).
+  Başka şarkılar kaynak bulundukça eklenecek; Müslüm'den öneri bekleniyor.
 - Logo: dışarıda yapılıyor; gelince eklenecek
 
 ## 3. Süren veri işleri

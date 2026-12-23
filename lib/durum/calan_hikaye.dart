@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 
 import '../model/mekan.dart';
+import '../servis/arka_muzik.dart';
 import '../servis/ses_kontrol.dart';
 
 /// Şu an dinlenen hikâye. Hikâye sayfasından çıkınca dinleme sürsün diye
@@ -10,6 +11,11 @@ import '../servis/ses_kontrol.dart';
 /// özellikle durdurmadığı sürece durmaması gerek"). Haritadaki çubuk,
 /// bildirim ve kilit ekranı aynı oynatıcıyı yönetir.
 class CalanHikaye extends ChangeNotifier {
+  CalanHikaye({this.muzik});
+
+  /// Anlatım çalarken arkada şehir müziği; testte boş bırakılabilir.
+  ArkaMuzik? muzik;
+
   Mekan? _mekan;
   SesKontrol? _ses;
   VoidCallback? _bitince;
@@ -49,6 +55,8 @@ class CalanHikaye extends ChangeNotifier {
   }
 
   void _degisti() {
+    final s = _ses, m = _mekan;
+    if (s != null && m != null) muzik?.durumDegisti(s.durum, m);
     if (_ses?.durum == SesDurumu.bitti && !_bittiBildirildi) {
       _bittiBildirildi = true;
       _bitince?.call();
@@ -94,6 +102,7 @@ class CalanHikaye extends ChangeNotifier {
     if (s == null) return;
     s.removeListener(_degisti);
     s.dispose();
+    muzik?.kapat();
     _ses = null;
     _mekan = null;
     _bitince = null;
@@ -108,4 +117,4 @@ class CalanHikaye extends ChangeNotifier {
 }
 
 /// Uygulamanın tek dinleme yeri.
-final calanHikaye = CalanHikaye();
+final calanHikaye = CalanHikaye(muzik: ArkaMuzik());

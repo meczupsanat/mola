@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../durum/calan_hikaye.dart';
 import '../model/mekan.dart';
+import '../servis/arka_muzik.dart';
 import '../servis/gercek_ses_kontrol.dart';
 import '../servis/ses_kontrol.dart';
 import '../servis/ses_imzasi.dart';
@@ -197,6 +198,39 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                             : MolaRenk.metinIkincil,
                       ),
                     ),
+                    if (sehirMuzigi(widget.mekan) != null)
+                      ValueListenableBuilder<bool>(
+                        valueListenable: muzikAyari,
+                        builder: (_, acik, _) => Center(
+                          child: TextButton.icon(
+                            key: const ValueKey('arka-muzik'),
+                            onPressed: () {
+                              muzikAyari.sec(!acik);
+                              final m = calanHikaye.muzik;
+                              if (acik) {
+                                m?.kapat();
+                              } else {
+                                m?.durumDegisti(_ses.durum, widget.mekan);
+                              }
+                            },
+                            icon: Icon(
+                              acik ? Icons.music_note : Icons.music_off,
+                              size: 18,
+                            ),
+                            label: Text(
+                              acik
+                                  ? dil(
+                                      'Arkada müzik açık',
+                                      'Background music on',
+                                    )
+                                  : dil(
+                                      'Arkada müzik kapalı',
+                                      'Background music off',
+                                    ),
+                            ),
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 20),
                     for (var i = 0; i < _ses.parcalar.length; i++)
                       Padding(

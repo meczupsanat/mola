@@ -24,6 +24,7 @@ import 'servis/hava.dart';
 import 'servis/karsilama.dart';
 import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
+import 'servis/arka_muzik.dart';
 import 'servis/ors_yol.dart';
 import 'servis/sunucu.dart';
 import 'durum/ziyaret_sayaci.dart';
@@ -41,6 +42,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dilAyari.yukle();
   await muzekartAyari.yukle();
+  await muzikAyari.yukle();
   // Hikâye ekran kapalıyken de dinlensin: bildirim ve kilit ekranı.
   unawaited(arkaPlanSesiKur());
   // Telefondaki 3B harita anahtarı buradan alır.

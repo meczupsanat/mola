@@ -11,6 +11,7 @@ import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'hikaye_kaynaklari.dart';
 import 'gezgin_notu.dart';
+import '../veri/yer_sarkilari.dart';
 import 'eski_foto.dart';
 import 'bugun_buradaydilar.dart';
 import '../veri/eski_fotograflar.dart';
@@ -152,6 +153,10 @@ class MekanDetayEkrani extends StatelessWidget {
                           ),
                         ),
                       ),
+                    ],
+                    for (final sk in sarkilar(mekan)) ...[
+                      const SizedBox(height: 14),
+                      YerSarkisiKutusu(sarki: sk),
                     ],
                     const SizedBox(height: 18),
                     YemekBolumu(mekanId: mekan.id, listelerim: listelerim),
