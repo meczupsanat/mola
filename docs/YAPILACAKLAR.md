@@ -223,8 +223,8 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ Devlet Tiyatroları programı (23 Aralık): günlük çekim sitenin kendi program
   verisinden; İstanbul'da 8 sahne. AKM, Cennet KSM, Mustafa Saffet KM, İnal
   Aydınoğlu KM, Akşemsettin KM, Nurettin Topçu KM bağlandı; BKM eklendi.
-  - ○ Mecidiyeköy Büyük Sahne ve Stüdyo Sahne: programı geliyor ama binanın
-    konumu doğrulanamadı; bulununca eklenip bağlanacak.
+  - ✓ Mecidiyeköy Büyük Sahne ve Stüdyo Sahne: Torun Center A Blok (adres
+    Müslüm'den, konum OpenStreetMap); ikisi de bağlandı.
   - ✓ Gaziantep Şehir Tiyatrosu (Büyükşehir) programı: belediyenin etkinlik
     sayfasından (gaziantep.bel.tr), Onat Kutlar sahnesine bağlı. Bir kaynak o
     sabah cevap vermezse dünkü programı korunur.

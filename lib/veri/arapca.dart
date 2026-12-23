@@ -1134,6 +1134,7 @@ const Map<String, String> arapcaOzetler = {
       'مركز ثقافي في الفاتح يحمل اسم آق شمس الدين، معلّم السلطان محمد الفاتح.',
   'Bahçelievler\'s culture centre and theatre stage, named after the thinker Nurettin Topçu.':
       'المركز الثقافي ومسرح بهتشه ليفلر، يحمل اسم المفكر نور الدين طوبتشو.',
+  'The Istanbul State Theatre\'s Main Stage and Studio Stage at Torun Center.': 'المسرح الكبير ومسرح الاستوديو التابعان لمسرح إسطنبول الحكومي في مركز تورون.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

@@ -17,6 +17,7 @@ const sahneKaynaklari = <String, String>{
   'osm-w286321642': 'muze-gazhane-prof-dr-sevda-sener-sahnesi',
   // Devlet Tiyatroları (dt- önekli, genel program verisinden)
   'ataturk-kultur-merkezi': 'dt-akm-tiyatro-salonu',
+  'dt-mecidiyekoy-sahneleri': 'dt-mecidiyekoy-buyuk-sahne',
   'cennet-kultur-sanat-merkezi': 'dt-kucukcekmece-cksm',
   'mustafa-saffet-kultur-merkezi':
       'dt-atasehir-mustafa-saffet-kultur-merkezi-halit-akcatepe-sahnesi',
@@ -32,6 +33,7 @@ const sahneKaynaklari = <String, String>{
 /// Gazhane'de iki sahne var; ikisinin programı birlikte gösterilir.
 const _ekSahneler = <String, List<String>>{
   'osm-w286321642': ['muze-gazhane-meydan-sahne'],
+  'dt-mecidiyekoy-sahneleri': ['dt-mecidiyekoy-studyo-sahne'],
 };
 
 const programAdresi =

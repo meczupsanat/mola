@@ -1704,4 +1704,22 @@ final List<Mekan> istanbulHattiMekanlari = [
       ozgunluk: 0,
     ),
   ),
+  Mekan(
+    id: 'dt-mecidiyekoy-sahneleri',
+    ad: 'Devlet Tiyatroları Mecidiyeköy Sahneleri',
+    tur: MekanTuru.sanatSahne,
+    konum: LatLng(41.0651943, 28.9994353),
+    adres: 'Torun Center A Blok, Büyükdere Caddesi No: 74, Fulya, Şişli',
+    ozet: 'Torun Center\'da, İstanbul Devlet Tiyatrosu\'nun Büyük Sahne ve Stüdyo Sahne\'si.',
+    hikaye: 'İstanbul Devlet Tiyatrosu\'nun Mecidiyeköy\'deki iki sahnesi, Büyükdere Caddesi\'ndeki Torun Center\'ın A Blok\'unda. Büyük Sahne\'de akşam oyunları, Stüdyo Sahne\'de daha küçük salona uygun oyunlar oynanıyor. O akşamki oyun Devlet Tiyatroları\'nın programından görünüyor.',
+    kaynak: 'Devlet Tiyatroları (devtiyatro.gov.tr); adres Müslüm\'ün aktarımı; konum OpenStreetMap',
+    not: 'Torun Center A Blok içinde; konum yapının ortası.',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 2,
+      yerelKimlik: 1,
+      hikayeGucu: 0,
+      ozgunluk: 0,
+    ),
+  ),
 ];

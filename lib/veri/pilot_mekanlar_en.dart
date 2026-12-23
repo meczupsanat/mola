@@ -1301,4 +1301,10 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'Bahçelievler\'s culture centre and theatre stage, named after the thinker Nurettin Topçu.',
     hikaye: 'The Bahçelievler Municipality culture centre, named after the thinker and writer Nurettin Topçu. The hall is the stage of the Bahçelievler Theatre, and the State Theatres also play here.',
   ),
+  'dt-mecidiyekoy-sahneleri': MekanCevirisi(
+    ozet: 'The Istanbul State Theatre\'s Main Stage and Studio Stage at Torun Center.',
+    hikaye: 'The Istanbul State Theatre\'s two stages in Mecidiyeköy are in Block A of Torun Center on Büyükdere Avenue. Evening plays run on the Main Stage, and plays suited to a smaller hall on the Studio Stage. That evening\'s play shows from the State Theatres programme.',
+    not:
+        'Inside Torun Center Block A; the pin marks the middle of the complex.',
+  ),
 };
