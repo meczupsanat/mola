@@ -77,13 +77,13 @@ def adla(ad):
 
 
 def bolgedekiler():
-    """Gaziantep ili kutusundaki, fotoğraflı ve koordinatlı bütün kayıtlar (tek sorgu)."""
+    """Gaziantep şehir kutusundaki, fotoğraflı ve koordinatlı bütün kayıtlar (tek sorgu)."""
     sorgu = '''
 SELECT ?q ?ad ?adEn ?k ?resim WHERE {
   SERVICE wikibase:box {
     ?q wdt:P625 ?k .
-    bd:serviceParam wikibase:cornerSouthWest "Point(36.4 36.6)"^^geo:wktLiteral .
-    bd:serviceParam wikibase:cornerNorthEast "Point(38.1 37.5)"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerSouthWest "Point(37.25 36.98)"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerNorthEast "Point(37.50 37.15)"^^geo:wktLiteral .
   }
   ?q wdt:P18 ?resim .
   OPTIONAL { ?q rdfs:label ?ad FILTER(lang(?ad) = "tr") }
@@ -141,6 +141,9 @@ def main():
     aday = set()
     for y in yerler:
         y['adla'] = adla(y['ad'])
+        if not any(c.get('ad') for c in y['adla']):
+            kisa = re.sub(r'\s*\(.*?\)', '', y['ad']).replace('Camii', 'Cami').strip()
+            y['adla'] += adla(kisa + ', Gaziantep')
         aday.update(c['q'] for c in y['adla'])
         time.sleep(1)
     bilgi = kayitlar(aday)
