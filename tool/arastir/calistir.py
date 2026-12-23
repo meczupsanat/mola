@@ -32,6 +32,8 @@ bulgular = []
 for b in betikler:
     url = b if b.startswith('http') else KOK + '/' + b.lstrip('/')
     t = al(url).decode('utf-8', 'replace')
+    if 'app.js' in url:
+        open(os.path.join(CIKTI, 'hd_app.js'), 'w').write(t)
     for m in re.finditer(r'["\']([^"\']*(?:api|json|geojson|ajax|marker|veri|data)[^"\']*)["\']', t, re.I):
         s = m.group(1)
         if len(s) < 160 and ('/' in s or '.' in s):
