@@ -1,0 +1,4 @@
+mola_aksam.json: geçerli
+mola_gece.json: geçerli
+mola_gunduz.json: geçerli
+mola_safak.json: geçerli
