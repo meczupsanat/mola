@@ -498,4 +498,22 @@ final List<Mekan> mersinMekanlari = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'mersin-su-muzesi',
+    ad: 'Mersin Su Müzesi',
+    tur: MekanTuru.muze,
+    konum: LatLng(36.8141, 34.6045),
+    adres: 'Toroslar',
+    ozet: 'Kentin eski su dağıtım merkezinde kurulan müze.',
+    hikaye: 'Mersin Su Müzesi, kentin hizmet dışı kalan su dağıtım merkezinde kuruldu. 2016\'da Türkiye Tarihi Kentler Birliği ödülünü aldı.',
+    kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
+    not: 'Ziyaret saatleri doğrulanmadı.',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
 ];

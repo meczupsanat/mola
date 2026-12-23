@@ -1015,4 +1015,251 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'The building in Alemdağ opened on 15 June 1835 as the Armenian church of Surp Nişan and was repaired in 1838. Most of the villagers were Armenian; in 1915 the village was emptied and migrants from the Balkans were settled here. The church was later converted into a mosque. Neglected, it was called the "Unlucky Mosque" locally and left unused. Repaired in the 2000s, it reopened for worship as the Vakıf Mosque.',
     not: 'An active place of worship; visiting hours are unverified.',
   ),
+  'inonu-evi-heybeliada': MekanCevirisi(
+    ozet: 'İsmet İnönü\'s summer house on Heybeliada, turned into a museum with its furniture intact.',
+    hikaye: 'This 19th-century mansion on Heybeliada was once known as the house of the Greek Mavromatis family. İsmet Pasha rented it in 1924, spent summers here with his family from 1925 and bought it in 1934. Its furniture was a gift from Atatürk. After leaving the premiership in 1937, İnönü lived on the island; the house went quiet during his presidency and came alive again after the 1950 elections. After his death in 1973 the family turned it into a house museum with its original furnishings.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'garipce-kalesi': MekanCevirisi(
+    ozet: 'An Ottoman fortress on the rocks at the Black Sea mouth of the Bosphorus, built under Mustafa III.',
+    hikaye: 'Garipçe Castle was built on the rocks of the European shore, where the Bosphorus opens to the Black Sea, under Sultan Mustafa III (1757-1774). In antiquity this cove was called the "Harbour of the Lycians". The watchtower beside it was built around 1778 by the French military adviser Baron de Tott, who is thought to have designed the castle as well. Its stone and brick walls, on a slightly skewed rectangular plan, have small lookout windows.',
+    not: 'Visible from outside; visiting conditions are unverified.',
+  ),
+  'buyukada-saat-kulesi': MekanCevirisi(
+    ozet: 'The clock tower on the pier square of Büyükada.',
+    hikaye: 'The date of this landmark of Büyükada is disputed: Meltem Cansever writes that it went up in 1923, while Hakkı Acun estimates it was built in 1912 together with the Bostancı pier.',
+    not: 'In an open public space.',
+  ),
+  'hafiza-15-temmuz': MekanCevirisi(
+    ozet: 'A museum at the Asian end of the bridge about the coup attempt of 15 July 2016.',
+    hikaye: 'It opened on 15 July 2019 at the Asian end of the 15 July Martyrs Bridge. It displays belongings of people who resisted the coup attempt, munitions used by the coup plotters, documentaries and photographs.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'kandilli-rasathanesi-muzesi': MekanCevirisi(
+    ozet: 'A museum of scientific instruments and manuscripts in the 1934 seismograph building of Kandilli Observatory.',
+    hikaye: 'The museum opened on 21 June 2006 in the oldest building of Kandilli Observatory, built in 1934 as a seismography laboratory. It displays instruments the observatory used in astronomy and earth sciences. Thirty-two items from the Kandilli manuscripts, thousands of books in Turkish, Arabic and Persian on astronomy, mathematics and geography, are also on show.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'karikatur-mizah-muzesi': MekanCevirisi(
+    ozet: 'A humour museum founded by cartoonists in 1975, closed and later reopened.',
+    hikaye: 'The museum opened in Tepebaşı in 1975 on the initiative of the Cartoonists\' Association, was closed on 12 September 1980 and its building demolished. It reopened in 1989 under the cartoonist Erdoğan Bozok in the Gazanferağa complex at Saraçhane, and after 2010 moved back to Tepebaşı.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'yildiz-porselen-fabrikasi': MekanCevirisi(
+    ozet: 'Türkiye\'s oldest porcelain factory, founded for the palace in the 1890s and still producing.',
+    hikaye: 'The factory was founded in 1892-1894 in the grounds of Yıldız Palace, to supply the palace\'s tiles and porcelain and revive the declining art of tile-making. It is the oldest works in Türkiye still producing in this field, run today as a museum-factory by the National Palaces administration.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'fenerbahce-muzesi': MekanCevirisi(
+    ozet: 'A sports museum of Fenerbahçe Club\'s trophies and history.',
+    hikaye: 'The club\'s 480 cups, medals and plaques are on display here. The first piece of the collection is the silver-worked cup Fenerbahçe won on 5 June 1910 by beating the Istanbul Greek team Stragglers 3-1. The present museum opened on 19 October 2005, and stadium tours have run since 2018.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'florence-nightingale-muzesi': MekanCevirisi(
+    ozet: 'A museum of Florence Nightingale, who nursed here in the Crimean War, in a tower of Selimiye Barracks.',
+    hikaye: 'During the Crimean War, in 1854, Selimiye Barracks served as a military hospital, and Florence Nightingale, counted among the founders of modern nursing, worked here with her team. The museum in the barracks\' north-west tower displays her handwritten notes, letters and belongings.',
+    not: 'Inside a military barracks; visiting conditions are unverified.',
+  ),
+  'adalar-muzesi': MekanCevirisi(
+    ozet: 'A city museum on Büyükada, in a former helicopter hangar, telling the islands\' story.',
+    hikaye: 'Regarded as Istanbul\'s first contemporary city museum, the Islands Museum opened on 10 September 2010. It is in a renovated helicopter hangar at Aya Nikola, the oldest settled part of Büyükada. The islands\' story from their geological formation to today is told through Ottoman documents, photographs, documentaries, oral history and objects donated by islanders.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'nakipoglu-kamera-muzesi': MekanCevirisi(
+    ozet: 'A private museum showing about 900 cameras from 1896 to today.',
+    hikaye: 'Founded by Hilmi Nakipoğlu in 1997, the museum holds about 900 cameras, accessories and old photographs from 1896 to the present, from studio cameras to twin-lens models, Leicas and Polaroids.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'catalca-mubadele-muzesi': MekanCevirisi(
+    ozet:
+        'Türkiye\'s first museum on migration, about the population exchange.',
+    hikaye: 'Founded in 2010 on the initiative of the Lausanne Exchangees Foundation, it is Türkiye\'s first museum devoted to migration. It displays belongings of people uprooted by the 1923 Turkish-Greek population exchange and documents about the exchange.',
+    not: 'According to Wikipedia open 10:00-17:00 except Mondays; unverified.',
+  ),
+  'istanbul-su-muzesi': MekanCevirisi(
+    ozet: 'About 1,500 objects on Istanbul\'s water and bath culture from Roman, Byzantine and Ottoman times.',
+    hikaye: 'The Âb-ı Hayat Collection of the Adell factory received a museum licence in 2021 and became the Istanbul Water Museum. In about a thousand square metres it shows nearly 1,500 objects on Istanbul\'s water and bath culture from the Roman, Byzantine and Ottoman periods.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'cendere-sanat-muzesi': MekanCevirisi(
+    ozet: 'A pumping station built in 1902 to send the Hamidiye spring waters to the city, now a museum.',
+    hikaye: 'This building in the Cendere valley was built in 1902 by craftsmen and engineers brought from France, to carry spring water collected in reservoirs to the city. Known as the Hamidiye Pumping Station, it opened as an art museum in 2022.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'beykoz-cam-billur-muzesi': MekanCevirisi(
+    ozet: 'A glass and crystal museum opened in 2021, named after a glassworks of Abdülmecid\'s reign.',
+    hikaye: 'The museum takes its name from the imperial Beykoz glass and crystal factory founded under Sultan Abdülmecid, a milestone of the Turkish glass industry. The building was a stable built in the 19th century on Abraham Pasha\'s estate. Restored by the National Palaces, it opened on 9 April 2021. Its garden has 117 kinds of trees.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'elgiz-muzesi': MekanCevirisi(
+    ozet: 'A private contemporary art museum in Maslak founded by Can Elgiz.',
+    hikaye: 'Founded by Can Elgiz in 2001, the museum covers 2,000 square metres. Besides selections from the Elgiz Collection, it has project rooms for young artists and an open archive room of artists\' portfolios.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'zofia-rizi-ani-evi': MekanCevirisi(
+    ozet: 'One of the oldest houses of Polonezköy, preserving Polish village architecture.',
+    hikaye: 'The house was built in 1881-1883 by Wincenty Ryży, Zofia Rizi\'s father, and was one of the finest in the village. It keeps the Polish village architecture of the time in its original form. Inside are photographs and documents of Polonezköy and the Rizi family; Turkish and Polish officials visiting the village also stop here.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'fildami-sarnici': MekanCevirisi(
+    ozet: 'One of the four great open-air Byzantine cisterns, in Bakırköy.',
+    hikaye: 'An open-air reservoir thought to have been built in the 5th-6th centuries in the Hebdomon, an outskirt of Byzantine Constantinople, today\'s Bakırköy. It is one of the four great open cisterns of Byzantine Istanbul. Its Turkish name means "the elephant stable".',
+    not: 'Visiting hours are unverified.',
+  ),
+  'aspar-sarnici': MekanCevirisi(
+    ozet: 'Byzantium\'s "Great Cistern", turned into a sunken vegetable garden in Ottoman times.',
+    hikaye: 'Known in Byzantine times as the "Great Cistern", this open-air reservoir is one of Istanbul\'s three great open cisterns together with those of Aetius and Saint Mocius. In the Ottoman period it was turned into a vegetable garden and called the "sunken garden of Sultan Selim".',
+    not: 'Visiting hours are unverified.',
+  ),
+  'aetios-sarnici': MekanCevirisi(
+    ozet: 'Once one of Byzantium\'s largest cisterns; football is played inside it today.',
+    hikaye: 'Once one of the largest Byzantine reservoirs, the Cistern of Aetius was used as a sunken garden in Ottoman times. Since 1928 it has held a football pitch, known as Karagümrük or Vefa Stadium: matches are played on the floor of a fifteen-hundred-year-old cistern.',
+    not: 'A stadium; visiting conditions are unverified.',
+  ),
+  'hagios-mokios-sarnici': MekanCevirisi(
+    ozet: 'A vast open cistern built by Emperor Anastasius; a park today.',
+    hikaye: 'Built by Emperor Anastasius I, the cistern sits on the highest point of the city\'s seventh hill, 170 by 147 metres and 15 metres deep. It is named after the nearby church of Saint Mocius. Under the Ottomans it was a sunken vegetable garden until the end of the 20th century; since 2014 it has been the Fındıkzade Education Park.',
+    not: 'Used as a park.',
+  ),
+  'yoros-kalesi': MekanCevirisi(
+    ozet: 'A Byzantine castle overlooking the Black Sea mouth of the Bosphorus, also called the Genoese Castle.',
+    hikaye: 'Yoros Castle stands on the ridge above Anadolukavağı, overlooking the meeting of the Bosphorus and the Black Sea, and dates from Byzantine times. Because Genoa held it in the mid-15th century, it is commonly called the Genoese Castle. It is a ruin today but offers one of the widest views of the Bosphorus.',
+    not: 'A ruin; visiting conditions are unverified.',
+  ),
+  'rumelifeneri-kalesi': MekanCevirisi(
+    ozet: 'An Ottoman fortress at the very tip of the Bosphorus where it opens to the Black Sea.',
+    hikaye: 'Rumelifeneri Castle, or the Gunners\' Castle, stands at the outermost point of the Bosphorus on the Black Sea side. It is named after the lighthouse of the cape, where fires have been lit for sailors since antiquity; the Byzantines called it Cape Phanarion. The oldest record of the castle is an Ottoman document of 1769. It served as a military outpost in the Republican era and lies today in a first-degree natural protected area.',
+    not: 'Visiting conditions are unverified.',
+  ),
+  'tuz-baba-turbesi': MekanCevirisi(
+    ozet: 'The tomb of Mehmed the Conqueror\'s salt master; visitors taste salt left on its wall.',
+    hikaye: 'Tuz Baba\'s real name was Halil Efendi. He served in Mehmed the Conqueror\'s army at the conquest of Istanbul; because he found salt for the army when it ran short, he became its salt master. After the conquest he settled in Beşiktaş and in 1490 built the mosque that bears his name. People leave packets of salt on a marble ledge on the outer wall of the square tomb, and passers-by dip a finger and taste it. The custom has even featured in Turkish films.',
+    not: 'A tomb open to visitors; hours unverified.',
+  ),
+  'buyukada-rum-yetimhanesi': MekanCevirisi(
+    ozet: 'A vast building held to be Europe\'s largest wooden structure, an orphanage from 1903 to 1964.',
+    hikaye: 'This vast building on the hilltop of Büyükada served as a Greek orphanage from 1903 until it closed in 1964. It is considered the largest wooden building in Europe and the second largest in the world. A fire in 1980, the 1999 earthquake and decades of neglect have left it at risk of collapse. In 2018 Europa Nostra listed it among Europe\'s seven most endangered heritage sites.',
+    not: 'At risk of collapse; visible from outside only.',
+  ),
+  'rami-kislasi': MekanCevirisi(
+    ozet: 'Barracks from the reign of Mustafa III; for years a dried-food market, a library since 2023.',
+    hikaye: 'Rami Barracks, also called the barracks of the Asâkir-i Mansure-i Muhammediye, was built under Mustafa III and continued to serve the army in the Republican era. It passed to the Istanbul municipality in 1985; the wholesale market of Eminönü moved into shops built beside it, and for years it was the Rami dried-food market. After the market moved to Başakşehir in 2021, the restored barracks opened in 2023 as Rami Library.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'ayrilik-cesmesi': MekanCevirisi(
+    ozet: 'A square fountain where armies and caravans setting off east were seen off.',
+    hikaye: 'Ayrılık Çeşmesi, "the Fountain of Parting", is also known as the Ahmed Ağa or Söğütlü fountain. It once stood at the edge of the Haydarpaşa meadow, where pilgrim processions to Mecca, Ottoman armies marching east and caravans were seen off; its name comes from these farewells. It is a square fountain built of küfeki limestone.',
+    not: 'On the street, in a public space.',
+  ),
+  'abbas-aga-cesmesi': MekanCevirisi(
+    ozet: 'A fountain built in Üsküdar in 1670 by Abbas Ağa, chief of the palace eunuchs.',
+    hikaye: 'Also known as the Ağalar Başı fountain, it was built in 1670 by Abbas Ağa, chief of the palace eunuchs. It stands at the entrance to Necmeddin Okyay Street and carries a twelve-line inscription.',
+    not: 'On the street, in a public space.',
+  ),
+  'oncesmeler-beykoz': MekanCevirisi(
+    ozet:
+        'The ten-spouted Beykoz fountain, on the site of a Byzantine fountain.',
+    hikaye: 'Known as Onçeşmeler ("Ten Fountains") or the Beykoz fountain, it was built by Behruz Ağa, chamberlain of Süleyman the Magnificent, on the site of an earlier Byzantine fountain. When it fell into ruin and ran dry, the Istanbul customs master İshak Ağa renewed it in 1746-1747. It stood in a picnic ground when built and is now inside the town. Its water still runs.',
+    not: 'On the street, in a public space.',
+  ),
+  'ladikli-ahmed-aga-cesmesi': MekanCevirisi(
+    ozet: 'A fountain built in 1793-1794 by Ladikli Ahmed Ağa, a valet of Selim III.',
+    hikaye: 'The fountain was built in 1793 or 1794 by Ladikli Ahmed Ağa, one of Selim III\'s valets. Made of küfeki limestone, it was repaired in 1996, when some features not true to the original were added.',
+    not: 'On the street, in a public space.',
+  ),
+  'catal-cesme-bostanci': MekanCevirisi(
+    ozet: 'Kadıköy\'s oldest known fountain, from Süleyman\'s reign, with separate troughs for animals.',
+    hikaye: 'Çatal Çeşme in Bostancı, beside the now-covered Turşucu stream, was built in 1550-1551 under Süleyman the Magnificent and is the oldest known fountain in Kadıköy. Its name, "forked fountain", comes from its three spouts: the side troughs are set apart from the front one so that riding animals drank separately. It was dismantled and put back in 1946 and restored in 1947.',
+    not: 'On the street, in a public space.',
+  ),
+  'ii-mahmud-cesmesi-bostanci': MekanCevirisi(
+    ozet: 'A staging-post fountain for caravans at the old checkpoint on Istanbul\'s eastern edge.',
+    hikaye: 'Built by Mahmud II in 1831-1832, the fountain stood beside the Bostancıbaşı bridge at the checkpoint. In Ottoman times this was considered Istanbul\'s eastern limit, where travellers and caravans from Anatolia were checked. The fountain served the caravans, watered their animals and provided ablution water for an open-air prayer place. Its inscription was written by the poet Rif\'at Efendi. It was moved in 1982.',
+    not: 'On the street, in a public space.',
+  ),
+  'dervis-pasa-cesmesi': MekanCevirisi(
+    ozet: 'An Empire-style fountain of 1819 in the wall of the Takkeci İbrahim Ağa Mosque.',
+    hikaye: 'It was built in 1819 by Derviş Mehmed Pasha, a grand vizier under Mahmud II. It sits in the corner of the courtyard walls of the Takkeci İbrahim Ağa Mosque, below street level, reached down eight or nine steps. The façade between two marble columns bears the tughra of Mahmud II.',
+    not: 'On the street, in a public space.',
+  ),
+  'nefise-hanim-cesmesi': MekanCevirisi(
+    ozet: 'An Ottoman fountain with shell carvings, built by the wife of a Janissary officer.',
+    hikaye: 'The fountain was built by Nefise Hanım, wife of Ali Ağa, a senior Janissary sergeant. It stands in the back garden wall of the university at Cerrahpaşa. Its arch and mirror stone are decorated with a shell pattern. It is neglected today and no longer runs.',
+    not: 'Neglected; no longer runs.',
+  ),
+  'selami-cesme': MekanCevirisi(
+    ozet: 'A staging fountain on the Damascus-Baghdad caravan road that gave its name to the neighbourhood.',
+    hikaye: 'Selâmi Çeşme was built in 1800-1801, under Selim III, by Şuhî Kadın on the site of an older fountain, and repaired in 1838-1839 on the orders of Mahmud II. It was one of the staging fountains on the Istanbul-Damascus-Baghdad caravan road. The open-air prayer place behind it could still be seen until the 1970s. The marble fountain is crowned with Mahmud II\'s tughra, and the neighbourhood takes its name from it.',
+    not: 'On the street, in a public space.',
+  ),
+  'kazli-cesme': MekanCevirisi(
+    ozet: 'An Ottoman fountain named after the goose carved on its face, which gave its name to the district.',
+    hikaye: 'The Kazlıçeşme district takes its name from this fountain. The plant and goose relief on its mirror stone is famous; the white marble is in fact a reused Byzantine piece of the 5th century. The goose figure was damaged in 2002 and restored in 2010.',
+    not: 'On the street, in a public space.',
+  ),
+  'terazi-cesmesi-beykoz': MekanCevirisi(
+    ozet: 'A pillar fountain of 1749-1750 in Beykoz meadow that still runs.',
+    hikaye: 'Also called the Terazibaşı fountain, it was built in 1749-1750 by the customs master İshak Ağa. It is a square marble pillar fountain in the Beykoz meadow. It once had a spout on all four sides. Its water was cut off by sewer works in 1970 and restored in 1972; it still works today.',
+    not: 'On the street, in a public space.',
+  ),
+  'duyun-u-umumiye-binasi': MekanCevirisi(
+    ozet: 'The building of the Ottoman Public Debt Administration, home to İstanbul Erkek Lisesi since 1933.',
+    hikaye: 'This large building in Cağaloğlu housed the Ottoman Public Debt Administration, which managed the empire\'s foreign debts. İstanbul Erkek Lisesi has been here since 1933. The school continues the Ottoman-era Numune-i Terakki school; despite its name, "Boys\' High School", it is co-educational and teaches a combined Turkish and German curriculum.',
+    not: 'A school; not open inside, visible from outside.',
+  ),
+  'feriye-saraylari': MekanCevirisi(
+    ozet: 'Annex palaces built for the dynasty between Çırağan and Ortaköy; Abdülaziz\'s last residence.',
+    hikaye: 'When Dolmabahçe and Çırağan palaces were not enough for the Ottoman family, architects of the Balyan family built annexes on the shore between Çırağan and the Ortaköy Mosque; they were called the Feriye Palaces, "secondary palaces". Members of the dynasty chosen by the sultan lived here. Abdülaziz, deposed in the coup of 1876, was moved here after he complained about Topkapı, and died here soon after. The buildings are used today by a school and universities.',
+    not: 'Educational institutions; not open inside.',
+  ),
+  'taskisla': MekanCevirisi(
+    ozet: 'The Ottoman Mecidiye Barracks, now the Faculty of Architecture of İTÜ.',
+    hikaye: 'Taşkışla, "Stone Barracks", is the stone building used as the Mecidiye Barracks in the Ottoman period. It now houses the Faculty of Architecture of Istanbul Technical University, and the Maçka cable car ends here.',
+    not: 'A university building; visiting conditions are unverified.',
+  ),
+  'alemdag': MekanCevirisi(
+    ozet: 'At 442 metres Istanbul\'s second-highest hill, a picnic forest where two forest types meet.',
+    hikaye: 'Called Meludion in Byzantine times, Alemdağ is Istanbul\'s second-highest point at 442 metres. Its rocks are more than 400 million years old. The forested hill is a picnic area, and two different kinds of vegetation meet here: humid forest on the north-facing slopes and dry forest on the south-facing ones.',
+    not: 'Open area.',
+  ),
+  'otag-i-humayun': MekanCevirisi(
+    ozet: 'A pavilion with 15th-century roots where the sultan saw off armies setting out on campaign.',
+    hikaye: 'Known as the Davutpaşa Pavilion, the Royal Pavilion or Otağ-ı Hümayun, the building goes back to the 15th century. It stood on the Davutpaşa plain on the old caravan road from Topkapı to Edirne, where the sultan saw off armies leaving on campaign and held ceremonies. Today it is inside the Davutpaşa campus of Yıldız Technical University and opened as a cultural centre after restoration in 2010.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'yildiz-parki': MekanCevirisi(
+    ozet: 'The former grove of Yıldız Palace, with the Malta and Çadır pavilions.',
+    hikaye: 'Yıldız Grove is a 368,000-square-metre city park in Beşiktaş between Çırağan and Palanga streets. It was once the grove of Yıldız Palace. It contains the Malta and Çadır pavilions and has two gates, one on Çırağan Street and one on Palanga Street.',
+    not: 'A park; opening hours unverified.',
+  ),
+  'zincirli-hoyuk': MekanCevirisi(
+    ozet: 'Capital of the Late Hittite kingdom of Sam\'al, a 40-hectare city 3,000 years ago.',
+    hikaye: 'Zincirli Höyük lies on the plain of the Beyhan pass through the Amanus Mountains, 10 km north of İslahiye. This is Sam\'al, one of the leading capitals of the Late Hittite period. An inscription of the Assyrian king Esarhaddon dated 670 BC, found in the excavations, confirmed the city\'s name. Like the capitals of the kingdoms founded after the fall of the Hittite Empire, Sam\'al had double walls and its government buildings stood inside a fortified citadel. Three thousand years ago it covered 40 hectares.',
+    not: 'An archaeological site; visiting conditions are unverified.',
+  ),
+  'karkamis-antik-kenti': MekanCevirisi(
+    ozet: 'An ancient city on the Euphrates, from the Copper Age to Rome, at its height in the Late Hittite period.',
+    hikaye: 'Carchemish goes back to the Early Copper Age. An important city of the Hittite and Assyrian periods, it passed in turn under Mitanni, Egyptian, Hittite, Assyrian, Babylonian, Persian, Macedonian, Seleucid and Roman rule. It flourished most in the Late Hittite age and was abandoned after the Middle Ages. It was discovered in 1699 and excavated by the British Museum in the 1910s. Part of the city lies in Syria today.',
+    not: 'A border site; visiting conditions are unverified.',
+  ),
+  'tilmen-hoyuk': MekanCevirisi(
+    ozet: 'One of the largest mounds of the İslahiye plain, excavated and laid out for visitors.',
+    hikaye: 'Tilmen Höyük lies 10 km east of İslahiye, on land surrounded by branches of the Karasu river. It is 225 metres across and 21 metres high, one of the largest of the more than fifty mounds on the plain. Most of it has been excavated, and it was restored and laid out for visitors under Prof. Refik Duru.',
+    not: 'An archaeological site; visiting conditions are unverified.',
+  ),
+  'gedikli-karahoyuk': MekanCevirisi(
+    ozet: 'One of the large mounds of the Sakçagözü plain; its first settlement lies 6 metres below today\'s plain.',
+    hikaye: 'The mound near Gedikli village, 7-8 km west of Nurdağı, is 24 metres high and 240 by 190 metres. Locally it is called Karahöyük; publications call it Gedikli Karahöyük to avoid confusion with other mounds of that name. Its first settlement now lies 6 metres below the level of the plain, which has risen that much in the last 4,000-5,000 years.',
+    not: 'An archaeological site; visiting conditions are unverified.',
+  ),
+  'coba-hoyuk': MekanCevirisi(
+    ozet: 'A mid-sized mound of the plain, also known in the literature as Sakçagözü.',
+    hikaye: 'Coba Höyük is a mound 140 by 90 metres and 9 metres high, 3 km from Sakçagözü, formerly Keferdiz. Some archaeological publications call it Sakçagözü. It lies on the fertile Sakçagözü plain, watered by streams from the Amanus Mountains and Sof Dağı.',
+    not: 'An archaeological site; visiting conditions are unverified.',
+  ),
+  'mersin-su-muzesi': MekanCevirisi(
+    ozet: 'A museum set up in the city\'s former water distribution centre.',
+    hikaye: 'Mersin Water Museum was set up in the city\'s disused water distribution centre. It received the award of the Union of Historic Towns of Türkiye in 2016.',
+    not: 'Visiting hours are unverified.',
+  ),
 };

@@ -31,7 +31,7 @@ Kurallar:
 
 | Kaynak | Ne verir | Durum |
 |---|---|---|
-| Kahve Tabela, Türkiye Kültürel Miras Atlası (kahvetabela.com/tr/acik-veri) | 32.483 miras noktası; açık dökümde 15.824 nokta: ad, tür, il, ilçe, konum, Vikiveri kimliği. Anahtarsız ücretsiz API (/api/locations, /api/nearby) | En değerli aday. Derleme kendilerinin, ham veri kaynakların lisansıyla (Bakanlık kamuya açık, Vikiveri CC0, OSM ODbL). Atıf: "Kahve Tabela · Türkiye Kültürel Miras Atlası, kahvetabela.com". Bu oturumun ağı siteye izin vermiyor; indirmek için onay gerekiyor |
+| Kahve Tabela, Türkiye Kültürel Miras Atlası (kahvetabela.com/tr/acik-veri) | 32.483 miras noktası; açık dökümde 15.824 nokta: ad, tür, il, ilçe, konum, Vikiveri kimliği. Anahtarsız ücretsiz API (/api/locations, /api/nearby) | En değerli aday. Derleme kendilerinin, ham veri kaynakların lisansıyla (Bakanlık kamuya açık, Vikiveri CC0, OSM ODbL). Atıf: "Kahve Tabela · Türkiye Kültürel Miras Atlası, kahvetabela.com". Müslüm'ün izniyle GitHub üzerinden indirildi (23 Aralık); 49 yer eklendi |
 | Anatolian Atlas, Chicago Üniversitesi ISAC (isac.uchicago.edu) | Arkeolojik yerleşimler, yazıtlar, kabartmalar; çoğu Tunç ve Demir Çağı | Lisans ve indirme biçimi bulunamadı; arkeoloji için ipucu |
 | ÇEKÜL Vakfı "Rota Miras" | Anıtlar, sivil mimari, ören yerleri, kırsal miras; tematik rotalar | Haber metinlerinde var, adresi bulunamadı |
 | ÇEKÜL "Ortak Bellek" | 20.000'i aşkın fotoğraf ve belge (Anadolu Kent Arşivi) | Harita değil; hikâye ve eski fotoğraf için |

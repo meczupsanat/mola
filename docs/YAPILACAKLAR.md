@@ -187,6 +187,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ○ Sonraya (Müslüm, 23 Aralık: "hiç bir haritada bulunmaz böyle yerler ama şimdilik bunlara vakit harcamak eksenden kaymak gibi olur"): yalnız yerel anlatımla bilinen yerler. Hiçbir haritada yok; MOLA için çok değerli. Yazılı kaynak yoksa "yerel anlatım" diye işaretlenip girer, konum Müslüm'den ya da yerelden alınır.
     - İlk örnek: Kuştam (Nizip, Güder Mahallesi) ırmağı. Köylülere göre kutsal sayılıyor. Müslüm'ün gönderdiği bir yapay zekâ aramasına göre köyde eskiden Ezidi ve Hristiyan/Ermeni nüfus yaşamış; Ezidilik halk arasında sık sık Zerdüştlükle karıştırılıyor. Metin yazılırken bu ayrım dikkate alınmalı; bu not kaynak değil, ipucu.
 
+- ✓ (23 Aralık) Kahve Tabela taraması: 15.824 noktalık açık dökümde MOLA'da olmayan İstanbul 1.161, Gaziantep 105, Mersin 32 yer çıktı. Müslüm'ün elemesi: özel konut ve yeni ibadethane yok; hikâyesi olan doğal noktalar girer. Vikipedi maddesi olan 101 adaydan 49 yer eklendi (müzeler, kaleler, sarnıçlar, çeşmeler, Feriye Sarayları, Zincirli, Karkamış, Tilmen vb.).
+    ○ Kalan ~1.050 aday: çoğu Vikipedi maddesi olmayan tescilli çeşme ve anıt (İstanbul'da 692). Hikâye kaynağı (Kültür Envanteri, vakıf kayıtları) bulundukça eklenecek.
+
 ## 4. Konuşulacaklar
 
 23 Aralık kararları (Müslüm):

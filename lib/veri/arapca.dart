@@ -1044,6 +1044,83 @@ const Map<String, String> arapcaOzetler = {
   'A church of the Virgin near Edirnekapı, on the site of a Byzantine church and named in a list of 1583.': 'كنيسة العذراء قرب أدرنة قابي، قائمة في موضع كنيسة بيزنطية، وورد اسمها في قائمة عام 1583.',
   'A building in Alemdağ that opened as an Armenian church in 1835 and was later turned into a mosque.':
       'مبنى في علم داغ افتُتح كنيسة أرمنية عام 1835 ثم حُوّل لاحقًا إلى مسجد.',
+  'İsmet İnönü\'s summer house on Heybeliada, turned into a museum with its furniture intact.': 'بيت عصمت إينونو الصيفي في جزيرة هيبيلي أدا، تحوّل إلى متحف مع أثاثه الأصلي.',
+  'An Ottoman fortress on the rocks at the Black Sea mouth of the Bosphorus, built under Mustafa III.': 'قلعة عثمانية على صخور مدخل البوسفور من جهة البحر الأسود، بُنيت في عهد مصطفى الثالث.',
+  'The clock tower on the pier square of Büyükada.':
+      'برج الساعة في ساحة رصيف جزيرة بويوك أدا.',
+  'A museum at the Asian end of the bridge about the coup attempt of 15 July 2016.':
+      'متحف عند الطرف الآسيوي للجسر يروي محاولة الانقلاب في 15 تموز 2016.',
+  'A museum of scientific instruments and manuscripts in the 1934 seismograph building of Kandilli Observatory.': 'متحف للأدوات العلمية والمخطوطات في مبنى رصد الزلازل لعام 1934 في مرصد قنديلي.',
+  'A humour museum founded by cartoonists in 1975, closed and later reopened.':
+      'متحف للفكاهة أسسه رسامو الكاريكاتير عام 1975، أُغلق ثم أعيد افتتاحه.',
+  'Türkiye\'s oldest porcelain factory, founded for the palace in the 1890s and still producing.': 'أقدم مصنع خزف في تركيا، أُسس للقصر في تسعينيات القرن التاسع عشر وما زال ينتج.',
+  'A sports museum of Fenerbahçe Club\'s trophies and history.':
+      'متحف رياضي يعرض كؤوس نادي فنربخشة وتاريخه.',
+  'A museum of Florence Nightingale, who nursed here in the Crimean War, in a tower of Selimiye Barracks.': 'متحف فلورنس نايتينغيل التي عملت ممرضة هنا في حرب القرم، في برج ثكنة سليمية.',
+  'A city museum on Büyükada, in a former helicopter hangar, telling the islands\' story.': 'متحف المدينة في جزيرة بويوك أدا داخل حظيرة مروحيات سابقة، يروي قصة الجزر.',
+  'A private museum showing about 900 cameras from 1896 to today.':
+      'متحف خاص يعرض نحو 900 آلة تصوير من عام 1896 حتى اليوم.',
+  'Türkiye\'s first museum on migration, about the population exchange.':
+      'أول متحف للهجرة في تركيا، يروي قصة التبادل السكاني.',
+  'About 1,500 objects on Istanbul\'s water and bath culture from Roman, Byzantine and Ottoman times.': 'نحو 1500 قطعة عن ثقافة الماء والحمّام في إسطنبول من العصور الرومانية والبيزنطية والعثمانية.',
+  'A pumping station built in 1902 to send the Hamidiye spring waters to the city, now a museum.':
+      'محطة ضخ بُنيت عام 1902 لنقل مياه الحميدية إلى المدينة، وهي اليوم متحف.',
+  'A glass and crystal museum opened in 2021, named after a glassworks of Abdülmecid\'s reign.': 'متحف للزجاج والكريستال افتُتح عام 2021، سُمّي باسم مصنع زجاج من عهد عبد المجيد.',
+  'A private contemporary art museum in Maslak founded by Can Elgiz.':
+      'متحف خاص للفن المعاصر في مسلك أسسه جان إلغيز.',
+  'One of the oldest houses of Polonezköy, preserving Polish village architecture.':
+      'من أقدم بيوت بولونيزكوي، يحافظ على عمارة بيوت القرى البولندية.',
+  'One of the four great open-air Byzantine cisterns, in Bakırköy.':
+      'أحد الصهاريج البيزنطية الكبرى الأربعة المكشوفة، في باكركوي.',
+  'Byzantium\'s "Great Cistern", turned into a sunken vegetable garden in Ottoman times.':
+      '«الصهريج الكبير» البيزنطي، تحوّل في العهد العثماني إلى بستان غائر.',
+  'Once one of Byzantium\'s largest cisterns; football is played inside it today.':
+      'من أكبر الصهاريج البيزنطية، وتُلعب فيه اليوم مباريات كرة القدم.',
+  'A vast open cistern built by Emperor Anastasius; a park today.':
+      'صهريج مكشوف ضخم بناه الإمبراطور أناستاسيوس؛ وهو اليوم حديقة.',
+  'A Byzantine castle overlooking the Black Sea mouth of the Bosphorus, also called the Genoese Castle.': 'قلعة بيزنطية تطل على مدخل البوسفور من البحر الأسود، تُعرف أيضًا بالقلعة الجنوية.',
+  'An Ottoman fortress at the very tip of the Bosphorus where it opens to the Black Sea.':
+      'قلعة عثمانية عند أقصى نقطة من البوسفور حيث ينفتح على البحر الأسود.',
+  'The tomb of Mehmed the Conqueror\'s salt master; visitors taste salt left on its wall.': 'ضريح أمين الملح لدى السلطان محمد الفاتح؛ يتذوّق الزوار الملح الموضوع على جداره.',
+  'A vast building held to be Europe\'s largest wooden structure, an orphanage from 1903 to 1964.': 'مبنى ضخم يُعدّ أكبر بناء خشبي في أوروبا، كان دارًا للأيتام بين 1903 و1964.',
+  'Barracks from the reign of Mustafa III; for years a dried-food market, a library since 2023.': 'ثكنة من عهد مصطفى الثالث؛ كانت لسنوات سوقًا للمواد الغذائية الجافة، وأصبحت مكتبة منذ 2023.',
+  'A square fountain where armies and caravans setting off east were seen off.':
+      'سبيل ميداني كان يُودَّع عنده الجيش والقوافل المتجهة شرقًا.',
+  'A fountain built in Üsküdar in 1670 by Abbas Ağa, chief of the palace eunuchs.':
+      'سبيل بناه عباس آغا، رئيس أغوات القصر، في أسكودار عام 1670.',
+  'The ten-spouted Beykoz fountain, on the site of a Byzantine fountain.':
+      'سبيل بيكوز ذو الصنابير العشرة، قائم في موضع سبيل بيزنطي.',
+  'A fountain built in 1793-1794 by Ladikli Ahmed Ağa, a valet of Selim III.':
+      'سبيل بناه لاديكلي أحمد آغا، أحد خدم سليم الثالث، في 1793-1794.',
+  'Kadıköy\'s oldest known fountain, from Süleyman\'s reign, with separate troughs for animals.': 'أقدم سبيل معروف في قاضي كوي، من عهد سليمان القانوني، وله أحواض منفصلة للدواب.',
+  'A staging-post fountain for caravans at the old checkpoint on Istanbul\'s eastern edge.':
+      'سبيل محطة للقوافل عند نقطة التفتيش القديمة على الحد الشرقي لإسطنبول.',
+  'An Empire-style fountain of 1819 in the wall of the Takkeci İbrahim Ağa Mosque.': 'سبيل على الطراز الإمبراطوري من عام 1819 في جدار مسجد تكّه جي إبراهيم آغا.',
+  'An Ottoman fountain with shell carvings, built by the wife of a Janissary officer.':
+      'سبيل عثماني بنقوش صدفية بنته زوجة ضابط إنكشاري.',
+  'A staging fountain on the Damascus-Baghdad caravan road that gave its name to the neighbourhood.':
+      'سبيل محطة على طريق القوافل إلى دمشق وبغداد، أعطى اسمه للحي.',
+  'An Ottoman fountain named after the goose carved on its face, which gave its name to the district.':
+      'سبيل عثماني سُمّي بنقش الإوزة على واجهته، وأعطى اسمه للحي.',
+  'A pillar fountain of 1749-1750 in Beykoz meadow that still runs.':
+      'سبيل عمودي في مرج بيكوز يعود إلى 1749-1750 وما زال يجري.',
+  'The building of the Ottoman Public Debt Administration, home to İstanbul Erkek Lisesi since 1933.':
+      'مبنى إدارة الديون العمومية العثمانية، وفيه ثانوية إسطنبول منذ 1933.',
+  'Annex palaces built for the dynasty between Çırağan and Ortaköy; Abdülaziz\'s last residence.': 'قصور ملحقة بُنيت للأسرة العثمانية بين جراغان وأورتاكوي؛ آخر مقام للسلطان عبد العزيز.',
+  'The Ottoman Mecidiye Barracks, now the Faculty of Architecture of İTÜ.': 'ثكنة المجيدية العثمانية، وهي اليوم كلية العمارة في جامعة إسطنبول التقنية.',
+  'At 442 metres Istanbul\'s second-highest hill, a picnic forest where two forest types meet.': 'تلة علم داغ بارتفاع 442 مترًا، ثاني أعلى نقطة في إسطنبول، وغابة يلتقي فيها نوعان من الأحراج.',
+  'A pavilion with 15th-century roots where the sultan saw off armies setting out on campaign.': 'كشك تعود جذوره إلى القرن الخامس عشر، كان السلطان يودّع منه الجيوش الخارجة إلى الحرب.',
+  'The former grove of Yıldız Palace, with the Malta and Çadır pavilions.':
+      'حرش قصر يلدز السابق، وفيه كشكا مالطا وتشادر.',
+  'Capital of the Late Hittite kingdom of Sam\'al, a 40-hectare city 3,000 years ago.': 'عاصمة مملكة سمأل الحثية المتأخرة، مدينة مساحتها 40 هكتارًا قبل 3 آلاف عام.',
+  'An ancient city on the Euphrates, from the Copper Age to Rome, at its height in the Late Hittite period.': 'مدينة قديمة على الفرات من العصر النحاسي حتى الرومان، ازدهرت في العصر الحثي المتأخر.',
+  'One of the largest mounds of the İslahiye plain, excavated and laid out for visitors.':
+      'من أكبر التلال الأثرية في سهل إصلاحية، نُقّب ورُتّب لاستقبال الزوار.',
+  'One of the large mounds of the Sakçagözü plain; its first settlement lies 6 metres below today\'s plain.': 'من التلال الأثرية الكبيرة في سهل صقجه كوزو؛ أول استيطان فيه يقع اليوم تحت مستوى السهل بستة أمتار.',
+  'A mid-sized mound of the plain, also known in the literature as Sakçagözü.':
+      'تلّ أثري متوسط الحجم في السهل، يُعرف في المراجع أيضًا باسم صقجه كوزو.',
+  'A museum set up in the city\'s former water distribution centre.':
+      'متحف أُقيم في مركز توزيع المياه القديم في المدينة.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':
