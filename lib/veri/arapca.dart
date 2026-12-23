@@ -289,6 +289,16 @@ const Map<String, String> arapcaMetinler = {
       'تُفتح شاشة الاتصال وعليها 112، وأنت من يبدأ المكالمة',
   'Rotamı gönder': 'أرسل مساري',
   'Göster kartı': 'بطاقة العرض',
+  'Genelde sakin (tahmini): namaz vakitlerinin arası. Cuma öğlesi çok kalabalık olur.':
+      'هادئ عادةً (تقديري): بين أوقات الصلاة. ظهر الجمعة مزدحم جدًا.',
+  'Genelde sakin (tahmini): hafta içi açılıştan sonraki ilk saat. Hafta sonu öğleden sonra kalabalık olur.': 'هادئ عادةً (تقديري): الساعة الأولى بعد الافتتاح في أيام الأسبوع. بعد ظهر عطلة نهاية الأسبوع مزدحم.',
+  'Genelde sakin (tahmini): hafta içi sabah. Cumartesi en kalabalık gündür.':
+      'هادئ عادةً (تقديري): صباح أيام الأسبوع. السبت أكثر الأيام ازدحامًا.',
+  'Genelde sakin (tahmini): hafta içi sabah ve öğle. Hafta sonu kalabalık olur.':
+      'هادئ عادةً (تقديري): صباح وظهر أيام الأسبوع. عطلة نهاية الأسبوع مزدحمة.',
+  'Genelde sakin (tahmini): hafta içi sabah. Gün batımında kalabalık olur.':
+      'هادئ عادةً (تقديري): صباح أيام الأسبوع. وقت الغروب مزدحم.',
+  'Genelde sakin (tahmini): yemek saatlerinin dışı; öğle 12–14 ve akşam 19–21 kalabalık olur.': 'هادئ عادةً (تقديري): خارج أوقات الطعام؛ من 12 إلى 2 ظهرًا ومن 7 إلى 9 مساءً مزدحم.',
   'MOLA harita görünümü (deneme)': 'مظهر خريطة MOLA (تجريبي)',
   'OpenStreetMap ile çizilen kendi haritamız':
       'خريطتنا الخاصة المرسومة ببيانات OpenStreetMap',

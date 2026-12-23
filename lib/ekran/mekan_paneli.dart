@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../durum/listelerim.dart';
 import '../model/calisma_saatleri.dart';
 import '../model/mekan.dart';
+import '../model/sakin_saatler.dart';
 import '../servis/saat.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
@@ -589,6 +590,11 @@ class ZiyaretBilgisi extends StatelessWidget {
               'Hours: ${saatler.kaynak}, checked ${saatler.dogrulandi}',
             ),
           ),
+        if (sakinlikTahmini(mekan, uygulamaSaati()) case final st?) ...[
+          if (st.simdiTr != null)
+            satir(Icons.groups, dil(st.simdiTr!, st.simdiEn ?? st.simdiTr!)),
+          satir(Icons.groups_outlined, dil(st.genelTr, st.genelEn)),
+        ],
         satir(
           Icons.schedule,
           mekan.gezmeSuresiDk == null
