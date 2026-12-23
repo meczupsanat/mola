@@ -4,10 +4,10 @@ import '../dil.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 
-/// Veri sorumlusunun bilgileri. Yayından önce doldurulmalı; boş kalan
-/// alan ekranda "henüz eklenmedi" diye görünür.
+/// Veri sorumlusunun bilgileri (Müslüm, 24 Aralık 2026). Adres boşsa
+/// ekranda o satır hiç görünmez; ad ve e-posta boşsa "henüz eklenmedi" yazar.
 class VeriSorumlusu {
-  static const ad = '';
+  static const ad = 'Müslüm KESİCİ';
   static const adres = '';
   static const eposta = 'destek@meczup.org';
 }
@@ -29,13 +29,13 @@ class KvkkEkrani extends StatelessWidget {
             '("KVKK") uyarınca veri sorumlusu sıfatıyla aşağıdaki kişi '
             'tarafından işlenir.\n'
             'Ad ya da unvan: ${_bos(VeriSorumlusu.ad)}\n'
-            'Adres: ${_bos(VeriSorumlusu.adres)}\n'
+            '${VeriSorumlusu.adres.isEmpty ? '' : 'Adres: ${VeriSorumlusu.adres}\n'}'
             'E-posta: ${_bos(VeriSorumlusu.eposta)}',
         'Your personal data is processed by the following person as data '
             'controller under Turkish Law No. 6698 on the Protection of '
             'Personal Data ("KVKK").\n'
             'Name or title: ${_bos(VeriSorumlusu.ad)}\n'
-            'Address: ${_bos(VeriSorumlusu.adres)}\n'
+            '${VeriSorumlusu.adres.isEmpty ? '' : 'Address: ${VeriSorumlusu.adres}\n'}'
             'Email: ${_bos(VeriSorumlusu.eposta)}',
       ),
     ),

@@ -233,8 +233,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   telefonda küçültülür, konum/cihaz bilgisi silinir; kapalı depoda
   (bildirim-fotograflari), yalnız ekip görür; gönderen kullanım iznini işaretler.
   - ✓ KVKK aydınlatma metni yazıldı (Gizlilik > KVKK aydınlatma metni),
-    fotoğraf maddesi dahil. Açık: veri sorumlusunun adı/adresi/e-postası
-    (lib/ekran/kvkk.dart, VeriSorumlusu) Müslüm'den; yayından önce hukukçu
+    fotoğraf maddesi dahil. Veri sorumlusu Müslüm KESİCİ, başvuru
+    destek@meczup.org; ikamet adresi yok (hukukçuya sorulacak: adres ya da KEP
+    gerekli mi). Yayından önce hukukçu
     okuması (özellikle yurt dışına aktarım, KVKK m.9).
   - ✓ "Verilerimi sil" düğmesi (24 Aralık, Müslüm onayladı): Gizlilik
     ekranında; sunucudaki kaydı, bildirim fotoğraflarını ve adsız hesabı
