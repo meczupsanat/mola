@@ -79,6 +79,10 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
+        <!-- Bildirime fotoğraf: telefonun kamerası açılır. -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE"/>
+        </intent>
         <!-- Menüdeki "Acil durum: 112" arama ekranını açar. -->
         <intent>
             <action android:name="android.intent.action.DIAL"/>

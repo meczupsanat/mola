@@ -7,6 +7,7 @@ import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'bildirim_fotograflari.dart';
 import '../dil.dart';
 import 'panel.dart';
 import 'oneri_oylama.dart';
@@ -36,8 +37,10 @@ Future<bool> geriBildirimAc(
   required GeriBildirimTuru tur,
   Mekan? mekan,
   LatLng? konum,
+  FotoSecici? fotoSecici,
 }) async {
   final eksik = tur == GeriBildirimTuru.eksikYer;
+  final fotolar = FotoSecimi();
   final sonuc = await showDialog<(String, String)>(
     context: context,
     builder: (_) => DenetimliPencere(
@@ -115,6 +118,11 @@ Future<bool> geriBildirimAc(
                     ),
                   ),
                 ),
+                const SizedBox(height: 8),
+                BildirimFotograflari(
+                  secim: fotolar,
+                  secici: fotoSecici ?? cihazdanFotoSec,
+                ),
               ],
             ),
           ),
@@ -127,6 +135,21 @@ Future<bool> geriBildirimAc(
               key: const ValueKey('geri-bildirim-kaydet'),
               onPressed: () {
                 if (eksik && adAlani.text.trim().isEmpty) return;
+                if (fotolar.hazirlaniyor) return;
+                if (!fotolar.gonderilebilir) {
+                  ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        dil(
+                          'Fotoğrafları göndermek için kutuyu işaretle '
+                              'ya da fotoğrafları çıkar.',
+                          'Tick the box to send the photos, or remove them.',
+                        ),
+                      ),
+                    ),
+                  );
+                  return;
+                }
                 final turu = turAlani.text;
                 final not = notAlani.text.trim();
                 Navigator.of(ctx).pop((
@@ -152,6 +175,8 @@ Future<bool> geriBildirimAc(
     enlem: konum?.latitude ?? mekan?.konum.latitude,
     boylam: konum?.longitude ?? mekan?.konum.longitude,
     not: not,
+    fotograflar: List.of(fotolar.fotolar),
+    fotoIzni: fotolar.izin,
   );
   if (context.mounted) {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(

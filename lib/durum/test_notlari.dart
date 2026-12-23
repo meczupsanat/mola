@@ -31,6 +31,8 @@ class TestNotlari extends ChangeNotifier {
     double? enlem,
     double? boylam,
     String not = '',
+    List<Uint8List> fotograflar = const [],
+    bool fotoIzni = false,
   }) {
     final b = GeriBildirim(
       tur: tur,
@@ -40,6 +42,8 @@ class TestNotlari extends ChangeNotifier {
       boylam: boylam,
       not: not.trim(),
       zaman: _saat(),
+      fotograflar: fotograflar,
+      fotoIzni: fotoIzni,
     );
     _bildirimler.insert(0, b);
     _kaydet();
@@ -199,9 +203,19 @@ class GeriBildirim {
     this.mekanAdi,
     this.enlem,
     this.boylam,
+    this.fotograflar = const [],
+    this.fotoIzni = false,
   });
 
   final GeriBildirimTuru tur;
+
+  /// Küçültülmüş, bilgisi silinmiş fotoğraflar (en çok 3). Yalnız sunucuya
+  /// giden sırada tutulur; telefondaki not listesine yazılmaz.
+  final List<Uint8List> fotograflar;
+
+  /// Gönderen fotoğrafların kendisine ait olduğunu ve MOLA'nın onları yerin
+  /// sayfasında kullanabileceğini onayladı.
+  final bool fotoIzni;
   final String? mekanId;
   final String? mekanAdi;
   final double? enlem;

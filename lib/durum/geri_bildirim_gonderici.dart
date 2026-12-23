@@ -36,7 +36,13 @@ class GeriBildirimGonderici {
   }
 
   void ekle(GeriBildirim b) {
-    _sira.add(b.json);
+    _sira.add({
+      ...b.json,
+      if (b.fotograflar.isNotEmpty) ...{
+        'fotolar': [for (final f in b.fotograflar.take(3)) base64Encode(f)],
+        'fotoIzni': b.fotoIzni,
+      },
+    });
     _depo.yaz(jsonEncode(_sira));
     gonder();
   }
@@ -48,6 +54,19 @@ class GeriBildirimGonderici {
       if (!await sunucu.hazirla()) return;
       while (_sira.isNotEmpty) {
         final b = _sira.first;
+        // Fotoğraflar tek tek yüklenir; yüklenen sıradan çıkar ki internet
+        // kesilirse yeniden yüklenmesin.
+        final yuklenenler = [...?(b['yuklenenler'] as List?)?.cast<String>()];
+        final bekleyen = [...?(b['fotolar'] as List?)?.cast<String>()];
+        while (bekleyen.isNotEmpty) {
+          yuklenenler.add(
+            await sunucu.fotografYukle(base64Decode(bekleyen.first)),
+          );
+          bekleyen.removeAt(0);
+          b['fotolar'] = bekleyen;
+          b['yuklenenler'] = yuklenenler;
+          await _depo.yaz(jsonEncode(_sira));
+        }
         await sunucu.geriBildirimGonder(
           tur: b['tur'] as String,
           mekanId: b['mekanId'] as String?,
@@ -55,6 +74,8 @@ class GeriBildirimGonderici {
           enlem: (b['enlem'] as num?)?.toDouble(),
           boylam: (b['boylam'] as num?)?.toDouble(),
           not: '${b['not'] ?? ''}',
+          fotograflar: yuklenenler,
+          fotoIzni: b['fotoIzni'] == true,
         );
         _sira.removeAt(0);
         await _depo.yaz(jsonEncode(_sira));

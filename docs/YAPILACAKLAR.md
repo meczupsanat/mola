@@ -229,6 +229,12 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     sayfasından (gaziantep.bel.tr), Onat Kutlar sahnesine bağlı. Bir kaynak o
     sabah cevap vermezse dünkü programı korunur.
 
+- ✓ Bildirimlere fotoğraf (24 Aralık, Müslüm "Yap"): en çok 3 fotoğraf,
+  telefonda küçültülür, konum/cihaz bilgisi silinir; kapalı depoda
+  (bildirim-fotograflari), yalnız ekip görür; gönderen kullanım iznini işaretler.
+  - ○ KVKK metnine fotoğraf maddesi eklenecek (yüz ve plaka kuralı dahil).
+  - ○ Onaylanan fotoğrafı yerin sayfasına koyma işi (panelden elle) sonra.
+
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)

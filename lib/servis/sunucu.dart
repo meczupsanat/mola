@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -279,6 +281,7 @@ class Sunucu {
   }
 
   /// Eksik yer, yanlış bilgi ya da "kültürel değil" bildirimi.
+  /// [fotograflar], [fotografYukle]'nin döndürdüğü depo yollarıdır.
   Future<void> geriBildirimGonder({
     required String tur,
     String? mekanId,
@@ -286,6 +289,8 @@ class Sunucu {
     double? enlem,
     double? boylam,
     String not = '',
+    List<String> fotograflar = const [],
+    bool fotoIzni = false,
   }) async {
     await _rpc('geri_bildirim_gonder', {
       'p_tur': tur,
@@ -294,7 +299,44 @@ class Sunucu {
       'p_enlem': enlem,
       'p_boylam': boylam,
       'p_not': not,
+      if (fotograflar.isNotEmpty) 'p_fotograflar': fotograflar,
+      if (fotograflar.isNotEmpty) 'p_foto_izni': fotoIzni,
     });
+  }
+
+  static const fotoDeposu = 'bildirim-fotograflari';
+
+  /// Küçültülmüş bir JPEG'i kapalı fotoğraf deposuna, hesabın kendi
+  /// klasörüne yükler; depodaki yolunu döndürür. Fotoğrafları yalnız
+  /// MOLA ekibi görür.
+  Future<String> fotografYukle(Uint8List jpeg) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
+    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
+      await _yenile();
+    }
+    final ad =
+        '${_saat().toUtc().millisecondsSinceEpoch}-'
+        '${Random().nextInt(1 << 30).toRadixString(36)}.jpg';
+    String yol() => '${_oturum!.kullaniciId}/$ad';
+    Future<http.Response> cagir() => _istemci
+        .post(
+          _adres('/storage/v1/object/$fotoDeposu/${yol()}'),
+          headers: {
+            'apikey': ayar.anahtar,
+            'Authorization': 'Bearer ${_oturum!.erisim}',
+            'Content-Type': 'image/jpeg',
+            'x-upsert': 'false',
+          },
+          body: jpeg,
+        )
+        .timeout(const Duration(seconds: 60));
+    var c = await cagir();
+    if (c.statusCode == 401 || c.statusCode == 403) {
+      await _yenile();
+      c = await cagir();
+    }
+    if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    return yol();
   }
 
   /// Yakındaki (yaklaşık 10 km) bekleyen eksik yer önerileri.
