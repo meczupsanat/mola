@@ -1041,12 +1041,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Kalenin karşısında, yaklaşık 500 yıllık bir han; bugün lokanta ve '
         'küçük otel.',
-    hikaye:
-        'Han, Lala Mustafa Paşa\'nın yaptırdığı anlatılan yapılardandır ve '
-        'bir dönem koza toplama yeri olarak kullanıldı. 2015\'te belediye '
-        'tarafından onarıldı; taş odaları ve avlusuyla bugün lokanta ve '
-        'butik otel olarak yaşıyor.',
-    kaynak: 'bizevdeyokuz.com; Wanderlog',
+    hikaye: 'Lala Mustafa Paşa Hanı diye de bilinen Hışvahan, adını taşıdığı Lala Mustafa Paşa Külliyesi\'nin ana yapısıdır. 16. yüzyılın sonunda yapıldı, 19. yüzyılda büyük ölçüde yenilendi. Araştırmacılar onu şehrin en eski yoğun ticaret yapısı ve kalenin dibinden başlayan tarihî çarşı ekseninin başlangıç noktası sayar; Prof. Halil İbrahim Yakar\'a göre şehirde yapım tarihi bilinen en eski han budur. Hanlar güvenlik için kalenin yakınına yapılırdı. Bir dönem koza toplama yeri olarak kullanıldı. 2015\'te belediye tarafından onarıldı; taş odaları ve avlusuyla bugün lokanta ve butik otel olarak yaşıyor.',
+    kaynak: '"Gaziantep Lala Mustafa Paşa Hanı ve Koruma Sorunları", yüksek lisans tezi, Kadir Has Üniversitesi, 2009; NTV, "Gaziantep\'in tarihi han ve bedestenleri" (Prof. Halil İbrahim Yakar ile); bizevdeyokuz.com',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,

@@ -259,7 +259,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'hisvahan': MekanCevirisi(
     ozet: 'A han about 500 years old facing the castle; today a restaurant and small hotel.',
-    hikaye: 'The han is among the buildings said to have been built by Lala Mustafa Pasha, and for a time it was used as a place to collect silk cocoons. The municipality restored it in 2015; with its stone rooms and courtyard it lives on today as a restaurant and boutique hotel.',
+    hikaye: 'Also known as the Lala Mustafa Paşa Han, Hışvahan is the main building of the Lala Mustafa Paşa complex whose name it bears. It was built at the end of the 16th century and largely renewed in the 19th. Researchers consider it the city\'s oldest intensive commercial building and the starting point of the historic market axis that runs from the foot of the castle; according to Prof. Halil İbrahim Yakar, it is the oldest han in the city with a known building date. Hans were built near the castle for security. For a time it served as a silk-cocoon collection house. The municipality restored it in 2015, and with its stone rooms and courtyard it lives on today as a restaurant and boutique hotel.',
   ),
   'kebapci-halil-usta': MekanCevirisi(
     ozet: 'A kebab shop behind the Zeugma Museum, known for its küşleme since 1972.',
