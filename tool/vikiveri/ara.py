@@ -76,28 +76,80 @@ def adla(ad):
             for s in j.get('search', [])]
 
 
+def bolgedekiler():
+    """Gaziantep ili kutusundaki, fotoğraflı ve koordinatlı bütün kayıtlar (tek sorgu)."""
+    sorgu = '''
+SELECT ?q ?ad ?adEn ?k ?resim WHERE {
+  SERVICE wikibase:box {
+    ?q wdt:P625 ?k .
+    bd:serviceParam wikibase:cornerSouthWest "Point(36.4 36.6)"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerNorthEast "Point(38.1 37.5)"^^geo:wktLiteral .
+  }
+  ?q wdt:P18 ?resim .
+  OPTIONAL { ?q rdfs:label ?ad FILTER(lang(?ad) = "tr") }
+  OPTIONAL { ?q rdfs:label ?adEn FILTER(lang(?adEn) = "en") }
+}'''
+    j = getir('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(sorgu))
+    out = []
+    for b in (j or {}).get('results', {}).get('bindings', []):
+        m = re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', b['k']['value'])
+        if not m:
+            continue
+        out.append({
+            'q': b['q']['value'].rsplit('/', 1)[-1],
+            'ad': b.get('ad', {}).get('value'),
+            'adEn': b.get('adEn', {}).get('value'),
+            'konum': [float(m.group(2)), float(m.group(1))],
+            'resim': urllib.parse.unquote(b['resim']['value'].rsplit('/', 1)[-1]),
+        })
+    return out
+
+
+def kayitlar(kimlikler):
+    """Kimliklerin fotoğraf ve koordinat bilgisi."""
+    out = {}
+    kimlikler = list(kimlikler)
+    for i in range(0, len(kimlikler), 40):
+        j = getir('https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({
+            'action': 'wbgetentities', 'ids': '|'.join(kimlikler[i:i + 40]),
+            'props': 'claims|labels', 'languages': 'tr|en', 'format': 'json'}))
+        for q, e in (j or {}).get('entities', {}).items():
+            c = e.get('claims', {})
+            resim = c.get('P18', [{}])[0].get('mainsnak', {}).get('datavalue', {}).get('value')
+            k = c.get('P625', [{}])[0].get('mainsnak', {}).get('datavalue', {}).get('value')
+            out[q] = {'resim': resim, 'konum': [k['latitude'], k['longitude']] if k else None,
+                      'ad': e.get('labels', {}).get('tr', {}).get('value')}
+        time.sleep(1)
+    return out
+
+
 def main():
     vv = open(os.path.join(KOK, 'lib/veri/mekan_vikiveri.dart'), encoding='utf-8').read()
     vv += open(os.path.join(KOK, 'lib/veri/mekanlar/osm_vikiveri.dart'), encoding='utf-8').read()
     os.makedirs(CIKTI, exist_ok=True)
-    sonuc = []
+    yerler = []
     for f in DOSYALAR:
         metin = open(os.path.join(KOK, f), encoding='utf-8').read()
         for m in YER.finditer(metin):
             kimlik, ad, tur, en, boy = m.groups()
             if f"'{kimlik}'" in vv or tur in ISLETME:
                 continue
-            print(kimlik)
-            sonuc.append({
-                'id': kimlik, 'ad': ad.replace("\\'", "'"), 'tur': tur,
-                'konum': [float(en), float(boy)],
-                'yakin': yakindakiler(en, boy),
-                'adla': adla(ad),
-            })
-            time.sleep(1.5)
+            yerler.append({'id': kimlik, 'ad': ad.replace("\\'", "'"), 'tur': tur,
+                           'konum': [float(en), float(boy)]})
+    bolge = bolgedekiler()
+    print('bölgede fotoğraflı kayıt', len(bolge))
+    aday = set()
+    for y in yerler:
+        y['adla'] = adla(y['ad'])
+        aday.update(c['q'] for c in y['adla'])
+        time.sleep(1)
+    bilgi = kayitlar(aday)
+    for y in yerler:
+        for c in y['adla']:
+            c.update(bilgi.get(c['q'], {}))
     with open(os.path.join(CIKTI, 'adaylar.json'), 'w', encoding='utf-8') as y:
-        json.dump(sonuc, y, ensure_ascii=False, indent=1)
-    print(len(sonuc), 'yer')
+        json.dump({'yerler': yerler, 'bolge': bolge}, y, ensure_ascii=False, indent=1)
+    print(len(yerler), 'yer')
 
 
 if __name__ == '__main__':
