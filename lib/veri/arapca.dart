@@ -123,7 +123,7 @@ const Map<String, String> arapcaMetinler = {
   'Seçtiklerine genelde uyar': 'يناسب اختياراتك عادةً',
   'Puanlarım': 'نقاطي',
   'Her 10 metre yürüyüş 1 puan': 'نقطة واحدة لكل 10 أمتار مشي',
-  'Ödüller yakında: puanların anlaşmalı yerlerde hediye ve indirime dönüşecek.': 'المكافآت قريبًا: ستتحول نقاطك إلى هدايا وخصومات في نقاط الاستراحة الشريكة.',
+  'Ödüller yakında: puanların MOLA dostu yerlerde hediye ve indirime dönüşecek.': 'المكافآت قريبًا: ستتحول نقاطك إلى هدايا وخصومات في نقاط الاستراحة الشريكة.',
   'Son kazandıkların': 'آخر ما كسبته',
   'Kilon': 'وزنك',
   'Temizle': 'مسح',
@@ -289,6 +289,10 @@ const Map<String, String> arapcaMetinler = {
       'تُفتح شاشة الاتصال وعليها 112، وأنت من يبدأ المكالمة',
   'Rotamı gönder': 'أرسل مساري',
   'Göster kartı': 'بطاقة العرض',
+  'MOLA harita görünümü (deneme)': 'مظهر خريطة MOLA (تجريبي)',
+  'OpenStreetMap ile çizilen kendi haritamız':
+      'خريطتنا الخاصة المرسومة ببيانات OpenStreetMap',
+  'Ziyaretçi değerlendirmeleri son zamanlarda düştü. MOLA bu yeri inceliyor; düzelmezse haritadan çıkacak.': 'انخفضت تقييمات الزوار مؤخرًا. تراجع MOLA هذا المكان؛ وإن لم تتحسن فسيُزال من الخريطة.',
   'Esnafa ya da görevliye göstereceğin hazır cümleler':
       'جمل جاهزة تعرضها على البائع أو الموظف',
   'Bir cümleye dokun, ekranı karşındakine göster.':

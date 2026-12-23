@@ -147,12 +147,34 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
     if (!ozetVar && !widget.ugrandi) return const SizedBox.shrink();
     final yazi = Theme.of(context).textTheme;
     final benimVar = (o?.benim ?? const {}).isNotEmpty;
+    final askida =
+        widget.mekan.tur.isletmeMi &&
+        isletmeDurumu(
+              baslangic: widget.mekan.puan?.toplam,
+              gidis: puanGidisleri.value[widget.mekan.id],
+            ) ==
+            IsletmeDurumu.askida;
     return Padding(
       key: const ValueKey('ziyaretci-degerlendirmesi'),
       padding: const EdgeInsets.only(top: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (askida)
+            Padding(
+              key: const ValueKey('isletme-askida'),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                dil(
+                  'Ziyaretçi değerlendirmeleri son zamanlarda düştü. MOLA bu '
+                      'yeri inceliyor; düzelmezse haritadan çıkacak.',
+                  'Visitor ratings have dropped recently. MOLA is reviewing '
+                      'this place; if they do not improve, it will leave the '
+                      'map.',
+                ),
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.uyari),
+              ),
+            ),
           if (ozetVar) ...[
             Text(
               dil(

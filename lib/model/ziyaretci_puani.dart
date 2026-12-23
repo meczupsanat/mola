@@ -84,3 +84,92 @@ String degerAdiEn(int d) => switch (d) {
   3 => 'Good',
   _ => 'Very good',
 };
+
+/// Bir yerin ziyaretçi puanı ve son dönemlerdeki gidişi; bütün yerler
+/// için tek istekte gelir (harita sıralaması ve askıya alma).
+class PuanGidisi {
+  const PuanGidisi({
+    required this.kisi,
+    required this.puan,
+    this.son30,
+    this.son30Kisi = 0,
+    this.onceki,
+    this.oncekiKisi = 0,
+  });
+
+  /// Değerlendiren kişi sayısı (en az 3).
+  final int kisi;
+
+  /// Ziyaretçilerin 10 üzerinden puanı.
+  final double puan;
+
+  /// Son 30 günün puanı; 3 kişiden azsa null.
+  final double? son30;
+  final int son30Kisi;
+
+  /// 31-90 gün öncesinin puanı; 3 kişiden azsa null.
+  final double? onceki;
+  final int oncekiKisi;
+
+  static PuanGidisi? jsondan(Object? j) {
+    if (j is! Map) return null;
+    final kisi = (j['kisi'] as num?)?.toInt() ?? 0;
+    final puan = (j['puan'] as num?)?.toDouble();
+    if (kisi < 3 || puan == null) return null;
+    return PuanGidisi(
+      kisi: kisi,
+      puan: puan,
+      son30: (j['son30'] as num?)?.toDouble(),
+      son30Kisi: (j['son30_kisi'] as num?)?.toInt() ?? 0,
+      onceki: (j['onceki'] as num?)?.toDouble(),
+      oncekiKisi: (j['onceki_kisi'] as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
+/// İşletmenin haritadaki durumu (Müslüm, 19 Aralık 2026: "Önce askıya
+/// alınır ve daha sonra düzelme sağlanmazsa haritanın dışında bırakılır").
+enum IsletmeDurumu { normal, askida, cikarildi }
+
+/// Askıya alma eşiği: MOLA puanı 10 üzerinden bunun altına düşen işletme.
+const askiEsigi = 5.0;
+
+/// Askıya almak için gereken en az değerlendiren sayısı; birkaç kötü
+/// değerlendirme bir yeri hemen askıya almasın.
+const askiIcinEnAzKisi = 10;
+
+/// İşletmenin durumu. Son 30 günde ve ondan önceki 60 günde de puan
+/// eşiğin altındaysa düzelme olmamıştır: yer haritadan çıkar. Yalnız
+/// birleşik puan düştüyse askıya alınır.
+IsletmeDurumu isletmeDurumu({int? baslangic, PuanGidisi? gidis}) {
+  if (gidis == null || gidis.kisi < askiIcinEnAzKisi) {
+    return IsletmeDurumu.normal;
+  }
+  final ozet = DegerlendirmeOzeti(
+    kisi: gidis.kisi,
+    basliklar: {DegerlendirmeBasligi.kultur: 1 + gidis.puan / 10 * 3},
+  );
+  final p = molaPuani(baslangic: baslangic, ozet: ozet) ?? 10;
+  if (p >= askiEsigi) return IsletmeDurumu.normal;
+  final s = gidis.son30, o = gidis.onceki;
+  if (s != null &&
+      o != null &&
+      s < askiEsigi &&
+      o < askiEsigi &&
+      gidis.son30Kisi >= 5 &&
+      gidis.oncekiKisi >= 5) {
+    return IsletmeDurumu.cikarildi;
+  }
+  return IsletmeDurumu.askida;
+}
+
+/// Haritadaki sıralama için puan: ziyaretçi gidişi varsa birleşik MOLA
+/// puanı, yoksa başlangıç puanı.
+double siralamaPuani({int? baslangic, PuanGidisi? gidis}) {
+  if (gidis == null) return (baslangic ?? 0).toDouble();
+  final ozet = DegerlendirmeOzeti(
+    kisi: gidis.kisi,
+    basliklar: {DegerlendirmeBasligi.kultur: 1 + gidis.puan / 10 * 3},
+  );
+  return molaPuani(baslangic: baslangic, ozet: ozet) ?? 0;
+}

@@ -67,7 +67,7 @@ class TanitimEkrani extends StatefulWidget {
       baslik: dil('Mola ver', 'Take a break'),
       metin: dil(
         'Yürüdükçe ve yeni yerler keşfettikçe puan toplarsın. Puanların '
-            'ileride anlaşmalı yerlerde hediye ve indirime dönüşecek.',
+            'ileride MOLA dostu yerlerde hediye ve indirime dönüşecek.',
         'You collect points as you walk and discover new places. Later, '
             'your points will turn into gifts and discounts at partner '
             'places.',

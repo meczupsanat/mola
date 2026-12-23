@@ -329,6 +329,12 @@ class Sunucu {
     return c is Map ? Map<String, dynamic>.from(c) : const {};
   }
 
+  /// Bütün yerlerin değerlendirme özetleri (ham JSON): mekan id -> özet.
+  Future<Map<String, dynamic>> degerlendirmeOzetleri() async {
+    final c = await _rpc('degerlendirme_ozetleri', const {});
+    return c is Map ? Map<String, dynamic>.from(c) : const {};
+  }
+
   /// Bugün bu yerde duran kişi sayısı; 3'ten azsa 0.
   Future<int> bugunBuradaydilar(String mekanId) async =>
       ((await _rpc('bugun_buradaydilar', {'p_mekan_id': mekanId})) as num?)

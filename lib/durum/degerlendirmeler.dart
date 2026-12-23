@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../model/ziyaretci_puani.dart';
 import '../servis/sunucu.dart';
 
@@ -36,6 +38,33 @@ class DegerlendirmeDeposu {
     return f;
   }
 
+  (DateTime, Future<Map<String, PuanGidisi>>)? _tumu;
+
+  /// Bütün yerlerin puan gidişi; saatte bir yenilenir. Sorulamazsa boş.
+  Future<Map<String, PuanGidisi>> tumGidisler() {
+    final simdi = _saat();
+    final son = _tumu;
+    if (son != null && simdi.difference(son.$1) < const Duration(hours: 1)) {
+      return son.$2;
+    }
+    final f = sunucu
+        .degerlendirmeOzetleri()
+        .then((j) {
+          final m = <String, PuanGidisi>{};
+          for (final e in j.entries) {
+            final g = PuanGidisi.jsondan(e.value);
+            if (g != null) m[e.key] = g;
+          }
+          return m;
+        })
+        .catchError((Object _) {
+          _tumu = null;
+          return <String, PuanGidisi>{};
+        });
+    _tumu = (simdi, f);
+    return f;
+  }
+
   /// Değerlendirmeyi gönderir. puanlar: başlık -> 1..4 (0 siler).
   Future<DegerlendirmeSonucu> gonder(
     String mekanId,
@@ -46,6 +75,7 @@ class DegerlendirmeDeposu {
         for (final e in puanlar.entries) e.key.name: e.value,
       });
       _ozetler.remove(mekanId);
+      _tumu = null;
       return DegerlendirmeSonucu.tamam;
     } on SunucuHatasi catch (h) {
       if (h.mesaj.contains('ziyaret')) {
@@ -61,3 +91,20 @@ class DegerlendirmeDeposu {
 
 /// Uygulamanın deposu; sunucu yoksa null.
 DegerlendirmeDeposu? degerlendirmeDeposu;
+
+/// Bütün yerlerin ziyaretçi puan gidişi: harita sıralaması ve işletmelerin
+/// askıya alınması buradan okunur.
+final puanGidisleri = ValueNotifier<Map<String, PuanGidisi>>(const {});
+
+/// Gidişleri sunucudan yeniler; depo saatte bir sorar, arada önbellekten.
+Future<void> puanGidisleriniYenile([DegerlendirmeDeposu? depo]) async {
+  final d = depo ?? degerlendirmeDeposu;
+  if (d == null) return;
+  final yeni = await d.tumGidisler();
+  if (!mapEquals(
+    yeni.map((k, v) => MapEntry(k, v.puan)),
+    puanGidisleri.value.map((k, v) => MapEntry(k, v.puan)),
+  )) {
+    puanGidisleri.value = yeni;
+  }
+}

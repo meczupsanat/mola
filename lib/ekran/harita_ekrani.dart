@@ -30,6 +30,8 @@ import '../harita/mapbox_zemin.dart';
 import '../harita/pin_resmi.dart';
 import '../durum/puan_esitleyici.dart';
 import '../durum/ziyaret_sayaci.dart';
+import '../durum/degerlendirmeler.dart';
+import '../model/ziyaretci_puani.dart';
 import '../durum/puanlar.dart';
 import '../durum/test_notlari.dart';
 import '../model/hizmet.dart';
@@ -479,8 +481,20 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   double? get _etkinYaricap => !_uzaktan && !_aramaVar ? _yaricap : null;
 
   /// "Gitmek istemiyorum" denen yerler hiçbir yerde görünmez.
+  /// Ziyaretçi puanı uzun süre eşiğin altında kalan işletmeler de
+  /// haritadan çıkar (Müslüm, 19 Aralık: önce askıya alınır, düzelmezse
+  /// haritanın dışında bırakılır).
   List<Mekan> get _istenenler => widget.mekanlar
       .where((m) => !widget.listelerim.istenmiyorMu(m.id))
+      .where(
+        (m) =>
+            !m.tur.isletmeMi ||
+            isletmeDurumu(
+                  baslangic: m.puan?.toplam,
+                  gidis: puanGidisleri.value[m.id],
+                ) !=
+                IsletmeDurumu.cikarildi,
+      )
       .toList();
 
   List<Mekan> get _suzulenler {
@@ -495,6 +509,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         .toList();
   }
 
+  /// Haritadaki sıralamada MOLA puanı: ziyaretçi değerlendirmesi varsa
+  /// birleşik puan, yoksa başlangıç puanı. Askıdaki işletme geri düşer.
+  int _siralamaPuani(Mekan m) {
+    final g = puanGidisleri.value[m.id];
+    final p = siralamaPuani(baslangic: m.puan?.toplam, gidis: g).round();
+    if (m.tur.isletmeMi &&
+        isletmeDurumu(baslangic: m.puan?.toplam, gidis: g) ==
+            IsletmeDurumu.askida) {
+      return p - 5;
+    }
+    return p;
+  }
+
   /// Seçili yer ve yüksek puanlı yerler önce gelir; küme başı olurlar.
   List<Kume<YakinMekan>> _kumeler(List<YakinMekan> liste) {
     final l = widget.listelerim;
@@ -502,7 +529,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         (y.mekan.id == _seciliId ? 100 : 0) +
         (l.favorideMi(y.mekan.id) ? 50 : 0) +
         (l.radardaMi(y.mekan.id) ? 40 : 0) +
-        (y.mekan.puan?.toplam ?? 0);
+        _siralamaPuani(y.mekan);
     final sirali = [...liste]..sort((a, b) => agirlik(b).compareTo(agirlik(a)));
     // Uzaktayken ilçe, biraz yaklaşınca mahalle grupları; yakında tek tek.
     final kumeler = semtleKumele<YakinMekan>(
@@ -583,6 +610,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _aramaKontrol.addListener(_kontrolDegisti);
     _rotam.addListener(_kontrolDegisti);
     _puanlar.addListener(_listelerDegisti);
+    puanGidisleri.addListener(_listelerDegisti);
+    unawaited(puanGidisleriniYenile());
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
       // Bildirimdeki "sus" düğmesine arka planda basıldıysa okunur.
       unawaited(_susma.yenile());
@@ -590,6 +619,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _gunSonuKontrol();
       _tasarrufGuncelle();
       _havaKontrol();
+      unawaited(puanGidisleriniYenile());
     });
     if (widget.karsilama == null) _karsilama.yukle();
     unawaited(_susma.yenile());
@@ -2797,6 +2827,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ..removeListener(_kontrolDegisti)
       ..dispose();
     _puanlar.removeListener(_listelerDegisti);
+    puanGidisleri.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();
