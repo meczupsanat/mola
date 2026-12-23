@@ -3,7 +3,9 @@
 Kaynaklar: İBB Şehir Tiyatroları'nın sahne sayfaları (programı HTML
 içinde) ve Devlet Tiyatroları'nın genel program verisi (devtiyatro.gov.tr,
 /api/v1/program/schedule). Devlet Tiyatroları sahneleri "dt-" önekiyle yazılır
-ve kendi "kaynak" alanını taşır. Çıktı: cikti/gosteriler.json
+ve kendi "kaynak" alanını taşır. Gaziantep Büyükşehir Şehir Tiyatrosu'nun
+oyunları belediyenin etkinlik sayfasından (gaziantep.bel.tr) "gbb-" önekiyle
+gelir. Çıktı: cikti/gosteriler.json
   {"guncellendi": "...", "kaynak": "...", "sahneler": {
      "<sahne-slug>": {"ad": "...", "gosteriler": [
         {"tarih": "2026-12-23", "saat": "20:00", "oyun": "...",
@@ -107,6 +109,97 @@ def devlet_tiyatrolari(bugun):
     return sahneler
 
 
+GBB_KOK = "https://gaziantep.bel.tr"
+TARIH_SAAT = re.compile(r"(\d{1,2})\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+(\d{4})(?:[,\s]+(\d{1,2}:\d{2}))?", re.I)
+
+
+def gbb_sahne_slug(konum):
+    k = konum.lower()
+    if "onat kutlar" in k:
+        return "gbb-onat-kutlar"
+    tr = str.maketrans("çğıöşüâî", "cgiosuai")
+    return "gbb-" + re.sub(r"[^a-z0-9]+", "-", k.replace("i̇", "i").translate(tr)).strip("-")
+
+
+def gbb_tarihler(satirlar):
+    """Etkinlik sayfasındaki tarihleri çözer: önce 'Etkinlik Tarihleri' listesi,
+    saat yoksa ya da 00:00 ise 'Başlangıç' saati kullanılır."""
+    def bul(etiket):
+        for i, s in enumerate(satirlar):
+            if s.lower().startswith(etiket):
+                return TARIH_SAAT.search(" ".join(satirlar[i:i + 4]))
+        return None
+    bas = bul("başlangıç")
+    bas_saat = bas.group(4) if bas and bas.group(4) and bas.group(4) != "00:00" else None
+    sonuc = []
+    for i, s in enumerate(satirlar):
+        if s.lower().startswith("etkinlik tarihleri"):
+            for t in satirlar[i + 1:i + 30]:
+                ms = list(TARIH_SAAT.finditer(t))
+                if not ms:
+                    break
+                for m in ms:
+                    saat = m.group(4) if m.group(4) and m.group(4) != "00:00" else bas_saat
+                    sonuc.append((m, saat))
+            break
+    if not sonuc and bas:
+        sonuc = [(bas, bas_saat)]
+    cikti = []
+    for m, saat in sonuc:
+        ay = AYLAR.get(m.group(2).lower().replace("i̇", "i"))
+        if not ay or not saat:
+            continue
+        try:
+            cikti.append((dt.date(int(m.group(3)), ay, int(m.group(1))).isoformat(), saat.zfill(5)))
+        except ValueError:
+            pass
+    return cikti
+
+
+def gaziantep_sehir_tiyatrosu(bugun):
+    liste = getir(f"{GBB_KOK}/tr/basin/etkinlikler")
+    open(os.path.join(CIKTI, "ham", "gbb-etkinlikler.html"), "w").write(liste)
+    adresler = sorted(set(re.findall(r'href="((?:https://(?:www\.)?gaziantep\.bel\.tr)?(?:/index\.php)?/tr/basin/etkinlikler/[a-z0-9-]+-\d+)"', liste)))
+    sahneler = {}
+    for a in adresler:
+        if "tiyatro" not in a:
+            continue
+        adres = a if a.startswith("http") else GBB_KOK + a
+        try:
+            sayfa = getir(adres)
+        except Exception as h:
+            print("alınamadı:", adres, h)
+            continue
+        open(os.path.join(CIKTI, "ham", "gbb-" + adres.rstrip("/").split("/")[-1] + ".html"), "w").write(sayfa)
+        satirlar = metin(sayfa)
+        bm = re.search(r"<h1[^>]*>(.*?)</h1>", sayfa, re.S)
+        baslik = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", bm.group(1)))).strip() if bm else ""
+        if "şehir tiyatrosu" not in baslik.lower():
+            continue
+        om = re.search(r"['‘’\"“”](.+?)['‘’\"“”]", baslik)
+        oyun = (om.group(1) if om else baslik).strip()
+        konum = ""
+        for i, s in enumerate(satirlar):
+            if s.lower().startswith("etkinlik konumu"):
+                kalan = s[len("etkinlik konumu"):].strip(" :")
+                konum = kalan or (satirlar[i + 1] if i + 1 < len(satirlar) else "")
+                break
+        if not konum:
+            continue
+        slug = gbb_sahne_slug(konum)
+        sahne = sahneler.setdefault(slug, {"ad": konum, "adres": adres,
+                                           "kaynak": "Gaziantep Büyükşehir Belediyesi (gaziantep.bel.tr)",
+                                           "gosteriler": []})
+        for tarih, saat in gbb_tarihler(satirlar):
+            if tarih >= bugun.isoformat():
+                sahne["gosteriler"].append({"tarih": tarih, "saat": saat, "oyun": oyun, "tukendi": False})
+        time.sleep(1)
+    for s in sahneler.values():
+        s["gosteriler"].sort(key=lambda x: (x["tarih"], x["saat"]))
+        print("gbb", s["ad"], len(s["gosteriler"]))
+    return sahneler
+
+
 def main():
     os.makedirs(os.path.join(CIKTI, "ham"), exist_ok=True)
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
@@ -133,6 +226,10 @@ def main():
         sahneler.update(devlet_tiyatrolari(bugun))
     except Exception as h:
         print("Devlet Tiyatroları alınamadı:", h)
+    try:
+        sahneler.update(gaziantep_sehir_tiyatrosu(bugun))
+    except Exception as h:
+        print("Gaziantep Şehir Tiyatrosu alınamadı:", h)
     json.dump({
         "guncellendi": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "kaynak": "İBB Şehir Tiyatroları (sehirtiyatrolari.ibb.istanbul)",  # dt- sahneleri kendi kaynağını taşır

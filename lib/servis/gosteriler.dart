@@ -25,6 +25,8 @@ const sahneKaynaklari = <String, String>{
   'aksemsettin-kultur-merkezi': 'dt-aksemsettin-kultur-merkezi',
   'nurettin-topcu-kultur-merkezi':
       'dt-bahcelievler-belediyesi-nurettin-topcu-kultur-merkezi',
+  // Gaziantep Büyükşehir Şehir Tiyatrosu (gbb- önekli, belediye etkinlik sayfası)
+  'osm-n1654249476': 'gbb-onat-kutlar',
 };
 
 /// Gazhane'de iki sahne var; ikisinin programı birlikte gösterilir.
