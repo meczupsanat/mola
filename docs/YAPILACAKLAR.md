@@ -146,9 +146,13 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   çekim, bilet sitelerinden değil (sırada).
 - ✓ Değişen logo: Müslüm logoyu yapınca gönderecek, acelesi yok.
 - ✓ Gerçekçi 3B görünüm: şimdilik yapılmayacak, ileri plan.
-- ◐ Kendi harita stilimiz: Müslüm'ün şartı: maliyeti kaldıracak, Mapbox'ta
-  yapılan her şey kendi haritamıza geçebilmeli. Öneri: açık stil standardı
-  (MapLibre) + ücretsiz OpenFreeMap karoları; onay bekliyor.
+- ✓ Harita altyapısı (Müslüm, 23 Aralık): "masraflı olmaya başlayana kadar
+  mapbox ile devam edelim"; belirli bir kitleye ulaşınca önceden hazırlanan
+  açık sisteme (MapLibre + OpenStreetMap karoları) geçilir, 3B önemli yerler
+  için dışarıdan satın alınır. Kural: yeni işlerde yalnız Mapbox'a özgü
+  özellik kullanılmaz; aylık kullanıcı 20 bine yaklaşınca geçiş hazırlanır.
+- ◐ Kendi harita stilimiz: açık standartta (stil JSON) yazılır, uygulamanın
+  içinde durur; Mapbox anahtarı gerekmez. Başlamak için onay bekliyor.
 - ◐ "Genelde sakin saatler": Müslüm: bir kerelik standart veriyle başla,
   zamanla kendi verimizle değişsin. Öneri: yer türüne göre "tahmini" kurallar
   (camide namaz vakitleri, müzede kapalı gün ve hafta içi sabah); onay bekliyor.
