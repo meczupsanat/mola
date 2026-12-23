@@ -27,6 +27,13 @@ Kurallar:
 | Devlet ve şehir tiyatroları programları | O akşamki gösteriler | Günlük çekim | |
 | OpenRouteService (HeiGIT) | Basamaksız ve tekerlekli sandalye rotası | API, ORS_KEY | Ücretsiz kota |
 
+- **Devlet Tiyatroları genel programı** (devtiyatro.gov.tr/api/v1/program/schedule):
+  bütün şehirlerin sahne sahne programı, JSON. Türkiye geneline geçişte diğer
+  şehirler aynı veriden eklenir.
+- **Gaziantep Büyükşehir etkinlikleri** (gaziantep.bel.tr/tr/basin/etkinlikler):
+  Şehir Tiyatrosu oyunları; başlık, tarih, saat ve konum sabit alanlarda.
+- **İBB Şehir Tiyatroları** (sehirtiyatrolari.ibb.istanbul/sahneler): sahne sayfaları.
+
 ## Bakılanlar ve adaylar (23 Aralık taraması)
 
 | Kaynak | Ne verir | Durum |
