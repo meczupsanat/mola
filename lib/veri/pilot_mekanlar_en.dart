@@ -72,7 +72,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'ulu-camii': MekanCevirisi(
     ozet: 'A mosque going back to the Mamluk period, the 14th century, known by many names.',
-    hikaye: 'The Great Mosque dates to the Mamluk period, the 14th century. It is also known as the Boyacı Mosque, the Kadı Mosque and the Kadı Kemalettin Mosque; these names show that the building was linked to different people in different periods.',
+    hikaye: 'The Great Mosque was built for Kadı Kemalettin Bey, so it is also called the Kadı or Kadı Kemalettin Mosque, and after its quarter the Boyacı (Dyers\') Mosque. Work began in the early 13th century and was completed in the 14th, in the Mamluk period; the inscription on its pulpit is dated 1358. The mosque reached its final form in 1575. Its present minaret was rebuilt in the 20th century. Like most of Antep\'s mosques, it has a carved wall clock over two metres tall, made by local craftsmen.',
     not: 'Under restoration.',
   ),
   'sirvani-camii': MekanCevirisi(
@@ -332,8 +332,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'The single-domed building of the Lala Mustafa Pasha complex founded in 1577. What it was used for is not known for certain.',
   ),
   'ahmet-celebi-camii': MekanCevirisi(
-    ozet: 'A 17th-century mosque; the source gives no further information.',
-    hikaye: 'A mosque from the 17th century. The sources give no further information.',
+    ozet: 'A neighbourhood mosque built in 1673 for Şeyh Ramazan, whose wall clock now stands in a museum.',
+    hikaye: 'The mosque in the Ulucanlar quarter was built in 1673 for Şeyh Ramazan. It had one of the carved wall clocks over two metres tall that local craftsmen made for Antep\'s mosques; this 2.22-metre clock was moved to the Mevlevihane Foundation Museum during the mosque\'s restoration in 2010, where it still keeps time.',
   ),
   'anadolu-hani': MekanCevirisi(
     ozet: 'A late 19th-century han with two courtyards; its facade was rebuilt in 1985.',
@@ -724,7 +724,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'ali-nacar-camii': MekanCevirisi(
     ozet: 'A 14th-century mosque north of the castle, linked to the Mamluk period.',
-    hikaye: 'A mosque dated to the 14th century and associated with the Ayyubid and Mamluk periods; it is also known as Aliyüneccar or Annacar Mosque. Its courtyard has a fountain and a sundial.',
+    hikaye: 'The mosque takes its name from its founder, Ali Neccar, and is also known as the Aliyüneccar or Annacar Mosque. Near the Alleben stream, it is dated to the 14th century and associated with the Ayyubid and Mamluk periods. Its courtyard has an ablution fountain and a sundial. Inside, a 2.27-metre carved wall clock of the kind local craftsmen made for Antep\'s mosques still keeps time.',
   ),
   'selimpasa-eski-camii': MekanCevirisi(
     ozet: 'Once the Greek church of Saint George; a mosque today.',

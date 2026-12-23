@@ -123,11 +123,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0618782, 37.388485),
     ozet: 'Memlük dönemine, 14. yüzyıla uzanan, birçok adla anılan cami.',
-    hikaye:
-        'Ulu Cami, Memlük dönemine, 14. yüzyıla tarihlenir. Boyacı Camii, '
-        'Kadı Camii ve Kadı Kemalettin Camii adlarıyla da bilinir; bu adlar '
-        'yapının farklı dönemlerde farklı kişilerle anıldığını gösterir.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Ulu Cami\'yi Kadı Kemalettin Bey yaptırdı; bu yüzden Kadı Camii ve Kadı Kemalettin Camii diye de anılır, mahallesinden ötürü de Boyacı Camii denir. Yapımı 13. yüzyılın başında başladı, 14. yüzyılda Memlük döneminde tamamlandı; minberindeki kitabe 1358 tarihlidir. Cami son hâlini 1575\'te aldı. Bugünkü minaresi 20. yüzyılda yeniden yapıldı. Antep camilerinin çoğunda olduğu gibi burada da yerel ustaların yaptığı boyu iki metreyi aşan oymalı bir duvar saati var.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (Boyacı Mosque, wikipedia.org); H. Kâmil Biçici, "Gaziantep Cami Duvar Saatleri Bezemelerinden Çeşitli Örnekler", Vakıflar Dergisi 34, 2010',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -1396,9 +1393,9 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Ahmet Çelebi Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0563583, 37.3927612),
-    ozet: '17. yüzyıl camisi; kaynakta başka bilgi yok.',
-    hikaye: '17. yüzyıldan kalma bir cami. Kaynaklar başka bilgi vermiyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ozet: '1673\'te Şeyh Ramazan\'ın yaptırdığı, duvar saati müzeye taşınan mahalle camisi.',
+    hikaye: 'Ulucanlar Mahallesi\'ndeki cami, 1673\'te Şeyh Ramazan tarafından yaptırıldı. Antep camilerine özgü, yerel ustaların yaptığı oymalı ve boyu iki metreyi aşan duvar saatlerinden birine sahipti; 2,22 metrelik bu saat, caminin 2010\'daki onarımı sırasında Mevlevihane Vakıf Müzesi\'ne taşındı ve orada hâlâ çalışıyor.',
+    kaynak: 'H. Kâmil Biçici, "Gaziantep Cami Duvar Saatleri Bezemelerinden Çeşitli Örnekler", Vakıflar Dergisi 34, 2010; Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1918,8 +1915,8 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.0673939, 37.3812243),
     adres: 'Şehitkamil',
     ozet: 'Kale\'nin kuzeyinde, Memlük dönemine uzanan 14. yüzyıl camisi.',
-    hikaye: '14. yüzyıla tarihlenen, Eyyubi ve Memlük dönemleriyle anılan bir cami; Aliyüneccar ya da Annacar Camii adlarıyla da biliniyor. Avlusunda bir şadırvan ve bir güneş saati var.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (wikipedia.org)',
+    hikaye: 'Cami, adını banisi Ali Neccar\'dan alır; Aliyüneccar ya da Annacar Camii diye de bilinir. Alleben deresinin yakınındaki yapı 14. yüzyıla tarihlenir ve Eyyubi ve Memlük dönemleriyle anılır. Avlusunda bir şadırvan ve bir güneş saati var. İçeride, Antep camilerine özgü, yerel ustaların yaptığı 2,27 metrelik oymalı bir duvar saati hâlâ çalışıyor.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (wikipedia.org); H. Kâmil Biçici, "Gaziantep Cami Duvar Saatleri Bezemelerinden Çeşitli Örnekler", Vakıflar Dergisi 34, 2010',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,

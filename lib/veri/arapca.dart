@@ -999,6 +999,8 @@ const Map<String, String> arapcaOzetler = {
   'A 16th-century stone bathhouse that still works as a hamam today.':
       'حمّام حجري من القرن السادس عشر لا يزال يعمل حمّامًا حتى اليوم.',
   'A bathhouse built between 1543 and 1557, named after the tanners, and still in use today.': 'حمّام بُني بين 1543 و1557، سُمّي باسم الدبّاغين، ولا يزال يعمل حتى اليوم.',
+  'A neighbourhood mosque built in 1673 for Şeyh Ramazan, whose wall clock now stands in a museum.':
+      'مسجد حيّ بُني عام 1673 لشيخ رمضان، وانتقلت ساعته الجدارية إلى المتحف.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':
