@@ -16,6 +16,11 @@ const _osm = 'OpenStreetMap katkıcıları';
 
 const _tarih22 = '22 Aralık 2026';
 
+/// Google Haritalar'da yerin kendi sayfasından okunan saatler.
+const _googleHaritalar = 'Google Haritalar';
+
+const _tarih23 = '23 Aralık 2026';
+
 final Map<String, CalismaSaatleri> calismaSaatleri = {
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
   // turkishmuseums.com: yaz (haziran-ekim) 08.30-21.00, gişe 20.30.
@@ -679,5 +684,188 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kis: herGun([Aralik.saat('07:00', '00:00')]),
     kaynak: _google,
     dogrulandi: _tarih22,
+  ),
+  // 23 Aralık 2026: Google Haritalar'da her yerin kendi sayfasındaki
+  // çalışma saatleri (Müslüm: "saatleri internetten çek").
+  // Köroğlu Pide: her gün 07.00-03.00.
+  'osm-n4349017704': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '03:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Belgradkapı Sosyal Tesisleri: salı-pazar 09.00-22.00, pazartesi kapalı.
+  'osm-n5667641607': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // GOP Su Kemeri Sosyal Tesisi: salı-pazar 08.00-22.00, pazartesi kapalı.
+  'osm-n13593970980': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '22:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Bayrampaşa Fatih Parkı Sosyal Tesisi: her gün 08.00-23.00.
+  'osm-n6819427421': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '23:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Cankurtaran Sosyal Tesisleri: her gün 08.30-22.00.
+  'osm-w109166402': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Fatih Topkapı Sosyal Tesisi: her gün 08.30-22.00.
+  'osm-n5103810797': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Selçuklu Sosyal Tesisi: her gün 09.00-22.30.
+  'osm-w499941961': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Küçükçekmece Belediyesi Sosyal Tesisi: her gün 09.00-22.30.
+  'osm-w322474489': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Menekşe Sosyal Tesisi: her gün 08.30-22.30.
+  'osm-w1063660813': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '22:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Bahçelievler Kuleli Sosyal Tesisi: her gün 09.00-23.00.
+  'osm-w1533739472': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '23:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Gülhane: her gün 09.00-21.00.
+  'osm-n9783089118': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '21:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Palanga: her gün 09.00-20.00.
+  'osm-w1163670229': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '20:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Karaağaç: her gün 08.00-21.00.
+  'osm-n12650644076': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '21:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Caddebostan: her gün 08.00-22.00.
+  'osm-w235683640': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Göztepe 60. Yıl Parkı: her gün 08.00-19.00.
+  'osm-n10276272703': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur (Yeşil Kır Sokağı): her gün 08.00-21.00.
+  'osm-n11744988413': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '21:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Hacıosman: her gün 09.00-20.00.
+  'osm-w989037101': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '20:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Avcılar İDO: her gün 08.30-21.30.
+  'osm-w1183800502': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '21:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Avcılar Sahil Parkı: her gün 08.30-21.30.
+  'osm-w1243540508': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '21:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Beltur Mini Florya: her gün 10.00-19.00.
+  'osm-n11494512685': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '19:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // İBB Fethipaşa Sosyal Tesisi: her gün 08.30-23.00.
+  'osm-w224944681': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // İBB Arnavutköy Sosyal Tesisi: salı-pazar 08.30-23.00, pazartesi kapalı.
+  'osm-w1105929382': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Rami Park Sosyal Tesisleri: her gün 09.00-22.00.
+  'osm-w1130850002': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // İBB Çamlıca Sosyal Tesisi: her gün 08.30-23.30.
+  'osm-n6731310714': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Türkan Saylan Sosyal Tesisi: salı-pazar 09.00-22.00, pazartesi kapalı.
+  'osm-w708288298': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Firuzağa Camii Çay Bahçesi: her gün 07.00-24.00.
+  'osm-n13612631604': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '00:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Havara: her gün 08.00-19.30.
+  'havara-gogus-mutfagi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Çıtır Lahmacun Salonu: her gün 10.00-22.00.
+  'citir-lahmacun': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  // Avcılar Belediyesi Firuzköy Sosyal Tesisi: salı-cuma 12.00-23.00,
+  // cumartesi-pazar 09.30-23.00, pazartesi kapalı.
+  'osm-w927026847': CalismaSaatleri(
+    kis: {
+      for (final g in [2, 3, 4, 5]) g: [Aralik.saat('12:00', '23:00')],
+      6: [Aralik.saat('09:30', '23:00')],
+      7: [Aralik.saat('09:30', '23:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+    not: 'Pazartesi kapalı.',
+    notEn: 'Closed on Mondays.',
   ),
 };

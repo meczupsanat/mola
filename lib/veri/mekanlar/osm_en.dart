@@ -3100,10 +3100,13 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-n3127714813': MekanCevirisi(
     ozet: 'A neighbourhood patisserie open since 1974.',
     hikaye: 'A neighbourhood patisserie open since 1974. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'The listing at this address is shown as permanently closed on Google Maps (23 December 2026).',
   ),
   'osm-n5718234621': MekanCevirisi(
     ozet: 'A long-standing Beyoğlu tavern with its own encyclopedia entry.',
     hikaye: 'A long-standing Beyoğlu tavern with its own encyclopedia entry. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni:
+        'Shown as permanently closed on Google Maps (23 December 2026).',
   ),
   'osm-w276462508': MekanCevirisi(
     ozet: 'A long-standing restaurant known for the kebab named after it.',
@@ -3128,6 +3131,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-n12091286721': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'Shown as temporarily closed on Google Maps; no reason given (23 December 2026).',
   ),
   'osm-w109166402': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',

@@ -12617,6 +12617,8 @@ final List<Mekan> osmMekanlari = [
     ),
     elleOnayli: true,
     adres: 'Pertev Paşa Sk 29/B, Güngören, İstanbul',
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da bu adresteki kayıt kalıcı olarak kapalı görünüyor (23 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n5718234621',
@@ -12634,6 +12636,9 @@ final List<Mekan> osmMekanlari = [
       ozgunluk: 1,
     ),
     elleOnayli: true,
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (23 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-w276462508',
@@ -12739,6 +12744,8 @@ final List<Mekan> osmMekanlari = [
       ozgunluk: 1,
     ),
     kamuTesisi: true,
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (23 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-w109166402',
