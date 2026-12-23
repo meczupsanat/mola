@@ -18,10 +18,12 @@ Son güncelleme: 23 Aralık 2026.
   (Sadberk, Rezan Has, ARTER, Oyuncak vb.), Gaziantep belediye müzeleri,
   Zooloji, Fıstık, Hat Sanatları, Kemal Sunal, Musevi saatleri. Gaziantep
   Kalesi, Panorama ve Mevlevihane geçici, Mersin Kent Tarihi kalıcı kapalı.
-  - ○ Kalan saatler (Google Haritalar'dan tek tek): Dünya Kostümleri,
-    Abdülmecit Efendi Köşkü, Basın, Eczacılık, Rıdvan Çelikel, Robot,
-    Sepetçiler, Alay Köşkü, Sarı Köşk, Mermer ve Ahır Köşkü, Sinematek,
-    Havacılık, II. Bayezid Hamam, Adam Mickiewicz, Doğançay, Eski Şark
+  - ✓ İkinci tur: Basın, Robot (saat ve ücret), Sinematek, Havacılık,
+    Mickiewicz, II. Bayezid Hamam (ücretsiz). Dünya Kostümleri geçici kapalı.
+  - ○ Kalan saatler: düzenli ziyarete açık olup olmadığı belirsiz yerler.
+    Sepetçiler Kasrı, Alay Köşkü, Sarı Köşk, Mermer ve Ahır Köşkü (çoğu
+    yalnız etkinlikte açılıyor), Abdülmecid Efendi Köşkü (sergi dönemleri),
+    Rıdvan Çelikel ve Eczacılık (üniversite müzeleri), Doğançay, Eski Şark
   - ○ Kalan ücretler: Gaziantep belediye müzeleri (resmî tarife bulunamadı),
     Mersin Deniz Müzesi (resmî site robot doğrulaması istiyor)
 - ✓ Gaziantep kontrolü (Müslüm: "Başlasın"), 23 Aralık: OpenStreetMap
