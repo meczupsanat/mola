@@ -41,4 +41,4 @@ Kurallar:
 
 ## Kaynağı olmayan, yerel anlatım bekleyenler
 
-- Kuştam (Nizip, Güder Mahallesi) ırmağının Zerdüştler için kutsal sayılması: yazılı kaynak yok; köylülerin anlatımı.
+- Kuştam (Nizip, Güder Mahallesi) ırmağı: köylülere göre kutsal; yazılı kaynak yok. Köyde eskiden Ezidi nüfus yaşadığı söyleniyor; Ezidilik ile Zerdüştlük ayrı inançlar. Sonraya bırakıldı.

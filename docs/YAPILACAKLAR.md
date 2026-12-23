@@ -184,7 +184,8 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ (23 Aralık) Hrant Dink Vakfı Türkiye Kültür Varlıkları Haritası taraması: 9.727 kayıttan MOLA'da karşılığı olmayan İstanbul 413, Gaziantep 34 yer çıktı. Kayıtların çoğu 1915 öncesi envanterden ve bugünkü durumu yazmıyor; yalnız bugün ayakta/faal olduğu yazan ve OpenStreetMap'te bugünkü yapısı bulunan 16 İstanbul yeri eklendi (Beykoz Surp Nigoğayos, Ortaköy Etz Ahayim, Rumelihisarı Surp Santukht, Kınalıada Hristos Manastırı, Gedikpaşa Ermeni Protestan, Alemdağ Vakıf Camii vb.). Metinler kendi cümlelerimizle; kaynak satırında vakfın haritası.
     ○ Konumu OSM'de doğrulanamayan faal yapılar: Yeniköy Surp Asdvadzadzin, Balat İştipol Sinagogu, Yeniköy Aya Paraskevi ve Aya Nikola, Silivri Ayios Spiridon (başka kaynakla konum bulununca).
 - ✓ (23 Aralık) Zeugma Kaya Mezarları (nekropol) eklendi (Archaeology Magazine; konum OSM). Tümülüsler için kaynak ve konum bulunamadı.
-- ○ Kuştam (Nizip Güder Mahallesi) ırmağı: Zerdüştler için kutsal olduğu bilgisinin kaynağı Müslüm'den bekleniyor.
+- ○ Sonraya (Müslüm, 23 Aralık: "hiç bir haritada bulunmaz böyle yerler ama şimdilik bunlara vakit harcamak eksenden kaymak gibi olur"): yalnız yerel anlatımla bilinen yerler. Hiçbir haritada yok; MOLA için çok değerli. Yazılı kaynak yoksa "yerel anlatım" diye işaretlenip girer, konum Müslüm'den ya da yerelden alınır.
+    - İlk örnek: Kuştam (Nizip, Güder Mahallesi) ırmağı. Köylülere göre kutsal sayılıyor. Müslüm'ün gönderdiği bir yapay zekâ aramasına göre köyde eskiden Ezidi ve Hristiyan/Ermeni nüfus yaşamış; Ezidilik halk arasında sık sık Zerdüştlükle karıştırılıyor. Metin yazılırken bu ayrım dikkate alınmalı; bu not kaynak değil, ipucu.
 
 ## 4. Konuşulacaklar
 
