@@ -82,7 +82,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'panorama-muzesi': MekanCevirisi(
     ozet: 'A museum that starts at the castle entrance and continues into the gallery, telling the defence of Antep with paintings, sculptures and models.',
-    hikaye: 'The museum tells how the people of Antep defended their city during the War of Independence. The exhibition of paintings, sculptures and models brings to life the resistance that earned the city the title "Gazi" (veteran). Gaziantep Metropolitan Municipality built the museum.',
+    hikaye: 'The museum was created when the Metropolitan Municipality restored and converted the gallery of Gaziantep Castle that holds its dungeons. It tells how the people of Antep defended their city against French and British occupation during the War of Independence. The route starts at the castle entrance and continues into the gallery; panels, statues of heroes and reliefs bring to life the battlefields, the attacks, the defence\'s heroes and the hardships people faced. The exhibition tells the story of the resistance that earned the city the title Gazi.',
     ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
     kapaliNedeni: 'Gaziantep Castle, where it is housed, is shown as temporarily closed on Google Maps (23 December 2026).',
   ),
@@ -109,7 +109,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'hamam-muzesi': MekanCevirisi(
     ozet: 'The 16th-century bathhouse of the Lala Mustafa Pasha complex, now a museum about bath culture.',
-    hikaye: 'The bathhouse is part of the complex Lala Mustafa Pasha founded in 1577. You go down nine steps through a pointed-arch entrance into the domed cool room, then the warm room, and then the hot room with an octagonal heated stone in the middle. After repairs by the Metropolitan Municipality it opened as the Bath Museum in 2015.',
+    hikaye: 'The bath is the bath section of the complex founded by Lala Mustafa Paşa; according to its endowment deed it was built in 1577, and for many years the city called it the Pasha\'s Bath. From a pointed-arched entrance reached down nine steps you pass into the domed cold room, the warm room and the hot room with an octagonal heated stone at its centre. After restoration by the Metropolitan Municipality it opened as the Hamam Museum in 2015. Its cold, warm and hot rooms have been faithfully recreated, and wax figures and models show Antep\'s bath utensils and bathing customs.',
     ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
   ),
   'oyun-oyuncak-muzesi': MekanCevirisi(
@@ -135,7 +135,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'milli-mucadele-muzesi': MekanCevirisi(
     ozet: 'A museum telling Antep\'s resistance in the War of Independence in a historic twelve-room building.',
-    hikaye: 'The museum tells many sides of the Antep people\'s resistance in the War of Independence. It is set in a historic twelve-room building and the cave beneath it.',
+    hikaye: 'The museum occupies a historic twelve-room building on Şehitler Street in Ulucanlar and the caves beneath it. It tells the story of Antep\'s resistance in the War of Independence through documents in chronological order. Beside British and French weapons it displays the pistols, hunting rifles, swords, daggers, cleavers, axes and shovels the people fought with. In the caves, scenes come alive with light and sound; one recreates a soap workshop with a multi-dimensional light show. The last cave is a temporary exhibition space and leads to an exit onto İhsan Bey Kasteli street. The neighbouring buildings hold a museum workshop, a library and meeting rooms.',
   ),
   'bayazhan-kent-muzesi': MekanCevirisi(
     ozet: 'Built as a han in 1909, it has told the city\'s story as its city museum since 2009.',

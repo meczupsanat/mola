@@ -159,12 +159,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Kalenin girişinden başlayıp galeride süren, Antep savunmasını '
         'resim, heykel ve maketlerle anlatan müze.',
-    hikaye:
-        'Müze, Kurtuluş Savaşı sırasında Antep halkının şehri savunmasını '
-        'anlatır. Resimler, heykeller ve maketlerle kurulan sergi, şehre '
-        '"Gazi" unvanının verilmesine giden direnişi canlandırır. Müzeyi '
-        'Gaziantep Büyükşehir Belediyesi yaptırdı.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Müze, Gaziantep Kalesi\'nin zindanlarının bulunduğu galerinin Büyükşehir Belediyesi tarafından onarılıp dönüştürülmesiyle kuruldu. Kurtuluş Savaşı sırasında Antep halkının Fransız ve İngiliz işgaline karşı şehri savunmasını anlatır. Gezi kalenin girişinde başlar ve galeriye uzanır; panolar, kahramanların heykelleri ve kabartmalarla savaş alanları, saldırılar, savunmanın kahramanları ve halkın yaşadığı zorluklar canlandırılır. Sergi, şehre "Gazi" unvanının verilmesine giden direnişi anlatır.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com)',
     ucret:
         'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
         'doğrulanmadı.',
@@ -304,13 +300,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Lala Mustafa Paşa külliyesinin 16. yüzyıldan kalma hamamı, bugün '
         'hamam kültürünü anlatan müze.',
-    hikaye:
-        'Hamam, Lala Mustafa Paşa\'nın 1577\'de kurduğu külliyenin '
-        'parçasıdır. Dokuz basamakla inilen sivri kemerli girişten kubbeli '
-        'soğukluğa, ılıklığa ve ortasında sekizgen göbek taşı olan '
-        'sıcaklığa geçilir. Büyükşehir Belediyesi\'nin onarımından sonra '
-        '2015\'te Hamam Müzesi olarak açıldı.',
-    kaynak: 'Kültür Envanteri; Okul Dışı Öğrenme (EBA)',
+    hikaye: 'Hamam, Lala Mustafa Paşa\'nın kurduğu külliyenin hamam bölümüdür; vakfiyesine göre 1577\'de yapıldı ve şehirde uzun yıllar "Paşa Hamamı" diye anıldı. Dokuz basamakla inilen sivri kemerli girişten kubbeli soğukluğa, ılıklığa ve ortasında sekizgen göbek taşı olan sıcaklığa geçilir. Büyükşehir Belediyesi\'nin onarımından sonra 2015\'te Hamam Müzesi olarak açıldı. Soğukluk, ılıklık ve sıcaklık bölümleri aslına uygun canlandırılmış; balmumu figürler ve maketlerle Antep\'in hamam eşyaları ve hamam gelenekleri anlatılır.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); Kültür Envanteri; Okul Dışı Öğrenme (EBA)',
     ucret:
         'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
         'doğrulanmadı.',
@@ -433,11 +424,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Antep\'in Kurtuluş Savaşı\'ndaki direnişini on iki odalı tarihî bir '
         'yapıda anlatan müze.',
-    hikaye:
-        'Müze, Antep halkının Kurtuluş Savaşı\'ndaki direnişini birçok '
-        'yönüyle anlatır. On iki odalı tarihî bir yapıda ve altındaki '
-        'mağarada kuruludur.',
-    kaynak: 'Okul Dışı Öğrenme (EBA)',
+    hikaye: 'Müze, Ulucanlar\'da Şehitler Caddesi\'ndeki on iki odalı tarihî bir yapıda ve altındaki mağaralarda kurulu. Antep halkının Kurtuluş Savaşı\'ndaki direnişini belgelerle, tarih sırasıyla anlatır. İngiliz ve Fransız silahlarının yanında halkın savaşta kullandığı tabancalar, av tüfekleri, kılıçlar, hançerler, satırlar, baltalar ve kürekler sergilenir. Mağaralarda ışık ve sesle canlandırılan sahneler var; bunlardan birinde çok boyutlu ışık gösterisiyle bir sabun imalathanesi canlandırılır. Son mağara geçici sergi alanıdır ve İhsan Bey Kasteli sokağına açılan çıkışa götürür. Yandaki binalarda müze atölyesi, kütüphane ve toplantı salonları var.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); Okul Dışı Öğrenme (EBA)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
