@@ -1286,11 +1286,9 @@ final List<Mekan> gaziantepEkleri = [
     ad: 'Hüseyin Paşa Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0606575, 37.3849258),
-    ozet: '18. yüzyıl camisi; kaynakta başka bilgi yok.',
-    hikaye:
-        '18. yüzyıldan kalma bir mahalle camisi. Kaynaklar yapanı ve '
-        'hikâyesi hakkında bilgi vermiyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ozet: 'Zincirli Bedesten\'i de yaptıran Darendeli Hüseyin Paşa\'nın adını taşıyan 18. yüzyıl camisi.',
+    hikaye: 'Darendeli Hüseyin Paşa Camii ve Çıkrıkçı Camii diye de bilinen cami 18. yüzyılın başına tarihlenir. Adını taşıdığı Darendeli Hüseyin Paşa, aynı yıllarda, 1718\'de, şehrin bugün Zincirli Bedesten diye bilinen kapalı çarşısını da yaptırmıştı; bedestenin asıl adı bu yüzden Hüseyin Paşa Bedesteni\'dir.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (List of places of worship in Gaziantep); Gaziantep İl Kültür ve Turizm Müdürlüğü (Bedestenler)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,

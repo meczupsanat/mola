@@ -316,8 +316,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Also known as the Şeker Durdu Han, it was built together with the neighbouring Güleç House; according to the inscription dated 1265 AH on that house\'s door, it was built in 1850. It was a travellers\' inn, with storerooms and a stable below and rooms above. From the pointed-arched portal on the east façade an open, L-shaped passage leads to a trapezoidal courtyard. The entrance is dressed in black and white stone and the ground-floor courtyard walls in alternating black and white courses; its column capitals are unusual among the region\'s hans. A courtyard door opens into the Güleç House. Over time the ground floor became storage and shops and the upper floor fell empty. The Metropolitan Municipality restored it thoroughly, and it reopened in 2024.',
   ),
   'huseyin-pasa-camii': MekanCevirisi(
-    ozet: 'An 18th-century mosque; the source gives no further information.',
-    hikaye: 'A neighbourhood mosque from the 18th century. The sources give no information about who built it or its story.',
+    ozet: 'An 18th-century mosque bearing the name of Darendeli Hüseyin Paşa, who also built the Zincirli Bedesten.',
+    hikaye: 'Also known as the Darendeli Hüseyin Paşa Mosque and the Çıkrıkçı Mosque, it dates to the early 18th century. Darendeli Hüseyin Paşa, whose name it bears, also built the city\'s covered market known today as the Zincirli Bedesten in those years, in 1718; that is why the bazaar\'s real name is the Hüseyin Paşa Bedesten.',
   ),
   'seyh-fethullah-hamami': MekanCevirisi(
     ozet: 'The 16th-century bathhouse of the complex; its current use is not recorded.',
