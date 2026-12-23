@@ -1,19 +1,21 @@
-"""Tek seferlik araştırma (23 Aralık 2026, Müslüm'ün izniyle):
-Devlet Tiyatroları program API'si ve BKM / DT sahnelerinin OSM konumları."""
+"""Tek seferlik araştırma (23 Aralık 2026): Devlet Tiyatroları sahneleri ve
+BKM'nin OpenStreetMap konumları."""
 import json, os, time, urllib.parse, urllib.request
 
 CIKTI = os.path.join(os.path.dirname(__file__), 'cikti'); os.makedirs(CIKTI, exist_ok=True)
-UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36', 'Accept': 'application/json'}
+UA = {'User-Agent': 'MOLA-arastirma/1.0 (github.com/meczupsanat/mola)'}
 def al(u, data=None):
-    for _ in range(4):
+    for _ in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=UA), timeout=90) as y:
+            with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=UA), timeout=120) as y:
                 return y.read().decode('utf-8', 'replace')
         except Exception as e:
-            print('tekrar', u[:90], e); time.sleep(10)
+            print('tekrar', u[:80], e); time.sleep(15)
     return ''
-open(os.path.join(CIKTI, 'dt_program.json'), 'w').write(al('https://www.devtiyatro.gov.tr/api/v1/program/schedule'))
-q = ('[out:json][timeout:90];(nwr["name"~"BKM|Beşiktaş Kültür Merkezi|Mecidiyeköy|Devlet Tiyatro|Büyük Sahne|Cevahir Sahne|Üsküdar Tekel|Ümraniye Sahne|Kartal Sahne",i]'
-     '["amenity"~"theatre|arts_centre|community_centre"](40.85,28.6,41.25,29.4);'
-     'nwr["name"~"Devlet Tiyatro|Şehir Tiyatro|Kültür Sanat Merkezi|Sanko Sanat",i](36.75,34.5,37.15,37.5););out center tags;')
-open(os.path.join(CIKTI, 'sahne_osm.json'), 'w').write(al('https://overpass-api.de/api/interpreter', urllib.parse.urlencode({'data': q}).encode()))
+q = ('[out:json][timeout:100];(nwr["name"~"BKM|Beşiktaş Kültür Merkezi|Mecidiyeköy|Devlet Tiyatro|Cennet Kültür|Mustafa Saffet|Akşemsettin|İnal Aydınoğlu|Nurettin Topçu|Küçükçekmece Kültür",i](40.85,28.6,41.25,29.4););out center tags;')
+t = ''
+for kok in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']:
+    t = al(kok, urllib.parse.urlencode({'data': q}).encode())
+    if t.startswith('{'):
+        break
+open(os.path.join(CIKTI, 'sahne_osm.json'), 'w').write(t or '{}')

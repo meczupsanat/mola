@@ -1,7 +1,9 @@
 """O akşamki gösteriler: resmî tiyatro programlarını her gün çeker.
 
-Şimdilik kaynak: İBB Şehir Tiyatroları'nın sahne sayfaları (programı HTML
-içinde). Çıktı: cikti/gosteriler.json
+Kaynaklar: İBB Şehir Tiyatroları'nın sahne sayfaları (programı HTML
+içinde) ve Devlet Tiyatroları'nın genel program verisi (devtiyatro.gov.tr,
+/api/v1/program/schedule). Devlet Tiyatroları sahneleri "dt-" önekiyle yazılır
+ve kendi "kaynak" alanını taşır. Çıktı: cikti/gosteriler.json
   {"guncellendi": "...", "kaynak": "...", "sahneler": {
      "<sahne-slug>": {"ad": "...", "gosteriler": [
         {"tarih": "2026-12-23", "saat": "20:00", "oyun": "...",
@@ -76,6 +78,35 @@ def sahne_coz(slug, sayfa, bugun):
     return gosteriler
 
 
+DT_KOK = "https://www.devtiyatro.gov.tr"
+DT_SEHIRLER = {"İstanbul", "Gaziantep", "Mersin"}
+def devlet_tiyatrolari(bugun):
+    """Adlar sitedeki gibi (büyük harf) bırakılır; yabancı adları bozmamak için.
+    Devlet Tiyatroları'nın MOLA şehirlerindeki sahneleri ve programları."""
+    veri = json.loads(getir(f"{DT_KOK}/api/v1/program/schedule"))
+    sahneler = {}
+    for sehir in veri.get("data", []):
+        if sehir.get("city") not in DT_SEHIRLER:
+            continue
+        for s in sehir.get("stages", []):
+            g = []
+            for p in s.get("performances", []):
+                oyun = (p.get("play") or {}).get("name")
+                if not oyun or not p.get("date") or p["date"] < bugun.isoformat():
+                    continue
+                g.append({"tarih": p["date"], "saat": (p.get("time") or "")[:5],
+                          "oyun": oyun.strip(), "tukendi": False})
+            g.sort(key=lambda x: (x["tarih"], x["saat"]))
+            sahneler[f"dt-{s['slug']}"] = {
+                "ad": " ".join(s.get("name", s["slug"]).split()),
+                "adres": f"{DT_KOK}/genel-program",
+                "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+                "gosteriler": g[:40],
+            }
+            print("dt", s["slug"], len(g))
+    return sahneler
+
+
 def main():
     os.makedirs(os.path.join(CIKTI, "ham"), exist_ok=True)
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
@@ -98,9 +129,13 @@ def main():
         sahneler[slug] = {"ad": ad, "adres": f"{KOK}/sahne/{slug}", "gosteriler": g[:40]}
         print(slug, len(g))
         time.sleep(1)
+    try:
+        sahneler.update(devlet_tiyatrolari(bugun))
+    except Exception as h:
+        print("Devlet Tiyatroları alınamadı:", h)
     json.dump({
         "guncellendi": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-        "kaynak": "İBB Şehir Tiyatroları (sehirtiyatrolari.ibb.istanbul)",
+        "kaynak": "İBB Şehir Tiyatroları (sehirtiyatrolari.ibb.istanbul)",  # dt- sahneleri kendi kaynağını taşır
         "sahneler": sahneler,
     }, open(os.path.join(CIKTI, "gosteriler.json"), "w"), ensure_ascii=False, indent=1)
     if not any(s["gosteriler"] for s in sahneler.values()):

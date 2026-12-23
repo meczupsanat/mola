@@ -77,7 +77,7 @@ Map<String, SahneProgrami> programiCoz(String metin) {
       ad: '${s['ad'] ?? e.key}',
       adres: '${s['adres'] ?? ''}',
       gosteriler: g,
-      kaynak: kaynak,
+      kaynak: '${s['kaynak'] ?? kaynak}',
     );
   }
   return sonuc;
