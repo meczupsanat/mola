@@ -56,7 +56,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   - ✓ rota kartında basamak, Arnavut kaldırımı ve bozuk zemin (OpenRouteService; anahtar gelince çalışır)
   - ✓ yer penceresinde tekerlekli sandalye girişi (68 yer, OSM)
   - ✓ OpenRouteService ile "basamaksız yol" kodu (Müslüm: "kesin kullanalım");
-    ○ ORS_KEY anahtarının GitHub'a eklenmesi (Müslüm)
+    ✓ ORS_KEY GitHub'a eklendi (Müslüm, 23 Aralık). Ücretsiz anahtarın günlük
+      ve dakikalık sınırı var; dolarsa yürüyüş yolu Mapbox'tan gelir. Büyüyünce:
+      HeiGIT'ten yüksek kota ya da kendi ORS sunucumuz (harita geçişiyle birlikte)
   - ✓ Ulaşım türü: otogarlar, havalimanları, minibüs ve dolmuş durakları
     (puan yok, yakında ya da "Ulaşım" çipiyle görünür)
   - ✓ Ulaşım noktaları aramada (Mapbox Search Box otogar ve havalimanını buluyor)
@@ -190,7 +192,6 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)
-- OpenRouteService anahtarı: GitHub'da ORS_KEY adıyla (basamaksız yol, basamak bilgisi)
 - Akülü sandalye şarj noktaları için bir kaynak (İBB açık verisi buradan açılmıyor)
 - E-posta girişi (posta servisi gerekiyor)
 - Gerçek ses kayıtları
