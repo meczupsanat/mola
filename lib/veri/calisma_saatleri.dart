@@ -305,6 +305,12 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: 'turkishmuseums.com',
     dogrulandi: _tarih23,
   ),
+  // İBB Pembe Köşk Sosyal Tesisi: salı-pazar 08.30-23.00, pazartesi kapalı.
+  'osm-w31790864': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
   'kayna-sabun-pekmez-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:30')]),
     kaynak: _googleHaritalar,

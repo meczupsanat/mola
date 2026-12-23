@@ -136,4 +136,6 @@ const Map<String, String> _elleKimlikler = {
   'yeni-han-gaziantep': 'Q132752874',
   'sire-hani': 'Q132752876',
   'ulu-camii': 'Q4952188',
+  'tutun-hani-gaziantep': 'Q6040846',
+  'kumandan-cesmesi': 'Q130683291',
 };

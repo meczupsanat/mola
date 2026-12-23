@@ -388,6 +388,14 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A large caravanserai with three monumental gates, built over 25 years and finished in 1885.',
     hikaye: 'Built for Mustafa Ağa (Say), the han took 25 years to build and was finished in 1885. It is also known as Belde Hanı, Memleket Hanı and Şıra Hanı. It is a rectangular caravanserai of about 7,500 square metres, known for its three monumental gates. A fire left it unusable; Gaziantep Metropolitan Municipality restored it to its original form.',
   ),
+  'tutun-hani-gaziantep': MekanCevirisi(
+    ozet: 'One of the historic hans around the castle; it still stands after restoration.',
+    hikaye: 'Anadolu Agency\'s report on Gaziantep\'s hans lists Tütün Hanı among the hans still standing after restoration. Most of these hans were built around Gaziantep Castle for safety, usually on two floors, and today they serve trade and tourism. The sources give no construction date.',
+  ),
+  'kumandan-cesmesi': MekanCevirisi(
+    ozet: 'A historic fountain at the foot of the castle in Tabakhane, in the shade of a 150-year-old mulberry tree.',
+    hikaye: 'The fountain stands in Tabakhane near Gaziantep Castle, in the garden of the Kır Kahvesi with its 150-year-old mulberry tree. Its water once came from a spring beneath the historic Naib Bath. During the 2006–2007 restoration by the Metropolitan Municipality, funded by the European Union, the spring\'s channel was blocked; the fountain was connected to the city mains and in 2009 it ran dry for a while over the water bill. The sources give no construction date.',
+  ),
   'sehrekustu-konaklari': MekanCevirisi(
     ozet: 'Traditional houses on a cobbled street; no recorded history.',
     hikaye: 'Traditional Antep houses lined up along a cobbled street. The sources give no detailed history.',

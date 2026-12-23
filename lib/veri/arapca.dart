@@ -977,6 +977,9 @@ const Map<String, String> arapcaOzetler = {
   'A two-storey han thought to have been built between 1757 and 1785; the Kaleoğlu Cave is on its ground floor.': 'خان من طابقين يُعتقد أنه بُني بين 1757 و1785؛ في طابقه الأرضي مغارة قالة أوغلو.',
   'A large caravanserai with three monumental gates, built over 25 years and finished in 1885.':
       'خان كبير بثلاث بوابات ضخمة، استغرق بناؤه 25 عامًا واكتمل عام 1885.',
+  'One of the historic hans around the castle; it still stands after restoration.':
+      'أحد الخانات التاريخية حول القلعة؛ لا يزال قائمًا بعد الترميم.',
+  'A historic fountain at the foot of the castle in Tabakhane, in the shade of a 150-year-old mulberry tree.': 'سبيل تاريخي عند سفح القلعة في حي الدباغة، في ظل شجرة توت عمرها 150 عامًا.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':
