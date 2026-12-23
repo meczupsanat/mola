@@ -369,12 +369,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Paleolitik çağdan Osmanlı\'ya uzanan koleksiyonuyla şehrin ilk '
         'müzesi.',
-    hikaye:
-        'Müzenin kuruluş çalışmaları 1944\'te Sabahat Göğüş\'ün öncülüğünde '
-        'başladı, binası 1969\'da açıldı. Koleksiyon Paleolitik çağdan '
-        'Osmanlı dönemine uzanır; bir mamut iskeleti de sergilenir. Müze '
-        'yenilendikten sonra 18 Mayıs 2017\'de yeniden açıldı.',
-    kaynak: 'turkeyora.com; Wanderlog',
+    hikaye: 'Müzenin kuruluş çalışmaları 1944\'te Sabahat Göğüş\'ün öncülüğünde başladı; ilk buluntular Nuri Mehmet Paşa Camii\'nde toplandı. Bugünkü binası 1969\'da açıldı. Koleksiyon Paleolitik çağdan Osmanlı dönemine uzanır; eserler Dülük, Zincirli Höyük, Karkamış, Tilmen Höyük ve Yesemek gibi bölgenin önemli kazılarından gelir. Zemin katta tarih öncesinden Demir Çağı\'na, üst katlarda Hitit\'ten Bizans\'a uzanan eserler var. Müzenin simgesi, "dünyanın en eski gülücüğü" diye anılan küçük bir Neolitik pişmiş toprak yüz. Yesemek\'teki taş atölyesinden gelen yarım kalmış bazalt heykeller Geç Hitit ustalarının nasıl çalıştığını gösterir; bir mamut iskeleti de sergilenir. Müze yenilendikten sonra 18 Mayıs 2017\'de yeniden açıldı.',
+    kaynak: 'Anadolu Ajansı ("Dünyanın en eski gülücüğü Gaziantep Arkeoloji Müzesi\'nde sergilenecek"); Küre Ansiklopedi; turkeyora.com; Wanderlog',
     ucret:
         'T.C. vatandaşına 200 TL; 18 yaş altı ve 65 yaş üstü ücretsiz. '
         'Pazartesi kapalı. (Bakanlık müze sayfası, Aralık 2026)',

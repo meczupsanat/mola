@@ -122,7 +122,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'arkeoloji-muzesi': MekanCevirisi(
     ozet: 'The city\'s first museum, with a collection from the Palaeolithic to the Ottoman era.',
-    hikaye: 'Work to found the museum began in 1944, led by Sabahat Göğüş, and its building opened in 1969. The collection spans the Palaeolithic to the Ottoman period; a mammoth skeleton is also on display. After renovation the museum reopened on 18 May 2017.',
+    hikaye: 'Work to found the museum began in 1944, led by Sabahat Göğüş; the first finds were gathered in the Nuri Mehmet Paşa Mosque. Its present building opened in 1969. The collection runs from the Palaeolithic to the Ottoman period, with finds from the region\'s major excavations such as Doliche, Zincirli Höyük, Karkamış, Tilmen Höyük and Yesemek. The ground floor covers prehistory to the Iron Age, the upper floors Hittite to Byzantine. The museum\'s emblem is a small Neolithic terracotta face known as "the world\'s oldest smile". Unfinished basalt sculptures from the Yesemek stone workshop show how Late Hittite carvers worked, and a mammoth skeleton is also on display. After renovation the museum reopened on 18 May 2017.',
     ucret: '200 TL for Turkish citizens; free under 18 and over 65. Closed on Mondays. (Ministry museum page, December 2026)',
   ),
   'kayna-sabun-pekmez-muzesi': MekanCevirisi(
