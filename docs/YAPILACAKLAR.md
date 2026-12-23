@@ -138,16 +138,23 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 
 ## 4. Konuşulacaklar
 
-- Zanaat atölyesi ölçüleri ("puan ölçüsü sonraya")
-- Anlaşmalı yerlere "MOLA ortağı" adı
+23 Aralık kararları (Müslüm):
+- ✓ Zanaat atölyesi ölçüsü: en az 50 yıllık ya da Bakanlığın tanıdığı usta;
+  Google'ın 4,5 puanına yalnız seçerken bakılır, sonra MOLA değerlendirmesi.
+- ✓ Anlaşmalı işletmelerin adı: "MOLA dostu".
+- ✓ Sahne sayfasında o akşamki gösteri: resmî tiyatro programlarından günlük
+  çekim, bilet sitelerinden değil (sırada).
+- ✓ Değişen logo: Müslüm logoyu yapınca gönderecek, acelesi yok.
+- ✓ Gerçekçi 3B görünüm: şimdilik yapılmayacak, ileri plan.
+- ◐ Kendi harita stilimiz: Müslüm'ün şartı: maliyeti kaldıracak, Mapbox'ta
+  yapılan her şey kendi haritamıza geçebilmeli. Öneri: açık stil standardı
+  (MapLibre) + ücretsiz OpenFreeMap karoları; onay bekliyor.
+- ◐ "Genelde sakin saatler": Müslüm: bir kerelik standart veriyle başla,
+  zamanla kendi verimizle değişsin. Öneri: yer türüne göre "tahmini" kurallar
+  (camide namaz vakitleri, müzede kapalı gün ve hafta içi sabah); onay bekliyor.
 - Şehir rahatlık puanı (yeşil alan, engelli park yeri); suç verisi kullanılmaz
-- Kendi harita stilimiz (Protomaps/MapLibre seçeneğiyle birlikte)
-- Değişen logo: ülkeye, şehre, özel güne göre
-- Gerçekçi 3B görünüm, son 50 metrede kamera (artırılmış gerçeklik)
 - Ortak isteyen fikirler: belediye içerik ortaklığı, menzil ağı, askıda puan,
   yerel anlatıcı sesleri
-- Sahne sayfasında o akşamki gösteri
-- "Genelde sakin saatler" (Bugün buradaydılar sayıları biriktikçe)
 
 ## 5. Müslüm'ün adımını bekleyenler
 
