@@ -199,8 +199,8 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ Sahne sayfasında o akşamki gösteri: İBB Şehir Tiyatroları'nın resmî
   sahne sayfaları her sabah çekiliyor (gosteriler dalı); Harbiye, Açıkhava,
   Reşat Nuri ve Gazhane'de "Bugün: oyun, saat" ya da "Sıradaki gösteri".
-  - ○ Devlet Tiyatroları ve Gaziantep Şehir Tiyatrosu: resmî sitelerinde
-    okunabilir program bulunamadı; bulununca eklenecek
+  - ✓ Devlet Tiyatroları ve Gaziantep Şehir Tiyatrosu (23 Aralık gece): ikisi
+    de resmî kaynaklarından her sabah çekiliyor (aşağıya bakın).
 - ✓ Değişen logo: Müslüm logoyu yapınca gönderecek, acelesi yok.
 - ✓ Gerçekçi 3B görünüm: şimdilik yapılmayacak, ileri plan.
 - ✓ Harita altyapısı (Müslüm, 23 Aralık): "masraflı olmaya başlayana kadar
@@ -242,13 +242,21 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
     siler, telefondaki puanları sıfırlar.
   - ○ Onaylanan fotoğrafı yerin sayfasına koyma işi (panelden elle) sonra.
 
+- ○ 19 Aralık listesinden kalanlar (24 Aralık kontrolünde görüldü):
+  - ○ Mola bitince tek dokunuşla "nasıl hissediyorsun?" sorusu (Claude'un
+    önerisiydi; yapılmadı, Müslüm'e soruldu)
+  - ○ Kaynaklarda Wanderlog yerine resmî kaynak (31 yerde ve saatlerin bir
+    kısmında Wanderlog geçiyor)
+  - ○ Telefon yeniden açılınca zamanlanmış bildirimlerin geri kurulması
+
 ## 5. Müslüm'ün adımını bekleyenler
 
 - İmza anahtarı (yeni APK eskisinin üstüne kurulsun, veriler silinmesin)
 - E-posta girişi (posta servisi gerekiyor)
 - Gerçek ses kayıtları
 - iPhone (Apple geliştirici hesabı)
-- KVKK metni (yayından önce)
+- KVKK metni: yazıldı (Müslüm KESİCİ, destek@meczup.org); yayından önce
+  hukukçu okuması (adres/KEP, yurt dışına aktarım)
 - Test kullanıcıları
 
 ## 6. Telefonda denenecekler (sonraki APK)
