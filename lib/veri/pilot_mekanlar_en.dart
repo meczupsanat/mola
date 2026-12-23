@@ -313,7 +313,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'seker-hani': MekanCevirisi(
     ozet: 'An 1850 travellers\' han; restored by the Metropolitan Municipality in 2024, with shops below; little is known of its story.',
-    hikaye: 'It was built in 1850 as a travellers\' han. The Metropolitan Municipality restored it in 2024; the shops beneath it are still working today.',
+    hikaye: 'Also known as the Şeker Durdu Han, it was built together with the neighbouring Güleç House; according to the inscription dated 1265 AH on that house\'s door, it was built in 1850. It was a travellers\' inn, with storerooms and a stable below and rooms above. From the pointed-arched portal on the east façade an open, L-shaped passage leads to a trapezoidal courtyard. The entrance is dressed in black and white stone and the ground-floor courtyard walls in alternating black and white courses; its column capitals are unusual among the region\'s hans. A courtyard door opens into the Güleç House. Over time the ground floor became storage and shops and the upper floor fell empty. The Metropolitan Municipality restored it thoroughly, and it reopened in 2024.',
   ),
   'huseyin-pasa-camii': MekanCevirisi(
     ozet: 'An 18th-century mosque; the source gives no further information.',

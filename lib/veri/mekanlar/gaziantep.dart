@@ -1270,9 +1270,7 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '1850 yolcu hanı; 2024\'te Büyükşehir onardı, altında dükkânlar; '
         'hikâyesi az.',
-    hikaye:
-        '1850\'de yolcu hanı olarak yapıldı. 2024\'te Büyükşehir Belediyesi '
-        'onardı; altındaki dükkânlar bugün de çalışıyor.',
+    hikaye: 'Şeker Durdu Hanı diye de bilinen han, yanındaki Güleç Evi\'yle birlikte yapıldı; o evin kapısındaki 1265 tarihli kitabeye göre 1850\'de inşa edildi. Yolcuların konakladığı bir handı: alt katta depolar ve ahır, üstte odalar vardı. Doğu cephesindeki sivri kemerli taç kapıdan açık, L biçimli bir geçitle yamuk avluya varılır. Giriş siyah beyaz kesme taşla, avlunun alt kat duvarları siyah ve beyaz taş sıralarıyla süslü; sütun başlıkları bölgedeki hanlar arasında farklıdır. Avludaki bir kapı Güleç Evi\'ne açılır. Zamanla alt kat depo ve dükkân oldu, üst kat boş kaldı. Büyükşehir Belediyesi kapsamlı bir restorasyon yaptı ve han 2024\'te yeniden açıldı.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
