@@ -42,6 +42,7 @@ const Map<String, (String?, String?)> yerSemtleri = {
   'citir-lahmacun': ('Bey Mahallesi', 'Şahinbey'),
   'culcuoglu-et-lokantasi': ('Suyabatmaz Mahallesi', 'Şahinbey'),
   'devr-i-alem-para-muzesi': ('Karagöz Mahallesi', 'Şahinbey'),
+  'kaleoglu-magarasi': ('Karagöz Mahallesi', 'Şahinbey'),
   'doliche-mithras-tapinagi': ('Dülük Mahallesi', 'Şehitkamil'),
   'duluk-baba-tepesi': ('Beylerbeyi Mahallesi', 'Şehitkamil'),
   'dunya-kostumleri-muzesi': ('Mimarsinan Mahallesi', 'Büyükçekmece'),

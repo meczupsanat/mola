@@ -961,6 +961,7 @@ const Map<String, String> arapcaOzetler = {
   'A aqueduct dating from 1762. Architect: Hassa Başmimarı Kayserili Mehmed Ağa.': 'قناة مياه يعود إلى عام 1762. المعماري: Hassa Başmimarı Kayserili Mehmed Ağa.',
   'A museum of more than 40,000 works in Pargalı İbrahim Pasha\'s palace of 1524.':
       'متحف يضم أكثر من 40 ألف قطعة في قصر بارغالي إبراهيم باشا من عام 1524.',
+  'An old quarry about 500 years old at the foot of the castle; today a cool café serving menengiç coffee.': 'مقلع حجارة قديم عمره نحو 500 عام عند سفح القلعة؛ اليوم مقهى بارد تُقدَّم فيه قهوة المنينغيتش.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

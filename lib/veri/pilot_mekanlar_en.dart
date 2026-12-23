@@ -347,6 +347,10 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A private collection that includes coins from the Roman period; a new museum.',
     hikaye: 'A private collection that includes coins from the Roman period. A recently opened museum.',
   ),
+  'kaleoglu-magarasi': MekanCevirisi(
+    ozet: 'An old quarry about 500 years old at the foot of the castle; today a cool café serving menengiç coffee.',
+    hikaye: 'It is said to have been opened as a stone quarry about 500 years ago. Over the following centuries it sheltered elderly people who could not fight, and served as a stable, a pistachio store and, in wartime, an ammunition depot. It has 42 rooms and 12 pillars. When summer heat outside reaches 40 degrees, it stays between 13 and 15 degrees inside, and locals come here to cool off. Today it is run as a café known for menengiç coffee made over embers.',
+  ),
   'sehrekustu-konaklari': MekanCevirisi(
     ozet: 'Traditional houses on a cobbled street; no recorded history.',
     hikaye: 'Traditional Antep houses lined up along a cobbled street. The sources give no detailed history.',

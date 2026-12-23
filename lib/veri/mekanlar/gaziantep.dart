@@ -1501,6 +1501,30 @@ final List<Mekan> gaziantepEkleri = [
     elleOnayli: true,
   ),
   Mekan(
+    id: 'kaleoglu-magarasi',
+    ad: 'Kaleoğlu Mağarası',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.064062, 37.384937),
+    ozet:
+        'Kalenin dibinde, yaklaşık 500 yıllık bir taş ocağı; bugün içinde '
+        'menengiç kahvesi içilen serin bir kafe.',
+    hikaye:
+        'Yaklaşık 500 yıl önce taş ocağı olarak açıldığı anlatılır. Sonraki '
+        'yüzyıllarda savaşamayacak durumdaki yaşlıların sığınağı, ahır, '
+        'fıstık deposu ve savaş zamanında cephanelik oldu. 42 odası ve 12 '
+        'sütunu var. Yazın dışarıda 40 dereceyi bulan sıcakta içi 13 ile 15 '
+        'derece arasında kalır; Antepliler serinlemeye buraya gelir. Bugün '
+        'kafe olarak işletiliyor ve közde menengiç kahvesiyle biliniyor.',
+    kaynak: 'Hürriyet Daily News (15 Haziran 2024); Karar',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
     id: 'sehrekustu-konaklari',
     ad: 'Şehreküstü Konakları',
     tur: MekanTuru.tarihiAlan,
