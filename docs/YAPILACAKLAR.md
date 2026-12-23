@@ -42,8 +42,13 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 
 ## 3. Süren veri işleri
 
-- ○ 69 yeme-içme yerinin gerçek saatleri (şimdilik 09.30–17.30 tahmini)
-- ○ Ücret bilgileri (Müzekart dışındaki müzeler)
+- ○ 69 yeme-içme yerinin gerçek saatleri (şimdilik 09.30–17.30 tahmini).
+  23 Aralık: OSM'de yalnız 2 yerde saat var (Pirenk "7/24", Beltur Caddebostan
+  "7/24"), ikisi de şüpheli, eklenmedi. Beltur'un sitesi açılmadı. Başka
+  güvenilir kaynak bulunamadı; Müslüm'e soruldu.
+- ◐ Ücret bilgileri: Sakıp Sabancı, Pera, Masumiyet, Miniatürk, Panorama 1453
+  eklendi (müzelerin kendi siteleri, Aralık 2026). Milli Saraylar fiyatları
+  Excel dosyasında, okunamadı; diğer özel müzeler sırada.
 - ○ Eski fotoğraflar: Kapalıçarşı, Topkapı, Mısır Çarşısı, Gaziantep Kalesi
 - ○ Fotoğrafı olmayan Gaziantep yerleri (Vikiveri kaydı yok)
 - ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,

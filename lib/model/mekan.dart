@@ -2,6 +2,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../veri/calisma_saatleri.dart';
 import '../veri/osm_erisim.dart';
+import '../veri/ucret_ekleri.dart';
 import '../veri/hikayeler/hikayeler.dart';
 import '../veri/pilot_mekanlar_en.dart';
 import 'calisma_saatleri.dart';
@@ -178,7 +179,14 @@ class Mekan {
   String? get notYazisi => not == null ? null : (_en?.not ?? not);
   String? get kapaliNedeniYazisi =>
       kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
-  String? get ucretYazisi => ucret == null ? null : (_en?.ucret ?? ucret);
+  String? get ucretYazisi {
+    if (ucret != null) return _en?.ucret ?? ucret;
+    final e = ucretEkleri[id];
+    return e == null ? null : dil(e.$1, e.$2);
+  }
+
+  /// Ücret biliniyor mu: elle yazılmış ya da müzenin sitesinden eklenmiş.
+  bool get ucretBiliniyor => ucret != null || ucretEkleri.containsKey(id);
   String? get erisilebilirlikYazisi {
     if (erisilebilirlik != null) {
       return _en?.erisilebilirlik ?? erisilebilirlik;

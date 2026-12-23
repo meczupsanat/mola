@@ -530,7 +530,7 @@ class ZiyaretBilgisi extends StatelessWidget {
         ],
       ),
     );
-    final eksik = mekan.ucret == null || !mekan.erisimBiliniyor;
+    final eksik = !mekan.ucretBiliniyor || !mekan.erisimBiliniyor;
     final saatler = mekan.saatler;
     final durum = saatler?.durum(uygulamaSaati());
     return Column(
@@ -601,7 +601,7 @@ class ZiyaretBilgisi extends StatelessWidget {
                   'About ${mekan.gezmeSuresi} min to visit',
                 ),
         ),
-        if (mekan.ucret != null)
+        if (mekan.ucretBiliniyor)
           satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
         if (muzekartYazisi(mekan) case final mk?)
           satir(Icons.card_membership_outlined, mk),
@@ -618,12 +618,12 @@ class ZiyaretBilgisi extends StatelessWidget {
         if (eksik && eksikGoster)
           satir(
             Icons.help_outline,
-            mekan.ucret == null && !mekan.erisimBiliniyor
+            !mekan.ucretBiliniyor && !mekan.erisimBiliniyor
                 ? dil(
                     'Ücret ve erişim bilgisi henüz doğrulanmadı.',
                     'Fee and access info not verified yet.',
                   )
-                : mekan.ucret == null
+                : !mekan.ucretBiliniyor
                 ? dil(
                     'Ücret bilgisi henüz doğrulanmadı.',
                     'Fee info not verified yet.',
