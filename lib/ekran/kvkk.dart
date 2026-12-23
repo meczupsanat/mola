@@ -9,7 +9,7 @@ import 'bilesenler.dart';
 class VeriSorumlusu {
   static const ad = '';
   static const adres = '';
-  static const eposta = '';
+  static const eposta = 'destek@meczup.org';
 }
 
 /// KVKK (6698 sayılı Kanun) 10. madde kapsamındaki aydınlatma metni.
