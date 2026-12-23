@@ -114,7 +114,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'oyun-oyuncak-muzesi': MekanCevirisi(
     ozet: 'A museum in Bey Mahallesi showing toys from the 1700s to the 1990s.',
-    hikaye: 'The museum opened on 6 April 2013 in a historic building in Bey Mahallesi; its curator is the writer Sunay Akın. Toys from the 1700s to the 1990s are shown in eight galleries, and the cave beneath the building is part of the museum.',
+    hikaye: 'The museum opened on 6 April 2013 in a historic three-storey building restored by the municipality in the Bey quarter, one of the city\'s oldest districts. Founded by the Gaziantep City Council, it was the fourth toy museum to open in Türkiye; its curator is the writer Sunay Akın. Some 600 handmade toys from the 1700s to the 1990s, toys of cartoon characters and doll\'s houses are shown in eight galleries. The two-level cave beneath the building is part of the museum too.',
   ),
   'ataturk-ani-muzesi': MekanCevirisi(
     ozet: 'A historic mansion in Bey Mahallesi where Atatürk is remembered to have stayed in 1933.',
@@ -237,7 +237,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'tekke-cesmesi': MekanCevirisi(
     ozet: 'A fountain built by Sheikh İsmail in 1906, whose inscription encodes its date.',
-    hikaye: 'The word Zamzam in the inscription of the fountain, built by Sheikh İsmail in 1906, gives the year of construction in the abjad numeral system. It was rebuilt in 2014 into its present form.',
+    hikaye: 'The fountain adjoins the northeast of the last-congregation porch of the Mevlevihane Tekke Mosque. According to its inscription it was built by the lodge\'s sheikh, İsmail Hakkı Dede, on 10 Muharram 1324, that is 6 March 1906; the TDV Encyclopedia of Islam says the sheikh wrote the inscription himself. The four-line inscription in talik script, on pinkish stone, likens the fountain\'s water to Zamzam. Its façade is white dressed stone, with a black stone cornice and basin and decoration in coloured stones. In a 2013 restoration by the Foundations directorate it was taken apart completely; every stone but the inscription was replaced, and it was rebuilt in its original form in 2014.',
   ),
   'bekir-bey-mektebi': MekanCevirisi(
     ozet: 'A primary school from the late 19th century, next to the Bekir Bey Mosque.',

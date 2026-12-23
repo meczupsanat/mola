@@ -321,12 +321,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Bey Mahallesi\'nde, 1700\'lerden 1990\'lara oyuncakları sergileyen '
         'müze.',
-    hikaye:
-        'Müze 6 Nisan 2013\'te Bey Mahallesi\'ndeki tarihî bir yapıda açıldı; '
-        'küratörü yazar Sunay Akın\'dır. 1700\'lerden 1990\'lara uzanan '
-        'oyuncaklar sekiz galeride sergilenir; yapının altındaki mağara da '
-        'müzenin parçasıdır.',
-    kaynak: 'OpenStreetMap (Mapcarta); turkeyora.com; Wanderlog',
+    hikaye: 'Müze 6 Nisan 2013\'te, şehrin en eski semtlerinden Bey Mahallesi\'nde belediyenin onardığı üç katlı tarihî bir yapıda açıldı. Gaziantep Kent Konseyi\'nin kurduğu müze, Türkiye\'de açılan dördüncü oyuncak müzesi; küratörü yazar Sunay Akın\'dır. 1700\'lerden 1990\'lara uzanan yaklaşık 600 el yapımı oyuncak, çizgi film kahramanlarından oyuncaklar ve bebek evleri sekiz galeride sergilenir. Yapının altındaki iki katlı mağara da müzenin parçasıdır.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü (gaziantep.ktb.gov.tr); OpenStreetMap (Mapcarta); turkeyora.com; Wanderlog',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -915,11 +911,8 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.060968, 37.387907),
     ozet:
         'Şeyh İsmail\'in 1906\'da yaptırdığı, kitabesi tarih düşürmeli çeşme.',
-    hikaye:
-        '1906\'da Şeyh İsmail tarafından yaptırılan çeşmenin kitabesindeki '
-        'Zemzem sözcüğü ebcedle yapım yılını verir. 2014\'te yeniden '
-        'yapılarak bugünkü hâlini aldı.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Çeşme, Mevlevihane Tekke Camii\'nin son cemaat yerinin kuzeydoğusuna bitişiktir. Kitabesine göre Mevlevihane\'nin şeyhi İsmail Hakkı Dede tarafından 10 Muharrem 1324\'te, yani 6 Mart 1906\'da yaptırıldı; TDV İslâm Ansiklopedisi\'ne göre kitabeyi şeyh kendisi yazdı. Pembemsi taştan, dört satır talik yazılı kitabede çeşmenin suyu zemzeme benzetilir. Cephesi beyaz kesme taştan, saçağı ve teknesi siyah taştan, süslemeleri renkli taşlardandır. 2013\'te Vakıflar\'ın restorasyonunda çeşme tamamen söküldü; kitabe dışındaki bütün taşlar yenilendi ve 2014\'te özgün düzeninde yeniden kuruldu.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com; Alper Altın, Gaziantep Türk İslam Mimarisi, 2025); Ş. Barihüda Tanrıkorur, "Gaziantep Mevlevîhânesi", TDV İslâm Ansiklopedisi',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 2,
