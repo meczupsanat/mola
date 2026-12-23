@@ -114,6 +114,10 @@ final List<Mekan> mersinMekanlari = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor; yeniden '
+        'açılıp açılmayacağı bilinmiyor (23 Aralık 2026).',
   ),
   Mekan(
     id: 'mersin-ulu-camii',

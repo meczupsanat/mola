@@ -235,6 +235,38 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     notEn: 'Open only on Tuesdays, Thursdays and Saturdays.',
   ),
   // Google Haritalar'daki haftalık saatler (23 Aralık 2026).
+  'gaziantep-zooloji-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'osm-w1274399380': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:30')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'osm-w110234148': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '16:00')], kapaliGunler: {6, 7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'osm-w314202173': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '18:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
+  'osm-n5506396363': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('10:00', '17:00')],
+      2: [Aralik.saat('10:00', '17:00')],
+      3: [Aralik.saat('10:00', '17:00')],
+      4: [Aralik.saat('10:00', '17:00')],
+      5: [Aralik.saat('10:00', '13:00')],
+      7: [Aralik.saat('10:00', '17:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih23,
+  ),
   'kayna-sabun-pekmez-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:30')]),
     kaynak: _googleHaritalar,

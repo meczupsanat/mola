@@ -525,6 +525,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'mersin-kent-tarihi-muzesi': MekanCevirisi(
     ozet: 'Mersin\'s city memory in a bay-windowed house about 150 years old.',
     hikaye: 'A private museum restored and opened by Mustafa Erim on 4 September 2010. It shows photographs of Atatürk\'s visits to Mersin, documents on Yumuktepe, historical documents from 70 schools and records of the resistance to the French occupation in the War of Independence.',
+    kapaliNedeni: 'Shown as permanently closed on Google Maps; it is not known whether it will reopen (23 December 2026).',
   ),
   'mersin-ulu-camii': MekanCevirisi(
     ozet: 'A large two-minaret mosque north of Atatürk Park.',
