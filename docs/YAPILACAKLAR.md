@@ -181,6 +181,11 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   ✓ Zeugma Antik Kenti eklendi (Müslüm hatırlattı; Vikipedi)
   ○ İstanbul için aynı tarama (Hrant Dink Vakfı haritası, Atlas Anatolia)
 
+- ✓ (23 Aralık) Hrant Dink Vakfı Türkiye Kültür Varlıkları Haritası taraması: 9.727 kayıttan MOLA'da karşılığı olmayan İstanbul 413, Gaziantep 34 yer çıktı. Kayıtların çoğu 1915 öncesi envanterden ve bugünkü durumu yazmıyor; yalnız bugün ayakta/faal olduğu yazan ve OpenStreetMap'te bugünkü yapısı bulunan 16 İstanbul yeri eklendi (Beykoz Surp Nigoğayos, Ortaköy Etz Ahayim, Rumelihisarı Surp Santukht, Kınalıada Hristos Manastırı, Gedikpaşa Ermeni Protestan, Alemdağ Vakıf Camii vb.). Metinler kendi cümlelerimizle; kaynak satırında vakfın haritası.
+    ○ Konumu OSM'de doğrulanamayan faal yapılar: Yeniköy Surp Asdvadzadzin, Balat İştipol Sinagogu, Yeniköy Aya Paraskevi ve Aya Nikola, Silivri Ayios Spiridon (başka kaynakla konum bulununca).
+- ✓ (23 Aralık) Zeugma Kaya Mezarları (nekropol) eklendi (Archaeology Magazine; konum OSM). Tümülüsler için kaynak ve konum bulunamadı.
+- ○ Kuştam (Nizip Güder Mahallesi) ırmağı: Zerdüştler için kutsal olduğu bilgisinin kaynağı Müslüm'den bekleniyor.
+
 ## 4. Konuşulacaklar
 
 23 Aralık kararları (Müslüm):

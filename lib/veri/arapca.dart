@@ -1022,6 +1022,28 @@ const Map<String, String> arapcaOzetler = {
   'A Seleucid and Roman city named after its bridge of boats on the Euphrates, famous for its mosaics.': 'مدينة سلوقية ورومانية سُمّيت بجسر القوارب على الفرات، وتشتهر بفسيفسائها.',
   'The necropolis of Zeugma: thousands of tombs cut into the limestone around the city.':
       'مقبرة زيوغما: آلاف القبور المنحوتة في الحجر الجيري حول المدينة.',
+  'An Armenian church standing in Beykoz since 1776 and still open for worship.':
+      'كنيسة أرمنية قائمة في بيكوز منذ عام 1776 وما زالت مفتوحة للعبادة.',
+  'An Ortaköy synagogue thought to date back to Byzantine times, where only the Torah ark survived the 1941 fire.': 'كنيس في أورتاكوي يُعتقد أنه يعود إلى العهد البيزنطي، ولم ينجُ من حريق 1941 سوى خزانة التوراة.',
+  'An 18th-century Armenian church in Rumelihisarı, burned and rebuilt several times.': 'كنيسة أرمنية من القرن الثامن عشر في روملي حصار، احترقت وأعيد بناؤها مرات عدة.',
+  'Bakırköy\'s Greek Orthodox church, opened in 1832 and repaired after the 1955 riots.': 'كنيسة الروم الأرثوذكس في باكركوي، افتُتحت عام 1832 ورُمّمت بعد أحداث 1955.',
+  'A Greek church in Cihannüma, Beşiktaş, built in 1830 and dedicated to the Nativity of the Virgin.': 'كنيسة رومية في جيهان نُما ببشكطاش، بُنيت عام 1830 ومكرّسة لميلاد العذراء.',
+  'A monastery of Saint Nicholas on Büyükada, rebuilt after a fire in 1852.':
+      'دير القديس نيقولاوس في جزيرة بويوك أدا، أعيد بناؤه بعد حريق عام 1852.',
+  'A Greek church in Büyükdere, built in 1831, with a holy spring and a school building.':
+      'كنيسة رومية في بويوك دره بُنيت عام 1831، فيها نبع مقدّس ومبنى مدرسة.',
+  'A church of the Dormition of the Virgin in Balat, with a history reaching back to the 16th century.':
+      'كنيسة رقاد العذراء في بلاط، يعود تاريخها إلى القرن السادس عشر.',
+  'A 19th-century Greek church in Kalamış, on the site of a Byzantine church.': 'كنيسة رومية من القرن التاسع عشر في كالاميش، قائمة في موضع كنيسة بيزنطية.',
+  'A hilltop monastery on Kınalıada with Byzantine roots, damaged by British naval fire in 1807.': 'دير على تلة في جزيرة كينالي أدا، تعود جذوره إلى العهد البيزنطي، وتضرر بقصف الأسطول البريطاني عام 1807.',
+  'A Greek church in Kuruçeşme with an inscription dated 1718, rebuilt in 1798.': 'كنيسة رومية في كوروتشيشمه تحمل نقشًا مؤرخًا بعام 1718، أعيد بناؤها عام 1798.',
+  'A church of Saint John the Baptist mentioned by Evliya Çelebi, which once served the Patriarchate.': 'كنيسة القديس يوحنا المعمدان التي ذكرها أوليا جلبي، وخدمت البطريركية في وقت ما.',
+  'A Yeniköy church named in a list of 1604, rebuilt from its foundations in 1851.': 'كنيسة القديس جاورجيوس في ينيكوي، ورد اسمها في قائمة عام 1604 وأعيد بناؤها من أساسها عام 1851.',
+  'An Armenian Protestant church that waited years for a permit and opened in 1921.':
+      'كنيسة بروتستانتية أرمنية انتظرت الترخيص سنوات وافتُتحت عام 1921.',
+  'A church of the Virgin near Edirnekapı, on the site of a Byzantine church and named in a list of 1583.': 'كنيسة العذراء قرب أدرنة قابي، قائمة في موضع كنيسة بيزنطية، وورد اسمها في قائمة عام 1583.',
+  'A building in Alemdağ that opened as an Armenian church in 1835 and was later turned into a mosque.':
+      'مبنى في علم داغ افتُتح كنيسة أرمنية عام 1835 ثم حُوّل لاحقًا إلى مسجد.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

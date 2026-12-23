@@ -935,4 +935,84 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Zeugma buried its dead outside the city in tombs cut into the soft limestone; thousands of them are scattered around its outskirts. Some are small rooms for one person or a family, others huge chambers with altars and up to 64 graves. Inscriptions give the names, ages and professions of the dead in Latin, Greek and Semitic languages, a sign of the city\'s mixed population. Human figures are rare; usually a basket marks a woman\'s tomb and an eagle a man\'s, and their meaning is still unknown. The tombs, studied by Hüseyin Yaman of Ankara University, have seen little excavation so far.',
     not: 'In open country; the pin marks one of the tombs, and visiting conditions are unverified.',
   ),
+  'surp-nigogayos-beykoz': MekanCevirisi(
+    ozet: 'An Armenian church standing in Beykoz since 1776 and still open for worship.',
+    hikaye: 'Surp Nigoğayos (Saint Nicholas) in Beykoz was built in 1776. It was repaired under Patriarch Isdepanos Ağavni and reopened for worship on 16 September 1834, with another repair in 1946. Registered as a cultural asset in 1974, it is still the church of the Armenian community of Beykoz.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'etz-ahayim-sinagogu': MekanCevirisi(
+    ozet: 'An Ortaköy synagogue thought to date back to Byzantine times, where only the Torah ark survived the 1941 fire.',
+    hikaye: 'Etz Ahayim means "Tree of Life". Its name suggests it was founded by Romaniote Jews in the Byzantine period. Repaired by imperial decree after the fires of 1703 and 1813, it had a major restoration in 1903. A fire on the night of Yom Kippur in 1941 destroyed the building, leaving only the Ehal, the Torah ark made in 1825. Today\'s synagogue was formed by joining two study houses in the garden and opened on 20 March 1994. The space around the surviving Ehal was rebuilt in 1996 as a study house and reception hall.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'surp-santukht-rumelihisari': MekanCevirisi(
+    ozet: 'An 18th-century Armenian church in Rumelihisarı, burned and rebuilt several times.',
+    hikaye: 'Surp Santukht was founded in Rumelihisarı in the 18th century. It was repaired in 1816, but torn down the same year because the work had no permit. The rebuilt church opened on 29 July 1856 and later burned several times. Permission for a bell tower came in 1939. A fire in July 1972 left it in ruins, and after a temporary repair it reopened for worship in 1973.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'aya-yorgi-bakirkoy': MekanCevirisi(
+    ozet: 'Bakırköy\'s Greek Orthodox church, opened in 1832 and repaired after the 1955 riots.',
+    hikaye: 'Ayios Yeoryios (Saint George) was built in Bakırköy, then called Makriköy, in 1812 and opened for worship in 1832. It was attacked and badly damaged in the riots of 6-7 September 1955, then repaired. After its last restoration it reopened in 1998. The Armenian church of Surp Asdvadzadzin stands right next to it.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'genethlia-theotoku-besiktas': MekanCevirisi(
+    ozet: 'A Greek church in Cihannüma, Beşiktaş, built in 1830 and dedicated to the Nativity of the Virgin.',
+    hikaye: 'Genethlia Theotoku means "the Nativity of the Mother of God". The church was built in 1830 in the Cihannüma quarter of Beşiktaş and restored in 1864. It is one of the places of worship that remain from the Greek community of Beşiktaş.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'aya-nikola-buyukada': MekanCevirisi(
+    ozet: 'A monastery of Saint Nicholas on Büyükada, rebuilt after a fire in 1852.',
+    hikaye: 'The church of the Monastery of Ayios Nikolaos, which gave its name to the Aya Nikola shore of Büyükada, burned in a fire in 1852. It was restored again in 1860. The island\'s Greek Orthodox cemetery lies nearby.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'aya-paraskevi-buyukdere': MekanCevirisi(
+    ozet: 'A Greek church in Büyükdere, built in 1831, with a holy spring and a school building.',
+    hikaye: 'The church of Ayia Paraskevi in Büyükdere was built in 1831. Its garden has an ayazma, a spring considered holy, and a school building stands next to it. It was badly damaged in the riots of 6-7 September 1955 and repaired soon after.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'balino-panayia-balat': MekanCevirisi(
+    ozet: 'A church of the Dormition of the Virgin in Balat, with a history reaching back to the 16th century.',
+    hikaye: 'Known locally as Valinos or Balino Panayia, the church of Kimisis Theotoku (the Dormition of the Virgin) has a known history going back to the 16th century. The building of 1730 was rebuilt in 1833 and restored in 1992. It is one of the churches that remain from Balat\'s Greek quarters.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'hrisostomos-kalamis': MekanCevirisi(
+    ozet: 'A 19th-century Greek church in Kalamış, on the site of a Byzantine church.',
+    hikaye: 'The church in Kalamış, Kadıköy, is dedicated to Saint John Chrysostom, "the golden-mouthed". A Byzantine church is said to have stood on the site until 1555. The present building has no inscription; it was rebuilt from its foundations in the mid-19th century and is dated to 1876.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'hristos-manastiri-kinaliada': MekanCevirisi(
+    ozet: 'A hilltop monastery on Kınalıada with Byzantine roots, damaged by British naval fire in 1807.',
+    hikaye: 'The Monastery of Christ on Kınalıada traces its history back to Byzantine times. Damaged during the Latin occupation, it was rebuilt from its foundations in 1720, 1722 and 1785. It is said to have been hit in 1807 by fire from a British fleet anchored off the island. In 1844 Patriarch Germanos IV gave it to the theological school on Heybeliada. Its last major repair came in 1906.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'aya-dimitrios-kurucesme': MekanCevirisi(
+    ozet: 'A Greek church in Kuruçeşme with an inscription dated 1718, rebuilt in 1798.',
+    hikaye: 'The oldest inscription of the church of Ayios Dimitrios in Kuruçeşme is dated 1718. The church was rebuilt in 1798 and its holy spring renewed in 1878. It burned in 1919 and was repaired between 1940 and 1943. Restored under Patriarch Bartholomew, it reopened for worship in 1998.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'ayios-yani-kurucesme': MekanCevirisi(
+    ozet: 'A church of Saint John the Baptist mentioned by Evliya Çelebi, which once served the Patriarchate.',
+    hikaye: 'Evliya Çelebi mentions this church of Saint John the Baptist in the 17th century without naming it. It has no inscription. Because it stood near the patriarch\'s summer residence, it is said to have served the Patriarchate for a time, losing that role in the first half of the 19th century. Restored under Patriarch Bartholomew, it reopened for worship in 2004.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'aya-yorgi-yenikoy': MekanCevirisi(
+    ozet: 'A Yeniköy church named in a list of 1604, rebuilt from its foundations in 1851.',
+    hikaye: 'The church of Ayios Yeoryios (Saint George) in Yeniköy appears in the Paterakis list of 1604, so a church has stood here for at least four hundred years. The present building was rebuilt from its foundations in 1851. The church belongs to a foundation tied to the Greek Patriarchate of Jerusalem.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'gedikpasa-ermeni-protestan': MekanCevirisi(
+    ozet: 'An Armenian Protestant church that waited years for a permit and opened in 1921.',
+    hikaye: 'The congregation\'s first wooden chapel opened in 1846. The present plot was bought in 1880, but no permit for a church came for 15 years. The congregation built an unlicensed wooden chapel; when the permit was delayed even longer, they left it and met in a chapel opened in 1908 in the Bible House in Eminönü. The permit finally came on 6 May 1911. Because of the First World War, the church could only open in 1921. It is still in use and was registered as a cultural asset in 2005.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'panayia-uranon-edirnekapi': MekanCevirisi(
+    ozet: 'A church of the Virgin near Edirnekapı, on the site of a Byzantine church and named in a list of 1583.',
+    hikaye: 'The Panayia (Virgin Mary) church in Salmatomruk stands on the site of a Byzantine church. It appears in the Tryphon list of 1583. The present building was rebuilt in 1834 and restored under Patriarch Bartholomew. It is a few minutes\' walk from Kariye.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
+  'alemdag-vakif-camii': MekanCevirisi(
+    ozet: 'A building in Alemdağ that opened as an Armenian church in 1835 and was later turned into a mosque.',
+    hikaye: 'The building in Alemdağ opened on 15 June 1835 as the Armenian church of Surp Nişan and was repaired in 1838. Most of the villagers were Armenian; in 1915 the village was emptied and migrants from the Balkans were settled here. The church was later converted into a mosque. Neglected, it was called the "Unlucky Mosque" locally and left unused. Repaired in the 2000s, it reopened for worship as the Vakıf Mosque.',
+    not: 'An active place of worship; visiting hours are unverified.',
+  ),
 };
