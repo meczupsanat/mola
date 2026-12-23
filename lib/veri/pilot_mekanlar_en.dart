@@ -353,24 +353,24 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'aga-camii-gaziantep': MekanCevirisi(
     ozet: 'A 16th-century Ottoman mosque, also known as Yaycıoğlu and Şehreküstü Mosque.',
-    hikaye: 'The Cultural Inventory records this mosque as a 16th-century Ottoman building. It is also called Yaycıoğlu Mosque and Şehreküstü Mosque; the second name comes from the surrounding Şehreküstü quarter. The sources give no further information.',
+    hikaye: 'The mosque was built between 1554 and 1559 by Ferruh Ağa, or Ferruh Bey, a Tunisian-born district governor of Antep; the name Ağa Mosque comes from him. It is also called the Yaycıoğlu and Şehreküstü Mosque, the latter after the Şehreküstü quarter where it stands, on Şehitler Avenue.',
   ),
   'alaybey-camii-gaziantep': MekanCevirisi(
     ozet: 'A 16th-century Ottoman mosque, also known as Gami Bey Mosque.',
-    hikaye: 'The Cultural Inventory records this mosque as a 16th-century Ottoman building and also gives the name Gami Bey Mosque. The list of places of worship in Gaziantep dates it to the late 1500s. The sources give no further information.',
+    hikaye: 'The mosque was built by an alaybey, the commander of the region\'s fief-holding cavalry; it is also called the Gami Bey Mosque. Its building date is unknown, but a court record of 1596 shows it existed before 1595. According to its inscription it was repaired in 1809. The last-congregation porch has four arches on three piers with cross vaults, and there is a small outer courtyard. The minaret to the northeast has a polygonal shaft and a single balcony. Its dressed stonework is fine.',
   ),
   'haci-nasir-camii': MekanCevirisi(
     ozet: 'A mosque from the Ottoman period; it was damaged in the earthquake of 6 February 2023.',
-    hikaye: 'The Cultural Inventory dates this mosque to the 16th century, in the Ottoman period, while the list of places of worship in Gaziantep gives the late 1600s. It is also called Kamalakzade Hüseyin Ağa Mosque and Hacı Hasan Ağa Mosque. It is among the buildings damaged in the earthquake of 6 February 2023.',
+    hikaye: 'The building began as a masjid built by Hacı Nasır, a 16th-century figure, at the place now called the Apple Market. Some 130 to 140 years later Hasan Ağa, son of Kamalakzade Hacı Mahmut, added a pulpit and made it a mosque, which is why it is also called the Kamalakzade and Hacı Hasan Ağa Mosque. Its most important repair, according to the inscription over its door, was in 1812. Its spiral minaret and portal stand out. It is among the buildings damaged in the earthquake of 6 February 2023.',
   ),
   'handan-bey-camii': MekanCevirisi(
     ozet:
         'A 17th-century Ottoman mosque, also known as Handaniye and Handaliye.',
-    hikaye: 'The Cultural Inventory records this mosque as a 17th-century Ottoman building. It is also called Handan Beyzade, Handaniye, Handaliye and Andaliye; the list of places of worship in Gaziantep dates it to the 1500s under the name Handaliye Mosque. It stands right next to the Bath Museum.',
+    hikaye: 'The mosque was built by Handan Ağa, remembered as the poorest of the Erzincan-born beys of Antep; records of 1647 name it after Handan Bey. It is also called the Handan Beyzade, Handaniye, Handaliye and Andaliye Mosque. It owned a saddlery that earned income for it. It was rebuilt in 1791, and later repairs were paid for from the saddlery\'s income. During the Defence of Antep it was damaged and could not be used, and it was repaired again afterwards. It stands right beside the Hamam Museum.',
   ),
   'karatarla-camii': MekanCevirisi(
     ozet: 'Built in 1586 as a small masjid and turned into a mosque in 1621; its minaret collapsed in the 2023 earthquake.',
-    hikaye: 'The building was founded in 1586 as a small masjid. In 1621 the philanthropist Yürükzâde Gergerî Halil Çavuş enlarged it into a full mosque, which is why it is also called Gergeri Halil Çavuş Mosque and Zincirli Mosque. It took its present form in 1775. In the 2014 restoration its minaret was taken down and rebuilt; in the earthquakes of 6 February 2023 the minaret collapsed.',
+    hikaye: 'The building was founded in 1586 as a small masjid. In 1621 the philanthropist Yürükzâde Gergerî Halil Çavuş enlarged it into a full mosque, which is why it is also called the Gergeri Halil Çavuş and Zincirli Mosque. It stands on Eski Saray Avenue inside the Shoemakers\' Bazaar. It took its present form in 1775. The provincial culture directorate calls its minaret the most elegant in Gaziantep. In the 2014 restoration the minaret was taken down and rebuilt; it collapsed in the earthquakes of 6 February 2023.',
   ),
   'kozluca-camii': MekanCevirisi(
     ozet: 'A 16th-century Ottoman masjid; it was damaged in the earthquake of 6 February 2023.',
@@ -718,7 +718,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'nuri-mehmet-pasa-camii': MekanCevirisi(
     ozet: 'An 18th-century Ottoman mosque, also known as Cami\'u\'n-Nur.',
-    hikaye: 'An Ottoman mosque built in the 18th century, also known as Cami\'u\'n-Nur. The Cultural Inventory records it as under restoration.',
+    hikaye: 'According to court records and an imperial decree, the mosque was built by Nuri Mehmet Paşa a few years before 1786; it is also called Câmi\'u\'n-Nûr. The prayer hall is divided by a row of four square piers parallel to the mihrab; the area before the mihrab is domed and the sides cross-vaulted. The last-congregation porch has five domes, and the classic Ottoman minaret two balconies. The mihrab is of yellow, black and burgundy marble with zigzag patterns, and the wooden royal gallery over the entrance is decorated with painted geometric and floral designs. It was damaged in the Defence of Antep and later used as a military depot. The first finds of the Archaeology Museum, founded in 1944, were gathered here; after 1958 it became a museum, and after restoration in 1968 it reopened for worship. The Cultural Inventory records it as under restoration again today.',
     not: 'It may be under restoration; whether it is open is unverified.',
   ),
   'ali-nacar-camii': MekanCevirisi(

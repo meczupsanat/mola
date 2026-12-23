@@ -1438,12 +1438,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '16. yüzyıldan kalma bir Osmanlı camisi; Yaycıoğlu ve Şehreküstü '
         'Camii adlarıyla da bilinir.',
-    hikaye:
-        'Kültür Envanteri bu camiyi 16. yüzyıl Osmanlı yapısı olarak '
-        'kaydeder. Yaycıoğlu Camii ve Şehreküstü Camii adlarıyla da anılır; '
-        'ikinci adını çevresindeki Şehreküstü semtinden alır. Kaynaklarda '
-        'başka bilgi yok.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Caminin yapımı 1554-1559 yılları arasında, Antep\'in Tunus kökenli kaymakamı Ferruh Ağa ya da Ferruh Bey tarafından yaptırıldı; Ağa Camii adı ondan gelir. Yaycıoğlu Camii ve Şehreküstü Camii adlarıyla da anılır; ikinci adını bulunduğu Şehreküstü semtinden alır. Şehitler Caddesi üzerindedir.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Tarihi Gaziantep Camileri" (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1460,12 +1456,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '16. yüzyıldan kalma bir Osmanlı camisi; Gami Bey Camii adıyla da '
         'bilinir.',
-    hikaye:
-        'Kültür Envanteri bu camiyi 16. yüzyıl Osmanlı yapısı olarak '
-        'kaydeder ve Gami Bey Camii adını da verir. Gaziantep\'in ibadet '
-        'yerleri listesinde 1500\'lerin sonlarına tarihlenir. Kaynaklarda '
-        'başka bilgi yok.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    hikaye: 'Camiyi bir alaybeyi, yani bölgedeki tımarlı sipahilerin komutanı yaptırdı; Gami Bey Camii adıyla da anılır. Yapım tarihi bilinmiyor, ancak 1596 tarihli bir kadı sicili kaydı onun 1595\'ten önce var olduğunu gösterir. Kitabesine göre 1809\'da onarıldı. Son cemaat yeri üç ayak üzerinde dört kemerli, çapraz tonozludur; küçük bir dış avlusu var. Kuzeydoğudaki minaresi çokgen gövdeli ve tek şerefelidir. Kesme taş işçiliği özenlidir.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Tarihi Gaziantep Camileri" (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com); Vikipedi',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1480,13 +1472,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0611839, 37.3865166),
     ozet: 'Osmanlı döneminden bir cami; 6 Şubat 2023 depreminde hasar gördü.',
-    hikaye:
-        'Kültür Envanteri bu camiyi Osmanlı dönemine, 16. yüzyıla tarihler; '
-        'Gaziantep\'in ibadet yerleri listesi ise 1600\'lerin sonlarını '
-        'verir. Kamalakzade Hüseyin Ağa Camii ve Hacı Hasan Ağa Camii '
-        'adlarıyla da anılır. 6 Şubat 2023 depreminde hasar gören yapılar '
-        'arasındadır.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    hikaye: 'Yapı, 16. yüzyılda yaşamış Hacı Nasır\'ın bugün Elmacı Pazarı denen yerde yaptırdığı bir mescit olarak başladı. Yaklaşık 130-140 yıl sonra Kamalakzade Hacı Mahmut\'un oğlu Hasan Ağa bir minber ekleyerek onu camiye dönüştürdü; bu yüzden Kamalakzade ve Hacı Hasan Ağa Camii adlarıyla da anılır. En önemli onarımı, kapısının üstündeki kitabeye göre 1812\'de yapıldı. Burmalı minaresi ve taç kapısıyla dikkat çeker. 6 Şubat 2023 depreminde hasar gören yapılar arasındadır.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Tarihi Gaziantep Camileri" (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com); Vikipedi',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1503,13 +1490,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '17. yüzyıldan kalma bir Osmanlı camisi; Handaniye ve Handaliye '
         'adlarıyla da bilinir.',
-    hikaye:
-        'Kültür Envanteri bu camiyi 17. yüzyıl Osmanlı yapısı olarak '
-        'kaydeder. Handan Beyzade, Handaniye, Handaliye ve Andaliye '
-        'adlarıyla da anılır; Gaziantep\'in ibadet yerleri listesinde '
-        'Handaliye Camii adıyla 1500\'lere tarihlenir. Hamam Müzesi\'nin '
-        'hemen yanındadır.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    hikaye: 'Camiyi, Antep\'teki Erzincan kökenli beylerin en yoksulu diye anılan Handan Ağa yaptırdı; 1647 tarihli kayıtlarda Handan Bey adıyla geçer. Handan Beyzade, Handaniye, Handaliye ve Andaliye adlarıyla da anılır. Caminin gelir getirmesi için bir saraçhanesi vardı. 1791\'de yeniden yapıldı, sonraki onarımları da saraçhanenin geliriyle karşılandı. Antep Savunması sırasında hasar görüp kullanılamaz hâle geldi, sonra yeniden onarıldı. Hamam Müzesi\'nin hemen yanındadır.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Tarihi Gaziantep Camileri" (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com); Vikipedi',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1526,14 +1508,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '1586\'da küçük bir mescit olarak yapılan, 1621\'de camiye '
         'dönüştürülen yapı; minaresi 2023 depreminde yıkıldı.',
-    hikaye:
-        'Yapı 1586\'da küçük bir mescit olarak kuruldu. 1621\'de hayırsever '
-        'Yürükzâde Gergerî Halil Çavuş onu genişletip tam bir camiye '
-        'dönüştürdü; bu yüzden Gergeri Halil Çavuş Camii ve Zincirli Camii '
-        'adlarıyla da anılır. Bugünkü biçimini 1775\'te aldı. 2014\'teki '
-        'onarımda minaresi sökülüp yeniden yapıldı; 6 Şubat 2023 '
-        'depremlerinde minare yıkıldı.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Yapı 1586\'da küçük bir mescit olarak kuruldu. 1621\'de hayırsever Yürükzâde Gergerî Halil Çavuş onu genişletip tam bir camiye dönüştürdü; bu yüzden Gergeri Halil Çavuş Camii ve Zincirli Camii adlarıyla da anılır. Eski Saray Caddesi\'nde, Kunduracılar Çarşısı\'nın içindedir. Bugünkü biçimini 1775\'te aldı. İl Kültür ve Turizm Müdürlüğü minaresini Gaziantep\'in en zarif minaresi olarak anar. 2014\'teki onarımda minaresi sökülüp yeniden yapıldı; 6 Şubat 2023 depremlerinde minare yıkıldı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Gaziantep İl Kültür ve Turizm Müdürlüğü, "Tarihi Gaziantep Camileri" (gaziantep.ktb.gov.tr)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1843,8 +1819,8 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.0629349, 37.3813477),
     adres: 'Şahinbey',
     ozet: 'Câmi\'u\'n-Nûr diye de bilinen 18. yüzyıl Osmanlı camisi.',
-    hikaye: '18. yüzyılda yapılan bir Osmanlı camisi; Câmi\'u\'n-Nûr adıyla da anılıyor. Kültür Envanteri yapının onarımda olduğunu kaydediyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (wikipedia.org)',
+    hikaye: 'Cami, kadı sicillerine ve bir fermana göre 1786\'dan birkaç yıl önce Nuri Mehmet Paşa tarafından yaptırıldı; Câmi\'u\'n-Nûr adıyla da anılır. Harim, mihraba paralel dört kare ayakla ikiye ayrılır; mihrap önü kubbeli, yan bölümler çapraz tonozludur. Son cemaat yeri beş kubbelidir, klasik Osmanlı minaresi iki şerefelidir. Mihrabı sarı, siyah ve bordo mermerden zikzak desenlidir; girişin üstündeki ahşap hünkâr mahfili kalem işi geometrik ve bitkisel desenlerle süslüdür. Antep Savunması\'nda hasar gördü, sonra askerî depo olarak kullanıldı. 1944\'te kurulan Arkeoloji Müzesi\'nin ilk buluntuları burada toplandı; 1958\'den sonra müze oldu ve 1968\'deki restorasyondan sonra yeniden ibadete açıldı. Kültür Envanteri yapının bugün yine onarımda olduğunu kaydediyor.',
+    kaynak: 'Gaziantep İl Kültür ve Turizm Müdürlüğü, "Tarihi Gaziantep Camileri" (gaziantep.ktb.gov.tr); Kültür Envanteri (kulturenvanteri.com); Vikipedi; Küre Ansiklopedi (Gaziantep Arkeoloji Müzesi)',
     not: 'Onarımda olabilir; ibadete ve ziyarete açık olup olmadığı doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
