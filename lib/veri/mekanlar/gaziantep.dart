@@ -104,12 +104,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         'Dört yüzyıllık Mevlevi dergâhında, vakıf eserleri ve halıların '
         'sergilendiği müze.',
-    hikaye:
-        'Müze, Tekke Camii külliyesindeki 17. yüzyıldan kalma Mevlevi '
-        'dergâhındadır. Bir bölümünde Mevlevi kültürüne ait eşyalar, el '
-        'yazması Kuranlar ve hat örnekleri, diğer bölümünde kilim ve '
-        'halılar sergilenir.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Müze, Güneydoğu Anadolu\'nun en büyük Mevlevihanesinde. Antep sancakbeyi Yusuf oğlu Mustafa Ağa, kervan yollarının kavşağındaki bu menzil tekkesini 1638\'de yaptırdı. Semahane kapısındaki Farsça kitabenin tarih mısrası Mesnevi\'nin ilk beytiyle aynıdır; Evliya Çelebi bunu Mevlana\'nın bir kerameti saydı. 1675\'te cuma namazı kılınmaya başlanınca tekke cami de oldu; bu yüzden bugün Tekke Camii ya da Mustafa Ağa Camii diye bilinir. Kare semahanenin 6,5 metrelik kubbesi on iki kenarlı bir kasnağa oturur, otuz pencereyle aydınlanır; çevresinde ahşap bir mahfil, mihrabın karşısında mutrip bölümü vardır. 1901 ve 1903 yangınlarında tekkenin hanları ve dükkânları yandı; postnişin Mehmed Münib Efendi 130 bin kuruş harcayıp Buğday Hanı\'nı, Tahmis Kahvehanesi\'ni ve otuz üç dükkânı kendi parasıyla yeniden yaptırdı. Son şeyh Mustafa Dede, şeyh olmadan önce 1910-1918\'de Antep belediye başkanıydı. Tekkeler kapanınca yapı Vakıflar\'a geçti; bugün müzede Mevlevi eşyaları, el yazması Kuranlar, hat örnekleri, kilim ve halılar sergileniyor.',
+    kaynak: 'Ş. Barihüda Tanrıkorur, "Gaziantep Mevlevîhânesi", TDV İslâm Ansiklopedisi, 1996 (islamansiklopedisi.org.tr); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,
@@ -496,14 +492,8 @@ final List<Mekan> gaziantepEkleri = [
     ozet:
         '1564\'te tamamlanan, yelpaze gibi açılan tonozlarıyla eşsiz bir '
         'külliye camisi.',
-    hikaye:
-        'Cami, Hz. Ebubekir soyundan gelen Şeyh Fethullah\'ın adını taşır ve '
-        '1564\'te tamamlandı; Kültür Envanteri onu Mimar Sinan\'ın yapıları '
-        'arasında sayar. Harimin örtüsü, ortadaki sekizgen taş ayaktan '
-        'yelpaze gibi açılan tonozlarla kurulmuştur; taş işçiliğinde Memlük '
-        'etkisi görülür. Zaviye, medrese ve hamamla birlikte bir '
-        'külliyeydi.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Cami, Şeyh Abdüllatif\'in oğlu ve Hz. Ebubekir soyundan geldiği anlatılan Şeyh Fethullah\'ın adını taşır. Külliyenin kitabesi ve mimarı bilinmiyor; şeyhin 1559 ve 1564 tarihli iki vakfiyesine göre 1550\'lerde yapıldı. Kültür Envanteri onu Mimar Sinan\'ın yapıları arasında sayar. Vakfiyelere göre cami; zaviye, hamam, medrese, kastel, mezarlık ve bir evle birlikte bir külliyeydi. Kadı sicillerinde, yukarıdaki Şah Veli Camii\'nden ayırmak için "Aşağı Şeyh Camii" diye geçer. Harimin örtüsü ortadaki sekizgen taş ayaktan yelpaze gibi açılan tonozlarla kurulur; ansiklopedi bu örtüyü benzerlerinden daha gelişmiş bulur. Mihrabı ve minberi Memlük işini andıran renkli taş kakmalarla süslü. Şeyh Fethullah caminin güneyindeki mezarlıkta, açık bir kabirde yatar; halk bu mezarlığa Şıh Ocağı der. Kurtuluş Savaşı\'nda Fransız kuşatmasında ölenlerden bazıları da zaviyenin doğusundaki mezarlığa gömüldü.',
+    kaynak: 'Sevgi Parlak, "Şeyh Fethullah Külliyesi", TDV İslâm Ansiklopedisi, 2010 (islamansiklopedisi.org.tr); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -1354,10 +1344,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0593224, 37.3914452),
     ozet: '16. yüzyıl, külliyenin hamamı; bugünkü kullanımı yazmıyor.',
-    hikaye:
-        '16. yüzyılda Şeyh Fethullah Külliyesi\'nin parçası olarak yapılan '
-        'hamam. Bugün nasıl kullanıldığı kaynakta yazmıyor.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Hamam, 1550\'lerde Şeyh Fethullah\'ın kurduğu külliyenin parçasıdır; şeyhin 1559 ve 1564 tarihli vakfiyeleri onu cami, zaviye, medrese ve kastelle birlikte sayar. Evliya Çelebi de camiyle medresenin yanında bu hamamı anar. Soğukluk, ılıklık ve üç eyvanlı, köşe halvetli bir sıcaklıktan oluşur. Vakıflar 1957, 1960 ve 1972\'de onardı; 2010\'daki ansiklopedi maddesi hamamın bakımsız kaldığını yazıyor.',
+    kaynak: 'Sevgi Parlak, "Şeyh Fethullah Külliyesi", TDV İslâm Ansiklopedisi, 2010 (islamansiklopedisi.org.tr); Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,

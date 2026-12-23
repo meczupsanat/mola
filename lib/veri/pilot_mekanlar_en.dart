@@ -66,7 +66,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'mevlevihane-vakif-muzesi': MekanCevirisi(
     ozet: 'A museum of foundation treasures and carpets in a four-century-old Mevlevi lodge.',
-    hikaye: 'The museum is in the 17th-century Mevlevi lodge of the Tekke Mosque complex. One section shows objects of Mevlevi culture, handwritten Qurans and calligraphy; the other shows kilims and carpets.',
+    hikaye: 'The museum is in the largest Mevlevi lodge in Southeast Anatolia. Mustafa Ağa, son of Yusuf and governor of the Antep district, built this way-station lodge at a junction of caravan routes in 1638. The date line of the Persian inscription over the semahane door is the same as the opening verse of the Masnavi; Evliya Çelebi called this a miracle of Rumi. When Friday prayers began here in 1675 the lodge also became a mosque, which is why it is known today as the Tekke or Mustafa Ağa Mosque. The square semahane\'s 6.5 m dome rests on a twelve-sided drum and is lit by thirty windows, with a wooden gallery around it and a musicians\' gallery facing the mihrab. Fires in 1901 and 1903 burned the lodge\'s inns and shops; the head of the lodge, Mehmed Münib Efendi, spent 130,000 kuruş of his own money rebuilding the Wheat Han, the Tahmis coffeehouse and thirty-three shops. The last sheikh, Mustafa Dede, had been mayor of Antep from 1910 to 1918. When the lodges closed the building passed to the Foundations directorate; today the museum displays Mevlevi objects, manuscript Qurans, calligraphy, kilims and carpets.',
     not: 'Under restoration; check it is open to visitors before you go.',
     kapaliNedeni: 'Shown as temporarily closed on Google Maps; no reason given (23 December 2026).',
   ),
@@ -145,7 +145,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'seyh-fethullah-camii': MekanCevirisi(
     ozet: 'A complex mosque completed in 1564, unique for its vaults that open like a fan.',
-    hikaye: 'The mosque bears the name of Sheikh Fethullah, a descendant of Abu Bakr, and was completed in 1564; the Culture Inventory counts it among the works of Mimar Sinan. The prayer hall\'s roof is made of vaults that open like a fan from an octagonal stone pier in the middle; the stonework shows Mamluk influence. With a zawiya, a madrasa and a bathhouse it formed a complex.',
+    hikaye: 'The mosque bears the name of Şeyh Fethullah, son of Şeyh Abdüllatif, said to descend from Abu Bakr. The complex has no inscription and its architect is unknown; the sheikh\'s two endowment deeds of 1559 and 1564 date it to the 1550s. The Cultural Inventory counts it among the works of Mimar Sinan. According to the deeds, the mosque formed a complex with a dervish lodge, bath, madrasa, kastel (a water building), cemetery and a house. Court records call it the Lower Sheikh Mosque, to tell it apart from the Şah Veli Mosque above. The prayer hall is roofed by vaults that open like a fan from an octagonal stone pier in the centre, which the encyclopedia judges more developed than similar examples. Its mihrab and pulpit are decorated with coloured stone inlay recalling Mamluk work. Şeyh Fethullah lies in an open grave in the cemetery south of the mosque, which people call Şıh Ocağı. Some of those who died in the French siege during the War of Independence are buried in the cemetery east of the lodge.',
     not: 'Damaged in the earthquake of 6 February 2023.',
   ),
   'tahtani-camii': MekanCevirisi(
@@ -321,7 +321,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'seyh-fethullah-hamami': MekanCevirisi(
     ozet: 'The 16th-century bathhouse of the complex; its current use is not recorded.',
-    hikaye: 'A bathhouse built in the 16th century as part of the Sheikh Fethullah complex. The source does not say how it is used today.',
+    hikaye: 'The bath is part of the complex that Şeyh Fethullah founded in the 1550s; his endowment deeds of 1559 and 1564 list it with the mosque, lodge, madrasa and kastel. Evliya Çelebi also mentions it beside the mosque and madrasa. It has a cold room, a warm room and a hot room with three iwans and corner cells. The Foundations directorate repaired it in 1957, 1960 and 1972; the 2010 encyclopedia entry describes it as neglected.',
   ),
   'tabak-hamami': MekanCevirisi(
     ozet: 'A bathhouse built between 1543 and 1557, named after the tanners, and still in use today.',
