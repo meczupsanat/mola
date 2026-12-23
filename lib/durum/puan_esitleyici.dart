@@ -129,6 +129,18 @@ class PuanEsitleyici extends ChangeNotifier {
     }
   }
 
+  /// "Verilerimi sil" sonrası: bekleyen olaylar atılır; yeni hesap sıfırdan
+  /// başlar.
+  Future<void> sifirla() async {
+    _zamanlayici?.cancel();
+    _zamanlayici = null;
+    _bekleyen.clear();
+    _aktarildi = false;
+    _sunucuToplami = null;
+    await _kaydet();
+    notifyListeners();
+  }
+
   Future<void> _kaydet() =>
       _depo.yaz(jsonEncode({'aktarildi': _aktarildi, 'bekleyen': _bekleyen}));
 

@@ -205,7 +205,9 @@ class KvkkEkrani extends StatelessWidget {
             'analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme '
             've kanuna aykırı işleme nedeniyle zarara uğrarsan zararın '
             'giderilmesini isteme hakların vardır.\n'
-            'Başvurunu ${_bos(VeriSorumlusu.eposta)} adresine yazabilirsin. '
+            'Sunucudaki kaydını istediğin an Gizlilik ekranındaki "Verilerimi '
+            'sil" düğmesiyle kendin silebilirsin. Diğer başvurularını '
+            '${_bos(VeriSorumlusu.eposta)} adresine yazabilirsin. '
             'Başvurun en geç 30 gün içinde ücretsiz yanıtlanır. Hesabın '
             'adsız olduğu için, başvurunda uygulamanın Gizlilik ekranındaki '
             'hesap numaranı belirtmen kaydını bulmamızı sağlar.',
@@ -218,7 +220,9 @@ class KvkkEkrani extends StatelessWidget {
             'third parties it was transferred to, to object to a result against '
             'you arising solely from automated analysis, and to claim '
             'compensation if you suffer damage from unlawful processing.\n'
-            'You can write your request to ${_bos(VeriSorumlusu.eposta)}. It is '
+            'You can delete your record on the server yourself at any time '
+            'with the "Delete my data" button on the Privacy screen. You can '
+            'write other requests to ${_bos(VeriSorumlusu.eposta)}. A request is '
             'answered free of charge within 30 days at the latest. Since your '
             'account is anonymous, giving the account number shown on the '
             'Privacy screen lets us find your record.',

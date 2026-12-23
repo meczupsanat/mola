@@ -187,6 +187,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     );
   }();
   late final _yukseklik = OpenMeteoYukseklik();
+  GeriBildirimGonderici? _gonderici;
   late final HavaServisi _havaServisi =
       widget.havaServisi ?? OpenMeteoHavaServisi();
 
@@ -213,9 +214,15 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     _seri.yukle();
     _testNotlari.yukle().then((_) {
       if (widget.sunucu case final s?) {
-        GeriBildirimGonderici(sunucu: s, notlar: _testNotlari).baslat();
+        _gonderici = GeriBildirimGonderici(sunucu: s, notlar: _testNotlari)
+          ..baslat();
       }
     });
+    telefondakiKaydiSifirla = () async {
+      _puanlar.sifirla();
+      await _esitleyici?.sifirla();
+      await _gonderici?.temizle();
+    };
     _karsilama.yukle();
     final t = widget.tanitimDeposu;
     if (t == null) {

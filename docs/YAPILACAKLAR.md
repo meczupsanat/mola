@@ -235,8 +235,10 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   - ✓ KVKK aydınlatma metni yazıldı (Gizlilik > KVKK aydınlatma metni),
     fotoğraf maddesi dahil. Açık: veri sorumlusunun adı/adresi/e-postası
     (lib/ekran/kvkk.dart, VeriSorumlusu) Müslüm'den; yayından önce hukukçu
-    okuması (özellikle yurt dışına aktarım, KVKK m.9); uygulamada
-    "Verilerimi sil" düğmesi önerildi.
+    okuması (özellikle yurt dışına aktarım, KVKK m.9).
+  - ✓ "Verilerimi sil" düğmesi (24 Aralık, Müslüm onayladı): Gizlilik
+    ekranında; sunucudaki kaydı, bildirim fotoğraflarını ve adsız hesabı
+    siler, telefondaki puanları sıfırlar.
   - ○ Onaylanan fotoğrafı yerin sayfasına koyma işi (panelden elle) sonra.
 
 ## 5. Müslüm'ün adımını bekleyenler

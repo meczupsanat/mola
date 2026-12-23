@@ -35,6 +35,12 @@ class GeriBildirimGonderici {
     await gonder();
   }
 
+  /// "Verilerimi sil" sonrası: gönderilmeyi bekleyen bildirimler atılır.
+  Future<void> temizle() async {
+    _sira.clear();
+    await _depo.yaz(jsonEncode(_sira));
+  }
+
   void ekle(GeriBildirim b) {
     _sira.add({
       ...b.json,

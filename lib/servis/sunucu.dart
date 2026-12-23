@@ -306,6 +306,38 @@ class Sunucu {
 
   static const fotoDeposu = 'bildirim-fotograflari';
 
+  /// "Verilerimi sil": önce bildirim fotoğraflarını depodan, sonra
+  /// sunucudaki bütün kaydı ve adsız hesabı siler. Telefondaki oturum da
+  /// kapanır; sonraki bağlantıda yepyeni bir misafir hesap açılır. Hiç hesap
+  /// açılmamışsa silinecek bir şey yoktur.
+  Future<void> verilerimiSil() async {
+    if (!ayar.acik) return;
+    if (_oturum == null) {
+      final ham = await _depo.oku();
+      if (ham == null) return;
+    }
+    final yollar =
+        ((await _rpc('bildirim_fotograflarim', const {})) as List?)
+            ?.cast<String>() ??
+        const <String>[];
+    if (yollar.isNotEmpty) {
+      final c = await _istemci
+          .delete(
+            _adres('/storage/v1/object/$fotoDeposu'),
+            headers: {
+              ..._ortakBasliklar,
+              'Authorization': 'Bearer ${_oturum!.erisim}',
+            },
+            body: jsonEncode({'prefixes': yollar}),
+          )
+          .timeout(const Duration(seconds: 30));
+      if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    }
+    await _rpc('verilerimi_sil', const {});
+    _oturum = null;
+    await _depo.yaz(null);
+  }
+
   /// Küçültülmüş bir JPEG'i kapalı fotoğraf deposuna, hesabın kendi
   /// klasörüne yükler; depodaki yolunu döndürür. Fotoğrafları yalnız
   /// MOLA ekibi görür.
@@ -386,6 +418,10 @@ class Sunucu {
 
 /// Uygulamanın sunucusu; derlemede adresi verilmediyse null.
 Sunucu? uygulamaSunucusu;
+
+/// "Verilerimi sil"den sonra telefondaki puanları ve bekleyen sıraları
+/// temizler; uygulama açılırken bağlanır.
+Future<void> Function()? telefondakiKaydiSifirla;
 
 /// Oylamada gösterilen bir eksik yer önerisi.
 class YerOnerisi {

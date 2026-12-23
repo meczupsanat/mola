@@ -141,4 +141,53 @@ void main() {
       '/rest/v1/rpc/puan_toplam',
     ]);
   });
+
+  test(
+    'verilerimi sil: önce fotoğraflar, sonra kayıt; oturum kapanır',
+    () async {
+      final istekler = <String>[];
+      Object? silinen;
+      final depo = BellekOturumDeposu();
+      final s = Sunucu(
+        ayar: ayar,
+        depo: depo,
+        istemci: MockClient((r) async {
+          istekler.add('${r.method} ${r.url.path}');
+          if (r.url.path == '/auth/v1/signup') {
+            return http.Response(jsonEncode(oturumCevabi('e1')), 200);
+          }
+          if (r.url.path == '/rest/v1/rpc/bildirim_fotograflarim') {
+            return http.Response(jsonEncode(['k1/a.jpg', 'k1/b.jpg']), 200);
+          }
+          if (r.url.path.startsWith('/storage/')) {
+            silinen = jsonDecode(r.body);
+            return http.Response('[]', 200);
+          }
+          return http.Response('', 204);
+        }),
+      );
+      await s.hazirla();
+      await s.verilerimiSil();
+      expect(istekler, [
+        'POST /auth/v1/signup',
+        'POST /rest/v1/rpc/bildirim_fotograflarim',
+        'DELETE /storage/v1/object/bildirim-fotograflari',
+        'POST /rest/v1/rpc/verilerimi_sil',
+      ]);
+      expect(silinen, {
+        'prefixes': ['k1/a.jpg', 'k1/b.jpg'],
+      });
+      expect(s.girisli, isFalse);
+      expect(await depo.oku(), isNull);
+    },
+  );
+
+  test('hiç hesap açılmadıysa verilerimi sil istek göndermez', () async {
+    final s = Sunucu(
+      ayar: ayar,
+      istemci: MockClient((_) async => fail('istek gitmemeli')),
+    );
+    await s.verilerimiSil();
+    expect(s.girisli, isFalse);
+  });
 }

@@ -814,6 +814,75 @@ class _Satir extends StatelessWidget {
   );
 }
 
+/// "Verilerimi sil": onay sorar, sunucudaki kaydı ve fotoğrafları siler,
+/// telefondaki puanları sıfırlar.
+Future<bool> verilerimiSilAc(BuildContext context, Sunucu sunucu) async {
+  final evet = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: MolaRenk.yuzey,
+      title: Text(dil('Verilerin silinsin mi?', 'Delete your data?')),
+      content: Text(
+        dil(
+          'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, '
+              'oyların, bildirimlerin ve bildirim fotoğrafların silinir; '
+              'adsız hesabın kapanır. Telefondaki puanların da sıfırlanır. '
+              'Bu geri alınamaz.\n\nFavorilerin, listelerin, Hassasiyetlerim '
+              'seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.',
+          'Your points on the server, the places you stopped at, your '
+              'ratings, votes, reports and report photos are deleted, and '
+              'your anonymous account is closed. Your points on the phone are '
+              'reset too. This cannot be undone.\n\nYour favourites, lists, '
+              'Sensitivities choices and weight stay only on this phone; they '
+              'are kept.',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: Text(dil('Vazgeç', 'Cancel')),
+        ),
+        FilledButton(
+          key: const ValueKey('verilerimi-sil-onay'),
+          style: FilledButton.styleFrom(
+            backgroundColor: Theme.of(ctx).colorScheme.error,
+          ),
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(dil('Sil', 'Delete')),
+        ),
+      ],
+    ),
+  );
+  if (evet != true) return false;
+  var tamam = false;
+  try {
+    await sunucu.verilerimiSil();
+    await telefondakiKaydiSifirla?.call();
+    tamam = true;
+  } catch (_) {
+    tamam = false;
+  }
+  if (context.mounted) {
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        key: ValueKey(tamam ? 'verilerimi-sil-tamam' : 'verilerimi-sil-hata'),
+        content: Text(
+          tamam
+              ? dil(
+                  'Kaydın silindi. Yeniden kullanırsan yeni bir adsız hesap açılır.',
+                  'Your record was deleted. If you use MOLA again, a new anonymous account is opened.',
+                )
+              : dil(
+                  'Silinemedi; internetini kontrol edip yeniden dener misin?',
+                  'It could not be deleted; could you check your internet and try again?',
+                ),
+        ),
+      ),
+    );
+  }
+  return tamam;
+}
+
 class GizlilikEkrani extends StatelessWidget {
   const GizlilikEkrani({super.key});
 
@@ -903,9 +972,9 @@ class GizlilikEkrani extends StatelessWidget {
       Icons.delete_outline,
       dil('Uygulamayı silersen', 'If you delete the app'),
       dil(
-        'Uygulamayı silmek sunucudaki puan kaydını şimdilik silmez. Kayıt '
-            'adsızdır ve yeni kurulumda yeni bir misafir hesap açılır.',
-        'Deleting the app does not delete your point record on the server for now. The record is anonymous, and a new install opens a new guest account.',
+        'Uygulamayı silmek sunucudaki kaydı silmez. Sunucudaki kaydını bu '
+            'ekranın sonundaki "Verilerimi sil" düğmesiyle silebilirsin.',
+        'Deleting the app does not delete your record on the server. You can delete it with the "Delete my data" button at the end of this screen.',
       ),
     ),
     (
@@ -997,6 +1066,18 @@ class GizlilikEkrani extends StatelessWidget {
             icon: const Icon(Icons.gavel_outlined),
             label: Text(dil('KVKK aydınlatma metni', 'Privacy notice (KVKK)')),
           ),
+          if (uygulamaSunucusu case final sunucu?) ...[
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const ValueKey('gizlilik-verilerimi-sil'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.error,
+              ),
+              onPressed: () => verilerimiSilAc(context, sunucu),
+              icon: const Icon(Icons.delete_forever_outlined),
+              label: Text(dil('Verilerimi sil', 'Delete my data')),
+            ),
+          ],
         ],
       ),
     );

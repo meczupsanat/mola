@@ -131,6 +131,19 @@ class Puanlar extends ChangeNotifier {
     _degisti();
   }
 
+  /// "Verilerimi sil" sonrası: puanlar ve yürüyüş sayıları sıfırlanır.
+  /// Kilo telefonda kalır; onu kullanıcı kendisi siler.
+  void sifirla() {
+    _toplam = 0;
+    _metre = 0;
+    _artanMetre = 0;
+    _gunMetre = 0;
+    _gun = null;
+    _odulluYerler.clear();
+    _kayitlar.clear();
+    _degisti();
+  }
+
   void _degisti() {
     depo?.yaz(
       jsonEncode({
