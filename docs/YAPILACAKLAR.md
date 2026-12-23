@@ -46,7 +46,9 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ○ Ücret bilgileri (Müzekart dışındaki müzeler)
 - ○ Eski fotoğraflar: Kapalıçarşı, Topkapı, Mısır Çarşısı, Gaziantep Kalesi
 - ○ Fotoğrafı olmayan Gaziantep yerleri (Vikiveri kaydı yok)
-- ○ Gaziantep'te park, sahne ve seyir yerleri (kesin konum kaynağı)
+- ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,
+  Şahinbey Kongre ve Sanat Merkezi (OSM). Park zaten 18 tane; OSM'de Gaziantep
+  için kayıtlı seyir noktası yok.
 - ○ Hikâyesi kısa kalan ~320 yer (kaynak bulundukça)
 - ○ OSM inceleme listesi (docs/OSM_INCELEME.md)
 

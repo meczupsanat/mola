@@ -669,6 +669,9 @@ const Map<String, String> arapcaOzetler = {
   'The mansion where Atatürk stayed eleven days with Latife Hanım in 1925.':
       'القصر الذي أقام فيه أتاتورك أحد عشر يومًا مع لطيفة هانم عام 1925.',
   'Park.': 'حديقة.',
+  'A city theatre stage.': 'مسرح المدينة.',
+  'Arts centre.': 'مركز فني.',
+  'Congress and arts centre.': 'مركز مؤتمرات وفنون.',
   'Ruin.': 'أطلال.',
   'Tomb.': 'ضريح.',
   'Grove.': 'غابة.',

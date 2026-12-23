@@ -807,4 +807,16 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'It opened in October 2014. It has a 1,500-seat main hall with an orchestra pit and a 29-metre stage tower, a 500-seat ballet hall and a 500-seat conference hall. Together with Mersin Halkevi and the Congress and Exhibition Centre, it is one of the city\'s main venues for cultural events.',
     not: 'The programme is unverified.',
   ),
+  'osm-n1654249476': MekanCevirisi(
+    ozet: 'A city theatre stage.',
+    hikaye: 'A city theatre stage in Gaziantep. See the municipality\'s announcements for the programme; its story has not been written yet.',
+  ),
+  'osm-r15579379': MekanCevirisi(
+    ozet: 'Arts centre.',
+    hikaye: 'An arts centre in Şehitkamil. See the municipality\'s announcements for events; its story has not been written yet.',
+  ),
+  'osm-n13361203601': MekanCevirisi(
+    ozet: 'Congress and arts centre.',
+    hikaye: 'A congress and arts centre in Şahinbey. See sahinbeyksm.com for events; its story has not been written yet.',
+  ),
 };
