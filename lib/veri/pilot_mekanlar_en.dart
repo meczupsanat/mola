@@ -219,7 +219,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'sehitler-abidesi': MekanCevirisi(
     ozet: 'A monument to those who lost their lives in the defence of Antep.',
-    hikaye: 'The monument was built in memory of those who fell in the defence of Antep in 1920-1921. The Nikoğosyan Armenian School once stood on this spot; today the square is one of the places where the city holds its commemorations.',
+    hikaye: 'The monument was raised on 25 December 1935 for those who died defending Antep against French occupation in the War of Independence; the date marks the anniversary of the day the occupation ended in 1921. The French occupation of the city began on 5 November 1919, and the Defence of Antep lasted from 1 April 1920 to 7 February 1921. The inscription on the west face says, on behalf of the city\'s people, that the monument is "the finger of witness the martyrs raised to the sky"; the south face carries the dates of the defence and of the monument, and plaques with the martyrs\' names. It stands above the Çınarlı Mosque and the Antep Defence martyrs\' cemetery; a few metres south is a monument representing the Independence Medal awarded to the city.',
   ),
   'merkez-bankasi-binasi': MekanCevirisi(
     ozet: 'A listed bank building, an example of Antep\'s early 20th-century cut-stone architecture.',
@@ -233,7 +233,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'elektrik-fabrikasi': MekanCevirisi(
     ozet: 'The 1932 factory building that gave the city its first electricity.',
-    hikaye: 'Set up in 1932 on part of the garden of the Kendirli Church, the factory is the building that brought electricity to Antep. It still stands today as part of the industrial heritage of the early Republic.',
+    hikaye: 'The factory was built on part of the garden of the Kendirli Catholic Church and began supplying the city with electricity in 1932. One of the industrial buildings of the early Republic, it stands at the corner of Tufan Hamam Street and Kemal Köker Avenue.',
   ),
   'tekke-cesmesi': MekanCevirisi(
     ozet: 'A fountain built by Sheikh İsmail in 1906, whose inscription encodes its date.',

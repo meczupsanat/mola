@@ -828,11 +828,7 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.063209, 37.376437),
     ozet: 'Antep savunmasında hayatını kaybedenler için dikilmiş anıt.',
-    hikaye:
-        'Anıt, 1920-1921 Antep savunmasında şehit düşenlerin anısına '
-        'yapılmıştır. Bulunduğu yerde bir zamanlar Nikoğosyan Ermeni Okulu '
-        'vardı; meydan bugün şehrin anma törenlerinin yapıldığı yerlerden '
-        'biridir.',
+    hikaye: 'Anıt, Kurtuluş Savaşı\'nda Antep\'i Fransız işgaline karşı savunurken hayatını kaybedenler için 25 Aralık 1935\'te dikildi; bu tarih, işgalin 1921\'de sona erdiği günün yıl dönümüdür. Şehrin Fransız işgali 5 Kasım 1919\'da başlamış, Antep Savunması 1 Nisan 1920\'den 7 Şubat 1921\'e kadar sürmüştü. Batı cephesindeki yazıda, şehir halkı adına, anıtın "şehitlerin semaya kaldırdığı şehadet parmağı" olduğu söylenir; güney cephede savunmanın ve anıtın tarihleri ile şehitlerin adlarının yazılı olduğu levhalar var. Anıt, Çınarlı Camii\'nin ve Antep Savunması Şehitliği\'nin yukarısındadır; birkaç metre güneyinde şehre verilen İstiklal Madalyası\'nı temsil eden bir anıt daha bulunur.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 2,
@@ -891,11 +887,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.063638, 37.37553),
     ozet: 'Şehre ilk elektriği veren 1932 yapımı fabrika binası.',
-    hikaye:
-        '1932\'de Kendirli Kilisesi\'nin bahçesinin bir kısmına kurulan '
-        'fabrika, Antep\'e elektriği getiren yapıdır. Erken Cumhuriyet '
-        'döneminin sanayi mirasından biri olarak bugün de ayaktadır.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Fabrika, Kendirli Katolik Kilisesi\'nin bahçesinin bir bölümü üzerine kuruldu ve 1932\'de çalışmaya başlayarak şehre elektrik vermeye başladı. Cumhuriyet\'in ilk yıllarının sanayi yapılarından biri olan bina, Tufan Hamam Sokağı ile Kemal Köker Caddesi\'nin köşesindedir.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Özge Nihan Güleken ve Zeynep Gül Ünal, "Gaziantep Kendirli Kilisesi ve Latin Okulu Koruma ve Restorasyon Önerisi", 2018',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
