@@ -1002,6 +1002,21 @@ const Map<String, String> arapcaOzetler = {
   'A neighbourhood mosque built in 1673 for Şeyh Ramazan, whose wall clock now stands in a museum.':
       'مسجد حيّ بُني عام 1673 لشيخ رمضان، وانتقلت ساعته الجدارية إلى المتحف.',
   'An 18th-century mosque bearing the name of Darendeli Hüseyin Paşa, who also built the Zincirli Bedesten.': 'مسجد من القرن الثامن عشر يحمل اسم دارندلي حسين باشا الذي بنى أيضاً سوق زنجيرلي المسقوف.',
+  'A school building completed in 1886 that gave college education to girls from Antep and the region.':
+      'مبنى مدرسة اكتمل عام 1886 وقدّم تعليماً جامعياً لبنات عنتاب والمنطقة.',
+  'A domed church in Nizip with a Greek-cross plan, dated to the 6th or 7th century.': 'كنيسة ذات قبة في نزيب على مخطط الصليب اليوناني، تعود إلى القرن السادس أو السابع.',
+  'A soap works in the market of Nizip, a town known for its soap houses, now derelict.':
+      'معمل صابون في سوق نزيب المعروفة بمصابنها، وهو مهجور اليوم.',
+  'A Roman bridge over the Karasu stream in Araban, dated to the 2nd century.':
+      'جسر روماني على جدول قره صو في أربان، يعود إلى القرن الثاني.',
+  'A 2nd to 3rd century monumental tomb at ancient Sugga, where Roman roads crossed.': 'ضريح أثري من القرنين الثاني والثالث في سوغا القديمة، حيث تتقاطع الطرق الرومانية.',
+  'A Roman-period monumental tomb in Araban, rising on corner piers with Corinthian capitals.': 'ضريح أثري من العهد الروماني في أربان، يرتفع على دعامات ركنية بتيجان كورنثية.',
+  'One of the canopy-shaped Roman-period monumental tombs typical of Araban.':
+      'أحد الأضرحة الرومانية ذات الشكل المظلّي التي تتميز بها أربان.',
+  'A six-arched stone bridge over the Merzimen stream near Yavuzeli, still in use.':
+      'جسر حجري بستة أقواس فوق جدول مرزيمن قرب يافوزلي، لا يزال قيد الاستخدام.',
+  'A surviving watchtower of those that guarded the Roman road from Doliche to Samosata.': 'أحد أبراج المراقبة الباقية التي كانت تحرس الطريق الروماني من دولوك إلى سميساط.',
+  'A single-arched bridge on the Doliche to Samosata Roman road in Yavuzeli, with cart-wheel ruts in its stone.': 'جسر بقوس واحد على الطريق الروماني بين دولوك وسميساط في يافوزلي، وعلى حجارته آثار عجلات العربات.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

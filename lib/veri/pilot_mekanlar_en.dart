@@ -871,4 +871,53 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'Congress and arts centre.',
     hikaye: 'A congress and arts centre in Şahinbey. See sahinbeyksm.com for events; its story has not been written yet.',
   ),
+  'amerikan-kiz-koleji': MekanCevirisi(
+    ozet: 'A school building completed in 1886 that gave college education to girls from Antep and the region.',
+    hikaye: 'Girls\' schooling in Antep began with two Armenian women, before the American missionaries. Vartani Hanım, born in 1800, was the first girl in the city who could read and write; she turned her home into a school, cared for orphan girls for almost 60 years and was remembered as "Sister Vartani". A second Vartani slipped into the nearby Nersesyan School to listen to lessons; when a teacher heard, he taught her to read, and she later led the founding of the Hayganushyan Girls\' School. The Aintab Girls\' Seminary, founded in 1860 by Miss Myra Allen Proctor, started in houses near the Kayacık Church. This building was completed in 1886 and gave college-level education to girls from Antep as well as Adana, Urfa, Diyarbakır and Aleppo. It had 240 students in 1914; when it closed because of the war it had graduated 527 girls in 57 years. The building is now part of a hospital.',
+    not: 'Now used as a hospital; it can only be seen from outside.',
+  ),
+  'fevkani-kilisesi': MekanCevirisi(
+    ozet: 'A domed church in Nizip with a Greek-cross plan, dated to the 6th or 7th century.',
+    hikaye: 'No one knows who built this church in the centre of Nizip. Archaeological reports and the frescoes whose traces remain inside date it to the 6th century; the foundation records say the 7th. It was turned into a mosque in the 1800s and fell out of use for worship after the Şıhlar Mosque was built in 1888 and the Molla Ahmet Mosque in 1904. In the 1970s it served as a municipal store and then a state monopoly depot. It passed to the Directorate of Foundations in 1985 and was restored in 2010. In the middle of the plain 19 by 14 metre building a dome rises on a drum with four windows; the plan is a Greek cross with equal arms. It is not in use today.',
+    not: 'Not in use; whether it is open to visitors is unverified.',
+  ),
+  'sayinlar-sabunhanesi': MekanCevirisi(
+    ozet: 'A soap works in the market of Nizip, a town known for its soap houses, now derelict.',
+    hikaye: 'Nizip is a town rich in soap houses, and this one stands in the middle of the market on Pazar Street. Registered as a "masonry soap house", it covers 800 square metres and is built of the local limestone called keymıh. Its facades were opened with many arches to air the rooms where hot-poured soap dried. Inside you can still trace the soap-boiling cauldrons and the wooden rails used for drying and combing. The southern part has almost entirely collapsed; the northern part still stands, with a later floor added on top.',
+    not: 'Derelict; it can only be seen from outside.',
+  ),
+  'karasu-koprusu': MekanCevirisi(
+    ozet: 'A Roman bridge over the Karasu stream in Araban, dated to the 2nd century.',
+    hikaye: 'About 18 km west of Araban, this bridge crosses the Karasu (Süpürgüç) stream, a small tributary of the Euphrates, and has many names: Süpürgüç, Akbudak, the Broken Bridge and the Septimius Severus Bridge. Terracotta fragments found nearby suggest it was built by Rome\'s Fourth Scythian Legion. It may have been built or rebuilt under Emperor Septimius Severus (193-211), when Rome renewed roads and bridges in stone in its frontier zones during stable times. Built of large cut-stone blocks, it is ruined today, one of the traces of Rome\'s road network and trade routes in this region.',
+    not: 'Ruined; it lies among fields, and the way there is unverified.',
+  ),
+  'elif-anit-mezari': MekanCevirisi(
+    ozet: 'A 2nd to 3rd century monumental tomb at ancient Sugga, where Roman roads crossed.',
+    hikaye: 'In antiquity Elif village was called Sugga. According to the Tabula Peutingeriana, the ancient map of Roman roads, it lay where the roads from Doliche to Samosata and from Zeugma to Samosata crossed. The monumental tomb dates from the late 2nd to the early 3rd century: a burial chamber in a base on a two-step podium, above it a storey whose arched openings are framed with Corinthian capitals, and a low pyramidal roof. Its cornice is wrapped in egg-and-dart and lotus-palmette ornament. It was not damaged in the 2023 earthquakes.',
+    not: 'Inside the village, in the open.',
+  ),
+  'hisar-anit-mezari': MekanCevirisi(
+    ozet: 'A Roman-period monumental tomb in Araban, rising on corner piers with Corinthian capitals.',
+    hikaye: 'Rising on a cut-stone platform, this is one of the Roman-period tomb monuments found around Araban. In the low base is a burial chamber entered by a door on the south side. Above it are heavy corner piers with paired pilasters, Corinthian capitals, a plain architrave and a projecting cornice, topped by a pyramidal roof with concave faces. It dates from the late 2nd to early 3rd century; a close parallel is the tomb of Publius Varius Aquila at Assos. It was not damaged in the 2023 earthquakes.',
+    not: 'Inside the village, in the open.',
+  ),
+  'hasanoglu-anit-mezari': MekanCevirisi(
+    ozet: 'One of the canopy-shaped Roman-period monumental tombs typical of Araban.',
+    hikaye: 'Several similar Roman-period monumental tombs stand around Araban, all in the same "baldachin" form: a base holding the burial chamber, an arched or columned section above it and a pyramidal roof on top. The one at Hasanoğlu dates from the late 2nd to early 3rd century. Its north and east walls and roof have not survived; the corner piers of the remaining arches have Corinthian capitals, and the cornice is decorated with egg rows, dentils and acanthus-leaf consoles. It was not damaged in the 2023 earthquakes.',
+    not: 'Partly ruined; inside the village, in the open.',
+  ),
+  'akdegirmen-koprusu': MekanCevirisi(
+    ozet: 'A six-arched stone bridge over the Merzimen stream near Yavuzeli, still in use.',
+    hikaye: 'About 3 km south-west of Yavuzeli, this bridge crosses the Merzimen stream; it is about 50 metres long and 4 metres wide. Of its six arches two are semicircular and four pointed, and no two match in height or span, a sign of many repairs over the centuries. It was damaged in 2020 when a gas pipeline was laid and reopened in 2022 after restoration by the Highways Directorate. Its date of construction is unknown. Pedestrians and vehicles still cross it today.',
+  ),
+  'saraymagara-gozetleme-kulesi': MekanCevirisi(
+    ozet: 'A surviving watchtower of those that guarded the Roman road from Doliche to Samosata.',
+    hikaye: 'Along Rome\'s road from Doliche (Dülük) to Samosata (Samsat) a watchtower stood every 1.5 to 2 kilometres. This square tower beside today\'s main road north-west of Saraymağara is one of the survivors; six or seven courses of cut stone still stand. The road network was probably built in the early period of Roman rule in the region, between 70 and 170. Across the road, 60 metres west of the tower, is a long cistern cut into the bedrock and reached by steps; the rock around it was carved to channel rainwater into it.',
+    not: 'Derelict; beside the main road.',
+  ),
+  'kesik-kopru': MekanCevirisi(
+    ozet: 'A single-arched bridge on the Doliche to Samosata Roman road in Yavuzeli, with cart-wheel ruts in its stone.',
+    hikaye: 'About 1.7 km south-east of Yarımca, in the middle of fields, a single-arched Roman bridge crosses the Merzimen stream, the ancient Marsyas. Heritage board records also call it the Sultan Murat Bridge; it has no inscription. It stands on the Doliche to Samosata Roman road, dated to the 1st and 2nd centuries, and Yarımca may be the place marked "Aquae" on the Tabula Peutingeriana map of Roman roads. Its side walls have largely gone, but the main arch of about 6 metres still stands, and the stones on its back still show ruts worn by cart wheels.',
+    not: 'Among fields, far from the village; the way there is unverified.',
+  ),
 };

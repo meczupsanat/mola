@@ -18,6 +18,8 @@ const PilotBolge gaziantep = PilotBolge(
       'A UNESCO Creative City of Gastronomy since 2015. The castle, the inns '
       'and the coppersmiths\' bazaar sit side by side on the Kültür Yolu.',
   merkez: gaziantepMerkez,
+  // İlçelerdeki Roma köprüleri ve anıt mezarlar için (Araban 61 km).
+  kapsamMetre: 65000,
 );
 
 /// İstanbul: Tarihi Yarımada'da yoğun; Silivri'den Moda'ya uzanan hatta

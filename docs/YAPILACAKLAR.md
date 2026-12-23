@@ -168,6 +168,18 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ✓ OSM inceleme listesi bitti (21 Aralık). 23 Aralık: Vikiveri bağlantısı
   yanlış görünen 3 yer listeye eklendi (Sinan Paşa Türbesi vb.).
 
+- ◐ Eksik yer taraması (23 Aralık, Müslüm: "Başlasın"). Hrant Dink Vakfı
+  haritası bu oturumdan açılmadı; onun yerine Anadolu Kültür'ün 2025
+  "Antep: Risk Altındaki Mimari Mirasın Deprem Sonrası Değerlendirmesi"
+  raporu (123 yapı, GPS'li) kullanıldı. 10 yer eklendi: Amerikan Kız Koleji,
+  Fevkani Kilisesi, Sayınlar Sabunhanesi, Karasu Köprüsü, Elif/Hisar/
+  Hasanoğlu anıt mezarları, Akdeğirmen Köprüsü, Saraymağara gözetleme
+  kulesi, Kesik Köprü. Gaziantep bölgesi 65 km'ye genişledi.
+  Girmeyenler: özel konutlar, Öztürkler ve Fayat Ağa konakları (özel mülk),
+  Belören kilise kalıntısı (yerinde görünür bir şey yok).
+  ○ Rumkale (Yavuzeli) MOLA'da yok; eklenecek
+  ○ İstanbul için aynı tarama (Hrant Dink Vakfı haritası, Atlas Anatolia)
+
 ## 4. Konuşulacaklar
 
 23 Aralık kararları (Müslüm):
