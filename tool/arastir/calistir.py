@@ -11,7 +11,7 @@ sonuc = {}
 for i in idler:
     for _ in range(3):
         try:
-            istek = urllib.request.Request(f'{KOK}/poi-view/{i}', headers={'User-Agent': 'MOLA-veri/1.0', 'X-Requested-With': 'XMLHttpRequest'})
+            istek = urllib.request.Request(f'{KOK}/m/poi-view/{i}', headers={'User-Agent': 'MOLA-veri/1.0', 'X-Requested-With': 'XMLHttpRequest'})
             with urllib.request.urlopen(istek, timeout=60) as y:
                 t = y.read().decode('utf-8', 'replace')
             break
