@@ -99,7 +99,16 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 - ◐ Eski fotoğraflar: Topkapı (Abdullah Frères, 1880) ve Gaziantep Kalesi
   (Chesney'in kitabından 1850 gravür) eklendi. Kapalıçarşı ve Mısır Çarşısı için
   Commons'ta telifsiz ve tarihli aday çıkmadı.
-- ○ Fotoğrafı olmayan Gaziantep yerleri (Vikiveri kaydı yok)
+- ✓ Fotoğrafı olmayan Gaziantep yerleri (23 Aralık, Müslüm: "Başla"): 34 yere
+  Vikiveri kaydı bağlandı, 17'sinde fotoğraf var (Kendirli Kilisesi, Şeyh
+  Fethullah, Tahtani, Hüseyin Paşa, Nuri Mehmet Paşa, Ali Nacar, Hacı Veli
+  camileri; Güven, Tuz, Büdeyri, Hışva hanları; Naib Hamamı, Hamam Müzesi,
+  iki Panorama müzesi, Kayna Sabun ve Pekmez, Pişirici Kasteli). Kalan 24
+  yerin Vikiveri'de kaydı ya da fotoğrafı yok. Tarama: tool/vikiveri/ara.py.
+  - ○ Vikiveri'de fotoğraflı olup MOLA'da olmayan 16 tarihî yer (Müslüm'e
+    soruldu): Ağa, Alaybey, Boyacı, Hacı Nasır, Handan Bey, İhsan Bey,
+    Karatarla, Kozluca camileri; Kürkçü, Pürsefa, Tütün, Yemiş, Yeni, Şire
+    hanları; Hz. Yuşa Türbesi; Kumandan Çeşmesi
 - ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,
   Şahinbey Kongre ve Sanat Merkezi (OSM). Park zaten 18 tane; OSM'de Gaziantep
   için kayıtlı seyir noktası yok.

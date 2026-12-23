@@ -112,4 +112,17 @@ const Map<String, String> _elleKimlikler = {
   'mecidiye-han': 'Q132752759',
   'duluk-baba-tepesi': 'Q139436152',
   'karahuyuk-hoyugu': 'Q134960910',
+  // 23 Aralık 2026, ikinci tur: şehir kutusundaki kayıtlarla ad ve konum eşleşmesi.
+  'panorama-muzesi': 'Q132682094',
+  'panorama-25-aralik-muzesi': 'Q132681878',
+  'kayna-sabun-pekmez-muzesi': 'Q139427987',
+  'tahtani-camii': 'Q127788204',
+  'pisirici-mescidi': 'Q132134412',
+  'hisvahan': 'Q132752760',
+  'huseyin-pasa-camii': 'Q132134284',
+  'nuri-mehmet-pasa-camii': 'Q127787907',
+  'hamam-muzesi': 'Q127605760',
+  'gumruk-hani': 'Q135010375',
+  'ahmet-celebi-camii': 'Q132134283',
+  'yuzukcu-hani': 'Q135010299',
 };
