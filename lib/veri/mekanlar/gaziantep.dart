@@ -1525,6 +1525,214 @@ final List<Mekan> gaziantepEkleri = [
     ),
   ),
   Mekan(
+    id: 'aga-camii-gaziantep',
+    ad: 'Ağa Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0589867, 37.3887596),
+    ozet:
+        '16. yüzyıldan kalma bir Osmanlı camisi; Yaycıoğlu ve Şehreküstü '
+        'Camii adlarıyla da bilinir.',
+    hikaye:
+        'Kültür Envanteri bu camiyi 16. yüzyıl Osmanlı yapısı olarak '
+        'kaydeder. Yaycıoğlu Camii ve Şehreküstü Camii adlarıyla da anılır; '
+        'ikinci adını çevresindeki Şehreküstü semtinden alır. Kaynaklarda '
+        'başka bilgi yok.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'alaybey-camii-gaziantep',
+    ad: 'Alaybey Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0608978, 37.3830261),
+    ozet:
+        '16. yüzyıldan kalma bir Osmanlı camisi; Gami Bey Camii adıyla da '
+        'bilinir.',
+    hikaye:
+        'Kültür Envanteri bu camiyi 16. yüzyıl Osmanlı yapısı olarak '
+        'kaydeder ve Gami Bey Camii adını da verir. Gaziantep\'in ibadet '
+        'yerleri listesinde 1500\'lerin sonlarına tarihlenir. Kaynaklarda '
+        'başka bilgi yok.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'haci-nasir-camii',
+    ad: 'Hacı Nasır Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0611839, 37.3865166),
+    ozet: 'Osmanlı döneminden bir cami; 6 Şubat 2023 depreminde hasar gördü.',
+    hikaye:
+        'Kültür Envanteri bu camiyi Osmanlı dönemine, 16. yüzyıla tarihler; '
+        'Gaziantep\'in ibadet yerleri listesi ise 1600\'lerin sonlarını '
+        'verir. Kamalakzade Hüseyin Ağa Camii ve Hacı Hasan Ağa Camii '
+        'adlarıyla da anılır. 6 Şubat 2023 depreminde hasar gören yapılar '
+        'arasındadır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'handan-bey-camii',
+    ad: 'Handan Bey Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0648575, 37.3822632),
+    ozet:
+        '17. yüzyıldan kalma bir Osmanlı camisi; Handaniye ve Handaliye '
+        'adlarıyla da bilinir.',
+    hikaye:
+        'Kültür Envanteri bu camiyi 17. yüzyıl Osmanlı yapısı olarak '
+        'kaydeder. Handan Beyzade, Handaniye, Handaliye ve Andaliye '
+        'adlarıyla da anılır; Gaziantep\'in ibadet yerleri listesinde '
+        'Handaliye Camii adıyla 1500\'lere tarihlenir. Hamam Müzesi\'nin '
+        'hemen yanındadır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'karatarla-camii',
+    ad: 'Karatarla Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0618629, 37.3859367),
+    ozet:
+        '1586\'da küçük bir mescit olarak yapılan, 1621\'de camiye '
+        'dönüştürülen yapı; minaresi 2023 depreminde yıkıldı.',
+    hikaye:
+        'Yapı 1586\'da küçük bir mescit olarak kuruldu. 1621\'de hayırsever '
+        'Yürükzâde Gergerî Halil Çavuş onu genişletip tam bir camiye '
+        'dönüştürdü; bu yüzden Gergeri Halil Çavuş Camii ve Zincirli Camii '
+        'adlarıyla da anılır. Bugünkü biçimini 1775\'te aldı. 2014\'teki '
+        'onarımda minaresi sökülüp yeniden yapıldı; 6 Şubat 2023 '
+        'depremlerinde minare yıkıldı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'kozluca-camii',
+    ad: 'Kozluca Camii',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0607224, 37.3890114),
+    ozet:
+        '16. yüzyıldan kalma bir Osmanlı mescidi; 6 Şubat 2023 depreminde '
+        'hasar gördü.',
+    hikaye:
+        'Kültür Envanteri bu yapıyı Kozluca Mescidi adıyla da kaydeder ve '
+        '16. yüzyıl Osmanlı dönemine tarihler. 6 Şubat 2023 depreminde '
+        'hasar gören yapılar arasındadır. Yakınındaki Kozluca Kasteli aynı '
+        'adı taşır.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 0,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'kurkcu-hani-gaziantep',
+    ad: 'Kürkçü Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.0618134, 37.3876228),
+    ozet:
+        'Kitabesine göre 1890\'da Kürkçüyan ailesinin yaptırdığı iki katlı '
+        'yolcu hanı.',
+    hikaye:
+        'Kapıdaki kitabe hanın 1890\'da (1307) Kürkçüyan ailesi tarafından '
+        'yaptırıldığını söyler; yanındaki sabunhane 1887 tarihlidir. Tek '
+        'avlulu, iki katlı bir yolcu hanıdır: alt katta depolar, ahırlar ve '
+        'hizmet odaları, üst katta dört yanı revaklı yolcu odaları vardı. '
+        'Duvarları açık renk kesme taştır; ana kapıda ve avlu geçişlerinde '
+        'siyah ve krem taş sırayla dizilir. Bugün sokağa bakan dükkânları '
+        'çalışır, odaların bir kısmı dükkân ya da depodur.',
+    kaynak: 'Mehmet Özkarcı, "Gaziantep\'de Dört Han" (Fatih Sultan Mehmet Vakıf Üniversitesi açık arşivi)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'yeni-han-gaziantep',
+    ad: 'Yeni Han',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.064003, 37.3849449),
+    ozet:
+        '1757–1785 yılları arasında yapıldığı düşünülen iki katlı han; '
+        'giriş katında Kaleoğlu Mağarası var.',
+    hikaye:
+        'İlk tapu kayıtlarındaki adlara dayanılarak hanın 1757–1785 yılları '
+        'arasında yapıldığı düşünülür. Osmanlı han mimarisinin tek avlulu, '
+        'iki katlı hanlarındandır: alt katta depolar ve ahırlar, üst katta '
+        'yolcu odaları vardı. Siyah ve sarımsı küfeki kesme taşla örüldü. '
+        'Giriş katındaki Kaleoğlu Mağarası önce taş ocağı, sonra ahır '
+        'olarak kullanıldı; onarılan mağara bugün Kültür Yolu\'nda '
+        'serinlenecek bir mola yeridir.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'sire-hani',
+    ad: 'Şire Hanı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.058416139, 37.38610448),
+    ozet:
+        '25 yılda yapılıp 1885\'te tamamlanan, üç anıtsal kapılı büyük '
+        'kervansaray.',
+    hikaye:
+        'Mustafa Ağa (Say) tarafından yaptırılan han 25 yılda yapıldı ve '
+        '1885\'te tamamlandı. Belde Hanı, Memleket Hanı ve Şıra Hanı '
+        'adlarıyla da bilinir. Yaklaşık 7.500 metrekarelik dikdörtgen bir '
+        'kervansaraydır ve üç anıtsal kapısıyla tanınır. Bir yangından '
+        'sonra kullanılamaz hâle geldi; Gaziantep Büyükşehir Belediyesi onu '
+        'aslına uygun olarak onardı.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
     id: 'sehrekustu-konaklari',
     ad: 'Şehreküstü Konakları',
     tur: MekanTuru.tarihiAlan,

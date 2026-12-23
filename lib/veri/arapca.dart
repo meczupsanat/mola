@@ -962,6 +962,21 @@ const Map<String, String> arapcaOzetler = {
   'A museum of more than 40,000 works in Pargalı İbrahim Pasha\'s palace of 1524.':
       'متحف يضم أكثر من 40 ألف قطعة في قصر بارغالي إبراهيم باشا من عام 1524.',
   'An old quarry about 500 years old at the foot of the castle; today a cool café serving menengiç coffee.': 'مقلع حجارة قديم عمره نحو 500 عام عند سفح القلعة؛ اليوم مقهى بارد تُقدَّم فيه قهوة المنينغيتش.',
+  'A 16th-century Ottoman mosque, also known as Yaycıoğlu and Şehreküstü Mosque.': 'مسجد عثماني من القرن السادس عشر، يُعرف أيضًا بمسجد يايجي أوغلو ومسجد شهركوستو.',
+  'A 16th-century Ottoman mosque, also known as Gami Bey Mosque.':
+      'مسجد عثماني من القرن السادس عشر، يُعرف أيضًا بمسجد غامي بك.',
+  'A mosque from the Ottoman period; it was damaged in the earthquake of 6 February 2023.':
+      'مسجد من العصر العثماني؛ تضرّر في زلزال 6 فبراير 2023.',
+  'A 17th-century Ottoman mosque, also known as Handaniye and Handaliye.':
+      'مسجد عثماني من القرن السابع عشر، يُعرف أيضًا بالهندانية والهندالية.',
+  'Built in 1586 as a small masjid and turned into a mosque in 1621; its minaret collapsed in the 2023 earthquake.': 'بُني عام 1586 مسجدًا صغيرًا وتحوّل إلى جامع عام 1621؛ انهارت مئذنته في زلزال 2023.',
+  'A 16th-century Ottoman masjid; it was damaged in the earthquake of 6 February 2023.':
+      'مسجد عثماني صغير من القرن السادس عشر؛ تضرّر في زلزال 6 فبراير 2023.',
+  'A two-storey travellers\' inn built in 1890 by the Kürkçüyan family, according to its inscription.':
+      'خان للمسافرين من طابقين بنته عائلة كوركجيان عام 1890 بحسب نقشه.',
+  'A two-storey han thought to have been built between 1757 and 1785; the Kaleoğlu Cave is on its ground floor.': 'خان من طابقين يُعتقد أنه بُني بين 1757 و1785؛ في طابقه الأرضي مغارة قالة أوغلو.',
+  'A large caravanserai with three monumental gates, built over 25 years and finished in 1885.':
+      'خان كبير بثلاث بوابات ضخمة، استغرق بناؤه 25 عامًا واكتمل عام 1885.',
   'A private collection that includes coins from the Roman period; a new museum.':
       'مجموعة خاصة تضم عملات من العصر الروماني؛ متحف جديد.',
   'Open since 1975; one of the places that made beyran known across the country.':

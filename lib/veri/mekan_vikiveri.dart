@@ -125,4 +125,15 @@ const Map<String, String> _elleKimlikler = {
   'gumruk-hani': 'Q135010375',
   'ahmet-celebi-camii': 'Q132134283',
   'yuzukcu-hani': 'Q135010299',
+  // 23 Aralık 2026: Vikiveri'den eklenen yerler ve Ulu Cami (Boyacı Camii).
+  'aga-camii-gaziantep': 'Q132134281',
+  'alaybey-camii-gaziantep': 'Q132134282',
+  'haci-nasir-camii': 'Q127643411',
+  'handan-bey-camii': 'Q127643515',
+  'karatarla-camii': 'Q127786919',
+  'kozluca-camii': 'Q127787001',
+  'kurkcu-hani-gaziantep': 'Q135010294',
+  'yeni-han-gaziantep': 'Q132752874',
+  'sire-hani': 'Q132752876',
+  'ulu-camii': 'Q4952188',
 };

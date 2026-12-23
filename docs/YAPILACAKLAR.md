@@ -105,10 +105,12 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   camileri; Güven, Tuz, Büdeyri, Hışva hanları; Naib Hamamı, Hamam Müzesi,
   iki Panorama müzesi, Kayna Sabun ve Pekmez, Pişirici Kasteli). Kalan 24
   yerin Vikiveri'de kaydı ya da fotoğrafı yok. Tarama: tool/vikiveri/ara.py.
-  - ○ Vikiveri'de fotoğraflı olup MOLA'da olmayan 16 tarihî yer (Müslüm'e
-    soruldu): Ağa, Alaybey, Boyacı, Hacı Nasır, Handan Bey, İhsan Bey,
-    Karatarla, Kozluca camileri; Kürkçü, Pürsefa, Tütün, Yemiş, Yeni, Şire
-    hanları; Hz. Yuşa Türbesi; Kumandan Çeşmesi
+  - ✓ Vikiveri'de bulunan tarihî yerler (Müslüm: "ekle tabi"): kaynağıyla
+    9 yer eklendi (Ağa, Alaybey, Hacı Nasır, Handan Bey, Karatarla, Kozluca
+    camileri; Kürkçü, Yeni, Şire hanları). Boyacı Camii zaten "Ulu Camii"
+    adıyla vardı, fotoğrafı bağlandı.
+  - ○ Kaynağı bulunamayan 6 yer: İhsan Bey Camii, Pürsefa, Tütün ve Yemiş
+    hanları, Hz. Yuşa Türbesi, Kumandan Çeşmesi
 - ✓ Gaziantep sahneleri: Onat Kutlar Şehir Tiyatrosu, Şehitkamil Sanat Merkezi,
   Şahinbey Kongre ve Sanat Merkezi (OSM). Park zaten 18 tane; OSM'de Gaziantep
   için kayıtlı seyir noktası yok.

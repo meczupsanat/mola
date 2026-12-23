@@ -351,6 +351,43 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'An old quarry about 500 years old at the foot of the castle; today a cool café serving menengiç coffee.',
     hikaye: 'It is said to have been opened as a stone quarry about 500 years ago. Over the following centuries it sheltered elderly people who could not fight, and served as a stable, a pistachio store and, in wartime, an ammunition depot. It has 42 rooms and 12 pillars. When summer heat outside reaches 40 degrees, it stays between 13 and 15 degrees inside, and locals come here to cool off. Today it is run as a café known for menengiç coffee made over embers.',
   ),
+  'aga-camii-gaziantep': MekanCevirisi(
+    ozet: 'A 16th-century Ottoman mosque, also known as Yaycıoğlu and Şehreküstü Mosque.',
+    hikaye: 'The Cultural Inventory records this mosque as a 16th-century Ottoman building. It is also called Yaycıoğlu Mosque and Şehreküstü Mosque; the second name comes from the surrounding Şehreküstü quarter. The sources give no further information.',
+  ),
+  'alaybey-camii-gaziantep': MekanCevirisi(
+    ozet: 'A 16th-century Ottoman mosque, also known as Gami Bey Mosque.',
+    hikaye: 'The Cultural Inventory records this mosque as a 16th-century Ottoman building and also gives the name Gami Bey Mosque. The list of places of worship in Gaziantep dates it to the late 1500s. The sources give no further information.',
+  ),
+  'haci-nasir-camii': MekanCevirisi(
+    ozet: 'A mosque from the Ottoman period; it was damaged in the earthquake of 6 February 2023.',
+    hikaye: 'The Cultural Inventory dates this mosque to the 16th century, in the Ottoman period, while the list of places of worship in Gaziantep gives the late 1600s. It is also called Kamalakzade Hüseyin Ağa Mosque and Hacı Hasan Ağa Mosque. It is among the buildings damaged in the earthquake of 6 February 2023.',
+  ),
+  'handan-bey-camii': MekanCevirisi(
+    ozet:
+        'A 17th-century Ottoman mosque, also known as Handaniye and Handaliye.',
+    hikaye: 'The Cultural Inventory records this mosque as a 17th-century Ottoman building. It is also called Handan Beyzade, Handaniye, Handaliye and Andaliye; the list of places of worship in Gaziantep dates it to the 1500s under the name Handaliye Mosque. It stands right next to the Bath Museum.',
+  ),
+  'karatarla-camii': MekanCevirisi(
+    ozet: 'Built in 1586 as a small masjid and turned into a mosque in 1621; its minaret collapsed in the 2023 earthquake.',
+    hikaye: 'The building was founded in 1586 as a small masjid. In 1621 the philanthropist Yürükzâde Gergerî Halil Çavuş enlarged it into a full mosque, which is why it is also called Gergeri Halil Çavuş Mosque and Zincirli Mosque. It took its present form in 1775. In the 2014 restoration its minaret was taken down and rebuilt; in the earthquakes of 6 February 2023 the minaret collapsed.',
+  ),
+  'kozluca-camii': MekanCevirisi(
+    ozet: 'A 16th-century Ottoman masjid; it was damaged in the earthquake of 6 February 2023.',
+    hikaye: 'The Cultural Inventory also records the building as Kozluca Masjid and dates it to the 16th-century Ottoman period. It is among the buildings damaged in the earthquake of 6 February 2023. The nearby Kozluca Kastel shares its name.',
+  ),
+  'kurkcu-hani-gaziantep': MekanCevirisi(
+    ozet: 'A two-storey travellers\' inn built in 1890 by the Kürkçüyan family, according to its inscription.',
+    hikaye: 'The inscription over the gate says the han was built in 1890 (1307 AH) by the Kürkçüyan family; the soap workshop next to it is dated 1887. It is a two-storey travellers\' inn around a single courtyard: storerooms, stables and service rooms on the ground floor, and travellers\' rooms behind an arcade on all four sides upstairs. The walls are light-coloured cut stone, with black and cream stone alternating at the main gate and the courtyard passages. Today its shops on the street are open, and some rooms are used as shops or storage.',
+  ),
+  'yeni-han-gaziantep': MekanCevirisi(
+    ozet: 'A two-storey han thought to have been built between 1757 and 1785; the Kaleoğlu Cave is on its ground floor.',
+    hikaye: 'Based on the names in the earliest title deeds, the han is thought to have been built between 1757 and 1785. It is one of the single-courtyard, two-storey hans of Ottoman architecture: storerooms and stables on the ground floor, travellers\' rooms upstairs. It is built of black and yellowish cut küfeki stone. The Kaleoğlu Cave on its ground floor was first a quarry and then a stable; restored, it is now a cool stop on the Culture Route.',
+  ),
+  'sire-hani': MekanCevirisi(
+    ozet: 'A large caravanserai with three monumental gates, built over 25 years and finished in 1885.',
+    hikaye: 'Built for Mustafa Ağa (Say), the han took 25 years to build and was finished in 1885. It is also known as Belde Hanı, Memleket Hanı and Şıra Hanı. It is a rectangular caravanserai of about 7,500 square metres, known for its three monumental gates. A fire left it unusable; Gaziantep Metropolitan Municipality restored it to its original form.',
+  ),
   'sehrekustu-konaklari': MekanCevirisi(
     ozet: 'Traditional houses on a cobbled street; no recorded history.',
     hikaye: 'Traditional Antep houses lined up along a cobbled street. The sources give no detailed history.',
