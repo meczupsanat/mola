@@ -19,10 +19,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tool/kaynak/cek.py
-      - name: Metinleri kaynak-metin dalına koy
+      - name: Metinleri kaynak-metin-2 dalına koy
         run: |
           cd tool/kaynak/metin
-          git init -q -b kaynak-metin
+          git init -q -b kaynak-metin-2
           git add .
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Kaynak metinler $(date -u +%F)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" kaynak-metin
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" kaynak-metin-2

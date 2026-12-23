@@ -37,13 +37,32 @@ def getir(adres, deneme=4):
     return None
 
 
+def yazilmis():
+    """Uzun hikâyesi zaten yazılmış yerlerin kimlikleri."""
+    k = set()
+    klasor = os.path.join(KOK, 'lib', 'veri', 'hikayeler')
+    for d in os.listdir(klasor):
+        s = open(os.path.join(klasor, d), encoding='utf-8').read()
+        k.update(re.findall(r"'([^']+)': UzunHikaye", s))
+    return k
+
+
 def yerler():
+    """Hikâyesi henüz yazılmamış yerler."""
     sonuc = []
+    hazir = yazilmis()
     for grup, dosyalar in DOSYALAR.items():
         for d in dosyalar:
             s = open(os.path.join(KOK, d), encoding='utf-8').read()
-            for m in re.finditer(r"id: '([^']+)',\s*ad:\s*'((?:[^'\\]|\\.)*)'", s):
-                sonuc.append((grup, m.group(1), m.group(2).replace("\\'", "'")))
+            for m in re.finditer(r"Mekan\(\n(.*?)\n  \),", s, re.S):
+                b = m.group(1)
+                i = re.search(r"id: '([^']+)'", b)
+                a = re.search(r"ad:\s*'((?:[^'\\]|\\.)*)'", b)
+                if not i or not a or i.group(1) in hazir:
+                    continue
+                if 'henüz yazılmadı' not in b:
+                    continue
+                sonuc.append((grup, i.group(1), a.group(1).replace("\\'", "'")))
     return sonuc
 
 
@@ -71,6 +90,15 @@ def baglantilar(qler):
 
 
 def metin(dil, baslik):
+    for deneme in range(4):
+        t, x = _metin(dil, baslik)
+        if x:
+            return t, x
+        time.sleep(5 * (deneme + 1))
+    return t, x
+
+
+def _metin(dil, baslik):
     v = getir(f'https://{dil}.wikipedia.org/w/api.php?action=query&format=json&redirects=1'
               '&prop=extracts&explaintext=1&titles=' + urllib.parse.quote(baslik))
     for s in ((v or {}).get('query') or {}).get('pages', {}).values():
@@ -108,7 +136,7 @@ def main():
         with open(os.path.join(CIKTI, grup + '__' + i + '.json'), 'w', encoding='utf-8') as f:
             json.dump(kayit, f, ensure_ascii=False, indent=1)
         print(grup, i, 'tr' in kayit, 'en' in kayit, len(kayit.get('tr_adaylar', [])))
-        time.sleep(0.3)
+        time.sleep(1)
 
 
 if __name__ == '__main__':
