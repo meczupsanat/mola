@@ -1,0 +1,1672 @@
+{
+ "yerler": [
+  {
+   "id": "ulu-camii",
+   "ad": "Gaziantep Ulu Camii",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0618782,
+    37.388485
+   ],
+   "adla": []
+  },
+  {
+   "id": "panorama-muzesi",
+   "ad": "Gaziantep Savunması ve Kahramanlık Panorama Müzesi (Kale)",
+   "tur": "muze",
+   "konum": [
+    37.066383,
+    37.383267
+   ],
+   "adla": []
+  },
+  {
+   "id": "panorama-25-aralik-muzesi",
+   "ad": "Panorama 25 Aralık Gaziantep Savunması ve Kahramanlık Müzesi",
+   "tur": "muze",
+   "konum": [
+    37.065962,
+    37.379319
+   ],
+   "adla": []
+  },
+  {
+   "id": "gumruk-hani",
+   "ad": "Gümrük Hanı (Yaşayan Müze)",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.06379526531997,
+    37.384461186045826
+   ],
+   "adla": [
+    {
+     "q": "Q12210177",
+     "ad": "Gümrük Hanı",
+     "aciklama": "Halep, Suriye'de han",
+     "resim": "Aleppo Khan al-Jumruk 9160.jpg",
+     "konum": [
+      36.19837847639275,
+      37.15610545933208
+     ]
+    },
+    {
+     "q": "Q139428230",
+     "ad": "Gümrük Hanı",
+     "aciklama": "Manavgat'ta kervansaray",
+     "resim": null,
+     "konum": [
+      36.9508097885699,
+      31.4749490964955
+     ]
+    },
+    {
+     "q": "Q135010317",
+     "ad": "Gümrük Hanı, Erzurum",
+     "aciklama": "Yakutiye'de pasaj",
+     "resim": "Erzurum Old and restored han in 2006 2893.jpg",
+     "konum": [
+      39.9127159,
+      41.2808914
+     ]
+    },
+    {
+     "q": "Q135010375",
+     "ad": "Gümrük Hanı, Gaziantep",
+     "aciklama": "Şahinbey'de pasaj",
+     "resim": null,
+     "konum": [
+      37.063894,
+      37.38449
+     ]
+    },
+    {
+     "q": "Q135010310",
+     "ad": "Gümrük Hanı, Şanlıurfa",
+     "aciklama": "Eyyübiye'de pasaj",
+     "resim": null,
+     "konum": [
+      37.148735,
+      38.7894249
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hamam-muzesi",
+   "ad": "Hamam Müzesi (Lala Mustafa Paşa Hamamı)",
+   "tur": "muze",
+   "konum": [
+    37.0649583,
+    37.3825554
+   ],
+   "adla": [
+    {
+     "q": "Q134732800",
+     "ad": "Baskal Hamamı",
+     "aciklama": "Baskal köyünde bulunan, XVI–XVII yüzyıllara tarihlenen tarihi hamam.",
+     "resim": "Basqal hamamı 2024 (2).jpg",
+     "konum": [
+      40.75618509547161,
+      48.390155322801995
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kayna-sabun-pekmez-muzesi",
+   "ad": "Kayna Sabun ve Pekmez Müzesi",
+   "tur": "muze",
+   "konum": [
+    37.0661242,
+    37.3858263
+   ],
+   "adla": []
+  },
+  {
+   "id": "udma-peynir-muzesi",
+   "ad": "Udma Peynir Müzesi",
+   "tur": "muze",
+   "konum": [
+    37.0613922,
+    37.3886033
+   ],
+   "adla": []
+  },
+  {
+   "id": "tahtani-camii",
+   "ad": "Tahtani Camii",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0650558,
+    37.3847351
+   ],
+   "adla": [
+    {
+     "q": "Q127788204",
+     "ad": "Tahtani Camii",
+     "aciklama": "Şahinbey, Gaziantep'te cami",
+     "resim": "Gaziantep mosque-Verity Cridland.jpg",
+     "konum": [
+      37.0650558,
+      37.3847351
+     ]
+    },
+    {
+     "q": "Q139427224",
+     "ad": "Tahtani Camii (Nizip)",
+     "aciklama": "Nizip'te cami",
+     "resim": null,
+     "konum": [
+      37.0074037474417,
+      37.7891072935816
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pisirici-mescidi",
+   "ad": "Pişirici Mescidi ve Kasteli",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.059444165,
+    37.389187834
+   ],
+   "adla": []
+  },
+  {
+   "id": "amerikan-hastanesi",
+   "ad": "Amerikan Hastanesi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0599653,
+    37.3738973
+   ],
+   "adla": [
+    {
+     "q": "Q20476459",
+     "ad": "Amerikan Hastanesi",
+     "aciklama": "hospital in Istanbul, Turkey",
+     "resim": "AmericanHospitalIstanbul (2).jpg",
+     "konum": [
+      41.05333888888889,
+      28.995
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bey-mahallesi",
+   "ad": "Bey Mahallesi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0614,
+    37.377
+   ],
+   "adla": [
+    {
+     "q": "Q109394434",
+     "ad": "Bey",
+     "aciklama": "mahalle (administrative quarter) in Kula, Manisa, western Turkey",
+     "resim": null,
+     "konum": null
+    },
+    {
+     "q": "Q6013047",
+     "ad": "Bey",
+     "aciklama": "Gaziantep Şahinbey'de bir mahalle",
+     "resim": null,
+     "konum": null
+    }
+   ]
+  },
+  {
+   "id": "tutlu-hamami",
+   "ad": "Tutlu Hamamı",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.062794,
+    37.385169
+   ],
+   "adla": []
+  },
+  {
+   "id": "merkez-bankasi-binasi",
+   "ad": "Eski Merkez Bankası Binası",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.061918,
+    37.379333
+   ],
+   "adla": []
+  },
+  {
+   "id": "vartanyan-okulu",
+   "ad": "Vartanyan Okulu kalıntısı",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.059959,
+    37.375833
+   ],
+   "adla": []
+  },
+  {
+   "id": "elektrik-fabrikasi",
+   "ad": "Eski Elektrik Fabrikası",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.063638,
+    37.37553
+   ],
+   "adla": []
+  },
+  {
+   "id": "tekke-cesmesi",
+   "ad": "Tekke Çeşmesi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.060968,
+    37.387907
+   ],
+   "adla": [
+    {
+     "q": "Q131836264",
+     "ad": "Tekke Çeşmesi",
+     "aciklama": "Sarıyer'de çeşme",
+     "resim": "Tekke Çeşmesi IMG 7223.jpg",
+     "konum": [
+      41.1695994,
+      29.0581739
+     ]
+    },
+    {
+     "q": "Q131368161",
+     "ad": "Tekke Çeşmesi",
+     "aciklama": "Karacasu'da çeşme",
+     "resim": null,
+     "konum": [
+      37.7297592,
+      28.607336
+     ]
+    },
+    {
+     "q": "Q130683352",
+     "ad": "Tekke Çeşmesi",
+     "aciklama": "Kırşehir merkezde çeşme",
+     "resim": null,
+     "konum": [
+      39.1498375,
+      34.1664009
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bekir-bey-mektebi",
+   "ad": "Bekir Bey Mektebi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.06359,
+    37.391404
+   ],
+   "adla": []
+  },
+  {
+   "id": "ahmet-celebi-medresesi",
+   "ad": "Ahmet Çelebi Medresesi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.056147,
+    37.39278
+   ],
+   "adla": []
+  },
+  {
+   "id": "balikli-mescidi-kutuphanesi",
+   "ad": "Balıklı Mescidi Kütüphanesi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.061006,
+    37.38056
+   ],
+   "adla": []
+  },
+  {
+   "id": "oksuzler-mescidi",
+   "ad": "Öksüzler Mescidi",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.055822,
+    37.391053
+   ],
+   "adla": []
+  },
+  {
+   "id": "hisvahan",
+   "ad": "Hışvahan",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.065129,
+    37.383094
+   ],
+   "adla": [
+    {
+     "q": "Q132752760",
+     "ad": "Hışva Han",
+     "aciklama": "Gaziantep'in Şahinbey ilçesinde bulunan 16. yüzyıl Osmanlı hanı",
+     "resim": "Gaziantep 1250478.jpg",
+     "konum": [
+      37.0650406,
+      37.3829651
+     ]
+    }
+   ]
+  },
+  {
+   "id": "huseyin-pasa-camii",
+   "ad": "Hüseyin Paşa Camii",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0606575,
+    37.3849258
+   ],
+   "adla": [
+    {
+     "q": "Q657549",
+     "ad": "Hüseyin Paşa Camii",
+     "aciklama": "mosque",
+     "resim": "Berat Xhamia Sahatit.jpg",
+     "konum": [
+      40.70616389,
+      19.94033611
+     ]
+    },
+    {
+     "q": "Q132134502",
+     "ad": "Havuzlu Camii",
+     "aciklama": "Fatih'te cami, mescit",
+     "resim": null,
+     "konum": [
+      41.0069695,
+      28.9615612
+     ]
+    },
+    {
+     "q": "Q132134060",
+     "ad": "Hüseyin Paşa Camii",
+     "aciklama": "İzmit'te cami",
+     "resim": null,
+     "konum": [
+      40.7666969,
+      29.9309578
+     ]
+    },
+    {
+     "q": "Q1639036",
+     "ad": "Hüseyin Paşa Camii (Taşlıca)",
+     "aciklama": "mosque in Montenegro",
+     "resim": "Pljevlja Mosque 1.JPG",
+     "konum": [
+      43.35666667,
+      19.35833333
+     ]
+    },
+    {
+     "q": "Q132134284",
+     "ad": "Hüseyin Paşa Camii, Gaziantep",
+     "aciklama": "Şahinbey'de cami",
+     "resim": "Gaziantep Hüseyin Paşa Cami 4533.jpg",
+     "konum": [
+      37.0606575,
+      37.3849258
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lala-mustafa-pasa-imareti",
+   "ad": "Lala Mustafa Paşa İmareti",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.065109,
+    37.382758
+   ],
+   "adla": [
+    {
+     "q": "Q134732090",
+     "ad": "Lala Mustafa Paşa İmareti, Ilgın",
+     "aciklama": "Ilgın'da imaret",
+     "resim": null,
+     "konum": [
+      38.2802734,
+      31.9159298
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahmet-celebi-camii",
+   "ad": "Ahmet Çelebi Camii",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0563583,
+    37.3927612
+   ],
+   "adla": [
+    {
+     "q": "Q6047829",
+     "ad": "Ahmet Çelebi Camii",
+     "aciklama": "Osmanlı Dönemi'nden kalma tarihi bir cami.",
+     "resim": "Ahmet Çelebi Mosque.jpg",
+     "konum": [
+      41.02171666666667,
+      29.01346388888889
+     ]
+    },
+    {
+     "q": "Q132133886",
+     "ad": "Hacı Ali Paşa Camii",
+     "aciklama": "Armutlu'da cami",
+     "resim": null,
+     "konum": [
+      40.5192299,
+      28.8285618
+     ]
+    },
+    {
+     "q": "Q131368585",
+     "ad": "Ahmet Çelebi Camii Çeşmesi",
+     "aciklama": "Üsküdar'da çeşme",
+     "resim": null,
+     "konum": [
+      41.021709,
+      29.013354
+     ]
+    },
+    {
+     "q": "Q132134283",
+     "ad": "Ahmet Çelebi Camii, Gaziantep",
+     "aciklama": "Şahinbey'de cami",
+     "resim": null,
+     "konum": [
+      37.0563583,
+      37.3927612
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anadolu-hani",
+   "ad": "Anadolu Hanı",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.063260473,
+    37.384405211
+   ],
+   "adla": []
+  },
+  {
+   "id": "devr-i-alem-para-muzesi",
+   "ad": "Devr-i Alem Para Müzesi",
+   "tur": "muze",
+   "konum": [
+    37.064562,
+    37.382085
+   ],
+   "adla": []
+  },
+  {
+   "id": "kaleoglu-magarasi",
+   "ad": "Kaleoğlu Mağarası",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.064062,
+    37.384937
+   ],
+   "adla": []
+  },
+  {
+   "id": "sehrekustu-konaklari",
+   "ad": "Şehreküstü Konakları",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.059012,
+    37.391038
+   ],
+   "adla": []
+  },
+  {
+   "id": "emir-ali-hani",
+   "ad": "Emir Ali Hanı",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.062477341,
+    37.385862147
+   ],
+   "adla": []
+  },
+  {
+   "id": "yuzukcu-hani",
+   "ad": "Yüzükçü Hanı",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0636902,
+    37.3851051
+   ],
+   "adla": [
+    {
+     "q": "Q135010299",
+     "ad": "Yüzükçü Hanı",
+     "aciklama": "Şahinbey'de pasaj",
+     "resim": null,
+     "konum": [
+      37.0636902,
+      37.3851051
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nuri-mehmet-pasa-camii",
+   "ad": "Nuri Mehmet Paşa Camii",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.0629349,
+    37.3813477
+   ],
+   "adla": [
+    {
+     "q": "Q127787907",
+     "ad": "Nuri Mehmet Paşa Camii",
+     "aciklama": "Şahinbey, Gaziantep'te cami",
+     "resim": "Gaziantep Nuri Mehmet Paşa Camii exterior in 2014 0904.jpg",
+     "konum": [
+      37.0629349,
+      37.3813477
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-koyu-kasteli",
+   "ad": "Sam Köyü Kasteli",
+   "tur": "tarihiAlan",
+   "konum": [
+    37.151742,
+    37.304186
+   ],
+   "adla": []
+  },
+  {
+   "id": "gaziantep-zooloji-muzesi",
+   "ad": "Gaziantep Zooloji ve Doğa Tarihi Müzesi",
+   "tur": "muze",
+   "konum": [
+    37.033,
+    37.3
+   ],
+   "adla": []
+  },
+  {
+   "id": "osm-n1654249476",
+   "ad": "Onat Kutlar Şehir Tiyatrosu",
+   "tur": "sanatSahne",
+   "konum": [
+    37.0659686,
+    37.372998
+   ],
+   "adla": []
+  },
+  {
+   "id": "osm-r15579379",
+   "ad": "Şehitkamil Sanat Merkezi",
+   "tur": "sanatSahne",
+   "konum": [
+    37.0662836,
+    37.3722085
+   ],
+   "adla": []
+  },
+  {
+   "id": "osm-n13361203601",
+   "ad": "Şahinbey Kongre ve Sanat Merkezi",
+   "tur": "sanatSahne",
+   "konum": [
+    37.0148179,
+    37.3589897
+   ],
+   "adla": []
+  }
+ ],
+ "bolge": [
+  {
+   "q": "Q93338",
+   "ad": "Gaziantep",
+   "adEn": "Gaziantep",
+   "konum": [
+    37.062777777,
+    37.379166666
+   ],
+   "resim": "Gaziantepskyline.jpg"
+  },
+  {
+   "q": "Q196982",
+   "ad": "Zeugma Mozaik Müzesi",
+   "adEn": "Zeugma Mosaic Museum",
+   "konum": [
+    37.074881,
+    37.386158
+   ],
+   "resim": "Zeugma museum.jpg"
+  },
+  {
+   "q": "Q483154",
+   "ad": "Gaziantep",
+   "adEn": "Gaziantep Province",
+   "konum": [
+    37.08333,
+    37.33333
+   ],
+   "resim": "Gaziantepskyline.jpg"
+  },
+  {
+   "q": "Q953442",
+   "ad": "Gaziantep Arkeoloji Müzesi",
+   "adEn": "Gaziantep Museum of Archaeology",
+   "konum": [
+    37.068944444,
+    37.378388888
+   ],
+   "resim": "Gaziantep Museum Stele Gözlühöyük.jpg"
+  },
+  {
+   "q": "Q1496654",
+   "ad": "Gaziantep Üniversitesi",
+   "adEn": "Gaziantep University",
+   "konum": [
+    37.0353041,
+    37.3124246
+   ],
+   "resim": "Gaziantep University.IMG 2033.jpg"
+  },
+  {
+   "q": "Q4952188",
+   "ad": "Boyacı Camii",
+   "adEn": "Boyacı Mosque",
+   "konum": [
+    37.06194444,
+    37.38833333
+   ],
+   "resim": "Gaziantep 1250705.jpg"
+  },
+  {
+   "q": "Q5529132",
+   "ad": "Gaziantep Garı",
+   "adEn": "Gaziantep railway station",
+   "konum": [
+    37.0735994,
+    37.3827644
+   ],
+   "resim": "Gaziantep Garı.jpg"
+  },
+  {
+   "q": "Q5529136",
+   "ad": "Gaziantep Sinagogu",
+   "adEn": "Gaziantep Synagogue",
+   "konum": [
+    37.064166,
+    37.381645
+   ],
+   "resim": "Gaziantep Former Synagogue 0915.jpg"
+  },
+  {
+   "q": "Q6005866",
+   "ad": "Bayaz Han",
+   "adEn": "Bayaz Han",
+   "konum": [
+    37.0616646,
+    37.3707886
+   ],
+   "resim": "Bayazhan Gaziantep City Museum 7212.jpg"
+  },
+  {
+   "q": "Q6006443",
+   "ad": "Naib Hamamı",
+   "adEn": "Naib Hammam",
+   "konum": [
+    37.0676498,
+    37.3834
+   ],
+   "resim": "Gaziantep Naib Hamam in 2024 8024.jpg"
+  },
+  {
+   "q": "Q6007327",
+   "ad": "Bakırcılar Çarşısı",
+   "adEn": "Bakırcılar Bazaar",
+   "konum": [
+    37.0627937,
+    37.3867912
+   ],
+   "resim": "A jam-packed bazaar in Gaziantep Türkiye.jpg"
+  },
+  {
+   "q": "Q6013457",
+   "ad": "Gaziantep Savaş Müzesi",
+   "adEn": "Gaziantep War Museum",
+   "konum": [
+    37.058005,
+    37.391015
+   ],
+   "resim": "Şahinbey Milli Mücadele Müzesi in 2024 Courtyard 8100.jpg"
+  },
+  {
+   "q": "Q6016858",
+   "ad": "Aziz Bedros Kilisesi",
+   "adEn": "St. Peter's Church, Gaziantep",
+   "konum": [
+    37.058688,
+    37.376272
+   ],
+   "resim": "Aziz Bedros Ermeni kilisesi-Gaziantep - panoramio.jpg"
+  },
+  {
+   "q": "Q6026101",
+   "ad": "Gaziantep Kalesi",
+   "adEn": "Gaziantep Castle",
+   "konum": [
+    37.0664,
+    37.3833
+   ],
+   "resim": "AntepKale2 (cropped).jpg"
+  },
+  {
+   "q": "Q6040846",
+   "ad": "Tütün Hanı",
+   "adEn": "The Tütün Hanı (Şahinbey)",
+   "konum": [
+    37.0619621,
+    37.3870964
+   ],
+   "resim": "Gaziantep Tütün Hanı in 2024 0441.jpg"
+  },
+  {
+   "q": "Q6055894",
+   "ad": "Gaziantep Hayvanat Bahçesi",
+   "adEn": "Gaziantep Zoo",
+   "konum": [
+    37.03967778,
+    37.29526944
+   ],
+   "resim": "Gaziantep zoo.jpg"
+  },
+  {
+   "q": "Q7418733",
+   "ad": "Sanko Park",
+   "adEn": "Sanko Park",
+   "konum": [
+    37.063055555,
+    37.361666666
+   ],
+   "resim": "Gaziantep Sanko Park Shopping mall in 2011 2155.jpg"
+  },
+  {
+   "q": "Q8082547",
+   "ad": "Şirvani Camii",
+   "adEn": "Şirvani Mosque",
+   "konum": [
+    37.06583333,
+    37.38166667
+   ],
+   "resim": "Gaziantep Şirvani Cami 4471.jpg"
+  },
+  {
+   "q": "Q127605760",
+   "ad": "Gaziantep Hamam Müzesi",
+   "adEn": null,
+   "konum": [
+    37.0641251,
+    37.3824539
+   ],
+   "resim": "Gaziantep Hamam museum 4482.jpg"
+  },
+  {
+   "q": "Q132682094",
+   "ad": "Gaziantep Savunması Ve Kahramanlık Panoraması Müzesi",
+   "adEn": null,
+   "konum": [
+    37.066383,
+    37.383267
+   ],
+   "resim": "Gaziantep Savunması Ve Kahramanlık Panoraması Müzesi 2026-10-22 14.49.01 1792923372.jpg"
+  },
+  {
+   "q": "Q139427987",
+   "ad": "Sabun ve Pekmez Han Müzesi",
+   "adEn": null,
+   "konum": [
+    37.066078373,
+    37.385940608
+   ],
+   "resim": "Sabun ve Pekmez Han Müzesi 2008-10-15 09.55.19 1791043005.jpg"
+  },
+  {
+   "q": "Q12217003",
+   "ad": "Antep Sancağı",
+   "adEn": "Aintab Sanjak",
+   "konum": [
+    37.06666667,
+    37.38333333
+   ],
+   "resim": "Sanjak of Aintab Ottoman Empire, 1914.png"
+  },
+  {
+   "q": "Q12808980",
+   "ad": "Büdeyri Hanı",
+   "adEn": "İncioğlu Han",
+   "konum": [
+    37.0655174,
+    37.3846359
+   ],
+   "resim": "Gaziantep Inceoğlu Hanı in 2004 8406.jpg"
+  },
+  {
+   "q": "Q15233655",
+   "ad": "Karataş Şahinbey Spor Salonu",
+   "adEn": "Karataş Şahinbey Sport Hall",
+   "konum": [
+    37.0209,
+    37.3455
+   ],
+   "resim": "Karataş Şahinbey Sport Hall.png"
+  },
+  {
+   "q": "Q17512849",
+   "ad": "Gaziantep Stadyumu",
+   "adEn": "Gaziantep Stadium",
+   "konum": [
+    37.123888888,
+    37.3825
+   ],
+   "resim": "Kalyon Arena (Gaziantep).jpg"
+  },
+  {
+   "q": "Q18164861",
+   "ad": "Gazikentspor",
+   "adEn": "Gazikentspor",
+   "konum": [
+    37.0933,
+    37.4322
+   ],
+   "resim": "GazikentS (2).JPG"
+  },
+  {
+   "q": "Q22083679",
+   "ad": "Kurtuluş Camii",
+   "adEn": "Liberation mosque",
+   "konum": [
+    37.060305555,
+    37.375694444
+   ],
+   "resim": "Gaziantep Kurtuluş Mosque in 2007 0423.jpg"
+  },
+  {
+   "q": "Q64435269",
+   "ad": "Gaziantep Şehir Hastanesi",
+   "adEn": "Gaziantep City Hospital",
+   "konum": [
+    37.0153891,
+    37.3874084
+   ],
+   "resim": "Gaziantep City Hospital.IMG 2277.jpg"
+  },
+  {
+   "q": "Q64435269",
+   "ad": "Gaziantep Şehir Hastanesi",
+   "adEn": "Gaziantep City Hospital",
+   "konum": [
+    37.0153891,
+    37.3874084
+   ],
+   "resim": "Gaziantep City Hospital and T1 Ibn-i Sina - Gar tram.jpg"
+  },
+  {
+   "q": "Q116739391",
+   "ad": "Gaziantep Mevlevi Kültürü ve Vakıf Eserleri Müzesi",
+   "adEn": "Gaziantep Mevlevi Culture and Foundation Works Museums",
+   "konum": [
+    37.061111111,
+    37.387861111
+   ],
+   "resim": "Gaziantep Mevlevi Museum 1818.jpg"
+  },
+  {
+   "q": "Q117384985",
+   "ad": "Alaüddevle Camii",
+   "adEn": "Alaüddevle Mosque",
+   "konum": [
+    37.063376492,
+    37.384902491
+   ],
+   "resim": "Gaziantep - panoramio - HALUK COMERTEL (3).jpg"
+  },
+  {
+   "q": "Q124798534",
+   "ad": "Şahinbey Millet Camii",
+   "adEn": "Şahinbey Millet Mosque",
+   "konum": [
+    37.016561771,
+    37.367096419
+   ],
+   "resim": "Şahinbey Millet Camii-Akkent.ımg.jpg"
+  },
+  {
+   "q": "Q124930410",
+   "ad": "Primemall",
+   "adEn": "Primemall",
+   "konum": [
+    37.0517307,
+    37.3201379
+   ],
+   "resim": "İconova and Primemall AVM Gaziantep, Turkey.IMG 1339.jpg"
+  },
+  {
+   "q": "Q124930410",
+   "ad": "Primemall",
+   "adEn": "Primemall",
+   "konum": [
+    37.0517307,
+    37.3201379
+   ],
+   "resim": "Night view of Primemall and Iconova building group.IMG 2002.jpg"
+  },
+  {
+   "q": "Q124978304",
+   "ad": "Kamil Ocak Millet Bahçesi",
+   "adEn": "Kamil Ocak National Garden",
+   "konum": [
+    37.067083187,
+    37.377432097
+   ],
+   "resim": "Kamil Ocak National Garden.IMG 2117.jpg"
+  },
+  {
+   "q": "Q125196487",
+   "ad": "Selimiye Tren İstasyonu",
+   "adEn": "Selimiye railway station",
+   "konum": [
+    37.0993717,
+    37.3724819
+   ],
+   "resim": "Gaziray Selimiye station.IMG 1530.jpg"
+  },
+  {
+   "q": "Q125206039",
+   "ad": "Göllüce Tren İstasyonu",
+   "adEn": "Göllüce railway station",
+   "konum": [
+    37.0739233,
+    37.4054623
+   ],
+   "resim": "Göllüce railway station.IMG 2414.jpg"
+  },
+  {
+   "q": "Q125206227",
+   "ad": "Seyrantepe Tren İstasyonu",
+   "adEn": "Seyrantepe railway station",
+   "konum": [
+    37.0763811,
+    37.4248393
+   ],
+   "resim": "Seyrantepe railway station.IMG 2397.jpg"
+  },
+  {
+   "q": "Q125207664",
+   "ad": "Beylerbeyi Tren İstasyonu",
+   "adEn": "Beylerbeyi railway station",
+   "konum": [
+    37.1198704,
+    37.3848502
+   ],
+   "resim": "Beylerbeyi Railway Station (Gaziantep).IMG 1281.jpg"
+  },
+  {
+   "q": "Q125276738",
+   "ad": "Masal Parkı",
+   "adEn": "Fairy Tale Park (Gaziantep)",
+   "konum": [
+    37.063962036,
+    37.356927182
+   ],
+   "resim": "Fairy Tale Park Gaziantep - Masal Parkı Gaziantep.IMG 1570.jpg"
+  },
+  {
+   "q": "Q125340444",
+   "ad": "15 Temmuz Demokrasi Meydanı (Gaziantep Tramvayı)",
+   "adEn": "15 July Democracy Square (Gaziantep Tram)",
+   "konum": [
+    37.0662194,
+    37.3768746
+   ],
+   "resim": "15 July Democracy Square (Gaziantep Tram) IMG 2116.jpg"
+  },
+  {
+   "q": "Q125340450",
+   "ad": "25 Aralık Devlet Hastanesi (Gaziantep Tramvayı)",
+   "adEn": "25 December State Hospital (Gaziantep Tram)",
+   "konum": [
+    37.0665806,
+    37.3609856
+   ],
+   "resim": "25 December State Hospital (Gaziantep Tram) IMG 2110.jpg"
+  },
+  {
+   "q": "Q125340464",
+   "ad": "Akkent (Gaziantep Tramvayı)",
+   "adEn": "Akkent (Gaziantep Tram)",
+   "konum": [
+    37.0153553,
+    37.374058
+   ],
+   "resim": "Akkent (Gaziantep Tram).IMG 2513.jpg"
+  },
+  {
+   "q": "Q125340474",
+   "ad": "Akkent Parkı (Gaziantep Tramvayı)",
+   "adEn": "Akkent Park (Gaziantep Tram)",
+   "konum": [
+    37.0152108,
+    37.3574568
+   ],
+   "resim": "Akkent Parkı (Gaziantep Tram).IMG 2536.jpg"
+  },
+  {
+   "q": "Q125340478",
+   "ad": "Akkent Meydanı (Gaziantep Tramvayı)",
+   "adEn": "Akkent Square (Gaziantep Tram)",
+   "konum": [
+    37.015282,
+    37.3650337
+   ],
+   "resim": "Akkent Meydanı (Gaziantep Tram).IMG 2521.jpg"
+  },
+  {
+   "q": "Q125340486",
+   "ad": "Binevler (Gaziantep Tramvayı)",
+   "adEn": "Binevler (Gaziantep Tram)",
+   "konum": [
+    37.047927,
+    37.3258027
+   ],
+   "resim": "Binevler (Gaziantep Tram).IMG 2090.jpg"
+  },
+  {
+   "q": "Q125340494",
+   "ad": "Tıp Fakültesi (Gaziantep Tramvayı)",
+   "adEn": "Faculty of Medicine (Gaziantep Tram)",
+   "konum": [
+    37.0412521,
+    37.3222511
+   ],
+   "resim": "Tıp Fakültesi (Gaziantep Tram).IMG 2560.jpg"
+  },
+  {
+   "q": "Q132134282",
+   "ad": "Alaybey Camii",
+   "adEn": "Alaybey Mosque",
+   "konum": [
+    37.0608978,
+    37.3830261
+   ],
+   "resim": "Gaziantep Alaybey Camii 4640.jpg"
+  },
+  {
+   "q": "Q132134284",
+   "ad": "Hüseyin Paşa Camii, Gaziantep",
+   "adEn": "Hüseyin Paşa Mosque (Gaziantep)",
+   "konum": [
+    37.0606575,
+    37.3849258
+   ],
+   "resim": "Gaziantep Hüseyin Paşa Cami 4533.jpg"
+  },
+  {
+   "q": "Q132134412",
+   "ad": "Pişirici Kasteli",
+   "adEn": "Pişirici Kastel",
+   "konum": [
+    37.0595,
+    37.389138888
+   ],
+   "resim": "Pişirici Kasteli, Şahinbey, Gaziantep 1250776.jpg"
+  },
+  {
+   "q": "Q132681878",
+   "ad": "Panorama 25 Aralık Gaziantep Savunması Kahramanlık Panoraması ve Müzesi",
+   "adEn": "Gaziantep Panorama Museum",
+   "konum": [
+    37.0658798,
+    37.3792763
+   ],
+   "resim": "Panorama 25 Aralik Müzesi Building in 2025 1359.jpg"
+  },
+  {
+   "q": "Q132682095",
+   "ad": "Gaziantep Oyun ve Oyuncak Müzesi",
+   "adEn": "Gaziantep Toy Museum",
+   "konum": [
+    37.0614,
+    37.3773
+   ],
+   "resim": "Gaziantep Toy Museum Building in 2014 2883.jpg"
+  },
+  {
+   "q": "Q132752760",
+   "ad": "Hışva Han",
+   "adEn": "Hışva Han",
+   "konum": [
+    37.0650406,
+    37.3829651
+   ],
+   "resim": "Gaziantep 1250478.jpg"
+  },
+  {
+   "q": "Q132752874",
+   "ad": "Yeni Han, Gaziantep",
+   "adEn": "Yeni Han (Gaziantep)",
+   "konum": [
+    37.064003,
+    37.3849449
+   ],
+   "resim": "Gaziantep TÜRKİYE - panoramio.jpg"
+  },
+  {
+   "q": "Q132752876",
+   "ad": "Şire Hanı",
+   "adEn": "Şire Hanı",
+   "konum": [
+    37.058416139,
+    37.38610448
+   ],
+   "resim": "Şirehan-Gaziantep - panoramio.jpg"
+  },
+  {
+   "q": "Q135010294",
+   "ad": "Kürkçü Hanı, Gaziantep",
+   "adEn": "Kürkçü Hanı (Gaziantep)",
+   "konum": [
+    37.0618134,
+    37.3876228
+   ],
+   "resim": "Gaziantep Kürkçü Hanı in 2024 8076.jpg"
+  },
+  {
+   "q": "Q135010296",
+   "ad": "Güven Han, Gaziantep",
+   "adEn": "Güven Han (Gaziantep)",
+   "konum": [
+    37.0594978,
+    37.384758
+   ],
+   "resim": "Gaziantep Güven Iş Hanı in 2025 9523.jpg"
+  },
+  {
+   "q": "Q135010297",
+   "ad": "Pürsefa Hanı, Gaziantep",
+   "adEn": "Pürsefa Hanı (Gaziantep)",
+   "konum": [
+    37.061573,
+    37.3879242
+   ],
+   "resim": "Gaziantep Pürsefa Hanı in 2024 0444.jpg"
+  },
+  {
+   "q": "Q135010300",
+   "ad": "Tuz Hanı, Gaziantep",
+   "adEn": "Tuz Hanı (Gaziantep)",
+   "konum": [
+    37.0603523,
+    37.3864975
+   ],
+   "resim": "Gaziantep Tuzhan in 2025 9541.jpg"
+  },
+  {
+   "q": "Q137797796",
+   "ad": "Yemiş Hanı, Gaziantep",
+   "adEn": "Yemiş Hanı (Gaziantep)",
+   "konum": [
+    37.059421526,
+    37.385065485
+   ],
+   "resim": "Gaziantep Yem Iş Han in 2011 2261.jpg"
+  },
+  {
+   "q": "Q125340500",
+   "ad": "Gazi Muhtar Paşa (Gaziantep Tramvayı)",
+   "adEn": "Gazi Muhtar Pasha (Gaziantep Tram)",
+   "konum": [
+    37.0687812,
+    37.3718696
+   ],
+   "resim": "Gazi Muhtar Pasha (Gaziantep Tram) IMG 2113.jpg"
+  },
+  {
+   "q": "Q125340506",
+   "ad": "Gaziantep Üniversitesi (Gaziantep Tramvayı)",
+   "adEn": "Gaziantep University (Gaziantep Tram)",
+   "konum": [
+    37.0343103,
+    37.3185426
+   ],
+   "resim": "Gaziantep University (Gaziantep Tram).IMG 2043.jpg"
+  },
+  {
+   "q": "Q125340506",
+   "ad": "Gaziantep Üniversitesi (Gaziantep Tramvayı)",
+   "adEn": "Gaziantep University (Gaziantep Tram)",
+   "konum": [
+    37.0343103,
+    37.3185426
+   ],
+   "resim": "Gaziantep University (Gaziantep Tram).IMG 2166.jpg"
+  },
+  {
+   "q": "Q125340517",
+   "ad": "Güneykent (Gaziantep Tramvayı)",
+   "adEn": "Güneykent (Gaziantep Tram)",
+   "konum": [
+    37.0298266,
+    37.3266506
+   ],
+   "resim": "Güneykent (Gaziantep Tram).IMG 2553.jpg"
+  },
+  {
+   "q": "Q125340548",
+   "ad": "İbn-i Sina (Gaziantep Tramvayı)",
+   "adEn": "Ibn-i Sina (Gaziantep Tram)",
+   "konum": [
+    37.0154458,
+    37.3840831
+   ],
+   "resim": "Ibn-i Sina (Gaziantep Tram). IMG 2289.jpg"
+  },
+  {
+   "q": "Q125340553",
+   "ad": "Kadı Değirmeni (Gaziantep Tramvayı)",
+   "adEn": "Kadi Mill (Gaziantep Tram)",
+   "konum": [
+    37.0617175,
+    37.3347036
+   ],
+   "resim": "Kadi Mill (Gaziantep Tram) IMG 2096.jpg"
+  },
+  {
+   "q": "Q125340560",
+   "ad": "Karataş 1. Bölge (Gaziantep Tramvayı)",
+   "adEn": "Karatas 1st Region (Gaziantep Tram)",
+   "konum": [
+    37.015211,
+    37.350417
+   ],
+   "resim": "Karataş 1. Bölge (Gaziantep Tram).IMG 2543.jpg"
+  },
+  {
+   "q": "Q125340597",
+   "ad": "Karataş Merkez (Gaziantep Tramvayı)",
+   "adEn": "Karatas Centre (Gaziantep Tram)",
+   "konum": [
+    37.0199534,
+    37.3408838
+   ],
+   "resim": "Karatas Centre (Gaziantep Tram). IMG 2304.jpg"
+  },
+  {
+   "q": "Q125340597",
+   "ad": "Karataş Merkez (Gaziantep Tramvayı)",
+   "adEn": "Karatas Centre (Gaziantep Tram)",
+   "konum": [
+    37.0199534,
+    37.3408838
+   ],
+   "resim": "Karatas Centre (Gaziantep Tram). IMG 2310.jpg"
+  },
+  {
+   "q": "Q125340605",
+   "ad": "Rasaf Yolu (Gaziantep Tramvayı)",
+   "adEn": "Rasaf Road (Gaziantep Tram)",
+   "konum": [
+    37.0562653,
+    37.330688
+   ],
+   "resim": "Rasaf Road (Gaziantep Tram).IMG 2157.jpg"
+  },
+  {
+   "q": "Q125340613",
+   "ad": "Şahinbey Parkı (Gaziantep Tramvayı)",
+   "adEn": "Sahinbey Park (Gaziantep Tram)",
+   "konum": [
+    37.0255434,
+    37.3343274
+   ],
+   "resim": "Sahinbey Park (Gaziantep Tram).IMG 2205.jpg"
+  },
+  {
+   "q": "Q125340620",
+   "ad": "Gar (Gaziantep Tramvayı)",
+   "adEn": "Station (Gaziantep Tram)",
+   "konum": [
+    37.0708949,
+    37.3799317
+   ],
+   "resim": "Station (Gaziantep Tram) IMG 2133.jpg"
+  },
+  {
+   "q": "Q125340624",
+   "ad": "Harikalar Diyarı (Gaziantep Tramvayı)",
+   "adEn": "Wonderland (Gaziantep Tram)",
+   "konum": [
+    37.0644826,
+    37.3453785
+   ],
+   "resim": "Wonderland (Gaziantep Tram) IMG 2101.jpg"
+  },
+  {
+   "q": "Q125340633",
+   "ad": "Burç Kavşağı (Gaziantep Tramvayı)",
+   "adEn": "Müzzeyen Erkul Science Centre (Gaziantep Tram)",
+   "konum": [
+    37.027275,
+    37.311528
+   ],
+   "resim": "Burç Intersection (Gaziantep Tram).IMG 2075.jpg"
+  },
+  {
+   "q": "Q125340640",
+   "ad": "Sanko Okulları (Gaziantep Tramvayı)",
+   "adEn": "Sanko Schools (Gaziantep Tram)",
+   "konum": [
+    37.0668299,
+    37.3399859
+   ],
+   "resim": "Sanko Schools (Gaziantep Tram) IMG 2153.jpg"
+  },
+  {
+   "q": "Q125340640",
+   "ad": "Sanko Okulları (Gaziantep Tramvayı)",
+   "adEn": "Sanko Schools (Gaziantep Tram)",
+   "konum": [
+    37.0668299,
+    37.3399859
+   ],
+   "resim": "Sanko Schools (Gaziantep Tram) IMG 2156.jpg"
+  },
+  {
+   "q": "Q125340645",
+   "ad": "Olimpik Havuz (Gaziantep Tramvayı)",
+   "adEn": "Olympic Pool (Gaziantep Tram)",
+   "konum": [
+    37.069431,
+    37.333384
+   ],
+   "resim": "Olimpik Havuz (Gaziantep Tram).IMG 2575.jpg"
+  },
+  {
+   "q": "Q125340653",
+   "ad": "İbrahimli Merkez (Gaziantep Tramvayı)",
+   "adEn": "Ibrahimli Centre (Gaziantep Tram)",
+   "konum": [
+    37.078008,
+    37.3314997
+   ],
+   "resim": "İbrahimli Merkez (Gaziantep Tram).IMG 2592.jpg"
+  },
+  {
+   "q": "Q125340657",
+   "ad": "Güvenevler (Gaziantep Tramvayı)",
+   "adEn": "Güvenevler (Gaziantep Tram)",
+   "konum": [
+    37.089998,
+    37.3380249
+   ],
+   "resim": "Güvenevler (Gaziantep Tram).IMG 2610.jpg"
+  },
+  {
+   "q": "Q125340660",
+   "ad": "Duisburg (Gaziantep Tramvayı)",
+   "adEn": "Duisburg (Gaziantep Tram)",
+   "konum": [
+    37.0852296,
+    37.3354691
+   ],
+   "resim": "Duisburg (Gaziantep Tram).IMG 2609.jpg"
+  },
+  {
+   "q": "Q125340667",
+   "ad": "Adliye (Gaziantep Tramvayı)",
+   "adEn": "Courthouse (Gaziantep Tram)",
+   "konum": [
+    37.085469,
+    37.3507335
+   ],
+   "resim": "Adliye (Gaziantep Tram).IMG 2626.jpg"
+  },
+  {
+   "q": "Q125340671",
+   "ad": "Kolej Vakfı (Gaziantep Tramvayı)",
+   "adEn": "College Foundation (Gaziantep Tram)",
+   "konum": [
+    37.0894305,
+    37.3447106
+   ],
+   "resim": "Kolej Vakfı (Gaziantep Tram).IMG 2620.jpg"
+  },
+  {
+   "q": "Q125340676",
+   "ad": "Ali İhsan Göğüş (Gaziantep Tramvayı)",
+   "adEn": "Ali İhsan Göğüş (Gaziantep Tram)",
+   "konum": [
+    37.0736074,
+    37.3290126
+   ],
+   "resim": "Ali İhsan Göğüş (Gaziantep Tram).IMG 2582.jpg"
+  },
+  {
+   "q": "Q125340730",
+   "ad": "Masal Parkı (Gaziantep Tramvayı)",
+   "adEn": "Fairy Tale Park (Gaziantep Tram)",
+   "konum": [
+    37.064897,
+    37.3550713
+   ],
+   "resim": "Fairy Tale Park (Gaziantep Tram) IMG 2103.jpg"
+  },
+  {
+   "q": "Q125355654",
+   "ad": "İconova",
+   "adEn": "Iconova",
+   "konum": [
+    37.0533159,
+    37.3189279
+   ],
+   "resim": "İconova Skylines Gaziantep. IMG 1334.jpg"
+  },
+  {
+   "q": "Q125355654",
+   "ad": "İconova",
+   "adEn": "Iconova",
+   "konum": [
+    37.0533159,
+    37.3189279
+   ],
+   "resim": "Gaziantepskyline.jpg"
+  },
+  {
+   "q": "Q125355654",
+   "ad": "İconova",
+   "adEn": "Iconova",
+   "konum": [
+    37.0533159,
+    37.3189279
+   ],
+   "resim": "Night view of Iconova.IMG 1095.jpg"
+  },
+  {
+   "q": "Q127633009",
+   "ad": "Ali Nacar Camii",
+   "adEn": "Ali Nacar Mosque",
+   "konum": [
+    37.0676842,
+    37.3812065
+   ],
+   "resim": "Gaziantep Ali Nacar camii 0958.jpg"
+  },
+  {
+   "q": "Q127643411",
+   "ad": "Hacı Nasır Camii",
+   "adEn": "Hacı Nasır Mosque",
+   "konum": [
+    37.0611839,
+    37.3865166
+   ],
+   "resim": "Gaziantep Haci Nasir Camii in 2019 4666.jpg"
+  },
+  {
+   "q": "Q127643449",
+   "ad": "Hacı Veli Camii",
+   "adEn": "Hacı Veli Mosque",
+   "konum": [
+    37.0606346,
+    37.3859863
+   ],
+   "resim": "Gaziantep Hacı Veli Camii 6807.jpg"
+  },
+  {
+   "q": "Q127643515",
+   "ad": "Handan Bey Camii",
+   "adEn": "Handan Bey Mosque",
+   "konum": [
+    37.0648575,
+    37.3822632
+   ],
+   "resim": "Gaziantep Handabey Cami sept 2019 4493.jpg"
+  },
+  {
+   "q": "Q127786804",
+   "ad": "İhsan Bey Camii",
+   "adEn": "İhsan Bey Mosque",
+   "konum": [
+    37.0576973,
+    37.3914375
+   ],
+   "resim": "Gaziantep Ihsan Bey Camii in 2011 1784.jpg"
+  },
+  {
+   "q": "Q127786919",
+   "ad": "Karatarla Camii",
+   "adEn": "Karatarla Mosque",
+   "konum": [
+    37.0618629,
+    37.3859367
+   ],
+   "resim": "Gaziantep Karatarla Camii 4655.jpg"
+  },
+  {
+   "q": "Q127787001",
+   "ad": "Kozluca Camii",
+   "adEn": "Kozluca Mosque",
+   "konum": [
+    37.0607224,
+    37.3890114
+   ],
+   "resim": "Gaziantep Kozluca Camii in 2024 0451.jpg"
+  },
+  {
+   "q": "Q127787907",
+   "ad": "Nuri Mehmet Paşa Camii",
+   "adEn": "Nuri Mehmet Pasha Mosque",
+   "konum": [
+    37.0629349,
+    37.3813477
+   ],
+   "resim": "Gaziantep Nuri Mehmet Paşa Camii exterior in 2014 0904.jpg"
+  },
+  {
+   "q": "Q127787946",
+   "ad": "Ömeriye Camii",
+   "adEn": "Ömeriye Mosque",
+   "konum": [
+    37.0637283,
+    37.3800926
+   ],
+   "resim": "Ömeriye Camii 1616.jpg"
+  },
+  {
+   "q": "Q127788166",
+   "ad": "Şeyh Fethullah Camii",
+   "adEn": "Şeyh Fethullah Mosque",
+   "konum": [
+    37.0593758,
+    37.3911896
+   ],
+   "resim": "Gaziantep Şeyh Fetullah Cami 1811.jpg"
+  },
+  {
+   "q": "Q127788204",
+   "ad": "Tahtani Camii",
+   "adEn": "Tahtani Mosque",
+   "konum": [
+    37.0650558,
+    37.3847351
+   ],
+   "resim": "Gaziantep mosque-Verity Cridland.jpg"
+  },
+  {
+   "q": "Q130683291",
+   "ad": "Kumandan Çeşmesi",
+   "adEn": "Commander Fountain",
+   "konum": [
+    37.0671616,
+    37.3820915
+   ],
+   "resim": "Kumandan Çeşmesi 2026-10-22 14.41.56 1792923455.jpg"
+  },
+  {
+   "q": "Q131390527",
+   "ad": "Hazreti Yuşa Peygamber ve Pirsefa Hazretleri Türbesi",
+   "adEn": "Tomb of Prophet Joshua and Piserfa",
+   "konum": [
+    37.062256,
+    37.387111
+   ],
+   "resim": "Gaziantep Tomb of Prophet Joshua in 2004 8479.jpg"
+  },
+  {
+   "q": "Q131527083",
+   "ad": "Kendirli Kilisesi",
+   "adEn": "Kendirli Church",
+   "konum": [
+    37.0627899,
+    37.3756828
+   ],
+   "resim": "French-Built Church Bullet-Pocked from Independence Era Battles - Gaziantep (Antep) - Turkey (5768446385) (2).jpg"
+  },
+  {
+   "q": "Q131744262",
+   "ad": "Atatürk Anı Müzesi",
+   "adEn": "Atatürk Memorial Museum",
+   "konum": [
+    37.061473464,
+    37.377334495
+   ],
+   "resim": "Gaziantep Atatürk Müzesi 2878.jpg"
+  },
+  {
+   "q": "Q132134281",
+   "ad": "Ağa Camii, Gaziantep",
+   "adEn": "Gaziantep Ağa Mosque",
+   "konum": [
+    37.0589867,
+    37.3887596
+   ],
+   "resim": "Gaziantep Ağa Camii 2273.jpg"
+  }
+ ]
+}
