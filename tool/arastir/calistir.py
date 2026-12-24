@@ -3,7 +3,7 @@ Türkçe Vikipedi maddelerinin metni (hikâyeleri kendi cümlelerimizle uzatmak
 için kaynak). Çıktı: arastir dalında vikipedi_metinleri.json."""
 import json, time, urllib.parse, urllib.request
 
-UA = {"User-Agent": "MOLA-arastirma/1.0 (github.com/meczupsanat/mola)"}
+UA = {"User-Agent": "MOLA-arastirma/1.1 (https://github.com/meczupsanat/mola)"}
 
 
 def al(url):
@@ -34,16 +34,23 @@ for i in range(0, len(qler), 50):
 print("maddesi olan", len(baslik))
 
 cikti = {}
-for q, t in baslik.items():
+ters = {t: q for q, t in baslik.items()}
+basliklar = sorted(ters)
+for i in range(0, len(basliklar), 20):
     p = urllib.parse.urlencode({
         "action": "query", "format": "json", "prop": "extracts",
-        "explaintext": 1, "redirects": 1, "titles": t,
+        "explaintext": 1, "exintro": 1, "exlimit": 20, "redirects": 1,
+        "titles": "|".join(basliklar[i:i + 20]),
     })
     d = al("https://tr.wikipedia.org/w/api.php?" + p)
+    yon = {r["to"]: r["from"] for r in d.get("query", {}).get("redirects", [])}
     for _, sayfa in d.get("query", {}).get("pages", {}).items():
-        metin = sayfa.get("extract") or ""
-        cikti[q] = {"baslik": t, "metin": metin[:8000], "uzunluk": len(metin)}
-    time.sleep(0.3)
+        t = sayfa.get("title", "")
+        q = ters.get(t) or ters.get(yon.get(t, ""))
+        if q:
+            metin = sayfa.get("extract") or ""
+            cikti[q] = {"baslik": t, "metin": metin[:6000], "uzunluk": len(metin)}
+    time.sleep(1.5)
 
 import os
 os.makedirs("tool/arastir/cikti", exist_ok=True)
