@@ -436,3 +436,15 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
 - ✓ Test ödülleri (23): puan_bakiye, 3 deneme ödülü (500/1500/3000), 6 haneli kod; Puanlarım.
 
 - ○ Bağlantı uygulamada açılsın (Müslüm, 24 Aralık: "nihai hedefimiz açısından"): Play Store'a çıkınca Android App Links (site/.well-known/assetlinks.json); uygulaması olmayana rota sayfasında "MOLA'yı indir" düğmesi. Şimdilik sayfa rotayı yalnız okunur gösteriyor (meczupsanat.github.io/mola/r/).
+
+## 6. adım bitti (24 Aralık 2026)
+- ✓ Yönetici kodu (GitHub sırrı YONETICI_KODU; sunucuda yalnız şifreli özeti) ve Gizlilik ekranında "Yönetici kodu" girişi; 5 yanlışta bir saat kilit.
+- ✓ Onay ekranı (yalnız yöneticide): fotoğraflar, sesler, şarkılar, yerel anlatım yerleri; her biri için kontrol listesi.
+- ✓ 26: onaylı bildirim fotoğrafları yer sayfasında ("Gezginlerin fotoğrafları"), gönderene 100 puan.
+- ✓ 14 (sesler): yer sayfasında "Bu yeri kendi sesinle anlat", en çok 2 dk, izin beyanı; onaylı sesler yer sayfasında dinlenir; 100 puan. Mikrofon izni eklendi; kayıt yalnız düğmeyle başlar.
+- ✓ 28: şehir sayfasında "Yerel anlatımlar": yalnız o yerdeyken anlatılır, 3 "Burayı biliyorum" sonrası onaya düşer, 3 şikâyette gizlenir; onayda anlatana 100, doğrulayana 20 puan.
+- ✓ 15: şehir sayfasında "Şehrin şarkısı": mp3/m4a (≤8 MB), özgün ya da anonim eserin kendi seslendirmesi; telif beyanı ve ücretsiz süresiz yayın izni; onayla oylamaya açılır; en çok oy alan şehrin şarkısı; 2 telif bildiriminde gizlenip yeniden onaya düşer; 100 puan. Kendiliğinden çalmaz.
+- ✓ Katkılarım (Puanlarım) ve ilk katkıdan önce bir kez tanıtım.
+- ✓ KVKK metni paylaşımlar, yerel anlatım konumu, ses ve şarkılarla güncellendi; "Verilerimi sil" ses ve şarkı dosyalarını da siler.
+- ○ Avukata okutulacak: şarkı/ses yükleme beyanı ve izin metni, KVKK metni (yayından önce).
+
