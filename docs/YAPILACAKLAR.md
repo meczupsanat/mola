@@ -435,3 +435,4 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
   ○ Tıklanabilir bağlantı için GitHub Pages: Müslüm'e soruldu.
 - ✓ Test ödülleri (23): puan_bakiye, 3 deneme ödülü (500/1500/3000), 6 haneli kod; Puanlarım.
 
+- ○ Bağlantı uygulamada açılsın (Müslüm, 24 Aralık: "nihai hedefimiz açısından"): Play Store'a çıkınca Android App Links (site/.well-known/assetlinks.json); uygulaması olmayana rota sayfasında "MOLA'yı indir" düğmesi. Şimdilik sayfa rotayı yalnız okunur gösteriyor (meczupsanat.github.io/mola/r/).
