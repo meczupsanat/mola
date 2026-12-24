@@ -135,4 +135,21 @@ void main() {
       expect(e.value, matches(RegExp(r'^Q\d+$')), reason: e.key);
     }
   });
+
+  test('Commons thumb sunucusu kabul edilir, izleme parametreleri atılır', () {
+    expect(
+      wikimediaAdresi(
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/A.jpg/960px-A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo',
+      ),
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/A.jpg/960px-A.jpg',
+    );
+    expect(
+      wikimediaAdresi(
+        'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg',
+      ),
+      'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg',
+    );
+    expect(wikimediaAdresi('https://ornek.com/A.jpg'), isNull);
+    expect(wikimediaAdresi('http://upload.wikimedia.org/A.jpg'), isNull);
+  });
 }

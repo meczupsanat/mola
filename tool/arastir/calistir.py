@@ -84,9 +84,6 @@ for i in range(0, len(dosyalar), 20):
         if not devam:
             break
         time.sleep(0.5)
-    if i == 0:
-        os.makedirs("tool/arastir/cikti", exist_ok=True)
-        json.dump({"istek": p, "cevap": d, "sayfalar": sayfalar}, open("tool/arastir/cikti/commons_ornek.json", "w"), ensure_ascii=False, indent=1)
     for sayfa in sayfalar.values():
         ii = (sayfa.get("imageinfo") or [None])[0]
         if not ii:
@@ -96,8 +93,8 @@ for i in range(0, len(dosyalar), 20):
         ek = ii.get("extmetadata", {})
         lisans = htmlsiz(ek.get("LicenseShortName", {}).get("value", ""))
         yazar = htmlsiz(ek.get("Artist", {}).get("value", "")) or htmlsiz(ek.get("Credit", {}).get("value", ""))
-        adres = ii.get("thumburl") or ii.get("url") or ""
-        if lisans and yazar and adres.startswith("https://upload.wikimedia.org/"):
+        adres = (ii.get("thumburl") or ii.get("url") or "").split("?", 1)[0]
+        if lisans and yazar and re.match(r"https://(upload|thumb)\.wikimedia\.org/", adres):
             commons[dosya] = {
                 "adres": adres, "dosya": dosya, "lisans": lisans,
                 "yazar": yazar if len(yazar) <= 60 else yazar[:57] + "…",

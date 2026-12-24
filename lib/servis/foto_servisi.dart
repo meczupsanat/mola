@@ -163,6 +163,19 @@ String? vikiveriDosyasi(Map<String, dynamic>? j, LatLng konum) {
   return dosya is String && dosya.trim().isNotEmpty ? dosya.trim() : null;
 }
 
+/// Commons'ın verdiği fotoğraf adresini temizler: yalnız Wikimedia'nın
+/// kendi resim sunucuları (upload ve thumb) kabul edilir, adresin sonuna
+/// eklenen izleme parametreleri atılır. Commons 2026'da küçük resimleri
+/// upload yerine thumb.wikimedia.org'dan vermeye başladı.
+String? wikimediaAdresi(String adres) {
+  final u = Uri.tryParse(adres);
+  if (u == null || u.scheme != 'https') return null;
+  if (u.host != 'upload.wikimedia.org' && u.host != 'thumb.wikimedia.org') {
+    return null;
+  }
+  return u.replace(query: '').toString().replaceFirst(RegExp(r'\?$'), '');
+}
+
 /// Commons cevabından küçük fotoğrafın adresini, yazarını ve lisansını
 /// çıkarır. Yazar ya da lisans yoksa fotoğraf kullanılmaz.
 MekanFotografi? commonsFotografi(Map<String, dynamic>? j, String dosya) {
@@ -174,10 +187,10 @@ MekanFotografi? commonsFotografi(Map<String, dynamic>? j, String dosya) {
   if (bilgiler is! List || bilgiler.isEmpty) return null;
   final bilgi = bilgiler.first;
   if (bilgi is! Map) return null;
-  final adres = bilgi['thumburl'] ?? bilgi['url'];
-  if (adres is! String || !adres.startsWith('https://upload.wikimedia.org/')) {
-    return null;
-  }
+  final ham = bilgi['thumburl'] ?? bilgi['url'];
+  if (ham is! String) return null;
+  final adres = wikimediaAdresi(ham);
+  if (adres == null) return null;
   final ek = bilgi['extmetadata'];
   if (ek is! Map) return null;
   String? alan(String ad) {
