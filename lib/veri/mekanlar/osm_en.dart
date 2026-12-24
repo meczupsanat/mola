@@ -1138,7 +1138,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330789444': MekanCevirisi(
     ozet: 'A church dating from 1851.',
-    hikaye: 'A church dating from 1851. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'This Greek Orthodox church, known as Panagia Souda, stands at Eğrikapı. It was rebuilt in 1816 and repaired in 1851, 1930 and 1946. It is a masonry building with a tiled roof. It is a registered cultural asset and is still used as a church.',
   ),
   'osm-w330900993': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1158,7 +1158,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330938341': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Yeni Mahalle Mosque. Şeyh Süvar Bey, cavalry chief of Mehmed the Conqueror, built it. It is built of cut stone and brick; its niche is plaster and its pulpit, lectern and ceiling are wooden. Work in 1990-1993 reopened it for worship and gave it its present look.',
   ),
   'osm-w330938448': MekanCevirisi(
     ozet: 'Church.',
@@ -1170,7 +1170,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w331194094': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Aksaray. Kemal Pasha, one of the treasurers of Mehmed the Conqueror\'s time, built it. In 1902 Zeynep Feride Hanım, wife of Hasan Fehmi Pasha, had it repaired. Its walls are masonry and its roof wooden.',
   ),
   'osm-w331196574': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1182,7 +1182,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w331670339': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Bostancıbaşı Ali Ağa or Bostanali Mosque. It stands on Kadırga Limanı Street in Küçükayasofya. Ali Ağa, head of the palace gardeners and guards, built it in 1558 or 1559.',
   ),
   'osm-w331838750': MekanCevirisi(
     ozet: 'Church.',
@@ -1238,7 +1238,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w376849515': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Afet Yolal Mosque. İbrahim Yolal built it in memory of his daughter Afet Yolal, who died young. Architect Vasfi Egeli designed it; work began in 1945 and it opened in 1954.',
   ),
   'osm-w383957511': MekanCevirisi(
     ozet: 'Park.',
@@ -1290,7 +1290,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w463029418': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands at Defterdarburnu, between Ortaköy and Kuruçeşme. Treasurer İbrahim Pasha built it in 1661. It is also called the Defterdarburnu Mosque and the İhmal Pasha Mosque.',
   ),
   'osm-w463423529': MekanCevirisi(
     ozet: 'Park.',
@@ -1330,7 +1330,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w498861682': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'This Greek Orthodox church in Arnavutköy is known as Taxiarchis. The first was built in the 16th century and rebuilt many times; the present building was begun in 1896 and finished in 1899. According to its inscription it was built by Musurus Pasha.',
   ),
   'osm-w498861735': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1386,7 +1386,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w499944896': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is named after Sheikh Ebu\'l-Vefa, Muslihuddin Mustafa. Mehmed the Conqueror built it. It had a major repair in 1757 and was pulled down in the early 20th century to be rebuilt. It has a single minaret with one balcony and a lead-covered dome.',
   ),
   'osm-w499944929': MekanCevirisi(
     ozet: 'The tomb of Mustafa III and his son Selim III beside the Laleli Mosque.',
@@ -1430,7 +1430,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w524726363': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is known as the Zihgiri Kemal Mosque and stands in Çapa. A zihgir is the ring archers wear on the thumb to draw the bowstring; the word zihgiri comes from it. ',
   ),
   'osm-w524939969': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1454,7 +1454,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w526527048': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Emin Sinan, steward of the palace kitchen under Mehmed the Conqueror, built this mosque, which also gave the neighbourhood its name; his tomb is beside it. It fell into ruin and was rebuilt under Abdülhamid II. It has one minaret, a wooden ceiling and a tiled roof.',
   ),
   'osm-w526875901': MekanCevirisi(
     ozet: 'Church.',
@@ -1462,7 +1462,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w526875920': MekanCevirisi(
     ozet: 'Tomb.',
-    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Ayakapı, right beside the Aya gate in the sea walls. According to its inscription, Sekbanbaşı Abdurrahman Ağa died in the fighting in front of the Ayakapı walls during the conquest of Istanbul. Sekbanbaşı was a commander\'s title in the Janissary corps.',
   ),
   'osm-w527404945': MekanCevirisi(
     ozet: 'Historic building.',
@@ -1506,7 +1506,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w534079986': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Emir Buhari, who brought the Naqshbandi order to Istanbul in the 15th century, built it; it was rebuilt in the 19th century. It is one of his three lodges in Istanbul; the others are in Edirnekapı and Malta. It stood abandoned for years until Fatih Municipality restored it in 2008. It is a registered cultural asset.',
   ),
   'osm-w534113499': MekanCevirisi(
     ozet: 'Historic building.',
@@ -1518,7 +1518,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w543479410': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands beside Göztepe railway station. Tütüncü Mehmed Halis Efendi built it in 1902 and it bears his name. Its walls are masonry, its roof wooden and its minaret brick.',
   ),
   'osm-w544512862': MekanCevirisi(
     ozet: 'Grove.',
@@ -1566,7 +1566,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w571702706': MekanCevirisi(
     ozet: 'Tomb.',
-    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Kasımpaşa. Its inscription is on the building, and a drinking-water fountain is set into its front. It is a masonry building faced with brick. It largely keeps its original look and is a registered cultural asset.',
   ),
   'osm-w571713421': MekanCevirisi(
     ozet: 'A historic building dating from 1897.',
@@ -1718,7 +1718,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w738210620': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands on Silahtar Ağa Street in Eyüp; the mosque and its surroundings were a Sünbüli dervish lodge. Şah Sultan, daughter of Selim I, had Mimar Sinan build it in 1533. Sheikh Merkezzade Ahmed Efendi lies in its tomb. It is a rectangular building with stone and brick walls and a hipped roof; its porch has wooden columns.',
   ),
   'osm-w740107550': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1919,7 +1919,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1090586094': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Upper Feneryolu. Hacı Mustafa Efendi, who owned brickworks in Kâğıthane, built it in 1860. Its architect was Vasıf Efendi. Its walls are masonry and its roof wooden.',
   ),
   'osm-w1091782699': MekanCevirisi(
     ozet: 'Fountain.',
