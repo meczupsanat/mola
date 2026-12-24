@@ -294,6 +294,7 @@ Future<void> menuAc(
   VoidCallback? gizlenenlerAc,
   String? sehirAdi,
   VoidCallback? sehirAc,
+  VoidCallback? paylasimlarAc,
   bool takipDuraklatildi = false,
   VoidCallback? takipDegistir,
   VoidCallback? geriDon,
@@ -345,6 +346,25 @@ Future<void> menuAc(
                   Navigator.of(ctx).pop();
                   isaretle();
                   sehirAc();
+                },
+              ),
+            if (paylasimlarAc != null)
+              ListTile(
+                key: const ValueKey('menu-paylasimlar'),
+                leading: const Icon(Icons.forum_outlined),
+                title: Text(
+                  dil('Gezginlerin paylaşımları', 'Explorers\' shares'),
+                ),
+                subtitle: Text(
+                  dil(
+                    'Rotalar, yerel anlatımlar, şehrin şarkısı; oyla ve paylaş',
+                    'Routes, local stories, the city song; vote and share',
+                  ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  isaretle();
+                  paylasimlarAc();
                 },
               ),
             if (listelerimAc != null)
@@ -469,8 +489,8 @@ Future<void> menuAc(
                 title: Text(dil('Yer önerilerini oyla', 'Vote on suggestions')),
                 subtitle: Text(
                   dil(
-                    'Yakındaki kâşiflerin önerdiği yerler',
-                    'Places explorers suggested nearby',
+                    'Eksik yer bildirimlerinde önerilen yerler',
+                    'Places suggested in missing-place reports',
                   ),
                 ),
                 onTap: () {

@@ -691,6 +691,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       gizlenenlerAc: _gizlenenleriGoster,
       sehirAdi: _gecerliSehir.ad,
       sehirAc: () => _sehriGoster(_gecerliSehir),
+      paylasimlarAc: widget.esitleyici?.sunucu == null
+          ? null
+          : () => _sehriGoster(_gecerliSehir, yalnizPaylasimlar: true),
       takipDuraklatildi: _konumKontrol.duraklatildi,
       takipDegistir: _takibiDegistir,
       geriDon: _menuyuAc,
@@ -2519,7 +2522,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   PilotBolge get _gecerliSehir =>
       _gozAtilan ?? bolgeBul(_bolgeler, _merkez) ?? _bolge;
 
-  void _sehriGoster(PilotBolge sehir) {
+  void _sehriGoster(PilotBolge sehir, {bool yalnizPaylasimlar = false}) {
     molaSayfasiAc(
       context,
       MaterialPageRoute<bool>(
@@ -2537,6 +2540,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           cevrimdisi: widget.cevrimdisi,
           sunucu: widget.esitleyici?.sunucu,
           konum: _konum,
+          yalnizPaylasimlar: yalnizPaylasimlar,
           rotayiAl: () {
             if (mounted) _rotamiGoster();
           },

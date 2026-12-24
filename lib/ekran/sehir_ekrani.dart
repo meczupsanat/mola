@@ -67,9 +67,14 @@ class SehirEkrani extends StatelessWidget {
     this.cevrimdisi,
     this.sunucu,
     this.konum,
+    this.yalnizPaylasimlar = false,
   });
 
   final PilotBolge sehir;
+
+  /// Menüdeki "Gezginlerin paylaşımları" satırından açılınca yalnız
+  /// gezgin rotaları, yerel anlatımlar ve şehrin şarkısı görünür.
+  final bool yalnizPaylasimlar;
 
   /// Kullanıcının şu anki konumu; yerel anlatım yeri yalnız yerindeyken
   /// anlatılabilir.
@@ -144,7 +149,14 @@ class SehirEkrani extends StatelessWidget {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return DesenliSayfa(
-      appBar: AppBar(backgroundColor: MolaRenk.zemin, title: Text(sehir.ad)),
+      appBar: AppBar(
+        backgroundColor: MolaRenk.zemin,
+        title: Text(
+          yalnizPaylasimlar
+              ? dil('Gezginlerin paylaşımları', 'Explorers\' shares')
+              : sehir.ad,
+        ),
+      ),
       body: ListenableBuilder(
         listenable: listelerim,
         builder: (context, _) {
@@ -161,93 +173,108 @@ class SehirEkrani extends StatelessWidget {
               32 + MediaQuery.viewPaddingOf(context).bottom,
             ),
             children: [
-              Text(
-                buyukHarf(sehir.aciklamaYazisi),
-                style: const TextStyle(
-                  color: MolaRenk.altin,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.4,
-                  fontSize: 12,
-                ),
-              ),
-              if (sehir.tanitimYazisi case final t?) ...[
-                const SizedBox(height: 8),
-                Text(t, style: yazi.bodyLarge),
-              ],
-              const SizedBox(height: 20),
-              _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
-              if (cevrimdisi case final c?) ...[
-                const SizedBox(height: 12),
-                _CevrimdisiKarti(
-                  sehir: sehir,
-                  yerler: [for (final m in mekanlar) m.konum],
-                  cevrimdisi: c,
-                ),
-              ],
-              const SizedBox(height: 24),
-              if (rotalar.isNotEmpty) ...[
-                Text(
-                  dil('MOLA\'nın rotaları', 'MOLA routes'),
-                  style: yazi.titleLarge,
-                ),
-                const SizedBox(height: 10),
-                for (final r in rotalar)
-                  if ([for (final id in r.duraklar) ?_bul(id)]
-                      case final duraklar when duraklar.length >= 2)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _RotaKutusu(
-                        rota: r,
-                        duraklar: duraklar,
-                        ugranan: ugranan,
-                        al: () => _al(context, duraklar),
-                      ),
-                    ),
-                const SizedBox(height: 12),
-              ],
-              if ([for (final id in listelerim.gunluk) ?_bul(id)]
-                  case final gunluk) ...[
-                Text(
-                  dil('Şehir defterim', 'My city notebook'),
-                  style: yazi.titleLarge,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  defterOzeti(
-                    toplam: mekanlar.length,
-                    gezilen: gunluk.length,
-                    dinlenen: [
-                      for (final m in gunluk)
-                        if (listelerim.yerindeDinlendiMi(m.id)) m,
-                    ].length,
-                  ),
-                  key: const ValueKey('defter-ozeti'),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 2),
+              if (yalnizPaylasimlar) ...[
                 Text(
                   dil(
-                    'Yalnız bu telefonda tutulur.',
-                    'Kept only on this phone.',
+                    '${sehir.ad}: gezginlerin rotaları, yerel anlatımları ve '
+                        'şehrin şarkısı. Oylamak ve paylaşmak burada.',
+                    '${sehir.ad}: explorers\' routes, local stories and the '
+                        'city song. Vote and share here.',
                   ),
-                  style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+                  style: yazi.bodyLarge,
                 ),
-                const SizedBox(height: 8),
-                if (gunluk.isNotEmpty)
-                  for (final sayfa in semtSayfalari(
-                    yerler: mekanlar,
-                    ugrama: listelerim.ugramaZamani,
-                    ugrandiMi: listelerim.ugradiMi,
-                  ))
-                    _SemtSayfasiKutusu(
-                      sayfa: sayfa,
-                      zaman: listelerim.ugramaZamani,
-                      dinlendi: listelerim.yerindeDinlendiMi,
-                    ),
+                const SizedBox(height: 16),
+              ] else ...[
+                Text(
+                  buyukHarf(sehir.aciklamaYazisi),
+                  style: const TextStyle(
+                    color: MolaRenk.altin,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.4,
+                    fontSize: 12,
+                  ),
+                ),
+                if (sehir.tanitimYazisi case final t?) ...[
+                  const SizedBox(height: 8),
+                  Text(t, style: yazi.bodyLarge),
+                ],
+                const SizedBox(height: 20),
+                _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
+                if (cevrimdisi case final c?) ...[
+                  const SizedBox(height: 12),
+                  _CevrimdisiKarti(
+                    sehir: sehir,
+                    yerler: [for (final m in mekanlar) m.konum],
+                    cevrimdisi: c,
+                  ),
+                ],
                 const SizedBox(height: 24),
+                if (rotalar.isNotEmpty) ...[
+                  Text(
+                    dil('MOLA\'nın rotaları', 'MOLA routes'),
+                    style: yazi.titleLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  for (final r in rotalar)
+                    if ([for (final id in r.duraklar) ?_bul(id)]
+                        case final duraklar when duraklar.length >= 2)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _RotaKutusu(
+                          rota: r,
+                          duraklar: duraklar,
+                          ugranan: ugranan,
+                          al: () => _al(context, duraklar),
+                        ),
+                      ),
+                  const SizedBox(height: 12),
+                ],
+                if ([for (final id in listelerim.gunluk) ?_bul(id)]
+                    case final gunluk) ...[
+                  Text(
+                    dil('Şehir defterim', 'My city notebook'),
+                    style: yazi.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    defterOzeti(
+                      toplam: mekanlar.length,
+                      gezilen: gunluk.length,
+                      dinlenen: [
+                        for (final m in gunluk)
+                          if (listelerim.yerindeDinlendiMi(m.id)) m,
+                      ].length,
+                    ),
+                    key: const ValueKey('defter-ozeti'),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    dil(
+                      'Yalnız bu telefonda tutulur.',
+                      'Kept only on this phone.',
+                    ),
+                    style: yazi.bodySmall?.copyWith(
+                      color: MolaRenk.metinIkincil,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  if (gunluk.isNotEmpty)
+                    for (final sayfa in semtSayfalari(
+                      yerler: mekanlar,
+                      ugrama: listelerim.ugramaZamani,
+                      ugrandiMi: listelerim.ugradiMi,
+                    ))
+                      _SemtSayfasiKutusu(
+                        sayfa: sayfa,
+                        zaman: listelerim.ugramaZamani,
+                        dinlendi: listelerim.yerindeDinlendiMi,
+                      ),
+                  const SizedBox(height: 24),
+                ],
+                _RahatlikKarti(sehir: sehir, mekanlar: mekanlar),
+                const SizedBox(height: 12),
               ],
-              _RahatlikKarti(sehir: sehir, mekanlar: mekanlar),
-              const SizedBox(height: 12),
               if (sunucu case final sv?)
                 _GezginRotalari(
                   sehir: sehir,

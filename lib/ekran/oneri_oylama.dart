@@ -104,8 +104,18 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
           else if (l.isEmpty)
             Text(
               dil(
-                'Yakınında oylanacak öneri yok.',
-                'There are no suggestions to vote on near you.',
+                'Yakınında oylanacak öneri yok.\n\n'
+                    'Biri menüdeki "Eksik yer bildir" ile haritada olmayan '
+                    'bir yeri önerdiğinde, o yer burada çıkar. Yakındaki '
+                    'kâşifler "Olmalı" ya da "Olmamalı" diye oylar; '
+                    'yeterli oy alan öneri MOLA ekibine incelemeye gider.\n\n'
+                    'Gezgin rotaları, yerel anlatımlar ve şehrin şarkısı için '
+                    'menüdeki "Gezginlerin paylaşımları"na bak.',
+                'There are no suggestions to vote on near you.\n\n'
+                    'When someone suggests a missing place with "Report a '
+                    'missing place", it appears here for nearby explorers to '
+                    'vote on.\n\nFor explorers\' routes, local stories and '
+                    'the city song, see "Explorers\' shares" in the menu.',
               ),
               style: yazi.bodyMedium,
             )
