@@ -388,3 +388,14 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
 Altın işaret, konum kutusu, puslu harita, kasma, arka planda dinleme,
 fotoğraflı pinler ve gruplar, küçük pencere, ızgara, renkler, tanıtım,
 yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listesi.
+
+## 1. adım bitti (24 Aralık 14.20)
+- ✓ Tahmini 09.30–17.30 saati kalktı. Saati kaynağında bulunamayan kapılı yerde
+  (müze, sahne, çarşı, işletme, atölye) panelde "Saat bilgisi henüz yok. Gidersen
+  kapıdaki saatleri bize bildir." yazar; bu yerler "şimdi açık" önerilerine girmez
+  (haritada durur). Şu an yaklaşık 74 yer: 28 müze, 26 sahne, 10 işletme, 8 çarşı,
+  2 atölye. Saatleri Google ve resmî kaynaklardan aranacak (2. adım).
+- ✓ Hikâyesi olmayan 29 çay bahçesi haritadan çıktı; OSM aktarımı çay bahçesini
+  artık kendiliğinden almıyor. Belediye sosyal tesisleri, Beltur, Tahmis Kahvesi ve
+  Kurukahveci Mehmet Efendi kaldı.
+

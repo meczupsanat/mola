@@ -618,18 +618,15 @@ class ZiyaretBilgisi extends StatelessWidget {
             ),
           ),
         if (saatler?.notYazisi case final n?) satir(Icons.info_outline, n),
-        if (durum != null && saatler != null && saatler.tahmini)
+        if (mekan.saatBilgisiYok)
           satir(
             Icons.help_outline,
             dil(
-              'Tahmini saat (standart kurum saati); gerçek saat henüz bulunamadı.',
-              'Estimated hours (standard opening hours); real hours not found yet.',
+              'Saat bilgisi henüz yok. Gidersen kapıdaki saatleri bize bildir.',
+              'No opening hours yet. If you go, please tell us the hours on the door.',
             ),
           ),
-        if (durum != null &&
-            saatler != null &&
-            !saatler.herZaman &&
-            !saatler.tahmini)
+        if (durum != null && saatler != null && !saatler.herZaman)
           satir(
             Icons.verified_outlined,
             dil(

@@ -84,7 +84,9 @@ def sinif(t):
     a, h, to, le, sh = t.get("amenity"), t.get("historic"), t.get("tourism"), t.get("leisure"), t.get("shop")
     ad = t.get("name", "")
     if a in ("restaurant", "cafe", "fast_food", "ice_cream", "pub", "bar") or sh in ("pastry", "confectionery", "bakery", "coffee", "tea", "spices", "deli"):
-        if re.search(r"sosyal tesis|beltur|çay bahçesi", ad, re.I):
+        # Çay bahçesi kendiliğinden girmez; Kültür Kriteri'ne uyan (eski,
+        # hikâyesi olan) yer elle eklenir (Müslüm, 24 Aralık 2026).
+        if re.search(r"sosyal tesis|beltur", ad, re.I):
             return ("molaNoktasi", "sosyal tesis", "yemek")
         tr = "pastane" if sh in ("pastry", "confectionery", "bakery") else "kafe" if a in ("cafe", "ice_cream") or sh in ("coffee", "tea") else "lokanta"
         return ("molaNoktasi", tr, "yemek")

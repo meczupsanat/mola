@@ -1,9 +1,9 @@
 import '../model/calisma_saatleri.dart';
 
 // Yerlerin çalışma saatleri, her biri kendi resmî kaynağından.
-// Kaynağında saat bulunamayan yer buraya girmez. Müze ve kültür merkezi
-// gibi resmî yerlere uygulama standart kurum saatini "tahmini" diye
-// gösterir; öbür yerler saati bilinmeden önerilmez. Kaynak yalnız
+// Kaynağında saat bulunamayan yer buraya girmez; o yerde saat uydurulmaz,
+// panelde "saat bilgisi yok, gidersen bildir" yazar ve kapısı olan yer
+// saati bilinmeden önerilmez (Müslüm, 24 Aralık 2026). Kaynak yalnız
 // kış saatini veriyorsa yaz aylarında da "doğrulanmadı" denir.
 
 const _tarih = '17 Aralık 2026';
@@ -824,12 +824,6 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: _osm,
     dogrulandi: _tarih22,
   ),
-  // Kale Cafe Çay Bahçesi: her gün 06.00-01.00.
-  'osm-n7537267797': CalismaSaatleri(
-    kis: herGun([Aralik.saat('06:00', '01:00')]),
-    kaynak: _osm,
-    dogrulandi: _tarih22,
-  ),
   // Beltur Restaurant: her gün 12.00-22.00.
   'osm-w880806758': CalismaSaatleri(
     kis: herGun([Aralik.saat('12:00', '22:00')]),
@@ -874,12 +868,6 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       5: [Aralik.saat('06:30', '00:00')],
       6: [Aralik.saat('06:30', '00:00')],
     },
-    kaynak: _google,
-    dogrulandi: _tarih22,
-  ),
-  // Moda Aile Çay Bahçesi: her gün 07.00-24.00.
-  'osm-n14321353493': CalismaSaatleri(
-    kis: herGun([Aralik.saat('07:00', '00:00')]),
     kaynak: _google,
     dogrulandi: _tarih22,
   ),
@@ -1032,12 +1020,6 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // Türkan Saylan Sosyal Tesisi: salı-pazar 09.00-22.00, pazartesi kapalı.
   'osm-w708288298': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:00', '22:00')], kapaliGunler: {1}),
-    kaynak: _googleHaritalar,
-    dogrulandi: _tarih23,
-  ),
-  // Firuzağa Camii Çay Bahçesi: her gün 07.00-24.00.
-  'osm-n13612631604': CalismaSaatleri(
-    kis: herGun([Aralik.saat('07:00', '00:00')]),
     kaynak: _googleHaritalar,
     dogrulandi: _tarih23,
   ),

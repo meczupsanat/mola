@@ -67,27 +67,20 @@ void main() {
     }
   });
 
-  test(
-    'kapılı yer saatsiz önerilmez, resmî yer ve MOLA noktası tahmini saat alır',
-    () {
-      // Salı öğlen, Türkiye saati 12:00.
-      final ogle = DateTime.utc(2026, 12, 22, 9);
-      final gece = DateTime.utc(2026, 12, 22, 20);
-      for (final m in pilotMekanlar) {
-        if (m.kapali) continue;
-        final kayitli = calismaSaatleri.containsKey(m.id);
-        final tahminiAlir = m.tur.resmiMi || m.tur == MekanTuru.molaNoktasi;
-        if (tahminiAlir && !kayitli) {
-          expect(m.saatler?.tahmini, isTrue, reason: m.id);
-          expect(m.onerilirMi(ogle), isTrue, reason: m.id);
-          expect(m.onerilirMi(gece), isFalse, reason: m.id);
-        } else if (m.tur.kapisiVarMi && !kayitli) {
-          expect(m.saatler, isNull, reason: m.id);
-          expect(m.onerilirMi(ogle), isFalse, reason: m.id);
-        } else if (!m.tur.kapisiVarMi && !kayitli) {
-          expect(m.onerilirMi(ogle), isTrue, reason: m.id);
-        }
+  test('saati bilinmeyen yere saat uydurulmaz; kapılı yer önerilmez ve bildir notu alır', () {
+    // Salı öğlen, Türkiye saati 12:00.
+    final ogle = DateTime.utc(2026, 12, 22, 9);
+    for (final m in pilotMekanlar) {
+      if (m.kapali) continue;
+      final kayitli = calismaSaatleri.containsKey(m.id);
+      if (!kayitli) expect(m.saatler, isNull, reason: m.id);
+      if (m.tur.kapisiVarMi && !kayitli) {
+        expect(m.saatBilgisiYok, isTrue, reason: m.id);
+        expect(m.onerilirMi(ogle), isFalse, reason: m.id);
+      } else if (!m.tur.kapisiVarMi && !kayitli) {
+        expect(m.saatBilgisiYok, isFalse, reason: m.id);
+        expect(m.onerilirMi(ogle), isTrue, reason: m.id);
       }
-    },
-  );
+    }
+  });
 }

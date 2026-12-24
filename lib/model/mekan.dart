@@ -41,7 +41,7 @@ enum MekanTuru {
       this == molaNoktasi ||
       this == zanaatAtolyesi;
 
-  /// Saati bulunamazsa standart kurum saati verilen resmî türler.
+  /// Resmî kurum türleri (müze, sahne).
   bool get resmiMi => this == muze || this == sanatSahne;
 
   /// Hava kötüyken içine girilip korunulabilen türler.
@@ -220,14 +220,15 @@ class Mekan {
   bool get erisimBiliniyor =>
       erisilebilirlik != null || osmTekerlekli.containsKey(id);
 
-  /// Çalışma saatleri: kaynağından bulunduysa o; bulunamayan resmî yerde
-  /// (müze, kültür merkezi) ve MOLA noktasında standart tahmini saat
-  /// (09.30–17.30); öbür yerlerde boş.
-  CalismaSaatleri? get saatler =>
-      calismaSaatleri[id] ??
-      ((tur.resmiMi || tur == MekanTuru.molaNoktasi) && !kapali
-          ? const CalismaSaatleri.tahmini()
-          : null);
+  /// Çalışma saatleri: yalnız kaynağından bulunduysa. Bulunamayan yerde
+  /// saat uydurulmaz; yer panelinde "saat bilgisi yok, gidersen bildir"
+  /// notu çıkar (Müslüm, 24 Aralık 2026).
+  CalismaSaatleri? get saatler => calismaSaatleri[id];
+
+  /// Saati bilinmeyen, kapısı olan ve kapalı olmayan yer: panelde
+  /// "gidersen bize bildir" notu gösterilir.
+  bool get saatBilgisiYok =>
+      !kapali && tur.kapisiVarMi && !calismaSaatleri.containsKey(id);
 
   /// O an gidilip gezilebilir mi: kapalı değil ve saati biliniyorsa
   /// açık, kapanışa da en az yarım saat var. Kapısı olan yer (müze, sahne,

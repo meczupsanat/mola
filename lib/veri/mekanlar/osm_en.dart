@@ -3194,26 +3194,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-n9473453941': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n11112893749': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w1158599759': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w1152881820': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n6641239222': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-w235683640': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
     hikaye: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
@@ -3226,85 +3206,9 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Beltur\'s restaurant in a historic pavilion in Emirgan Grove; affordable and municipally inspected.',
     hikaye: 'Beltur\'s restaurant in a historic pavilion in Emirgan Grove; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-w1132669063': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-n4494008806': MekanCevirisi(
     ozet: 'Beltur\'s restaurant in a historic pavilion in Emirgan Grove; affordable and municipally inspected.',
     hikaye: 'Beltur\'s restaurant in a historic pavilion in Emirgan Grove; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n5099040173': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n13612631604': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w1035971733': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n12040730668': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n4335689789': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n4864995845': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n12331417678': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n5113557371': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n14278342718': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n7537267797': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n13695888967': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n14321353493': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n6307790685': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n5270794516': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n5667684511': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n7889339036': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n4432304590': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n10159083732': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-n14078946401': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
@@ -3314,21 +3218,9 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
     hikaye: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-n5094976121': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n9473460020': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-w880806758': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
     hikaye: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w1433423400': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-n11494512685': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
@@ -3353,14 +3245,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-w1293290897': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
     hikaye: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n4511977590': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-n13252997753': MekanCevirisi(
-    ozet: 'A tea garden; an open-air place to rest.',
-    hikaye: 'A tea garden; an open-air place to rest. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-n2447596593': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',

@@ -153,8 +153,7 @@ const Map<String, String> arapcaMetinler = {
   'Uğradın': 'زرته',
   'Uğradım': 'كنت هنا',
   'Gitmek istemiyorum': 'لا أريد الذهاب',
-  'Tahmini saat (standart kurum saati); gerçek saat henüz bulunamadı.':
-      'ساعات تقديرية (ساعات العمل المعتادة)؛ لم تُعثر بعد على الساعات الفعلية.',
+  'Saat bilgisi henüz yok. Gidersen kapıdaki saatleri bize bildir.': 'لا تتوفر ساعات العمل بعد. إذا زرت المكان، أخبرنا بالساعات المكتوبة على الباب.',
   'Açılış saatleri henüz doğrulanmadı.': 'لم يُتحقق بعد من ساعات العمل.',
   'Ücret ve erişim bilgisi henüz doğrulanmadı.':
       'لم يُتحقق بعد من الرسوم ومعلومات الوصول.',
