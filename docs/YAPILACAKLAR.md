@@ -38,7 +38,7 @@ B. Benim yapabileceklerim (veri işleri):
 4. ◐ Kalan müze saat ve ücretleri (24 Aralık: Eski Şark Eserleri Müzesi Temmuz
    2026'da yeniden açılmış; hikâyesi ve Arkeoloji Müzeleri saatleri eklendi): köşkler, üniversite müzeleri, Gaziantep
    belediye müzelerinin ücretleri; Zeugma'nın çelişen saatleri
-5. ◐ Hikâyesi kısa kalan ~500 yer (24 Aralık: Eğri Kemer, Mazul Kemer, III. Mustafa
+5. ◐ Hikâyesi kısa kalan yerler (24 Aralık akşam: uzun hikâyesi olmayan 162 yerin 82'sinin Türkçe Vikipedi maddesi vardı; 72'si Vikipedi'den kendi cümlelerimizle yazıldı. Maddesi başka yapıyı anlatan 8 yer atlandı: Aziz Yahya Kilisesi, Kemankeş Karamustafa Paşa, Khalkedon Kilisesi, Hz. Kab, Aya Nikola Ayazması, Fenai Ali Efendi, Ertuğrul Tekke, Üçler Mescidi; ayrıca Yakup Kethüda ve Cezayirli Gazi Hasan Paşa çeşmeleri. Kalan ~80 yerin maddesi yok; Kültür Envanteri ve vakıf kayıtlarıyla sürecek.) Önceki not: ~500 yer (24 Aralık: Eğri Kemer, Mazul Kemer, III. Mustafa
    Türbesi, II. Selim Türbesi, Ayvansaray Aya Dimitri, Balat Panagia Paramythia,
    Edirnekapı Aya Yorgi yazıldı; Galata Kulesi'nin özetindeki yanlış "Mimarı: Köksal Anadol"
    düzeltildi; kalan 490'ın 92'sinin Vikipedi maddesi var) (çoğu çay bahçesi, park, sosyal tesis) ve
