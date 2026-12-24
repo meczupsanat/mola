@@ -1923,11 +1923,11 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1091782699': MekanCevirisi(
     ozet: 'Fountain.',
-    hikaye: 'Fountain. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Halid Ağa, chief of the palace harem eunuchs, built this Baroque fountain in Osmanağa in 1794 or 1795. It was repaired once in 1838-39 and once in 1868-69. Its front has three carved panels and taps separated by two pilasters, with a cornice running at the level of their capitals.',
   ),
   'osm-w1093125525': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands opposite Feneryolu railway station. In 1943 Zeynep Güzide Belerman and her husband Recai Bey pulled down their wooden house and built this mosque in its place, in memory of their son Yahya, who died young. Vasfi Egeli, chief architect of the Istanbul foundations, designed it, with help from benefactors. Finished in 1945, it opened in 1946 as the Recai Yahya Mosque.',
   ),
   'osm-w1096889355': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1987,7 +1987,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1154367786': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'This Armenian church in Eyüp stood in the area in the 18th century; it was destroyed in 1766 and reopened in 1800. It was rebuilt in 1832 and renewed in 1851. After its last restoration it was reopened in 2000 by Armenian Patriarch Mesrob II of Istanbul.',
   ),
   'osm-w1156290681': MekanCevirisi(
     ozet: 'Historic building.',
@@ -2011,7 +2011,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1184472253': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'On the Bosphorus shore at Çengelköy, it is one of the classic wooden waterside mansions left from the Ottoman period. It follows the traditional plan of an oval central hall opening onto eight small rooms. Grand Vizier Koca Yusuf Pasha bought it; from his wife Hanife Hanım it passed to their daughter Emine Hanım and then to her son Hamdi Pasha. Hamdi Pasha sold it to Esad Muhlis Pasha, father of Sadullah Pasha, whose name it bears.',
   ),
   'osm-w1186191832': MekanCevirisi(
     ozet: 'Park.',
@@ -2035,11 +2035,11 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1198136928': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands opposite the Gül Mosque, beside the Adile Sultan school. According to its inscription it bears the name of İhramcı Mehmed Sadık Efendi because he had it repaired; its first inscription is lost. Its inscription quotes a saying of the Prophet: "The best wealth is that spent in the way of God." It no longer runs.',
   ),
   'osm-w1198409150': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands on Nalıncı Kasım Lane in Cibali, after which it is named. It leans against the outer wall of the former Cibali Tobacco Factory, now Kadir Has University. It is neglected and dry; its basin has sunk below the road and its inscription is lost.',
   ),
   'osm-w1202927901': MekanCevirisi(
     ozet: 'Historic building.',
@@ -2059,7 +2059,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1204730276': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Ahmed Ağa Fountain and stands in front of the police station in Çengelköy. Serkavas Ahmed Ağa built it in the Tanzimat period. It is a column fountain with a top shaped like a cabbage. Pavement works in 2018 buried most of it, but it was raised to street level and restored. It still runs.',
   ),
   'osm-w1204746532': MekanCevirisi(
     ozet: 'Historic building.',
@@ -2067,15 +2067,15 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1206724765': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is set into the wall of the Ramazan Efendi Mosque on Kocamustafapaşa square. According to its inscription Çavuşzade Ahmed Efendi built it, though the inscription is no longer in place. It has a single cup niche; its basin has sunk below the road. It is neglected and dry.',
   ),
   'osm-w1209127312': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Because it is near the Fatma Sultan Mosque and the neighbourhood was once called Fatma Sultan, it is also known as the Fatma Sultan Fountain. According to its inscription a benefactor named Hasan Ağa built it. Its basin has sunk below the road and it no longer runs.',
   ),
   'osm-w1209175967': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Topkapı. With no inscription its date is unknown; its style suggests the 16th century. Land records name Süleyman the Magnificent as its builder. It is of cut limestone with a marble panel and basin. Fatih Municipality restored it in 2021, and it runs.',
   ),
   'osm-w1209843521': MekanCevirisi(
     ozet: 'Museum.',
@@ -2087,7 +2087,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1212120863': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Marble Fountain. Ahmed Kemali Efendi, chief judge of Rumelia, the sultan\'s head imam and also a composer, built this fountain in Sarıyer in 1812.',
   ),
   'osm-w1212123798': MekanCevirisi(
     ozet: 'Historic building.',
@@ -2196,7 +2196,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1322881661': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands below the Cerrah Mehmed Pasha Mosque in Cerrahpaşa, on the sea side. Kürkçübaşı Ahmed Bey built it. The original building had been completely destroyed; the General Directorate of Foundations rebuilt it in a project begun in 2012, and it opened in 2018. The Cerrahpaşa Camii Street fountain stands opposite.',
   ),
   'osm-w1323107762': MekanCevirisi(
     ozet: 'Mosque.',
@@ -2204,7 +2204,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1324981833': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Çakmakçılar or Saka Çeşmesi Mosque and stands on Çakmakçılar Slope in Taya Hatun. Sultan Mustafa III built it over the Saka Fountain; it was finished in 1761. It was repaired in 1954.',
   ),
   'osm-w1331301709': MekanCevirisi(
     ozet: 'Park.',
@@ -2264,7 +2264,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1365047639': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Şamlar, Başakşehir. It was built in 1839 of cut stone with a tiled roof. Its original minaret was pulled down in 1995 and replaced with a concrete one, which is still in use.',
   ),
   'osm-w1375097697': MekanCevirisi(
     ozet: 'Historic building.',
@@ -2296,7 +2296,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1379168992': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Küçükayasofya. Kâtip Sinan built it in the 15th century. It was a masonry building with a wooden roof; today only its foundations remain. Kâtip Sinan\'s grave lies among them.',
   ),
   'osm-w1391771657': MekanCevirisi(
     ozet: 'Park.',
@@ -2564,7 +2564,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1272099585': MekanCevirisi(
     ozet: 'Park.',
-    hikaye: 'Park. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is a city park in Şehitkamil, built on the site of the old Kamil Ocak Stadium, demolished in 2018. Its 143,000 square metres include a 2,800-metre walking path, a reading café, a café, a craft bazaar and a small mosque; plans announced 95,000 flowers and 676 trees aged 15 to 600 years.',
   ),
   'osm-w1274399380': MekanCevirisi(
     ozet: 'Museum.',
