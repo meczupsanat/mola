@@ -526,7 +526,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w112174257': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It was built by İshak Pasha, one of Mehmed the Conqueror\'s grand viziers. With no inscription, its date is unknown; since the pasha died in 1483, it must be earlier. It is built entirely of rubble stone. It lay in ruins for a long time and reopened after repairs in 1951. Its courtyard has a graveyard, a water tower, a well and an ablution fountain. The bath opposite, also built by İshak Pasha, is now a ruin.',
   ),
   'osm-w112174316': MekanCevirisi(
     ozet: 'Mosque.',
@@ -906,7 +906,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w309046220': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Hacı İlyas Ağa, artillery chief of Mehmed the Conqueror, built it as a small prayer house. Under Süleyman II a man called Yatağani Dede built a fountain nearby and, when he died, was buried in its graveyard; the mosque is named after him too. A pulpit was added in 1598, making it a mosque. İlyas Ağa\'s grave lies to its right and Yatağan Dede\'s beside the minaret. An old, half-dried plane tree stands in the courtyard. The front was altered later; the side and prayer walls are original stone.',
   ),
   'osm-w309046224': MekanCevirisi(
     ozet: 'Church.',
@@ -1062,7 +1062,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330346061': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'In the 15th century Hacı Hasan Ağa, sword-bearer to Çandarlı Halil Pasha, built it over an old cellar. A fire on 3 June 1912 left it unusable; after standing ruined for a while it was repaired by local people. Its wooden porch was replaced with a concrete one in 1962. It is a small building with rubble-stone walls and brick arches; its minaret has alternating courses of stone and brick. It stands on Nakilbent Street, one of the quiet lanes of Küçükayasofya.',
   ),
   'osm-w330346210': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1098,11 +1098,11 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330650398': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Its first founder was Cerrah İshak Efendi, a surgeon in the time of Mehmed the Conqueror; it was later renewed by Yusuf Sinanüddin Efendi. When it fell into ruin in the 1950s, local people rebuilt it with its minaret; most of its original look was lost, and the minaret is now concrete. A grave at its corner is marked "Cerrah İshak Efendi" in Latin letters. Opposite stand the Kazgani Sadi primary school and its fountain.',
   ),
   'osm-w330653214': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Bezmialem Valide Sultan, mother of Sultan Abdülmecid, had it built in 1843. Today it sits between two hospitals, Çapa Medical School and Vakıf Gureba. It is a rectangular masonry building with a minaret of white limestone and a stone gateway about four metres high on the street. In the 2007 restoration it was painted pink and reopened for worship.',
   ),
   'osm-w330653600': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1282,7 +1282,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w444944499': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Abdurrahman Ağa, sword-bearer to Sultan Mustafa III, built it; work began in 1765 and it opened in 1766. When it decayed, Mahmud II had it repaired in 1832; it was repaired again in 1995. A dervish lodge was added later. It is also called the Paşalimanı Mosque. Until 2008 the area was the Hacı Hesna Hatun neighbourhood. The General Directorate of Foundations began a new restoration in 2016.',
   ),
   'osm-w457941709': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1434,7 +1434,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w524939969': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Its founder was Akbaba Mehmed Efendi, who took part in the conquest of Istanbul with Mehmed II. It is also known as the Fenai Mosque, after Sheikh Mehmed Fenai, a Halveti dervish buried nearby. Grand Vizier Seyyid Hasan Pasha, who died in 1748, added its pulpit. The mosque burned down completely in 1918 and stood as an empty plot for many years. In 1987 the children of Hacı Zekeriya Aytek and his wife Bahriye began rebuilding it as their parents wished; the new twelve-sided domed mosque designed by Kenan İslamoğulları opened in July 2009.',
   ),
   'osm-w525963959': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1767,7 +1767,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w882196032': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Ferik Feridun Pasha, son of the former governor İbrahim Sarım Bey, built it; work began in 1910 and ended on 27 July 1912. It is also called the Civan Feridun Pasha Mosque. It is a small eight-sided building with windows on every face; its roof and pulpit are wooden. The mansion to its right was endowed for the imam and muezzin and in the 1953-54 school year served as Koşuyolu Primary School.',
   ),
   'osm-w883967369': MekanCevirisi(
     ozet: 'Grove.',
@@ -1827,7 +1827,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w936646276': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Pervane Mehmed Efendi, head cook of Sultan Mehmed IV, built it; work began in 1650 and ended in 1652. A graveyard and a school were added later. It fell into ruin and went out of use in 1935; Yıldız Technical University rebuilt it in 1993. Today it is a small mosque squeezed between apartment blocks. Until 2008 the area was called Aşçıbaşı, after the mosque.',
   ),
   'osm-w967221755': MekanCevirisi(
     ozet: 'Park.',
@@ -1835,7 +1835,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w969327995': MekanCevirisi(
     ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in the fourth courtyard of Topkapı Palace, beside the Holy Relics section. Sultan Murad IV built it after his victory at Yerevan (Revan) in 1635; the architect was Kasım Ağa. Because the sultans\' turbans were kept here it was also called the Turban Room. The eight-sided pavilion was designed with light in mind: fine stained glass in the upper windows, mother-of-pearl inlay on the shutters, gilding in the dome and ceiling decoration painted on leather.',
   ),
   'osm-w969480621': MekanCevirisi(
     ozet: 'The first aqueduct of the Halkalı water system, with two tiers and 20 arches.',
@@ -2160,7 +2160,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1301847586': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Its founder was Silahşor Mehmed Bey, who is buried beside it; it is also called the Sürahi Mosque. Its exact date is unknown; sources such as the Sicill-i Osmani place it between 1453 and 1465. The Zal Mahmud Pasha Mosque opposite was built in 1551. Its walls alternate courses of cut stone and brick. Its pavilion-style minaret, a type seen mostly in Gaziantep and Kahramanmaraş, makes it stand out in Istanbul.',
   ),
   'osm-w1305531124': MekanCevirisi(
     ozet: 'Synagogue.',
@@ -2284,7 +2284,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w1377852887': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also known as the Seyyid Hasan Mosque. According to the Hadikatü\'l-Cevami its founder was Hacı Seyyid Hasan Ağa, artillery chief of Mehmed the Conqueror, buried in a mansion next to it, but the mansion has not survived. The mosque burned down completely in the great fire of 1918. Today only its foundations can be seen at the corner of Cankurtaran Street and Bayram Fırını Lane.',
   ),
   'osm-w1377881422': MekanCevirisi(
     ozet: 'Mosque.',

@@ -1630,8 +1630,8 @@ final List<Mekan> gaziantepEkleri = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(37.0619621, 37.3870964),
     ozet: 'Kalenin çevresindeki tarihî hanlardan; onarımlardan sonra hâlâ ayakta.',
-    hikaye: 'Anadolu Ajansı\'nın Gaziantep hanları haberinde Tütün Hanı, onarımlardan sonra hâlâ ayakta duran hanlar arasında sayılır. Bu hanların çoğu güvenlik için Gaziantep Kalesi\'nin çevresine, genellikle iki katlı yapıldı; bugün ticarete ve turizme hizmet ediyor. Kaynaklarda yapım tarihi yok.',
-    kaynak: 'Anadolu Ajansı, "Gaziantep\'in tarihi hanları" (NTV ve İstiklal, Şubat 2021)',
+    hikaye: 'Adını, eskiden burada konaklayıp alışveriş yapan tütün tüccarlarından alır. İlk sahibi Nur Ali Ağa oğlu Hüseyin Ağa\'dır; 18. yüzyılın ortasında yapıldığı tahmin ediliyor. Kare bir avlunun çevresine dizilmiş odalardan oluşan iki katlı, tek avlulu bir Osmanlı hanıdır. İçeride gösterişli süsleme yok ama siyah ve beyaz taşla yapılmış temiz bir işçilik göze çarpar. Gaziantep hanlarının çoğu gibi güvenlik için kalenin çevresinde yapıldı. 2006\'da onarıldı; bugün dükkânlar ve yöresel ev yemekleri sunan bir lokanta ile yaşıyor.',
+    kaynak: 'Vikipedi (Tütün Hanı); Anadolu Ajansı, "Gaziantep\'in tarihi hanları" (Şubat 2021)',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 0,

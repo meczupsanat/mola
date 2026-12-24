@@ -390,7 +390,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'tutun-hani-gaziantep': MekanCevirisi(
     ozet: 'One of the historic hans around the castle; it still stands after restoration.',
-    hikaye: 'Anadolu Agency\'s report on Gaziantep\'s hans lists Tütün Hanı among the hans still standing after restoration. Most of these hans were built around Gaziantep Castle for safety, usually on two floors, and today they serve trade and tourism. The sources give no construction date.',
+    hikaye: 'It takes its name from the tobacco merchants who once stayed and traded here. Its first owner was Hüseyin Ağa, son of Nur Ali Ağa; it is thought to date from the mid-18th century. It is a two-storey Ottoman inn with rooms around a single square courtyard. There is little ornament inside, but the black and white stonework is neat. Like most Gaziantep inns it was built near the citadel for safety. Restored in 2006, it now houses shops and a restaurant serving local home cooking.',
   ),
   'kumandan-cesmesi': MekanCevirisi(
     ozet: 'A historic fountain at the foot of the castle in Tabakhane, in the shade of a 150-year-old mulberry tree.',
