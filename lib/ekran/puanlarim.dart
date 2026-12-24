@@ -388,8 +388,8 @@ class _BugunKutusu extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             dil(
-              'Tahmindir. Kaynak: $kaloriKaynagi.',
-              'An estimate. Source: $kaloriKaynagiEn.',
+              'Ortalama bir yürüyüşe göre tahmindir.',
+              'An estimate based on an average walk.',
             ),
             style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
           ),

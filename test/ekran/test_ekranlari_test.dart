@@ -171,7 +171,7 @@ void main() {
     expect(find.textContaining('Henüz favorin yok'), findsOneWidget);
   });
 
-  testWidgets('gizlilik sayfası konumun telefonda kaldığını söyler', (
+  testWidgets('gizlilik sayfası konumun nerede işlendiğini söyler', (
     tester,
   ) async {
     await ac(tester);
@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('menu-gizlilik')));
     await tester.pumpAndSettle();
-    expect(find.text('Konumun telefonundan çıkmıyor'), findsOneWidget);
+    expect(find.text('Konumun telefonda işlenir'), findsOneWidget);
     expect(find.text('Harita görüntüsü internetten gelir'), findsOneWidget);
     final kvkk = find.byKey(const ValueKey('gizlilik-kvkk'));
     await tester.scrollUntilVisible(kvkk, 300);

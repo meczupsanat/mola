@@ -147,7 +147,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await yereDokun(tester, 'gaziantep-kalesi');
     expect(find.text('Detaylar'), findsOneWidget);
-    expect(find.text('Beni oraya götür'), findsOneWidget);
+    expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
     expect(find.byTooltip('Kapat'), findsOneWidget);
     await tester.tap(find.byTooltip('Kapat'));
     await tester.pumpAndSettle();
@@ -184,7 +184,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await mesafeSec(tester, 500);
     await yereDokun(tester, 'zincirli-bedesten');
-    await tester.tap(find.text('Beni oraya götür'));
+    await tester.tap(find.byKey(const ValueKey('panel-gotur')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
     expect(find.text('Rota: Zincirli Bedesten'), findsOneWidget);

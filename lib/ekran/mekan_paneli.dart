@@ -219,45 +219,86 @@ class MekanPaneli extends StatelessWidget {
                 children: [
                   KisaZiyaretSatiri(mekan: mekan, metre: m),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: kesfet,
-                          style: FilledButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            minimumSize: const Size(0, 56),
-                          ),
-                          icon: const Icon(Icons.directions_walk, size: 20),
-                          label: Text(
-                            dil('Beni oraya götür', 'Take me there'),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      _KucukDugme(
-                        anahtar: const ValueKey('panel-dinle'),
-                        ikon: Icons.headphones,
-                        yazi: dil('Dinle', 'Listen'),
-                        basildi: dinle,
-                      ),
-                      const SizedBox(width: 8),
-                      _KucukDugme(
-                        anahtar: const ValueKey('panel-detay'),
-                        ikon: Icons.article_outlined,
-                        yazi: dil('Detaylar', 'Details'),
-                        basildi: detay,
-                      ),
-                    ],
-                  ),
-                  // Buradan aşağısı pencere yukarı çekilince görünür.
-                  const SizedBox(height: 22),
+                  // Kalıcı kapalı yerde önce kapalı bilgisi ve ana düğme
+                  // Detaylar olur; yol tarifi küçük düğmeye iner.
                   if (mekan.kapali) ...[
                     KapaliUyarisi(mekan: mekan),
                     const SizedBox(height: 12),
-                  ],
+                    Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton.icon(
+                            key: const ValueKey('panel-detay'),
+                            onPressed: detay,
+                            style: FilledButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              minimumSize: const Size(0, 56),
+                            ),
+                            icon: const Icon(Icons.article_outlined, size: 20),
+                            label: Text(
+                              dil('Detaylar', 'Details'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        _KucukDugme(
+                          anahtar: const ValueKey('panel-dinle'),
+                          ikon: Icons.headphones,
+                          yazi: dil('Dinle', 'Listen'),
+                          basildi: dinle,
+                        ),
+                        const SizedBox(width: 8),
+                        _KucukDugme(
+                          anahtar: const ValueKey('panel-gotur'),
+                          ikon: Icons.directions_walk,
+                          yazi: dil('Yol', 'Route'),
+                          basildi: kesfet,
+                        ),
+                      ],
+                    ),
+                  ] else
+                    Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton.icon(
+                            key: const ValueKey('panel-gotur'),
+                            onPressed: kesfet,
+                            style: FilledButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              minimumSize: const Size(0, 56),
+                            ),
+                            icon: const Icon(Icons.directions_walk, size: 20),
+                            label: Text(
+                              dil('Beni oraya götür', 'Take me there'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        _KucukDugme(
+                          anahtar: const ValueKey('panel-dinle'),
+                          ikon: Icons.headphones,
+                          yazi: dil('Dinle', 'Listen'),
+                          basildi: dinle,
+                        ),
+                        const SizedBox(width: 8),
+                        _KucukDugme(
+                          anahtar: const ValueKey('panel-detay'),
+                          ikon: Icons.article_outlined,
+                          yazi: dil('Detaylar', 'Details'),
+                          basildi: detay,
+                        ),
+                      ],
+                    ),
+                  // Buradan aşağısı pencere yukarı çekilince görünür.
+                  const SizedBox(height: 22),
                   // Özet başlıkta tek satıra sığdıysa burada tekrarlanmaz.
                   LayoutBuilder(
                     builder: (context, kutu) {
@@ -489,7 +530,17 @@ class KisaZiyaretSatiri extends StatelessWidget {
       // kültür puanı yerin kötü olduğu gibi okunur.
       if (mekan.puan != null && !mekan.tur.isletmeMi)
         PuanRozeti(puan: mekan.puan!.toplam),
-      if (m != null)
+      // Yerin dibindeyken "0 m · 0 dk" yerine düz bir söz.
+      if (m != null && m < 25)
+        Text(
+          key: ValueKey('buradasin-${mekan.id}'),
+          dil('Buradasın', 'You are here'),
+          style: kucuk?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: MolaRenk.zumrut,
+          ),
+        )
+      else if (m != null)
         Text(
           dil(
             '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk',

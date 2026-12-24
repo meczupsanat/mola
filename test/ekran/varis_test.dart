@@ -87,7 +87,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('mola-sonuc-gaziantep-kalesi')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Beni oraya götür'));
+    await tester.tap(find.byKey(const ValueKey('panel-gotur')));
     await tester.pumpAndSettle();
     expect(find.text('Rota: Gaziantep Kalesi'), findsOneWidget);
   }

@@ -46,9 +46,12 @@ class TanitimEkrani extends StatefulWidget {
       ),
       not: dil(
         'Konumun çevrendeki yerleri bulmak ve yürüyüşünü puana çevirmek '
-            'için kullanılır; telefonundan çıkmaz.',
-        'Your location is used to find places around you and turn your '
-            'walks into points; it never leaves your phone.',
+            'için telefonda kullanılır. Hava ve yol tarifi için yaklaşık '
+            'konumun ilgili servise gider; ayrıntısı menüdeki Gizlilik\'te.',
+        'Your location is used on the phone to find places around you and '
+            'turn your walks into points. For weather and directions your '
+            'approximate location goes to that service; details are under '
+            'Privacy in the menu.',
       ),
       notSimgesi: Icons.my_location,
     ),

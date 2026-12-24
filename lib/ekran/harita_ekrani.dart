@@ -394,7 +394,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   DateTime _simdi() => (widget.saat ?? DateTime.now)();
 
   LatLng? get _konum => _konumKontrol.konum;
-  double _yaricap = 50;
+  double _yaricap = 500;
   Kategori _kategori = Kategori.tumu;
 
   /// Hedefe giden yol; servis yoksa ya da bulunamazsa boş (düz çizgi).
@@ -1590,10 +1590,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ),
                 const SizedBox(height: 4),
                 Text(
-                  dil(
-                    'Tahmin: Open-Meteo. Eşikler: $havaKaynaklari',
-                    'Forecast: Open-Meteo. Thresholds: NWS heat index, ECCC wind chill, EPA UV index, Beaufort wind scale for cycling.',
-                  ),
+                  dil('Kaynak: Open-Meteo', 'Source: Open-Meteo'),
                   style: const TextStyle(
                     color: MolaRenk.metinIkincil,
                     fontSize: 12,
@@ -2738,6 +2735,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ),
                   title: Text(y.mekan.ad),
                   subtitle: Text(turYazisi(y.mekan)),
+                  trailing: y.mekan.kapali ? const KapaliEtiketi() : null,
                   onTap: () => Navigator.pop(ctx, y),
                 ),
               const SizedBox(height: 8),
@@ -3543,6 +3541,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                               'MOLA place · ${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
                                             ),
                                     ),
+                                    trailing: m.kapali
+                                        ? const KapaliEtiketi()
+                                        : null,
                                     onTap: () => _molaSonucunaGit(m),
                                   ),
                                 for (
@@ -3926,4 +3927,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ),
     );
   }
+}
+
+/// Listelerde kalıcı kapalı yerin yanına konan küçük "Kapalı" etiketi.
+class KapaliEtiketi extends StatelessWidget {
+  const KapaliEtiketi({super.key});
+
+  @override
+  Widget build(BuildContext context) => Text(
+    dil('Kapalı', 'Closed'),
+    style: const TextStyle(
+      color: MolaRenk.uyari,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+    ),
+  );
 }

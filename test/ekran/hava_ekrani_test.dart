@@ -91,7 +91,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('hava-notu')), findsOneWidget);
     expect(find.textContaining('UV 9'), findsOneWidget);
-    expect(find.textContaining('NWS'), findsOneWidget);
+    expect(find.text('Kaynak: Open-Meteo'), findsOneWidget);
     Navigator.of(tester.element(find.byKey(const ValueKey('hava-notu')))).pop();
     await bekle(tester);
 

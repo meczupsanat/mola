@@ -156,7 +156,7 @@ void main() {
     final hedef = beklenen.first;
     await tester.tap(find.byKey(ValueKey('oneri-${hedef.id}')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Beni oraya götür'));
+    await tester.tap(find.byKey(const ValueKey('panel-gotur')));
     await tester.pumpAndSettle();
     expect(notlar.sayi(OlayTuru.oneriRotasi), 1);
 

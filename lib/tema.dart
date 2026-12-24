@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dil.dart';
+
 /// MOLA logosunun renkleri (Müslüm'ün seçimi, 22 Aralık 2026): geçişli,
 /// koyu petrol laciverdi zemin ve üç boyutlu, parlak eski altın. Sıcaklık
 /// için bakır, nar ve fildişi; zümrüt yalnız doğa ve onay işaretlerinde.
@@ -77,7 +79,9 @@ const zeminGecisi = LinearGradient(
 );
 
 /// Türkçe büyük harf: i → İ (Dart'ın toUpperCase'i noktasız I verir).
-String buyukHarf(String s) => s.replaceAll('i', 'İ').toUpperCase();
+String buyukHarf(String s) => dilAyari.value == Dil.tr
+    ? s.replaceAll('i', 'İ').toUpperCase()
+    : s.toUpperCase();
 
 /// Başlıklarda kullanılan zarif, tırnaklı yazı (Cormorant Garamond).
 const molaBaslikYazisi = 'Cormorant';

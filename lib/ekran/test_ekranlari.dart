@@ -629,8 +629,8 @@ Future<void> menuAc(
               title: Text(dil('Gizlilik', 'Privacy')),
               subtitle: Text(
                 dil(
-                  'Konumun telefonundan çıkmıyor',
-                  'Your location stays on your phone',
+                  'Konumun ve verilerin nereye gider',
+                  'Where your location and data go',
                 ),
               ),
               onTap: () {
@@ -910,11 +910,15 @@ class GizlilikEkrani extends StatelessWidget {
   static List<(IconData, String, String)> get maddeler => [
     (
       Icons.smartphone,
-      dil('Konumun telefonundan çıkmıyor', 'Your location stays on your phone'),
+      dil(
+        'Konumun telefonda işlenir',
+        'Your location is worked out on the phone',
+      ),
       dil(
         'Nerede olduğun, çitin, yakındaki yerler ve bildirimler telefonda '
-            "hesaplanır. Konumunun koordinatları MOLA'nın sunucusuna gönderilmez.",
-        'Where you are, your fence, nearby places and notifications are worked out on the phone. Your location coordinates are never sent to the MOLA server.',
+            "hesaplanır. Konumunun koordinatları MOLA'nın sunucusuna yalnız "
+            'sen bir yerel anlatım yeri önerdiğinde, o yerin konumu olarak gider.',
+        'Where you are, your fence, nearby places and notifications are worked out on the phone. Your location coordinates go to the MOLA server only when you suggest a local narrative place, as that place\'s location.',
       ),
     ),
     (
@@ -978,6 +982,17 @@ class GizlilikEkrani extends StatelessWidget {
             'sonra silinir. Başkalarına yalnız o gün en az 3 kişi uğradıysa '
             'sayı gösterilir.',
         'When you stay at a place for a few minutes, only the place and the day go to the server; not your location, the time or who you are. These records are deleted after 7 days. Others see only a count, and only if at least 3 people visited that day.',
+      ),
+    ),
+    (
+      Icons.ios_share,
+      dil('Paylaştıkların', 'What you share'),
+      dil(
+        'Paylaştığın rota, yerel anlatım yeri, fotoğraf, ses ya da şarkı adsız '
+            'hesabınla sunucuda saklanır. Fotoğraf, ses, şarkı ve yerel yerler '
+            'önce onaydan geçer. Hepsini Gizlilik\'teki "Verilerimi sil" ile '
+            'silebilirsin.',
+        'Routes, local narrative places, photos, voices or songs you share are kept on the server with your anonymous account. Photos, voices, songs and local places are reviewed first. You can delete all of them with "Delete my data" in Privacy.',
       ),
     ),
     (
