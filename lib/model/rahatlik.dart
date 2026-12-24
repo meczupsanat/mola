@@ -2,6 +2,7 @@ import '../dil.dart';
 
 /// Şehir rahatlık puanının ölçütleri (Müslüm, 24 Aralık 2026). Hepsi
 /// OpenStreetMap'te kayıtlı noktalardan sayılır; suç verisi kullanılmaz.
+/// Sokak lambası OSM'de çok az ilçede işlendiği için ölçüte alınmadı.
 enum RahatlikOlcutu {
   bank('Bank', 'Benches'),
   tuvalet('Umumi tuvalet', 'Public toilets'),
@@ -9,8 +10,7 @@ enum RahatlikOlcutu {
   icmeSuyu('İçme suyu noktası', 'Drinking water points'),
   cesme('Çeşme', 'Fountains'),
   park('Park', 'Parks'),
-  engelliOtopark('Engelli otoparkı', 'Accessible parking'),
-  sokakLambasi('Sokak lambası', 'Street lamps');
+  engelliOtopark('Engelli otoparkı', 'Accessible parking');
 
   const RahatlikOlcutu(this._tr, this._en);
   final String _tr;
@@ -55,7 +55,10 @@ class SuBilgisi {
 /// (0 en az, 1 en çok), ortalamasıyla 0-100 puan. Nüfusu bilinmeyen
 /// ilçe puan almaz.
 Map<String, int> rahatlikPuanlari(List<IlceRahatligi> ilceler) {
-  final puanli = [for (final i in ilceler) if (i.nufus != null) i];
+  final puanli = [
+    for (final i in ilceler)
+      if (i.nufus != null) i,
+  ];
   if (puanli.length < 2) return {};
   final toplam = <String, double>{};
   for (final o in RahatlikOlcutu.values) {

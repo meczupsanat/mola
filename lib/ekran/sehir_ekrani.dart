@@ -10,6 +10,10 @@ import '../harita/cevrimdisi_harita.dart';
 import '../model/hazir_rota.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
+import '../model/rahatlik.dart';
+import '../veri/rahatlik.dart';
+import '../veri/semtler.dart';
+import '../veri/su_bilgisi.dart';
 
 import 'package:latlong2/latlong.dart';
 
@@ -225,6 +229,8 @@ class SehirEkrani extends StatelessWidget {
                     ),
                 const SizedBox(height: 24),
               ],
+              _RahatlikKarti(sehir: sehir, mekanlar: mekanlar),
+              const SizedBox(height: 12),
               CamKutu(
                 key: const ValueKey('sehir-yakinda'),
                 child: Row(
@@ -730,4 +736,136 @@ String defterOzeti({
     '$toplam yerin $gezilen tanesini gezdin$dinleme',
     'You visited $gezilen of $toplam places$dinleme',
   );
+}
+
+/// Şehir adına göre il adı (OpenStreetMap'teki yazılışıyla).
+const _ilAdi = {
+  'gaziantep': 'Gaziantep',
+  'istanbul': 'İstanbul',
+  'mersin': 'Mersin',
+};
+
+/// Bu şehrin rahatlık bilgisi: şebeke suyu ve MOLA yerlerinin bulunduğu
+/// ilçelerin OpenStreetMap'e göre rahatlık puanı.
+List<IlceRahatligi> sehrinIlceleri(PilotBolge sehir, List<Mekan> mekanlar) {
+  final il = _ilAdi[sehir.id];
+  final hepsi = [
+    for (final r in ilceRahatliklari)
+      if (r.il == il) r,
+  ];
+  final molaIlceleri = {for (final m in mekanlar) ?yerSemtleri[m.id]?.$2};
+  final secili = [
+    for (final r in hepsi)
+      if (molaIlceleri.contains(r.ilce)) r,
+  ];
+  return secili.isEmpty ? hepsi : secili;
+}
+
+class _RahatlikKarti extends StatelessWidget {
+  const _RahatlikKarti({required this.sehir, required this.mekanlar});
+
+  final PilotBolge sehir;
+  final List<Mekan> mekanlar;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final puanlar = rahatlikPuanlari(ilceRahatliklari);
+    final ilceler = sehrinIlceleri(sehir, mekanlar)
+      ..sort(
+        (a, b) => (ilcePuani(puanlar, b) ?? -1).compareTo(
+          ilcePuani(puanlar, a) ?? -1,
+        ),
+      );
+    final su = suBilgileri[sehir.id];
+    return CamKutu(
+      key: const ValueKey('sehir-rahatlik'),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(dil('Rahatlık', 'Comfort'), style: yazi.titleMedium),
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.water_drop_outlined, color: MolaRenk.altin),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    su?.yazi ??
+                        dil(
+                          'Şebeke suyu için resmî bir açıklama bulamadık.',
+                          'We found no official statement on tap water.',
+                        ),
+                    key: const ValueKey('sehir-su'),
+                  ),
+                ),
+              ],
+            ),
+            if (su != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 32, top: 2),
+                child: Text(
+                  dil('Kaynak: ${su.kaynak}', 'Source: ${su.kaynak}'),
+                  style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+                ),
+              ),
+            if (ilceler.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              for (final i in ilceler)
+                Theme(
+                  data: Theme.of(context)
+                      .copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    key: ValueKey('rahatlik-${i.ilce}'),
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(i.ilce),
+                    trailing: Text(
+                      switch (ilcePuani(puanlar, i)) {
+                        final p? => '$p/100',
+                        null => dil('puan yok', 'no score'),
+                      },
+                      style: const TextStyle(
+                        color: MolaRenk.altin,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    children: [
+                      for (final o in RahatlikOlcutu.values)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Row(
+                            children: [
+                              Expanded(child: Text(o.ad)),
+                              Text('${i.sayim[o] ?? 0}'),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 6),
+              Text(
+                dil(
+                  'Puan, nüfusa göre bank, tuvalet, içme suyu, çeşme, park ve '
+                      'engelli otoparkı sayısından çıkar. Sayılar '
+                      'OpenStreetMap\'te kayıtlı olanlardır ($rahatlikTarihi); '
+                      'kaydı eksik ilçe olduğundan düşük görünebilir. Suç '
+                      'verisi kullanılmaz.',
+                  'The score comes from the number of benches, toilets, drinking '
+                      'water points, fountains, parks and accessible parking '
+                      'per head of population. Counts are what is recorded in '
+                      'OpenStreetMap ($rahatlikTarihi); a district with missing '
+                      'records may look worse than it is. No crime data is used.',
+                ),
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }
