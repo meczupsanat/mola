@@ -15,6 +15,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../durum/paylasilan_rota_takibi.dart';
 import '../durum/listelerim.dart';
 import '../durum/arama_kontrol.dart';
 import '../durum/konum_kontrol.dart';
@@ -654,6 +655,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   void _listelerDegisti() {
     if (!mounted) return;
+    if (widget.esitleyici?.sunucu case final sunucu?) {
+      unawaited(
+        paylasilanRotaTakibi.kontrolEt(
+          widget.listelerim.ugradiMi,
+          sunucu.rotaYurudum,
+        ),
+      );
+    }
     final rota = _rota.hedef;
     setState(() {
       if (rota?.mekanId != null &&
@@ -2526,6 +2535,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           ],
           listelerim: widget.listelerim,
           cevrimdisi: widget.cevrimdisi,
+          sunucu: widget.esitleyici?.sunucu,
           rotayiAl: () {
             if (mounted) _rotamiGoster();
           },

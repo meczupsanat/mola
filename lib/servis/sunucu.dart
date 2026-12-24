@@ -6,6 +6,8 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../model/paylasilan_rota.dart';
+
 /// Derlemede verilen sunucu adresi ve herkese açık anahtar. İkisi de
 /// yoksa uygulama bugünkü gibi yalnız telefonda çalışır.
 class SunucuAyari {
@@ -369,6 +371,41 @@ class Sunucu {
     }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
     return yol();
+  }
+
+  /// Rotayı paylaşır; yeni rotanın kimliğini döner. Ad uygunsuzsa ya da
+  /// günlük sınır dolduysa sunucu reddeder.
+  Future<String> rotaPaylas(
+    String sehir,
+    String ad,
+    List<String> duraklar,
+  ) async =>
+      '${await _rpc('rota_paylas', {'p_sehir': sehir, 'p_ad': ad, 'p_duraklar': duraklar})}';
+
+  /// Bir şehrin gezgin rotaları, en çok oy alan önce.
+  Future<List<PaylasilanRota>> sehirRotalari(String sehir) async {
+    final c = await _rpc('sehir_rotalari', {'p_sehir': sehir});
+    return [
+      for (final r in (c as List? ?? const []))
+        PaylasilanRota.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> rotaOyla(String id, bool oy) async {
+    await _rpc('rota_oyla', {'p_id': id, 'p_oy': oy});
+  }
+
+  /// Rotanın yarısı gezilince çağrılır; paylaşana bir kez 10 puan.
+  Future<void> rotaYurudum(String id) async {
+    await _rpc('rota_yurudum', {'p_id': id});
+  }
+
+  Future<void> rotaSikayet(String id) async {
+    await _rpc('rota_sikayet', {'p_id': id});
+  }
+
+  Future<void> rotaSil(String id) async {
+    await _rpc('rota_sil', {'p_id': id});
   }
 
   /// Yakındaki (yaklaşık 10 km) bekleyen eksik yer önerileri.

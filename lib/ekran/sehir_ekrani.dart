@@ -9,7 +9,13 @@ import '../durum/semt_sayfalari.dart';
 import '../harita/cevrimdisi_harita.dart';
 import '../model/hazir_rota.dart';
 import '../model/mekan.dart';
+import '../durum/paylasilan_rota_takibi.dart';
+import '../model/paylasilan_rota.dart';
 import '../model/pilot_bolge.dart';
+import '../servis/sunucu.dart';
+
+import 'package:share_plus/share_plus.dart';
+
 import '../model/rahatlik.dart';
 import '../veri/rahatlik.dart';
 import '../veri/semtler.dart';
@@ -57,9 +63,13 @@ class SehirEkrani extends StatelessWidget {
     required this.listelerim,
     required this.rotayiAl,
     this.cevrimdisi,
+    this.sunucu,
   });
 
   final PilotBolge sehir;
+
+  /// Gezgin rotaları için; boşsa (sunucu yoksa) "yakında" notu görünür.
+  final Sunucu? sunucu;
 
   /// Haritayı telefona indirmek için; boşsa (web) bu bölüm görünmez.
   final CevrimdisiHarita? cevrimdisi;
@@ -231,29 +241,41 @@ class SehirEkrani extends StatelessWidget {
               ],
               _RahatlikKarti(sehir: sehir, mekanlar: mekanlar),
               const SizedBox(height: 12),
-              CamKutu(
-                key: const ValueKey('sehir-yakinda'),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.groups_outlined,
-                      color: MolaRenk.metinIkincil,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        dil(
-                          'Yakında: diğer gezginlerin paylaştığı rotalar, '
-                              'yerlerin puanları ve yorumları.',
-                          'Coming soon: routes shared by other travellers, '
-                              'and ratings and reviews of places.',
-                        ),
-                        style: const TextStyle(color: MolaRenk.metinIkincil),
+              if (sunucu case final sv?)
+                _GezginRotalari(
+                  sehir: sehir,
+                  sunucu: sv,
+                  listelerim: listelerim,
+                  yerBul: _bul,
+                  al: (rota, duraklar) {
+                    paylasilanRotaTakibi.al(rota);
+                    _al(context, duraklar);
+                  },
+                )
+              else
+                CamKutu(
+                  key: const ValueKey('sehir-yakinda'),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.groups_outlined,
+                        color: MolaRenk.metinIkincil,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          dil(
+                            'Yakında: diğer gezginlerin paylaştığı rotalar, '
+                                'yerlerin puanları ve yorumları.',
+                            'Coming soon: routes shared by other travellers, '
+                                'and ratings and reviews of places.',
+                          ),
+                          style: const TextStyle(color: MolaRenk.metinIkincil),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           );
         },
@@ -866,6 +888,281 @@ class _RahatlikKarti extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Gezginlerin paylaştığı rotalar: oy, rotayı al, bağlantı, şikâyet; en
+/// üstte "Rotamı paylaş".
+class _GezginRotalari extends StatefulWidget {
+  const _GezginRotalari({
+    required this.sehir,
+    required this.sunucu,
+    required this.listelerim,
+    required this.yerBul,
+    required this.al,
+  });
+
+  final PilotBolge sehir;
+  final Sunucu sunucu;
+  final Listelerim listelerim;
+  final Mekan? Function(String id) yerBul;
+  final void Function(PaylasilanRota rota, List<Mekan> duraklar) al;
+
+  @override
+  State<_GezginRotalari> createState() => _GezginRotalariState();
+}
+
+class _GezginRotalariState extends State<_GezginRotalari> {
+  List<PaylasilanRota>? _rotalar;
+  bool _hata = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _yukle();
+  }
+
+  Future<void> _yukle() async {
+    try {
+      final l = await widget.sunucu.sehirRotalari(widget.sehir.id);
+      if (mounted) {
+        setState(() {
+          _rotalar = l;
+          _hata = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _hata = true);
+    }
+  }
+
+  void _soyle(String metin) {
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(metin)));
+  }
+
+  Future<void> _paylas() async {
+    final duraklar = [
+      for (final id in widget.listelerim.rotam) ?widget.yerBul(id),
+    ];
+    if (duraklar.length < 2) {
+      _soyle(
+        dil(
+          'Paylaşmak için Rotam\'a bu şehirden en az iki yer ekle.',
+          'Add at least two places in this city to My route to share it.',
+        ),
+      );
+      return;
+    }
+    final ad = await showDialog<String>(
+      context: context,
+      builder: (ctx) {
+        final c = TextEditingController();
+        return AlertDialog(
+          title: Text(dil('Rotana bir ad ver', 'Name your route')),
+          content: TextField(
+            key: const ValueKey('rota-adi'),
+            controller: c,
+            maxLength: 60,
+            autofocus: true,
+            decoration: InputDecoration(
+              hintText: dil('Örnek: Hanlar arası', 'e.g. Between the inns'),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(dil('Vazgeç', 'Cancel')),
+            ),
+            FilledButton(
+              key: const ValueKey('rota-paylas-gonder'),
+              onPressed: () => Navigator.of(ctx).pop(c.text.trim()),
+              child: Text(dil('Paylaş', 'Share')),
+            ),
+          ],
+        );
+      },
+    );
+    if (ad == null || ad.length < 3) return;
+    try {
+      await widget.sunucu.rotaPaylas(widget.sehir.id, ad, [
+        for (final m in duraklar) m.id,
+      ]);
+      _soyle(
+        dil(
+          'Rotan paylaşıldı. Başkası yürüdükçe puan kazanacaksın.',
+          'Your route is shared. You earn points as others walk it.',
+        ),
+      );
+      await _yukle();
+    } catch (e) {
+      _soyle(
+        e is SunucuHatasi && e.mesaj.contains('uygunsuz')
+            ? dil(
+                'Rota adında uygunsuz bir söz var.',
+                'The route name has an inappropriate word.',
+              )
+            : dil('Rota paylaşılamadı.', 'The route could not be shared.'),
+      );
+    }
+  }
+
+  Future<void> _oyla(PaylasilanRota r) async {
+    if (r.benim) return;
+    setState(() {
+      _rotalar = [
+        for (final x in _rotalar ?? const <PaylasilanRota>[])
+          x.id == r.id ? x.oyuDegistir() : x,
+      ];
+    });
+    try {
+      await widget.sunucu.rotaOyla(r.id, !r.oyum);
+    } catch (_) {
+      await _yukle();
+    }
+  }
+
+  Future<void> _baglanti(PaylasilanRota r, List<Mekan> duraklar) async {
+    final metin = dil(
+      'MOLA rotası: ${r.ad} (${widget.sehir.ad})\n'
+          '${[for (final m in duraklar) m.ad].join(' → ')}',
+      'MOLA route: ${r.ad} (${widget.sehir.ad})\n'
+          '${[for (final m in duraklar) m.ad].join(' → ')}',
+    );
+    await SharePlus.instance.share(ShareParams(text: metin, subject: 'MOLA'));
+  }
+
+  Future<void> _sikayet(PaylasilanRota r) async {
+    try {
+      await widget.sunucu.rotaSikayet(r.id);
+      _soyle(
+        dil(
+          'Teşekkürler, MOLA ekibi bakacak.',
+          'Thanks, the MOLA team will take a look.',
+        ),
+      );
+    } catch (_) {
+      _soyle(dil('Şikâyet gönderilemedi.', 'Could not send the report.'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final rotalar = _rotalar;
+    return Column(
+      key: const ValueKey('gezgin-rotalari'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                dil('Gezginlerin rotaları', 'Travellers\' routes'),
+                style: yazi.titleLarge,
+              ),
+            ),
+            TextButton.icon(
+              key: const ValueKey('rotami-paylas'),
+              onPressed: _paylas,
+              icon: const Icon(Icons.ios_share),
+              label: Text(dil('Rotamı paylaş', 'Share my route')),
+            ),
+          ],
+        ),
+        Text(
+          dil(
+            'En çok oy alan rotalar öne çıkar. Rotanı başkası yürüdükçe '
+                'sen puan kazanırsın.',
+            'The most voted routes rise to the top. You earn points as '
+                'others walk your route.',
+          ),
+          style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+        ),
+        const SizedBox(height: 10),
+        if (_hata)
+          Text(
+            dil(
+              'Rotalara şu an ulaşılamıyor.',
+              'Routes cannot be reached right now.',
+            ),
+          )
+        else if (rotalar == null)
+          const Center(child: CircularProgressIndicator())
+        else if (rotalar.isEmpty)
+          Text(
+            dil(
+              'Bu şehirde henüz paylaşılan rota yok. İlk sen paylaş.',
+              'No shared routes in this city yet. Be the first.',
+            ),
+          )
+        else
+          for (final r in rotalar)
+            if ([for (final id in r.duraklar) ?widget.yerBul(id)]
+                case final duraklar when duraklar.length >= 2)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: CamKutu(
+                  key: ValueKey('gezgin-rota-${r.id}'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(r.ad, style: yazi.titleMedium),
+                      const SizedBox(height: 2),
+                      Text(
+                        dil(
+                          '${duraklar.length} durak · '
+                              '${yaklasikSure(rotaDakikasi(duraklar))} · '
+                              '${r.yuruyen} kişi yürüdü',
+                          '${duraklar.length} stops · '
+                              '${yaklasikSure(rotaDakikasi(duraklar))} · '
+                              'walked by ${r.yuruyen}',
+                        ),
+                        style: const TextStyle(color: MolaRenk.metinIkincil),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        [for (final m in duraklar) m.ad].join(' → '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          FilledButton(
+                            key: ValueKey('gezgin-rota-al-${r.id}'),
+                            onPressed: () => widget.al(r, duraklar),
+                            child: Text(dil('Rotayı al', 'Take route')),
+                          ),
+                          OutlinedButton.icon(
+                            key: ValueKey('gezgin-rota-oy-${r.id}'),
+                            onPressed: r.benim ? null : () => _oyla(r),
+                            icon: Icon(
+                              r.oyum ? Icons.favorite : Icons.favorite_border,
+                            ),
+                            label: Text('${r.oy}'),
+                          ),
+                          IconButton(
+                            tooltip: dil('Paylaş', 'Share'),
+                            onPressed: () => _baglanti(r, duraklar),
+                            icon: const Icon(Icons.share_outlined),
+                          ),
+                          if (!r.benim)
+                            IconButton(
+                              tooltip: dil('Şikâyet et', 'Report'),
+                              onPressed: () => _sikayet(r),
+                              icon: const Icon(Icons.flag_outlined),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+      ],
     );
   }
 }
