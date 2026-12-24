@@ -1,75 +1,71 @@
-"""Tek seferlik araştırma (24 Aralık 2026): seçilen Vikipedi maddelerinin
-tam metni, her istekte tek madde (çoklu istekte yalnız ilk madde dolu gelir).
-Çıktı: arastir dalında hikaye_metinleri.json."""
+"""Tek seferlik araştırma (24 Aralık 2026): Kahve Tabela'da olup MOLA'da
+olmayan müze ve kaleler için Vikiveri kaydı (ad, konum, tür, maddeler) ve
+Türkçe / İngilizce Vikipedi metni. Yerler bu bilgilerden elle, kaynağa
+sadık kalarak eklenir. Çıktı: arastir dalında eksik_yerler.json."""
 import json, os, time, urllib.parse, urllib.request
 
-UA = {"User-Agent": "MOLA-arastirma/1.4 (https://github.com/meczupsanat/mola)"}
-SECIM = {
-    "fenerbahce-muzesi": "Fenerbahçe Müzesi",
-    "florence-nightingale-muzesi": "Florence Nightingale Müzesi",
-    "catalca-mubadele-muzesi": "Çatalca Mübadele Müzesi",
-    "istanbul-su-muzesi": "İstanbul Su Müzesi",
-    "elgiz-muzesi": "Elgiz Müzesi",
-    "yildiz-porselen-fabrikasi": "Yıldız Çini ve Porselen Fabrikası",
-    "taskisla": "Taşkışla",
-    "ayrilik-cesmesi": "Ayrılık Çeşmesi",
-    "abbas-aga-cesmesi": "Abbas Ağa Çeşmesi (Üsküdar)",
-    "ladikli-ahmed-aga-cesmesi": "Ladikli Ahmed Ağa Çeşmesi",
-    "dervis-pasa-cesmesi": "Derviş Paşa Çeşmesi (Zeytinburnu)",
-    "nefise-hanim-cesmesi": "Nefise Hanım Çeşmesi (Cerrahpaşa)",
-    "terazi-cesmesi-beykoz": "İshak Ağa Çeşmesi (Ortaçeşme, Beykoz)",
-    "yogurtcu-cesmesi": "Yoğurtçu Çeşmesi",
-    "baglar-cesmesi": "Tarihi Bağlar Çeşmesi",
-    "mahmud-efendi-cesmesi": "Mahmud Efendi Çeşmesi (Beyoğlu)",
-    "dt-mecidiyekoy-sahneleri": "Mecidiyeköy Büyük Sahne",
-    "emirler-oren-yeri": "Emirler Ören Yeri ve Kent Ormanı Müzesi",
-    "yenisehir-akm-mersin": "Atatürk Kültür Merkezi (Mersin)",
-    "mersin-su-muzesi": "Mersin Su Müzesi",
-    "coba-hoyuk": "Coba Höyük",
-    "kiriskal-hoyugu": "Kırışkal Höyüğü",
-    "hrisostomos-kalamis": "Ayios İoannis Hrisostomos Rum Ortodoks Kilisesi",
-    "aya-dimitrios-kurucesme": "Kuruçeşme Ayios Dimitrios Rum Ortodoks Kilisesi",
-    "buyukada-saat-kulesi": "Büyükada Saat Kulesi",
-    "hafiza-15-temmuz": "Hafıza 15 Temmuz",
-    "karikatur-mizah-muzesi": "Karikatür ve Mizah Müzesi",
-    "nakipoglu-kamera-muzesi": "Kamera Müzesi",
-    "cendere-sanat-muzesi": "Cendere Sanat Müzesi",
-    "fildami-sarnici": "Fildamı Sarnıcı",
-    "aspar-sarnici": "Aspar Sarnıcı",
-    "aetios-sarnici": "Aetios Sarnıcı",
-    "kazli-cesme": "Kazlı Çeşme",
-    "abdi-kaptan-cesmesi": "Abdi Kaptan Çeşmesi",
-    "anastasios-suru": "Anastasius Suru",
-    "aya-nikola-buyukada": "Aya Nikola Manastırı",
-    "aya-yorgi-yenikoy": "Yeniköy Aya Yorgi Rum Kilisesi",
-    "panayia-uranon-edirnekapi": "Edirnekapı Panayia Kilisesi",
-    "aya-paraskevi-buyukdere": "Aya Paraskevi Rum Ortodoks Kilisesi (Büyükdere)",
-    "balino-panayia-balat": "Panayia Balinu Kilisesi",
-    "genethlia-theotoku-besiktas": "Genethlia Theotoku Kilisesi",
-}
+UA = {"User-Agent": "MOLA-arastirma/1.5 (https://github.com/meczupsanat/mola)"}
 
 
-def al(p):
+def al(url):
     for deneme in range(5):
         try:
-            u = "https://tr.wikipedia.org/w/api.php?" + urllib.parse.urlencode(p)
-            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as c:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as c:
                 return json.load(c)
         except Exception as h:  # noqa: BLE001
-            print("hata", deneme, h)
+            print("hata", deneme, url[:80], h)
             time.sleep(5 * (deneme + 1))
     return {}
 
 
-cikti = {}
-for i, baslik in SECIM.items():
-    d = al({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": 1,
-            "titles": baslik, "format": "json", "redirects": 1})
+def metin(dil, baslik):
+    d = al(f"https://{dil}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": 1,
+        "titles": baslik, "format": "json", "redirects": 1}))
     for s in d.get("query", {}).get("pages", {}).values():
         if "missing" not in s:
-            cikti[i] = {"baslik": s.get("title"), "adres": s.get("fullurl"),
-                        "metin": (s.get("extract") or "")[:9000]}
-    time.sleep(1.2)
+            return {"baslik": s.get("title"), "adres": s.get("fullurl"),
+                    "metin": (s.get("extract") or "")[:7000]}
+    return None
+
+
+def deger(iddialar, p):
+    l = iddialar.get(p) or []
+    out = []
+    for x in l:
+        v = x.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if v is not None:
+            out.append(v)
+    return out
+
+
+girdi = json.load(open("tool/arastir/eksik_girdi.json"))
+cikti = {}
+for sehir, ad, q in girdi:
+    e = al(f"https://www.wikidata.org/wiki/Special:EntityData/{q}.json").get("entities", {}).get(q, {})
+    c = e.get("claims", {})
+    kayit = {
+        "sehir": sehir, "kahve_ad": ad,
+        "tr": e.get("labels", {}).get("tr", {}).get("value"),
+        "en": e.get("labels", {}).get("en", {}).get("value"),
+        "aciklama_tr": e.get("descriptions", {}).get("tr", {}).get("value"),
+        "aciklama_en": e.get("descriptions", {}).get("en", {}).get("value"),
+        "konum": [(v.get("latitude"), v.get("longitude")) for v in deger(c, "P625")][:1],
+        "tur": [v.get("id") for v in deger(c, "P31")],
+        "kurulus": [v.get("time") for v in deger(c, "P571")][:1],
+        "acilis": [v.get("time") for v in deger(c, "P1619")][:1],
+        "site": deger(c, "P856")[:1],
+        "resim": deger(c, "P18")[:1],
+    }
+    sl = e.get("sitelinks", {})
+    if "trwiki" in sl:
+        kayit["trwiki"] = metin("tr", sl["trwiki"]["title"])
+        time.sleep(0.8)
+    if "enwiki" in sl:
+        kayit["enwiki"] = metin("en", sl["enwiki"]["title"])
+        time.sleep(0.8)
+    cikti[q] = kayit
+    time.sleep(0.8)
 print("bitti", len(cikti))
 os.makedirs("tool/arastir/cikti", exist_ok=True)
-json.dump(cikti, open("tool/arastir/cikti/hikaye_metinleri.json", "w"), ensure_ascii=False, indent=0)
+json.dump(cikti, open("tool/arastir/cikti/eksik_yerler.json", "w"), ensure_ascii=False, indent=0)
