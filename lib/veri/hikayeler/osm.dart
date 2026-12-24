@@ -5669,4 +5669,34 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w528265635': UzunHikaye(
+    metin:
+        'Balat\'ın yokuşlarında, yıkık duvarları ve boş pencereleriyle bir kilise kalıntısı duruyor. Burası Panagia Paramythia, yani "Teselli eden Meryem" Kilisesi; halk arasındaki adı Vlah Sarayı.\n\n'
+        'Kilise 1578 dolaylarında yapıldı: kiremit kaplı beşik çatılı, mermer döşemeli, tek pencereli taş bir bazilika. Sonradan üç nefe genişletildi. Yangınlar onu birçok kez yaktı; 1640\'ta ve 1729\'da yeniden yapıldı.\n\n'
+        'Kilisenin en önemli yılları 16. yüzyılın sonudur. 1587\'de III. Murad, Patrikhane\'nin bulunduğu Pammakaristos Kilisesi\'ni Fethiye Camii\'ne çevirince, Fener\'deki Eflak beyleri kendi kiliseleri olan Panagia Paramythia\'yı Patrikhane\'ye verdi. Patrikhane on bir yıl, 1587\'den 1597\'ye kadar burada kaldı. 1593\'te burada toplanan büyük sinod, Rus Ortodoks Kilisesi\'ne bağımsızlık tanıdı ve Moskova metropoliti Job\'u patrik yaptı; aynı sinod Papa XIII. Gregorius\'un yeni takvimini de reddetti.\n\n'
+        '1974\'te bir yangın kiliseyi son kez yaktı; 1833\'te dikilen demir çan kulesi hurda diye söküldü. Bugün kalıntı olarak duruyor. Aralık 2022\'de Özyeğin Üniversitesi kilisenin onarımına başladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Panagia Paramythia: Church History',
+        'https://grey-cornet-wlbe.squarespace.com/about',
+      ),
+      HikayeKaynagi(
+        'Özyeğin Üniversitesi: Panagia Paramythia',
+        'https://paramythia.ozyegin.edu.tr/press',
+      ),
+    ],
+  ),
+  'osm-w528553751': UzunHikaye(
+    metin:
+        'Edirnekapı\'da, eski şehir surlarının dibinde ve Mihrimah Sultan Camii\'nin hemen yanında küçük bir Rum Ortodoks kilisesi var: Aya Yorgi.\n\n'
+        'Bugünkü yapı 19. yüzyıldandır. Eski kilise 1726\'da bir yangında yandı ve 1836\'da aynı yere yeniden yapıldı. Kilise onlarca yıl ibadete açık kaldı; son onarımı 1980\'lerde görmüştü.\n\n'
+        'Vakıflar Genel Müdürlüğü yakın zamanda yaklaşık 4 milyon liralık bir onarım yaptı ve kilise Kasım 2017\'de yeniden açıldı. Açılıştaki ayini Patrik Bartholomeos yönetti; Rum cemaati ve vakıf yetkilileri oradaydı. Kilise aynı zamanda bir dinî müzik okulu olarak da kullanılıyor; okulu Rum cemaatinin 1953\'te kurduğu Beyoğlu Müzik Severler Derneği yürütüyor.\n\n'
+        'Surlar, Mihrimah Sultan Camii ve bu küçük kilise yan yana; Edirnekapı\'da birkaç adımda şehrin farklı yüzyıllarını görmek mümkün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Daily Sabah: Restored by state, historic Istanbul church reopens (20 Kasım 2017)',
+        'https://www.dailysabah.com/istanbul/2017/11/20/restored-by-state-historic-istanbul-church-reopens',
+      ),
+    ],
+  ),
 };

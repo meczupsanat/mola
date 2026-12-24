@@ -812,6 +812,9 @@ const Map<String, String> arapcaOzetler = {
       'ضريح سليم الثاني الذي أتمه المعمار سنان عام 1577، المشهور ببلاطه.',
   'A church in Ayvansaray known since 1334, once briefly the seat of the Patriarchate.':
       'كنيسة في أيوان سراي معروفة منذ 1334، كانت لفترة مقرًا للبطريركية.',
+  'The Vlach Sarai church in Balat, seat of the Patriarchate in 1587-1597, burned in 1974.': 'كنيسة فلاخ سراي في بلاط، مقر البطريركية بين 1587 و1597، احترقت عام 1974.',
+  'The Aya Yorgi church of 1836 in Edirnekapı, beside the Mihrimah Sultan Mosque.':
+      'كنيسة آيا يورغي المبنية عام 1836 في أدرنة قابي بجوار جامع مهرماه سلطان.',
   'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.':
       'كنيسة أرثوذكسية بناها عام 1870 مسيحيون قدموا من سوريا ولبنان.',
   'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':

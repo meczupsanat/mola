@@ -6041,7 +6041,9 @@ final List<Mekan> osmMekanlari = [
     ad: 'Panagia Paramythia Church',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0305179, 28.9485242),
-    ozet: 'Kilise.',
+    ozet:
+        '1587-1597\'de Patrikhane olan, 1974\'te yanan Balat\'taki Vlah Sarayı '
+        'kilisesi.',
     hikaye: 'Kilise. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
@@ -6058,7 +6060,9 @@ final List<Mekan> osmMekanlari = [
     ad: 'Ayios Yorgiyos Rum Ortodoks Kilisesi',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0303138, 28.9360259),
-    ozet: '1836 yılından kalma bir kilise.',
+    ozet:
+        'Edirnekapı\'da, Mihrimah Sultan Camii\'nin yanındaki 1836 yapımı Aya '
+        'Yorgi Kilisesi.',
     hikaye: '1836 yılından kalma bir kilise. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(

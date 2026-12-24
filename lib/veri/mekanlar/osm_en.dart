@@ -1473,11 +1473,11 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w528265635': MekanCevirisi(
-    ozet: 'Church.',
+    ozet: 'The Vlach Sarai church in Balat, seat of the Patriarchate in 1587-1597, burned in 1974.',
     hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w528553751': MekanCevirisi(
-    ozet: 'A church dating from 1836.',
+    ozet: 'The Aya Yorgi church of 1836 in Edirnekapı, beside the Mihrimah Sultan Mosque.',
     hikaye: 'A church dating from 1836. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w529971507': MekanCevirisi(
