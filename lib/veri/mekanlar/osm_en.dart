@@ -766,7 +766,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w235463557': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Ahmed Zühdü Pasha, Minister of Education under Sultan Abdülhamid II, built it in 1883. Its walls are masonry and its dome is wooden.',
   ),
   'osm-w235481669': MekanCevirisi(
     ozet: 'Park.',
@@ -786,7 +786,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w236504054': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands at the start of Moda Avenue. Cafer Ağa, chief of the palace harem eunuchs, built it; his grave is in its graveyard. The Foundations administration renewed it in 1900. Its walls are masonry, its roof wooden and its minaret cement-rendered.',
   ),
   'osm-w236509904': MekanCevirisi(
     ozet: 'Monument.',
@@ -798,11 +798,11 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w237058773': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Rose Garden Mosque; a garden of many kinds of roses once grew on this spot. The mosque was built in 1962; its calligraphy is by Hamid Aytaç.',
   ),
   'osm-w237058776': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Kuşdili Mosque. The foundation of the two-minaret mosque was laid on 27 July 1963.',
   ),
   'osm-w237684224': MekanCevirisi(
     ozet: 'Mosque.',
@@ -826,7 +826,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w247443009': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Çukurcuma or Muhiddin Çelebi Mosque and stands on Çukurcuma Street in Firuzağa. It is one of Mimar Sinan\'s mosques. It is reached by steps and its porch is wooden. Its walls are stone and brick, its roof tiled, and large windows flank the prayer niche.',
   ),
   'osm-w249032274': MekanCevirisi(
     ozet: 'Church.',
@@ -834,7 +834,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w252180113': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Erenköy Station Mosque. Mustafa Zihni Pasha, Minister of Trade and Agriculture under Abdülhamid II, built it between 1900 and 1904. Its architect was Vedat Tek; the calligraphy inside is by Sami Efendi.',
   ),
   'osm-w260612750': MekanCevirisi(
     ozet: 'Park.',
@@ -870,7 +870,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w281772475': MekanCevirisi(
     ozet: 'Stage.',
-    hikaye: 'Stage. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It was formerly called Mega Arena. It holds 35,000 people, 10,000 of them indoors; its 704-square-metre stage is counted among the largest in Turkey and Europe. It has hosted concerts, congresses and the 2015 Turkvision Song Contest. It is named after the poet Yahya Kemal Beyatlı.',
   ),
   'osm-w286321642': MekanCevirisi(
     ozet: 'Museum.',
@@ -878,7 +878,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w301906863': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Yeşilköy Mosque. It dates from 1911 and is the work of Mimar Kemaleddin.',
   ),
   'osm-w303491953': MekanCevirisi(
     ozet: 'Museum.',
@@ -894,7 +894,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w307167463': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands on Yeni Mahalle Street in Sarıyer. Ali Efendi, steward to the grand vizier, built it in 1690 under Mustafa II. In 1720 Maktul Mehmed Ağa, steward to Grand Vizier Nevşehirli Damat İbrahim Pasha, had it repaired and a minaret was added. It was restored between 2020 and 2022.',
   ),
   'osm-w307332872': MekanCevirisi(
     ozet: 'Mosque.',
@@ -914,11 +914,11 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w309046228': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Ayvansaray. Hoca Ali Çelebi built it before 1568. It has a single minaret with one balcony, a tiled roof, a wooden pulpit and lectern, and tile motifs in its prayer niche.',
   ),
   'osm-w309046229': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'This Greek Orthodox church, known as Panagia Balino, was built in the 16th century and rebuilt in the 18th after a fire. It was restored in 1843, 1877, 1912 and 1992. It has a rectangular basilica plan and contains the ayazma of Saint Menas, a spring held to be holy.',
   ),
   'osm-w309052088': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1010,7 +1010,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w329063100': MekanCevirisi(
     ozet: 'Tomb.',
-    hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Sinan Pasha, grand admiral of the Ottoman fleet from 1550 to 1553 under Süleyman the Magnificent, lies here. Of Croatian origin, he was trained in the palace school and was the brother of Grand Vizier Rüstem Pasha. He led the fleet at the conquest of Tripoli and the naval battle of Ponza. He died on 21 December 1553.',
   ),
   'osm-w329087345': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1066,7 +1066,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330346210': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands in Binbirdirek. Mehmed bin İbrahim Said, a Janissary clerk, built it; it opened in 1505. Abdülhamid II had it repaired in 1898. It is a square, single-domed building of cut stone and brick with a one-balcony minaret.',
   ),
   'osm-w330502465': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1090,7 +1090,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330649507': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Sinan Bey, clerk of the palace kitchen under Bayezid II, built it in 1496. Because Grand Vizier Daltaban Mustafa Pasha\'s palace and fountain stood nearby, it is also called the Daltaban Mosque. According to sources, a coffin kept in its dome is a feature found in no other mosque.',
   ),
   'osm-w330650365': MekanCevirisi(
     ozet: 'Mosque.',
@@ -1114,7 +1114,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w330774062': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is a work of Mimar Sinan, built in 1585. Its founder was Kasap Hacı Evhad, a butcher.',
   ),
   'osm-w330779839': MekanCevirisi(
     ozet: 'Mosque.',
