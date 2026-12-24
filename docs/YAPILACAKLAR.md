@@ -94,6 +94,29 @@ E. Sunucuya, anlaşmalara ya da büyümeye bağlı:
 
 F. Telefonda denenecekler: bölüm 6.
 
+## Müslüm'ün 24 Aralık cevapları (13.50)
+
+- 3 ve 4: Saatler Google'da aranır; bulunamayan yere saat verilmez (tahmini
+  09.30-17.30 kalkar), "gidersen bize bildir" notu düşülür. Müzeler de aynı.
+- 5: Her yerin hikâyesi olmak zorunda değil: kullanışlı bilgi ya da bulunduğu
+  semtin hikâyesi yeter. Kültür Kriteri'ne uymayan, yeni açılmış, hikâyesiz
+  kahve ve çay bahçeleri çıkar.
+- 6: Kahve Tabela verisi değerli; doğru elenerek kullanılır.
+- 7: Kaynağı ya da konumu eksik yerler için Google'a bakılır.
+- 8: Bulunamayan fotoğraflar saha testine ve kullanıcılara kalır; bu tür
+  bildirimlere ödül verilir.
+- 14: Şehir rahatlık puanı yapılacak. Ortaklıklar zamanla. Askıda puan yok.
+  Yerel anlatıcı sesleri: insanlar kaydedip gönderir, kabul edilenler eklenir.
+  Menzil ağı açıklanacak.
+- 15: Şehrin şarkısı kullanıcı oylarıyla seçilir, zaman zaman değişebilir.
+- 23: Test aşamasında ödüller verilsin (şimdilik karşılığı yok).
+- 24: Uygulama içinde rota paylaşımı ve oylama (en çok oy alan ödüllenir) ve
+  bağlantıyla dışarıya paylaşım: yapılacak.
+- 26: Onaylı bildirim fotoğrafları yer sayfasına: yapılacak.
+- 27: Vakti gelince; şimdiden geçişe uygun yapılıyor.
+- 28: Yerel anlatımla bilinen yerleri insanlar paylaşır, yeterli teyitten
+  sonra son kontrolle eklenir; biz de paylaşıp teyit isteyebiliriz.
+
 ## 0. 23 Aralık sırası (Müslüm onayladı)
 
 - ✓ Ziyaretçi puanı (Müslüm: "evet yapalım"): MOLA'nın kültür puanı
