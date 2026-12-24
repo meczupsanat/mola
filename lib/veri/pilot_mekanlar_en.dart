@@ -1388,4 +1388,17 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Founded in 1991, the museum is in a restored 19th-century mansion in Çengeldere, Beykoz. It is devoted to lighting and heating; almost 90 per cent of its pieces were collected in Anatolia. On show are stone lamps and clay oil lamps, Byzantine and Roman lamps, Seljuk braziers, Ottoman censers, Beykoz glass lamps, kerosene lamps, stoves, irons, chandeliers and lanterns from different eras.',
     not: 'Visiting hours are unverified.',
   ),
+  'okcular-tekkesi-muzesi': MekanCevirisi(
+    ozet: 'A museum of Ottoman archery with original bows, arrows, quivers and thumb rings.',
+    hikaye: 'It is in the Archers\' Lodge at Okmeydanı, regarded as the centre of Ottoman archery for five centuries. The Archers\' Foundation set up and runs the museum. According to its website it shows 550 historic pieces and replicas, 351 of them original: bows, arrows, quivers and the thumb rings archers wore to draw the string.',
+  ),
+  'pera-palas-ataturk-odasi': MekanCevirisi(
+    ozet: 'Room 101 of the Pera Palace Hotel, where Atatürk stayed, turned into a museum.',
+    hikaye: 'Room 101 of the Pera Palace Hotel is known as the room Atatürk stayed in on his visits; the hotel says he took some of his important decisions while working here. The room became a museum on the 100th anniversary of his birth. His personal belongings, books, gifts sent to him and newspapers and magazines of the time are on show. According to the hotel\'s website anyone can visit every day between 10:00-11:00 and 15:00-16:00; visits are limited to 50 people and tickets are sold through Passo.',
+  ),
+  'turhan-muzesi': MekanCevirisi(
+    ozet: 'A museum of kitchen culture and everyday objects, from water taps to cookware.',
+    hikaye: 'It was founded in 2012 as a private collection museum on the ground floor of the TURAŞ gas production plant. Its first collection was water taps, later widened to kitchenware; today it shows objects of kitchen culture and ethnographic pieces about social life. It grew from the pieces of Gökhan and Göksel Turhan, official collectors attached to Hagia Sophia since 2006. Since 2023 it has been an official public museum under the Ministry of Culture and Tourism, attached to the Hagia Sophia Museum.',
+    not: 'Visiting hours are unverified.',
+  ),
 };

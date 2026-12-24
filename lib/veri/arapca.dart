@@ -1324,6 +1324,11 @@ const Map<String, String> arapcaOzetler = {
   'Old toys and first-edition fairy-tale books in a building shaped like a pop-up book.':
       'ألعاب قديمة وطبعات أولى من كتب الحكايات في مبنى على شكل كتاب منبثق.',
   'Lighting and heating objects from stone lamps to Beykoz glass lamps, in a 19th-century mansion.': 'أدوات الإضاءة والتدفئة من المصابيح الحجرية إلى قناديل بيكوز، في قصر من القرن التاسع عشر.',
+  'A museum of Ottoman archery with original bows, arrows, quivers and thumb rings.':
+      'متحف للرماية العثمانية يضم أقواسًا وسهامًا وجعابًا وخواتم إبهام أصلية.',
+  'Room 101 of the Pera Palace Hotel, where Atatürk stayed, turned into a museum.': 'الغرفة 101 في فندق بيرا بالاس التي أقام فيها أتاتورك، وقد حُوّلت إلى متحف.',
+  'A museum of kitchen culture and everyday objects, from water taps to cookware.':
+      'متحف لثقافة المطبخ وأدوات الحياة اليومية، من الصنابير إلى أواني الطبخ.',
 };
 
 /// OpenStreetMap'ten gelen yerlerin kısa hikâyesine eklenen cümle.

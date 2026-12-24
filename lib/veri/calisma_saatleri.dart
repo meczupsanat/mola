@@ -1083,4 +1083,18 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Pazartesi kapalı.',
     notEn: 'Closed on Mondays.',
   ),
+  'okcular-tekkesi-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')], kapaliGunler: {1}),
+    kaynak: 'okculartekkesimuzesi.com',
+    dogrulandi: '24 Aralık 2026',
+    not: 'Pazartesi kapalı. Giriş ücreti için müzenin sitesine bakın.',
+    notEn: 'Closed on Mondays. See the museum\'s website for the entry fee.',
+  ),
+  'pera-palas-ataturk-odasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '11:00'), Aralik.saat('15:00', '16:00')]),
+    kaynak: 'perapalace.com',
+    dogrulandi: '24 Aralık 2026',
+    not: 'Ziyaret 50 kişiyle sınırlı; bilet Passo\'dan.',
+    notEn: 'Visits limited to 50 people; tickets via Passo.',
+  ),
 };
