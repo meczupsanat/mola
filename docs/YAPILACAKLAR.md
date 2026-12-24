@@ -399,3 +399,23 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
   artık kendiliğinden almıyor. Belediye sosyal tesisleri, Beltur, Tahmis Kahvesi ve
   Kurukahveci Mehmet Efendi kaldı.
 
+## Paylaşım kararları (24 Aralık 14.22, Müslüm: "başlangıç için bunlar iyi")
+- Önizleme: https://claude.ai/artifact/D28TF5pTtUkeNhdAnp5AKt (Paylaş, Onay bekleyenler,
+  Şehrin paylaşımları).
+- Önce onay: şarkı, ses kaydı, fotoğraf, yerel anlatım yeri. Doğrudan yayın: rota,
+  yazılı not, oy (hakaret süzgeci; şikâyette gizlenip onaya düşer).
+- Yerel anlatım yeri 3 "Burayı biliyorum" doğrulamasından sonra Müslüm'ün onayına düşer.
+- Puan: onaylanan katkı 100, yürünen rota başına paylaşana 10, doğrulama 20.
+- Katkının yanında paylaşanın adı yazar; ilk bildiren "keşfeden" diye anılır.
+- Anlatım: Paylaş'ın ilk açılışında tek ekranlık tanıtım; türe göre bir satır açıklama;
+  Puanlarım'da "Katkılarım" bölümü.
+
+## 2. adım (24 Aralık)
+- ✓ Saat bulunanlar: Mısır Çarşısı, Karikatür ve Mizah Müzesi, Elgiz, Hafıza 15 Temmuz.
+  Cendere Sanat Müzesi geçici kapalı (İBB). Sahnelerde "programına bak" notu.
+- ✓ Kahve Tabela'dan 11 yer eklendi: Yoğurtçu, Hazinedar Usta, Bağlar, Hasköy (Yasef),
+  Mahmud Efendi ve Abdi Kaptan çeşmeleri; Huber Köşkü (Cumhurbaşkanlığı köşkü, kapalı);
+  MSM (Müjdat Gezen Sanat Merkezi); Theodosius Limanı; Anastasios Suru; Kırışkal Höyüğü.
+  Yıkılmış (Seyyid Paşa Çeşmesi, Ayastefanos Rus Abidesi), yeni yapı (Sinan Erdem, TÜYAP,
+  Tercüman), bölge adı (Haliç, yarımadalar) ve konumu belirsiz antik yerleşimler alınmadı.
+

@@ -2376,4 +2376,21 @@ final List<Mekan> gaziantepEkleri = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'kiriskal-hoyugu',
+    ad: 'Kırışkal Höyüğü',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(37.244, 36.8501),
+    adres: 'Kırışkal, Nurdağı',
+    ozet: 'Sakçagözü Ovası\'nda, köyün içinde duran orta büyüklükte bir höyük.',
+    hikaye: 'Kırışkal Höyüğü, Kırışkal köyünün içinde, Sakçagözü Ovası\'nda, Zincirli Höyük\'ün 25 kilometre kuzeydoğusundadır. Yaklaşık 250\'ye 200 metre büyüklüğünde ve 7 metre yüksekliğiyle bölgenin orta çaplı höyüklerindendir. Köy evleri, binlerce yıllık bir yerleşimin üstünde durur.',
+    kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
 ];

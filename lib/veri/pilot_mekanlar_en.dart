@@ -1304,4 +1304,51 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     not:
         'Inside Torun Center Block A; the pin marks the middle of the complex.',
   ),
+  'yogurtcu-cesmesi': MekanCevirisi(
+    ozet: 'The historic fountain of Yoğurtçu Park in Kadıköy.',
+    hikaye: 'Also called the Yoğurtçu Park Fountain, it stands inside Yoğurtçu Park, one of Kadıköy\'s best-loved parks, and makes a resting point on a walk through the park or down towards Moda.',
+  ),
+  'hazinedar-usta-cesmesi': MekanCevirisi(
+    ozet: 'The fountain of a primary school built in 1792 by Naz-perver Afife Hanım, a senior lady of Selim III\'s palace.',
+    hikaye: 'This Ottoman fountain in Kocamustafapaşa is part of a children\'s school (sıbyan mektebi) built in 1792 by Naz-perver Afife Hanım, a senior palace lady of Sultan Selim III. That is why it is also known as the Naz-perver Usta Fountain. A school and a fountain built together show how Ottoman charitable buildings shaped neighbourhood life.',
+  ),
+  'baglar-cesmesi': MekanCevirisi(
+    ozet: 'The historic fountain said to have given Esenyurt its old name, Bağlarçeşme.',
+    hikaye: 'This historic fountain in central Esenyurt is said to have given the area its old name, Bağlarçeşme (\'vineyard fountain\'). Standing today among tall buildings, it recalls that the place was once a village surrounded by vineyards.',
+  ),
+  'haskoy-yasef-cesmesi': MekanCevirisi(
+    ozet: 'Beyoğlu\'s oldest dated fountain, built in 1524-25 by a Jewish man named Yasef.',
+    hikaye: 'The Hasköy or Yasef Fountain was built in 1524 or 1525 by a Jewish man named Yasef. It is the oldest dated fountain in Beyoğlu that still survives. It was built of cut stone in the classical Ottoman style, with plant reliefs on its marble face and a two-line inscription under a pointed arch. It has not run since the early 1940s. Today its surfaces are plastered over, its basin and face are filled in, and a house has been built on top, so the district\'s oldest fountain sits hidden beneath a home.',
+  ),
+  'mahmud-efendi-cesmesi': MekanCevirisi(
+    ozet: 'An Ottoman fountain built in 1538-39, also known as the Mahmud Ağa Fountain.',
+    hikaye: 'Also known as the Mahmud Ağa Fountain, it was built in 1538 or 1539. Dating from the reign of Süleyman the Magnificent, it is among the oldest fountains in Beyoğlu.',
+  ),
+  'abdi-kaptan-cesmesi': MekanCevirisi(
+    ozet: 'An Ottoman fountain built in 1622-23, also known as the Gedik Abdi Kaptan Fountain.',
+    hikaye: 'Also known as the Gedik Abdi Kaptan Fountain, it was built in 1622 or 1623. Its name tells us its founder was a sea captain.',
+  ),
+  'huber-kosku': MekanCevirisi(
+    ozet: 'A late 19th-century Bosphorus estate, used as the Presidential residence since 1985.',
+    hikaye: 'On the Yeniköy-Tarabya road, south of Tarabya Bay, the Huber Mansion is really an estate: besides the main house it has a large stable and carriage house, staff quarters, two small chalets and a greenhouse, with a grove of about 64,000 square metres running down to the Bosphorus. Built in the late 19th century, it was a private home until 1930, when it was sold to the Notre Dame de Sion school. Since 1985 it has been a residence of the President of Turkey.',
+    kapaliNedeni: 'Used as a Presidential residence since 1985 (Wikipedia).',
+  ),
+  'msm-mujdat-gezen-sanat-merkezi': MekanCevirisi(
+    ozet: 'An arts centre founded in 1991 that gives free training in theatre and writing.',
+    hikaye: 'The Müjdat Gezen Arts Centre (MSM) in Ziverbey, Kadıköy, trains actors and writers. It was the first institution in Turkey to teach traditional Turkish theatre, and storytelling (meddah) and the orta oyunu folk theatre are a key part of its classes. It offers two years of fully funded theatre training and three of writing. Each April 13 to 16 students win places in an audition. The centre runs on volunteers\' donations and its own courses. In 2005 it opened the MSM Stage in Bahariye.',
+  ),
+  'theodosius-limani': MekanCevirisi(
+    ozet: 'Constantinople\'s ancient harbour where Egyptian grain was unloaded; 37 shipwrecks were found in the dig.',
+    hikaye: 'The Harbour of Theodosius was a commercial port of Byzantine Constantinople on the Sea of Marmara. Built in the late 4th century under Theodosius I at the mouth of the Lycus stream, the only watercourse inside the walls, it was sheltered from the north wind. Ships bringing grain from Egypt unloaded here. Its importance fell after the Arabs took Egypt in 641, but it survived until the 12th century. From 2004, rescue digs at Yenikapı, where the Marmaray rail tunnel comes to the surface, uncovered remains from the Neolithic to Byzantine times and 37 shipwrecks.',
+    not: 'If the dig site is fenced off it may not be possible to go inside; the ships found are in museums.',
+  ),
+  'anastasios-suru': MekanCevirisi(
+    ozet: 'A long defensive wall built in the late 5th century, 64 km west of Constantinople.',
+    hikaye: 'The Anastasian Wall, or Long Walls of Thrace, is a stone and turf fortification built by the Eastern Roman Empire in the late 5th century about 64 kilometres west of Constantinople. It was meant to defend the city against attacks from the west far beyond its own walls.',
+    not: 'The wall runs along a long line; the map marker is an approximate point.',
+  ),
+  'kiriskal-hoyugu': MekanCevirisi(
+    ozet: 'A medium-sized mound standing inside the village, on the Sakçagözü plain.',
+    hikaye: 'Kırışkal Mound lies inside Kırışkal village on the Sakçagözü plain, 25 kilometres northeast of Zincirli Mound. At about 250 by 200 metres and 7 metres high, it is one of the region\'s medium-sized mounds. The village houses stand on top of a settlement thousands of years old.',
+  ),
 };

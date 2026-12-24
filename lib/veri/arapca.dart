@@ -816,6 +816,23 @@ const Map<String, String> arapcaOzetler = {
   'The Vlach Sarai church in Balat, seat of the Patriarchate in 1587-1597, burned in 1974.': 'كنيسة فلاخ سراي في بلاط، مقر البطريركية بين 1587 و1597، احترقت عام 1974.',
   'The Aya Yorgi church of 1836 in Edirnekapı, beside the Mihrimah Sultan Mosque.':
       'كنيسة آيا يورغي المبنية عام 1836 في أدرنة قابي بجوار جامع مهرماه سلطان.',
+  'The historic fountain of Yoğurtçu Park in Kadıköy.':
+      'النافورة التاريخية في حديقة يوغورتجو في قاضي كوي.',
+  'The fountain of a primary school built in 1792 by Naz-perver Afife Hanım, a senior lady of Selim III\'s palace.': 'نافورة كُتّاب للأطفال بنته عام 1792 ناز برور عفيفة هانم، إحدى سيدات قصر سليم الثالث.',
+  'The historic fountain said to have given Esenyurt its old name, Bağlarçeşme.':
+      'نافورة تاريخية يُقال إنها أعطت إسنيورت اسمها القديم باغلارتشيشمه.',
+  'Beyoğlu\'s oldest dated fountain, built in 1524-25 by a Jewish man named Yasef.':
+      'أقدم نافورة مؤرخة في بيوغلو، بناها رجل يهودي اسمه يسف عام 1524-1525.',
+  'An Ottoman fountain built in 1538-39, also known as the Mahmud Ağa Fountain.':
+      'نافورة عثمانية بُنيت عام 1538-1539، وتُعرف أيضًا بنافورة محمود آغا.',
+  'An Ottoman fountain built in 1622-23, also known as the Gedik Abdi Kaptan Fountain.': 'نافورة عثمانية بُنيت عام 1622-1623، وتُعرف أيضًا بنافورة غديك عبدي قبطان.',
+  'A late 19th-century Bosphorus estate, used as the Presidential residence since 1985.': 'قصر على البوسفور من أواخر القرن التاسع عشر، يُستخدم مقرًا رئاسيًا منذ عام 1985.',
+  'An arts centre founded in 1991 that gives free training in theatre and writing.':
+      'مركز فني تأسس عام 1991 يقدم تعليمًا مجانيًا في المسرح والكتابة.',
+  'Constantinople\'s ancient harbour where Egyptian grain was unloaded; 37 shipwrecks were found in the dig.': 'ميناء القسطنطينية القديم حيث كانت تُفرغ حبوب مصر؛ عُثر في الحفريات على 37 سفينة غارقة.',
+  'A long defensive wall built in the late 5th century, 64 km west of Constantinople.': 'سور دفاعي طويل بُني في أواخر القرن الخامس على بعد 64 كم غرب القسطنطينية.',
+  'A medium-sized mound standing inside the village, on the Sakçagözü plain.':
+      'تلّ أثري متوسط الحجم يقع داخل القرية في سهل ساكجاغوزو.',
   'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.':
       'كنيسة أرثوذكسية بناها عام 1870 مسيحيون قدموا من سوريا ولبنان.',
   'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':
