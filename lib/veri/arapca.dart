@@ -1315,6 +1315,15 @@ const Map<String, String> arapcaOzetler = {
   'A museum on Derekenarı Street telling the defence of Antep through large oil paintings and objects donated by veterans.': 'متحف في شارع ديره كناري يروي الدفاع عن عنتاب بلوحات زيتية كبيرة وأشياء تبرع بها المحاربون القدامى.',
   'An 1850 travellers\' han; restored by the Metropolitan Municipality in 2024, with shops below; little is known of its story.': 'خان للمسافرين من عام 1850؛ رممته بلدية العاصمة عام 2024، وفي أسفله محلات؛ لا يُعرف الكثير عن قصته.',
   'A museum that starts at the castle entrance and continues into the gallery, telling the defence of Antep with paintings, sculptures and models.': 'متحف يبدأ عند مدخل القلعة ويمتد إلى الرواق، يروي الدفاع عن عنتاب باللوحات والمنحوتات والمجسمات.',
+  'The Burgazada house where Sait Faik spent his last years, a museum since 1959.': 'منزل جزيرة برغاز الذي قضى فيه الكاتب سعيد فائق سنواته الأخيرة، وهو متحف منذ عام 1959.',
+  'The Heybeliada house where the writer Hüseyin Rahmi Gürpınar lived from 1912 to 1944.': 'منزل جزيرة هيبيلي الذي عاش فيه الكاتب حسين رحمي غوربينار من 1912 إلى 1944.',
+  'A Byzantine castle taken in the time of Orhan Gazi, now a first-degree archaeological site.': 'قلعة بيزنطية فُتحت في عهد أورهان غازي، وهي اليوم موقع أثري من الدرجة الأولى.',
+  'A four-storey watchtower castle on Ocaklı Island off the Şile shore.':
+      'قلعة مراقبة من أربعة طوابق على جزيرة أوجاكلي قبالة ساحل شيلة.',
+  'Istanbul\'s first animal-themed museum, with cat figures, toys and books from Sunay Akın\'s collection.': 'أول متحف في إسطنبول مخصص للحيوانات، يضم تماثيل القطط والألعاب والكتب من مجموعة سوناي آكين.',
+  'Old toys and first-edition fairy-tale books in a building shaped like a pop-up book.':
+      'ألعاب قديمة وطبعات أولى من كتب الحكايات في مبنى على شكل كتاب منبثق.',
+  'Lighting and heating objects from stone lamps to Beykoz glass lamps, in a 19th-century mansion.': 'أدوات الإضاءة والتدفئة من المصابيح الحجرية إلى قناديل بيكوز، في قصر من القرن التاسع عشر.',
 };
 
 /// OpenStreetMap'ten gelen yerlerin kısa hikâyesine eklenen cümle.

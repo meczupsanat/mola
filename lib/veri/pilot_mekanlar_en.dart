@@ -568,7 +568,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'mersin-ataturk-evi': MekanCevirisi(
     ucret: 'Free (muze.gov.tr).',
     ozet: 'The mansion where Atatürk stayed eleven days with Latife Hanım in 1925.',
-    hikaye: 'The German consul H. Christman had the mansion built in 1897. Atatürk came here with Latife Hanım on 20 January 1925 and stayed eleven days. The house opened as a museum on 12 October 1992.',
+    hikaye: 'H. Christman, Germany\'s consul in Mersin, built the mansion in 1887 on a 1,270-square-metre plot when he married into the Mavromatı family of Mersin; it was then called the Krizman mansion. On 20 January 1925 it was given to Mustafa Kemal Pasha and his wife Latife Hanım on their visit to Mersin, and they stayed eleven days. The Tahinci family later bought it and it was known for a while as the Tahinci mansion; in 1972 it became a private school, Toros College. The state bought it in 1983, and after restoration it opened on 12 October 1992 as a museum of Atatürk and the War of Independence. Downstairs are photographs from Atatürk\'s visits to Mersin, documents and 22 of his personal belongings brought from Anıtkabir; upstairs, seven rooms around a hall show ethnographic pieces.',
   ),
   'mersin-kent-tarihi-muzesi': MekanCevirisi(
     ozet: 'Mersin\'s city memory in a bay-windowed house about 150 years old.',
@@ -1350,5 +1350,42 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'kiriskal-hoyugu': MekanCevirisi(
     ozet: 'A medium-sized mound standing inside the village, on the Sakçagözü plain.',
     hikaye: 'It lies 37 kilometres north-east of İslahiye, inside the village of Kırışkal, 25 kilometres north-east of Zincirli Höyük. At about 250 by 200 metres and 7 metres high, it is one of the region\'s middle-sized mounds. Prof. Bahadır Alkım found it in 1966 while digging nearby Gedikli Karahöyük, when villagers told him about illegal digging; it was excavated in 1967 and 1970. Its most striking find is an underground gallery roofed with huge stone slabs: it runs 29 metres down from the slope of the mound and reaches a small rock-cut chamber by carved steps. Groundwater wells up in the chamber, filling it to the second step. Since nothing was found inside, it is thought to be a water structure rather than a tomb.',
+  ),
+  'sait-faik-muzesi': MekanCevirisi(
+    ozet: 'The Burgazada house where Sait Faik spent his last years, a museum since 1959.',
+    hikaye: 'This is the house where Sait Faik\'s mother Makbule Hanım lived after his father Mehmet Faik Bey died in 1939. The writer spent winters in Şişli and summers here with his mother; after his illness began he spent most of his last ten years in this house. In 1954, deeply moved by a literary matinee at Darüşşafaka High School, Sait Faik suggested to his mother that they leave their property to the school. In her will Makbule Hanım left the house to Darüşşafaka on condition that it become a museum. It opened on 22 August 1959 and has been looked after by the Darüşşafaka Society since 1964. The writer\'s belongings, photographs, letters and postcards are on show. Its opening caused debate: Orhan Seyfi Orhon objected to starting with Sait Faik, while Aziz Nesin wrote that the museum was a pioneer.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'huseyin-rahmi-gurpinar-muzesi': MekanCevirisi(
+    ozet: 'The Heybeliada house where the writer Hüseyin Rahmi Gürpınar lived from 1912 to 1944.',
+    hikaye: 'Hüseyin Rahmi Gürpınar, who wrote about everyday Istanbul life mostly with humour, lived from 1912 to 1944 in this house on a hill above the Marmara on Heybeliada. After his death it was handed over to become a museum but was neglected for more than half a century. Finally the Ministry of Culture and Tourism turned it into a museum with help from Adalar Municipality, and it opened in 2000. In 2013 there was a plan to turn the building into an education centre; after public protests it stayed a museum.',
+    not: 'Visiting hours are unverified.',
+    kapaliNedeni: 'According to Wikipedia it is under restoration; no reopening date has been announced.',
+  ),
+  'aydos-kalesi': MekanCevirisi(
+    ozet: 'A Byzantine castle taken in the time of Orhan Gazi, now a first-degree archaeological site.',
+    hikaye: 'It is also called Keçi Kalesi. The castle on a 325-metre spur of Aydos Hill was built in Byzantine times, probably in the 11th-12th centuries. Its old name, Aetos, means "eagle" in Greek, and today\'s name comes from it. In the 1320s the border between Byzantium and the Ottomans ran along the Aetos-Pantikion line, today\'s Aydos-Pendik. According to the chronicler Âşıkpaşazâde, Orhan Gazi sent Abdurrahman Gazi, Akça Koca and Konur Alp to take the castle. The lord\'s daughter had dreamed of a hero who rescued her from a pit, and during the siege she recognised him in Abdurrahman Gazi; with a note wrapped round a stone she told the Ottomans to pretend to withdraw and come back at night, and that night she let down a rope from the wall. The castle and its surroundings are a first-degree archaeological site.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'sile-kalesi': MekanCevirisi(
+    ozet:
+        'A four-storey watchtower castle on Ocaklı Island off the Şile shore.',
+    hikaye: 'It is also called the Ocaklı Island Castle. It was built as a watchtower; who built it is debated: the common view is the Genoese, another says the Byzantines. The Genoese held it from 1305, and the Ottoman army under Bayezid I took it in 1396. It has been repaired twice. It is a four-storey building of white limestone, 12 metres high on a 100-square-metre footprint; the ground floor was a storeroom and the upper floors were laid out for a unit of 20 soldiers. After its 2015 restoration it was criticised for looking like SpongeBob.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'besiktas-kedi-muzesi': MekanCevirisi(
+    ozet: 'Istanbul\'s first animal-themed museum, with cat figures, toys and books from Sunay Akın\'s collection.',
+    hikaye: 'Founded by Beşiktaş Municipality with the poet and collector Sunay Akın, the museum opened on 4 October 2023, World Animal Day; it is known as Istanbul\'s first animal-themed museum. It is in the municipality\'s Çırağan service building. Cat figures, toys, books, comics and objects from Sunay Akın\'s collection are on show. A "Goalkeeper" section links to football and a "Noah\'s Ark" section to nature conservation. According to Wikipedia it is open every day except Monday and entry is free.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'kartal-masal-muzesi': MekanCevirisi(
+    ozet: 'Old toys and first-edition fairy-tale books in a building shaped like a pop-up book.',
+    hikaye: 'Kartal Municipality founded it with the poet and writer Sunay Akın as curator, and it opened on 29 November 2017. A crumbling two-storey building in a grove at Yakacık was restored, and the stage designer Ayhan Doğan shaped it like a pop-up book. Statues of fairy-tale characters from Cinderella to Keloğlan stand inside and in the garden, and the guard\'s hut at the entrance looks like Pinocchio\'s house. At the entrance a "history of reading fairy tales" section shows dolls\' houses; inside are toys, illustrations and first editions from The Town Musicians of Bremen to The Little Prince. The collection also includes the Book of Dede Korkut published in Ottoman Turkish by Kilisli Muallim Rıfat in 1916, and the oldest known Pinocchio toy.',
+    not: 'Visiting hours are unverified.',
+  ),
+  'caglar-boyu-aydinlatma-muzesi': MekanCevirisi(
+    ozet: 'Lighting and heating objects from stone lamps to Beykoz glass lamps, in a 19th-century mansion.',
+    hikaye: 'Founded in 1991, the museum is in a restored 19th-century mansion in Çengeldere, Beykoz. It is devoted to lighting and heating; almost 90 per cent of its pieces were collected in Anatolia. On show are stone lamps and clay oil lamps, Byzantine and Roman lamps, Seljuk braziers, Ottoman censers, Beykoz glass lamps, kerosene lamps, stoves, irons, chandeliers and lanterns from different eras.',
+    not: 'Visiting hours are unverified.',
   ),
 };

@@ -83,10 +83,7 @@ final List<Mekan> mersinMekanlari = [
     tur: MekanTuru.muze,
     konum: LatLng(36.794948, 34.626615),
     ozet: 'Atatürk\'ün 1925\'te Latife Hanım\'la on bir gün kaldığı konak.',
-    hikaye:
-        'Konağı 1897\'de Alman konsolosu H. Christman yaptırdı. Atatürk, 20 '
-        'Ocak 1925\'te Latife Hanım\'la birlikte buraya geldi ve on bir gün '
-        'kaldı. Ev 12 Ekim 1992\'de müze olarak açıldı.',
+    hikaye: 'Konağı 1887\'de Almanya\'nın Mersin konsolosu H. Christman, Mersinli Mavromatı ailesine damat olduğu sırada 1.270 metrekarelik bir arsaya yaptırdı; o yıllarda Krizman Konağı diye anılırdı. 20 Ocak 1925\'te Mersin\'e gelen Mustafa Kemal Paşa ve eşi Latife Hanım\'a tahsis edildi; ikisi burada on bir gün kaldı. Sonra Tahinci ailesi satın aldı ve bir süre Tahinci Konağı diye anıldı; 1972\'de Toros Koleji adlı özel okul oldu. 1983\'te devlet satın aldı ve restorasyondan sonra 12 Ekim 1992\'de Atatürk ve Millî Mücadele müzesi olarak açıldı. Alt katta Atatürk\'ün Mersin gezilerinde çekilmiş fotoğraflar, belgeler ve Anıtkabir\'den getirilen 22 kişisel eşyası, üst katta salona açılan yedi odada etnografik eserler sergileniyor.',
     kaynak: 'Vikipedi (wikipedia.org); Kültür ve Turizm Bakanlığı',
     ucret: 'Ücretsiz (muze.gov.tr).',
     puan: KulturPuani(
