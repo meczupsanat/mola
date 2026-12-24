@@ -52,7 +52,7 @@ def say(il, ilce):
     parca = "".join(
         f'({v});out count;' for v in SAYIMLAR.values()
     )
-    q = (f'[out:json][timeout:80];area["boundary"="administrative"]["admin_level"="4"]["name"="{il}"]->.il;'
+    q = (f'[out:json][timeout:170];area["boundary"="administrative"]["admin_level"="4"]["name"="{il}"]->.il;'
          f'area["boundary"="administrative"]["admin_level"="6"]["name"="{ilce}"](area.il)->.i;' + parca)
     el = [e for e in sor(q, 180)["elements"] if e.get("type") == "count"]
     return {k: int(e["tags"]["total"]) for k, e in zip(SAYIMLAR, el)}
