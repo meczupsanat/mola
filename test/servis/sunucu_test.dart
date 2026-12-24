@@ -177,6 +177,7 @@ void main() {
         'DELETE /storage/v1/object/bildirim-fotograflari',
         'POST /rest/v1/rpc/ses_kayitlarim',
         'DELETE /storage/v1/object/yerel-sesler',
+        'POST /rest/v1/rpc/sarki_kayitlarim',
         'POST /rest/v1/rpc/verilerimi_sil',
       ]);
       expect(silinen, [

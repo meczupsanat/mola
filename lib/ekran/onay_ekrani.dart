@@ -6,6 +6,8 @@ import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'yerel_sesler.dart';
+import 'sehir_sarkisi.dart';
+import '../model/sehir_sarkisi.dart';
 
 /// Yönetici kodunu sorar; doğruysa bu telefon onay ekranını görür.
 Future<bool> yoneticiKoduAc(BuildContext context, Sunucu sunucu) async {
@@ -77,11 +79,14 @@ class _OnayEkraniState extends State<OnayEkrani> {
   late Future<List<YerelYer>> _yerler = widget.sunucu.onayBekleyenYerelYerler();
   late Future<List<OnayBekleyenSes>> _sesler = widget.sunucu
       .onayBekleyenSesler();
+  late Future<List<SehirSarkisi>> _sarkilar = widget.sunucu
+      .onayBekleyenSarkilar();
 
   void _yenile() => setState(() {
     _liste = widget.sunucu.onayBekleyenFotograflar();
     _yerler = widget.sunucu.onayBekleyenYerelYerler();
     _sesler = widget.sunucu.onayBekleyenSesler();
+    _sarkilar = widget.sunucu.onayBekleyenSarkilar();
   });
 
   @override
@@ -155,6 +160,42 @@ class _OnayEkraniState extends State<OnayEkrani> {
                     SesOnayKarti(
                       key: ValueKey('onay-ses-${x.id}'),
                       ses: x,
+                      sunucu: widget.sunucu,
+                      bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          Text(
+            dil('Şarkılar', 'Songs'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<SehirSarkisi>>(
+            future: _sarkilar,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (s.hasError) {
+                return Text(
+                  dil('Liste alınamadı.', 'Could not load the list.'),
+                );
+              }
+              final l = s.data ?? const [];
+              if (l.isEmpty) {
+                return Text(
+                  dil('Onay bekleyen şarkı yok.', 'No songs waiting.'),
+                );
+              }
+              return Column(
+                children: [
+                  for (final x in l)
+                    SarkiOnayKarti(
+                      key: ValueKey('onay-sarki-${x.id}'),
+                      sarki: x,
                       sunucu: widget.sunucu,
                       bitti: _yenile,
                     ),

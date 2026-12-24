@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/odul.dart';
 import '../model/paylasilan_rota.dart';
+import '../model/sehir_sarkisi.dart';
 import '../model/yerel_yer.dart';
 
 /// Derlemede verilen sunucu adresi ve herkese açık anahtar. İkisi de
@@ -331,6 +332,7 @@ class Sunucu {
 
   static const fotoDeposu = 'bildirim-fotograflari';
   static const sesDeposu = 'yerel-sesler';
+  static const sarkiDeposu = 'sehir-sarkilari';
 
   /// "Verilerimi sil": önce bildirim fotoğraflarını depodan, sonra
   /// sunucudaki bütün kaydı ve adsız hesabı siler. Telefondaki oturum da
@@ -342,35 +344,24 @@ class Sunucu {
       final ham = await _depo.oku();
       if (ham == null) return;
     }
-    final yollar =
-        ((await _rpc('bildirim_fotograflarim', const {})) as List?)
-            ?.cast<String>() ??
-        const <String>[];
-    if (yollar.isNotEmpty) {
+    // Önce depodaki dosyalar (fotoğraf, ses, şarkı), sonra kayıt.
+    for (final (islev, depo) in const [
+      ('bildirim_fotograflarim', fotoDeposu),
+      ('ses_kayitlarim', sesDeposu),
+      ('sarki_kayitlarim', sarkiDeposu),
+    ]) {
+      final yollar =
+          ((await _rpc(islev, const {})) as List?)?.cast<String>() ??
+          const <String>[];
+      if (yollar.isEmpty) continue;
       final c = await _istemci
           .delete(
-            _adres('/storage/v1/object/$fotoDeposu'),
+            _adres('/storage/v1/object/$depo'),
             headers: {
               ..._ortakBasliklar,
               'Authorization': 'Bearer ${_oturum!.erisim}',
             },
             body: jsonEncode({'prefixes': yollar}),
-          )
-          .timeout(const Duration(seconds: 30));
-      if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
-    }
-    final sesler =
-        ((await _rpc('ses_kayitlarim', const {})) as List?)?.cast<String>() ??
-        const <String>[];
-    if (sesler.isNotEmpty) {
-      final c = await _istemci
-          .delete(
-            _adres('/storage/v1/object/$sesDeposu'),
-            headers: {
-              ..._ortakBasliklar,
-              'Authorization': 'Bearer ${_oturum!.erisim}',
-            },
-            body: jsonEncode({'prefixes': sesler}),
           )
           .timeout(const Duration(seconds: 30));
       if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
@@ -456,6 +447,94 @@ class Sunucu {
 
   Future<void> yerelYerKarar(int id, bool onay) async {
     await _rpc('yerel_yer_karar', {'p_id': id, 'p_onay': onay});
+  }
+
+  /// Bir dosyayı hesabın kendi klasörüne yükler; depodaki yolunu döndürür.
+  Future<String> _dosyaYukle(
+    String depo,
+    Uint8List veri,
+    String uzanti,
+    String tur,
+  ) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
+    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
+      await _yenile();
+    }
+    final yol =
+        '${_oturum!.kullaniciId}/${_saat().toUtc().millisecondsSinceEpoch}-'
+        '${Random().nextInt(1 << 30).toRadixString(36)}.$uzanti';
+    final c = await _istemci
+        .post(
+          _adres('/storage/v1/object/$depo/$yol'),
+          headers: {
+            'apikey': ayar.anahtar,
+            'Authorization': 'Bearer ${_oturum!.erisim}',
+            'Content-Type': tur,
+            'x-upsert': 'false',
+          },
+          body: veri,
+        )
+        .timeout(const Duration(seconds: 120));
+    if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    return yol;
+  }
+
+  /// Şarkıyı (mp3 ya da m4a) gönderir; yönetici onayından sonra oylamaya
+  /// açılır. beyan: eser ve kayıt kendisinin ya da eser anonim; izin: MOLA'ya
+  /// ücretsiz, süresiz yayın izni.
+  Future<void> sarkiGonder({
+    required String sehir,
+    required String eserAdi,
+    required String gorunenAd,
+    required bool ozgun,
+    required Uint8List ses,
+    required bool mp3,
+    required bool beyan,
+    required bool izin,
+  }) async {
+    final yol = await _dosyaYukle(
+      sarkiDeposu,
+      ses,
+      mp3 ? 'mp3' : 'm4a',
+      mp3 ? 'audio/mpeg' : 'audio/mp4',
+    );
+    await _rpc('sarki_gonder', {
+      'p_sehir': sehir,
+      'p_eser_adi': eserAdi,
+      'p_gorunen_ad': gorunenAd,
+      'p_tur': ozgun ? 'ozgun' : 'anonim',
+      'p_yol': yol,
+      'p_beyan': beyan,
+      'p_izin': izin,
+    });
+  }
+
+  Future<List<SehirSarkisi>> sehirSarkilari(String sehir) async {
+    final c = await _rpc('sehir_sarkilari_listesi', {'p_sehir': sehir});
+    return [
+      for (final r in (c as List? ?? const []))
+        SehirSarkisi.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> sarkiOyla(int id, bool oy) async {
+    await _rpc('sarki_oyla', {'p_id': id, 'p_oy': oy});
+  }
+
+  Future<void> sarkiTelifBildir(int id) async {
+    await _rpc('sarki_telif_bildir', {'p_id': id});
+  }
+
+  Future<List<SehirSarkisi>> onayBekleyenSarkilar() async {
+    final c = await _rpc('onay_bekleyen_sarkilar', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        SehirSarkisi.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> sarkiKarar(int id, bool onay) async {
+    await _rpc('sarki_karar', {'p_id': id, 'p_onay': onay});
   }
 
   /// Kaydedilen sesi (m4a) hesabın klasörüne yükler, sonra onaya gönderir.

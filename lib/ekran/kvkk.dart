@@ -58,6 +58,8 @@ class KvkkEkrani extends StatelessWidget {
             'metin ile o anki konumun (yerin konumu olarak).\n'
             '• Ses kaydı: Bir yeri kendi sesinle anlattığında kaydın ve '
             'süresi. Kayıt yalnız sen düğmeye bastığında başlar.\n'
+            '• Şehrin şarkısı: Gönderdiğin şarkı dosyası, eserin adı ve '
+            'görünmesini istediğin ad (takma ad olabilir).\n'
             '• Konum: Bulunduğun yerin koordinatları MOLA\'nın sunucusuna '
             'gönderilmez; yakındaki yerler telefonda hesaplanır. Tek istisna, '
             'kendin bir yerel anlatım yeri gönderdiğindir.',
@@ -79,6 +81,8 @@ class KvkkEkrani extends StatelessWidget {
             '• Voice recording: When you describe a place in your own voice, '
             'the recording and its length. Recording starts only when you '
             'press the button.\n'
+            '• City song: The song file you send, its title and the name you '
+            'want shown (can be a nickname).\n'
             '• Location: The coordinates of where you are are not sent to the '
             'MOLA server; nearby places are worked out on the phone. The only '
             'exception is when you send a local-account place yourself.',
@@ -148,7 +152,12 @@ class KvkkEkrani extends StatelessWidget {
             'gönderilemez. Ekip incelemesinden geçen kayıt yerin sayfasında '
             'herkesin dinleyebileceği şekilde yayınlanır. Sesinden '
             'tanınabileceğini unutma; kayıtta adını, adresini ya da başkasının '
-            'bilgisini söyleme. Kaydını "Verilerimi sil" ile kaldırabilirsin.',
+            'bilgisini söyleme. Kaydını "Verilerimi sil" ile kaldırabilirsin.\n\n'
+            'Şehrin şarkısı için gönderdiğin kayıt, eserin sana ait ya da '
+            'anonim olduğunu ve MOLA\'ya yayın izni verdiğini beyan etmeden '
+            'gönderilemez. Ekip onayından sonra şehrin sayfasında görünecek '
+            'adınla oylamaya açılır. Telif bildirimi gelirse kayıt '
+            'gizlenip yeniden incelenir.',
         'Photos you add to a report are kept in a closed store that only the '
             'MOLA team can see. If you confirm that the photo is yours and that '
             'MOLA may use it on the place page, a photo that passes the team\'s '
@@ -161,7 +170,12 @@ class KvkkEkrani extends StatelessWidget {
             'published on the place page for anyone to hear. Remember that '
             'people may recognise your voice; do not say your name, address '
             'or anyone else\'s details. You can remove your recordings with '
-            '"Delete my data".',
+            '"Delete my data".\n\n'
+            'A song you send for the city song cannot be sent unless you '
+            'declare that the work is yours or anonymous and give MOLA '
+            'permission to publish it. After the team approves it, it opens '
+            'for voting on the city page under the name you chose. If a '
+            'copyright report comes in, it is hidden and reviewed again.',
       ),
     ),
     (
@@ -172,7 +186,7 @@ class KvkkEkrani extends StatelessWidget {
             '• Supabase (sunucu ve fotoğraf deposu; Avrupa\'daki sunucu): '
             'misafir hesap, puanlar, ziyaretler, değerlendirmeler, bildirimler '
             've fotoğraflar, paylaşılan rotalar, yerel anlatımlar ve ses '
-            'kayıtları.\n'
+            'kayıtları ve şarkılar.\n'
             '• Mapbox (ABD): harita görüntüleri için ekranda baktığın bölge; '
             'arama yaptığında yazdığın kelimeler.\n'
             '• OpenRouteService (Heidelberg, Almanya): yürüyüş tarifi '
@@ -190,7 +204,7 @@ class KvkkEkrani extends StatelessWidget {
             'providers, which process data only for this purpose:\n'
             '• Supabase (server and photo store; server in Europe): the guest '
             'account, points, visits, ratings, reports, photos, shared routes, '
-            'local accounts and recordings.\n'
+            'local accounts, recordings and songs.\n'
             '• Mapbox (USA): the area you look at, for map images; the words '
             'you type when you search.\n'
             '• OpenRouteService (Heidelberg, Germany): the two ends of the '

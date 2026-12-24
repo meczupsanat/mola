@@ -28,6 +28,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'muhur.dart';
 import 'yerel_anlatimlar.dart';
+import 'sehir_sarkisi.dart';
 
 /// Bir hazır rotanın yürüme mesafesi (duraklar arası düz çizgi toplamı).
 double rotaMetresi(List<Mekan> duraklar) {
@@ -261,6 +262,8 @@ class SehirEkrani extends StatelessWidget {
               if (sunucu case final sv?) ...[
                 const SizedBox(height: 12),
                 YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
+                const SizedBox(height: 12),
+                SehirSarkisiBolumu(sehir: sehir, sunucu: sv),
               ] else
                 CamKutu(
                   key: const ValueKey('sehir-yakinda'),
