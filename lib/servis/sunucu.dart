@@ -395,6 +395,52 @@ class Sunucu {
     return yol();
   }
 
+  /// Bu hesap yönetici mi (onay ekranını görebilir mi)?
+  Future<bool> yoneticiMi() async =>
+      (await _rpc('yonetici_mi', const {})) == true;
+
+  /// Yönetici kodu doğruysa bu hesap yönetici olur. Saatte en çok 5 deneme.
+  Future<bool> yoneticiOl(String kod) async =>
+      (await _rpc('yonetici_ol', {'p_kod': kod})) == true;
+
+  /// Onay bekleyen, gönderenin izin verdiği fotoğraflı bildirimler.
+  Future<List<OnayBekleyen>> onayBekleyenFotograflar() async {
+    final c = await _rpc('onay_bekleyen_fotograflar', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        OnayBekleyen.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  /// Seçilen fotoğrafları onaylar (boşsa bildirimin fotoğrafları reddedilir).
+  Future<void> fotoKarar(int id, List<String> secilenler) async {
+    await _rpc('foto_karar', {'p_id': id, 'p_secilenler': secilenler});
+  }
+
+  /// Bir yerin onaylanmış fotoğraflarının depo yolları, en yeni önce.
+  Future<List<String>> mekanFotograflari(String mekanId) async {
+    final c = await _rpc('mekan_fotograflari', {'p_mekan_id': mekanId});
+    return [for (final y in (c as List? ?? const [])) '$y'];
+  }
+
+  /// Kapalı depodaki bir fotoğraf için bir saatlik imzalı adres.
+  Future<String> fotoAdresi(String yol) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
+    final c = await _istemci
+        .post(
+          _adres('/storage/v1/object/sign/$fotoDeposu/$yol'),
+          headers: {
+            ..._ortakBasliklar,
+            'Authorization': 'Bearer ${_oturum!.erisim}',
+          },
+          body: jsonEncode({'expiresIn': 3600}),
+        )
+        .timeout(_zamanAsimi);
+    if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    final imzali = (jsonDecode(utf8.decode(c.bodyBytes)) as Map)['signedURL'];
+    return _adres('/storage/v1$imzali').toString();
+  }
+
   /// Rotayı paylaşır; yeni rotanın kimliğini döner. Ad uygunsuzsa ya da
   /// günlük sınır dolduysa sunucu reddeder.
   Future<String> rotaPaylas(
@@ -519,4 +565,37 @@ class YerOnerisi {
     oyum: (j['oyum'] as num?)?.toInt(),
     benim: j['benim'] == true,
   );
+}
+
+/// Onay ekranında bekleyen bir fotoğraflı bildirim.
+class OnayBekleyen {
+  const OnayBekleyen({
+    required this.id,
+    required this.tur,
+    required this.mekanId,
+    required this.mekanAdi,
+    required this.not,
+    required this.fotograflar,
+    required this.zaman,
+  });
+
+  factory OnayBekleyen.jsondan(Map<String, dynamic> j) => OnayBekleyen(
+    id: (j['id'] as num).toInt(),
+    tur: '${j['tur'] ?? ''}',
+    mekanId: j['mekan_id'] as String?,
+    mekanAdi: j['mekan_adi'] as String?,
+    not: '${j['not'] ?? ''}',
+    fotograflar: [
+      for (final f in (j['fotograflar'] as List? ?? const [])) '$f',
+    ],
+    zaman: DateTime.tryParse('${j['zaman']}') ?? DateTime.now(),
+  );
+
+  final int id;
+  final String tur;
+  final String? mekanId;
+  final String? mekanAdi;
+  final String not;
+  final List<String> fotograflar;
+  final DateTime zaman;
 }

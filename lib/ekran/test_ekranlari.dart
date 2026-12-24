@@ -12,6 +12,7 @@ import 'kvkk.dart';
 import '../dil.dart';
 import 'panel.dart';
 import 'oneri_oylama.dart';
+import 'onay_ekrani.dart';
 import '../servis/sunucu.dart';
 import '../veri/muzekart.dart';
 import '../harita/harita_gorunumu.dart';
@@ -1078,9 +1079,61 @@ class GizlilikEkrani extends StatelessWidget {
               icon: const Icon(Icons.delete_forever_outlined),
               label: Text(dil('Verilerimi sil', 'Delete my data')),
             ),
+            const SizedBox(height: 24),
+            _YonetimDugmeleri(sunucu: sunucu),
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Gizlilik ekranının sonunda: yönetici kodu girişi ve (yöneticiyse) onay
+/// ekranı. Kod girilmemiş telefonda yalnız soluk bir "Yönetici kodu" yazısı.
+class _YonetimDugmeleri extends StatefulWidget {
+  const _YonetimDugmeleri({required this.sunucu});
+
+  final Sunucu sunucu;
+
+  @override
+  State<_YonetimDugmeleri> createState() => _YonetimDugmeleriState();
+}
+
+class _YonetimDugmeleriState extends State<_YonetimDugmeleri> {
+  late Future<bool> _yonetici = widget.sunucu.yoneticiMi().catchError(
+    (Object _) => false,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _yonetici,
+      builder: (context, s) {
+        if (s.data == true) {
+          return FilledButton.tonalIcon(
+            key: const ValueKey('gizlilik-onay-ekrani'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => OnayEkrani(sunucu: widget.sunucu),
+              ),
+            ),
+            icon: const Icon(Icons.fact_check_outlined),
+            label: Text(dil('Onay bekleyenler', 'Awaiting approval')),
+          );
+        }
+        return TextButton(
+          key: const ValueKey('gizlilik-yonetici-kodu'),
+          onPressed: () async {
+            if (await yoneticiKoduAc(context, widget.sunucu)) {
+              setState(() => _yonetici = Future.value(true));
+            }
+          },
+          child: Text(
+            dil('Yönetici kodu', 'Admin code'),
+            style: const TextStyle(color: MolaRenk.metinIkincil),
+          ),
+        );
+      },
     );
   }
 }

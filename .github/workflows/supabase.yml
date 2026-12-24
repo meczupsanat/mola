@@ -18,6 +18,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID || 'rsdgnraigiamxnkqpeqc' }}
+      YONETICI_KODU: ${{ secrets.YONETICI_KODU }}
     steps:
       - name: Gizli değerleri denetle
         id: denetle
@@ -53,3 +54,15 @@ jobs:
             -H "Content-Type: application/json" \
             -d '{"external_anonymous_users_enabled": true}' > /dev/null
           echo "Misafir girişi açık."
+      - name: Yönetici kodunu yaz
+        if: steps.denetle.outputs.tamam == 'evet'
+        run: |
+          # Kodun kendisi saklanmaz; sunucu yalnız şifrelenmiş özetini tutar.
+          if [ -z "$YONETICI_KODU" ]; then echo "::notice::YONETICI_KODU yok; onay ekranı kimseye açılmaz."; exit 0; fi
+          sorgu=$(jq -n --arg k "$YONETICI_KODU" '{query: ("select public.yonetici_kodu_ayarla(" + ($k | gsub("'"'"'"; "'"'"''"'"'") | "'"'"'" + . + "'"'"'") + ")")}')
+          curl -fsS -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_ID/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "$sorgu" > /dev/null
+          echo "Yönetici kodu güncellendi."
+

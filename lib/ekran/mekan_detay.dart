@@ -10,6 +10,8 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'hikaye_kaynaklari.dart';
+import 'onay_ekrani.dart';
+import '../servis/sunucu.dart';
 import 'gezgin_notu.dart';
 import '../veri/yer_sarkilari.dart';
 import 'eski_foto.dart';
@@ -233,6 +235,8 @@ class MekanDetayEkrani extends StatelessWidget {
                     ),
                     if (!ingilizceMi && mekan.uzunHikaye != null)
                       HikayeKaynaklari(hikaye: mekan.uzunHikaye!),
+                    if (uygulamaSunucusu case final sunucu?)
+                      OnayliFotograflar(mekanId: mekan.id, sunucu: sunucu),
                   ],
                 ),
               ),
