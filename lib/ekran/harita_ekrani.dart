@@ -2536,6 +2536,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           listelerim: widget.listelerim,
           cevrimdisi: widget.cevrimdisi,
           sunucu: widget.esitleyici?.sunucu,
+          konum: _konum,
           rotayiAl: () {
             if (mounted) _rotamiGoster();
           },

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
+import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
@@ -72,46 +73,200 @@ class OnayEkrani extends StatefulWidget {
 class _OnayEkraniState extends State<OnayEkrani> {
   late Future<List<OnayBekleyen>> _liste = widget.sunucu
       .onayBekleyenFotograflar();
+  late Future<List<YerelYer>> _yerler = widget.sunucu.onayBekleyenYerelYerler();
 
-  void _yenile() =>
-      setState(() => _liste = widget.sunucu.onayBekleyenFotograflar());
+  void _yenile() => setState(() {
+    _liste = widget.sunucu.onayBekleyenFotograflar();
+    _yerler = widget.sunucu.onayBekleyenYerelYerler();
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(dil('Onay bekleyenler', 'Awaiting approval'))),
-      body: FutureBuilder<List<OnayBekleyen>>(
-        future: _liste,
-        builder: (context, s) {
-          if (s.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (s.hasError) {
-            return Center(
-              child: Text(dil('Liste alınamadı.', 'Could not load the list.')),
-            );
-          }
-          final l = s.data ?? const [];
-          if (l.isEmpty) {
-            return Center(
-              child: Text(
-                dil('Onay bekleyen bir şey yok.', 'Nothing is waiting.'),
-              ),
-            );
-          }
-          return ListView(
-            padding: const EdgeInsets.all(16),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            dil('Fotoğraflar', 'Photos'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<OnayBekleyen>>(
+            future: _liste,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (s.hasError) {
+                return Text(
+                  dil('Liste alınamadı.', 'Could not load the list.'),
+                );
+              }
+              final l = s.data ?? const [];
+              if (l.isEmpty) {
+                return Text(
+                  dil('Onay bekleyen fotoğraf yok.', 'No photos waiting.'),
+                );
+              }
+              return Column(
+                children: [
+                  for (final b in l)
+                    _OnayKarti(
+                      key: ValueKey('onay-${b.id}'),
+                      bekleyen: b,
+                      sunucu: widget.sunucu,
+                      bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          Text(
+            dil('Yerel anlatım yerleri', 'Local-account places'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<YerelYer>>(
+            future: _yerler,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (s.hasError) {
+                return Text(
+                  dil('Liste alınamadı.', 'Could not load the list.'),
+                );
+              }
+              final l = s.data ?? const [];
+              if (l.isEmpty) {
+                return Text(
+                  dil('Onay bekleyen yer yok.', 'No places waiting.'),
+                );
+              }
+              return Column(
+                children: [
+                  for (final y in l)
+                    _YerelYerKarti(
+                      key: ValueKey('onay-yerel-${y.id}'),
+                      yer: y,
+                      sunucu: widget.sunucu,
+                      bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Onaydan önce bakılacaklar (yerel anlatım yeri).
+const yerelOnayKontrolleri = [
+  (
+    'Konum anlatılan yerle uyuşuyor',
+    'The location matches the place described',
+  ),
+  ('Kişisel bilgi ya da suçlama yok', 'No personal details or accusations'),
+  ('Uygunsuz bir şey yok', 'Nothing inappropriate'),
+];
+
+class _YerelYerKarti extends StatefulWidget {
+  const _YerelYerKarti({
+    super.key,
+    required this.yer,
+    required this.sunucu,
+    required this.bitti,
+  });
+
+  final YerelYer yer;
+  final Sunucu sunucu;
+  final VoidCallback bitti;
+
+  @override
+  State<_YerelYerKarti> createState() => _YerelYerKartiState();
+}
+
+class _YerelYerKartiState extends State<_YerelYerKarti> {
+  final Set<int> _bakildi = {};
+  bool _gonderiliyor = false;
+
+  Future<void> _karar(bool onay) async {
+    setState(() => _gonderiliyor = true);
+    try {
+      await widget.sunucu.yerelYerKarar(widget.yer.id, onay);
+      widget.bitti();
+    } on Object {
+      if (mounted) {
+        setState(() => _gonderiliyor = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(dil('Kaydedilemedi.', 'Could not save.'))),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final y = widget.yer;
+    final yazi = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: CamKutu(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final b in l)
-                _OnayKarti(
-                  key: ValueKey('onay-${b.id}'),
-                  bekleyen: b,
-                  sunucu: widget.sunucu,
-                  bitti: _yenile,
+              Text(y.ad, style: yazi.titleMedium),
+              Text(
+                dil(
+                  '${y.sehir ?? ''} · ${y.dogrulama} doğrulama · ${y.sikayet} şikâyet'
+                      '${y.durum == 'gizli' ? ' · şikâyetle gizlendi' : ''}',
+                  '${y.sehir ?? ''} · ${y.dogrulama} confirmations · ${y.sikayet} reports'
+                      '${y.durum == 'gizli' ? ' · hidden by reports' : ''}',
                 ),
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+              const SizedBox(height: 6),
+              Text(y.anlatim, style: yazi.bodyMedium),
+              Text(
+                '${y.konum.latitude.toStringAsFixed(5)}, ${y.konum.longitude.toStringAsFixed(5)}',
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+              for (final (i, (tr, en)) in yerelOnayKontrolleri.indexed)
+                CheckboxListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  value: _bakildi.contains(i),
+                  onChanged: (v) => setState(
+                    () => v == true ? _bakildi.add(i) : _bakildi.remove(i),
+                  ),
+                  title: Text(dil(tr, en)),
+                ),
+              Row(
+                children: [
+                  OutlinedButton(
+                    onPressed: _gonderiliyor ? null : () => _karar(false),
+                    child: Text(dil('Reddet', 'Reject')),
+                  ),
+                  const SizedBox(width: 12),
+                  FilledButton(
+                    onPressed:
+                        _gonderiliyor ||
+                            _bakildi.length < yerelOnayKontrolleri.length
+                        ? null
+                        : () => _karar(true),
+                    child: Text(dil('Onayla', 'Approve')),
+                  ),
+                ],
+              ),
             ],
-          );
-        },
+          ),
+        ),
       ),
     );
   }

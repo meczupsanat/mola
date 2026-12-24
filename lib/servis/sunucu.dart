@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/odul.dart';
 import '../model/paylasilan_rota.dart';
+import '../model/yerel_yer.dart';
 
 /// Derlemede verilen sunucu adresi ve herkese açık anahtar. İkisi de
 /// yoksa uygulama bugünkü gibi yalnız telefonda çalışır.
@@ -393,6 +394,51 @@ class Sunucu {
     }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
     return yol();
+  }
+
+  /// Bulunulan yerde, yazılı kaynağı olmayan bir yeri anlatır.
+  Future<void> yerelYerOner({
+    required String sehir,
+    required String ad,
+    required String anlatim,
+    required double enlem,
+    required double boylam,
+  }) async {
+    await _rpc('yerel_yer_oner', {
+      'p_sehir': sehir,
+      'p_ad': ad,
+      'p_anlatim': anlatim,
+      'p_enlem': enlem,
+      'p_boylam': boylam,
+    });
+  }
+
+  Future<List<YerelYer>> sehirYerelYerleri(String sehir) async {
+    final c = await _rpc('sehir_yerel_yerleri', {'p_sehir': sehir});
+    return [
+      for (final r in (c as List? ?? const []))
+        YerelYer.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> yerelYerDogrula(int id) async {
+    await _rpc('yerel_yer_dogrula', {'p_id': id});
+  }
+
+  Future<void> yerelYerSikayet(int id) async {
+    await _rpc('yerel_yer_sikayet', {'p_id': id});
+  }
+
+  Future<List<YerelYer>> onayBekleyenYerelYerler() async {
+    final c = await _rpc('onay_bekleyen_yerel_yerler', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        YerelYer.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> yerelYerKarar(int id, bool onay) async {
+    await _rpc('yerel_yer_karar', {'p_id': id, 'p_onay': onay});
   }
 
   /// Bu hesap yönetici mi (onay ekranını görebilir mi)?

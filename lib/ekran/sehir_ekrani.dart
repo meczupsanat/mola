@@ -27,6 +27,7 @@ import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'muhur.dart';
+import 'yerel_anlatimlar.dart';
 
 /// Bir hazır rotanın yürüme mesafesi (duraklar arası düz çizgi toplamı).
 double rotaMetresi(List<Mekan> duraklar) {
@@ -64,9 +65,14 @@ class SehirEkrani extends StatelessWidget {
     required this.rotayiAl,
     this.cevrimdisi,
     this.sunucu,
+    this.konum,
   });
 
   final PilotBolge sehir;
+
+  /// Kullanıcının şu anki konumu; yerel anlatım yeri yalnız yerindeyken
+  /// anlatılabilir.
+  final LatLng? konum;
 
   /// Gezgin rotaları için; boşsa (sunucu yoksa) "yakında" notu görünür.
   final Sunucu? sunucu;
@@ -251,8 +257,11 @@ class SehirEkrani extends StatelessWidget {
                     paylasilanRotaTakibi.al(rota);
                     _al(context, duraklar);
                   },
-                )
-              else
+                ),
+              if (sunucu case final sv?) ...[
+                const SizedBox(height: 12),
+                YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
+              ] else
                 CamKutu(
                   key: const ValueKey('sehir-yakinda'),
                   child: Row(
