@@ -54,30 +54,73 @@ def say(il, ilce):
     )
     q = (f'[out:json][timeout:80];area["boundary"="administrative"]["admin_level"="4"]["name"="{il}"]->.il;'
          f'area["boundary"="administrative"]["admin_level"="6"]["name"="{ilce}"](area.il)->.i;' + parca)
-    el = [e for e in sor(q, 100)["elements"] if e.get("type") == "count"]
+    el = [e for e in sor(q, 180)["elements"] if e.get("type") == "count"]
     return {k: int(e["tags"]["total"]) for k, e in zip(SAYIMLAR, el)}
 
 
 os.makedirs("tool/arastir/cikti", exist_ok=True)
+# İkinci tur: ilk turda hata veren ya da hepsi sıfır gelen ilçeler ve Gaziantep
+# yeniden sayılır; bütün ilçelerin nüfusu Vikiveri'den (P1082) alınır.
+ilk = json.load(open("tool/arastir/rahatlik_ilk.json"))
 sonuc = {"tarih": time.strftime("%Y-%m-%d"), "ilceler": []}
-for il, liste in ILLER.items():
-    try:
-        etiketler = ilceler(il)
-    except Exception as e:
-        sonuc.setdefault("hata", []).append(f"{il} ilçeleri: {e}")
-        continue
-    for t in etiketler:
-        ad = t.get("name")
-        if liste and ad not in liste:
-            continue
-        kayit = {"il": il, "ilce": ad, "nufus": t.get("population"),
-                 "nufus_tarih": t.get("population:date") or t.get("source:population"),
-                 "wikidata": t.get("wikidata")}
+
+
+def vikiveri_nufus(q):
+    if not q:
+        return None
+    url = f"https://www.wikidata.org/wiki/Special:EntityData/{q}.json"
+    req = urllib.request.Request(url, headers={"User-Agent": "mola-arastirma/1.0"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        e = json.load(r)["entities"][q]
+    en_iyi = None
+    for c in e.get("claims", {}).get("P1082", []):
         try:
-            kayit["sayim"] = say(il, ad)
+            m = int(float(c["mainsnak"]["datavalue"]["value"]["amount"]))
+            t = c.get("qualifiers", {}).get("P585", [{}])[0].get("datavalue", {}).get("value", {}).get("time", "")
+        except Exception:
+            continue
+        if en_iyi is None or t > en_iyi[1]:
+            en_iyi = (m, t)
+    return en_iyi
+
+
+def tekrar(il, ad, kayit):
+    for deneme in range(3):
+        try:
+            s = say(il, ad)
+            if any(s.values()):
+                kayit["sayim"] = s
+                kayit.pop("hata", None)
+                return
+            kayit["sayim"] = s
         except Exception as e:
             kayit["hata"] = str(e)[:200]
-        sonuc["ilceler"].append(kayit)
-        print(il, ad, kayit.get("sayim"), flush=True)
-        time.sleep(2)
+        time.sleep(10)
+
+
+for k in ilk["ilceler"]:
+    k = dict(k)
+    if "sayim" not in k or not any(k["sayim"].values()):
+        tekrar(k["il"], k["ilce"], k)
+    try:
+        k["vikiveri_nufus"] = vikiveri_nufus(k.get("wikidata"))
+    except Exception as e:
+        k["vikiveri_hata"] = str(e)[:120]
+    sonuc["ilceler"].append(k)
+    print(k["il"], k["ilce"], k.get("sayim"), k.get("vikiveri_nufus"), flush=True)
+for ad in ILLER["Gaziantep"]:
+    k = {"il": "Gaziantep", "ilce": ad}
+    try:
+        q = f'[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="4"]["name"="Gaziantep"]->.il;rel["boundary"="administrative"]["admin_level"="6"]["name"="{ad}"](area.il);out tags;'
+        t = sor(q, 90)["elements"][0]["tags"]
+        k.update(nufus=t.get("population"), nufus_tarih=t.get("population:date"), wikidata=t.get("wikidata"))
+    except Exception as e:
+        k["etiket_hata"] = str(e)[:120]
+    tekrar("Gaziantep", ad, k)
+    try:
+        k["vikiveri_nufus"] = vikiveri_nufus(k.get("wikidata"))
+    except Exception as e:
+        k["vikiveri_hata"] = str(e)[:120]
+    sonuc["ilceler"].append(k)
+    print(k, flush=True)
 json.dump(sonuc, open("tool/arastir/cikti/rahatlik.json", "w"), ensure_ascii=False, indent=1)
