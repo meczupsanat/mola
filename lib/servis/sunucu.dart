@@ -401,8 +401,9 @@ class Sunucu {
     String sehir,
     String ad,
     List<String> duraklar,
+    List<String> adlar,
   ) async =>
-      '${await _rpc('rota_paylas', {'p_sehir': sehir, 'p_ad': ad, 'p_duraklar': duraklar})}';
+      '${await _rpc('rota_paylas', {'p_sehir': sehir, 'p_ad': ad, 'p_duraklar': duraklar, 'p_adlar': adlar})}';
 
   /// Bir şehrin gezgin rotaları, en çok oy alan önce.
   Future<List<PaylasilanRota>> sehirRotalari(String sehir) async {

@@ -986,9 +986,12 @@ class _GezginRotalariState extends State<_GezginRotalari> {
     );
     if (ad == null || ad.length < 3) return;
     try {
-      await widget.sunucu.rotaPaylas(widget.sehir.id, ad, [
-        for (final m in duraklar) m.id,
-      ]);
+      await widget.sunucu.rotaPaylas(
+        widget.sehir.id,
+        ad,
+        [for (final m in duraklar) m.id],
+        [for (final m in duraklar) m.ad],
+      );
       _soyle(
         dil(
           'Rotan paylaşıldı. Başkası yürüdükçe puan kazanacaksın.',
@@ -1026,9 +1029,11 @@ class _GezginRotalariState extends State<_GezginRotalari> {
   Future<void> _baglanti(PaylasilanRota r, List<Mekan> duraklar) async {
     final metin = dil(
       'MOLA rotası: ${r.ad} (${widget.sehir.ad})\n'
-          '${[for (final m in duraklar) m.ad].join(' → ')}',
+          '${[for (final m in duraklar) m.ad].join(' → ')}\n'
+          '${rotaBaglantisi(r.id)}',
       'MOLA route: ${r.ad} (${widget.sehir.ad})\n'
-          '${[for (final m in duraklar) m.ad].join(' → ')}',
+          '${[for (final m in duraklar) m.ad].join(' → ')}\n'
+          '${rotaBaglantisi(r.id)}',
     );
     await SharePlus.instance.share(ShareParams(text: metin, subject: 'MOLA'));
   }

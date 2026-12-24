@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOLA rotası</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0b1630;color:#f3f5fa;font:17px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px}
+.k{font-size:13px;letter-spacing:1.4px;color:#d9a25a;font-weight:700}
+h1{font-weight:300;font-size:36px;line-height:1.1;margin:6px 0 4px}
+.alt{color:#a9b4cc;margin:0 0 20px}
+ol{padding-left:0;list-style:none;counter-reset:d}
+li{counter-increment:d;display:flex;gap:12px;align-items:center;padding:12px 14px;margin:0 0 8px;background:#13203d;border-radius:12px}
+li::before{content:counter(d);flex:none;width:28px;height:28px;border-radius:50%;background:#d9a25a;color:#1b1206;font-weight:700;display:grid;place-items:center;font-size:14px}
+.not{color:#a9b4cc;font-size:14px;margin-top:20px}
+</style></head><body><main>
+<div class="k">MOLA</div>
+<h1 id="ad">Rota yükleniyor…</h1>
+<p class="alt" id="alt"></p>
+<ol id="duraklar"></ol>
+<p class="not">Bu rotayı MOLA uygulamasında, şehir sayfasındaki "Gezginlerin rotaları" bölümünde bulup yürüyebilirsin.</p>
+<script>
+{
+  const URL_ = "__SUPABASE_URL__", ANAHTAR = "__SUPABASE_KEY__";
+  const sehirler = {gaziantep: "Gaziantep", istanbul: "İstanbul", mersin: "Mersin"};
+  const id = new URLSearchParams(location.search).get("id") || "";
+  const ad = document.getElementById("ad"), alt = document.getElementById("alt"), ol = document.getElementById("duraklar");
+  const yok = () => { ad.textContent = "Rota bulunamadı"; alt.textContent = "Bağlantı eksik ya da rota kaldırılmış olabilir."; };
+  if (!/^[0-9a-f-]{36}$/i.test(id) || URL_.startsWith("__")) { yok(); }
+  else {
+    fetch(URL_ + "/rest/v1/rpc/rota_ozeti", {
+      method: "POST",
+      headers: {"apikey": ANAHTAR, "Authorization": "Bearer " + ANAHTAR, "Content-Type": "application/json"},
+      body: JSON.stringify({p_id: id})
+    }).then(c => c.ok ? c.json() : []).then(l => {
+      const r = Array.isArray(l) ? l[0] : null;
+      if (!r) { yok(); return; }
+      document.title = r.ad + " · MOLA";
+      ad.textContent = r.ad;
+      alt.textContent = (sehirler[r.sehir] || "") + " · " + r.durak_adlari.length + " durak · " + r.oy + " oy";
+      for (const d of r.durak_adlari) { const li = document.createElement("li"); li.textContent = d; ol.appendChild(li); }
+    }).catch(yok);
+  }
+}
+</script>
+</main></body></html>

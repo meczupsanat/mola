@@ -52,3 +52,7 @@ bool rotaYurunduMu(List<String> duraklar, bool Function(String) ugradiMi) {
   final gezilen = duraklar.where(ugradiMi).length;
   return gezilen * 2 >= duraklar.length;
 }
+
+/// Rotanın web bağlantısı (uygulaması olmayan biri de açabilir).
+String rotaBaglantisi(String id) =>
+    'https://meczupsanat.github.io/mola/r/?id=$id';
