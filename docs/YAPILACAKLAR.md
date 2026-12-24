@@ -112,7 +112,15 @@ F. Telefonda denenecekler: bölüm 6.
 - 23: Test aşamasında ödüller verilsin (şimdilik karşılığı yok).
 - 24: Uygulama içinde rota paylaşımı ve oylama (en çok oy alan ödüllenir) ve
   bağlantıyla dışarıya paylaşım: yapılacak.
-- 26: Onaylı bildirim fotoğrafları yer sayfasına: yapılacak.
+- 26: Onaylı bildirim fotoğrafları yer sayfasına: yapılacak. Onay, uygulamada
+  yalnız Müslüm'ün hesabında görünen "Onay" ekranından (Müslüm: "dediğin gibi
+  olabilir").
+- 14 ek: rahatlık puanının ölçütleri genişlesin: şehir suyunun içilebilirliği,
+  çeşme sayısı vb.
+- 15 ek: kişi kendi özgün şarkısını ya da seslendirdiği anonim bir eseri
+  oylamaya sunar; kabul görürse bir süre o kullanılır. Telif sorunu olacaksa
+  kabul edilmez. Yükleme ekranında beyan ve izin kutusu; şikâyette kaldırma;
+  yayından önce hukukçu okuması.
 - 27: Vakti gelince; şimdiden geçişe uygun yapılıyor.
 - 28: Yerel anlatımla bilinen yerleri insanlar paylaşır, yeterli teyitten
   sonra son kontrolle eklenir; biz de paylaşıp teyit isteyebiliriz.
