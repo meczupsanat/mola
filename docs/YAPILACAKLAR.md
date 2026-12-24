@@ -424,3 +424,14 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
   yerleri (Karagöz Camii, İhsan Bey Camii, Pürsefa ve Yemiş hanları, zeytin değirmenleri) için de
   kaynak çıkmadı. Bunlar saha testine ve kullanıcı bildirimlerine kaldı.
 
+## 3-5. adımlar (24 Aralık)
+- ✓ Şehir rahatlık puanı: şehir sayfasında "Rahatlık" kartı. Şebeke suyu: İstanbul İSKİ
+  (Kasım 2023), Gaziantep Sağlık Bakanı (Şubat 2023), Mersin için açıklama yok. 46 ilçe:
+  OSM'de bank, tuvalet, engelli tuvaleti, içme suyu, çeşme, park, engelli otoparkı; TÜİK
+  nüfusuna göre yüzdelik, 0-100. Sokak lambası OSM'de az olduğu için yok. Veri:
+  tool/rahatlik/ (rahatlik.json, uret.py). Not: OSM kaydı az olan ilçe düşük çıkar.
+- ✓ Gezgin rotaları (24): sunucu (paylasilan_rotalar, oy, yürüyüş, şikâyet; 3 şikâyette gizlenir;
+  yürüyen başına paylaşana 10 puan) ve şehir sayfası. Bağlantı şimdilik yazı.
+  ○ Tıklanabilir bağlantı için GitHub Pages: Müslüm'e soruldu.
+- ✓ Test ödülleri (23): puan_bakiye, 3 deneme ödülü (500/1500/3000), 6 haneli kod; Puanlarım.
+
