@@ -70,7 +70,7 @@ C. Müslüm'ün kararını bekleyenler:
     Çamlıca Camii kalıyor.
 13. ✓ Kuruluş yılı bulunamayan 4 yemek yeri (Kahveci Seddar Bey, Kare Baklava
     Kale Altı, Şerif Usta, Çavuşoğlu Kebap): eklenmeyecek (Müslüm, 24 Aralık)
-14. ○ Konuşulacak: şehir rahatlık puanı; ortak isteyen fikirler (belediye
+14. ✓ Konuşulacak: şehir rahatlık puanı (yapıldı); ortak isteyen fikirler (belediye
     içerik ortaklığı, menzil ağı, askıda puan, yerel anlatıcı sesleri)
 15. ○ Şarkı önerileri
 
@@ -84,13 +84,13 @@ D. Müslüm'ün adımını bekleyenler:
 22. ○ Logo
 
 E. Sunucuya, anlaşmalara ya da büyümeye bağlı:
-23. ○ Puan harcama, işletme teklifleri, kasada QR, kültür ödülleri
-24. ○ Bağlantıyla rota paylaşımı (web sürümünün sabit adresi gerekiyor)
+23. ◐ Puan harcama (test ödülleri hazır), işletme teklifleri, kasada QR, kültür ödülleri
+24. ✓ Bağlantıyla rota paylaşımı (web sürümünün sabit adresi gerekiyor)
 25. ○ Yer verisinin uzaktan güncellenmesi (tiyatro programı zaten uzaktan)
-26. ○ Onaylı bildirim fotoğraflarını yer sayfasına koymak
+26. ✓ Onaylı bildirim fotoğraflarını yer sayfasına koymak
 27. ○ ~20 bin aylık kullanıcıda MapLibre'ye geçiş; Supabase ve
     OpenRouteService kotası; 3B dışarıdan
-28. ○ Yalnız yerel anlatımla bilinen yerler (Kuştam vb.)
+28. ✓ Yalnız yerel anlatımla bilinen yerler (Kuştam vb.)
 
 F. Telefonda denenecekler: bölüm 6.
 
@@ -362,7 +362,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   - ✓ "Verilerimi sil" düğmesi (24 Aralık, Müslüm onayladı): Gizlilik
     ekranında; sunucudaki kaydı, bildirim fotoğraflarını ve adsız hesabı
     siler, telefondaki puanları sıfırlar.
-  - ○ Onaylanan fotoğrafı yerin sayfasına koyma işi (panelden elle) sonra.
+  - ✓ Onaylanan fotoğrafı yerin sayfasına koyma işi: onay ekranından (24 Aralık).
 
 - ○ 19 Aralık listesinden kalanlar (24 Aralık kontrolünde görüldü):
   - ○ Mola bitince tek dokunuşla "nasıl hissediyorsun?" sorusu (Claude'un
@@ -432,7 +432,7 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
   tool/rahatlik/ (rahatlik.json, uret.py). Not: OSM kaydı az olan ilçe düşük çıkar.
 - ✓ Gezgin rotaları (24): sunucu (paylasilan_rotalar, oy, yürüyüş, şikâyet; 3 şikâyette gizlenir;
   yürüyen başına paylaşana 10 puan) ve şehir sayfası. Bağlantı şimdilik yazı.
-  ○ Tıklanabilir bağlantı için GitHub Pages: Müslüm'e soruldu.
+  ✓ Tıklanabilir bağlantı için GitHub Pages: Müslüm açtı (24 Aralık).
 - ✓ Test ödülleri (23): puan_bakiye, 3 deneme ödülü (500/1500/3000), 6 haneli kod; Puanlarım.
 
 - ○ Bağlantı uygulamada açılsın (Müslüm, 24 Aralık: "nihai hedefimiz açısından"): Play Store'a çıkınca Android App Links (site/.well-known/assetlinks.json); uygulaması olmayana rota sayfasında "MOLA'yı indir" düğmesi. Şimdilik sayfa rotayı yalnız okunur gösteriyor (meczupsanat.github.io/mola/r/).
