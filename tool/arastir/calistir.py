@@ -61,17 +61,30 @@ print("fotoğrafı olan kayıt", len(bilgi))
 
 dosyalar = sorted({v[0] for v in bilgi.values()})
 commons = {}
-for i in range(0, len(dosyalar), 40):
+for i in range(0, len(dosyalar), 20):
     p = urllib.parse.urlencode({
         "action": "query", "format": "json", "prop": "imageinfo",
         "iiprop": "url|extmetadata", "iiurlwidth": "900",
         "iiextmetadatafilter": "LicenseShortName|Artist|Credit",
-        "titles": "|".join("File:" + d for d in dosyalar[i:i + 40]),
+        "titles": "|".join("File:" + d for d in dosyalar[i:i + 20]),
     })
-    d = al("https://commons.wikimedia.org/w/api.php?" + p)
-    q = d.get("query", {})
-    ad = {n["to"]: n["from"] for n in q.get("normalized", [])}
-    for sayfa in q.get("pages", {}).values():
+    # extmetadata ağır bir alan; Commons cevabı parça parça verir (continue).
+    sayfalar, devam = {}, {}
+    ad = {}
+    for _ in range(30):
+        d = al("https://commons.wikimedia.org/w/api.php?" + p + ("&" + urllib.parse.urlencode(devam) if devam else ""))
+        q = d.get("query", {})
+        ad.update({n["to"]: n["from"] for n in q.get("normalized", [])})
+        for k, v in q.get("pages", {}).items():
+            if v.get("imageinfo"):
+                sayfalar[k] = v
+            else:
+                sayfalar.setdefault(k, v)
+        devam = d.get("continue") or {}
+        if not devam:
+            break
+        time.sleep(0.5)
+    for sayfa in sayfalar.values():
         ii = (sayfa.get("imageinfo") or [None])[0]
         if not ii:
             continue
