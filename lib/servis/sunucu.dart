@@ -330,6 +330,7 @@ class Sunucu {
   }
 
   static const fotoDeposu = 'bildirim-fotograflari';
+  static const sesDeposu = 'yerel-sesler';
 
   /// "Verilerimi sil": önce bildirim fotoğraflarını depodan, sonra
   /// sunucudaki bütün kaydı ve adsız hesabı siler. Telefondaki oturum da
@@ -354,6 +355,22 @@ class Sunucu {
               'Authorization': 'Bearer ${_oturum!.erisim}',
             },
             body: jsonEncode({'prefixes': yollar}),
+          )
+          .timeout(const Duration(seconds: 30));
+      if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    }
+    final sesler =
+        ((await _rpc('ses_kayitlarim', const {})) as List?)?.cast<String>() ??
+        const <String>[];
+    if (sesler.isNotEmpty) {
+      final c = await _istemci
+          .delete(
+            _adres('/storage/v1/object/$sesDeposu'),
+            headers: {
+              ..._ortakBasliklar,
+              'Authorization': 'Bearer ${_oturum!.erisim}',
+            },
+            body: jsonEncode({'prefixes': sesler}),
           )
           .timeout(const Duration(seconds: 30));
       if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
@@ -441,6 +458,65 @@ class Sunucu {
     await _rpc('yerel_yer_karar', {'p_id': id, 'p_onay': onay});
   }
 
+  /// Kaydedilen sesi (m4a) hesabın klasörüne yükler, sonra onaya gönderir.
+  /// izin: "Ses benim; MOLA yerin sayfasında yayınlayabilir".
+  Future<void> sesGonder({
+    required String mekanId,
+    required String mekanAdi,
+    required Uint8List ses,
+    required int sureSn,
+    required bool izin,
+  }) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
+    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
+      await _yenile();
+    }
+    final yol =
+        '${_oturum!.kullaniciId}/${_saat().toUtc().millisecondsSinceEpoch}-'
+        '${Random().nextInt(1 << 30).toRadixString(36)}.m4a';
+    final c = await _istemci
+        .post(
+          _adres('/storage/v1/object/$sesDeposu/$yol'),
+          headers: {
+            'apikey': ayar.anahtar,
+            'Authorization': 'Bearer ${_oturum!.erisim}',
+            'Content-Type': 'audio/mp4',
+            'x-upsert': 'false',
+          },
+          body: ses,
+        )
+        .timeout(const Duration(seconds: 90));
+    if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
+    await _rpc('ses_gonder', {
+      'p_mekan_id': mekanId,
+      'p_mekan_adi': mekanAdi,
+      'p_yol': yol,
+      'p_sure_sn': sureSn,
+      'p_izin': izin,
+    });
+  }
+
+  /// Bir yerin onaylı sesleri: (depo yolu, süre).
+  Future<List<(String, int)>> mekanSesleri(String mekanId) async {
+    final c = await _rpc('mekan_sesleri', {'p_mekan_id': mekanId});
+    return [
+      for (final r in (c as List? ?? const []))
+        ('${(r as Map)['yol']}', (r['sure_sn'] as num).toInt()),
+    ];
+  }
+
+  Future<List<OnayBekleyenSes>> onayBekleyenSesler() async {
+    final c = await _rpc('onay_bekleyen_sesler', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        OnayBekleyenSes.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> sesKarar(int id, bool onay) async {
+    await _rpc('ses_karar', {'p_id': id, 'p_onay': onay});
+  }
+
   /// Bu hesap yönetici mi (onay ekranını görebilir mi)?
   Future<bool> yoneticiMi() async =>
       (await _rpc('yonetici_mi', const {})) == true;
@@ -470,11 +546,11 @@ class Sunucu {
   }
 
   /// Kapalı depodaki bir fotoğraf için bir saatlik imzalı adres.
-  Future<String> fotoAdresi(String yol) async {
+  Future<String> fotoAdresi(String yol, {String depo = fotoDeposu}) async {
     if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
     final c = await _istemci
         .post(
-          _adres('/storage/v1/object/sign/$fotoDeposu/$yol'),
+          _adres('/storage/v1/object/sign/$depo/$yol'),
           headers: {
             ..._ortakBasliklar,
             'Authorization': 'Bearer ${_oturum!.erisim}',
@@ -644,4 +720,29 @@ class OnayBekleyen {
   final String not;
   final List<String> fotograflar;
   final DateTime zaman;
+}
+
+/// Onay ekranında bekleyen bir ses kaydı.
+class OnayBekleyenSes {
+  const OnayBekleyenSes({
+    required this.id,
+    required this.mekanId,
+    required this.mekanAdi,
+    required this.yol,
+    required this.sureSn,
+  });
+
+  factory OnayBekleyenSes.jsondan(Map<String, dynamic> j) => OnayBekleyenSes(
+    id: (j['id'] as num).toInt(),
+    mekanId: '${j['mekan_id']}',
+    mekanAdi: j['mekan_adi'] as String?,
+    yol: '${j['yol']}',
+    sureSn: (j['sure_sn'] as num).toInt(),
+  );
+
+  final int id;
+  final String mekanId;
+  final String? mekanAdi;
+  final String yol;
+  final int sureSn;
 }

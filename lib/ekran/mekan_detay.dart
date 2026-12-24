@@ -11,6 +11,7 @@ import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'hikaye_kaynaklari.dart';
 import 'onay_ekrani.dart';
+import 'yerel_sesler.dart';
 import '../servis/sunucu.dart';
 import 'gezgin_notu.dart';
 import '../veri/yer_sarkilari.dart';
@@ -237,6 +238,8 @@ class MekanDetayEkrani extends StatelessWidget {
                       HikayeKaynaklari(hikaye: mekan.uzunHikaye!),
                     if (uygulamaSunucusu case final sunucu?)
                       OnayliFotograflar(mekanId: mekan.id, sunucu: sunucu),
+                    if (uygulamaSunucusu case final sunucu?)
+                      YerinSesleri(mekan: mekan, sunucu: sunucu),
                   ],
                 ),
               ),

@@ -5,6 +5,7 @@ import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'yerel_sesler.dart';
 
 /// Yönetici kodunu sorar; doğruysa bu telefon onay ekranını görür.
 Future<bool> yoneticiKoduAc(BuildContext context, Sunucu sunucu) async {
@@ -74,10 +75,13 @@ class _OnayEkraniState extends State<OnayEkrani> {
   late Future<List<OnayBekleyen>> _liste = widget.sunucu
       .onayBekleyenFotograflar();
   late Future<List<YerelYer>> _yerler = widget.sunucu.onayBekleyenYerelYerler();
+  late Future<List<OnayBekleyenSes>> _sesler = widget.sunucu
+      .onayBekleyenSesler();
 
   void _yenile() => setState(() {
     _liste = widget.sunucu.onayBekleyenFotograflar();
     _yerler = widget.sunucu.onayBekleyenYerelYerler();
+    _sesler = widget.sunucu.onayBekleyenSesler();
   });
 
   @override
@@ -115,6 +119,42 @@ class _OnayEkraniState extends State<OnayEkrani> {
                     _OnayKarti(
                       key: ValueKey('onay-${b.id}'),
                       bekleyen: b,
+                      sunucu: widget.sunucu,
+                      bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          Text(
+            dil('Sesler', 'Recordings'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<OnayBekleyenSes>>(
+            future: _sesler,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (s.hasError) {
+                return Text(
+                  dil('Liste alınamadı.', 'Could not load the list.'),
+                );
+              }
+              final l = s.data ?? const [];
+              if (l.isEmpty) {
+                return Text(
+                  dil('Onay bekleyen ses yok.', 'No recordings waiting.'),
+                );
+              }
+              return Column(
+                children: [
+                  for (final x in l)
+                    SesOnayKarti(
+                      key: ValueKey('onay-ses-${x.id}'),
+                      ses: x,
                       sunucu: widget.sunucu,
                       bitti: _yenile,
                     ),

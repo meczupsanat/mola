@@ -146,7 +146,7 @@ void main() {
     'verilerimi sil: önce fotoğraflar, sonra kayıt; oturum kapanır',
     () async {
       final istekler = <String>[];
-      Object? silinen;
+      final silinen = <Object?>[];
       final depo = BellekOturumDeposu();
       final s = Sunucu(
         ayar: ayar,
@@ -159,8 +159,11 @@ void main() {
           if (r.url.path == '/rest/v1/rpc/bildirim_fotograflarim') {
             return http.Response(jsonEncode(['k1/a.jpg', 'k1/b.jpg']), 200);
           }
+          if (r.url.path == '/rest/v1/rpc/ses_kayitlarim') {
+            return http.Response(jsonEncode(['k1/s.m4a']), 200);
+          }
           if (r.url.path.startsWith('/storage/')) {
-            silinen = jsonDecode(r.body);
+            silinen.add(jsonDecode(r.body));
             return http.Response('[]', 200);
           }
           return http.Response('', 204);
@@ -172,11 +175,18 @@ void main() {
         'POST /auth/v1/signup',
         'POST /rest/v1/rpc/bildirim_fotograflarim',
         'DELETE /storage/v1/object/bildirim-fotograflari',
+        'POST /rest/v1/rpc/ses_kayitlarim',
+        'DELETE /storage/v1/object/yerel-sesler',
         'POST /rest/v1/rpc/verilerimi_sil',
       ]);
-      expect(silinen, {
-        'prefixes': ['k1/a.jpg', 'k1/b.jpg'],
-      });
+      expect(silinen, [
+        {
+          'prefixes': ['k1/a.jpg', 'k1/b.jpg'],
+        },
+        {
+          'prefixes': ['k1/s.m4a'],
+        },
+      ]);
       expect(s.girisli, isFalse);
       expect(await depo.oku(), isNull);
     },

@@ -52,8 +52,15 @@ class KvkkEkrani extends StatelessWidget {
             'tür, yer, haritada seçtiğin nokta, yazdığın not ve eklediğin '
             'en çok 3 fotoğraf. Fotoğrafların konum ve cihaz bilgisi '
             'gönderilmeden telefonda silinir.\n'
+            '• Paylaşımlar: Paylaştığın rotanın adı ve durakları; rotalara, '
+            'yerel anlatımlara verdiğin oylar ve şikâyetler.\n'
+            '• Yerel anlatım yeri: Bir yeri anlattığında yazdığın ad ve '
+            'metin ile o anki konumun (yerin konumu olarak).\n'
+            '• Ses kaydı: Bir yeri kendi sesinle anlattığında kaydın ve '
+            'süresi. Kayıt yalnız sen düğmeye bastığında başlar.\n'
             '• Konum: Bulunduğun yerin koordinatları MOLA\'nın sunucusuna '
-            'gönderilmez; yakındaki yerler telefonda hesaplanır.',
+            'gönderilmez; yakındaki yerler telefonda hesaplanır. Tek istisna, '
+            'kendin bir yerel anlatım yeri gönderdiğindir.',
         '• Identity: Your name, email and phone number are not asked for. '
             'MOLA opens an anonymous guest account with a random number.\n'
             '• App use: The type and amount of each point you earn, the place '
@@ -64,8 +71,17 @@ class KvkkEkrani extends StatelessWidget {
             'the type, the place, the point you picked on the map, your note '
             'and up to 3 photos. Location and device details are removed from '
             'the photos on the phone before sending.\n'
+            '• Sharing: The name and stops of a route you share; your votes '
+            'and reports on routes and local accounts.\n'
+            '• Local-account place: When you describe a place, the name and '
+            'text you write and your location at that moment (as the place\'s '
+            'location).\n'
+            '• Voice recording: When you describe a place in your own voice, '
+            'the recording and its length. Recording starts only when you '
+            'press the button.\n'
             '• Location: The coordinates of where you are are not sent to the '
-            'MOLA server; nearby places are worked out on the phone.',
+            'MOLA server; nearby places are worked out on the phone. The only '
+            'exception is when you send a local-account place yourself.',
       ),
     ),
     (
@@ -119,20 +135,33 @@ class KvkkEkrani extends StatelessWidget {
       ),
     ),
     (
-      dil('6. Fotoğraflar', '6. Photos'),
+      dil('6. Fotoğraflar ve ses kayıtları', '6. Photos and recordings'),
       dil(
         'Bildirime eklediğin fotoğraflar kapalı bir depoda saklanır ve yalnız '
             'MOLA ekibi görür. Fotoğrafın sana ait olduğunu ve MOLA\'nın onu '
             'yerin sayfasında kullanabileceğini onaylarsan, ekip incelemesinden '
             'geçen fotoğraf o yerin sayfasında gösterilebilir. Yüz ya da '
             'araç plakası seçilebilen fotoğraflar yayımlanmaz. Başkasına ait '
-            'ya da başkasını gösteren fotoğraf gönderme.',
+            'ya da başkasını gösteren fotoğraf gönderme.\n\n'
+            'Ses kayıtları da kapalı bir depoda saklanır. Sesin sana ait '
+            'olduğunu ve MOLA\'nın onu yayınlayabileceğini onaylamadan kayıt '
+            'gönderilemez. Ekip incelemesinden geçen kayıt yerin sayfasında '
+            'herkesin dinleyebileceği şekilde yayınlanır. Sesinden '
+            'tanınabileceğini unutma; kayıtta adını, adresini ya da başkasının '
+            'bilgisini söyleme. Kaydını "Verilerimi sil" ile kaldırabilirsin.',
         'Photos you add to a report are kept in a closed store that only the '
             'MOLA team can see. If you confirm that the photo is yours and that '
             'MOLA may use it on the place page, a photo that passes the team\'s '
             'review may be shown on that place\'s page. Photos in which a face '
             'or a number plate can be made out are not published. Do not send '
-            'photos that belong to someone else or show other people.',
+            'photos that belong to someone else or show other people.\n\n'
+            'Recordings are also kept in a closed store. A recording cannot be '
+            'sent unless you confirm it is your voice and that MOLA may '
+            'publish it. A recording that passes the team\'s review is '
+            'published on the place page for anyone to hear. Remember that '
+            'people may recognise your voice; do not say your name, address '
+            'or anyone else\'s details. You can remove your recordings with '
+            '"Delete my data".',
       ),
     ),
     (
@@ -142,7 +171,8 @@ class KvkkEkrani extends StatelessWidget {
             'bunlar verileri yalnız bu iş için işler:\n'
             '• Supabase (sunucu ve fotoğraf deposu; Avrupa\'daki sunucu): '
             'misafir hesap, puanlar, ziyaretler, değerlendirmeler, bildirimler '
-            've fotoğraflar.\n'
+            've fotoğraflar, paylaşılan rotalar, yerel anlatımlar ve ses '
+            'kayıtları.\n'
             '• Mapbox (ABD): harita görüntüleri için ekranda baktığın bölge; '
             'arama yaptığında yazdığın kelimeler.\n'
             '• OpenRouteService (Heidelberg, Almanya): yürüyüş tarifi '
@@ -159,7 +189,8 @@ class KvkkEkrani extends StatelessWidget {
         'To provide the service, MOLA works with the following service '
             'providers, which process data only for this purpose:\n'
             '• Supabase (server and photo store; server in Europe): the guest '
-            'account, points, visits, ratings, reports and photos.\n'
+            'account, points, visits, ratings, reports, photos, shared routes, '
+            'local accounts and recordings.\n'
             '• Mapbox (USA): the area you look at, for map images; the words '
             'you type when you search.\n'
             '• OpenRouteService (Heidelberg, Germany): the two ends of the '
