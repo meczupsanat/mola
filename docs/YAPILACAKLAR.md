@@ -418,4 +418,9 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
   MSM (Müjdat Gezen Sanat Merkezi); Theodosius Limanı; Anastasios Suru; Kırışkal Höyüğü.
   Yıkılmış (Seyyid Paşa Çeşmesi, Ayastefanos Rus Abidesi), yeni yapı (Sinan Erdem, TÜYAP,
   Tercüman), bölge adı (Haliç, yarımadalar) ve konumu belirsiz antik yerleşimler alınmadı.
+- ◐ Hrant Dink haritasındaki 5 yapının konumu yine doğrulanamadı (Yeniköy Surp Asdvadzadzin:
+  1868, 1998 onarımı; Balat İştipol Sinagogu: Salma Tomruk Sk. 64, bianet'e göre depo olarak
+  kullanılmış; Yeniköy Aya Paraskevi ve Aya Nikola; Silivri Ayios Spiridon). Kaynaksız Gaziantep
+  yerleri (Karagöz Camii, İhsan Bey Camii, Pürsefa ve Yemiş hanları, zeytin değirmenleri) için de
+  kaynak çıkmadı. Bunlar saha testine ve kullanıcı bildirimlerine kaldı.
 
