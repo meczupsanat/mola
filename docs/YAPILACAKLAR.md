@@ -32,8 +32,11 @@ A. Şu an:
    türler öne; "Daha yorgun"dan sonra 3 saat 600 m içi ve oturulacak yerler.
 
 B. Benim yapabileceklerim (veri işleri):
-3. ○ Tahmini saatte kalan ~30 yeme-içme yeri
-4. ○ Kalan müze saat ve ücretleri: köşkler, üniversite müzeleri, Gaziantep
+3. ✓ Tahmini saatte kalan yeme-içme yerleri (24 Aralık): 37 yer (çay bahçeleri,
+   Beltur kafeleri, sosyal tesisler); OpenStreetMap kayıtlarında da saat yok,
+   Google bu tarayıcıyı engelliyor. Tahmini saatle kalıyor; saat bulundukça eklenir.
+4. ◐ Kalan müze saat ve ücretleri (24 Aralık: Eski Şark Eserleri Müzesi Temmuz
+   2026'da yeniden açılmış; hikâyesi ve Arkeoloji Müzeleri saatleri eklendi): köşkler, üniversite müzeleri, Gaziantep
    belediye müzelerinin ücretleri; Zeugma'nın çelişen saatleri
 5. ○ Hikâyesi kısa kalan ~500 yer (çoğu çay bahçesi, park, sosyal tesis) ve
    Gaziantep'te ~10 yer

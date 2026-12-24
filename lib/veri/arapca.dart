@@ -799,6 +799,7 @@ const Map<String, String> arapcaOzetler = {
       'مسجد ومدرسة بناهما المفتي أمين أفندي عام 1884.',
   'A small place in Bey Mahallesi making Antep-style lahmacun.':
       'مكان صغير في حي بيه يصنع اللحم بعجين على الطريقة العنتابية.',
+  'Mesopotamian, Hittite and Arabian works in the building of Osman Hamdi Bey\'s School of Fine Arts.': 'أعمال من بلاد الرافدين والحيثيين وشبه الجزيرة العربية في مبنى مدرسة الفنون الجميلة التي أسسها عثمان حمدي بك.',
   'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.':
       'كنيسة أرثوذكسية بناها عام 1870 مسيحيون قدموا من سوريا ولبنان.',
   'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':

@@ -1808,9 +1808,20 @@ final List<Mekan> osmMekanlari = [
     ad: 'Eski Şark Eserleri Müzesi',
     tur: MekanTuru.muze,
     konum: LatLng(41.011393, 28.9804023),
-    ozet: 'Müze.',
-    hikaye: 'Müze. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
-    kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
+    ozet:
+        'Osman Hamdi Bey\'in Güzel Sanatlar Okulu binasında Mezopotamya, '
+        'Hitit ve Arabistan eserleri.',
+    hikaye:
+        'Bina 1883\'te Osman Hamdi Bey\'in isteğiyle, Alexandre Vallaury\'nin '
+        'çiziminle Sanâyi-i Nefîse Mektebi, yani Osmanlı Güzel Sanatlar '
+        'Okulu olarak yapıldı; okul 1916\'da taşındı. Müze 1935\'te aynı '
+        'binada kuruldu ve İstanbul Arkeoloji Müzeleri\'nin parçasıdır. '
+        'Hitit kabartmaları ve aslan heykelleri, Sümer, Akad, Babil, Asur '
+        've Elam\'dan çivi yazılı tabletler ve heykeller, Arap '
+        'Yarımadası\'ndan yazıtlar sergilenir; Asur kralı III. Salmanasar\'ın '
+        'heykeli bunlardan biridir. Dört yıl kapalı kalan müze Temmuz '
+        '2026\'da yeniden açıldı; depodaki birçok eser ilk kez sergileniyor.',
+    kaynak: 'Vikipedi (Eski Şark Eserleri Müzesi); gzt.com (24 Temmuz 2026); OpenStreetMap katkıcıları',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,

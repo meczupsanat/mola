@@ -72,6 +72,15 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: 'muze.gov.tr',
     dogrulandi: _tarih,
   ),
+  // Eski Şark Eserleri Müzesi, Arkeoloji Müzeleri'nin parçası; aynı bilet ve saat.
+  'osm-w103339340': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:30', sonGiris: '17:30')]),
+    yaz: herGun([Aralik.saat('09:00', '21:00', sonGiris: '20:00')]),
+    yazIlkAy: 5,
+    yazSonAy: 9,
+    kaynak: 'muze.gov.tr (İstanbul Arkeoloji Müzeleri)',
+    dogrulandi: _tarih,
+  ),
   // muze.gov.tr TIE01: her gün 09.00-18.30, gişe 17.30. Yaz saati yok.
   'turk-islam-eserleri-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:00', '18:30', sonGiris: '17:30')]),

@@ -445,8 +445,8 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w103339340': MekanCevirisi(
-    ozet: 'Museum.',
-    hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    ozet: 'Mesopotamian, Hittite and Arabian works in the building of Osman Hamdi Bey\'s School of Fine Arts.',
+    hikaye: 'The building was put up in 1883 at Osman Hamdi Bey\'s request, designed by Alexandre Vallaury, as the Sanâyi-i Nefîse Mektebi, the Ottoman School of Fine Arts; the school moved out in 1916. The museum was founded in the same building in 1935 and is part of the Istanbul Archaeology Museums. It shows Hittite reliefs and lion statues; cuneiform tablets and statues from Sumer, Akkad, Babylon, Assyria and Elam; and inscriptions from the Arabian Peninsula, among them the statue of the Assyrian king Shalmaneser III. Closed for four years, it reopened in July 2026, and many works kept in storage are on display for the first time.',
   ),
   'osm-w103907772': MekanCevirisi(
     ozet: 'Historic building.',
