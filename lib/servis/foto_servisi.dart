@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/mekan.dart';
 import '../model/mekan_fotografi.dart';
+import '../veri/mekan_fotograflari.dart';
 import '../veri/mekan_vikiveri.dart';
 import 'mesafe.dart';
 
@@ -25,15 +26,23 @@ const String wikimediaKimligi =
 /// yazarı ve lisansı okunabiliyorsa gösterilir. Bulunan fotoğraflar
 /// telefonda saklanır; ikinci açılışta internet gerekmez.
 class FotoServisi {
-  FotoServisi({http.Client? istemci, Map<String, String>? kimlikler})
-    : _istemci = istemci ?? http.Client(),
-      _kimlikler = kimlikler ?? mekanVikiveri;
+  FotoServisi({
+    http.Client? istemci,
+    Map<String, String>? kimlikler,
+    Map<String, MekanFotografi>? gomulu,
+  }) : _istemci = istemci ?? http.Client(),
+       _kimlikler = kimlikler ?? mekanVikiveri,
+       _gomulu = gomulu ?? (kimlikler == null ? gomuluFotograflar : const {});
 
   final http.Client _istemci;
   final Map<String, String> _kimlikler;
+
+  /// Önceden doğrulanıp uygulamaya gömülen fotoğraflar; bunlar için
+  /// internette arama yapılmaz.
+  final Map<String, MekanFotografi> _gomulu;
   final Map<String, Future<MekanFotografi?>> _bekleyen = {};
 
-  static const _saklamaOneki = 'foto.v1.';
+  static const _saklamaOneki = 'foto.v2.';
 
   /// Uygulama boyunca tek servis kullanılır. Testlerde ağa çıkılmaz.
   static FotoServisi ortak = _testteMi()
@@ -50,11 +59,15 @@ class FotoServisi {
   }
 
   /// Bu yer için fotoğraf aranabilir mi?
-  bool varMi(Mekan m) => !m.tur.isletmeMi && _kimlikler.containsKey(m.id);
+  bool varMi(Mekan m) =>
+      !m.tur.isletmeMi &&
+      (_gomulu.containsKey(m.id) || _kimlikler.containsKey(m.id));
 
   /// Yerin fotoğrafı; yoksa ya da doğrulanamazsa boş döner.
   Future<MekanFotografi?> getir(Mekan m) {
     if (!varMi(m)) return Future.value();
+    final hazir = _gomulu[m.id];
+    if (hazir != null) return Future.value(hazir);
     return _bekleyen.putIfAbsent(m.id, () => _bul(m));
   }
 

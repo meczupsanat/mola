@@ -120,8 +120,10 @@ class PinFotolari extends ChangeNotifier {
 
 /// Commons'ın 900 piksellik küçük resim adresini pin için 250 piksellik
 /// hâline çevirir. Adres bu biçimde değilse olduğu gibi döner.
-String kucukAdres(String adres) =>
-    adres.replaceFirstMapped(RegExp(r'/(\d+)px-([^/]+)$'), (m) {
-      final px = int.tryParse(m[1]!) ?? 0;
-      return px > 250 ? '/250px-${m[2]}' : m[0]!;
-    });
+String kucukAdres(String adres) => adres.split('?').first.replaceFirstMapped(
+  RegExp(r'/(\d+)px-([^/]+)$'),
+  (m) {
+    final px = int.tryParse(m[1]!) ?? 0;
+    return px > 250 ? '/250px-${m[2]}' : m[0]!;
+  },
+);
