@@ -808,6 +808,10 @@ const Map<String, String> arapcaOzetler = {
       'أول قناة في شبكة مياه هالقالي، من طابقين وعشرين قوسًا.',
   'The tomb of Mustafa III and his son Selim III beside the Laleli Mosque.':
       'ضريح مصطفى الثالث وابنه سليم الثالث بجوار جامع لاله لي.',
+  'The tomb of Selim II, finished by Mimar Sinan in 1577 and known for its tiles.':
+      'ضريح سليم الثاني الذي أتمه المعمار سنان عام 1577، المشهور ببلاطه.',
+  'A church in Ayvansaray known since 1334, once briefly the seat of the Patriarchate.':
+      'كنيسة في أيوان سراي معروفة منذ 1334، كانت لفترة مقرًا للبطريركية.',
   'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.':
       'كنيسة أرثوذكسية بناها عام 1870 مسيحيون قدموا من سوريا ولبنان.',
   'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':

@@ -1505,7 +1505,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w534077493': MekanCevirisi(
-    ozet: 'Church.',
+    ozet: 'A church in Ayvansaray known since 1334, once briefly the seat of the Patriarchate.',
     hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w534079986': MekanCevirisi(
@@ -1649,7 +1649,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Archaeological site. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w709381141': MekanCevirisi(
-    ozet: 'Tomb.',
+    ozet: 'The tomb of Selim II, finished by Mimar Sinan in 1577 and known for its tiles.',
     hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w709908145': MekanCevirisi(

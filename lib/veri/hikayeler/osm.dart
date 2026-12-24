@@ -5642,4 +5642,31 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w709381141': UzunHikaye(
+    metin:
+        'Ayasofya\'nın bahçesindeki türbelerden biri Sultan II. Selim\'in türbesidir. Dışarıdan köşeleri pahlanmış bir kare, içeride ise sekizgen bir galeri; üstünde biri yüksek bir kasnağa oturan, öbürü sivri kemerlerle taşınan iki kubbe var.\n\n'
+        'Yapımı 1573-74\'te, padişahın emriyle Ayasofya\'ya eklenen yapılarla birlikte başladı ve 1576-77\'de bitti; mimarı Mimar Sinan\'dır. II. Selim türbe bitmeden öldü. Önce aynı alanda kurulan bir otağa gömüldü, türbe tamamlanınca buraya taşındı.\n\n'
+        'İçeride duvarlar ikinci sıra pencerelere kadar 16. yüzyılın sır altı çinileriyle kaplı. Kubbede Ra\'d suresinden bir ayet, pandantiflerde Allah, Muhammed, dört halife, Hasan ve Hüseyin\'in adlarını taşıyan madalyonlar var. Sedef kakmalı kapı ve girişteki mukarnas başlıklı breş sütunlar da göze çarpar.\n\n'
+        'Girişin iki yanındaki çini panolardan soldakinin ilginç bir hikâyesi var: Dorigny adlı bir Fransız, eksiklerini tamamlama bahanesiyle panoyu söktü, yerine bir taklidini koydu; aslı bugün Louvre Müzesi\'nde. Yani kapıda gördüğünüz sol pano bir kopya.\n\n'
+        'Türbede II. Selim\'in yanında hasekisi Nurbanu Sultan, kızları Gevherhan, İsmihan ve Fatma sultanlar, şehzadeleri ve oğlu III. Murad\'ın çocukları yatıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'TDV İslâm Ansiklopedisi: Selim II Türbesi',
+        'https://islamansiklopedisi.org.tr/selim-ii-turbesi',
+      ),
+    ],
+  ),
+  'osm-w534077493': UzunHikaye(
+    metin:
+        'Ayvansaray\'da, Haliç kıyısındaki deniz surlarının hemen ardında, Prodromos Kapısı\'na yaklaşık 200 metre uzaklıkta sade bir kilise duruyor: Selanikli Aziz Dimitrios\'a adanmış Aya Dimitri Kilisesi.\n\n'
+        'Geleneğe göre kuruluşu 1204\'e uzanır; ama kayıtlarda ilk kez 1334\'te geçer. Kilise birçok felakete uğradı: 1640\'ta bir yangın zarar verdi; kubbesi ve mozaikleri, büyük olasılıkla 1719 civarındaki bir depremden ve 1729 Balat yangınından sonra çöktü. 1730\'da Patrik II. Paisios zamanında yeniden yapıldı, 1933 ve 1960\'ta onarıldı.\n\n'
+        'Kilisenin en ilginç dönemi 16. yüzyılın sonudur. 1597\'de Patrik I. Meletios Pegas kiliseyi satın aldı ve 1597-1601 arasında burası Ekümenik Patrikhane\'nin merkezi olmuş olabilir. Yani bir süre Ortodoks dünyasının yönetimi bu küçük kiliseden yürütüldü.\n\n'
+        'Bugünkü yapı dikdörtgen planlı; ahşap sütunlarla üç bölüme ayrılan içini ahşap bir tonoz örter. Balat ve Ayvansaray\'ın tarihî sokaklarında yürürken surların dibindeki bu sakin yapıya uğramak, mahallenin Rum geçmişine küçük bir pencere açar.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Ancient History Sites: Aya Dimitri Kilisesi',
+        'https://www.ancient-history-sites.com/sites/aya-dimitri-kilisesi/',
+      ),
+    ],
+  ),
 };

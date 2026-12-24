@@ -6173,7 +6173,9 @@ final List<Mekan> osmMekanlari = [
     ad: 'Aya Dimitri Kilisesi',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.037144, 28.9450008),
-    ozet: 'Kilise.',
+    ozet:
+        'Ayvansaray\'da, 1334\'ten beri bilinen; bir dönem Patrikhane olmuş '
+        'kilise.',
     hikaye: 'Kilise. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
@@ -6761,7 +6763,9 @@ final List<Mekan> osmMekanlari = [
     ad: 'Sultan II. Selim Türbesi',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0079253, 28.979715),
-    ozet: 'Türbe.',
+    ozet:
+        'Mimar Sinan\'ın 1577\'de bitirdiği, çinileriyle ünlü II. Selim '
+        'türbesi.',
     hikaye: 'Türbe. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(

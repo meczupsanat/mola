@@ -39,8 +39,8 @@ B. Benim yapabileceklerim (veri işleri):
    2026'da yeniden açılmış; hikâyesi ve Arkeoloji Müzeleri saatleri eklendi): köşkler, üniversite müzeleri, Gaziantep
    belediye müzelerinin ücretleri; Zeugma'nın çelişen saatleri
 5. ◐ Hikâyesi kısa kalan ~500 yer (24 Aralık: Eğri Kemer, Mazul Kemer, III. Mustafa
-   Türbesi yazıldı; Galata Kulesi'nin özetindeki yanlış "Mimarı: Köksal Anadol"
-   düzeltildi; kalan 494'ün 96'sının Vikipedi maddesi var) (çoğu çay bahçesi, park, sosyal tesis) ve
+   Türbesi, II. Selim Türbesi, Ayvansaray Aya Dimitri yazıldı; Galata Kulesi'nin özetindeki yanlış "Mimarı: Köksal Anadol"
+   düzeltildi; kalan 492'nin 94'ünün Vikipedi maddesi var) (çoğu çay bahçesi, park, sosyal tesis) ve
    Gaziantep'te ~10 yer
 6. ○ Kahve Tabela'dan kalan ~1.050 aday
 7. ○ Konumu doğrulanamayan 5 Hrant Dink yapısı; kaynağı bulunamayan Gaziantep
