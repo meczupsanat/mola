@@ -210,7 +210,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-n5600243670': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Court architect Garabed Amira Balyan built this Armenian church in Beşiktaş in masonry in 1838. It was renewed in 1987 under Armenian Patriarch Shnork I, and in 1993 busts of Garabed and Sarkis Balyan were placed in its courtyard. Artin Dadyan Pasha is buried in the church. It was last restored in 2013.',
   ),
   'osm-n6180706492': MekanCevirisi(
     ozet: 'Museum.',
@@ -234,7 +234,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-n7128155031': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Work on this Armenian church in Feriköy began in 1859 and it opened in 1861. It was repaired in 1903, rebuilt in masonry in 1929 and opened in 1931 by Armenian Patriarch Mesrob I Naroyan. It was restored again in 2006 and 2011.',
   ),
   'osm-n8145881589': MekanCevirisi(
     ozet: 'Park.',
@@ -266,7 +266,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-n9217070484': MekanCevirisi(
     ozet: 'Museum.',
-    hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is Turkey\'s first museum of the history of pharmacy. Prof. Turhan Baytop founded it in 1960 inside Istanbul University\'s Faculty of Pharmacy; much of the collection comes from his own archive and finds. It was registered as a private museum in 2017 and officially opened in 2018.',
   ),
   'osm-n9217099231': MekanCevirisi(
     ozet: 'Museum.',
@@ -286,7 +286,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-n9963395908': MekanCevirisi(
     ozet: 'Fountain.',
-    hikaye: 'Fountain. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'A mother whose name is unknown had it built in 1921 or 1922 in memory of her two children, Fahir and Fatıma. It is entirely marble and has two taps. The lettering on its two inscriptions is by the calligrapher İsmail Hakkı Altunbezer. İSKİ restored it in 2006.',
   ),
   'osm-n10074415514': MekanCevirisi(
     ozet: 'Grove.',
@@ -430,7 +430,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w90843319': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'This mosque on Kerpiçhane Street in Şehremini was first built in 1894. After it collapsed, benefactors rebuilt it in 1992. It is square in plan, entered through a small courtyard, and has an upper floor. Inside, the walls are tiled to waist height; the niche, lectern and pulpit are decorated ceramic too. Hemmed in by buildings, it cannot be seen from the main road; its minaret is short.',
   ),
   'osm-w90845402': MekanCevirisi(
     ozet: 'Mosque.',
@@ -442,7 +442,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w102190093': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called the Pier Mosque. Sultan Mustafa III built it in 1761. When it fell into ruin over the years, Sultan Abdülmecid had it rebuilt in masonry in 1858. A primary school is known to have stood beside it, but it has not survived.',
   ),
   'osm-w103339340': MekanCevirisi(
     ozet: 'Mesopotamian, Hittite and Arabian works in the building of Osman Hamdi Bey\'s School of Fine Arts.',
@@ -530,7 +530,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w112174316': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands on Akbıyık Street in Sultanahmet. Its deed of endowment was drawn up in November 1464; Akbıyık Muhyiddin Efendi built it before that date.',
   ),
   'osm-w112174319': MekanCevirisi(
     ozet: 'Museum.',
@@ -662,7 +662,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w203281636': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'This Orthodox church in Balat belongs not to the Ecumenical Patriarchate of Istanbul but to the Greek Orthodox Patriarchate of Jerusalem. Today it has no congregation and is closed to visitors.',
   ),
   'osm-w206855035': MekanCevirisi(
     ozet: 'A church dating from 1880.',
@@ -742,15 +742,15 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w234411332': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also known as the Kethüda Kadın Mosque. Canfeda Hatun built it in Karagümrük in 1584 or 1585.',
   ),
   'osm-w235253300': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'Patriarch Joachim III and Metropolitan Germanos of Kadıköy built this Greek Orthodox church around 1902; Metropolitan Germanos is buried in its garden. Its architects were G. Zachariadis and Belisarios Makropoulos. It combines Neo-Byzantine and Neo-Renaissance styles. It belongs to the Patriarchate\'s Metropolis of Kadıköy.',
   ),
   'osm-w235253304': MekanCevirisi(
     ozet: 'Church.',
-    hikaye: 'Church. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It is also called Notre-Dame de l\'Assomption. This Catholic church in Kadıköy was finished in 1865; its architect was Giovanni Battista Barberini. It is in the Neoclassical style. Services are held in French and Turkish.',
   ),
   'osm-w235392139': MekanCevirisi(
     ozet: 'Historic building.',
@@ -758,7 +758,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w235398424': MekanCevirisi(
     ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'It stands on Bağdat Avenue in Caddebostan. Abdullah Galib Pasha, a governor and minister under Abdülaziz and Abdülhamid II, began it in 1898, four years before his death; it was finished in 1899. The Galib Pasha fountain in front is his too. Its extension was added in 1985 by Hacı Süleyman Tarman.',
   ),
   'osm-w235463553': MekanCevirisi(
     ozet: 'Mosque.',
