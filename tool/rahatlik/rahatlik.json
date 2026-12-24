@@ -1,0 +1,864 @@
+{
+ "tarih": "2026-12-24",
+ "ilceler": [
+  {
+   "il": "İstanbul",
+   "ilce": "Adalar",
+   "nufus": "16325",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q1020668",
+   "sayim": {
+    "bank": 56,
+    "tuvalet": 9,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 1,
+    "cesme": 2,
+    "park": 15,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Şile",
+   "nufus": "48537",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q241631",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 6,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 13,
+    "cesme": 4,
+    "park": 42,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Silivri",
+   "nufus": "221723",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q732028",
+   "sayim": {
+    "bank": 27,
+    "tuvalet": 12,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 44,
+    "cesme": 3,
+    "park": 51,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 87
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Büyükçekmece",
+   "nufus": "276572",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q840258",
+   "sayim": {
+    "bank": 9,
+    "tuvalet": 8,
+    "engelli_tuvalet": 1,
+    "icme_suyu": 3,
+    "cesme": 17,
+    "park": 63,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 172
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Çatalca",
+   "nufus": "80007",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q272681",
+   "sayim": {
+    "bank": 2,
+    "tuvalet": 5,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 50,
+    "cesme": 4,
+    "park": 17,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 110
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Tuzla",
+   "nufus": "293604",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q938548",
+   "sayim": {
+    "bank": 1,
+    "tuvalet": 11,
+    "engelli_tuvalet": 2,
+    "icme_suyu": 4,
+    "cesme": 10,
+    "park": 191,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 17
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Pendik",
+   "nufus": "743774",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q857056",
+   "sayim": {
+    "bank": 12,
+    "tuvalet": 13,
+    "engelli_tuvalet": 13,
+    "icme_suyu": 2,
+    "cesme": 8,
+    "park": 166,
+    "engelli_otopark": 2,
+    "sokak_lambasi": 22
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Sultanbeyli",
+   "nufus": "360702",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q673890",
+   "sayim": {
+    "bank": 1,
+    "tuvalet": 8,
+    "engelli_tuvalet": 8,
+    "icme_suyu": 0,
+    "cesme": 3,
+    "park": 38,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Kartal",
+   "nufus": "475042",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q639014",
+   "sayim": {
+    "bank": 30,
+    "tuvalet": 8,
+    "engelli_tuvalet": 10,
+    "icme_suyu": 0,
+    "cesme": 7,
+    "park": 167,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 70
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Sancaktepe",
+   "nufus": "492804",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q253182",
+   "sayim": {
+    "bank": 89,
+    "tuvalet": 10,
+    "engelli_tuvalet": 12,
+    "icme_suyu": 0,
+    "cesme": 15,
+    "park": 160,
+    "engelli_otopark": 20,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Çekmeköy",
+   "nufus": "299806",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q122320",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 4,
+    "engelli_tuvalet": 2,
+    "icme_suyu": 0,
+    "cesme": 0,
+    "park": 87,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Maltepe",
+   "nufus": "524921",
+   "nufus_tarih": "2024-12-31",
+   "wikidata": "Q739547",
+   "sayim": {
+    "bank": 1,
+    "tuvalet": 8,
+    "engelli_tuvalet": 10,
+    "icme_suyu": 4,
+    "cesme": 9,
+    "park": 116,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 15
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Kadıköy",
+   "nufus": "467919",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q932886",
+   "sayim": {
+    "bank": 175,
+    "tuvalet": 29,
+    "engelli_tuvalet": 28,
+    "icme_suyu": 3,
+    "cesme": 21,
+    "park": 159,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 27
+   },
+   "vikiveri_nufus": [
+    467919,
+    "+2023-01-01T00:00:00Z"
+   ]
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Ataşehir",
+   "nufus": "416529",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q753882",
+   "sayim": {
+    "bank": 91,
+    "tuvalet": 7,
+    "engelli_tuvalet": 12,
+    "icme_suyu": 1,
+    "cesme": 14,
+    "park": 137,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 71
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Üsküdar",
+   "nufus": "517348",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q326339",
+   "sayim": {
+    "bank": 19,
+    "tuvalet": 38,
+    "engelli_tuvalet": 21,
+    "icme_suyu": 3,
+    "cesme": 26,
+    "park": 197,
+    "engelli_otopark": 7,
+    "sokak_lambasi": 4
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Ümraniye",
+   "nufus": "723760",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q334924",
+   "sayim": {
+    "bank": 49,
+    "tuvalet": 18,
+    "engelli_tuvalet": 35,
+    "icme_suyu": 1,
+    "cesme": 0,
+    "park": 207,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 2
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Beykoz",
+   "nufus": "245647",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q794351",
+   "sayim": {
+    "bank": 56,
+    "tuvalet": 20,
+    "engelli_tuvalet": 5,
+    "icme_suyu": 2,
+    "cesme": 10,
+    "park": 73,
+    "engelli_otopark": 4,
+    "sokak_lambasi": 4
+   },
+   "vikiveri_nufus": [
+    247875,
+    "+2022-01-01T00:00:00Z"
+   ]
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Beyoğlu",
+   "nufus": "218589",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q217411",
+   "sayim": {
+    "bank": 90,
+    "tuvalet": 23,
+    "engelli_tuvalet": 5,
+    "icme_suyu": 12,
+    "cesme": 14,
+    "park": 58,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 25
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Beşiktaş",
+   "nufus": "169022",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q459495",
+   "sayim": {
+    "bank": 82,
+    "tuvalet": 16,
+    "engelli_tuvalet": 2,
+    "icme_suyu": 4,
+    "cesme": 21,
+    "park": 88,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": [
+    175190,
+    "+2022-01-01T00:00:00Z"
+   ]
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Kâğıthane",
+   "nufus": "445672",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q284489",
+   "sayim": {
+    "bank": 14,
+    "tuvalet": 1,
+    "engelli_tuvalet": 3,
+    "icme_suyu": 0,
+    "cesme": 6,
+    "park": 116,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 1
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Sarıyer",
+   "nufus": "517348",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q857107",
+   "sayim": {
+    "bank": 156,
+    "tuvalet": 32,
+    "engelli_tuvalet": 4,
+    "icme_suyu": 14,
+    "cesme": 12,
+    "park": 137,
+    "engelli_otopark": 6,
+    "sokak_lambasi": 53
+   },
+   "vikiveri_nufus": [
+    350454,
+    "+2022-01-01T00:00:00Z"
+   ]
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Şişli",
+   "nufus": "264736",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q390637",
+   "sayim": {
+    "bank": 64,
+    "tuvalet": 7,
+    "engelli_tuvalet": 7,
+    "icme_suyu": 0,
+    "cesme": 3,
+    "park": 49,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 2
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Arnavutköy",
+   "nufus": "336062",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q691764",
+   "sayim": {
+    "bank": 50,
+    "tuvalet": 37,
+    "engelli_tuvalet": 11,
+    "icme_suyu": 17,
+    "cesme": 0,
+    "park": 52,
+    "engelli_otopark": 2,
+    "sokak_lambasi": 3
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Avcılar",
+   "nufus": "532802",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q340148",
+   "sayim": {
+    "bank": 26,
+    "tuvalet": 5,
+    "engelli_tuvalet": 1,
+    "icme_suyu": 0,
+    "cesme": 4,
+    "park": 69,
+    "engelli_otopark": 6,
+    "sokak_lambasi": 17
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Bahçelievler",
+   "nufus": "567848",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q788634",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 6,
+    "engelli_tuvalet": 8,
+    "icme_suyu": 1,
+    "cesme": 1,
+    "park": 79,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Bakırköy",
+   "nufus": "220476",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q752528",
+   "sayim": {
+    "bank": 37,
+    "tuvalet": 35,
+    "engelli_tuvalet": 18,
+    "icme_suyu": 1,
+    "cesme": 7,
+    "park": 90,
+    "engelli_otopark": 2,
+    "sokak_lambasi": 58
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Bayrampaşa",
+   "nufus": "268850",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q791567",
+   "sayim": {
+    "bank": 18,
+    "tuvalet": 9,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 0,
+    "cesme": 1,
+    "park": 74,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 1
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Bağcılar",
+   "nufus": "719071",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q746516",
+   "sayim": {
+    "bank": 1,
+    "tuvalet": 7,
+    "engelli_tuvalet": 14,
+    "icme_suyu": 0,
+    "cesme": 6,
+    "park": 108,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 8
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Başakşehir",
+   "nufus": "509915",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q791607",
+   "sayim": {
+    "bank": 6,
+    "tuvalet": 14,
+    "engelli_tuvalet": 13,
+    "icme_suyu": 0,
+    "cesme": 11,
+    "park": 114,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 7
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Beylikdüzü",
+   "nufus": "409347",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q794356",
+   "sayim": {
+    "bank": 12,
+    "tuvalet": 4,
+    "engelli_tuvalet": 1,
+    "icme_suyu": 2,
+    "cesme": 11,
+    "park": 106,
+    "engelli_otopark": 4,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Esenler",
+   "nufus": "427901",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q378714",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 2,
+    "engelli_tuvalet": 4,
+    "icme_suyu": 0,
+    "cesme": 6,
+    "park": 61,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Esenyurt",
+   "nufus": "978007",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q268983",
+   "sayim": {
+    "bank": 7,
+    "tuvalet": 2,
+    "engelli_tuvalet": 1,
+    "icme_suyu": 0,
+    "cesme": 7,
+    "park": 104,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 51
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Eyüpsultan",
+   "nufus": "420194",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q673073",
+   "sayim": {
+    "bank": 35,
+    "tuvalet": 19,
+    "engelli_tuvalet": 8,
+    "icme_suyu": 8,
+    "cesme": 8,
+    "park": 181,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 30
+   },
+   "vikiveri_nufus": [
+    420706,
+    "+2024-00-00T00:00:00Z"
+   ]
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Fatih",
+   "nufus": "356025",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q732923",
+   "sayim": {
+    "bank": 160,
+    "tuvalet": 80,
+    "engelli_tuvalet": 18,
+    "icme_suyu": 28,
+    "cesme": 55,
+    "park": 154,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 6
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Gaziosmanpaşa",
+   "nufus": "483830",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q570826",
+   "sayim": {
+    "bank": 7,
+    "tuvalet": 2,
+    "engelli_tuvalet": 4,
+    "icme_suyu": 0,
+    "cesme": 0,
+    "park": 81,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Güngören",
+   "nufus": "269944",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q932166",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 0,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 0,
+    "cesme": 1,
+    "park": 40,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Sultangazi",
+   "nufus": "532802",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q268747",
+   "sayim": {
+    "bank": 2,
+    "tuvalet": 4,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 0,
+    "cesme": 2,
+    "park": 145,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Zeytinburnu",
+   "nufus": "280896",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q197095",
+   "sayim": {
+    "bank": 5,
+    "tuvalet": 3,
+    "engelli_tuvalet": 4,
+    "icme_suyu": 0,
+    "cesme": 4,
+    "park": 48,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 1
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "İstanbul",
+   "ilce": "Küçükçekmece",
+   "nufus": "792030",
+   "nufus_tarih": "2024-01-01",
+   "wikidata": "Q639240",
+   "sayim": {
+    "bank": 5,
+    "tuvalet": 26,
+    "engelli_tuvalet": 3,
+    "icme_suyu": 0,
+    "cesme": 83,
+    "park": 114,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 8
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "Mersin",
+   "ilce": "Toroslar",
+   "nufus": "315408",
+   "nufus_tarih": "31-12-2021",
+   "wikidata": "Q2306513",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 5,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 15,
+    "cesme": 0,
+    "park": 52,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 2
+   },
+   "vikiveri_nufus": [
+    296582,
+    "+2018-00-00T00:00:00Z"
+   ]
+  },
+  {
+   "il": "Mersin",
+   "ilce": "Akdeniz",
+   "nufus": "255682",
+   "nufus_tarih": "31-12-2021",
+   "wikidata": "Q417000",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 4,
+    "engelli_tuvalet": 2,
+    "icme_suyu": 1,
+    "cesme": 4,
+    "park": 78,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 4
+   },
+   "vikiveri_nufus": [
+    264618,
+    "+2018-00-00T00:00:00Z"
+   ]
+  },
+  {
+   "il": "Mersin",
+   "ilce": "Mezitli",
+   "nufus": "218816",
+   "nufus_tarih": "31-12-2021",
+   "wikidata": "Q1367930",
+   "sayim": {
+    "bank": 54,
+    "tuvalet": 8,
+    "engelli_tuvalet": 1,
+    "icme_suyu": 2,
+    "cesme": 0,
+    "park": 64,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 16
+   },
+   "vikiveri_nufus": [
+    194019,
+    "+2018-00-00T00:00:00Z"
+   ]
+  },
+  {
+   "il": "Mersin",
+   "ilce": "Yenişehir",
+   "nufus": "274944",
+   "nufus_tarih": "31-12-2021",
+   "wikidata": "Q1652751",
+   "sayim": {
+    "bank": 1,
+    "tuvalet": 13,
+    "engelli_tuvalet": 3,
+    "icme_suyu": 5,
+    "cesme": 7,
+    "park": 117,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": [
+    258694,
+    "+2018-00-00T00:00:00Z"
+   ]
+  },
+  {
+   "il": "Gaziantep",
+   "ilce": "Şahinbey",
+   "etiket_hata": "HTTP Error 504: Gateway Timeout",
+   "sayim": {
+    "bank": 2,
+    "tuvalet": 12,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 1,
+    "cesme": 1,
+    "park": 232,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 1
+   },
+   "vikiveri_nufus": null
+  },
+  {
+   "il": "Gaziantep",
+   "ilce": "Şehitkamil",
+   "nufus": null,
+   "nufus_tarih": null,
+   "wikidata": "Q388703",
+   "sayim": {
+    "bank": 1,
+    "tuvalet": 6,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 0,
+    "cesme": 0,
+    "park": 255,
+    "engelli_otopark": 1,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": [
+    774179,
+    "+2018-00-00T00:00:00Z"
+   ]
+  },
+  {
+   "il": "Gaziantep",
+   "ilce": "Oğuzeli",
+   "nufus": null,
+   "nufus_tarih": null,
+   "wikidata": "Q1022230",
+   "sayim": {
+    "bank": 0,
+    "tuvalet": 0,
+    "engelli_tuvalet": 0,
+    "icme_suyu": 0,
+    "cesme": 0,
+    "park": 3,
+    "engelli_otopark": 0,
+    "sokak_lambasi": 0
+   },
+   "vikiveri_nufus": [
+    32653,
+    "+2018-00-00T00:00:00Z"
+   ]
+  }
+ ]
+}
