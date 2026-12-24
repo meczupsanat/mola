@@ -56,7 +56,13 @@ class _MolaPuanRozetiState extends State<MolaPuanRozeti> {
 
   @override
   Widget build(BuildContext context) {
-    final p = molaPuani(baslangic: widget.mekan.puan?.toplam, ozet: _ozet);
+    // İşletmede başlangıç kültür puanı gösterilmez; yalnız ziyaretçi
+    // değerlendirmeleri gelince puan çıkar.
+    final isletme = widget.mekan.tur.isletmeMi;
+    final p = molaPuani(
+      baslangic: isletme ? null : widget.mekan.puan?.toplam,
+      ozet: _ozet,
+    );
     if (p == null) return const SizedBox.shrink();
     return PuanRozeti(puan: p.round());
   }

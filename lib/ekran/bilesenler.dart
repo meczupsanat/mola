@@ -510,6 +510,8 @@ class _GirihBoyayici extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Desen kutunun kenarında kesilir; dışarı taşmaz.
+    canvas.clipRect(Offset.zero & size);
     final kalem = Paint()
       ..color = renk
       ..style = PaintingStyle.stroke

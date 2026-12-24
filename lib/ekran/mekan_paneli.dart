@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../durum/test_notlari.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -256,9 +258,26 @@ class MekanPaneli extends StatelessWidget {
                     KapaliUyarisi(mekan: mekan),
                     const SizedBox(height: 12),
                   ],
-                  Text(
-                    mekan.ozetYazisi,
-                    style: yazi.bodyLarge?.copyWith(height: 1.45),
+                  // Özet başlıkta tek satıra sığdıysa burada tekrarlanmaz.
+                  LayoutBuilder(
+                    builder: (context, kutu) {
+                      final baslikta = TextPainter(
+                        text: TextSpan(
+                          text: mekan.ozetYazisi,
+                          style: yazi.bodyMedium,
+                        ),
+                        maxLines: 1,
+                        textDirection: Directionality.of(context),
+                        textScaler: MediaQuery.textScalerOf(context),
+                      )..layout(maxWidth: math.max(0, kutu.maxWidth - 72));
+                      final sigdi = !baslikta.didExceedMaxLines;
+                      baslikta.dispose();
+                      if (sigdi) return const SizedBox.shrink();
+                      return Text(
+                        mekan.ozetYazisi,
+                        style: yazi.bodyLarge?.copyWith(height: 1.45),
+                      );
+                    },
                   ),
                   if (mekan.not != null) ...[
                     const SizedBox(height: 10),
@@ -466,7 +485,10 @@ class KisaZiyaretSatiri extends StatelessWidget {
     final m = metre;
     final durum = mekan.saatler?.durum(uygulamaSaati());
     final parcalar = <Widget>[
-      if (mekan.puan != null) PuanRozeti(puan: mekan.puan!.toplam),
+      // Kültür puanı yalnız tarihî ve kültürel yerlerde; işletmede düşük bir
+      // kültür puanı yerin kötü olduğu gibi okunur.
+      if (mekan.puan != null && !mekan.tur.isletmeMi)
+        PuanRozeti(puan: mekan.puan!.toplam),
       if (m != null)
         Text(
           dil(
