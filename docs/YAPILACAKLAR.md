@@ -43,8 +43,16 @@ B. Benim yapabileceklerim (veri işleri):
    Yemiş hanları)
 8. ○ Fotoğrafı olmayan 24 Gaziantep yeri; Kapalıçarşı ve Mısır Çarşısı için
    eski fotoğraf
-9. ○ İstanbul'da konumu bulunamayan 24 şarj noktası (Müslüm, 24 Aralık: adrese göre
-   yaklaşık yerleştir ya da haritalardan kontrol et; uygun olmayanı ekleme)
+9. ✓ İstanbul'da konumu bulunamayan 24 şarj noktası (Müslüm, 24 Aralık: adrese göre
+   yaklaşık yerleştir ya da haritalardan kontrol et; uygun olmayanı ekleme).
+   13'ü eklendi: adres kısa bir sokağa ya da meydan, park, durağa düşüyordu
+   (Gümüşsuyu, Tepecik, Esenler 15 Temmuz Millet Bahçesi, Silivri Kalepark,
+   Semerkant, Ayazağa Meydanı, Silivri Kültür Salonları ve sahil, Sultanbeyli
+   Engelsiz Yaşam, Aydıntepe, Beyoğlu ÖZGEM, Esenyurt Nazım Hikmet, Yakacık).
+   11'i eklenmedi: adres 1-4 km'lik bir caddede (Samandıra, Çorlu ve Kiptaş 2
+   durakları, Feyzullah Kıyıklar, Büyükçekmece sahil zabıtası) ya da
+   OpenStreetMap'te hiç yok (Dilek Sabancı Parkı, Değirmen durağı, Gümüşyaka,
+   Selimpaşa, Seykom, Asude). İstanbul'da şimdi 61 nokta.
 10. ○ Yer şarkıları (kaynak bulundukça)
 11. ○ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
 

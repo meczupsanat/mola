@@ -1,7 +1,10 @@
 // İstanbul akülü sandalye şarj noktaları. Liste: Müslüm'ün derlediği
 // ekran görüntüleri (23 Aralık 2026), kaynağı docs/YAPILACAKLAR.md'de.
 // Konum, tarif edilen yerin OpenStreetMap konumudur (tool/sarj/istanbul*.py);
-// OpenStreetMap'te bulunamayanlar eklenmedi. Bu verilerle yapılan şeye
+// 24 Aralık: konumu bulunamayanlardan adresi kısa bir sokağa ya da tarif
+// edilen meydana, parka düşen 13 nokta oraya kondu (Müslüm: "verilen
+// adrese göre ortalama yerleştir"); adresi uzun bir caddede olanlar ve
+// hiç bulunamayanlar (11) eklenmedi. Bu verilerle yapılan şeye
 // erişim ücretli olamaz.
 // ignore_for_file: lines_longer_than_80_chars
 
@@ -642,5 +645,174 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-beykoz-gumussuyu',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.1254896, 29.0983027),
+    tarif: (
+      'Gümüşsuyu Restoran önü, Beykoz: Gümüşsuyu Mah. Kelle İbrahim Cad. No:34 önü',
+      'Gümüşsuyu Restoran önü, Beykoz: Gümüşsuyu Mah. Kelle İbrahim Cad. No:34 önü',
+    ),
+    not: _acik,
+    kurum: 'Beykoz Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-buyukcekmece-tepecik',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.0308795, 28.5486932),
+    tarif: (
+      'Tepecik Meydan, Büyükçekmece: Ulus Mah. Atatürk 2 Cad.',
+      'Tepecik Meydan, Büyükçekmece: Ulus Mah. Atatürk 2 Cad.',
+    ),
+    not: _acik,
+    kurum: 'Büyükçekmece Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-esenler-mehmet-emin-sarac',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.0595347, 28.879615),
+    tarif: (
+      'Mehmet Emin Saraç Camii bahçesi, Esenler: 15 Temmuz Mah. Kışla Cad. Millet Bahçesi',
+      'Mehmet Emin Saraç Camii bahçesi, Esenler: 15 Temmuz Mah. Kışla Cad. Millet Bahçesi',
+    ),
+    not: _acik,
+    kurum: 'Esenler Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-silivri-kale-park',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.0696046, 28.2484386),
+    tarif: (
+      'Kale Park, Silivri: Silivri Kale Park, Fatih Mah.',
+      'Kale Park, Silivri: Silivri Kale Park, Fatih Mah.',
+    ),
+    not: _acik,
+    kurum: 'Fatih Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-sancaktepe-semerkant',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(40.9851753, 29.226414),
+    tarif: (
+      'Semerkant durağı, Sancaktepe: Eyüpsultan Mah. Merkez Cad. Semerkant durağı yanı',
+      'Semerkant durağı, Sancaktepe: Eyüpsultan Mah. Merkez Cad. Semerkant durağı yanı',
+    ),
+    not: _acik,
+    kurum: 'Sancaktepe Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-sariyer-ayazaga-meydan',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.1153614, 28.9987033),
+    tarif: (
+      'Ayazağa Meydan Parkı, Sarıyer: Ayazağa Dereboyu Cad. No:47',
+      'Ayazağa Meydan Parkı, Sarıyer: Ayazağa Dereboyu Cad. No:47',
+    ),
+    not: _acik,
+    kurum: 'Sarıyer Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-silivri-kultur-salonlari',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.0743992, 28.2452517),
+    tarif: (
+      'Kültür salonları yanı, Silivri: Başkomutan Cad. No:18',
+      'Kültür salonları yanı, Silivri: Başkomutan Cad. No:18',
+    ),
+    not: _acik,
+    kurum: 'Silivri Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-silivri-sahil',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.0756953, 28.241022),
+    tarif: (
+      'Sahil 1. ve 2. etap, Silivri: Mustafa Oğuzhan Sok., Piri Mehmet Paşa Mah. (zabıta kulübesi ve park yanı)',
+      'Sahil 1. ve 2. etap, Silivri: Mustafa Oğuzhan Sok., Piri Mehmet Paşa Mah. (zabıta kulübesi ve park yanı)',
+    ),
+    not: _acik,
+    kurum: 'Silivri Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-sultanbeyli-engelsiz-yasam',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(40.9777069, 29.2615954),
+    tarif: (
+      'Engelsiz Yaşam Merkezi önü, Sultanbeyli: Adil Mah. Cabir Sok. No:21',
+      'Engelsiz Yaşam Merkezi önü, Sultanbeyli: Adil Mah. Cabir Sok. No:21',
+    ),
+    not: _acik,
+    kurum: 'Sultanbeyli Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-tuzla-aydintepe-muhtarlik',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(40.8532427, 29.2976521),
+    tarif: (
+      'Aydıntepe Muhtarlığı, Tuzla: Aydıntepe Mah. 100 Yıl Cad. No:5/1',
+      'Aydıntepe Muhtarlığı, Tuzla: Aydıntepe Mah. 100 Yıl Cad. No:5/1',
+    ),
+    not: _acik,
+    kurum: 'Tuzla Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-beyoglu-ozgem',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.027282, 28.9794099),
+    tarif: (
+      'Beyoğlu ÖZGEM, Beyoğlu: Hacı Mimi Mah. Karabaş Mektebi Sok. No:18, Tophane',
+      'Beyoğlu ÖZGEM, Beyoğlu: Hacı Mimi Mah. Karabaş Mektebi Sok. No:18, Tophane',
+    ),
+    not: _kapali,
+    kurum: 'Beyoğlu Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-esenyurt-nazim-hikmet',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(41.0276381, 28.6840364),
+    tarif: (
+      'Nazım Hikmet Kültür Merkezi, Esenyurt: Üçevler Mah. Doğan Araslı Blv. No:103',
+      'Nazım Hikmet Kültür Merkezi, Esenyurt: Üçevler Mah. Doğan Araslı Blv. No:103',
+    ),
+    not: _kapali,
+    kurum: 'Esenyurt Belediyesi',
+  ),
+  HizmetNoktasi(
+    id: 'sarj-ist-kartal-yakacik-kultur',
+    tur: HizmetTuru.sarj,
+    alt: 'akulu',
+    ad: '',
+    konum: LatLng(40.9186514, 29.2250231),
+    tarif: (
+      'Yakacık Kültür Merkezi, Kartal: Yakacık Çarşı Mah. Çarşı Meydanı No:2 (muhtarlıklar girişi)',
+      'Yakacık Kültür Merkezi, Kartal: Yakacık Çarşı Mah. Çarşı Meydanı No:2 (muhtarlıklar girişi)',
+    ),
+    not: _kapali,
+    kurum: 'Kartal Belediyesi',
   ),
 ];
