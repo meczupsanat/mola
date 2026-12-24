@@ -782,7 +782,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'emirler-oren-yeri': MekanCevirisi(
     ozet: 'Ruins of a settlement from the Hellenistic, Roman and Byzantine periods.',
-    hikaye: 'The Cultural Inventory records it as a ruin site from the Hellenistic, Roman and Byzantine periods. It lies north-west of Mersin, where the city climbs into the hills.',
+    hikaye: 'It lies 13 kilometres north of Mersin on the southern slope of the Taurus Mountains near the village of Emirler, and works as a viewpoint over the city. When the regional forestry office was building a picnic area here, the ancient remains it found revealed a settlement no one had known about. Rescue excavations uncovered foundations, workshops, an ancient road with channels on both sides, a mass grave area, sarcophagi and a cistern; the settlement dates from the Hellenistic, Roman and early Byzantine periods. A small forestry museum in a wooden building shows insect, butterfly and bird species, and there is a 5-kilometre walking trail.',
     not: 'The state of the site and visiting conditions are unverified.',
   ),
   'doliche-mithras-tapinagi': MekanCevirisi(
@@ -977,7 +977,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'hrisostomos-kalamis': MekanCevirisi(
     ozet: 'A 19th-century Greek church in Kalamış, on the site of a Byzantine church.',
-    hikaye: 'The church in Kalamış, Kadıköy, is dedicated to Saint John Chrysostom, "the golden-mouthed". A Byzantine church is said to have stood on the site until 1555. The present building has no inscription; it was rebuilt from its foundations in the mid-19th century and is dated to 1876.',
+    hikaye: 'Opposite the old Kalamış ferry landing, the church is dedicated to the Church Father John Chrysostom, "the Golden-Mouthed", archbishop of Constantinople in the 4th-5th centuries. Its first date is unknown; tradition says the site was a cemetery in Byzantine times and an older church stood here. Foundations and graves found when Kalamış Avenue was opened suggest two churches stood side by side. The present building is 19th-century; its bell tower was added in 1947. The plain, tile-roofed church has six wooden columns and a simple wooden iconostasis inside. The marble basin of the well beside it is carved with the severed head of John the Baptist, so the well is also called the holy spring of St John the Forerunner. Its restoration began in the 2020s.',
     not: 'An active place of worship; visiting hours are unverified.',
   ),
   'hristos-manastiri-kinaliada': MekanCevirisi(
@@ -987,7 +987,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'aya-dimitrios-kurucesme': MekanCevirisi(
     ozet: 'A Greek church in Kuruçeşme with an inscription dated 1718, rebuilt in 1798.',
-    hikaye: 'The oldest inscription of the church of Ayios Dimitrios in Kuruçeşme is dated 1718. The church was rebuilt in 1798 and its holy spring renewed in 1878. It burned in 1919 and was repaired between 1940 and 1943. Restored under Patriarch Bartholomew, it reopened for worship in 1998.',
+    hikaye: 'Dedicated to St Demetrius of Thessaloniki, the church is known for the holy spring beside it. Its oldest inscription dates from 1718; the present building was rebuilt in 1798. Tradition says its dome collapsed during building, killing many people, and on the orders of Grand Vizier Mehmet Pasha it was rebuilt with a wooden ceiling modelled on that of the Armenian Surp Haç church opposite. It was repaired in 1820 and 1832, burned in 1919, was renewed by the architect Yeoryios Saniotis in 1940-1943 and reopened for worship in 1998. The spring\'s water is believed to help children who cannot speak or who stammer, and mothers who have no milk. You reach its source through a cave about 40 metres long.',
     not: 'An active place of worship; visiting hours are unverified.',
   ),
   'ayios-yani-kurucesme': MekanCevirisi(
@@ -1045,12 +1045,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'yildiz-porselen-fabrikasi': MekanCevirisi(
     ozet: 'Türkiye\'s oldest porcelain factory, founded for the palace in the 1890s and still producing.',
-    hikaye: 'The factory was founded in 1892-1894 in the grounds of Yıldız Palace, to supply the palace\'s tiles and porcelain and revive the declining art of tile-making. It is the oldest works in Türkiye still producing in this field, run today as a museum-factory by the National Palaces administration.',
+    hikaye: 'On the orders of Abdülhamid II, the factory was founded in 1892-1894 in the gardens of Yıldız Palace, to supply the palace with tiles and revive the declining art of tile-making. Its technology came from the French factories of Sèvres and Limoges, and craftsmen and moulds were brought from France. It was badly damaged in the 1894 earthquake and repaired by the Italian architect Raimondo D\'Aronco. It made everything from vases and tea sets to ashura trays and calling-card dishes. Production stopped when Abdülhamid was deposed and restarted in 1911; during the War of Independence it also made the kaolin insulator cups used to join telegraph wires. It is the oldest plant in Turkey still making porcelain; today it is a museum and factory run by the National Palaces and also makes copies of its early pieces.',
     not: 'Visiting hours are unverified.',
   ),
   'fenerbahce-muzesi': MekanCevirisi(
     ozet: 'A sports museum of Fenerbahçe Club\'s trophies and history.',
-    hikaye: 'The club\'s 480 cups, medals and plaques are on display here. The first piece of the collection is the silver-worked cup Fenerbahçe won on 5 June 1910 by beating the Istanbul Greek team Stragglers 3-1. The present museum opened on 19 October 2005, and stadium tours have run since 2018.',
+    hikaye: 'The club\'s 480 cups, medals and plaques are on show here. The collection began with the silver-worked cup Fenerbahçe won on 5 June 1910 by beating the Istanbul Greek team Stragglers 3-1. When the trophies reached ten in 1913, a small display case was bought for the clubhouse at Altıyol; in 1914 a room was set aside for them in the wooden clubhouse at Kuşdili. By summer 1932 there were more than 150, but a fire on the night of 5 to 6 June destroyed the clubhouse and most of the first 25 years\' trophies. Most of what you see today was won after 1932. The present museum opened on 19 October 2005, and stadium tours have run since 2018. The club also has Turkey\'s first basketball museum, at the Ülker Sports and Event Hall.',
     not: 'Visiting hours are unverified.',
   ),
   'florence-nightingale-muzesi': MekanCevirisi(
@@ -1081,7 +1081,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'cendere-sanat-muzesi': MekanCevirisi(
     ozet: 'A pumping station built in 1902 to send the Hamidiye spring waters to the city, now a museum.',
-    hikaye: 'This building in the Cendere valley was built in 1902 by craftsmen and engineers brought from France, to carry spring water collected in reservoirs to the city. Known as the Hamidiye Pumping Station, it opened as an art museum in 2022.',
+    hikaye: 'It was built as the Hamidiye Pumping Station: craftsmen and engineers brought from France set it up to pump spring water collected in tanks in the Cendere valley to the city, and it started work on 31 August 1902. Its boilers were made by the Swiss firm Escher-Wyss. When it opened it sent 1,200 cubic metres of water a day to 126 fountains in the city; by the 1990s it supplied only 4. In the 1960s the steam engines were moved to Terkos and replaced with electric pumps. As the water became more polluted, the city water authority decided to turn the building into a cultural centre; after restoration in 2006-2009 it stayed closed for years. Restored again by İBB Miras, it opened in 2022 as the Cendere Art Museum. The plane tree in its garden is registered as a monumental tree.',
     kapaliNedeni: 'Temporarily closed while a new exhibition is prepared, according to the Istanbul municipality libraries and museums page (24 December 2026).',
   ),
   'beykoz-cam-billur-muzesi': MekanCevirisi(
@@ -1100,12 +1100,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'fildami-sarnici': MekanCevirisi(
     ozet: 'One of the four great open-air Byzantine cisterns, in Bakırköy.',
-    hikaye: 'An open-air reservoir thought to have been built in the 5th-6th centuries in the Hebdomon, an outskirt of Byzantine Constantinople, today\'s Bakırköy. It is one of the four great open cisterns of Byzantine Istanbul. Its Turkish name means "the elephant stable".',
+    hikaye: 'This open-air cistern in Osmaniye, Bakırköy, is thought to date from the 5th-6th centuries; it is one of the four great open cisterns of Byzantine Istanbul. In Byzantine times it supplied the palace at Hebdomon, and in Ottoman times it watered army camps. Its name, "elephant stable", is said to come from the elephants of the Byzantine and Ottoman armies kept here; some of Timur\'s elephants are also thought to have been kept here after the Battle of Ankara in 1402. For a long time it was a family\'s vegetable garden, until it was expropriated. From 1996 to 2003 it was a 12,000-seat concert venue where performers from Dream Theater to Tarkan played. The concerts were stopped on the grounds that the vibration was damaging the walls. It measures 127 by 76 metres, with walls 11 metres high and 7 metres thick.',
     not: 'Visiting hours are unverified.',
   ),
   'aspar-sarnici': MekanCevirisi(
     ozet: 'Byzantium\'s "Great Cistern", turned into a sunken vegetable garden in Ottoman times.',
-    hikaye: 'Known in Byzantine times as the "Great Cistern", this open-air reservoir is one of Istanbul\'s three great open cisterns together with those of Aetius and Saint Mocius. In the Ottoman period it was turned into a vegetable garden and called the "sunken garden of Sultan Selim".',
+    hikaye: 'General Aspar built this cistern in Balat during the reign of Emperor Leo I; since Aspar was executed in 471, it must be older than that. With the Aetios and Hagios Mokios cisterns it is one of Istanbul\'s three open-air cisterns, and the Byzantines called it the Great Cistern. When the city\'s water supply stopped working in the early 7th century the cistern fell out of use, and people grew vegetables and fruit in the soil that collected at its bottom. In the 16th century the Yavuz Selim Mosque was built beside it and the garden became known as the Sultan Selim sunken garden. After a fire left the site empty, Fatih Municipality made it a sports ground and park; its restoration began in 2022. The square cistern is 152 metres on each side and about 10 metres deep.',
     not: 'Visiting hours are unverified.',
   ),
   'aetios-sarnici': MekanCevirisi(
@@ -1145,7 +1145,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'ayrilik-cesmesi': MekanCevirisi(
     ozet: 'A square fountain where armies and caravans setting off east were seen off.',
-    hikaye: 'Ayrılık Çeşmesi, "the Fountain of Parting", is also known as the Ahmed Ağa or Söğütlü fountain. It once stood at the edge of the Haydarpaşa meadow, where pilgrim processions to Mecca, Ottoman armies marching east and caravans were seen off; its name comes from these farewells. It is a square fountain built of küfeki limestone.',
+    hikaye: 'It is also called the Ahmed Ağa or Söğütlü Fountain. Its date is uncertain; it is thought that Gazanfer Ağa, chief of the palace gate, built it with an open-air prayer place in the early 17th century. It stood at the edge of the Haydarpaşa meadow: in 1638 the army of Murad IV leaving for Baghdad was seen off here, and the road that began here was named Bağdat Avenue. Pashas posted to Anatolia and the pilgrim caravans to Mecca were also seen off here; because travellers said their last goodbyes here, it was called the Fountain of Parting. The name passed to the cemetery, then to the street, the neighbourhood and today\'s Marmaray and metro station. It was repaired by Ahmed Ağa in 1741 and by Dürriye Sultan in 1921-22. Buried in the 1940s, it was uncovered in the 1980s; its latest restoration ended in 2018.',
     not: 'On the street, in a public space.',
   ),
   'abbas-aga-cesmesi': MekanCevirisi(
@@ -1176,7 +1176,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'dervis-pasa-cesmesi': MekanCevirisi(
     ozet: 'An Empire-style fountain of 1819 in the wall of the Takkeci İbrahim Ağa Mosque.',
-    hikaye: 'It was built in 1819 by Derviş Mehmed Pasha, a grand vizier under Mahmud II. It sits in the corner of the courtyard walls of the Takkeci İbrahim Ağa Mosque, below street level, reached down eight or nine steps. The façade between two marble columns bears the tughra of Mahmud II.',
+    hikaye: 'Derviş Mehmed Pasha, one of the grand viziers of Mahmud II, built it in 1819. It stands inside Topkapı Culture Park, at the corner of the courtyard walls of the Takkeci İbrahim Ağa Mosque; it lies below the road and you go down eight or nine steps to reach it. It is a single-faced wall fountain in the Empire style. Above the front, between two marble columns, Mahmud II\'s monogram sits in an oval medallion framed by carved leaves. Its two-stanza inscription says that Derviş Pasha did many good works in Istanbul and brought water to this quarter too.',
     not: 'On the street, in a public space.',
   ),
   'nefise-hanim-cesmesi': MekanCevirisi(
@@ -1191,12 +1191,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'kazli-cesme': MekanCevirisi(
     ozet: 'An Ottoman fountain named after the goose carved on its face, which gave its name to the district.',
-    hikaye: 'The Kazlıçeşme district takes its name from this fountain. The plant and goose relief on its mirror stone is famous; the white marble is in fact a reused Byzantine piece of the 5th century. The goose figure was damaged in 2002 and restored in 2010.',
+    hikaye: 'The Kazlıçeşme neighbourhood takes its name from this fountain. Legend says that when the army ran short of water during the conquest of Istanbul, the chief water carrier followed flying geese to a spring here, and a fountain was built on the spot. The present fountain dates from 1546-47; its inscription names Mehmet Bey as its builder. Evliya Çelebi wrote that the goose carved on its panel was too beautiful for words. In 2002 treasure hunters smashed the goose hoping to find golden eggs. Studying the broken pieces showed that the marble was a 5th-century Byzantine piece, turned over in Ottoman times and carved with a goose on its back. The marble was restored to its original form in 2010.',
     not: 'On the street, in a public space.',
   ),
   'terazi-cesmesi-beykoz': MekanCevirisi(
     ozet: 'A pillar fountain of 1749-1750 in Beykoz meadow that still runs.',
-    hikaye: 'Also called the Terazibaşı fountain, it was built in 1749-1750 by the customs master İshak Ağa. It is a square marble pillar fountain in the Beykoz meadow. It once had a spout on all four sides. Its water was cut off by sewer works in 1970 and restored in 1972; it still works today.',
+    hikaye: 'It is also called the Palamar or Terazibaşı Fountain. İshak Ağa, Istanbul\'s customs commissioner, built it in the years when he was reappointed to the post after being dismissed; sources give different dates, 1749-50 or 1752-53. Its water came from the ridge east of Yalıköy. When built it stood in the Beykoz Meadow; today it is in the middle of the neighbourhood. It is a square marble column fountain with a pyramid-shaped top. Its south-east face has the spout, the basin and a three-line inscription written in gold on green; its north-west face is shaped as an open-air prayer niche, with a carved flowering branch above. Its basin changed shape after 1972; the fountain still runs.',
     not: 'On the street, in a public space.',
   ),
   'duyun-u-umumiye-binasi': MekanCevirisi(
@@ -1211,7 +1211,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'taskisla': MekanCevirisi(
     ozet: 'The Ottoman Mecidiye Barracks, now the Faculty of Architecture of İTÜ.',
-    hikaye: 'Taşkışla, "Stone Barracks", is the stone building used as the Mecidiye Barracks in the Ottoman period. It now houses the Faculty of Architecture of Istanbul Technical University, and the Maçka cable car ends here.',
+    hikaye: 'Taşkışla was built between 1846 and 1852 by the English architect William James Smith and his assistant, the master builder İstefan. It was designed as a hospital for the military medical school, and French soldiers were treated here during the Crimean War. Repaired in 1860, it became barracks guarding Dolmabahçe Palace and saw fighting during the 31 March Incident of 1909. From 1926 to 1931 part of it housed a heroin factory run with Japanese capital. It has belonged to Istanbul Technical University since 1950. When it was leased in the 1980s to become a hotel, architecture students staged a play called "Taşkışla Cannot Be a Hotel" in 1988; the lawsuit that followed was won in 1989 and the building stayed with the university. Today it is ITU\'s Faculty of Architecture. The two-storey building around a courtyard is entered through an eight-column portico on its west front.',
     not: 'A university building; visiting conditions are unverified.',
   ),
   'alemdag': MekanCevirisi(
@@ -1251,12 +1251,12 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'coba-hoyuk': MekanCevirisi(
     ozet: 'A mid-sized mound of the plain, also known in the literature as Sakçagözü.',
-    hikaye: 'Coba Höyük is a mound 140 by 90 metres and 9 metres high, 3 km from Sakçagözü, formerly Keferdiz. Some archaeological publications call it Sakçagözü. It lies on the fertile Sakçagözü plain, watered by streams from the Amanus Mountains and Sof Dağı.',
+    hikaye: 'About 45 kilometres west-northwest of Gaziantep and 3 kilometres from Sakçagözü, formerly Keferdiz, it is a mound 140 by 90 metres and 9 metres high; some publications call it Sakçagözü. It lies in the fertile Sakçagözü plain, watered by streams from the Amanus and Sof mountains. Karl Humann and Felix von Luschan first noticed it in 1883 because of the carved stones on its surface. John Garstang dug here in 1907, 1911 and 1912, and Seton Lloyd in 1949. The excavations found twelve layers, from before the Halaf period to the Middle Ages; the bowls from the Ubaid layer are known as "Coba bowls". The most important find is a Late Hittite royal centre of the early 1st millennium BC, with a large palace decorated with carved stone slabs.',
     not: 'An archaeological site; visiting conditions are unverified.',
   ),
   'mersin-su-muzesi': MekanCevirisi(
     ozet: 'A museum set up in the city\'s former water distribution centre.',
-    hikaye: 'Mersin Water Museum was set up in the city\'s disused water distribution centre. It received the award of the Union of Historic Towns of Türkiye in 2016.',
+    hikaye: 'The museum is in the city\'s old water filtering and distribution building. In those years Mersin\'s water came from the Müftü (Efrenk) stream. The plant was built in 1936-1938 under Mayor Mithat Toroğlu and opened on 5 January 1939, the day after Mersin\'s liberation day; it was planned for 80,000 people. The city grew fast, and when water was brought from the Berdan river in 1984 the old plant stood empty for nearly 30 years. After two years of work it opened as a museum on 21 April 2016, and the same year won the Historic Towns Union award. You can see the filter pools and chlorination room on the ground floor and, in the basement, the main pipes and valves serving the city\'s districts; the system still works. Entry is free.',
     not: 'Visiting hours are unverified.',
   ),
   'zeugma-akropolis': MekanCevirisi(
@@ -1300,13 +1300,13 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'dt-mecidiyekoy-sahneleri': MekanCevirisi(
     ozet: 'The Istanbul State Theatre\'s Main Stage and Studio Stage at Torun Center.',
-    hikaye: 'The Istanbul State Theatre\'s two stages in Mecidiyeköy are in Block A of Torun Center on Büyükdere Avenue. Evening plays run on the Main Stage, and plays suited to a smaller hall on the Studio Stage. That evening\'s play shows from the State Theatres programme.',
+    hikaye: 'The two Mecidiyeköy stages of the Istanbul State Theatre are in Torun Center on Büyükdere Avenue. Before this the State Theatres used two halls nearby in the Cevahir shopping centre, the Cevahir Stages opened in 2005 and 2008. The Main Stage opened on 1 October 2019 with the play "Profesyonel", and the Studio Stage on 22 October 2019. Large productions play on the Main Stage, and plays suited to a smaller hall on the Studio Stage. It is a short walk from the metro and metrobus stops. Tonight\'s play shows from the State Theatres\' programme.',
     not:
         'Inside Torun Center Block A; the pin marks the middle of the complex.',
   ),
   'yogurtcu-cesmesi': MekanCevirisi(
     ozet: 'The historic fountain of Yoğurtçu Park in Kadıköy.',
-    hikaye: 'Also called the Yoğurtçu Park Fountain, it stands inside Yoğurtçu Park, one of Kadıköy\'s best-loved parks, and makes a resting point on a walk through the park or down towards Moda.',
+    hikaye: 'It is also called the Yoğurtçu Park Fountain and stands on Yoğurtçu Parkı Avenue in Osmanağa. No one knows who built it or when. In 1993 its basin was recorded as filled with earth up to road level and its water cut off. Between stepped pilasters it has a carved marble panel and a marble pediment decorated with reliefs. The medallion in the middle carries verse 21 of the Surah al-Insan in bold thuluth calligraphy.',
   ),
   'hazinedar-usta-cesmesi': MekanCevirisi(
     ozet: 'The fountain of a primary school built in 1792 by Naz-perver Afife Hanım, a senior lady of Selim III\'s palace.',
@@ -1314,7 +1314,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'baglar-cesmesi': MekanCevirisi(
     ozet: 'The historic fountain said to have given Esenyurt its old name, Bağlarçeşme.',
-    hikaye: 'This historic fountain in central Esenyurt is said to have given the area its old name, Bağlarçeşme (\'vineyard fountain\'). Standing today among tall buildings, it recalls that the place was once a village surrounded by vineyards.',
+    hikaye: 'This fountain in central Esenyurt gave its name to Bağlarçeşme, the district\'s old name. No one knows who built it or when; its style suggests the Ottoman period. Istanbul Metropolitan Municipality took it under protection in 2022. With a restoration finished in January 2023, the long-dry fountain runs again.',
   ),
   'haskoy-yasef-cesmesi': MekanCevirisi(
     ozet: 'Beyoğlu\'s oldest dated fountain, built in 1524-25 by a Jewish man named Yasef.',
@@ -1322,11 +1322,11 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'mahmud-efendi-cesmesi': MekanCevirisi(
     ozet: 'An Ottoman fountain built in 1538-39, also known as the Mahmud Ağa Fountain.',
-    hikaye: 'Also known as the Mahmud Ağa Fountain, it was built in 1538 or 1539. Dating from the reign of Süleyman the Magnificent, it is among the oldest fountains in Beyoğlu.',
+    hikaye: 'It is also called the Mahmud Ağa Fountain. It stands in Damar Lane in Sütlüce, below the courtyard of the Mahmud Ağa Mosque. Although its inscription says "efendi", it was built by Mahmud Ağa, chief of the palace gate, who also built the mosque behind it. The dates are disputed: its construction is given as 1524-25 or 1538-39. A repair inscription says that a woman named Şefkat Nihad had it repaired in 1861-62 in the name of her father Asım Efendi. It lost its original form in a 1990 renovation; today it is a small structure with an iron grille in front and a concrete roof, its two inscriptions set side by side on an inner wall.',
   ),
   'abdi-kaptan-cesmesi': MekanCevirisi(
     ozet: 'An Ottoman fountain built in 1622-23, also known as the Gedik Abdi Kaptan Fountain.',
-    hikaye: 'Also known as the Gedik Abdi Kaptan Fountain, it was built in 1622 or 1623. Its name tells us its founder was a sea captain.',
+    hikaye: 'It is also called the Gedik Abdi Kaptan Fountain. It stands on Kasımpaşa Zincirlikuyu Avenue in front of the Gedik Abdi Mosque. According to its inscription Abdi Kaptan of the Ottoman navy built it together with the mosque in 1622 or 1623. It is a cut-stone fountain in classical Ottoman style; its pointed-arch marble panel sits inside a scalloped arch, with an inscription by Haşimî above. In 1945 its main tap was closed and its plastered basin had sunk below the road. It was restored before 2022 and the concrete added later was removed.',
   ),
   'huber-kosku': MekanCevirisi(
     ozet: 'A late 19th-century Bosphorus estate, used as the Presidential residence since 1985.',
@@ -1344,11 +1344,11 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'anastasios-suru': MekanCevirisi(
     ozet: 'A long defensive wall built in the late 5th century, 64 km west of Constantinople.',
-    hikaye: 'The Anastasian Wall, or Long Walls of Thrace, is a stone and turf fortification built by the Eastern Roman Empire in the late 5th century about 64 kilometres west of Constantinople. It was meant to defend the city against attacks from the west far beyond its own walls.',
+    hikaye: 'It is also called the Long Walls of Thrace. The Byzantine Emperor Anastasius I built this wall from the Black Sea to the Sea of Marmara between 507 and 512, to protect the city from Bulgar raids; it lies about 65 kilometres west of Istanbul. In the 6th century Procopius wrote that the wall was very long, not strong enough because it was built in haste, and needed many soldiers to guard. Repairs continued into the 10th-11th centuries, but raiders from the west always crossed it easily. The line starts at Evcik landing on the Black Sea coast and runs past Karacaköy and Kurfallı to reach the Marmara at Karınca Point near Silivri. In most places only its foundations remain; one of the best-preserved sections is at a spot called Arabacı Kapısı.',
     not: 'The wall runs along a long line; the map marker is an approximate point.',
   ),
   'kiriskal-hoyugu': MekanCevirisi(
     ozet: 'A medium-sized mound standing inside the village, on the Sakçagözü plain.',
-    hikaye: 'Kırışkal Mound lies inside Kırışkal village on the Sakçagözü plain, 25 kilometres northeast of Zincirli Mound. At about 250 by 200 metres and 7 metres high, it is one of the region\'s medium-sized mounds. The village houses stand on top of a settlement thousands of years old.',
+    hikaye: 'It lies 37 kilometres north-east of İslahiye, inside the village of Kırışkal, 25 kilometres north-east of Zincirli Höyük. At about 250 by 200 metres and 7 metres high, it is one of the region\'s middle-sized mounds. Prof. Bahadır Alkım found it in 1966 while digging nearby Gedikli Karahöyük, when villagers told him about illegal digging; it was excavated in 1967 and 1970. Its most striking find is an underground gallery roofed with huge stone slabs: it runs 29 metres down from the slope of the mound and reaches a small rock-cut chamber by carved steps. Groundwater wells up in the chamber, filling it to the second step. Since nothing was found inside, it is thought to be a water structure rather than a tomb.',
   ),
 };

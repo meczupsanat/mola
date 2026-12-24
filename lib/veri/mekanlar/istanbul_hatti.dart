@@ -681,8 +681,8 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.9766373, 29.0417243),
     adres: 'Kalamış, Kadıköy',
     ozet: 'Kalamış\'ta, yerinde bir Bizans kilisesi olduğu bilinen 19. yüzyıl Rum kilisesi.',
-    hikaye: 'Kadıköy Kalamış\'taki kilise Aziz İoannis Hrisostomos\'a, yani "Altın Ağızlı" Yuhanna\'ya adanmış. Yerinde 1555\'e kadar ayakta kalan bir Bizans kilisesi olduğu anlatılıyor. Bugünkü yapının kitabesi yok; 19. yüzyılın ortasında temelden yenilendi, tarihi 1876 olarak veriliyor.',
-    kaynak: 'Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası; konum OpenStreetMap',
+    hikaye: 'Eski Kalamış vapur iskelesinin karşısındaki kilise, 4-5. yüzyılda Konstantinopolis başepiskoposu olan Kilise Babası İoannis Hrisostomos\'a, yani "Altın Ağızlı" Yuhanna\'ya adanmış. İlk ne zaman yapıldığı bilinmiyor; rivayetlere göre alan Bizans döneminde mezarlıktı ve burada daha eski bir kilise vardı. Kalamış Caddesi açılırken bulunan temel ve mezar kalıntıları yan yana iki kilise olduğunu düşündürüyor. Bugünkü yapı 19. yüzyıldan; çan kulesi 1947\'de eklendi. Kiremit çatılı sade yapının içinde altı ahşap sütun ve yalın bir ahşap ikonostasis var. Yanındaki kuyunun mermer teknesinde Vaftizci Yahya\'nın kesik başı işlendiği için kuyu Ayios İoannis Prodromos Ayazması diye de anılıyor. 2020\'lerde restorasyonu başladı.',
+    kaynak: 'Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası; konum OpenStreetMap; Vikipedi (wikipedia.org)',
     not: 'Faal ibadet yeri; ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
@@ -717,8 +717,8 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.0611024, 29.0352725),
     adres: 'Kuruçeşme, Beşiktaş',
     ozet: 'Kuruçeşme\'de 1718 tarihli kitabesi olan, 1798\'de yeniden yapılan Rum kilisesi.',
-    hikaye: 'Kuruçeşme\'deki Ayios Dimitrios Kilisesi\'nin en eski kitabesi 1718 tarihli. Kilise 1798\'de yeniden yapıldı, ayazması 1878\'de yenilendi. 1919\'da yandı ve 1940-1943 arasında onarıldı. Patrik Bartholomeos döneminde restore edilerek 1998\'de yeniden ibadete açıldı.',
-    kaynak: 'Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası; konum OpenStreetMap',
+    hikaye: 'Selanikli Aziz Dimitrios\'a adanmış kilise, bitişiğindeki ayazmasıyla bilinir. En eski kitabesi 1718 tarihli; bugünkü yapı 1798\'de yeniden yapıldı. Rivayete göre yapım sırasında kubbesi çöktü ve pek çok kişi öldü; Sadrazam Mehmet Paşa\'nın emriyle karşıdaki Yerevman Surp Haç Kilisesi\'nin tavanı örnek alınarak ahşap tavanla yeniden yapıldı. 1820 ve 1832\'de onarıldı, 1919\'da yandı, 1940-1943\'te mimar Yeoryios Saniotis yeniledi; 1998\'de yeniden ibadete açıldı. Ayazmanın suyunun konuşamayan ya da kekeleyen çocuklara ve sütü gelmeyen annelere iyi geldiğine inanılır. Suyun kaynağına yaklaşık 40 metrelik bir mağaradan geçilerek gidilir.',
+    kaynak: 'Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası; konum OpenStreetMap; Vikipedi (wikipedia.org)',
     not: 'Faal ibadet yeri; ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
@@ -931,7 +931,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.04805556, 29.01852778),
     adres: 'Yıldız, Beşiktaş',
     ozet: 'Saray için 1890\'larda kurulan, hâlâ üretim yapan Türkiye\'nin en eski porselen fabrikası.',
-    hikaye: 'Fabrika 1892-1894\'te Yıldız Sarayı\'nın bahçesinde, sarayın çini ve porselen ihtiyacını karşılamak ve gerileyen çini sanatını canlandırmak için kuruldu. Türkiye\'de bu alanda hâlâ üretim yapan en eski tesis; bugün Millî Saraylar\'a bağlı bir müze-fabrika olarak çalışıyor.',
+    hikaye: 'Fabrika, II. Abdülhamid\'in emriyle 1892-1894\'te Yıldız Sarayı\'nın bahçesinde, sarayın çini ihtiyacını karşılamak ve gerileyen çini sanatını canlandırmak için Yıldız Çini Fabrika-i Hümâyûnu adıyla kuruldu. Teknolojisi Fransa\'nın Sèvres ve Limoges fabrikalarından geldi, ustalar ve kalıplar da Fransa\'dan getirildi. 1894 depreminde ağır hasar gördü ve İtalyan mimar Raimondo D\'Aronco onardı. Vazolardan çay takımlarına, aşure tepsilerinden kartvizit tabaklarına pek çok şey üretti. Abdülhamid tahttan inince durdu, 1911\'de yeniden açıldı; Kurtuluş Savaşı\'nda telgraf tellerini bağlamakta kullanılan kaolin fincanlar da burada yapıldı. Türkiye\'de bu alanda hâlâ üretim yapan en eski tesis; bugün Millî Saraylar\'a bağlı bir müze-fabrika ve ilk dönem ürünlerinin benzerlerini de üretiyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
@@ -949,7 +949,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.988073, 29.037444),
     adres: 'Kadıköy',
     ozet: 'Fenerbahçe Kulübü\'nün kupalarını ve tarihini anlatan spor müzesi.',
-    hikaye: 'Kulübün kazandığı 480 kupa, madalya ve plaket burada sergileniyor. Koleksiyonun ilk parçası, Fenerbahçe\'nin 5 Haziran 1910\'da İstanbul\'un Rum takımı Stragglers\'ı 3-1 yenerek kazandığı gümüş işlemeli kupa. Bugünkü müze 19 Ekim 2005\'te açıldı; 2018\'den beri stadyum turu da yapılıyor.',
+    hikaye: 'Kulübün kazandığı 480 kupa, madalya ve plaket burada sergileniyor. Koleksiyon, Fenerbahçe\'nin 5 Haziran 1910\'da İstanbul\'un Rum takımı Stragglers\'ı 3-1 yenerek kazandığı gümüş işlemeli kupayla başladı. 1913\'te kupa sayısı ona ulaşınca Altıyol\'daki lokale küçük bir vitrin alındı; 1914\'te Kuşdili\'ndeki ahşap lokalde ödüllere bir oda ayrıldı. 1932 yazında sayıları 150\'yi geçmişti, ama 5 Haziran\'ı 6 Haziran\'a bağlayan gece çıkan yangında kulüp binasıyla birlikte ilk 25 yılın ödüllerinin çoğu yandı. Bugün görülenlerin çoğu 1932\'den sonra kazanıldı. Bugünkü müze 19 Ekim 2005\'te açıldı; 2018\'den beri stadyum turu da yapılıyor. Kulübün ayrıca Ülker Spor ve Etkinlik Salonu\'nda Türkiye\'nin ilk basketbol müzesi var.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
@@ -1057,7 +1057,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.108640316, 28.989237499),
     adres: 'Cendere, Sarıyer',
     ozet: '1902\'de Hamidiye sularını İstanbul\'a basmak için kurulan pompa istasyonu, bugün müze.',
-    hikaye: 'Kâğıthane\'nin Cendere vadisindeki bu yapı, haznelerde toplanan kaynak sularını şehre aktarmak için 1902\'de Fransa\'dan getirilen usta ve mühendislerce yapıldı. Hamidiye Pompa İstasyonu olarak bilinen bina 2022\'de sanat müzesi olarak açıldı.',
+    hikaye: 'Hamidiye Pompa İstasyonu olarak yapıldı: Cendere vadisindeki haznelerde biriken kaynak sularını şehre pompalamak için Fransa\'dan getirilen usta ve mühendislerce kuruldu ve 31 Ağustos 1902\'de çalışmaya başladı. Kazanları İsviçreli Escher-Wyss firmasının yapımıydı. Açıldığında günde 1.200 metreküp suyu şehirdeki 126 çeşmeye gönderiyordu; 1990\'larda yalnız 4 çeşmeye su veriyordu. 1960\'larda buhar makineleri Terkos\'a taşınıp yerlerine elektrikli pompalar kondu. Su giderek kirlenince İSKİ yapıyı kültür tesisine çevirmeye karar verdi; 2006-2009\'daki restorasyondan sonra yıllarca kapalı kaldı. İBB Miras\'ın yeniden onarmasıyla 2022\'de Cendere Sanat Müzesi olarak açıldı. Bahçesindeki çınar anıt ağaç olarak tescilli.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     puan: KulturPuani(
       derinlik: 2,
@@ -1129,7 +1129,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.9931, 28.8861),
     adres: 'Osmaniye, Bakırköy',
     ozet: 'Bakırköy\'de, Bizans\'ın dört büyük açık sarnıcından biri.',
-    hikaye: 'Bizans\'ın 5-6. yüzyıllarda, Hebdomon denen şehir dışı semtte, bugünkü Bakırköy\'de yaptığı tahmin edilen açık hava sarnıcı. Bizans İstanbul\'unun dört büyük açık sarnıcından biri. Türkçe adı "fil damı", yani fil ahırı.',
+    hikaye: 'Bakırköy\'ün Osmaniye Mahallesi\'ndeki bu açık sarnıcın 5-6. yüzyıllarda yapıldığı tahmin ediliyor; Bizans İstanbul\'unun dört büyük açık sarnıcından biri. Bizans döneminde Hebdomon\'daki sarayın suyunu karşıladı, Osmanlı döneminde ordugâhlara su verdi. Adının, Bizans ve Osmanlı ordularının fillerinin burada tutulmasından geldiği anlatılır; 1402 Ankara Savaşı\'ndan sonra Timur\'un fillerinin bir kısmının da burada tutulduğu düşünülür. Uzun süre bir ailenin mülkü olarak bostan oldu, sonra kamulaştırıldı. 1996-2003 arasında 12 bin kişilik bir konser alanıydı; Dream Theater\'dan Tarkan\'a pek çok sanatçı burada sahne aldı. Konserler, titreşimin duvarlara zarar verdiği gerekçesiyle durduruldu. 127\'ye 76 metre, duvarları 11 metre yüksek ve 7 metre kalın.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
@@ -1147,7 +1147,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.02595, 28.94986),
     adres: 'Balat, Fatih',
     ozet: 'Bizans\'ın "Büyük Sarnıç"ı; Osmanlı\'da bostan olan çukur.',
-    hikaye: 'Bizans döneminde "Büyük Sarnıç" diye anılan bu açık hava su deposu, Aetios ve Hagios Mokios sarnıçlarıyla birlikte İstanbul\'un üç büyük açık sarnıcından biri. Osmanlı döneminde içi sebze bahçesine çevrildi ve "Sultan Selim Çukurbostanı" adını aldı.',
+    hikaye: 'Balat\'taki bu sarnıcı Bizans İmparatoru I. Leo döneminde General Aspar yaptırdı; Aspar 471\'de idam edildiği için sarnıç bu tarihten önce yapılmış olmalı. Aetios ve Hagios Mokios sarnıçlarıyla birlikte İstanbul\'un üç açık hava sarnıcından biri ve Bizans\'ta "Büyük Sarnıç" diye anılırdı. Şehre su getiren sistem 7. yüzyılın başında devre dışı kalınca sarnıç kullanılmaz oldu; dibinde biriken toprakta halk sebze ve meyve yetiştirdi. 16. yüzyılda yanına Yavuz Selim Camii yapıldı ve bostan Sultan Selim Çukurbostanı adını aldı. Bir yangından sonra boş kalan alana Fatih Belediyesi spor alanı ve park yaptı; restorasyonu 2022\'de başladı. Kare biçimli sarnıcın bir kenarı 152 metre, derinliği yaklaşık 10 metre.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
@@ -1291,7 +1291,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.998416666, 29.03),
     adres: 'Rasimpaşa, Kadıköy',
     ozet: 'Doğuya sefere çıkan ordunun ve kervanların uğurlandığı yerde duran meydan çeşmesi.',
-    hikaye: 'Ayrılık Çeşmesi, Ahmed Ağa ya da Söğütlü Çeşme olarak da biliniyor. Bir zamanlar Haydarpaşa çayırının kıyısındaydı: Hacca giden surre alayları, doğuya sefere çıkan Osmanlı ordusu ve kervanlar burada uğurlanırdı. Adı da bu vedalardan geliyor. Küfeki taşından yapılmış bir meydan çeşmesi.',
+    hikaye: 'Ahmed Ağa ya da Söğütlü Çeşme diye de bilinir. Ne zaman yapıldığı kesin değil; 17. yüzyılın başında Kapı Ağası Gazanfer Ağa\'nın bir namazgâhla birlikte yaptırdığı sanılıyor. Haydarpaşa çayırının kıyısındaydı: 1638\'de IV. Murad\'ın Bağdat Seferi\'ne çıkan ordu burada uğurlandı ve buradan başlayan yol Bağdat Caddesi adını aldı. Anadolu\'ya giden paşalar, hacca giden surre alayları da burada uğurlanırdı; kafileler son kez burada vedalaştığı için çeşmeye Ayrılık Çeşmesi dendi. Adı önce mezarlığa, sonra sokağa, semte ve bugünkü Marmaray ve metro istasyonuna geçti. 1741\'de Ahmed Ağa, 1921-22\'de Dürriye Sultan onarttı. 1940\'larda toprağa gömüldü, 1980\'lerde gün ışığına çıkarıldı; son restorasyonu 2018\'de bitti.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Sokakta, açık alanda.',
     puan: KulturPuani(
@@ -1399,7 +1399,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.022910086, 28.921284067),
     adres: 'Topkapı Kültür Parkı, Zeytinburnu',
     ozet: 'Takkeci İbrahim Ağa Camii\'nin duvarında, 1819 tarihli ampir üslubu çeşme.',
-    hikaye: 'II. Mahmud döneminin sadrazamlarından Derviş Mehmed Paşa 1819\'da yaptırdı. Takkeci İbrahim Ağa Camii\'nin avlu duvarlarının köşesinde, yolun altında kalıyor; sekiz-dokuz basamakla iniliyor. İki mermer sütun arasındaki cephede II. Mahmud\'un tuğrası var.',
+    hikaye: 'II. Mahmud döneminin sadrazamlarından Derviş Mehmed Paşa 1819\'da yaptırdı. Topkapı Kültür Parkı\'nın içinde, Takkeci İbrahim Ağa Camii\'nin avlu duvarlarının köşesindedir; yolun altında kalır, sekiz-dokuz basamakla inilir. Ampir üslubunda, tek yüzlü bir duvar çeşmesidir. İki mermer sütunun arasındaki cephenin üstünde, kabartma yapraklarla çevrili oval bir madalyonun ortasında II. Mahmud\'un tuğrası var. İki kıtalık kitabesi Derviş Paşa\'nın İstanbul\'da pek çok hayır yaptığını, bu semti de suya kavuşturduğunu anlatır.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Sokakta, açık alanda.',
     puan: KulturPuani(
@@ -1453,7 +1453,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.990683327, 28.914658626),
     adres: 'Kazlıçeşme, Zeytinburnu',
     ozet: 'Aynasındaki kaz kabartmasından adını alan ve semtine adını veren Osmanlı çeşmesi.',
-    hikaye: 'Kazlıçeşme semti adını bu çeşmeden alıyor. Klasik üsluptaki çeşmenin ayna taşındaki bitki ve kaz kabartması ünlü; bu beyaz mermer aslında 5. yüzyıldan kalma, yeniden kullanılmış bir Bizans parçası. Kaz figürü 2002\'de tahrip edildi, 2010\'da onarıldı.',
+    hikaye: 'Kazlıçeşme semti adını bu çeşmeden alıyor. Rivayete göre İstanbul\'un fethi sırasında orduda su sıkıntısı çekilirken sakabaşı uçan kazları izleyerek burada bir su kaynağı buldu ve yerine bir çeşme yapıldı. Bugünkü çeşme 1546-47\'de yapıldı; kitabesinde yaptıranın Mehmet Bey olduğu yazar. Evliya Çelebi, aynasındaki kaz kabartmasının dille anlatılamayacak kadar güzel olduğunu yazmıştı. 2002\'de defineciler altın yumurta umuduyla kazı kırdı. Kırık parçalar incelenince mermerin 5. yüzyıldan kalma bir Bizans parçası olduğu, Osmanlı döneminde ters çevrilip arkasına kaz oyulduğu anlaşıldı. Mermer 2010\'da aslına uygun onarıldı.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Sokakta, açık alanda.',
     puan: KulturPuani(
@@ -1471,7 +1471,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.140444444, 29.086138888),
     adres: 'Beykoz Çayırı, Beykoz',
     ozet: 'Beykoz Çayırı\'nda 1749-1750\'den kalan, hâlâ akan sütun çeşme.',
-    hikaye: 'Terazibaşı Çeşmesi de denen bu çeşmeyi Gümrük Emini İshak Ağa 1749-1750\'de yaptırdı. Beykoz Çayırı\'nda duran, kare kesitli mermer bir sütun çeşme. Eskiden dört yüzünde de birer lüle vardı. 1970\'te kanalizasyon çalışmasında suyu kesildi, 1972\'de yeniden akıtıldı; bugün de çalışıyor.',
+    hikaye: 'Palamar ya da Terazibaşı Çeşmesi diye de bilinir. İstanbul Gümrük Emini İshak Ağa, görevden alınıp aynı göreve ikinci kez getirildiği yıllarda yaptırdı; kaynaklar 1749-50 ya da 1752-53 diye farklı tarih veriyor. Suyu Yalıköy\'ün doğusundaki sırttan gelirdi. Yapıldığında Beykoz Çayırı\'nın içindeydi, bugün mahallenin ortasında kaldı. Kare kesitli mermer bir sütun çeşmedir; tepesi piramit biçimlidir. Güneydoğu yüzünde lülesi, teknesi ve yeşil zemine altınla yazılmış üç satırlık kitabesi var; kuzeybatı yüzü ise mihrap biçimi verilmiş bir namazgâh olarak düzenlenmiş, üstünde bir çiçek dalı kabartması var. 1972\'den sonra teknesinin biçimi değişti; çeşme bugün de akıyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Sokakta, açık alanda.',
     puan: KulturPuani(
@@ -1525,7 +1525,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.04111111, 28.99),
     adres: 'Taksim, Şişli',
     ozet: 'Osmanlı\'nın Mecidiye Kışlası; bugün İTÜ Mimarlık Fakültesi.',
-    hikaye: 'Taşkışla, Osmanlı döneminde Mecidiye Kışlası olarak kullanılan taş yapının adı; "Taş Kışla" adı da buradan geliyor. Bugün İstanbul Teknik Üniversitesi Mimarlık Fakültesi\'nin binası. Maçka teleferiğinin bir ucu da burada.',
+    hikaye: 'Taşkışla 1846-1852 arasında İngiliz mimar William James Smith ve yardımcısı kalfa İstefan tarafından yapıldı. Aslında Askerî Tıbbiye için hastane olarak tasarlanmıştı; Kırım Savaşı\'nda Fransız askerleri burada tedavi edildi. 1860\'ta onarılıp Dolmabahçe Sarayı\'nı koruyan bir kışlaya dönüştü ve 31 Mart olaylarında çatışmalara sahne oldu. 1926-1931 arasında bir bölümünde Japon sermayeli bir eroin fabrikası çalıştı. 1950\'den beri İstanbul Teknik Üniversitesi\'nin. 1980\'lerde otel yapılmak üzere kiralanınca mimarlık öğrencileri 1988\'de "Taşkışla Otel Olamaz" adlı bir oyun sahneledi; açılan dava 1989\'da kazanıldı ve yapı üniversitede kaldı. Bugün İTÜ Mimarlık Fakültesi. Ortası avlulu, iki katlı yapıya batı cephesindeki sekiz sütunlu girişten girilir.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Üniversite binası; ziyaret koşulları doğrulanmadı.',
     puan: KulturPuani(
@@ -1717,8 +1717,8 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.0651943, 28.9994353),
     adres: 'Torun Center A Blok, Büyükdere Caddesi No: 74, Fulya, Şişli',
     ozet: 'Torun Center\'da, İstanbul Devlet Tiyatrosu\'nun Büyük Sahne ve Stüdyo Sahne\'si.',
-    hikaye: 'İstanbul Devlet Tiyatrosu\'nun Mecidiyeköy\'deki iki sahnesi, Büyükdere Caddesi\'ndeki Torun Center\'ın A Blok\'unda. Büyük Sahne\'de akşam oyunları, Stüdyo Sahne\'de daha küçük salona uygun oyunlar oynanıyor. O akşamki oyun Devlet Tiyatroları\'nın programından görünüyor.',
-    kaynak: 'Devlet Tiyatroları (devtiyatro.gov.tr); adres Müslüm\'ün aktarımı; konum OpenStreetMap',
+    hikaye: 'İstanbul Devlet Tiyatrosu\'nun Mecidiyeköy\'deki iki sahnesi Büyükdere Caddesi\'ndeki Torun Center\'da. Devlet Tiyatroları daha önce burada Cevahir Alışveriş Merkezi\'ndeki iki salonu, 2005 ve 2008\'de açılan Cevahir Sahneleri\'ni kullanıyordu. Büyük Sahne 1 Ekim 2019\'da "Profesyonel" oyunuyla açıldı, Stüdyo Sahne 22 Ekim 2019\'da. Büyük Sahne\'de büyük yapımlar, Stüdyo Sahne\'de daha küçük salona uygun oyunlar oynanıyor. Metro ve metrobüs durağına yürüme mesafesinde. O akşamki oyun Devlet Tiyatroları\'nın programından görünüyor.',
+    kaynak: 'Devlet Tiyatroları (devtiyatro.gov.tr); adres Müslüm\'ün aktarımı; konum OpenStreetMap; Vikipedi (wikipedia.org)',
     not: 'Torun Center A Blok içinde; konum yapının ortası.',
     puan: KulturPuani(
       derinlik: 1,
@@ -1735,7 +1735,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(40.983629, 29.0332419),
     adres: 'Yoğurtçu Parkı, Kadıköy',
     ozet: 'Kadıköy\'deki Yoğurtçu Parkı\'nın tarihî çeşmesi.',
-    hikaye: 'Yoğurtçu Parkı Çeşmesi diye de bilinen bu çeşme, Kadıköy\'ün sevilen parklarından Yoğurtçu Parkı\'nın içinde durur. Parkta yürürken ya da Moda\'ya inerken bir mola yeri olur.',
+    hikaye: 'Yoğurtçu Parkı Çeşmesi diye de bilinir; Osmanağa Mahallesi\'nde, Yoğurtçu Parkı Caddesi\'ndedir. Kimin ve ne zaman yaptırdığı bilinmiyor. 1993\'te teknesinin toprakla dolup yol seviyesine kadar gömüldüğü, suyunun da kesik olduğu kaydedilmiş. İnceli kalınlı dizilen pilasterlerin arasında oymalı mermer bir ayna taşı, kabartmalarla süslü bir mermer alınlık var. Ortadaki madalyonda celî sülüs hatla İnsan Suresi\'nin 21. ayeti işlenmiş.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     puan: KulturPuani(
       derinlik: 1,
@@ -1769,7 +1769,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.0341873, 28.6772652),
     adres: 'Merkez, Esenyurt',
     ozet: 'Esenyurt\'un eski adı Bağlarçeşme\'ye adını veren tarihî çeşme.',
-    hikaye: 'Esenyurt\'un merkezindeki bu tarihî çeşme, semtin eski adı Bağlarçeşme\'ye adını verdiği söylenen yapıdır. Bugün yüksek binaların arasında kalan çeşme, buranın bir zamanlar bağlarla çevrili bir köy olduğunu hatırlatır.',
+    hikaye: 'Esenyurt\'un merkezindeki bu çeşme, semtin eski adı Bağlarçeşme\'ye adını verdi. Kimin ve ne zaman yaptırdığı bilinmiyor; mimarisine bakılarak Osmanlı döneminden olduğu düşünülüyor. 2022\'de İstanbul Büyükşehir Belediyesi korumaya aldı. Ocak 2023\'te biten restorasyonla uzun süredir kuru duran çeşmenin suyu yeniden akmaya başladı.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     puan: KulturPuani(
       derinlik: 1,
@@ -1803,7 +1803,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.049027777, 28.941277777),
     adres: 'Beyoğlu',
     ozet: '1538-39\'da yaptırılan, Mahmud Ağa Çeşmesi diye de bilinen Osmanlı çeşmesi.',
-    hikaye: 'Mahmud Ağa Çeşmesi diye de anılan bu çeşme 1538 ya da 1539\'da yaptırıldı. Kanuni dönemine ait olması, onu Beyoğlu\'nun en eski çeşmelerinden biri yapar.',
+    hikaye: 'Mahmud Ağa Çeşmesi diye de bilinir. Sütlüce\'de, Damar Sokağı\'nda, Mahmud Ağa Camii\'nin avlusunun altındadır. Kitabesinde "efendi" yazsa da yaptıran, arkasındaki camiyi de yaptıran Kapı Ağası Mahmud Ağa\'dır. Kitabelerin tarihi tartışmalı: yapım 1524-25 ya da 1538-39 olarak geçiyor. Bir onarım kitabesine göre Şefkat Nihad adlı bir kadın 1861-62\'de babası Asım Efendi adına çeşmeyi onarttı. 1990\'daki yenilemede özgün biçimini kaybetti; bugün önü demir parmaklıklı, üstü betonla örtülü küçük bir yapı, iki kitabesi de içerideki duvarda yan yana duruyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     puan: KulturPuani(
       derinlik: 2,
@@ -1820,7 +1820,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.03725, 28.966027777),
     adres: 'Beyoğlu',
     ozet: '1622-23\'te yaptırılan, Gedik Abdi Kaptan Çeşmesi diye de bilinen Osmanlı çeşmesi.',
-    hikaye: 'Gedik Abdi Kaptan Çeşmesi diye de bilinen bu çeşme 1622 ya da 1623\'te yaptırıldı. Adı, onu yaptıranın bir denizci, bir kaptan olduğunu söyler; Haliç\'e yakın Beyoğlu yamaçlarında denizcilerin hayır yapıları sık görülür.',
+    hikaye: 'Gedik Abdi Kaptan Çeşmesi diye de bilinir. Kasımpaşa Zincirlikuyu Caddesi\'nde, Gedik Abdi Camii\'nin önündedir. Kitabesine göre Osmanlı donanmasından Abdi Kaptan, yanındaki camiyle birlikte 1622 ya da 1623\'te yaptırdı. Kesme taştan, klasik Osmanlı üslubunda bir çeşmedir; sivri kemerli mermer ayna taşı dilimli bir kemerin içindedir, üstünde Haşimî\'nin yazdığı kitabe var. 1945\'te asıl musluğu kapalıydı, sıvanmış teknesi yolun altında kalmıştı. 2022\'den önce restore edildi, sonradan eklenen beton kısımlar söküldü.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     puan: KulturPuani(
       derinlik: 2,
@@ -1893,7 +1893,7 @@ final List<Mekan> istanbulHattiMekanlari = [
     konum: LatLng(41.2, 28.333333333),
     adres: 'Çatalca–Silivri arası',
     ozet: '5. yüzyıl sonunda Konstantinopolis\'in 64 km batısına yapılan uzun savunma duvarı.',
-    hikaye: 'Anastasios Suru ya da Trakya\'nın Uzun Duvarları, Doğu Roma İmparatorluğu\'nun 5. yüzyılın sonunda Konstantinopolis\'in yaklaşık 64 kilometre batısına yaptırdığı taş ve topraktan bir savunma hattıdır. Şehri batıdan gelecek akınlara karşı, surlardan çok daha uzakta korumak için düşünülmüştü.',
+    hikaye: 'Trakya\'nın Uzun Duvarları diye de bilinir. Bizans İmparatoru I. Anastasios, 507-512 yılları arasında şehri Bulgar akınlarına karşı korumak için Karadeniz\'den Marmara\'ya uzanan bu duvarı yaptırdı; İstanbul\'un yaklaşık 65 kilometre batısındadır. 6. yüzyılda Prokopios, duvarın çok uzun olduğunu, aceleyle yapıldığı için yeterince güçlü olmadığını ve korunması için çok asker gerektiğini yazdı. Onarımlar 10-11. yüzyıla kadar sürdü, ama batıdan gelen akınlar duvarı hep kolayca aştı. Hat Karadeniz kıyısında Evcik İskelesi\'nden başlar, Karacaköy ve Kurfallı\'dan geçerek Silivri yakınlarında Karınca Burnu\'nda Marmara\'ya iner. Çoğu yerde yalnız temeli kaldı; en iyi korunmuş parçalardan biri Arabacı Kapısı denen yerde.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Duvar uzun bir hat boyunca uzanır; haritadaki işaret yaklaşık bir noktadır.',
     puan: KulturPuani(

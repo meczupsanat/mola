@@ -2329,7 +2329,7 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.18666667, 36.89138889),
     adres: 'Sakçagözü, Nurdağı',
     ozet: 'Arkeoloji literatüründe Sakçagözü adıyla da geçen, ovanın orta boy höyüklerinden.',
-    hikaye: 'Coba Höyük, eski adı Keferdiz olan Sakçagözü\'nün 3 km yakınında, 140\'a 90 metre boyutunda ve 9 metre yüksekliğinde bir tepe. Bazı arkeolojik yayınlarda Sakçagözü adıyla anılıyor. Amanos Dağları ve Sof Dağı\'ndan inen derelerin suladığı verimli Sakçagözü Ovası\'nda yer alıyor.',
+    hikaye: 'Gaziantep\'in yaklaşık 45 kilometre batı-kuzeybatısında, eski adı Keferdiz olan Sakçagözü\'ne 3 kilometre uzaklıkta, 140\'a 90 metre ve 9 metre yüksekliğinde bir höyük; bazı yayınlarda Sakçagözü diye geçer. Amanos ve Sof dağlarından inen derelerin suladığı verimli Sakçagözü Ovası\'ndadır. İlk kez 1883\'te Karl Humann ve Felix von Luschan, yüzeydeki kabartmalı taşlar yüzünden fark etti. 1907, 1911 ve 1912\'de John Garstang, 1949\'da Seton Lloyd kazdı. Kazılarda Halaf öncesinden Orta Çağ\'a uzanan on iki tabaka bulundu; Obeyd tabakasındaki kaplar "Coba kasesi" adıyla anılır. En önemli buluntu, MÖ 1. binyılın başına tarihlenen, kabartmalı taşlarla süslü büyük bir sarayı olan bir Geç Hitit kraliyet merkezi.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Ören yeri; ziyaret koşulları doğrulanmadı.',
     puan: KulturPuani(
@@ -2383,7 +2383,7 @@ final List<Mekan> gaziantepEkleri = [
     konum: LatLng(37.244, 36.8501),
     adres: 'Kırışkal, Nurdağı',
     ozet: 'Sakçagözü Ovası\'nda, köyün içinde duran orta büyüklükte bir höyük.',
-    hikaye: 'Kırışkal Höyüğü, Kırışkal köyünün içinde, Sakçagözü Ovası\'nda, Zincirli Höyük\'ün 25 kilometre kuzeydoğusundadır. Yaklaşık 250\'ye 200 metre büyüklüğünde ve 7 metre yüksekliğiyle bölgenin orta çaplı höyüklerindendir. Köy evleri, binlerce yıllık bir yerleşimin üstünde durur.',
+    hikaye: 'İslahiye\'nin 37 kilometre kuzeydoğusunda, Kırışkal köyünün içinde, Zincirli Höyük\'ün 25 kilometre kuzeydoğusundadır. Yaklaşık 250\'ye 200 metre ve 7 metre yüksekliğiyle bölgenin orta boy höyüklerinden. Prof. Dr. Bahadır Alkım, 1966\'da yakındaki Gedikli Karahöyük\'ü kazarken köylülerin kaçak kazılardan haber vermesiyle buldu; 1967 ve 1970\'te kazıldı. En ilginç buluntusu, iri taş bloklarla örtülmüş yer altı galerisi: tepenin yamacından 29 metre aşağı iner, kayaya oyulmuş basamaklarla küçük bir hücreye ulaşır. Hücrede taban suyu kaynar ve ikinci basamağa kadar suyla doludur. İçinde hiçbir buluntu çıkmadığı için bunun bir mezar değil, su yapısı olduğu düşünülüyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     puan: KulturPuani(
       derinlik: 2,

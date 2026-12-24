@@ -441,8 +441,8 @@ final List<Mekan> mersinMekanlari = [
     konum: LatLng(36.8330154, 34.5056419),
     adres: 'Yenişehir',
     ozet: 'Helenistik, Roma ve Bizans dönemlerinden bir yerleşim kalıntısı.',
-    hikaye: 'Kültür Envanteri\'nde Helenistik, Roma ve Bizans dönemlerinden bir ören yeri olarak kayıtlı. Mersin\'in kuzeybatısında, şehrin yamaçlara tırmandığı yerde.',
-    kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    hikaye: 'Mersin\'in 13 kilometre kuzeyinde, Toros Dağları\'nın güney yamacında, Emirler köyünün yakınındadır; kente yukarıdan bakan bir seyir yeri gibidir. Orman Bölge Müdürlüğü burada piknik alanı yaparken bulunan eski eserler, o güne kadar bilinmeyen bir antik yerleşimi ortaya çıkardı. Kurtarma kazısında temel izleri, işlikler, iki yanında kanal olan antik bir yol, toplu mezar alanı, lahitler ve bir sarnıç bulundu; yerleşim Helenistik, Roma ve erken Bizans dönemlerinden. Orman Genel Müdürlüğü\'nün ahşap bir binadaki küçük müzesinde böcek, kelebek ve kuş türleri sergileniyor; 5 kilometrelik bir yürüyüş parkuru da var.',
+    kaynak: 'Kültür Envanteri (kulturenvanteri.com); Vikipedi (wikipedia.org)',
     not: 'Alanın durumu ve ziyaret koşulları doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
@@ -513,7 +513,7 @@ final List<Mekan> mersinMekanlari = [
     konum: LatLng(36.8141, 34.6045),
     adres: 'Toroslar',
     ozet: 'Kentin eski su dağıtım merkezinde kurulan müze.',
-    hikaye: 'Mersin Su Müzesi, kentin hizmet dışı kalan su dağıtım merkezinde kuruldu. 2016\'da Türkiye Tarihi Kentler Birliği ödülünü aldı.',
+    hikaye: 'Müze, kentin eski su süzme ve dağıtım binasında. O yıllarda Mersin\'in suyu Müftü (Efrenk) Çayı\'ndan geliyordu. Tesis Belediye Başkanı Mithat Toroğlu döneminde 1936-1938\'de kuruldu ve Mersin\'in kurtuluş gününün ertesi günü, 5 Ocak 1939\'da açıldı; 80 bin kişiye yetecek biçimde planlanmıştı. Kent hızla büyüdü, 1984\'te Berdan Irmağı\'ndan su getirilince eski tesis yaklaşık 30 yıl boş kaldı. İki yıllık onarımdan sonra 21 Nisan 2016\'da müze olarak açıldı ve aynı yıl Tarihi Kentler Birliği ödülünü aldı. Zemin kattaki filtre havuzlarını, klorlama odasını, bodrumdaki semtlere giden ana boruları ve vanaları görebilirsiniz; sistem hâlâ çalışır durumda. Ziyaret ücretsiz.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
     not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
