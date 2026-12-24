@@ -10,6 +10,8 @@ import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import '../dil.dart';
+import '../model/odul.dart' as od;
+import '../servis/sunucu.dart';
 
 /// Ekranda gösterilen toplam: sunucu yanıt verdiyse ve gönderilmeyi
 /// bekleyen puan yoksa sunucudaki kayıt, yoksa telefondaki toplam.
@@ -199,26 +201,29 @@ class PuanlarimSayfasi extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                CamKutu(
-                  dolgu: const EdgeInsets.all(14),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.redeem, color: MolaRenk.bakir),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          dil(
-                            'Ödüller yakında: puanların MOLA dostu yerlerde '
-                                'hediye ve indirime dönüşecek.',
-                            'Rewards coming soon: your points will turn into gifts and discounts at MOLA dostu places.',
+                if (esitleyici?.sunucu case final sv?)
+                  _TestOdulleri(sunucu: sv)
+                else
+                  CamKutu(
+                    dolgu: const EdgeInsets.all(14),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.redeem, color: MolaRenk.bakir),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            dil(
+                              'Ödüller yakında: puanların MOLA dostu yerlerde '
+                                  'hediye ve indirime dönüşecek.',
+                              'Rewards coming soon: your points will turn into gifts and discounts at MOLA dostu places.',
+                            ),
+                            key: const ValueKey('oduller-yakinda'),
+                            style: yazi.bodyMedium,
                           ),
-                          key: const ValueKey('oduller-yakinda'),
-                          style: yazi.bodyMedium,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
                 if (puanlar.kayitlar.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Text(
@@ -480,6 +485,203 @@ class _HaftaKutusu extends StatelessWidget {
                 ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Test dönemi ödülleri: bakiye, deneme ödülleri ve alınan kodlar.
+class _TestOdulleri extends StatefulWidget {
+  const _TestOdulleri({required this.sunucu});
+  final Sunucu sunucu;
+
+  @override
+  State<_TestOdulleri> createState() => _TestOdulleriState();
+}
+
+class _TestOdulleriState extends State<_TestOdulleri> {
+  int? _bakiye;
+  List<od.Odul> _oduller = const [];
+  List<od.AlinanOdul> _alinan = const [];
+  bool _hata = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _yukle();
+  }
+
+  Future<void> _yukle() async {
+    try {
+      final b = await widget.sunucu.bakiye();
+      final o = await widget.sunucu.odulListesi();
+      final a = await widget.sunucu.odullerim();
+      if (!mounted) return;
+      setState(() {
+        _bakiye = b;
+        _oduller = o;
+        _alinan = a;
+        _hata = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _hata = true);
+    }
+  }
+
+  Future<void> _al(od.Odul o) async {
+    final tamam = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(o.ad),
+        content: Text(
+          dil(
+            'Bu bir deneme ödülü; test döneminde bir işletmede karşılığı '
+                'yok. ${o.puan} puan bakiyenden düşer, kazandığın toplam '
+                'puan değişmez.',
+            'This is a trial reward; during testing it has no value at a '
+                'business. ${o.puan} points come off your balance; your '
+                'total earned points stay the same.',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(dil('Vazgeç', 'Cancel')),
+          ),
+          FilledButton(
+            key: const ValueKey('odul-onay'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(dil('Al', 'Get it')),
+          ),
+        ],
+      ),
+    );
+    if (tamam != true) return;
+    try {
+      final kod = await widget.sunucu.odulAl(o.id);
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(
+            dil('Kasada bu kodu göster', 'Show this code at the till'),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SelectableText(
+                kod,
+                key: const ValueKey('odul-kodu'),
+                style: const TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 6,
+                  color: MolaRenk.altin,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                dil(
+                  'Deneme kodu: gerçek kasada QR olacak.',
+                  'Trial code: at a real till this will be a QR code.',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(dil('Tamam', 'OK')),
+            ),
+          ],
+        ),
+      );
+      await _yukle();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            e is SunucuHatasi && e.mesaj.contains('yetmiyor')
+                ? dil('Puanın bu ödüle yetmiyor.', 'Not enough points.')
+                : dil('Ödül alınamadı.', 'Could not get the reward.'),
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final b = _bakiye;
+    return CamKutu(
+      key: const ValueKey('test-odulleri'),
+      dolgu: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.redeem, color: MolaRenk.bakir),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  dil('Ödüller (deneme)', 'Rewards (trial)'),
+                  style: yazi.titleMedium,
+                ),
+              ),
+              if (b != null)
+                Text(
+                  dil('$b puan harcanabilir', '$b points to spend'),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            dil(
+              'Test döneminde ödüller denemedir; MOLA dostu yerler '
+                  'katıldıkça gerçek hediye ve indirime dönüşecek.',
+              'During testing, rewards are trials; they will become real '
+                  'gifts and discounts as MOLA dostu places join.',
+            ),
+            style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+          ),
+          const SizedBox(height: 8),
+          if (_hata)
+            Text(
+              dil(
+                'Ödüllere şu an ulaşılamıyor.',
+                'Rewards cannot be reached right now.',
+              ),
+            )
+          else
+            for (final o in _oduller)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(o.ad)),
+                    const SizedBox(width: 8),
+                    OutlinedButton(
+                      key: ValueKey('odul-al-${o.id}'),
+                      onPressed: b != null && b >= o.puan ? () => _al(o) : null,
+                      child: Text(dil('${o.puan} puan', '${o.puan} pts')),
+                    ),
+                  ],
+                ),
+              ),
+          if (_alinan.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(dil('Aldıkların', 'Your rewards'), style: yazi.titleSmall),
+            for (final a in _alinan)
+              Text(
+                '${a.ad} · ${a.kod}',
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+          ],
         ],
       ),
     );

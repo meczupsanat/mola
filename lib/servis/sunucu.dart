@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../model/odul.dart';
 import '../model/paylasilan_rota.dart';
 
 /// Derlemede verilen sunucu adresi ve herkese açık anahtar. İkisi de
@@ -276,6 +277,27 @@ class Sunucu {
 
   Future<int> toplam() async =>
       ((await _rpc('puan_toplam', const {})) as num).toInt();
+
+  /// Harcanabilir puan: kazanılan toplamdan alınan ödüller düşülür.
+  Future<int> bakiye() async =>
+      ((await _rpc('puan_bakiye', const {})) as num).toInt();
+
+  /// Açık ödüller, ucuzdan pahalıya.
+  Future<List<Odul>> odulListesi() async => [
+    for (final r
+        in ((await _rpc('odul_listesi', const {})) as List? ?? const []))
+      Odul.jsondan(Map<String, dynamic>.from(r as Map)),
+  ];
+
+  /// Alınan ödüller ve kodları, yeniden eskiye.
+  Future<List<AlinanOdul>> odullerim() async => [
+    for (final r in ((await _rpc('odullerim', const {})) as List? ?? const []))
+      AlinanOdul.jsondan(Map<String, dynamic>.from(r as Map)),
+  ];
+
+  /// Ödülü alır, kasada gösterilecek 6 haneli kodu döner.
+  Future<String> odulAl(String odul) async =>
+      '${await _rpc('odul_al', {'p_odul': odul})}';
 
   /// Bugün bu yerde durulduğunu bildirir; aynı gün ikinci kez sayılmaz.
   Future<void> ziyaretEt(String mekanId) async {
