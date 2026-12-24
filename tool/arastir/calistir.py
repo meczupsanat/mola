@@ -84,6 +84,9 @@ for i in range(0, len(dosyalar), 20):
         if not devam:
             break
         time.sleep(0.5)
+    if i == 0:
+        os.makedirs("tool/arastir/cikti", exist_ok=True)
+        json.dump({"istek": p, "cevap": d, "sayfalar": sayfalar}, open("tool/arastir/cikti/commons_ornek.json", "w"), ensure_ascii=False, indent=1)
     for sayfa in sayfalar.values():
         ii = (sayfa.get("imageinfo") or [None])[0]
         if not ii:
