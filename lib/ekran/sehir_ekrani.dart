@@ -871,7 +871,7 @@ class _RahatlikKarti extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 dil(
-                  'Puan, nüfusa göre bank, tuvalet, içme suyu, çeşme, park ve '
+                  'Puan, TÜİK nüfusuna göre bank, tuvalet, içme suyu, çeşme, park ve '
                       'engelli otoparkı sayısından çıkar. Sayılar '
                       'OpenStreetMap\'te kayıtlı olanlardır ($rahatlikTarihi); '
                       'kaydı eksik ilçe olduğundan düşük görünebilir. Suç '

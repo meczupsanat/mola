@@ -1,5 +1,5 @@
 // Bu dosya tool/rahatlik/uret.py ile üretildi; elle değiştirme.
-// Kaynak: OpenStreetMap katkıcıları (Overpass, 2026-12-24); nüfus Vikiveri.
+// Kaynak: OpenStreetMap katkıcıları (Overpass, 2026-12-24); nüfus TÜİK (2023-2025).
 import '../model/rahatlik.dart';
 
 const rahatlikTarihi = '2026-12-24';
@@ -8,7 +8,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Gaziantep',
     ilce: 'Oğuzeli',
-    nufus: 32653,
+    nufus: 36644,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 0,
@@ -22,7 +22,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Gaziantep',
     ilce: 'Şahinbey',
-    nufus: null,
+    nufus: 939497,
     sayim: {
       RahatlikOlcutu.bank: 2,
       RahatlikOlcutu.tuvalet: 12,
@@ -36,7 +36,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Gaziantep',
     ilce: 'Şehitkamil',
-    nufus: 774179,
+    nufus: 867193,
     sayim: {
       RahatlikOlcutu.bank: 1,
       RahatlikOlcutu.tuvalet: 6,
@@ -50,7 +50,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Mersin',
     ilce: 'Akdeniz',
-    nufus: 255682,
+    nufus: 260879,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 4,
@@ -64,7 +64,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Mersin',
     ilce: 'Mezitli',
-    nufus: 218816,
+    nufus: 223424,
     sayim: {
       RahatlikOlcutu.bank: 54,
       RahatlikOlcutu.tuvalet: 8,
@@ -78,7 +78,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Mersin',
     ilce: 'Toroslar',
-    nufus: 315408,
+    nufus: 320377,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 5,
@@ -92,7 +92,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'Mersin',
     ilce: 'Yenişehir',
-    nufus: 274944,
+    nufus: 277445,
     sayim: {
       RahatlikOlcutu.bank: 1,
       RahatlikOlcutu.tuvalet: 13,
@@ -106,7 +106,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Adalar',
-    nufus: 16325,
+    nufus: 17489,
     sayim: {
       RahatlikOlcutu.bank: 56,
       RahatlikOlcutu.tuvalet: 9,
@@ -120,7 +120,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Arnavutköy',
-    nufus: 336062,
+    nufus: 358469,
     sayim: {
       RahatlikOlcutu.bank: 50,
       RahatlikOlcutu.tuvalet: 37,
@@ -134,7 +134,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Ataşehir',
-    nufus: 416529,
+    nufus: 412125,
     sayim: {
       RahatlikOlcutu.bank: 91,
       RahatlikOlcutu.tuvalet: 7,
@@ -148,7 +148,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Avcılar',
-    nufus: null,
+    nufus: 440663,
     sayim: {
       RahatlikOlcutu.bank: 26,
       RahatlikOlcutu.tuvalet: 5,
@@ -162,7 +162,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Bahçelievler',
-    nufus: 567848,
+    nufus: 539035,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 6,
@@ -176,7 +176,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Bakırköy',
-    nufus: 220476,
+    nufus: 218204,
     sayim: {
       RahatlikOlcutu.bank: 37,
       RahatlikOlcutu.tuvalet: 35,
@@ -190,7 +190,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Bayrampaşa',
-    nufus: 268850,
+    nufus: 272978,
     sayim: {
       RahatlikOlcutu.bank: 18,
       RahatlikOlcutu.tuvalet: 9,
@@ -204,7 +204,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Bağcılar',
-    nufus: 719071,
+    nufus: 707635,
     sayim: {
       RahatlikOlcutu.bank: 1,
       RahatlikOlcutu.tuvalet: 7,
@@ -218,7 +218,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Başakşehir',
-    nufus: 509915,
+    nufus: 536797,
     sayim: {
       RahatlikOlcutu.bank: 6,
       RahatlikOlcutu.tuvalet: 14,
@@ -232,7 +232,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Beykoz',
-    nufus: 245647,
+    nufus: 246833,
     sayim: {
       RahatlikOlcutu.bank: 56,
       RahatlikOlcutu.tuvalet: 20,
@@ -246,7 +246,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Beylikdüzü',
-    nufus: 409347,
+    nufus: 422988,
     sayim: {
       RahatlikOlcutu.bank: 12,
       RahatlikOlcutu.tuvalet: 4,
@@ -260,7 +260,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Beyoğlu',
-    nufus: 218589,
+    nufus: 215991,
     sayim: {
       RahatlikOlcutu.bank: 90,
       RahatlikOlcutu.tuvalet: 23,
@@ -274,7 +274,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Beşiktaş',
-    nufus: 169022,
+    nufus: 165895,
     sayim: {
       RahatlikOlcutu.bank: 82,
       RahatlikOlcutu.tuvalet: 16,
@@ -288,7 +288,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Büyükçekmece',
-    nufus: 276572,
+    nufus: 283239,
     sayim: {
       RahatlikOlcutu.bank: 9,
       RahatlikOlcutu.tuvalet: 8,
@@ -302,7 +302,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Esenler',
-    nufus: 427901,
+    nufus: 419878,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 2,
@@ -316,7 +316,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Esenyurt',
-    nufus: 978007,
+    nufus: 1003905,
     sayim: {
       RahatlikOlcutu.bank: 7,
       RahatlikOlcutu.tuvalet: 2,
@@ -330,7 +330,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Eyüpsultan',
-    nufus: 420194,
+    nufus: 425216,
     sayim: {
       RahatlikOlcutu.bank: 35,
       RahatlikOlcutu.tuvalet: 19,
@@ -344,7 +344,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Fatih',
-    nufus: 356025,
+    nufus: 351786,
     sayim: {
       RahatlikOlcutu.bank: 160,
       RahatlikOlcutu.tuvalet: 80,
@@ -358,7 +358,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Gaziosmanpaşa',
-    nufus: 483830,
+    nufus: 478395,
     sayim: {
       RahatlikOlcutu.bank: 7,
       RahatlikOlcutu.tuvalet: 2,
@@ -372,7 +372,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Güngören',
-    nufus: 269944,
+    nufus: 251242,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 0,
@@ -386,7 +386,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Kadıköy',
-    nufus: 467919,
+    nufus: 458573,
     sayim: {
       RahatlikOlcutu.bank: 175,
       RahatlikOlcutu.tuvalet: 29,
@@ -400,7 +400,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Kartal',
-    nufus: 475042,
+    nufus: 475630,
     sayim: {
       RahatlikOlcutu.bank: 30,
       RahatlikOlcutu.tuvalet: 8,
@@ -414,7 +414,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Kâğıthane',
-    nufus: 445672,
+    nufus: 446420,
     sayim: {
       RahatlikOlcutu.bank: 14,
       RahatlikOlcutu.tuvalet: 1,
@@ -428,7 +428,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Küçükçekmece',
-    nufus: 792030,
+    nufus: 785270,
     sayim: {
       RahatlikOlcutu.bank: 5,
       RahatlikOlcutu.tuvalet: 26,
@@ -442,7 +442,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Maltepe',
-    nufus: 524921,
+    nufus: 525044,
     sayim: {
       RahatlikOlcutu.bank: 1,
       RahatlikOlcutu.tuvalet: 8,
@@ -456,7 +456,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Pendik',
-    nufus: 743774,
+    nufus: 752033,
     sayim: {
       RahatlikOlcutu.bank: 12,
       RahatlikOlcutu.tuvalet: 13,
@@ -470,7 +470,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Sancaktepe',
-    nufus: 492804,
+    nufus: 507500,
     sayim: {
       RahatlikOlcutu.bank: 89,
       RahatlikOlcutu.tuvalet: 10,
@@ -484,7 +484,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Sarıyer',
-    nufus: 350454,
+    nufus: 344883,
     sayim: {
       RahatlikOlcutu.bank: 156,
       RahatlikOlcutu.tuvalet: 32,
@@ -498,7 +498,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Silivri',
-    nufus: 221723,
+    nufus: 240029,
     sayim: {
       RahatlikOlcutu.bank: 27,
       RahatlikOlcutu.tuvalet: 12,
@@ -512,7 +512,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Sultanbeyli',
-    nufus: 360702,
+    nufus: 378908,
     sayim: {
       RahatlikOlcutu.bank: 1,
       RahatlikOlcutu.tuvalet: 8,
@@ -526,7 +526,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Sultangazi',
-    nufus: null,
+    nufus: 529306,
     sayim: {
       RahatlikOlcutu.bank: 2,
       RahatlikOlcutu.tuvalet: 4,
@@ -540,7 +540,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Tuzla',
-    nufus: 293604,
+    nufus: 313865,
     sayim: {
       RahatlikOlcutu.bank: 1,
       RahatlikOlcutu.tuvalet: 11,
@@ -554,7 +554,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Zeytinburnu',
-    nufus: 280896,
+    nufus: 275471,
     sayim: {
       RahatlikOlcutu.bank: 5,
       RahatlikOlcutu.tuvalet: 3,
@@ -568,7 +568,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Çatalca',
-    nufus: 80007,
+    nufus: 81143,
     sayim: {
       RahatlikOlcutu.bank: 2,
       RahatlikOlcutu.tuvalet: 5,
@@ -582,7 +582,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Çekmeköy',
-    nufus: 299806,
+    nufus: 315959,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 4,
@@ -596,7 +596,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Ümraniye',
-    nufus: 723760,
+    nufus: 728913,
     sayim: {
       RahatlikOlcutu.bank: 49,
       RahatlikOlcutu.tuvalet: 18,
@@ -610,7 +610,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Üsküdar',
-    nufus: null,
+    nufus: 514294,
     sayim: {
       RahatlikOlcutu.bank: 19,
       RahatlikOlcutu.tuvalet: 38,
@@ -624,7 +624,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Şile',
-    nufus: 48537,
+    nufus: 50090,
     sayim: {
       RahatlikOlcutu.bank: 0,
       RahatlikOlcutu.tuvalet: 6,
@@ -638,7 +638,7 @@ const List<IlceRahatligi> ilceRahatliklari = [
   IlceRahatligi(
     il: 'İstanbul',
     ilce: 'Şişli',
-    nufus: 264736,
+    nufus: 261959,
     sayim: {
       RahatlikOlcutu.bank: 64,
       RahatlikOlcutu.tuvalet: 7,
