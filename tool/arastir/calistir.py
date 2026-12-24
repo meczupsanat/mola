@@ -1,40 +1,18 @@
-"""Tek seferlik araştırma (24 Aralık 2026): İstanbul'da konumu bulunamayan
-akülü sandalye şarj noktaları için adresteki sokak ve yer adlarını
-OpenStreetMap'te (Overpass) arar. Sokaklar geometrisiyle gelir; nokta
-sokağın ortasına ya da tarif edilen yere elle konur (Müslüm, 24 Aralık:
-"verilen adrese göre ortalama yerleştir")."""
+"""Tek seferlik araştırma (24 Aralık 2026): tahmini saatte kalan yeme-içme
+yerlerinin OpenStreetMap kayıtlarındaki opening_hours, website ve adres
+etiketleri (Overpass)."""
 import json, os, time, urllib.parse, urllib.request
 
 SUNUCULAR = ['https://overpass-api.de/api/interpreter',
              'https://overpass.kumi.systems/api/interpreter',
              'https://overpass.private.coffee/api/interpreter']
-# kimlik: (sokak deseni, yer deseni, kutu güney,batı,kuzey,doğu)
-ARAMALAR = {
- 'besiktas-dilek-sabanci': ('', 'Dilek Saban|Sabanc[ıi] Park', '(41.06,28.99,41.10,29.04)'),
- 'beykoz-gumussuyu': ('Kelle [İI]brahim', 'G[üu]m[üu][şs]suyu', '(41.08,29.03,41.18,29.15)'),
- 'buyukcekmece-sahil-zabita': ('Kordonboyu', 'Zab[ıi]ta', '(40.99,28.50,41.06,28.62)'),
- 'buyukcekmece-tepecik': ('Atat[üu]rk 2', 'Tepecik', '(40.99,28.50,41.08,28.62)'),
- 'esenler-mehmet-emin-sarac': ('K[ıi][şs]la', 'Sara[çc]|Millet Bah', '(41.02,28.85,41.08,28.91)'),
- 'silivri-kale-park': ('', 'Kale|Kale ?Park', '(41.06,28.23,41.08,28.26)'),
- 'sancaktepe-samandira': ('Osmangazi', 'Samand[ıi]ra', '(40.96,29.20,41.01,29.27)'),
- 'sancaktepe-semerkant': ('Merkez', 'Semerkant', '(40.96,29.19,41.03,29.27)'),
- 'sariyer-ayazaga-meydan': ('Dereboyu', 'Meydan', '(41.10,28.98,41.13,29.03)'),
- 'silivri-corlu-duragi': ('Yunus Dirik', '', '(41.04,28.20,41.11,28.30)'),
- 'silivri-degirmen-duragi': ('Akg[üu]n Silivrili', '', '(41.04,28.20,41.11,28.30)'),
- 'silivri-gumusyaka': ('Cahit Arf', 'Zab[ıi]ta', '(41.02,27.98,41.08,28.10)'),
- 'silivri-kiptas-2': ('Abd[üu]lhalik Renda|Renda', '', '(41.04,28.20,41.11,28.30)'),
- 'silivri-kultur-salonlari': ('Ba[şs]komutan', 'K[üu]lt[üu]r', '(41.04,28.20,41.11,28.30)'),
- 'silivri-sahil': ('Mustafa O[ğg]uzhan', '', '(41.04,28.20,41.11,28.30)'),
- 'silivri-selimpasa': ('Lojmanlar', 'Atat[üu]rk', '(41.03,28.33,41.08,28.40)'),
- 'silivri-seykom': ('7035', 'Seykom|SEYKOM', '(41.04,28.20,41.11,28.30)'),
- 'sultanbeyli-engelsiz-yasam': ('Cabir', 'Engelsiz', '(40.94,29.23,41.00,29.30)'),
- 'tuzla-aydintepe-muhtarlik': ('100\\\\.? ?Y[ıi]l', 'Ayd[ıi]ntepe', '(40.83,29.27,40.89,29.34)'),
- 'umraniye-asude': ('', 'Niyazi Mert|Asude', '(40.99,29.07,41.06,29.17)'),
- 'bagcilar-feyzullah-kiyiklar': ('Ahmet Yesevi', 'K[ıi]y[ıi]klar', '(41.01,28.80,41.07,28.87)'),
- 'beyoglu-ozgem': ('Karaba[şs] Mektebi', '[ÖO]ZGEM|[ÖO]zgem', '(41.02,28.97,41.04,28.99)'),
- 'esenyurt-nazim-hikmet': ('Do[ğg]an Arasl[ıi]', 'Naz[ıi]m Hikmet', '(40.99,28.62,41.06,28.72)'),
- 'kartal-yakacik-kultur': ('', 'Yakac[ıi]k', '(40.90,29.20,40.94,29.25)'),
-}
+KIMLIKLER = '''w342543166 n5667661401 n9473453941 n11112893749 w1158599759
+w1152881820 n6641239222 w1132669063 n5099040173 w1035971733 n12040730668
+n4335689789 n4864995845 n12331417678 n5113557371 n14278342718 n13695888967
+n6307790685 n5270794516 n5667684511 n7889339036 n4432304590 n10159083732
+n14078946401 n5094976121 n9473460020 w1433423400 n13120671401 w525083501
+n4511977590 n13252997753 n2447596593 n14237804101 w1144928028 w1159054863
+w1529757372'''.split()
 
 
 def sor(q):
@@ -53,28 +31,13 @@ def sor(q):
 def main():
     cikti = os.path.join(os.path.dirname(__file__), 'cikti')
     os.makedirs(cikti, exist_ok=True)
-    sonuc = {}
-    for k, (sokak, yer, kutu) in ARAMALAR.items():
-        parca = []
-        if sokak:
-            parca.append(f'way["highway"]["name"~"{sokak}"]{kutu};out geom tags;')
-        if yer:
-            parca.append(f'nwr["name"~"{yer}"]{kutu};out center tags 40;')
-        el = sor('[out:json][timeout:55];' + ''.join(parca))
-        r = {'hata': el is None, 'sokak': [], 'yer': []}
-        for e in el or []:
-            t = e.get('tags', {})
-            if e['type'] == 'way' and 'geometry' in e and 'highway' in t:
-                r['sokak'].append({'id': f"w{e['id']}", 'ad': t.get('name'),
-                                   'geom': [[p['lat'], p['lon']] for p in e['geometry']]})
-            else:
-                r['yer'].append({'id': f"{e['type'][0]}{e['id']}", 'ad': t.get('name'),
-                                 'tur': {a: v for a, v in t.items() if a in ('amenity', 'leisure', 'highway', 'building', 'office', 'shop', 'tourism', 'historic', 'public_transport')},
-                                 'konum': [e.get('lat') or e.get('center', {}).get('lat'), e.get('lon') or e.get('center', {}).get('lon')]})
-        sonuc[k] = r
-        print(k, 'hata' if r['hata'] else '', len(r['sokak']), len(r['yer']), flush=True)
-        json.dump(sonuc, open(os.path.join(cikti, 'sarj3.json'), 'w'), ensure_ascii=False, indent=1)
-        time.sleep(2)
+    n = [k[1:] for k in KIMLIKLER if k[0] == 'n']
+    w = [k[1:] for k in KIMLIKLER if k[0] == 'w']
+    q = '[out:json][timeout:55];(' + (f'node(id:{",".join(n)});' if n else '') + (f'way(id:{",".join(w)});' if w else '') + ');out center tags;'
+    el = sor(q) or []
+    sonuc = {f"{e['type'][0]}{e['id']}": {'tags': e.get('tags', {}), 'konum': [e.get('lat') or e.get('center', {}).get('lat'), e.get('lon') or e.get('center', {}).get('lon')]} for e in el}
+    print(len(sonuc), flush=True)
+    json.dump(sonuc, open(os.path.join(cikti, 'saat_osm.json'), 'w'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
