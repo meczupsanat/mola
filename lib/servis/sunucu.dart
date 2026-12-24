@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../model/katki.dart';
 import '../model/odul.dart';
 import '../model/paylasilan_rota.dart';
 import '../model/sehir_sarkisi.dart';
@@ -594,6 +595,15 @@ class Sunucu {
 
   Future<void> sesKarar(int id, bool onay) async {
     await _rpc('ses_karar', {'p_id': id, 'p_onay': onay});
+  }
+
+  /// Kullanıcının kendi katkıları ve durumları.
+  Future<List<Katki>> katkilarim() async {
+    final c = await _rpc('katkilarim', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        Katki.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
   }
 
   /// Bu hesap yönetici mi (onay ekranını görebilir mi)?

@@ -7,6 +7,7 @@ import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'katkilar.dart';
 
 /// Şehrin sayfasında: gezginlerin anlattığı, yazılı kaynağı olmayan yerler.
 /// Onaylananlar herkese görünür; doğrulama bekleyenlerde başkaları
@@ -44,6 +45,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
   Future<void> _anlat() async {
     final k = widget.konum;
     if (k == null || !widget.sehir.iceriyorMu(k)) return;
+    if (!await katkiTanitimi(context) || !mounted) return;
     final sonuc = await showDialog<(String, String)>(
       context: context,
       builder: (_) => const _AnlatimPenceresi(),

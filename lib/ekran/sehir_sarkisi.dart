@@ -11,6 +11,7 @@ import '../model/sehir_sarkisi.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'katkilar.dart';
 
 /// Şarkı dosyasının en büyük boyutu (bayt).
 const enBuyukSarki = 8 * 1024 * 1024;
@@ -132,6 +133,7 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
   }
 
   Future<void> _gonder() async {
+    if (!await katkiTanitimi(context) || !mounted) return;
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) =>

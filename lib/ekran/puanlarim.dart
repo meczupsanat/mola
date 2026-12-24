@@ -9,6 +9,7 @@ import '../servis/kalori.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'katkilar.dart';
 import '../dil.dart';
 import '../model/odul.dart' as od;
 import '../servis/sunucu.dart';
@@ -201,9 +202,11 @@ class PuanlarimSayfasi extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                if (esitleyici?.sunucu case final sv?)
-                  _TestOdulleri(sunucu: sv)
-                else
+                if (esitleyici?.sunucu case final sv?) ...[
+                  _TestOdulleri(sunucu: sv),
+                  const SizedBox(height: 14),
+                  Katkilarim(sunucu: sv),
+                ] else
                   CamKutu(
                     dolgu: const EdgeInsets.all(14),
                     child: Row(

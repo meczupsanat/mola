@@ -11,18 +11,25 @@ import '../dil.dart';
 import '../model/mekan.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
+import 'katkilar.dart';
 
 /// Kaydın en uzun süresi (saniye).
 const enUzunSesSn = 120;
 
 /// "Bu yeri kendi sesinle anlat": kayıt yalnız kullanıcı düğmeye basınca
 /// başlar, en çok 2 dakika sürer, gönderilmeden dinlenebilir.
-Future<void> sesKaydiAc(BuildContext context, Mekan mekan, Sunucu sunucu) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _SesKaydi(mekan: mekan, sunucu: sunucu),
-    );
+Future<void> sesKaydiAc(
+  BuildContext context,
+  Mekan mekan,
+  Sunucu sunucu,
+) async {
+  if (!await katkiTanitimi(context) || !context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => _SesKaydi(mekan: mekan, sunucu: sunucu),
+  );
+}
 
 class _SesKaydi extends StatefulWidget {
   const _SesKaydi({required this.mekan, required this.sunucu});
