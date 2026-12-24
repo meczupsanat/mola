@@ -626,6 +626,14 @@ class ZiyaretBilgisi extends StatelessWidget {
               'No opening hours yet. If you go, please tell us the hours on the door.',
             ),
           ),
+        if (mekan.sahneSaatiGosteriye)
+          satir(
+            Icons.theater_comedy_outlined,
+            dil(
+              'Kapısı gösteri saatlerine göre açılır; programına bak.',
+              'Open around show times; check its programme.',
+            ),
+          ),
         if (durum != null && saatler != null && !saatler.herZaman)
           satir(
             Icons.verified_outlined,

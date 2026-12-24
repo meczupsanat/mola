@@ -75,7 +75,7 @@ void main() {
       final kayitli = calismaSaatleri.containsKey(m.id);
       if (!kayitli) expect(m.saatler, isNull, reason: m.id);
       if (m.tur.kapisiVarMi && !kayitli) {
-        expect(m.saatBilgisiYok, isTrue, reason: m.id);
+        expect(m.saatBilgisiYok || m.sahneSaatiGosteriye, isTrue, reason: m.id);
         expect(m.onerilirMi(ogle), isFalse, reason: m.id);
       } else if (!m.tur.kapisiVarMi && !kayitli) {
         expect(m.saatBilgisiYok, isFalse, reason: m.id);

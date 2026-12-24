@@ -1033,7 +1033,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'hafiza-15-temmuz': MekanCevirisi(
     ozet: 'A museum at the Asian end of the bridge about the coup attempt of 15 July 2016.',
     hikaye: 'It opened on 15 July 2019 at the Asian end of the 15 July Martyrs Bridge. It displays belongings of people who resisted the coup attempt, munitions used by the coup plotters, documentaries and photographs.',
-    not: 'Visiting hours are unverified.',
   ),
   'kandilli-rasathanesi-muzesi': MekanCevirisi(
     ozet: 'A museum of scientific instruments and manuscripts in the 1934 seismograph building of Kandilli Observatory.',
@@ -1043,7 +1042,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'karikatur-mizah-muzesi': MekanCevirisi(
     ozet: 'A humour museum founded by cartoonists in 1975, closed and later reopened.',
     hikaye: 'The museum opened in Tepebaşı in 1975 on the initiative of the Cartoonists\' Association, was closed on 12 September 1980 and its building demolished. It reopened in 1989 under the cartoonist Erdoğan Bozok in the Gazanferağa complex at Saraçhane, and after 2010 moved back to Tepebaşı.',
-    not: 'Visiting hours are unverified.',
   ),
   'yildiz-porselen-fabrikasi': MekanCevirisi(
     ozet: 'Türkiye\'s oldest porcelain factory, founded for the palace in the 1890s and still producing.',
@@ -1084,7 +1082,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'cendere-sanat-muzesi': MekanCevirisi(
     ozet: 'A pumping station built in 1902 to send the Hamidiye spring waters to the city, now a museum.',
     hikaye: 'This building in the Cendere valley was built in 1902 by craftsmen and engineers brought from France, to carry spring water collected in reservoirs to the city. Known as the Hamidiye Pumping Station, it opened as an art museum in 2022.',
-    not: 'Visiting hours are unverified.',
+    kapaliNedeni: 'Temporarily closed while a new exhibition is prepared, according to the Istanbul municipality libraries and museums page (24 December 2026).',
   ),
   'beykoz-cam-billur-muzesi': MekanCevirisi(
     ozet: 'A glass and crystal museum opened in 2021, named after a glassworks of Abdülmecid\'s reign.',
@@ -1094,7 +1092,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'elgiz-muzesi': MekanCevirisi(
     ozet: 'A private contemporary art museum in Maslak founded by Can Elgiz.',
     hikaye: 'Founded by Can Elgiz in 2001, the museum covers 2,000 square metres. Besides selections from the Elgiz Collection, it has project rooms for young artists and an open archive room of artists\' portfolios.',
-    not: 'Visiting hours are unverified.',
   ),
   'zofia-rizi-ani-evi': MekanCevirisi(
     ozet: 'One of the oldest houses of Polonezköy, preserving Polish village architecture.',

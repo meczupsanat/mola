@@ -881,7 +881,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Köprünün Anadolu yakası ayağında, 15 Temmuz 2016 darbe girişimini anlatan müze.',
     hikaye: '15 Temmuz Şehitler Köprüsü\'nün Anadolu yakası ayağında, 15 Temmuz 2019\'da açıldı. Darbe girişimine karşı koyanlara ait eşyalar, darbecilerin kullandığı mühimmat, belgesel filmler ve fotoğraflar sergileniyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -917,7 +916,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: '1975\'te karikatürcülerin girişimiyle kurulan, kapatılıp yeniden açılan mizah müzesi.',
     hikaye: 'Müze 1975\'te Karikatürcüler Derneği\'nin girişimiyle Tepebaşı\'nda açıldı, 12 Eylül 1980\'de kapatıldı ve binası yıkıldı. 1989\'da karikatürist Erdoğan Bozok yönetiminde Saraçhane\'deki Gazanferağa Külliyesi\'nde yeniden açıldı. 2010\'dan sonra yeniden Tepebaşı\'na taşındı.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1061,7 +1059,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: '1902\'de Hamidiye sularını İstanbul\'a basmak için kurulan pompa istasyonu, bugün müze.',
     hikaye: 'Kâğıthane\'nin Cendere vadisindeki bu yapı, haznelerde toplanan kaynak sularını şehre aktarmak için 1902\'de Fransa\'dan getirilen usta ve mühendislerce yapıldı. Hamidiye Pompa İstasyonu olarak bilinen bina 2022\'de sanat müzesi olarak açıldı.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1069,6 +1066,8 @@ final List<Mekan> istanbulHattiMekanlari = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'İBB Kütüphane ve Müzeler sayfasına göre yeni sergi hazırlığı nedeniyle geçici olarak kapalı (24 Aralık 2026).',
   ),
   Mekan(
     id: 'beykoz-cam-billur-muzesi',
@@ -1097,7 +1096,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Maslak\'ta Can Elgiz\'in kurduğu özel çağdaş sanat koleksiyonu müzesi.',
     hikaye: 'Can Elgiz\'in 2001\'de kurduğu müze 2.000 metrekarelik bir alanda. Elgiz Koleksiyonu\'ndan seçkilerin yanında genç sanatçılara ayrılan proje odaları ve sanatçı portfolyolarının durduğu bir açık arşiv odası var.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,

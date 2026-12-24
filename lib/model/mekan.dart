@@ -228,7 +228,16 @@ class Mekan {
   /// Saati bilinmeyen, kapısı olan ve kapalı olmayan yer: panelde
   /// "gidersen bize bildir" notu gösterilir.
   bool get saatBilgisiYok =>
-      !kapali && tur.kapisiVarMi && !calismaSaatleri.containsKey(id);
+      !kapali &&
+      tur.kapisiVarMi &&
+      tur != MekanTuru.sanatSahne &&
+      !calismaSaatleri.containsKey(id);
+
+  /// Saati bilinmeyen sahne: kapısı gösteriye göre açılır.
+  bool get sahneSaatiGosteriye =>
+      !kapali &&
+      tur == MekanTuru.sanatSahne &&
+      !calismaSaatleri.containsKey(id);
 
   /// O an gidilip gezilebilir mi: kapalı değil ve saati biliniyorsa
   /// açık, kapanışa da en az yarım saat var. Kapısı olan yer (müze, sahne,

@@ -30,6 +30,41 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: 'Müslüm\'ün aktarımı (Google Haritalar kaydı)',
     dogrulandi: '23 Aralık 2026',
   ),
+  // istanbul.com: "her gün, kabaca 08.00-19.30"; dinî bayramların ilk
+  // günlerinde kapalı.
+  'misir-carsisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:30')]),
+    kaynak: 'istanbul.com',
+    dogrulandi: '24 Aralık 2026',
+    not: 'Dinî bayramların ilk günlerinde kapalı.',
+    notEn: 'Closed on the first days of religious holidays.',
+  ),
+  'karikatur-mizah-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')], kapaliGunler: {1}),
+    kaynak: 'İBB Kütüphane ve Müzeler (ataturkkitapligi.ibb.gov.tr)',
+    dogrulandi: '24 Aralık 2026',
+  ),
+  'elgiz-muzesi': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:00', '17:00')],
+      3: [Aralik.saat('10:00', '17:00')],
+      4: [Aralik.saat('10:00', '17:00')],
+      5: [Aralik.saat('10:00', '17:00')],
+      6: [Aralik.saat('10:00', '16:00')],
+    },
+    kaynak: 'elgizmuseum.org',
+    dogrulandi: '24 Aralık 2026',
+    not: 'Resmî tatillerde kapalı; giriş ücretsiz.',
+    notEn: 'Closed on public holidays; free entry.',
+  ),
+  'hafiza-15-temmuz': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:30')], kapaliGunler: {1}),
+    yaz: herGun([Aralik.saat('09:00', '19:00')], kapaliGunler: {1}),
+    yazIlkAy: 4,
+    yazSonAy: 9,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '24 Aralık 2026',
+  ),
   'zeugma-antik-kenti': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '17:00')], kapaliGunler: {1}),
     yaz: herGun(
