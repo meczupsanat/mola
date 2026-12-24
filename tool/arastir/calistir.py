@@ -1,44 +1,83 @@
-"""Tek seferlik araştırma (24 Aralık 2026): tahmini saatte kalan yeme-içme
-yerlerinin OpenStreetMap kayıtlarındaki opening_hours, website ve adres
-etiketleri (Overpass)."""
+"""Tek seferlik araştırma (24 Aralık 2026): şehir rahatlık puanı için
+OpenStreetMap'ten ilçe başına sayımlar (Müslüm'ün 14. maddesi).
+
+Her ilçe için: bank, umumi tuvalet, engelli tuvaleti, içme suyu, çeşme,
+park, engelli otoparkı, sokak lambası; ilçenin nüfus ve alan etiketleri.
+Çıktı: tool/arastir/cikti/rahatlik.json
+"""
 import json, os, time, urllib.parse, urllib.request
 
-SUNUCULAR = ['https://overpass-api.de/api/interpreter',
-             'https://overpass.kumi.systems/api/interpreter',
-             'https://overpass.private.coffee/api/interpreter']
-KIMLIKLER = '''w342543166 n5667661401 n9473453941 n11112893749 w1158599759
-w1152881820 n6641239222 w1132669063 n5099040173 w1035971733 n12040730668
-n4335689789 n4864995845 n12331417678 n5113557371 n14278342718 n13695888967
-n6307790685 n5270794516 n5667684511 n7889339036 n4432304590 n10159083732
-n14078946401 n5094976121 n9473460020 w1433423400 n13120671401 w525083501
-n4511977590 n13252997753 n2447596593 n14237804101 w1144928028 w1159054863
-w1529757372'''.split()
+AYNALAR = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+]
+ILLER = {
+    "İstanbul": None,  # bütün ilçeler
+    "Gaziantep": ["Şahinbey", "Şehitkamil", "Oğuzeli"],
+    "Mersin": ["Akdeniz", "Yenişehir", "Mezitli", "Toroslar"],
+}
+SAYIMLAR = {
+    "bank": 'nwr["amenity"="bench"](area.i);',
+    "tuvalet": 'nwr["amenity"="toilets"](area.i);',
+    "engelli_tuvalet": 'nwr["amenity"="toilets"]["wheelchair"~"yes|designated"](area.i);nwr["toilets:wheelchair"="yes"](area.i);',
+    "icme_suyu": 'nwr["amenity"="drinking_water"](area.i);',
+    "cesme": 'nwr["amenity"="fountain"](area.i);nwr["historic"="fountain"](area.i);',
+    "park": 'nwr["leisure"="park"](area.i);',
+    "engelli_otopark": 'nwr["parking_space"="disabled"](area.i);nwr["amenity"="parking"]["capacity:disabled"](area.i);',
+    "sokak_lambasi": 'node["highway"="street_lamp"](area.i);',
+}
 
 
-def sor(q):
-    veri = urllib.parse.urlencode({'data': q}).encode()
-    for i in range(4):
-        url = SUNUCULAR[i % len(SUNUCULAR)]
+def sor(q, zaman=90):
+    veri = urllib.parse.urlencode({"data": q}).encode()
+    son = None
+    for a in AYNALAR:
         try:
-            istek = urllib.request.Request(url, data=veri, headers={'User-Agent': 'MOLA-veri/1.0'})
-            with urllib.request.urlopen(istek, timeout=70) as y:
-                return json.load(y)['elements']
-        except Exception as h:
-            print('tekrar', url, h, flush=True); time.sleep(5)
-    return None
+            req = urllib.request.Request(a, data=veri, headers={"User-Agent": "mola-arastirma/1.0"})
+            with urllib.request.urlopen(req, timeout=zaman) as r:
+                return json.load(r)
+        except Exception as e:  # sonraki aynayı dene
+            son = e
+            time.sleep(3)
+    raise son
 
 
-def main():
-    cikti = os.path.join(os.path.dirname(__file__), 'cikti')
-    os.makedirs(cikti, exist_ok=True)
-    n = [k[1:] for k in KIMLIKLER if k[0] == 'n']
-    w = [k[1:] for k in KIMLIKLER if k[0] == 'w']
-    q = '[out:json][timeout:55];(' + (f'node(id:{",".join(n)});' if n else '') + (f'way(id:{",".join(w)});' if w else '') + ');out center tags;'
-    el = sor(q) or []
-    sonuc = {f"{e['type'][0]}{e['id']}": {'tags': e.get('tags', {}), 'konum': [e.get('lat') or e.get('center', {}).get('lat'), e.get('lon') or e.get('center', {}).get('lon')]} for e in el}
-    print(len(sonuc), flush=True)
-    json.dump(sonuc, open(os.path.join(cikti, 'saat_osm.json'), 'w'), ensure_ascii=False, indent=1)
+def ilceler(il):
+    q = f'[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="4"]["name"="{il}"]->.il;rel["boundary"="administrative"]["admin_level"="6"](area.il);out tags;'
+    return [e["tags"] for e in sor(q)["elements"]]
 
 
-if __name__ == '__main__':
-    main()
+def say(il, ilce):
+    parca = "".join(
+        f'({v});out count;' for v in SAYIMLAR.values()
+    )
+    q = (f'[out:json][timeout:80];area["boundary"="administrative"]["admin_level"="4"]["name"="{il}"]->.il;'
+         f'area["boundary"="administrative"]["admin_level"="6"]["name"="{ilce}"](area.il)->.i;' + parca)
+    el = [e for e in sor(q, 100)["elements"] if e.get("type") == "count"]
+    return {k: int(e["tags"]["total"]) for k, e in zip(SAYIMLAR, el)}
+
+
+os.makedirs("tool/arastir/cikti", exist_ok=True)
+sonuc = {"tarih": time.strftime("%Y-%m-%d"), "ilceler": []}
+for il, liste in ILLER.items():
+    try:
+        etiketler = ilceler(il)
+    except Exception as e:
+        sonuc.setdefault("hata", []).append(f"{il} ilçeleri: {e}")
+        continue
+    for t in etiketler:
+        ad = t.get("name")
+        if liste and ad not in liste:
+            continue
+        kayit = {"il": il, "ilce": ad, "nufus": t.get("population"),
+                 "nufus_tarih": t.get("population:date") or t.get("source:population"),
+                 "wikidata": t.get("wikidata")}
+        try:
+            kayit["sayim"] = say(il, ad)
+        except Exception as e:
+            kayit["hata"] = str(e)[:200]
+        sonuc["ilceler"].append(kayit)
+        print(il, ad, kayit.get("sayim"), flush=True)
+        time.sleep(2)
+json.dump(sonuc, open("tool/arastir/cikti/rahatlik.json", "w"), ensure_ascii=False, indent=1)
