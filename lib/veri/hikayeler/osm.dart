@@ -871,24 +871,6 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
-  'osm-w865322627': UzunHikaye(
-    metin:
-        'Taksim Meydanı\'nın kenarında, İstiklal Caddesi\'nin başında, İstanbul\'un en yeni büyük camilerinden biri duruyor: Taksim Camii. Karşısında Atatürk Kültür Merkezi, hemen önünde 1731\'de I. Mahmud\'un yaptırdığı taş su dağıtım yapısı Taksim Maksemi var.\n\n'
-        'Bu caminin yapılması yarım yüzyıldan uzun sürdü. Taksim\'de bir cami yapma fikri 1950\'lerden ve 1960\'lardan beri gündemdeydi. 1977\'de imar planında alan cami olarak belirlendi, ama Danıştay 1983\'te projeyi "kamu yararına olmadığı" gerekçesiyle durdurdu. Proje 1980\'lerde ve 1990\'larda yeniden gündeme geldi. Taksim, Cumhuriyet ve laiklikle özdeşleşmiş bir meydan olduğu için proje her zaman tartışıldı ve mahkemelere taşındı. 2013 Gezi Parkı protestolarında da gündemdeki konulardan biriydi.\n\n'
-        'Yıllar içinde farklı tasarımlar hazırlandı. Bunlardan biri, mimar Ahmet Vefik Alp\'in "Taksim Cumhuriyet Camisi ve Dinler Müzesi" projesiydi; bu proje 2012\'de Uluslararası Mimarlar Birliği\'nden ödül aldı.\n\n'
-        'Sonunda mimarlar Şefik Birkiye ve Selim Dalaman\'ın tasarımı Ocak 2017\'de koruma kurulundan onay aldı. İnşaat Şubat 2017\'de başladı ve dört yıl sürdü. Cami 28 Mayıs 2021\'de Cumhurbaşkanı Recep Tayyip Erdoğan\'ın katıldığı bir cuma namazıyla ibadete açıldı.\n\n'
-        'Cami Art Deco üslubunda tasarlandı ve aynı anda 3000 kişi alabiliyor. İstiklal Caddesi\'nin öbür yanında Aya Triada Rum Ortodoks Kilisesi duruyor; bu köşede bir cami, bir kilise ve Cumhuriyet Anıtı birkaç adım mesafede.',
-    kaynaklar: [
-      HikayeKaynagi(
-        'Vikipedi: Taksim Camii',
-        'https://tr.wikipedia.org/wiki/Taksim_Camii',
-      ),
-      HikayeKaynagi(
-        'Wikipedia: Taksim Mosque',
-        'https://en.wikipedia.org/wiki/Taksim_Mosque',
-      ),
-    ],
-  ),
   'osm-r15977901': UzunHikaye(
     metin:
         'Üsküdar\'da, şehre hâkim Toptaşı sırtında, Mimar Sinan\'ın son büyük külliyelerinden biri duruyor: Atik Valide Camii, diğer adıyla Eski Valide Camii. Adı "eski anne camisi" demek.\n\n'
@@ -2337,20 +2319,6 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
-  'osm-w366439346': UzunHikaye(
-    metin:
-        'Üsküdar Bağlarbaşı\'ndaki Marmara İlahiyat Camii, tam adıyla Marmara Üniversitesi İlahiyat Fakültesi Abdullah Tivnikli Tatbikat Camii ve Kültür Merkezi, çağdaş Türk camilerinin önemli örneklerinden biri sayılıyor. Mimarı Hilmi Şenalp ve 23 Ekim 2015\'te ibadete açıldı.\n\n'
-        'Bu caminin yerinde daha önce 1982\'de yapılan Marmara Üniversitesi İlahiyat Vakfı Camii vardı. O bina depreme dayanıklı olmadığı için 2012\'de yıkıldı ve yerine bu yapı kuruldu. Hemen önünde M5 Bağlarbaşı metro istasyonu var.\n\n'
-        'Tasarımın çıkış noktası ilginç: cami, ilhamını kâinattaki dönme hareketinden alıyor. On iki kenarlı planı olan iki katlı yapının bir katı meydanın üstünde, öbürü yerin altında. Her iki kat da kubbeli, merkezî bir planla örtülü. Üst katın ortasında, kubbenin cam açıklığının altında, şadırvan havuzunun içinde cami biçiminde bir fıskiye duruyor.\n\n'
-        'Minareler de alışılmışın dışında. Kıble duvarı yönündeki iki minare 57,8 metre yüksekliğinde; şerefe yerine baklava dilimi biçimindeki Türk üçgenlerinden oluşan bir bölüm taşıyorlar.\n\n'
-        'Yapı, üçgen bir arazi üzerinde bir külliye gibi kurulu. Meydanı ve altındaki kültür merkeziyle birlikte yaklaşık 30.000 metrekarelik bir inşaat alanı var ve 3.600 kişi alıyor. Cadde seviyesinin altındaki dört katta fuaye, konferans salonu, sanat galerisi, derslikler, kütüphane ve kantinler bulunuyor. Aynı anda 134 kişinin abdest alabildiği abdesthaneler de var.',
-    kaynaklar: [
-      HikayeKaynagi(
-        'Vikipedi: Marmara İlahiyat Camii',
-        'https://tr.wikipedia.org/wiki/Marmara_%C4%B0lahiyat_Camii',
-      ),
-    ],
-  ),
   'osm-w894905719': UzunHikaye(
     metin:
         'Kanlıca iskelesinin önündeki küçük meydanda, kırma çatılı sade bir cami var. Kanlıca Camii ya da asıl adıyla İskender Paşa Camii, Mimar Sinan\'ın Boğaz kıyısındaki küçük eserlerinden biri.\n\n'
@@ -2798,18 +2766,6 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       HikayeKaynagi(
         'Wikipedia: Tırmıl',
         'https://en.wikipedia.org/wiki/T%C4%B1rm%C4%B1l',
-      ),
-    ],
-  ),
-  'osm-r15509376': UzunHikaye(
-    metin:
-        'Gaziantep\'in Şahinbey ilçesinde, Akkent Meydanı\'nda yükselen Şahinbey Millet Camii ve Külliyesi, kaynağa göre Türkiye\'nin en büyük ikinci camisi. 19.558 metrekarelik bir alana kurulu, altı minaresi var ve içiyle dışıyla toplam 34.000 kişi alıyor. Cami 4 Şubat 2024\'te açıldı.\n\n'
-        'Bu büyük yapının yapım sürecinde acı bir olay da yaşandı. 14 Kasım 2019\'da bir iskele çöktü ve inşaat mühendisi Korkut Küçükcan enkaz altında kaldı. 33 saat süren arama kurtarma çalışmalarının ardından bedenine ulaşıldı, ama kurtarılamadı.\n\n'
-        'Caminin hemen çevresinde Akkent Meydanı tramvay durağı ve Gaziantep Şehir Hastanesi bulunuyor.',
-    kaynaklar: [
-      HikayeKaynagi(
-        'Vikipedi: Şahinbey Millet Camii',
-        'https://tr.wikipedia.org/wiki/%C5%9Eahinbey_Millet_Camii',
       ),
     ],
   ),

@@ -64,6 +64,10 @@ B. Benim yapabileceklerim (veri işleri):
 
 C. Müslüm'ün kararını bekleyenler:
 12. ✓ Engelsiz Şarj derneğine e-posta: gerek yok (Müslüm, 24 Aralık)
+12b. ✓ Yeni camiler (Müslüm, 24 Aralık: "çamlıca dışında kalanları çıkaralım"):
+    Taksim, Marmara İlahiyat ve Şahinbey Millet camileri çıkarıldı; OSM içe
+    aktarımı da onları bir daha almaz (tool/osm/isle.py CIKARILAN). Büyük
+    Çamlıca Camii kalıyor.
 13. ✓ Kuruluş yılı bulunamayan 4 yemek yeri (Kahveci Seddar Bey, Kare Baklava
     Kale Altı, Şerif Usta, Çavuşoğlu Kebap): eklenmeyecek (Müslüm, 24 Aralık)
 14. ○ Konuşulacak: şehir rahatlık puanı; ortak isteyen fikirler (belediye

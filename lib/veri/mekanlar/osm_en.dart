@@ -1236,10 +1236,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'A mosque dating from 1898.',
     hikaye: 'A mosque dating from 1898. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-w366439346': MekanCevirisi(
-    ozet: 'A mosque dating from 2015.',
-    hikaye: 'A mosque dating from 2015. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-w376849515': MekanCevirisi(
     ozet: 'Mosque.',
     hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
@@ -1764,10 +1760,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-w846897431': MekanCevirisi(
     ozet: 'Park.',
     hikaye: 'Park. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w865322627': MekanCevirisi(
-    ozet: 'A mosque dating from 2021. Architect: Şefik Birkiye;Selim Dalaman.',
-    hikaye: 'A mosque dating from 2021. Architect: Şefik Birkiye;Selim Dalaman. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w878610649': MekanCevirisi(
     ozet: 'Park.',
@@ -2593,10 +2585,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-r12038755': MekanCevirisi(
     ozet: 'Nature area.',
     hikaye: 'Nature area. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-r15509376': MekanCevirisi(
-    ozet: 'A mosque dating from 2024.',
-    hikaye: 'A mosque dating from 2024. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-n8104631811': MekanCevirisi(
     ozet: 'Archaeological site.',
