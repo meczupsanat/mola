@@ -448,3 +448,16 @@ yemek türleri, Hassasiyetlerim, yokuş bilgisi, titreşim, ekran okuyucu listes
 - ✓ KVKK metni paylaşımlar, yerel anlatım konumu, ses ve şarkılarla güncellendi; "Verilerimi sil" ses ve şarkı dosyalarını da siler.
 - ○ Avukata okutulacak: şarkı/ses yükleme beyanı ve izin metni, KVKK metni (yayından önce).
 
+
+## Sıra (Müslüm, 24 Aralık 19.09)
+Müslüm'ün sözleriyle: "Eksikler bitince kullanım kolaylığına bakalım ve ayrıca mola yı sosyal bir uygulama haline getirelim".
+1. Eksikler (veri işleri: kısa hikâyeler, saatler, ücretler).
+2. Kullanım kolaylığı.
+3. Sosyal uygulama: rota paylaşma, ses kaydı, yer paylaşımı üstüne fotoğraf oylaması.
+
+### Fotoğraf oylaması (Müslüm'ün fikri, öneriler onay bekliyor)
+Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kullanılır ve ardından gelen her yeni fotoğraf onunla yarışır".
+- Yarışa yalnız onay ekranından geçmiş gezgin fotoğrafları girer; Commons fotoğrafı, bir gezgin fotoğrafı kazanana kadar kapak kalır.
+- Kazanan en az 1 ay yerin kapağı (pin ve yer sayfası) olur; sonraki ay daha çok oy alan yeni fotoğraf onun yerini alır, eşitlikte eski kalır.
+- Oy: hesap başına yer başına bir oy, kendi fotoğrafına oy yok; yalnız o yere uğramış ya da belli puanı geçmiş hesaplar oy verir (adsız hesaplarla oy şişirilmesin).
+- Kazanan fotoğrafın sahibine puan; fotoğrafın altında gönderenin takma adı ve "Gezgin fotoğrafı" yazar.
