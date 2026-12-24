@@ -5605,4 +5605,41 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       ),
     ],
   ),
+  'osm-w973029770': UzunHikaye(
+    metin:
+        'Kemerburgaz\'ın ormanlık vadilerinde, 35 metre yükseklikte ve 408 metre boyunca uzanan taş bir kemer. Adı "eğri", çünkü İstanbul\'un su kemerleri arasında yolunun ortasında 90 derece dönen tek kemer bu.\n\n'
+        'Eğri Kemer, Kırkçeşme suyolunun doğu kolundadır. Kemer 1563\'te bitti; Mimar Sinan\'ın yaptığı su kemerlerinden biridir. Aynı yıl gelen bir sel yapıya zarar verdi ve kemer onarıldı.\n\n'
+        'Araştırmalar kemerin hikâyesinin Sinan\'dan da eskiye uzandığını gösteriyor. En alt katında daha önceki bir Roma ya da Bizans su kemerinin parçaları, ikinci katında ise Orta Bizans döneminden kalıntılar olabileceği görüldü. Yani Sinan eski bir kemerin üstüne yeni bir yol kurmuş olabilir.\n\n'
+        'Kemerin altından geçerken dönüşü görmek için bir ucundan öbürüne bakın: Taş kemerler vadiyi bir köşeden dönerek aşar.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'The Byzantine Legacy: Eğrikemer Aqueduct',
+        'https://www.thebyzantinelegacy.com/egri',
+      ),
+    ],
+  ),
+  'osm-w969480621': UzunHikaye(
+    metin:
+        'Uzuncaova Deresi\'nin üstünden geçen iki katlı bir taş kemer: üstte 13, altta 7 kemer, yaklaşık 110 metre boyunca. Mazul Kemer, Halkalı suyolunun ilk kemeridir.\n\n'
+        'Adı "görevden alınmış" demek; neden böyle anıldığı bilinmiyor. Kemer uzun süre Roma ve Bizans dönemine tarihlendi. Son araştırmalar ise daha geç, büyük olasılıkla Fatih Sultan Mehmed döneminde yapıldığını gösteriyor.\n\n'
+        'Bu yüzden Mazul Kemer, bir yapının tarihinin yeni araştırmalarla nasıl değişebileceğinin de güzel bir örneği: uzun süre Bizans\'tan kaldığı düşünülen kemerin, büyük olasılıkla Fatih Sultan Mehmed döneminden kalma bir Osmanlı eseri olduğu düşünülüyor. Bugün çevresi yapılarla sarılı olsa da kemer derenin vadisinde hâlâ ayakta. Halkalı suyolunun izini sürmek isteyen biri için yolun başladığı yer burası; suyun şehre doğru yolculuğundaki ilk taş köprü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'The Byzantine Legacy: Mazulkemer Aqueduct',
+        'https://www.thebyzantinelegacy.com/mazul',
+      ),
+    ],
+  ),
+  'osm-w499944929': UzunHikaye(
+    metin:
+        'Ordu Caddesi\'nin kalabalığında, Laleli Camii\'nin köşesinde sekizgen, kubbeli bir türbe duruyor. İçinde iki padişah yatıyor: III. Mustafa ve oğlu III. Selim.\n\n'
+        'III. Mustafa, Laleli Külliyesi\'ni yaptıran padişahtır. Padişah 1774\'te ölünce külliyenin içindeki bu türbeye gömüldü. Oğlu ve sonraki padişah III. Selim de babasının yanına defnedildi. Türbede ayrıca III. Mustafa\'nın kızlarının mezarları olduğu anlatılır.\n\n'
+        'İçeride duvarları 16. yüzyıldan kalma İznik çinileri kaplar; bu çiniler başka bir yapıdan getirilip yeniden kullanılmıştır. Duvarların üst kısmını bir yazı kuşağı dolaşır. Cephedeki mermer pencere çerçeveleri 19. yüzyılın başında eklendi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Laleli Mosque',
+        'https://en.wikipedia.org/wiki/Laleli_Mosque',
+      ),
+    ],
+  ),
 };

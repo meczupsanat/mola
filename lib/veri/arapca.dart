@@ -800,6 +800,14 @@ const Map<String, String> arapcaOzetler = {
   'A small place in Bey Mahallesi making Antep-style lahmacun.':
       'مكان صغير في حي بيه يصنع اللحم بعجين على الطريقة العنتابية.',
   'Mesopotamian, Hittite and Arabian works in the building of Osman Hamdi Bey\'s School of Fine Arts.': 'أعمال من بلاد الرافدين والحيثيين وشبه الجزيرة العربية في مبنى مدرسة الفنون الجميلة التي أسسها عثمان حمدي بك.',
+  'A tower built by the Genoese in 1348, a museum since 2020.':
+      'برج بناه الجنويون عام 1348، وهو متحف منذ 2020.',
+  'An aqueduct finished by Mimar Sinan in 1563 that turns through 90 degrees.':
+      'قناة مياه أتمها المعمار سنان عام 1563 وتنعطف بزاوية 90 درجة.',
+  'The first aqueduct of the Halkalı water system, with two tiers and 20 arches.':
+      'أول قناة في شبكة مياه هالقالي، من طابقين وعشرين قوسًا.',
+  'The tomb of Mustafa III and his son Selim III beside the Laleli Mosque.':
+      'ضريح مصطفى الثالث وابنه سليم الثالث بجوار جامع لاله لي.',
   'An Orthodox church built in 1870 by Christians who came from Syria and Lebanon.':
       'كنيسة أرثوذكسية بناها عام 1870 مسيحيون قدموا من سوريا ولبنان.',
   'Mehmed the Conqueror\'s mosque; rebuilt under Mustafa III.':

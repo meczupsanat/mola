@@ -1320,7 +1320,7 @@ final List<Mekan> osmMekanlari = [
     ad: 'Galata Kulesi',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0256344, 28.974213),
-    ozet: '1348 yılından kalma bir kule. Mimarı: Köksal Anadol.',
+    ozet: '1348\'de Cenevizlilerin yaptığı, 2020\'den beri müze olan kule.',
     hikaye: '1348 yılından kalma bir kule. Mimarı: Köksal Anadol. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
@@ -5708,7 +5708,9 @@ final List<Mekan> osmMekanlari = [
     ad: 'III. Mustafa Türbesi',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0097502, 28.9559802),
-    ozet: 'Türbe.',
+    ozet:
+        'Laleli Camii\'nin yanında III. Mustafa ile oğlu III. Selim\'in '
+        'türbesi.',
     hikaye: 'Türbe. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
@@ -7554,7 +7556,7 @@ final List<Mekan> osmMekanlari = [
     ad: 'Mazul Kemer',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0708904, 28.8511326),
-    ozet: 'Su kemeri.',
+    ozet: 'Halkalı suyolunun ilk kemeri; iki katlı, 20 kemerli.',
     hikaye: 'Su kemeri. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
@@ -7586,7 +7588,7 @@ final List<Mekan> osmMekanlari = [
     ad: 'Eğri Kemer',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.1470915, 28.923246),
-    ozet: '1564 yılından kalma bir tarihî yapı. Mimarı: Mimar Sinan.',
+    ozet: 'Mimar Sinan\'ın 1563\'te bitirdiği, 90 derece dönen su kemeri.',
     hikaye: '1564 yılından kalma bir tarihî yapı. Mimarı: Mimar Sinan. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org)',
     puan: KulturPuani(

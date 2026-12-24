@@ -325,7 +325,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w23236783': MekanCevirisi(
-    ozet: 'A tower dating from 1348. Architect: Köksal Anadol.',
+    ozet: 'A tower built by the Genoese in 1348, a museum since 2020.',
     hikaye: 'A tower dating from 1348. Architect: Köksal Anadol. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w23261420': MekanCevirisi(
@@ -1393,7 +1393,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w499944929': MekanCevirisi(
-    ozet: 'Tomb.',
+    ozet: 'The tomb of Mustafa III and his son Selim III beside the Laleli Mosque.',
     hikaye: 'Tomb. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w508953834': MekanCevirisi(
@@ -1846,7 +1846,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w969480621': MekanCevirisi(
-    ozet: 'Aqueduct.',
+    ozet: 'The first aqueduct of the Halkalı water system, with two tiers and 20 arches.',
     hikaye: 'Aqueduct. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w970738382': MekanCevirisi(
@@ -1854,7 +1854,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Park. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w973029770': MekanCevirisi(
-    ozet: 'A historic building dating from 1564. Architect: Mimar Sinan.',
+    ozet: 'An aqueduct finished by Mimar Sinan in 1563 that turns through 90 degrees.',
     hikaye: 'A historic building dating from 1564. Architect: Mimar Sinan. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w984958429': MekanCevirisi(
