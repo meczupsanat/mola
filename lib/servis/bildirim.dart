@@ -68,6 +68,12 @@ const havaOnerisiYuku = 'hava-onerisi';
 /// Radar karşılamasına dokunulunca gelen yük.
 const radarYuku = 'radar';
 
+/// Birden çok sevilen yerin yakınına dönülünce gelen yük.
+const sevdiklerYuku = 'sevdikler';
+
+/// Şehirde hem gidecekler hem sevilenler varsa gelen yük.
+const sehirYuku = 'sehir-karsilama';
+
 /// Öneri bildirimine dokunulunca gelen yük.
 const oneriYuku = 'oneri';
 
@@ -346,7 +352,9 @@ class CihazBildirimci implements Bildirimci {
     if (!_hazir) return;
     try {
       await _eklenti.show(
-        id: yuk == radarYuku ? 9 : 10,
+        id: yuk == radarYuku || yuk == sevdiklerYuku || yuk == sehirYuku
+            ? 9
+            : 10,
         title: baslik,
         body: govde,
         notificationDetails: NotificationDetails(

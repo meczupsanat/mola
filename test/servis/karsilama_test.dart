@@ -72,4 +72,35 @@ void main() {
     expect(k.mudavim(buyukcekmece, [kale], simdi), isEmpty);
     expect(mudavimCumlesi(kale, 450), contains('Uzun zamandır uğramadın'));
   });
+
+  test('şehre gelince o şehirdeki sevilen yerler de bulunur', () async {
+    final k = Karsilama(depo: BellekKarsilamaDeposu());
+    await k.yukle();
+    final gidecek = k.sehreGelis(
+      gaziantep,
+      pilotMekanlar,
+      radar: const {},
+      ugranan: const {},
+      sevilen: {kale.id, bayazhan.id},
+    );
+    expect(gidecek, isEmpty);
+    expect(k.gelistekiSevilenler.map((m) => m.id).toSet(), {
+      kale.id,
+      bayazhan.id,
+    });
+    // Aynı şehirde kaldıkça tekrar bildirilmez.
+    k.sehreGelis(
+      gaziantep,
+      pilotMekanlar,
+      radar: const {},
+      ugranan: const {},
+      sevilen: {kale.id},
+    );
+    expect(k.gelistekiSevilenler, isEmpty);
+  });
+
+  test('sevilen yerlerin cümlesi adları ve kalanı sayar', () {
+    expect(sevdiklerCumlesi([kale, bayazhan]), contains(' ve '));
+    expect(sevdiklerCumlesi([kale, bayazhan, kale]), contains('1 yer daha'));
+  });
 }

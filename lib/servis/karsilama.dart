@@ -45,14 +45,21 @@ class Karsilama {
     _yuklendi = true;
   }
 
+  /// Son şehre gelişte o şehirdeki sevilen yerler.
+  List<Mekan> gelistekiSevilenler = const [];
+
   /// Şehre yeni gelindiyse radardaki (henüz uğranmamış) o şehrin yerleri.
   /// Aynı şehirde kaldıkça bir daha dönmez.
+  ///
+  /// Aynı gelişte o şehirdeki sevilen yerler [gelistekiSevilenler]'e yazılır.
   List<Mekan> sehreGelis(
     PilotBolge? sehir,
     List<Mekan> mekanlar, {
     required Set<String> radar,
     required Set<String> ugranan,
+    Set<String> sevilen = const {},
   }) {
+    gelistekiSevilenler = const [];
     if (!_yuklendi) return const [];
     final yeni = sehir?.id ?? '';
     final onceki = _sonSehir;
@@ -60,6 +67,10 @@ class Karsilama {
     _sonSehir = yeni;
     _kaydet();
     if (sehir == null) return const [];
+    gelistekiSevilenler = [
+      for (final m in mekanlar)
+        if (sevilen.contains(m.id) && sehir.iceriyorMu(m.konum)) m,
+    ];
     return [
       for (final m in mekanlar)
         if (radar.contains(m.id) &&
@@ -118,6 +129,22 @@ String radarCumlesi(String sehir, List<Mekan> yerler) {
               'bekliyor: $adlar.',
           '${yerler.length == 1 ? 'A place' : 'Places'} on your list ${yerler.length == 1 ? 'is' : 'are'} waiting for you: $adlar.',
         );
+}
+
+/// Birden çok sevilen yerin yakınına dönülünce bildirimin cümlesi.
+String sevdiklerCumlesi(List<Mekan> yerler) {
+  final adlar = yerler.take(2).map((m) => m.ad).toList();
+  final kalan = yerler.length - 2;
+  if (kalan > 0) {
+    return dil(
+      '${adlar.join(', ')} ve $kalan yer daha seni bekliyor.',
+      '${adlar.join(', ')} and ${sayili(kalan, 'more place')} are waiting for you.',
+    );
+  }
+  return dil(
+    '${adlar.join(' ve ')} seni bekliyor.',
+    '${adlar.join(' and ')} are waiting for you.',
+  );
 }
 
 /// Müdavim hatırlatıcısının cümlesi.

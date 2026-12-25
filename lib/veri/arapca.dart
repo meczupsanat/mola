@@ -465,6 +465,14 @@ const Map<String, String> arapcaMetinler = {
   'açılış saatleri': 'ساعات العمل',
   'ücret': 'الرسوم',
   'erişim': 'إمكانية الوصول',
+  'Bu şehirde sevdiğin yerler var': 'في هذه المدينة أماكن تحبها',
+  'Bu şehri sana sevdiren yerler': 'أماكن جعلتك تحب هذه المدينة',
+  'Sevdiklerin listesindeki yerler bu şehirde.':
+      'أماكن من مفضلتك موجودة في هذه المدينة.',
+  'Bu şehirde sevdiğin ve gitmek istediğin yerler var':
+      'في هذه المدينة أماكن تحبها وأماكن تريد زيارتها',
+  'Önce gideceklerin, sonra sevdiklerin.':
+      'أولًا الأماكن التي تريد زيارتها، ثم الأماكن التي تحبها.',
   'Konumun ve verilerin nereye gider': 'إلى أين يذهب موقعك وبياناتك',
   'Konumun telefonda işlenir': 'يُعالَج موقعك على الهاتف',
   'MOLA nedir?': 'ما هو MOLA؟',
@@ -643,6 +651,10 @@ const Map<String, String> arapcaSablonlar = {
   'yaklaşık {0} dk gezilir': 'تستغرق زيارته نحو {0} دقيقة',
   'Listendeki {0} ve {1} yer daha seni bekliyor.':
       '{0} و{1} أماكن أخرى من قائمتك تنتظرك.',
+  'Gitmek istediğin {0} yer, sevdiğin {1} yer seni bekliyor.':
+      '{0} أماكن تريد زيارتها و{1} أماكن تحبها بانتظارك.',
+  '{0} ve {1} yer daha seni bekliyor.': '{0} و{1} أماكن أخرى تنتظرك.',
+  '{0} seni bekliyor.': '{0} بانتظارك.',
   'Uzun zamandır uğramadın. {0} {1} ötende.':
       'لم تزره منذ مدة طويلة. {0} على بعد {1} منك.',
   'MOLA {0}/10': 'MOLA {0}/10',

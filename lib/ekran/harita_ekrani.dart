@@ -391,6 +391,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   late final Karsilama _karsilama = widget.karsilama ?? Karsilama();
   (PilotBolge, List<Mekan>)? _radarKarsilama;
 
+  /// Şehre gelince o şehirdeki sevilen yerler.
+  (PilotBolge, List<Mekan>)? _sevdiklerKarsilama;
+
   DateTime _simdi() => (widget.saat ?? DateTime.now)();
 
   LatLng? get _konum => _konumKontrol.konum;
@@ -837,27 +840,66 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (!mounted) return;
     final l = widget.listelerim;
     final sehir = bolgeBul(_bolgeler, k);
-    final radardakiler = _karsilama.sehreGelis(
+    final gidecekler = _karsilama.sehreGelis(
       sehir,
       widget.mekanlar,
       radar: l.radar,
       ugranan: l.ugrananlar,
+      sevilen: {
+        for (final id in l.favoriler)
+          if (!l.istenmiyorMu(id)) id,
+      },
     );
-    if (sehir != null && radardakiler.isNotEmpty) {
-      _radarKarsilama = (sehir, radardakiler);
-      final baslik = dil(
-        'Bu şehirde gitmek istediğin yerler var',
-        'There are places you want to visit in this city',
-      );
-      final govde = radarCumlesi(sehir.ad, radardakiler);
+    final sevilenler = _karsilama.gelistekiSevilenler;
+    // Şehre gelince tek bildirim: gidecekler, sevilenler ya da ikisi birden.
+    if (sehir != null && (gidecekler.isNotEmpty || sevilenler.isNotEmpty)) {
+      _radarKarsilama = (sehir, gidecekler);
+      _sevdiklerKarsilama = (sehir, sevilenler);
+      final String baslik;
+      final String govde;
+      final String yuk;
+      final VoidCallback ac;
+      if (gidecekler.isNotEmpty && sevilenler.isNotEmpty) {
+        baslik = dil(
+          'Bu şehirde sevdiğin ve gitmek istediğin yerler var',
+          'There are places you love and places you want to visit in this city',
+        );
+        govde = dil(
+          'Gitmek istediğin ${gidecekler.length} yer, sevdiğin '
+              '${sevilenler.length} yer seni bekliyor.',
+          '${sayili(gidecekler.length, 'place')} you want to visit and '
+              '${sayili(sevilenler.length, 'place')} you love are waiting for you.',
+        );
+        yuk = sehirYuku;
+        ac = _sehirListesiGoster;
+      } else if (gidecekler.isNotEmpty) {
+        baslik = dil(
+          'Bu şehirde gitmek istediğin yerler var',
+          'There are places you want to visit in this city',
+        );
+        govde = radarCumlesi(sehir.ad, gidecekler);
+        yuk = radarYuku;
+        ac = _radarListesiGoster;
+      } else {
+        baslik = dil(
+          'Bu şehirde sevdiğin yerler var',
+          'There are places you love in this city',
+        );
+        govde = sevdiklerCumlesi(sevilenler);
+        yuk = sevdiklerYuku;
+        ac = _sevdiklerListesiGoster;
+      }
       _haberVer(
         anahtar: 'radar-karsilama',
         baslik: baslik,
         govde: govde,
-        yuk: radarYuku,
+        yuk: yuk,
         eylem: dil('Göster', 'Show'),
-        ac: _radarListesiGoster,
+        ac: ac,
       );
+      // Şehre geliş haberi verildiyse aynı anda bir de "eski dost" haberi
+      // gelmesin.
+      return;
     }
     final favoriler = [
       for (final m in widget.mekanlar)
@@ -1693,6 +1735,49 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  /// Aylar sonra yakınına dönülen sevilen yerlerin listesi.
+  void _sevdiklerListesiGoster() {
+    final r = _sevdiklerKarsilama;
+    final capa = _konum ?? _merkez;
+    if (r == null || capa == null) return;
+    _yerListesiGoster(
+      kok: 'sevdikler',
+      baslik: dil(
+        'Bu şehri sana sevdiren yerler',
+        'The places that make you love this city',
+      ),
+      alt: dil(
+        'Sevdiklerin listesindeki yerler bu şehirde.',
+        'Places from your loved list are in this city.',
+      ),
+      liste: r.$2,
+      capa: capa,
+    );
+  }
+
+  /// Şehirde hem gidecekler hem sevilenler varsa ikisi bir listede.
+  void _sehirListesiGoster() {
+    final g = _radarKarsilama;
+    final s = _sevdiklerKarsilama;
+    final capa = _konum ?? _merkez;
+    if (g == null || s == null || capa == null) return;
+    _yerListesiGoster(
+      kok: 'sehir-karsilama',
+      baslik: dilAyari.value == Dil.ar
+          ? 'ما يجذبك إلى ${g.$1.ad}'
+          : dil(
+              'Seni ${yonelmeEki(g.$1.ad)} çeken yerler',
+              'What draws you to ${g.$1.ad}',
+            ),
+      alt: dil(
+        'Önce gideceklerin, sonra sevdiklerin.',
+        'First the places you want to visit, then the places you love.',
+      ),
+      liste: [...g.$2, ...s.$2],
+      capa: capa,
+    );
+  }
+
   /// Favorilerim ve Radarım: kaydedilen yerler, yakından uzağa.
   void _listelerimiGoster() {
     molaPaneliAc<void>(
@@ -2178,6 +2263,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     if (mekanId == radarYuku) {
       _radarListesiGoster();
+      return;
+    }
+    if (mekanId == sevdiklerYuku) {
+      _sevdiklerListesiGoster();
+      return;
+    }
+    if (mekanId == sehirYuku) {
+      _sehirListesiGoster();
       return;
     }
     if (mekanId == havaNotuYuku) {
