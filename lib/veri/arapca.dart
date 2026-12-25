@@ -601,10 +601,42 @@ const Map<String, String> arapcaMetinler = {
   'Gezgin': 'مسافر',
   'Kâşif': 'مستكشف',
   'Şehir bilgesi': 'حكيم المدينة',
+  'Öneri kutusu': 'صندوق الاقتراحات',
+  'MOLA için öner, önerileri oyla': 'اقترح لـ MOLA وصوّت على الاقتراحات',
+  'Öneri kutusu: MOLA için öner, oyla': 'صندوق الاقتراحات: اقترح وصوّت',
+  'Öner': 'اقترح',
+  'Oylamada': 'قيد التصويت',
+  'Sonuçlananlar': 'المحسومة',
+  'Ne önerirsin?': 'ماذا تقترح؟',
+  'Kısaca önerin': 'اقتراحك باختصار',
+  'Bunu mu demek istedin?': 'هل تقصد أحد هذه؟',
+  'Evet de': 'صوّت بنعم',
+  'Biraz anlat (isteğe bağlı)': 'احكِ قليلًا (اختياري)',
+  'Oylamaya aç': 'افتح للتصويت',
+  'Önerin 30 günlük oylamaya açıldı.': 'فُتح اقتراحك للتصويت لمدة 30 يومًا.',
+  'Henüz öneri yok. İlk öneriyi sen yap.':
+      'لا توجد اقتراحات بعد. كن أول من يقترح.',
+  'Geçti, MOLA ekibi değerlendiriyor': 'نجح، وفريق MOLA يدرسه',
+  'Geçmedi': 'لم ينجح',
+  'Yapılıyor': 'قيد التنفيذ',
+  'Yapıldı': 'تم',
+  'Yapılmayacak': 'لن يُنفَّذ',
+  '30 günde en çok 3 öneri açabilirsin.':
+      'يمكنك فتح 3 اقتراحات كحد أقصى خلال 30 يومًا.',
+  'Öneride uygunsuz bir söz var.': 'في الاقتراح كلمة غير لائقة.',
+  'Öneri gönderilemedi.': 'تعذّر إرسال الاقتراح.',
+  'Oy gönderilemedi.': 'تعذّر إرسال الصوت.',
+  'MOLA ile ilgili ne istersen öner. Önerin 30 gün oylanır; oy verenlerin üçte ikisi "evet" der ve yeterli oy gelirse MOLA ekibi değerlendirir.': 'اقترح أي شيء يخص MOLA. يُصوَّت على اقتراحك 30 يومًا؛ وإذا قال ثلثا المصوّتين نعم وكانت الأصوات كافية يدرسه فريق MOLA.',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '{0} oy · en az {1} gerekli · {2} gün kaldı':
+      '{0} صوت · المطلوب {1} على الأقل · بقي {2} يوم',
+  'Evet · {0}': 'نعم · {0}',
+  'Hayır · {0}': 'لا · {0}',
+  'Senin önerin · {0} evet, {1} hayır': 'اقتراحك · {0} نعم، {1} لا',
+  'MOLA ekibi: {0}': 'فريق MOLA: {0}',
   '{0} · {1} onaylı katkı. {2} olmana {3} katkı kaldı.':
       '{0} · {1} مساهمة معتمدة. بقي {3} لتصبح {2}.',
   '{0} · {1} onaylı katkı. Yerel anlatım doğrulaman iki kişi sayılır.':

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/katki.dart';
 import '../model/odul.dart';
+import '../model/oneri.dart';
 import '../model/paylasilan_rota.dart';
 import '../model/sehir_sarkisi.dart';
 import '../model/yerel_yer.dart';
@@ -595,6 +596,31 @@ class Sunucu {
 
   Future<void> sesKarar(int id, bool onay) async {
     await _rpc('ses_karar', {'p_id': id, 'p_onay': onay});
+  }
+
+  /// Öneri kutusu: oylamadakiler önce, sonra sonuçlananlar.
+  Future<List<Oneri>> oneriKutusu() async {
+    final c = await _rpc('oneri_kutusu', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        Oneri.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  /// Yeni öneri yazar ve 30 günlük oylamaya açar.
+  Future<int> oneriYaz(String baslik, String aciklama) async => ((await _rpc(
+    'oneri_yaz',
+    {'p_baslik': baslik, 'p_aciklama': aciklama},
+  )) as num).toInt();
+
+  /// Öneriye oy: 1 evet, -1 hayır, 0 oyu geri al.
+  Future<void> oneriKutusuOyla(int id, int deger) async {
+    await _rpc('oneri_kutusu_oyla', {'p_id': id, 'p_deger': deger});
+  }
+
+  /// Yönetici kararı: yapiliyor, yapildi, yapilmayacak ya da gizli.
+  Future<void> oneriKarar(int id, String durum, String not) async {
+    await _rpc('oneri_karar', {'p_id': id, 'p_durum': durum, 'p_not': not});
   }
 
   /// Bu hesabın onaylı katkı sayısı (reddedilenler düşülmüş); unvan buradan.

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'tesekkur.dart';
 
 import '../dil.dart';
+import '../model/oneri.dart';
 import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
@@ -83,13 +84,57 @@ class _OnayEkraniState extends State<OnayEkrani> {
       .onayBekleyenSesler();
   late Future<List<SehirSarkisi>> _sarkilar = widget.sunucu
       .onayBekleyenSarkilar();
+  late Future<List<Oneri>> _oneriler = _gecenOneriler();
+
+  Future<List<Oneri>> _gecenOneriler() async => [
+    for (final o in await widget.sunucu.oneriKutusu())
+      if (o.durum == 'gecti' || o.durum == 'yapiliyor') o,
+  ];
 
   void _yenile() => setState(() {
     _liste = widget.sunucu.onayBekleyenFotograflar();
     _yerler = widget.sunucu.onayBekleyenYerelYerler();
     _sesler = widget.sunucu.onayBekleyenSesler();
     _sarkilar = widget.sunucu.onayBekleyenSarkilar();
+    _oneriler = _gecenOneriler();
   });
+
+  Future<void> _karar(Oneri o, String durum) async {
+    final not = TextEditingController();
+    final tamam = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(o.baslik),
+        content: TextField(
+          controller: not,
+          maxLength: 300,
+          decoration: InputDecoration(
+            labelText: dil(
+              'Kullanıcılara not (isteğe bağlı)',
+              'Note to users (optional)',
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(dil('Vazgeç', 'Cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(dil('Kaydet', 'Save')),
+          ),
+        ],
+      ),
+    );
+    final metin = not.text;
+    not.dispose();
+    if (tamam != true) return;
+    try {
+      await widget.sunucu.oneriKarar(o.id, durum, metin);
+    } catch (_) {}
+    _yenile();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -200,6 +245,66 @@ class _OnayEkraniState extends State<OnayEkrani> {
                       sarki: x,
                       sunucu: widget.sunucu,
                       bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          Text(
+            dil('Geçen öneriler', 'Passed suggestions'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<Oneri>>(
+            future: _oneriler,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final l = s.data ?? const <Oneri>[];
+              if (s.hasError || l.isEmpty) {
+                return Text(
+                  dil(
+                    'Karar bekleyen öneri yok.',
+                    'No suggestions waiting for a decision.',
+                  ),
+                );
+              }
+              return Column(
+                children: [
+                  for (final o in l)
+                    ListTile(
+                      key: ValueKey('onay-oneri-${o.id}'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(o.baslik),
+                      subtitle: Text(
+                        '${dil(o.durumAdi.$1, o.durumAdi.$2)} · '
+                        '${o.evet}/${o.toplam}',
+                      ),
+                      trailing: PopupMenuButton<String>(
+                        onSelected: (d) => _karar(o, d),
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'yapiliyor',
+                            child: Text(dil('Yapılıyor', 'In progress')),
+                          ),
+                          PopupMenuItem(
+                            value: 'yapildi',
+                            child: Text(dil('Yapıldı', 'Done')),
+                          ),
+                          PopupMenuItem(
+                            value: 'yapilmayacak',
+                            child: Text(
+                              dil('Yapılmayacak', 'Will not be done'),
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: 'gizli',
+                            child: Text(dil('Gizle', 'Hide')),
+                          ),
+                        ],
+                      ),
                     ),
                 ],
               );

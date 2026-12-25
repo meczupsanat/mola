@@ -27,6 +27,7 @@ import 'package:latlong2/latlong.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'oneri_kutusu.dart';
 import 'muhur.dart';
 import 'yerel_anlatimlar.dart';
 import 'sehir_sarkisi.dart';
@@ -184,6 +185,20 @@ class SehirEkrani extends StatelessWidget {
                   ),
                   style: yazi.bodyLarge,
                 ),
+                if (sunucu case final s?) ...[
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    key: const ValueKey('paylasim-oneri-kutusu'),
+                    onPressed: () => oneriKutusuAc(context, s),
+                    icon: const Icon(Icons.lightbulb_outline),
+                    label: Text(
+                      dil(
+                        'Öneri kutusu: MOLA için öner, oyla',
+                        'Suggestion box: suggest and vote',
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
               ] else ...[
                 Text(

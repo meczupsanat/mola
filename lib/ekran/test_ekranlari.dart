@@ -13,6 +13,7 @@ import 'bildirim_fotograflari.dart';
 import 'kvkk.dart';
 import '../dil.dart';
 import 'panel.dart';
+import 'oneri_kutusu.dart';
 import 'oneri_oylama.dart';
 import 'onay_ekrani.dart';
 import '../servis/sunucu.dart';
@@ -447,6 +448,23 @@ Future<void> menuAc(
                           OneriOylamaEkrani(sunucu: sunucu, konum: k),
                     ),
                   );
+                },
+              ),
+            if (uygulamaSunucusu case final sunucu?)
+              ListTile(
+                key: const ValueKey('menu-oneri-kutusu'),
+                leading: const Icon(Icons.lightbulb_outline),
+                title: Text(dil('Öneri kutusu', 'Suggestion box')),
+                subtitle: Text(
+                  dil(
+                    'MOLA için öner, önerileri oyla',
+                    'Suggest for MOLA, vote on suggestions',
+                  ),
+                ),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  isaretle();
+                  oneriKutusuAc(context, sunucu);
                 },
               ),
             ListTile(

@@ -477,4 +477,4 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ○ 5. Birlikte yürüyüş
 - ○ 6. Yılın MOLA'sı
 - ✓ Paylaşılan rotalarda başı ve sonu 200 m kırpılsın: gerek kalmadı, paylaşılan rota yalnız MOLA yerlerinin listesi, kimsenin yürüdüğü iz ya da konumu gitmiyor.
-- ○ 7. Öneri kutusu: kullanıcı kendi önerisini oylamaya açar, oylama 30 gün; geçmesi için oy verenlerin üçte ikisi evet ve en az 50 oy ya da son 30 günün aktif kullanıcılarının %10'u (hangisi büyükse). Geçen öneri MOLA ekibinin değerlendirmesine gelir. Ad ve logo da önerilebilir ama bu ayrıca duyurulmaz.
+- ✓ 7. Öneri kutusu (menüde ve paylaşımlarda; geçenlere karar onay ekranında): kullanıcı kendi önerisini oylamaya açar, oylama 30 gün; geçmesi için oy verenlerin üçte ikisi evet ve en az 50 oy ya da son 30 günün aktif kullanıcılarının %10'u (hangisi büyükse). Geçen öneri MOLA ekibinin değerlendirmesine gelir. Ad ve logo da önerilebilir ama bu ayrıca duyurulmaz.
