@@ -1,3 +1,5 @@
+import '../dil.dart';
+
 /// Kullanıcının bir katkısı ve durumu ("Katkılarım").
 class Katki {
   const Katki({
@@ -41,5 +43,33 @@ class Katki {
     'sarki' => ('Şarkı', 'Song'),
     'rota' => ('Rota', 'Route'),
     _ => (tur, tur),
+  };
+}
+
+/// Şehir bilgeleri (25 Aralık 2026): onaylı katkıyla unvan. Rozet yok.
+enum Unvan {
+  gezgin(0, 'Gezgin', 'Traveller'),
+  kasif(5, 'Kâşif', 'Explorer'),
+  bilge(20, 'Şehir bilgesi', 'City sage');
+
+  const Unvan(this.esik, this._ad, this._adEn);
+
+  /// Bu unvan için gereken onaylı katkı sayısı.
+  final int esik;
+  final String _ad;
+  final String _adEn;
+  String get ad => dil(_ad, _adEn);
+
+  static Unvan icin(int onayli) => onayli >= bilge.esik
+      ? bilge
+      : onayli >= kasif.esik
+      ? kasif
+      : gezgin;
+
+  /// Bir sonraki unvan; en üstteyse null.
+  Unvan? get sonraki => switch (this) {
+    gezgin => kasif,
+    kasif => bilge,
+    bilge => null,
   };
 }

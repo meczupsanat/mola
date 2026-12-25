@@ -598,10 +598,17 @@ const Map<String, String> arapcaMetinler = {
   'Sahneler': 'المسارح',
   'Zanaat atölyeleri': 'ورش الحرف',
   'Lezzet durakları': 'محطات المذاق',
+  'Gezgin': 'مسافر',
+  'Kâşif': 'مستكشف',
+  'Şehir bilgesi': 'حكيم المدينة',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '{0} · {1} onaylı katkı. {2} olmana {3} katkı kaldı.':
+      '{0} · {1} مساهمة معتمدة. بقي {3} لتصبح {2}.',
+  '{0} · {1} onaylı katkı. Yerel anlatım doğrulaman iki kişi sayılır.':
+      '{0} · {1} مساهمة معتمدة. تأكيدك للحكايات المحلية يُحسب مرتين.',
   '{0} set tamamlandı. Uğradığın her yer bir damga.':
       'اكتملت {0} مجموعات. كل مكان تزوره ختم.',
   '{0} setin hepsini gör': 'اعرض كل المجموعات ({0})',

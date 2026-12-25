@@ -111,6 +111,10 @@ class _KatkilarimState extends State<Katkilarim> {
   late final Future<List<Katki>> _liste = widget.sunucu.katkilarim().catchError(
     (Object _) => const <Katki>[],
   );
+  late final Future<int?> _onayli = widget.sunucu
+      .onayliKatkim()
+      .then<int?>((v) => v)
+      .catchError((Object _) => null);
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +133,31 @@ class _KatkilarimState extends State<Katkilarim> {
                 Text(
                   dil('Katkılarım', 'My contributions'),
                   style: yazi.titleMedium,
+                ),
+                FutureBuilder<int?>(
+                  future: _onayli,
+                  builder: (context, o) {
+                    final n = o.data;
+                    if (n == null) return const SizedBox.shrink();
+                    final u = Unvan.icin(n);
+                    final s = u.sonraki;
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        s == null
+                            ? dil(
+                                '${u.ad} · $n onaylı katkı. Yerel anlatım doğrulaman iki kişi sayılır.',
+                                '${u.ad} · $n approved contributions. Your local story confirmations count double.',
+                              )
+                            : dil(
+                                '${u.ad} · $n onaylı katkı. ${s.ad} olmana ${s.esik - n} katkı kaldı.',
+                                '${u.ad} · $n approved contributions. ${s.esik - n} more to become ${s.ad}.',
+                              ),
+                        key: const ValueKey('unvan'),
+                        style: yazi.bodySmall?.copyWith(color: MolaRenk.altin),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 8),
                 if (s.connectionState == ConnectionState.done && l.isEmpty) ...[

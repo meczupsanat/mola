@@ -16,4 +16,14 @@ void main() {
       'İnceleniyor',
     );
   });
+
+  test('onaylı katkıyla unvan: 5 kâşif, 20 şehir bilgesi', () {
+    expect(Unvan.icin(0), Unvan.gezgin);
+    expect(Unvan.icin(4), Unvan.gezgin);
+    expect(Unvan.icin(5), Unvan.kasif);
+    expect(Unvan.icin(19), Unvan.kasif);
+    expect(Unvan.icin(20), Unvan.bilge);
+    expect(Unvan.gezgin.sonraki, Unvan.kasif);
+    expect(Unvan.bilge.sonraki, isNull);
+  });
 }

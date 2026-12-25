@@ -597,6 +597,10 @@ class Sunucu {
     await _rpc('ses_karar', {'p_id': id, 'p_onay': onay});
   }
 
+  /// Bu hesabın onaylı katkı sayısı (reddedilenler düşülmüş); unvan buradan.
+  Future<int> onayliKatkim() async =>
+      ((await _rpc('onayli_katkim', const {})) as num?)?.toInt() ?? 0;
+
   /// Kullanıcının kendi katkıları ve durumları.
   Future<List<Katki>> katkilarim() async {
     final c = await _rpc('katkilarim', const {});

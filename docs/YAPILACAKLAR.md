@@ -473,7 +473,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ 1. Teşekkür: rotalara, onaylı fotoğraflara ve yerel anlatıcı seslerine; paylaşana uygulama açılınca tek haber. Sıralama yok.
 - ✓ 2. Ayın kapağı: geçen ayın en çok teşekkür alan fotoğrafı yerin üst fotoğrafı olur, sahibine 100 puan; fotoğraflara yalnız uğrayanlar teşekkür eder.
 - ✓ 3. Şehir damga defteri: şehir sayfasında, konulara göre setler (hanlar, camiler, müzeler...), kalabalık set 10 damgayla biter, paylaşılabilir. Set ödülü MOLA dostu işletmeler gelince açılacak.
-- ○ 4. Şehir bilgeleri
+- ✓ 4. Şehir bilgeleri: onaylı katkıyla unvan (Gezgin, 5 Kâşif, 20 Şehir bilgesi), reddedilen düşer; bilgenin yerel anlatım doğrulaması iki kişi sayılır. Unvan Katkılarım kutusunda.
 - ○ 5. Birlikte yürüyüş
 - ○ 6. Yılın MOLA'sı
 - ○ Paylaşılan rotalarda başı ve sonu 200 m kırpılsın
