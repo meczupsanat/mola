@@ -701,10 +701,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
         'circle-emissive-strength': 1,
       },
     });
+    final pinler = simgeler(_pinKatmani, _pinKaynagi);
     await katman({
-      ...simgeler(_pinKatmani, _pinKaynagi),
+      ...pinler,
+      // Grup adının açık rengi ve koyu halesi de korunur; yalnız opaklık
+      // eklenir (önceden bütün boya değişip yazı siyah kalıyordu).
       'paint': {
-        'icon-emissive-strength': 1,
+        ...(pinler['paint']! as Map<String, Object>),
         'icon-opacity': ['get', 'opaklik'],
       },
     });

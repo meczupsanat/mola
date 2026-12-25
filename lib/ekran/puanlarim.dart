@@ -98,14 +98,17 @@ class PuanlarimSayfasi extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Text(
-                        dil(
-                          'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
-                          'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
+                    // Dar telefonda taşmasın: yazı alt satıra geçer.
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          dil(
+                            'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
+                            'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
+                          ),
+                          style: const TextStyle(color: MolaRenk.metinIkincil),
                         ),
-                        style: const TextStyle(color: MolaRenk.metinIkincil),
                       ),
                     ),
                   ],
@@ -646,13 +649,18 @@ class _TestOdulleriState extends State<_TestOdulleri> {
                   style: yazi.titleMedium,
                 ),
               ),
-              if (b != null)
-                Text(
-                  dil('$b puan harcanabilir', '$b points to spend'),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
             ],
           ),
+          // Dar telefonda başlığı sıkıştırmasın: bakiye kendi satırında.
+          if (b != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                dil('$b puan harcanabilir', '$b points to spend'),
+                key: const ValueKey('odul-bakiye'),
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
           const SizedBox(height: 4),
           Text(
             dil(

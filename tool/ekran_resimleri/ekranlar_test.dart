@@ -35,7 +35,8 @@ Future<void> _resim(WidgetTester t, String ad) async {
 
 void main() {
   setUpAll(() async {
-    final m = '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}'
+    final m =
+        '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}'
         '/bin/cache/artifacts/material_fonts';
     await _font('MaterialIcons', ['$m/MaterialIcons-Regular.otf']);
     await _font('Roboto', ['$m/Roboto-Regular.ttf', '$m/Roboto-Medium.ttf']);

@@ -1285,7 +1285,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       widget.hizmetler,
       merkez: merkez,
       // Çit 50 metre olsa da en yakın tuvalet ya da durak bulunabilsin.
-      yaricapMetre: math.max(_etkinYaricap ?? 5000, 2000),
+      // Şarj noktaları seyrek: şarj seçilince şehrin hepsi görünür.
+      yaricapMetre: _kategori.hizmet == HizmetTuru.sarj
+          ? 60000
+          : math.max(_etkinYaricap ?? 5000, 2000),
       yakinlik: _yakinlik,
       secili: _kategori.hizmet,
       rota: _rota.hedef == null ? const [] : rotaCizgisi,
@@ -3697,6 +3700,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             onChanged: _aramaDegisti,
                             style: const TextStyle(color: MolaRenk.metin),
                             decoration: InputDecoration(
+                              // İnce arama çubuğu (Müslüm, 25 Aralık).
+                              isDense: true,
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 10,
+                              ),
+                              prefixIconConstraints: const BoxConstraints(
+                                minWidth: 38,
+                                minHeight: 36,
+                              ),
+                              suffixIconConstraints: const BoxConstraints(
+                                minWidth: 38,
+                                minHeight: 36,
+                              ),
                               hintText: widget.yolServisi == null
                                   ? dil('Bir yer ara', 'Search for a place')
                                   : dil(

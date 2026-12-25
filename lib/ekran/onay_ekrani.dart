@@ -707,7 +707,27 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
       future: _liste,
       builder: (context, s) {
         final l = s.data ?? const [];
-        if (l.isEmpty) return const SizedBox.shrink();
+        if (l.isEmpty) {
+          if (s.connectionState != ConnectionState.done) {
+            return const SizedBox.shrink();
+          }
+          return Padding(
+            key: const ValueKey('gezgin-fotografi-yok'),
+            padding: const EdgeInsets.only(top: 20),
+            child: Text(
+              dil(
+                'Henüz gezgin fotoğrafı yok. Yukarıdaki "Fotoğraf paylaş" ile '
+                    'ekleyebilirsin; onaylanınca burada görünür, en çok '
+                    'teşekkür alan gelecek ay bu yerin kapağı olur.',
+                'No traveller photos yet. Add one with "Share a photo" above; '
+                    'once approved it shows here, and the most-thanked photo '
+                    'becomes this place\'s cover next month.',
+              ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: MolaRenk.metinIkincil),
+            ),
+          );
+        }
         return Padding(
           padding: const EdgeInsets.only(top: 20),
           child: Column(

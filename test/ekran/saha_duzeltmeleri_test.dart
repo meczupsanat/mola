@@ -11,6 +11,7 @@ import 'package:mola/veri/pilot_mekanlar.dart';
 
 import 'varis_test.dart' show SahteHaritaDevri, BedestendenGecenYol, yer;
 import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
+import '../yardimci/ust_arayuz.dart';
 
 /// Kaleden yaklaşık 30 km uzak bir köy.
 const uzakKoy = LatLng(37.30, 37.38);
@@ -109,8 +110,7 @@ void main() {
     tester,
   ) async {
     await ac(tester, yer('gaziantep-kalesi').konum);
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await menuyuAc(tester);
     await tester.tap(find.byKey(const ValueKey('menu-hassasiyet')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('hassasiyet-sayfasi')), findsOneWidget);

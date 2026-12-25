@@ -141,6 +141,20 @@ Future<bool> geriBildirimAc(
               onPressed: () {
                 if (eksik && adAlani.text.trim().isEmpty) return;
                 if (fotolar.hazirlaniyor) return;
+                if (tur == GeriBildirimTuru.fotograf &&
+                    fotolar.fotolar.isEmpty) {
+                  ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        dil(
+                          'Önce en az bir fotoğraf ekle.',
+                          'Add at least one photo first.',
+                        ),
+                      ),
+                    ),
+                  );
+                  return;
+                }
                 if (!fotolar.gonderilebilir) {
                   ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
                     SnackBar(
@@ -246,6 +260,17 @@ class GeriBildirimBolumu extends StatelessWidget {
               ),
               icon: const Icon(Icons.edit_note, size: 18),
               label: Text(dil('Bilgi yanlış', 'Wrong info')),
+            ),
+            TextButton.icon(
+              key: const ValueKey('bildir-fotograf'),
+              onPressed: () => geriBildirimAc(
+                context,
+                testNotlari: testNotlari,
+                tur: GeriBildirimTuru.fotograf,
+                mekan: mekan,
+              ),
+              icon: const Icon(Icons.add_a_photo_outlined, size: 18),
+              label: Text(dil('Fotoğraf paylaş', 'Share a photo')),
             ),
           ],
         ),
@@ -355,366 +380,399 @@ Future<void> menuAc(
                 kadesAc();
               },
             ),
-            _MenuBasligi(dil('Keşif', 'Explore')),
-            if (sehirAc != null && sehirAdi != null)
-              ListTile(
-                key: const ValueKey('menu-sehir'),
-                leading: const Icon(Icons.location_city, color: MolaRenk.altin),
-                title: Text(sehirAdi),
-                subtitle: Text(
-                  dil(
-                    'Keşfin ve MOLA\'nın rotaları',
-                    'Your exploring and MOLA routes',
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  sehirAc();
-                },
-              ),
-            if (paylasimlarAc != null)
-              ListTile(
-                key: const ValueKey('menu-paylasimlar'),
-                leading: const Icon(Icons.forum_outlined),
-                title: Text(
-                  dil('Gezginlerin paylaşımları', 'Explorers\' shares'),
-                ),
-                subtitle: Text(
-                  dil(
-                    'Rotalar, yerel anlatımlar, şehrin şarkısı; oyla ve paylaş',
-                    'Routes, local stories, the city song; vote and share',
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  paylasimlarAc();
-                },
-              ),
-            if (havaAc != null)
-              ListTile(
-                key: const ValueKey('menu-hava'),
-                leading: const Icon(Icons.wb_sunny_outlined),
-                title: Text(dil('Bugünün havası', "Today's weather")),
-                subtitle: Text(
-                  dil(
-                    'Çıkmadan önce bilmen gerekenler',
-                    'What to know before you head out',
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  havaAc();
-                },
-              ),
-            if (gosterKartiAc != null)
-              ListTile(
-                key: const ValueKey('menu-goster'),
-                leading: const Icon(Icons.record_voice_over_outlined),
-                title: Text(dil('Göster kartı', 'Show card')),
-                subtitle: Text(
-                  dil(
-                    'Esnafa ya da görevliye göstereceğin hazır cümleler',
-                    'Ready sentences to show to staff or passers-by',
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  gosterKartiAc();
-                },
-              ),
-            if (uygulamaSunucusu case final sunucu?)
-              ListTile(
-                key: const ValueKey('menu-oylama'),
-                leading: const Icon(Icons.how_to_vote_outlined),
-                title: Text(dil('Yer önerilerini oyla', 'Vote on suggestions')),
-                subtitle: Text(
-                  dil(
-                    'Eksik yer bildirimlerinde önerilen yerler',
-                    'Places suggested in missing-place reports',
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  final k = bakilanNokta();
-                  if (k == null) return;
-                  molaSayfasiAc(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          OneriOylamaEkrani(sunucu: sunucu, konum: k),
+            MenuBolumu(
+              anahtar: 'kesif',
+              baslik: dil('Keşif', 'Explore'),
+              children: [
+                if (sehirAc != null && sehirAdi != null)
+                  ListTile(
+                    key: const ValueKey('menu-sehir'),
+                    leading: const Icon(
+                      Icons.location_city,
+                      color: MolaRenk.altin,
                     ),
-                  );
-                },
-              ),
-            if (uygulamaSunucusu case final sunucu?)
-              ListTile(
-                key: const ValueKey('menu-oneri-kutusu'),
-                leading: const Icon(Icons.lightbulb_outline),
-                title: Text(dil('Öneri kutusu', 'Suggestion box')),
-                subtitle: Text(
-                  dil(
-                    'MOLA için öner, önerileri oyla',
-                    'Suggest for MOLA, vote on suggestions',
+                    title: Text(sehirAdi),
+                    subtitle: Text(
+                      dil(
+                        'Keşfin ve MOLA\'nın rotaları',
+                        'Your exploring and MOLA routes',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      sehirAc();
+                    },
+                  ),
+                if (paylasimlarAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-paylasimlar'),
+                    leading: const Icon(Icons.forum_outlined),
+                    title: Text(
+                      dil('Gezginlerin paylaşımları', 'Explorers\' shares'),
+                    ),
+                    subtitle: Text(
+                      dil(
+                        'Rotalar, yerel anlatımlar, şehrin şarkısı; oyla ve paylaş',
+                        'Routes, local stories, the city song; vote and share',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      paylasimlarAc();
+                    },
+                  ),
+                if (havaAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-hava'),
+                    leading: const Icon(Icons.wb_sunny_outlined),
+                    title: Text(dil('Bugünün havası', "Today's weather")),
+                    subtitle: Text(
+                      dil(
+                        'Çıkmadan önce bilmen gerekenler',
+                        'What to know before you head out',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      havaAc();
+                    },
+                  ),
+                if (gosterKartiAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-goster'),
+                    leading: const Icon(Icons.record_voice_over_outlined),
+                    title: Text(dil('Göster kartı', 'Show card')),
+                    subtitle: Text(
+                      dil(
+                        'Esnafa ya da görevliye göstereceğin hazır cümleler',
+                        'Ready sentences to show to staff or passers-by',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      gosterKartiAc();
+                    },
+                  ),
+                if (uygulamaSunucusu case final sunucu?)
+                  ListTile(
+                    key: const ValueKey('menu-oylama'),
+                    leading: const Icon(Icons.how_to_vote_outlined),
+                    title: Text(
+                      dil('Yer önerilerini oyla', 'Vote on suggestions'),
+                    ),
+                    subtitle: Text(
+                      dil(
+                        'Eksik yer bildirimlerinde önerilen yerler',
+                        'Places suggested in missing-place reports',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      final k = bakilanNokta();
+                      if (k == null) return;
+                      molaSayfasiAc(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              OneriOylamaEkrani(sunucu: sunucu, konum: k),
+                        ),
+                      );
+                    },
+                  ),
+                if (uygulamaSunucusu case final sunucu?)
+                  ListTile(
+                    key: const ValueKey('menu-oneri-kutusu'),
+                    leading: const Icon(Icons.lightbulb_outline),
+                    title: Text(dil('Öneri kutusu', 'Suggestion box')),
+                    subtitle: Text(
+                      dil(
+                        'MOLA için öner, önerileri oyla',
+                        'Suggest for MOLA, vote on suggestions',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      oneriKutusuAc(context, sunucu);
+                    },
+                  ),
+                ListTile(
+                  key: const ValueKey('menu-eksik-yer'),
+                  leading: const Icon(Icons.add_location_alt_outlined),
+                  title: Text(
+                    dil('Eksik yer bildir', 'Report a missing place'),
+                  ),
+                  subtitle: Text(
+                    dil(
+                      'Haritada olması gereken bir yer',
+                      'A place that should be on the map',
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    if (eksikYerSec != null) {
+                      eksikYerSec();
+                      return;
+                    }
+                    geriBildirimAc(
+                      context,
+                      testNotlari: testNotlari,
+                      tur: GeriBildirimTuru.eksikYer,
+                      konum: bakilanNokta(),
+                    );
+                  },
+                ),
+              ],
+            ),
+            MenuBolumu(
+              anahtar: 'benim',
+              baslik: dil('Benim', 'Mine'),
+              children: [
+                if (puanlarAc != null)
+                  ListTile(
+                    key: const ValueKey('puanlarim'),
+                    leading: const Icon(
+                      Icons.stars_rounded,
+                      color: MolaRenk.altin,
+                    ),
+                    title: Text(dil('Puanlarım', 'My points')),
+                    subtitle: puan == null
+                        ? null
+                        : Text(
+                            dil('$puan puan', sayili(puan, 'point')),
+                            style: const TextStyle(
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      puanlarAc();
+                    },
+                  ),
+                if (listelerimAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-listelerim'),
+                    leading: const Icon(Icons.favorite_border),
+                    title: Text(
+                      dil(
+                        'Sevdiklerim ve Gideceklerim',
+                        'Favourites and places to go',
+                      ),
+                    ),
+                    subtitle: Text(
+                      dil('Kaydettiğin yerler', 'Places you saved'),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      listelerimAc();
+                    },
+                  ),
+                if (gizlenenlerAc != null && gizliSayisi > 0)
+                  ListTile(
+                    key: const ValueKey('gizlenenler'),
+                    leading: Badge.count(
+                      count: gizliSayisi,
+                      backgroundColor: MolaRenk.nar,
+                      textColor: MolaRenk.zemin,
+                      child: const Icon(Icons.visibility_off_outlined),
+                    ),
+                    title: Text(
+                      dil(
+                        'Gitmek istemediklerim',
+                        'Places I don\'t want to go',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      gizlenenlerAc();
+                    },
+                  ),
+                if (hassasiyetAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-hassasiyet'),
+                    leading: const Icon(Icons.no_food_outlined),
+                    title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
+                    subtitle: Text(
+                      dil(
+                        'Alerjenlerini seç, önerilerde dikkate alalım',
+                        'Pick your allergens so suggestions consider them',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      hassasiyetAc();
+                    },
+                  ),
+              ],
+            ),
+            MenuBolumu(
+              anahtar: 'ayarlar',
+              baslik: dil('Ayarlar', 'Settings'),
+              children: [
+                ListTile(
+                  key: const ValueKey('menu-dil'),
+                  leading: const Icon(Icons.translate),
+                  title: Text(dil('Dil', 'Language')),
+                  subtitle: Text(switch (dilAyari.value) {
+                    Dil.tr => 'Türkçe',
+                    Dil.en => 'English',
+                    Dil.ar => 'العربية',
+                  }),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _dilSec(context);
+                  },
+                ),
+                ValueListenableBuilder<bool>(
+                  valueListenable: muzekartAyari,
+                  builder: (_, kartVar, _) => SwitchListTile(
+                    key: const ValueKey('menu-muzekart'),
+                    secondary: const Icon(Icons.card_membership_outlined),
+                    title: Text(dil('Müzekart\'ım var', 'I have a Müzekart')),
+                    subtitle: Text(
+                      dil(
+                        'Geçtiği yerlerde ücretsiz girişi gösteririm',
+                        'I show free entry where it is accepted',
+                      ),
+                    ),
+                    value: kartVar,
+                    onChanged: (v) => muzekartAyari.sec(v),
                   ),
                 ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  oneriKutusuAc(context, sunucu);
-                },
-              ),
-            ListTile(
-              key: const ValueKey('menu-eksik-yer'),
-              leading: const Icon(Icons.add_location_alt_outlined),
-              title: Text(dil('Eksik yer bildir', 'Report a missing place')),
-              subtitle: Text(
-                dil(
-                  'Haritada olması gereken bir yer',
-                  'A place that should be on the map',
+                ValueListenableBuilder<bool>(
+                  valueListenable: haritaGorunumuAyari,
+                  builder: (_, mola, _) => SwitchListTile(
+                    key: const ValueKey('menu-harita-gorunumu'),
+                    secondary: const Icon(Icons.map_outlined),
+                    title: Text(
+                      dil(
+                        'MOLA harita görünümü (deneme)',
+                        'MOLA map style (trial)',
+                      ),
+                    ),
+                    subtitle: Text(
+                      dil(
+                        'OpenStreetMap ile çizilen kendi haritamız',
+                        'Our own map, drawn with OpenStreetMap',
+                      ),
+                    ),
+                    value: mola,
+                    onChanged: (v) => haritaGorunumuAyari.sec(v),
+                  ),
                 ),
-              ),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                if (eksikYerSec != null) {
-                  eksikYerSec();
-                  return;
-                }
-                geriBildirimAc(
-                  context,
-                  testNotlari: testNotlari,
-                  tur: GeriBildirimTuru.eksikYer,
-                  konum: bakilanNokta(),
-                );
-              },
-            ),
-            _MenuBasligi(dil('Benim', 'Mine')),
-            if (puanlarAc != null)
-              ListTile(
-                key: const ValueKey('puanlarim'),
-                leading: const Icon(Icons.stars_rounded, color: MolaRenk.altin),
-                title: Text(dil('Puanlarım', 'My points')),
-                subtitle: puan == null
-                    ? null
-                    : Text(
-                        dil('$puan puan', sayili(puan, 'point')),
-                        style: const TextStyle(
-                          fontFeatures: [FontFeature.tabularFigures()],
+                if (takipDegistir != null)
+                  ListTile(
+                    key: const ValueKey('menu-takip'),
+                    leading: Icon(
+                      takipDuraklatildi
+                          ? Icons.location_on_outlined
+                          : Icons.location_disabled_outlined,
+                    ),
+                    title: Text(
+                      takipDuraklatildi
+                          ? dil(
+                              'Konum takibini sürdür',
+                              'Resume location tracking',
+                            )
+                          : dil(
+                              'Konum takibini duraklat',
+                              'Pause location tracking',
+                            ),
+                    ),
+                    subtitle: Text(
+                      takipDuraklatildi
+                          ? dil(
+                              'Yakındaki yerleri yeniden haber veririm',
+                              'I will tell you about nearby places again',
+                            )
+                          : dil(
+                              'Pil korunur, bu sırada yakındaki yerleri haber veremem',
+                              'Saves battery; no nearby alerts meanwhile',
+                            ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      takipDegistir();
+                    },
+                  ),
+                ListTile(
+                  key: const ValueKey('menu-gizlilik'),
+                  leading: const Icon(Icons.lock_outline),
+                  title: Text(dil('Gizlilik', 'Privacy')),
+                  subtitle: Text(
+                    dil(
+                      'Konumun ve verilerin nereye gider',
+                      'Where your location and data go',
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    isaretle();
+                    molaSayfasiAc(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()),
+                    );
+                  },
+                ),
+                if (tanitimiAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-tanitim'),
+                    leading: const Icon(Icons.auto_stories_outlined),
+                    title: Text(dil('MOLA nedir?', 'What is MOLA?')),
+                    subtitle: Text(
+                      dil('Tanıtımı yeniden gör', 'See the intro again'),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      tanitimiAc();
+                    },
+                  ),
+                // Deneme döneminde herkese açık; yayında yalnız yöneticiye.
+                ListTile(
+                  key: const ValueKey('menu-test-notlari'),
+                  leading: const Icon(Icons.fact_check_outlined),
+                  title: Text(dil('Deneme notlarım', 'My test notes')),
+                  subtitle: Text(
+                    dil(
+                      'Bildirimlerin ve mola ölçümü',
+                      'Your reports and the break measurement',
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    isaretle();
+                    molaSayfasiAc(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => TestNotlariEkrani(
+                          testNotlari: testNotlari,
+                          paylas: paylas,
                         ),
                       ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  puanlarAc();
-                },
-              ),
-            if (listelerimAc != null)
-              ListTile(
-                key: const ValueKey('menu-listelerim'),
-                leading: const Icon(Icons.favorite_border),
-                title: Text(
-                  dil(
-                    'Sevdiklerim ve Gideceklerim',
-                    'Favourites and places to go',
+                    );
+                  },
+                ),
+                if (yonetici && onayAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-onay'),
+                    leading: const Icon(Icons.fact_check_outlined),
+                    title: Text(dil('Onay bekleyenler', 'Awaiting approval')),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      onayAc();
+                    },
                   ),
-                ),
-                subtitle: Text(dil('Kaydettiğin yerler', 'Places you saved')),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  listelerimAc();
-                },
-              ),
-            if (gizlenenlerAc != null && gizliSayisi > 0)
-              ListTile(
-                key: const ValueKey('gizlenenler'),
-                leading: Badge.count(
-                  count: gizliSayisi,
-                  backgroundColor: MolaRenk.nar,
-                  textColor: MolaRenk.zemin,
-                  child: const Icon(Icons.visibility_off_outlined),
-                ),
-                title: Text(
-                  dil('Gitmek istemediklerim', 'Places I don\'t want to go'),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  gizlenenlerAc();
-                },
-              ),
-            if (hassasiyetAc != null)
-              ListTile(
-                key: const ValueKey('menu-hassasiyet'),
-                leading: const Icon(Icons.no_food_outlined),
-                title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
-                subtitle: Text(
-                  dil(
-                    'Alerjenlerini seç, önerilerde dikkate alalım',
-                    'Pick your allergens so suggestions consider them',
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  hassasiyetAc();
-                },
-              ),
-            _MenuBasligi(dil('Ayarlar', 'Settings')),
-            ListTile(
-              key: const ValueKey('menu-dil'),
-              leading: const Icon(Icons.translate),
-              title: Text(dil('Dil', 'Language')),
-              subtitle: Text(switch (dilAyari.value) {
-                Dil.tr => 'Türkçe',
-                Dil.en => 'English',
-                Dil.ar => 'العربية',
-              }),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                _dilSec(context);
-              },
+              ],
             ),
-            ValueListenableBuilder<bool>(
-              valueListenable: muzekartAyari,
-              builder: (_, kartVar, _) => SwitchListTile(
-                key: const ValueKey('menu-muzekart'),
-                secondary: const Icon(Icons.card_membership_outlined),
-                title: Text(dil('Müzekart\'ım var', 'I have a Müzekart')),
-                subtitle: Text(
-                  dil(
-                    'Geçtiği yerlerde ücretsiz girişi gösteririm',
-                    'I show free entry where it is accepted',
-                  ),
-                ),
-                value: kartVar,
-                onChanged: (v) => muzekartAyari.sec(v),
-              ),
-            ),
-            ValueListenableBuilder<bool>(
-              valueListenable: haritaGorunumuAyari,
-              builder: (_, mola, _) => SwitchListTile(
-                key: const ValueKey('menu-harita-gorunumu'),
-                secondary: const Icon(Icons.map_outlined),
-                title: Text(
-                  dil(
-                    'MOLA harita görünümü (deneme)',
-                    'MOLA map style (trial)',
-                  ),
-                ),
-                subtitle: Text(
-                  dil(
-                    'OpenStreetMap ile çizilen kendi haritamız',
-                    'Our own map, drawn with OpenStreetMap',
-                  ),
-                ),
-                value: mola,
-                onChanged: (v) => haritaGorunumuAyari.sec(v),
-              ),
-            ),
-            if (takipDegistir != null)
-              ListTile(
-                key: const ValueKey('menu-takip'),
-                leading: Icon(
-                  takipDuraklatildi
-                      ? Icons.location_on_outlined
-                      : Icons.location_disabled_outlined,
-                ),
-                title: Text(
-                  takipDuraklatildi
-                      ? dil('Konum takibini sürdür', 'Resume location tracking')
-                      : dil(
-                          'Konum takibini duraklat',
-                          'Pause location tracking',
-                        ),
-                ),
-                subtitle: Text(
-                  takipDuraklatildi
-                      ? dil(
-                          'Yakındaki yerleri yeniden haber veririm',
-                          'I will tell you about nearby places again',
-                        )
-                      : dil(
-                          'Pil korunur, bu sırada yakındaki yerleri haber veremem',
-                          'Saves battery; no nearby alerts meanwhile',
-                        ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  takipDegistir();
-                },
-              ),
-            ListTile(
-              key: const ValueKey('menu-gizlilik'),
-              leading: const Icon(Icons.lock_outline),
-              title: Text(dil('Gizlilik', 'Privacy')),
-              subtitle: Text(
-                dil(
-                  'Konumun ve verilerin nereye gider',
-                  'Where your location and data go',
-                ),
-              ),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                isaretle();
-                molaSayfasiAc(
-                  context,
-                  MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()),
-                );
-              },
-            ),
-            if (tanitimiAc != null)
-              ListTile(
-                key: const ValueKey('menu-tanitim'),
-                leading: const Icon(Icons.auto_stories_outlined),
-                title: Text(dil('MOLA nedir?', 'What is MOLA?')),
-                subtitle: Text(
-                  dil('Tanıtımı yeniden gör', 'See the intro again'),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  tanitimiAc();
-                },
-              ),
-            // Deneme döneminde herkese açık; yayında yalnız yöneticiye.
-            ListTile(
-              key: const ValueKey('menu-test-notlari'),
-              leading: const Icon(Icons.fact_check_outlined),
-              title: Text(dil('Deneme notlarım', 'My test notes')),
-              subtitle: Text(
-                dil(
-                  'Bildirimlerin ve mola ölçümü',
-                  'Your reports and the break measurement',
-                ),
-              ),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                isaretle();
-                molaSayfasiAc(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => TestNotlariEkrani(
-                      testNotlari: testNotlari,
-                      paylas: paylas,
-                    ),
-                  ),
-                );
-              },
-            ),
-            if (yonetici && onayAc != null)
-              ListTile(
-                key: const ValueKey('menu-onay'),
-                leading: const Icon(Icons.fact_check_outlined),
-                title: Text(dil('Onay bekleyenler', 'Awaiting approval')),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  isaretle();
-                  onayAc();
-                },
-              ),
           ],
         ),
       ),
@@ -722,27 +780,116 @@ Future<void> menuAc(
   );
 }
 
-/// Menüdeki bölüm başlığı: Keşif, Benim, Ayarlar.
-class _MenuBasligi extends StatelessWidget {
-  const _MenuBasligi(this.yazi);
+/// Menüdeki bölüm: Keşif, Benim, Ayarlar. Başlığa dokununca içerik aşağı
+/// doğru kayarak açılır, yeniden dokununca kapanır. Açık bırakılan bölüm
+/// menü yeniden açılınca da açık gelir.
+class MenuBolumu extends StatefulWidget {
+  const MenuBolumu({
+    super.key,
+    required this.anahtar,
+    required this.baslik,
+    required this.children,
+  });
 
-  final String yazi;
+  final String anahtar;
+  final String baslik;
+  final List<Widget> children;
+
+  /// Bu oturumda açık bırakılan bölümler.
+  static final Set<String> acikBolumler = {};
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(
-          buyukHarf(yazi),
-          style: Theme.of(context).textTheme.labelMedium
-              ?.copyWith(color: MolaRenk.altin, letterSpacing: 1.2),
+  State<MenuBolumu> createState() => _MenuBolumuState();
+}
+
+class _MenuBolumuState extends State<MenuBolumu> {
+  late bool _acik = MenuBolumu.acikBolumler.contains(widget.anahtar);
+
+  void _degistir() {
+    setState(() => _acik = !_acik);
+    if (_acik) {
+      MenuBolumu.acikBolumler.add(widget.anahtar);
+    } else {
+      MenuBolumu.acikBolumler.remove(widget.anahtar);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final azHareket = MediaQuery.disableAnimationsOf(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 2),
+          child: Material(
+            color: _acik
+                ? MolaRenk.altin.withValues(alpha: 0.10)
+                : Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.45)),
+            ),
+            child: InkWell(
+              key: ValueKey('menu-bolum-${widget.anahtar}'),
+              borderRadius: BorderRadius.circular(14),
+              onTap: _degistir,
+              child: Semantics(
+                button: true,
+                expanded: _acik,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          buyukHarf(widget.baslik),
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                color: MolaRenk.altin,
+                                letterSpacing: 1.2,
+                              ),
+                        ),
+                      ),
+                      AnimatedRotation(
+                        turns: _acik ? 0.5 : 0,
+                        duration: azHareket
+                            ? Duration.zero
+                            : const Duration(milliseconds: 220),
+                        child: const Icon(
+                          Icons.expand_more,
+                          color: MolaRenk.altin,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+        ClipRect(
+          child: AnimatedSize(
+            duration: azHareket
+                ? Duration.zero
+                : const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: _acik
+                ? Column(
+                    key: ValueKey('menu-bolum-${widget.anahtar}-icerik'),
+                    mainAxisSize: MainAxisSize.min,
+                    children: widget.children,
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// KADES (Emniyet Genel Müdürlüğü'nün Kadın Destek Uygulaması): Android'de

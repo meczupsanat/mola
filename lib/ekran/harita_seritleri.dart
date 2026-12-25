@@ -34,20 +34,23 @@ class _UstSerit extends StatelessWidget {
               // Büyük yazıda satır taşmasın; ad ve işaret yine okunur.
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.3,
+                // Müslüm'ün isteğiyle ince: yalnız MOLA ve menü simgesi.
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const MolaAmblemi(boyut: 22),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.menu, size: 18, color: MolaRenk.metin),
-                      const SizedBox(width: 4),
-                      Text(
-                        dil('Menü', 'Menu'),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                    ],
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 11,
+                  ),
+                  child: Semantics(
+                    label: dil('Menü', 'Menu'),
+                    button: true,
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        MolaAmblemi(boyut: 20),
+                        SizedBox(width: 6),
+                        Icon(Icons.menu, size: 18, color: MolaRenk.metin),
+                      ],
+                    ),
                   ),
                 ),
               ),

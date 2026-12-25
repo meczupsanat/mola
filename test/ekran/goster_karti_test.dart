@@ -7,6 +7,7 @@ import 'package:mola/veri/ornek_mekanlar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'harita_ekrani_test.dart' show ac;
+import '../yardimci/ust_arayuz.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -36,8 +37,7 @@ void main() {
     tester,
   ) async {
     await ac(tester, gaziantepMerkez);
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await menuyuAc(tester);
     final giris = find.byKey(const ValueKey('menu-goster'));
     await tester.ensureVisible(giris);
     await tester.tap(giris);

@@ -184,7 +184,8 @@ String _tarih(DateTime t) =>
 enum GeriBildirimTuru {
   kulturelDegil('Bu yer kültürel değil', 'Not a cultural place'),
   bilgiYanlis('Bilgi yanlış', 'Information is wrong'),
-  eksikYer('Eksik yer', 'Missing place');
+  eksikYer('Eksik yer', 'Missing place'),
+  fotograf('Fotoğraf paylaş', 'Share a photo');
 
   const GeriBildirimTuru(this.turkce, this.ingilizce);
 

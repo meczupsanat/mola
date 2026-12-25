@@ -85,9 +85,8 @@ void main() {
     tester,
   ) async {
     await ac(tester);
-    expect(find.text('Menü'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    expect(find.byTooltip('Menü'), findsOneWidget);
+    await menuyuAc(tester);
     double y(String k) => tester.getTopLeft(find.byKey(ValueKey(k))).dy;
     expect(y('menu-112'), lessThan(y('menu-kades')));
     expect(find.text('KEŞİF'), findsOneWidget);
@@ -102,8 +101,7 @@ void main() {
     tester,
   ) async {
     await ac(tester);
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await menuyuAc(tester);
     await tester.tap(find.byKey(const ValueKey('menu-eksik-yer')));
     await tester.pumpAndSettle();
     // Önce haritada nokta seçilir.
@@ -133,8 +131,7 @@ void main() {
     expect(b.enlem, isNotNull);
     expect(find.byKey(const ValueKey('geri-bildirim-tamam')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await menuyuAc(tester);
     await tester.tap(find.byKey(const ValueKey('menu-test-notlari')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Yesemek Açık Hava Müzesi'), findsOneWidget);
@@ -174,8 +171,7 @@ void main() {
     kaynak.git(oturulan);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await menuyuAc(tester);
     await tester.tap(find.byKey(const ValueKey('menu-listelerim')));
     await tester.pumpAndSettle();
     expect(find.byKey(ValueKey('favori-satir-${fav.id}')), findsOneWidget);
@@ -192,8 +188,7 @@ void main() {
     tester,
   ) async {
     await ac(tester);
-    await tester.tap(find.byKey(const ValueKey('menu')));
-    await tester.pumpAndSettle();
+    await menuyuAc(tester);
     await tester.tap(find.byKey(const ValueKey('menu-gizlilik')));
     await tester.pumpAndSettle();
     expect(find.text('Konumun telefonda işlenir'), findsOneWidget);
@@ -258,8 +253,7 @@ void main() {
     expect(find.text('Filtre'), findsOneWidget);
 
     Future<void> sec(Dil d) async {
-      await tester.tap(find.byKey(const ValueKey('menu')));
-      await tester.pumpAndSettle();
+      await menuyuAc(tester);
       await tester.tap(find.byKey(const ValueKey('menu-dil')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(ValueKey('dil-${d.name}')));

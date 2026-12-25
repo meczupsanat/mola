@@ -47,17 +47,23 @@ void main() {
       ),
     );
     await _bekle(t, 1500);
-    await expectLater(find.byType(MolaUygulamasi),
-        matchesGoldenFile('resim/20_buyuk_harita.png'));
-    await t.tap(find.byKey(const ValueKey('pin-gaziantep-kalesi')),
-        warnIfMissed: false);
+    await expectLater(
+      find.byType(MolaUygulamasi),
+      matchesGoldenFile('resim/20_buyuk_harita.png'),
+    );
+    await t.tap(
+      find.byKey(const ValueKey('pin-gaziantep-kalesi')),
+      warnIfMissed: false,
+    );
     await _bekle(t);
     final s = find.byKey(const ValueKey('secim-gaziantep-kalesi'));
     if (s.evaluate().isNotEmpty) {
       await t.tap(s, warnIfMissed: false);
       await _bekle(t);
     }
-    await expectLater(find.byType(MolaUygulamasi),
-        matchesGoldenFile('resim/21_buyuk_panel.png'));
+    await expectLater(
+      find.byType(MolaUygulamasi),
+      matchesGoldenFile('resim/21_buyuk_panel.png'),
+    );
   });
 }

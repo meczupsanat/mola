@@ -629,6 +629,9 @@ const Map<String, String> arapcaMetinler = {
   'MOLA ile ilgili ne istersen öner. Önerin 30 gün oylanır; oy verenlerin üçte ikisi "evet" der ve yeterli oy gelirse MOLA ekibi değerlendirir.': 'اقترح أي شيء يخص MOLA. يُصوَّت على اقتراحك 30 يومًا؛ وإذا قال ثلثا المصوّتين نعم وكانت الأصوات كافية يدرسه فريق MOLA.',
   'Birlikte yürüyüş': 'نمشي معًا',
   'Birlikte yürü': 'امشوا معًا',
+  'Fotoğraf paylaş': 'شارك صورة',
+  'Önce en az bir fotoğraf ekle.': 'أضف صورة واحدة على الأقل أولًا.',
+  'Henüz gezgin fotoğrafı yok. Yukarıdaki "Fotoğraf paylaş" ile ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.': 'لا توجد صور من الرحالة بعد. أضف صورة عبر «شارك صورة» في الأعلى؛ تظهر هنا بعد الموافقة، والصورة الأكثر شكرًا تصبح غلاف هذا المكان في الشهر التالي.',
   'Katıldın. Yürüyüşten 1 saat önce hatırlatırım.':
       'انضممت. سأذكّرك قبل المشية بساعة.',
   'Yürüyüş aç': 'افتح مشية',

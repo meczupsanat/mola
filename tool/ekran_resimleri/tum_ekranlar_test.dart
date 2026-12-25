@@ -90,7 +90,9 @@ void main() {
     await _ac(t, _kaleyeYakin, tanitim: true);
     for (var i = 1; i <= 4; i++) {
       await _r(t, 'a0${i}_tanitim');
-      final ileri = find.textContaining(RegExp(r'^(İleri|Devam|Başla|Haritaya)'));
+      final ileri = find.textContaining(
+        RegExp(r'^(İleri|Devam|Başla|Haritaya)'),
+      );
       if (!await _dokun(t, ileri)) break;
     }
     await _r(t, 'a05_tanitim_sonrasi');

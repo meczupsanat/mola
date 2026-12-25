@@ -383,18 +383,25 @@ class _RotaKarti extends StatelessWidget {
                   Expanded(
                     child: FilledButton.icon(
                       key: const ValueKey('yola-cik'),
+                      style: _inceDugme,
                       onPressed: yolaCik,
-                      icon: const Icon(Icons.navigation),
+                      icon: const Icon(Icons.navigation, size: 18),
                       label: Text(dil('Yola çık', 'Start')),
                     ),
                   ),
                   if (rotamiGonder != null) ...[
                     const SizedBox(width: 8),
-                    OutlinedButton.icon(
-                      key: const ValueKey('rotami-gonder'),
-                      onPressed: rotamiGonder,
-                      icon: const Icon(Icons.send_outlined),
-                      label: Text(dil('Rotamı gönder', 'Send my route')),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('rotami-gonder'),
+                        style: _inceDugme,
+                        onPressed: rotamiGonder,
+                        icon: const Icon(Icons.send_outlined, size: 18),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(dil('Rotamı gönder', 'Send my route')),
+                        ),
+                      ),
                     ),
                   ],
                 ],
@@ -403,19 +410,25 @@ class _RotaKarti extends StatelessWidget {
           ],
           if (ulasimSec != null) ...[
             const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final t in UlasimTuru.values)
-                  ChoiceChip(
-                    key: ValueKey('ulasim-${t.name}'),
-                    visualDensity: VisualDensity.compact,
-                    avatar: Icon(ulasimIkonu(t), size: 16),
-                    label: Text(t.etiket),
-                    selected: !uzunOneri && ulasim == t,
-                    onSelected: (_) => ulasimSec!(t),
-                  ),
-              ],
+            // Üç seçenek tek sırada, küçük (Müslüm, 25 Aralık).
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Row(
+                children: [
+                  for (final t in UlasimTuru.values) ...[
+                    if (t != UlasimTuru.values.first) const SizedBox(width: 6),
+                    Expanded(
+                      child: _KucukSecim(
+                        anahtar: ValueKey('ulasim-${t.name}'),
+                        ikon: ulasimIkonu(t),
+                        yazi: t.etiket,
+                        secili: !uzunOneri && ulasim == t,
+                        onTap: () => ulasimSec!(t),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ],
           if (yolUstu.isNotEmpty) ...[
@@ -483,7 +496,7 @@ class _RotaKarti extends StatelessWidget {
           ] else if (disHaritaya != null) ...[
             const SizedBox(height: 8),
             Wrap(
-              spacing: 8,
+              spacing: 6,
               runSpacing: 4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
@@ -502,19 +515,17 @@ class _RotaKarti extends StatelessWidget {
                   ),
                 ),
                 for (final t in DisUlasim.values)
-                  Padding(
-                    padding: EdgeInsets.zero,
-                    child: OutlinedButton.icon(
-                      key: ValueKey('dis-${t.name}'),
-                      onPressed: () => disHaritaya!(t),
-                      icon: Icon(
-                        t == DisUlasim.toplu
-                            ? Icons.directions_bus
-                            : Icons.directions_car,
-                        size: 18,
-                      ),
-                      label: Text(t.etiket),
+                  OutlinedButton.icon(
+                    key: ValueKey('dis-${t.name}'),
+                    style: _kucukDugme,
+                    onPressed: () => disHaritaya!(t),
+                    icon: Icon(
+                      t == DisUlasim.toplu
+                          ? Icons.directions_bus
+                          : Icons.directions_car,
+                      size: 16,
                     ),
+                    label: Text(t.etiket),
                   ),
               ],
             ),
@@ -618,6 +629,85 @@ class _AdresKarti extends StatelessWidget {
             onPressed: kapat,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Rota kartındaki ana düğmeler: okunur yazı, rahat basılan yükseklik,
+/// gereksiz iç boşluk yok (Müslüm, 25 Aralık: "daha doğru boyutlandır").
+final ButtonStyle _inceDugme = ButtonStyle(
+  minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+  padding: const WidgetStatePropertyAll(
+    EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+  ),
+);
+
+/// Toplu taşıma ve araba: "Uzun yol için" yanında, yan yana.
+final ButtonStyle _kucukDugme = ButtonStyle(
+  minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+  padding: const WidgetStatePropertyAll(
+    EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+  ),
+);
+
+/// Ulaşım türü seçimi: üçü tek sıraya sığar, yazı okunur, basması rahat.
+class _KucukSecim extends StatelessWidget {
+  const _KucukSecim({
+    required this.anahtar,
+    required this.ikon,
+    required this.yazi,
+    required this.secili,
+    required this.onTap,
+  });
+
+  final Key anahtar;
+  final IconData ikon;
+  final String yazi;
+  final bool secili;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: secili,
+      child: Material(
+        color: secili
+            ? MolaRenk.zumrut.withValues(alpha: 0.28)
+            : Colors.transparent,
+        shape: StadiumBorder(
+          side: BorderSide(
+            color: secili
+                ? MolaRenk.zumrut
+                : MolaRenk.altin.withValues(alpha: 0.5),
+          ),
+        ),
+        child: InkWell(
+          key: anahtar,
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 11),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(ikon, size: 17, color: MolaRenk.metin),
+                  const SizedBox(width: 6),
+                  Text(
+                    yazi,
+                    style: const TextStyle(
+                      fontSize: 14.5,
+                      color: MolaRenk.metin,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
