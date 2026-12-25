@@ -236,8 +236,12 @@ class MekanDetayEkrani extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       dil(
-                        '"Gitmek istiyorum" dersen o şehre gelince haber veririm.',
-                        'Tap "I want to go" and I will let you know when you reach that city.',
+                        '"Sevdiklerime ekle" dersen aylar sonra yakınından '
+                            'geçince hatırlatırım. "Gitmek istiyorum" dersen o '
+                            'şehre gelince haber veririm.',
+                        'Add it to favourites and I will remind you when you '
+                            'pass nearby months later. Tap "I want to go" and I '
+                            'will let you know when you reach that city.',
                       ),
                       style: yazi.bodySmall?.copyWith(
                         color: MolaRenk.metinIkincil,

@@ -149,8 +149,7 @@ const Map<String, String> arapcaMetinler = {
   'Sevdiklerimde': 'في المفضلة',
   'Sevdiklerime ekle': 'أضف إلى المفضلة',
   'Gideceklerimde': 'في قائمة أماكني القادمة',
-  '"Gitmek istiyorum" dersen o şehre gelince haber veririm.':
-      'إذا اخترت "أريد الذهاب" فسأخبرك عند وصولك إلى تلك المدينة.',
+  '"Sevdiklerime ekle" dersen aylar sonra yakınından geçince hatırlatırım. "Gitmek istiyorum" dersen o şehre gelince haber veririm.': 'إذا أضفته إلى المفضلة فسأذكّرك عندما تمر بقربه بعد أشهر. وإذا اخترت "أريد الذهاب" فسأخبرك عند وصولك إلى تلك المدينة.',
   'Gitmek istiyorum': 'أريد الذهاب',
   'Uğradın': 'زرته',
   'Uğradım': 'كنت هنا',
