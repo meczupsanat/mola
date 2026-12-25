@@ -658,8 +658,8 @@ const Map<String, String> arapcaSablonlar = {
   'Benim': 'الخاص بي',
   'Ayarlar': 'الإعدادات',
   'KADES: Kadın Destek Uygulaması': 'KADES: تطبيق دعم المرأة',
-  'Emniyet\'in uygulamasının mağaza sayfası açılır; yüklüyse oradan açarsın':
-      'تُفتح صفحة تطبيق الشرطة في المتجر؛ إن كان مثبتًا فافتحه من هناك',
+  'Yüklüyse Emniyet\'in uygulaması hemen açılır; değilse indirme sayfası':
+      'إن كان تطبيق الشرطة مثبتًا يُفتح فورًا، وإلا تُفتح صفحة تنزيله',
   '{0} ve {1} yer daha seni bekliyor.': '{0} و{1} أماكن أخرى تنتظرك.',
   '{0} seni bekliyor.': '{0} بانتظارك.',
   'Uzun zamandır uğramadın. {0} {1} ötende.':

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
@@ -344,8 +345,8 @@ Future<void> menuAc(
               ),
               subtitle: Text(
                 dil(
-                  'Emniyet\'in uygulamasının mağaza sayfası açılır; yüklüyse oradan açarsın',
-                  'Opens the police app\'s store page; if installed, open it from there',
+                  'Yüklüyse Emniyet\'in uygulaması hemen açılır; değilse indirme sayfası',
+                  'Opens the police app at once if installed; otherwise its store page',
                 ),
               ),
               onTap: () {
@@ -726,28 +727,32 @@ class _MenuBasligi extends StatelessWidget {
   );
 }
 
-/// KADES (Emniyet Genel Müdürlüğü'nün Kadın Destek Uygulaması): mağaza
-/// sayfasını açar. Yüklüyse mağaza sayfasında "Aç" görünür.
+/// KADES (Emniyet Genel Müdürlüğü'nün Kadın Destek Uygulaması): Android'de
+/// yüklüyse uygulamanın kendisi açılır, ihbar düğmesine orada basılır.
+/// Yüklü değilse ya da iPhone'da mağaza sayfası açılır.
 Future<void> kadesAc() async {
-  if (defaultTargetPlatform == TargetPlatform.iOS) {
-    await launchUrl(
-      Uri.parse('https://apps.apple.com/tr/app/kades/id1360309770'),
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    final acildi = await const MethodChannel('mola/uygulama')
+        .invokeMethod<bool>('ac', {'paket': 'tr.gov.egm.kades'})
+        .catchError((Object _) => false);
+    if (acildi == true) return;
+    final magaza = await launchUrl(
+      Uri.parse('market://details?id=tr.gov.egm.kades'),
       mode: LaunchMode.externalApplication,
-    );
-    return;
-  }
-  final acildi = await launchUrl(
-    Uri.parse('market://details?id=tr.gov.egm.kades'),
-    mode: LaunchMode.externalApplication,
-  ).catchError((Object _) => false);
-  if (!acildi) {
+    ).catchError((Object _) => false);
+    if (magaza) return;
     await launchUrl(
       Uri.parse(
         'https://play.google.com/store/apps/details?id=tr.gov.egm.kades',
       ),
       mode: LaunchMode.externalApplication,
     );
+    return;
   }
+  await launchUrl(
+    Uri.parse('https://apps.apple.com/tr/app/kades/id1360309770'),
+    mode: LaunchMode.externalApplication,
+  );
 }
 
 class TestNotlariEkrani extends StatelessWidget {

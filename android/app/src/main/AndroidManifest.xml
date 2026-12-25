@@ -69,6 +69,8 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- KADES (Emniyet'in Kadın Destek Uygulaması) yüklüyse doğrudan açılsın. -->
+        <package android:name="tr.gov.egm.kades"/>
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="geo"/>
