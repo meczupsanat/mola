@@ -5,6 +5,7 @@ import '../model/birlikte_yuruyus.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
 import '../servis/sunucu.dart';
+import '../servis/yuruyus_hatirlatici.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'panel.dart';
@@ -38,17 +39,30 @@ String yuruyusZamani(DateTime z) {
 }
 
 /// Paylaşımlar sayfasında: şehrin yaklaşan birlikte yürüyüşleri.
+/// Başka bir bölümden (paylaşılan rota kartı) yürüyüş açma panelini
+/// açmak için; [BirlikteYuruyusler] kendini buna bağlar.
+class YuruyusAcici {
+  BirlikteYuruyuslerState? _durum;
+
+  bool get hazir => _durum?.mounted ?? false;
+
+  Future<void> ac({Mekan? mekan, String? rota, String? rotaAdi}) async =>
+      _durum?.ac(mekan: mekan, rota: rota, rotaAdi: rotaAdi);
+}
+
 class BirlikteYuruyusler extends StatefulWidget {
   const BirlikteYuruyusler({
     super.key,
     required this.sehir,
     required this.sunucu,
     required this.mekanlar,
+    this.acici,
   });
 
   final PilotBolge sehir;
   final Sunucu sunucu;
   final List<Mekan> mekanlar;
+  final YuruyusAcici? acici;
 
   @override
   State<BirlikteYuruyusler> createState() => BirlikteYuruyuslerState();
@@ -61,12 +75,27 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
   @override
   void initState() {
     super.initState();
+    widget.acici?._durum = this;
     yukle();
+  }
+
+  @override
+  void didUpdateWidget(BirlikteYuruyusler oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.acici?._durum == this) oldWidget.acici?._durum = null;
+    widget.acici?._durum = this;
+  }
+
+  @override
+  void dispose() {
+    if (widget.acici?._durum == this) widget.acici?._durum = null;
+    super.dispose();
   }
 
   Future<void> yukle() async {
     try {
       final l = await widget.sunucu.sehirYuruyusleri(widget.sehir.id);
+      await uygulamaHatirlaticisi?.esitle(l);
       if (mounted) {
         setState(() {
           _liste = l;
@@ -91,6 +120,17 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
     });
     try {
       await widget.sunucu.yuruyuseKatil(y.id, !y.katildim);
+      if (y.katildim) {
+        await uygulamaHatirlaticisi?.kaldir(y.id);
+      } else {
+        await uygulamaHatirlaticisi?.kur(y.katilimDegistir());
+        _soyle(
+          dil(
+            'Katıldın. Yürüyüşten 1 saat önce hatırlatırım.',
+            "You're in. I'll remind you 1 hour before the walk.",
+          ),
+        );
+      }
     } catch (_) {
       await yukle();
     }
@@ -99,6 +139,7 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
   Future<void> _iptal(BirlikteYuruyus y) async {
     try {
       await widget.sunucu.yuruyusIptal(y.id);
+      await uygulamaHatirlaticisi?.kaldir(y.id);
       _soyle(dil('Yürüyüş iptal edildi.', 'The walk was cancelled.'));
     } catch (_) {
       _soyle(dil('İptal edilemedi.', 'Could not cancel.'));

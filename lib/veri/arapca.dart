@@ -580,8 +580,8 @@ const Map<String, String> arapcaMetinler = {
   'Buraya uğrayınca fotoğraflara teşekkür edebilirsin.':
       'يمكنك شكر الصور بعد زيارة هذا المكان.',
   'Damga defterin': 'دفتر أختامك',
-  'Uğradığın her yer bir damga. Setleri tamamladıkça defterin dolar.':
-      'كل مكان تزوره ختم. أكمل المجموعات ليمتلئ دفترك.',
+  'Uğradığın her yer bir damga. Tamamladığın her set 200 puan.':
+      'كل مكان تزوره ختم. كل مجموعة تكملها تمنحك 200 نقطة.',
   'Hanlar': 'الخانات',
   'Hamamlar': 'الحمّامات',
   'Kiliseler': 'الكنائس',
@@ -628,6 +628,9 @@ const Map<String, String> arapcaMetinler = {
   'Oy gönderilemedi.': 'تعذّر إرسال الصوت.',
   'MOLA ile ilgili ne istersen öner. Önerin 30 gün oylanır; oy verenlerin üçte ikisi "evet" der ve yeterli oy gelirse MOLA ekibi değerlendirir.': 'اقترح أي شيء يخص MOLA. يُصوَّت على اقتراحك 30 يومًا؛ وإذا قال ثلثا المصوّتين نعم وكانت الأصوات كافية يدرسه فريق MOLA.',
   'Birlikte yürüyüş': 'نمشي معًا',
+  'Birlikte yürü': 'امشوا معًا',
+  'Katıldın. Yürüyüşten 1 saat önce hatırlatırım.':
+      'انضممت. سأذكّرك قبل المشية بساعة.',
   'Yürüyüş aç': 'افتح مشية',
   'Buluşma yeri her zaman bir MOLA yeri. Canlı konum paylaşılmaz, kimin katıldığı görünmez.': 'مكان اللقاء دائمًا مكان من MOLA. لا يُشارَك الموقع المباشر، ولا يظهر من ينضم.',
   'Yaklaşan yürüyüş yok. İlkini sen aç.': 'لا توجد مشيات قادمة. افتح أولها.',
@@ -653,6 +656,10 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '1 saat sonra {0} önünde buluşuyorsunuz.': 'تلتقون بعد ساعة عند {0}.',
+  '{0} damga defterinde "{1}" seti tamamlandı: {2} puan.':
+      'اكتملت مجموعة "{1}" في دفتر أختام {0}: {2} نقطة.',
+  'Damga seti: {0}': 'مجموعة أختام: {0}',
   'Yılın MOLA\'sı: {0}': 'عامك مع MOLA: {0}',
   'En çok dolaştığın semt: {0}': 'أكثر حيّ تجولت فيه: {0}',
   'En sevdiğin tür: {0}': 'نوعك المفضل: {0}',

@@ -77,4 +77,14 @@ void main() {
     await q.yukle();
     expect(q.yuruyusMetresi, 6);
   });
+
+  test('damga seti puanı set başına bir kez', () {
+    final p = Puanlar();
+    expect(p.damgaSeti('gaziantep:hanlar', 'Hanlar'), isTrue);
+    expect(p.toplam, Puanlar.damgaSetiPuani);
+    expect(p.damgaSeti('gaziantep:hanlar', 'Hanlar'), isFalse);
+    expect(p.damgaSeti('istanbul:hanlar', 'Hanlar'), isTrue);
+    expect(p.toplam, 2 * Puanlar.damgaSetiPuani);
+    expect(p.kayitlar.first.tur, PuanTuru.damgaSeti);
+  });
 }

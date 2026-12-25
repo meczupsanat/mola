@@ -111,6 +111,16 @@ class Puanlar extends ChangeNotifier {
   /// uğramak yeni puan getirmez.
   final Set<String> _odulluYerler = {};
 
+  /// Şehir damga defterinde bir set tamamlanınca bir kez.
+  static const damgaSetiPuani = 200;
+
+  /// [anahtar] "gaziantep:hanlar" gibi; puan verildiyse true.
+  bool damgaSeti(String anahtar, String setAdi) {
+    if (!_odulluYerler.add('damga:$anahtar')) return false;
+    _ekle(PuanTuru.damgaSeti, setAdi, damgaSetiPuani, mekanId: anahtar);
+    return true;
+  }
+
   /// Puan verildiyse true.
   bool ugrama(String yerAdi, {String? mekanId}) {
     if (mekanId != null && !_odulluYerler.add(mekanId)) return false;
@@ -232,7 +242,7 @@ bool ayniGun(DateTime a, DateTime b) =>
 
 /// [oneri] eski sürümlerin kayıtları okunabilsin diye durur; artık
 /// verilmez.
-enum PuanTuru { yuruyus, ugrama, oneri, kalkis, hizliKalkis, kesif }
+enum PuanTuru { yuruyus, ugrama, oneri, kalkis, hizliKalkis, kesif, damgaSeti }
 
 class PuanKaydi {
   const PuanKaydi({
@@ -257,6 +267,7 @@ class PuanKaydi {
     PuanTuru.kalkis => dil('Mola yürüyüşü', 'Break walk'),
     PuanTuru.hizliKalkis => dil('Hemen kalktın', 'Quick start'),
     PuanTuru.kesif => dil('Keşif: $aciklama', 'Explored: $aciklama'),
+    PuanTuru.damgaSeti => dil('Damga seti: $aciklama', 'Stamp set: $aciklama'),
   };
   final int puan;
   final DateTime zaman;

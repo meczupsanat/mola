@@ -66,6 +66,7 @@ class PuanEsitleyici extends ChangeNotifier {
       PuanTuru.kalkis => 'kalkis',
       PuanTuru.hizliKalkis => 'hizli_kalkis',
       PuanTuru.kesif => 'kesif',
+      PuanTuru.damgaSeti => 'damga_seti',
       PuanTuru.oneri => null,
     };
     if (tur == null) return;

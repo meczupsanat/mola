@@ -28,6 +28,7 @@ import 'servis/liste_deposu.dart';
 import 'servis/arka_muzik.dart';
 import 'servis/ors_yol.dart';
 import 'servis/sunucu.dart';
+import 'servis/yuruyus_hatirlatici.dart';
 import 'durum/degerlendirmeler.dart';
 import 'durum/ziyaret_sayaci.dart';
 import 'durum/geri_bildirim_gonderici.dart';
@@ -55,6 +56,8 @@ Future<void> main() async {
   // Depodaki yer düzeltmeleri (bir önceki açılışta indirilen); yenisi arka
   // planda iner, bir sonraki açılışta uygulanır.
   uygulamaMekanlari = await yerGuncellemeleriniUygula(pilotMekanlar);
+  // Katılınan yürüyüşlerden 1 saat önce hatırlatma.
+  if (!kIsWeb) uygulamaHatirlaticisi = YuruyusHatirlatici();
   // Hikâye ekran kapalıyken de dinlensin: bildirim ve kilit ekranı.
   unawaited(arkaPlanSesiKur());
   // Telefondaki 3B harita anahtarı buradan alır.

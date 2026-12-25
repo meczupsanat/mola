@@ -148,6 +148,11 @@ class SehirEkrani extends StatelessWidget {
     return true;
   }
 
+  /// Paylaşılan rota kartındaki "Birlikte yürü" düğmesi, yürüyüş bölümünün
+  /// açma panelini bununla açar.
+  static final Expando<YuruyusAcici> _acicilar = Expando();
+  YuruyusAcici get _acici => _acicilar[this] ??= YuruyusAcici();
+
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
@@ -307,6 +312,14 @@ class SehirEkrani extends StatelessWidget {
                     paylasilanRotaTakibi.al(rota);
                     _al(context, duraklar);
                   },
+                  birlikteYuru: (rota, duraklar) => _acici.ac(
+                    mekan: duraklar.firstWhere(
+                      (m) => !m.kapali,
+                      orElse: () => duraklar.first,
+                    ),
+                    rota: rota.id,
+                    rotaAdi: rota.ad,
+                  ),
                 ),
               if (sunucu case final sv?) ...[
                 const SizedBox(height: 12),
@@ -314,6 +327,7 @@ class SehirEkrani extends StatelessWidget {
                   sehir: sehir,
                   sunucu: sv,
                   mekanlar: mekanlar,
+                  acici: _acici,
                 ),
                 const SizedBox(height: 12),
                 YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
@@ -415,8 +429,8 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                     '${sayili(tamam, 'set')} complete. Every place you visit is a stamp.',
                   )
                 : dil(
-                    'Uğradığın her yer bir damga. Setleri tamamladıkça defterin dolar.',
-                    'Every place you visit is a stamp. Finish sets to fill your book.',
+                    'Uğradığın her yer bir damga. Tamamladığın her set 200 puan.',
+                    'Every place you visit is a stamp. Each set you finish is 200 points.',
                   ),
             style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
           ),
@@ -1127,6 +1141,7 @@ class _GezginRotalari extends StatefulWidget {
     required this.listelerim,
     required this.yerBul,
     required this.al,
+    this.birlikteYuru,
   });
 
   final PilotBolge sehir;
@@ -1134,6 +1149,7 @@ class _GezginRotalari extends StatefulWidget {
   final Listelerim listelerim;
   final Mekan? Function(String id) yerBul;
   final void Function(PaylasilanRota rota, List<Mekan> duraklar) al;
+  final void Function(PaylasilanRota rota, List<Mekan> duraklar)? birlikteYuru;
 
   @override
   State<_GezginRotalari> createState() => _GezginRotalariState();
@@ -1368,6 +1384,15 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                             onPressed: () => widget.al(r, duraklar),
                             child: Text(dil('Rotayı al', 'Take route')),
                           ),
+                          if (widget.birlikteYuru case final yuru?)
+                            OutlinedButton.icon(
+                              key: ValueKey('gezgin-rota-yuru-${r.id}'),
+                              onPressed: () => yuru(r, duraklar),
+                              icon: const Icon(Icons.groups_outlined),
+                              label: Text(
+                                dil('Birlikte yürü', 'Walk together'),
+                              ),
+                            ),
                           Tooltip(
                             message: dil('Teşekkür et', 'Say thanks'),
                             child: OutlinedButton.icon(

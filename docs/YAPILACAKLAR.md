@@ -478,3 +478,10 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ 6. Yılın MOLA'sı: Puanlarım'da; bu yıl yürünen km, keşfedilen yerler, en çok dolaşılan semt, en sevilen tür, yılın ilk durağı; paylaşılabilir.
 - ✓ Paylaşılan rotalarda başı ve sonu 200 m kırpılsın: gerek kalmadı, paylaşılan rota yalnız MOLA yerlerinin listesi, kimsenin yürüdüğü iz ya da konumu gitmiyor.
 - ✓ 7. Öneri kutusu (menüde ve paylaşımlarda; geçenlere karar onay ekranında): kullanıcı kendi önerisini oylamaya açar, oylama 30 gün; geçmesi için oy verenlerin üçte ikisi evet ve en az 50 oy ya da son 30 günün aktif kullanıcılarının %10'u (hangisi büyükse). Geçen öneri MOLA ekibinin değerlendirmesine gelir. Ad ve logo da önerilebilir ama bu ayrıca duyurulmaz.
+
+## Sonraya kalanlardan yapılanlar (25 Aralık 18.00, Müslüm: "yap yap")
+- ✓ Damga seti ödülü: tamamlanan her set bir kez 200 puan (sunucuda set başına bir, günde en çok 5, en az 3 uğrama şartı). MOLA dostu yerler gelince puan orada indirime dönüşür.
+- ✓ Paylaşılan rota kartında "Birlikte yürü": buluşma yeri rotanın ilk açık durağı olarak hazır gelir.
+- ✓ Yürüyüş hatırlatması: katıldığın ya da açtığın yürüyüşten 1 saat önce telefon bildirimi; telefon yeniden açılınca geri kurulur.
+- ○ Teşekkür haberinin uygulama kapalıyken gelmesi: bildirim sunucusu (Firebase) gerekiyor; Müslüm isteyince kurulum adımları yazılacak.
+

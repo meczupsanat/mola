@@ -282,6 +282,7 @@ class PuanlarimSayfasi extends StatelessWidget {
     PuanTuru.kalkis => Icons.directions_run,
     PuanTuru.hizliKalkis => Icons.bolt,
     PuanTuru.kesif => Icons.explore_outlined,
+    PuanTuru.damgaSeti => Icons.verified_outlined,
   };
 }
 

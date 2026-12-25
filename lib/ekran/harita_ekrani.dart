@@ -84,6 +84,7 @@ import 'dinlenen_cubugu.dart';
 import '../durum/calan_hikaye.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
+import '../model/damga.dart';
 import '../model/yil_ozeti.dart';
 import '../servis/sunucu.dart';
 import 'onay_ekrani.dart';
@@ -1003,8 +1004,48 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _ugrandi(Mekan m) {
     if (!widget.listelerim.ugrandi(m.id)) return;
     _puanlar.ugrama(m.ad, mekanId: m.id);
+    _damgaSetleriniOdullendir(m);
     if (_molaPuani.suruyor && _oneriler.any((o) => o.id == m.id)) {
       _testNotlari.olay(OlayTuru.oneriyeGidildi, mekanAdi: m.ad);
+    }
+  }
+
+  /// Bu uğrama bir damga setini tamamladıysa bir kez 200 puan ve haber.
+  void _damgaSetleriniOdullendir(Mekan m) {
+    PilotBolge? sehir;
+    for (final b in _bolgeler) {
+      if (b.iceriyorMu(m.konum)) sehir = b;
+    }
+    if (sehir == null) return;
+    final setAnahtari = damgaSetiAnahtari(m);
+    if (setAnahtari == null) return;
+    final setler = damgaSetleri([
+      for (final x in widget.mekanlar)
+        if (sehir.iceriyorMu(x.konum)) x,
+    ], widget.listelerim.ugrananlar);
+    for (final s in setler) {
+      if (s.anahtar != setAnahtari || !s.tamam) continue;
+      if (_puanlar.damgaSeti('${sehir.id}:${s.anahtar}', s.ad) && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              dil(
+                '${sehir.ad} damga defterinde "${s.ad}" seti tamamlandı: '
+                    '${Puanlar.damgaSetiPuani} puan.',
+                '"${s.ad}" set complete in your ${sehir.ad} stamp book: '
+                    '${Puanlar.damgaSetiPuani} points.',
+              ),
+            ),
+            behavior: SnackBarBehavior.floating,
+            margin: EdgeInsets.fromLTRB(
+              12,
+              0,
+              12,
+              MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
+            ),
+          ),
+        );
+      }
     }
   }
 
