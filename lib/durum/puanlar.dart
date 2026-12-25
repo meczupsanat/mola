@@ -24,6 +24,9 @@ class Puanlar extends ChangeNotifier {
   int _toplam = 0;
   double _metre = 0;
   double _artanMetre = 0;
+
+  /// Yıllara göre yürüyüş (metre); "Yılın MOLA'sı" özeti için.
+  final Map<int, double> _yilMetre = {};
   final List<PuanKaydi> _kayitlar = [];
 
   /// Bugünün yürüyüşü; gün değişince sıfırdan başlar.
@@ -57,6 +60,9 @@ class Puanlar extends ChangeNotifier {
   /// Bugüne kadar puan getiren toplam yürüyüş.
   double get yuruyusMetresi => _metre;
 
+  /// Bir yılda yürünen yol (metre).
+  double yilinMetresi(int yil) => _yilMetre[yil] ?? 0;
+
   /// En yenisi başta, en fazla 30 kayıt.
   List<PuanKaydi> get kayitlar => List.unmodifiable(_kayitlar);
 
@@ -70,6 +76,8 @@ class Puanlar extends ChangeNotifier {
     }
     _gunMetre += metre;
     _metre += metre;
+    final yil = _saat().year;
+    _yilMetre[yil] = (_yilMetre[yil] ?? 0) + metre;
     _artanMetre += metre;
     final kazanilan = (_artanMetre / metreBasina).floor();
     if (kazanilan == 0) {
@@ -151,6 +159,7 @@ class Puanlar extends ChangeNotifier {
         'metre': _metre,
         'artan': _artanMetre,
         'gunMetre': _gunMetre,
+        'yillar': {for (final e in _yilMetre.entries) '${e.key}': e.value},
         'gun': ?_gun,
         'kilo': ?_kilo,
         'odullu': _odulluYerler.toList(),
@@ -171,7 +180,20 @@ class Puanlar extends ChangeNotifier {
     try {
       final j = jsonDecode(ham) as Map<String, dynamic>;
       _toplam += (j['toplam'] as num?)?.toInt() ?? 0;
-      _metre += (j['metre'] as num?)?.toDouble() ?? 0;
+      final eskiMetre = (j['metre'] as num?)?.toDouble() ?? 0;
+      _metre += eskiMetre;
+      final yillar = j['yillar'];
+      if (yillar is Map) {
+        for (final e in yillar.entries) {
+          final y = int.tryParse('${e.key}');
+          if (y == null) continue;
+          _yilMetre[y] =
+              (_yilMetre[y] ?? 0) + ((e.value as num?)?.toDouble() ?? 0);
+        }
+      } else if (eskiMetre > 0) {
+        // Yıllar tutulmadan önceki yürüyüş: deneme Aralık 2026'da başladı.
+        _yilMetre[2026] = (_yilMetre[2026] ?? 0) + eskiMetre;
+      }
       _artanMetre += (j['artan'] as num?)?.toDouble() ?? 0;
       final gun = j['gun'] as String?;
       if (gun != null && (_gun == null || _gun == gun)) {

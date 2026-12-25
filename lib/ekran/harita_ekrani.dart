@@ -84,6 +84,7 @@ import 'dinlenen_cubugu.dart';
 import '../durum/calan_hikaye.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
+import '../model/yil_ozeti.dart';
 import '../servis/sunucu.dart';
 import 'onay_ekrani.dart';
 import 'panel.dart';
@@ -2076,6 +2077,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         seri: _seri,
         molaHisleri: _hisler,
         saat: _simdi,
+        yilOzeti: yilOzeti(
+          yil: _simdi().year,
+          metre: _puanlar.yilinMetresi(_simdi().year),
+          ugrananlar: widget.listelerim.ugrananlar,
+          ugramaZamani: widget.listelerim.ugramaZamani,
+          mekanBul: _mekanBul,
+          semt: (id) => yerSemtleri[id],
+        ),
       ),
     );
   }

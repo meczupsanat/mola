@@ -653,6 +653,10 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Yılın MOLA\'sı: {0}': 'عامك مع MOLA: {0}',
+  'En çok dolaştığın semt: {0}': 'أكثر حيّ تجولت فيه: {0}',
+  'En sevdiğin tür: {0}': 'نوعك المفضل: {0}',
+  'Yılın ilk durağı: {0}': 'أول محطة في العام: {0}',
   'Buluşma: {0}': 'اللقاء: {0}',
   'Rota: {0}': 'المسار: {0}',
   '{0} kişi katılıyor': '{0} ينضمون',

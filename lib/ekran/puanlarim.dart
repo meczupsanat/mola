@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../model/yil_ozeti.dart';
 import '../durum/hareketsizlik_puani.dart';
 import '../durum/puan_esitleyici.dart';
 import '../durum/puanlar.dart';
@@ -43,8 +45,12 @@ class PuanlarimSayfasi extends StatelessWidget {
     this.seri,
     this.molaHisleri,
     this.saat,
+    this.yilOzeti,
   });
   final Puanlar puanlar;
+
+  /// Yılın MOLA'sı; boşsa ya da bu yıl hiç yer yoksa bölüm görünmez.
+  final YilOzeti? yilOzeti;
 
   /// Varsa toplam sunucudaki kayıttan gösterilir.
   final PuanEsitleyici? esitleyici;
@@ -202,6 +208,10 @@ class PuanlarimSayfasi extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
+                if (yilOzeti case final o? when !o.bos) ...[
+                  _YilinMolasi(ozet: o),
+                  const SizedBox(height: 14),
+                ],
                 if (esitleyici?.sunucu case final sv?) ...[
                   _TestOdulleri(sunucu: sv),
                   const SizedBox(height: 14),
@@ -689,4 +699,107 @@ class _TestOdulleriState extends State<_TestOdulleri> {
       ),
     );
   }
+}
+
+/// Yılın MOLA'sı: kişisel yıl özeti, istersen paylaşılır.
+class _YilinMolasi extends StatelessWidget {
+  const _YilinMolasi({required this.ozet});
+
+  final YilOzeti ozet;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final o = ozet;
+    return CamKutu(
+      key: const ValueKey('yilin-molasi'),
+      dolgu: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  dil('Yılın MOLA\'sı: ${o.yil}', 'Your ${o.yil} on MOLA'),
+                  style: yazi.titleMedium,
+                ),
+              ),
+              IconButton(
+                key: const ValueKey('yil-paylas'),
+                tooltip: dil('Paylaş', 'Share'),
+                onPressed: () => SharePlus.instance.share(
+                  ShareParams(text: o.paylasimMetni(), subject: 'MOLA'),
+                ),
+                icon: const Icon(Icons.share_outlined, size: 20),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: _Sayi(
+                  deger: o.kilometre,
+                  etiket: dil('km yürüdün', 'km walked'),
+                ),
+              ),
+              Expanded(
+                child: _Sayi(
+                  deger: '${o.yerler.length}',
+                  etiket: dil('yer keşfettin', 'places found'),
+                ),
+              ),
+            ],
+          ),
+          if (o.enSevilenSemt case final s?) ...[
+            const SizedBox(height: 8),
+            Text(
+              dil('En çok dolaştığın semt: $s', 'Where you wandered most: $s'),
+            ),
+          ],
+          if (o.enSevilenTur case final t?)
+            Text(
+              dil(
+                'En sevdiğin tür: ${t.etiket}',
+                'Favourite kind: ${t.etiket}',
+              ),
+            ),
+          if (o.ilkYer case final m?)
+            Text(
+              dil(
+                'Yılın ilk durağı: ${m.ad}',
+                'First stop of the year: ${m.ad}',
+              ),
+              style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Sayi extends StatelessWidget {
+  const _Sayi({required this.deger, required this.etiket});
+
+  final String deger;
+  final String etiket;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        deger,
+        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+          color: MolaRenk.altin,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      ),
+      Text(
+        etiket,
+        style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+      ),
+    ],
+  );
 }
