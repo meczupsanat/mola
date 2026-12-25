@@ -671,6 +671,37 @@ class Sunucu {
     ];
   }
 
+  /// Onaylı bir fotoğrafa ya da yerel anlatıcı sesine teşekkür (ya da geri al).
+  Future<void> tesekkurEt(String tur, String hedef, bool ver) async {
+    await _rpc('tesekkur_et', {'p_tur': tur, 'p_hedef': hedef, 'p_ver': ver});
+  }
+
+  /// İçeriklerin teşekkür sayıları ve bu hesabın teşekkür edip etmediği.
+  Future<Map<String, (int, bool)>> tesekkurSayilari(
+    String tur,
+    List<String> hedefler,
+  ) async {
+    final c = await _rpc('tesekkur_sayilari', {
+      'p_tur': tur,
+      'p_hedefler': hedefler,
+    });
+    return {
+      for (final r in (c as List? ?? const []))
+        '${(r as Map)['hedef']}': (
+          (r['sayi'] as num?)?.toInt() ?? 0,
+          r['benim'] == true,
+        ),
+    };
+  }
+
+  /// Bu hesabın paylaşımlarına [son]dan beri verilen teşekkür sayısı.
+  Future<int> yeniTesekkurler(DateTime son) async {
+    final c = await _rpc('yeni_tesekkurler', {
+      'p_son': son.toUtc().toIso8601String(),
+    });
+    return (c as num?)?.toInt() ?? 0;
+  }
+
   Future<void> rotaOyla(String id, bool oy) async {
     await _rpc('rota_oyla', {'p_id': id, 'p_oy': oy});
   }

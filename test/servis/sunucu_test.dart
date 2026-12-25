@@ -84,6 +84,34 @@ void main() {
     });
   });
 
+  test('teşekkür sayıları yerlere göre okunur', () async {
+    late http.Request rpc;
+    final s = Sunucu(
+      ayar: ayar,
+      istemci: MockClient((r) async {
+        if (r.url.path == '/auth/v1/signup') {
+          return http.Response(jsonEncode(oturumCevabi('e1')), 200);
+        }
+        rpc = r;
+        return http.Response(
+          jsonEncode([
+            {'hedef': 'a.jpg', 'sayi': 3, 'benim': true},
+            {'hedef': 'b.jpg', 'sayi': 0, 'benim': false},
+          ]),
+          200,
+        );
+      }),
+    );
+    final t = await s.tesekkurSayilari('foto', ['a.jpg', 'b.jpg']);
+    expect(rpc.url.path, '/rest/v1/rpc/tesekkur_sayilari');
+    expect(jsonDecode(rpc.body), {
+      'p_tur': 'foto',
+      'p_hedefler': ['a.jpg', 'b.jpg'],
+    });
+    expect(t['a.jpg'], (3, true));
+    expect(t['b.jpg'], (0, false));
+  });
+
   test('401 gelince oturumu yeniler ve yeniden dener', () async {
     final yollar = <String>[];
     var rpcSayisi = 0;

@@ -1183,13 +1183,25 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                             onPressed: () => widget.al(r, duraklar),
                             child: Text(dil('Rotayı al', 'Take route')),
                           ),
-                          OutlinedButton.icon(
-                            key: ValueKey('gezgin-rota-oy-${r.id}'),
-                            onPressed: r.benim ? null : () => _oyla(r),
-                            icon: Icon(
-                              r.oyum ? Icons.favorite : Icons.favorite_border,
+                          Tooltip(
+                            message: dil('Teşekkür et', 'Say thanks'),
+                            child: OutlinedButton.icon(
+                              key: ValueKey('gezgin-rota-oy-${r.id}'),
+                              onPressed: r.benim ? null : () => _oyla(r),
+                              icon: Icon(
+                                r.oyum
+                                    ? Icons.volunteer_activism
+                                    : Icons.volunteer_activism_outlined,
+                              ),
+                              label: Text(
+                                r.oy > 0
+                                    ? dil(
+                                        'Teşekkürler · ${r.oy}',
+                                        'Thanks · ${r.oy}',
+                                      )
+                                    : dil('Teşekkürler', 'Thanks'),
+                              ),
                             ),
-                            label: Text('${r.oy}'),
                           ),
                           IconButton(
                             tooltip: dil('Paylaş', 'Share'),

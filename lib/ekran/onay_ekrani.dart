@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'tesekkur.dart';
+
 import '../dil.dart';
 import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
@@ -586,6 +588,9 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
   late final Future<List<String>> _liste = widget.sunucu
       .mekanFotograflari(widget.mekanId)
       .catchError((Object _) => const <String>[]);
+  late final Future<Map<String, (int, bool)>> _tesekkurler = _liste.then(
+    (l) => tesekkurleriYukle(widget.sunucu, 'foto', l),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -604,22 +609,40 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 8),
-              SizedBox(
-                height: 110,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    for (final y in l)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: SunucuFotografi(
-                          yol: y,
-                          sunucu: widget.sunucu,
-                          boyut: 110,
-                        ),
-                      ),
-                  ],
-                ),
+              FutureBuilder<Map<String, (int, bool)>>(
+                future: _tesekkurler,
+                builder: (context, t) {
+                  final sayilar = t.data ?? const {};
+                  return SizedBox(
+                    height: 150,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        for (final y in l)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: Column(
+                              children: [
+                                SunucuFotografi(
+                                  yol: y,
+                                  sunucu: widget.sunucu,
+                                  boyut: 110,
+                                ),
+                                TesekkurDugmesi(
+                                  tur: 'foto',
+                                  hedef: y,
+                                  sunucu: widget.sunucu,
+                                  sayi: sayilar[y]?.$1 ?? 0,
+                                  benim: sayilar[y]?.$2 ?? false,
+                                  kucuk: true,
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                },
               ),
             ],
           ),

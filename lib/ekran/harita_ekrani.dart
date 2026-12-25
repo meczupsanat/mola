@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../durum/paylasilan_rota_takibi.dart';
 import '../durum/listelerim.dart';
@@ -621,6 +622,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
     _yoneticiyiYenile();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => unawaited(_tesekkurHaberi()),
+    );
     _aramaOdak.addListener(() {
       if (mounted) setState(() {});
     });
@@ -2202,6 +2206,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _onPlanda = state == AppLifecycleState.resumed;
     if (!_onPlanda) unawaited(_kesif.kaydet());
     if (_onPlanda) unawaited(_susma.yenile());
+    if (_onPlanda) unawaited(_tesekkurHaberi());
     // Telefonun ayarlarında konum açılıp dönülmüşse yeniden aranır.
     if (_onPlanda && _konum == null && !_konumKontrol.duraklatildi) {
       _konumuBaslat();
@@ -2602,6 +2607,44 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         ),
       ),
     );
+  }
+
+  /// Paylaşımlarına yeni teşekkür geldiyse tek, kısa bir haber.
+  Future<void> _tesekkurHaberi() async {
+    final sunucu = uygulamaSunucusu;
+    if (sunucu == null) return;
+    const anahtar = 'tesekkur_son';
+    final p = await SharedPreferences.getInstance();
+    final simdi = DateTime.now();
+    final son = DateTime.tryParse(p.getString(anahtar) ?? '');
+    if (son == null) {
+      await p.setString(anahtar, simdi.toUtc().toIso8601String());
+      return;
+    }
+    try {
+      final n = await sunucu.yeniTesekkurler(son);
+      await p.setString(anahtar, simdi.toUtc().toIso8601String());
+      if (n <= 0 || !mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            dil(
+              'Paylaşımların için $n gezgin teşekkür etti.',
+              n == 1
+                  ? 'A traveller thanked you for your shares.'
+                  : '$n travellers thanked you for your shares.',
+            ),
+          ),
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.fromLTRB(
+            12,
+            0,
+            12,
+            MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
+          ),
+        ),
+      );
+    } catch (_) {}
   }
 
   void _geldinBildir(Mekan m) {

@@ -467,3 +467,14 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Menü: en üstte 112 ve KADES (Emniyet'in uygulamasının mağaza sayfası), sonra Keşif, Benim, Ayarlar; logonun yanında ≡ ve "Menü".
 - ✓ "Onay bekleyenler" menüde yalnız yönetici kodlu hesapta.
 - ○ "Deneme notlarım" deneme döneminde herkese açık; yayına çıkarken yalnız yöneticiye.
+
+## Sosyal özellikler (25 Aralık, Müslüm: "hepsine katılıyorum")
+Önizleme: https://claude.ai/artifact/LwqeCjn7ZCgcUz8fCyaY88
+- ✓ 1. Teşekkür: rotalara, onaylı fotoğraflara ve yerel anlatıcı seslerine; paylaşana uygulama açılınca tek haber. Sıralama yok.
+- ○ 2. Ayın kapağı (fotoğraf teşekkürleriyle)
+- ○ 3. Şehir damga defteri
+- ○ 4. Şehir bilgeleri
+- ○ 5. Birlikte yürüyüş
+- ○ 6. Yılın MOLA'sı
+- ○ Paylaşılan rotalarda başı ve sonu 200 m kırpılsın
+- ○ 7. Öneri kutusu (kurgu Müslüm'ün onayında)

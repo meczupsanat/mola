@@ -566,10 +566,21 @@ const Map<String, String> arapcaMetinler = {
   'İstanbul\'un Tarihi Alanları 1985\'ten beri UNESCO Dünya Mirası Listesi\'nde. Silivri Kalesi\'nden Sinan\'ın köprülerine, Yedikule\'den Moda İskelesi\'ne bir kültür hattı.': 'المناطق التاريخية في إسطنبول مدرجة في قائمة التراث العالمي لليونسكو منذ عام 1985. خط ثقافي من قلعة سيليفري إلى جسور سنان، ومن يدي قله إلى رصيف مودا.',
   'Şehir merkezi': 'وسط المدينة',
   'Şehrin ortasında dokuz bin yıllık Yumuktepe Höyüğü, sahile yakın müzeler ve Uray Caddesi\'nin 19. yüzyıl kiliseleri.': 'تل يوموك تبه البالغ عمره تسعة آلاف عام وسط المدينة، ومتاحف قرب الشاطئ، وكنائس شارع أوراي من القرن التاسع عشر.',
+  'Keşif': 'استكشاف',
+  'Benim': 'الخاص بي',
+  'Ayarlar': 'الإعدادات',
+  'KADES: Kadın Destek Uygulaması': 'KADES: تطبيق دعم المرأة',
+  'Yüklüyse Emniyet\'in uygulaması hemen açılır; değilse indirme sayfası':
+      'إن كان تطبيق الشرطة مثبتًا يُفتح فورًا، وإلا تُفتح صفحة تنزيله',
+  'Teşekkürler': 'شكرًا',
+  'Teşekkür et': 'قل شكرًا',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Teşekkürler · {0}': 'شكرًا · {0}',
+  'Paylaşımların için {0} gezgin teşekkür etti.':
+      'شكرك {0} من المسافرين على مشاركاتك.',
   'Yolun çoğu aydınlatılmış sokaklardan geçiyor (%{0})':
       'معظم الطريق في شوارع مضاءة ({0}٪)',
   'Yolun %{0} kadarı aydınlatmasız olarak kayıtlı':
@@ -654,12 +665,6 @@ const Map<String, String> arapcaSablonlar = {
   'Gitmek istediğin {0} yer, sevdiğin {1} yer seni bekliyor.':
       '{0} أماكن تريد زيارتها و{1} أماكن تحبها بانتظارك.',
   '{0} · {1} yer': '{0} · {1} أماكن',
-  'Keşif': 'استكشاف',
-  'Benim': 'الخاص بي',
-  'Ayarlar': 'الإعدادات',
-  'KADES: Kadın Destek Uygulaması': 'KADES: تطبيق دعم المرأة',
-  'Yüklüyse Emniyet\'in uygulaması hemen açılır; değilse indirme sayfası':
-      'إن كان تطبيق الشرطة مثبتًا يُفتح فورًا، وإلا تُفتح صفحة تنزيله',
   '{0} ve {1} yer daha seni bekliyor.': '{0} و{1} أماكن أخرى تنتظرك.',
   '{0} seni bekliyor.': '{0} بانتظارك.',
   'Uzun zamandır uğramadın. {0} {1} ötende.':

@@ -12,6 +12,7 @@ import '../model/mekan.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'katkilar.dart';
+import 'tesekkur.dart';
 
 /// Kaydın en uzun süresi (saniye).
 const enUzunSesSn = 120;
@@ -251,6 +252,9 @@ class _YerinSesleriState extends State<YerinSesleri> {
   late final Future<List<(String, int)>> _liste = widget.sunucu
       .mekanSesleri(widget.mekan.id)
       .catchError((Object _) => const <(String, int)>[]);
+  late final Future<Map<String, (int, bool)>> _tesekkurler = _liste.then(
+    (l) => tesekkurleriYukle(widget.sunucu, 'ses', [for (final (y, _) in l) y]),
+  );
   final _calar = AudioPlayer();
   String? _calan;
 
@@ -303,8 +307,24 @@ class _YerinSesleriState extends State<YerinSesleri> {
                       color: MolaRenk.altin,
                     ),
                     title: Text(dil('Anlatım ${i + 1}', 'Account ${i + 1}')),
-                    trailing: Text(
-                      '${sn ~/ 60}:${(sn % 60).toString().padLeft(2, '0')}',
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${sn ~/ 60}:${(sn % 60).toString().padLeft(2, '0')}',
+                        ),
+                        FutureBuilder<Map<String, (int, bool)>>(
+                          future: _tesekkurler,
+                          builder: (context, t) => TesekkurDugmesi(
+                            tur: 'ses',
+                            hedef: yol,
+                            sunucu: widget.sunucu,
+                            sayi: t.data?[yol]?.$1 ?? 0,
+                            benim: t.data?[yol]?.$2 ?? false,
+                            kucuk: true,
+                          ),
+                        ),
+                      ],
                     ),
                     onTap: () => _cal(yol),
                   ),
