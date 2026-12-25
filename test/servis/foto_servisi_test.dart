@@ -126,6 +126,26 @@ void main() {
     expect(istek, 2);
   });
 
+  test('çok istek (429) fotoğrafsız sayılmaz, sonra yeniden denenir', () async {
+    SharedPreferences.setMockInitialValues({});
+    final mekan = pilotMekanlar.firstWhere((m) => m.id == 'yedikule-hisari');
+    var reddet = true;
+    final istemci = MockClient((r) async {
+      if (reddet) return http.Response('çok istek', 429);
+      final govde = r.url.host == 'www.wikidata.org'
+          ? vikiveri(40.9937, 28.9235, 'Yedikule.jpg')
+          : commons();
+      return http.Response.bytes(utf8.encode(jsonEncode(govde)), 200);
+    });
+    final servis = FotoServisi(
+      istemci: istemci,
+      kimlikler: {'yedikule-hisari': 'Q632795'},
+    );
+    expect(await servis.getir(mekan), isNull);
+    reddet = false;
+    expect((await servis.getir(mekan))?.dosya, 'Yedikule.jpg');
+  });
+
   test('fotoğraf listesi yalnızca tarihî ve kültürel yerleri içerir', () {
     final yerler = {for (final m in pilotMekanlar) m.id: m};
     for (final e in mekanVikiveri.entries) {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -21,9 +22,11 @@ class PinFotolari extends ChangeNotifier {
     FotoServisi? foto,
     http.Client? istemci,
     Future<Directory?> Function()? klasor,
+    DateTime Function()? saat,
   }) : _foto = foto ?? FotoServisi.ortak,
        _istemci = istemci ?? http.Client(),
-       _klasor = klasor ?? _varsayilanKlasor;
+       _klasor = klasor ?? _varsayilanKlasor,
+       _saat = saat ?? DateTime.now;
 
   /// Uygulama boyunca tek depo kullanılır.
   static final ortak = PinFotolari();
@@ -34,6 +37,13 @@ class PinFotolari extends ChangeNotifier {
 
   final _resimler = <String, ui.Image>{};
   final _istenen = <String>{};
+
+  /// Alınamayan fotoğraf bir süre beklenip yeniden denenir (Wikimedia çok
+  /// istekte geçici olarak geri çevirir; tablette aynı anda daha çok pin
+  /// göründüğü için bu daha sık olur).
+  final _bekle = <String, DateTime>{};
+  final _deneme = <String, int>{};
+  final DateTime Function() _saat;
   final _sira = Queue<Mekan>();
   int _calisan = 0;
   static const _esZamanli = 3;
@@ -46,7 +56,10 @@ class PinFotolari extends ChangeNotifier {
 
   /// Yerin pin fotoğrafını ister; hazır olunca dinleyenlere haber verir.
   void iste(Mekan m) {
-    if (!_foto.varMi(m) || !_istenen.add(m.id)) return;
+    if (!_foto.varMi(m)) return;
+    final bekle = _bekle[m.id];
+    if (bekle != null && _saat().isBefore(bekle)) return;
+    if (!_istenen.add(m.id)) return;
     _sira.add(m);
     _ilerle();
   }
@@ -71,7 +84,10 @@ class PinFotolari extends ChangeNotifier {
       }
       if (bayt == null) {
         final f = await _foto.getir(m);
-        if (f == null) return;
+        if (f == null) {
+          _sonraDene(m.id);
+          return;
+        }
         final c = await _istemci
             .get(
               Uri.parse(kucukAdres(f.adres)),
@@ -79,7 +95,7 @@ class PinFotolari extends ChangeNotifier {
             )
             .timeout(const Duration(seconds: 15));
         if (c.statusCode != 200) {
-          _istenen.remove(m.id);
+          _sonraDene(m.id);
           return;
         }
         bayt = c.bodyBytes;
@@ -91,8 +107,21 @@ class PinFotolari extends ChangeNotifier {
       notifyListeners();
     } catch (e) {
       debugPrint('Pin fotoğrafı alınamadı (${m.id}): $e');
-      _istenen.remove(m.id);
+      _sonraDene(m.id);
     }
+  }
+
+  /// 30 sn, 1 dk, 2 dk ... en çok 10 dk sonra yeniden dener. Gerçekten
+  /// fotoğrafı olmayan yer için foto servisi cevabı saklar; yeniden deneme
+  /// ağa gitmez.
+  void _sonraDene(String id) {
+    _istenen.remove(id);
+    final n = (_deneme[id] ?? 0) + 1;
+    _deneme[id] = n;
+    final sn = (30 * (1 << (n - 1).clamp(0, 5))).clamp(30, 600);
+    _bekle[id] = _saat().add(Duration(seconds: sn));
+    // Süre dolunca harita yeniden çizilir, pin fotoğrafı yeniden istenir.
+    Timer(Duration(seconds: sn), notifyListeners);
   }
 
   Future<File?> _dosya(String id) async {

@@ -112,7 +112,12 @@ class FotoServisi {
           },
         )
         .timeout(const Duration(seconds: 12));
-    if (c.statusCode != 200) return null;
+    // 404: gerçekten yok. Başka bir hata (ör. 429 "çok istek", 503) ağ hatası
+    // gibi sayılır: yer "fotoğrafsız" diye işaretlenmez, sonra yeniden denenir.
+    if (c.statusCode == 404) return null;
+    if (c.statusCode != 200) {
+      throw http.ClientException('HTTP ${c.statusCode}', adres);
+    }
     final j = jsonDecode(utf8.decode(c.bodyBytes));
     return j is Map<String, dynamic> ? j : null;
   }
