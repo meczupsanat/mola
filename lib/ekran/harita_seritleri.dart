@@ -31,18 +31,24 @@ class _UstSerit extends StatelessWidget {
               key: const ValueKey('menu'),
               onTap: menuAc,
               borderRadius: BorderRadius.circular(24),
-              child: const Padding(
-                padding: EdgeInsets.fromLTRB(12, 12, 6, 12),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    MolaAmblemi(boyut: 22),
-                    Icon(
-                      Icons.expand_more,
-                      size: 16,
-                      color: MolaRenk.metinIkincil,
-                    ),
-                  ],
+              // Büyük yazıda satır taşmasın; ad ve işaret yine okunur.
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const MolaAmblemi(boyut: 22),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.menu, size: 18, color: MolaRenk.metin),
+                      const SizedBox(width: 4),
+                      Text(
+                        dil('Menü', 'Menu'),
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -81,6 +81,23 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 15));
   });
 
+  testWidgets('menü en üstte 112 ve KADES, sonra üç başlıkla açılır', (
+    tester,
+  ) async {
+    await ac(tester);
+    expect(find.text('Menü'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('menu')));
+    await tester.pumpAndSettle();
+    double y(String k) => tester.getTopLeft(find.byKey(ValueKey(k))).dy;
+    expect(y('menu-112'), lessThan(y('menu-kades')));
+    expect(find.text('KEŞİF'), findsOneWidget);
+    expect(find.text('BENİM'), findsOneWidget);
+    expect(find.text('AYARLAR'), findsOneWidget);
+    expect(y('menu-kades'), lessThan(tester.getTopLeft(find.text('KEŞİF')).dy));
+    // Onay ekranı yalnız yöneticiye görünür.
+    expect(find.byKey(const ValueKey('menu-onay')), findsNothing);
+  });
+
   testWidgets('menüden eksik yer bildirilir ve notlar gönderilir', (
     tester,
   ) async {

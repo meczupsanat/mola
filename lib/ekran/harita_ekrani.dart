@@ -83,6 +83,8 @@ import 'dinlenen_cubugu.dart';
 import '../durum/calan_hikaye.dart';
 import 'test_ekranlari.dart';
 import '../dil.dart';
+import '../servis/sunucu.dart';
+import 'onay_ekrani.dart';
 import 'panel.dart';
 
 export '../durum/arama_kontrol.dart' show aramaBicimi;
@@ -618,6 +620,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     unawaited(widget.aydinlatma.yukle());
     uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
+    _yoneticiyiYenile();
     _aramaOdak.addListener(() {
       if (mounted) setState(() {});
     });
@@ -676,9 +679,36 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     });
   }
 
+  /// Bu telefondaki hesap yönetici mi; menüde yönetici satırlarını açar.
+  bool _yonetici = false;
+
+  void _yoneticiyiYenile() {
+    final sunucu = uygulamaSunucusu;
+    if (sunucu == null) return;
+    unawaited(
+      sunucu
+          .yoneticiMi()
+          .then((v) {
+            if (mounted) _yonetici = v;
+          })
+          .catchError((Object _) {}),
+    );
+  }
+
   void _menuyuAc() {
+    _yoneticiyiYenile();
+    final sunucu = uygulamaSunucusu;
     menuAc(
       context,
+      yonetici: _yonetici,
+      onayAc: sunucu == null
+          ? null
+          : () => molaSayfasiAc(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => OnayEkrani(sunucu: sunucu),
+              ),
+            ),
       testNotlari: _testNotlari,
       paylas: widget.paylas ?? (_) async {},
       bakilanNokta: () {

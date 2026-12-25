@@ -60,7 +60,7 @@ B. Benim yapabileceklerim (veri işleri):
    OpenStreetMap'te hiç yok (Dilek Sabancı Parkı, Değirmen durağı, Gümüşyaka,
    Selimpaşa, Seykom, Asude). İstanbul'da şimdi 61 nokta.
 10. ○ Yer şarkıları (kaynak bulundukça)
-11. ○ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
+11. ✓ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
 
 C. Müslüm'ün kararını bekleyenler:
 12. ✓ Engelsiz Şarj derneğine e-posta: gerek yok (Müslüm, 24 Aralık)

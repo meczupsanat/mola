@@ -654,6 +654,12 @@ const Map<String, String> arapcaSablonlar = {
   'Gitmek istediğin {0} yer, sevdiğin {1} yer seni bekliyor.':
       '{0} أماكن تريد زيارتها و{1} أماكن تحبها بانتظارك.',
   '{0} · {1} yer': '{0} · {1} أماكن',
+  'Keşif': 'استكشاف',
+  'Benim': 'الخاص بي',
+  'Ayarlar': 'الإعدادات',
+  'KADES: Kadın Destek Uygulaması': 'KADES: تطبيق دعم المرأة',
+  'Emniyet\'in uygulamasının mağaza sayfası açılır; yüklüyse oradan açarsın':
+      'تُفتح صفحة تطبيق الشرطة في المتجر؛ إن كان مثبتًا فافتحه من هناك',
   '{0} ve {1} yer daha seni bekliyor.': '{0} و{1} أماكن أخرى تنتظرك.',
   '{0} seni bekliyor.': '{0} بانتظارك.',
   'Uzun zamandır uğramadın. {0} {1} ötende.':
