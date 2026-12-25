@@ -694,6 +694,13 @@ class Sunucu {
     };
   }
 
+  /// Bir yerin bu ayki kapağı: geçen ay en çok teşekkür alan gezgin
+  /// fotoğrafının depo yolu; yoksa null.
+  Future<String?> mekanKapagi(String mekanId) async {
+    final c = await _rpc('mekan_kapagi', {'p_mekan_id': mekanId});
+    return c is String && c.isNotEmpty ? c : null;
+  }
+
   /// Bu hesabın paylaşımlarına [son]dan beri verilen teşekkür sayısı.
   Future<int> yeniTesekkurler(DateTime son) async {
     final c = await _rpc('yeni_tesekkurler', {

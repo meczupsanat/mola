@@ -574,6 +574,11 @@ const Map<String, String> arapcaMetinler = {
       'إن كان تطبيق الشرطة مثبتًا يُفتح فورًا، وإلا تُفتح صفحة تنزيله',
   'Teşekkürler': 'شكرًا',
   'Teşekkür et': 'قل شكرًا',
+  'Ayın kapağı · gezgin fotoğrafı': 'غلاف الشهر · صورة مسافر',
+  'Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.':
+      'الصورة الأكثر شكرًا هذا الشهر تصبح غلاف هذا المكان في الشهر القادم.',
+  'Buraya uğrayınca fotoğraflara teşekkür edebilirsin.':
+      'يمكنك شكر الصور بعد زيارة هذا المكان.',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.

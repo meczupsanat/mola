@@ -575,10 +575,14 @@ class OnayliFotograflar extends StatefulWidget {
     super.key,
     required this.mekanId,
     required this.sunucu,
+    this.ugrandi = true,
   });
 
   final String mekanId;
   final Sunucu sunucu;
+
+  /// Ayın kapağı için oyu yalnız o yere uğrayanlar verir.
+  final bool ugrandi;
 
   @override
   State<OnayliFotograflar> createState() => _OnayliFotograflarState();
@@ -608,6 +612,14 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                 dil('Gezginlerin fotoğrafları', "Travellers' photos"),
                 style: Theme.of(context).textTheme.titleSmall,
               ),
+              Text(
+                dil(
+                  'Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.',
+                  'The most-thanked photo of the month becomes this place\'s cover next month.',
+                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: MolaRenk.metinIkincil),
+              ),
               const SizedBox(height: 8),
               FutureBuilder<Map<String, (int, bool)>>(
                 future: _tesekkurler,
@@ -635,6 +647,12 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                                   sayi: sayilar[y]?.$1 ?? 0,
                                   benim: sayilar[y]?.$2 ?? false,
                                   kucuk: true,
+                                  kapali: widget.ugrandi
+                                      ? null
+                                      : dil(
+                                          'Buraya uğrayınca fotoğraflara teşekkür edebilirsin.',
+                                          'You can thank photos once you have visited this place.',
+                                        ),
                                 ),
                               ],
                             ),
@@ -646,6 +664,81 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+}
+
+/// Yer sayfasının üstündeki büyük fotoğraf: bu ayın kapağı varsa gezgin
+/// fotoğrafı, yoksa [yedek].
+class AyinKapagi extends StatefulWidget {
+  const AyinKapagi({
+    super.key,
+    required this.mekanId,
+    required this.sunucu,
+    required this.yedek,
+  });
+
+  final String mekanId;
+  final Sunucu sunucu;
+  final Widget yedek;
+
+  @override
+  State<AyinKapagi> createState() => _AyinKapagiState();
+}
+
+class _AyinKapagiState extends State<AyinKapagi> {
+  late final Future<String?> _adres = _yukle();
+
+  Future<String?> _yukle() async {
+    try {
+      final y = await widget.sunucu.mekanKapagi(widget.mekanId);
+      return y == null ? null : await widget.sunucu.fotoAdresi(y);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String?>(
+      future: _adres,
+      builder: (context, s) {
+        final adres = s.data;
+        if (adres == null) return widget.yedek;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.network(
+              adres,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => widget.yedek,
+            ),
+            PositionedDirectional(
+              start: 12,
+              bottom: 12,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    dil(
+                      'Ayın kapağı · gezgin fotoğrafı',
+                      'Cover of the month · traveller photo',
+                    ),
+                    style: const TextStyle(fontSize: 12, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
         );
       },
     );

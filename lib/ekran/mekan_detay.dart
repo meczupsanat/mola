@@ -85,11 +85,22 @@ class MekanDetayEkrani extends StatelessWidget {
                 pinned: true,
                 backgroundColor: MolaRenk.zemin,
                 flexibleSpace: FlexibleSpaceBar(
-                  background: MekanFotografKutusu(
-                    mekan: mekan,
-                    dolgu: true,
-                    yedek: TurKahramani(tur: mekan.tur),
-                  ),
+                  background: switch (uygulamaSunucusu) {
+                    final sunucu? => AyinKapagi(
+                      mekanId: mekan.id,
+                      sunucu: sunucu,
+                      yedek: MekanFotografKutusu(
+                        mekan: mekan,
+                        dolgu: true,
+                        yedek: TurKahramani(tur: mekan.tur),
+                      ),
+                    ),
+                    null => MekanFotografKutusu(
+                      mekan: mekan,
+                      dolgu: true,
+                      yedek: TurKahramani(tur: mekan.tur),
+                    ),
+                  },
                 ),
               ),
               SliverPadding(
@@ -282,7 +293,11 @@ class MekanDetayEkrani extends StatelessWidget {
                     if (!ingilizceMi && mekan.uzunHikaye != null)
                       HikayeKaynaklari(hikaye: mekan.uzunHikaye!),
                     if (uygulamaSunucusu case final sunucu?)
-                      OnayliFotograflar(mekanId: mekan.id, sunucu: sunucu),
+                      OnayliFotograflar(
+                        mekanId: mekan.id,
+                        sunucu: sunucu,
+                        ugrandi: listelerim.ugrananlar.contains(mekan.id),
+                      ),
                     if (uygulamaSunucusu case final sunucu?)
                       YerinSesleri(mekan: mekan, sunucu: sunucu),
                   ],

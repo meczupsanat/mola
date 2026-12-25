@@ -15,6 +15,7 @@ class TesekkurDugmesi extends StatefulWidget {
     this.sayi = 0,
     this.benim = false,
     this.kucuk = false,
+    this.kapali,
   });
 
   /// 'foto' ya da 'ses'.
@@ -26,6 +27,9 @@ class TesekkurDugmesi extends StatefulWidget {
 
   /// Fotoğrafın altındaki gibi dar yerlerde yalnız işaret ve sayı.
   final bool kucuk;
+
+  /// Doluysa teşekkür edilemez; dokununca bu söz gösterilir.
+  final String? kapali;
 
   @override
   State<TesekkurDugmesi> createState() => _TesekkurDugmesiState();
@@ -45,6 +49,11 @@ class _TesekkurDugmesiState extends State<TesekkurDugmesi> {
   }
 
   Future<void> _degistir() async {
+    if (widget.kapali case final neden?) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(neden)));
+      return;
+    }
     final ver = !_benim;
     setState(() {
       _benim = ver;

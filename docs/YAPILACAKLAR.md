@@ -471,7 +471,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 ## Sosyal özellikler (25 Aralık, Müslüm: "hepsine katılıyorum")
 Önizleme: https://claude.ai/artifact/LwqeCjn7ZCgcUz8fCyaY88
 - ✓ 1. Teşekkür: rotalara, onaylı fotoğraflara ve yerel anlatıcı seslerine; paylaşana uygulama açılınca tek haber. Sıralama yok.
-- ○ 2. Ayın kapağı (fotoğraf teşekkürleriyle)
+- ✓ 2. Ayın kapağı: geçen ayın en çok teşekkür alan fotoğrafı yerin üst fotoğrafı olur, sahibine 100 puan; fotoğraflara yalnız uğrayanlar teşekkür eder.
 - ○ 3. Şehir damga defteri
 - ○ 4. Şehir bilgeleri
 - ○ 5. Birlikte yürüyüş
