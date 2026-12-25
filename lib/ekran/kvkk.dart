@@ -91,7 +91,7 @@ class KvkkEkrani extends StatelessWidget {
     (
       dil('3. Telefonunda kalan veriler', '3. Data that stays on your phone'),
       dil(
-        'Favorilerin, gideceklerin, Hassasiyetlerim\'de seçtiğin alerjen ve '
+        'Sevdiklerin, gideceklerin, Hassasiyetlerim\'de seçtiğin alerjen ve '
             'beslenme tercihleri, girdiğin kilo, "Bu mola nasıl geldi?" '
             'sorusuna verdiğin cevaplar ve test notların yalnız '
             'telefonunda saklanır; MOLA bunlara erişmez. Uygulamayı silersen '

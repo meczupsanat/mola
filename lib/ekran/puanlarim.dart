@@ -645,7 +645,7 @@ class _TestOdulleriState extends State<_TestOdulleri> {
           const SizedBox(height: 4),
           Text(
             dil(
-              'Test döneminde ödüller denemedir; MOLA dostu yerler '
+              'Deneme döneminde ödüller denemedir; MOLA dostu yerler '
                   'katıldıkça gerçek hediye ve indirime dönüşecek.',
               'During testing, rewards are trials; they will become real '
                   'gifts and discounts as MOLA dostu places join.',

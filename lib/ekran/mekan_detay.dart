@@ -208,8 +208,11 @@ class MekanDetayEkrani extends StatelessWidget {
                             ),
                             label: Text(
                               favori
-                                  ? dil('Favoride', 'In favourites')
-                                  : dil('Favorime ekle', 'Add to favourites'),
+                                  ? dil('Sevdiklerimde', 'In favourites')
+                                  : dil(
+                                      'Sevdiklerime ekle',
+                                      'Add to favourites',
+                                    ),
                             ),
                           ),
                         ),

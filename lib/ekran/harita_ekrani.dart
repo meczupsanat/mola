@@ -846,7 +846,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (sehir != null && radardakiler.isNotEmpty) {
       _radarKarsilama = (sehir, radardakiler);
       final baslik = dil(
-        'Gitmek istediğin yerlerin şehrindesin',
+        'Gitmek istediğin yerler bu şehirde',
         'You are in the city of places you want to visit',
       );
       final govde = radarCumlesi(sehir.ad, radardakiler);
@@ -1785,12 +1785,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   children: [
                     bolum(
                       kok: 'favori',
-                      baslik: dil('Favorilerim', 'My favourites'),
+                      baslik: dil('Sevdiklerim', 'My favourites'),
                       ikon: Icons.favorite,
                       renk: MolaRenk.mercan,
                       bos: dil(
-                        'Henüz favorin yok. Bir yerin sayfasında '
-                            '"Favorime ekle"ye dokunabilirsin.',
+                        'Henüz sevdiğin bir yer yok. Bir yerin sayfasında '
+                            '"Sevdiklerime ekle"ye dokunabilirsin.',
                         'No favourites yet. Tap "Add to favourites" on a place\'s page.',
                       ),
                       liste: sirala(widget.listelerim.favoriler),

@@ -373,7 +373,7 @@ Future<void> menuAc(
                 leading: const Icon(Icons.favorite_border),
                 title: Text(
                   dil(
-                    'Favorilerim ve Gideceklerim',
+                    'Sevdiklerim ve Gideceklerim',
                     'Favourites and places to go',
                   ),
                 ),
@@ -536,7 +536,7 @@ Future<void> menuAc(
             ListTile(
               key: const ValueKey('menu-test-notlari'),
               leading: const Icon(Icons.fact_check_outlined),
-              title: Text(dil('Test notlarım', 'My test notes')),
+              title: Text(dil('Deneme notlarım', 'My test notes')),
               subtitle: Text(
                 dil(
                   'Bildirimlerin ve mola ölçümü',
@@ -680,7 +680,7 @@ class TestNotlariEkrani extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: MolaRenk.yuzey,
-        title: Text(dil('Test notları silinsin mi?', 'Delete test notes?')),
+        title: Text(dil('Deneme notları silinsin mi?', 'Delete test notes?')),
         content: Text(
           dil(
             'Bütün bildirimlerin ve mola ölçümü bu telefondan silinir. '
@@ -709,7 +709,7 @@ class TestNotlariEkrani extends StatelessWidget {
     final yazi = Theme.of(context).textTheme;
     return DesenliSayfa(
       appBar: AppBar(
-        title: Text(dil('Test notlarım', 'My test notes')),
+        title: Text(dil('Deneme notlarım', 'My test notes')),
         actions: [
           IconButton(
             key: const ValueKey('test-sifirla'),
@@ -851,7 +851,7 @@ Future<bool> verilerimiSilAc(BuildContext context, Sunucu sunucu) async {
           'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, '
               'oyların, bildirimlerin ve bildirim fotoğrafların silinir; '
               'adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. '
-              'Bu geri alınamaz.\n\nFavorilerin, listelerin, Hassasiyetlerim '
+              'Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim '
               'seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.',
           'Your points on the server, the places you stopped at, your '
               'ratings, votes, reports and report photos are deleted, and '
@@ -960,7 +960,7 @@ class GizlilikEkrani extends StatelessWidget {
       Icons.favorite_border,
       dil('Listelerin', 'Your lists'),
       dil(
-        'Favorilerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve '
+        'Sevdiklerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve '
             '"Bu mola nasıl geldi?" cevapların yalnız '
             'bu telefonda saklanır. Uygulamayı silersen onlar da silinir.',
         'Your favourites, places to go, the allergens you pick, the weight you enter and your answers to "How was this break?" are kept only on this phone. If you delete the app, they are deleted too.',
@@ -1019,7 +1019,7 @@ class GizlilikEkrani extends StatelessWidget {
     ),
     (
       Icons.fact_check_outlined,
-      dil('Test notların', 'Your test notes'),
+      dil('Deneme notların', 'Your test notes'),
       dil(
         'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA '
             'ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin '

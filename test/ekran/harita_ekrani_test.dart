@@ -162,19 +162,19 @@ void main() {
     await yereDokun(tester, 'gaziantep-kalesi');
     final dugme = find.byKey(const ValueKey('panel-favori'));
     expect(
-      find.descendant(of: dugme, matching: find.text('Favorime ekle')),
+      find.descendant(of: dugme, matching: find.text('Sevdiklerime ekle')),
       findsOneWidget,
     );
     await tester.tap(dugme);
     await tester.pumpAndSettle();
     expect(
-      find.descendant(of: dugme, matching: find.text('Favorimde')),
+      find.descendant(of: dugme, matching: find.text('Sevdiklerimde')),
       findsOneWidget,
     );
     await tester.tap(dugme);
     await tester.pumpAndSettle();
     expect(
-      find.descendant(of: dugme, matching: find.text('Favorime ekle')),
+      find.descendant(of: dugme, matching: find.text('Sevdiklerime ekle')),
       findsOneWidget,
     );
   });
@@ -209,9 +209,9 @@ void main() {
     expect(find.byKey(const Key('hikaye-kaynaklari')), findsOneWidget);
     expect(find.byIcon(Icons.headphones), findsOneWidget);
     expect(find.text('Burada mola ver'), findsNothing);
-    await tester.tap(find.text('Favorime ekle'));
+    await tester.tap(find.text('Sevdiklerime ekle'));
     await tester.pump();
-    expect(find.text('Favoride'), findsOneWidget);
+    expect(find.text('Sevdiklerimde'), findsOneWidget);
     await tester.tap(find.text('Gitmek istiyorum'));
     await tester.pump();
     expect(find.text('Gideceklerimde'), findsOneWidget);

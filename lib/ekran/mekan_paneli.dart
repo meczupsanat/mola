@@ -381,8 +381,8 @@ class MekanPaneli extends StatelessWidget {
                         ),
                         label: Text(
                           favori
-                              ? dil('Favorimde', 'In favourites')
-                              : dil('Favorime ekle', 'Add to favourites'),
+                              ? dil('Sevdiklerimde', 'In favourites')
+                              : dil('Sevdiklerime ekle', 'Add to favourites'),
                         ),
                         style: TextButton.styleFrom(
                           foregroundColor: favori

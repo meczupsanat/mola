@@ -127,7 +127,7 @@ void main() {
     expect(paylasilan.single, contains('[Müze] İslahiye yolunda'));
   });
 
-  testWidgets('menüden Favorilerim ve Radarım açılır, yer çıkarılır', (
+  testWidgets('menüden Sevdiklerim ve Radarım açılır, yer çıkarılır', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1200, 2000);
@@ -168,7 +168,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(ValueKey('favori-satir-${fav.id}')), findsNothing);
     expect(listelerim.favorideMi(fav.id), isFalse);
-    expect(find.textContaining('Henüz favorin yok'), findsOneWidget);
+    expect(find.textContaining('Henüz sevdiğin bir yer yok'), findsOneWidget);
   });
 
   testWidgets('gizlilik sayfası konumun nerede işlendiğini söyler', (
@@ -349,10 +349,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const ValueKey('radar-karsilama')), findsOneWidget);
-    expect(
-      find.textContaining('Gitmek istediğin yerlerin şehrindesin'),
-      findsOne,
-    );
+    expect(find.textContaining('Gitmek istediğin yerler bu şehirde'), findsOne);
     await tester.tap(find.text('Göster'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('radar-listesi')), findsOneWidget);
