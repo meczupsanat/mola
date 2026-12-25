@@ -88,12 +88,24 @@ class AramaKontrol extends ChangeNotifier {
     final uyan = mekanlar
         .where((m) => aramaBicimi(m.ad).contains(aranan))
         .toList();
-    if (merkez != null) {
-      uyan.sort(
-        (a, b) =>
-            metreArasi(merkez, a.konum).compareTo(metreArasi(merkez, b.konum)),
-      );
+    // Adı aranan kelimeyle tutan (ek alsa da: "kale" -> "Kalesi") önce,
+    // kelimenin başında geçen sonra, ortasında geçen en son; eşitte yakın önce.
+    int derece(Mekan m) {
+      var en = 2;
+      for (final k in aramaBicimi(m.ad).split(RegExp(r'[\s\-]+'))) {
+        if (k.startsWith(aranan)) {
+          final d = k.length - aranan.length <= 3 ? 0 : 1;
+          if (d < en) en = d;
+        }
+      }
+      return en;
     }
+
+    uyan.sort((a, b) {
+      final d = derece(a).compareTo(derece(b));
+      if (d != 0 || merkez == null) return d;
+      return metreArasi(merkez, a.konum).compareTo(metreArasi(merkez, b.konum));
+    });
     return uyan.take(3).toList();
   }
 

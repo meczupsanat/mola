@@ -116,7 +116,7 @@ enum Kategori {
   carsi('Çarşı', MekanTuru.carsiPazar, 'Bazaars'),
   zanaat('Zanaat', MekanTuru.zanaatAtolyesi, 'Crafts'),
   ulasim('Ulaşım', null, 'Transport', HizmetTuru.ulasim),
-  sarj('Şarj', null, 'Charging', HizmetTuru.sarj),
+  sarj('Akülü sandalye şarjı', null, 'Wheelchair charging', HizmetTuru.sarj),
   tuvalet('Tuvalet', null, 'Toilets', HizmetTuru.tuvalet);
 
   const Kategori(this._etiket, this.tur, this._etiketEn, [this.hizmet]);
@@ -1578,8 +1578,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 if (not == null)
                   Text(
                     dil(
-                      'Hava tahminine şu an ulaşılamıyor.',
-                      'The weather forecast cannot be reached right now.',
+                      'Hava tahminine şu an ulaşılamıyor. İnternet gelince '
+                          'bu sayfayı yeniden açtığında güncellenir.',
+                      'The weather forecast cannot be reached right now. '
+                          'Open this page again once you are online.',
                     ),
                   )
                 else
@@ -2363,7 +2365,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               children: [
                 if (!_uzaktan) ...[
                   Text(
-                    dil('Çitin genişliği', 'Fence size'),
+                    dil('Ne kadar uzağa bakayım?', 'How far should I look?'),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 4),
@@ -2489,6 +2491,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         // Düğmeli bildirimler kendiliğinden kapanmaz; haritayı kapatmasın.
         persist: false,
         duration: const Duration(seconds: 6),
+        // Sağ alttaki düğmelerin (Konumuma dön, ekran okuyucuda Yakındaki
+        // yerler) üstünde dursun, onları örtmesin.
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.fromLTRB(
+          12,
+          0,
+          12,
+          MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
+        ),
       ),
     );
   }

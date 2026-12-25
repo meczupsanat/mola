@@ -24,7 +24,7 @@ class HikayeKaynaklari extends StatelessWidget {
         children: [
           if (vikipedi != null)
             Text(
-              'Hikâyede Vikipedi\'deki "${vikipedi.ad}" maddesinden '
+              'Hikâyede Vikipedi\'deki "${vikipediMaddeAdi(vikipedi.ad)}" maddesinden '
               'yararlanıldı (CC BY-SA 4.0).',
               style: soluk,
             ),
@@ -55,3 +55,7 @@ class HikayeKaynaklari extends StatelessWidget {
     );
   }
 }
+
+/// Madde adının başındaki "Vikipedi: " ekini atar; cümlede zaten geçiyor.
+String vikipediMaddeAdi(String ad) =>
+    ad.replaceFirst(RegExp(r'^(Vikipedi|Wikipedia)\s*:\s*'), '');

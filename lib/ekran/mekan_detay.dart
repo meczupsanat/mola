@@ -32,11 +32,15 @@ class MekanDetayEkrani extends StatelessWidget {
     this.kapsulKurucu,
     this.testNotlari,
     this.hikayeBitti,
+    this.gotur,
   });
 
   /// Hikâye sonuna kadar dinlenince; harita yerinde dinlenip
   /// dinlenmediğine bakar.
   final ValueChanged<Mekan>? hikayeBitti;
+
+  /// "Beni oraya götür": sayfayı kapatıp haritada yol tarifini açar.
+  final VoidCallback? gotur;
 
   VoidCallback? get _bitince =>
       hikayeBitti == null ? null : () => hikayeBitti!(mekan);
@@ -115,13 +119,37 @@ class MekanDetayEkrani extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(mekan.ad, style: yazi.displaySmall),
                     const SizedBox(height: 18),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: () => _dinle(context),
-                        icon: const Icon(Icons.headphones),
-                        label: Text(dil('Dinle', 'Listen')),
-                      ),
+                    Row(
+                      children: [
+                        if (gotur != null && !mekan.kapali) ...[
+                          Expanded(
+                            child: FilledButton.icon(
+                              key: const ValueKey('detay-gotur'),
+                              onPressed: gotur,
+                              icon: const Icon(Icons.directions_walk),
+                              label: Text(
+                                dil('Beni oraya götür', 'Take me there'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                        ],
+                        Expanded(
+                          child: (gotur != null && !mekan.kapali)
+                              ? OutlinedButton.icon(
+                                  onPressed: () => _dinle(context),
+                                  icon: const Icon(Icons.headphones),
+                                  label: Text(dil('Dinle', 'Listen')),
+                                )
+                              : FilledButton.icon(
+                                  onPressed: () => _dinle(context),
+                                  icon: const Icon(Icons.headphones),
+                                  label: Text(dil('Dinle', 'Listen')),
+                                ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 22),
                     if (mekan.kapali) ...[

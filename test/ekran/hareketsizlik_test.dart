@@ -147,7 +147,7 @@ void main() {
       expect(find.byKey(ValueKey('oneri-${m.id}')), findsOneWidget);
     }
     expect(
-      find.textContaining('henüz doğrulanmadı'),
+      find.textContaining('Henüz doğrulanmadı'),
       findsWidgets,
       reason: 'Ücret bilgisi yoksa uydurulmaz, eksik olduğu söylenir.',
     );

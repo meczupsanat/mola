@@ -46,11 +46,15 @@ Future<void> mekanPaneliAc(
           Navigator.of(ctx).pop();
           Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => MekanDetayEkrani(
+              builder: (detayCtx) => MekanDetayEkrani(
                 mekan: mekan,
                 listelerim: listelerim,
                 testNotlari: testNotlari,
                 hikayeBitti: hikayeBitti,
+                gotur: () {
+                  Navigator.of(detayCtx).pop();
+                  kesfet();
+                },
               ),
             ),
           );
@@ -488,24 +492,30 @@ class _KucukDugme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Büyük yazıda düğme biraz genişler, yazı yine de sığmazsa küçülür;
+    // böylece "Detaylar" yarıda kesilmez.
+    final olcek = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5);
     return SizedBox(
-      width: 64,
-      height: 56,
+      width: 64 * olcek,
+      height: 56 * olcek,
       child: OutlinedButton(
         key: anahtar,
         onPressed: basildi,
         style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
           minimumSize: Size.zero,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(ikon, size: 19, color: MolaRenk.altin),
-            const SizedBox(height: 2),
-            Text(yazi, maxLines: 1, style: const TextStyle(fontSize: 12)),
-          ],
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(ikon, size: 19, color: MolaRenk.altin),
+              const SizedBox(height: 2),
+              Text(yazi, maxLines: 1, style: const TextStyle(fontSize: 12)),
+            ],
+          ),
         ),
       ),
     );
@@ -739,31 +749,16 @@ class ZiyaretBilgisi extends StatelessWidget {
           satir(Icons.card_membership_outlined, mk),
         if (mekan.erisilebilirlikYazisi case final e?)
           satir(Icons.accessible, e),
-        if (durum == null && eksikGoster)
+        // Doğrulanmamış bilgiler tek satırda.
+        if (eksikGoster && (durum == null || eksik))
           satir(
             Icons.help_outline,
-            dil(
-              'Açılış saatleri henüz doğrulanmadı.',
-              'Opening hours not verified yet.',
-            ),
-          ),
-        if (eksik && eksikGoster)
-          satir(
-            Icons.help_outline,
-            !mekan.ucretBiliniyor && !mekan.erisimBiliniyor
-                ? dil(
-                    'Ücret ve erişim bilgisi henüz doğrulanmadı.',
-                    'Fee and access info not verified yet.',
-                  )
-                : !mekan.ucretBiliniyor
-                ? dil(
-                    'Ücret bilgisi henüz doğrulanmadı.',
-                    'Fee info not verified yet.',
-                  )
-                : dil(
-                    'Erişim bilgisi henüz doğrulanmadı.',
-                    'Access info not verified yet.',
-                  ),
+            dil('Henüz doğrulanmadı: ', 'Not verified yet: ') +
+                [
+                  if (durum == null) dil('açılış saatleri', 'opening hours'),
+                  if (eksik && !mekan.ucretBiliniyor) dil('ücret', 'fee'),
+                  if (eksik && !mekan.erisimBiliniyor) dil('erişim', 'access'),
+                ].join(', '),
           ),
       ],
     );

@@ -414,7 +414,11 @@ class _SesOnayKartiState extends State<SesOnayKarti> {
               Text(
                 '${s.sureSn ~/ 60}:${(s.sureSn % 60).toString().padLeft(2, '0')}',
               ),
-              IconButton(onPressed: _dinle, icon: const Icon(Icons.play_arrow)),
+              IconButton(
+                tooltip: dil('Dinle', 'Listen'),
+                onPressed: _dinle,
+                icon: const Icon(Icons.play_arrow),
+              ),
             ],
           ),
           for (final (i, (tr, en)) in sesOnayKontrolleri.indexed)

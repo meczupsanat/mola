@@ -458,6 +458,13 @@ const Map<String, String> arapcaMetinler = {
   'Her yerin bir hikâyesi var. Dinle\'ye dokun, telefonu cebine koy ve etrafına bak; sen durdurana kadar anlatmaya devam eder.': 'لكل مكان حكاية. المس زر استمع، وضع الهاتف في جيبك وانظر حولك؛ يواصل السرد حتى توقفه أنت.',
   'Yürüdükçe ve yeni yerler keşfettikçe puan toplarsın. Puanların ileride MOLA dostu yerlerde hediye ve indirime dönüşecek.': 'كلما مشيت واكتشفت أماكن جديدة جمعت نقاطًا. ستتحول نقاطك لاحقًا إلى هدايا وخصومات في أماكن أصدقاء MOLA.',
   'Bildirimler, bir yere yaklaştığında ya da uzun süre oturduğunda haber vermek için; gün içinde az gelir.': 'الإشعارات لتنبيهك عندما تقترب من مكان أو تجلس طويلًا؛ وتأتي قليلة خلال اليوم.',
+  'Ne kadar uzağa bakayım?': 'إلى أي مدى أبحث؟',
+  'Akülü sandalye şarjı': 'شحن الكراسي المتحركة الكهربائية',
+  'Hava tahminine şu an ulaşılamıyor. İnternet gelince bu sayfayı yeniden açtığında güncellenir.': 'تعذّر الوصول إلى توقعات الطقس الآن. افتح هذه الصفحة مجددًا عند عودة الإنترنت لتتحدث.',
+  'Henüz doğrulanmadı: ': 'لم يُتحقق بعد: ',
+  'açılış saatleri': 'ساعات العمل',
+  'ücret': 'الرسوم',
+  'erişim': 'إمكانية الوصول',
   'Konumun ve verilerin nereye gider': 'إلى أين يذهب موقعك وبياناتك',
   'Konumun telefonda işlenir': 'يُعالَج موقعك على الهاتف',
   'MOLA nedir?': 'ما هو MOLA؟',
@@ -704,6 +711,8 @@ const Map<String, String> arapcaSablonlar = {
       'ستُستبدل المحطات الـ{0} في مساري بمحطات هذا المسار.',
   '{0} yerden {1} tanesine uğradın': 'زرت {1} من {0} أماكن',
   '{0} durak · {1} yürüyüş · {2}': '{0} محطات · {1} مشي · {2}',
+  '{0} durak · {1} yürüyüş, gezmelerle birlikte {2}':
+      '{0} محطات · {1} مشي، {2} مع الزيارات',
   '{0} duraktan {1} tanesine uğradın.': 'زرت {1} من {0} محطات.',
   'İndiriliyor… %{0}': 'جارٍ التنزيل… {0}%',
   'Harita telefonda ({0}). İnternet olmadan da açılır.':

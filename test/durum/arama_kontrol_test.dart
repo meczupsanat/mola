@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/durum/arama_kontrol.dart';
+import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
@@ -60,4 +61,24 @@ void main() {
     expect(sonuc.length, lessThanOrEqualTo(3));
     expect(aramaBicimi('İSTANBUL'), 'istanbul');
   });
+
+  test(
+    'adı aranan kelimeyle tutan yer, kelimenin içinde geçenden önce gelir',
+    () {
+      Mekan yer(String id, String ad, double enlem) => Mekan(
+        id: id,
+        ad: ad,
+        tur: MekanTuru.tarihiAlan,
+        konum: LatLng(enlem, 37.38),
+        ozet: 'x',
+        hikaye: 'x',
+        kaynak: 'x',
+      );
+      final sonuc = AramaKontrol.molaEslesen('kale', [
+        yer('magara', 'Kaleoğlu Mağarası', 37.0601),
+        yer('kale', 'Gaziantep Kalesi', 37.07),
+      ], merkez: const LatLng(37.06, 37.38));
+      expect(sonuc.first.id, 'kale');
+    },
+  );
 }

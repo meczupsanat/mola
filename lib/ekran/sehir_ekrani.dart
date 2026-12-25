@@ -430,11 +430,13 @@ class _RotaKutusu extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
+            // Yürüyüş mesafesi ve gezmelerle birlikte toplam süre ayrı yazılır;
+            // yoksa "802 m yürüyüş · 4 sa" uzun bir yürüyüş gibi okunuyor.
             dil(
-              '${duraklar.length} durak · ${mesafeYazisi(metre)} yürüyüş · '
-                  '${yaklasikSure(rotaDakikasi(duraklar))}',
-              '${sayili(duraklar.length, 'stop')} · ${mesafeYazisi(metre)} walk · '
-                  '${yaklasikSure(rotaDakikasi(duraklar))}',
+              '${duraklar.length} durak · ${mesafeYazisi(metre)} yürüyüş, '
+                  'gezmelerle birlikte ${yaklasikSure(rotaDakikasi(duraklar))}',
+              '${sayili(duraklar.length, 'stop')} · ${mesafeYazisi(metre)} walk, '
+                  '${yaklasikSure(rotaDakikasi(duraklar))} with visits',
             ),
             style: const TextStyle(color: MolaRenk.altinSoluk, fontSize: 13),
           ),

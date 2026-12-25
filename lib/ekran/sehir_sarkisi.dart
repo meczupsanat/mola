@@ -521,8 +521,16 @@ class _SarkiOnayKartiState extends State<SarkiOnayKarti> {
                   style: yazi.titleSmall,
                 ),
               ),
-              IconButton(onPressed: _dinle, icon: const Icon(Icons.play_arrow)),
-              IconButton(onPressed: _calar.stop, icon: const Icon(Icons.stop)),
+              IconButton(
+                tooltip: dil('Dinle', 'Listen'),
+                onPressed: _dinle,
+                icon: const Icon(Icons.play_arrow),
+              ),
+              IconButton(
+                tooltip: dil('Durdur', 'Stop'),
+                onPressed: _calar.stop,
+                icon: const Icon(Icons.stop),
+              ),
             ],
           ),
           Text(
