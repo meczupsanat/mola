@@ -135,9 +135,9 @@ class CihazBildirimci implements Bildirimci {
         'mola-karsilama',
         dil('Karşılama', 'Welcome'),
         channelDescription: dil(
-          'Radarındaki yerlerin şehrine gelince ya da favori bir yerin '
+          'Gitmek istediğin yerlerin şehrine gelince ya da favori bir yerin '
               'semtine aylar sonra dönünce',
-          'When you arrive in the city of places on your radar, or return to a favourite neighbourhood months later',
+          'When you arrive in the city of places you want to visit, or return to a favourite neighbourhood months later',
         ),
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,

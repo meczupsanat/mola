@@ -349,7 +349,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const ValueKey('radar-karsilama')), findsOneWidget);
-    expect(find.textContaining('Radarındaki yerlerin şehrindesin'), findsOne);
+    expect(
+      find.textContaining('Gitmek istediğin yerlerin şehrindesin'),
+      findsOne,
+    );
     await tester.tap(find.text('Göster'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('radar-listesi')), findsOneWidget);

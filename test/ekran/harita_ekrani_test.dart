@@ -212,9 +212,9 @@ void main() {
     await tester.tap(find.text('Favorime ekle'));
     await tester.pump();
     expect(find.text('Favoride'), findsOneWidget);
-    await tester.tap(find.text('Radarıma ekle'));
+    await tester.tap(find.text('Gitmek istiyorum'));
     await tester.pump();
-    expect(find.text('Radarımda'), findsOneWidget);
+    expect(find.text('Gideceklerimde'), findsOneWidget);
   });
 
   testWidgets(

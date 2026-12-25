@@ -67,7 +67,7 @@ const Map<String, String> arapcaMetinler = {
   'Başka bir harita uygulamasıyla gidilen hedefe varınca, bir kez':
       'مرة واحدة، عند وصولك إلى وجهة ذهبت إليها بتطبيق خرائط آخر',
   'Karşılama': 'الترحيب',
-  'Radarındaki yerlerin şehrine gelince ya da favori bir yerin semtine aylar sonra dönünce': 'عند وصولك إلى مدينة الأماكن على رادارك، أو عودتك إلى حي مكان مفضل بعد أشهر',
+  'Gitmek istediğin yerlerin şehrine gelince ya da favori bir yerin semtine aylar sonra dönünce': 'عند وصولك إلى مدينة الأماكن على قائمة الأماكن التي تريد زيارتها، أو عودتك إلى حي مكان مفضل بعد أشهر',
   'Yürüyüş önerisi': 'اقتراح مشي',
   'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez':
       'مرة واحدة مع أماكن قريبة، عندما تبقى طويلًا في المكان نفسه',
@@ -148,8 +148,10 @@ const Map<String, String> arapcaMetinler = {
   'Detayları gör': 'عرض التفاصيل',
   'Favorimde': 'في المفضلة',
   'Favorime ekle': 'أضف إلى المفضلة',
-  'Radarımda': 'على راداري',
-  'Radarıma ekle': 'أضف إلى راداري',
+  'Gideceklerimde': 'في قائمة أماكني القادمة',
+  '"Gitmek istiyorum" dersen o şehre gelince haber veririm.':
+      'إذا اخترت "أريد الذهاب" فسأخبرك عند وصولك إلى تلك المدينة.',
+  'Gitmek istiyorum': 'أريد الذهاب',
   'Uğradın': 'زرته',
   'Uğradım': 'كنت هنا',
   'Gitmek istemiyorum': 'لا أريد الذهاب',
@@ -161,7 +163,8 @@ const Map<String, String> arapcaMetinler = {
       'لم يُتحقق بعد من الرسوم ومعلومات الوصول.',
   'Ücret bilgisi henüz doğrulanmadı.': 'لم يُتحقق بعد من الرسوم.',
   'Erişim bilgisi henüz doğrulanmadı.': 'لم يُتحقق بعد من معلومات الوصول.',
-  'Radarındaki yerlerin şehrindesin': 'أنت في مدينة الأماكن على رادارك',
+  'Gitmek istediğin yerlerin şehrindesin':
+      'أنت في مدينة الأماكن التي تريد زيارتها',
   'Göster': 'عرض',
   'Eski bir dostun yakında': 'مكان مفضل قديم قريب منك',
   'Aç': 'تشغيل',
@@ -187,8 +190,8 @@ const Map<String, String> arapcaMetinler = {
   'Favorilerim': 'مفضلاتي',
   'Henüz favorin yok. Bir yerin sayfasında "Favorime ekle"ye dokunabilirsin.':
       'لا توجد مفضلات بعد. يمكنك لمس "أضف إلى المفضلة" في صفحة أي مكان.',
-  'Radarım': 'راداري',
-  'Radarında yer yok. Gitmek istediğin yerleri eklersen o şehre gelince MOLA haber verir.': 'لا شيء على رادارك. أضف الأماكن التي تريد زيارتها وسينبهك MOLA عند وصولك إلى تلك المدينة.',
+  'Gideceklerim': 'أماكن أريد زيارتها',
+  'Henüz yer yok. Bir yerin sayfasında "Gitmek istiyorum"a dokunursan o şehre gelince MOLA haber verir.': 'لا أماكن بعد. إذا لمست "أريد الذهاب" في صفحة مكان، سيخبرك MOLA عند وصولك إلى تلك المدينة.',
   'Harita uygulaması açılamadı.': 'تعذر فتح تطبيق الخرائط.',
   'Ne görmek istersin?': 'ماذا تريد أن ترى؟',
   'Çitin genişliği': 'حجم السياج',
@@ -387,7 +390,7 @@ const Map<String, String> arapcaMetinler = {
   'Kültürel değil': 'ليس ثقافيًا',
   'Bilgi yanlış': 'معلومة خاطئة',
   'Keşfin ve MOLA\'nın rotaları': 'استكشافك ومسارات MOLA',
-  'Favorilerim ve Radarım': 'المفضلة والرادار',
+  'Favorilerim ve Gideceklerim': 'المفضلة وأماكن أريد زيارتها',
   'Kaydettiğin yerler': 'الأماكن التي حفظتها',
   'Alerjenlerini seç, önerilerde dikkate alalım':
       'اختر مسببات الحساسية لديك لنراعيها في الاقتراحات',
@@ -449,7 +452,7 @@ const Map<String, String> arapcaMetinler = {
   'keşif puanı': 'نقاط الاستكشاف',
   'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nFavorilerin, listelerin, Hassasiyetlerim seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.': 'تُحذف نقاطك على الخادم والأماكن التي زرتها وتقييماتك وأصواتك وبلاغاتك وصور بلاغاتك؛ ويُغلق حسابك المجهول. وتُصفَّر أيضًا نقاطك وإجابات الاستراحة على الهاتف. لا يمكن التراجع عن ذلك.\n\nمفضلاتك وقوائمك واختياراتك في حساسياتي ووزنك محفوظة على هذا الهاتف فقط؛ وتبقى كما هي.',
   'Bir adres aradığında yazdığın kelimeler harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e, yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.': 'عندما تبحث عن عنوان تذهب الكلمات التي تكتبها إلى خدمة الخرائط (Mapbox). في اتجاهات المشي يذهب طرفا المسار إلى OpenRouteService، وتذهب نقاط على المسار إلى Open-Meteo لمعرفة المنحدرات. للسيارة والنقل العام يُفتح المسار في تطبيق الخرائط على هاتفك.',
-  'Favorilerin, radarın, seçtiğin alerjenler, girdiğin kilo ve "Bu mola nasıl geldi?" cevapların yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.': 'تُحفظ مفضلاتك ورادارك ومسببات الحساسية التي تختارها والوزن الذي تدخله وإجاباتك عن "كيف كانت هذه الاستراحة؟" على هذا الهاتف فقط. إذا حذفت التطبيق تُحذف هي أيضًا.',
+  'Favorilerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve "Bu mola nasıl geldi?" cevapların yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.': 'تُحفظ مفضلاتك وقائمة الأماكن التي تريد زيارتها ومسببات الحساسية التي تختارها والوزن الذي تدخله وإجاباتك عن "كيف كانت هذه الاستراحة؟" على هذا الهاتف فقط. إذا حذفت التطبيق تُحذف هي أيضًا.',
   'Bir yerde birkaç dakika durunca sunucuya yalnız yerin adı ve gün gider; konumun, saatin ve kim olduğun gitmez. Bu kayıtlar 7 gün sonra silinir. Başkalarına yalnız o gün en az 3 kişi uğradıysa sayı gösterilir.': 'عندما تبقى في مكان بضع دقائق يذهب إلى الخادم اسم المكان واليوم فقط؛ لا يذهب موقعك ولا الساعة ولا هويتك. تُحذف هذه السجلات بعد 7 أيام. ولا يُعرض العدد للآخرين إلا إذا زار المكان 3 أشخاص على الأقل في ذلك اليوم.',
   'Bir yeri değerlendirirsen seçtiğin başlıklar adsız hesabınla sunucuda saklanır. Başkalarına yalnız en az 3 kişinin değerlendirmesinin özeti gösterilir; kimin ne dediği gösterilmez.': 'إذا قيّمت مكانًا تُحفظ العناوين التي تختارها على الخادم مع حسابك المجهول. لا يُعرض للآخرين إلا ملخص تقييمات 3 أشخاص على الأقل؛ ولا يُعرض من قال ماذا.',
   'Uygulamayı silmek sunucudaki kaydı silmez. Sunucudaki kaydını bu ekranın sonundaki "Verilerimi sil" düğmesiyle silebilirsin.': 'حذف التطبيق لا يحذف سجلك على الخادم. يمكنك حذف سجلك على الخادم بزر "احذف بياناتي" في آخر هذه الشاشة.',
@@ -493,7 +496,7 @@ const Map<String, String> arapcaMetinler = {
   'Hava durumu': 'حالة الطقس',
   'Hava için yaklaşık konumun (bir kilometre kadar yuvarlanmış) Open-Meteo hava servisine gider. Kim olduğun gitmez.': 'لمعرفة الطقس يذهب موقعك التقريبي (مقربًا إلى نحو كيلومتر) إلى خدمة الطقس Open-Meteo. لا تُرسَل هويتك.',
   'Listelerin': 'قوائمك',
-  'Favorilerin, radarın, seçtiğin alerjenler ve girdiğin kilo yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.': 'تُحفظ مفضلاتك ورادارك ومسببات الحساسية التي اخترتها والوزن الذي أدخلته على هذا الهاتف فقط. إذا حذفت التطبيق تُحذف أيضًا.',
+  'Favorilerin, gideceklerin, seçtiğin alerjenler ve girdiğin kilo yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.': 'تُحفظ مفضلاتك وقائمة الأماكن التي تريد زيارتها ومسببات الحساسية التي اخترتها والوزن الذي أدخلته على هذا الهاتف فقط. إذا حذفت التطبيق تُحذف أيضًا.',
   'Puanların sunucuda saklanır': 'نقاطك محفوظة على الخادم',
   'Puanların kaybolmasın diye MOLA sana adsız bir misafir hesap açar; adın, e-postan ve telefon numaran istenmez. Sunucuda her puanın türü ve miktarı, uğradığın yer, yürüdüğün mesafe ve günü tutulur.': 'كي لا تضيع نقاطك يفتح لك MOLA حساب ضيف بلا اسم؛ لا يُطلب اسمك ولا بريدك الإلكتروني ولا رقم هاتفك. يحفظ الخادم نوع كل نقطة وعددها، والمكان الذي زرته، والمسافة التي مشيتها، واليوم.',
   'Uygulamayı silersen': 'إذا حذفت التطبيق',
@@ -675,7 +678,7 @@ const Map<String, String> arapcaSablonlar = {
   'Tahmin: Open-Meteo. Eşikler: {0}': 'التوقعات: Open-Meteo. العتبات: {0}',
   'Birini seçip orada biraz gezersen {0} puan kazanırsın.':
       'إذا اخترت واحدًا وتجولت فيه قليلًا تكسب {0} نقطة.',
-  'Radarındaki yerler: {0}': 'الأماكن على رادارك: {0}',
+  'Gideceklerin: {0}': 'أماكن تريد زيارتها: {0}',
   '{0} dk yürüme · {1}': '{0} دقيقة مشيًا · {1}',
   '{0}: rotanı tamamladın. Afiyetle, keyifle.': '{0}: أكملت مسارك. هنيئًا لك.',
   '{0} tamam. Sıradaki durak: {1}.': 'انتهى {0}. المحطة التالية: {1}.',

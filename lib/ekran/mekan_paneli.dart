@@ -399,8 +399,8 @@ class MekanPaneli extends StatelessWidget {
                         ),
                         label: Text(
                           radar
-                              ? dil('Radarımda', 'On my radar')
-                              : dil('Radarıma ekle', 'Add to my radar'),
+                              ? dil('Gideceklerimde', 'On my to-go list')
+                              : dil('Gitmek istiyorum', 'I want to go'),
                         ),
                         style: TextButton.styleFrom(
                           foregroundColor: radar

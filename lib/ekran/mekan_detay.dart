@@ -223,12 +223,22 @@ class MekanDetayEkrani extends StatelessWidget {
                             ),
                             label: Text(
                               radar
-                                  ? dil('Radarımda', 'On my radar')
-                                  : dil('Radarıma ekle', 'Add to my radar'),
+                                  ? dil('Gideceklerimde', 'On my to-go list')
+                                  : dil('Gitmek istiyorum', 'I want to go'),
                             ),
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      dil(
+                        '"Gitmek istiyorum" dersen o şehre gelince haber veririm.',
+                        'Tap "I want to go" and I will let you know when you reach that city.',
+                      ),
+                      style: yazi.bodySmall?.copyWith(
+                        color: MolaRenk.metinIkincil,
+                      ),
                     ),
                     if (testNotlari != null) ...[
                       const SizedBox(height: 22),

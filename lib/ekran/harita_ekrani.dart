@@ -846,8 +846,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (sehir != null && radardakiler.isNotEmpty) {
       _radarKarsilama = (sehir, radardakiler);
       final baslik = dil(
-        'Radarındaki yerlerin şehrindesin',
-        'You are in the city of places on your radar',
+        'Gitmek istediğin yerlerin şehrindesin',
+        'You are in the city of places you want to visit',
       );
       final govde = radarCumlesi(sehir.ad, radardakiler);
       _haberVer(
@@ -1675,8 +1675,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _yerListesiGoster(
       kok: 'radar',
       baslik: dil(
-        'Radarındaki yerler: ${r.$1.ad}',
-        'Places on your radar: ${r.$1.ad}',
+        'Gideceklerin: ${r.$1.ad}',
+        'Places you want to visit: ${r.$1.ad}',
       ),
       alt: dil(
         'Gitmek istediğin yerler bu şehirde.',
@@ -1798,13 +1798,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ),
                     bolum(
                       kok: 'radar',
-                      baslik: dil('Radarım', 'My radar'),
+                      baslik: dil('Gideceklerim', 'Places to go'),
                       ikon: Icons.radar,
                       renk: MolaRenk.zumrut,
                       bos: dil(
-                        'Radarında yer yok. Gitmek istediğin yerleri '
-                            'eklersen o şehre gelince MOLA haber verir.',
-                        'Nothing on your radar. Add places you want to visit and MOLA will let you know when you reach that city.',
+                        'Henüz yer yok. Bir yerin sayfasında "Gitmek istiyorum"a '
+                            'dokunursan o şehre gelince MOLA haber verir.',
+                        'No places yet. Tap "I want to go" on a place and MOLA will let you know when you reach that city.',
                       ),
                       liste: sirala(widget.listelerim.radar),
                       cikar: widget.listelerim.radarDegistir,

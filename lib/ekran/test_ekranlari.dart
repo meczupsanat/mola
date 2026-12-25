@@ -372,7 +372,10 @@ Future<void> menuAc(
                 key: const ValueKey('menu-listelerim'),
                 leading: const Icon(Icons.favorite_border),
                 title: Text(
-                  dil('Favorilerim ve Radarım', 'Favourites and radar'),
+                  dil(
+                    'Favorilerim ve Gideceklerim',
+                    'Favourites and places to go',
+                  ),
                 ),
                 subtitle: Text(dil('Kaydettiğin yerler', 'Places you saved')),
                 onTap: () {
@@ -957,10 +960,10 @@ class GizlilikEkrani extends StatelessWidget {
       Icons.favorite_border,
       dil('Listelerin', 'Your lists'),
       dil(
-        'Favorilerin, radarın, seçtiğin alerjenler, girdiğin kilo ve '
+        'Favorilerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve '
             '"Bu mola nasıl geldi?" cevapların yalnız '
             'bu telefonda saklanır. Uygulamayı silersen onlar da silinir.',
-        'Your favourites, radar, the allergens you pick, the weight you enter and your answers to "How was this break?" are kept only on this phone. If you delete the app, they are deleted too.',
+        'Your favourites, places to go, the allergens you pick, the weight you enter and your answers to "How was this break?" are kept only on this phone. If you delete the app, they are deleted too.',
       ),
     ),
     (
