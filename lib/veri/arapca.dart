@@ -579,10 +579,33 @@ const Map<String, String> arapcaMetinler = {
       'الصورة الأكثر شكرًا هذا الشهر تصبح غلاف هذا المكان في الشهر القادم.',
   'Buraya uğrayınca fotoğraflara teşekkür edebilirsin.':
       'يمكنك شكر الصور بعد زيارة هذا المكان.',
+  'Damga defterin': 'دفتر أختامك',
+  'Uğradığın her yer bir damga. Bir seti bitirince ödülü açılır.':
+      'كل مكان تزوره ختم. أكمل مجموعة لتفتح مكافأتها.',
+  'Hanlar': 'الخانات',
+  'Hamamlar': 'الحمّامات',
+  'Kiliseler': 'الكنائس',
+  'Sinagoglar': 'المعابد اليهودية',
+  'Camiler': 'المساجد',
+  'Kaleler ve surlar': 'القلاع والأسوار',
+  'Çeşmeler ve sebiller': 'النوافير والسبل',
+  'Türbeler': 'الأضرحة',
+  'Konaklar ve köşkler': 'القصور والبيوت التاريخية',
+  'Müzeler': 'المتاحف',
+  'Çarşılar ve pazarlar': 'الأسواق',
+  'Seyir noktaları': 'نقاط المشاهدة',
+  'Parklar ve doğa': 'الحدائق والطبيعة',
+  'Sahneler': 'المسارح',
+  'Zanaat atölyeleri': 'ورش الحرف',
+  'Lezzet durakları': 'محطات المذاق',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '{0} set tamamlandı. Uğradığın her yer bir damga.':
+      'اكتملت {0} مجموعات. كل مكان تزوره ختم.',
+  '{0} setin hepsini gör': 'اعرض كل المجموعات ({0})',
+  '{0} damga defterim (MOLA)': 'دفتر أختامي في {0} (MOLA)',
   'Teşekkürler · {0}': 'شكرًا · {0}',
   'Paylaşımların için {0} gezgin teşekkür etti.':
       'شكرك {0} من المسافرين على مشاركاتك.',

@@ -8,6 +8,7 @@ import '../durum/listelerim.dart';
 import '../durum/semt_sayfalari.dart';
 import '../harita/cevrimdisi_harita.dart';
 import '../model/hazir_rota.dart';
+import '../model/damga.dart';
 import '../model/mekan.dart';
 import '../durum/paylasilan_rota_takibi.dart';
 import '../model/paylasilan_rota.dart';
@@ -200,6 +201,11 @@ class SehirEkrani extends StatelessWidget {
                 ],
                 const SizedBox(height: 20),
                 _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
+                const SizedBox(height: 12),
+                DamgaDefteri(
+                  sehirAdi: sehir.ad,
+                  setler: damgaSetleri(mekanlar, ugranan),
+                ),
                 if (cevrimdisi case final c?) ...[
                   const SizedBox(height: 12),
                   _CevrimdisiKarti(
@@ -318,6 +324,163 @@ class SehirEkrani extends StatelessWidget {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Şehir damga defteri: konulara göre setler, uğranan yerler damga.
+class DamgaDefteri extends StatefulWidget {
+  const DamgaDefteri({super.key, required this.sehirAdi, required this.setler});
+
+  final String sehirAdi;
+  final List<DamgaSeti> setler;
+
+  @override
+  State<DamgaDefteri> createState() => _DamgaDefteriState();
+}
+
+class _DamgaDefteriState extends State<DamgaDefteri> {
+  bool _hepsi = false;
+
+  Future<void> _paylas() async {
+    final satirlar = [
+      for (final s in widget.setler)
+        if (s.damgalar.isNotEmpty)
+          '${s.ad}: ${s.damgalar.length}/${s.hedef}${s.tamam ? ' ✓' : ''}',
+    ];
+    final metin = dil(
+      '${widget.sehirAdi} damga defterim (MOLA)\n${satirlar.join('\n')}',
+      'My ${widget.sehirAdi} stamp book (MOLA)\n${satirlar.join('\n')}',
+    );
+    await SharePlus.instance.share(ShareParams(text: metin, subject: 'MOLA'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final setler = widget.setler;
+    if (setler.isEmpty) return const SizedBox.shrink();
+    final gorunen = _hepsi ? setler : setler.take(4).toList();
+    final tamam = setler.where((s) => s.tamam).length;
+    final damgaVar = setler.any((s) => s.damgalar.isNotEmpty);
+    return CamKutu(
+      key: const ValueKey('damga-defteri'),
+      dolgu: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  dil('Damga defterin', 'Your stamp book'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              if (damgaVar)
+                IconButton(
+                  key: const ValueKey('damga-paylas'),
+                  tooltip: dil('Paylaş', 'Share'),
+                  onPressed: _paylas,
+                  icon: const Icon(Icons.share_outlined, size: 20),
+                ),
+            ],
+          ),
+          Text(
+            tamam > 0
+                ? dil(
+                    '$tamam set tamamlandı. Uğradığın her yer bir damga.',
+                    '${sayili(tamam, 'set')} complete. Every place you visit is a stamp.',
+                  )
+                : dil(
+                    'Uğradığın her yer bir damga. Bir seti bitirince ödülü açılır.',
+                    'Every place you visit is a stamp. Finish a set to unlock its reward.',
+                  ),
+            style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+          for (final s in gorunen) _DamgaSatiri(set: s),
+          if (setler.length > 4)
+            TextButton(
+              key: const ValueKey('damga-hepsi'),
+              onPressed: () => setState(() => _hepsi = !_hepsi),
+              child: Text(
+                _hepsi
+                    ? dil('Daha az göster', 'Show less')
+                    : dil(
+                        '${setler.length} setin hepsini gör',
+                        'See all ${setler.length} sets',
+                      ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DamgaSatiri extends StatelessWidget {
+  const _DamgaSatiri({required this.set});
+
+  final DamgaSeti set;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = set.damgalar.length;
+    return Semantics(
+      label: dil(
+        '${set.ad}: ${set.hedef} damgadan $n',
+        '${set.ad}: $n of ${set.hedef} stamps',
+      ),
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(set.ad)),
+                Text(
+                  set.tamam ? dil('Tamamlandı', 'Complete') : '$n/${set.hedef}',
+                  style: TextStyle(
+                    color: set.tamam ? MolaRenk.altin : MolaRenk.metinIkincil,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (var i = 0; i < set.hedef; i++)
+                  Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: i < n
+                          ? MolaRenk.altin.withValues(alpha: 0.2)
+                          : null,
+                      border: Border.all(
+                        color: i < n ? MolaRenk.altin : MolaRenk.yuzeyAcik,
+                        width: 1.5,
+                      ),
+                    ),
+                    child: i < n
+                        ? const Icon(
+                            Icons.check,
+                            size: 14,
+                            color: MolaRenk.altin,
+                          )
+                        : null,
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

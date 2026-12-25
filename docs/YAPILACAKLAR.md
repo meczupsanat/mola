@@ -472,9 +472,9 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 Önizleme: https://claude.ai/artifact/LwqeCjn7ZCgcUz8fCyaY88
 - ✓ 1. Teşekkür: rotalara, onaylı fotoğraflara ve yerel anlatıcı seslerine; paylaşana uygulama açılınca tek haber. Sıralama yok.
 - ✓ 2. Ayın kapağı: geçen ayın en çok teşekkür alan fotoğrafı yerin üst fotoğrafı olur, sahibine 100 puan; fotoğraflara yalnız uğrayanlar teşekkür eder.
-- ○ 3. Şehir damga defteri
+- ✓ 3. Şehir damga defteri: şehir sayfasında, konulara göre setler (hanlar, camiler, müzeler...), kalabalık set 10 damgayla biter, paylaşılabilir. Set ödülü MOLA dostu işletmeler gelince açılacak.
 - ○ 4. Şehir bilgeleri
 - ○ 5. Birlikte yürüyüş
 - ○ 6. Yılın MOLA'sı
 - ○ Paylaşılan rotalarda başı ve sonu 200 m kırpılsın
-- ○ 7. Öneri kutusu (kurgu Müslüm'ün onayında)
+- ○ 7. Öneri kutusu: kullanıcı kendi önerisini oylamaya açar, oylama 30 gün; geçmesi için oy verenlerin üçte ikisi evet ve en az 50 oy ya da son 30 günün aktif kullanıcılarının %10'u (hangisi büyükse). Geçen öneri MOLA ekibinin değerlendirmesine gelir. Ad ve logo da önerilebilir ama bu ayrıca duyurulmaz.
