@@ -485,3 +485,10 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Yürüyüş hatırlatması: katıldığın ya da açtığın yürüyüşten 1 saat önce telefon bildirimi; telefon yeniden açılınca geri kurulur.
 - ○ Teşekkür haberinin uygulama kapalıyken gelmesi: bildirim sunucusu (Firebase) gerekiyor; Müslüm isteyince kurulum adımları yazılacak.
 
+## Kullanıcı yolculuğu testleri ve tablet notları (25 Aralık 19.30)
+- ✓ test/yolculuk/: 4 yolculuk (Kale'den Bayazhan'a yürüyüş; yer, Sevdiklerim, Gideceklerim, Rotam; rota paylaşma ve rotadan birlikte yürüyüş; öneri kutusu ve üç dilde ana ekranlar). Sahte konum, sahte sunucu.
+- ✓ Bulunan hatalar: Puanlarım toplam satırı ve Ödüller kutusu dar telefonda taşıyordu.
+- ✓ Müslüm'ün tablet notları: yer sayfasına "Fotoğraf paylaş" (fotoğraf oylaması beslensin diye), şarj seçilince şehrin bütün şarj noktaları, mahalle yazıları açık renk (pin katmanı yazı rengini siliyordu), menüde Keşif/Benim/Ayarlar açılır düğme, üst kısım ince ("Menü" yazısı yok), rota kartında ulaşım seçenekleri tek sırada.
+- Müslüm'ün kuralı (25 Aralık): "Küçük yap demiyorum ... daha doğru boyutlandırılabilir diyorum" — yazılar okunur, düğmeler en az 44 yükseklikte; değişen şey yerleşim.
+- Tablet kontrol listesi: https://claude.ai/artifact/FTHDx4Hc2yfVQQWWiCRfPp
+
