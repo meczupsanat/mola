@@ -165,7 +165,7 @@ const Map<String, String> arapcaMetinler = {
   'Erişim bilgisi henüz doğrulanmadı.': 'لم يُتحقق بعد من معلومات الوصول.',
   'Bu şehirde gitmek istediğin yerler var': 'في هذه المدينة أماكن تريد زيارتها',
   'Göster': 'عرض',
-  'Eski bir dostun yakında': 'مكان مفضل قديم قريب منك',
+  'Yakında eski bir dostun var': 'مكان مفضل قديم قريب منك',
   'Aç': 'تشغيل',
   'Götür': 'خذني',
   'Günün özeti': 'يومك',

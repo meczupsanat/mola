@@ -869,7 +869,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       final metre = metreArasi(k, m.konum);
       _haberVer(
         anahtar: 'mudavim-haberi',
-        baslik: dil('Eski bir dostun yakında', 'An old favourite is nearby'),
+        baslik: dil('Yakında eski bir dostun var', 'An old favourite is nearby'),
         govde: mudavimCumlesi(m, metre),
         yuk: m.id,
         eylem: dil('Aç', 'Open'),
