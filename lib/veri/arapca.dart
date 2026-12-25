@@ -580,8 +580,8 @@ const Map<String, String> arapcaMetinler = {
   'Buraya uğrayınca fotoğraflara teşekkür edebilirsin.':
       'يمكنك شكر الصور بعد زيارة هذا المكان.',
   'Damga defterin': 'دفتر أختامك',
-  'Uğradığın her yer bir damga. Bir seti bitirince ödülü açılır.':
-      'كل مكان تزوره ختم. أكمل مجموعة لتفتح مكافأتها.',
+  'Uğradığın her yer bir damga. Setleri tamamladıkça defterin dolar.':
+      'كل مكان تزوره ختم. أكمل المجموعات ليمتلئ دفترك.',
   'Hanlar': 'الخانات',
   'Hamamlar': 'الحمّامات',
   'Kiliseler': 'الكنائس',

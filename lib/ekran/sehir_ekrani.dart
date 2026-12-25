@@ -393,8 +393,8 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                     '${sayili(tamam, 'set')} complete. Every place you visit is a stamp.',
                   )
                 : dil(
-                    'Uğradığın her yer bir damga. Bir seti bitirince ödülü açılır.',
-                    'Every place you visit is a stamp. Finish a set to unlock its reward.',
+                    'Uğradığın her yer bir damga. Setleri tamamladıkça defterin dolar.',
+                    'Every place you visit is a stamp. Finish sets to fill your book.',
                   ),
             style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
           ),
