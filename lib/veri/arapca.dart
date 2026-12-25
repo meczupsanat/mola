@@ -627,10 +627,35 @@ const Map<String, String> arapcaMetinler = {
   'Öneri gönderilemedi.': 'تعذّر إرسال الاقتراح.',
   'Oy gönderilemedi.': 'تعذّر إرسال الصوت.',
   'MOLA ile ilgili ne istersen öner. Önerin 30 gün oylanır; oy verenlerin üçte ikisi "evet" der ve yeterli oy gelirse MOLA ekibi değerlendirir.': 'اقترح أي شيء يخص MOLA. يُصوَّت على اقتراحك 30 يومًا؛ وإذا قال ثلثا المصوّتين نعم وكانت الأصوات كافية يدرسه فريق MOLA.',
+  'Birlikte yürüyüş': 'نمشي معًا',
+  'Yürüyüş aç': 'افتح مشية',
+  'Buluşma yeri her zaman bir MOLA yeri. Canlı konum paylaşılmaz, kimin katıldığı görünmez.': 'مكان اللقاء دائمًا مكان من MOLA. لا يُشارَك الموقع المباشر، ولا يظهر من ينضم.',
+  'Yaklaşan yürüyüş yok. İlkini sen aç.': 'لا توجد مشيات قادمة. افتح أولها.',
+  'Yürüyüşler yüklenemedi.': 'تعذّر تحميل المشيات.',
+  'Katıl': 'انضم',
+  'Katılıyorsun': 'أنت منضم',
+  'İptal et': 'إلغاء',
+  'Şikâyet et': 'إبلاغ',
+  'Buluşma yeri (MOLA yeri)': 'مكان اللقاء (مكان من MOLA)',
+  'Gün ve saat seç': 'اختر اليوم والساعة',
+  'Kısa not (isteğe bağlı)': 'ملاحظة قصيرة (اختياري)',
+  'Yürüyüşün açıldı. Katılanlar saati ve buluşma yerini görür.':
+      'فُتحت مشيتك. يرى المنضمون الوقت ومكان اللقاء.',
+  'Saat en az 1 saat, en çok 30 gün sonrası olabilir.':
+      'يجب أن يكون الموعد بعد ساعة على الأقل وخلال 30 يومًا.',
+  'Notta uygunsuz bir söz var.': 'في الملاحظة كلمة غير لائقة.',
+  'Aynı anda en çok 3 yürüyüş açabilirsin.':
+      'يمكنك فتح 3 مشيات كحد أقصى في وقت واحد.',
+  'Yürüyüş açılamadı.': 'تعذّر فتح المشية.',
+  'Yürüyüş iptal edildi.': 'أُلغيت المشية.',
+  'İptal edilemedi.': 'تعذّر الإلغاء.',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Buluşma: {0}': 'اللقاء: {0}',
+  'Rota: {0}': 'المسار: {0}',
+  '{0} kişi katılıyor': '{0} ينضمون',
   '{0} oy · en az {1} gerekli · {2} gün kaldı':
       '{0} صوت · المطلوب {1} على الأقل · بقي {2} يوم',
   'Evet · {0}': 'نعم · {0}',
@@ -816,7 +841,6 @@ const Map<String, String> arapcaSablonlar = {
       '{0} في خط مستقيم · طريق طويل للمشي',
   'Kuş uçuşu {0} · yaklaşık {1} dk yürüme':
       '{0} في خط مستقيم · نحو {1} دقيقة مشيًا',
-  'Rota: {0}': 'المسار: {0}',
   'Yol üstünde {0} MOLA yeri var:': 'يوجد {0} من أماكن MOLA على الطريق:',
   'Bu yol {0} için uzun. Daha hızlı:': 'هذا الطريق طويل لـ{0}. أسرع:',
   'kuş uçuşu {0}': '{0} في خط مستقيم',

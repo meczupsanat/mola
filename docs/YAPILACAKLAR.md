@@ -474,7 +474,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ 2. Ayın kapağı: geçen ayın en çok teşekkür alan fotoğrafı yerin üst fotoğrafı olur, sahibine 100 puan; fotoğraflara yalnız uğrayanlar teşekkür eder.
 - ✓ 3. Şehir damga defteri: şehir sayfasında, konulara göre setler (hanlar, camiler, müzeler...), kalabalık set 10 damgayla biter, paylaşılabilir. Set ödülü MOLA dostu işletmeler gelince açılacak.
 - ✓ 4. Şehir bilgeleri: onaylı katkıyla unvan (Gezgin, 5 Kâşif, 20 Şehir bilgesi), reddedilen düşer; bilgenin yerel anlatım doğrulaması iki kişi sayılır. Unvan Katkılarım kutusunda.
-- ○ 5. Birlikte yürüyüş
+- ✓ 5. Birlikte yürüyüş: paylaşımlar sayfasında; buluşma yeri yalnız MOLA yeri, gün ve saat, kısa not; katılımcı sayısı görünür, kim olduğu görünmez; 3 şikâyette gizlenir. (Paylaşılan rotadan yürüyüş açmak ve hatırlatma sonra.)
 - ○ 6. Yılın MOLA'sı
 - ✓ Paylaşılan rotalarda başı ve sonu 200 m kırpılsın: gerek kalmadı, paylaşılan rota yalnız MOLA yerlerinin listesi, kimsenin yürüdüğü iz ya da konumu gitmiyor.
 - ✓ 7. Öneri kutusu (menüde ve paylaşımlarda; geçenlere karar onay ekranında): kullanıcı kendi önerisini oylamaya açar, oylama 30 gün; geçmesi için oy verenlerin üçte ikisi evet ve en az 50 oy ya da son 30 günün aktif kullanıcılarının %10'u (hangisi büyükse). Geçen öneri MOLA ekibinin değerlendirmesine gelir. Ad ve logo da önerilebilir ama bu ayrıca duyurulmaz.

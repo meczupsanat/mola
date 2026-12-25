@@ -27,6 +27,7 @@ import 'package:latlong2/latlong.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'birlikte_yuruyus.dart';
 import 'oneri_kutusu.dart';
 import 'muhur.dart';
 import 'yerel_anlatimlar.dart';
@@ -308,6 +309,12 @@ class SehirEkrani extends StatelessWidget {
                   },
                 ),
               if (sunucu case final sv?) ...[
+                const SizedBox(height: 12),
+                BirlikteYuruyusler(
+                  sehir: sehir,
+                  sunucu: sv,
+                  mekanlar: mekanlar,
+                ),
                 const SizedBox(height: 12),
                 YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
                 const SizedBox(height: 12),

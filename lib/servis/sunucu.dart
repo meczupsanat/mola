@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/katki.dart';
 import '../model/odul.dart';
+import '../model/birlikte_yuruyus.dart';
 import '../model/oneri.dart';
 import '../model/paylasilan_rota.dart';
 import '../model/sehir_sarkisi.dart';
@@ -596,6 +597,45 @@ class Sunucu {
 
   Future<void> sesKarar(int id, bool onay) async {
     await _rpc('ses_karar', {'p_id': id, 'p_onay': onay});
+  }
+
+  /// Bir şehrin yaklaşan birlikte yürüyüşleri.
+  Future<List<BirlikteYuruyus>> sehirYuruyusleri(String sehir) async {
+    final c = await _rpc('sehir_yuruyusleri', {'p_sehir': sehir});
+    return [
+      for (final r in (c as List? ?? const []))
+        BirlikteYuruyus.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  Future<void> yuruyusAc({
+    required String sehir,
+    required String mekanId,
+    required String mekanAdi,
+    String? rota,
+    required DateTime zaman,
+    String not = '',
+  }) async {
+    await _rpc('yuruyus_ac', {
+      'p_sehir': sehir,
+      'p_mekan_id': mekanId,
+      'p_mekan_adi': mekanAdi,
+      'p_rota': rota,
+      'p_zaman': zaman.toUtc().toIso8601String(),
+      'p_not': not,
+    });
+  }
+
+  Future<void> yuruyuseKatil(int id, bool katil) async {
+    await _rpc('yuruyuse_katil', {'p_id': id, 'p_katil': katil});
+  }
+
+  Future<void> yuruyusIptal(int id) async {
+    await _rpc('yuruyus_iptal', {'p_id': id});
+  }
+
+  Future<void> yuruyusSikayet(int id) async {
+    await _rpc('yuruyus_sikayet', {'p_id': id});
   }
 
   /// Öneri kutusu: oylamadakiler önce, sonra sonuçlananlar.
