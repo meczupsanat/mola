@@ -11,4 +11,11 @@ void main() {
     dilAyari.value = Dil.en;
     expect(buyukHarf('historic site'), 'HISTORIC SITE');
   });
+
+  test('yönelme eki şehir adına doğru eklenir', () {
+    expect(yonelmeEki('Gaziantep'), "Gaziantep'e");
+    expect(yonelmeEki('İstanbul'), "İstanbul'a");
+    expect(yonelmeEki('Mersin'), "Mersin'e");
+    expect(yonelmeEki('Bursa'), "Bursa'ya");
+  });
 }

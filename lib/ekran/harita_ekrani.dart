@@ -846,8 +846,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (sehir != null && radardakiler.isNotEmpty) {
       _radarKarsilama = (sehir, radardakiler);
       final baslik = dil(
-        'Gitmek istediğin yerler bu şehirde',
-        'You are in the city of places you want to visit',
+        'Bu şehirde gitmek istediğin yerler var',
+        'There are places you want to visit in this city',
       );
       final govde = radarCumlesi(sehir.ad, radardakiler);
       _haberVer(
@@ -1674,13 +1674,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (r == null || capa == null) return;
     _yerListesiGoster(
       kok: 'radar',
-      baslik: dil(
-        'Gideceklerin: ${r.$1.ad}',
-        'Places you want to visit: ${r.$1.ad}',
-      ),
+      // Türkçe ek şehir adına bağlı olduğu için Arapçası ayrı yazılır.
+      baslik: dilAyari.value == Dil.ar
+          ? 'ما يجذبك إلى ${r.$1.ad}'
+          : dil(
+              'Seni ${yonelmeEki(r.$1.ad)} çeken yerler',
+              'What draws you to ${r.$1.ad}',
+            ),
       alt: dil(
-        'Gitmek istediğin yerler bu şehirde.',
-        'Places you want to visit are in this city.',
+        'Gideceklerin listesindeki yerler bu şehirde.',
+        'Places from your to-go list are in this city.',
       ),
       liste: r.$2,
       capa: capa,

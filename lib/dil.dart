@@ -86,3 +86,23 @@ String? arapcaSablondan(String turkce) {
 /// İngilizce sayı + ad: "1 place", "3 places". Türkçede ad hep tekildir.
 String sayili(int n, String tekil, [String? cogul]) =>
     '$n ${n == 1 ? tekil : (cogul ?? '${tekil}s')}';
+
+/// Türkçe yönelme eki ile özel ad: "Gaziantep'e", "İstanbul'a",
+/// "Bursa'ya". Son ünlüye göre e/a seçilir; ünlüyle bitiyorsa araya y girer.
+String yonelmeEki(String ad) {
+  const ince = 'eiöü';
+  const kalin = 'aıou';
+  final kucuk = ad.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+  String? son;
+  for (var i = kucuk.length - 1; i >= 0; i--) {
+    final c = kucuk[i];
+    if (ince.contains(c) || kalin.contains(c)) {
+      son = c;
+      break;
+    }
+  }
+  final ek = son != null && kalin.contains(son) ? 'a' : 'e';
+  final unluyleBiter =
+      kucuk.isNotEmpty && (ince + kalin).contains(kucuk[kucuk.length - 1]);
+  return "$ad'${unluyleBiter ? 'y' : ''}$ek";
+}

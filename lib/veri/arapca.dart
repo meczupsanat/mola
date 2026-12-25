@@ -163,8 +163,7 @@ const Map<String, String> arapcaMetinler = {
       'لم يُتحقق بعد من الرسوم ومعلومات الوصول.',
   'Ücret bilgisi henüz doğrulanmadı.': 'لم يُتحقق بعد من الرسوم.',
   'Erişim bilgisi henüz doğrulanmadı.': 'لم يُتحقق بعد من معلومات الوصول.',
-  'Gitmek istediğin yerler bu şehirde':
-      'أنت في مدينة الأماكن التي تريد زيارتها',
+  'Bu şehirde gitmek istediğin yerler var': 'في هذه المدينة أماكن تريد زيارتها',
   'Göster': 'عرض',
   'Eski bir dostun yakında': 'مكان مفضل قديم قريب منك',
   'Aç': 'تشغيل',
@@ -184,8 +183,8 @@ const Map<String, String> arapcaMetinler = {
       'حسنًا، لن أرسل اقتراحات مشي لمدة ساعة.',
   'Tamam, bugün yürüyüş önerisi göndermeyeceğim.':
       'حسنًا، لن أرسل اقتراحات مشي اليوم.',
-  'Gitmek istediğin yerler bu şehirde.':
-      'الأماكن التي تريد زيارتها في هذه المدينة.',
+  'Gideceklerin listesindeki yerler bu şehirde.':
+      'أماكن من قائمتك موجودة في هذه المدينة.',
   'Listeden çıkar': 'إزالة من القائمة',
   'Sevdiklerim': 'مفضلاتي',
   'Henüz sevdiğin bir yer yok. Bir yerin sayfasında "Sevdiklerime ekle"ye dokunabilirsin.':
@@ -677,7 +676,6 @@ const Map<String, String> arapcaSablonlar = {
   'Tahmin: Open-Meteo. Eşikler: {0}': 'التوقعات: Open-Meteo. العتبات: {0}',
   'Birini seçip orada biraz gezersen {0} puan kazanırsın.':
       'إذا اخترت واحدًا وتجولت فيه قليلًا تكسب {0} نقطة.',
-  'Gideceklerin: {0}': 'أماكن تريد زيارتها: {0}',
   '{0} dk yürüme · {1}': '{0} دقيقة مشيًا · {1}',
   '{0}: rotanı tamamladın. Afiyetle, keyifle.': '{0}: أكملت مسارك. هنيئًا لك.',
   '{0} tamam. Sıradaki durak: {1}.': 'انتهى {0}. المحطة التالية: {1}.',
