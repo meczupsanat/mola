@@ -60,7 +60,7 @@ B. Benim yapabileceklerim (veri işleri):
    OpenStreetMap'te hiç yok (Dilek Sabancı Parkı, Değirmen durağı, Gümüşyaka,
    Selimpaşa, Seykom, Asude). İstanbul'da şimdi 61 nokta.
 10. ○ Yer şarkıları (kaynak bulundukça)
-11. ✓ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
+11. ○ 1 Ocak (Ayasofya) ve 1 Nisan 2027 (Bakanlık) ücret değişiklikleri
 
 C. Müslüm'ün kararını bekleyenler:
 12. ✓ Engelsiz Şarj derneğine e-posta: gerek yok (Müslüm, 24 Aralık)
@@ -461,3 +461,9 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - Kazanan en az 1 ay yerin kapağı (pin ve yer sayfası) olur; sonraki ay daha çok oy alan yeni fotoğraf onun yerini alır, eşitlikte eski kalır.
 - Oy: hesap başına yer başına bir oy, kendi fotoğrafına oy yok; yalnız o yere uğramış ya da belli puanı geçmiş hesaplar oy verir (adsız hesaplarla oy şişirilmesin).
 - Kazanan fotoğrafın sahibine puan; fotoğrafın altında gönderenin takma adı ve "Gezgin fotoğrafı" yazar.
+
+## Rozet ve menü (25 Aralık, Müslüm: "sen karar ver")
+- ✓ Grup pinlerinin altında ilçe ya da mahalle adı ("Fatih · 24 yer"); haritanın semt adları yalnız pin altında kalınca gizlenir.
+- ✓ Menü: en üstte 112 ve KADES (Emniyet'in uygulamasının mağaza sayfası), sonra Keşif, Benim, Ayarlar; logonun yanında ≡ ve "Menü".
+- ✓ "Onay bekleyenler" menüde yalnız yönetici kodlu hesapta.
+- ○ "Deneme notlarım" deneme döneminde herkese açık; yayına çıkarken yalnız yöneticiye.
