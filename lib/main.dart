@@ -33,6 +33,8 @@ import 'durum/ziyaret_sayaci.dart';
 import 'durum/geri_bildirim_gonderici.dart';
 import 'servis/yol_servisi.dart';
 import 'tema.dart';
+import 'model/mekan.dart';
+import 'veri/uzak_guncellemeler.dart';
 import 'veri/pilot_mekanlar.dart';
 import 'dil.dart';
 import 'veri/muzekart.dart';
@@ -41,12 +43,18 @@ import 'servis/hareket_algilayici.dart';
 import 'servis/arka_plan_ses.dart';
 import 'servis/yokus.dart';
 
+/// Haritadaki yerler: APK'daki liste ve depodaki düzeltmeler.
+List<Mekan> uygulamaMekanlari = pilotMekanlar;
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dilAyari.yukle();
   await muzekartAyari.yukle();
   await haritaGorunumuAyari.yukle();
   await muzikAyari.yukle();
+  // Depodaki yer düzeltmeleri (bir önceki açılışta indirilen); yenisi arka
+  // planda iner, bir sonraki açılışta uygulanır.
+  uygulamaMekanlari = await yerGuncellemeleriniUygula(pilotMekanlar);
   // Hikâye ekran kapalıyken de dinlensin: bildirim ve kilit ekranı.
   unawaited(arkaPlanSesiKur());
   // Telefondaki 3B harita anahtarı buradan alır.
@@ -283,7 +291,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
         null => const Scaffold(),
         false => TanitimEkrani(bitti: _tanitimBitti),
         true => HaritaEkrani(
-          mekanlar: pilotMekanlar,
+          mekanlar: uygulamaMekanlari,
           konumKaynagi: widget.konumKaynagi,
           listelerim: _listelerim,
           puanlar: _puanlar,

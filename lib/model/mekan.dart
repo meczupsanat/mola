@@ -1,5 +1,6 @@
 import 'package:latlong2/latlong.dart';
 
+import '../veri/uzak_guncellemeler.dart';
 import '../veri/calisma_saatleri.dart';
 import '../veri/osm_erisim.dart';
 import '../veri/ucret_ekleri.dart';
@@ -180,13 +181,16 @@ class Mekan {
   String? get kapaliNedeniYazisi =>
       kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
   String? get ucretYazisi {
+    if (uzakUcretler.containsKey(id)) return uzakUcretler[id];
     if (ucret != null) return _en?.ucret ?? ucret;
     final e = ucretEkleri[id];
     return e == null ? null : dil(e.$1, e.$2);
   }
 
   /// Ücret biliniyor mu: elle yazılmış ya da müzenin sitesinden eklenmiş.
-  bool get ucretBiliniyor => ucret != null || ucretEkleri.containsKey(id);
+  bool get ucretBiliniyor => uzakUcretler.containsKey(id)
+      ? uzakUcretler[id] != null
+      : ucret != null || ucretEkleri.containsKey(id);
   String? get erisilebilirlikYazisi {
     if (erisilebilirlik != null) {
       return _en?.erisilebilirlik ?? erisilebilirlik;
@@ -223,7 +227,8 @@ class Mekan {
   /// Çalışma saatleri: yalnız kaynağından bulunduysa. Bulunamayan yerde
   /// saat uydurulmaz; yer panelinde "saat bilgisi yok, gidersen bildir"
   /// notu çıkar (Müslüm, 24 Aralık 2026).
-  CalismaSaatleri? get saatler => calismaSaatleri[id];
+  CalismaSaatleri? get saatler =>
+      uzakSaatler.containsKey(id) ? uzakSaatler[id] : calismaSaatleri[id];
 
   /// Saati bilinmeyen, kapısı olan ve kapalı olmayan yer: panelde
   /// "gidersen bize bildir" notu gösterilir.

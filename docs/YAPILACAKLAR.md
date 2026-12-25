@@ -86,7 +86,7 @@ D. Müslüm'ün adımını bekleyenler:
 E. Sunucuya, anlaşmalara ya da büyümeye bağlı:
 23. ◐ Puan harcama (test ödülleri hazır), işletme teklifleri, kasada QR, kültür ödülleri
 24. ✓ Bağlantıyla rota paylaşımı (web sürümünün sabit adresi gerekiyor)
-25. ○ Yer verisinin uzaktan güncellenmesi (tiyatro programı zaten uzaktan)
+25. ✓ Yer verisinin uzaktan güncellenmesi (25 Aralık): uygulama açılışta depodaki veri/yer_guncellemeleri.json dosyasını indirir, bir sonraki açılışta uygular (açılış beklemez, internetsiz de çalışır). Yer alanları, yeni yer, kaldırma, saat ve ücret düzeltilebilir. Yeni APK çıkınca dosyadakiler kaynağa işlenip dosyadan silinir.
 26. ✓ Onaylı bildirim fotoğraflarını yer sayfasına koymak
 27. ○ ~20 bin aylık kullanıcıda MapLibre'ye geçiş; Supabase ve
     OpenRouteService kotası; 3B dışarıdan
