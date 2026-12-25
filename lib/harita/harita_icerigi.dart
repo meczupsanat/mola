@@ -40,6 +40,7 @@ class HaritaIcerigi {
         'sira': p.secili ? 1000 + i : i,
         'tarihi': p.tarihi,
         'yakin': p.yakin,
+        'etiket': p.etiket ?? '',
       }),
   ]);
 
@@ -141,6 +142,7 @@ class HaritaPini {
     this.secili = false,
     this.tarihi = false,
     this.yakin = false,
+    this.etiket,
   });
 
   final String id;
@@ -156,6 +158,9 @@ class HaritaPini {
 
   /// Yol tarifinde yaklaşılan yer: çevresi parlar.
   final bool yakin;
+
+  /// Grup pininin altındaki ad: "Fatih · 24 yer". Tek yerde boş.
+  final String? etiket;
 }
 
 class HaritaIsareti {

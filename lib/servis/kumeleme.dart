@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
 
+import '../dil.dart';
+
 /// Haritada birbirine çok yakın düşen pinleri tek bir pinde toplar.
 ///
 /// Çarşı gibi sık yerlerde pinler üst üste biner, dokunuş yanlış yere gider.
@@ -169,4 +171,17 @@ List<Kume<T>> semtleKumele<T>(
     }
   }
   return sonuc;
+}
+
+/// Grup pininin altına yazılan ad: ilçe ölçeğinde "Fatih · 24 yer",
+/// mahalle ölçeğinde "Balat · 6 yer". Tek yerde ve sokak ölçeğinde boş.
+String? grupEtiketi(GrupOlcegi olcek, (String?, String?)? semt, int adet) {
+  if (adet < 2 || semt == null) return null;
+  final ad = switch (olcek) {
+    GrupOlcegi.ilce => semt.$2,
+    GrupOlcegi.mahalle => semt.$1 ?? semt.$2,
+    GrupOlcegi.tek => null,
+  };
+  if (ad == null || ad.isEmpty) return null;
+  return dil('$ad · $adet yer', '$ad · $adet places');
 }

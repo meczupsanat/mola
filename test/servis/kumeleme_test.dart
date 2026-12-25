@@ -119,4 +119,21 @@ void main() {
       expect(k.single.uyeler, ['a', 'b']);
     });
   });
+
+  test('grup etiketi ölçeğe göre ilçe ya da mahalle adını yazar', () {
+    expect(
+      grupEtiketi(GrupOlcegi.ilce, ('Balat', 'Fatih'), 24),
+      'Fatih · 24 yer',
+    );
+    expect(
+      grupEtiketi(GrupOlcegi.mahalle, ('Balat', 'Fatih'), 6),
+      'Balat · 6 yer',
+    );
+    expect(
+      grupEtiketi(GrupOlcegi.mahalle, (null, 'Fatih'), 3),
+      'Fatih · 3 yer',
+    );
+    expect(grupEtiketi(GrupOlcegi.tek, ('Balat', 'Fatih'), 4), isNull);
+    expect(grupEtiketi(GrupOlcegi.ilce, ('Balat', 'Fatih'), 1), isNull);
+  });
 }

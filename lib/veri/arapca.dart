@@ -653,6 +653,7 @@ const Map<String, String> arapcaSablonlar = {
       '{0} و{1} أماكن أخرى من قائمتك تنتظرك.',
   'Gitmek istediğin {0} yer, sevdiğin {1} yer seni bekliyor.':
       '{0} أماكن تريد زيارتها و{1} أماكن تحبها بانتظارك.',
+  '{0} · {1} yer': '{0} · {1} أماكن',
   '{0} ve {1} yer daha seni bekliyor.': '{0} و{1} أماكن أخرى تنتظرك.',
   '{0} seni bekliyor.': '{0} بانتظارك.',
   'Uzun zamandır uğramadın. {0} {1} ötende.':

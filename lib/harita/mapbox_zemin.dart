@@ -615,11 +615,32 @@ class _MapboxZeminState extends State<MapboxZemin> {
         'icon-image': ['get', 'gorsel'],
         'icon-anchor': 'bottom',
         'icon-allow-overlap': true,
-        'icon-ignore-placement': true,
+        // Pinler her zaman görünür; haritanın kendi yazılarından yalnız
+        // pinin ya da grup adının altında kalanlar gizlenir, gerisi kalır.
+        'icon-ignore-placement': false,
+        'text-field': [
+          'coalesce',
+          ['get', 'etiket'],
+          '',
+        ],
+        'text-anchor': 'top',
+        'text-offset': [0, 0.35],
+        'text-size': 12,
+        'text-font': _molaStili
+            ? ['Noto Sans Regular']
+            : ['DIN Pro Medium', 'Arial Unicode MS Regular'],
+        'text-optional': true,
+        'text-allow-overlap': false,
         'symbol-sort-key': ['get', 'sira'],
         'symbol-z-order': 'source',
       },
-      'paint': {'icon-emissive-strength': 1},
+      'paint': {
+        'icon-emissive-strength': 1,
+        'text-color': '#F3F5FA',
+        'text-halo-color': '#03192A',
+        'text-halo-width': 1.6,
+        'text-emissive-strength': 1,
+      },
     };
     // Yol tarifinde yaklaşılan MOLA yeri parlar.
     await katman({

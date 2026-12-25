@@ -3052,11 +3052,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       return g.anahtar;
     }
 
+    final olcek = grupOlcegi(_yakinlik);
     final pinler = [
       for (final k in kumeler)
         HaritaPini(
           id: k.bas.mekan.id,
           konum: k.bas.mekan.konum,
+          etiket: grupEtiketi(
+            olcek,
+            yerSemtleri[k.bas.mekan.id],
+            k.uyeler.length,
+          ),
           secili: _seciliId == k.bas.mekan.id,
           tarihi: k.bas.mekan.tur.tarihiMi,
           yakin:
