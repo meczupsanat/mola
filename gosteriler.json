@@ -1,0 +1,634 @@
+{
+ "guncellendi": "2026-12-26T10:50+00:00",
+ "kaynak": "İBB Şehir Tiyatroları (sehirtiyatrolari.ibb.istanbul)",
+ "sahneler": {
+  "beylikduzu-fatih-sultan-mehmet-kultur-sanat-merkezi-rasim-oztekin-sahnesi": {
+   "ad": "Beylikdüzü Fatih Sultan Mehmet Kültür Sanat Merkezi Rasim Öztekin Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/beylikduzu-fatih-sultan-mehmet-kultur-sanat-merkezi-rasim-oztekin-sahnesi",
+   "gosteriler": []
+  },
+  "fatih-resat-nuri-sahnesi": {
+   "ad": "Fatih Reşat Nuri Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/fatih-resat-nuri-sahnesi",
+   "gosteriler": []
+  },
+  "harbiye-cemil-topuzlu-acikhava-tiyatrosu": {
+   "ad": "Harbiye Cemil Topuzlu Açıkhava Tiyatrosu",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/harbiye-cemil-topuzlu-acikhava-tiyatrosu",
+   "gosteriler": []
+  },
+  "harbiye-muhsin-ertugrul-sahnesi": {
+   "ad": "Harbiye Muhsin Ertuğrul Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/harbiye-muhsin-ertugrul-sahnesi",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "Fosforlu Cevriye",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "Fosforlu Cevriye",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "15:00",
+     "oyun": "Merhaba Çocuk",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "15:00",
+     "oyun": "Fosforlu Cevriye",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "20:00",
+     "oyun": "Fosforlu Cevriye",
+     "tukendi": true
+    }
+   ]
+  },
+  "kagithane-kucuk-kemal-cocuk-tiyatrosu-sahnesi": {
+   "ad": "Kağıthane Küçük Kemal Çocuk Tiyatrosu Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/kagithane-kucuk-kemal-cocuk-tiyatrosu-sahnesi",
+   "gosteriler": []
+  },
+  "kagithane-sadabad-sahnesi": {
+   "ad": "Kağıthane Sadabad Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/kagithane-sadabad-sahnesi",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-27",
+     "saat": "13:00",
+     "oyun": "Ketçaplı Spagetti",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "16:00",
+     "oyun": "Ketçaplı Spagetti",
+     "tukendi": true
+    }
+   ]
+  },
+  "muze-gazhane-meydan-sahne": {
+   "ad": "Müze Gazhane Meydan Sahne",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/muze-gazhane-meydan-sahne",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "İstila",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "İstila",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "20:00",
+     "oyun": "İstanbul Şiirle Buluşuyor - Birden Bire Orhan Veli",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "15:00",
+     "oyun": "İstila",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "20:00",
+     "oyun": "İstila",
+     "tukendi": true
+    }
+   ]
+  },
+  "muze-gazhane-prof-dr-sevda-sener-sahnesi": {
+   "ad": "Müze Gazhane Prof. Dr. Sevda Şener Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/muze-gazhane-prof-dr-sevda-sener-sahnesi",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "Kahvaltıya Kalsana",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "Kahvaltıya Kalsana",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "13:00",
+     "oyun": "Sevdalı Bulut",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "16:00",
+     "oyun": "Sevdalı Bulut",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "15:00",
+     "oyun": "Kahvaltıya Kalsana",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "20:00",
+     "oyun": "Kahvaltıya Kalsana",
+     "tukendi": false
+    }
+   ]
+  },
+  "sultangazi-hoca-ahmet-yesevi-sahnesi": {
+   "ad": "Sultangazi Hoca Ahmet Yesevi Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/sultangazi-hoca-ahmet-yesevi-sahnesi",
+   "gosteriler": []
+  },
+  "umraniye-sahnesi": {
+   "ad": "Ümraniye Sahnesi",
+   "adres": "https://sehirtiyatrolari.ibb.istanbul/sahne/umraniye-sahnesi",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "Bir Ziyaret",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "Bir Ziyaret",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "13:00",
+     "oyun": "Sesler Ülkesi",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "16:00",
+     "oyun": "Sesler Ülkesi",
+     "tukendi": true
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "20:00",
+     "oyun": "Bir Ziyaret",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-akm-tiyatro-salonu": {
+   "ad": "AKM TİYATRO SALONU",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "BENCE KATİL ÖLDÜRDÜ",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "BENCE KATİL ÖLDÜRDÜ",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "15:00",
+     "oyun": "MASAL YOLU",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-15",
+     "saat": "20:00",
+     "oyun": "KONTRABAS",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "15:00",
+     "oyun": "OH NE ÂLÂ MEMLEKET",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-mecidiyekoy-buyuk-sahne": {
+   "ad": "MECİDİYEKÖY BÜYÜK SAHNE",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "FRANKENSTEIN (32 KISIM TEKMİLİ BİRDEN)",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "FRANKENSTEIN (32 KISIM TEKMİLİ BİRDEN)",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "14:00",
+     "oyun": "PARK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-29",
+     "saat": "20:00",
+     "oyun": "ASLINDA KAŞIK YOK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "20:00",
+     "oyun": "ASLINDA KAŞIK YOK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "15:00",
+     "oyun": "ASLINDA KAŞIK YOK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "20:00",
+     "oyun": "ASLINDA KAŞIK YOK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "20:00",
+     "oyun": "ASLINDA KAŞIK YOK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-05",
+     "saat": "20:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-06",
+     "saat": "20:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-07",
+     "saat": "20:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-08",
+     "saat": "20:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "15:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "20:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-10",
+     "saat": "15:00",
+     "oyun": "İNSANDAN KAÇAN",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-12",
+     "saat": "20:00",
+     "oyun": "NEREYE",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-13",
+     "saat": "20:00",
+     "oyun": "NEREYE",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-14",
+     "saat": "20:00",
+     "oyun": "NEREYE",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-15",
+     "saat": "20:00",
+     "oyun": "NEREYE",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "15:00",
+     "oyun": "NEREYE",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "20:00",
+     "oyun": "NEREYE",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-17",
+     "saat": "14:00",
+     "oyun": "PARK",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-mecidiyekoy-studyo-sahne": {
+   "ad": "MECİDİYEKÖY STÜDYO SAHNE",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "18:00",
+     "oyun": "CALLBACK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-29",
+     "saat": "18:00",
+     "oyun": "MUALLAK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-30",
+     "saat": "18:00",
+     "oyun": "MUALLAK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "18:00",
+     "oyun": "MUALLAK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-05",
+     "saat": "18:00",
+     "oyun": "TEHLİKELİ SAPLANTI",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-06",
+     "saat": "18:00",
+     "oyun": "TEHLİKELİ SAPLANTI",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-07",
+     "saat": "18:00",
+     "oyun": "TEHLİKELİ SAPLANTI",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-08",
+     "saat": "18:00",
+     "oyun": "TEHLİKELİ SAPLANTI",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "18:00",
+     "oyun": "TEHLİKELİ SAPLANTI",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-12",
+     "saat": "18:00",
+     "oyun": "CALLBACK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-13",
+     "saat": "18:00",
+     "oyun": "CALLBACK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-14",
+     "saat": "18:00",
+     "oyun": "CALLBACK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-15",
+     "saat": "18:00",
+     "oyun": "CALLBACK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "18:00",
+     "oyun": "CALLBACK",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-cksm-kucukcekmece-dt-sahnesi": {
+   "ad": "CKSM KÜÇÜKÇEKMECE DT SAHNESİ",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "15:00",
+     "oyun": "ÇARPIŞMA",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "20:00",
+     "oyun": "ÇARPIŞMA",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-14",
+     "saat": "20:00",
+     "oyun": "HEPYEK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-15",
+     "saat": "20:00",
+     "oyun": "HEPYEK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "15:00",
+     "oyun": "HEPYEK",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "20:00",
+     "oyun": "HEPYEK",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-mskm-halit-akcatepe-sahnesi": {
+   "ad": "MSKM HALİT AKÇATEPE SAHNESİ",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-26",
+     "saat": "14:00",
+     "oyun": "SON ADA'NIN ÇOCUKLARI",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "14:00",
+     "oyun": "SON ADA'NIN ÇOCUKLARI",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-aksemsettin-kultur-merkezi": {
+   "ad": "AKŞEMSETTİN KÜLTÜR MERKEZİ",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2027-01-07",
+     "saat": "20:00",
+     "oyun": "FRANKENSTEIN (32 KISIM TEKMİLİ BİRDEN)",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-08",
+     "saat": "20:00",
+     "oyun": "FRANKENSTEIN (32 KISIM TEKMİLİ BİRDEN)",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "15:00",
+     "oyun": "FRANKENSTEIN (32 KISIM TEKMİLİ BİRDEN)",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "20:00",
+     "oyun": "FRANKENSTEIN (32 KISIM TEKMİLİ BİRDEN)",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-atasehir-inal-aydinoglu-k-m-sener-sen-sahnesi": {
+   "ad": "ATAŞEHİR İNAL AYDINOĞLU K. M. ŞENER ŞEN SAHNESİ",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2027-01-07",
+     "saat": "20:00",
+     "oyun": "MİSAFİR",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-08",
+     "saat": "20:00",
+     "oyun": "MİSAFİR",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "20:00",
+     "oyun": "MİSAFİR",
+     "tukendi": false
+    }
+   ]
+  },
+  "dt-bahcelievler-nurettin-topcu-sahnesi": {
+   "ad": "BAHÇELİEVLER NURETTİN TOPÇU SAHNESİ",
+   "adres": "https://www.devtiyatro.gov.tr/genel-program",
+   "kaynak": "Devlet Tiyatroları (devtiyatro.gov.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2027-01-14",
+     "saat": "20:00",
+     "oyun": "EBEDİ BARIŞ",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-15",
+     "saat": "20:00",
+     "oyun": "EBEDİ BARIŞ",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "15:00",
+     "oyun": "EBEDİ BARIŞ",
+     "tukendi": false
+    },
+    {
+     "tarih": "2027-01-16",
+     "saat": "20:00",
+     "oyun": "EBEDİ BARIŞ",
+     "tukendi": false
+    }
+   ]
+  },
+  "gbb-onat-kutlar": {
+   "ad": "GBB Şehir Tiyatrosu Onat Kutlar Tiyatro Salonu",
+   "adres": "https://gaziantep.bel.tr/tr/basin/etkinlikler/gbb-sehir-tiyatrosu-meraklisi-icin-oyle-bir-hikaye-oyunu-gosterimi-1477",
+   "kaynak": "Gaziantep Büyükşehir Belediyesi (gaziantep.bel.tr)",
+   "gosteriler": [
+    {
+     "tarih": "2026-12-29",
+     "saat": "14:00",
+     "oyun": "Meraklısı İçin Öyle Bir Hikaye",
+     "tukendi": false
+    },
+    {
+     "tarih": "2026-12-29",
+     "saat": "20:00",
+     "oyun": "Meraklısı İçin Öyle Bir Hikaye",
+     "tukendi": false
+    }
+   ]
+  }
+ }
+}
