@@ -511,7 +511,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ○ Anlık paylaşım (Müslüm'ün kararları): karakter sınırı; tam konum yok, yer
   ya da çevre adı gösterilir ("Sultanahmet Meydanı"); anlık yayınlanır;
   belli sayıdan sonra en eskiden başlayarak silinir; yorum zinciri yok,
-  Teşekkür ve "Doğru değil" (3 kişi derse not solar). 140 karakter, çevrede son 50 not ya da 3 gün. Günlük sınır yok (Müslüm), iki not arası 1 dakika. Şehrin nabzı: altta ortada yavaş dönen bakır küre, yeni not varsa nokta. Ekranlar daha sıcak (Müslüm: "soğuk olmasın"). Önizleme: https://claude.ai/artifact/ASinDbEX9eWUHM1HSVFje2
+  Teşekkür ve "Doğru değil" (3 kişi derse not solar). 140 karakter, çevrede son 50 not ya da 3 gün. Günlük sınır yok (Müslüm), iki not arası 1 dakika. Şehrin nabzı: altta ortada daire; adı üst kısımda kavisli; dairenin kendisi yapay zekâ asistanlarındaki gibi dalgalanır, içinde renkler akar (Müslüm, 17.48). Önerim: yalnız yakında yeni not varken dalgalansın, sessizken durgun; yazının okunurluğu telefonda denenecek. Ekranlar daha sıcak (Müslüm: "soğuk olmasın"). Önizleme: https://claude.ai/artifact/ASinDbEX9eWUHM1HSVFje2
 - ○ Anlık paylaşımlar haritada balon olarak (Müslüm'ün fikri, 26 Aralık 17.31):
   önerim paylaşılan çevrenin üstünde küçük balon, birkaç saniyede solar, en
   fazla 3 balon, ses ve titreşim yok, rotada yürürken çıkmaz, dokununca
