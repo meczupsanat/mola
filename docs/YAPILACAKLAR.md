@@ -525,3 +525,8 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Şehrin nabzı küresi altta ortada; yakında yeni not varken kalp gibi atar. Haritada en yeni 3 not balon, 10 sn sonra solar, yürürken çıkmaz; dokununca büyür, Teşekkür ve Doğru değil.
 - ✓ Menüde renkli, kabartmalı ikonlar; lacivert morla ısındı, kartlarda bakır kenar; şehir sayfasında karşılama cümlesi.
 - ○ Sırada: Rotalarım.
+
+### Veri turu (26 Aralık 21.45)
+- ✓ Giriş ücreti eklendi (Bakanlık müze sitesi, Aralık 2026): Zeugma Mozaik Müzesi, Galata Kulesi, Galata Mevlevihanesi, Rumeli Hisarı, İslam Bilim ve Teknoloji Tarihi Müzesi, Mersin Müzesi. Uzaktan güncelleme dosyasına da yazıldı, kurulu APK'da da görünür.
+- ✓ Rumkale: Bakanlık sitesi 18 Nisan 2018'den beri ziyarete kapalı diyor, DÖSİM listesi ise ücretsiz gösteriyor; kapalı işaretlenmedi, nota yazıldı.
+- ○ Sıradaki ücret adayları: Hasan Süzer Etnografya, İstanbul Arkeoloji Müzeleri, Eski Şark Eserleri, Büyük Saray Mozaikleri (kapalı görünüyor), Hafıza 15 Temmuz (ücretsiz), Gaziantep Mevlevihane Vakıf Müzesi (Bakanlık sayfası ücret vermiyor).
