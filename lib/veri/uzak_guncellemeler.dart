@@ -170,6 +170,7 @@ Mekan _degistir(Mekan m, Map<String, dynamic> d) {
     not: metin('not', m.not),
     elleOnayli: m.elleOnayli,
     kamuTesisi: m.kamuTesisi,
+    esnafLokantasi: m.esnafLokantasi,
     kapali: d.containsKey('kapali') ? d['kapali'] == true : m.kapali,
     kapaliNedeni: metin('kapaliNedeni', m.kapaliNedeni),
     gezmeSuresiDk: m.gezmeSuresiDk,

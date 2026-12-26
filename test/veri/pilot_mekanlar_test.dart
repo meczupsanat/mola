@@ -28,6 +28,8 @@ void main() {
       if (m.tur != MekanTuru.molaNoktasi) continue;
       // Belediye ve bakanlık tesisleri eşiksiz girer (21 Aralık 2026).
       if (m.kamuTesisi) continue;
+      // Esnaf lokantalarının hepsi girer (16 Aralık 2026).
+      if (m.esnafLokantasi) continue;
       final karar = m.puan!.karar;
       expect(
         karar == KriterKarari.girer ||

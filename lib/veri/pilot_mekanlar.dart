@@ -6,6 +6,7 @@ import 'mekanlar/istanbul_hatti.dart';
 import 'mekanlar/mersin.dart';
 import 'mekanlar/osm.dart';
 import 'mekanlar/tarihi_yarimada.dart';
+import 'mekanlar/yemek.dart';
 import 'ornek_mekanlar.dart';
 
 export 'mekanlar/gaziantep.dart';
@@ -27,6 +28,8 @@ final List<Mekan> pilotMekanlar = [
   ...istanbulHattiMekanlari,
   // OpenStreetMap'ten toplu çekilip ölçülerden geçenler (18 Aralık 2026).
   ...osmMekanlari,
+  // Esnaf lokantaları ve belediye tesisleri (26 Aralık 2026).
+  ...yemekMekanlari,
 ];
 
 /// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.

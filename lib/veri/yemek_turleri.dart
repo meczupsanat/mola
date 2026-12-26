@@ -45,11 +45,19 @@ String turYazisi(Mekan m) {
   final t = yemekTurleri[m.id];
   if (t != null) return dil(t.$1, t.$2);
   final ad = m.ad.toLowerCase();
-  if (ad.contains('beltur') ||
+  if (m.kamuTesisi && !ad.contains('çay bahçe') ||
+      ad.contains('beltur') ||
       ad.contains('sosyal tesis') ||
       ad.contains('belediye')) {
     return dil('Sosyal tesis', 'Social facility');
   }
   if (ad.contains('çay bahçe')) return dil('Çay bahçesi', 'Tea garden');
+  if (ad.contains('et lokanta')) return dil('Et lokantası', 'Meat restaurant');
+  if (m.esnafLokantasi ||
+      ad.contains('lokanta') ||
+      ad.contains('ev yemek') ||
+      ad.contains('esnaf')) {
+    return dil('Esnaf lokantası', 'Tradesmen\'s restaurant');
+  }
   return m.tur.etiket;
 }

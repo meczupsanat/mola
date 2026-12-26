@@ -5,10 +5,12 @@
 
 import '../model/mekan.dart';
 import 'mekanlar/osm_en.dart';
+import 'mekanlar/yemek_en.dart';
 
 const Map<String, MekanCevirisi> mekanCevirileri = {
   ..._elleCevirileri,
   ...osmCevirileri,
+  ...yemekCevirileri,
 };
 
 const Map<String, MekanCevirisi> _elleCevirileri = {

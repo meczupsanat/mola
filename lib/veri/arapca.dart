@@ -715,6 +715,8 @@ const Map<String, String> arapcaMetinler = {
   'Rota paylaşılamadı.': 'تعذرت مشاركة المسار.',
   'Şehrin nabzında görünür; yürüyen oldukça puan kazanırsın':
       'يظهر في نبض المدينة؛ تكسب نقاطًا كلما مشى فيه أحد',
+  'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.':
+      'معلوماته من OpenStreetMap؛ تأكد قبل الذهاب أنه ما زال مفتوحًا.',
   'Senin notun': 'ملاحظتك',
   'Tüm notlar': 'كل الملاحظات',
   'Şu an olmadı, internetini kontrol edip yeniden dene.':
@@ -1211,6 +1213,8 @@ const Map<String, String> arapcaOzetler = {
       'شارع سوق مسقوف من القرن التاسع عشر سُمي باسم النحاسين.',
   'A mosque dating from 2021. Architect: Şefik Birkiye;Selim Dalaman.':
       'مسجد يعود إلى عام 2021. المعماري: Şefik Birkiye;Selim Dalaman.',
+  "A tradesmen's restaurant serving everyday home-style dishes.":
+      'مطعم شعبي يقدم أطباقًا منزلية يومية.',
   'A municipal social facility; affordable and municipally inspected.':
       'منشأة اجتماعية بلدية؛ بأسعار معقولة وتحت رقابة البلدية.',
   'A historic building dating from 1906. Architect: Raimondo D\'Aronco.':
