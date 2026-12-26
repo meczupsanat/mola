@@ -176,10 +176,7 @@ void main() {
       await ac(tester);
       listelerim
         ..ugrandi('gaziantep-kalesi', zaman: DateTime(2026, 12, 15, 10, 5))
-        ..ugrandi(
-          'zincirli-bedesten',
-          zaman: DateTime(2026, 12, 17, 14, 30),
-        )
+        ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30))
         ..yerindeDinlendi('gaziantep-kalesi');
       await menudenAc(tester, 'menu-defter');
       await tester.pumpAndSettle();

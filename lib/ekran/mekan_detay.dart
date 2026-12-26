@@ -114,16 +114,19 @@ class MekanDetayEkrani extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          buyukHarf(turYazisi(mekan)),
-                          style: TextStyle(
-                            color: renk,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.6,
-                            fontSize: 12,
+                        // Uzun tür adı büyük yazıda alt satıra geçer.
+                        Expanded(
+                          child: Text(
+                            buyukHarf(turYazisi(mekan)),
+                            style: TextStyle(
+                              color: renk,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.6,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         MolaPuanRozeti(mekan: mekan),
                       ],
                     ),

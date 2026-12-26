@@ -1944,9 +1944,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   children: [
                     Icon(ikon, color: renk, size: 20),
                     const SizedBox(width: 8),
-                    Text(
-                      '$baslik (${liste.length})',
-                      style: Theme.of(ctx).textTheme.titleMedium,
+                    Expanded(
+                      child: Text(
+                        '$baslik (${liste.length})',
+                        style: Theme.of(ctx).textTheme.titleMedium,
+                      ),
                     ),
                   ],
                 ),
