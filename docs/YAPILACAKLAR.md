@@ -538,5 +538,6 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ○ "Yanındasın" bildirimi altta konum düğmesinin üstüne biniyor (geçici, küçük).
 
 ### Yeme içme (27 Aralık 00.30, Müslüm: "biraz yeme içme yeri bulmaya çalış")
-- ✓ 226 yer eklendi (OpenStreetMap, tool/osm/yemek.py + isle_yemek.py): İstanbul 206 esnaf lokantası ve 9 belediye tesisi, Gaziantep 6, Mersin 5 lokanta. Kent lokantaları, kebap, balık, meyhane, belediyeye ait olmayan çay bahçeleri girmedi. Her birinde "açık olduğunu gitmeden doğrula" notu.
+- ✓ 27 Aralık: OpenStreetMap lokantaları geri alındı (Müslüm: "Sadece sosyal tesisleri direkt alıyorduk"; kent lokantaları ve benzerleri dışarıda, "düşük imkanlı insanların hakkını girmeyelim"). Yalnız 9 belediye sosyal tesisi kaldı; diğer her yeme içme yeri Kültür Kriteri'nden geçmeli.
+- ○ Gaziantep: Müslüm'ün saydığı Köşk ve Selçuk Usta (eski yer) hangi yer, ona soruldu; köklü kebapçı, beyrancı, katmerci, baklavacı ve lahmacuncular kaynaklarıyla tek tek puanlanacak.
 - ○ Gaziantep ve Mersin'de OpenStreetMap kaydı az; bu iki şehir için başka kaynak (belediye listeleri, esnaf odaları, haberler) aranacak. Mersin'de 1966'dan beri açık bir esnaf lokantası Mut'ta ama pilot bölgenin dışında.
