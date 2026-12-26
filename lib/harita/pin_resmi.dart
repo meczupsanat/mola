@@ -18,11 +18,15 @@ class PinGorunumu {
     this.adet = 1,
     this.foto,
     this.fotoId,
-  }) : tur = PinTuru.mekan;
+  }) : tur = PinTuru.mekan,
+       balonBaslik = null,
+       balonMetin = null;
 
   /// Bulunduğun yer; [simge] ulaşım türü (yürüyen, bisikletli...).
   const PinGorunumu.konum({this.simge})
     : tur = PinTuru.konum,
+      balonBaslik = null,
+      balonMetin = null,
       renk = MolaRenk.zumrut,
       secili = false,
       adet = 1,
@@ -32,6 +36,8 @@ class PinGorunumu {
   /// Aranan adres ya da seçilen nokta gibi bakır renkli iğne.
   const PinGorunumu.igne({required this.simge})
     : tur = PinTuru.igne,
+      balonBaslik = null,
+      balonMetin = null,
       renk = MolaRenk.bakir,
       secili = false,
       adet = 1,
@@ -41,12 +47,31 @@ class PinGorunumu {
   /// Ulaşım, şarj ya da tuvalet: küçük, sade bir kare.
   const PinGorunumu.hizmet({required this.simge, required this.renk})
     : tur = PinTuru.hizmet,
+      balonBaslik = null,
+      balonMetin = null,
       secili = false,
       adet = 1,
       foto = null,
       fotoId = null;
 
+  /// Şehrin nabzından anlık not balonu: üstte yerin adı, altında not,
+  /// ucunda notun yerini gösteren parlak altın nokta. [acik] ise büyür ve
+  /// notun tamamı görünür.
+  const PinGorunumu.balon({
+    required String this.balonBaslik,
+    required String this.balonMetin,
+    bool acik = false,
+  }) : tur = PinTuru.balon,
+       renk = MolaRenk.altin,
+       simge = null,
+       secili = acik,
+       adet = 1,
+       foto = null,
+       fotoId = null;
+
   final PinTuru tur;
+  final String? balonBaslik;
+  final String? balonMetin;
   final Color renk;
   final IconData? simge;
   final bool secili;
@@ -69,6 +94,7 @@ class PinGorunumu {
     if (secili) 's',
     if (adet > 1) (adet > 9 ? '9+' : '$adet'),
     if (_fotoluMu) 'f:$fotoId',
+    if (tur == PinTuru.balon) '${Object.hash(balonBaslik, balonMetin)}',
   ].join('-');
 
   /// Mantıksal boyut (dp); resim [olcek] katı piksel olarak çizilir.
@@ -77,7 +103,92 @@ class PinGorunumu {
     PinTuru.konum => const Size(48, 48),
     PinTuru.igne => const Size(44, 44),
     PinTuru.hizmet => const Size(36, 36),
+    PinTuru.balon => _balonDuzeni().boyut,
   };
+
+  static const _balonUc = 18.0;
+
+  ({Size boyut, TextPainter baslik, TextPainter metin}) _balonDuzeni() {
+    final enGenis = secili ? 220.0 : 160.0;
+    final baslik = TextPainter(
+      text: TextSpan(
+        text: buyukHarf(balonBaslik ?? ''),
+        style: const TextStyle(
+          color: MolaRenk.altin,
+          fontSize: 9.5,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.6,
+        ),
+      ),
+      maxLines: 1,
+      ellipsis: '…',
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: enGenis);
+    final metin = TextPainter(
+      text: TextSpan(
+        text: balonMetin ?? '',
+        style: TextStyle(
+          color: const Color(0xFFFBF4EA),
+          fontSize: secili ? 13 : 11,
+          height: 1.25,
+        ),
+      ),
+      maxLines: secili ? 8 : 3,
+      ellipsis: '…',
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: enGenis);
+    final w = (baslik.width > metin.width ? baslik.width : metin.width) + 18;
+    final h = baslik.height + metin.height + 14;
+    return (
+      boyut: Size(w < 60 ? 60 : w, h + _balonUc),
+      baslik: baslik,
+      metin: metin,
+    );
+  }
+
+  void _balonCiz(Canvas c) {
+    final d = _balonDuzeni();
+    final w = d.boyut.width;
+    final h = d.boyut.height - _balonUc;
+    final kutu = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0.5, 0.5, w - 1, h - 1),
+      const Radius.circular(11),
+    );
+    final orta = w / 2;
+    final kuyruk = Path()
+      ..moveTo(orta - 6, h - 1)
+      ..lineTo(orta, h + 6)
+      ..lineTo(orta + 6, h - 1)
+      ..close();
+    final zemin = Paint()
+      ..shader = ui.Gradient.linear(Offset.zero, Offset(w, h), const [
+        Color(0xF02A3D6A),
+        Color(0xF03B2F45),
+      ]);
+    c.drawPath(
+      Path()
+        ..addRRect(kutu)
+        ..addPath(kuyruk, Offset.zero),
+      zemin,
+    );
+    final kenar = Paint()
+      ..color = MolaRenk.altin.withValues(alpha: 0.5)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    c.drawRRect(kutu, kenar);
+    d.baslik.paint(c, const Offset(9, 6));
+    d.metin.paint(c, Offset(9, 8 + d.baslik.height));
+    // Notun yerini gösteren fener gibi parlayan altın nokta.
+    final nokta = Offset(orta, d.boyut.height - 5);
+    c.drawCircle(
+      nokta,
+      7,
+      Paint()
+        ..color = MolaRenk.altin.withValues(alpha: 0.45)
+        ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 4),
+    );
+    c.drawCircle(nokta, 4, Paint()..color = MolaRenk.altinParlak);
+  }
 
   Future<Uint8List> png(double olcek) async {
     final kayit = ui.PictureRecorder();
@@ -107,6 +218,8 @@ class PinGorunumu {
           40,
           renk,
         );
+      case PinTuru.balon:
+        _balonCiz(c);
       case PinTuru.hizmet:
         final kutu = RRect.fromRectAndRadius(
           const Rect.fromLTWH(3, 3, 30, 30),
@@ -263,4 +376,4 @@ class PinGorunumu {
 }
 
 /// Pinin çeşidi.
-enum PinTuru { mekan, konum, igne, hizmet }
+enum PinTuru { mekan, konum, igne, hizmet, balon }

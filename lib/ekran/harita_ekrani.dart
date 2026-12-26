@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'goster_karti.dart';
 import 'sehir_ekrani.dart';
+import '../durum/sehrin_nabzi.dart';
+import '../model/anlik_not.dart';
 import '../model/calisma_saatleri.dart';
 import '../servis/saat.dart';
 import '../veri/hazir_rotalar.dart';
@@ -67,6 +69,8 @@ import '../servis/sesli_tetik.dart';
 import '../servis/yol_servisi.dart';
 import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
+import 'anlik_balon.dart';
+import 'sehrin_nabzi_kuresi.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
 import 'puanlarim.dart';
@@ -687,6 +691,46 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Bu telefondaki hesap yönetici mi; menüde yönetici satırlarını açar.
   bool _yonetici = false;
+
+  /// Şehrin nabzı: bulunulan şehrin anlık notları; küre ve balonlar.
+  SehrinNabzi? _nabiz;
+
+  /// Yol tarifinde yürürken balon çıkmaz; telefon cepte kalsın.
+  bool get _balonGoster => _nabiz != null && _rota.tarif == null;
+
+  void _notaDokunuldu(int id) {
+    final nabiz = _nabiz;
+    if (nabiz == null) return;
+    nabiz.ac(id);
+    final n = nabiz.acik;
+    if (n != null) _tasi(n.nokta, _yakinlik < 16 ? 16 : _yakinlik);
+  }
+
+  Future<void> _notaTepki(AnlikNot n, {required bool yanlis}) async {
+    final sunucu = widget.esitleyici?.sunucu;
+    if (sunucu == null) return;
+    try {
+      final yeni = await sunucu.anlikNotTepki(n.id, yanlis: yanlis);
+      _nabiz?.guncelle(
+        n.tepkiyle(
+          tesekkurEtti: yanlis ? null : yeni,
+          yanlisDedi: yanlis ? yeni : null,
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            dil(
+              'Şu an olmadı, internetini kontrol edip yeniden dene.',
+              'That did not work; check your connection and try again.',
+            ),
+          ),
+        ),
+      );
+    }
+  }
 
   void _yoneticiyiYenile() {
     final sunucu = uygulamaSunucusu;
@@ -3171,6 +3215,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
     _dakika?.cancel();
+    _nabiz?.dispose();
     unawaited(_sensorAkis?.cancel());
     _yakinlikZamanlayici?.cancel();
     _konumKontrol
@@ -3238,6 +3283,20 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             ),
           ),
         ),
+      if (_balonGoster)
+        for (final n in _nabiz!.balonlar)
+          HaritaPini(
+            id: 'not:${n.id}',
+            konum: n.nokta,
+            secili: true,
+            gorsel: kaydet(
+              PinGorunumu.balon(
+                balonBaslik: n.yerAdi,
+                balonMetin: n.metin,
+                acik: _nabiz!.acikNot == n.id,
+              ),
+            ),
+          ),
     ];
     final isaretler = [
       if (_konum != null)
@@ -3313,6 +3372,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
         ],
         pineDokunuldu: (id) {
+          if (id.startsWith('not:')) {
+            final nid = int.tryParse(id.substring(4));
+            if (nid != null) _notaDokunuldu(nid);
+            return;
+          }
           if (id.startsWith('hizmet:')) {
             final hid = id.substring(7);
             for (final h in widget.hizmetler) {
@@ -3345,6 +3409,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   Widget build(BuildContext context) {
     MapboxKamera.hareketAzalt = MediaQuery.disableAnimationsOf(context);
+    // Şehrin nabzı bakılan şehrin notlarını okur; sunucu girişten sonra
+    // hazır olabilir.
+    if (_nabiz == null && widget.esitleyici?.sunucu != null) {
+      _nabiz = SehrinNabzi(
+        sunucu: widget.esitleyici!.sunucu,
+        saat: () => uygulamaSaati(),
+      )..addListener(_kontrolDegisti);
+    }
+    _nabiz?.sehriSec(_gecerliSehir.id);
     final cevredekiler = _gorunenler;
     final rota = _rota.hedef;
     final rotaBaslangici = _merkez ?? _bolge.merkez;
@@ -3531,6 +3604,22 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 ),
                               ),
                             ),
+                          if (_balonGoster)
+                            for (final n in _nabiz!.balonlar)
+                              Marker(
+                                point: n.nokta,
+                                width: 240,
+                                height: _nabiz!.acikNot == n.id ? 200 : 110,
+                                alignment: Alignment.topCenter,
+                                child: Align(
+                                  alignment: Alignment.bottomCenter,
+                                  child: AnlikBalon(
+                                    not: n,
+                                    acik: _nabiz!.acikNot == n.id,
+                                    onTap: () => _notaDokunuldu(n.id),
+                                  ),
+                                ),
+                              ),
                           for (final h in _gorunenHizmetler(rotaCizgisi))
                             Marker(
                               point: h.konum,
@@ -4085,6 +4174,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       label: Text(dil('Yakındaki yerler', 'Places nearby')),
                     ),
                   ),
+                if (_balonGoster && _nabiz!.acik != null)
+                  AcikNotKarti(
+                    not: _nabiz!.acik!,
+                    tesekkur: () =>
+                        unawaited(_notaTepki(_nabiz!.acik!, yanlis: false)),
+                    yanlis: () =>
+                        unawaited(_notaTepki(_nabiz!.acik!, yanlis: true)),
+                    nabzaGit: () =>
+                        _sehriGoster(_gecerliSehir, yalnizPaylasimlar: true),
+                    kapat: () => _nabiz!.kapat(),
+                  ),
                 Padding(
                   padding: EdgeInsets.only(
                     right: 4,
@@ -4092,26 +4192,46 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         ? 8
                         : 12,
                   ),
-                  child: FloatingActionButton(
-                    heroTag: 'konumum',
-                    tooltip: _rota.tarif != null
-                        ? dil('Beni izle', 'Follow me')
-                        : dil('Konumuma dön', 'Back to my location'),
-                    backgroundColor: _rota.tarifSerbest
-                        ? MolaRenk.zumrut
-                        : MolaRenk.yuzey,
-                    foregroundColor: _rota.tarifSerbest
-                        ? MolaRenk.zemin
-                        : MolaRenk.zumrut,
-                    shape: CircleBorder(
-                      side: BorderSide(
-                        color: MolaRenk.altin.withValues(alpha: 0.5),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Şehrin nabzı: altta ortada; yakında yeni not varsa atar.
+                      if (_nabiz != null)
+                        SehrinNabziKuresi(
+                          cap: 58,
+                          canli: _nabiz!.canli,
+                          onTap: () => _sehriGoster(
+                            _gecerliSehir,
+                            yalnizPaylasimlar: true,
+                          ),
+                        ),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: FloatingActionButton(
+                          heroTag: 'konumum',
+                          tooltip: _rota.tarif != null
+                              ? dil('Beni izle', 'Follow me')
+                              : dil('Konumuma dön', 'Back to my location'),
+                          backgroundColor: _rota.tarifSerbest
+                              ? MolaRenk.zumrut
+                              : MolaRenk.yuzey,
+                          foregroundColor: _rota.tarifSerbest
+                              ? MolaRenk.zemin
+                              : MolaRenk.zumrut,
+                          shape: CircleBorder(
+                            side: BorderSide(
+                              color: MolaRenk.altin.withValues(alpha: 0.5),
+                            ),
+                          ),
+                          onPressed: _konumumaDon,
+                          child: Icon(
+                            _rota.tarif != null
+                                ? Icons.gps_fixed
+                                : Icons.my_location,
+                          ),
+                        ),
                       ),
-                    ),
-                    onPressed: _konumumaDon,
-                    child: Icon(
-                      _rota.tarif != null ? Icons.gps_fixed : Icons.my_location,
-                    ),
+                    ],
                   ),
                 ),
                 if (rota != null && _rota.tarif != null)

@@ -1,0 +1,81 @@
+// Yolculuk: ana ekranda Şehrin nabzı küresi ve anlık not balonları.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mola/main.dart';
+
+import 'sahte_sunucu.dart';
+import 'yardimci.dart';
+
+const kale = LatLng(37.0664024, 37.383503);
+
+void main() {
+  setUp(() => WidgetController.hitTestWarningShouldBeFatal = true);
+
+  testWidgets('yakındaki not balon olur; dokununca büyür, teşekkür edilir', (
+    tester,
+  ) async {
+    // Küre canlıyken sürekli atar; testte hareket azaltılmış olsun ki
+    // ekran yerleşsin.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final sahte = SahteSupabase();
+    final saat = Saat(DateTime(2027, 1, 9, 12));
+    sahte.notlar.add({
+      'id': 7,
+      'sehir': 'gaziantep',
+      'yer_adi': 'Gaziantep Kalesi',
+      'enlem': kale.latitude,
+      'boylam': kale.longitude,
+      'metin': 'Avluda bugün kuyruk yok, hemen giriliyor.',
+      'olusturma': DateTime(2027, 1, 9, 11, 50).toUtc().toIso8601String(),
+      'tesekkur': 0,
+      'yanlis': 0,
+      'benim': false,
+    });
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MolaUygulamasi(
+        konumKaynagi: YuruyenKonum(kale),
+        karoGoster: false,
+        saat: saat.call,
+        sunucu: sahte.sunucu(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Küre görünür ve yakında yeni not olduğunu gösterir; balon çıkar.
+    expect(find.byKey(const ValueKey('sehrin-nabzi')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sehrin-nabzi-yeni')), findsOneWidget);
+    expect(find.byKey(const ValueKey('balon-7')), findsOneWidget);
+    expect(find.text('GAZİANTEP KALESİ'), findsOneWidget);
+
+    // Balona dokununca büyür; Teşekkür ve Doğru değil çıkar.
+    await tester.tap(find.byKey(const ValueKey('balon-7')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('acik-not')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('acik-not-tesekkur')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Teşekkür 1'), findsOneWidget);
+
+    // Balona yeniden dokununca kapanır; birkaç saniye sonra balon da solar.
+    await tester.tap(find.byKey(const ValueKey('balon-7')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('acik-not')), findsNothing);
+    await tester.pump(const Duration(seconds: 11));
+    expect(find.byKey(const ValueKey('balon-7')), findsNothing);
+
+    // Küreye dokununca Şehrin nabzı açılır, not orada da durur.
+    await haberlerKapansin(tester);
+    await dokun(tester, find.byKey(const ValueKey('sehrin-nabzi')));
+    expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
+    expect(find.text('Avluda bugün kuyruk yok, hemen giriliyor.'), findsOne);
+    expect(tester.takeException(), isNull);
+  });
+}

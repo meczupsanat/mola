@@ -691,6 +691,9 @@ const Map<String, String> arapcaMetinler = {
   'Teşekkür': 'شكرًا',
   'Doğru değil': 'غير صحيح',
   'Senin notun': 'ملاحظتك',
+  'Tüm notlar': 'كل الملاحظات',
+  'Şu an olmadı, internetini kontrol edip yeniden dene.':
+      'لم ينجح ذلك الآن، تحقق من اتصالك وحاول مرة أخرى.',
   'Daha az göster': 'عرض أقل',
   'Çevrimdışı harita: internetsiz yerler için telefona indir':
       'خريطة بلا إنترنت: نزّلها إلى الهاتف للأماكن بلا تغطية',
@@ -708,6 +711,8 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Anlık not, {0}: {1}': 'ملاحظة حية، {0}: {1}',
+  '{0}, yakında yeni not var': '{0}، توجد ملاحظات جديدة قريبة',
   '1 saat sonra {0} önünde buluşuyorsunuz.': 'تلتقون بعد ساعة عند {0}.',
   '{0} damga defterinde "{1}" seti tamamlandı: {2} puan.':
       'اكتملت مجموعة "{1}" في دفتر أختام {0}: {2} نقطة.',
