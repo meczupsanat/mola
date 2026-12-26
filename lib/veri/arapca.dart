@@ -655,6 +655,55 @@ const Map<String, String> arapcaMetinler = {
   'Yürüyüş açılamadı.': 'تعذّر فتح المشية.',
   'Yürüyüş iptal edildi.': 'أُلغيت المشية.',
   'İptal edilemedi.': 'تعذّر الإلغاء.',
+  'Şimdi': 'الآن',
+  'Rotalar': 'المسارات',
+  'Yürüyüşler': 'المشي الجماعي',
+  'Anlatımlar': 'الحكايات المحلية',
+  'Şarkı ve öneri': 'الأغنية والاقتراحات',
+  'kaydır →': 'اسحب ←',
+  'tarihî': 'تاريخي',
+  'müze': 'متحف',
+  'lezzet': 'مذاق',
+  'doğa': 'طبيعة',
+  'seyir': 'إطلالة',
+  'sahne': 'مسرح',
+  'çarşı': 'سوق',
+  'zanaat': 'حِرفة',
+  'yer': 'مكان',
+  'Rahatlık': 'الراحة',
+  'puan yok': 'لا تقييم',
+  'Şehrin nabzı': 'نبض المدينة',
+  'şimdi': 'الآن',
+  'İki not arasında bir dakika olmalı.': 'يجب أن تمر دقيقة بين ملاحظتين.',
+  'Notta uygun olmayan bir söz var.': 'في الملاحظة كلمة غير لائقة.',
+  'Not gönderilemedi.': 'تعذّر إرسال الملاحظة.',
+  'Şu an olmadı, biraz sonra dene.': 'لم ينجح ذلك الآن، حاول بعد قليل.',
+  'Not bırakmak için bu şehirde olman ve konumunun açık olması gerekir. Notları yine de okuyabilirsin.': 'لترك ملاحظة يجب أن تكون في هذه المدينة وأن يكون موقعك مفعّلًا. يمكنك قراءة الملاحظات على أي حال.',
+  'Merhaba gezgin, burada şu an ne oluyor?':
+      'مرحبًا أيها المسافر، ماذا يحدث هنا الآن؟',
+  'Kısa bir not yaz, çevredekiler görsün': 'اكتب ملاحظة قصيرة يراها من حولك',
+  'Tam konumun gösterilmez, yalnız yerin adı görünür. Notlar en fazla 3 gün kalır. Yorum yok; Teşekkür ya da Doğru değil.': 'لا يظهر موقعك الدقيق، بل اسم المكان فقط. تبقى الملاحظات 3 أيام على الأكثر. لا تعليقات؛ شكرًا أو غير صحيح.',
+  'Notlar şu an yüklenemedi.': 'تعذّر تحميل الملاحظات الآن.',
+  'Bu şehirde son üç günde not yok. İlk notu sen bırak.':
+      'لا ملاحظات في هذه المدينة خلال الأيام الثلاثة الماضية. اترك أول ملاحظة.',
+  'Gezginler artık doğru olmadığını söylüyor.':
+      'يقول المسافرون إنها لم تعد صحيحة.',
+  'Teşekkür': 'شكرًا',
+  'Doğru değil': 'غير صحيح',
+  'Senin notun': 'ملاحظتك',
+  'Daha az göster': 'عرض أقل',
+  'Çevrimdışı harita: internetsiz yerler için telefona indir':
+      'خريطة بلا إنترنت: نزّلها إلى الهاتف للأماكن بلا تغطية',
+  'İndirme yarım kaldı; bağlantını kontrol edip yeniden dene.':
+      'توقف التنزيل؛ تحقق من اتصالك وحاول مجددًا.',
+  'Anlık notlar, rotalar, yürüyüşler, anlatımlar, şarkı':
+      'ملاحظات فورية، مسارات، مشي جماعي، حكايات، أغنية',
+  'Gezdiğin yerler semt semt; bulunduğun şehir önce':
+      'الأماكن التي زرتها حيًّا حيًّا؛ مدينتك الحالية أولًا',
+  'Bir simgeye dokun, set açılsın. Uğradığın her yer bir damga.':
+      'المس رمزًا لتفتح مجموعته. كل مكان تزوره ختم.',
+  'Bir simgeye dokun, set açılsın. Tamamladığın her set 200 puan.':
+      'المس رمزًا لتفتح مجموعته. كل مجموعة تكملها 200 نقطة.',
 };
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
@@ -871,6 +920,15 @@ const Map<String, String> arapcaSablonlar = {
   'Önerilen yürüyüş: {0}': 'المشي المقترح: {0}',
   'Keşif: {0}': 'الاستكشاف: {0}',
   '{0} yerin {1} tanesini gezdin{2}': 'زرت {1} من {0} أماكن{2}',
+  'Şehrin nabzı · {0}': 'نبض المدينة · {0}',
+  '{0} dk önce': 'قبل {0} دقيقة',
+  '{0} sa önce': 'قبل {0} ساعة',
+  '{0} gün önce': 'قبل {0} يوم',
+  'Teşekkür {0}': 'شكرًا {0}',
+  'Senin notun · {0} teşekkür': 'ملاحظتك · {0} شكر',
+  '{0} / {1} set': '{0} / {1} مجموعة',
+  'Çevrimdışı harita telefonda · {0}': 'الخريطة بلا إنترنت على الهاتف · {0}',
+  'Keşfin: {0} yerden {1} tanesine uğradın': 'استكشافك: زرت {1} من {0} مكانًا',
 };
 
 /// Yer özetleri: İngilizce özet → Arapça. Aynı özeti taşıyan bütün yerler

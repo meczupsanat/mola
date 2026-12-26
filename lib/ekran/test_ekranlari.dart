@@ -408,14 +408,12 @@ Future<void> menuAc(
                 if (paylasimlarAc != null)
                   ListTile(
                     key: const ValueKey('menu-paylasimlar'),
-                    leading: const Icon(Icons.forum_outlined),
-                    title: Text(
-                      dil('Gezginlerin paylaşımları', 'Explorers\' shares'),
-                    ),
+                    leading: const Icon(Icons.public, color: MolaRenk.altin),
+                    title: Text(dil('Şehrin nabzı', 'City pulse')),
                     subtitle: Text(
                       dil(
-                        'Rotalar, yerel anlatımlar, şehrin şarkısı; oyla ve paylaş',
-                        'Routes, local stories, the city song; vote and share',
+                        'Anlık notlar, rotalar, yürüyüşler, anlatımlar, şarkı',
+                        'Live notes, routes, walks, local stories, song',
                       ),
                     ),
                     onTap: () {

@@ -48,8 +48,25 @@ void main() {
     await menudenSec(tester, 'menu-sehir');
     expect(find.byKey(const ValueKey('damga-defteri')), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await geri(tester);
 
-    // Rotamı paylaş.
+    // Şehrin nabzı: anlık not bırak.
+    await menudenSec(tester, 'menu-paylasimlar');
+    expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('anlik-not-metin')),
+      'Avluda kuyruk yok',
+    );
+    await tester.pump();
+    await dokun(tester, find.byKey(const ValueKey('anlik-not-paylas')));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(sahte.notlar, hasLength(1));
+    expect(find.text('Avluda kuyruk yok'), findsOneWidget);
+    expect(find.text('Senin notun'), findsOneWidget);
+
+    // Rotalar sekmesi: rotamı paylaş.
+    await dokun(tester, find.byKey(const ValueKey('nabiz-rotalar')));
     await kaydir(tester, find.byKey(const ValueKey('rotami-paylas')));
     await dokun(tester, find.byKey(const ValueKey('rotami-paylas')));
     await tester.enterText(

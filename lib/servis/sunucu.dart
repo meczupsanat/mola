@@ -4,12 +4,14 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/katki.dart';
 import '../model/odul.dart';
 import '../model/birlikte_yuruyus.dart';
 import '../model/oneri.dart';
+import '../model/anlik_not.dart';
 import '../model/paylasilan_rota.dart';
 import '../model/sehir_sarkisi.dart';
 import '../model/yerel_yer.dart';
@@ -600,6 +602,42 @@ class Sunucu {
   }
 
   /// Bir şehrin yaklaşan birlikte yürüyüşleri.
+  /// Şehrin son 3 günlük anlık notları, yenisi önce.
+  Future<List<AnlikNot>> anlikNotlar(String sehir) async {
+    final c = await _rpc('anlik_notlar', {'p_sehir': sehir});
+    return [
+      for (final r in (c as List? ?? const []))
+        AnlikNot.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  /// Notu yazar; notun bağlandığı yerin adı ve noktası gider, yazanın tam
+  /// konumu gitmez.
+  Future<void> anlikNotYaz({
+    required String sehir,
+    required String yerAdi,
+    required LatLng nokta,
+    required String metin,
+  }) async {
+    await _rpc('anlik_not_yaz', {
+      'p_sehir': sehir,
+      'p_yer': yerAdi,
+      'p_enlem': nokta.latitude,
+      'p_boylam': nokta.longitude,
+      'p_metin': metin,
+    });
+  }
+
+  /// Teşekkür ya da "Doğru değil"; ikinci dokunuş geri alır. Yeni durumu
+  /// döner.
+  Future<bool> anlikNotTepki(int not, {required bool yanlis}) async {
+    final c = await _rpc('anlik_not_tepki', {
+      'p_not': not,
+      'p_tur': yanlis ? 'yanlis' : 'tesekkur',
+    });
+    return c == true;
+  }
+
   Future<List<BirlikteYuruyus>> sehirYuruyusleri(String sehir) async {
     final c = await _rpc('sehir_yuruyusleri', {'p_sehir': sehir});
     return [

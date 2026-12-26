@@ -27,6 +27,7 @@ import 'package:latlong2/latlong.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'anlik_notlar.dart';
 import 'birlikte_yuruyus.dart';
 import 'oneri_kutusu.dart';
 import 'panel.dart';
@@ -187,18 +188,147 @@ class SehirEkrani extends StatelessWidget {
   static final Expando<YuruyusAcici> _acicilar = Expando();
   YuruyusAcici get _acici => _acicilar[this] ??= YuruyusAcici();
 
+  Widget _sekme(BuildContext context, Widget icerik) => ListView(
+    padding: EdgeInsets.fromLTRB(
+      16,
+      12,
+      16,
+      32 + MediaQuery.viewPaddingOf(context).bottom,
+    ),
+    children: [icerik],
+  );
+
+  /// Şehrin nabzı: gezginlerin şehirdeki her şeyi sekmelerde.
+  Widget _nabiz(BuildContext context, Sunucu sv) {
+    return DefaultTabController(
+      length: 5,
+      child: Builder(
+        builder: (tctx) => DesenliSayfa(
+          appBar: AppBar(
+            backgroundColor: MolaRenk.zemin,
+            title: Text(
+              dil('Şehrin nabzı · ${sehir.ad}', 'City pulse · ${sehir.ad}'),
+            ),
+            bottom: TabBar(
+              key: const ValueKey('nabiz-sekmeleri'),
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
+              labelColor: MolaRenk.altin,
+              indicatorColor: MolaRenk.altin,
+              unselectedLabelColor: MolaRenk.metinIkincil,
+              tabs: [
+                Tab(
+                  key: const ValueKey('nabiz-simdi'),
+                  text: dil('Şimdi', 'Now'),
+                ),
+                Tab(
+                  key: const ValueKey('nabiz-rotalar'),
+                  text: dil('Rotalar', 'Routes'),
+                ),
+                Tab(
+                  key: const ValueKey('nabiz-yuruyusler'),
+                  text: dil('Yürüyüşler', 'Walks'),
+                ),
+                Tab(
+                  key: const ValueKey('nabiz-anlatimlar'),
+                  text: dil('Anlatımlar', 'Local stories'),
+                ),
+                Tab(
+                  key: const ValueKey('nabiz-sarki'),
+                  text: dil('Şarkı ve öneri', 'Song and ideas'),
+                ),
+              ],
+            ),
+          ),
+          body: TabBarView(
+            children: [
+              _sekme(
+                context,
+                AnlikNotlar(
+                  sehir: sehir,
+                  sunucu: sv,
+                  mekanlar: mekanlar,
+                  konum: konum,
+                ),
+              ),
+              _sekme(
+                context,
+                _GezginRotalari(
+                  sehir: sehir,
+                  sunucu: sv,
+                  listelerim: listelerim,
+                  yerBul: _bul,
+                  al: (rota, duraklar) {
+                    paylasilanRotaTakibi.al(rota);
+                    _al(context, duraklar);
+                  },
+                  birlikteYuru: (rota, duraklar) async {
+                    // Yürüyüş açma paneli Yürüyüşler sekmesinde; sekme
+                    // kurulunca açılır.
+                    DefaultTabController.of(tctx).animateTo(2);
+                    for (var i = 0; i < 60 && !_acici.hazir; i++) {
+                      await WidgetsBinding.instance.endOfFrame;
+                    }
+                    await _acici.ac(
+                      mekan: duraklar.firstWhere(
+                        (m) => !m.kapali,
+                        orElse: () => duraklar.first,
+                      ),
+                      rota: rota.id,
+                      rotaAdi: rota.ad,
+                    );
+                  },
+                ),
+              ),
+              _sekme(
+                context,
+                BirlikteYuruyusler(
+                  sehir: sehir,
+                  sunucu: sv,
+                  mekanlar: mekanlar,
+                  acici: _acici,
+                ),
+              ),
+              _sekme(
+                context,
+                YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
+              ),
+              _sekme(
+                context,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SehirSarkisiBolumu(sehir: sehir, sunucu: sv),
+                    const SizedBox(height: 16),
+                    OutlinedButton.icon(
+                      key: const ValueKey('paylasim-oneri-kutusu'),
+                      onPressed: () => oneriKutusuAc(context, sv),
+                      icon: const Icon(Icons.lightbulb_outline),
+                      label: Text(
+                        dil(
+                          'Öneri kutusu: MOLA için öner, oyla',
+                          'Suggestion box: suggest and vote',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
+    if (yalnizPaylasimlar) {
+      if (sunucu case final sv?) return _nabiz(context, sv);
+    }
     return DesenliSayfa(
-      appBar: AppBar(
-        backgroundColor: MolaRenk.zemin,
-        title: Text(
-          yalnizPaylasimlar
-              ? dil('Gezginlerin paylaşımları', 'Explorers\' shares')
-              : sehir.ad,
-        ),
-      ),
+      appBar: AppBar(backgroundColor: MolaRenk.zemin, title: Text(sehir.ad)),
       body: ListenableBuilder(
         listenable: listelerim,
         builder: (context, _) {
@@ -215,32 +345,7 @@ class SehirEkrani extends StatelessWidget {
               32 + MediaQuery.viewPaddingOf(context).bottom,
             ),
             children: [
-              if (yalnizPaylasimlar) ...[
-                Text(
-                  dil(
-                    '${sehir.ad}: gezginlerin rotaları, yerel anlatımları ve '
-                        'şehrin şarkısı. Oylamak ve paylaşmak burada.',
-                    '${sehir.ad}: explorers\' routes, local stories and the '
-                        'city song. Vote and share here.',
-                  ),
-                  style: yazi.bodyLarge,
-                ),
-                if (sunucu case final s?) ...[
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    key: const ValueKey('paylasim-oneri-kutusu'),
-                    onPressed: () => oneriKutusuAc(context, s),
-                    icon: const Icon(Icons.lightbulb_outline),
-                    label: Text(
-                      dil(
-                        'Öneri kutusu: MOLA için öner, oyla',
-                        'Suggestion box: suggest and vote',
-                      ),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 16),
-              ] else ...[
+              ...[
                 Text(
                   buyukHarf(sehir.aciklamaYazisi),
                   style: const TextStyle(
@@ -299,70 +404,14 @@ class SehirEkrani extends StatelessWidget {
                 _RahatlikSatiri(sehir: sehir, mekanlar: mekanlar),
                 const SizedBox(height: 18),
               ],
-              if (sunucu case final sv?)
-                _GezginRotalari(
+              if (cevrimdisi case final c?) ...[
+                const SizedBox(height: 18),
+                _CevrimdisiKarti(
                   sehir: sehir,
-                  sunucu: sv,
-                  listelerim: listelerim,
-                  yerBul: _bul,
-                  al: (rota, duraklar) {
-                    paylasilanRotaTakibi.al(rota);
-                    _al(context, duraklar);
-                  },
-                  birlikteYuru: (rota, duraklar) => _acici.ac(
-                    mekan: duraklar.firstWhere(
-                      (m) => !m.kapali,
-                      orElse: () => duraklar.first,
-                    ),
-                    rota: rota.id,
-                    rotaAdi: rota.ad,
-                  ),
+                  yerler: [for (final m in mekanlar) m.konum],
+                  cevrimdisi: c,
                 ),
-              if (sunucu case final sv?) ...[
-                const SizedBox(height: 12),
-                BirlikteYuruyusler(
-                  sehir: sehir,
-                  sunucu: sv,
-                  mekanlar: mekanlar,
-                  acici: _acici,
-                ),
-                const SizedBox(height: 12),
-                YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
-                const SizedBox(height: 12),
-                SehirSarkisiBolumu(sehir: sehir, sunucu: sv),
-              ] else
-                CamKutu(
-                  key: const ValueKey('sehir-yakinda'),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.groups_outlined,
-                        color: MolaRenk.metinIkincil,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          dil(
-                            'Yakında: diğer gezginlerin paylaştığı rotalar, '
-                                'yerlerin puanları ve yorumları.',
-                            'Coming soon: routes shared by other travellers, '
-                                'and ratings and reviews of places.',
-                          ),
-                          style: const TextStyle(color: MolaRenk.metinIkincil),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              if (!yalnizPaylasimlar)
-                if (cevrimdisi case final c?) ...[
-                  const SizedBox(height: 18),
-                  _CevrimdisiKarti(
-                    sehir: sehir,
-                    yerler: [for (final m in mekanlar) m.konum],
-                    cevrimdisi: c,
-                  ),
-                ],
+              ],
             ],
           );
         },

@@ -55,8 +55,14 @@ Future<void> ekranlariGez(WidgetTester tester, String dilAdi) async {
   await menudenSec(tester, 'menu-sehir');
   expect(find.byKey(const ValueKey('damga-defteri')), findsOneWidget);
   expect(tester.takeException(), isNull, reason: '$dilAdi: şehir sayfası');
-  await kaydir(tester, find.byKey(const ValueKey('gezgin-rotalari')));
-  expect(tester.takeException(), isNull, reason: '$dilAdi: paylaşımlar');
+  await geri(tester);
+
+  await menudenSec(tester, 'menu-paylasimlar');
+  expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
+  for (final s in ['rotalar', 'yuruyusler', 'anlatimlar', 'sarki']) {
+    await dokun(tester, find.byKey(ValueKey('nabiz-$s')));
+    expect(tester.takeException(), isNull, reason: '$dilAdi: nabız $s');
+  }
   await geri(tester);
 
   await menudenSec(tester, 'menu-oneri-kutusu');

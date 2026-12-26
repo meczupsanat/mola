@@ -12,6 +12,7 @@ class SahteSupabase {
   final rotalar = <Map<String, dynamic>>[];
   final yuruyusler = <Map<String, dynamic>>[];
   final oneriler = <Map<String, dynamic>>[];
+  final notlar = <Map<String, dynamic>>[];
   final puanlar = <String, int>{};
   var _sira = 0;
 
@@ -123,6 +124,28 @@ class SahteSupabase {
         return _json(id);
       case 'oneri_kutusu':
         return _json(oneriler);
+      case 'anlik_not_yaz':
+        final id = notlar.length + 1;
+        notlar.insert(0, {
+          'id': id,
+          'sehir': g['p_sehir'],
+          'yer_adi': g['p_yer'],
+          'enlem': g['p_enlem'],
+          'boylam': g['p_boylam'],
+          'metin': g['p_metin'],
+          'olusturma': DateTime.now().toUtc().toIso8601String(),
+          'tesekkur': 0,
+          'yanlis': 0,
+          'benim': true,
+        });
+        return _json(id);
+      case 'anlik_notlar':
+        return _json([
+          for (final x in notlar)
+            if (x['sehir'] == g['p_sehir']) x,
+        ]);
+      case 'anlik_not_tepki':
+        return _json(true);
       default:
         return http.Response('', 200);
     }
