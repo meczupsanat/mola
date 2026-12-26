@@ -139,48 +139,22 @@ class SehirEkrani extends StatelessWidget {
     return null;
   }
 
-  Future<void> _al(BuildContext context, List<Mekan> duraklar) async {
-    final ids = [for (final m in duraklar) m.id];
-    final eski = listelerim.rotam;
-    if (eski.isNotEmpty && !_ayniMi(eski, ids)) {
-      final tamam = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(dil('Rotam değişsin mi?', 'Replace my route?')),
-          content: Text(
-            dil(
-              'Rotam\'daki ${eski.length} durak bu rotanın duraklarıyla '
-                  'değişecek.',
-              'The ${sayili(eski.length, 'stop')} in My route will be replaced by this route\'s stops.',
-            ),
+  /// Hazır ya da paylaşılan rotayı alır: Rotalarım'a eklenir ve Rotam olur.
+  /// Önceki Rotam silinmez, Rotalarım'da "Önceki rotam" olarak kalır.
+  void _al(BuildContext context, String ad, List<Mekan> duraklar) {
+    listelerim.rotayiAl(ad, [for (final m in duraklar) m.id]);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(
+          dil(
+            '"$ad" Rotalarım\'a eklendi ve Rotam oldu.',
+            '"$ad" is added to My routes and is now My route.',
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(dil('Vazgeç', 'Cancel')),
-            ),
-            FilledButton(
-              key: const ValueKey('rotam-degissin'),
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: Text(dil('Değiştir', 'Replace')),
-            ),
-          ],
         ),
-      );
-      if (tamam != true) return;
-    }
-    listelerim.rotaSirasi(ids);
-    if (!context.mounted) return;
+      ),
+    );
     Navigator.of(context).pop(true);
     rotayiAl();
-  }
-
-  static bool _ayniMi(List<String> a, List<String> b) {
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
   }
 
   /// Paylaşılan rota kartındaki "Birlikte yürü" düğmesi, yürüyüş bölümünün
@@ -260,7 +234,7 @@ class SehirEkrani extends StatelessWidget {
                   yerBul: _bul,
                   al: (rota, duraklar) {
                     paylasilanRotaTakibi.al(rota);
-                    _al(context, duraklar);
+                    _al(context, rota.ad, duraklar);
                   },
                   birlikteYuru: (rota, duraklar) async {
                     // Yürüyüş açma paneli Yürüyüşler sekmesinde; sekme
@@ -392,7 +366,7 @@ class SehirEkrani extends StatelessWidget {
                             rota: r,
                             duraklar: duraklar,
                             ugranan: ugranan,
-                            al: () => _al(context, duraklar),
+                            al: () => _al(context, r.ad, duraklar),
                           ),
                     ]
                     case final kartlar when kartlar.isNotEmpty) ...[

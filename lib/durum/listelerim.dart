@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../dil.dart';
 import '../model/alerjen.dart';
+import '../model/kayitli_rota.dart';
 import '../servis/liste_deposu.dart';
 import '../servis/saat.dart';
 import '../veri/yemek_turleri.dart';
@@ -113,6 +115,94 @@ class Listelerim extends ChangeNotifier {
 
   void rotayiTemizle() {
     _rota.clear();
+    notifyListeners();
+  }
+
+  /// Rotalarım: ad verilip saklanan rotalar, en yeni önce.
+  final List<KayitliRota> _kayitli = [];
+
+  List<KayitliRota> get kayitliRotalar => List.unmodifiable(_kayitli);
+
+  static bool _ayni(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  /// Bu duraklar zaten kayıtlı bir rota mı.
+  bool kayitliMi(List<String> duraklar) =>
+      _kayitli.any((k) => _ayni(k.duraklar, duraklar));
+
+  /// Durakları bu adla Rotalarım'a yazar; aynı adda rota varsa yenilenir.
+  void rotaKaydet(String ad, List<String> duraklar) {
+    final temiz = ad.trim();
+    if (temiz.isEmpty || duraklar.isEmpty) return;
+    _kayitli
+      ..removeWhere((k) => k.ad == temiz)
+      ..insert(
+        0,
+        KayitliRota(
+          ad: temiz,
+          duraklar: List.of(duraklar),
+          kayit: uygulamaSaati(),
+        ),
+      );
+    notifyListeners();
+  }
+
+  void kayitliRotaSil(String ad) {
+    final once = _kayitli.length;
+    _kayitli.removeWhere((k) => k.ad == ad);
+    if (_kayitli.length != once) notifyListeners();
+  }
+
+  /// Rotam'da kayıtlı olmayan duraklar varsa kaybolmasın diye "Önceki
+  /// rotam" adıyla saklanır.
+  void _rotamiSakla() {
+    if (_rota.isEmpty || kayitliMi(_rota)) return;
+    final ad = dil('Önceki rotam', 'My previous route');
+    _kayitli
+      ..removeWhere((k) => k.ad == ad)
+      ..insert(
+        0,
+        KayitliRota(ad: ad, duraklar: List.of(_rota), kayit: uygulamaSaati()),
+      );
+  }
+
+  /// Kayıtlı rotayı Rotam yapar.
+  void kayitliRotayiAc(String ad) {
+    for (final k in _kayitli) {
+      if (k.ad != ad) continue;
+      if (!_ayni(_rota, k.duraklar)) _rotamiSakla();
+      _rota
+        ..clear()
+        ..addAll(k.duraklar.where((id) => !_istenmeyen.contains(id)));
+      notifyListeners();
+      return;
+    }
+  }
+
+  /// Hazır ya da paylaşılan bir rotayı alır: Rotalarım'a ekler ve Rotam
+  /// yapar. Önceki Rotam silinmez, Rotalarım'da kalır.
+  void rotayiAl(String ad, List<String> duraklar) {
+    if (duraklar.isEmpty) return;
+    if (!_ayni(_rota, duraklar)) _rotamiSakla();
+    final temiz = ad.trim().isEmpty ? dil('Rota', 'Route') : ad.trim();
+    _kayitli
+      ..removeWhere((k) => k.ad == temiz || _ayni(k.duraklar, duraklar))
+      ..insert(
+        0,
+        KayitliRota(
+          ad: temiz,
+          duraklar: List.of(duraklar),
+          kayit: uygulamaSaati(),
+        ),
+      );
+    _rota
+      ..clear()
+      ..addAll(duraklar.where((id) => !_istenmeyen.contains(id)));
     notifyListeners();
   }
 
@@ -239,6 +329,10 @@ class Listelerim extends ChangeNotifier {
     for (final id in okunan['rota'] ?? const <String>[]) {
       if (!_rota.contains(id) && !_istenmeyen.contains(id)) _rota.add(id);
     }
+    for (final satir in okunan['kayitli-rotalar'] ?? const <String>[]) {
+      final k = KayitliRota.yazidan(satir);
+      if (k != null && !_kayitli.any((x) => x.ad == k.ad)) _kayitli.add(k);
+    }
     // Okunan zaten diskte; yalnız okumadan önce değişiklik olduysa yazılır.
     if (birlestirilecek) _kaydet();
     super.notifyListeners();
@@ -270,6 +364,7 @@ class Listelerim extends ChangeNotifier {
       ]..sort(),
     );
     d.yaz('rota', List.of(_rota));
+    d.yaz('kayitli-rotalar', [for (final k in _kayitli) k.yaziya()]);
     d.yaz('hassasiyet', [for (final a in _hassasiyet) a.name]..sort());
     d.yaz('beslenme', [?_beslenme?.name]);
     d.yaz('alkolsuz', [if (_alkolsuz) 'evet']);

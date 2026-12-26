@@ -70,6 +70,7 @@ import '../servis/yol_servisi.dart';
 import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
 import 'anlik_balon.dart';
+import 'rotalarim.dart';
 import 'sehrin_nabzi_kuresi.dart';
 import 'bilesenler.dart';
 import 'mekan_paneli.dart';
@@ -769,6 +770,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       gosterKartiAc: () => gosterKartlariniAc(context, widget.listelerim),
       listelerimAc: _listelerimiGoster,
       defterAc: _defteriGoster,
+      rotalarimAc: _rotalarimiGoster,
       puan: _puanlar.toplam,
       puanlarAc: _puanlariGoster,
       gizliSayisi: widget.listelerim.istenmeyenler.length,
@@ -2844,6 +2846,25 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     );
   }
 
+  void _rotalarimiGoster() {
+    molaSayfasiAc(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => RotalarimEkrani(
+          listelerim: widget.listelerim,
+          yerBul: _mekanBul,
+          rotamiAc: _rotamiGoster,
+          basla: _rotamaBasla,
+          sunucu: widget.esitleyici?.sunucu,
+          sehirBul: (m) {
+            final b = bolgeBul(_bolgeler, m.konum);
+            return b == null ? null : (b.id, b.ad);
+          },
+        ),
+      ),
+    );
+  }
+
   void _rotamiGoster() {
     molaPaneliAc<void>(
       context,
@@ -2928,6 +2949,70 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       icon: const Icon(Icons.route),
                       label: Text(
                         dil('En kısa sıraya diz', 'Sort by shortest path'),
+                      ),
+                    ),
+                  if (duraklar.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              key: const ValueKey('rotam-kaydet'),
+                              onPressed:
+                                  widget.listelerim.kayitliMi(
+                                    widget.listelerim.rotam,
+                                  )
+                                  ? null
+                                  : () async {
+                                      final ad = await rotaAdiSor(ctx);
+                                      if (ad == null) return;
+                                      widget.listelerim.rotaKaydet(
+                                        ad,
+                                        widget.listelerim.rotam,
+                                      );
+                                    },
+                              icon: const Icon(Icons.bookmark_add_outlined),
+                              label: Text(
+                                widget.listelerim.kayitliMi(
+                                      widget.listelerim.rotam,
+                                    )
+                                    ? dil('Kayıtlı', 'Saved')
+                                    : dil('Kaydet', 'Save'),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              key: const ValueKey('rotam-paylas'),
+                              onPressed: () {
+                                final sehir = bolgeBul(
+                                  _bolgeler,
+                                  duraklar.first.konum,
+                                );
+                                String ad = dil('Rotam', 'My route');
+                                for (final k
+                                    in widget.listelerim.kayitliRotalar) {
+                                  if (k.duraklar.join() ==
+                                      widget.listelerim.rotam.join()) {
+                                    ad = k.ad;
+                                  }
+                                }
+                                rotaPaylasmaPaneli(
+                                  ctx,
+                                  ad: ad,
+                                  duraklar: duraklar,
+                                  sunucu: widget.esitleyici?.sunucu,
+                                  sehirId: sehir?.id,
+                                  sehirAdi: sehir?.ad,
+                                );
+                              },
+                              icon: const Icon(Icons.ios_share),
+                              label: Text(dil('Paylaş', 'Share')),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   if (duraklar.isNotEmpty)

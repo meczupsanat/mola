@@ -108,20 +108,54 @@ void main() {
     expect(find.byKey(const ValueKey('rotama-basla')), findsOneWidget);
   });
 
-  testWidgets('dolu Rotam ancak onayla değişir', (tester) async {
+  testWidgets('dolu Rotam silinmez, Rotalarım\'da saklanır', (tester) async {
     await ac(tester);
     listelerim.rotaDegistir('mutfak-sanatlari-merkezi');
     await menudenAc(tester, 'menu-sehir');
     await tester.pumpAndSettle();
     await rotayiAl(tester);
-    expect(find.text('Rotam değişsin mi?'), findsOneWidget);
-    await tester.tap(find.text('Vazgeç'));
+    final rota = hazirRotalar.firstWhere((r) => r.id == hanlar);
+    expect(listelerim.rotam, rota.duraklar);
+    final kayitli = listelerim.kayitliRotalar;
+    expect(kayitli.map((k) => k.ad), [rota.ad, 'Önceki rotam']);
+    expect(kayitli.last.duraklar, ['mutfak-sanatlari-merkezi']);
+  });
+
+  testWidgets('Rotalarım: kaydet, başla ve sil', (tester) async {
+    await ac(tester);
+    listelerim.rotaDegistir('gaziantep-kalesi');
+    listelerim.rotaDegistir('mutfak-sanatlari-merkezi');
+    listelerim.rotaKaydet('Akşam turu', ['emine-gogus-mutfak-muzesi']);
+    await menudenAc(tester, 'menu-rotalarim');
     await tester.pumpAndSettle();
-    expect(listelerim.rotam, ['mutfak-sanatlari-merkezi']);
-    await rotayiAl(tester);
-    await tester.tap(find.byKey(const ValueKey('rotam-degissin')));
+    expect(find.byKey(const ValueKey('rotalarim')), findsOneWidget);
+    expect(find.byKey(const ValueKey('kayitli-rota-0')), findsOneWidget);
+
+    // Şu anki rotayı kaydet.
+    await tester.tap(find.byKey(const ValueKey('rotalarim-kaydet')));
     await tester.pumpAndSettle();
-    expect(listelerim.rotam.first, 'gaziantep-kalesi');
+    await tester.enterText(find.byKey(const ValueKey('rota-adi')), 'Kale');
+    await tester.tap(find.byKey(const ValueKey('rota-adi-tamam')));
+    await tester.pumpAndSettle();
+    expect(listelerim.kayitliRotalar.first.ad, 'Kale');
+    expect(find.byKey(const ValueKey('rotalarim-kaydet')), findsNothing);
+    await tester.pump(const Duration(seconds: 6)); // kayıt bildirimi gitsin
+    await tester.pumpAndSettle();
+
+    // Sil ve geri al.
+    await tester.tap(find.byKey(const ValueKey('kayitli-sil-0')));
+    await tester.pumpAndSettle();
+    expect(listelerim.kayitliRotalar.map((k) => k.ad), ['Akşam turu']);
+    await tester.tap(find.text('Geri al'));
+    await tester.pumpAndSettle();
+    expect(listelerim.kayitliRotalar, hasLength(2));
+
+    // Kayıtlı rotaya başla: Rotam olur, harita yürüyüşe geçer.
+    final i = listelerim.kayitliRotalar.indexWhere((k) => k.ad == 'Akşam turu');
+    await tester.tap(find.byKey(ValueKey('kayitli-basla-$i')));
+    await tester.pumpAndSettle();
+    expect(listelerim.rotam, ['emine-gogus-mutfak-muzesi']);
+    expect(find.byKey(const ValueKey('rotalarim')), findsNothing);
   });
 
   testWidgets('çevre sayfasından başka şehrin sayfası açılır', (tester) async {
@@ -142,7 +176,10 @@ void main() {
       await ac(tester);
       listelerim
         ..ugrandi('gaziantep-kalesi', zaman: DateTime(2026, 12, 15, 10, 5))
-        ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30))
+        ..ugrandi(
+          'zincirli-bedesten',
+          zaman: DateTime(2026, 12, 17, 14, 30),
+        )
         ..yerindeDinlendi('gaziantep-kalesi');
       await menudenAc(tester, 'menu-defter');
       await tester.pumpAndSettle();

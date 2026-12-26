@@ -690,6 +690,31 @@ const Map<String, String> arapcaMetinler = {
       'يقول المسافرون إنها لم تعد صحيحة.',
   'Teşekkür': 'شكرًا',
   'Doğru değil': 'غير صحيح',
+  'Örnek: Hanlar arası': 'مثال: بين الخانات',
+  'Mesajla gönder': 'أرسل كرسالة',
+  'Durakların adları bir mesaj olarak gider': 'تُرسل أسماء المحطات في رسالة',
+  'Gezginlerle paylaş': 'شارك مع الرحالة',
+  'Geri al': 'تراجع',
+  'Rotalarım': 'مساراتي',
+  'Şu anki rotan': 'مسارك الحالي',
+  'Rotan boş. Bir yerin penceresindeki "Rotama ekle" ile durak ekle ya da aşağıdaki rotalardan birine başla.': 'مسارك فارغ. أضف محطات من زر "أضف إلى مساري" في نافذة أي مكان، أو ابدأ أحد المسارات أدناه.',
+  'Başla': 'ابدأ',
+  'Düzenle': 'عدّل',
+  'Kayıtlı rotaların': 'مساراتك المحفوظة',
+  'Henüz kayıtlı rotan yok. Rotanı kaydedebilir ya da şehir sayfasındaki rotalardan birini alabilirsin.': 'لا توجد مسارات محفوظة بعد. يمكنك حفظ مسارك أو أخذ أحد مسارات صفحة المدينة.',
+  'Bu rotanın yerleri artık haritada yok.':
+      'أماكن هذا المسار لم تعد على الخريطة.',
+  'Önceki rotam': 'مساري السابق',
+  'Rota': 'مسار',
+  'Kayıtlı': 'محفوظ',
+  'Şu anki rotan ve kaydettiğin rotalar': 'مسارك الحالي والمسارات التي حفظتها',
+  'Rotana bir ad ver': 'سمِّ مسارك',
+  'Rotan paylaşıldı. Başkası yürüdükçe puan kazanacaksın.':
+      'تمت مشاركة مسارك. ستكسب نقاطًا كلما مشى فيه غيرك.',
+  'Rota adında uygunsuz bir söz var.': 'في اسم المسار كلمة غير لائقة.',
+  'Rota paylaşılamadı.': 'تعذرت مشاركة المسار.',
+  'Şehrin nabzında görünür; yürüyen oldukça puan kazanırsın':
+      'يظهر في نبض المدينة؛ تكسب نقاطًا كلما مشى فيه أحد',
   'Senin notun': 'ملاحظتك',
   'Tüm notlar': 'كل الملاحظات',
   'Şu an olmadı, internetini kontrol edip yeniden dene.':
@@ -711,6 +736,11 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '"{0}" rotasını paylaş': 'شارك مسار "{0}"',
+  '"{0}" kaydedildi.': 'تم حفظ "{0}".',
+  '"{0}" silindi.': 'تم حذف "{0}".',
+  '"{0}" Rotalarım\'a eklendi ve Rotam oldu.':
+      'أُضيف "{0}" إلى مساراتي وصار مساري.',
   'Hoş geldin. Bu şehirde seni {0} yer bekliyor.':
       'أهلًا بك. في هذه المدينة {0} مكانًا بانتظارك.',
   'Tekrar hoş geldin. Bu şehirde {0} yere uğradın.':

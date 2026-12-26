@@ -317,6 +317,7 @@ Future<void> menuAc(
   VoidCallback? gosterKartiAc,
   VoidCallback? listelerimAc,
   VoidCallback? defterAc,
+  VoidCallback? rotalarimAc,
   int? puan,
   VoidCallback? puanlarAc,
   int gizliSayisi = 0,
@@ -582,6 +583,27 @@ Future<void> menuAc(
                       Navigator.of(ctx).pop();
                       isaretle();
                       puanlarAc();
+                    },
+                  ),
+                if (rotalarimAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-rotalarim'),
+                    leading: const KabarikIkon(
+                      ikon: Icons.route,
+                      renk: MolaRenk.zumrut,
+                      boyut: 36,
+                    ),
+                    title: Text(dil('Rotalarım', 'My routes')),
+                    subtitle: Text(
+                      dil(
+                        'Şu anki rotan ve kaydettiğin rotalar',
+                        'Your current route and the routes you saved',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      rotalarimAc();
                     },
                   ),
                 if (defterAc != null)
