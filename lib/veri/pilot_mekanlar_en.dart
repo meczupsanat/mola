@@ -923,7 +923,10 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'rumkale': MekanCevirisi(
     ozet: 'A castle on the Euphrates that served for a century as the seat of the Armenian Catholicos.',
     hikaye: 'Rumkale stands on a rocky height above the Euphrates, turned into a peninsula by the Birecik Dam reservoir. Its foundations go back to Byzantine times; it probably guarded the Byzantine frontier and a Roman road, and in the 5th and 6th centuries it housed a Syriac Orthodox bishopric. Between 1148 and 1150 the Armenian Catholicos Grigor III Pahlavuni bought the castle; his brother Nerses IV was elected Catholicos here in 1166. From 1203 to 1293 it was the seat of the Catholicos of the Armenian Church. A siege in 1280 failed; in 1292 the Mamluks took the castle after a long siege and renamed it Qal\'at al-Muslimin. It is reached by boat from Halfeti or from near Zeugma.',
-    not: 'Reached by boat; check before going whether landing is possible.',
+    not:
+        'Reached by boat. The Ministry\'s museum site says the site has been '
+        'closed to visitors since 18 April 2018; check before going whether '
+        'landing is possible.',
   ),
   'zeugma-antik-kenti': MekanCevirisi(
     ozet: 'A Seleucid and Roman city named after its bridge of boats on the Euphrates, famous for its mosaics.',

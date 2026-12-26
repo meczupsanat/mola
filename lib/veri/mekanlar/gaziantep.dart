@@ -2205,7 +2205,10 @@ final List<Mekan> gaziantepEkleri = [
     ozet: 'Fırat\'ın kıyısında, bir yüzyıl boyunca Ermeni Katolikosluğuna merkez olan kale.',
     hikaye: 'Rumkale, Fırat\'ın kıyısında, Birecik Barajı\'nın gölüyle yarımadaya dönmüş bir kayalığın üstünde duruyor. Temelleri Bizans dönemine uzanıyor; büyük olasılıkla Bizans sınırını ve bir Roma yolunu bekliyordu, 5. ve 6. yüzyıllarda da bir Süryani Ortodoks piskoposluğuna ev sahipliği yaptı. 1148 ile 1150 arasında Ermeni Katolikosu III. Krikor Pahlavuni kaleyi satın aldı; kardeşi IV. Nerses 1166\'da burada katolikos seçildi. 1203\'ten 1293\'e kadar kale Ermeni Kilisesi katolikosunun makamıydı. 1280\'deki bir kuşatma başarısız oldu; 1292\'de Memlükler uzun bir kuşatmadan sonra kaleyi aldı ve adını Kalat\'ül-Müslimin yaptı. Kaleye Halfeti\'den ya da Zeugma yakınından tekneyle gidiliyor.',
     kaynak: 'Vikipedi (Rumkale, wikipedia.org)',
-    not: 'Tekneyle gidiliyor; karaya çıkılıp çıkılamadığını gitmeden önce doğrula.',
+    not:
+        'Tekneyle gidiliyor. Bakanlığın müze sitesi ören yerinin 18 Nisan '
+        '2018\'den beri ziyarete kapalı olduğunu yazıyor; karaya çıkılıp '
+        'çıkılamadığını gitmeden önce doğrula.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,

@@ -5,6 +5,48 @@
 
 /// Yerin kimliği: (Türkçe, İngilizce) ücret yazısı.
 const Map<String, (String, String)> ucretEkleri = {
+  'zeugma-mozaik-muzesi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 12 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €12. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'osm-w165718178': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 7 €; sanat tarihi, arkeoloji ve '
+        'müzecilik öğrencileri 50 TL. 18 yaş altı ve 65 yaş üstü T.C. '
+        'vatandaşları ücretsiz. Bazı bölümleri restorasyonda. '
+        '(turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €7; art history, archaeology and museum '
+        'studies students 50 TL. Free for Turkish citizens under 18 and 65 and '
+        'over. Some sections are under restoration. (turkishmuseums.com, '
+        'December 2026)',
+  ),
+  'osm-w23236783': (
+    'Yetişkin 300 TL, yabancı ziyaretçi 30 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 300 TL, foreign visitors €30. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'osm-r7318154': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 6 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. Pazartesi kapalı. (turkishmuseums.com, '
+        'Aralık 2026)',
+    'Adults 200 TL, foreign visitors €6. Free for Turkish citizens under 18 '
+        'and 65 and over. Closed on Mondays. (turkishmuseums.com, December '
+        '2026)',
+  ),
+  'osm-n5113620695': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 10 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €10. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'mersin-arkeoloji-muzesi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 4 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €4. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
   'zeugma-antik-kenti': (
     'Yetişkin 200 TL, yabancı ziyaretçi 5 €. 8-18 yaş ve 65 yaş üstü T.C. '
         'vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
