@@ -359,7 +359,25 @@ class SehirEkrani extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(t, style: yazi.bodyLarge),
                 ],
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
+                // Sıcak bir karşılama: ilk gelişte ve dönüşte ayrı cümle.
+                Text(
+                  ugranan.isEmpty
+                      ? dil(
+                          'Hoş geldin. Bu şehirde seni ${mekanlar.length} yer bekliyor.',
+                          'Welcome. ${mekanlar.length} places are waiting for you in this city.',
+                        )
+                      : dil(
+                          'Tekrar hoş geldin. Bu şehirde ${ugranan.length} yere uğradın.',
+                          'Welcome back. You have visited ${ugranan.length} places in this city.',
+                        ),
+                  key: const ValueKey('sehir-karsilama'),
+                  style: yazi.bodyMedium?.copyWith(
+                    color: MolaRenk.altinIsik,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                const SizedBox(height: 14),
                 _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
                 const SizedBox(height: 10),
                 DamgaDefteri(

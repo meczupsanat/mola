@@ -518,3 +518,10 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
   önerim paylaşılan çevrenin üstünde küçük balon, birkaç saniyede solar, en
   fazla 3 balon, ses ve titreşim yok, rotada yürürken çıkmaz, dokununca
   sosyal pencerenin "Şimdi" sekmesi açılır, ayarlardan kapatılır. Onay bekliyor.
+
+### 26 Aralık akşam: yapılanlar
+- ✓ Şehir sayfası sadeleşti (Keşfin tek satır, damga halkaları, yana kayan rotalar, tek satır Rahatlık ve çevrimdışı); Şehir defterim menüde "Benim" altında.
+- ✓ Şehrin nabzı penceresi: Şimdi (anlık notlar), Rotalar, Yürüyüşler, Anlatımlar, Şarkı. Not 140 harf, yer adıyla görünür, 1 dk ara, yer başına son 50 not ve en fazla 3 gün, 3 "Doğru değil" ile solar.
+- ✓ Şehrin nabzı küresi altta ortada; yakında yeni not varken kalp gibi atar. Haritada en yeni 3 not balon, 10 sn sonra solar, yürürken çıkmaz; dokununca büyür, Teşekkür ve Doğru değil.
+- ✓ Menüde renkli, kabartmalı ikonlar; lacivert morla ısındı, kartlarda bakır kenar; şehir sayfasında karşılama cümlesi.
+- ○ Sırada: Rotalarım.

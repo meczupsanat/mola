@@ -2,17 +2,18 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dil.dart';
 
-/// MOLA logosunun renkleri (Müslüm'ün seçimi, 22 Aralık 2026): geçişli,
-/// koyu petrol laciverdi zemin ve üç boyutlu, parlak eski altın. Sıcaklık
-/// için bakır, nar ve fildişi; zümrüt yalnız doğa ve onay işaretlerinde.
+/// MOLA logosunun renkleri (Müslüm'ün seçimi, 22 Aralık 2026): gece mavisi
+/// zemin ve üç boyutlu, parlak eski altın. 26 Aralık'ta lacivert biraz
+/// morla ısındı ("soğuk olmasın"). Sıcaklık için bakır, nar ve fildişi;
+/// zümrüt yalnız doğa ve onay işaretlerinde.
 class MolaRenk {
-  static const zemin = Color(0xFF03192A);
-  static const yuzey = Color(0xFF072536);
-  static const yuzeyAcik = Color(0xFF0C3047);
+  static const zemin = Color(0xFF0A1630);
+  static const yuzey = Color(0xFF13203F);
+  static const yuzeyAcik = Color(0xFF1B2A4E);
   static const zumrut = Color(0xFF3FC7A0);
 
-  /// Seçili çip: zeminden belirgin petrol mavisi.
-  static const secili = Color(0xFF125A78);
+  /// Seçili çip: zeminden belirgin, sıcak çivit.
+  static const secili = Color(0xFF34477E);
 
   /// Düz altın: simgeler ve ince çizgiler. Yazı ve düğmelerde
   /// [altinMetal] geçişi kullanılır.
@@ -74,7 +75,7 @@ const altinMetal = LinearGradient(
 const zeminGecisi = LinearGradient(
   begin: Alignment.topRight,
   end: Alignment.bottomLeft,
-  colors: [Color(0xFF06283A), MolaRenk.zemin, Color(0xFF011220)],
+  colors: [Color(0xFF1A2550), MolaRenk.zemin, Color(0xFF050C20)],
   stops: [0, 0.45, 1],
 );
 
@@ -209,9 +210,12 @@ ThemeData molaTemasi() {
         minimumSize: const Size(0, 48),
       ),
     ),
+    // Kartların kenarında hafif bakır parıltısı.
     cardTheme: CardThemeData(
       color: MolaRenk.yuzeyAcik,
-      shape: sekil,
+      shape: sekil.copyWith(
+        side: BorderSide(color: MolaRenk.bakir.withValues(alpha: 0.28)),
+      ),
       elevation: 6,
     ),
     snackBarTheme: SnackBarThemeData(

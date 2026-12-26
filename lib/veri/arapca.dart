@@ -711,6 +711,10 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  'Hoş geldin. Bu şehirde seni {0} yer bekliyor.':
+      'أهلًا بك. في هذه المدينة {0} مكانًا بانتظارك.',
+  'Tekrar hoş geldin. Bu şehirde {0} yere uğradın.':
+      'أهلًا بعودتك. زرت {0} مكانًا في هذه المدينة.',
   'Anlık not, {0}: {1}': 'ملاحظة حية، {0}: {1}',
   '{0}, yakında yeni not var': '{0}، توجد ملاحظات جديدة قريبة',
   '1 saat sonra {0} önünde buluşuyorsunuz.': 'تلتقون بعد ساعة عند {0}.',

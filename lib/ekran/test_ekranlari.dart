@@ -345,9 +345,10 @@ Future<void> menuAc(
           children: [
             ListTile(
               key: const ValueKey('menu-112'),
-              leading: const Icon(
-                Icons.emergency_outlined,
-                color: MolaRenk.uyari,
+              leading: const KabarikIkon(
+                ikon: Icons.emergency_outlined,
+                renk: MolaRenk.uyari,
+                boyut: 36,
               ),
               title: Text(dil('Acil durum: 112', 'Emergency: 112')),
               subtitle: Text(
@@ -363,7 +364,11 @@ Future<void> menuAc(
             ),
             ListTile(
               key: const ValueKey('menu-kades'),
-              leading: const Icon(Icons.shield_outlined, color: MolaRenk.uyari),
+              leading: const KabarikIkon(
+                ikon: Icons.shield_outlined,
+                renk: MolaRenk.uyari,
+                boyut: 36,
+              ),
               title: Text(
                 dil(
                   'KADES: Kadın Destek Uygulaması',
@@ -388,9 +393,10 @@ Future<void> menuAc(
                 if (sehirAc != null && sehirAdi != null)
                   ListTile(
                     key: const ValueKey('menu-sehir'),
-                    leading: const Icon(
-                      Icons.location_city,
-                      color: MolaRenk.altin,
+                    leading: const KabarikIkon(
+                      ikon: Icons.location_city,
+                      renk: MolaRenk.altin,
+                      boyut: 36,
                     ),
                     title: Text(sehirAdi),
                     subtitle: Text(
@@ -408,7 +414,11 @@ Future<void> menuAc(
                 if (paylasimlarAc != null)
                   ListTile(
                     key: const ValueKey('menu-paylasimlar'),
-                    leading: const Icon(Icons.public, color: MolaRenk.altin),
+                    leading: const KabarikIkon(
+                      ikon: Icons.public,
+                      renk: MolaRenk.altin,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Şehrin nabzı', 'City pulse')),
                     subtitle: Text(
                       dil(
@@ -425,7 +435,11 @@ Future<void> menuAc(
                 if (havaAc != null)
                   ListTile(
                     key: const ValueKey('menu-hava'),
-                    leading: const Icon(Icons.wb_sunny_outlined),
+                    leading: const KabarikIkon(
+                      ikon: Icons.wb_sunny_outlined,
+                      renk: MolaRenk.altinParlak,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Bugünün havası', "Today's weather")),
                     subtitle: Text(
                       dil(
@@ -442,7 +456,11 @@ Future<void> menuAc(
                 if (gosterKartiAc != null)
                   ListTile(
                     key: const ValueKey('menu-goster'),
-                    leading: const Icon(Icons.record_voice_over_outlined),
+                    leading: const KabarikIkon(
+                      ikon: Icons.record_voice_over_outlined,
+                      renk: MolaRenk.erguvan,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Göster kartı', 'Show card')),
                     subtitle: Text(
                       dil(
@@ -459,7 +477,11 @@ Future<void> menuAc(
                 if (uygulamaSunucusu case final sunucu?)
                   ListTile(
                     key: const ValueKey('menu-oylama'),
-                    leading: const Icon(Icons.how_to_vote_outlined),
+                    leading: const KabarikIkon(
+                      ikon: Icons.how_to_vote_outlined,
+                      renk: MolaRenk.gok,
+                      boyut: 36,
+                    ),
                     title: Text(
                       dil('Yer önerilerini oyla', 'Vote on suggestions'),
                     ),
@@ -485,7 +507,11 @@ Future<void> menuAc(
                 if (uygulamaSunucusu case final sunucu?)
                   ListTile(
                     key: const ValueKey('menu-oneri-kutusu'),
-                    leading: const Icon(Icons.lightbulb_outline),
+                    leading: const KabarikIkon(
+                      ikon: Icons.lightbulb_outline,
+                      renk: MolaRenk.altinParlak,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Öneri kutusu', 'Suggestion box')),
                     subtitle: Text(
                       dil(
@@ -501,7 +527,11 @@ Future<void> menuAc(
                   ),
                 ListTile(
                   key: const ValueKey('menu-eksik-yer'),
-                  leading: const Icon(Icons.add_location_alt_outlined),
+                  leading: const KabarikIkon(
+                    ikon: Icons.add_location_alt_outlined,
+                    renk: MolaRenk.zumrut,
+                    boyut: 36,
+                  ),
                   title: Text(
                     dil('Eksik yer bildir', 'Report a missing place'),
                   ),
@@ -534,9 +564,10 @@ Future<void> menuAc(
                 if (puanlarAc != null)
                   ListTile(
                     key: const ValueKey('puanlarim'),
-                    leading: const Icon(
-                      Icons.stars_rounded,
-                      color: MolaRenk.altin,
+                    leading: const KabarikIkon(
+                      ikon: Icons.stars_rounded,
+                      renk: MolaRenk.altin,
+                      boyut: 36,
                     ),
                     title: Text(dil('Puanlarım', 'My points')),
                     subtitle: puan == null
@@ -556,9 +587,10 @@ Future<void> menuAc(
                 if (defterAc != null)
                   ListTile(
                     key: const ValueKey('menu-defter'),
-                    leading: const Icon(
-                      Icons.menu_book_outlined,
-                      color: MolaRenk.altin,
+                    leading: const KabarikIkon(
+                      ikon: Icons.menu_book_outlined,
+                      renk: MolaRenk.altin,
+                      boyut: 36,
                     ),
                     title: Text(dil('Şehir defterim', 'My city notebook')),
                     subtitle: Text(
@@ -576,7 +608,11 @@ Future<void> menuAc(
                 if (listelerimAc != null)
                   ListTile(
                     key: const ValueKey('menu-listelerim'),
-                    leading: const Icon(Icons.favorite_border),
+                    leading: const KabarikIkon(
+                      ikon: Icons.favorite_border,
+                      renk: MolaRenk.nar,
+                      boyut: 36,
+                    ),
                     title: Text(
                       dil(
                         'Sevdiklerim ve Gideceklerim',
@@ -616,7 +652,11 @@ Future<void> menuAc(
                 if (hassasiyetAc != null)
                   ListTile(
                     key: const ValueKey('menu-hassasiyet'),
-                    leading: const Icon(Icons.no_food_outlined),
+                    leading: const KabarikIkon(
+                      ikon: Icons.no_food_outlined,
+                      renk: MolaRenk.bakir,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
                     subtitle: Text(
                       dil(
@@ -638,7 +678,11 @@ Future<void> menuAc(
               children: [
                 ListTile(
                   key: const ValueKey('menu-dil'),
-                  leading: const Icon(Icons.translate),
+                  leading: const KabarikIkon(
+                    ikon: Icons.translate,
+                    renk: MolaRenk.gok,
+                    boyut: 36,
+                  ),
                   title: Text(dil('Dil', 'Language')),
                   subtitle: Text(switch (dilAyari.value) {
                     Dil.tr => 'Türkçe',
@@ -654,7 +698,11 @@ Future<void> menuAc(
                   valueListenable: muzekartAyari,
                   builder: (_, kartVar, _) => SwitchListTile(
                     key: const ValueKey('menu-muzekart'),
-                    secondary: const Icon(Icons.card_membership_outlined),
+                    secondary: const KabarikIkon(
+                      ikon: Icons.card_membership_outlined,
+                      renk: MolaRenk.bakir,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Müzekart\'ım var', 'I have a Müzekart')),
                     subtitle: Text(
                       dil(
@@ -670,7 +718,11 @@ Future<void> menuAc(
                   valueListenable: haritaGorunumuAyari,
                   builder: (_, mola, _) => SwitchListTile(
                     key: const ValueKey('menu-harita-gorunumu'),
-                    secondary: const Icon(Icons.map_outlined),
+                    secondary: const KabarikIkon(
+                      ikon: Icons.map_outlined,
+                      renk: MolaRenk.gok,
+                      boyut: 36,
+                    ),
                     title: Text(
                       dil(
                         'MOLA harita görünümü (deneme)',
@@ -690,10 +742,12 @@ Future<void> menuAc(
                 if (takipDegistir != null)
                   ListTile(
                     key: const ValueKey('menu-takip'),
-                    leading: Icon(
-                      takipDuraklatildi
+                    leading: KabarikIkon(
+                      ikon: takipDuraklatildi
                           ? Icons.location_on_outlined
                           : Icons.location_disabled_outlined,
+                      renk: MolaRenk.zumrut,
+                      boyut: 36,
                     ),
                     title: Text(
                       takipDuraklatildi
@@ -724,7 +778,11 @@ Future<void> menuAc(
                   ),
                 ListTile(
                   key: const ValueKey('menu-gizlilik'),
-                  leading: const Icon(Icons.lock_outline),
+                  leading: const KabarikIkon(
+                    ikon: Icons.lock_outline,
+                    renk: MolaRenk.metinIkincil,
+                    boyut: 36,
+                  ),
                   title: Text(dil('Gizlilik', 'Privacy')),
                   subtitle: Text(
                     dil(
@@ -744,7 +802,11 @@ Future<void> menuAc(
                 if (tanitimiAc != null)
                   ListTile(
                     key: const ValueKey('menu-tanitim'),
-                    leading: const Icon(Icons.auto_stories_outlined),
+                    leading: const KabarikIkon(
+                      ikon: Icons.auto_stories_outlined,
+                      renk: MolaRenk.erguvan,
+                      boyut: 36,
+                    ),
                     title: Text(dil('MOLA nedir?', 'What is MOLA?')),
                     subtitle: Text(
                       dil('Tanıtımı yeniden gör', 'See the intro again'),
@@ -757,7 +819,11 @@ Future<void> menuAc(
                 // Deneme döneminde herkese açık; yayında yalnız yöneticiye.
                 ListTile(
                   key: const ValueKey('menu-test-notlari'),
-                  leading: const Icon(Icons.fact_check_outlined),
+                  leading: const KabarikIkon(
+                    ikon: Icons.fact_check_outlined,
+                    renk: MolaRenk.zumrut,
+                    boyut: 36,
+                  ),
                   title: Text(dil('Deneme notlarım', 'My test notes')),
                   subtitle: Text(
                     dil(
@@ -782,7 +848,11 @@ Future<void> menuAc(
                 if (yonetici && onayAc != null)
                   ListTile(
                     key: const ValueKey('menu-onay'),
-                    leading: const Icon(Icons.fact_check_outlined),
+                    leading: const KabarikIkon(
+                      ikon: Icons.fact_check_outlined,
+                      renk: MolaRenk.zumrut,
+                      boyut: 36,
+                    ),
                     title: Text(dil('Onay bekleyenler', 'Awaiting approval')),
                     onTap: () {
                       Navigator.of(ctx).pop();
