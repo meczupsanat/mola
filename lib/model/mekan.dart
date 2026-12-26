@@ -68,7 +68,6 @@ class Mekan {
     this.not,
     this.elleOnayli = false,
     this.kamuTesisi = false,
-    this.esnafLokantasi = false,
     this.kapali = false,
     this.kapaliNedeni,
     this.gezmeSuresiDk,
@@ -109,10 +108,6 @@ class Mekan {
   /// Kent lokantaları girmez. Uygun fiyatlı ve denetlendiği için puan eşiği aranmaz
   /// (Müslüm, 21 Aralık 2026).
   final bool kamuTesisi;
-
-  /// Esnaf lokantası: hepsi girer, puan eşiği aranmaz (Müslüm, 16 Aralık
-  /// 2026: "Hepsi girsin").
-  final bool esnafLokantasi;
 
   /// Yer şu an ziyarete kapalı. Kapalı yerler de haritada durur;
   /// kullanıcı dokununca kapalı olduğunu ve nedenini görür.

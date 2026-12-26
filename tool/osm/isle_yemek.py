@@ -1,9 +1,11 @@
 """yemek.py'nin indirdiği adayları süzer, lib/veri/mekanlar/yemek.dart ve
 yemek_en.dart dosyalarını yazar.
 
-Kurallar (Müslüm): esnaf lokantalarının hepsi girer; belediye sosyal
-tesisleri ve Beltur girer; kent lokantaları girmez. Adı ya da işletmecisi
-belediye olmayan çay bahçeleri girmez. Zaten haritada olan yerler atlanır.
+Kurallar: belediye sosyal tesisleri ve Beltur eşiksiz girer (Müslüm, 21
+Aralık 2026); kent lokantaları girmez. İşletmeler (lokantalar dahil) Kültür
+Kriteri'nden geçmeden girmez; bu yüzden lokanta adayları yalnız
+tool/osm/ham/yemek_adaylari.txt listesine yazılır, haritaya eklenmez.
+Zaten haritada olan yerler atlanır.
 Kullanım: python3 tool/osm/isle_yemek.py <ham_klasoru>
 """
 import glob
@@ -129,10 +131,10 @@ def main():
         "import 'package:latlong2/latlong.dart';\n\n",
         "import '../../model/kultur_puani.dart';\n",
         "import '../../model/mekan.dart';\n\n",
-        "// Esnaf lokantaları ve belediye tesisleri, OpenStreetMap'ten (26 Aralık\n",
+        "// Belediye sosyal tesisleri, OpenStreetMap'ten (27 Aralık\n",
         "// 2026). tool/osm/yemek.py ve isle_yemek.py ile üretildi.\n",
         "// Veri © OpenStreetMap katkıcıları, ODbL lisansıyla.\n\n",
-        "/// Esnaf lokantaları ve belediye sosyal tesisleri.\n",
+        "/// Belediye sosyal tesisleri.\n",
         "final List<Mekan> yemekMekanlari = [\n",
     ]
     en = [
@@ -140,6 +142,12 @@ def main():
         "/// yemek.dart'taki yerlerin İngilizcesi.\n",
         "const Map<String, MekanCevirisi> yemekCevirileri = {\n",
     ]
+    adaylar = [s for s in secilen if not s["kamu"]]
+    secilen = [s for s in secilen if s["kamu"]]
+    os.makedirs(os.path.join(KOK, "tool/osm/ham"), exist_ok=True)
+    with open(os.path.join(KOK, "tool/osm/ham/yemek_adaylari.txt"), "w", encoding="utf-8") as f:
+        for a in adaylar:
+            f.write(f"{a['id']}\t{a['ad']}\t{a['adres']}\t{a['la']},{a['lo']}\n")
     for s in secilen:
         oz = OZET_KAMU if s["kamu"] else OZET_LOKANTA
         oz_en = OZET_KAMU_EN if s["kamu"] else OZET_LOKANTA_EN
@@ -159,7 +167,7 @@ def main():
             "      hikayeGucu: 0,\n"
             "      ozgunluk: 1,\n"
             "    ),\n"
-            + ("    kamuTesisi: true,\n" if s["kamu"] else "    esnafLokantasi: true,\n")
+            + "    kamuTesisi: true,\n"
             + f"    adres: '{q(s['adres'])}',\n"
             f"    not: '{q(NOT)}',\n"
             "  ),\n"

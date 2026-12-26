@@ -28,7 +28,7 @@ final List<Mekan> pilotMekanlar = [
   ...istanbulHattiMekanlari,
   // OpenStreetMap'ten toplu çekilip ölçülerden geçenler (18 Aralık 2026).
   ...osmMekanlari,
-  // Esnaf lokantaları ve belediye tesisleri (26 Aralık 2026).
+  // Belediye sosyal tesisleri (27 Aralık 2026).
   ...yemekMekanlari,
 ];
 

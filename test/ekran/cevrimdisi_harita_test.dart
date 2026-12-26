@@ -40,8 +40,7 @@ void main() {
     final alan = cevrimdisiAlani(kultur);
     expect(alan['type'], 'MultiPolygon');
     final daireler = alan['coordinates']! as List;
-    // Yakın yerler birleşir: daire sayısı yer sayısının çok altında kalır.
-    expect(daireler.length, lessThan(kultur.length * 2 ~/ 5));
+    expect(daireler.length, lessThan(kultur.length ~/ 3));
     expect(daireler, isNotEmpty);
     final c = cevrimdisiCercevesi(kultur);
     final halka = (c['coordinates']! as List).single as List;

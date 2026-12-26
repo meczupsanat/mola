@@ -53,8 +53,7 @@ String turYazisi(Mekan m) {
   }
   if (ad.contains('çay bahçe')) return dil('Çay bahçesi', 'Tea garden');
   if (ad.contains('et lokanta')) return dil('Et lokantası', 'Meat restaurant');
-  if (m.esnafLokantasi ||
-      ad.contains('lokanta') ||
+  if (ad.contains('lokanta') ||
       ad.contains('ev yemek') ||
       ad.contains('esnaf')) {
     return dil('Esnaf lokantası', 'Tradesmen\'s restaurant');
