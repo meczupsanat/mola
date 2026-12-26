@@ -72,10 +72,17 @@ def mesafe(a, b, c, d):
 def main():
     ham = sys.argv[1]
     mevcut = set()
+    adlar = []  # (küçük ad, enlem, boylam): elle tutulan yerlerle çakışmasın
     for f in glob.glob(os.path.join(KOK, "lib/veri/mekanlar/*.dart")):
         if f.endswith(("yemek.dart", "yemek_en.dart")):
             continue
-        mevcut |= set(re.findall(r"id: '([^']+)'", open(f, encoding="utf-8").read()))
+        metin = open(f, encoding="utf-8").read()
+        mevcut |= set(re.findall(r"id: '([^']+)'", metin))
+        for m in re.finditer(
+            r"ad: '((?:[^'\\]|\\.)*)',\s*tur: MekanTuru\.\w+,\s*konum: LatLng\(([\d.]+), ([\d.]+)\)",
+            metin,
+        ):
+            adlar.append((m.group(1).replace("\\'", "'").lower(), float(m.group(2)), float(m.group(3))))
     secilen = []
     for kod, sehir in SEHIR.items():
         yol = os.path.join(ham, f"yemek_{kod}.json")
@@ -98,6 +105,12 @@ def main():
             la = e.get("lat") or e.get("center", {}).get("lat")
             lo = e.get("lon") or e.get("center", {}).get("lon")
             if la is None:
+                continue
+            kok_ad = re.sub(r"\s+", " ", ad.lower())
+            if any(
+                (a == kok_ad or a.split(" (")[0] == kok_ad) and mesafe(la, lo, b, c) < 400
+                for a, b, c in adlar
+            ):
                 continue
             bla, blo, bk = BOLGE[kod]
             if haversine(bla, blo, la, lo) > bk - 200:

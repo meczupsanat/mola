@@ -1077,16 +1077,6 @@ const Map<String, MekanCevirisi> yemekCevirileri = {
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
     not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
-  'osm-n4461677796': MekanCevirisi(
-    ozet: 'A tradesmen\'s restaurant serving everyday home-style dishes.',
-    hikaye: 'A tradesmen\'s restaurant serving everyday home-style dishes. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
-  ),
-  'osm-n4461677893': MekanCevirisi(
-    ozet: 'A tradesmen\'s restaurant serving everyday home-style dishes.',
-    hikaye: 'A tradesmen\'s restaurant serving everyday home-style dishes. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
-  ),
   'osm-n5584509829': MekanCevirisi(
     ozet: 'A tradesmen\'s restaurant serving everyday home-style dishes.',
     hikaye: 'A tradesmen\'s restaurant serving everyday home-style dishes. Its details come from OpenStreetMap contributors; its story has not been written yet.',
