@@ -492,3 +492,9 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - Müslüm'ün kuralı (25 Aralık): "Küçük yap demiyorum ... daha doğru boyutlandırılabilir diyorum" — yazılar okunur, düğmeler en az 44 yükseklikte; değişen şey yerleşim.
 - Tablet kontrol listesi: https://claude.ai/artifact/FTHDx4Hc2yfVQQWWiCRfPp
 
+
+## Sıradaki işler (Müslüm, 26 Aralık 17.00: "bunu sıraya al")
+- ○ Rotalarım: menünün "Benim" bölümünde sayfa. Üstte şu anki rota, altında ad
+  verilip kaydedilen rotalar; her birinde Başla, Paylaş, Sil. "Rotayı al"
+  kullanıcının rotasını silmez, listeye yeni rota ekler. "Rotam" penceresine
+  "Kaydet" ve "Paylaş" gelir (paylaşmak için şehir sayfasına gitmek gerekmez).
