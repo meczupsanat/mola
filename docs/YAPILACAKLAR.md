@@ -530,3 +530,9 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Giriş ücreti eklendi (Bakanlık müze sitesi, Aralık 2026): Zeugma Mozaik Müzesi, Galata Kulesi, Galata Mevlevihanesi, Rumeli Hisarı, İslam Bilim ve Teknoloji Tarihi Müzesi, Mersin Müzesi. Uzaktan güncelleme dosyasına da yazıldı, kurulu APK'da da görünür.
 - ✓ Rumkale: Bakanlık sitesi 18 Nisan 2018'den beri ziyarete kapalı diyor, DÖSİM listesi ise ücretsiz gösteriyor; kapalı işaretlenmedi, nota yazıldı.
 - ○ Sıradaki ücret adayları: Hasan Süzer Etnografya, İstanbul Arkeoloji Müzeleri, Eski Şark Eserleri, Büyük Saray Mozaikleri (kapalı görünüyor), Hafıza 15 Temmuz (ücretsiz), Gaziantep Mevlevihane Vakıf Müzesi (Bakanlık sayfası ücret vermiyor).
+
+### 26 Aralık gece: Rotalarım ve genel deneme
+- ✓ Rotalarım (menü > Benim): şu anki rota ve kayıtlı rotalar; Başla, Paylaş (mesajla ya da gezginlerle), Sil (geri alınabilir). "Rotayı al" artık Rotam'ı silmiyor; önceki rota "Önceki rotam" olarak kalıyor. Rotam penceresinde Kaydet ve Paylaş.
+- ✓ Genel deneme testi (test/yolculuk/her_sayfa_test.dart): 15 menü sayfası, 8 yer, 3 dil, küçük telefon, büyük yazı; rota, arama, filtre, Şehrin nabzı. İki taşma düzeltildi.
+- ○ Gaziantep Kalesi: uygulamada "geçici kapalı (Google, 23 Aralık)" yazıyor; Bakanlığın müze sayfası "şimdi açık" diyor, ücret vermiyor. Resmî duyuru aranacak.
+- ○ "Yanındasın" bildirimi altta konum düğmesinin üstüne biniyor (geçici, küçük).
