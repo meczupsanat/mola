@@ -316,6 +316,7 @@ Future<void> menuAc(
   VoidCallback? hassasiyetAc,
   VoidCallback? gosterKartiAc,
   VoidCallback? listelerimAc,
+  VoidCallback? defterAc,
   int? puan,
   VoidCallback? puanlarAc,
   int gizliSayisi = 0,
@@ -552,6 +553,26 @@ Future<void> menuAc(
                       Navigator.of(ctx).pop();
                       isaretle();
                       puanlarAc();
+                    },
+                  ),
+                if (defterAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-defter'),
+                    leading: const Icon(
+                      Icons.menu_book_outlined,
+                      color: MolaRenk.altin,
+                    ),
+                    title: Text(dil('Şehir defterim', 'My city notebook')),
+                    subtitle: Text(
+                      dil(
+                        'Gezdiğin yerler semt semt; bulunduğun şehir önce',
+                        'Places you visited, by neighbourhood; this city first',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      defterAc();
                     },
                   ),
                 if (listelerimAc != null)

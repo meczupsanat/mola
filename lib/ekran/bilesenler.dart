@@ -905,3 +905,81 @@ class AltinYazi extends StatelessWidget {
     );
   }
 }
+
+/// Kabarık ikon: ışık sol üstten vurur, kenarlar alta doğru gölgeye
+/// kıvrılır, ortası öne çıkar; ikon kendi renginde hafifçe parlar.
+class KabarikIkon extends StatelessWidget {
+  const KabarikIkon({
+    super.key,
+    required this.ikon,
+    required this.renk,
+    this.boyut = 34,
+    this.yuvarlak = false,
+    this.altin = false,
+    this.secili = false,
+  });
+
+  final IconData ikon;
+  final Color renk;
+  final double boyut;
+  final bool yuvarlak;
+
+  /// Tamamlanmış bir şey için sıcak, altın tonlu zemin.
+  final bool altin;
+
+  /// Seçiliyken altın kenar.
+  final bool secili;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = yuvarlak ? boyut / 2 : boyut * 0.32;
+    return Container(
+      width: boyut,
+      height: boyut,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(r),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: altin
+              ? const [Color(0xFF5A4528), Color(0xFF2A1F12)]
+              : const [Color(0xFF2C3F6E), Color(0xFF141F3C)],
+        ),
+        border: secili
+            ? Border.all(color: MolaRenk.altinParlak, width: 1.5)
+            : null,
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x88000000),
+            offset: Offset(2, 3),
+            blurRadius: 6,
+          ),
+          BoxShadow(
+            color: Color(0x0FFFFFFF),
+            offset: Offset(-1, -1),
+            blurRadius: 3,
+          ),
+        ],
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(r),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0x22FFFFFF), Color(0x00FFFFFF), Color(0x33000000)],
+          stops: [0, 0.45, 1],
+        ),
+      ),
+      alignment: Alignment.center,
+      child: Icon(
+        ikon,
+        size: boyut * 0.58,
+        color: renk,
+        shadows: [
+          const Shadow(color: Color(0x99000000), offset: Offset(0, 1)),
+          Shadow(color: renk.withValues(alpha: 0.55), blurRadius: 6),
+        ],
+      ),
+    );
+  }
+}

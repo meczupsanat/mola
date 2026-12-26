@@ -103,19 +103,36 @@ void main() {
       await t.drag(find.byType(Scrollable).last, const Offset(0, -700));
       await _bekle(t);
       await _resim(t, '06_menu_alt');
+      final kesifBolumu = find.byKey(const ValueKey('menu-bolum-kesif'));
+      if (find.byKey(const ValueKey('menu-sehir')).evaluate().isEmpty &&
+          kesifBolumu.evaluate().isNotEmpty) {
+        await t.ensureVisible(kesifBolumu);
+        await _bekle(t);
+        await t.tap(kesifBolumu);
+        await _bekle(t);
+      }
       final sehir = find.byKey(const ValueKey('menu-sehir'));
       if (sehir.evaluate().isNotEmpty) {
-        await t.drag(find.byType(Scrollable).last, const Offset(0, 1400));
+        await t.ensureVisible(sehir);
         await _bekle(t);
         await t.tap(sehir, warnIfMissed: false);
         await _bekle(t, 1000);
         await _resim(t, '07_sehir');
         for (var i = 0; i < 3; i++) {
-          await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
+          await t.drag(
+            find
+                .byWidgetPredicate(
+                  (w) =>
+                      w is Scrollable && w.axisDirection == AxisDirection.down,
+                )
+                .last,
+            const Offset(0, -1500),
+          );
           await _bekle(t);
           await _resim(t, '07_sehir_${i + 2}');
         }
-        await t.pageBack();
+        Navigator.of(t.element(find.byKey(const ValueKey('sehir-sayfasi'))))
+            .pop();
         await _bekle(t);
       }
     }

@@ -68,7 +68,8 @@ void main() {
 
   Future<void> rotayiAl(WidgetTester tester) async {
     final dugme = find.byKey(const ValueKey('hazir-rota-al-$hanlar'));
-    await tester.scrollUntilVisible(dugme, 200);
+    await tester.ensureVisible(dugme);
+    await tester.pumpAndSettle();
     await tester.tap(dugme);
     await tester.pumpAndSettle();
   }
@@ -85,7 +86,7 @@ void main() {
     final toplam = pilotMekanlar
         .where((m) => pilotBolgeler.first.iceriyorMu(m.konum))
         .length;
-    expect(find.text('$toplam yerden 1 tanesine uğradın'), findsOneWidget);
+    expect(find.text('1/$toplam'), findsOneWidget);
     expect(find.byKey(const ValueKey('hazir-rota-$hanlar')), findsOneWidget);
     expect(find.textContaining('7 durak ·'), findsOneWidget);
     expect(find.text('7 duraktan 1 tanesine uğradın.'), findsOneWidget);
@@ -143,8 +144,9 @@ void main() {
         ..ugrandi('gaziantep-kalesi', zaman: DateTime(2026, 12, 15, 10, 5))
         ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30))
         ..yerindeDinlendi('gaziantep-kalesi');
-      await menudenAc(tester, 'menu-sehir');
+      await menudenAc(tester, 'menu-defter');
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('sehir-defteri')), findsOneWidget);
       final yeni = find.byKey(const ValueKey('muhur-zincirli-bedesten'));
       await tester.scrollUntilVisible(yeni, 200);
       final eski = find.byKey(const ValueKey('muhur-gaziantep-kalesi'));

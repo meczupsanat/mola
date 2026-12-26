@@ -167,7 +167,11 @@ Future<void> kaydir(WidgetTester tester, Finder f) async {
     await tester.scrollUntilVisible(
       f,
       300,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .last,
       maxScrolls: 80,
     );
   }

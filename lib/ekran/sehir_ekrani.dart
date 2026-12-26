@@ -29,6 +29,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'birlikte_yuruyus.dart';
 import 'oneri_kutusu.dart';
+import 'panel.dart';
 import 'muhur.dart';
 import 'yerel_anlatimlar.dart';
 import 'sehir_sarkisi.dart';
@@ -55,6 +56,39 @@ String yaklasikSure(int dakika) {
   if (dk == 0) return dil('yaklaşık $s sa', 'about $s h');
   return dil('yaklaşık $s sa $dk dk', 'about $s h $dk min');
 }
+
+/// Damga setinin simgesi.
+IconData damgaSetiIkonu(String anahtar) => switch (anahtar) {
+  'hanlar' => Icons.holiday_village_outlined,
+  'hamamlar' => Icons.hot_tub_outlined,
+  'kiliseler' => Icons.church_outlined,
+  'sinagoglar' => Icons.synagogue_outlined,
+  'camiler' => Icons.mosque_outlined,
+  'kaleler' => Icons.fort_outlined,
+  'cesmeler' => Icons.water_drop_outlined,
+  'turbeler' => Icons.local_florist_outlined,
+  'konaklar' => Icons.villa_outlined,
+  'muzeler' => Icons.museum_outlined,
+  'carsilar' => Icons.storefront_outlined,
+  'seyir' => Icons.landscape_outlined,
+  'doga' => Icons.park_outlined,
+  'sahneler' => Icons.theater_comedy_outlined,
+  'zanaat' => Icons.handyman_outlined,
+  'lezzet' => Icons.local_cafe_outlined,
+  _ => Icons.verified_outlined,
+};
+
+/// Damga setinin rengi: yer türünün rengi.
+Color damgaSetiRengi(String anahtar) => switch (anahtar) {
+  'muzeler' => turRengi(MekanTuru.muze),
+  'carsilar' => turRengi(MekanTuru.carsiPazar),
+  'seyir' => turRengi(MekanTuru.seyirNoktasi),
+  'doga' => turRengi(MekanTuru.dogaAlani),
+  'sahneler' => turRengi(MekanTuru.sanatSahne),
+  'zanaat' => turRengi(MekanTuru.zanaatAtolyesi),
+  'lezzet' => turRengi(MekanTuru.molaNoktasi),
+  _ => turRengi(MekanTuru.tarihiAlan),
+};
 
 /// Şehir sayfası: kısa tanıtım, kullanıcının keşif ilerlemesi ve MOLA'nın
 /// hazır rotaları. Topluluk bilgileri (puan, yorum, herkese açık rotalar)
@@ -222,85 +256,48 @@ class SehirEkrani extends StatelessWidget {
                 ],
                 const SizedBox(height: 20),
                 _KesifKarti(mekanlar: mekanlar, ugranan: ugranan),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 DamgaDefteri(
                   sehirAdi: sehir.ad,
                   setler: damgaSetleri(mekanlar, ugranan),
                 ),
-                if (cevrimdisi case final c?) ...[
-                  const SizedBox(height: 12),
-                  _CevrimdisiKarti(
-                    sehir: sehir,
-                    yerler: [for (final m in mekanlar) m.konum],
-                    cevrimdisi: c,
-                  ),
-                ],
-                const SizedBox(height: 24),
-                if (rotalar.isNotEmpty) ...[
-                  Text(
-                    dil('MOLA\'nın rotaları', 'MOLA routes'),
-                    style: yazi.titleLarge,
-                  ),
-                  const SizedBox(height: 10),
-                  for (final r in rotalar)
-                    if ([for (final id in r.duraklar) ?_bul(id)]
-                        case final duraklar when duraklar.length >= 2)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _RotaKutusu(
-                          rota: r,
-                          duraklar: duraklar,
-                          ugranan: ugranan,
-                          al: () => _al(context, duraklar),
+                if ([
+                      for (final r in rotalar)
+                        if ([for (final id in r.duraklar) ?_bul(id)]
+                            case final duraklar when duraklar.length >= 2)
+                          _RotaKutusu(
+                            rota: r,
+                            duraklar: duraklar,
+                            ugranan: ugranan,
+                            al: () => _al(context, duraklar),
+                          ),
+                    ]
+                    case final kartlar when kartlar.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          dil('MOLA\'nın rotaları', 'MOLA routes'),
+                          style: yazi.titleLarge,
                         ),
                       ),
-                  const SizedBox(height: 12),
-                ],
-                if ([for (final id in listelerim.gunluk) ?_bul(id)]
-                    case final gunluk) ...[
-                  Text(
-                    dil('Şehir defterim', 'My city notebook'),
-                    style: yazi.titleLarge,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    defterOzeti(
-                      toplam: mekanlar.length,
-                      gezilen: gunluk.length,
-                      dinlenen: [
-                        for (final m in gunluk)
-                          if (listelerim.yerindeDinlendiMi(m.id)) m,
-                      ].length,
-                    ),
-                    key: const ValueKey('defter-ozeti'),
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    dil(
-                      'Yalnız bu telefonda tutulur.',
-                      'Kept only on this phone.',
-                    ),
-                    style: yazi.bodySmall?.copyWith(
-                      color: MolaRenk.metinIkincil,
-                    ),
+                      if (kartlar.length > 1)
+                        Text(
+                          dil('kaydır →', 'swipe →'),
+                          style: const TextStyle(
+                            color: MolaRenk.metinIkincil,
+                            fontSize: 13,
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 8),
-                  if (gunluk.isNotEmpty)
-                    for (final sayfa in semtSayfalari(
-                      yerler: mekanlar,
-                      ugrama: listelerim.ugramaZamani,
-                      ugrandiMi: listelerim.ugradiMi,
-                    ))
-                      _SemtSayfasiKutusu(
-                        sayfa: sayfa,
-                        zaman: listelerim.ugramaZamani,
-                        dinlendi: listelerim.yerindeDinlendiMi,
-                      ),
-                  const SizedBox(height: 24),
+                  _HazirRotalar(kartlar: kartlar),
                 ],
-                _RahatlikKarti(sehir: sehir, mekanlar: mekanlar),
                 const SizedBox(height: 12),
+                _RahatlikSatiri(sehir: sehir, mekanlar: mekanlar),
+                const SizedBox(height: 18),
               ],
               if (sunucu case final sv?)
                 _GezginRotalari(
@@ -357,6 +354,15 @@ class SehirEkrani extends StatelessWidget {
                     ],
                   ),
                 ),
+              if (!yalnizPaylasimlar)
+                if (cevrimdisi case final c?) ...[
+                  const SizedBox(height: 18),
+                  _CevrimdisiKarti(
+                    sehir: sehir,
+                    yerler: [for (final m in mekanlar) m.konum],
+                    cevrimdisi: c,
+                  ),
+                ],
             ],
           );
         },
@@ -377,7 +383,7 @@ class DamgaDefteri extends StatefulWidget {
 }
 
 class _DamgaDefteriState extends State<DamgaDefteri> {
-  bool _hepsi = false;
+  String? _secili;
 
   Future<void> _paylas() async {
     final satirlar = [
@@ -396,12 +402,15 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
   Widget build(BuildContext context) {
     final setler = widget.setler;
     if (setler.isEmpty) return const SizedBox.shrink();
-    final gorunen = _hepsi ? setler : setler.take(4).toList();
     final tamam = setler.where((s) => s.tamam).length;
     final damgaVar = setler.any((s) => s.damgalar.isNotEmpty);
+    DamgaSeti? secili;
+    for (final s in setler) {
+      if (s.anahtar == _secili) secili = s;
+    }
     return CamKutu(
       key: const ValueKey('damga-defteri'),
-      dolgu: const EdgeInsets.all(16),
+      dolgu: const EdgeInsets.fromLTRB(14, 8, 6, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -413,43 +422,136 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
+              Text(
+                dil(
+                  '$tamam / ${setler.length} set',
+                  '$tamam / ${setler.length} sets',
+                ),
+                style: const TextStyle(
+                  color: MolaRenk.metinIkincil,
+                  fontSize: 13,
+                ),
+              ),
               if (damgaVar)
                 IconButton(
                   key: const ValueKey('damga-paylas'),
                   tooltip: dil('Paylaş', 'Share'),
                   onPressed: _paylas,
                   icon: const Icon(Icons.share_outlined, size: 20),
-                ),
+                )
+              else
+                const SizedBox(width: 8),
             ],
           ),
-          Text(
-            tamam > 0
-                ? dil(
-                    '$tamam set tamamlandı. Uğradığın her yer bir damga.',
-                    '${sayili(tamam, 'set')} complete. Every place you visit is a stamp.',
-                  )
-                : dil(
-                    'Uğradığın her yer bir damga. Tamamladığın her set 200 puan.',
-                    'Every place you visit is a stamp. Each set you finish is 200 points.',
-                  ),
-            style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
-          ),
-          const SizedBox(height: 10),
-          for (final s in gorunen) _DamgaSatiri(set: s),
-          if (setler.length > 4)
-            TextButton(
-              key: const ValueKey('damga-hepsi'),
-              onPressed: () => setState(() => _hepsi = !_hepsi),
-              child: Text(
-                _hepsi
-                    ? dil('Daha az göster', 'Show less')
-                    : dil(
-                        '${setler.length} setin hepsini gör',
-                        'See all ${setler.length} sets',
+          const SizedBox(height: 4),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.only(right: 8),
+            child: Row(
+              children: [
+                for (final s in setler)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: _DamgaHalkasi(
+                      set: s,
+                      secili: s.anahtar == _secili,
+                      onTap: () => setState(
+                        () => _secili = _secili == s.anahtar ? null : s.anahtar,
                       ),
-              ),
+                    ),
+                  ),
+              ],
             ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            alignment: Alignment.topCenter,
+            child: secili == null
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 8, right: 8),
+                    child: Text(
+                      tamam > 0
+                          ? dil(
+                              'Bir simgeye dokun, set açılsın. Uğradığın her yer bir damga.',
+                              'Tap an icon to open its set. Every place you visit is a stamp.',
+                            )
+                          : dil(
+                              'Bir simgeye dokun, set açılsın. Tamamladığın her set 200 puan.',
+                              'Tap an icon to open its set. Each set you finish is 200 points.',
+                            ),
+                      style: const TextStyle(
+                        color: MolaRenk.metinIkincil,
+                        fontSize: 13,
+                      ),
+                    ),
+                  )
+                : Padding(
+                    padding: const EdgeInsets.only(top: 6, right: 8),
+                    child: _DamgaSatiri(set: secili),
+                  ),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// Damga setinin simgesi: kendi renginde kabarık düğme, etrafında
+/// dolan halka. Tamamlanan set altın zeminli.
+class _DamgaHalkasi extends StatelessWidget {
+  const _DamgaHalkasi({
+    required this.set,
+    required this.secili,
+    required this.onTap,
+  });
+
+  final DamgaSeti set;
+  final bool secili;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = set.damgalar.length;
+    final renk = damgaSetiRengi(set.anahtar);
+    return Semantics(
+      button: true,
+      selected: secili,
+      label: dil(
+        '${set.ad}: ${set.hedef} damgadan $n',
+        '${set.ad}: $n of ${set.hedef} stamps',
+      ),
+      excludeSemantics: true,
+      child: InkResponse(
+        key: ValueKey('damga-${set.anahtar}'),
+        onTap: onTap,
+        radius: 30,
+        child: SizedBox(
+          width: 52,
+          height: 52,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox(
+                width: 52,
+                height: 52,
+                child: CircularProgressIndicator(
+                  value: set.hedef == 0 ? 0 : n / set.hedef,
+                  strokeWidth: 3,
+                  color: set.tamam ? MolaRenk.altinParlak : MolaRenk.altin,
+                  backgroundColor: MolaRenk.yuzeyAcik,
+                ),
+              ),
+              KabarikIkon(
+                ikon: damgaSetiIkonu(set.anahtar),
+                renk: renk,
+                boyut: 40,
+                yuvarlak: true,
+                altin: set.tamam,
+                secili: secili,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -528,67 +630,122 @@ class _KesifKarti extends StatelessWidget {
   final List<Mekan> mekanlar;
   final Set<String> ugranan;
 
+  static String _kisa(MekanTuru t) => switch (t) {
+    MekanTuru.tarihiAlan => dil('tarihî', 'historic'),
+    MekanTuru.muze => dil('müze', 'museum'),
+    MekanTuru.molaNoktasi => dil('lezzet', 'food'),
+    MekanTuru.dogaAlani => dil('doğa', 'nature'),
+    MekanTuru.seyirNoktasi => dil('seyir', 'views'),
+    MekanTuru.sanatSahne => dil('sahne', 'stage'),
+    MekanTuru.carsiPazar => dil('çarşı', 'bazaar'),
+    MekanTuru.zanaatAtolyesi => dil('zanaat', 'craft'),
+  };
+
   @override
   Widget build(BuildContext context) {
     final toplam = mekanlar.length;
     final oran = toplam == 0 ? 0.0 : ugranan.length / toplam;
+    // En kalabalık dört tür, şehirde kaçına uğrandığıyla.
+    final turler = [
+      for (final t in MekanTuru.values)
+        (t, mekanlar.where((m) => m.tur == t).length),
+    ]..removeWhere((e) => e.$2 == 0);
+    turler.sort((a, b) => b.$2.compareTo(a.$2));
     return CamKutu(
       key: const ValueKey('kesif-karti'),
-      dolgu: const EdgeInsets.all(16),
+      dolgu: const EdgeInsets.fromLTRB(12, 12, 12, 10),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            dil('Keşfin', 'Your exploring'),
-            style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            dil(
-              '$toplam yerden ${ugranan.length} tanesine uğradın',
-              'You visited ${ugranan.length} of ${sayili(toplam, 'place')}',
+          Semantics(
+            label: dil(
+              'Keşfin: $toplam yerden ${ugranan.length} tanesine uğradın',
+              'Your exploring: you visited ${ugranan.length} of ${sayili(toplam, 'place')}',
             ),
-            key: const ValueKey('kesif-yazisi'),
-            style: Theme.of(context).textTheme.titleMedium,
+            excludeSemantics: true,
+            child: Row(
+              children: [
+                Expanded(
+                  child: _KesifSayisi(
+                    ikon: Icons.explore_outlined,
+                    renk: MolaRenk.gok,
+                    sayi: '${ugranan.length}/$toplam',
+                    ad: dil('yer', 'places'),
+                    anahtar: const ValueKey('kesif-yazisi'),
+                  ),
+                ),
+                for (final (t, n) in turler.take(4))
+                  Expanded(
+                    child: _KesifSayisi(
+                      ikon: turIkonu(t),
+                      renk: turRengi(t),
+                      sayi:
+                          '${mekanlar.where((m) => m.tur == t && ugranan.contains(m.id)).length}',
+                      ad: _kisa(t),
+                      ipucu: '${t.etiket}: $n',
+                    ),
+                  ),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(3),
             child: LinearProgressIndicator(
               value: oran,
-              minHeight: 6,
+              minHeight: 4,
               color: MolaRenk.altin,
               backgroundColor: MolaRenk.yuzeyAcik,
             ),
           ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 16,
-            runSpacing: 6,
-            children: [
-              for (final t in MekanTuru.values)
-                if (mekanlar.where((m) => m.tur == t).length case final n
-                    when n > 0)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(turIkonu(t), size: 16, color: turRengi(t)),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${t.etiket} '
-                        '${mekanlar.where((m) => m.tur == t && ugranan.contains(m.id)).length}/$n',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ],
-                  ),
-            ],
-          ),
         ],
       ),
     );
+  }
+}
+
+class _KesifSayisi extends StatelessWidget {
+  const _KesifSayisi({
+    required this.ikon,
+    required this.renk,
+    required this.sayi,
+    required this.ad,
+    this.anahtar,
+    this.ipucu,
+  });
+
+  final IconData ikon;
+  final Color renk;
+  final String sayi;
+  final String ad;
+  final Key? anahtar;
+  final String? ipucu;
+
+  @override
+  Widget build(BuildContext context) {
+    final icerik = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        KabarikIkon(ikon: ikon, renk: renk, boyut: 32),
+        const SizedBox(height: 4),
+        Text(
+          sayi,
+          key: anahtar,
+          maxLines: 1,
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 15,
+            fontFeatures: [FontFeature.tabularFigures()],
+          ),
+        ),
+        Text(
+          ad,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 11.5),
+        ),
+      ],
+    );
+    return ipucu == null ? icerik : Tooltip(message: ipucu!, child: icerik);
   }
 }
 
@@ -611,23 +768,29 @@ class _RotaKutusu extends StatelessWidget {
     final gidilen = duraklar.where((m) => ugranan.contains(m.id)).length;
     return CamKutu(
       key: ValueKey('hazir-rota-${rota.id}'),
-      dolgu: const EdgeInsets.all(16),
+      dolgu: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.route, color: MolaRenk.altin, size: 20),
+              const KabarikIkon(
+                ikon: Icons.route,
+                renk: MolaRenk.altin,
+                boyut: 30,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   rota.adYazisi,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
             // Yürüyüş mesafesi ve gezmelerle birlikte toplam süre ayrı yazılır;
             // yoksa "802 m yürüyüş · 4 sa" uzun bir yürüyüş gibi okunuyor.
@@ -639,45 +802,28 @@ class _RotaKutusu extends StatelessWidget {
             ),
             style: const TextStyle(color: MolaRenk.altinSoluk, fontSize: 13),
           ),
-          const SizedBox(height: 8),
-          Text(rota.ozetYazisi),
-          const SizedBox(height: 10),
-          for (final (i, m) in duraklar.indexed)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 22,
-                    child: ugranan.contains(m.id)
-                        ? const Icon(
-                            Icons.check_circle,
-                            size: 16,
-                            color: MolaRenk.zumrut,
-                          )
-                        : Text(
-                            '${i + 1}',
-                            style: const TextStyle(
-                              color: MolaRenk.altin,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      m.ad,
-                      style: const TextStyle(
-                        color: MolaRenk.metinIkincil,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          const SizedBox(height: 6),
+          Text(
+            rota.ozetYazisi,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 13.5),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            [
+              for (final m in duraklar)
+                '${ugranan.contains(m.id) ? '✓ ' : ''}${m.ad}',
+            ].join(' · '),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: MolaRenk.metinIkincil,
+              fontSize: 12.5,
             ),
+          ),
           if (gidilen > 0) ...[
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(
               dil(
                 '${duraklar.length} duraktan $gidilen tanesine uğradın.',
@@ -686,13 +832,42 @@ class _RotaKutusu extends StatelessWidget {
               style: const TextStyle(color: MolaRenk.zumrut, fontSize: 13),
             ),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           FilledButton.icon(
             key: ValueKey('hazir-rota-al-${rota.id}'),
             onPressed: al,
             icon: const Icon(Icons.add_road),
             label: Text(dil('Rotama al', 'Use as my route')),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// MOLA'nın rotaları: sağa sola kayan kartlar; bir sonraki kartın kenarı
+/// görünür kalır, böylece kaydırılabildiği anlaşılır.
+class _HazirRotalar extends StatelessWidget {
+  const _HazirRotalar({required this.kartlar});
+
+  final List<Widget> kartlar;
+
+  @override
+  Widget build(BuildContext context) {
+    final genislik = MediaQuery.sizeOf(context).width;
+    final kart = (genislik * 0.78).clamp(240.0, 380.0);
+    return SingleChildScrollView(
+      key: const ValueKey('hazir-rotalar'),
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final k in kartlar)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: SizedBox(width: kart, child: k),
+            ),
         ],
       ),
     );
@@ -886,87 +1061,72 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
       );
     } else if (_hata) {
       yazi = dil(
-        'İndirme yarım kaldı. İnternet bağlantını kontrol edip yeniden dene.',
-        'The download stopped. Check your connection and try again.',
+        'İndirme yarım kaldı; bağlantını kontrol edip yeniden dene.',
+        'The download stopped; check your connection and try again.',
       );
     } else if (d?.indirildi ?? false) {
       yazi = dil(
-        'Harita telefonda (${_boyut(d!.bayt)}). İnternet olmadan da açılır.',
-        'The map is on this phone (${_boyut(d.bayt)}). It opens without '
-            'internet.',
+        'Çevrimdışı harita telefonda · ${_boyut(d!.bayt)}',
+        'Offline map on this phone · ${_boyut(d.bayt)}',
       );
     } else {
       yazi = dil(
-        'İnternetin zayıf olduğu yerler için haritayı telefona indir. '
-            'Wi-Fi\'deyken indirmen iyi olur.',
-        'Download the map for places with weak signal. Wi-Fi is best.',
+        'Çevrimdışı harita: internetsiz yerler için telefona indir',
+        'Offline map: download it for places without signal',
       );
     }
-    return CamKutu(
+    return Container(
       key: const ValueKey('cevrimdisi-karti'),
-      dolgu: const EdgeInsets.all(16),
+      padding: const EdgeInsets.only(top: 10),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: MolaRenk.yuzeyAcik)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.download_for_offline_outlined,
-                color: MolaRenk.altin,
-                size: 20,
+              const KabarikIkon(
+                ikon: Icons.download_for_offline_outlined,
+                renk: MolaRenk.gok,
+                boyut: 28,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  dil('Çevrimdışı harita', 'Offline map'),
-                  style: Theme.of(context).textTheme.titleMedium,
+                  yazi,
+                  key: const ValueKey('cevrimdisi-yazisi'),
+                  style: const TextStyle(
+                    color: MolaRenk.metinIkincil,
+                    fontSize: 13,
+                  ),
                 ),
               ),
+              if (o == null && d != null)
+                d.indirildi
+                    ? TextButton(
+                        key: const ValueKey('cevrimdisi-sil'),
+                        onPressed: _sil,
+                        child: Text(dil('Sil', 'Remove')),
+                      )
+                    : TextButton.icon(
+                        key: const ValueKey('cevrimdisi-indir'),
+                        onPressed: _indir,
+                        icon: const Icon(Icons.download, size: 18),
+                        label: Text(dil('İndir', 'Download')),
+                      ),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            yazi,
-            key: const ValueKey('cevrimdisi-yazisi'),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
-          ),
           if (o != null) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             ClipRRect(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(3),
               child: LinearProgressIndicator(
                 value: o,
-                minHeight: 6,
+                minHeight: 4,
                 color: MolaRenk.altin,
                 backgroundColor: MolaRenk.yuzeyAcik,
               ),
-            ),
-          ] else if (d != null) ...[
-            const SizedBox(height: 10),
-            if (d.indirildi)
-              Text(
-                dil(
-                  'Yol tarifi ve adres arama yine internet ister; yola '
-                      'çıkmadan açtığın rota internetsiz de sürer.',
-                  'Directions and address search still need internet; a '
-                      'route opened before you set off keeps working.',
-                ),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: d.indirildi
-                  ? TextButton(
-                      key: const ValueKey('cevrimdisi-sil'),
-                      onPressed: _sil,
-                      child: Text(dil('Telefondan sil', 'Remove')),
-                    )
-                  : FilledButton.icon(
-                      key: const ValueKey('cevrimdisi-indir'),
-                      onPressed: _indir,
-                      icon: const Icon(Icons.download),
-                      label: Text(dil('İndir', 'Download')),
-                    ),
             ),
           ],
         ],
@@ -1021,6 +1181,72 @@ List<IlceRahatligi> sehrinIlceleri(PilotBolge sehir, List<Mekan> mekanlar) {
       if (molaIlceleri.contains(r.ilce)) r,
   ];
   return secili.isEmpty ? hepsi : secili;
+}
+
+/// Şehrin rahatlık puanı: ilçe puanlarının ortalaması, tek satır;
+/// dokununca ayrıntılar açılır.
+class _RahatlikSatiri extends StatelessWidget {
+  const _RahatlikSatiri({required this.sehir, required this.mekanlar});
+
+  final PilotBolge sehir;
+  final List<Mekan> mekanlar;
+
+  @override
+  Widget build(BuildContext context) {
+    final puanlar = rahatlikPuanlari(ilceRahatliklari);
+    final degerler = [
+      for (final i in sehrinIlceleri(sehir, mekanlar)) ?ilcePuani(puanlar, i),
+    ];
+    final ort = degerler.isEmpty
+        ? null
+        : (degerler.reduce((a, b) => a + b) / degerler.length).round();
+    return CamKutu(
+      dolgu: EdgeInsets.zero,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          key: const ValueKey('sehir-rahatlik-satiri'),
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => molaPaneliAc<void>(
+            context,
+            builder: (_) => SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: _RahatlikKarti(sehir: sehir, mekanlar: mekanlar),
+              ),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(
+              children: [
+                KabarikIkon(
+                  ikon: Icons.spa_outlined,
+                  renk: turRengi(MekanTuru.dogaAlani),
+                  boyut: 30,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    dil('Rahatlık', 'Comfort'),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Text(
+                  ort == null ? dil('puan yok', 'no score') : '$ort/100',
+                  style: const TextStyle(
+                    color: MolaRenk.altin,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Icon(Icons.chevron_right, color: MolaRenk.metinIkincil),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _RahatlikKarti extends StatelessWidget {
@@ -1431,6 +1657,110 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                 ),
               ),
       ],
+    );
+  }
+}
+
+/// Şehir defterim: kişisel; bulunduğun şehir önce açılır, üstten başka
+/// şehre geçilir. Yalnız bu telefonda tutulur.
+class SehirDefteriEkrani extends StatefulWidget {
+  const SehirDefteriEkrani({
+    super.key,
+    required this.sehirler,
+    required this.ilkSehir,
+    required this.yerler,
+    required this.listelerim,
+  });
+
+  final List<PilotBolge> sehirler;
+  final PilotBolge ilkSehir;
+
+  /// Bir şehrin MOLA yerleri.
+  final List<Mekan> Function(PilotBolge sehir) yerler;
+  final Listelerim listelerim;
+
+  @override
+  State<SehirDefteriEkrani> createState() => _SehirDefteriEkraniState();
+}
+
+class _SehirDefteriEkraniState extends State<SehirDefteriEkrani> {
+  late PilotBolge _sehir = widget.ilkSehir;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    final l = widget.listelerim;
+    return DesenliSayfa(
+      appBar: AppBar(
+        backgroundColor: MolaRenk.zemin,
+        title: Text(dil('Şehir defterim', 'My city notebook')),
+      ),
+      body: ListenableBuilder(
+        listenable: l,
+        builder: (context, _) {
+          final mekanlar = widget.yerler(_sehir);
+          final ids = {for (final m in mekanlar) m.id};
+          final gunluk = [
+            for (final id in l.gunluk)
+              if (ids.contains(id)) id,
+          ];
+          return ListView(
+            key: const ValueKey('sehir-defteri'),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              4,
+              20,
+              32 + MediaQuery.viewPaddingOf(context).bottom,
+            ),
+            children: [
+              if (widget.sehirler.length > 1)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final s in widget.sehirler)
+                      ChoiceChip(
+                        key: ValueKey('defter-sehir-${s.id}'),
+                        label: Text(s.ad),
+                        selected: s.id == _sehir.id,
+                        onSelected: (_) => setState(() => _sehir = s),
+                      ),
+                  ],
+                ),
+              const SizedBox(height: 14),
+              Text(
+                defterOzeti(
+                  toplam: mekanlar.length,
+                  gezilen: gunluk.length,
+                  dinlenen: [
+                    for (final id in gunluk)
+                      if (l.yerindeDinlendiMi(id)) id,
+                  ].length,
+                ),
+                key: const ValueKey('defter-ozeti'),
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                dil('Yalnız bu telefonda tutulur.', 'Kept only on this phone.'),
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+              const SizedBox(height: 12),
+              if (gunluk.isNotEmpty)
+                for (final sayfa in semtSayfalari(
+                  yerler: mekanlar,
+                  ugrama: l.ugramaZamani,
+                  ugrandiMi: l.ugradiMi,
+                ))
+                  _SemtSayfasiKutusu(
+                    sayfa: sayfa,
+                    zaman: l.ugramaZamani,
+                    dinlendi: l.yerindeDinlendiMi,
+                  ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

@@ -724,6 +724,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
       gosterKartiAc: () => gosterKartlariniAc(context, widget.listelerim),
       listelerimAc: _listelerimiGoster,
+      defterAc: _defteriGoster,
       puan: _puanlar.toplam,
       puanlarAc: _puanlariGoster,
       gizliSayisi: widget.listelerim.istenmeyenler.length,
@@ -2777,6 +2778,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           rotayiAl: () {
             if (mounted) _rotamiGoster();
           },
+        ),
+      ),
+    );
+  }
+
+  void _defteriGoster() {
+    molaSayfasiAc(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => SehirDefteriEkrani(
+          sehirler: _bolgeler,
+          ilkSehir: _gecerliSehir,
+          yerler: (sehir) => [
+            for (final m in widget.mekanlar)
+              if (sehir.iceriyorMu(m.konum)) m,
+          ],
+          listelerim: widget.listelerim,
         ),
       ),
     );
