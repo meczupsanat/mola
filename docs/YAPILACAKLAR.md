@@ -512,3 +512,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
   ya da çevre adı gösterilir ("Sultanahmet Meydanı"); anlık yayınlanır;
   belli sayıdan sonra en eskiden başlayarak silinir; yorum zinciri yok,
   yalnız Teşekkür. Paylaşım sınırı önerisi Müslüm'ün onayında.
+- ○ Anlık paylaşımlar haritada balon olarak (Müslüm'ün fikri, 26 Aralık 17.31):
+  önerim paylaşılan çevrenin üstünde küçük balon, birkaç saniyede solar, en
+  fazla 3 balon, ses ve titreşim yok, rotada yürürken çıkmaz, dokununca
+  sosyal pencerenin "Şimdi" sekmesi açılır, ayarlardan kapatılır. Onay bekliyor.
