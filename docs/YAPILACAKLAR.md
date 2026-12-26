@@ -512,6 +512,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
   ya da çevre adı gösterilir ("Sultanahmet Meydanı"); anlık yayınlanır;
   belli sayıdan sonra en eskiden başlayarak silinir; yorum zinciri yok,
   Teşekkür ve "Doğru değil" (3 kişi derse not solar). 140 karakter, çevrede son 50 not ya da 3 gün. Günlük sınır yok (Müslüm), iki not arası 1 dakika. Şehrin nabzı: altta ortada daire; üstünde yazı yok (Müslüm, 17.49: "yazı olmasın madem"), adı ekran okuyucuda ve uzun basınca; Siri'nin eski küresi gibi: koyu kürenin içinde geniş, yarı saydam, birbirine dolanıp kıvrılan renkli şeritler (Müslüm, 17.55: "evet işte bu"); alt çubuk yok, küre altta ortada tek başına, menü ve arama üstte kalır; ikonlar renkli kalır, her tür kendi rengiyle (Müslüm, 17.57); hareket kalp atışı gibi, derine çekilip öne gelir; renkler bakır, gül, mor, mavi. Yalnız yakında yeni not varken atar, sessizken durgun (Müslüm: "Hala evet"); Ekranlar daha sıcak (Müslüm: "soğuk olmasın"). Önizleme: https://claude.ai/artifact/ASinDbEX9eWUHM1HSVFje2
+- ○ Balon küçük: üstte yalnız yerin adı ("Sultanahmet Meydanı"), altında mesaj (Müslüm, 18.05).
 - ○ Anlık paylaşımlar haritada balon olarak (Müslüm'ün fikri, 26 Aralık 17.31):
   önerim paylaşılan çevrenin üstünde küçük balon, birkaç saniyede solar, en
   fazla 3 balon, ses ve titreşim yok, rotada yürürken çıkmaz, dokununca
