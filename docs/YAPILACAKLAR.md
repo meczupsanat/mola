@@ -536,3 +536,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Genel deneme testi (test/yolculuk/her_sayfa_test.dart): 15 menü sayfası, 8 yer, 3 dil, küçük telefon, büyük yazı; rota, arama, filtre, Şehrin nabzı. İki taşma düzeltildi.
 - ○ Gaziantep Kalesi: uygulamada "geçici kapalı (Google, 23 Aralık)" yazıyor; Bakanlığın müze sayfası "şimdi açık" diyor, ücret vermiyor. Resmî duyuru aranacak.
 - ○ "Yanındasın" bildirimi altta konum düğmesinin üstüne biniyor (geçici, küçük).
+
+### Yeme içme (27 Aralık 00.30, Müslüm: "biraz yeme içme yeri bulmaya çalış")
+- ✓ 226 yer eklendi (OpenStreetMap, tool/osm/yemek.py + isle_yemek.py): İstanbul 206 esnaf lokantası ve 9 belediye tesisi, Gaziantep 6, Mersin 5 lokanta. Kent lokantaları, kebap, balık, meyhane, belediyeye ait olmayan çay bahçeleri girmedi. Her birinde "açık olduğunu gitmeden doğrula" notu.
+- ○ Gaziantep ve Mersin'de OpenStreetMap kaydı az; bu iki şehir için başka kaynak (belediye listeleri, esnaf odaları, haberler) aranacak. Mersin'de 1966'dan beri açık bir esnaf lokantası Mut'ta ama pilot bölgenin dışında.
