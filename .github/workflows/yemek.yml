@@ -1,0 +1,26 @@
+name: OSM yeme içme çekimi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tool/osm/yemek.py']
+
+permissions:
+  contents: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/osm/yemek.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osm-yemek
+          path: tool/osm/ham
+          retention-days: 14
