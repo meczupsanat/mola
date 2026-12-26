@@ -498,3 +498,17 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
   verilip kaydedilen rotalar; her birinde Başla, Paylaş, Sil. "Rotayı al"
   kullanıcının rotasını silmez, listeye yeni rota ekler. "Rotam" penceresine
   "Kaydet" ve "Paylaş" gelir (paylaşmak için şehir sayfasına gitmek gerekmez).
+
+## Şehir sayfası ve sosyal pencere (Müslüm, 26 Aralık 17.19-17.28)
+- ○ Şehir sayfası tek ekrana insin: Keşfin tek satır simge ve sayı; damga
+  defteri simge şeridi (doluluk halkası, dokununca set açılır); MOLA'nın
+  rotaları sağa sola kayan kartlar (sonraki kartın kenarı görünür); Rahatlık
+  tek satır, dokununca ayrıntı; çevrimdışı harita en altta ince satır.
+  Şehir defterim "Benim" menüsüne (bulunduğun şehir önce).
+- ○ Sosyal pencere: ana ekranda tek düğme, sekmeler: Şimdi, Rotalar,
+  Yürüyüşler, Anlatımlar, Şarkı ve fotoğraf; bulunduğun şehre göre dolar.
+  Menüdeki "Gezginlerin paylaşımları" buraya katılır.
+- ○ Anlık paylaşım (Müslüm'ün kararları): karakter sınırı; tam konum yok, yer
+  ya da çevre adı gösterilir ("Sultanahmet Meydanı"); anlık yayınlanır;
+  belli sayıdan sonra en eskiden başlayarak silinir; yorum zinciri yok,
+  yalnız Teşekkür. Paylaşım sınırı önerisi Müslüm'ün onayında.
