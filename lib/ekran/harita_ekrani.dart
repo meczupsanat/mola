@@ -3540,7 +3540,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         ),
         gorunumler: gorunumler,
         logoPayi: _bantGorunur
-            ? MediaQuery.viewPaddingOf(context).bottom + AltBant.yukseklik + 14
+            ? MediaQuery.viewPaddingOf(context).bottom + AltBant.yukseklik + 2
             : MediaQuery.viewPaddingOf(context).bottom + 6,
         altinBinalar: [
           for (final y in gorunenler)

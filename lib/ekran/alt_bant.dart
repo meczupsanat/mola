@@ -160,46 +160,50 @@ class _DalgaPainter extends CustomPainter {
 
   @override
   void paint(Canvas c, Size s) {
-    const kose = 22.0;
     final ust = tumsek;
     final orta = s.width / 2;
     final yari = genislik / 2;
-    // Üst kenar baştan sona dalga: köşelerden hafifçe iner, sonra ortadaki
-    // küreye doğru yükselir (Müslüm: "sağ sol fazla düz").
+    // Üst kenar köşelerde en alçakta; oradan ortadaki küreye doğru tek bir
+    // yumuşak eğriyle yükselir (Müslüm: "köşeler aşağıda olsun").
     final w = s.width;
-    // Köşeler biraz yüksekte, düğmelerin üstünde hafif bir çukur.
-    final kenarY = tumsek > 0 ? ust - 7 : ust;
-    final dipY = ust + 1;
+    const koseYari = 14.0;
+    final altY = tumsek > 0 ? ust + 6 : ust; // köşelerde üst kenar
     final kenar = Path()..moveTo(0, s.height);
     kenar
-      ..lineTo(0, kenarY + kose)
-      ..quadraticBezierTo(0, kenarY, kose, kenarY);
+      ..lineTo(0, altY + koseYari)
+      ..quadraticBezierTo(0, altY, koseYari, altY);
     if (tumsek > 0) {
-      final omuz = orta - yari - 30;
       kenar
-        ..cubicTo(w * 0.14, kenarY + 2, w * 0.2, dipY, omuz, dipY - 2)
-        ..cubicTo(omuz + 26, dipY - 3, orta - yari * 0.75, 0, orta, 0)
         ..cubicTo(
-          orta + yari * 0.75,
+          w * 0.24,
+          altY - 1,
+          orta - yari - 34,
+          ust - 2,
+          orta - yari * 0.95,
+          ust * 0.42,
+        )
+        ..cubicTo(orta - yari * 0.55, 0, orta - yari * 0.25, 0, orta, 0)
+        ..cubicTo(
+          orta + yari * 0.25,
           0,
-          w - omuz - 26,
-          dipY - 3,
-          w - omuz,
-          dipY - 2,
+          orta + yari * 0.55,
+          0,
+          orta + yari * 0.95,
+          ust * 0.42,
         )
         ..cubicTo(
-          w - w * 0.2,
-          dipY,
-          w - w * 0.14,
-          kenarY + 2,
-          w - kose,
-          kenarY,
+          orta + yari + 34,
+          ust - 2,
+          w - w * 0.24,
+          altY - 1,
+          w - koseYari,
+          altY,
         );
     } else {
-      kenar.lineTo(w - kose, kenarY);
+      kenar.lineTo(w - koseYari, altY);
     }
     kenar
-      ..quadraticBezierTo(w, kenarY, w, kenarY + kose)
+      ..quadraticBezierTo(w, altY, w, altY + koseYari)
       ..lineTo(w, s.height);
     final yol = Path.from(kenar)..close();
     c.drawShadow(yol, Colors.black, 8, false);
