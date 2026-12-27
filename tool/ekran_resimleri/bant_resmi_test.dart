@@ -42,7 +42,7 @@ void main() {
     ('cam', KureGorunumu.cam, false, false),
   ]) {
     testWidgets('bant $ad', (t) async {
-      t.view.physicalSize = const Size(540, 220 * oran);
+      t.view.physicalSize = const Size(540, 260 * oran);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       final cap = buyuk ? 76.0 : 62.0;
@@ -59,14 +59,15 @@ void main() {
                 fit: BoxFit.fill,
                 child: SizedBox(
                   width: 412,
-                  height: 220,
+                  height: 260,
                   child: Stack(
                     children: [
                       Positioned(
-                        left: 12,
-                        right: 12,
-                        bottom: 26,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
                         child: AltBant(
+                          altDolgu: 72 / oran,
                           rotamAc: () {},
                           rotamSayisi: 0,
                           konumAc: () {},

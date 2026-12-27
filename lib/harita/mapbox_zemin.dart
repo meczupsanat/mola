@@ -31,6 +31,7 @@ class MapboxZemin extends StatefulWidget {
     this.altinBinalar = const [],
     this.saat = DateTime.now,
     this.gorunum,
+    this.logoPayi = 0,
   });
 
   final MapboxKamera kamera;
@@ -56,6 +57,14 @@ class MapboxZemin extends StatefulWidget {
 
   /// Görünüm ayarı; verilmezse menüdeki ortak ayar.
   final HaritaGorunumuAyari? gorunum;
+
+  /// Mapbox logosunun ekranın altından uzaklığı (dp). Alt bant görünürken
+  /// logo bandın hemen üstünde durur; Mapbox logonun haritada görünmesini
+  /// şart koşuyor.
+  /// Mapbox'ın (i) düğmesi de aynı yükseklikte, sağ köşede durur. Bu
+  /// düğme kaynak bilgisiyle birlikte veri paylaşımını kapatma ayarını da
+  /// açtığı için gizlenmez ve kendi düğmemizle değiştirilmez.
+  final double logoPayi;
 
   @override
   State<MapboxZemin> createState() => _MapboxZeminState();
@@ -237,9 +246,35 @@ class _MapboxZeminState extends State<MapboxZemin> {
     super.dispose();
   }
 
+  /// Logo solda, (i) sağda; ikisi de alt bandın hemen üstünde.
+  void _susleriYerlestir(mb.MapboxMap h) {
+    unawaited(
+      h.logo.updateSettings(
+        mb.LogoSettings(
+          position: mb.OrnamentPosition.BOTTOM_LEFT,
+          marginLeft: 14,
+          marginBottom: widget.logoPayi,
+        ),
+      ),
+    );
+    unawaited(
+      h.attribution.updateSettings(
+        mb.AttributionSettings(
+          position: mb.OrnamentPosition.BOTTOM_RIGHT,
+          marginRight: 14,
+          marginBottom: widget.logoPayi,
+        ),
+      ),
+    );
+  }
+
   @override
   void didUpdateWidget(MapboxZemin eski) {
     super.didUpdateWidget(eski);
+    final h = _harita;
+    if (h != null && eski.logoPayi != widget.logoPayi) {
+      _susleriYerlestir(h);
+    }
     if (eski.gorunum != widget.gorunum) {
       (eski.gorunum ?? haritaGorunumuAyari).removeListener(_gorunumDegisti);
       _gorunum.addListener(_gorunumDegisti);
@@ -279,6 +314,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     // Ölçek çubuğu ve pusula sade dursun; logo ve atıf Mapbox'ın şartı.
     unawaited(h.scaleBar.updateSettings(mb.ScaleBarSettings(enabled: false)));
     unawaited(h.compass.updateSettings(mb.CompassSettings(marginTop: 150)));
+    _susleriYerlestir(h);
     h.addInteraction(
       mb.TapInteraction(mb.FeaturesetDescriptor(layerId: _pinKatmani), (
         ozellik,

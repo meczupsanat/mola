@@ -5,9 +5,10 @@ import '../tema.dart';
 
 /// Haritanın altındaki dalga biçimli bant: solda Rotam, ortada yükselen
 /// yerde Şehrin nabzı, sağda Konumum (Müslüm, 27 Aralık 2026: "banner bir
-/// dalga gibi olur, dalganın yüksek yeri şehrin nabzı olur"). Mapbox'ın
-/// logosu ve atfı görünsün diye bant ekranın dibine değil, biraz üstüne
-/// oturur.
+/// dalga gibi olur, dalganın yüksek yeri şehrin nabzı olur"). Bant
+/// ekranın dibine oturur ve telefonun alt çubuğunun arkasına uzanır, arada
+/// boşluk kalmaz ("hiç boşluk kalmasına gerek yok"). Mapbox'ın logosu ve
+/// (i) düğmesi bandın hemen üstünde durur.
 class AltBant extends StatelessWidget {
   const AltBant({
     super.key,
@@ -19,6 +20,7 @@ class AltBant extends StatelessWidget {
     required this.konumVurgulu,
     this.kure,
     this.kureCapi = 62,
+    this.altDolgu = 0,
   });
 
   final VoidCallback rotamAc;
@@ -34,6 +36,9 @@ class AltBant extends StatelessWidget {
   final Widget? kure;
   final double kureCapi;
 
+  /// Telefonun alt çubuğu kadar boşluk: bant onun arkasına da uzanır.
+  final double altDolgu;
+
   static const double yukseklik = 62;
 
   @override
@@ -41,7 +46,7 @@ class AltBant extends StatelessWidget {
     final tumsek = kure == null ? 0.0 : kureCapi * 0.42;
     return SizedBox(
       key: const ValueKey('alt-bant'),
-      height: yukseklik + tumsek,
+      height: yukseklik + tumsek + altDolgu,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -56,7 +61,7 @@ class AltBant extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            bottom: 0,
+            bottom: altDolgu,
             height: yukseklik,
             child: Row(
               children: [
@@ -159,11 +164,14 @@ class _DalgaPainter extends CustomPainter {
     final ust = tumsek;
     final orta = s.width / 2;
     final yari = genislik / 2;
-    final yol = Path()..moveTo(0, ust + kose);
-    yol.quadraticBezierTo(0, ust, kose, ust);
+    // Üst kenar: köşeler yuvarlak, ortada küre için yükselen dalga.
+    final kenar = Path()..moveTo(0, s.height);
+    kenar
+      ..lineTo(0, ust + kose)
+      ..quadraticBezierTo(0, ust, kose, ust);
     if (tumsek > 0) {
       final bas = orta - yari - 24;
-      yol
+      kenar
         ..lineTo(bas, ust)
         ..cubicTo(bas + 22, ust, orta - yari * 0.7, 0, orta, 0)
         ..cubicTo(
@@ -175,14 +183,11 @@ class _DalgaPainter extends CustomPainter {
           ust,
         );
     }
-    yol
+    kenar
       ..lineTo(s.width - kose, ust)
       ..quadraticBezierTo(s.width, ust, s.width, ust + kose)
-      ..lineTo(s.width, s.height - kose)
-      ..quadraticBezierTo(s.width, s.height, s.width - kose, s.height)
-      ..lineTo(kose, s.height)
-      ..quadraticBezierTo(0, s.height, 0, s.height - kose)
-      ..close();
+      ..lineTo(s.width, s.height);
+    final yol = Path.from(kenar)..close();
     c.drawShadow(yol, Colors.black, 8, false);
     c.drawPath(
       yol,
@@ -197,7 +202,7 @@ class _DalgaPainter extends CustomPainter {
         ).createShader(Offset.zero & s),
     );
     c.drawPath(
-      yol,
+      kenar,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2

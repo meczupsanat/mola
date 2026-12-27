@@ -3539,6 +3539,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           sis: _kesif.sisGeoJson(),
         ),
         gorunumler: gorunumler,
+        logoPayi: _bantGorunur
+            ? MediaQuery.viewPaddingOf(context).bottom + AltBant.yukseklik + 6
+            : MediaQuery.viewPaddingOf(context).bottom + 6,
         altinBinalar: [
           for (final y in gorunenler)
             AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
@@ -4325,10 +4328,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           ),
           if (_bantGorunur)
             Positioned(
-              left: 12,
-              right: 12,
-              bottom: 26 + alt,
+              left: 0,
+              right: 0,
+              bottom: 0,
               child: AltBant(
+                altDolgu: alt,
                 rotamAc: _rotamiGoster,
                 rotamSayisi: widget.listelerim.rotam.length,
                 konumAc: _konumumaDon,
@@ -4355,7 +4359,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             left: 12,
             right: 12,
             bottom: _bantGorunur
-                ? 26 + alt + AltBant.yukseklik + kureAyari.cap * 0.42 + 8
+                ? alt + AltBant.yukseklik + kureAyari.cap * 0.42 + 8
                 : 20 + alt,
             child: Column(
               mainAxisSize: MainAxisSize.min,
