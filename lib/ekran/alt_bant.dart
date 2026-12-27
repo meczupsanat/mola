@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -86,6 +87,12 @@ class AltBant extends StatelessWidget {
                         bicim == BantBicimi.sifirdan
                   ? 0.36
                   : 0.55);
+    final boya = _DalgaPainter(
+      bicim: bicim,
+      tumsek: tumsek,
+      altDolgu: altDolgu,
+      genislik: kure == null ? 0 : kureCapi + 56,
+    );
     return SizedBox(
       key: const ValueKey('alt-bant'),
       height: _yukseklik + tumsek + altDolgu,
@@ -93,12 +100,11 @@ class AltBant extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(
-            child: CustomPaint(
-              painter: _DalgaPainter(
-                bicim: bicim,
-                tumsek: tumsek,
-                altDolgu: altDolgu,
-                genislik: kure == null ? 0 : kureCapi + 56,
+            child: ClipPath(
+              clipper: _BantKirpici(boya),
+              child: BackdropFilter(
+                filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                child: CustomPaint(painter: boya),
               ),
             ),
           ),
@@ -393,8 +399,8 @@ class _DalgaPainter extends CustomPainter {
     return yol;
   }
 
-  @override
-  void paint(Canvas c, Size s) {
+  /// Bandın üst kenarı (alt kenar açık); dolgu, çizgi ve kırpma bunu kullanır.
+  Path kenarYolu(Size s) {
     final ust = tumsek;
     final orta = s.width / 2;
     final yari = genislik / 2;
@@ -454,8 +460,15 @@ class _DalgaPainter extends CustomPainter {
           _ => _alternatif(s),
         }, Offset.zero);
     }
+    return kenar;
+  }
+
+  @override
+  void paint(Canvas c, Size s) {
+    final kenar = kenarYolu(s);
     final yol = Path.from(kenar)..close();
-    c.drawShadow(yol, Colors.black, 8, false);
+    // Bant yarı saydam: arkasındaki harita bulanık görünür (Müslüm:
+    // "bannerı transparan yap"). Bulanıklığı bandın kendisi verir.
     c.drawPath(
       yol,
       Paint()
@@ -463,8 +476,8 @@ class _DalgaPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            MolaRenk.yuzey.withValues(alpha: 0.94),
-            MolaRenk.zemin.withValues(alpha: 0.97),
+            MolaRenk.yuzey.withValues(alpha: 0.55),
+            MolaRenk.zemin.withValues(alpha: 0.7),
           ],
         ).createShader(Offset.zero & s),
     );
@@ -489,4 +502,16 @@ class _DalgaPainter extends CustomPainter {
       e.genislik != genislik ||
       e.bicim != bicim ||
       e.altDolgu != altDolgu;
+}
+
+/// Bulanıklık yalnız bandın içinde kalsın diye bandın biçimiyle kırpar.
+class _BantKirpici extends CustomClipper<Path> {
+  _BantKirpici(this.boya);
+  final _DalgaPainter boya;
+
+  @override
+  Path getClip(Size size) => Path.from(boya.kenarYolu(size))..close();
+
+  @override
+  bool shouldReclip(_BantKirpici eski) => boya.shouldRepaint(eski.boya);
 }
