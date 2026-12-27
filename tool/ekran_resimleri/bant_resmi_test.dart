@@ -35,8 +35,17 @@ void main() {
   // 412 dp genişlik, 540 piksel: Müslüm'ün ekran resmiyle aynı ölçek.
   const oran = 540 / 412;
   const k = BantBicimi.koseAlcak;
-  for (final (ad, gorunum, buyuk, canli, bicim, kalin, yuzey) in [
-    ('fener', KureGorunumu.fener, false, false, k, false, BantYuzeyi.saydam),
+  for (final (ad, gorunum, buyuk, canli, bicim, kalin, yuzey, kucuk) in [
+    (
+      'fener',
+      KureGorunumu.fener,
+      false,
+      false,
+      k,
+      false,
+      BantYuzeyi.saydam,
+      false,
+    ),
     (
       'fener_yeni',
       KureGorunumu.fener,
@@ -45,6 +54,7 @@ void main() {
       k,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'fener_buyuk',
@@ -54,9 +64,19 @@ void main() {
       k,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
-    ('inci', KureGorunumu.inci, false, false, k, false, BantYuzeyi.saydam),
-    ('cam', KureGorunumu.cam, false, false, k, false, BantYuzeyi.saydam),
+    (
+      'inci',
+      KureGorunumu.inci,
+      false,
+      false,
+      k,
+      false,
+      BantYuzeyi.saydam,
+      false,
+    ),
+    ('cam', KureGorunumu.cam, false, false, k, false, BantYuzeyi.saydam, false),
     (
       'cam_desenli',
       KureGorunumu.cam,
@@ -65,6 +85,17 @@ void main() {
       k,
       false,
       BantYuzeyi.desenli,
+      false,
+    ),
+    (
+      'cam_desenli_kucuk',
+      KureGorunumu.cam,
+      false,
+      false,
+      k,
+      false,
+      BantYuzeyi.desenli,
+      true,
     ),
     (
       'cam_saydam_desenli',
@@ -74,6 +105,7 @@ void main() {
       k,
       false,
       BantYuzeyi.saydamDesenli,
+      false,
     ),
     (
       'cemberli',
@@ -83,6 +115,7 @@ void main() {
       BantBicimi.cemberli,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'kenara',
@@ -92,6 +125,7 @@ void main() {
       BantBicimi.kenaraDayali,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'sifirdan',
@@ -101,6 +135,7 @@ void main() {
       BantBicimi.sifirdan,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'sifirdan_kalin',
@@ -110,6 +145,7 @@ void main() {
       BantBicimi.sifirdan,
       true,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'serbest',
@@ -119,6 +155,7 @@ void main() {
       BantBicimi.serbest,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'tepe',
@@ -128,6 +165,7 @@ void main() {
       BantBicimi.tepe,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
     (
       'damla',
@@ -137,13 +175,14 @@ void main() {
       BantBicimi.damla,
       false,
       BantYuzeyi.saydam,
+      false,
     ),
   ]) {
     testWidgets('bant $ad', (t) async {
       t.view.physicalSize = const Size(540, 260 * oran);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final cap = kalin ? 62.0 : (buyuk ? 68.0 : 56.0);
+      final cap = kalin ? 62.0 : (kucuk ? 48.0 : (buyuk ? 68.0 : 56.0));
       await t.pumpWidget(
         MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -169,6 +208,7 @@ void main() {
                           bicim: bicim,
                           kalin: kalin,
                           yuzey: yuzey,
+                          kucuk: kucuk,
                           rotamAc: () {},
                           rotamSayisi: 0,
                           konumAc: () {},

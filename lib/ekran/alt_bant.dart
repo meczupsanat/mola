@@ -45,6 +45,7 @@ class AltBant extends StatelessWidget {
     this.bicim = BantBicimi.koseAlcak,
     this.kalin = false,
     this.yuzey = BantYuzeyi.saydam,
+    this.kucuk = false,
   });
 
   final VoidCallback rotamAc;
@@ -72,7 +73,13 @@ class AltBant extends StatelessWidget {
   /// Bandın yüzeyi.
   final BantYuzeyi yuzey;
 
-  double get _yukseklik => kalin
+  /// Küçük bant: aynı biçim, orantılı olarak daha az yer kaplar (Müslüm:
+  /// "daha az yer kaplamasını sağlayabilirsek eğer yapısını bozmadan").
+  final bool kucuk;
+
+  double get _yukseklik => kucuk
+      ? 42
+      : kalin
       ? 62
       : bicim == BantBicimi.cemberli
       ? 40
@@ -145,6 +152,7 @@ class AltBant extends StatelessWidget {
                   child: _BantDugmesi(
                     kalin: kalin,
                     dibe: _cemberli,
+                    kucuk: kucuk,
                     anahtar: ValueKey(rotamSayisi > 0 ? 'rotam' : 'bant-rotam'),
                     ikon: Icons.route,
                     renk: MolaRenk.altin,
@@ -159,6 +167,7 @@ class AltBant extends StatelessWidget {
                   child: _BantDugmesi(
                     kalin: kalin,
                     dibe: _cemberli,
+                    kucuk: kucuk,
                     anahtar: const ValueKey('bant-konum'),
                     ikon: konumIkonu,
                     renk: konumVurgulu ? MolaRenk.altin : MolaRenk.zumrut,
@@ -196,6 +205,7 @@ class AltBant extends StatelessWidget {
 
 class _BantDugmesi extends StatelessWidget {
   const _BantDugmesi({
+    this.kucuk = false,
     this.kalin = false,
     this.dibe = false,
     required this.anahtar,
@@ -217,6 +227,9 @@ class _BantDugmesi extends StatelessWidget {
   /// Yazı telefonun alt çubuğuna değecek kadar aşağıda.
   final bool dibe;
 
+  /// Küçük bantta simge ve yazı da küçük.
+  final bool kucuk;
+
   @override
   Widget build(BuildContext context) {
     final dugme = InkWell(
@@ -231,14 +244,14 @@ class _BantDugmesi extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(ikon, color: renk, size: kalin ? 24 : 20),
+              Icon(ikon, color: renk, size: kalin ? 24 : (kucuk ? 18 : 20)),
               SizedBox(height: kalin ? 2 : 1),
               Text(
                 yazi,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: kalin ? 12 : 11,
+                  fontSize: kalin ? 12 : (kucuk ? 10 : 11),
                   fontWeight: FontWeight.w600,
                   color: MolaRenk.metin,
                 ),
