@@ -408,7 +408,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   LatLng? get _konum => _konumKontrol.konum;
   double _yaricap = 500;
-  Kategori _kategori = Kategori.tumu;
+
+  /// Seçili filtreler; boşsa Tümü. Birden fazla seçilebilir (Müslüm,
+  /// 27 Aralık 2026: "Müze + yeme içme").
+  Set<Kategori> _kategoriler = {};
+
+  Set<MekanTuru> get _seciliTurler => {for (final k in _kategoriler) ?k.tur};
+
+  Kategori? get _tekKategori =>
+      _kategoriler.length == 1 ? _kategoriler.first : null;
+
+  Set<HizmetTuru> get _seciliHizmetler => {
+    for (final k in _kategoriler) ?k.hizmet,
+  };
 
   /// Hedefe giden yol; servis yoksa ya da bulunamazsa boş (düz çizgi).
 
@@ -527,12 +539,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   List<Mekan> get _suzulenler {
     final aranan = aramaBicimi(_arama.text);
-    final tur = _kategori.tur;
-    // Ulaşım, şarj ya da tuvalet seçiliyken kültür yerleri gizlenir.
-    if (_kategori.hizmet != null) return const [];
+    final turler = _seciliTurler;
+    // Yalnız ulaşım, şarj ya da tuvalet seçiliyse kültür yerleri gizlenir.
+    if (_kategoriler.isNotEmpty && turler.isEmpty) return const [];
     return _istenenler
         .where((m) => !_uzaktan || _aramaVar || _bolge.iceriyorMu(m.konum))
-        .where((m) => tur == null || m.tur == tur)
+        .where((m) => turler.isEmpty || turler.contains(m.tur))
         .where((m) => aranan.isEmpty || aramaBicimi(m.ad).contains(aranan))
         .toList();
   }
@@ -1333,11 +1345,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       merkez: merkez,
       // Çit 50 metre olsa da en yakın tuvalet ya da durak bulunabilsin.
       // Şarj noktaları seyrek: şarj seçilince şehrin hepsi görünür.
-      yaricapMetre: _kategori.hizmet == HizmetTuru.sarj
+      yaricapMetre: _seciliHizmetler.contains(HizmetTuru.sarj)
           ? 60000
           : math.max(_etkinYaricap ?? 5000, 2000),
       yakinlik: _yakinlik,
-      secili: _kategori.hizmet,
+      secili: _seciliHizmetler,
       rota: _rota.hedef == null ? const [] : rotaCizgisi,
       metre: metreArasi,
     );
@@ -2534,54 +2546,83 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _filtreyiGoster() {
     molaPaneliAc<void>(
       context,
-      builder: (ctx) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-          child: Column(
-            key: const ValueKey('filtre-sayfasi'),
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                dil('Ne görmek istersin?', 'What would you like to see?'),
-                style: Theme.of(ctx).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, yenile) {
+          void degistir(Set<Kategori> yeni) {
+            setState(() => _kategoriler = yeni);
+            yenile(() {});
+          }
+
+          Widget? avatar(Kategori k) => k.hizmet != null
+              ? Icon(
+                  hizmetIkonu(k.hizmet!),
+                  size: 16,
+                  color: hizmetRengi(k.hizmet!),
+                )
+              : k.tur == null
+              ? null
+              : Icon(turIkonu(k.tur!), size: 16, color: turRengi(k.tur!));
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              child: Column(
+                key: const ValueKey('filtre-sayfasi'),
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final k in Kategori.values)
-                    // Verisi olmayan hizmet çipi gösterilmez (ör. şarj).
-                    if (k.hizmet == null ||
-                        widget.hizmetler.any((h) => h.tur == k.hizmet))
-                      ChoiceChip(
-                        key: ValueKey('kategori-${k.name}'),
-                        avatar: k.hizmet != null
-                            ? Icon(
-                                hizmetIkonu(k.hizmet!),
-                                size: 16,
-                                color: hizmetRengi(k.hizmet!),
-                              )
-                            : k.tur == null
-                            ? null
-                            : Icon(
-                                turIkonu(k.tur!),
-                                size: 16,
-                                color: turRengi(k.tur!),
-                              ),
-                        label: Text(k.etiket),
-                        selected: _kategori == k,
-                        onSelected: (_) {
-                          setState(() => _kategori = k);
-                          Navigator.of(ctx).pop();
-                        },
-                      ),
+                  Text(
+                    dil('Ne görmek istersin?', 'What would you like to see?'),
+                    style: Theme.of(ctx).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    dil(
+                      'Birden fazla seçebilirsin.',
+                      'You can pick more than one.',
+                    ),
+                    style: TextStyle(color: MolaRenk.metinIkincil),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final k in Kategori.values)
+                        // Verisi olmayan hizmet çipi gösterilmez (ör. şarj).
+                        if (k.hizmet == null ||
+                            widget.hizmetler.any((h) => h.tur == k.hizmet))
+                          FilterChip(
+                            key: ValueKey('kategori-${k.name}'),
+                            avatar: avatar(k),
+                            showCheckmark: false,
+                            label: Text(k.etiket),
+                            selected: k == Kategori.tumu
+                                ? _kategoriler.isEmpty
+                                : _kategoriler.contains(k),
+                            onSelected: (_) {
+                              if (k == Kategori.tumu) {
+                                degistir({});
+                              } else if (_kategoriler.contains(k)) {
+                                degistir({..._kategoriler}..remove(k));
+                              } else {
+                                degistir({..._kategoriler, k});
+                              }
+                            },
+                          ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    key: const ValueKey('filtre-tamam'),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: Text(dil('Göster', 'Show')),
+                  ),
                 ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -4090,20 +4131,22 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       ),
                       _Hap(
                         anahtar: const ValueKey('filtre'),
-                        ikon: _kategori.hizmet != null
-                            ? hizmetIkonu(_kategori.hizmet!)
-                            : _kategori.tur == null
-                            ? Icons.tune
-                            : turIkonu(_kategori.tur!),
-                        ikonRengi: _kategori.hizmet != null
-                            ? hizmetRengi(_kategori.hizmet!)
-                            : _kategori.tur == null
-                            ? MolaRenk.altin
-                            : turRengi(_kategori.tur!),
-                        yazi: _kategori == Kategori.tumu
-                            ? dil('Filtre', 'Filter')
-                            : _kategori.etiket,
-                        secili: _kategori != Kategori.tumu,
+                        ikon: _tekKategori?.hizmet != null
+                            ? hizmetIkonu(_tekKategori!.hizmet!)
+                            : _tekKategori?.tur != null
+                            ? turIkonu(_tekKategori!.tur!)
+                            : Icons.tune,
+                        ikonRengi: _tekKategori?.hizmet != null
+                            ? hizmetRengi(_tekKategori!.hizmet!)
+                            : _tekKategori?.tur != null
+                            ? turRengi(_tekKategori!.tur!)
+                            : MolaRenk.altin,
+                        yazi: switch (_kategoriler.length) {
+                          0 => dil('Filtre', 'Filter'),
+                          1 => _kategoriler.first.etiket,
+                          final n => dil('$n filtre', '$n filters'),
+                        },
+                        secili: _kategoriler.isNotEmpty,
                         acilir: true,
                         onTap: _filtreyiGoster,
                       ),

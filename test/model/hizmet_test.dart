@@ -32,7 +32,7 @@ const _otogar = HizmetNoktasi(
 
 List<HizmetNoktasi> _gor({
   double yakinlik = 16,
-  HizmetTuru? secili,
+  Set<HizmetTuru> secili = const {},
   List<LatLng> rota = const [],
 }) => gorunenHizmetler(
   const [_tuvalet, _uzakTuvalet, _otogar],
@@ -59,8 +59,36 @@ void main() {
     expect(ids, isNot(contains('t2')));
   });
 
+  test('Tümü seçiliyken şarj noktaları uzaktan bakınca da görünür', () {
+    const sarj = HizmetNoktasi(
+      id: 's1',
+      tur: HizmetTuru.sarj,
+      alt: 'sarj',
+      ad: 'Şarj',
+      konum: LatLng(41.0085, 28.9800),
+    );
+    final ids = gorunenHizmetler(
+      const [sarj, _otogar],
+      merkez: _merkez,
+      yaricapMetre: 1000,
+      yakinlik: 12,
+      metre: metreArasi,
+    ).map((h) => h.id);
+    expect(ids, ['s1']);
+  });
+
+  test('birden fazla hizmet seçilebilir', () {
+    expect(
+      _gor(
+        yakinlik: 12,
+        secili: {HizmetTuru.tuvalet, HizmetTuru.ulasim},
+      ).map((h) => h.id),
+      containsAll(['t1', 'o1']),
+    );
+  });
+
   test('Tuvalet çipi seçilince yalnız çevredeki tuvaletler görünür', () {
-    expect(_gor(yakinlik: 12, secili: HizmetTuru.tuvalet).map((h) => h.id), [
+    expect(_gor(yakinlik: 12, secili: {HizmetTuru.tuvalet}).map((h) => h.id), [
       't1',
     ]);
   });

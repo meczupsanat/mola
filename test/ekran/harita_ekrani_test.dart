@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/main.dart';
+import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/servis/mesafe.dart';
 import 'package:mola/servis/yol_servisi.dart';
@@ -137,7 +138,42 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(son);
     await tester.pumpAndSettle();
+    // Birden fazla seçilebilir; pencere Göster'le kapanır.
+    expect(find.byKey(const ValueKey('filtre-sayfasi')), findsOneWidget);
+    final tamam = find.byKey(const ValueKey('filtre-tamam'));
+    await tester.ensureVisible(tamam);
+    await tester.pumpAndSettle();
+    await tester.tap(tamam);
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('filtre-sayfasi')), findsNothing);
+  });
+
+  testWidgets('filtrede Müze ve Yeme içme birlikte seçilebilir', (
+    tester,
+  ) async {
+    await ac(tester, null);
+    await tester.tap(find.byKey(const ValueKey('filtre')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kategori-muze')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kategori-mola')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('filtre-tamam')));
+    await tester.pumpAndSettle();
+    expect(find.text('2 filtre'), findsOneWidget);
+    final turler = {
+      for (final p in tester.widgetList<MolaPini>(find.byType(MolaPini))) p.tur,
+    };
+    expect(turler, isNotEmpty);
+    expect(turler.difference({MekanTuru.muze, MekanTuru.molaNoktasi}), isEmpty);
+    // Tümü seçimi sıfırlar.
+    await tester.tap(find.byKey(const ValueKey('filtre')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kategori-tumu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('filtre-tamam')));
+    await tester.pumpAndSettle();
+    expect(find.text('Filtre'), findsOneWidget);
   });
 
   testWidgets('pine dokununca panel açılır; Kapat paneli kapatır', (

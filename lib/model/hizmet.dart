@@ -131,7 +131,7 @@ List<HizmetNoktasi> gorunenHizmetler(
   required LatLng merkez,
   required double yaricapMetre,
   required double yakinlik,
-  HizmetTuru? secili,
+  Set<HizmetTuru> secili = const {},
   List<LatLng> rota = const [],
   double rotaEsigi = 150,
   required double Function(LatLng, LatLng) metre,
@@ -145,14 +145,17 @@ List<HizmetNoktasi> gorunenHizmetler(
 
   return [
     for (final h in tum)
-      if (secili != null)
-        if (h.tur == secili && metre(merkez, h.konum) <= yaricapMetre)
+      if (secili.isNotEmpty)
+        if (secili.contains(h.tur) && metre(merkez, h.konum) <= yaricapMetre)
           h
         else
           ...[]
       else if (h.tur == HizmetTuru.tuvalet)
         if (rota.isNotEmpty && rotaYakini(h.konum)) h else ...[]
-      else if (yakinlik >= 15 && metre(merkez, h.konum) <= yaricapMetre)
+      // Tümü seçiliyken şarj noktaları her yakınlıkta görünür (seyrekler);
+      // ulaşım yalnız yakından bakınca.
+      else if ((h.tur == HizmetTuru.sarj || yakinlik >= 15) &&
+          metre(merkez, h.konum) <= yaricapMetre)
         h,
   ];
 }

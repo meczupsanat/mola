@@ -62,6 +62,8 @@ void main() {
       await tester.ensureVisible(cip);
       await tester.tap(cip);
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('filtre-tamam')));
+      await tester.pumpAndSettle();
       final isaretler = find.byWidgetPredicate(
         (w) =>
             w.key is ValueKey<String> &&
