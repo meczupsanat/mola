@@ -78,7 +78,7 @@ class AltBant extends StatelessWidget {
   final bool kucuk;
 
   double get _yukseklik => kucuk
-      ? 42
+      ? 38
       : kalin
       ? 62
       : bicim == BantBicimi.cemberli
@@ -144,7 +144,10 @@ class AltBant extends StatelessWidget {
             height: _yukseklik,
             child: Row(
               // Çemberli biçimde yazılar telefonun alt çubuğuna yakın durur.
-              crossAxisAlignment: _cemberli
+              // Küçük bantta yazılar telefonun çubuğuna yaslanır (Müslüm:
+              // "tlf un kendi banner ile bizim yazı ve ikonlar arasında biraz
+              // boşluk var o boşluk olmasa biraz avantaj sağlarız").
+              crossAxisAlignment: _cemberli || kucuk
                   ? CrossAxisAlignment.end
                   : CrossAxisAlignment.center,
               children: [
@@ -240,7 +243,9 @@ class _BantDugmesi extends StatelessWidget {
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.15,
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: kalin ? 4 : (dibe ? 1 : 2)),
+          padding: kucuk
+              ? const EdgeInsets.only(bottom: 1)
+              : EdgeInsets.symmetric(vertical: kalin ? 4 : (dibe ? 1 : 2)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
