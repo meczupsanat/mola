@@ -11,7 +11,7 @@ import '../tema.dart';
 /// (i) düğmesi bandın hemen üstünde durur.
 /// Bandın üst kenarının biçimi. [koseAlcak] Müslüm'ün 27 Aralık'ta
 /// gördüğü son hâl; ötekiler ona alternatif denemeler.
-enum BantBicimi { koseAlcak, sifirdan, serbest, tepe, damla }
+enum BantBicimi { koseAlcak, kenaraDayali, sifirdan, serbest, tepe, damla }
 
 class AltBant extends StatelessWidget {
   const AltBant({
@@ -63,6 +63,7 @@ class AltBant extends StatelessWidget {
               (kalin
                   ? 0.42
                   : bicim == BantBicimi.koseAlcak ||
+                        bicim == BantBicimi.kenaraDayali ||
                         bicim == BantBicimi.sifirdan
                   ? 0.36
                   : 0.55);
@@ -312,7 +313,10 @@ class _DalgaPainter extends CustomPainter {
     // Üst kenar köşelerde en alçakta; oradan ortadaki küreye doğru tek bir
     // yumuşak eğriyle yükselir (Müslüm: "köşeler aşağıda olsun").
     final w = s.width;
-    const koseYari = 14.0;
+    // Kenara dayalı yedekte köşe yuvarlanmaz: bant ekranın kenarına tam
+    // dayanır, arada boşluk kalmaz (Müslüm: "ekranın köşeleri ile bannerın
+    // köşesi arasında boşluk olmasın").
+    final koseYari = bicim == BantBicimi.kenaraDayali ? 0.0 : 14.0;
     final altY = tumsek > 0 ? ust + 6 : ust; // köşelerde üst kenar
     final kenar = Path()..moveTo(0, s.height);
     kenar
@@ -351,7 +355,9 @@ class _DalgaPainter extends CustomPainter {
     kenar
       ..quadraticBezierTo(w, altY, w, altY + koseYari)
       ..lineTo(w, s.height);
-    if (bicim != BantBicimi.koseAlcak && tumsek > 0) {
+    if (bicim != BantBicimi.koseAlcak &&
+        bicim != BantBicimi.kenaraDayali &&
+        tumsek > 0) {
       kenar
         ..reset()
         ..addPath(
