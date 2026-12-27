@@ -372,6 +372,9 @@ final List<Mekan> tarihiYarimadaMekanlari = [
         'mimar Alexandre Vallaury\'nin eserlerindendir. Koleksiyonunda Büyük '
         'İskender heykeli ve Ağlayan Kadınlar Lahdi gibi eserler bulunur.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
+    ucret:
+        'T.C. vatandaşına 200 TL, yabancıya 15 €; 8-18 yaş ve 65 yaş üstü '
+        'vatandaşa ücretsiz. (turkishmuseums.com, Aralık 2026)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,

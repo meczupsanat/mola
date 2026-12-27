@@ -547,6 +547,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'arkeoloji-muzeleri': MekanCevirisi(
     ozet: 'The museum founded as the Imperial Museum, home of the Sarcophagus of the Mourning Women.',
     hikaye: 'The museum was founded in the Ottoman period as the Müze-i Hümayun (Imperial Museum); its building is one of the works of the architect Alexandre Vallaury. Its collection includes works such as a statue of Alexander the Great and the Sarcophagus of the Mourning Women.',
+    ucret: '200 TL for Turkish citizens, €15 for foreign visitors; free for citizens aged 8-18 and over 65. (turkishmuseums.com, December 2026)',
   ),
   'turk-islam-eserleri-muzesi': MekanCevirisi(
     ozet: 'A museum of more than 40,000 works in Pargalı İbrahim Pasha\'s palace of 1524.',
