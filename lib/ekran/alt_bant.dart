@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 
 /// Haritanın altındaki dalga biçimli bant: solda Rotam, ortada yükselen
 /// yerde Şehrin nabzı, sağda Konumum (Müslüm, 27 Aralık 2026: "banner bir
@@ -24,6 +25,11 @@ enum BantBicimi {
   damla,
 }
 
+/// Bandın yüzeyi. [saydam]: arkasındaki harita bulanık görünür.
+/// [desenli]: sayfalardaki gibi koyu, ince altın yıldız desenli.
+/// [saydamDesenli]: ikisi birden.
+enum BantYuzeyi { saydam, desenli, saydamDesenli }
+
 class AltBant extends StatelessWidget {
   const AltBant({
     super.key,
@@ -38,6 +44,7 @@ class AltBant extends StatelessWidget {
     this.altDolgu = 0,
     this.bicim = BantBicimi.koseAlcak,
     this.kalin = false,
+    this.yuzey = BantYuzeyi.saydam,
   });
 
   final VoidCallback rotamAc;
@@ -61,6 +68,9 @@ class AltBant extends StatelessWidget {
 
   /// Kalın bant: önceki boy (62 dp), büyük simge ve yazı. Deneme için.
   final bool kalin;
+
+  /// Bandın yüzeyi.
+  final BantYuzeyi yuzey;
 
   double get _yukseklik => kalin
       ? 62
@@ -87,7 +97,10 @@ class AltBant extends StatelessWidget {
                         bicim == BantBicimi.sifirdan
                   ? 0.36
                   : 0.55);
+    final saydam = yuzey != BantYuzeyi.desenli;
+    final desen = yuzey != BantYuzeyi.saydam;
     final boya = _DalgaPainter(
+      saydam: saydam,
       bicim: bicim,
       tumsek: tumsek,
       altDolgu: altDolgu,
@@ -102,9 +115,18 @@ class AltBant extends StatelessWidget {
           Positioned.fill(
             child: ClipPath(
               clipper: _BantKirpici(boya),
-              child: BackdropFilter(
-                filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                child: CustomPaint(painter: boya),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (saydam)
+                    BackdropFilter(
+                      filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                      child: CustomPaint(painter: boya),
+                    )
+                  else
+                    CustomPaint(painter: boya),
+                  if (desen) const GirihDeseni(aralik: 40, saydamlik: 0.16),
+                ],
               ),
             ),
           ),
@@ -234,6 +256,7 @@ class _BantDugmesi extends StatelessWidget {
 /// üst kenarında bakırdan altına ince bir çizgi.
 class _DalgaPainter extends CustomPainter {
   _DalgaPainter({
+    this.saydam = true,
     required this.tumsek,
     required this.genislik,
     this.bicim = BantBicimi.koseAlcak,
@@ -241,6 +264,9 @@ class _DalgaPainter extends CustomPainter {
   });
 
   final double altDolgu;
+
+  /// Yarı saydam mı, sayfalardaki gibi koyu mu.
+  final bool saydam;
 
   final BantBicimi bicim;
 
@@ -476,8 +502,8 @@ class _DalgaPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            MolaRenk.yuzey.withValues(alpha: 0.55),
-            MolaRenk.zemin.withValues(alpha: 0.7),
+            MolaRenk.yuzey.withValues(alpha: saydam ? 0.55 : 0.96),
+            MolaRenk.zemin.withValues(alpha: saydam ? 0.7 : 0.98),
           ],
         ).createShader(Offset.zero & s),
     );
@@ -501,7 +527,8 @@ class _DalgaPainter extends CustomPainter {
       e.tumsek != tumsek ||
       e.genislik != genislik ||
       e.bicim != bicim ||
-      e.altDolgu != altDolgu;
+      e.altDolgu != altDolgu ||
+      e.saydam != saydam;
 }
 
 /// Bulanıklık yalnız bandın içinde kalsın diye bandın biçimiyle kırpar.
