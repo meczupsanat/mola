@@ -7,9 +7,9 @@ import '../dil.dart';
 import '../tema.dart';
 
 /// Ana ekranın altındaki Şehrin nabzı küresi: koyu kürenin içinde renkli,
-/// yarı saydam şeritler birbirine dolanır. Yakında yeni not varken kalp
-/// gibi atar: önce derine çekilir, sonra iki vuruşla öne gelir. Sessizken
-/// durur. Telefonda "hareketi azalt" açıksa hiç kıpırdamaz.
+/// yarı saydam şeritler her zaman yavaşça dönüp birbirine dolanır. Yakında
+/// yeni not varken ayrıca kalp gibi atar: önce derine çekilir, sonra iki
+/// vuruşla öne gelir. Telefonda "hareketi azalt" açıksa hiç kıpırdamaz.
 class SehrinNabziKuresi extends StatefulWidget {
   const SehrinNabziKuresi({
     super.key,
@@ -21,6 +21,10 @@ class SehrinNabziKuresi extends StatefulWidget {
   final bool canli;
   final VoidCallback onTap;
   final double cap;
+
+  /// Testlerde küre durur; sürekli dönen küre ekranın yerleşmesini bekleyen
+  /// testleri bitmez kılar. Testte canlıyken yine atar.
+  static bool sessizDonus = true;
 
   @override
   State<SehrinNabziKuresi> createState() => _SehrinNabziKuresiState();
@@ -34,7 +38,9 @@ class _SehrinNabziKuresiState extends State<SehrinNabziKuresi>
     duration: const Duration(milliseconds: 9600),
   );
 
-  bool get _oynasin => widget.canli && !MediaQuery.disableAnimationsOf(context);
+  bool get _oynasin =>
+      !MediaQuery.disableAnimationsOf(context) &&
+      (SehrinNabziKuresi.sessizDonus || widget.canli);
 
   @override
   void didChangeDependencies() {

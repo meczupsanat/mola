@@ -725,11 +725,14 @@ const Map<String, String> arapcaMetinler = {
   'Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay o yerin kapağı olur.': 'اشكر الصور التي تعجبك. الصورة الأكثر شكرًا في الشهر تصبح غلاف ذلك المكان في الشهر التالي.',
   'Bu yere uğrayınca fotoğraflarına teşekkür edebilirsin.':
       'يمكنك شكر صور هذا المكان بعد أن تزوره.',
-  '1 km çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki "Fotoğraf paylaş" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.': 'لا توجد بعد صور معتمدة للمسافرين ضمن 1 كم منك أو في الأماكن التي زرتها. يمكنك إضافة صورة من "شارك صورة" في صفحة أي مكان؛ وبعد اعتمادها تظهر هنا ويُصوَّت عليها.',
+  '500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki "Fotoğraf paylaş" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.': 'لا توجد بعد صور معتمدة للمسافرين ضمن 500 متر منك أو في الأماكن التي زرتها. يمكنك إضافة صورة من "شارك صورة" في صفحة أي مكان؛ وبعد اعتمادها تظهر هنا ويُصوَّت عليها.',
   '1 km çevrendeki ve uğradığın yerler':
       'الأماكن ضمن 1 كم منك والأماكن التي زرتها',
   'Bu yere uğrayınca ya da yakınındayken fotoğraflarına teşekkür edebilirsin.':
       'يمكنك شكر صور هذا المكان بعد زيارته أو وأنت بقربه.',
+  'Öneri': 'اقتراح',
+  'MOLA için aklına gelen bir fikri öner; diğer gezginler oylasın.':
+      'اقترح فكرة لـ MOLA ودع المسافرين الآخرين يصوتون عليها.',
   'Senin notun': 'ملاحظتك',
   'Tüm notlar': 'كل الملاحظات',
   'Şu an olmadı, internetini kontrol edip yeniden dene.':

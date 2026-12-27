@@ -4361,7 +4361,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       // Şehrin nabzı: altta ortada; yakında yeni not varsa atar.
                       if (_nabiz != null)
                         SehrinNabziKuresi(
-                          cap: 58,
+                          cap: 72,
                           canli: _nabiz!.canli,
                           onTap: () => _sehriGoster(
                             _gecerliSehir,

@@ -253,18 +253,18 @@ class SehirEkrani extends StatelessWidget {
   /// Şehrin nabzı: gezginlerin şehirdeki her şeyi sekmelerde.
   Widget _nabiz(BuildContext context, Sunucu sv) {
     return DefaultTabController(
-      length: 6,
+      length: 7,
       child: Builder(
         builder: (tctx) => _nabizCercevesi(
           context,
           baslik: Text(
             dil('Şehrin nabzı · ${sehir.ad}', 'City pulse · ${sehir.ad}'),
           ),
-          // Altı sekme kaydırmadan tek bakışta görünür (Müslüm).
+          // Yedi sekme kaydırmadan tek bakışta görünür (Müslüm).
           sekmeler: TabBar(
             key: const ValueKey('nabiz-sekmeleri'),
             isScrollable: false,
-            labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+            labelPadding: EdgeInsets.zero,
             labelStyle: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
@@ -303,6 +303,11 @@ class SehirEkrani extends StatelessWidget {
                 key: const ValueKey('nabiz-sarki'),
                 icon: const Icon(Icons.music_note_outlined, size: 20),
                 text: dil('Şarkı', 'Song'),
+              ),
+              Tab(
+                key: const ValueKey('nabiz-oneri'),
+                icon: const Icon(Icons.lightbulb_outline, size: 20),
+                text: dil('Öneri', 'Ideas'),
               ),
             ],
           ),
@@ -368,13 +373,22 @@ class SehirEkrani extends StatelessWidget {
                   konum: konum,
                 ),
               ),
+              _sekme(context, SehirSarkisiBolumu(sehir: sehir, sunucu: sv)),
               _sekme(
                 context,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SehirSarkisiBolumu(sehir: sehir, sunucu: sv),
-                    const SizedBox(height: 16),
+                    Text(
+                      dil(
+                        'MOLA için aklına gelen bir fikri öner; diğer '
+                            'gezginler oylasın.',
+                        'Suggest an idea for MOLA and let other travellers '
+                            'vote on it.',
+                      ),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 12),
                     OutlinedButton.icon(
                       key: const ValueKey('paylasim-oneri-kutusu'),
                       onPressed: () => oneriKutusuAc(context, sv),

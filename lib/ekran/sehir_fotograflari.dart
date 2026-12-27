@@ -28,7 +28,7 @@ class SehirFotograflari extends StatefulWidget {
   final Listelerim listelerim;
 
   /// Kullanıcının konumu; varsa yalnız çevresindeki yerlerin fotoğrafları
-  /// görünür (Müslüm: "Konuma göre gözüksün, örn. 1 km çevresi").
+  /// görünür (Müslüm: "Konuma göre gözüksün, örn. 1 km çevresi"; sonra "biraz daraltalım": 500 m).
   final LatLng? konum;
 
   @override
@@ -37,7 +37,7 @@ class SehirFotograflari extends StatefulWidget {
 
 class _SehirFotograflariState extends State<SehirFotograflari> {
   /// Konum varken bakılan çevre.
-  static const double cevre = 1000;
+  static const double cevre = 500;
 
   bool _yakin(Mekan m) {
     final k = widget.konum;
@@ -95,11 +95,11 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
             key: const ValueKey('sehir-fotografi-yok'),
             widget.konum != null
                 ? dil(
-                    '1 km çevrende ve uğradığın yerlerde henüz onaylı gezgin '
+                    '500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin '
                         'fotoğrafı yok. Bir '
                         'yerin sayfasındaki "Fotoğraf paylaş" ile '
                         'ekleyebilirsin; onaylanınca burada görünür ve oylanır.',
-                    'No approved traveller photos near you or at places you '
+                    'No approved traveller photos within 500 m or at places you '
                         'visited yet. Add '
                         'one with "Share a photo" on a place\'s page; once '
                         'approved it shows here and can be voted on.',
@@ -121,8 +121,8 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
             if (widget.konum != null) ...[
               Text(
                 dil(
-                  '1 km çevrendeki ve uğradığın yerler',
-                  'Places within 1 km of you and places you visited',
+                  '500 metre çevrendeki ve uğradığın yerler',
+                  'Places within 500 m of you and places you visited',
                 ),
                 style: Theme.of(context).textTheme.titleSmall,
               ),

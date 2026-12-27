@@ -239,6 +239,7 @@ void main() {
       'nabiz-anlatimlar',
       'nabiz-fotograflar',
       'nabiz-sarki',
+      'nabiz-oneri',
       'nabiz-simdi',
     ]) {
       // Sekmenin yazısına dokunulur; simgeyle yazı arası boşluk sayılmaz.

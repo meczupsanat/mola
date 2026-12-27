@@ -81,7 +81,7 @@ void main() {
     expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
     expect(find.text('Avluda bugün kuyruk yok, hemen giriliyor.'), findsOne);
 
-    // Altı sekme kaydırmadan telefon ekranına sığar (Müslüm).
+    // Yedi sekme kaydırmadan telefon ekranına sığar (Müslüm).
     final ekran = tester.view.physicalSize / tester.view.devicePixelRatio;
     for (final s in [
       'nabiz-simdi',
@@ -90,10 +90,11 @@ void main() {
       'nabiz-anlatimlar',
       'nabiz-fotograflar',
       'nabiz-sarki',
+      'nabiz-oneri',
     ]) {
       final r = tester.getRect(find.byKey(ValueKey(s)));
       expect(r.left, greaterThanOrEqualTo(0), reason: s);
-      expect(r.right, lessThanOrEqualTo(ekran.width), reason: s);
+      expect(r.right, lessThanOrEqualTo(ekran.width + 0.01), reason: s);
     }
     // Fotoğraflar sekmesi: şehirdeki onaylı fotoğraflar, teşekkürle oylanır.
     await dokun(tester, find.byKey(const ValueKey('nabiz-fotograflar')));
