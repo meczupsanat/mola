@@ -23,6 +23,7 @@ const Map<String, (String, String)> yemekTurleri = {
   'metanet-lokantasi': ('Lokanta', 'Eatery'),
   'katmerci-zekeriya-usta': ('Katmerci', 'Katmer shop'),
   'boztoprak-baklava': ('Baklavacı', 'Baklava shop'),
+  'zeki-inal-baklava': ('Baklavacı', 'Baklava shop'),
   'osm-n2433671856': ('Şarap evi', 'Wine house'),
   'osm-n12710222661': ('Balık lokantası', 'Fish restaurant'),
   'osm-n13598186745': ('Fırın', 'Bakery'),

@@ -423,6 +423,16 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
         'Atatürk Boulevard, near the house where Atatürk stayed, today the '
         'Atatürk Memorial Museum.',
   ),
+  'zeki-inal-baklava': MekanCevirisi(
+    ozet: 'A baklava shop on Atatürk Boulevard, run by the fourth generation.',
+    hikaye:
+        'The shop is run today by Bülent İnal, son of Zeki İnal and the '
+        'fourth generation of the family to make baklava. He studied '
+        'mechanical engineering, then returned to the family trade he had '
+        'helped with since the age of seven. Besides kaymak baklava, it is '
+        'known for its special baklava with extra pistachio and less sugar, '
+        'and for şöbiyet.',
+  ),
   'emir-ali-hani': MekanCevirisi(
     ozet: 'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.',
     hikaye: 'When and by whom the han was built is unknown; the surviving documents suggest it may date from before the Ottomans, from the Mamluk or Ayyubid period. The Hüseyin Paşa endowment deed of 1719 mentions a "Han-ı Sebil" built by Seyyid Ali. The han was repaired by Emir Ali in 1741 and, after the fire of 1791, rebuilt by Hacı Arif Efendi in 1822. It is also called the Sirkeci, Sebil, Seyyid Ali and Çekirdekçi Han. Built on sloping ground, it is an irregular, single-courtyard, two-storey travellers\' inn; old records list three large caves, a pool, twelve shops and a house. Today it is badly dilapidated.',

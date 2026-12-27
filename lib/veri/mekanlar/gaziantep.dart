@@ -1741,6 +1741,28 @@ final List<Mekan> gaziantepEkleri = [
     ),
   ),
   Mekan(
+    id: 'zeki-inal-baklava',
+    ad: 'Baklavacı Zeki İnal',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.062296, 37.373011),
+    ozet: 'Atatürk Bulvarı\'nda, baklavayı dördüncü kuşağın sürdürdüğü dükkân.',
+    hikaye:
+        'Dükkânı bugün Zeki İnal\'ın oğlu Bülent İnal işletiyor; ailede '
+        'baklava yapan dördüncü kuşak o. Makine mühendisliği okuduktan sonra '
+        'yedi yaşından beri yardım ettiği aile işine döndü. Kaymaklı '
+        'baklavanın yanında fıstığı bol, şekeri az özel baklavası ve '
+        'şöbiyetiyle bilinir.',
+    kaynak: 'The Mad Traveler; konum OpenStreetMap',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
     id: 'emir-ali-hani',
     ad: 'Emir Ali Hanı',
     tur: MekanTuru.tarihiAlan,
