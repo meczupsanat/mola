@@ -13,6 +13,7 @@ import 'durum/seri.dart';
 import 'durum/susma.dart';
 import 'durum/test_notlari.dart';
 import 'ekran/harita_ekrani.dart';
+import 'ekran/sehrin_nabzi_kuresi.dart';
 import 'ekran/tanitim.dart';
 import 'ekran/test_ekranlari.dart';
 import 'servis/bildirim.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
   await dilAyari.yukle();
   await muzekartAyari.yukle();
   await haritaGorunumuAyari.yukle();
+  await kureAyari.yukle();
   await muzikAyari.yukle();
   // Depodaki yer düzeltmeleri (bir önceki açılışta indirilen); yenisi arka
   // planda iner, bir sonraki açılışta uygulanır.

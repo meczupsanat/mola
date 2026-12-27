@@ -733,6 +733,13 @@ const Map<String, String> arapcaMetinler = {
   'Öneri': 'اقتراح',
   'MOLA için aklına gelen bir fikri öner; diğer gezginler oylasın.':
       'اقترح فكرة لـ MOLA ودع المسافرين الآخرين يصوتون عليها.',
+  'Şehrin nabzı küresi': 'كرة نبض المدينة',
+  'Fener': 'فانوس',
+  'İnci': 'لؤلؤة',
+  'Sıvı cam': 'زجاج سائل',
+  'Küçük': 'صغير',
+  'Büyük': 'كبير',
+  'Konumum': 'موقعي',
   'Senin notun': 'ملاحظتك',
   'Tüm notlar': 'كل الملاحظات',
   'Şu an olmadı, internetini kontrol edip yeniden dene.':

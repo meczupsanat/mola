@@ -13,6 +13,7 @@ import 'bildirim_fotograflari.dart';
 import 'kvkk.dart';
 import '../dil.dart';
 import 'panel.dart';
+import 'sehrin_nabzi_kuresi.dart';
 import 'oneri_kutusu.dart';
 import 'oneri_oylama.dart';
 import 'onay_ekrani.dart';
@@ -302,6 +303,67 @@ Future<void> _dilSec(BuildContext context) => showModalBottomSheet<void>(
             },
           ),
       ],
+    ),
+  ),
+);
+
+/// Şehrin nabzı küresinin görünümünü ve boyunu seçtirir; seçim hemen
+/// haritaya yansır, önizleme sayfada döner.
+Future<void> _kureSec(BuildContext context) => molaPaneliAc<void>(
+  context,
+  builder: (ctx) => ValueListenableBuilder<(KureGorunumu, bool)>(
+    valueListenable: kureAyari,
+    builder: (ctx, ayar, _) => SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+        child: Column(
+          key: const ValueKey('kure-sayfasi'),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              dil('Şehrin nabzı küresi', 'City pulse orb'),
+              style: Theme.of(ctx).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 16),
+            Center(child: SehrinNabziKuresi(canli: false, onTap: () {})),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final g in KureGorunumu.values)
+                  ChoiceChip(
+                    key: ValueKey('kure-${g.name}'),
+                    label: Text(g.ad),
+                    selected: ayar.$1 == g,
+                    onSelected: (_) => kureAyari.sec(gorunum: g),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                ChoiceChip(
+                  key: const ValueKey('kure-kucuk'),
+                  label: Text(dil('Küçük', 'Small')),
+                  selected: !ayar.$2,
+                  onSelected: (_) => kureAyari.sec(buyuk: false),
+                ),
+                ChoiceChip(
+                  key: const ValueKey('kure-buyuk'),
+                  label: Text(dil('Büyük', 'Large')),
+                  selected: ayar.$2,
+                  onSelected: (_) => kureAyari.sec(buyuk: true),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     ),
   ),
 );
@@ -735,6 +797,24 @@ Future<void> menuAc(
                     value: kartVar,
                     onChanged: (v) => muzekartAyari.sec(v),
                   ),
+                ),
+                // Şehrin nabzı küresinin görünümü ve boyu (Müslüm, 27 Aralık).
+                ListTile(
+                  key: const ValueKey('menu-kure'),
+                  leading: const KabarikIkon(
+                    ikon: Icons.blur_circular,
+                    renk: MolaRenk.altin,
+                    boyut: 36,
+                  ),
+                  title: Text(dil('Şehrin nabzı küresi', 'City pulse orb')),
+                  subtitle: Text(
+                    '${kureAyari.gorunum.ad} · '
+                    '${kureAyari.buyuk ? dil('Büyük', 'Large') : dil('Küçük', 'Small')}',
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _kureSec(context);
+                  },
                 ),
                 ValueListenableBuilder<bool>(
                   valueListenable: haritaGorunumuAyari,

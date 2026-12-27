@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,12 +47,14 @@ bool haritada(String id) =>
 Future<void> yereDokun(WidgetTester tester, String id) async {
   for (var i = 0; i < 4; i++) {
     final dogrudan = pin(id);
-    await tester.tap(
-      dogrudan.evaluate().isNotEmpty
-          ? dogrudan
-          : find.byKey(ValueKey('uye-$id')),
-      warnIfMissed: false,
-    );
+    final hedef = dogrudan.evaluate().isNotEmpty
+        ? dogrudan
+        : find.byKey(ValueKey('uye-$id'));
+    if (hedef.evaluate().isNotEmpty) await pineYerAc(tester, hedef);
+    final sonra = pin(id).evaluate().isNotEmpty
+        ? pin(id)
+        : find.byKey(ValueKey('uye-$id'));
+    await tester.tap(sonra, warnIfMissed: false);
     await tester.pumpAndSettle();
     final secim = find.byKey(ValueKey('secim-$id'));
     if (secim.evaluate().isNotEmpty) {
@@ -467,3 +470,44 @@ Finder hapYazisi(String yazi) => find.descendant(
   of: find.byKey(const ValueKey('bolge-sec')),
   matching: find.text(yazi),
 );
+
+/// Pin başka bir şeyin (alt bant, bildirim şeridi) altında kaldıysa önce
+/// bildirimlerin kapanmasını bekler, sonra haritayı kaydırıp pini ortaya alır.
+Future<void> pineYerAc(WidgetTester tester, Finder hedef) async {
+  bool acik() {
+    final r = tester.getRect(hedef.first);
+    final sonuc = HitTestResult();
+    tester.binding.hitTestInView(sonuc, r.center, tester.view.viewId);
+    final kutu = tester.renderObject(hedef.first);
+    return sonuc.path.any((e) => e.target == kutu) ||
+        sonuc.path.every((e) => e.target is! RenderBox) ||
+        _icinde(sonuc, kutu);
+  }
+
+  if (acik()) return;
+  await tester.pump(const Duration(seconds: 10));
+  await tester.pumpAndSettle();
+  if (acik()) return;
+  final boy = tester.view.physicalSize / tester.view.devicePixelRatio;
+  final r = tester.getRect(hedef.first);
+  final hedefY = boy.height * 0.42;
+  await tester.dragFrom(
+    Offset(boy.width / 2, boy.height * 0.38),
+    Offset(boy.width / 2 - r.center.dx, hedefY - r.center.dy),
+  );
+  await tester.pumpAndSettle();
+}
+
+bool _icinde(HitTestResult sonuc, RenderObject kutu) {
+  for (final e in sonuc.path) {
+    final t = e.target;
+    if (t is RenderObject) {
+      RenderObject? p = t;
+      while (p != null) {
+        if (identical(p, kutu)) return true;
+        p = p.parent;
+      }
+    }
+  }
+  return false;
+}

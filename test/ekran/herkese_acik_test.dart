@@ -15,6 +15,13 @@ void main() {
     await ac(tester, gaziantepMerkez);
     final dugme = find.byKey(const ValueKey('yakindaki-yerler'));
     expect(dugme, findsOneWidget);
+    // Ekran okuyucu açıkken bildirim şeritleri kendiliğinden kapanmaz;
+    // okuyucu kullanan kişi düğmeye kaydırarak ulaşır. Testte şeritleri
+    // kaldırıp düğmeye doğrudan dokunuyoruz.
+    tester
+        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger).first)
+        .clearSnackBars();
+    await tester.pumpAndSettle();
     await tester.tap(dugme);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('yakindaki-listesi')), findsOneWidget);

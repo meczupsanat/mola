@@ -69,6 +69,7 @@ import '../servis/sesli_tetik.dart';
 import '../servis/yol_servisi.dart';
 import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
+import 'alt_bant.dart';
 import 'anlik_balon.dart';
 import 'rotalarim.dart';
 import 'sehrin_nabzi_kuresi.dart';
@@ -415,6 +416,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   Set<MekanTuru> get _seciliTurler => {for (final k in _kategoriler) ?k.tur};
 
+  void _kureDegisti() {
+    if (mounted) setState(() {});
+  }
+
+  /// Alt bant yalnız altta kart (rota, yol tarifi, arama sonucu) yokken
+  /// görünür; kart açıkken düğmeler eskisi gibi kartın üstünde durur.
+  bool get _bantGorunur => _rota.hedef == null && _aramaKontrol.secilen == null;
+
   Kategori? get _tekKategori =>
       _kategoriler.length == 1 ? _kategoriler.first : null;
 
@@ -637,6 +646,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void initState() {
     super.initState();
     PinFotolari.ortak.addListener(_fotoGeldi);
+    kureAyari.addListener(_kureDegisti);
     unawaited(widget.aydinlatma.yukle());
     uygulamaSaati = widget.saat ?? DateTime.now;
     WidgetsBinding.instance.addObserver(this);
@@ -3357,6 +3367,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   @override
   void dispose() {
     PinFotolari.ortak.removeListener(_fotoGeldi);
+    kureAyari.removeListener(_kureDegisti);
     _fotoZamanlayici?.cancel();
     unawaited(_kesif.kaydet());
     _aramaKontrol
@@ -4152,7 +4163,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       ),
                       if (_simdikiHava() case final h?)
                         _HavaHapi(hava: h, onTap: _havaNotunuGoster),
-                      if (widget.listelerim.rotam.isNotEmpty)
+                      // Alt bant görünürken Rotam orada durur.
+                      if (widget.listelerim.rotam.isNotEmpty && !_bantGorunur)
                         _Hap(
                           anahtar: const ValueKey('rotam'),
                           ikon: Icons.route,
@@ -4311,10 +4323,40 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               ],
             ),
           ),
+          if (_bantGorunur)
+            Positioned(
+              left: 12,
+              right: 12,
+              bottom: 26 + alt,
+              child: AltBant(
+                rotamAc: _rotamiGoster,
+                rotamSayisi: widget.listelerim.rotam.length,
+                konumAc: _konumumaDon,
+                konumIpucu: _rota.tarif != null
+                    ? dil('Beni izle', 'Follow me')
+                    : dil('Konumuma dön', 'Back to my location'),
+                konumIkonu: _rota.tarif != null
+                    ? Icons.gps_fixed
+                    : Icons.my_location,
+                konumVurgulu: _rota.tarifSerbest,
+                kureCapi: kureAyari.cap,
+                kure: _nabiz == null
+                    ? null
+                    : SehrinNabziKuresi(
+                        canli: _nabiz!.canli,
+                        onTap: () => _sehriGoster(
+                          _gecerliSehir,
+                          yalnizPaylasimlar: true,
+                        ),
+                      ),
+              ),
+            ),
           Positioned(
             left: 12,
             right: 12,
-            bottom: 20 + alt,
+            bottom: _bantGorunur
+                ? 26 + alt + AltBant.yukseklik + kureAyari.cap * 0.42 + 8
+                : 20 + alt,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -4348,55 +4390,55 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         _sehriGoster(_gecerliSehir, yalnizPaylasimlar: true),
                     kapat: () => _nabiz!.kapat(),
                   ),
-                Padding(
-                  padding: EdgeInsets.only(
-                    right: 4,
-                    bottom: rota == null && _aramaKontrol.secilen == null
-                        ? 8
-                        : 12,
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Şehrin nabzı: altta ortada; yakında yeni not varsa atar.
-                      if (_nabiz != null)
-                        SehrinNabziKuresi(
-                          cap: 72,
-                          canli: _nabiz!.canli,
-                          onTap: () => _sehriGoster(
-                            _gecerliSehir,
-                            yalnizPaylasimlar: true,
-                          ),
-                        ),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: FloatingActionButton(
-                          heroTag: 'konumum',
-                          tooltip: _rota.tarif != null
-                              ? dil('Beni izle', 'Follow me')
-                              : dil('Konumuma dön', 'Back to my location'),
-                          backgroundColor: _rota.tarifSerbest
-                              ? MolaRenk.zumrut
-                              : MolaRenk.yuzey,
-                          foregroundColor: _rota.tarifSerbest
-                              ? MolaRenk.zemin
-                              : MolaRenk.zumrut,
-                          shape: CircleBorder(
-                            side: BorderSide(
-                              color: MolaRenk.altin.withValues(alpha: 0.5),
+                if (!_bantGorunur)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      right: 4,
+                      bottom: rota == null && _aramaKontrol.secilen == null
+                          ? 8
+                          : 12,
+                    ),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Şehrin nabzı: altta ortada; yakında yeni not varsa atar.
+                        if (_nabiz != null)
+                          SehrinNabziKuresi(
+                            canli: _nabiz!.canli,
+                            onTap: () => _sehriGoster(
+                              _gecerliSehir,
+                              yalnizPaylasimlar: true,
                             ),
                           ),
-                          onPressed: _konumumaDon,
-                          child: Icon(
-                            _rota.tarif != null
-                                ? Icons.gps_fixed
-                                : Icons.my_location,
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: FloatingActionButton(
+                            heroTag: 'konumum',
+                            tooltip: _rota.tarif != null
+                                ? dil('Beni izle', 'Follow me')
+                                : dil('Konumuma dön', 'Back to my location'),
+                            backgroundColor: _rota.tarifSerbest
+                                ? MolaRenk.zumrut
+                                : MolaRenk.yuzey,
+                            foregroundColor: _rota.tarifSerbest
+                                ? MolaRenk.zemin
+                                : MolaRenk.zumrut,
+                            shape: CircleBorder(
+                              side: BorderSide(
+                                color: MolaRenk.altin.withValues(alpha: 0.5),
+                              ),
+                            ),
+                            onPressed: _konumumaDon,
+                            child: Icon(
+                              _rota.tarif != null
+                                  ? Icons.gps_fixed
+                                  : Icons.my_location,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
                 if (rota != null && _rota.tarif != null)
                   _TarifKarti(
                     hedef: rota,
