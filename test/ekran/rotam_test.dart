@@ -76,7 +76,8 @@ void main() {
     await rotayaEkle(tester, bayazhan, 'Bayazhan');
     await rotayaEkle(tester, msm, 'Mutfak Sanat');
     expect(listelerim.rotam, [kale, bayazhan, msm]);
-    expect(find.text('Rotam · 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('Rotam · 3'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('rotam')));
     await tester.pumpAndSettle();

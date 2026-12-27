@@ -3540,7 +3540,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         ),
         gorunumler: gorunumler,
         logoPayi: _bantGorunur
-            ? MediaQuery.viewPaddingOf(context).bottom + AltBant.yukseklik + 2
+            // Bandın köşelerinin hemen üstü (Müslüm: "Mapbox yazısı ve İ
+            // sembolünü bizim banner a yakın konumlandır").
+            ? MediaQuery.viewPaddingOf(context).bottom +
+                  AltBant.kucukYukseklik -
+                  2
             : MediaQuery.viewPaddingOf(context).bottom + 6,
         altinBinalar: [
           for (final y in gorunenler)
@@ -4333,6 +4337,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               bottom: 0,
               child: AltBant(
                 altDolgu: alt,
+                // Yarı saydam, küçük düzen (Müslüm: "Transparan daha iyi.
+                // Desenlideki düzeni ona uygulayalım").
+                kucuk: true,
                 rotamAc: _rotamiGoster,
                 rotamSayisi: widget.listelerim.rotam.length,
                 konumAc: _konumumaDon,
@@ -4358,9 +4365,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           Positioned(
             left: 12,
             right: 12,
-            bottom: _bantGorunur
-                ? alt + AltBant.yukseklik + kureAyari.cap * 0.42 + 8
-                : 20 + alt,
+            bottom: _bantGorunur ? alt + kureAyari.cap + 10 : 20 + alt,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,

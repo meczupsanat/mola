@@ -78,7 +78,7 @@ class AltBant extends StatelessWidget {
   final bool kucuk;
 
   double get _yukseklik => kucuk
-      ? 38
+      ? kucukYukseklik
       : kalin
       ? 62
       : bicim == BantBicimi.cemberli
@@ -89,10 +89,18 @@ class AltBant extends StatelessWidget {
 
   static const double yukseklik = 50;
 
+  /// Uygulamadaki küçük bandın yüksekliği (Müslüm, 27 Aralık: yarı saydam,
+  /// küçük düzen, yazılar telefonun çubuğuna yaslı).
+  static const double kucukYukseklik = 38;
+
   @override
   Widget build(BuildContext context) {
     final tumsek = kure == null
         ? 0.0
+        : kucuk
+        // Kürenin üst kenarı dalganın tepesine değer (Müslüm: "Küreyi de
+        // banner ın dalga çizgisine temas ettirebilirsin").
+        ? kureCapi - _yukseklik
         : _cemberli
         // Küre telefonun çubuğuna değer, üstü bandın çizgisi olur.
         ? kureCapi - _yukseklik + 2
@@ -159,6 +167,7 @@ class AltBant extends StatelessWidget {
                     anahtar: ValueKey(rotamSayisi > 0 ? 'rotam' : 'bant-rotam'),
                     ikon: Icons.route,
                     renk: MolaRenk.altin,
+                    rozet: rotamSayisi,
                     yazi: rotamSayisi > 0
                         ? dil('Rotam · $rotamSayisi', 'My route · $rotamSayisi')
                         : dil('Rotam', 'My route'),
@@ -195,7 +204,9 @@ class AltBant extends StatelessWidget {
                     child: Center(child: kure),
                   )
                 : Positioned(
-                    top: -4,
+                    // Kürenin çevresinde 6 dp parıltı payı var; küçük bantta
+                    // görünen çemberin tepesi dalga çizgisine değsin.
+                    top: kucuk ? -6 : -4,
                     left: 0,
                     right: 0,
                     child: Center(child: kure),
@@ -217,8 +228,11 @@ class _BantDugmesi extends StatelessWidget {
     required this.yazi,
     required this.onTap,
     this.ipucu,
+    this.rozet = 0,
   });
 
+  /// Küçük bantta yazı yok; Rotam'daki durak sayısı simgenin köşesinde.
+  final int rozet;
   final Key anahtar;
   final IconData ikon;
   final Color renk;
@@ -235,6 +249,36 @@ class _BantDugmesi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kucuk) {
+      // Küçük bantta yazı yok, simge bir tık büyük (Müslüm: "Yazıları
+      // kaldırabilirsin bence ve böylece ikonlar bir tık büyüyebilir").
+      // Ekran okuyucu adı söyler; uzun basınca adı görünür.
+      return Tooltip(
+        message: ipucu ?? yazi,
+        child: Semantics(
+          button: true,
+          label: yazi,
+          excludeSemantics: true,
+          child: InkWell(
+            key: anahtar,
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(24),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 4),
+              child: Center(
+                child: Badge(
+                  isLabelVisible: rozet > 0,
+                  label: Text('$rozet'),
+                  backgroundColor: MolaRenk.altin,
+                  textColor: MolaRenk.zemin,
+                  child: Icon(ikon, color: renk, size: 26),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     final dugme = InkWell(
       key: anahtar,
       onTap: onTap,

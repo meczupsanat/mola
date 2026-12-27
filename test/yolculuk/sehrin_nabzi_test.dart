@@ -63,6 +63,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('balon-7')));
     await tester.pump();
     expect(find.byKey(const ValueKey('acik-not')), findsOneWidget);
+    // Açılış bildirimi kartın üstünde durabilir; kaldırıp dokunuyoruz.
+    tester
+        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger).first)
+        .clearSnackBars();
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('acik-not-tesekkur')));
     await tester.pump();
     await tester.pump();

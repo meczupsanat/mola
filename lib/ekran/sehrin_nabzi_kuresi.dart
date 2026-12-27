@@ -30,7 +30,7 @@ class KureAyari extends ValueNotifier<(KureGorunumu, bool)> {
 
   KureGorunumu get gorunum => value.$1;
   bool get buyuk => value.$2;
-  double get cap => buyuk ? 68 : 56;
+  double get cap => buyuk ? 58 : 48;
 
   Future<void> yukle() async {
     try {

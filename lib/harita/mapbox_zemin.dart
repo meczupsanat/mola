@@ -260,6 +260,9 @@ class _MapboxZeminState extends State<MapboxZemin> {
     unawaited(
       h.attribution.updateSettings(
         mb.AttributionSettings(
+          // Göze batmasın diye soluk; Mapbox boyutunu değiştirmeye izin
+          // vermiyor, yalnız rengi ve yeri ayarlanabiliyor.
+          iconColor: 0x99FFFFFF,
           position: mb.OrnamentPosition.BOTTOM_RIGHT,
           marginRight: 14,
           marginBottom: widget.logoPayi,

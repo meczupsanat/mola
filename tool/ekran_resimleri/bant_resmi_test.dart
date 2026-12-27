@@ -98,6 +98,16 @@ void main() {
       true,
     ),
     (
+      'cam_kucuk',
+      KureGorunumu.cam,
+      false,
+      false,
+      k,
+      false,
+      BantYuzeyi.saydam,
+      true,
+    ),
+    (
       'cam_saydam_desenli',
       KureGorunumu.cam,
       false,
