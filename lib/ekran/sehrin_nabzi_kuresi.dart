@@ -22,7 +22,8 @@ enum KureGorunumu {
 
 /// Kürenin görünümü ve boyu; Ayarlar'dan seçilir, telefonda kalır.
 class KureAyari extends ValueNotifier<(KureGorunumu, bool)> {
-  KureAyari() : super((KureGorunumu.fener, false));
+  // Müslüm, 27 Aralık 2026: "2'yi tut" — köşeleri aşağıda bant, Sıvı cam.
+  KureAyari() : super((KureGorunumu.cam, false));
 
   static const _gorunumAnahtari = 'mola.kure.gorunum';
   static const _boyAnahtari = 'mola.kure.buyuk';
@@ -38,7 +39,7 @@ class KureAyari extends ValueNotifier<(KureGorunumu, bool)> {
       value = (
         KureGorunumu.values.firstWhere(
           (g) => g.name == ad,
-          orElse: () => KureGorunumu.fener,
+          orElse: () => KureGorunumu.cam,
         ),
         p.getBool(_boyAnahtari) ?? false,
       );
