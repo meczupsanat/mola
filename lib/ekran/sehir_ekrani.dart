@@ -31,6 +31,7 @@ import 'anlik_notlar.dart';
 import 'birlikte_yuruyus.dart';
 import 'oneri_kutusu.dart';
 import 'panel.dart';
+import 'sehir_fotograflari.dart';
 import 'muhur.dart';
 import 'yerel_anlatimlar.dart';
 import 'sehir_sarkisi.dart';
@@ -252,40 +253,56 @@ class SehirEkrani extends StatelessWidget {
   /// Şehrin nabzı: gezginlerin şehirdeki her şeyi sekmelerde.
   Widget _nabiz(BuildContext context, Sunucu sv) {
     return DefaultTabController(
-      length: 5,
+      length: 6,
       child: Builder(
         builder: (tctx) => _nabizCercevesi(
           context,
           baslik: Text(
             dil('Şehrin nabzı · ${sehir.ad}', 'City pulse · ${sehir.ad}'),
           ),
+          // Altı sekme kaydırmadan tek bakışta görünür (Müslüm).
           sekmeler: TabBar(
             key: const ValueKey('nabiz-sekmeleri'),
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
+            isScrollable: false,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+            labelStyle: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: const TextStyle(fontSize: 11),
             labelColor: MolaRenk.altin,
             indicatorColor: MolaRenk.altin,
             unselectedLabelColor: MolaRenk.metinIkincil,
             tabs: [
               Tab(
                 key: const ValueKey('nabiz-simdi'),
+                icon: const Icon(Icons.bolt, size: 20),
                 text: dil('Şimdi', 'Now'),
               ),
               Tab(
                 key: const ValueKey('nabiz-rotalar'),
-                text: dil('Rotalar', 'Routes'),
+                icon: const Icon(Icons.route, size: 20),
+                text: dil('Rota', 'Routes'),
               ),
               Tab(
                 key: const ValueKey('nabiz-yuruyusler'),
-                text: dil('Yürüyüşler', 'Walks'),
+                icon: const Icon(Icons.groups_outlined, size: 20),
+                text: dil('Yürüyüş', 'Walks'),
               ),
               Tab(
                 key: const ValueKey('nabiz-anlatimlar'),
-                text: dil('Anlatımlar', 'Local stories'),
+                icon: const Icon(Icons.record_voice_over_outlined, size: 20),
+                text: dil('Anlatım', 'Stories'),
+              ),
+              Tab(
+                key: const ValueKey('nabiz-fotograflar'),
+                icon: const Icon(Icons.photo_library_outlined, size: 20),
+                text: dil('Fotoğraf', 'Photos'),
               ),
               Tab(
                 key: const ValueKey('nabiz-sarki'),
-                text: dil('Şarkı ve öneri', 'Song and ideas'),
+                icon: const Icon(Icons.music_note_outlined, size: 20),
+                text: dil('Şarkı', 'Song'),
               ),
             ],
           ),
@@ -341,6 +358,15 @@ class SehirEkrani extends StatelessWidget {
               _sekme(
                 context,
                 YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
+              ),
+              _sekme(
+                context,
+                SehirFotograflari(
+                  sunucu: sv,
+                  mekanlar: mekanlar,
+                  listelerim: listelerim,
+                  konum: konum,
+                ),
               ),
               _sekme(
                 context,

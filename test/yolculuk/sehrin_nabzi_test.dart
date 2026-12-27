@@ -34,6 +34,10 @@ void main() {
       'yanlis': 0,
       'benim': false,
     });
+    sahte.fotograflar.add({
+      'yol': 'kullanici/kale-avlu.jpg',
+      'mekan_id': 'gaziantep-kalesi',
+    });
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -76,6 +80,29 @@ void main() {
     await dokun(tester, find.byKey(const ValueKey('sehrin-nabzi')));
     expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
     expect(find.text('Avluda bugün kuyruk yok, hemen giriliyor.'), findsOne);
+
+    // Altı sekme kaydırmadan telefon ekranına sığar (Müslüm).
+    final ekran = tester.view.physicalSize / tester.view.devicePixelRatio;
+    for (final s in [
+      'nabiz-simdi',
+      'nabiz-rotalar',
+      'nabiz-yuruyusler',
+      'nabiz-anlatimlar',
+      'nabiz-fotograflar',
+      'nabiz-sarki',
+    ]) {
+      final r = tester.getRect(find.byKey(ValueKey(s)));
+      expect(r.left, greaterThanOrEqualTo(0), reason: s);
+      expect(r.right, lessThanOrEqualTo(ekran.width), reason: s);
+    }
+    // Fotoğraflar sekmesi: şehirdeki onaylı fotoğraflar, teşekkürle oylanır.
+    await dokun(tester, find.byKey(const ValueKey('nabiz-fotograflar')));
+    expect(
+      find.byKey(const ValueKey('sehir-foto-kullanici/kale-avlu.jpg')),
+      findsOneWidget,
+    );
+    expect(find.text('Gaziantep Kalesi'), findsWidgets);
+    await dokun(tester, find.byKey(const ValueKey('nabiz-simdi')));
 
     // Pencere yer penceresi gibi alttan açılır; başlıktan yukarı çekilince
     // büyür, kapatınca harita geri gelir.

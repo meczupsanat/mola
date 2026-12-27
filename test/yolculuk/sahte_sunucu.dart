@@ -13,6 +13,7 @@ class SahteSupabase {
   final yuruyusler = <Map<String, dynamic>>[];
   final oneriler = <Map<String, dynamic>>[];
   final notlar = <Map<String, dynamic>>[];
+  final fotograflar = <Map<String, dynamic>>[];
   final puanlar = <String, int>{};
   var _sira = 0;
 
@@ -143,6 +144,12 @@ class SahteSupabase {
         return _json([
           for (final x in notlar)
             if (x['sehir'] == g['p_sehir']) x,
+        ]);
+      case 'sehir_fotograflari':
+        final istenen = (g['p_mekanlar'] as List).toSet();
+        return _json([
+          for (final f in fotograflar)
+            if (istenen.contains(f['mekan_id'])) f,
         ]);
       case 'anlik_not_tepki':
         return _json(true);

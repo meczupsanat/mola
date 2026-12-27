@@ -237,10 +237,18 @@ void main() {
       'nabiz-rotalar',
       'nabiz-yuruyusler',
       'nabiz-anlatimlar',
+      'nabiz-fotograflar',
       'nabiz-sarki',
       'nabiz-simdi',
     ]) {
-      await dokun(t, find.byKey(ValueKey(s)));
+      // Sekmenin yazısına dokunulur; simgeyle yazı arası boşluk sayılmaz.
+      await dokun(
+        t,
+        find.descendant(
+          of: find.byKey(ValueKey(s)),
+          matching: find.byType(Text),
+        ),
+      );
       expect(t.takeException(), isNull, reason: 'nabız $s');
     }
     await geri(t);

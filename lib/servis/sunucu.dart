@@ -742,6 +742,17 @@ class Sunucu {
     return [for (final y in (c as List? ?? const [])) '$y'];
   }
 
+  /// Şehirdeki yerlerin onaylı fotoğrafları, en yeni önce: (yol, yer).
+  Future<List<(String, String)>> sehirFotograflari(
+    List<String> mekanlar,
+  ) async {
+    final c = await _rpc('sehir_fotograflari', {'p_mekanlar': mekanlar});
+    return [
+      for (final r in (c as List? ?? const []))
+        ('${(r as Map)['yol']}', '${r['mekan_id']}'),
+    ];
+  }
+
   /// Kapalı depodaki bir fotoğraf için bir saatlik imzalı adres.
   Future<String> fotoAdresi(String yol, {String depo = fotoDeposu}) async {
     if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
