@@ -35,22 +35,30 @@ void main() {
   // 412 dp genişlik, 540 piksel: Müslüm'ün ekran resmiyle aynı ölçek.
   const oran = 540 / 412;
   const k = BantBicimi.koseAlcak;
-  for (final (ad, gorunum, buyuk, canli, bicim) in [
-    ('fener', KureGorunumu.fener, false, false, k),
-    ('fener_yeni', KureGorunumu.fener, false, true, k),
-    ('fener_buyuk', KureGorunumu.fener, true, false, k),
-    ('inci', KureGorunumu.inci, false, false, k),
-    ('cam', KureGorunumu.cam, false, false, k),
-    ('sifirdan', KureGorunumu.fener, false, false, BantBicimi.sifirdan),
-    ('serbest', KureGorunumu.fener, false, false, BantBicimi.serbest),
-    ('tepe', KureGorunumu.fener, false, false, BantBicimi.tepe),
-    ('damla', KureGorunumu.fener, false, false, BantBicimi.damla),
+  for (final (ad, gorunum, buyuk, canli, bicim, kalin) in [
+    ('fener', KureGorunumu.fener, false, false, k, false),
+    ('fener_yeni', KureGorunumu.fener, false, true, k, false),
+    ('fener_buyuk', KureGorunumu.fener, true, false, k, false),
+    ('inci', KureGorunumu.inci, false, false, k, false),
+    ('cam', KureGorunumu.cam, false, false, k, false),
+    ('sifirdan', KureGorunumu.fener, false, false, BantBicimi.sifirdan, false),
+    (
+      'sifirdan_kalin',
+      KureGorunumu.fener,
+      false,
+      false,
+      BantBicimi.sifirdan,
+      true,
+    ),
+    ('serbest', KureGorunumu.fener, false, false, BantBicimi.serbest, false),
+    ('tepe', KureGorunumu.fener, false, false, BantBicimi.tepe, false),
+    ('damla', KureGorunumu.fener, false, false, BantBicimi.damla, false),
   ]) {
     testWidgets('bant $ad', (t) async {
       t.view.physicalSize = const Size(540, 260 * oran);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final cap = buyuk ? 68.0 : 56.0;
+      final cap = kalin ? 62.0 : (buyuk ? 68.0 : 56.0);
       await t.pumpWidget(
         MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -74,6 +82,7 @@ void main() {
                         child: AltBant(
                           altDolgu: 72 / oran,
                           bicim: bicim,
+                          kalin: kalin,
                           rotamAc: () {},
                           rotamSayisi: 0,
                           konumAc: () {},

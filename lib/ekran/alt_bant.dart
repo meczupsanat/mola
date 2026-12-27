@@ -26,6 +26,7 @@ class AltBant extends StatelessWidget {
     this.kureCapi = 56,
     this.altDolgu = 0,
     this.bicim = BantBicimi.koseAlcak,
+    this.kalin = false,
   });
 
   final VoidCallback rotamAc;
@@ -47,6 +48,11 @@ class AltBant extends StatelessWidget {
   /// Üst kenarın biçimi.
   final BantBicimi bicim;
 
+  /// Kalın bant: önceki boy (62 dp), büyük simge ve yazı. Deneme için.
+  final bool kalin;
+
+  double get _yukseklik => kalin ? 62 : yukseklik;
+
   static const double yukseklik = 50;
 
   @override
@@ -54,12 +60,15 @@ class AltBant extends StatelessWidget {
     final tumsek = kure == null
         ? 0.0
         : kureCapi *
-              (bicim == BantBicimi.koseAlcak || bicim == BantBicimi.sifirdan
+              (kalin
+                  ? 0.42
+                  : bicim == BantBicimi.koseAlcak ||
+                        bicim == BantBicimi.sifirdan
                   ? 0.36
                   : 0.55);
     return SizedBox(
       key: const ValueKey('alt-bant'),
-      height: yukseklik + tumsek + altDolgu,
+      height: _yukseklik + tumsek + altDolgu,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -77,11 +86,12 @@ class AltBant extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: altDolgu,
-            height: yukseklik,
+            height: _yukseklik,
             child: Row(
               children: [
                 Expanded(
                   child: _BantDugmesi(
+                    kalin: kalin,
                     anahtar: ValueKey(rotamSayisi > 0 ? 'rotam' : 'bant-rotam'),
                     ikon: Icons.route,
                     renk: MolaRenk.altin,
@@ -94,6 +104,7 @@ class AltBant extends StatelessWidget {
                 SizedBox(width: kure == null ? 0 : kureCapi + 24),
                 Expanded(
                   child: _BantDugmesi(
+                    kalin: kalin,
                     anahtar: const ValueKey('bant-konum'),
                     ikon: konumIkonu,
                     renk: konumVurgulu ? MolaRenk.altin : MolaRenk.zumrut,
@@ -115,6 +126,7 @@ class AltBant extends StatelessWidget {
 
 class _BantDugmesi extends StatelessWidget {
   const _BantDugmesi({
+    this.kalin = false,
     required this.anahtar,
     required this.ikon,
     required this.renk,
@@ -129,6 +141,7 @@ class _BantDugmesi extends StatelessWidget {
   final String yazi;
   final String? ipucu;
   final VoidCallback onTap;
+  final bool kalin;
 
   @override
   Widget build(BuildContext context) {
@@ -140,18 +153,18 @@ class _BantDugmesi extends StatelessWidget {
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.15,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          padding: EdgeInsets.symmetric(vertical: kalin ? 4 : 2),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(ikon, color: renk, size: 20),
-              const SizedBox(height: 1),
+              Icon(ikon, color: renk, size: kalin ? 24 : 20),
+              SizedBox(height: kalin ? 2 : 1),
               Text(
                 yazi,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11,
+                style: TextStyle(
+                  fontSize: kalin ? 12 : 11,
                   fontWeight: FontWeight.w600,
                   color: MolaRenk.metin,
                 ),
