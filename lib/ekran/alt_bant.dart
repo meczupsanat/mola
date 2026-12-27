@@ -11,7 +11,7 @@ import '../tema.dart';
 /// (i) düğmesi bandın hemen üstünde durur.
 /// Bandın üst kenarının biçimi. [koseAlcak] Müslüm'ün 27 Aralık'ta
 /// gördüğü son hâl; ötekiler ona alternatif denemeler.
-enum BantBicimi { koseAlcak, serbest, tepe, damla }
+enum BantBicimi { koseAlcak, sifirdan, serbest, tepe, damla }
 
 class AltBant extends StatelessWidget {
   const AltBant({
@@ -53,7 +53,10 @@ class AltBant extends StatelessWidget {
   Widget build(BuildContext context) {
     final tumsek = kure == null
         ? 0.0
-        : kureCapi * (bicim == BantBicimi.koseAlcak ? 0.36 : 0.55);
+        : kureCapi *
+              (bicim == BantBicimi.koseAlcak || bicim == BantBicimi.sifirdan
+                  ? 0.36
+                  : 0.55);
     return SizedBox(
       key: const ValueKey('alt-bant'),
       height: yukseklik + tumsek + altDolgu,
@@ -65,6 +68,7 @@ class AltBant extends StatelessWidget {
               painter: _DalgaPainter(
                 bicim: bicim,
                 tumsek: tumsek,
+                altDolgu: altDolgu,
                 genislik: kure == null ? 0 : kureCapi + 56,
               ),
             ),
@@ -168,12 +172,52 @@ class _DalgaPainter extends CustomPainter {
     required this.tumsek,
     required this.genislik,
     this.bicim = BantBicimi.koseAlcak,
+    this.altDolgu = 0,
   });
+
+  final double altDolgu;
 
   final BantBicimi bicim;
 
   final double tumsek;
   final double genislik;
+
+  /// Son hâlin köşeleri ekranın en altından, sıfırdan yükselir (Müslüm:
+  /// "sağ ve sol köşeyi sıfırdan yükselterek getir").
+  Path _sifirdan(Size s) {
+    final w = s.width;
+    final u = tumsek;
+    final orta = w / 2;
+    final yari = genislik / 2;
+    final taban = s.height - altDolgu; // telefonun alt çubuğunun üstü
+    final ustY = u + 5; // yükselişin vardığı yer
+    final yukselis = w * 0.15;
+    final yol = Path()
+      ..moveTo(0, s.height)
+      ..lineTo(0, taban)
+      ..cubicTo(yukselis * 0.5, taban, yukselis * 0.45, ustY, yukselis, ustY)
+      ..cubicTo(
+        w * 0.28,
+        ustY,
+        orta - yari - 34,
+        u - 2,
+        orta - yari * 0.95,
+        u * 0.42,
+      )
+      ..cubicTo(orta - yari * 0.55, 0, orta - yari * 0.25, 0, orta, 0)
+      ..cubicTo(
+        orta + yari * 0.25,
+        0,
+        orta + yari * 0.55,
+        0,
+        orta + yari * 0.95,
+        u * 0.42,
+      )
+      ..cubicTo(orta + yari + 34, u - 2, w - w * 0.28, ustY, w - yukselis, ustY)
+      ..cubicTo(w - yukselis * 0.45, ustY, w - yukselis * 0.5, taban, w, taban)
+      ..lineTo(w, s.height);
+    return yol;
+  }
 
   /// Alternatif biçimler: köşede düz yer yok; sol yarı çizilir, sağ yarı
   /// onun aynası olur.
@@ -297,7 +341,10 @@ class _DalgaPainter extends CustomPainter {
     if (bicim != BantBicimi.koseAlcak && tumsek > 0) {
       kenar
         ..reset()
-        ..addPath(_alternatif(s), Offset.zero);
+        ..addPath(
+          bicim == BantBicimi.sifirdan ? _sifirdan(s) : _alternatif(s),
+          Offset.zero,
+        );
     }
     final yol = Path.from(kenar)..close();
     c.drawShadow(yol, Colors.black, 8, false);
@@ -330,5 +377,8 @@ class _DalgaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DalgaPainter e) =>
-      e.tumsek != tumsek || e.genislik != genislik || e.bicim != bicim;
+      e.tumsek != tumsek ||
+      e.genislik != genislik ||
+      e.bicim != bicim ||
+      e.altDolgu != altDolgu;
 }

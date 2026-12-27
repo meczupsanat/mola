@@ -41,6 +41,7 @@ void main() {
     ('fener_buyuk', KureGorunumu.fener, true, false, k),
     ('inci', KureGorunumu.inci, false, false, k),
     ('cam', KureGorunumu.cam, false, false, k),
+    ('sifirdan', KureGorunumu.fener, false, false, BantBicimi.sifirdan),
     ('serbest', KureGorunumu.fener, false, false, BantBicimi.serbest),
     ('tepe', KureGorunumu.fener, false, false, BantBicimi.tepe),
     ('damla', KureGorunumu.fener, false, false, BantBicimi.damla),
