@@ -45,7 +45,7 @@ void main() {
       t.view.physicalSize = const Size(540, 260 * oran);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final cap = buyuk ? 76.0 : 62.0;
+      final cap = buyuk ? 68.0 : 56.0;
       await t.pumpWidget(
         MaterialApp(
           debugShowCheckedModeBanner: false,

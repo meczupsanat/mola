@@ -19,7 +19,7 @@ class AltBant extends StatelessWidget {
     required this.konumIkonu,
     required this.konumVurgulu,
     this.kure,
-    this.kureCapi = 62,
+    this.kureCapi = 56,
     this.altDolgu = 0,
   });
 
@@ -39,11 +39,11 @@ class AltBant extends StatelessWidget {
   /// Telefonun alt çubuğu kadar boşluk: bant onun arkasına da uzanır.
   final double altDolgu;
 
-  static const double yukseklik = 62;
+  static const double yukseklik = 50;
 
   @override
   Widget build(BuildContext context) {
-    final tumsek = kure == null ? 0.0 : kureCapi * 0.42;
+    final tumsek = kure == null ? 0.0 : kureCapi * 0.36;
     return SizedBox(
       key: const ValueKey('alt-bant'),
       height: yukseklik + tumsek + altDolgu,
@@ -91,7 +91,7 @@ class AltBant extends StatelessWidget {
             ),
           ),
           if (kure != null)
-            Positioned(top: -6, left: 0, right: 0, child: Center(child: kure)),
+            Positioned(top: -4, left: 0, right: 0, child: Center(child: kure)),
         ],
       ),
     );
@@ -123,20 +123,20 @@ class _BantDugmesi extends StatelessWidget {
       borderRadius: BorderRadius.circular(24),
       // Bant sabit yükseklikte; çok büyük yazıda yazı bandı taşırmasın.
       child: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: 1.2,
+        maxScaleFactor: 1.15,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(vertical: 2),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(ikon, color: renk, size: 24),
-              const SizedBox(height: 2),
+              Icon(ikon, color: renk, size: 20),
+              const SizedBox(height: 1),
               Text(
                 yazi,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: MolaRenk.metin,
                 ),
@@ -164,29 +164,43 @@ class _DalgaPainter extends CustomPainter {
     final ust = tumsek;
     final orta = s.width / 2;
     final yari = genislik / 2;
-    // Üst kenar: köşeler yuvarlak, ortada küre için yükselen dalga.
+    // Üst kenar baştan sona dalga: köşelerden hafifçe iner, sonra ortadaki
+    // küreye doğru yükselir (Müslüm: "sağ sol fazla düz").
+    final w = s.width;
+    // Köşeler biraz yüksekte, düğmelerin üstünde hafif bir çukur.
+    final kenarY = tumsek > 0 ? ust - 7 : ust;
+    final dipY = ust + 1;
     final kenar = Path()..moveTo(0, s.height);
     kenar
-      ..lineTo(0, ust + kose)
-      ..quadraticBezierTo(0, ust, kose, ust);
+      ..lineTo(0, kenarY + kose)
+      ..quadraticBezierTo(0, kenarY, kose, kenarY);
     if (tumsek > 0) {
-      final bas = orta - yari - 24;
+      final omuz = orta - yari - 30;
       kenar
-        ..lineTo(bas, ust)
-        ..cubicTo(bas + 22, ust, orta - yari * 0.7, 0, orta, 0)
+        ..cubicTo(w * 0.14, kenarY + 2, w * 0.2, dipY, omuz, dipY - 2)
+        ..cubicTo(omuz + 26, dipY - 3, orta - yari * 0.75, 0, orta, 0)
         ..cubicTo(
-          orta + yari * 0.7,
+          orta + yari * 0.75,
           0,
-          orta + yari + 2,
-          ust,
-          orta + yari + 24,
-          ust,
+          w - omuz - 26,
+          dipY - 3,
+          w - omuz,
+          dipY - 2,
+        )
+        ..cubicTo(
+          w - w * 0.2,
+          dipY,
+          w - w * 0.14,
+          kenarY + 2,
+          w - kose,
+          kenarY,
         );
+    } else {
+      kenar.lineTo(w - kose, kenarY);
     }
     kenar
-      ..lineTo(s.width - kose, ust)
-      ..quadraticBezierTo(s.width, ust, s.width, ust + kose)
-      ..lineTo(s.width, s.height);
+      ..quadraticBezierTo(w, kenarY, w, kenarY + kose)
+      ..lineTo(w, s.height);
     final yol = Path.from(kenar)..close();
     c.drawShadow(yol, Colors.black, 8, false);
     c.drawPath(
