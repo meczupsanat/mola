@@ -1717,6 +1717,30 @@ final List<Mekan> gaziantepEkleri = [
     elleOnayli: true,
   ),
   Mekan(
+    id: 'boztoprak-baklava',
+    ad: 'Boztoprak Baklava',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.06206, 37.375094),
+    ozet:
+        'Ali Boztoprak\'ın 1920\'de kurduğu, Atatürk\'ün mendilini hediye '
+        'ettiği baklavacı.',
+    hikaye:
+        'Ali Boztoprak dükkânı 1920\'de Gaziantep\'te açtı; baklavacılık '
+        'ailede dört kuşaktır sürüyor. Atatürk 1933\'te Gaziantep\'e '
+        'geldiğinde mendilini Ali Boztoprak\'a hediye etti; haberlere göre '
+        'o yıllarda şehirde yalnız üç baklavacı vardı. Mendil yıllarca '
+        'ailede saklandı. Dükkân Atatürk Bulvarı\'nda, Atatürk\'ün '
+        'kaldığı evin, bugünkü Atatürk Anı Müzesi\'nin yakınında.',
+    kaynak: 'Gaziantep Kent Konseyi; Sabah (17 Ocak 2021); En Son Haber',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
     id: 'emir-ali-hani',
     ad: 'Emir Ali Hanı',
     tur: MekanTuru.tarihiAlan,

@@ -410,6 +410,19 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A shop known for its katmer filled with pistachio and kaymak.',
     hikaye: 'Katmer is like a large folded pancake; here it is filled with crushed Antep pistachio and kaymak (clotted cream). Fodor\'s calls the shop something of a local institution. The sources give no founding year.',
   ),
+  'boztoprak-baklava': MekanCevirisi(
+    ozet:
+        'A baklava shop founded by Ali Boztoprak in 1920; Atatürk gave him '
+        'his handkerchief.',
+    hikaye:
+        'Ali Boztoprak opened the shop in Gaziantep in 1920, and the family '
+        'has made baklava for four generations. When Atatürk came to '
+        'Gaziantep in 1933 he gave his handkerchief to Ali Boztoprak; news '
+        'reports say there were only three baklava makers in the city then. '
+        'The family kept the handkerchief for decades. The shop is on '
+        'Atatürk Boulevard, near the house where Atatürk stayed, today the '
+        'Atatürk Memorial Museum.',
+  ),
   'emir-ali-hani': MekanCevirisi(
     ozet: 'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.',
     hikaye: 'When and by whom the han was built is unknown; the surviving documents suggest it may date from before the Ottomans, from the Mamluk or Ayyubid period. The Hüseyin Paşa endowment deed of 1719 mentions a "Han-ı Sebil" built by Seyyid Ali. The han was repaired by Emir Ali in 1741 and, after the fire of 1791, rebuilt by Hacı Arif Efendi in 1822. It is also called the Sirkeci, Sebil, Seyyid Ali and Çekirdekçi Han. Built on sloping ground, it is an irregular, single-courtyard, two-storey travellers\' inn; old records list three large caves, a pool, twelve shops and a house. Today it is badly dilapidated.',

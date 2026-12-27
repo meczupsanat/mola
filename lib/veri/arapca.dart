@@ -975,6 +975,8 @@ const Map<String, String> arapcaSablonlar = {
 /// Yer özetleri: İngilizce özet → Arapça. Aynı özeti taşıyan bütün yerler
 /// (ör. "Mosque.") tek satırla çevrilir.
 const Map<String, String> arapcaOzetler = {
+  'A baklava shop founded by Ali Boztoprak in 1920; Atatürk gave him his handkerchief.':
+      'محل بقلاوة أسسه علي بوزتوبراك عام 1920، وأهداه أتاتورك منديله.',
   'The mansion where Atatürk stayed eleven days with Latife Hanım in 1925.':
       'القصر الذي أقام فيه أتاتورك أحد عشر يومًا مع لطيفة هانم عام 1925.',
   'Park.': 'حديقة.',
