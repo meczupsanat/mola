@@ -24,6 +24,8 @@ const Map<String, (String, String)> yemekTurleri = {
   'katmerci-zekeriya-usta': ('Katmerci', 'Katmer shop'),
   'boztoprak-baklava': ('Baklavacı', 'Baklava shop'),
   'zeki-inal-baklava': ('Baklavacı', 'Baklava shop'),
+  'kasap-selcuk-usta': ('Kasap ve ocakbaşı', 'Butcher and grill'),
+  'kosk-kebap': ('Kebapçı', 'Kebab house'),
   'osm-n2433671856': ('Şarap evi', 'Wine house'),
   'osm-n12710222661': ('Balık lokantası', 'Fish restaurant'),
   'osm-n13598186745': ('Fırın', 'Bakery'),

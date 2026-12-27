@@ -76,6 +76,21 @@ void main() {
     await dokun(tester, find.byKey(const ValueKey('sehrin-nabzi')));
     expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
     expect(find.text('Avluda bugün kuyruk yok, hemen giriliyor.'), findsOne);
+
+    // Pencere yer penceresi gibi alttan açılır; başlıktan yukarı çekilince
+    // büyür, kapatınca harita geri gelir.
+    final panel = find.byKey(const ValueKey('nabiz-paneli'));
+    expect(panel, findsOneWidget);
+    final ilkBoy = tester.getSize(panel).height;
+    await tester.drag(
+      find.byKey(const ValueKey('nabiz-sekmeleri')),
+      const Offset(0, -300),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getSize(panel).height, greaterThan(ilkBoy));
+    await dokun(tester, find.byKey(const ValueKey('nabiz-kapat')));
+    expect(panel, findsNothing);
+    expect(find.byKey(const ValueKey('sehrin-nabzi')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -1763,6 +1763,54 @@ final List<Mekan> gaziantepEkleri = [
     elleOnayli: true,
   ),
   Mekan(
+    id: 'kasap-selcuk-usta',
+    ad: 'Kasap Selçuk Usta',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.067824, 37.380652),
+    ozet:
+        'Kalenin karşısındaki ara sokakta, 1985\'ten beri külbastı ve kıyma '
+        'pişiren kasap.',
+    hikaye:
+        'Selçuk Usta 1985\'ten beri kalenin karşısındaki ara sokakta, '
+        'Antep\'in kasap usulünde çalışıyor: et seçilir, ocakta pişer. '
+        'Menüde yalnız iki şey var, külbastı ve kıyma; yanında tablacı '
+        'salatası, ayran ve tırnak pide gelir. Açık mutfakta çalışılır; '
+        'etin seçilip pişmesine kadar her aşama, bir zanaat atölyesindeki '
+        'gibi izlenebilir.',
+    kaynak:
+        'Müslüm KESİCİ (yerel bilgi, 27 Aralık 2026); DonanımHaber Forum '
+        'tadım notu (Ekim 2024); konum OpenStreetMap',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'kosk-kebap',
+    ad: 'Köşk Kebap',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.067889, 37.379935),
+    ozet: 'Kalenin kuzey yanında, 1996\'dan beri açık kebapçı.',
+    hikaye:
+        'Kalenin kuzey yanında, Kasap Selçuk Usta\'nın birkaç adım '
+        'ötesinde. 1996\'dan beri Antep kebap geleneğini sürdürüyor. Açık '
+        'mutfakta çalışılır; kebabın hazırlanışından ocağa kadar her aşama, '
+        'bir zanaat atölyesindeki gibi izlenebilir.',
+    kaynak: 'Müslüm KESİCİ (yerel bilgi, 27 Aralık 2026); konum OpenStreetMap',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
     id: 'emir-ali-hani',
     ad: 'Emir Ali Hanı',
     tur: MekanTuru.tarihiAlan,

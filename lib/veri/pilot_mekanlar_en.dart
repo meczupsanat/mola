@@ -433,6 +433,26 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
         'known for its special baklava with extra pistachio and less sugar, '
         'and for şöbiyet.',
   ),
+  'kasap-selcuk-usta': MekanCevirisi(
+    ozet:
+        'A butcher-grill in the side street facing the castle, cooking '
+        'külbastı and kıyma since 1985.',
+    hikaye:
+        'Selçuk Usta has worked in the side street facing the castle since '
+        '1985, in Antep\'s butcher style: the meat is chosen and cooked over '
+        'the fire. The menu has only two things, külbastı (grilled cutlet) '
+        'and kıyma (minced meat); they come with tablacı salad, ayran and '
+        'tırnak pide. It is an open kitchen: like a craft workshop, every '
+        'step from choosing the meat to cooking it can be watched.',
+  ),
+  'kosk-kebap': MekanCevirisi(
+    ozet: 'A kebab house on the north side of the castle, open since 1996.',
+    hikaye:
+        'On the north side of the castle, a few steps from Kasap Selçuk '
+        'Usta. It has carried on the Antep kebab tradition since 1996. It is '
+        'an open kitchen: like a craft workshop, every step from preparing '
+        'the kebab to the fire can be watched.',
+  ),
   'emir-ali-hani': MekanCevirisi(
     ozet: 'Builder and date unknown; repaired in 1741 and rebuilt in 1822; most of it cannot be used.',
     hikaye: 'When and by whom the han was built is unknown; the surviving documents suggest it may date from before the Ottomans, from the Mamluk or Ayyubid period. The Hüseyin Paşa endowment deed of 1719 mentions a "Han-ı Sebil" built by Seyyid Ali. The han was repaired by Emir Ali in 1741 and, after the fire of 1791, rebuilt by Hacı Arif Efendi in 1822. It is also called the Sirkeci, Sebil, Seyyid Ali and Çekirdekçi Han. Built on sloping ground, it is an irregular, single-courtyard, two-storey travellers\' inn; old records list three large caves, a pool, twelve shops and a house. Today it is badly dilapidated.',

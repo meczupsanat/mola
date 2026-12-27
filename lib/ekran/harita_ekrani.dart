@@ -2805,6 +2805,39 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _gozAtilan ?? bolgeBul(_bolgeler, _merkez) ?? _bolge;
 
   void _sehriGoster(PilotBolge sehir, {bool yalnizPaylasimlar = false}) {
+    // Şehrin nabzı, yer penceresi gibi alttan açılır ve aşağı yukarı kayar.
+    if (yalnizPaylasimlar && widget.esitleyici?.sunucu != null) {
+      molaPaneliAc<bool>(
+        context,
+        builder: (_) => DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.6,
+          minChildSize: 0.25,
+          maxChildSize: 1,
+          builder: (ctx, kaydirma) => SehirEkrani(
+            sehir: sehir,
+            mekanlar: [
+              for (final m in widget.mekanlar)
+                if (sehir.iceriyorMu(m.konum)) m,
+            ],
+            rotalar: [
+              for (final r in hazirRotalar)
+                if (r.sehirId == sehir.id) r,
+            ],
+            listelerim: widget.listelerim,
+            cevrimdisi: widget.cevrimdisi,
+            sunucu: widget.esitleyici?.sunucu,
+            konum: _konum,
+            yalnizPaylasimlar: true,
+            kaydirma: kaydirma,
+            rotayiAl: () {
+              if (mounted) _rotamiGoster();
+            },
+          ),
+        ),
+      );
+      return;
+    }
     molaSayfasiAc(
       context,
       MaterialPageRoute<bool>(

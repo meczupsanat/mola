@@ -106,9 +106,14 @@ class SehirEkrani extends StatelessWidget {
     this.sunucu,
     this.konum,
     this.yalnizPaylasimlar = false,
+    this.kaydirma,
   });
 
   final PilotBolge sehir;
+
+  /// Şehrin nabzı alttan açılan panelde açılınca panelin kaydırıcısı;
+  /// başlık bununla sürüklenir, panel aşağı yukarı kayar.
+  final ScrollController? kaydirma;
 
   /// Menüdeki "Gezginlerin paylaşımları" satırından açılınca yalnız
   /// gezgin rotaları, yerel anlatımlar ve şehrin şarkısı görünür.
@@ -172,49 +177,119 @@ class SehirEkrani extends StatelessWidget {
     children: [icerik],
   );
 
+  /// Nabzın çerçevesi: panelde açıldıysa tutamaçlı, sürüklenebilir başlık;
+  /// değilse sayfa.
+  Widget _nabizCercevesi(
+    BuildContext context, {
+    required Widget baslik,
+    required PreferredSizeWidget sekmeler,
+    required Widget govde,
+  }) {
+    final k = kaydirma;
+    if (k == null) {
+      return DesenliSayfa(
+        appBar: AppBar(
+          backgroundColor: MolaRenk.zemin,
+          title: baslik,
+          bottom: sekmeler,
+        ),
+        body: govde,
+      );
+    }
+    return Material(
+      key: const ValueKey('nabiz-paneli'),
+      color: Colors.transparent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Başlık panelin kaydırıcısına bağlı: sürükleyince panel kayar.
+          SingleChildScrollView(
+            controller: k,
+            physics: const ClampingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 10, bottom: 6),
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: MolaRenk.metinIkincil.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 8, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: DefaultTextStyle.merge(
+                          style: Theme.of(context).textTheme.titleLarge,
+                          child: baslik,
+                        ),
+                      ),
+                      IconButton(
+                        key: const ValueKey('nabiz-kapat'),
+                        tooltip: dil('Kapat', 'Close'),
+                        icon: const Icon(Icons.close),
+                        onPressed: () => Navigator.of(context).maybePop(),
+                      ),
+                    ],
+                  ),
+                ),
+                sekmeler,
+              ],
+            ),
+          ),
+          Expanded(child: govde),
+        ],
+      ),
+    );
+  }
+
   /// Şehrin nabzı: gezginlerin şehirdeki her şeyi sekmelerde.
   Widget _nabiz(BuildContext context, Sunucu sv) {
     return DefaultTabController(
       length: 5,
       child: Builder(
-        builder: (tctx) => DesenliSayfa(
-          appBar: AppBar(
-            backgroundColor: MolaRenk.zemin,
-            title: Text(
-              dil('Şehrin nabzı · ${sehir.ad}', 'City pulse · ${sehir.ad}'),
-            ),
-            bottom: TabBar(
-              key: const ValueKey('nabiz-sekmeleri'),
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              labelColor: MolaRenk.altin,
-              indicatorColor: MolaRenk.altin,
-              unselectedLabelColor: MolaRenk.metinIkincil,
-              tabs: [
-                Tab(
-                  key: const ValueKey('nabiz-simdi'),
-                  text: dil('Şimdi', 'Now'),
-                ),
-                Tab(
-                  key: const ValueKey('nabiz-rotalar'),
-                  text: dil('Rotalar', 'Routes'),
-                ),
-                Tab(
-                  key: const ValueKey('nabiz-yuruyusler'),
-                  text: dil('Yürüyüşler', 'Walks'),
-                ),
-                Tab(
-                  key: const ValueKey('nabiz-anlatimlar'),
-                  text: dil('Anlatımlar', 'Local stories'),
-                ),
-                Tab(
-                  key: const ValueKey('nabiz-sarki'),
-                  text: dil('Şarkı ve öneri', 'Song and ideas'),
-                ),
-              ],
-            ),
+        builder: (tctx) => _nabizCercevesi(
+          context,
+          baslik: Text(
+            dil('Şehrin nabzı · ${sehir.ad}', 'City pulse · ${sehir.ad}'),
           ),
-          body: TabBarView(
+          sekmeler: TabBar(
+            key: const ValueKey('nabiz-sekmeleri'),
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            labelColor: MolaRenk.altin,
+            indicatorColor: MolaRenk.altin,
+            unselectedLabelColor: MolaRenk.metinIkincil,
+            tabs: [
+              Tab(
+                key: const ValueKey('nabiz-simdi'),
+                text: dil('Şimdi', 'Now'),
+              ),
+              Tab(
+                key: const ValueKey('nabiz-rotalar'),
+                text: dil('Rotalar', 'Routes'),
+              ),
+              Tab(
+                key: const ValueKey('nabiz-yuruyusler'),
+                text: dil('Yürüyüşler', 'Walks'),
+              ),
+              Tab(
+                key: const ValueKey('nabiz-anlatimlar'),
+                text: dil('Anlatımlar', 'Local stories'),
+              ),
+              Tab(
+                key: const ValueKey('nabiz-sarki'),
+                text: dil('Şarkı ve öneri', 'Song and ideas'),
+              ),
+            ],
+          ),
+          govde: TabBarView(
             children: [
               _sekme(
                 context,

@@ -975,6 +975,10 @@ const Map<String, String> arapcaSablonlar = {
 /// Yer özetleri: İngilizce özet → Arapça. Aynı özeti taşıyan bütün yerler
 /// (ör. "Mosque.") tek satırla çevrilir.
 const Map<String, String> arapcaOzetler = {
+  'A butcher-grill in the side street facing the castle, cooking külbastı and kıyma since 1985.':
+      'جزار ومشواة في الزقاق المقابل للقلعة، يطهو الكولباستي والكيما منذ 1985.',
+  'A kebab house on the north side of the castle, open since 1996.':
+      'مطعم كباب على الجانب الشمالي من القلعة، مفتوح منذ 1996.',
   'A baklava shop on Atatürk Boulevard, run by the fourth generation.':
       'محل بقلاوة في شارع أتاتورك، يديره الجيل الرابع.',
   'A baklava shop founded by Ali Boztoprak in 1920; Atatürk gave him his handkerchief.':
