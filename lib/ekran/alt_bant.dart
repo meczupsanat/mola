@@ -9,6 +9,10 @@ import '../tema.dart';
 /// ekranın dibine oturur ve telefonun alt çubuğunun arkasına uzanır, arada
 /// boşluk kalmaz ("hiç boşluk kalmasına gerek yok"). Mapbox'ın logosu ve
 /// (i) düğmesi bandın hemen üstünde durur.
+/// Bandın üst kenarının biçimi. [koseAlcak] Müslüm'ün 27 Aralık'ta
+/// gördüğü son hâl; ötekiler ona alternatif denemeler.
+enum BantBicimi { koseAlcak, serbest, tepe, damla }
+
 class AltBant extends StatelessWidget {
   const AltBant({
     super.key,
@@ -21,6 +25,7 @@ class AltBant extends StatelessWidget {
     this.kure,
     this.kureCapi = 56,
     this.altDolgu = 0,
+    this.bicim = BantBicimi.koseAlcak,
   });
 
   final VoidCallback rotamAc;
@@ -39,11 +44,16 @@ class AltBant extends StatelessWidget {
   /// Telefonun alt çubuğu kadar boşluk: bant onun arkasına da uzanır.
   final double altDolgu;
 
+  /// Üst kenarın biçimi.
+  final BantBicimi bicim;
+
   static const double yukseklik = 50;
 
   @override
   Widget build(BuildContext context) {
-    final tumsek = kure == null ? 0.0 : kureCapi * 0.36;
+    final tumsek = kure == null
+        ? 0.0
+        : kureCapi * (bicim == BantBicimi.koseAlcak ? 0.36 : 0.55);
     return SizedBox(
       key: const ValueKey('alt-bant'),
       height: yukseklik + tumsek + altDolgu,
@@ -53,6 +63,7 @@ class AltBant extends StatelessWidget {
           Positioned.fill(
             child: CustomPaint(
               painter: _DalgaPainter(
+                bicim: bicim,
                 tumsek: tumsek,
                 genislik: kure == null ? 0 : kureCapi + 56,
               ),
@@ -153,10 +164,88 @@ class _BantDugmesi extends StatelessWidget {
 /// Bandın yüzeyi: yuvarlak köşeli koyu şerit, ortası dalga gibi yükselir;
 /// üst kenarında bakırdan altına ince bir çizgi.
 class _DalgaPainter extends CustomPainter {
-  _DalgaPainter({required this.tumsek, required this.genislik});
+  _DalgaPainter({
+    required this.tumsek,
+    required this.genislik,
+    this.bicim = BantBicimi.koseAlcak,
+  });
+
+  final BantBicimi bicim;
 
   final double tumsek;
   final double genislik;
+
+  /// Alternatif biçimler: köşede düz yer yok; sol yarı çizilir, sağ yarı
+  /// onun aynası olur.
+  Path _alternatif(Size s) {
+    final w = s.width;
+    final u = tumsek;
+    final orta = w / 2;
+    final yari = genislik / 2;
+    const r = 18.0;
+    final y0 = u + 8;
+    final bas = Offset(r, y0 - 3);
+    // Her parça: kontrol 1, kontrol 2, bitiş.
+    // Kürenin merkezi (bant kutusunda, küre üstten 4 dp yukarıda durur).
+    final kureR = (genislik - 56) / 2;
+    final merkezY = -4 + kureR;
+    final List<List<Offset>> sol = switch (bicim) {
+      // Uzun, akışkan bir dalga: köşeden hemen yükselmeye başlar.
+      BantBicimi.serbest => [
+        [
+          Offset(w * 0.12, y0 - 6),
+          Offset(w * 0.25, u * 0.85),
+          Offset(orta - yari * 1.25, u * 0.45),
+        ],
+        [
+          Offset(orta - yari * 0.85, u * 0.05),
+          Offset(orta - yari * 0.45, 0),
+          Offset(orta, 0),
+        ],
+      ],
+      // Baştan sona tek bir kubbe.
+      BantBicimi.tepe => [
+        [
+          Offset(w * 0.12, u * 0.55),
+          Offset(orta - yari * 0.9, 0),
+          Offset(orta, 0),
+        ],
+      ],
+      // Beşik: hafif bir yamaç, sonra küreyi saran yuvarlak bir yuva.
+      _ => [
+        [
+          Offset(w * 0.2, y0 - 4),
+          Offset(orta - kureR - 30, u + 2),
+          Offset(orta - kureR - 12, merkezY + 4),
+        ],
+        [
+          Offset(orta - kureR - 8, merkezY - kureR * 0.75),
+          Offset(orta - kureR * 0.6, merkezY - kureR - 9),
+          Offset(orta, merkezY - kureR - 9),
+        ],
+      ],
+    };
+    Offset ayna(Offset o) => Offset(w - o.dx, o.dy);
+    final yol = Path()
+      ..moveTo(0, s.height)
+      ..lineTo(0, y0 + r)
+      ..quadraticBezierTo(0, y0, bas.dx, bas.dy);
+    for (final p in sol) {
+      yol.cubicTo(p[0].dx, p[0].dy, p[1].dx, p[1].dy, p[2].dx, p[2].dy);
+    }
+    // Sağ yarı: parçalar ters sırayla, aynada.
+    for (var i = sol.length - 1; i >= 0; i--) {
+      final onceki = i == 0 ? bas : sol[i - 1][2];
+      final a = ayna(sol[i][1]);
+      final b = ayna(sol[i][0]);
+      final son = ayna(onceki);
+      yol.cubicTo(a.dx, a.dy, b.dx, b.dy, son.dx, son.dy);
+    }
+    yol
+      ..quadraticBezierTo(w, y0, w, y0 + r)
+      ..lineTo(w, s.height);
+    return yol;
+  }
 
   @override
   void paint(Canvas c, Size s) {
@@ -205,6 +294,11 @@ class _DalgaPainter extends CustomPainter {
     kenar
       ..quadraticBezierTo(w, altY, w, altY + koseYari)
       ..lineTo(w, s.height);
+    if (bicim != BantBicimi.koseAlcak && tumsek > 0) {
+      kenar
+        ..reset()
+        ..addPath(_alternatif(s), Offset.zero);
+    }
     final yol = Path.from(kenar)..close();
     c.drawShadow(yol, Colors.black, 8, false);
     c.drawPath(
@@ -236,5 +330,5 @@ class _DalgaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DalgaPainter e) =>
-      e.tumsek != tumsek || e.genislik != genislik;
+      e.tumsek != tumsek || e.genislik != genislik || e.bicim != bicim;
 }

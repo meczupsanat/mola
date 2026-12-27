@@ -34,12 +34,16 @@ void main() {
 
   // 412 dp genişlik, 540 piksel: Müslüm'ün ekran resmiyle aynı ölçek.
   const oran = 540 / 412;
-  for (final (ad, gorunum, buyuk, canli) in [
-    ('fener', KureGorunumu.fener, false, false),
-    ('fener_yeni', KureGorunumu.fener, false, true),
-    ('fener_buyuk', KureGorunumu.fener, true, false),
-    ('inci', KureGorunumu.inci, false, false),
-    ('cam', KureGorunumu.cam, false, false),
+  const k = BantBicimi.koseAlcak;
+  for (final (ad, gorunum, buyuk, canli, bicim) in [
+    ('fener', KureGorunumu.fener, false, false, k),
+    ('fener_yeni', KureGorunumu.fener, false, true, k),
+    ('fener_buyuk', KureGorunumu.fener, true, false, k),
+    ('inci', KureGorunumu.inci, false, false, k),
+    ('cam', KureGorunumu.cam, false, false, k),
+    ('serbest', KureGorunumu.fener, false, false, BantBicimi.serbest),
+    ('tepe', KureGorunumu.fener, false, false, BantBicimi.tepe),
+    ('damla', KureGorunumu.fener, false, false, BantBicimi.damla),
   ]) {
     testWidgets('bant $ad', (t) async {
       t.view.physicalSize = const Size(540, 260 * oran);
@@ -68,6 +72,7 @@ void main() {
                         bottom: 0,
                         child: AltBant(
                           altDolgu: 72 / oran,
+                          bicim: bicim,
                           rotamAc: () {},
                           rotamSayisi: 0,
                           konumAc: () {},
