@@ -178,7 +178,7 @@ class SehirEkrani extends StatelessWidget {
     children: [icerik],
   );
 
-  /// Nabzın çerçevesi: panelde açıldıysa tutamaçlı, sürüklenebilir başlık;
+  /// Nabzın çerçevesi: panelde açıldıysa sürüklenebilir başlık;
   /// değilse sayfa.
   Widget _nabizCercevesi(
     BuildContext context, {
@@ -210,19 +210,10 @@ class SehirEkrani extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Center(
-                  child: Container(
-                    margin: const EdgeInsets.only(top: 10, bottom: 6),
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: MolaRenk.metinIkincil.withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
+                // Tutamaç panelin kendisinde (altın çizgi); burada ikinci
+                // bir çizgi yok (Müslüm: "2 tane çizgi var").
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 8, 0),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 8, 0),
                   child: Row(
                     children: [
                       Expanded(
@@ -250,6 +241,20 @@ class SehirEkrani extends StatelessWidget {
     );
   }
 
+  /// Nabız sekmesi: kendi renginde kabarık düğme, altında adı.
+  Widget _nabizSekmesi(Key k, IconData ikon, Color renk, String yazi) => Tab(
+    key: k,
+    height: 66,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        KabarikIkon(ikon: ikon, renk: renk, boyut: 32),
+        const SizedBox(height: 4),
+        Text(yazi, maxLines: 1, softWrap: false, overflow: TextOverflow.fade),
+      ],
+    ),
+  );
+
   /// Şehrin nabzı: gezginlerin şehirdeki her şeyi sekmelerde.
   Widget _nabiz(BuildContext context, Sunucu sv) {
     return DefaultTabController(
@@ -273,41 +278,50 @@ class SehirEkrani extends StatelessWidget {
             labelColor: MolaRenk.altin,
             indicatorColor: MolaRenk.altin,
             unselectedLabelColor: MolaRenk.metinIkincil,
+            // İkonlar renkli, her biri kendi renginde ve kabarık düğme
+            // üstünde (Müslüm: "ikonlar renkli ve buton şeklinde").
             tabs: [
-              Tab(
-                key: const ValueKey('nabiz-simdi'),
-                icon: const Icon(Icons.bolt, size: 20),
-                text: dil('Şimdi', 'Now'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-simdi'),
+                Icons.bolt,
+                MolaRenk.altinParlak,
+                dil('Şimdi', 'Now'),
               ),
-              Tab(
-                key: const ValueKey('nabiz-rotalar'),
-                icon: const Icon(Icons.route, size: 20),
-                text: dil('Rota', 'Routes'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-rotalar'),
+                Icons.route,
+                MolaRenk.altin,
+                dil('Rota', 'Routes'),
               ),
-              Tab(
-                key: const ValueKey('nabiz-yuruyusler'),
-                icon: const Icon(Icons.groups_outlined, size: 20),
-                text: dil('Yürüyüş', 'Walks'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-yuruyusler'),
+                Icons.groups_outlined,
+                MolaRenk.zumrut,
+                dil('Yürüyüş', 'Walks'),
               ),
-              Tab(
-                key: const ValueKey('nabiz-anlatimlar'),
-                icon: const Icon(Icons.record_voice_over_outlined, size: 20),
-                text: dil('Anlatım', 'Stories'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-anlatimlar'),
+                Icons.record_voice_over_outlined,
+                MolaRenk.erguvan,
+                dil('Anlatım', 'Stories'),
               ),
-              Tab(
-                key: const ValueKey('nabiz-fotograflar'),
-                icon: const Icon(Icons.photo_library_outlined, size: 20),
-                text: dil('Fotoğraf', 'Photos'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-fotograflar'),
+                Icons.photo_library_outlined,
+                MolaRenk.gok,
+                dil('Fotoğraf', 'Photos'),
               ),
-              Tab(
-                key: const ValueKey('nabiz-sarki'),
-                icon: const Icon(Icons.music_note_outlined, size: 20),
-                text: dil('Şarkı', 'Song'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-sarki'),
+                Icons.music_note_outlined,
+                MolaRenk.nar,
+                dil('Şarkı', 'Song'),
               ),
-              Tab(
-                key: const ValueKey('nabiz-oneri'),
-                icon: const Icon(Icons.lightbulb_outline, size: 20),
-                text: dil('Öneri', 'Ideas'),
+              _nabizSekmesi(
+                const ValueKey('nabiz-oneri'),
+                Icons.lightbulb_outline,
+                MolaRenk.altinIsik,
+                dil('Öneri', 'Ideas'),
               ),
             ],
           ),
