@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
@@ -11,7 +13,15 @@ import '../tema.dart';
 /// (i) düğmesi bandın hemen üstünde durur.
 /// Bandın üst kenarının biçimi. [koseAlcak] Müslüm'ün 27 Aralık'ta
 /// gördüğü son hâl; ötekiler ona alternatif denemeler.
-enum BantBicimi { koseAlcak, kenaraDayali, sifirdan, serbest, tepe, damla }
+enum BantBicimi {
+  koseAlcak,
+  cemberli,
+  kenaraDayali,
+  sifirdan,
+  serbest,
+  tepe,
+  damla,
+}
 
 class AltBant extends StatelessWidget {
   const AltBant({
@@ -51,7 +61,13 @@ class AltBant extends StatelessWidget {
   /// Kalın bant: önceki boy (62 dp), büyük simge ve yazı. Deneme için.
   final bool kalin;
 
-  double get _yukseklik => kalin ? 62 : yukseklik;
+  double get _yukseklik => kalin
+      ? 62
+      : bicim == BantBicimi.cemberli
+      ? 40
+      : yukseklik;
+
+  bool get _cemberli => bicim == BantBicimi.cemberli && !kalin;
 
   static const double yukseklik = 50;
 
@@ -59,6 +75,9 @@ class AltBant extends StatelessWidget {
   Widget build(BuildContext context) {
     final tumsek = kure == null
         ? 0.0
+        : _cemberli
+        // Küre telefonun çubuğuna değer, üstü bandın çizgisi olur.
+        ? kureCapi - _yukseklik + 2
         : kureCapi *
               (kalin
                   ? 0.42
@@ -89,10 +108,15 @@ class AltBant extends StatelessWidget {
             bottom: altDolgu,
             height: _yukseklik,
             child: Row(
+              // Çemberli biçimde yazılar telefonun alt çubuğuna yakın durur.
+              crossAxisAlignment: _cemberli
+                  ? CrossAxisAlignment.end
+                  : CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: _BantDugmesi(
                     kalin: kalin,
+                    dibe: _cemberli,
                     anahtar: ValueKey(rotamSayisi > 0 ? 'rotam' : 'bant-rotam'),
                     ikon: Icons.route,
                     renk: MolaRenk.altin,
@@ -106,6 +130,7 @@ class AltBant extends StatelessWidget {
                 Expanded(
                   child: _BantDugmesi(
                     kalin: kalin,
+                    dibe: _cemberli,
                     anahtar: const ValueKey('bant-konum'),
                     ikon: konumIkonu,
                     renk: konumVurgulu ? MolaRenk.altin : MolaRenk.zumrut,
@@ -118,7 +143,23 @@ class AltBant extends StatelessWidget {
             ),
           ),
           if (kure != null)
-            Positioned(top: -4, left: 0, right: 0, child: Center(child: kure)),
+            // Çemberli biçimde kürenin altı telefonun alt çubuğuna değer
+            // (Müslüm: "rotam konumum yazısı ve ikonun alt kısmı tlf un
+            // bannerına tam temas ederse"); ötekilerde küre bandın üstünden
+            // taşar.
+            _cemberli
+                ? Positioned(
+                    bottom: altDolgu,
+                    left: 0,
+                    right: 0,
+                    child: Center(child: kure),
+                  )
+                : Positioned(
+                    top: -4,
+                    left: 0,
+                    right: 0,
+                    child: Center(child: kure),
+                  ),
         ],
       ),
     );
@@ -128,6 +169,7 @@ class AltBant extends StatelessWidget {
 class _BantDugmesi extends StatelessWidget {
   const _BantDugmesi({
     this.kalin = false,
+    this.dibe = false,
     required this.anahtar,
     required this.ikon,
     required this.renk,
@@ -144,6 +186,9 @@ class _BantDugmesi extends StatelessWidget {
   final VoidCallback onTap;
   final bool kalin;
 
+  /// Yazı telefonun alt çubuğuna değecek kadar aşağıda.
+  final bool dibe;
+
   @override
   Widget build(BuildContext context) {
     final dugme = InkWell(
@@ -154,7 +199,7 @@ class _BantDugmesi extends StatelessWidget {
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.15,
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: kalin ? 4 : 2),
+          padding: EdgeInsets.symmetric(vertical: kalin ? 4 : (dibe ? 1 : 2)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -195,6 +240,49 @@ class _DalgaPainter extends CustomPainter {
 
   final double tumsek;
   final double genislik;
+
+  /// Çemberli: köşeler telefonun çubuğuna doğru biraz iner, ortada bandın
+  /// çizgisi kürenin çemberinin kendisi olur (Müslüm: "bizim ikonun üst
+  /// kısmı bannerın çizgisi olsun").
+  Path _cemberli(Size s) {
+    final w = s.width;
+    final ust = tumsek;
+    final orta = w / 2;
+    const koseYari = 14.0;
+    final koseY = ust + 10; // en köşede üst kenar
+    final yanY = ust - 1; // düğmelerin üstünde
+    final kureR = (genislik - 56) / 2;
+    final cR = kureR + 1;
+    final cY = s.height - altDolgu - kureR;
+    const aci = 0.42; // çembere yapıştığı yer, yaklaşık 24 derece
+    final ax = orta - cR * math.cos(aci);
+    final ay = cY - cR * math.sin(aci);
+    final tx = math.sin(aci); // çemberin o noktadaki teğeti
+    final ty = -math.cos(aci);
+    return Path()
+      ..moveTo(0, s.height)
+      ..lineTo(0, koseY + koseYari)
+      ..quadraticBezierTo(0, koseY, koseYari, koseY)
+      ..cubicTo(w * 0.09, koseY, w * 0.11, yanY, w * 0.18, yanY)
+      ..cubicTo(w * 0.27, yanY, ax - tx * 20, ay - ty * 20, ax, ay)
+      ..arcTo(
+        Rect.fromCircle(center: Offset(orta, cY), radius: cR),
+        math.pi + aci,
+        math.pi - 2 * aci,
+        false,
+      )
+      ..cubicTo(
+        w - ax + tx * 20,
+        ay - ty * 20,
+        w - w * 0.27,
+        yanY,
+        w - w * 0.18,
+        yanY,
+      )
+      ..cubicTo(w - w * 0.11, yanY, w - w * 0.09, koseY, w - koseYari, koseY)
+      ..quadraticBezierTo(w, koseY, w, koseY + koseYari)
+      ..lineTo(w, s.height);
+  }
 
   /// Son hâlin köşeleri ekranın en altından, sıfırdan yükselir (Müslüm:
   /// "sağ ve sol köşeyi sıfırdan yükselterek getir").
@@ -360,10 +448,11 @@ class _DalgaPainter extends CustomPainter {
         tumsek > 0) {
       kenar
         ..reset()
-        ..addPath(
-          bicim == BantBicimi.sifirdan ? _sifirdan(s) : _alternatif(s),
-          Offset.zero,
-        );
+        ..addPath(switch (bicim) {
+          BantBicimi.sifirdan => _sifirdan(s),
+          BantBicimi.cemberli => _cemberli(s),
+          _ => _alternatif(s),
+        }, Offset.zero);
     }
     final yol = Path.from(kenar)..close();
     c.drawShadow(yol, Colors.black, 8, false);
