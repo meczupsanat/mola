@@ -453,7 +453,17 @@ class _MapboxZeminState extends State<MapboxZemin> {
     // MOLA görünümünde "slot" yok: katmanlar yazıların altına, pinler en
     // üste eklenir.
     Future<void> katman(Map<String, Object> tarif) {
-      if (!_molaStili) return h.addStyleLayer(jsonEncode(tarif), null);
+      if (!_molaStili) {
+        // Standart görünümde "top" yuvası semt ve şehir adlarının altında
+        // kalıyor; adlar pin fotoğraflarının üstünden geçiyordu (Müslüm'ün
+        // ekran görüntüsü, 27 Aralık). Pinler yuvasız eklenir: her şeyin
+        // üstünde durur, altında kalan adlar gizlenir.
+        if (tarif['slot'] != 'top') {
+          return h.addStyleLayer(jsonEncode(tarif), null);
+        }
+        final t = Map<String, Object>.of(tarif)..remove('slot');
+        return h.addStyleLayer(jsonEncode(t), null);
+      }
       final t = Map<String, Object>.of(tarif);
       final slot = t.remove('slot');
       return h.addStyleLayer(

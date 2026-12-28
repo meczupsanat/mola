@@ -31,18 +31,34 @@ class HaritaIcerigi {
   String sisGeoJson() => sis ?? _topluluk(const []);
 
   /// Pinlerin GeoJSON'u; sıra, seçili pinin üstte çizilmesi içindir.
-  String pinlerGeoJson() => _topluluk([
-    for (final (i, p) in pinler.indexed)
-      _nokta(p.konum, {
-        'id': p.id,
-        'gorsel': p.gorsel,
-        'opaklik': p.opaklik,
-        'sira': p.secili ? 1000 + i : i,
-        'tarihi': p.tarihi,
-        'yakin': p.yakin,
-        'etiket': p.etiket ?? '',
-      }),
-  ]);
+  String pinlerGeoJson() {
+    // Çizim sırası: kuzeydeki pin önce, güneydeki üstte; böylece bir pinin
+    // üstündeki sayı rozeti yandaki pinin altında kalmaz. Hizmet noktaları
+    // (şarj, durak) yer pinlerinin altında, seçili pin en üstte.
+    final dizili =
+        [
+          for (final p in pinler)
+            if (!p.secili) p,
+        ]..sort((a, b) {
+          final ah = a.id.startsWith('hizmet:') ? 0 : 1;
+          final bh = b.id.startsWith('hizmet:') ? 0 : 1;
+          if (ah != bh) return ah - bh;
+          return b.konum.latitude.compareTo(a.konum.latitude);
+        });
+    final sira = {for (final (i, p) in dizili.indexed) p.id: i};
+    return _topluluk([
+      for (final (i, p) in pinler.indexed)
+        _nokta(p.konum, {
+          'id': p.id,
+          'gorsel': p.gorsel,
+          'opaklik': p.opaklik,
+          'sira': p.secili ? 100000 + i : sira[p.id] ?? i,
+          'tarihi': p.tarihi,
+          'yakin': p.yakin,
+          'etiket': p.etiket ?? '',
+        }),
+    ]);
+  }
 
   String isaretlerGeoJson() => _topluluk([
     for (final (i, m) in isaretler.indexed)

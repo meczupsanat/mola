@@ -86,6 +86,11 @@ class PinGorunumu {
 
   bool get _fotoluMu => foto != null && fotoId != null;
 
+  /// Şarj noktası: kutusuz, yalnız şimşek.
+  bool get _yalinMi =>
+      tur == PinTuru.hizmet &&
+      simge?.codePoint == Icons.electric_bolt.codePoint;
+
   String get anahtar => [
     'mola',
     tur.name,
@@ -102,7 +107,7 @@ class PinGorunumu {
     PinTuru.mekan => _fotoluMu ? const Size(80, 80) : const Size(64, 64),
     PinTuru.konum => const Size(48, 48),
     PinTuru.igne => const Size(44, 44),
-    PinTuru.hizmet => const Size(36, 36),
+    PinTuru.hizmet => _yalinMi ? const Size(26, 26) : const Size(36, 36),
     PinTuru.balon => _balonDuzeni().boyut,
   };
 
@@ -220,6 +225,28 @@ class PinGorunumu {
         );
       case PinTuru.balon:
         _balonCiz(c);
+      case PinTuru.hizmet when _yalinMi:
+        // Şarj noktası kutusuz, yalnız şimşek; koyu gölgesi haritada
+        // okunmasını sağlar (Müslüm: "sadece şimşek sembolü olarak").
+        final orta = Offset(boyut.width / 2, boyut.height / 2);
+        final golge = TextPainter(
+          text: TextSpan(
+            text: String.fromCharCode(simge!.codePoint),
+            style: TextStyle(
+              fontFamily: simge!.fontFamily,
+              package: simge!.fontPackage,
+              fontSize: 22,
+              height: 1,
+              foreground: Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 3.5
+                ..color = MolaRenk.zemin.withValues(alpha: 0.9),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        golge.paint(c, orta - Offset(golge.width / 2, golge.height / 2));
+        _simgeCiz(c, simge!, orta, 22, renk);
       case PinTuru.hizmet:
         final kutu = RRect.fromRectAndRadius(
           const Rect.fromLTWH(3, 3, 30, 30),
