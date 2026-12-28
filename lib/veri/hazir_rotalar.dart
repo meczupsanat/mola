@@ -52,16 +52,16 @@ const List<HazirRota> hazirRotalar = [
     adEn: 'From the mound to the shore',
     ozet:
         'Dokuz bin yıllık Yumuktepe\'den sahildeki iki müzeye, oradan '
-        'Atatürk Evi\'ne ve şehrin hafızasını tutan Kent Tarihi Müzesi\'ne.',
+        'Atatürk Evi\'ne ve hemen yanındaki Atatürk Parkı\'na.',
     ozetEn:
         'From nine-thousand-year-old Yumuktepe to the two museums by the '
-        'shore, then on to the Atatürk House and the city history museum.',
+        'shore, then on to the Atatürk House and the park beside it.',
     duraklar: [
       'yumuktepe-hoyugu',
       'mersin-arkeoloji-muzesi',
       'mersin-deniz-muzesi',
       'mersin-ataturk-evi',
-      'mersin-kent-tarihi-muzesi',
+      'mersin-ataturk-parki',
     ],
   ),
   HazirRota(
@@ -80,7 +80,6 @@ const List<HazirRota> hazirRotalar = [
       'mersin-ortodoks-kilisesi',
       'mersin-ataturk-evi',
       'mersin-ulu-camii',
-      'mersin-kent-tarihi-muzesi',
       'sen-antuan-kilisesi',
     ],
   ),

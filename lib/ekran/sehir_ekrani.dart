@@ -52,8 +52,10 @@ int rotaDakikasi(List<Mekan> duraklar) =>
 
 /// "yaklaşık 2 sa 10 dk" biçimi.
 String yaklasikSure(int dakika) {
-  final s = dakika ~/ 60;
-  final dk = (dakika % 60 / 5).round() * 5;
+  // Önce bütün süre 5 dakikaya yuvarlanır: 118 dk "2 sa" olur, "1 sa 60 dk" değil.
+  final yuvarlak = (dakika / 5).round() * 5;
+  final s = yuvarlak ~/ 60;
+  final dk = yuvarlak % 60;
   if (s == 0) return dil('yaklaşık $dk dk', 'about $dk min');
   if (dk == 0) return dil('yaklaşık $s sa', 'about $s h');
   return dil('yaklaşık $s sa $dk dk', 'about $s h $dk min');

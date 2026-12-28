@@ -496,7 +496,8 @@ class KisaZiyaretSatiri extends StatelessWidget {
     final kucuk = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: MolaRenk.metinIkincil);
     final m = metre;
-    final durum = mekan.saatler?.durum(uygulamaSaati());
+    // Kapalı yerde saat durumu ("Şu an açık") gösterilmez.
+    final durum = mekan.kapali ? null : mekan.saatler?.durum(uygulamaSaati());
     final parcalar = <Widget>[
       // Kültür puanı yalnız tarihî ve kültürel yerlerde; işletmede düşük bir
       // kültür puanı yerin kötü olduğu gibi okunur.
@@ -628,7 +629,7 @@ class ZiyaretBilgisi extends StatelessWidget {
     );
     final eksik = !mekan.ucretBiliniyor || !mekan.erisimBiliniyor;
     final saatler = mekan.saatler;
-    final durum = saatler?.durum(uygulamaSaati());
+    final durum = mekan.kapali ? null : saatler?.durum(uygulamaSaati());
     return Column(
       key: ValueKey('ziyaret-${mekan.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,

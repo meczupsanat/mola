@@ -36,6 +36,7 @@ void main() {
     expect(yaklasikSure(42), 'yaklaşık 40 dk');
     expect(yaklasikSure(60), 'yaklaşık 1 sa');
     expect(yaklasikSure(133), 'yaklaşık 2 sa 15 dk');
+    expect(yaklasikSure(118), 'yaklaşık 2 sa');
   });
 
   late Listelerim listelerim;

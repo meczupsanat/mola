@@ -7,9 +7,17 @@ import '../model/mekan.dart';
 import '../servis/mesafe.dart';
 import '../servis/yol_servisi.dart';
 
-/// Aramada büyük-küçük harf ve Türkçe İ/ı farkını yok sayan biçim.
-String aramaBicimi(String s) =>
-    s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase().trim();
+/// Aramada büyük-küçük harf, Türkçe İ/I/ı/i ve şapka farkını yok sayan biçim:
+/// "Istanbul" İstanbul'u, "kiz" Kız Kulesi'ni bulur.
+String aramaBicimi(String s) => s
+    .replaceAll('İ', 'i')
+    .replaceAll('I', 'i')
+    .toLowerCase()
+    .replaceAll('ı', 'i')
+    .replaceAll('â', 'a')
+    .replaceAll('î', 'i')
+    .replaceAll('û', 'u')
+    .trim();
 
 /// Harita ekranındaki arama: adres sonuçları ve seçilen adres.
 ///

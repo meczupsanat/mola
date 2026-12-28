@@ -60,6 +60,10 @@ void main() {
     expect(sonuc, isNotEmpty);
     expect(sonuc.length, lessThanOrEqualTo(3));
     expect(aramaBicimi('İSTANBUL'), 'istanbul');
+    // Latin harfle yazılan arama da Türkçe adı bulur.
+    expect(aramaBicimi('Istanbul'), aramaBicimi('İstanbul'));
+    expect(aramaBicimi('Kız Kulesi'), contains(aramaBicimi('kiz')));
+    expect(aramaBicimi('Hünkâr'), 'hünkar');
   });
 
   test(

@@ -553,7 +553,7 @@ const Map<String, String> arapcaMetinler = {
   'Sultanahmet\'in kalbi': 'قلب السلطان أحمد',
   'Ayasofya\'dan Küçük Ayasofya\'ya: iki sarnıç, Hipodrom ve Sultanahmet Camii birbirine birkaç dakikalık yürüyüşte.': 'من آيا صوفيا إلى آيا صوفيا الصغرى: صهريجان، وميدان السباق، ومسجد السلطان أحمد، كلها على بعد دقائق قليلة سيرًا.',
   'Höyükten sahile': 'من التل إلى الشاطئ',
-  'Dokuz bin yıllık Yumuktepe\'den sahildeki iki müzeye, oradan Atatürk Evi\'ne ve şehrin hafızasını tutan Kent Tarihi Müzesi\'ne.': 'من يوموك تبه البالغ عمره تسعة آلاف عام إلى المتحفين على الشاطئ، ومنهما إلى بيت أتاتورك ومتحف تاريخ المدينة الذي يحفظ ذاكرتها.',
+  'Dokuz bin yıllık Yumuktepe\'den sahildeki iki müzeye, oradan Atatürk Evi\'ne ve hemen yanındaki Atatürk Parkı\'na.': 'من يوموك تبه البالغ عمره تسعة آلاف عام إلى المتحفين على الشاطئ، ومنهما إلى بيت أتاتورك والحديقة المجاورة له.',
   'Eski Mersin\'in sokakları': 'شوارع مرسين القديمة',
   'Opera binasından Arap Kilisesi\'ne, Ulu Cami\'den Uray Caddesi\'ndeki Sen Antuan\'a: birkaç sokak içinde şehrin bütün yüzleri.': 'من دار الأوبرا إلى كنيسة العرب، ومن الجامع الكبير إلى كنيسة القديس أنطونيوس في شارع أوراي: كل وجوه المدينة في بضعة شوارع.',
   'Gaziantep': 'غازي عنتاب',
