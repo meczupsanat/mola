@@ -169,6 +169,10 @@ const double varisCevresi = 1000;
 /// yaklaşık 9 km/sa.
 const double yuruyusHizSiniri = 2.5;
 
+/// İki konum arası bundan uzunsa hız ölçülemez sayılır; o parça yürüyüşe
+/// eklenmez (uzun bekleyişten sonra araçla gidilen yol yürüyüş sayılmasın).
+const double adimAraligiSiniri = 120;
+
 /// Öneri verildikten sonra gezip dönmek için tanınan süre.
 const oneriGecerliligi = Duration(hours: 4);
 
@@ -1060,7 +1064,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       // Yerinde dururken telefonun küçük kaymaları yürüyüş sayılmaz.
       if (metre < 3) return;
       final saniye = simdi.difference(z).inMilliseconds / 1000;
-      if (saniye > 0 && metre / saniye <= yuruyusHizSiniri) {
+      // Uzun bir aradan sonraki ilk konumla hız ölçülmez: bir saat durup
+      // arabayla 500 m giden yürüyüş sayılmasın. Araçtayken hiç sayılmaz.
+      if (saniye > 0 &&
+          saniye <= adimAraligiSiniri &&
+          !_aracta &&
+          metre / saniye <= yuruyusHizSiniri) {
         _puanlar.yuruyus(metre);
         _molaPuani.yuruyus(metre);
         _dinlenme.yuruyus(metre, simdi);
