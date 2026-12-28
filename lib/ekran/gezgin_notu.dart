@@ -20,7 +20,7 @@ class GezginNotuKutusu extends StatelessWidget {
       key: const ValueKey('gezgin-notu'),
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(left: BorderSide(color: MolaRenk.altin, width: 3)),
       ),
       child: Column(
@@ -75,7 +75,7 @@ class YerSarkisiKutusu extends StatelessWidget {
     return Container(
       key: const ValueKey('yer-sarkisi'),
       padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(left: BorderSide(color: MolaRenk.bakir, width: 3)),
       ),
       child: Column(
@@ -83,7 +83,7 @@ class YerSarkisiKutusu extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.music_note, size: 16, color: MolaRenk.bakir),
+              Icon(Icons.music_note, size: 16, color: MolaRenk.bakir),
               const SizedBox(width: 6),
               Text(
                 dil('Bu yerin şarkısı', 'A song of this place'),

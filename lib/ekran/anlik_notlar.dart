@@ -162,7 +162,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                     'Not bırakmak için bu şehirde olman ve konumunun açık olması gerekir. Notları yine de okuyabilirsin.',
                     'To leave a note you need to be in this city with location on. You can still read the notes.',
                   ),
-                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,7 +191,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                     ),
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.location_on_outlined,
                           size: 18,
                           color: MolaRenk.altin,
@@ -203,7 +203,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                             key: const ValueKey('anlik-not-yeri'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: MolaRenk.metinIkincil,
                               fontSize: 13,
                             ),
@@ -227,13 +227,13 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
             'Tam konumun gösterilmez, yalnız yerin adı görünür. Notlar en fazla 3 gün kalır. Yorum yok; Teşekkür ya da Doğru değil.',
             'Your exact location is never shown, only the place name. Notes stay at most 3 days. No comments; Thanks or Not true.',
           ),
-          style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
+          style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
         ),
         const SizedBox(height: 12),
         if (_hata)
           Text(
             dil('Notlar şu an yüklenemedi.', 'Notes could not be loaded.'),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
           )
         else if (notlar == null)
           const Center(
@@ -249,7 +249,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
               'No notes in this city in the last three days. Leave the first one.',
             ),
             key: const ValueKey('anlik-not-yok'),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
           )
         else
           for (final n in notlar)
@@ -295,7 +295,7 @@ class _NotKarti extends StatelessWidget {
                     buyukHarf(n.yerAdi),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: MolaRenk.altin,
                       fontWeight: FontWeight.w700,
                       fontSize: 11.5,
@@ -305,10 +305,7 @@ class _NotKarti extends StatelessWidget {
                 ),
                 Text(
                   anlikNotZamani(n.zaman),
-                  style: const TextStyle(
-                    color: MolaRenk.metinIkincil,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
                 ),
               ],
             ),
@@ -322,7 +319,7 @@ class _NotKarti extends StatelessWidget {
                     'Gezginler artık doğru olmadığını söylüyor.',
                     'Travellers say this is no longer true.',
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: MolaRenk.metinIkincil,
                     fontSize: 12.5,
                     fontStyle: FontStyle.italic,
@@ -375,7 +372,7 @@ class _NotKarti extends StatelessWidget {
                           'Your note · ${n.tesekkur} thanks',
                         )
                       : dil('Senin notun', 'Your note'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: MolaRenk.metinIkincil,
                     fontSize: 12.5,
                   ),

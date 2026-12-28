@@ -43,7 +43,7 @@ class _UstSerit extends StatelessWidget {
                   child: Semantics(
                     label: dil('Menü', 'Menu'),
                     button: true,
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         MolaAmblemi(boyut: 20),
@@ -71,16 +71,16 @@ class _Hap extends StatelessWidget {
     required this.ikon,
     required this.yazi,
     required this.onTap,
-    this.ikonRengi = MolaRenk.altin,
-    this.yaziRengi = MolaRenk.metin,
+    this.ikonRengi,
+    this.yaziRengi,
     this.secili = false,
     this.acilir = false,
   });
 
   final Key anahtar;
   final IconData ikon;
-  final Color ikonRengi;
-  final Color yaziRengi;
+  final Color? ikonRengi;
+  final Color? yaziRengi;
   final String yazi;
   final bool secili;
   final bool acilir;
@@ -94,12 +94,12 @@ class _Hap extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(ikon, size: 16, color: ikonRengi),
+          Icon(ikon, size: 16, color: ikonRengi ?? MolaRenk.altin),
           const SizedBox(width: 6),
           Text(
             yazi,
             style: TextStyle(
-              color: yaziRengi,
+              color: yaziRengi ?? MolaRenk.metin,
               fontSize: 13.5,
               fontWeight: FontWeight.w600,
               fontFeatures: const [FontFeature.tabularFigures()],
@@ -107,11 +107,7 @@ class _Hap extends StatelessWidget {
           ),
           if (acilir) ...[
             const SizedBox(width: 2),
-            const Icon(
-              Icons.expand_more,
-              size: 16,
-              color: MolaRenk.metinIkincil,
-            ),
+            Icon(Icons.expand_more, size: 16, color: MolaRenk.metinIkincil),
           ],
         ],
       ),

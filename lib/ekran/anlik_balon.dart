@@ -61,7 +61,7 @@ class AnlikBalon extends StatelessWidget {
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: MolaRenk.altin,
                       fontSize: 9.5,
                       fontWeight: FontWeight.w700,
@@ -149,7 +149,7 @@ class AcikNotKarti extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       dil('Senin notun', 'Your note'),
-                      style: const TextStyle(color: MolaRenk.metinIkincil),
+                      style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
                   )
                 else ...[

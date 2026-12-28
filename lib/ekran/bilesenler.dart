@@ -212,7 +212,7 @@ class MolaPini extends StatelessWidget {
                             child: Icon(
                               simge ?? turIkonu(tur),
                               size: 16,
-                              color: MolaRenk.zemin,
+                              color: MolaRenk.altinUstu,
                             ),
                           ),
                   ),
@@ -236,8 +236,8 @@ class MolaPini extends StatelessWidget {
                       child: Text(
                         '$adet',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: MolaRenk.zemin,
+                        style: TextStyle(
+                          color: MolaRenk.altinUstu,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                         ),
@@ -340,9 +340,7 @@ class _NabizNoktaState extends State<NabizNokta>
                   color: MolaRenk.metin,
                   width: widget.simge == null ? 3 : 2,
                 ),
-                boxShadow: const [
-                  BoxShadow(color: MolaRenk.zumrut, blurRadius: 10),
-                ],
+                boxShadow: [BoxShadow(color: MolaRenk.zumrut, blurRadius: 10)],
               ),
               child: widget.simge == null
                   ? null
@@ -573,7 +571,7 @@ class KapaliUyarisi extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.lock_clock, size: 20, color: MolaRenk.mercan),
+          Icon(Icons.lock_clock, size: 20, color: MolaRenk.mercan),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -758,7 +756,7 @@ class DesenliUst extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        const Positioned.fill(
+        Positioned.fill(
           child: DecoratedBox(decoration: BoxDecoration(gradient: zeminGecisi)),
         ),
         Positioned.fill(
@@ -875,6 +873,14 @@ class AltinYazi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = DefaultTextStyle.of(context).style.merge(stil);
+    // Gündüzün açık zemininde parlak altın okunmaz; koyu bakır yazılır.
+    if (etkinPalet.gunduz) {
+      return Text(
+        yazi,
+        key: metinAnahtari,
+        style: s.copyWith(color: MolaRenk.altin),
+      );
+    }
     return Stack(
       children: [
         // Gölge katmanı: yazı yüzeyden kabarık dursun.
@@ -941,20 +947,26 @@ class KabarikIkon extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: altin
-              ? const [Color(0xFF5A4528), Color(0xFF2A1F12)]
-              : const [Color(0xFF2C3F6E), Color(0xFF141F3C)],
+          // Gündüzde kabarık düğme açık parşömenden.
+          colors: switch ((altin, etkinPalet.gunduz)) {
+            (true, false) => const [Color(0xFF5A4528), Color(0xFF2A1F12)],
+            (false, false) => const [Color(0xFF2C3F6E), Color(0xFF141F3C)],
+            (true, true) => const [Color(0xFFFBEBCB), Color(0xFFE8CF9E)],
+            (false, true) => const [Color(0xFFFFFDF7), Color(0xFFE6DAC2)],
+          },
         ),
         border: secili
             ? Border.all(color: MolaRenk.altinParlak, width: 1.5)
             : null,
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x88000000),
-            offset: Offset(2, 3),
+            color: etkinPalet.gunduz
+                ? const Color(0x33503A1A)
+                : const Color(0x88000000),
+            offset: const Offset(2, 3),
             blurRadius: 6,
           ),
-          BoxShadow(
+          const BoxShadow(
             color: Color(0x0FFFFFFF),
             offset: Offset(-1, -1),
             blurRadius: 3,
@@ -975,10 +987,12 @@ class KabarikIkon extends StatelessWidget {
         ikon,
         size: boyut * 0.58,
         color: renk,
-        shadows: [
-          const Shadow(color: Color(0x99000000), offset: Offset(0, 1)),
-          Shadow(color: renk.withValues(alpha: 0.55), blurRadius: 6),
-        ],
+        shadows: etkinPalet.gunduz
+            ? [Shadow(color: renk.withValues(alpha: 0.25), blurRadius: 4)]
+            : [
+                const Shadow(color: Color(0x99000000), offset: Offset(0, 1)),
+                Shadow(color: renk.withValues(alpha: 0.55), blurRadius: 6),
+              ],
       ),
     );
   }

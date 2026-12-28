@@ -82,7 +82,7 @@ Future<void> rotaPaylasmaPaneli(
             ),
             ListTile(
               key: const ValueKey('rota-mesajla'),
-              leading: const KabarikIkon(
+              leading: KabarikIkon(
                 ikon: Icons.send_outlined,
                 renk: MolaRenk.gok,
                 boyut: 36,
@@ -108,7 +108,7 @@ Future<void> rotaPaylasmaPaneli(
             if (sunucu != null && sehirId != null && duraklar.length >= 2)
               ListTile(
                 key: const ValueKey('rota-gezginlerle'),
-                leading: const KabarikIkon(
+                leading: KabarikIkon(
                   ikon: Icons.public,
                   renk: MolaRenk.altin,
                   boyut: 36,
@@ -250,7 +250,7 @@ class RotalarimEkrani extends StatelessWidget {
             children: [
               Text(
                 buyukHarf(dil('Şu anki rotan', 'Your current route')),
-                style: const TextStyle(
+                style: TextStyle(
                   color: MolaRenk.altin,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.4,
@@ -291,9 +291,7 @@ class RotalarimEkrani extends StatelessWidget {
                             [for (final m in simdiki) m.ad].join(' → '),
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: MolaRenk.metinIkincil,
-                            ),
+                            style: TextStyle(color: MolaRenk.metinIkincil),
                           ),
                           const SizedBox(height: 8),
                           Wrap(
@@ -328,7 +326,7 @@ class RotalarimEkrani extends StatelessWidget {
               const SizedBox(height: 22),
               Text(
                 buyukHarf(dil('Kayıtlı rotaların', 'Your saved routes')),
-                style: const TextStyle(
+                style: TextStyle(
                   color: MolaRenk.altin,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.4,
@@ -345,7 +343,7 @@ class RotalarimEkrani extends StatelessWidget {
                         'the routes on a city page.',
                   ),
                   key: const ValueKey('rotalarim-bos'),
-                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
               for (final (i, k) in kayitli.indexed)
                 if (_duraklar(k.duraklar) case final d)
@@ -358,7 +356,7 @@ class RotalarimEkrani extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              const KabarikIkon(
+                              KabarikIkon(
                                 ikon: Icons.route,
                                 renk: MolaRenk.zumrut,
                                 boyut: 32,
@@ -383,7 +381,7 @@ class RotalarimEkrani extends StatelessWidget {
                                     '${d.length} stops · '
                                         '${yaklasikSure(rotaDakikasi(d))}',
                                   ),
-                            style: const TextStyle(color: MolaRenk.altin),
+                            style: TextStyle(color: MolaRenk.altin),
                           ),
                           if (d.isNotEmpty) ...[
                             const SizedBox(height: 2),
@@ -391,9 +389,7 @@ class RotalarimEkrani extends StatelessWidget {
                               [for (final m in d) m.ad].join(' → '),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: MolaRenk.metinIkincil,
-                              ),
+                              style: TextStyle(color: MolaRenk.metinIkincil),
                             ),
                           ],
                           const SizedBox(height: 8),

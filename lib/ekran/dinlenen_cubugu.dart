@@ -39,11 +39,7 @@ class DinlenenCubugu extends StatelessWidget {
                 dolgu: const EdgeInsets.fromLTRB(14, 4, 4, 4),
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.headphones,
-                      size: 18,
-                      color: MolaRenk.altin,
-                    ),
+                    Icon(Icons.headphones, size: 18, color: MolaRenk.altin),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(

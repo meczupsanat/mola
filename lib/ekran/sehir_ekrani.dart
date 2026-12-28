@@ -453,7 +453,7 @@ class SehirEkrani extends StatelessWidget {
               ...[
                 Text(
                   buyukHarf(sehir.aciklamaYazisi),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: MolaRenk.altin,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.4,
@@ -513,7 +513,7 @@ class SehirEkrani extends StatelessWidget {
                       if (kartlar.length > 1)
                         Text(
                           dil('kaydır →', 'swipe →'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: MolaRenk.metinIkincil,
                             fontSize: 13,
                           ),
@@ -599,10 +599,7 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                   '$tamam / ${setler.length} set',
                   '$tamam / ${setler.length} sets',
                 ),
-                style: const TextStyle(
-                  color: MolaRenk.metinIkincil,
-                  fontSize: 13,
-                ),
+                style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
               ),
               if (damgaVar)
                 IconButton(
@@ -651,7 +648,7 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                               'Bir simgeye dokun, set açılsın. Tamamladığın her set 200 puan.',
                               'Tap an icon to open its set. Each set you finish is 200 points.',
                             ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: MolaRenk.metinIkincil,
                         fontSize: 13,
                       ),
@@ -780,11 +777,7 @@ class _DamgaSatiri extends StatelessWidget {
                       ),
                     ),
                     child: i < n
-                        ? const Icon(
-                            Icons.check,
-                            size: 14,
-                            color: MolaRenk.altin,
-                          )
+                        ? Icon(Icons.check, size: 14, color: MolaRenk.altin)
                         : null,
                   ),
               ],
@@ -913,7 +906,7 @@ class _KesifSayisi extends StatelessWidget {
           ad,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 11.5),
+          style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 11.5),
         ),
       ],
     );
@@ -946,11 +939,7 @@ class _RotaKutusu extends StatelessWidget {
         children: [
           Row(
             children: [
-              const KabarikIkon(
-                ikon: Icons.route,
-                renk: MolaRenk.altin,
-                boyut: 30,
-              ),
+              KabarikIkon(ikon: Icons.route, renk: MolaRenk.altin, boyut: 30),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -972,7 +961,7 @@ class _RotaKutusu extends StatelessWidget {
               '${sayili(duraklar.length, 'stop')} · ${mesafeYazisi(metre)} walk, '
                   '${yaklasikSure(rotaDakikasi(duraklar))} with visits',
             ),
-            style: const TextStyle(color: MolaRenk.altinSoluk, fontSize: 13),
+            style: TextStyle(color: MolaRenk.altinSoluk, fontSize: 13),
           ),
           const SizedBox(height: 6),
           Text(
@@ -989,10 +978,7 @@ class _RotaKutusu extends StatelessWidget {
             ].join(' · '),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: MolaRenk.metinIkincil,
-              fontSize: 12.5,
-            ),
+            style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
           ),
           if (gidilen > 0) ...[
             const SizedBox(height: 4),
@@ -1001,7 +987,7 @@ class _RotaKutusu extends StatelessWidget {
                 '${duraklar.length} duraktan $gidilen tanesine uğradın.',
                 'You visited $gidilen of ${sayili(duraklar.length, 'stop')}.',
               ),
-              style: const TextStyle(color: MolaRenk.zumrut, fontSize: 13),
+              style: TextStyle(color: MolaRenk.zumrut, fontSize: 13),
             ),
           ],
           const SizedBox(height: 10),
@@ -1091,7 +1077,7 @@ class _SemtSayfasiKutusu extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   ilce,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: MolaRenk.metinIkincil,
                     fontSize: 12.5,
                   ),
@@ -1102,7 +1088,7 @@ class _SemtSayfasiKutusu extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             sayfa.sayi,
-            style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+            style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -1133,10 +1119,7 @@ class _SemtSayfasiKutusu extends StatelessWidget {
                 '+$kalan yer daha seni bekliyor',
                 '+$kalan more places to find',
               ),
-              style: const TextStyle(
-                color: MolaRenk.metinIkincil,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
             ),
           ],
         ],
@@ -1250,7 +1233,7 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
     return Container(
       key: const ValueKey('cevrimdisi-karti'),
       padding: const EdgeInsets.only(top: 10),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(top: BorderSide(color: MolaRenk.yuzeyAcik)),
       ),
       child: Column(
@@ -1258,7 +1241,7 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
         children: [
           Row(
             children: [
-              const KabarikIkon(
+              KabarikIkon(
                 ikon: Icons.download_for_offline_outlined,
                 renk: MolaRenk.gok,
                 boyut: 28,
@@ -1268,10 +1251,7 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
                 child: Text(
                   yazi,
                   key: const ValueKey('cevrimdisi-yazisi'),
-                  style: const TextStyle(
-                    color: MolaRenk.metinIkincil,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
                 ),
               ),
               if (o == null && d != null)
@@ -1406,12 +1386,12 @@ class _RahatlikSatiri extends StatelessWidget {
                 ),
                 Text(
                   ort == null ? dil('puan yok', 'no score') : '$ort/100',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: MolaRenk.altin,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const Icon(Icons.chevron_right, color: MolaRenk.metinIkincil),
+                Icon(Icons.chevron_right, color: MolaRenk.metinIkincil),
               ],
             ),
           ),
@@ -1450,7 +1430,7 @@ class _RahatlikKarti extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.water_drop_outlined, color: MolaRenk.altin),
+                Icon(Icons.water_drop_outlined, color: MolaRenk.altin),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -1487,7 +1467,7 @@ class _RahatlikKarti extends StatelessWidget {
                         final p? => '$p/100',
                         null => dil('puan yok', 'no score'),
                       },
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: MolaRenk.altin,
                         fontWeight: FontWeight.w700,
                       ),
@@ -1764,7 +1744,7 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                               '${yaklasikSure(rotaDakikasi(duraklar))} · '
                               'walked by ${r.yuruyen}',
                         ),
-                        style: const TextStyle(color: MolaRenk.metinIkincil),
+                        style: TextStyle(color: MolaRenk.metinIkincil),
                       ),
                       const SizedBox(height: 4),
                       Text(

@@ -270,7 +270,7 @@ class _BantDugmesi extends StatelessWidget {
                   isLabelVisible: rozet > 0,
                   label: Text('$rozet'),
                   backgroundColor: MolaRenk.altin,
-                  textColor: MolaRenk.zemin,
+                  textColor: MolaRenk.yuzey,
                   child: Icon(ikon, color: renk, size: 26),
                 ),
               ),

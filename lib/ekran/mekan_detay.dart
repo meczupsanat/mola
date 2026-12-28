@@ -274,7 +274,7 @@ class MekanDetayEkrani extends StatelessWidget {
                         key: const ValueKey('mekan-adresi'),
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.place_outlined,
                             size: 18,
                             color: MolaRenk.altin,

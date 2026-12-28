@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../durum/test_notlari.dart';
 import '../model/mekan.dart';
+import '../durum/gorunum.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'bildirim_fotograflari.dart';
@@ -79,7 +80,7 @@ Future<bool> geriBildirimAc(
                               'Yazmak zorunda değilsin.',
                           'What did you notice about ${mekan?.ad ?? 'this place'}? Writing is optional.',
                         ),
-                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
                 const SizedBox(height: 12),
                 if (eksik) ...[
@@ -408,7 +409,7 @@ Future<void> menuAc(
           children: [
             ListTile(
               key: const ValueKey('menu-112'),
-              leading: const KabarikIkon(
+              leading: KabarikIkon(
                 ikon: Icons.emergency_outlined,
                 renk: MolaRenk.uyari,
                 boyut: 36,
@@ -427,7 +428,7 @@ Future<void> menuAc(
             ),
             ListTile(
               key: const ValueKey('menu-kades'),
-              leading: const KabarikIkon(
+              leading: KabarikIkon(
                 ikon: Icons.shield_outlined,
                 renk: MolaRenk.uyari,
                 boyut: 36,
@@ -456,7 +457,7 @@ Future<void> menuAc(
                 if (sehirAc != null && sehirAdi != null)
                   ListTile(
                     key: const ValueKey('menu-sehir'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.location_city,
                       renk: MolaRenk.altin,
                       boyut: 36,
@@ -477,7 +478,7 @@ Future<void> menuAc(
                 if (paylasimlarAc != null)
                   ListTile(
                     key: const ValueKey('menu-paylasimlar'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.public,
                       renk: MolaRenk.altin,
                       boyut: 36,
@@ -498,7 +499,7 @@ Future<void> menuAc(
                 if (havaAc != null)
                   ListTile(
                     key: const ValueKey('menu-hava'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.wb_sunny_outlined,
                       renk: MolaRenk.altinParlak,
                       boyut: 36,
@@ -519,7 +520,7 @@ Future<void> menuAc(
                 if (gosterKartiAc != null)
                   ListTile(
                     key: const ValueKey('menu-goster'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.record_voice_over_outlined,
                       renk: MolaRenk.erguvan,
                       boyut: 36,
@@ -540,7 +541,7 @@ Future<void> menuAc(
                 if (uygulamaSunucusu case final sunucu?)
                   ListTile(
                     key: const ValueKey('menu-oylama'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.how_to_vote_outlined,
                       renk: MolaRenk.gok,
                       boyut: 36,
@@ -570,7 +571,7 @@ Future<void> menuAc(
                 if (uygulamaSunucusu case final sunucu?)
                   ListTile(
                     key: const ValueKey('menu-oneri-kutusu'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.lightbulb_outline,
                       renk: MolaRenk.altinParlak,
                       boyut: 36,
@@ -590,7 +591,7 @@ Future<void> menuAc(
                   ),
                 ListTile(
                   key: const ValueKey('menu-eksik-yer'),
-                  leading: const KabarikIkon(
+                  leading: KabarikIkon(
                     ikon: Icons.add_location_alt_outlined,
                     renk: MolaRenk.zumrut,
                     boyut: 36,
@@ -627,7 +628,7 @@ Future<void> menuAc(
                 if (puanlarAc != null)
                   ListTile(
                     key: const ValueKey('puanlarim'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.stars_rounded,
                       renk: MolaRenk.altin,
                       boyut: 36,
@@ -650,7 +651,7 @@ Future<void> menuAc(
                 if (rotalarimAc != null)
                   ListTile(
                     key: const ValueKey('menu-rotalarim'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.route,
                       renk: MolaRenk.zumrut,
                       boyut: 36,
@@ -671,7 +672,7 @@ Future<void> menuAc(
                 if (defterAc != null)
                   ListTile(
                     key: const ValueKey('menu-defter'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.menu_book_outlined,
                       renk: MolaRenk.altin,
                       boyut: 36,
@@ -692,7 +693,7 @@ Future<void> menuAc(
                 if (listelerimAc != null)
                   ListTile(
                     key: const ValueKey('menu-listelerim'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.favorite_border,
                       renk: MolaRenk.nar,
                       boyut: 36,
@@ -718,7 +719,7 @@ Future<void> menuAc(
                     leading: Badge.count(
                       count: gizliSayisi,
                       backgroundColor: MolaRenk.nar,
-                      textColor: MolaRenk.zemin,
+                      textColor: MolaRenk.yuzey,
                       child: const Icon(Icons.visibility_off_outlined),
                     ),
                     title: Text(
@@ -736,7 +737,7 @@ Future<void> menuAc(
                 if (hassasiyetAc != null)
                   ListTile(
                     key: const ValueKey('menu-hassasiyet'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.no_food_outlined,
                       renk: MolaRenk.bakir,
                       boyut: 36,
@@ -760,9 +761,45 @@ Future<void> menuAc(
               anahtar: 'ayarlar',
               baslik: dil('Ayarlar', 'Settings'),
               children: [
+                // Gündüz, gece ya da güneşe göre (Müslüm, 28 Aralık 2026).
+                ValueListenableBuilder<Gorunum>(
+                  valueListenable: gorunumAyari,
+                  builder: (_, secili, _) => ListTile(
+                    key: const ValueKey('menu-gorunum'),
+                    leading: KabarikIkon(
+                      ikon: Icons.brightness_6_outlined,
+                      renk: MolaRenk.altin,
+                      boyut: 36,
+                    ),
+                    title: Text(dil('Görünüm', 'Appearance')),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<Gorunum>(
+                        key: const ValueKey('gorunum-secimi'),
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: Gorunum.gunduz,
+                            label: Text(dil('Gündüz', 'Day')),
+                          ),
+                          ButtonSegment(
+                            value: Gorunum.gece,
+                            label: Text(dil('Gece', 'Night')),
+                          ),
+                          ButtonSegment(
+                            value: Gorunum.gunese,
+                            label: Text(dil('Güneşe göre', 'By the sun')),
+                          ),
+                        ],
+                        selected: {secili},
+                        onSelectionChanged: (s) => gorunumAyari.sec(s.first),
+                      ),
+                    ),
+                  ),
+                ),
                 ListTile(
                   key: const ValueKey('menu-dil'),
-                  leading: const KabarikIkon(
+                  leading: KabarikIkon(
                     ikon: Icons.translate,
                     renk: MolaRenk.gok,
                     boyut: 36,
@@ -782,7 +819,7 @@ Future<void> menuAc(
                   valueListenable: muzekartAyari,
                   builder: (_, kartVar, _) => SwitchListTile(
                     key: const ValueKey('menu-muzekart'),
-                    secondary: const KabarikIkon(
+                    secondary: KabarikIkon(
                       ikon: Icons.card_membership_outlined,
                       renk: MolaRenk.bakir,
                       boyut: 36,
@@ -801,7 +838,7 @@ Future<void> menuAc(
                 // Şehrin nabzı küresinin görünümü ve boyu (Müslüm, 27 Aralık).
                 ListTile(
                   key: const ValueKey('menu-kure'),
-                  leading: const KabarikIkon(
+                  leading: KabarikIkon(
                     ikon: Icons.blur_circular,
                     renk: MolaRenk.altin,
                     boyut: 36,
@@ -820,7 +857,7 @@ Future<void> menuAc(
                   valueListenable: haritaGorunumuAyari,
                   builder: (_, mola, _) => SwitchListTile(
                     key: const ValueKey('menu-harita-gorunumu'),
-                    secondary: const KabarikIkon(
+                    secondary: KabarikIkon(
                       ikon: Icons.map_outlined,
                       renk: MolaRenk.gok,
                       boyut: 36,
@@ -880,7 +917,7 @@ Future<void> menuAc(
                   ),
                 ListTile(
                   key: const ValueKey('menu-gizlilik'),
-                  leading: const KabarikIkon(
+                  leading: KabarikIkon(
                     ikon: Icons.lock_outline,
                     renk: MolaRenk.metinIkincil,
                     boyut: 36,
@@ -904,7 +941,7 @@ Future<void> menuAc(
                 if (tanitimiAc != null)
                   ListTile(
                     key: const ValueKey('menu-tanitim'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.auto_stories_outlined,
                       renk: MolaRenk.erguvan,
                       boyut: 36,
@@ -921,7 +958,7 @@ Future<void> menuAc(
                 // Deneme döneminde herkese açık; yayında yalnız yöneticiye.
                 ListTile(
                   key: const ValueKey('menu-test-notlari'),
-                  leading: const KabarikIkon(
+                  leading: KabarikIkon(
                     ikon: Icons.fact_check_outlined,
                     renk: MolaRenk.zumrut,
                     boyut: 36,
@@ -950,7 +987,7 @@ Future<void> menuAc(
                 if (yonetici && onayAc != null)
                   ListTile(
                     key: const ValueKey('menu-onay'),
-                    leading: const KabarikIkon(
+                    leading: KabarikIkon(
                       ikon: Icons.fact_check_outlined,
                       renk: MolaRenk.zumrut,
                       boyut: 36,
@@ -1050,10 +1087,7 @@ class _MenuBolumuState extends State<MenuBolumu> {
                         duration: azHareket
                             ? Duration.zero
                             : const Duration(milliseconds: 220),
-                        child: const Icon(
-                          Icons.expand_more,
-                          color: MolaRenk.altin,
-                        ),
+                        child: Icon(Icons.expand_more, color: MolaRenk.altin),
                       ),
                     ],
                   ),
@@ -1538,10 +1572,7 @@ class GizlilikEkrani extends StatelessWidget {
                   'Your anonymous account number: $id',
                 ),
                 key: const ValueKey('gizlilik-hesap-no'),
-                style: const TextStyle(
-                  color: MolaRenk.metinIkincil,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
               ),
             ),
           OutlinedButton.icon(
@@ -1614,7 +1645,7 @@ class _YonetimDugmeleriState extends State<_YonetimDugmeleri> {
           },
           child: Text(
             dil('Yönetici kodu', 'Admin code'),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
           ),
         );
       },

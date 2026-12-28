@@ -27,7 +27,7 @@ class PinGorunumu {
     : tur = PinTuru.konum,
       balonBaslik = null,
       balonMetin = null,
-      renk = MolaRenk.zumrut,
+      renk = GeceRenk.zumrut,
       secili = false,
       adet = 1,
       foto = null,
@@ -38,7 +38,7 @@ class PinGorunumu {
     : tur = PinTuru.igne,
       balonBaslik = null,
       balonMetin = null,
-      renk = MolaRenk.bakir,
+      renk = GeceRenk.bakir,
       secili = false,
       adet = 1,
       foto = null,
@@ -62,7 +62,7 @@ class PinGorunumu {
     required String this.balonMetin,
     bool acik = false,
   }) : tur = PinTuru.balon,
-       renk = MolaRenk.altin,
+       renk = GeceRenk.altin,
        simge = null,
        secili = acik,
        adet = 1,
@@ -73,6 +73,10 @@ class PinGorunumu {
   final String? balonBaslik;
   final String? balonMetin;
   final Color renk;
+
+  /// Pinler her görünümde gece renkleriyle çizilir: koyu pin zemininde
+  /// parlak renk okunur.
+  Color get _renk => geceKarsiligi(renk);
   final IconData? simge;
   final bool secili;
   final int adet;
@@ -118,8 +122,8 @@ class PinGorunumu {
     final baslik = TextPainter(
       text: TextSpan(
         text: buyukHarf(balonBaslik ?? ''),
-        style: const TextStyle(
-          color: MolaRenk.altin,
+        style: TextStyle(
+          color: GeceRenk.altin,
           fontSize: 9.5,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.6,
@@ -177,7 +181,7 @@ class PinGorunumu {
       zemin,
     );
     final kenar = Paint()
-      ..color = MolaRenk.altin.withValues(alpha: 0.5)
+      ..color = GeceRenk.altin.withValues(alpha: 0.5)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     c.drawRRect(kutu, kenar);
@@ -189,10 +193,10 @@ class PinGorunumu {
       nokta,
       7,
       Paint()
-        ..color = MolaRenk.altin.withValues(alpha: 0.45)
+        ..color = GeceRenk.altin.withValues(alpha: 0.45)
         ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 4),
     );
-    c.drawCircle(nokta, 4, Paint()..color = MolaRenk.altinParlak);
+    c.drawCircle(nokta, 4, Paint()..color = GeceRenk.altinParlak);
   }
 
   Future<Uint8List> png(double olcek) async {
@@ -221,7 +225,7 @@ class PinGorunumu {
           simge!,
           Offset(boyut.width / 2, boyut.height / 2),
           40,
-          renk,
+          _renk,
         );
       case PinTuru.balon:
         _balonCiz(c);
@@ -240,27 +244,27 @@ class PinGorunumu {
               foreground: Paint()
                 ..style = PaintingStyle.stroke
                 ..strokeWidth = 3.5
-                ..color = MolaRenk.zemin.withValues(alpha: 0.9),
+                ..color = GeceRenk.zemin.withValues(alpha: 0.9),
             ),
           ),
           textDirection: TextDirection.ltr,
         )..layout();
         golge.paint(c, orta - Offset(golge.width / 2, golge.height / 2));
-        _simgeCiz(c, simge!, orta, 22, renk);
+        _simgeCiz(c, simge!, orta, 22, _renk);
       case PinTuru.hizmet:
         final kutu = RRect.fromRectAndRadius(
           const Rect.fromLTWH(3, 3, 30, 30),
           const Radius.circular(9),
         );
-        c.drawRRect(kutu, Paint()..color = MolaRenk.zemin);
+        c.drawRRect(kutu, Paint()..color = GeceRenk.zemin);
         c.drawRRect(
           kutu,
           Paint()
-            ..color = renk
+            ..color = _renk
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2,
         );
-        _simgeCiz(c, simge!, const Offset(18, 18), 18, renk);
+        _simgeCiz(c, simge!, const Offset(18, 18), 18, _renk);
     }
   }
 
@@ -273,7 +277,7 @@ class PinGorunumu {
       o,
       dis + (secili ? 6 : 2),
       Paint()
-        ..color = renk.withValues(alpha: secili ? 0.55 : 0.3)
+        ..color = _renk.withValues(alpha: secili ? 0.55 : 0.3)
         ..maskFilter = ui.MaskFilter.blur(BlurStyle.normal, secili ? 8 : 4),
     );
     // Alttaki küçük sivri uç, pinin yere bastığı nokta.
@@ -282,19 +286,19 @@ class PinGorunumu {
       ..lineTo(o.dx + 6, o.dy + dis - 3)
       ..lineTo(o.dx, o.dy + dis + 7)
       ..close();
-    c.drawPath(uc, Paint()..color = MolaRenk.altin);
-    c.drawCircle(o, dis, Paint()..color = MolaRenk.zemin);
+    c.drawPath(uc, Paint()..color = GeceRenk.altin);
+    c.drawCircle(o, dis, Paint()..color = GeceRenk.zemin);
     c.drawCircle(
       o,
       dis - 1,
       Paint()
-        ..color = MolaRenk.altin
+        ..color = GeceRenk.altin
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
     if (fotolu) {
       // Fotoğraf daireye ortadan kırpılır; çevresinde türün rengi kalır.
-      c.drawCircle(o, dis - 4, Paint()..color = renk);
+      c.drawCircle(o, dis - 4, Paint()..color = _renk);
       final r = dis - 6.5;
       final f = foto!;
       final kenar = f.width < f.height ? f.width : f.height;
@@ -313,9 +317,9 @@ class PinGorunumu {
       );
       c.restore();
     } else {
-      c.drawCircle(o, dis - 5, Paint()..color = renk);
+      c.drawCircle(o, dis - 5, Paint()..color = _renk);
       if (simge != null) {
-        _simgeCiz(c, simge!, o, secili ? 20 : 16, MolaRenk.zemin);
+        _simgeCiz(c, simge!, o, secili ? 20 : 16, GeceRenk.zemin);
       }
     }
     if (adet > 1) {
@@ -323,9 +327,9 @@ class PinGorunumu {
       final ressam = TextPainter(
         text: TextSpan(
           text: yazi,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: molaGovdeYazisi,
-            color: MolaRenk.zemin,
+            color: GeceRenk.zemin,
             fontSize: 11,
             fontWeight: FontWeight.w700,
           ),
@@ -341,11 +345,11 @@ class PinGorunumu {
         ),
         const Radius.circular(9),
       );
-      c.drawRRect(kutu, Paint()..color = MolaRenk.altin);
+      c.drawRRect(kutu, Paint()..color = GeceRenk.altin);
       c.drawRRect(
         kutu,
         Paint()
-          ..color = MolaRenk.zemin
+          ..color = GeceRenk.zemin
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5,
       );
@@ -363,19 +367,19 @@ class PinGorunumu {
       o,
       r + 4,
       Paint()
-        ..color = MolaRenk.zumrut.withValues(alpha: 0.45)
+        ..color = GeceRenk.zumrut.withValues(alpha: 0.45)
         ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 6),
     );
-    c.drawCircle(o, r, Paint()..color = MolaRenk.zumrut);
+    c.drawCircle(o, r, Paint()..color = GeceRenk.zumrut);
     c.drawCircle(
       o,
       r,
       Paint()
-        ..color = MolaRenk.metin
+        ..color = GeceRenk.metin
         ..style = PaintingStyle.stroke
         ..strokeWidth = simge == null ? 3 : 2,
     );
-    if (simge != null) _simgeCiz(c, simge!, o, 20, MolaRenk.zemin);
+    if (simge != null) _simgeCiz(c, simge!, o, 20, GeceRenk.zemin);
   }
 
   static void _simgeCiz(

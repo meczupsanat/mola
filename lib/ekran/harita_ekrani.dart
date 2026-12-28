@@ -67,6 +67,7 @@ import '../veri/yemek_turleri.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../servis/yol_servisi.dart';
+import '../durum/gorunum.dart';
 import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
 import 'alt_bant.dart';
@@ -888,6 +889,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _takibiDegistir() => _konumKontrol.takibiDegistir();
 
   void _konumDegisti(LatLng k, {bool ilkMi = false}) {
+    gorunumAyari.yer = k;
     // İlk konum geç de gelse (ör. kapalı alanda uydu bulunamadıysa ya da
     // izin sonradan verildiyse) harita kullanıcının çevresine açılır.
     final ilkGelis = _konum == null;
@@ -1409,7 +1411,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               if (k != null)
                 Text(
                   mesafeYazisi(metreArasi(k, h.konum)),
-                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
               const SizedBox(height: 10),
               for (final b in h.bilgiler)
@@ -1423,10 +1425,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       'Kaynak: OpenStreetMap katkıcıları',
                       'Source: OpenStreetMap contributors',
                     ),
-                style: const TextStyle(
-                  color: MolaRenk.metinIkincil,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
               ),
               const SizedBox(height: 14),
               FilledButton(
@@ -1801,10 +1800,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 const SizedBox(height: 4),
                 Text(
                   dil('Kaynak: Open-Meteo', 'Source: Open-Meteo'),
-                  style: const TextStyle(
-                    color: MolaRenk.metinIkincil,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
                 ),
               ],
             ),
@@ -1995,7 +1991,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
                   child: Text(
                     bos,
-                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                    style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
               for (final m in liste)
@@ -2096,7 +2092,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               children: [
                 Text(baslik, style: Theme.of(ctx).textTheme.titleLarge),
                 const SizedBox(height: 4),
-                Text(alt, style: const TextStyle(color: MolaRenk.metinIkincil)),
+                Text(alt, style: TextStyle(color: MolaRenk.metinIkincil)),
                 const SizedBox(height: 12),
                 for (final m in liste)
                   Padding(
@@ -2134,7 +2130,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                           'dk yürüme · ${turYazisi(m)}',
                                       '${yuruyusDakikasi(metreArasi(capa, m.konum))} min walk · ${turYazisi(m)}',
                                     ),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: MolaRenk.metinIkincil,
                                     ),
                                   ),
@@ -2149,7 +2145,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                       padding: const EdgeInsets.only(top: 4),
                                       child: Text(
                                         ipucu,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: MolaRenk.zumrut,
                                         ),
                                       ),
@@ -2703,10 +2699,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ListTile(
                     key: const ValueKey('cevreme-don'),
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(
-                      Icons.my_location,
-                      color: MolaRenk.altin,
-                    ),
+                    leading: Icon(Icons.my_location, color: MolaRenk.altin),
                     title: Text(dil('Çevreme dön', 'Back to around me')),
                     onTap: () {
                       Navigator.of(context).pop();
@@ -2730,7 +2723,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 ListTile(
                   key: const ValueKey('elle-konum'),
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.push_pin, color: MolaRenk.altin),
+                  leading: Icon(Icons.push_pin, color: MolaRenk.altin),
                   title: Text(
                     dil('Haritada bir nokta seç', 'Pick a point on the map'),
                   ),
@@ -3020,8 +3013,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               backgroundColor: MolaRenk.altin,
                               child: Text(
                                 '${i + 1}',
-                                style: const TextStyle(
-                                  color: MolaRenk.zemin,
+                                style: TextStyle(
+                                  color: MolaRenk.altinUstu,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -3907,7 +3900,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 width: 44,
                                 height: 44,
                                 alignment: Alignment.topCenter,
-                                child: const Icon(
+                                child: Icon(
                                   Icons.place,
                                   size: 40,
                                   color: MolaRenk.bakir,
@@ -3939,15 +3932,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             ),
             // Kenarları karartan ve alttan ılık bakır ışık veren örtü:
             // harita bir kâğıt gibi ortada parlasın.
-            const Positioned.fill(
+            // Gündüz görünümünde örtü parşömen rengindedir.
+            Positioned.fill(
               child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: RadialGradient(
-                      center: Alignment(0, 0.15),
+                      center: const Alignment(0, 0.15),
                       radius: 1.05,
-                      colors: [Color(0x0003192A), Color(0x9903192A)],
-                      stops: [0.55, 1],
+                      colors: etkinPalet.gunduz
+                          ? const [Color(0x00E9DEC8), Color(0x88E9DEC8)]
+                          : const [Color(0x0003192A), Color(0x9903192A)],
+                      stops: const [0.55, 1],
                     ),
                   ),
                 ),
@@ -3975,20 +3971,22 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               right: 0,
               top: 0,
               height: ust + 300,
-              child: const IgnorePointer(
+              child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0xE603192A), Color(0x0003192A)],
+                      colors: etkinPalet.gunduz
+                          ? const [Color(0xE6F5EFE2), Color(0x00F5EFE2)]
+                          : const [Color(0xE603192A), Color(0x0003192A)],
                     ),
                   ),
                 ),
               ),
             ),
             if (_noktaSeciliyor)
-              const Positioned.fill(
+              Positioned.fill(
                 child: IgnorePointer(
                   child: Center(
                     child: Icon(
@@ -4023,7 +4021,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               focusNode: _aramaOdak,
                               textInputAction: TextInputAction.search,
                               onChanged: _aramaDegisti,
-                              style: const TextStyle(color: MolaRenk.metin),
+                              style: TextStyle(color: MolaRenk.metin),
                               decoration: InputDecoration(
                                 // İnce arama çubuğu (Müslüm, 25 Aralık).
                                 isDense: true,
@@ -4044,7 +4042,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                         'Bir yer ya da adres ara',
                                         'Search for a place or address',
                                       ),
-                                hintStyle: const TextStyle(
+                                hintStyle: TextStyle(
                                   color: MolaRenk.metinIkincil,
                                 ),
                                 border: InputBorder.none,
@@ -4055,16 +4053,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                           'Aramayı kapat',
                                           'Close search',
                                         ),
-                                        icon: const Icon(
+                                        icon: Icon(
                                           Icons.arrow_back,
                                           color: MolaRenk.altin,
                                         ),
                                         onPressed: _aramayiKapat,
                                       )
-                                    : const Icon(
-                                        Icons.search,
-                                        color: MolaRenk.altin,
-                                      ),
+                                    : Icon(Icons.search, color: MolaRenk.altin),
                                 suffixIcon: _aramaVar
                                     ? IconButton(
                                         tooltip: dil(
@@ -4135,7 +4130,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     ListTile(
                                       key: ValueKey('adres-$i'),
                                       dense: true,
-                                      leading: const Icon(
+                                      leading: Icon(
                                         Icons.place_outlined,
                                         color: MolaRenk.bakir,
                                       ),
@@ -4234,7 +4229,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         key: const ValueKey('nokta-sec-bilgi'),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.touch_app,
                               size: 18,
                               color: MolaRenk.altin,
@@ -4306,7 +4301,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         key: const ValueKey('cevre-bos'),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.explore_outlined,
                               size: 18,
                               color: MolaRenk.altin,
@@ -4473,7 +4468,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   ? MolaRenk.zumrut
                                   : MolaRenk.yuzey,
                               foregroundColor: _rota.tarifSerbest
-                                  ? MolaRenk.zemin
+                                  ? MolaRenk.yuzey
                                   : MolaRenk.zumrut,
                               shape: CircleBorder(
                                 side: BorderSide(
@@ -4588,7 +4583,7 @@ class KapaliEtiketi extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     dil('Kapalı', 'Closed'),
-    style: const TextStyle(
+    style: TextStyle(
       color: MolaRenk.uyari,
       fontSize: 12,
       fontWeight: FontWeight.w600,

@@ -6,6 +6,7 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mb;
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
+import '../durum/gorunum.dart';
 import 'gun_isigi.dart';
 import 'harita_gorunumu.dart';
 import 'harita_icerigi.dart';
@@ -205,7 +206,10 @@ class _MapboxZeminState extends State<MapboxZemin> {
   void initState() {
     super.initState();
     _gorunum.addListener(_gorunumDegisti);
+    gorunumAyari.addListener(_isigiGuncelleIstegi);
   }
+
+  void _isigiGuncelleIstegi() => unawaited(_isigiGuncelle());
 
   /// Menüden görünüm değişince stil yeniden yüklenir; katmanlar ve
   /// resimler stil yüklenince yeniden kurulur.
@@ -220,7 +224,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     try {
       if (_gorunum.molaMi) {
         final yer = widget.kamera.merkez ?? widget.baslangic;
-        final isik = gunIsigi(widget.saat(), yer.latitude, yer.longitude);
+        final isik = gorunumAyari.haritaIsigi(widget.saat(), yer);
         await h.setStyleJSON(
           molaStiliJson(_molaIsigi(isik), dilKodu: dilAyari.value.name),
         );
@@ -237,6 +241,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
   @override
   void dispose() {
     _gorunum.removeListener(_gorunumDegisti);
+    gorunumAyari.removeListener(_isigiGuncelleIstegi);
     _binaZamanlayici?.cancel();
     _isikZamanlayici?.cancel();
     for (final a in _hareketler) {
@@ -415,7 +420,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final h = _harita;
     if (h == null) return;
     final yer = widget.kamera.merkez ?? widget.baslangic;
-    final isik = gunIsigi(widget.saat(), yer.latitude, yer.longitude);
+    final isik = gorunumAyari.haritaIsigi(widget.saat(), yer);
     if (isik == _isik) return;
     final ilk = _isik == null;
     _isik = isik;

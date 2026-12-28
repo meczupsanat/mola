@@ -84,11 +84,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Icon(
-                      Icons.stars_rounded,
-                      color: MolaRenk.altin,
-                      size: 34,
-                    ),
+                    Icon(Icons.stars_rounded, color: MolaRenk.altin, size: 34),
                     const SizedBox(width: 8),
                     AltinYazi(
                       '${gosterilenToplam(puanlar, esitleyici)}',
@@ -107,7 +103,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                             'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
                             'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
                           ),
-                          style: const TextStyle(color: MolaRenk.metinIkincil),
+                          style: TextStyle(color: MolaRenk.metinIkincil),
                         ),
                       ),
                     ),
@@ -118,7 +114,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                   Text(
                     k,
                     key: const ValueKey('puan-kayit-durumu'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: MolaRenk.metinIkincil,
                       fontSize: 12.5,
                     ),
@@ -147,7 +143,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.self_improvement,
                               color: MolaRenk.altin,
                               size: 20,
@@ -224,7 +220,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                     dolgu: const EdgeInsets.all(14),
                     child: Row(
                       children: [
-                        const Icon(Icons.redeem, color: MolaRenk.bakir),
+                        Icon(Icons.redeem, color: MolaRenk.bakir),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -260,7 +256,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                             title: Text(k.yazi),
                             trailing: Text(
                               '+${k.puan}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: MolaRenk.altin,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -302,7 +298,7 @@ class _Kural extends StatelessWidget {
         Icon(ikon, size: 18, color: MolaRenk.zumrut),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(yazi, style: const TextStyle(color: MolaRenk.metin)),
+          child: Text(yazi, style: TextStyle(color: MolaRenk.metin)),
         ),
       ],
     ),
@@ -341,7 +337,7 @@ class _BugunKutusu extends StatelessWidget {
                   'Optional. It stays on this phone; if empty I use '
                       '${ortalamaKilo.round()} kg.',
                 ),
-                style: const TextStyle(color: MolaRenk.metinIkincil),
+                style: TextStyle(color: MolaRenk.metinIkincil),
               ),
             ],
           ),
@@ -375,7 +371,7 @@ class _BugunKutusu extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.local_fire_department_outlined,
                 color: MolaRenk.mercan,
               ),
@@ -474,7 +470,7 @@ class _HaftaKutusu extends StatelessWidget {
               'Days when you walk at least 2 km or visit a place count. '
                   'The week starts again on Monday.',
             ),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 10),
           Row(
@@ -493,7 +489,7 @@ class _HaftaKutusu extends StatelessWidget {
                       arapcaMi
                           ? _gunlerAr[i]
                           : (ingilizceMi ? _gunlerEn[i] : _gunler[i]),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: MolaRenk.metinIkincil,
                         fontSize: 12,
                       ),
@@ -590,7 +586,7 @@ class _TestOdulleriState extends State<_TestOdulleri> {
               SelectableText(
                 kod,
                 key: const ValueKey('odul-kodu'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 6,
@@ -641,7 +637,7 @@ class _TestOdulleriState extends State<_TestOdulleri> {
         children: [
           Row(
             children: [
-              const Icon(Icons.redeem, color: MolaRenk.bakir),
+              Icon(Icons.redeem, color: MolaRenk.bakir),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -807,7 +803,7 @@ class _Sayi extends StatelessWidget {
       ),
       Text(
         etiket,
-        style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+        style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
       ),
     ],
   );

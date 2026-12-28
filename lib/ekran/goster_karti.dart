@@ -297,7 +297,7 @@ class _GosterListesiState extends State<_GosterListesi> {
               'Bir cümleye dokun, ekranı karşındakine göster.',
               'Tap a sentence and show the screen to the person in front of you.',
             ),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -370,7 +370,7 @@ class _Satir extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(child: Text(metin)),
-                const Icon(Icons.open_in_full, size: 18, color: MolaRenk.altin),
+                Icon(Icons.open_in_full, size: 18, color: MolaRenk.altin),
               ],
             ),
           ),
@@ -404,7 +404,7 @@ class _BuyukKart extends StatelessWidget {
                       buyuk,
                       textAlign: TextAlign.center,
                       textDirection: TextDirection.ltr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: MolaRenk.zemin,
                         fontSize: 38,
                         height: 1.25,
@@ -432,7 +432,7 @@ class _BuyukKart extends StatelessWidget {
               child: IconButton.filled(
                 tooltip: dil('Kapat', 'Close'),
                 style: IconButton.styleFrom(backgroundColor: MolaRenk.zemin),
-                icon: const Icon(Icons.close, color: MolaRenk.metin),
+                icon: Icon(Icons.close, color: MolaRenk.metin),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ),

@@ -593,9 +593,9 @@ class _MolaGorseli extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.local_cafe,
-                    color: MolaRenk.zemin,
+                    color: MolaRenk.altinUstu,
                     size: 26,
                   ),
                 ),

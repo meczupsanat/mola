@@ -42,7 +42,7 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                     'I take these into account when suggesting places and '
                         'showing dishes. This stays on this phone only.',
                   ),
-                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
                 const SizedBox(height: 18),
                 Text(dil('Beslenme', 'Diet'), style: yazi.titleMedium),
@@ -85,7 +85,7 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                       'Places like taverns and wine houses stay out of '
                           'suggestions and alerts; they still show on the map.',
                     ),
-                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                    style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -104,7 +104,7 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                           'few options; if it gets much longer I keep the '
                           'short one.',
                     ),
-                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                    style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
                 if (basamaksizVar)
@@ -121,7 +121,7 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                         'I pick a route that avoids steps and rough '
                             'surfaces.',
                       ),
-                      style: const TextStyle(color: MolaRenk.metinIkincil),
+                      style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
                   ),
                 const SizedBox(height: 10),
@@ -188,7 +188,7 @@ class YemekBolumu extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.restaurant_menu, color: MolaRenk.bakir),
+              Icon(Icons.restaurant_menu, color: MolaRenk.bakir),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -288,7 +288,7 @@ class YemekBolumu extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(y.adi, style: const TextStyle(fontWeight: FontWeight.w700)),
-          Text(icerik, style: const TextStyle(color: MolaRenk.metinIkincil)),
+          Text(icerik, style: TextStyle(color: MolaRenk.metinIkincil)),
           for (final (yazi, renk, ikon) in uyarilar)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,

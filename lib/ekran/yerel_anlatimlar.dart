@@ -240,7 +240,7 @@ class _YerelYerSatiri extends StatelessWidget {
                   onPressed: sikayet,
                   child: Text(
                     dil('Şikâyet et', 'Report'),
-                    style: const TextStyle(color: MolaRenk.metinIkincil),
+                    style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
             ],

@@ -192,10 +192,7 @@ class BildirimFotograflari extends StatelessWidget {
                 'Location and device details are removed before sending. '
                     'Photos showing faces or number plates are not used.',
               ),
-              style: const TextStyle(
-                color: MolaRenk.metinIkincil,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
             ),
           ],
         ],

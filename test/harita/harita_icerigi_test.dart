@@ -91,14 +91,14 @@ void main() {
   });
 
   test('aynı görünüm aynı anahtarı, farklı görünüm farklı anahtarı alır', () {
-    const a = PinGorunumu.mekan(renk: MolaRenk.altin, simge: Icons.castle);
-    const b = PinGorunumu.mekan(renk: MolaRenk.altin, simge: Icons.castle);
-    const secili = PinGorunumu.mekan(
+    final a = PinGorunumu.mekan(renk: MolaRenk.altin, simge: Icons.castle);
+    final b = PinGorunumu.mekan(renk: MolaRenk.altin, simge: Icons.castle);
+    final secili = PinGorunumu.mekan(
       renk: MolaRenk.altin,
       simge: Icons.castle,
       secili: true,
     );
-    const kume = PinGorunumu.mekan(
+    final kume = PinGorunumu.mekan(
       renk: MolaRenk.altin,
       simge: Icons.castle,
       adet: 3,
@@ -110,7 +110,7 @@ void main() {
 
   testWidgets('pin resmi PNG olarak çizilir', (tester) async {
     final png = await tester.runAsync(
-      () => const PinGorunumu.mekan(
+      () => PinGorunumu.mekan(
         renk: MolaRenk.zumrut,
         simge: Icons.coffee,
         adet: 4,

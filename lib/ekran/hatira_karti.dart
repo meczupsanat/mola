@@ -212,7 +212,7 @@ class HatiraKarti extends StatelessWidget {
       key: const ValueKey('hatira-karti'),
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [Color(0xFF3550B0), MolaRenk.zemin],
@@ -235,7 +235,7 @@ class HatiraKarti extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             hatiraTarihi(gun),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 18),
           Row(
@@ -273,7 +273,7 @@ class HatiraKarti extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 dil('ve $kalan yer daha', 'and $kalan more'),
-                style: const TextStyle(color: MolaRenk.metinIkincil),
+                style: TextStyle(color: MolaRenk.metinIkincil),
               ),
             ],
           ] else ...[
@@ -284,7 +284,7 @@ class HatiraKarti extends StatelessWidget {
                 'You kept moving today; a stamp is waiting for you tomorrow.',
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: MolaRenk.metin),
+              style: TextStyle(color: MolaRenk.metin),
             ),
           ],
         ],
@@ -310,7 +310,7 @@ class _Sayi extends StatelessWidget {
         ),
         Text(
           etiket,
-          style: const TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
+          style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
         ),
       ],
     );

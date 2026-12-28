@@ -41,6 +41,8 @@ import 'veri/pilot_mekanlar.dart';
 import 'dil.dart';
 import 'veri/muzekart.dart';
 import 'harita/harita_gorunumu.dart';
+import 'durum/gorunum.dart';
+import 'servis/saat.dart';
 import 'servis/hareket_algilayici.dart';
 import 'servis/arka_plan_ses.dart';
 import 'servis/yokus.dart';
@@ -54,6 +56,8 @@ Future<void> main() async {
   await muzekartAyari.yukle();
   await haritaGorunumuAyari.yukle();
   await kureAyari.yukle();
+  await gorunumAyari.yukle();
+  paletiGuncelle(DateTime.now());
   await muzikAyari.yukle();
   // Depodaki yer düzeltmeleri (bir önceki açılışta indirilen); yenisi arka
   // planda iner, bir sonraki açılışta uygulanır.
@@ -211,9 +215,27 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final HavaServisi _havaServisi =
       widget.havaServisi ?? OpenMeteoHavaServisi();
 
+  Timer? _gorunumZamanlayici;
+
+  void _gorunumDegisti() => paletiGuncelle(uygulamaSaati());
+
+  /// Gündüz ve gece arasında geçilince bütün ekran yeni renklerle çizilir.
+  void _paletDegisti() {
+    if (!mounted) return;
+    setState(() {});
+    hepsiniYenidenCiz(context);
+  }
+
   @override
   void initState() {
     super.initState();
+    gorunumAyari.addListener(_gorunumDegisti);
+    ekranGunduz.addListener(_paletDegisti);
+    // "Güneşe göre" seçiliyken güneşin doğuşu ve batışı dakikasında yakalanır.
+    _gorunumZamanlayici = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => paletiGuncelle(uygulamaSaati()),
+    );
     _listelerim.yukle();
     if (widget.sunucu case final s?) {
       uygulamaSunucusu = s;
@@ -263,6 +285,9 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
 
   @override
   void dispose() {
+    gorunumAyari.removeListener(_gorunumDegisti);
+    ekranGunduz.removeListener(_paletDegisti);
+    _gorunumZamanlayici?.cancel();
     _listelerim.dispose();
     _esitleyici?.dispose();
     _puanlar.dispose();
@@ -286,6 +311,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       title: 'MOLA',
       debugShowCheckedModeBanner: false,
       theme: molaTemasi(),
+      themeAnimationDuration: Duration.zero,
       // Arapçada ekran sağdan sola akar.
       builder: (context, child) => Directionality(
         textDirection: arapcaMi ? TextDirection.rtl : TextDirection.ltr,

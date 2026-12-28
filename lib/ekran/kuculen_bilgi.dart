@@ -76,7 +76,7 @@ class _KuculenBilgiState extends State<KuculenBilgi> {
 
   @override
   Widget build(BuildContext context) {
-    const simge = Icon(Icons.info_outline, size: 18, color: MolaRenk.altin);
+    final simge = Icon(Icons.info_outline, size: 18, color: MolaRenk.altin);
     if (_kucuk) {
       return Align(
         alignment: AlignmentDirectional.centerStart,

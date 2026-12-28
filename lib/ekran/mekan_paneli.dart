@@ -208,7 +208,7 @@ class MekanPaneli extends StatelessWidget {
                             ),
                           ),
                           onPressed: kapat,
-                          icon: const Icon(Icons.close, color: MolaRenk.metin),
+                          icon: Icon(Icons.close, color: MolaRenk.metin),
                         ),
                       ),
                     ],
@@ -291,7 +291,7 @@ class MekanPaneli extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline,
                           size: 16,
                           color: MolaRenk.altin,

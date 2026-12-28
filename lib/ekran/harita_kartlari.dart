@@ -88,7 +88,7 @@ class _TarifKarti extends StatelessWidget {
                     '${hedef.ad} · ${mesafeYazisi(kalanMetre!)} to go',
                   ),
             key: const ValueKey('tarif-kalan'),
-            style: const TextStyle(color: MolaRenk.metinIkincil),
+            style: TextStyle(color: MolaRenk.metinIkincil),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -96,7 +96,7 @@ class _TarifKarti extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               dil('Hemen yanında:', 'Right next to you:'),
-              style: const TextStyle(color: MolaRenk.altin),
+              style: TextStyle(color: MolaRenk.altin),
             ),
             const SizedBox(height: 4),
             Wrap(
@@ -107,7 +107,7 @@ class _TarifKarti extends StatelessWidget {
                   ActionChip(
                     key: ValueKey('tarif-yakin-${m.id}'),
                     visualDensity: VisualDensity.compact,
-                    side: const BorderSide(color: MolaRenk.altin),
+                    side: BorderSide(color: MolaRenk.altin),
                     avatar: Icon(
                       turIkonu(m.tur),
                       size: 16,
@@ -245,7 +245,7 @@ class _RotaKarti extends StatelessWidget {
                       Text(
                         durakBilgisi!,
                         key: const ValueKey('durak-bilgisi'),
-                        style: const TextStyle(color: MolaRenk.altin),
+                        style: TextStyle(color: MolaRenk.altin),
                       ),
                     Text(
                       dil('Rota: ${hedef.ad}', 'Route: ${hedef.ad}'),
@@ -256,7 +256,7 @@ class _RotaKarti extends StatelessWidget {
                     Text(
                       bilgi,
                       key: const ValueKey('rota-bilgi'),
-                      style: const TextStyle(color: MolaRenk.metinIkincil),
+                      style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
                     if (y?.yokus case final yk?)
                       Padding(
@@ -294,11 +294,7 @@ class _RotaKarti extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
-                              Icons.stairs,
-                              size: 16,
-                              color: MolaRenk.uyari,
-                            ),
+                            Icon(Icons.stairs, size: 16, color: MolaRenk.uyari),
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
@@ -307,7 +303,7 @@ class _RotaKarti extends StatelessWidget {
                                   'No step-free path could be found right now; this path may have steps.',
                                 ),
                                 key: const ValueKey('rota-basamak-uyari'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: MolaRenk.uyari,
                                   fontSize: 13,
                                 ),
@@ -349,7 +345,7 @@ class _RotaKarti extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 2),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.light_outlined,
                               size: 16,
                               color: MolaRenk.altinSoluk,
@@ -359,7 +355,7 @@ class _RotaKarti extends StatelessWidget {
                               child: Text(
                                 a,
                                 key: const ValueKey('rota-aydinlatma'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: MolaRenk.altinSoluk,
                                   fontSize: 13,
                                 ),
@@ -373,7 +369,7 @@ class _RotaKarti extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 2),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.event_seat_outlined,
                               size: 16,
                               color: MolaRenk.metinIkincil,
@@ -383,7 +379,7 @@ class _RotaKarti extends StatelessWidget {
                               child: Text(
                                 n,
                                 key: const ValueKey('rota-yol-notu'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: MolaRenk.metinIkincil,
                                   fontSize: 13,
                                 ),
@@ -472,7 +468,7 @@ class _RotaKarti extends StatelessWidget {
                       'There are ${yolUstu.length} MOLA places on the way:',
                     ),
               key: const ValueKey('yol-ustu'),
-              style: const TextStyle(color: MolaRenk.altin),
+              style: TextStyle(color: MolaRenk.altin),
             ),
             const SizedBox(height: 4),
             SizedBox(
@@ -616,7 +612,7 @@ class _AdresKarti extends StatelessWidget {
       dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
       child: Row(
         children: [
-          const Icon(Icons.place, color: MolaRenk.bakir, size: 30),
+          Icon(Icons.place, color: MolaRenk.bakir, size: 30),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -638,7 +634,7 @@ class _AdresKarti extends StatelessWidget {
                         '${mesafeYazisi(m)} as the crow flies',
                       ),
                   ].join(' · '),
-                  style: const TextStyle(color: MolaRenk.metinIkincil),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -726,10 +722,7 @@ class _KucukSecim extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     yazi,
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      color: MolaRenk.metin,
-                    ),
+                    style: TextStyle(fontSize: 14.5, color: MolaRenk.metin),
                   ),
                 ],
               ),
