@@ -129,6 +129,27 @@ void main() {
     expect(mapbox.cagri, 2);
   });
 
+  test('basamaksız yol bulunamazsa yedek yol işaretlenir', () async {
+    final s = OrsYolServisi(
+      'anahtar',
+      ic: _Mapbox(),
+      basamaksiz: () => true,
+      istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
+    );
+    final y = await s.yolBul(_a, _b, UlasimTuru.yuruyus);
+    expect(y!.basamaksizDogrulanamadi, isTrue);
+    // Yokuş eklense de işaret kaybolmaz.
+    expect(y.yokusla(null).basamaksizDogrulanamadi, isTrue);
+    final normal = OrsYolServisi(
+      'anahtar',
+      ic: _Mapbox(),
+      basamaksiz: () => false,
+      istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
+    );
+    final n = await normal.yolBul(_a, _b, UlasimTuru.yuruyus);
+    expect(n!.basamaksizDogrulanamadi, isFalse);
+  });
+
   test('temiz yol tek cümleyle yazılır', () {
     expect(const YolZemini().yazi, 'Basamaksız, düzgün zeminli bir yol');
   });

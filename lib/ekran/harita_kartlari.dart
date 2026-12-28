@@ -288,6 +288,34 @@ class _RotaKarti extends StatelessWidget {
                           ],
                         ),
                       ),
+                    if (y?.basamaksizDogrulanamadi ?? false)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.stairs,
+                              size: 16,
+                              color: MolaRenk.uyari,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                dil(
+                                  'Basamaksız yol şu an bulunamadı; bu yolda basamak olabilir.',
+                                  'No step-free path could be found right now; this path may have steps.',
+                                ),
+                                key: const ValueKey('rota-basamak-uyari'),
+                                style: const TextStyle(
+                                  color: MolaRenk.uyari,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     if (y?.zemin case final z?)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),

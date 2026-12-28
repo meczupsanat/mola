@@ -65,10 +65,25 @@ class Yol {
     this.adimlar = const [],
     this.yokus,
     this.zemin,
+    this.basamaksizDogrulanamadi = false,
   });
 
   /// Basamak ve zemin bilgisi; yalnız OpenRouteService yollarında var.
   final YolZemini? zemin;
+
+  /// Basamaksız yol istendi ama bulunamadı; bu yol basamaklı olabilir.
+  /// Kullanıcıya rota kartında söylenir, sessizce geçilmez.
+  final bool basamaksizDogrulanamadi;
+
+  Yol basamaksizBulunamadi() => Yol(
+    noktalar: noktalar,
+    metre: metre,
+    saniye: saniye,
+    adimlar: adimlar,
+    yokus: yokus,
+    zemin: zemin,
+    basamaksizDogrulanamadi: true,
+  );
 
   /// Yürüyüş yolunun yokuş özeti; ölçülemediyse boş.
   final YokusOzeti? yokus;
@@ -80,6 +95,7 @@ class Yol {
     adimlar: adimlar,
     yokus: o,
     zemin: zemin,
+    basamaksizDogrulanamadi: basamaksizDogrulanamadi,
   );
 
   /// Dönüş dönüş yol tarifi; servis vermediyse boştur.

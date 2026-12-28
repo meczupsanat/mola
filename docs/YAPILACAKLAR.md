@@ -546,7 +546,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 ## Gemini raporu ve yeni tasarım: sıra (Müslüm, 28 Aralık 16.01: "tamam başla başka işler varsa onlarıda koy sıraya")
 Müslüm sırayı tek seferde onayladı; her maddeye ayrıca sorulmaz. APK yalnız onun sözüyle.
 - ✓ 1. Alerjen: "bazen" içerilen alerjen de hesaba katılıyor. Yalnız "bazen" içeren yemekte "uyar" yerine "içerebilir, mutlaka sor" deniyor; Hassasiyetlerim'de genelde ve bazen uyarıları ayrı satırda; seçilenleri her yemeğinde içeren yer önerilmiyor; menüsü değişen yerde "uyar" denmiyor.
-- ○ 2. Basamaksız yol: yol bulunamazsa sessizce merdivenli yola geçilmesin, kullanıcıya söylensin.
+- ✓ 2. Basamaksız yol: bulunamazsa yedek yol kullanılıyor ama rota kartında "Basamaksız yol şu an bulunamadı; bu yolda basamak olabilir" yazıyor.
 - ○ 3. Puan kayıpları: yürürken gönderim sırasında metre kaybı; çevrimdışı biriken kalkışların reddi; araçla geçilen yolun yürüyüş sayılması.
 - ○ 4. Bildirimler: yaklaşma bildirimi gece saatlerinde, "Bugün sus" açıkken ve araçtayken gelmesin.
 - ○ 5. Sunucu kuralları (ayrıntı gizli belgede).

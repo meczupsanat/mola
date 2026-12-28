@@ -80,7 +80,15 @@ class OrsYolServisi extends YolServisi {
   @override
   Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async {
     if (tur != UlasimTuru.yuruyus) return ic.yollarBul(a, b, tur);
-    final profil = basamaksiz() ? 'wheelchair' : 'foot-walking';
+    final istendi = basamaksiz();
+    final profil = istendi ? 'wheelchair' : 'foot-walking';
+    // Basamaksız yol bulunamazsa yedek yol kullanılır ama işaretlenir:
+    // kullanıcı basamak olabileceğini rota kartında görür.
+    Future<List<Yol>> yedek() async {
+      final y = await ic.yollarBul(a, b, tur);
+      return istendi ? [for (final e in y) e.basamaksizBulunamadi()] : y;
+    }
+
     try {
       final c = await _istemci
           .post(
@@ -104,12 +112,12 @@ class OrsYolServisi extends YolServisi {
             }),
           )
           .timeout(const Duration(seconds: 15));
-      if (c.statusCode != 200) return await ic.yollarBul(a, b, tur);
+      if (c.statusCode != 200) return await yedek();
       final yollar = orsYollariniOku(utf8.decode(c.bodyBytes));
-      return yollar.isEmpty ? await ic.yollarBul(a, b, tur) : yollar;
+      return yollar.isEmpty ? await yedek() : yollar;
     } catch (_) {
       // Anahtar yanlışsa, sınır dolduysa ya da internet yoksa Mapbox'a düşer.
-      return ic.yollarBul(a, b, tur);
+      return yedek();
     }
   }
 }
