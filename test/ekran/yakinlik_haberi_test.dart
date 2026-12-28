@@ -169,6 +169,29 @@ void main() {
     await bilgiyiKapat(tester);
   });
 
+  testWidgets('gece yaklaşma haberi verilmez', (tester) async {
+    await ac(tester);
+    simdi = DateTime(2026, 12, 15, 23, 30);
+    for (final d in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(d);
+    }
+    await yuru(tester, uzakta);
+    await yuru(tester, kaleYani);
+    expect(bildirimci.gosterilenler, isEmpty);
+    for (final d in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(d);
+    }
+    await tester.pump();
+  });
+
   testWidgets('uygulama arka plandayken haber telefon bildirimiyle gelir', (
     tester,
   ) async {

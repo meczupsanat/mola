@@ -947,6 +947,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// semtine dönünce birer kez haber verir.
   void _karsilamaKontrol(LatLng k, DateTime simdi) {
     if (!mounted) return;
+    // Şehre geliş haberi gece ve "Bugün sus" açıkken bekler; sabah ya da
+    // susma bitince ilk konumda verilir. Araçla gelmek olağan, engel değil.
+    if (geceMi(simdi) || _susma.susuyorMu(simdi)) return;
     final l = widget.listelerim;
     final sehir = bolgeBul(_bolgeler, k);
     final gidecekler = _karsilama.sehreGelis(
@@ -2353,6 +2356,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Uygulama açıksa titreşim ve alt bilgi, kapalıysa telefon bildirimi.
   Future<void> _yaklasildi(List<Mekan> adaylar) async {
     final simdi = (widget.saat ?? DateTime.now)();
+    // Gece, "Bugün sus" açıkken ve araçtayken yaklaşma haberi verilmez.
+    if (geceMi(simdi) || _susma.susuyorMu(simdi) || _aracta) return;
     Mekan? m;
     for (final a in adaylar) {
       if (await _gunluk.bugunIlkMi(a.id, simdi)) {
