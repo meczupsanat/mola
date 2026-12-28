@@ -43,6 +43,29 @@ void main() {
     expect(alerjenIpucu('lokus-ciger', const {Alerjen.sut}), contains('sor'));
   });
 
+  test('"bazen" içerilen alerjen de hesaba katılır', () {
+    const gluten = {Alerjen.gluten};
+    // Boza yalnız "bazen" gluten içerir: "uyar" denmez, "sor" denir.
+    expect(mekanUyumu('vefa-bozacisi', gluten), MekanUyumu.sorulmali);
+    expect(icermeyenYemekler('vefa-bozacisi', gluten), isEmpty);
+    final ipucu = alerjenIpucu('vefa-bozacisi', gluten)!;
+    expect(ipucu, contains('içerebilir'));
+    expect(ipucu, isNot(contains('uyar')));
+    // Süt ve gluten: Alinazik genelde süt, lavaşı bazen gluten içerir.
+    const sutGluten = {Alerjen.sut, Alerjen.gluten};
+    expect(mekanUyumu('imam-cagdas', sutGluten), MekanUyumu.sorulmali);
+    // Yumurta: baklava yalnız bazen yumurta içerir.
+    expect(
+      mekanUyumu('elmacipazari-gulluoglu', const {Alerjen.yumurta}),
+      MekanUyumu.sorulmali,
+    );
+    // Menüsü değişen yerde elimizdeki yemeklerle "uyar" denmez.
+    expect(
+      mekanUyumu('yesemek-gaziantep-mutfagi', const {Alerjen.sut}),
+      MekanUyumu.bilinmiyor,
+    );
+  });
+
   test('hassasiyete uymayan mola noktası yerine bir başkası önerilir', () {
     final baklavaci = yer('elmacipazari-gulluoglu');
     final cigerci = yer('lokus-ciger');
@@ -63,6 +86,16 @@ void main() {
       hassasiyet: const {Alerjen.kuruyemis},
     );
     expect(fistikli.single.id, cigerci.id);
+    // Tek aday seçilenleri her yemeğinde içeriyorsa hiç önerilmez.
+    expect(
+      hareketOnerileri(
+        k,
+        [baklavaci],
+        enUzak: 3000,
+        hassasiyet: const {Alerjen.kuruyemis},
+      ),
+      isEmpty,
+    );
 
     final siginak = havaSiginaklari(
       k,

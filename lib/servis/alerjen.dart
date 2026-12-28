@@ -20,38 +20,65 @@ enum MekanUyumu {
   /// Yemek bilgimiz yok ya da hassasiyet seçilmemiş.
   bilinmiyor,
 
-  /// En az bir yemek seçilen alerjenleri genel tarifinde içermiyor.
+  /// En az bir yemek seçilen alerjenleri ne genelde ne bazen içeriyor.
   uygunYemekVar,
+
+  /// Hiçbir yemek tam uymuyor; ama en az biri seçilenleri yalnız "bazen"
+  /// içeriyor. Öneride "içerebilir, mutlaka sor" denir, "uyar" denmez.
+  sorulmali,
 
   /// Bildiğimiz bütün yemekler seçilenlerden birini genelde içeriyor.
   hepsiIcerir,
 }
 
-MekanUyumu mekanUyumu(String mekanId, Set<Alerjen> hassasiyet) {
-  final y = yemekleri(mekanId);
-  if (hassasiyet.isEmpty || y.isEmpty) return MekanUyumu.bilinmiyor;
-  final uygun = y.any((e) => yemekDikkat(e, hassasiyet).genelde.isEmpty);
-  return uygun ? MekanUyumu.uygunYemekVar : MekanUyumu.hepsiIcerir;
+/// Yemeğin seçilenleri ne genelde ne bazen içermediği.
+bool _temiz(Yemek y, Set<Alerjen> h) {
+  final d = yemekDikkat(y, h);
+  return d.genelde.isEmpty && d.olabilir.isEmpty;
 }
 
-/// Seçilenleri genel tarifinde içermeyen yemekler.
+MekanUyumu mekanUyumu(String mekanId, Set<Alerjen> hassasiyet) {
+  // Menüsü sık değişen yerde elimizdeki yemekler o günün yemekleri olmayabilir;
+  // "uyar" ya da "içerir" demeyiz.
+  if (menusuDegisenler.contains(mekanId)) return MekanUyumu.bilinmiyor;
+  final y = yemekleri(mekanId);
+  if (hassasiyet.isEmpty || y.isEmpty) return MekanUyumu.bilinmiyor;
+  if (y.any((e) => _temiz(e, hassasiyet))) return MekanUyumu.uygunYemekVar;
+  if (y.any((e) => yemekDikkat(e, hassasiyet).genelde.isEmpty)) {
+    return MekanUyumu.sorulmali;
+  }
+  return MekanUyumu.hepsiIcerir;
+}
+
+/// Seçilenleri ne genelde ne bazen içeren yemekler.
 List<Yemek> icermeyenYemekler(String mekanId, Set<Alerjen> hassasiyet) => [
   for (final y in yemekleri(mekanId))
-    if (yemekDikkat(y, hassasiyet).genelde.isEmpty) y,
+    if (_temiz(y, hassasiyet)) y,
 ];
 
 String alerjenListesi(Iterable<Alerjen> a) => a.map((e) => e.kisa).join(', ');
 
 /// Öneri satırına eklenen kısa ipucu; söylenecek bir şey yoksa boş.
 String? alerjenIpucu(String mekanId, Set<Alerjen> hassasiyet) {
-  if (mekanUyumu(mekanId, hassasiyet) != MekanUyumu.uygunYemekVar) {
-    return null;
+  switch (mekanUyumu(mekanId, hassasiyet)) {
+    case MekanUyumu.uygunYemekVar:
+      final y = icermeyenYemekler(mekanId, hassasiyet).first;
+      return dil(
+        '${y.ad} genelde sana uyar, yine de sor',
+        '${y.adEn} usually suits you, still ask',
+      );
+    case MekanUyumu.sorulmali:
+      final y = yemekleri(mekanId)
+          .firstWhere((e) => yemekDikkat(e, hassasiyet).genelde.isEmpty);
+      final o = alerjenListesi(yemekDikkat(y, hassasiyet).olabilir);
+      return dil(
+        '${y.ad}: $o içerebilir, mutlaka sor',
+        '${y.adEn}: may contain $o, be sure to ask',
+      );
+    case MekanUyumu.bilinmiyor:
+    case MekanUyumu.hepsiIcerir:
+      return null;
   }
-  final y = icermeyenYemekler(mekanId, hassasiyet).first;
-  return dil(
-    '${y.ad} genelde sana uyar, yine de sor',
-    '${y.adEn} usually suits you, still ask',
-  );
 }
 
 const mutlakaSor =

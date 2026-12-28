@@ -254,26 +254,33 @@ class YemekBolumu extends StatelessWidget {
           'No known allergen in the usual recipe',
         ),
     ].join(' · ');
-    String? uyari;
-    Color? renk;
-    if (h.isNotEmpty) {
-      if (d.genelde.isNotEmpty) {
-        uyari = dil(
-          'Genelde ${alerjenListesi(d.genelde)} içerir',
-          'Usually contains ${alerjenListesi(d.genelde)}',
-        );
-        renk = MolaRenk.uyari;
-      } else if (d.olabilir.isNotEmpty) {
-        uyari = dil(
-          'Bazen ${alerjenListesi(d.olabilir)} içerir',
-          'Sometimes contains ${alerjenListesi(d.olabilir)}',
-        );
-        renk = MolaRenk.altin;
-      } else {
-        uyari = dil('Seçtiklerine genelde uyar', 'Usually fits your picks');
-        renk = MolaRenk.zumrut;
-      }
-    }
+    // Genelde ve bazen içerilenler ayrı satırda: biri öbürünü gizlemez.
+    final uyarilar = <(String, Color, IconData)>[
+      if (h.isNotEmpty && d.genelde.isNotEmpty)
+        (
+          dil(
+            'Genelde ${alerjenListesi(d.genelde)} içerir',
+            'Usually contains ${alerjenListesi(d.genelde)}',
+          ),
+          MolaRenk.uyari,
+          Icons.warning_amber_rounded,
+        ),
+      if (h.isNotEmpty && d.olabilir.isNotEmpty)
+        (
+          dil(
+            'Bazen ${alerjenListesi(d.olabilir)} içerir, mutlaka sor',
+            'Sometimes contains ${alerjenListesi(d.olabilir)}, be sure to ask',
+          ),
+          MolaRenk.altin,
+          Icons.info_outline,
+        ),
+      if (h.isNotEmpty && d.genelde.isEmpty && d.olabilir.isEmpty)
+        (
+          dil('Seçtiklerine genelde uyar', 'Usually fits your picks'),
+          MolaRenk.zumrut,
+          Icons.check_circle_outline,
+        ),
+    ];
     return Padding(
       key: ValueKey('yemek-${y.id}'),
       padding: const EdgeInsets.only(bottom: 10),
@@ -282,24 +289,16 @@ class YemekBolumu extends StatelessWidget {
         children: [
           Text(y.adi, style: const TextStyle(fontWeight: FontWeight.w700)),
           Text(icerik, style: const TextStyle(color: MolaRenk.metinIkincil)),
-          if (uyari != null)
+          for (final (yazi, renk, ikon) in uyarilar)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 2, right: 4),
-                  child: Icon(
-                    renk == MolaRenk.uyari
-                        ? Icons.warning_amber_rounded
-                        : renk == MolaRenk.altin
-                        ? Icons.info_outline
-                        : Icons.check_circle_outline,
-                    size: 16,
-                    color: renk,
-                  ),
+                  child: Icon(ikon, size: 16, color: renk),
                 ),
                 Expanded(
-                  child: Text(uyari, style: TextStyle(color: renk)),
+                  child: Text(yazi, style: TextStyle(color: renk)),
                 ),
               ],
             ),

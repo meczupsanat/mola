@@ -188,6 +188,9 @@ List<Mekan> hareketOnerileri(
     if (simdi != null && !m.onerilirMi(simdi)) {
       continue;
     }
+    // Seçtiğin alerjenleri bildiğimiz her yemeğinde genelde içeren yer
+    // önerilmez; tek aday o olsa bile.
+    if (mekanUyumu(m.id, hassasiyet) == MekanUyumu.hepsiIcerir) continue;
     final d = metreArasi(k, m.konum);
     // Oturduğun yerin kendisi öneri sayılmaz.
     if (d <= ugramaMesafesi || d > enUzak) continue;
@@ -274,8 +277,9 @@ bool _once(
   double Function(Mekan) skor,
   Set<Alerjen> hassasiyet,
 ) {
-  final ua = mekanUyumu(a.id, hassasiyet) == MekanUyumu.hepsiIcerir;
-  final ub = mekanUyumu(b.id, hassasiyet) == MekanUyumu.hepsiIcerir;
+  // Tam uyan yer, "içerebilir, sor" denecek yerin önüne geçer.
+  final ua = mekanUyumu(a.id, hassasiyet) == MekanUyumu.sorulmali;
+  final ub = mekanUyumu(b.id, hassasiyet) == MekanUyumu.sorulmali;
   if (ua != ub) return !ua;
   return skor(a) < skor(b);
 }
