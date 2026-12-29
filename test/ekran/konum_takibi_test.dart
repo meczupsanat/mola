@@ -41,14 +41,18 @@ class KayitliKaynak implements KonumKaynagi {
 
 /// Hareket sensörü yerine: izni ve gönderilen durumları testte yönetilir.
 class SahteAlgilayici implements HareketAlgilayici {
-  SahteAlgilayici({this.izin = true});
+  SahteAlgilayici({this.izin = true, this.izinOncedenVar = false});
 
   final bool izin;
+  final bool izinOncedenVar;
   int izinSorulan = 0;
   final _akis = StreamController<HareketDurumu>.broadcast();
 
   bool get dinleniyor => _akis.hasListener;
   void gonder(HareketDurumu d) => _akis.add(d);
+
+  @override
+  Future<bool> izinVarMi() async => izinOncedenVar;
 
   @override
   Future<bool> izinAl() async {
@@ -251,5 +255,23 @@ void main() {
     kaynak.git(uzak);
     await tester.pump();
     expect(iz.kesfedildiMi(uzak), isTrue);
+  });
+
+  testWidgets('izin önceden varsa 10 dakika beklemeden araç algılanır', (
+    tester,
+  ) async {
+    final sensor = SahteAlgilayici(izinOncedenVar: true);
+    final iz = KesifIzi();
+    await ac(tester, algilayici: sensor, kesifIzi: iz);
+    await tester.pump();
+    expect(sensor.dinleniyor, isTrue);
+    expect(sensor.izinSorulan, 0);
+    kaynak.git(otur);
+    await tester.pump();
+    sensor.gonder(HareketDurumu.aracta);
+    await tester.pump();
+    kaynak.git(uzak);
+    await tester.pump();
+    expect(iz.kesfedildiMi(uzak), isFalse);
   });
 }

@@ -160,7 +160,7 @@ class CalismaSaatleri {
     return SaatDurumu(
       kalan <= 45 ? Acik.kapanmakUzere : Acik.acik,
       saat: a.kapanis % (24 * 60),
-      sonGiris: a.sonGiris,
+      sonGiris: a.sonGiris == null ? null : a.sonGiris! % (24 * 60),
       kalanDk: kalan,
     );
   }

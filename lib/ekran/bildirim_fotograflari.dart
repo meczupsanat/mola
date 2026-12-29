@@ -13,6 +13,7 @@ class FotoSecimi extends ChangeNotifier {
   final List<Uint8List> fotolar = [];
   bool izin = false;
   bool hazirlaniyor = false;
+  bool _kapandi = false;
 
   bool get dolu => fotolar.length >= enFazla;
 
@@ -20,25 +21,34 @@ class FotoSecimi extends ChangeNotifier {
   bool get gonderilebilir => fotolar.isEmpty || izin;
 
   void ekle(Uint8List f) {
-    if (dolu) return;
+    if (_kapandi || dolu) return;
     fotolar.add(f);
     notifyListeners();
   }
 
   void sil(int i) {
+    if (_kapandi) return;
     fotolar.removeAt(i);
     if (fotolar.isEmpty) izin = false;
     notifyListeners();
   }
 
   void izinVer(bool v) {
+    if (_kapandi) return;
     izin = v;
     notifyListeners();
   }
 
   void hazirlik(bool v) {
+    if (_kapandi) return;
     hazirlaniyor = v;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _kapandi = true;
+    super.dispose();
   }
 }
 

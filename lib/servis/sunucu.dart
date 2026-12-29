@@ -252,38 +252,48 @@ class Sunucu {
     }
   }
 
+  /// Geçerli bir oturum döner; süresi dolduysa yeniler ya da yeniden açar.
+  Future<Oturum> _aktifOturum({bool yenile = false}) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
+    final o = _oturum;
+    if (o == null) throw const SunucuHatasi(0, 'Oturum açılamadı');
+    if (yenile || o.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
+      await _yenile();
+      if (_oturum == null && !await hazirla()) {
+        throw const SunucuHatasi(0, 'Oturum yenilenemedi');
+      }
+    }
+    final guncel = _oturum;
+    if (guncel == null) throw const SunucuHatasi(0, 'Oturum açılamadı');
+    return guncel;
+  }
+
   /// Yürüyüş yolu geçidi (functions/yol). Yol servisinin anahtarı yalnız
   /// sunucuda durur; uygulama oturumuyla buraya sorar.
   Uri get yolGecidi => _adres('/functions/v1/yol');
 
   /// Geçide gidecek başlıklar; sunucuya ulaşılamazsa null.
   Future<Map<String, String>?> gecitBasliklari({bool yenile = false}) async {
-    if (!await hazirla()) return null;
-    if (yenile ||
-        _oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
-      await _yenile();
+    try {
+      final o = await _aktifOturum(yenile: yenile);
+      return {..._ortakBasliklar, 'Authorization': 'Bearer ${o.erisim}'};
+    } on SunucuHatasi {
+      return null;
     }
-    return {..._ortakBasliklar, 'Authorization': 'Bearer ${_oturum!.erisim}'};
   }
 
   Future<Object?> _rpc(String islev, Map<String, dynamic> govde) async {
-    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
-    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
-      await _yenile();
-    }
+    var o = await _aktifOturum();
     Future<http.Response> cagir() => _istemci
         .post(
           _adres('/rest/v1/rpc/$islev'),
-          headers: {
-            ..._ortakBasliklar,
-            'Authorization': 'Bearer ${_oturum!.erisim}',
-          },
+          headers: {..._ortakBasliklar, 'Authorization': 'Bearer ${o.erisim}'},
           body: jsonEncode(govde),
         )
         .timeout(_zamanAsimi);
     var c = await cagir();
     if (c.statusCode == 401) {
-      await _yenile();
+      o = await _aktifOturum(yenile: true);
       c = await cagir();
     }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
@@ -385,13 +395,11 @@ class Sunucu {
           ((await _rpc(islev, const {})) as List?)?.cast<String>() ??
           const <String>[];
       if (yollar.isEmpty) continue;
+      final o = await _aktifOturum();
       final c = await _istemci
           .delete(
             _adres('/storage/v1/object/$depo'),
-            headers: {
-              ..._ortakBasliklar,
-              'Authorization': 'Bearer ${_oturum!.erisim}',
-            },
+            headers: {..._ortakBasliklar, 'Authorization': 'Bearer ${o.erisim}'},
             body: jsonEncode({'prefixes': yollar}),
           )
           .timeout(const Duration(seconds: 30));
@@ -406,20 +414,17 @@ class Sunucu {
   /// klasörüne yükler; depodaki yolunu döndürür. Fotoğrafları yalnız
   /// MOLA ekibi görür.
   Future<String> fotografYukle(Uint8List jpeg) async {
-    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
-    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
-      await _yenile();
-    }
+    var o = await _aktifOturum();
     final ad =
         '${_saat().toUtc().millisecondsSinceEpoch}-'
         '${Random().nextInt(1 << 30).toRadixString(36)}.jpg';
-    String yol() => '${_oturum!.kullaniciId}/$ad';
+    String yol() => '${o.kullaniciId}/$ad';
     Future<http.Response> cagir() => _istemci
         .post(
           _adres('/storage/v1/object/$fotoDeposu/${yol()}'),
           headers: {
             'apikey': ayar.anahtar,
-            'Authorization': 'Bearer ${_oturum!.erisim}',
+            'Authorization': 'Bearer ${o.erisim}',
             'Content-Type': 'image/jpeg',
             'x-upsert': 'false',
           },
@@ -428,7 +433,7 @@ class Sunucu {
         .timeout(const Duration(seconds: 60));
     var c = await cagir();
     if (c.statusCode == 401 || c.statusCode == 403) {
-      await _yenile();
+      o = await _aktifOturum(yenile: true);
       c = await cagir();
     }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
@@ -487,27 +492,30 @@ class Sunucu {
     String uzanti,
     String tur,
   ) async {
-    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
-    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
-      await _yenile();
-    }
-    final yol =
-        '${_oturum!.kullaniciId}/${_saat().toUtc().millisecondsSinceEpoch}-'
+    var o = await _aktifOturum();
+    final ad =
+        '${_saat().toUtc().millisecondsSinceEpoch}-'
         '${Random().nextInt(1 << 30).toRadixString(36)}.$uzanti';
-    final c = await _istemci
+    String yol() => '${o.kullaniciId}/$ad';
+    Future<http.Response> cagir() => _istemci
         .post(
-          _adres('/storage/v1/object/$depo/$yol'),
+          _adres('/storage/v1/object/$depo/${yol()}'),
           headers: {
             'apikey': ayar.anahtar,
-            'Authorization': 'Bearer ${_oturum!.erisim}',
+            'Authorization': 'Bearer ${o.erisim}',
             'Content-Type': tur,
             'x-upsert': 'false',
           },
           body: veri,
         )
         .timeout(const Duration(seconds: 120));
+    var c = await cagir();
+    if (c.statusCode == 401) {
+      o = await _aktifOturum(yenile: true);
+      c = await cagir();
+    }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
-    return yol;
+    return yol();
   }
 
   /// Şarkıyı (mp3 ya da m4a) gönderir; yönetici onayından sonra oylamaya
@@ -577,30 +585,33 @@ class Sunucu {
     required int sureSn,
     required bool izin,
   }) async {
-    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
-    if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
-      await _yenile();
-    }
-    final yol =
-        '${_oturum!.kullaniciId}/${_saat().toUtc().millisecondsSinceEpoch}-'
+    var o = await _aktifOturum();
+    final ad =
+        '${_saat().toUtc().millisecondsSinceEpoch}-'
         '${Random().nextInt(1 << 30).toRadixString(36)}.m4a';
-    final c = await _istemci
+    String yol() => '${o.kullaniciId}/$ad';
+    Future<http.Response> cagir() => _istemci
         .post(
-          _adres('/storage/v1/object/$sesDeposu/$yol'),
+          _adres('/storage/v1/object/$sesDeposu/${yol()}'),
           headers: {
             'apikey': ayar.anahtar,
-            'Authorization': 'Bearer ${_oturum!.erisim}',
+            'Authorization': 'Bearer ${o.erisim}',
             'Content-Type': 'audio/mp4',
             'x-upsert': 'false',
           },
           body: ses,
         )
         .timeout(const Duration(seconds: 90));
+    var c = await cagir();
+    if (c.statusCode == 401) {
+      o = await _aktifOturum(yenile: true);
+      c = await cagir();
+    }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
     await _rpc('ses_gonder', {
       'p_mekan_id': mekanId,
       'p_mekan_adi': mekanAdi,
-      'p_yol': yol,
+      'p_yol': yol(),
       'p_sure_sn': sureSn,
       'p_izin': izin,
     });
@@ -781,17 +792,19 @@ class Sunucu {
 
   /// Kapalı depodaki bir fotoğraf için bir saatlik imzalı adres.
   Future<String> fotoAdresi(String yol, {String depo = fotoDeposu}) async {
-    if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
-    final c = await _istemci
+    var o = await _aktifOturum();
+    Future<http.Response> cagir() => _istemci
         .post(
           _adres('/storage/v1/object/sign/$depo/$yol'),
-          headers: {
-            ..._ortakBasliklar,
-            'Authorization': 'Bearer ${_oturum!.erisim}',
-          },
+          headers: {..._ortakBasliklar, 'Authorization': 'Bearer ${o.erisim}'},
           body: jsonEncode({'expiresIn': 3600}),
         )
         .timeout(_zamanAsimi);
+    var c = await cagir();
+    if (c.statusCode == 401) {
+      o = await _aktifOturum(yenile: true);
+      c = await cagir();
+    }
     if (c.statusCode >= 300) throw SunucuHatasi(c.statusCode, c.body);
     final imzali = (jsonDecode(utf8.decode(c.bodyBytes)) as Map)['signedURL'];
     return _adres('/storage/v1$imzali').toString();

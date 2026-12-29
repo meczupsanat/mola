@@ -114,6 +114,32 @@ void main() {
     await yeni.yukle();
     expect(yeni.toplam, 950);
   });
+
+  test('aynı gün yürüyüşte bugünkü puan artar ve ilk yürüyüş tek olay üretir', () {
+    final simdi = DateTime(2026, 12, 29, 10);
+    final olaylar = <PuanOlayi>[];
+    final p = Puanlar(saat: () => simdi)..olaylar = olaylar.add;
+    p.yuruyus(10);
+    expect(p.toplam, 1);
+    expect(p.bugunkuPuan, 1);
+    expect(olaylar, hasLength(1));
+    expect(olaylar.first.metre, 10);
+    p.yuruyus(490);
+    expect(p.toplam, 50);
+    expect(p.bugunkuPuan, 50);
+    expect(olaylar, hasLength(2));
+    expect(olaylar.last.metre, 490);
+  });
+
+  test('sifirla yıllık yürüyüş meteresini de temizler', () {
+    final simdi = DateTime(2026, 12, 29, 10);
+    final p = Puanlar(saat: () => simdi)..yuruyus(500);
+    expect(p.yilinMetresi(2026), 500);
+    p.sifirla();
+    expect(p.yilinMetresi(2026), 0);
+    expect(p.bugunkuPuan, 0);
+    expect(p.toplam, 0);
+  });
 }
 
 class _YavasPuanDeposu extends BellekPuanDeposu {

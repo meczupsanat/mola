@@ -204,7 +204,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
     widget.listelerim.rotayiAl(ceviri.m0DakikalikTur(dakika), [
       for (final m in duraklar) m.id,
     ]);
-    final sure = dakikaRotasiSuresi(baslangic, duraklar);
+    final sure = dakikaRotasiSuresi(baslangic, duraklar, hedefDakika: dakika);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(

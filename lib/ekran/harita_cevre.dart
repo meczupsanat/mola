@@ -43,9 +43,10 @@ extension _HaritaCevresi on _HaritaEkraniState {
       _konumSorununuGider();
       return;
     }
+    _tarifiBitir();
+    _rota.hedefiBirak();
     _yenile(() {
       _gozAtilan = null;
-      _rota.hedef = null;
       _seciliId = null;
     });
     _cevreyeYaklas();
@@ -80,11 +81,12 @@ extension _HaritaCevresi on _HaritaEkraniState {
       );
       return;
     }
+    _tarifiBitir();
+    _rota.hedefiBirak();
     _yenile(() {
       _elleNokta = p;
       _gozAtilan = null;
       _noktaSeciliyor = false;
-      _rota.hedef = null;
       _seciliId = null;
     });
     _havaKontrol();
@@ -92,10 +94,11 @@ extension _HaritaCevresi on _HaritaEkraniState {
   }
 
   void _bolgeSec(PilotBolge b) {
+    _tarifiBitir();
+    _rota.hedefiBirak();
     _yenile(() {
       _elleNokta = null;
       _gozAtilan = b;
-      _rota.hedef = null;
       _seciliId = null;
     });
     _tasi(b.merkez, b.yakinlik);
@@ -226,7 +229,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
                   ),
                   const SizedBox(height: 20),
                 ],
-                if (_uzaktan && _konum != null)
+                if ((_uzaktan || _elleNokta != null) && _konum != null)
                   ListTile(
                     key: const ValueKey('cevreme-don'),
                     contentPadding: EdgeInsets.zero,

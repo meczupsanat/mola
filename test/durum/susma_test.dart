@@ -40,4 +40,12 @@ void main() {
     expect(geceMi(DateTime(2026, 12, 19, 21, 59)), isFalse);
     expect(geceMi(DateTime(2026, 12, 19, 22)), isTrue);
   });
+
+  test('dinle ve birak tekrar çağrılabilir', () {
+    final s = Susma();
+    s.dinle();
+    s.dinle();
+    s.birak();
+    s.birak();
+  });
 }

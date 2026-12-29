@@ -11,6 +11,14 @@ void main() {
       'Dört…',
       'Beş',
     ]);
+    expect(metniParcala('10. yüzyıla uzanan yapı. Prof. Dr. İlber anlattı.'), [
+      '10. yüzyıla uzanan yapı.',
+      'Prof. Dr. İlber anlattı.',
+    ]);
+    expect(metniParcala('1923. Cumhuriyet kuruldu.'), [
+      '1923.',
+      'Cumhuriyet kuruldu.',
+    ]);
     expect(metniParcala('  '), isEmpty);
   });
 

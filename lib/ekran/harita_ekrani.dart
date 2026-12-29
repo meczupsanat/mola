@@ -667,10 +667,41 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     return kumeler.reversed.toList();
   }
 
-  /// Pindeki yerin fotoğrafı; henüz yoksa istenir, gelince pin yenilenir.
-  ui.Image? _pinFotosu(Mekan m) {
-    final f = PinFotolari.ortak.resim(m.id);
-    if (f == null) PinFotolari.ortak.iste(m);
+  /// Ekranda görünen (ya da merkeze en yakın) en çok 130 küme başının
+  /// fotoğrafı istenir; bellek sınırı (150) aşılıp döngüye girilmez.
+  Set<String> _fotoIstenecekler(List<Kume<YakinMekan>> kumeler) {
+    const enCok = PinFotolari.enFazlaResim - 20;
+    var adaylar = kumeler;
+    if (!_ucBoyutlu) {
+      try {
+        final sinir = _harita.camera.visibleBounds;
+        const pay = 0.01;
+        adaylar = [
+          for (final k in kumeler)
+            if (k.bas.mekan.konum.latitude >= sinir.south - pay &&
+                k.bas.mekan.konum.latitude <= sinir.north + pay &&
+                k.bas.mekan.konum.longitude >= sinir.west - pay &&
+                k.bas.mekan.konum.longitude <= sinir.east + pay)
+              k,
+        ];
+      } catch (_) {}
+    }
+    if (adaylar.length <= enCok) {
+      return {for (final k in adaylar) k.bas.mekan.id};
+    }
+    final merkez = _haritaOrtasi() ?? _merkez ?? _bolge.merkez;
+    final sirali = [...adaylar]
+      ..sort(
+        (a, b) => metreArasi(merkez, a.bas.mekan.konum)
+            .compareTo(metreArasi(merkez, b.bas.mekan.konum)),
+      );
+    return {for (final k in sirali.take(enCok)) k.bas.mekan.id};
+  }
+
+  /// Pindeki yerin fotoğrafı; henüz yoksa [iste] doğruysa istenir, gelince pin yenilenir.
+  ui.Image? _pinFotosu(Mekan m, {bool iste = true}) {
+    final f = PinFotolari.ortak.resim(m.id, yenile: iste);
+    if (f == null && iste) PinFotolari.ortak.iste(m);
     return f;
   }
 
@@ -752,12 +783,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     });
     if (widget.karsilama == null) _karsilama.yukle();
     unawaited(_susma.yenile());
+    unawaited(_sensoruHazirsaBaslat());
     unawaited(
       _kesif.yukle().then((_) {
         if (mounted) setState(() {});
       }),
     );
     _konumuBaslat();
+  }
+
+  /// İzin daha önce verildiyse 10 dk beklemeden hareket sensörünü açar;
+  /// böylece araca binince keşif sisi hemen kapanır.
+  Future<void> _sensoruHazirsaBaslat() async {
+    final algilayici = widget.hareketAlgilayici;
+    if (algilayici == null || _sensorAkis != null) return;
+    if (!await algilayici.izinVarMi() || !mounted) return;
+    _sensorIzni = true;
+    _sensorAkis ??= algilayici.akis().listen(_sensorDurumu);
   }
 
   void _kontrolDegisti() {
@@ -775,13 +817,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       );
     }
     final rota = _rota.hedef;
-    setState(() {
-      if (rota?.mekanId != null &&
-          widget.listelerim.istenmiyorMu(rota!.mekanId!)) {
-        _rota.hedef = null;
-        _rota.yol = null;
-      }
-    });
+    if (rota?.mekanId != null &&
+        widget.listelerim.istenmiyorMu(rota!.mekanId!)) {
+      _tarifiBitir();
+      _rota.hedefiBirak();
+      return;
+    }
+    setState(() {});
   }
 
   /// Bu telefondaki hesap yönetici mi; menüde yönetici satırlarını açar.
@@ -1338,6 +1380,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   ) {
     final kumeler = _kumeler(gorunenler);
     _sonKumeler = kumeler;
+    final fotoIstenecek = _fotoIstenecekler(kumeler);
     final gorunumler = <String, PinGorunumu>{};
     String kaydet(PinGorunumu g) {
       gorunumler[g.anahtar] = g;
@@ -1370,7 +1413,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               simge: mekanSimgesi(k.bas.mekan),
               secili: _seciliId == k.bas.mekan.id,
               adet: k.uyeler.length,
-              foto: _pinFotosu(k.bas.mekan),
+              foto: _pinFotosu(
+                k.bas.mekan,
+                iste: fotoIstenecek.contains(k.bas.mekan.id),
+              ),
               fotoId: k.bas.mekan.id,
             ),
           ),
@@ -1692,51 +1738,66 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             markers: [
                               // Üst üste binecek yerler tek pinde toplanır; pinin
                               // köşesinde kaç yer olduğu yazar, dokununca yaklaşır.
-                              for (final k in _kumeler(gorunenler))
+                              for (final k in () {
+                                final kumeler = _kumeler(gorunenler);
+                                final fotoIstenecek = _fotoIstenecekler(
+                                  kumeler,
+                                );
+                                return [
+                                  for (final k in kumeler)
+                                    (k, fotoIstenecek.contains(k.bas.mekan.id)),
+                                ];
+                              }())
                                 Marker(
-                                  point: k.bas.mekan.konum,
+                                  point: k.$1.bas.mekan.konum,
                                   width: 56,
                                   height: 60,
                                   alignment: Alignment.topCenter,
                                   child: Semantics(
                                     button: true,
                                     label: pinEtiketi(
-                                      k.bas,
-                                      digerSayisi: k.uyeler.length - 1,
+                                      k.$1.bas,
+                                      digerSayisi: k.$1.uyeler.length - 1,
                                       ugrandi: widget.listelerim.ugradiMi(
-                                        k.bas.mekan.id,
+                                        k.$1.bas.mekan.id,
                                       ),
                                     ),
-                                    onTap: () => _kumeyeDokunuldu(k),
+                                    onTap: () => _kumeyeDokunuldu(k.$1),
                                     excludeSemantics: true,
                                     child: GestureDetector(
-                                      key: ValueKey('pin-${k.bas.mekan.id}'),
-                                      onTap: () => _kumeyeDokunuldu(k),
+                                      key: ValueKey('pin-${k.$1.bas.mekan.id}'),
+                                      onTap: () => _kumeyeDokunuldu(k.$1),
                                       child: Stack(
                                         alignment: Alignment.center,
                                         children: [
                                           // Uğranan yerler soluk durur.
                                           Opacity(
                                             opacity:
-                                                k.uyeler.every(
+                                                k.$1.uyeler.every(
                                                   (u) => widget.listelerim
                                                       .ugradiMi(u.mekan.id),
                                                 )
                                                 ? 0.5
                                                 : 1,
                                             child: MolaPini(
-                                              tur: k.bas.mekan.tur,
+                                              tur: k.$1.bas.mekan.tur,
                                               secili:
-                                                  _seciliId == k.bas.mekan.id,
-                                              adet: k.uyeler.length,
-                                              simge: mekanSimgesi(k.bas.mekan),
-                                              foto: _pinFotosu(k.bas.mekan),
+                                                  _seciliId ==
+                                                  k.$1.bas.mekan.id,
+                                              adet: k.$1.uyeler.length,
+                                              simge: mekanSimgesi(
+                                                k.$1.bas.mekan,
+                                              ),
+                                              foto: _pinFotosu(
+                                                k.$1.bas.mekan,
+                                                iste: k.$2,
+                                              ),
                                             ),
                                           ),
                                           // Kümedeki öbür yerler için görünmez işaret;
                                           // testler bir yerin hangi kümede olduğunu bulur.
-                                          for (final u in k.uyeler)
-                                            if (u.mekan.id != k.bas.mekan.id)
+                                          for (final u in k.$1.uyeler)
+                                            if (u.mekan.id != k.$1.bas.mekan.id)
                                               SizedBox.shrink(
                                                 key: ValueKey(
                                                   'uye-${u.mekan.id}',

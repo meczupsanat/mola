@@ -123,6 +123,28 @@ void main() {
     expect(await g, isNull);
   });
 
+  test('hedefiBirak ve kapat açık tarifi de temizler', () async {
+    final servis = _BekleyenYol();
+    final rota = RotaKontrol(servis: servis);
+    final g = rota.basla(hedef, baslangic: a, uzun: false);
+    servis.istekler.single.complete(yol);
+    await g;
+    rota.tarifeBasla();
+    expect(rota.tarif, isNotNull);
+    rota.hedefiBirak();
+    expect(rota.tarif, isNull);
+    expect(rota.tarifSerbest, isFalse);
+
+    final g2 = rota.basla(hedef, baslangic: a, uzun: false);
+    servis.istekler.last.complete(yol);
+    await g2;
+    rota.tarifeBasla();
+    expect(rota.tarif, isNotNull);
+    rota.kapat();
+    expect(rota.tarif, isNull);
+    expect(rota.tarifSerbest, isFalse);
+  });
+
   group('yokuş', () {
     const bas = LatLng(37.0600, 37.3800);
     const son = LatLng(37.0600, 37.3840);

@@ -49,13 +49,74 @@ Future<bool> geriBildirimAc(
   FotoSecici? fotoSecici,
 }) async {
   final eksik = tur == GeriBildirimTuru.eksikYer;
-  final fotolar = FotoSecimi();
+  final sonuc = await showDialog<(String, String, List<Uint8List>, bool)>(
+    context: context,
+    builder: (_) => _GeriBildirimPenceresi(
+      tur: tur,
+      eksik: eksik,
+      mekan: mekan,
+      fotoSecici: fotoSecici,
+    ),
+  );
+  if (sonuc == null) return false;
+  final (ad, not, fotolar, izin) = sonuc;
+  testNotlari.bildir(
+    tur,
+    mekanId: mekan?.id,
+    mekanAdi: eksik ? ad : mekan?.ad,
+    enlem: konum?.latitude ?? mekan?.konum.latitude,
+    boylam: konum?.longitude ?? mekan?.konum.longitude,
+    not: not,
+    fotograflar: fotolar,
+    fotoIzni: izin,
+  );
+  if (context.mounted) {
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        key: ValueKey('geri-bildirim-tamam'),
+        content: Text(ceviri.tesekkurlerNotunMolaEkibineIletildi),
+      ),
+    );
+  }
+  return true;
+}
+
+class _GeriBildirimPenceresi extends StatefulWidget {
+  const _GeriBildirimPenceresi({
+    required this.tur,
+    required this.eksik,
+    this.mekan,
+    this.fotoSecici,
+  });
+
+  final GeriBildirimTuru tur;
+  final bool eksik;
+  final Mekan? mekan;
+  final FotoSecici? fotoSecici;
+
+  @override
+  State<_GeriBildirimPenceresi> createState() => _GeriBildirimPenceresiState();
+}
+
+class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
+  final _fotolar = FotoSecimi();
   // Uyarı pencerenin içinde yazılır; alttaki çubuk pencerenin arkasında
   // kalıp görünmezdi.
-  final uyari = ValueNotifier<String?>(null);
-  final sonuc = await showDialog<(String, String)>(
-    context: context,
-    builder: (_) => DenetimliPencere(
+  final _uyari = ValueNotifier<String?>(null);
+
+  @override
+  void dispose() {
+    _uyari.dispose();
+    _fotolar.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final eksik = widget.eksik;
+    final tur = widget.tur;
+    final mekan = widget.mekan;
+    return DenetimliPencere(
       ilkler: const ['', '', ''],
       kur: (ctx, d) {
         final adAlani = d[0];
@@ -119,11 +180,11 @@ Future<bool> geriBildirimAc(
                 ),
                 const SizedBox(height: 8),
                 BildirimFotograflari(
-                  secim: fotolar,
-                  secici: fotoSecici ?? cihazdanFotoSec,
+                  secim: _fotolar,
+                  secici: widget.fotoSecici ?? cihazdanFotoSec,
                 ),
                 ValueListenableBuilder<String?>(
-                  valueListenable: uyari,
+                  valueListenable: _uyari,
                   builder: (_, u, _) => u == null
                       ? const SizedBox.shrink()
                       : Padding(
@@ -147,17 +208,17 @@ Future<bool> geriBildirimAc(
               key: const ValueKey('geri-bildirim-kaydet'),
               onPressed: () {
                 if (eksik && adAlani.text.trim().isEmpty) {
-                  uyari.value = ceviri.onceYerinAdiniYaz;
+                  _uyari.value = ceviri.onceYerinAdiniYaz;
                   return;
                 }
-                if (fotolar.hazirlaniyor) return;
+                if (_fotolar.hazirlaniyor) return;
                 if (tur == GeriBildirimTuru.fotograf &&
-                    fotolar.fotolar.isEmpty) {
-                  uyari.value = ceviri.onceEnAzBirFotografEkle;
+                    _fotolar.fotolar.isEmpty) {
+                  _uyari.value = ceviri.onceEnAzBirFotografEkle;
                   return;
                 }
-                if (!fotolar.gonderilebilir) {
-                  uyari.value =
+                if (!_fotolar.gonderilebilir) {
+                  _uyari.value =
                       ceviri.fotograflariGondermekIcinKutuyuIsaretleYa;
                   return;
                 }
@@ -168,6 +229,8 @@ Future<bool> geriBildirimAc(
                   eksik && turu.isNotEmpty
                       ? (not.isEmpty ? '[$turu]' : '[$turu] $not')
                       : notAlani.text,
+                  List<Uint8List>.of(_fotolar.fotolar),
+                  _fotolar.izin,
                 ));
               },
               child: Text(ceviri.kaydet),
@@ -175,34 +238,8 @@ Future<bool> geriBildirimAc(
           ],
         );
       },
-    ),
-  );
-  uyari.dispose();
-  if (sonuc == null) {
-    fotolar.dispose();
-    return false;
-  }
-  final (ad, not) = sonuc;
-  testNotlari.bildir(
-    tur,
-    mekanId: mekan?.id,
-    mekanAdi: eksik ? ad : mekan?.ad,
-    enlem: konum?.latitude ?? mekan?.konum.latitude,
-    boylam: konum?.longitude ?? mekan?.konum.longitude,
-    not: not,
-    fotograflar: List.of(fotolar.fotolar),
-    fotoIzni: fotolar.izin,
-  );
-  fotolar.dispose();
-  if (context.mounted) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        key: ValueKey('geri-bildirim-tamam'),
-        content: Text(ceviri.tesekkurlerNotunMolaEkibineIletildi),
-      ),
     );
   }
-  return true;
 }
 
 /// Yerin sayfasının sonundaki "Bu yer hakkında" bölümü.
@@ -613,6 +650,7 @@ Future<void> menuAc(
                       Navigator.of(ctx).pop();
                       final k = bakilanNokta();
                       if (k == null) return;
+                      isaretle();
                       molaSayfasiAc(
                         context,
                         MaterialPageRoute<void>(
@@ -720,6 +758,7 @@ Future<void> menuAc(
                     subtitle: Text(ceviri.bugunUgradiginYerlerinKarti),
                     onTap: () {
                       Navigator.of(ctx).pop();
+                      isaretle();
                       hatiraAc();
                     },
                   ),
@@ -886,6 +925,7 @@ Future<void> menuAc(
                   }),
                   onTap: () {
                     Navigator.of(ctx).pop();
+                    isaretle();
                     _dilSec(context);
                   },
                 ),
@@ -921,6 +961,7 @@ Future<void> menuAc(
                   ),
                   onTap: () {
                     Navigator.of(ctx).pop();
+                    isaretle();
                     _kureSec(context);
                   },
                 ),

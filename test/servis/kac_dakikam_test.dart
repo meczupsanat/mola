@@ -51,4 +51,31 @@ void main() {
   test('hiçbir yer sığmazsa boş döner', () {
     expect(dakikaRotasi(bas, [uzak], 15, simdi: ogle), isEmpty);
   });
+
+  test('15 dakikalık rotada yakındaki açık hava yeri sığar', () {
+    const seyir = Mekan(
+      id: 'seyir',
+      ad: 'Seyir Terası',
+      tur: MekanTuru.seyirNoktasi,
+      konum: LatLng(37.0609, 37.3800),
+      ozet: '',
+      hikaye: '',
+      kaynak: '',
+    );
+    const acikAlan = Mekan(
+      id: 'alan',
+      ad: 'Eski Meydan',
+      tur: MekanTuru.tarihiAlan,
+      konum: LatLng(37.0609, 37.3800),
+      ozet: '',
+      hikaye: '',
+      kaynak: '',
+    );
+    final r1 = dakikaRotasi(bas, [seyir], 15, simdi: ogle);
+    expect(r1.map((m) => m.id), ['seyir']);
+    expect(dakikaRotasiSuresi(bas, r1, hedefDakika: 15), lessThanOrEqualTo(15));
+    final r2 = dakikaRotasi(bas, [acikAlan], 15, simdi: ogle);
+    expect(r2.map((m) => m.id), ['alan']);
+    expect(dakikaRotasiSuresi(bas, r2, hedefDakika: 15), lessThanOrEqualTo(15));
+  });
 }

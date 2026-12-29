@@ -130,12 +130,17 @@ class _SesKaydiState extends State<_SesKaydi> {
       Navigator.pop(context);
       _bildir(ceviri.tesekkurlerSesIncelendiktenSonraYerinSayfasinda);
     } on SunucuHatasi catch (h) {
+      if (!mounted) return;
       setState(() => _gonderiliyor = false);
       _bildir(
         h.mesaj.contains('sınır')
             ? dil('Bugün için sınır doldu.', "Today's limit is reached.")
             : ceviri.gonderilemedi,
       );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _gonderiliyor = false);
+      _bildir(ceviri.gonderilemedi);
     }
   }
 

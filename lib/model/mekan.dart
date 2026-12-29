@@ -267,7 +267,7 @@ class Mekan {
         MekanTuru.muze => 60,
         MekanTuru.molaNoktasi => 40,
         MekanTuru.dogaAlani => 45,
-        MekanTuru.seyirNoktasi => 20,
+        MekanTuru.seyirNoktasi => 10,
         MekanTuru.sanatSahne => 60,
         MekanTuru.carsiPazar => 45,
         MekanTuru.zanaatAtolyesi => 30,

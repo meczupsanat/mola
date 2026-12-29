@@ -96,6 +96,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         SnackBar(
           key: ValueKey(anahtar),
           duration: const Duration(seconds: 10),
+          persist: false,
           content: Text('$baslik. $govde'),
           action: SnackBarAction(label: eylem, onPressed: ac),
         ),
@@ -275,6 +276,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
       SnackBar(
         key: ValueKey('odul-${o.tur.name}'),
         duration: Duration(seconds: sonraki == null ? 4 : 12),
+        persist: false,
         content: Text(
           sonraki == null
               ? yazi
@@ -330,6 +332,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         SnackBar(
           key: const ValueKey('gun-sonu-haberi'),
           duration: const Duration(seconds: 10),
+          persist: false,
           content: Text(metin),
           action: SnackBarAction(
             label: ceviri.kartiGor,
@@ -368,6 +371,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         SnackBar(
           key: const ValueKey('dinlenme-haberi'),
           duration: const Duration(seconds: 12),
+          persist: false,
           content: Text('$baslik. $govde'),
           action: yerler.isEmpty
               ? null
@@ -392,6 +396,9 @@ extension _HaritaYolculugu on _HaritaEkraniState {
 
   /// Haritada görünen ulaşım, şarj ve tuvalet noktaları.
   List<HizmetNoktasi> _gorunenHizmetler(List<LatLng> rotaCizgisi) {
+    // Kullanıcı yalnız kültür/yer kategorisi seçtiyse (ör. Müze + Yeme içme)
+    // ve hiçbir hizmet türü seçmediyse haritada şarj/ulaşım pinleri kalmaz.
+    if (_kategoriler.isNotEmpty && _seciliHizmetler.isEmpty) return const [];
     // Uzaktan bakarken çit yok: ölçü bakılan şehrin ortası, kişinin kendi
     // konumu değil (Müslüm: uzaktan bakınca şarj noktaları hiç çıkmıyordu).
     final merkez = _uzaktan ? _bolge.merkez : (_merkez ?? _bolge.merkez);
@@ -615,6 +622,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         SnackBar(
           key: haber,
           duration: const Duration(seconds: 12),
+          persist: false,
           content: Text('$baslik. $govde'),
           action: oneriler.isEmpty
               ? null

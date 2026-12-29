@@ -8,6 +8,16 @@ import 'mesafe.dart';
 /// "Kaç dakikam var?" için seçilebilen süreler (dakika).
 const kacDakikaSecenekleri = [15, 30, 45, 60, 90, 120];
 
+int _durakSuresi(Mekan m, int? hedefDakika) {
+  if (hedefDakika != null &&
+      hedefDakika <= 20 &&
+      m.gezmeSuresiDk == null &&
+      !m.tur.kapisiVarMi) {
+    return m.gezmeSuresi < 10 ? m.gezmeSuresi : 10;
+  }
+  return m.gezmeSuresi;
+}
+
 /// Süreye sığan yerler, gezilecek sırayla (Gemini raporu; Müslüm, 29 Aralık
 /// 2026: "yapılması gereken her şeyi"). Her adımda en yakın uygun yere
 /// gidilir; o yere yürüme, gezme ve oradan başlangıca dönüş süreye sığmıyorsa
@@ -46,14 +56,14 @@ List<Mekan> dakikaRotasi(
       final toplam =
           gecen +
           yuruyusDakikasi(d) +
-          m.gezmeSuresi +
+          _durakSuresi(m, dakika) +
           yuruyusDakikasi(metreArasi(m.konum, baslangic));
       if (toplam > dakika) continue;
       enKisa = d;
       enYakin = m;
     }
     if (enYakin == null) break;
-    gecen += yuruyusDakikasi(enKisa) + enYakin.gezmeSuresi;
+    gecen += yuruyusDakikasi(enKisa) + _durakSuresi(enYakin, dakika);
     konum = enYakin.konum;
     secilen.add(enYakin);
   }
@@ -61,11 +71,17 @@ List<Mekan> dakikaRotasi(
 }
 
 /// Seçilen yerlerle başlangıca dönüş dahil toplam süre (dakika).
-int dakikaRotasiSuresi(LatLng baslangic, List<Mekan> duraklar) {
+int dakikaRotasiSuresi(
+  LatLng baslangic,
+  List<Mekan> duraklar, {
+  int? hedefDakika,
+}) {
   var konum = baslangic;
   var t = 0;
   for (final m in duraklar) {
-    t += yuruyusDakikasi(metreArasi(konum, m.konum)) + m.gezmeSuresi;
+    t +=
+        yuruyusDakikasi(metreArasi(konum, m.konum)) +
+        _durakSuresi(m, hedefDakika);
     konum = m.konum;
   }
   return t + yuruyusDakikasi(metreArasi(konum, baslangic));

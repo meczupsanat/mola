@@ -75,6 +75,10 @@ void main() {
       dogrulandi: '29 Aralık 2026',
     );
     expect(sahne.durum(tr(12, 17, 19))!.acik, Acik.acik);
+    final uyari = sahne.durum(tr(12, 18, 0, 30))!;
+    expect(uyari.acik, Acik.kapanmakUzere);
+    expect(uyari.yazi, contains('01:00'));
+    expect(uyari.yazi, isNot(contains('25:00')));
     expect(sahne.durum(tr(12, 18, 1, 30))!.acik, Acik.girisBitti);
   });
 

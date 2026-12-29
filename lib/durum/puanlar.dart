@@ -86,14 +86,14 @@ class Puanlar extends ChangeNotifier {
       return;
     }
     _artanMetre -= kazanilan * metreBasina;
-    olaylar?.call(
-      PuanOlayi(PuanTuru.yuruyus, kazanilan, metre: kazanilan * metreBasina),
-    );
     final simdi = _saat();
     final ilk = _kayitlar.firstOrNull;
     if (ilk != null &&
         ilk.tur == PuanTuru.yuruyus &&
         ayniGun(ilk.zaman, simdi)) {
+      olaylar?.call(
+        PuanOlayi(PuanTuru.yuruyus, kazanilan, metre: kazanilan * metreBasina),
+      );
       _kayitlar[0] = PuanKaydi(
         tur: PuanTuru.yuruyus,
         aciklama: '',
@@ -101,10 +101,20 @@ class Puanlar extends ChangeNotifier {
         zaman: simdi,
       );
       _toplam += kazanilan;
+      _gunPuanEkle(kazanilan, simdi);
       _degisti();
     } else {
-      _ekle(PuanTuru.yuruyus, '', kazanilan);
+      _ekle(PuanTuru.yuruyus, '', kazanilan, metre: kazanilan * metreBasina);
     }
+  }
+
+  void _gunPuanEkle(int puan, DateTime simdi) {
+    final bugun = _gunu(simdi);
+    if (_puanGunu != bugun) {
+      _puanGunu = bugun;
+      _gunPuan = 0;
+    }
+    _gunPuan += puan;
   }
 
   /// Uğrama puanı her yer için bir kez verilir; işareti kaldırıp yeniden
@@ -138,18 +148,20 @@ class Puanlar extends ChangeNotifier {
   void kesif(String yerAdi, int puan, {String? mekanId}) =>
       _ekle(PuanTuru.kesif, yerAdi, puan, mekanId: mekanId ?? yerAdi);
 
-  void _ekle(PuanTuru tur, String aciklama, int puan, {String? mekanId}) {
-    olaylar?.call(PuanOlayi(tur, puan, mekanId: mekanId));
+  void _ekle(
+    PuanTuru tur,
+    String aciklama,
+    int puan, {
+    String? mekanId,
+    double? metre,
+  }) {
+    olaylar?.call(PuanOlayi(tur, puan, mekanId: mekanId, metre: metre));
     _toplam += puan;
-    final bugun = _gunu(_saat());
-    if (_puanGunu != bugun) {
-      _puanGunu = bugun;
-      _gunPuan = 0;
-    }
-    _gunPuan += puan;
+    final simdi = _saat();
+    _gunPuanEkle(puan, simdi);
     _kayitlar.insert(
       0,
-      PuanKaydi(tur: tur, aciklama: aciklama, puan: puan, zaman: _saat()),
+      PuanKaydi(tur: tur, aciklama: aciklama, puan: puan, zaman: simdi),
     );
     if (_kayitlar.length > 30) _kayitlar.removeLast();
     _degisti();
@@ -165,6 +177,7 @@ class Puanlar extends ChangeNotifier {
     _gun = null;
     _gunPuan = 0;
     _puanGunu = null;
+    _yilMetre.clear();
     _odulluYerler.clear();
     _kayitlar.clear();
     _degisti();

@@ -37,4 +37,10 @@ void main() {
     final png = await fotolu.png(2);
     expect(png.length, greaterThan(100));
   });
+
+  test('PinFotolari yenilemeden okur ve temiz kapanır', () {
+    final p = PinFotolari();
+    expect(p.resim('yok', yenile: false), isNull);
+    p.dispose();
+  });
 }

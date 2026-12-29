@@ -1,6 +1,7 @@
 import 'dart:isolate';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Bildirimin arka plan işinin susma bitişini açık uygulamaya ilettiği kapı.
@@ -30,7 +31,7 @@ class Susma {
 
   /// Arka plan işinin haberini dinlemeye başlar.
   void dinle() {
-    if (_kapi != null) return;
+    if (kIsWeb || _kapi != null) return;
     final k = ReceivePort();
     IsolateNameServer.removePortNameMapping(susmaKapisi);
     if (!IsolateNameServer.registerPortWithName(k.sendPort, susmaKapisi)) {
@@ -49,6 +50,7 @@ class Susma {
   }
 
   void birak() {
+    if (kIsWeb) return;
     _kapi?.close();
     _kapi = null;
     IsolateNameServer.removePortNameMapping(susmaKapisi);

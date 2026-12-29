@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/ekran/bilesenler.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
+import 'package:mola/model/hizmet.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/yol_servisi.dart';
@@ -208,5 +209,47 @@ void main() {
     expect(mekanSimgesi(m('gaziantep-kalesi')), Icons.castle);
     expect(mekanSimgesi(m('kurtulus-camii')), Icons.mosque);
     expect(mekanSimgesi(m('tahmis-kahvesi')), Icons.coffee);
+  });
+
+  testWidgets('kültür kategorisi seçiliyken şarj pinleri gizlenir', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(2000, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final k = YuruyusKaynagi();
+    const sarj = HizmetNoktasi(
+      id: 'sarj-test',
+      tur: HizmetTuru.sarj,
+      alt: 'akulu',
+      ad: 'Deneme Şarj',
+      konum: LatLng(37.0665, 37.3836),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HaritaEkrani(
+          mekanlar: pilotMekanlar,
+          hizmetler: const [sarj],
+          konumKaynagi: k,
+          listelerim: Listelerim(),
+          bildirimci: SahteBildirimci(),
+          haberGunlugu: BellekHaberGunlugu(),
+          karoGoster: false,
+          canli: false,
+        ),
+      ),
+    );
+    await tester.pump();
+    k.git(yer('gaziantep-kalesi').konum);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hizmet-sarj-test')), findsOneWidget);
+
+    await tester.tap(find.text('Kategori'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kategori-muze')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('filtre-tamam')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hizmet-sarj-test')), findsNothing);
   });
 }

@@ -3,10 +3,18 @@ import 'package:material_ui/material_ui.dart';
 /// Bir hikâyeyi dinletirken oynatıcının hâli.
 enum SesDurumu { hazir, caliyor, duraklatildi, bitti, hata }
 
+/// Cümle sonu; kısaltmalardan ve sıra sayılarından bölünmez.
+final _parcaSonu = RegExp(
+  r'(?<=[.!?…؟])'
+  r'(?<!\b(?:Prof|Dr|Doç|Yrd|Av|Op|St|Hz|Mr|Mrs|Ms|vb|vs|bkz|yy|No|Sn|Alb|Gen|Org)\.)'
+  r'(?<!(?:^|[^0-9])[0-9]{1,2}\.)'
+  r'\s+',
+);
+
 /// Hikâye metnini cümlelere böler; eşzamanlı metin bu parçalarla yürür.
 List<String> metniParcala(String metin) => metin
     .trim()
-    .split(RegExp(r'(?<=[.!?…])\s+'))
+    .split(_parcaSonu)
     .where((p) => p.trim().isNotEmpty)
     .toList();
 

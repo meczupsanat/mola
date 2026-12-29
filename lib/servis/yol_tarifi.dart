@@ -150,9 +150,13 @@ class YolTarifi {
     int? gecilen;
     // Paralel sokaktan yola sonraki bir dönüşte katılındıysa sıra o dönüşe
     // atlar; eski dönüşte takılı kalınmaz.
+    final simdikiMesafe = _sira < adimlar.length
+        ? _mesafe(k, adimlar[_sira].konum)
+        : double.infinity;
     for (var j = _sira + 1; j < adimlar.length && j <= _sira + 3; j++) {
       if (adimlar[j].varisMi) break;
-      if (_mesafe(k, adimlar[j].konum) <= kesmeMesafesi) {
+      final jMesafe = _mesafe(k, adimlar[j].konum);
+      if (jMesafe <= kesmeMesafesi && jMesafe < simdikiMesafe) {
         _sira = j;
         _enYakin = null;
         break;

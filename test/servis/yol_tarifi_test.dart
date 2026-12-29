@@ -100,4 +100,22 @@ void main() {
     ]);
     expect(t.konum(nokta(0)), 'Hemen sola');
   });
+
+  test('dar sokakta peş peşe iki dönüşte yakın olan ilk dönüş atlanmaz', () {
+    final t = YolTarifi([
+      adim('Doğuya ilerleyin', nokta(0), 'depart'),
+      adim('İlk sağa', nokta(60), 'turn'),
+      adim('Sonraki sola', nokta(85), 'turn'),
+      adim('Varış', nokta(300), 'arrive'),
+    ]);
+    t.konum(nokta(0));
+    // İlk dönüşe 18 m kala (yakinDuyuru=25 m içinde, geçiş eşiğinin dışında):
+    // ikinci dönüş 43 m'de olduğu için atlanmaz, ilk dönüş söylenir ve sıra onda kalır.
+    expect(t.konum(nokta(42)), 'İlk sağa');
+    expect(t.siradaki!.komut, 'İlk sağa');
+    // İlk dönüşe 10 m kala ikinci dönüş 35 m uzakta; aynı cümle tekrarlanmaz
+    // ve sıra ikinci dönüşe geçer.
+    expect(t.konum(nokta(50)), isNull);
+    expect(t.siradaki!.komut, 'Sonraki sola');
+  });
 }

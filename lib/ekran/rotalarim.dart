@@ -192,6 +192,7 @@ class RotalarimEkrani extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(ceviri.m0Silindi(k.ad)),
+        persist: false,
         action: SnackBarAction(
           label: ceviri.geriAl,
           onPressed: () => listelerim.rotaKaydet(k.ad, k.duraklar),

@@ -97,6 +97,10 @@ class RotaKontrol extends ChangeNotifier {
     required bool uzun,
   }) async {
     final s = servis;
+    if (hedef != yeni || uzun) {
+      tarif = null;
+      tarifSerbest = false;
+    }
     hedef = yeni;
     if (tur != null) ulasim = tur;
     yol = null;
@@ -195,17 +199,21 @@ class RotaKontrol extends ChangeNotifier {
     return enIyi;
   }
 
-  /// Hedefi ve yolu bırakır; tarif ve varış durumuna dokunmaz.
+  /// Hedefi ve yolu bırakır; varış durumuna dokunmaz.
   void hedefiBirak() {
     hedef = null;
     yol = null;
+    tarif = null;
+    tarifSerbest = false;
     notifyListeners();
   }
 
-  /// Rotayı tamamen kapatır (tarif ayrıca bitirilmelidir).
+  /// Rotayı tamamen kapatır (kamera ve ses için ekrandan da bitirilmelidir).
   void kapat() {
     hedef = null;
     yol = null;
+    tarif = null;
+    tarifSerbest = false;
     araniyor = false;
     uzunOneri = false;
     varisBekleyen = null;

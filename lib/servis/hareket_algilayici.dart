@@ -10,6 +10,9 @@ enum HareketDurumu { duruyor, yuruyor, aracta, bilinmiyor }
 /// yürümeye başladığını GPS açmadan anlar. Bekleme modunda GPS kapalıyken
 /// uygulamayı uyandırmak için kullanılır (19 Aralık 2026).
 abstract class HareketAlgilayici {
+  /// Kullanıcıya sormadan iznin zaten verilip verilmediğini kontrol eder.
+  Future<bool> izinVarMi();
+
   /// İzin varsa doğru; yoksa ister. Verilmezse yanlış döner.
   Future<bool> izinAl();
 
@@ -24,6 +27,16 @@ class CihazHareketAlgilayici implements HareketAlgilayici {
 
   bool get _destekli =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  @override
+  Future<bool> izinVarMi() async {
+    if (!_destekli) return false;
+    try {
+      return await _sensor.checkPermission() == ActivityPermission.GRANTED;
+    } catch (_) {
+      return false;
+    }
+  }
 
   @override
   Future<bool> izinAl() async {

@@ -196,6 +196,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
     FocusScope.of(context).unfocus();
     _arama.clear();
     _aramaKontrol.sec(a);
+    _tarifiBitir();
     _rota.hedefiBirak();
     _tasi(a.konum, 16);
   }

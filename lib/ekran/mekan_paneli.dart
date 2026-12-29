@@ -31,25 +31,75 @@ Future<void> mekanPaneliAc(
   TestNotlari? testNotlari,
   ValueChanged<Mekan>? hikayeBitti,
 }) {
-  final boy = DraggableScrollableController();
   return molaPaneliAc<void>(
     context,
-    builder: (_) => DraggableScrollableSheet(
+    builder: (_) => _MekanPaneliKabugu(
+      disBaglam: context,
+      mekan: mekan,
+      metre: metre,
+      listelerim: listelerim,
+      kesfet: kesfet,
+      testNotlari: testNotlari,
+      hikayeBitti: hikayeBitti,
+    ),
+  );
+}
+
+/// Denetleyiciyi pencere çıkış animasyonu bitince bırakır.
+class _MekanPaneliKabugu extends StatefulWidget {
+  const _MekanPaneliKabugu({
+    required this.disBaglam,
+    required this.mekan,
+    required this.metre,
+    required this.listelerim,
+    required this.kesfet,
+    this.testNotlari,
+    this.hikayeBitti,
+  });
+
+  final BuildContext disBaglam;
+  final Mekan mekan;
+  final double? metre;
+  final Listelerim listelerim;
+  final VoidCallback kesfet;
+  final TestNotlari? testNotlari;
+  final ValueChanged<Mekan>? hikayeBitti;
+
+  @override
+  State<_MekanPaneliKabugu> createState() => _MekanPaneliKabuguState();
+}
+
+class _MekanPaneliKabuguState extends State<_MekanPaneliKabugu> {
+  final _boy = DraggableScrollableController();
+
+  @override
+  void dispose() {
+    _boy.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mekan = widget.mekan;
+    final listelerim = widget.listelerim;
+    final disBaglam = widget.disBaglam;
+    final hikayeBitti = widget.hikayeBitti;
+    return DraggableScrollableSheet(
       expand: false,
-      controller: boy,
+      controller: _boy,
       initialChildSize: 0.42,
       minChildSize: 0.2,
       maxChildSize: 1,
       builder: (ctx, kaydirma) => MekanPaneli(
         mekan: mekan,
-        metre: metre,
+        metre: widget.metre,
         listelerim: listelerim,
         kaydirma: kaydirma,
-        boy: boy,
-        testNotlari: testNotlari,
+        boy: _boy,
+        testNotlari: widget.testNotlari,
         dinle: () {
           Navigator.of(ctx).pop();
-          Navigator.of(context).push(
+          Navigator.of(disBaglam).push(
             MaterialPageRoute<void>(
               builder: (_) => SesliKapsulEkrani(
                 mekan: mekan,
@@ -61,11 +111,11 @@ Future<void> mekanPaneliAc(
         kapat: () => Navigator.of(ctx).pop(),
         kesfet: () {
           Navigator.of(ctx).pop();
-          kesfet();
+          widget.kesfet();
         },
         gizle: () {
           // Yanlışlıkla basılırsa geri alınabilsin.
-          final haber = ScaffoldMessenger.maybeOf(context);
+          final haber = ScaffoldMessenger.maybeOf(disBaglam);
           final radardaydi = listelerim.radardaMi(mekan.id);
           final rotadaydi = listelerim.rotadaMi(mekan.id);
           Navigator.of(ctx).pop();
@@ -73,6 +123,7 @@ Future<void> mekanPaneliAc(
           haber?.showSnackBar(
             SnackBar(
               key: const ValueKey('gizlendi-haberi'),
+              persist: false,
               content: Text(ceviri.m0HaritadanCikti(mekan.ad)),
               action: SnackBarAction(
                 key: const ValueKey('gizlendi-geri-al'),
@@ -87,8 +138,8 @@ Future<void> mekanPaneliAc(
           );
         },
       ),
-    ),
-  ).whenComplete(boy.dispose);
+    );
+  }
 }
 
 class MekanPaneli extends StatelessWidget {

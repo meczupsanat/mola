@@ -290,6 +290,7 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
       );
       if (mounted) Navigator.pop(context, true);
     } on SunucuHatasi catch (h) {
+      if (!mounted) return;
       setState(() {
         _gonderiliyor = false;
         _hata = h.mesaj.contains('Uygunsuz')
@@ -297,6 +298,12 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
             : h.mesaj.contains('sınır')
             ? dil('Bu hafta için sınır doldu.', "This week's limit is reached.")
             : ceviri.gonderilemedi;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _gonderiliyor = false;
+        _hata = ceviri.gonderilemedi;
       });
     }
   }
