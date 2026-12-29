@@ -1021,7 +1021,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   ),
   'balino-panayia-balat': MekanCevirisi(
     ozet: 'A church of the Dormition of the Virgin in Balat, with a history reaching back to the 16th century.',
-    hikaye: 'Known locally as Valinos or Balino Panayia, the church of Kimisis Theotoku (the Dormition of the Virgin) has a known history going back to the 16th century. The building of 1730 was rebuilt in 1833 and restored in 1992. It is one of the churches that remain from Balat\'s Greek quarters.',
+    hikaye: 'Known locally as Valinos or Balino Panayia, the church of Kimisis Theotoku (the Dormition of the Virgin) has a known history going back to the 16th century. The building of 1730 was rebuilt in 1833 and restored in 1992. It is one of the churches that remain from Balat\'s Greek quarters. It contains the ayazma of Saint Menas, a spring held to be holy.',
     not: 'An active place of worship; visiting hours are unverified.',
   ),
   'hrisostomos-kalamis': MekanCevirisi(

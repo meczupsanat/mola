@@ -30,7 +30,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.001218, 28.537881),
     tarif: (
       'Büyük Atatürk Parkı, Büyükçekmece: Mimaroba Mah. Büyük Atatürk Parkı',
-      'Büyük Atatürk Parkı, Büyükçekmece: Mimaroba Mah. Büyük Atatürk Parkı',
+      'Büyük Atatürk Park, Büyükçekmece: Büyük Atatürk Parkı, Mimaroba Mah.',
     ),
     not: _acik,
     kurum: 'Büyükçekmece Belediyesi',
@@ -43,7 +43,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.020803, 28.577063),
     tarif: (
       'Merkez Kaymakamlık önü, Büyükçekmece: Dizdariye Mah. Enverpaşa Cad. Kaymakamlık önü',
-      'Merkez Kaymakamlık önü, Büyükçekmece: Dizdariye Mah. Enverpaşa Cad. Kaymakamlık önü',
+      'In front of the district governor\'s office, Büyükçekmece: Enverpaşa Cad., Dizdariye Mah.',
     ),
     not: _acik,
     kurum: 'Büyükçekmece Belediyesi',
@@ -56,7 +56,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.038364, 28.882417),
     tarif: (
       'Dörtyol Merkez Camii yanı, Esenler: Menderes Mah. 301 Sok. No:8',
-      'Dörtyol Merkez Camii yanı, Esenler: Menderes Mah. 301 Sok. No:8',
+      'Next to Dörtyol Central Mosque, Esenler: 301 Sok. No:8, Menderes Mah.',
     ),
     not: _acik,
     kurum: 'Esenler Belediyesi',
@@ -69,7 +69,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.020132, 28.687648),
     tarif: (
       'Esenyurt Belediyesi ana bina, Esenyurt: Zafer Mah. Doğan Araslı Blv. No:79',
-      'Esenyurt Belediyesi ana bina, Esenyurt: Zafer Mah. Doğan Araslı Blv. No:79',
+      'Esenyurt Municipality main building, Esenyurt: Doğan Araslı Blv. No:79, Zafer Mah.',
     ),
     not: _acik,
     kurum: 'Esenyurt Belediyesi',
@@ -82,7 +82,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.034559, 28.679531),
     tarif: (
       'Esenyurt Cumhuriyet Meydanı, Esenyurt: Esenyurt Meydanı, Bağlarçeşme Mah.',
-      'Esenyurt Cumhuriyet Meydanı, Esenyurt: Esenyurt Meydanı, Bağlarçeşme Mah.',
+      'Esenyurt Republic Square, Esenyurt: Esenyurt Meydanı, Bağlarçeşme Mah.',
     ),
     not: _acik,
     kurum: 'Esenyurt Belediyesi',
@@ -95,7 +95,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.048011, 28.933746),
     tarif: (
       'Eyüpsultan Camii Meydanı, Eyüpsultan: İslambey Mah. Kalenderhane Cd. No:42',
-      'Eyüpsultan Camii Meydanı, Eyüpsultan: İslambey Mah. Kalenderhane Cd. No:42',
+      'Eyüpsultan Mosque square, Eyüpsultan: Kalenderhane Cd. No:42, İslambey Mah.',
     ),
     not: _acik,
     kurum: 'Eyüpsultan Belediyesi',
@@ -108,7 +108,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.057515, 28.914661),
     tarif: (
       'Kültür ve Sanat Merkezi giriş alanı, Gaziosmanpaşa: Merkez Mah. Cumhuriyet Meydanı No:20/A',
-      'Kültür ve Sanat Merkezi giriş alanı, Gaziosmanpaşa: Merkez Mah. Cumhuriyet Meydanı No:20/A',
+      'Entrance of the Culture and Arts Centre, Gaziosmanpaşa: Cumhuriyet Meydanı No:20/A, Merkez Mah.',
     ),
     not: _acik,
     kurum: 'Gaziosmanpaşa Belediyesi',
@@ -121,7 +121,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.090926, 28.99648),
     tarif: (
       'Sultan Selim Merkez Camii önü, Kağıthane: Sultan Selim Mh. Sultan Selim Cd.',
-      'Sultan Selim Merkez Camii önü, Kağıthane: Sultan Selim Mh. Sultan Selim Cd.',
+      'In front of Sultan Selim Central Mosque, Kağıthane: Sultan Selim Cd., Sultan Selim Mh.',
     ),
     not: _acik,
     kurum: 'Kağıthane Belediyesi',
@@ -134,7 +134,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.878153, 29.269725),
     tarif: (
       'Kaynarca Merkez Camii köşesi, Pendik: Çamçeşme, Marmara Cd. No:46',
-      'Kaynarca Merkez Camii köşesi, Pendik: Çamçeşme, Marmara Cd. No:46',
+      'At the corner of Kaynarca Central Mosque, Pendik: Marmara Cd. No:46, Çamçeşme',
     ),
     not: _acik,
     kurum: 'Pendik Belediyesi',
@@ -147,7 +147,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.878824, 29.232375),
     tarif: (
       'Mehmet Akif Ersoy Sanat Merkezi köşesi, Pendik: Batı Mah. İsmet Paşa Cd. No:2',
-      'Mehmet Akif Ersoy Sanat Merkezi köşesi, Pendik: Batı Mah. İsmet Paşa Cd. No:2',
+      'At the corner of the Mehmet Akif Ersoy Arts Centre, Pendik: İsmet Paşa Cd. No:2, Batı Mah.',
     ),
     not: _acik,
     kurum: 'Pendik Belediyesi',
@@ -160,7 +160,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.882575, 29.244702),
     tarif: (
       'Pendik Kaymakamlığı girişi, Pendik: Doğu Mah. İnce Sok. B Blok No:12',
-      'Pendik Kaymakamlığı girişi, Pendik: Doğu Mah. İnce Sok. B Blok No:12',
+      'Entrance of the Pendik district governor\'s office, Pendik: İnce Sok. B Blok No:12, Doğu Mah.',
     ),
     not: _acik,
     kurum: 'Pendik Belediyesi',
@@ -173,7 +173,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.883692, 29.254553),
     tarif: (
       'Pendik Millet Bahçesi girişi, Pendik: Fevzi Çakmak, D100 No:1',
-      'Pendik Millet Bahçesi girişi, Pendik: Fevzi Çakmak, D100 No:1',
+      'Entrance of Pendik Nation\'s Garden, Pendik: D100 No:1, Fevzi Çakmak',
     ),
     not: _acik,
     kurum: 'Pendik Belediyesi',
@@ -186,7 +186,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.008951, 29.232733),
     tarif: (
       'İhsan Sokak durağı, Sancaktepe: Yenidoğan Mah. Atatürk Cad. İhsan Sokak durağı yanı',
-      'İhsan Sokak durağı, Sancaktepe: Yenidoğan Mah. Atatürk Cad. İhsan Sokak durağı yanı',
+      'İhsan Sokak bus stop, Sancaktepe: next to the İhsan Sokak stop on Atatürk Cad., Yenidoğan Mah.',
     ),
     not: _acik,
     kurum: 'Sancaktepe Belediyesi',
@@ -199,7 +199,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.008338, 29.213317),
     tarif: (
       'Kaymakamlık durağı, Sancaktepe: Sarıgazi Mah. Atatürk Cad. Kaymakamlık durağı yanı',
-      'Kaymakamlık durağı, Sancaktepe: Sarıgazi Mah. Atatürk Cad. Kaymakamlık durağı yanı',
+      'Kaymakamlık bus stop, Sancaktepe: next to the Kaymakamlık stop on Atatürk Cad., Sarıgazi Mah.',
     ),
     not: _acik,
     kurum: 'Sancaktepe Belediyesi',
@@ -212,7 +212,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.98907, 29.227233),
     tarif: (
       'Kız AİHL durağı, Sancaktepe: Abdurrahmangazi Mah. Ulus Cad. Kız Anadolu İmam Hatip Lisesi durağı yanı',
-      'Kız AİHL durağı, Sancaktepe: Abdurrahmangazi Mah. Ulus Cad. Kız Anadolu İmam Hatip Lisesi durağı yanı',
+      'Girls\' religious high school bus stop, Sancaktepe: next to the Kız Anadolu İmam Hatip Lisesi stop on Ulus Cad., Abdurrahmangazi Mah.',
     ),
     not: _acik,
     kurum: 'Sancaktepe Belediyesi',
@@ -225,7 +225,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.149796, 29.044007),
     tarif: (
       'Haydar Aliyev Parkı, Sarıyer: Kireçburnu Haydar Aliyev Cad. 48 B',
-      'Haydar Aliyev Parkı, Sarıyer: Kireçburnu Haydar Aliyev Cad. 48 B',
+      'Haydar Aliyev Park, Sarıyer: Haydar Aliyev Cad. 48 B, Kireçburnu',
     ),
     not: _acik,
     kurum: 'Sarıyer Belediyesi',
@@ -251,7 +251,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.966272, 29.266526),
     tarif: (
       'Sultanbeyli Merkez Camii önü, Sultanbeyli: Mehmet Akif Mah. Fatih Cad. No:186',
-      'Sultanbeyli Merkez Camii önü, Sultanbeyli: Mehmet Akif Mah. Fatih Cad. No:186',
+      'In front of Sultanbeyli Central Mosque, Sultanbeyli: Fatih Cad. No:186, Mehmet Akif Mah.',
     ),
     not: _acik,
     kurum: 'Sultanbeyli Belediyesi',
@@ -264,7 +264,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.052601, 28.980212),
     tarif: (
       'Baruthane Caddesi akıllı yaya durağı, Şişli: Duatepe Mah. Baruthane Cad. durağı',
-      'Baruthane Caddesi akıllı yaya durağı, Şişli: Duatepe Mah. Baruthane Cad. durağı',
+      'Baruthane Caddesi smart bus stop, Şişli: the stop on Baruthane Cad., Duatepe Mah.',
     ),
     not: _acik,
     kurum: 'Şişli Belediyesi',
@@ -277,7 +277,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.067488, 28.989262),
     tarif: (
       'Kuştepe Karkuyusu durağı, Şişli: Kuştepe Mah. Mecidiyeköy Yolu Cad. Çetin Emeç Parkı önü',
-      'Kuştepe Karkuyusu durağı, Şişli: Kuştepe Mah. Mecidiyeköy Yolu Cad. Çetin Emeç Parkı önü',
+      'Kuştepe Karkuyusu bus stop, Şişli: in front of Çetin Emeç Park on Mecidiyeköy Yolu Cad., Kuştepe Mah.',
     ),
     not: _acik,
     kurum: 'Şişli Belediyesi',
@@ -290,7 +290,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.844373, 29.303407),
     tarif: (
       'Devlet Hastanesi acil ve poliklinik girişleri, Tuzla: İçmeler Mah. Piri Reis Cad. No:74',
-      'Devlet Hastanesi acil ve poliklinik girişleri, Tuzla: İçmeler Mah. Piri Reis Cad. No:74',
+      'State hospital emergency and outpatient entrances, Tuzla: Piri Reis Cad. No:74, İçmeler Mah.',
     ),
     not: _acik,
     kurum: 'İstanbul İl Sağlık Müdürlüğü',
@@ -303,7 +303,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.858066, 29.317218),
     tarif: (
       'Şelale Park, Tuzla: Aydıntepe Mah. Aydınlı Yolu Cd. No:43',
-      'Şelale Park, Tuzla: Aydıntepe Mah. Aydınlı Yolu Cd. No:43',
+      'Şelale Park, Tuzla: Aydınlı Yolu Cd. No:43, Aydıntepe Mah.',
     ),
     not: _acik,
     kurum: 'Tuzla Belediyesi',
@@ -316,7 +316,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.020936, 29.039498),
     tarif: (
       'Capitol AVM önü, Üsküdar: Altunizade, Capitol AVM önü',
-      'Capitol AVM önü, Üsküdar: Altunizade, Capitol AVM önü',
+      'In front of Capitol shopping centre, Üsküdar: Altunizade',
     ),
     not: _acik,
     kurum: 'Üsküdar Belediyesi',
@@ -329,7 +329,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.050918, 29.053802),
     tarif: (
       'Çengelköy merkez, Üsküdar: Çengelköy merkez',
-      'Çengelköy merkez, Üsküdar: Çengelköy merkez',
+      'Çengelköy centre, Üsküdar: Çengelköy centre',
     ),
     not: _acik,
     kurum: 'Üsküdar Belediyesi',
@@ -342,7 +342,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.026822, 29.015967),
     tarif: (
       'Mihrimah Sultan Camii önü, Üsküdar: Mihrimah Sultan Camii önü',
-      'Mihrimah Sultan Camii önü, Üsküdar: Mihrimah Sultan Camii önü',
+      'In front of Mihrimah Sultan Mosque, Üsküdar: in front of Mihrimah Sultan Mosque',
     ),
     not: _acik,
     kurum: 'Üsküdar Belediyesi',
@@ -355,7 +355,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.041458, 28.852433),
     tarif: (
       'Vefahane Yaşam Merkezi, Bağcılar: Sancaktepe Mah. 951. Sok. No:1',
-      'Vefahane Yaşam Merkezi, Bağcılar: Sancaktepe Mah. 951. Sok. No:1',
+      'Vefahane Life Centre, Bağcılar: 951. Sok. No:1, Sancaktepe Mah.',
     ),
     not: _kapali,
     kurum: 'Bağcılar Belediyesi',
@@ -368,7 +368,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.959928, 28.812253),
     tarif: (
       'Florya Engelliler Kampı, Bakırköy: Üst giriş: Yeşilköy Mah. Halkalı Cad. No:65 (Çiroz halk pazarı arkası)',
-      'Florya Engelliler Kampı, Bakırköy: Üst giriş: Yeşilköy Mah. Halkalı Cad. No:65 (Çiroz halk pazarı arkası)',
+      'Florya Disabled People\'s Camp, Bakırköy: upper entrance, Halkalı Cad. No:65, Yeşilköy Mah. (behind the Çiroz public market)',
     ),
     not: _kapali,
     kurum: 'İstanbul Büyükşehir Belediyesi',
@@ -381,7 +381,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.010521, 28.665855),
     tarif: (
       'Nene Hatun Kültür Merkezi, Esenyurt: Güzelyurt Mah. Yıldırım Beyazıt Cd. No:45',
-      'Nene Hatun Kültür Merkezi, Esenyurt: Güzelyurt Mah. Yıldırım Beyazıt Cd. No:45',
+      'Nene Hatun Culture Centre, Esenyurt: Yıldırım Beyazıt Cd. No:45, Güzelyurt Mah.',
     ),
     not: _kapali,
     kurum: 'Esenyurt Belediyesi',
@@ -394,7 +394,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.060204, 28.943852),
     tarif: (
       'Eyüpsultan Kültür Sanat Merkezi, Eyüpsultan: Merkez Mh. Silahtarağa Cd. No:18',
-      'Eyüpsultan Kültür Sanat Merkezi, Eyüpsultan: Merkez Mh. Silahtarağa Cd. No:18',
+      'Eyüpsultan Culture and Arts Centre, Eyüpsultan: Silahtarağa Cd. No:18, Merkez Mh.',
     ),
     not: _kapali,
     kurum: 'Eyüpsultan Belediyesi',
@@ -407,7 +407,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.079434, 28.931352),
     tarif: (
       'White Hill AVM, Eyüpsultan: Karadolap Mh. Atatürk Blv. No:13',
-      'White Hill AVM, Eyüpsultan: Karadolap Mh. Atatürk Blv. No:13',
+      'White Hill shopping centre, Eyüpsultan: Atatürk Blv. No:13, Karadolap Mh.',
     ),
     not: _kapali,
     kurum: 'Eyüpsultan Belediyesi',
@@ -420,7 +420,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.255933, 28.742556),
     tarif: (
       'İstanbul Havalimanı terminali, Arnavutköy: Dış hatlar C4 kapısı yanı, M check-in adası (F kat), iç hatlar G4 kapısı karşısı',
-      'İstanbul Havalimanı terminali, Arnavutköy: Dış hatlar C4 kapısı yanı, M check-in adası (F kat), iç hatlar G4 kapısı karşısı',
+      'Istanbul Airport terminal, Arnavutköy: next to international gate C4, M check-in island (floor F), opposite domestic gate G4',
     ),
     not: _kapali,
     kurum: 'İGA',
@@ -433,7 +433,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.079654, 28.97312),
     tarif: (
       'M7 Kağıthane metro yanı, Kağıthane: Merkez Mh. Eyüp Sultan Cd. ve Mermerciler Sk. kesişimi',
-      'M7 Kağıthane metro yanı, Kağıthane: Merkez Mh. Eyüp Sultan Cd. ve Mermerciler Sk. kesişimi',
+      'Next to M7 Kağıthane metro, Kağıthane: corner of Eyüp Sultan Cd. and Mermerciler Sk., Merkez Mh.',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -446,7 +446,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.890061, 29.183799),
     tarif: (
       'Kartal Belediyesi binası, Kartal: Yukarı Mah. Belediye Cad. No:6',
-      'Kartal Belediyesi binası, Kartal: Yukarı Mah. Belediye Cad. No:6',
+      'Kartal Municipality building, Kartal: Belediye Cad. No:6, Yukarı Mah.',
     ),
     not: _kapali,
     kurum: 'Kartal Belediyesi',
@@ -459,7 +459,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0119976, 28.9481445),
     tarif: (
       'M1 Aksaray istasyonu, Fatih: M1 Metro Aksaray istasyonu',
-      'M1 Aksaray istasyonu, Fatih: M1 Metro Aksaray istasyonu',
+      'M1 Aksaray station, Fatih: M1 metro, Aksaray station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -472,7 +472,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.9913785, 28.8457709),
     tarif: (
       'M1 Ataköy-Şirinevler istasyonu, Bakırköy: M1 Metro Ataköy-Şirinevler istasyonu',
-      'M1 Ataköy-Şirinevler istasyonu, Bakırköy: M1 Metro Ataköy-Şirinevler istasyonu',
+      'M1 Ataköy-Şirinevler station, Bakırköy: M1 metro, Ataköy-Şirinevler station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -485,7 +485,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.9954814, 28.8633136),
     tarif: (
       'M1 Bahçelievler istasyonu, Bahçelievler: M1 Metro Bahçelievler istasyonu',
-      'M1 Bahçelievler istasyonu, Bahçelievler: M1 Metro Bahçelievler istasyonu',
+      'M1 Bahçelievler station, Bahçelievler: M1 metro, Bahçelievler station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -498,7 +498,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0341072, 28.9202627),
     tarif: (
       'M1 Bayrampaşa-Maltepe istasyonu, Bayrampaşa: M1 Metro Bayrampaşa-Maltepe istasyonu',
-      'M1 Bayrampaşa-Maltepe istasyonu, Bayrampaşa: M1 Metro Bayrampaşa-Maltepe istasyonu',
+      'M1 Bayrampaşa-Maltepe station, Bayrampaşa: M1 metro, Bayrampaşa-Maltepe station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -511,7 +511,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0202193, 28.900375),
     tarif: (
       'M1 Davutpaşa-YTÜ istasyonu, Güngören: M1 Metro Davutpaşa-YTÜ istasyonu',
-      'M1 Davutpaşa-YTÜ istasyonu, Güngören: M1 Metro Davutpaşa-YTÜ istasyonu',
+      'M1 Davutpaşa-YTÜ station, Güngören: M1 metro, Davutpaşa-YTÜ station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -524,7 +524,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0174183, 28.9396007),
     tarif: (
       'M1 Emniyet-Fatih istasyonu, Fatih: M1 Metro Emniyet-Fatih istasyonu',
-      'M1 Emniyet-Fatih istasyonu, Fatih: M1 Metro Emniyet-Fatih istasyonu',
+      'M1 Emniyet-Fatih station, Fatih: M1 metro, Emniyet-Fatih station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -537,7 +537,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0375744, 28.8885873),
     tarif: (
       'M1 Esenler istasyonu, Esenler: M1 Metro Esenler istasyonu',
-      'M1 Esenler istasyonu, Esenler: M1 Metro Esenler istasyonu',
+      'M1 Esenler station, Esenler: M1 metro, Esenler station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -550,7 +550,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0427411, 28.8784952),
     tarif: (
       'M1 Menderes istasyonu, Esenler: M1 Metro Menderes istasyonu',
-      'M1 Menderes istasyonu, Esenler: M1 Metro Menderes istasyonu',
+      'M1 Menderes station, Esenler: M1 metro, Menderes station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -563,7 +563,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.007618, 28.8961837),
     tarif: (
       'M1 Merter Tekstil Merkezi istasyonu, Güngören: M1 Metro Merter Tekstil Merkezi istasyonu',
-      'M1 Merter Tekstil Merkezi istasyonu, Güngören: M1 Metro Merter Tekstil Merkezi istasyonu',
+      'M1 Merter Tekstil Merkezi station, Güngören: M1 metro, Merter Tekstil Merkezi station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -576,7 +576,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0408573, 28.9072178),
     tarif: (
       'M1 Sağmalcılar istasyonu, Bayrampaşa: M1 Metro Sağmalcılar istasyonu',
-      'M1 Sağmalcılar istasyonu, Bayrampaşa: M1 Metro Sağmalcılar istasyonu',
+      'M1 Sağmalcılar station, Bayrampaşa: M1 metro, Sağmalcılar station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -589,7 +589,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0304621, 28.8978698),
     tarif: (
       'M1 Terazidere istasyonu, Esenler: M1 Metro Terazidere istasyonu',
-      'M1 Terazidere istasyonu, Esenler: M1 Metro Terazidere istasyonu',
+      'M1 Terazidere station, Esenler: M1 metro, Terazidere station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -602,7 +602,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0239057, 28.9305575),
     tarif: (
       'M1 Ulubatlı istasyonu, Fatih: M1 Metro Ulubatlı istasyonu',
-      'M1 Ulubatlı istasyonu, Fatih: M1 Metro Ulubatlı istasyonu',
+      'M1 Ulubatlı station, Fatih: M1 metro, Ulubatlı station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -615,7 +615,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0367017, 28.8706993),
     tarif: (
       'M1 Üçyüzlü istasyonu, Bağcılar: M1 Metro Üçyüzlü istasyonu',
-      'M1 Üçyüzlü istasyonu, Bağcılar: M1 Metro Üçyüzlü istasyonu',
+      'M1 Üçyüzlü station, Bağcılar: M1 metro, Üçyüzlü station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -628,7 +628,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.9893998, 28.8368204),
     tarif: (
       'M1 Yenibosna istasyonu, Bahçelievler: M1 Metro Yenibosna istasyonu',
-      'M1 Yenibosna istasyonu, Bahçelievler: M1 Metro Yenibosna istasyonu',
+      'M1 Yenibosna station, Bahçelievler: M1 metro, Yenibosna station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -641,7 +641,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0017169, 28.8899747),
     tarif: (
       'M1 Zeytinburnu istasyonu, Zeytinburnu: M1 Metro Zeytinburnu istasyonu',
-      'M1 Zeytinburnu istasyonu, Zeytinburnu: M1 Metro Zeytinburnu istasyonu',
+      'M1 Zeytinburnu station, Zeytinburnu: M1 metro, Zeytinburnu station',
     ),
     not: _kapali,
     kurum: 'İBB Metro A.Ş.',
@@ -654,7 +654,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.1254896, 29.0983027),
     tarif: (
       'Gümüşsuyu Restoran önü, Beykoz: Gümüşsuyu Mah. Kelle İbrahim Cad. No:34 önü',
-      'Gümüşsuyu Restoran önü, Beykoz: Gümüşsuyu Mah. Kelle İbrahim Cad. No:34 önü',
+      'In front of Gümüşsuyu Restaurant, Beykoz: in front of Kelle İbrahim Cad. No:34, Gümüşsuyu Mah.',
     ),
     not: _acik,
     kurum: 'Beykoz Belediyesi',
@@ -667,7 +667,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0308795, 28.5486932),
     tarif: (
       'Tepecik Meydan, Büyükçekmece: Ulus Mah. Atatürk 2 Cad.',
-      'Tepecik Meydan, Büyükçekmece: Ulus Mah. Atatürk 2 Cad.',
+      'Tepecik Square, Büyükçekmece: Atatürk 2 Cad., Ulus Mah.',
     ),
     not: _acik,
     kurum: 'Büyükçekmece Belediyesi',
@@ -680,7 +680,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0595347, 28.879615),
     tarif: (
       'Mehmet Emin Saraç Camii bahçesi, Esenler: 15 Temmuz Mah. Kışla Cad. Millet Bahçesi',
-      'Mehmet Emin Saraç Camii bahçesi, Esenler: 15 Temmuz Mah. Kışla Cad. Millet Bahçesi',
+      'Mehmet Emin Saraç Mosque garden, Esenler: Nation\'s Garden, Kışla Cad., 15 Temmuz Mah.',
     ),
     not: _acik,
     kurum: 'Esenler Belediyesi',
@@ -706,7 +706,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.9851753, 29.226414),
     tarif: (
       'Semerkant durağı, Sancaktepe: Eyüpsultan Mah. Merkez Cad. Semerkant durağı yanı',
-      'Semerkant durağı, Sancaktepe: Eyüpsultan Mah. Merkez Cad. Semerkant durağı yanı',
+      'Semerkant bus stop, Sancaktepe: next to the Semerkant stop on Merkez Cad., Eyüpsultan Mah.',
     ),
     not: _acik,
     kurum: 'Sancaktepe Belediyesi',
@@ -719,7 +719,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.1153614, 28.9987033),
     tarif: (
       'Ayazağa Meydan Parkı, Sarıyer: Ayazağa Dereboyu Cad. No:47',
-      'Ayazağa Meydan Parkı, Sarıyer: Ayazağa Dereboyu Cad. No:47',
+      'Ayazağa Square Park, Sarıyer: Ayazağa Dereboyu Cad. No:47',
     ),
     not: _acik,
     kurum: 'Sarıyer Belediyesi',
@@ -732,7 +732,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0743992, 28.2452517),
     tarif: (
       'Kültür salonları yanı, Silivri: Başkomutan Cad. No:18',
-      'Kültür salonları yanı, Silivri: Başkomutan Cad. No:18',
+      'Next to the culture halls, Silivri: Başkomutan Cad. No:18',
     ),
     not: _acik,
     kurum: 'Silivri Belediyesi',
@@ -745,7 +745,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0756953, 28.241022),
     tarif: (
       'Sahil 1. ve 2. etap, Silivri: Mustafa Oğuzhan Sok., Piri Mehmet Paşa Mah. (zabıta kulübesi ve park yanı)',
-      'Sahil 1. ve 2. etap, Silivri: Mustafa Oğuzhan Sok., Piri Mehmet Paşa Mah. (zabıta kulübesi ve park yanı)',
+      'Seafront, sections 1 and 2, Silivri: Mustafa Oğuzhan Sok., Piri Mehmet Paşa Mah. (next to the municipal police booth and the park)',
     ),
     not: _acik,
     kurum: 'Silivri Belediyesi',
@@ -758,7 +758,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.9777069, 29.2615954),
     tarif: (
       'Engelsiz Yaşam Merkezi önü, Sultanbeyli: Adil Mah. Cabir Sok. No:21',
-      'Engelsiz Yaşam Merkezi önü, Sultanbeyli: Adil Mah. Cabir Sok. No:21',
+      'In front of the Barrier-Free Life Centre, Sultanbeyli: Cabir Sok. No:21, Adil Mah.',
     ),
     not: _acik,
     kurum: 'Sultanbeyli Belediyesi',
@@ -771,7 +771,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.8532427, 29.2976521),
     tarif: (
       'Aydıntepe Muhtarlığı, Tuzla: Aydıntepe Mah. 100 Yıl Cad. No:5/1',
-      'Aydıntepe Muhtarlığı, Tuzla: Aydıntepe Mah. 100 Yıl Cad. No:5/1',
+      'Aydıntepe neighbourhood office, Tuzla: 100 Yıl Cad. No:5/1, Aydıntepe Mah.',
     ),
     not: _acik,
     kurum: 'Tuzla Belediyesi',
@@ -784,7 +784,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.027282, 28.9794099),
     tarif: (
       'Beyoğlu ÖZGEM, Beyoğlu: Hacı Mimi Mah. Karabaş Mektebi Sok. No:18, Tophane',
-      'Beyoğlu ÖZGEM, Beyoğlu: Hacı Mimi Mah. Karabaş Mektebi Sok. No:18, Tophane',
+      'Beyoğlu ÖZGEM, Beyoğlu: Karabaş Mektebi Sok. No:18, Hacı Mimi Mah., Tophane',
     ),
     not: _kapali,
     kurum: 'Beyoğlu Belediyesi',
@@ -797,7 +797,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(41.0276381, 28.6840364),
     tarif: (
       'Nazım Hikmet Kültür Merkezi, Esenyurt: Üçevler Mah. Doğan Araslı Blv. No:103',
-      'Nazım Hikmet Kültür Merkezi, Esenyurt: Üçevler Mah. Doğan Araslı Blv. No:103',
+      'Nazım Hikmet Culture Centre, Esenyurt: Doğan Araslı Blv. No:103, Üçevler Mah.',
     ),
     not: _kapali,
     kurum: 'Esenyurt Belediyesi',
@@ -810,7 +810,7 @@ const List<HizmetNoktasi> istanbulSarjNoktalari = [
     konum: LatLng(40.9186514, 29.2250231),
     tarif: (
       'Yakacık Kültür Merkezi, Kartal: Yakacık Çarşı Mah. Çarşı Meydanı No:2 (muhtarlıklar girişi)',
-      'Yakacık Kültür Merkezi, Kartal: Yakacık Çarşı Mah. Çarşı Meydanı No:2 (muhtarlıklar girişi)',
+      'Yakacık Culture Centre, Kartal: Çarşı Meydanı No:2, Yakacık Çarşı Mah. (neighbourhood offices entrance)',
     ),
     not: _kapali,
     kurum: 'Kartal Belediyesi',

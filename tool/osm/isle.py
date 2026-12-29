@@ -53,7 +53,8 @@ def yil_bul(t):
 
 # Müslüm'ün çıkardığı yeni ibadethaneler (24 Aralık 2026): Taksim, Marmara
 # İlahiyat ve Şahinbey Millet camileri. Büyük Çamlıca seyir yeri olarak kalır.
-CIKARILAN = {"w865322627", "w366439346", "r15509376"}
+# w309046229: Balino Panayia, istanbul_hatti.dart içinde elle yazılı.
+CIKARILAN = {"w865322627", "w366439346", "r15509376", "w309046229"}
 ATLA_MEMORIAL = {"plaque", "blue_plaque", "stolperstein", "bench", "tree", "stone", "war_memorial_plaque"}
 ATLA_HISTORIC = {"boundary_stone", "milestone", "wayside_cross", "wayside_shrine", "yes", "district", "heritage", "highwater_mark", "cannon", "anchor", "aircraft", "locomotive", "railway_car", "ship", "tank", "vehicle", "optical_telegraph", "pillory", "gallows", "street_lamp", "police_call_box", "creamery", "lime_kiln", "charcoal_pile", "farm"}
 ESKI_TUR = {"archaeological_site": 3, "castle": 3, "fort": 3, "city_gate": 3, "citywalls": 3, "aqueduct": 3, "ruins": 3, "tumulus": 3, "tomb": 2, "fountain": 2, "mosque": 2, "church": 2, "monastery": 2, "caravanserai": 3, "bath": 2, "manor": 2, "palace": 3, "bridge": 2, "tower": 2, "building": 1, "monument": 1, "memorial": 0, "cistern": 3, "synagogue": 2, "mausoleum": 2}

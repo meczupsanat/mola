@@ -3752,23 +3752,6 @@ final List<Mekan> osmMekanlari = [
     adres: 'Fatih, İstanbul',
   ),
   Mekan(
-    id: 'osm-w309046229',
-    ad: 'Balat Balino Rum Kilisesi',
-    tur: MekanTuru.tarihiAlan,
-    konum: LatLng(41.0358358, 28.9452555),
-    ozet: 'Kilise.',
-    hikaye: 'Panayia Balino diye bilinen bu Rum Ortodoks kilisesi 16. yüzyılda yapıldı; bir yangından sonra 18. yüzyılda yeniden yapıldı. 1843, 1877, 1912 ve 1992\'de onarıldı. Dikdörtgen bazilika planlıdır; içinde Ayios Minas ayazması, yani kutsal sayılan bir su kaynağı var.',
-    kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
-    puan: KulturPuani(
-      derinlik: 0,
-      resmiTaninirlik: 1,
-      yerelKimlik: 1,
-      hikayeGucu: 1,
-      ozgunluk: 1,
-    ),
-    adres: 'Mahkeme Altı Caddesi, Fatih, İstanbul',
-  ),
-  Mekan(
     id: 'osm-w309052088',
     ad: 'Mesih Ali Paşa Camii',
     tur: MekanTuru.tarihiAlan,
@@ -13258,7 +13241,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-n2447596593',
-    ad: 'Beltur',
+    ad: 'Beltur · Suadiye, Kadıköy',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(40.9588315, 29.0715769),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13275,7 +13258,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-n9783089118',
-    ad: 'Beltur',
+    ad: 'Beltur · Cankurtaran, Fatih',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0125183, 28.9788381),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13292,7 +13275,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-n10276272703',
-    ad: 'Beltur',
+    ad: 'Beltur · Göztepe, Kadıköy',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(40.9716428, 29.0593583),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13309,7 +13292,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-n11744988413',
-    ad: 'Beltur',
+    ad: 'Beltur · Fenerbahçe, Kadıköy',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(40.9697578, 29.0482185),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13326,7 +13309,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-n12650644076',
-    ad: 'Beltur',
+    ad: 'Beltur · Piri Paşa, Beyoğlu',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0449772, 28.9442935),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13343,7 +13326,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-n14237804101',
-    ad: 'Beltur',
+    ad: 'Beltur · Hocapaşa, Fatih',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0140678, 28.9814233),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13360,7 +13343,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w989037101',
-    ad: 'Beltur',
+    ad: 'Beltur · Çamlıtepe, Sarıyer',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.1389173, 29.0308555),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13377,7 +13360,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w1144928028',
-    ad: 'Beltur',
+    ad: 'Beltur · Zafer, Esenyurt',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0191468, 28.6886474),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13394,7 +13377,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w1159054863',
-    ad: 'Beltur',
+    ad: 'Beltur · Ferah, Üsküdar',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0334823, 29.0683748),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13411,7 +13394,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w1243540508',
-    ad: 'Beltur',
+    ad: 'Beltur · Denizköşkler, Avcılar',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(40.9711674, 28.7396838),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13428,7 +13411,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w1256603244',
-    ad: 'Beltur',
+    ad: 'Beltur · Ataköy, Bakırköy',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(40.9758004, 28.8598579),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',
@@ -13445,7 +13428,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w1529757372',
-    ad: 'Beltur',
+    ad: 'Beltur · Harbiye, Şişli',
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.044394, 28.9928412),
     ozet: 'İBB\'nin Beltur işletmesi; uygun fiyatlı ve belediye denetiminde.',

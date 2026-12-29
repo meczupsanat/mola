@@ -916,10 +916,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Mosque.',
     hikaye: 'It stands in Ayvansaray. Hoca Ali Çelebi built it before 1568. It has a single minaret with one balcony, a tiled roof, a wooden pulpit and lectern, and tile motifs in its prayer niche.',
   ),
-  'osm-w309046229': MekanCevirisi(
-    ozet: 'Church.',
-    hikaye: 'This Greek Orthodox church, known as Panagia Balino, was built in the 16th century and rebuilt in the 18th after a fire. It was restored in 1843, 1877, 1912 and 1992. It has a rectangular basilica plan and contains the ayazma of Saint Menas, a spring held to be holy.',
-  ),
   'osm-w309052088': MekanCevirisi(
     ozet: 'Mosque.',
     hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',

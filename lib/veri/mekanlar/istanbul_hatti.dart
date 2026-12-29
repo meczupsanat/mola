@@ -663,8 +663,8 @@ final List<Mekan> istanbulHattiMekanlari = [
     adres: 'Balat, Fatih',
     ozet:
         'Balat\'ta tarihi 16. yüzyıla uzanan Meryem\'in Göğe Alınışı kilisesi.',
-    hikaye: 'Halk arasında Valinos ya da Balino Panayia diye bilinen Kimisis Theotoku, yani Meryem\'in Göğe Alınışı Kilisesi\'nin bilinen tarihi 16. yüzyıla uzanıyor. 1730\'da yapılan bina 1833\'te yeniden inşa edildi ve 1992\'de restore edildi. Balat\'ın Rum mahallelerinden bugüne kalan kiliselerden biri.',
-    kaynak: 'Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası; konum OpenStreetMap',
+    hikaye: 'Halk arasında Valinos ya da Balino Panayia diye bilinen Kimisis Theotoku, yani Meryem\'in Göğe Alınışı Kilisesi\'nin bilinen tarihi 16. yüzyıla uzanıyor. 1730\'da yapılan bina 1833\'te yeniden inşa edildi ve 1992\'de restore edildi. Balat\'ın Rum mahallelerinden bugüne kalan kiliselerden biri. İçinde Ayios Minas ayazması, yani kutsal sayılan bir su kaynağı var.',
+    kaynak: 'Hrant Dink Vakfı, Türkiye Kültür Varlıkları Haritası; Vikipedi (wikipedia.org); konum OpenStreetMap',
     not: 'Faal ibadet yeri; ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,

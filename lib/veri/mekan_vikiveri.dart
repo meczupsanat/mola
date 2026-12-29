@@ -148,4 +148,5 @@ const Map<String, String> _elleKimlikler = {
   'okcular-tekkesi-muzesi': 'Q132949398',
   'pera-palas-ataturk-odasi': 'Q132949304',
   'turhan-muzesi': 'Q132949178',
+  'balino-panayia-balat': 'Q31188778',
 };

@@ -26,8 +26,24 @@ en_out = ["// OpenStreetMap'ten gelen yerlerin İngilizcesi; tool/osm/ ile üret
 vk_out = ["// OpenStreetMap kayıtlarındaki Vikiveri kimlikleri; tool/osm/ ile üretildi.\n\nconst Map<String, String> osmVikiveri = {\n"]
 EK_TR = " Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı."
 EK_EN = " Its details come from OpenStreetMap contributors; its story has not been written yet."
+# Aynı adı taşıyan Beltur tesisleri semtiyle ayrılır (28 Aralık).
+AD_DUZELT = {
+    'osm-n2447596593': 'Beltur · Suadiye, Kadıköy',
+    'osm-n9783089118': 'Beltur · Cankurtaran, Fatih',
+    'osm-n10276272703': 'Beltur · Göztepe, Kadıköy',
+    'osm-n11744988413': 'Beltur · Fenerbahçe, Kadıköy',
+    'osm-n12650644076': 'Beltur · Piri Paşa, Beyoğlu',
+    'osm-n14237804101': 'Beltur · Hocapaşa, Fatih',
+    'osm-w989037101': 'Beltur · Çamlıtepe, Sarıyer',
+    'osm-w1144928028': 'Beltur · Zafer, Esenyurt',
+    'osm-w1159054863': 'Beltur · Ferah, Üsküdar',
+    'osm-w1243540508': 'Beltur · Denizköşkler, Avcılar',
+    'osm-w1256603244': 'Beltur · Ataköy, Bakırköy',
+    'osm-w1529757372': 'Beltur · Harbiye, Şişli',
+}
 for k in d["harita"]:
     i = kimlik(k)
+    k["ad"] = AD_DUZELT.get(i, k["ad"])
     ozet = k["ozet"]; en = k["en"]
     if k["adres"]:
         ozet_tam = ozet

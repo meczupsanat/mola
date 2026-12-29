@@ -1740,7 +1740,7 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Sadrettin',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w309046229': MekanFotografi(
+  'balino-panayia-balat': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Istanbul_Balat_Balino_Rum_Kilisesi_2015_9745.jpg/960px-Istanbul_Balat_Balino_Rum_Kilisesi_2015_9745.jpg',
     dosya: 'Istanbul Balat Balino Rum Kilisesi 2015 9745.jpg',
     yazar: 'Dosseman',
