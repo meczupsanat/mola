@@ -261,6 +261,14 @@ LinearGradient get zeminGecisi => LinearGradient(
   stops: const [0, 0.45, 1],
 );
 
+/// Silme gibi geri alınamaz işlerin düğmesi: altın değil, uyarı renginde
+/// (Gemini raporu: altın yalnız ana düğmelerde).
+ButtonStyle tehlikeDugmeStili() => FilledButton.styleFrom(
+  backgroundColor: MolaRenk.uyari,
+  foregroundColor: const Color(0xFFFFFFFF),
+  backgroundBuilder: (context, durum, child) => child!,
+);
+
 /// Türkçe büyük harf: i → İ (Dart'ın toUpperCase'i noktasız I verir).
 String buyukHarf(String s) => dilAyari.value == Dil.tr
     ? s.replaceAll('i', 'İ').toUpperCase()

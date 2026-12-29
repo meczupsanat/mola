@@ -1248,6 +1248,7 @@ class TestNotlariEkrani extends StatelessWidget {
           ),
           FilledButton(
             key: const ValueKey('test-sifirla-evet'),
+            style: tehlikeDugmeStili(),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: Text(dil('Sil', 'Delete')),
           ),
@@ -1421,9 +1422,7 @@ Future<bool> verilerimiSilAc(BuildContext context, Sunucu sunucu) async {
         ),
         FilledButton(
           key: const ValueKey('verilerimi-sil-onay'),
-          style: FilledButton.styleFrom(
-            backgroundColor: Theme.of(ctx).colorScheme.error,
-          ),
+          style: tehlikeDugmeStili(),
           onPressed: () => Navigator.of(ctx).pop(true),
           child: Text(dil('Sil', 'Delete')),
         ),

@@ -78,4 +78,27 @@ void main() {
     );
     expect(tema.brightness, Brightness.light);
   });
+
+  testWidgets('silme düğmesi altın değil, uyarı renginde', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        theme: molaTemasi(),
+        home: Scaffold(
+          body: FilledButton(
+            style: tehlikeDugmeStili(),
+            onPressed: () {},
+            child: const Text('Sil'),
+          ),
+        ),
+      ),
+    );
+    final kutu = find.descendant(
+      of: find.byType(FilledButton),
+      matching: find.byType(DecoratedBox),
+    );
+    for (final e in kutu.evaluate()) {
+      final d = (e.widget as DecoratedBox).decoration;
+      expect(d is BoxDecoration && d.gradient == altinMetal, isFalse);
+    }
+  });
 }
