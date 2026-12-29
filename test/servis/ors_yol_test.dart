@@ -81,6 +81,13 @@ class _Mapbox extends YolServisi {
 const _a = LatLng(41.0080, 28.9700);
 const _b = LatLng(41.0080, 28.9720);
 
+final _gecit = YolGecidi(
+  adres: Uri.parse('https://ornek.supabase.co/functions/v1/yol'),
+  basliklar: ({bool yenile = false}) async => {
+    'Authorization': 'Bearer oturum',
+  },
+);
+
 void main() {
   test('OpenRouteService yanıtından yol, adımlar ve zemin okunur', () {
     final yollar = orsYollariniOku(jsonEncode(_yanit));
@@ -102,24 +109,25 @@ void main() {
   test('basamaksız seçiliyse tekerlekli sandalye profiliyle istenir', () async {
     final istenen = <String>[];
     final s = OrsYolServisi(
-      'anahtar',
+      _gecit,
       ic: _Mapbox(),
       basamaksiz: () => true,
       istemci: MockClient((r) async {
-        istenen.add(r.url.path);
-        expect(r.headers['Authorization'], 'anahtar');
+        istenen.add((jsonDecode(r.body) as Map)['profil'] as String);
+        expect(r.url.path, '/functions/v1/yol');
+        expect(r.headers['Authorization'], 'Bearer oturum');
         return http.Response.bytes(utf8.encode(jsonEncode(_yanit)), 200);
       }),
     );
     final y = await s.yolBul(_a, _b, UlasimTuru.yuruyus);
-    expect(istenen.single, endsWith('/wheelchair/geojson'));
+    expect(istenen.single, 'wheelchair');
     expect(y!.zemin, isNotNull);
   });
 
   test('servis hata verirse ya da yürüyüş değilse Mapbox kullanılır', () async {
     final mapbox = _Mapbox();
     final s = OrsYolServisi(
-      'anahtar',
+      _gecit,
       ic: mapbox,
       basamaksiz: () => false,
       istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
@@ -131,7 +139,7 @@ void main() {
 
   test('basamaksız yol bulunamazsa yedek yol işaretlenir', () async {
     final s = OrsYolServisi(
-      'anahtar',
+      _gecit,
       ic: _Mapbox(),
       basamaksiz: () => true,
       istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
@@ -141,7 +149,7 @@ void main() {
     // Yokuş eklense de işaret kaybolmaz.
     expect(y.yokusla(null).basamaksizDogrulanamadi, isTrue);
     final normal = OrsYolServisi(
-      'anahtar',
+      _gecit,
       ic: _Mapbox(),
       basamaksiz: () => false,
       istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
@@ -152,5 +160,44 @@ void main() {
 
   test('temiz yol tek cümleyle yazılır', () {
     expect(const YolZemini().yazi, 'Basamaksız, düzgün zeminli bir yol');
+  });
+
+  test('sunucuya ulaşılamazsa Mapbox yolu kullanılır, istek gitmez', () async {
+    final mapbox = _Mapbox();
+    final s = OrsYolServisi(
+      YolGecidi(
+        adres: Uri.parse('https://ornek.supabase.co/functions/v1/yol'),
+        basliklar: ({bool yenile = false}) async => null,
+      ),
+      ic: mapbox,
+      basamaksiz: () => false,
+      istemci: MockClient((_) async => fail('istek gitmemeli')),
+    );
+    expect(await s.yolBul(_a, _b, UlasimTuru.yuruyus), isNotNull);
+    expect(mapbox.cagri, 1);
+  });
+
+  test('oturumun süresi dolmuşsa bir kez yenilenip yeniden sorulur', () async {
+    var yenilendi = 0;
+    final s = OrsYolServisi(
+      YolGecidi(
+        adres: Uri.parse('https://ornek.supabase.co/functions/v1/yol'),
+        basliklar: ({bool yenile = false}) async {
+          if (yenile) yenilendi++;
+          return {'Authorization': yenile ? 'Bearer yeni' : 'Bearer eski'};
+        },
+      ),
+      ic: _Mapbox(),
+      basamaksiz: () => false,
+      istemci: MockClient((r) async {
+        if (r.headers['Authorization'] == 'Bearer eski') {
+          return http.Response('{}', 401);
+        }
+        return http.Response.bytes(utf8.encode(jsonEncode(_yanit)), 200);
+      }),
+    );
+    final y = await s.yolBul(_a, _b, UlasimTuru.yuruyus);
+    expect(yenilendi, 1);
+    expect(y!.zemin, isNotNull);
   });
 }

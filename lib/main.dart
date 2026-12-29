@@ -201,11 +201,12 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
   late final YolServisi? _yolServisi = () {
     if (widget.yolServisi != null) return widget.yolServisi;
     final mapbox = MapboxYolServisi.varsa();
-    // OpenRouteService anahtarı varsa yürüyüş yolları ondan gelir: basamak
-    // ve zemin bilgisi, basamaksız yol seçeneği.
-    if (mapbox == null || OrsYolServisi.ortamAnahtari.isEmpty) return mapbox;
+    // Sunucu varsa yürüyüş yolları OpenRouteService'ten, sunucunun
+    // geçidinden gelir: basamak ve zemin bilgisi, basamaksız yol seçeneği.
+    final s = widget.sunucu;
+    if (mapbox == null || s == null) return mapbox;
     return OrsYolServisi(
-      OrsYolServisi.ortamAnahtari,
+      YolGecidi(adres: s.yolGecidi, basliklar: s.gecitBasliklari),
       ic: mapbox,
       basamaksiz: () => _listelerim.basamaksiz,
     );
@@ -237,6 +238,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       (_) => paletiGuncelle(uygulamaSaati()),
     );
     _listelerim.yukle();
+    basamaksizVar = _yolServisi is OrsYolServisi;
     if (widget.sunucu case final s?) {
       uygulamaSunucusu = s;
       ziyaretSayaci = ZiyaretSayaci(s);

@@ -12,7 +12,6 @@ import 'panel.dart';
 /// "Hassasiyetlerim": kullanıcı alerjenlerini seçer. Seçim yalnız bu
 /// telefonda kalır; öneriler ve yemek kartları buna göre konuşur.
 /// Basamaksız yol yalnız OpenRouteService anahtarı varken seçilebilir.
-bool get basamaksizVar => OrsYolServisi.ortamAnahtari.isNotEmpty;
 
 Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
   return molaPaneliAc<void>(

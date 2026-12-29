@@ -252,6 +252,20 @@ class Sunucu {
     }
   }
 
+  /// Yürüyüş yolu geçidi (functions/yol). Yol servisinin anahtarı yalnız
+  /// sunucuda durur; uygulama oturumuyla buraya sorar.
+  Uri get yolGecidi => _adres('/functions/v1/yol');
+
+  /// Geçide gidecek başlıklar; sunucuya ulaşılamazsa null.
+  Future<Map<String, String>?> gecitBasliklari({bool yenile = false}) async {
+    if (!await hazirla()) return null;
+    if (yenile ||
+        _oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {
+      await _yenile();
+    }
+    return {..._ortakBasliklar, 'Authorization': 'Bearer ${_oturum!.erisim}'};
+  }
+
   Future<Object?> _rpc(String islev, Map<String, dynamic> govde) async {
     if (!await hazirla()) throw const SunucuHatasi(0, 'Sunucuya bağlanılamadı');
     if (_oturum!.bitis.isBefore(_saat().add(const Duration(minutes: 1)))) {

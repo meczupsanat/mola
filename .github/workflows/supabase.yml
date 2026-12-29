@@ -4,6 +4,8 @@ name: Sunucu (Supabase)
 # değişince ya da elle (Actions > Sunucu (Supabase) > Run workflow)
 # çalışır. Üç gizli değer gerekir: SUPABASE_ACCESS_TOKEN,
 # SUPABASE_DB_PASSWORD. Proje kimliği gizli değil, aşağıda yazılı.
+# ORS_KEY varsa yürüyüş yolu geçidine (functions/yol) sunucu sırrı olarak
+# yazılır; anahtar uygulamanın içine girmez.
 
 on:
   push:
@@ -19,6 +21,7 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID || 'rsdgnraigiamxnkqpeqc' }}
       YONETICI_KODU: ${{ secrets.YONETICI_KODU }}
+      ORS_KEY: ${{ secrets.ORS_KEY }}
     steps:
       - name: Gizli değerleri denetle
         id: denetle
@@ -65,4 +68,16 @@ jobs:
             -H "Content-Type: application/json" \
             -d "$sorgu" > /dev/null
           echo "Yönetici kodu güncellendi."
-
+      - name: Yol geçidini kur
+        if: steps.denetle.outputs.tamam == 'evet'
+        run: |
+          if [ -n "$ORS_KEY" ]; then
+            dosya=$(mktemp)
+            printf 'ORS_KEY=%s\n' "$ORS_KEY" > "$dosya"
+            supabase secrets set --env-file "$dosya" --project-ref "$SUPABASE_PROJECT_ID" > /dev/null
+            rm -f "$dosya"
+          else
+            echo "::notice::ORS_KEY yok; basamaksız yol ve yol zemini çalışmaz."
+          fi
+          supabase functions deploy yol --project-ref "$SUPABASE_PROJECT_ID"
+          echo "Yol geçidi kuruldu."

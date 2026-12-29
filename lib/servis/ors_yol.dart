@@ -47,25 +47,39 @@ class YolZemini {
   }
 }
 
-/// OpenRouteService ile yürüyüş yolu. Diğer her iş (adres arama, bisiklet,
-/// toplu taşıma) [ic] servise kalır.
+/// Yürüyüş yolları sunucunun geçidinden geliyorsa basamaksız yol seçilebilir;
+/// uygulama açılırken bağlanır.
+bool basamaksizVar = false;
+
+/// Yol servisine giden kapı: MOLA sunucusundaki geçit. OpenRouteService
+/// anahtarı uygulamada değil, orada durur.
+class YolGecidi {
+  const YolGecidi({required this.adres, required this.basliklar});
+
+  final Uri adres;
+
+  /// Oturum başlıkları; sunucuya ulaşılamazsa null. [yenile] oturumu
+  /// tazeleyip yeniden verir.
+  final Future<Map<String, String>?> Function({bool yenile}) basliklar;
+}
+
+/// OpenRouteService ile yürüyüş yolu, MOLA sunucusunun geçidinden. Diğer
+/// her iş (adres arama, bisiklet, toplu taşıma) [ic] servise kalır.
 ///
 /// [basamaksiz] açıkken tekerlekli sandalye profili kullanılır: basamak ve
 /// çok bozuk zemin içeren yollardan kaçınılır.
 class OrsYolServisi extends YolServisi {
   OrsYolServisi(
-    this.anahtar, {
+    this.gecit, {
     required this.ic,
     required this.basamaksiz,
     http.Client? istemci,
   }) : _istemci = istemci ?? http.Client();
 
-  final String anahtar;
+  final YolGecidi gecit;
   final YolServisi ic;
   final bool Function() basamaksiz;
   final http.Client _istemci;
-
-  static const ortamAnahtari = String.fromEnvironment('ORS_KEY');
 
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) =>
@@ -90,33 +104,33 @@ class OrsYolServisi extends YolServisi {
     }
 
     try {
-      final c = await _istemci
-          .post(
-            Uri.parse(
-              'https://api.openrouteservice.org/v2/directions/$profil/geojson',
-            ),
-            headers: {
-              'Authorization': anahtar,
-              'Content-Type': 'application/json',
-            },
-            body: jsonEncode({
-              'coordinates': [
-                [a.longitude, a.latitude],
-                [b.longitude, b.latitude],
-              ],
-              'extra_info': ['waytype', 'surface'],
-              'instructions': true,
-              'language': arapcaMi ? 'en' : (ingilizceMi ? 'en' : 'tr'),
-              if (profil == 'foot-walking')
-                'alternative_routes': {'target_count': 3},
-            }),
-          )
-          .timeout(const Duration(seconds: 15));
-      if (c.statusCode != 200) return await yedek();
+      Future<http.Response?> cagir({bool yenile = false}) async {
+        final basliklar = await gecit.basliklar(yenile: yenile);
+        if (basliklar == null) return null;
+        return _istemci
+            .post(
+              gecit.adres,
+              headers: basliklar,
+              body: jsonEncode({
+                'profil': profil,
+                'coordinates': [
+                  [a.longitude, a.latitude],
+                  [b.longitude, b.latitude],
+                ],
+                'language': ingilizceMi ? 'en' : 'tr',
+              }),
+            )
+            .timeout(const Duration(seconds: 15));
+      }
+
+      var c = await cagir();
+      if (c?.statusCode == 401) c = await cagir(yenile: true);
+      if (c == null || c.statusCode != 200) return await yedek();
       final yollar = orsYollariniOku(utf8.decode(c.bodyBytes));
       return yollar.isEmpty ? await yedek() : yollar;
     } catch (_) {
-      // Anahtar yanlışsa, sınır dolduysa ya da internet yoksa Mapbox'a düşer.
+      // Sunucuya ulaşılamazsa, sınır dolduysa ya da internet yoksa Mapbox'a
+      // düşer.
       return yedek();
     }
   }
