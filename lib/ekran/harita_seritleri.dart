@@ -48,7 +48,7 @@ class _MenuDugmesi extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
-                  vertical: 9,
+                  vertical: 11,
                 ),
                 child: Semantics(
                   label: dil('Menü', 'Menu'),

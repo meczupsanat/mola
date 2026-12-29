@@ -4117,11 +4117,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     onChanged: _aramaDegisti,
                                     style: TextStyle(color: MolaRenk.metin),
                                     decoration: InputDecoration(
-                                      // İnce arama çubuğu (Müslüm, 25 Aralık).
+                                      // İnce arama çubuğu (Müslüm, 25 Aralık);
+                                      // dokunma alanı en az 48 piksel.
                                       isDense: true,
                                       contentPadding:
                                           const EdgeInsets.symmetric(
-                                            vertical: 10,
+                                            vertical: 12,
                                           ),
                                       prefixIconConstraints:
                                           const BoxConstraints(

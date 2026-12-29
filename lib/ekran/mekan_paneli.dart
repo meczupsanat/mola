@@ -156,9 +156,10 @@ class MekanPaneli extends StatelessWidget {
                               child: _AcikRozeti(mekan: mekan),
                             ),
                             // Sağ altta kalp ve yer imi.
+                            // Düğmelerin 8 piksellik dokunma payı var.
                             Positioned(
-                              right: 10,
-                              bottom: 8,
+                              right: 2,
+                              bottom: 0,
                               child: Row(
                                 children: [
                                   _FotoDugmesi(
@@ -178,7 +179,6 @@ class MekanPaneli extends StatelessWidget {
                                     basildi: () =>
                                         listelerim.favoriDegistir(mekan.id),
                                   ),
-                                  const SizedBox(width: 6),
                                   _FotoDugmesi(
                                     anahtar: const ValueKey('panel-radar'),
                                     ikon: radar
@@ -203,8 +203,8 @@ class MekanPaneli extends StatelessWidget {
                               ),
                             ),
                             Positioned(
-                              top: 6,
-                              right: 6,
+                              top: 0,
+                              right: 0,
                               child: Row(
                                 children: [
                                   if (boy case final b?)
@@ -213,9 +213,7 @@ class MekanPaneli extends StatelessWidget {
                                       builder: (_, _) =>
                                           b.isAttached && b.size > 0.9
                                           ? Padding(
-                                              padding: const EdgeInsets.only(
-                                                right: 4,
-                                              ),
+                                              padding: EdgeInsets.zero,
                                               child: _FotoDugmesi(
                                                 anahtar: const ValueKey(
                                                   'panel-haritada-gor',
@@ -514,40 +512,50 @@ class _FotoDugmesi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Görünen düğme 32 piksel; çevresindeki 8 piksel de dokunmayı alır,
+    // dokunma alanı 48 piksele çıkar.
     return Tooltip(
       message: ipucu,
-      child: Material(
-        color: const Color(0xB3000000),
-        shape: const StadiumBorder(),
-        child: InkWell(
-          key: anahtar,
-          customBorder: const StadiumBorder(),
+      child: Semantics(
+        label: ipucu,
+        button: true,
+        excludeSemantics: true,
+        onTap: basildi,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: basildi,
           child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: yazi == null ? 7 : 10,
-              vertical: 7,
-            ),
-            child: Semantics(
-              label: ipucu,
-              button: true,
-              excludeSemantics: true,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(ikon, size: 18, color: renk),
-                  if (yazi case final y?) ...[
-                    const SizedBox(width: 5),
-                    Text(
-                      y,
-                      style: TextStyle(
-                        color: GeceRenk.metin,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ],
+            padding: const EdgeInsets.all(8),
+            child: Material(
+              color: const Color(0xB3000000),
+              shape: const StadiumBorder(),
+              child: InkWell(
+                key: anahtar,
+                customBorder: const StadiumBorder(),
+                onTap: basildi,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: yazi == null ? 7 : 10,
+                    vertical: 7,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(ikon, size: 18, color: renk),
+                      if (yazi case final y?) ...[
+                        const SizedBox(width: 5),
+                        Text(
+                          y,
+                          style: TextStyle(
+                            color: GeceRenk.metin,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
