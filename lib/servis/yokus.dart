@@ -92,18 +92,39 @@ List<LatLng> yoluOrnekle(
   return sonuc.length > enFazla ? sonuc.sublist(0, enFazla) : sonuc;
 }
 
+/// Servisten boş gelen yükseklikleri komşu değerle doldurur; tek bir boş
+/// değer bütün ölçümü düşürmesin (Gemini raporu). Hepsi boşsa null.
+List<double>? boslariDoldur(List<double?> d) {
+  final ilk = d.indexWhere((x) => x != null);
+  if (ilk < 0) return null;
+  var son = d[ilk]!;
+  return [
+    for (final x in d)
+      if (x != null) son = x else son,
+  ];
+}
+
 /// Örnek noktaların yüksekliklerinden yokuş özetini çıkarır. Yükseklik
-/// verisindeki küçük oynamalar (1 metreden az) tırmanış sayılmaz.
+/// verisindeki küçük oynamalar (1 metreden az) tırmanış sayılmaz; uzun ve
+/// hafif yokuşun küçük adımları ise toplanır.
 YokusOzeti yokusOzeti(List<LatLng> noktalar, List<double> yukseklikler) {
   var tirmanis = 0.0, dik = 0.0, enDik = 0.0;
   final n = noktalar.length < yukseklikler.length
       ? noktalar.length
       : yukseklikler.length;
+  // Son çukurdan bu yana yükselme 1 metreyi geçince tırmanış sayılır.
+  var dip = n > 0 ? yukseklikler[0] : 0.0;
   for (var i = 1; i < n; i++) {
+    final y = yukseklikler[i];
+    if (y < dip) {
+      dip = y;
+    } else if (y - dip > 1) {
+      tirmanis += y - dip;
+      dip = y;
+    }
     final fark = yukseklikler[i] - yukseklikler[i - 1];
     final yatay = metreArasi(noktalar[i - 1], noktalar[i]);
     if (yatay < 1) continue;
-    if (fark > 1) tirmanis += fark;
     final egim = fark / yatay * 100;
     if (egim >= dikEgim) {
       dik += yatay;
@@ -161,7 +182,7 @@ class OpenMeteoYukseklik implements YukseklikServisi {
       final j = jsonDecode(c.body);
       final e = j is Map ? j['elevation'] : null;
       if (e is! List || e.length != noktalar.length) return null;
-      return [for (final x in e) (x as num).toDouble()];
+      return boslariDoldur([for (final x in e) x is num ? x.toDouble() : null]);
     } catch (_) {
       return null;
     }

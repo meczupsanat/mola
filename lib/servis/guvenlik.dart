@@ -127,13 +127,21 @@ class AydinlatmaIzgarasi {
   bool? durum(LatLng p) {
     final s = ((p.latitude - guney) / dla).floor();
     final k = ((p.longitude - bati) / dlo).floor();
-    if (s < 0 || k < 0 || k >= kolon) return null;
-    // Yol çizgisi sokağın tam ortasından geçmeyebilir: komşu hücrelere de
-    // bakılır.
+    if (s < 0 || k < 0 || k >= kolon || s >= satir) return null;
+    // Önce noktanın kendi hücresi: karanlık ara sokak, yanındaki aydınlık
+    // cadde yüzünden aydınlık sayılmasın.
+    final orta = s * kolon + k;
+    if (acik.contains(orta)) return true;
+    if (kapali.contains(orta)) return false;
+    // Yol çizgisi sokağın tam ortasından geçmeyebilir: kaydı olmayan hücrede
+    // komşu hücrelere bakılır. Kenar hücrede komşu bir alt satırın başına
+    // kaymaz.
     var bulundu = false;
     for (var ds = -1; ds <= 1; ds++) {
       for (var dk = -1; dk <= 1; dk++) {
-        final h = (s + ds) * kolon + (k + dk);
+        final ss = s + ds, kk = k + dk;
+        if (ss < 0 || ss >= satir || kk < 0 || kk >= kolon) continue;
+        final h = ss * kolon + kk;
         if (acik.contains(h)) return true;
         if (kapali.contains(h)) bulundu = true;
       }

@@ -52,4 +52,18 @@ void main() {
     expect(enAzYokuslu([(1000, dik), (1200, duz)]), 1);
     expect(enAzYokuslu([(1000, dik), (1600, duz)]), 0);
   });
+
+  test('uzun ve hafif yokuşun küçük adımları toplanır', () {
+    final o = yoluOrnekle(yol);
+    // Her 40 metrede 0,8 m: tek adım 1 metreyi geçmez, toplamı geçer.
+    final y = [for (var i = 0; i < o.length; i++) 20 + i * 0.8];
+    final oz = yokusOzeti(o, y);
+    expect(oz.tirmanis, greaterThan(15));
+    expect(oz.duzMu, isFalse);
+  });
+
+  test('boş gelen yükseklik ölçümü düşürmez', () {
+    expect(boslariDoldur([null, 10, null, 12]), [10, 10, 10, 12]);
+    expect(boslariDoldur([null, null]), isNull);
+  });
 }
