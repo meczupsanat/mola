@@ -18,13 +18,18 @@ class VeriSorumlusu {
 class KvkkEkrani extends StatelessWidget {
   const KvkkEkrani({super.key});
 
-  static String _bos(String v) =>
-      v.isEmpty ? dil('(henüz eklenmedi)', '(not yet added)') : v;
+  /// Arapça seçiliyse Arapça metin; yoksa dil().
+  static String _uc(String tr, String en, String ar) =>
+      arapcaMi ? ar : dil(tr, en);
+
+  static String _bos(String v) => v.isEmpty
+      ? _uc('(henüz eklenmedi)', '(not yet added)', '(لم يُضف بعد)')
+      : v;
 
   static List<(String, String)> get bolumler => [
     (
-      dil('1. Veri sorumlusu', '1. Data controller'),
-      dil(
+      _uc('1. Veri sorumlusu', '1. Data controller', '1. المسؤول عن البيانات'),
+      _uc(
         'Kişisel verilerin, 6698 sayılı Kişisel Verilerin Korunması Kanunu '
             '("KVKK") uyarınca veri sorumlusu sıfatıyla aşağıdaki kişi '
             'tarafından işlenir.\n'
@@ -37,17 +42,22 @@ class KvkkEkrani extends StatelessWidget {
             'Name or title: ${_bos(VeriSorumlusu.ad)}\n'
             '${VeriSorumlusu.adres.isEmpty ? '' : 'Address: ${VeriSorumlusu.adres}\n'}'
             'Email: ${_bos(VeriSorumlusu.eposta)}',
+        "تُعالَج بياناتك الشخصية من قِبل الشخص التالي بصفته المسؤول عن البيانات وفقًا للقانون التركي رقم 6698 لحماية البيانات الشخصية (KVKK).\nالاسم أو الصفة: ${_bos(VeriSorumlusu.ad)}\n${VeriSorumlusu.adres.isEmpty ? '' : 'العنوان: ${VeriSorumlusu.adres}\n'}البريد الإلكتروني: ${_bos(VeriSorumlusu.eposta)}",
       ),
     ),
     (
-      dil('2. Hangi verileri işliyoruz', '2. What data we process'),
-      dil(
+      _uc(
+        '2. Hangi verileri işliyoruz',
+        '2. What data we process',
+        '2. البيانات التي نعالجها',
+      ),
+      _uc(
         '• Kimlik: Adın, e-postan ve telefon numaran istenmez. MOLA sana '
             'rastgele bir numarayla adsız bir misafir hesap açar.\n'
             '• Uygulama kullanımı: Kazandığın her puanın türü ve miktarı, '
             'uğradığın yer, yürüdüğün mesafe ve günü; bir yerde durduğunda '
             'yerin adı ve gün; yerlere verdiğin değerlendirmeler; önerilen '
-            'yerlere verdiğin oylar.\n'
+            'yerlere verdiğin oylar; günde kaç yol tarifi istediğin.\n'
             '• Bildirimler: Eksik yer ya da yanlış bilgi bildirirken seçtiğin '
             'tür, yer, haritada seçtiğin nokta, yazdığın not ve eklediğin '
             'en çok 3 fotoğraf. Fotoğrafların konum ve cihaz bilgisi '
@@ -61,14 +71,15 @@ class KvkkEkrani extends StatelessWidget {
             '• Şehrin şarkısı: Gönderdiğin şarkı dosyası, eserin adı ve '
             'görünmesini istediğin ad (takma ad olabilir).\n'
             '• Konum: Bulunduğun yerin koordinatları MOLA\'nın sunucusuna '
-            'gönderilmez; yakındaki yerler telefonda hesaplanır. Tek istisna, '
-            'kendin bir yerel anlatım yeri gönderdiğindir.',
+            'gönderilmez; yakındaki yerler telefonda hesaplanır. İki istisna var: '
+            'kendin bir yerel anlatım yeri gönderdiğinde ve yürüyüş tarifi '
+            'istediğinde rotanın iki ucu gönderilir.',
         '• Identity: Your name, email and phone number are not asked for. '
             'MOLA opens an anonymous guest account with a random number.\n'
             '• App use: The type and amount of each point you earn, the place '
             'you visited, the distance you walked and the day; the place and '
             'day when you stop somewhere; your ratings of places; your votes '
-            'on suggested places.\n'
+            'on suggested places; how many walking routes you ask for in a day.\n'
             '• Reports: When you report a missing place or wrong information, '
             'the type, the place, the point you picked on the map, your note '
             'and up to 3 photos. Location and device details are removed from '
@@ -84,28 +95,35 @@ class KvkkEkrani extends StatelessWidget {
             '• City song: The song file you send, its title and the name you '
             'want shown (can be a nickname).\n'
             '• Location: The coordinates of where you are are not sent to the '
-            'MOLA server; nearby places are worked out on the phone. The only '
-            'exception is when you send a local-account place yourself.',
+            'MOLA server; nearby places are worked out on the phone. There are two '
+            'exceptions: when you send a local-account place yourself, and when '
+            'you ask for walking directions, the two ends of the route are sent.',
+        '• الهوية: لا نطلب اسمك ولا بريدك الإلكتروني ولا رقم هاتفك. يفتح لك MOLA حساب ضيف مجهول الاسم برقم عشوائي.\n• استخدام التطبيق: نوع كل نقطة تكسبها ومقدارها، والمكان الذي زرته، والمسافة التي مشيتها واليوم؛ واسم المكان واليوم عندما تتوقف في مكان ما؛ وتقييماتك للأماكن؛ وأصواتك على الأماكن المقترحة؛ وعدد طلبات الطريق التي ترسلها في اليوم.\n• البلاغات: عندما تبلّغ عن مكان ناقص أو معلومة خاطئة: النوع، والمكان، والنقطة التي اخترتها على الخريطة، والملاحظة التي تكتبها، وما يصل إلى 3 صور. تُحذف معلومات الموقع والجهاز من الصور على الهاتف قبل الإرسال.\n• المشاركات: اسم المسار الذي تشاركه ومحطاته؛ وأصواتك وشكاواك على المسارات والروايات المحلية.\n• مكان الرواية المحلية: عندما تصف مكانًا، الاسم والنص الذي تكتبه وموقعك في تلك اللحظة (بوصفه موقع المكان).\n• التسجيل الصوتي: عندما تصف مكانًا بصوتك، التسجيل ومدته. لا يبدأ التسجيل إلا عندما تضغط الزر.\n• أغنية المدينة: ملف الأغنية الذي ترسله، واسم العمل، والاسم الذي تريد أن يظهر (يمكن أن يكون اسمًا مستعارًا).\n• الموقع: لا تُرسل إحداثيات مكان وجودك إلى خادم MOLA؛ تُحسب الأماكن القريبة على الهاتف. والاستثناءان الوحيدان: عندما ترسل بنفسك مكان رواية محلية، وعندما تطلب وصف طريق المشي، فيُرسل طرفا الطريق.',
       ),
     ),
     (
-      dil('3. Telefonunda kalan veriler', '3. Data that stays on your phone'),
-      dil(
+      _uc(
+        '3. Telefonunda kalan veriler',
+        '3. Data that stays on your phone',
+        '3. البيانات التي تبقى على هاتفك',
+      ),
+      _uc(
         'Sevdiklerin, gideceklerin, Hassasiyetlerim\'de seçtiğin alerjen ve '
             'beslenme tercihleri, girdiğin kilo, "Bu mola nasıl geldi?" '
-            'sorusuna verdiğin cevaplar ve test notların yalnız '
+            'sorusuna verdiğin cevaplar ve deneme notların yalnız '
             'telefonunda saklanır; MOLA bunlara erişmez. Uygulamayı silersen '
             'bunlar da silinir.',
         'Your favourites, places to go, the allergens and diet preferences you pick '
             'in Sensitivities, the weight you enter, your answers to "How was '
-            'this break?" and your test notes are '
+            'this break?" and your trial notes are '
             'kept only on your phone; MOLA cannot access them. If you delete '
             'the app, they are deleted too.',
+        'الأماكن التي تحبها، والأماكن التي ستذهب إليها، ومسببات الحساسية وتفضيلات الطعام التي تختارها في «حساسياتي»، والوزن الذي تُدخله، وإجاباتك عن سؤال «كيف كانت هذه الاستراحة؟»، وملاحظات التجربة، تُحفظ على هاتفك فقط؛ ولا يصل إليها MOLA. إذا حذفت التطبيق حُذفت هي أيضًا.',
       ),
     ),
     (
-      dil('4. Amaçlar', '4. Purposes'),
-      dil(
+      _uc('4. Amaçlar', '4. Purposes', '4. الأغراض'),
+      _uc(
         '• Puanlarının ve keşiflerinin kaybolmaması,\n'
             '• "Bugün buradaydılar" sayısının ve değerlendirme özetlerinin '
             'gösterilmesi (en az 3 kişi olmadan gösterilmez),\n'
@@ -120,11 +138,12 @@ class KvkkEkrani extends StatelessWidget {
             'correct the map,\n'
             '• Preventing misuse (for example, an account can send at most 30 '
             'reports a day).',
+        '• ألّا تضيع نقاطك واكتشافاتك،\n• عرض عدد «كانوا هنا اليوم» وملخصات التقييمات (لا تُعرض إذا قلّ العدد عن 3 أشخاص)،\n• مراجعة فريق MOLA للمعلومات الناقصة أو الخاطئة وتصحيح الخريطة،\n• منع إساءة الاستخدام (مثلًا: يمكن للحساب الواحد إرسال 30 بلاغًا في اليوم على الأكثر).',
       ),
     ),
     (
-      dil('5. Hukuki sebepler', '5. Legal grounds'),
-      dil(
+      _uc('5. Hukuki sebepler', '5. Legal grounds', '5. الأسس القانونية'),
+      _uc(
         'Veriler KVKK\'nın 5. maddesinin 2. fıkrası uyarınca; uygulamanın '
             'sunduğu hizmetin yerine getirilmesi için gerekli olması (c bendi) '
             've temel hak ve özgürlüklerine zarar vermemek kaydıyla MOLA\'nın '
@@ -136,11 +155,16 @@ class KvkkEkrani extends StatelessWidget {
             'legitimate interest, provided it does not harm your fundamental '
             'rights and freedoms (point f). Sending reports, ratings and photos '
             'is entirely optional.',
+        'تُعالَج البيانات وفقًا للفقرة الثانية من المادة 5 من قانون KVKK؛ لأنها ضرورية لتقديم خدمة التطبيق (البند ج)، وللمصلحة المشروعة لـ MOLA بشرط ألّا تضرّ بحقوقك وحرياتك الأساسية (البند و). إرسال البلاغات والتقييمات والصور اختياري تمامًا.',
       ),
     ),
     (
-      dil('6. Fotoğraflar ve ses kayıtları', '6. Photos and recordings'),
-      dil(
+      _uc(
+        '6. Fotoğraflar ve ses kayıtları',
+        '6. Photos and recordings',
+        '6. الصور والتسجيلات الصوتية',
+      ),
+      _uc(
         'Bildirime eklediğin fotoğraflar kapalı bir depoda saklanır ve yalnız '
             'MOLA ekibi görür. Fotoğrafın sana ait olduğunu ve MOLA\'nın onu '
             'yerin sayfasında kullanabileceğini onaylarsan, ekip incelemesinden '
@@ -176,21 +200,27 @@ class KvkkEkrani extends StatelessWidget {
             'permission to publish it. After the team approves it, it opens '
             'for voting on the city page under the name you chose. If a '
             'copyright report comes in, it is hidden and reviewed again.',
+        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.',
       ),
     ),
     (
-      dil('7. Kimlere aktarılır', '7. Who receives data'),
-      dil(
+      _uc(
+        '7. Kimlere aktarılır',
+        '7. Who receives data',
+        '7. من يتلقّى البيانات',
+      ),
+      _uc(
         'MOLA, hizmeti sunmak için aşağıdaki hizmet sağlayıcılarla çalışır; '
             'bunlar verileri yalnız bu iş için işler:\n'
             '• Supabase (sunucu ve fotoğraf deposu; Avrupa\'daki sunucu): '
             'misafir hesap, puanlar, ziyaretler, değerlendirmeler, bildirimler '
             've fotoğraflar, paylaşılan rotalar, yerel anlatımlar ve ses '
-            'kayıtları ve şarkılar.\n'
+            'kayıtları ve şarkılar; yürüyüş tarifi istediğinde rotanın iki ucu.\n'
             '• Mapbox (ABD): harita görüntüleri için ekranda baktığın bölge; '
             'arama yaptığında yazdığın kelimeler.\n'
             '• OpenRouteService (Heidelberg, Almanya): yürüyüş tarifi '
-            'istediğinde rotanın iki ucu.\n'
+            'istediğinde MOLA\'nın sunucusu yalnız rotanın iki ucunu, hesabın '
+            'olmadan gönderir.\n'
             '• Open-Meteo: hava durumu için yaklaşık bir kilometreye '
             'yuvarlanmış konum; yokuş bilgisi için rota üzerindeki noktalar.\n'
             '• GitHub (ABD): tiyatro programı dosyası indirilirken teknik '
@@ -204,11 +234,13 @@ class KvkkEkrani extends StatelessWidget {
             'providers, which process data only for this purpose:\n'
             '• Supabase (server and photo store; server in Europe): the guest '
             'account, points, visits, ratings, reports, photos, shared routes, '
-            'local accounts, recordings and songs.\n'
+            'local accounts, recordings and songs; the two ends of the route when '
+            'you ask for walking directions.\n'
             '• Mapbox (USA): the area you look at, for map images; the words '
             'you type when you search.\n'
-            '• OpenRouteService (Heidelberg, Germany): the two ends of the '
-            'route when you ask for walking directions.\n'
+            '• OpenRouteService (Heidelberg, Germany): when you ask for walking '
+            'directions, the MOLA server sends only the two ends of the route, '
+            'without your account.\n'
             '• Open-Meteo: your location rounded to about a kilometre for the '
             'weather; points along the route for slope information.\n'
             '• GitHub (USA): technical connection details when the theatre '
@@ -217,32 +249,37 @@ class KvkkEkrani extends StatelessWidget {
             'abroad in line with Article 9 of the KVKK. Data may also be '
             'shared with public authorities when the law requires it. Data is '
             'never shared or sold for marketing or advertising.',
+        'يعمل MOLA لتقديم الخدمة مع مقدّمي الخدمات التاليين، ولا يعالجون البيانات إلا لهذا الغرض:\n• Supabase (الخادم ومستودع الصور؛ خادم في أوروبا): حساب الضيف، والنقاط، والزيارات، والتقييمات، والبلاغات والصور، والمسارات المشاركة، والروايات المحلية والتسجيلات الصوتية، والأغاني؛ وطرفا الطريق عندما تطلب وصف طريق المشي.\n• Mapbox (الولايات المتحدة): المنطقة التي تنظر إليها على الشاشة لصور الخريطة؛ والكلمات التي تكتبها عند البحث.\n• OpenRouteService (هايدلبرغ، ألمانيا): يرسل خادم MOLA إليه طرفي الطريق فقط عندما تطلب وصف طريق المشي، دون حسابك.\n• Open-Meteo: موقع مقرَّب إلى نحو كيلومتر واحد لحالة الطقس؛ ونقاط على المسار لمعلومات المنحدرات.\n• GitHub (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل ملف برنامج المسرح.\nبعض هؤلاء المقدّمين خارج تركيا؛ لذا قد تُنقل البيانات إلى الخارج وفقًا للمادة 9 من قانون KVKK. وقد تُنقل أيضًا عند طلب الجهات العامة المخوّلة قانونًا. لا تُشارَك البيانات مع أحد ولا تُباع للتسويق أو الإعلان.',
       ),
     ),
     (
-      dil('8. Ne kadar saklanır', '8. How long it is kept'),
-      dil(
-        'Bir yerde durduğunda tutulan kayıtlar 7 gün sonra silinir. Diğer '
+      _uc('8. Ne kadar saklanır', '8. How long it is kept', '8. مدة الحفظ'),
+      _uc(
+        'Bir yerde durduğunda tutulan kayıtlar ve günlük yol tarifi sayısı 7 '
+            'gün sonra silinir. Diğer '
             'veriler, misafir hesabın kullanıldığı sürece ve ilgili mevzuatın '
             'öngördüğü süreler boyunca saklanır; süre bitince silinir ya da '
             'anonim hale getirilir.',
-        'The records kept when you stop at a place are deleted after 7 days. '
+        'The records kept when you stop at a place, and the daily count of '
+            'walking routes, are deleted after 7 days. '
             'Other data is kept as long as your guest account is used and for '
             'the periods required by law; after that it is deleted or made '
             'anonymous.',
+        'تُحذف السجلات التي تُحفظ عندما تتوقف في مكان ما بعد 7 أيام، وكذلك عدد طلبات الطريق اليومية. تُحفظ البيانات الأخرى ما دام حساب الضيف مستخدمًا وللمدد التي تنص عليها التشريعات؛ وعند انتهاء المدة تُحذف أو تُجعل مجهولة الهوية.',
       ),
     ),
     (
-      dil('9. Toplama yöntemi', '9. How data is collected'),
-      dil(
+      _uc('9. Toplama yöntemi', '9. How data is collected', '9. طريقة الجمع'),
+      _uc(
         'Veriler, uygulamayı kullanırken elektronik ortamda, uygulama '
             'üzerinden toplanır.',
         'Data is collected electronically through the app while you use it.',
+        'تُجمع البيانات إلكترونيًا عبر التطبيق أثناء استخدامك له.',
       ),
     ),
     (
-      dil('10. Hakların', '10. Your rights'),
-      dil(
+      _uc('10. Hakların', '10. Your rights', '10. حقوقك'),
+      _uc(
         'KVKK\'nın 11. maddesi uyarınca; verilerinin işlenip işlenmediğini '
             'öğrenme, işlenmişse bilgi isteme, işlenme amacını ve amaca uygun '
             'kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri '
@@ -273,6 +310,7 @@ class KvkkEkrani extends StatelessWidget {
             'answered free of charge within 30 days at the latest. Since your '
             'account is anonymous, giving the account number shown on the '
             'Privacy screen lets us find your record.',
+        'وفقًا للمادة 11 من قانون KVKK، يحق لك: معرفة ما إذا كانت بياناتك تُعالَج، وطلب المعلومات إن كانت تُعالَج، ومعرفة غرض المعالجة وما إذا كانت تُستخدم وفق هذا الغرض، ومعرفة الأطراف الثالثة التي نُقلت إليها، وطلب تصحيحها إن كانت ناقصة أو خاطئة، وطلب حذفها أو إتلافها، وطلب إبلاغ الأطراف الثالثة التي نُقلت إليها بهذه الإجراءات، والاعتراض على نتيجة ضدك تنشأ عن التحليل بالأنظمة الآلية وحدها، والمطالبة بالتعويض إذا تضرّرت من معالجة مخالفة للقانون.\nيمكنك حذف سجلك على الخادم بنفسك في أي وقت بزر «احذف بياناتي» في شاشة الخصوصية. ويمكنك كتابة طلباتك الأخرى إلى ${_bos(VeriSorumlusu.eposta)}. يُجاب عن الطلب مجانًا خلال 30 يومًا على الأكثر. ولأن حسابك مجهول الاسم، فإن ذكر رقم حسابك الظاهر في شاشة الخصوصية في طلبك يساعدنا على إيجاد سجلك.',
       ),
     ),
   ];
@@ -292,6 +330,15 @@ class KvkkEkrani extends StatelessWidget {
           32 + MediaQuery.viewPaddingOf(context).bottom,
         ),
         children: [
+          if (arapcaMi)
+            Padding(
+              key: const ValueKey('kvkk-ceviri-notu'),
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Text(
+                'هذه ترجمة للتيسير؛ والنص التركي هو المرجع القانوني.',
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+            ),
           for (final (baslik, metin) in bolumler)
             Padding(
               padding: const EdgeInsets.only(bottom: 20),
