@@ -3217,4 +3217,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get baskaYolla => 'Other ways:';
+
+  @override
+  String get degerlendirmemiSil => 'Delete my rating';
 }

@@ -20,6 +20,9 @@ class DegerlendirmeDeposu {
   final DateTime Function() _saat;
   final Map<String, (DateTime, Future<DegerlendirmeOzeti?>)> _ozetler = {};
 
+  /// Bir değerlendirme gönderilince artar; puan rozetleri yeniden sorar.
+  final degisti = ValueNotifier<int>(0);
+
   /// Yerin özeti; sorulamazsa null.
   Future<DegerlendirmeOzeti?> ozet(String mekanId) {
     final simdi = _saat();
@@ -84,6 +87,7 @@ class DegerlendirmeDeposu {
       });
       _ozetler.remove(mekanId);
       _tumu = null;
+      degisti.value++;
       return DegerlendirmeSonucu.tamam;
     } on SunucuHatasi catch (h) {
       if (h.mesaj.contains('ziyaret')) {

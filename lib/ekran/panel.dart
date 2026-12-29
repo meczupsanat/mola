@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
@@ -88,11 +89,9 @@ Widget _panelIcerigi(
 ) {
   final icerik = DesenliUst(child: builder(ctx));
   if (donus == null) return icerik;
-  return PopScope(
-    canPop: false,
-    onPopInvokedWithResult: (didPop, _) {
-      if (!didPop) Navigator.of(ctx).pop(_menuyeDon);
-    },
+  // Telefonun geri tuşu ve geri oku menüye döner; panelin dışına dokunmak
+  // ya da aşağı çekmek haritaya döner.
+  return _GeriTusu(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -112,6 +111,54 @@ Widget _panelIcerigi(
         Flexible(child: icerik),
       ],
     ),
+  );
+}
+
+/// Telefonun geri tuşu paneli "menüye dön" sonucuyla kapatır; panelin
+/// dışına dokunmak ise haritaya döner. İkisi de aynı yoldan geldiği için
+/// panelin dışına dokunulup dokunulmadığına bakılır.
+class _GeriTusu extends StatefulWidget {
+  const _GeriTusu({required this.child});
+  final Widget child;
+
+  @override
+  State<_GeriTusu> createState() => _GeriTusuState();
+}
+
+class _GeriTusuState extends State<_GeriTusu> {
+  final _kutu = GlobalKey();
+  bool _disariDokunuldu = false;
+
+  void _dokunma(PointerEvent e) {
+    if (e is! PointerUpEvent) return;
+    final k = _kutu.currentContext?.findRenderObject();
+    if (k is! RenderBox || !k.hasSize) return;
+    final yerel = k.globalToLocal(e.position);
+    _disariDokunuldu = !(Offset.zero & k.size).contains(yerel);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_dokunma);
+  }
+
+  @override
+  void dispose() {
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_dokunma);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (didPop) return;
+      final disari = _disariDokunuldu;
+      _disariDokunuldu = false;
+      Navigator.of(context).pop(disari ? null : _menuyeDon);
+    },
+    child: KeyedSubtree(key: _kutu, child: widget.child),
   );
 }
 

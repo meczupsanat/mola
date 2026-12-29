@@ -63,6 +63,7 @@ class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
       if (sinir == null) return;
       final resim = await sinir.toImage(pixelRatio: 3);
       final veri = await resim.toByteData(format: ui.ImageByteFormat.png);
+      resim.dispose();
       if (veri == null) return;
       await widget.paylas(
         veri.buffer.asUint8List(),
@@ -212,11 +213,8 @@ class HatiraKarti extends StatelessWidget {
       key: const ValueKey('hatira-karti'),
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF3550B0), MolaRenk.zemin],
-        ),
+        // MOLA'nın kendi petrol laciverdi; açık mavi değil.
+        gradient: zeminGecisi,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.6)),
       ),

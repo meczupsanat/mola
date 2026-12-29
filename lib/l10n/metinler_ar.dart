@@ -3194,4 +3194,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get baskaYolla => 'طرق أخرى:';
+
+  @override
+  String get degerlendirmemiSil => 'احذف تقييمي';
 }

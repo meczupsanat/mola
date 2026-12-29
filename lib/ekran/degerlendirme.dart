@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
 import '../durum/degerlendirmeler.dart';
+import '../durum/ziyaret_sayaci.dart';
 import '../model/mekan.dart';
 import '../model/ziyaretci_puani.dart';
+import '../servis/saat.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 
@@ -42,12 +44,41 @@ class MolaPuanRozeti extends StatefulWidget {
 
 class _MolaPuanRozetiState extends State<MolaPuanRozeti> {
   DegerlendirmeOzeti? _ozet;
+  DegerlendirmeDeposu? get _depo => widget.depo ?? degerlendirmeDeposu;
 
   @override
   void initState() {
     super.initState();
-    (widget.depo ?? degerlendirmeDeposu)?.ozet(widget.mekan.id).then((o) {
-      if (mounted && o != null) setState(() => _ozet = o);
+    _yukle();
+    _depo?.degisti.addListener(_yukle);
+  }
+
+  @override
+  void didUpdateWidget(MolaPuanRozeti eski) {
+    super.didUpdateWidget(eski);
+    if (eski.depo != widget.depo) {
+      (eski.depo ?? degerlendirmeDeposu)?.degisti.removeListener(_yukle);
+      _depo?.degisti.addListener(_yukle);
+    }
+    if (eski.mekan.id != widget.mekan.id || eski.depo != widget.depo) {
+      _ozet = null;
+      _yukle();
+    }
+  }
+
+  @override
+  void dispose() {
+    _depo?.degisti.removeListener(_yukle);
+    super.dispose();
+  }
+
+  /// Değerlendirme gönderilince ya da yer değişince puan yeniden sorulur.
+  void _yukle() {
+    final id = widget.mekan.id;
+    _depo?.ozet(id).then((o) {
+      if (mounted && o != null && widget.mekan.id == id) {
+        setState(() => _ozet = o);
+      }
     });
   }
 
@@ -92,15 +123,32 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
 
   DegerlendirmeDeposu? get _depo => widget.depo ?? degerlendirmeDeposu;
 
+  /// Son 7 günde yerde bulunuldu mu; sayaç yoksa (test, sunucusuz) evet.
+  bool get _yerdeBulunuldu =>
+      ziyaretSayaci?.yakindaBulunulduMu(widget.mekan.id, uygulamaSaati()) ??
+      true;
+
   @override
   void initState() {
     super.initState();
     _yukle();
   }
 
+  @override
+  void didUpdateWidget(ZiyaretciDegerlendirmesi eski) {
+    super.didUpdateWidget(eski);
+    if (eski.mekan.id != widget.mekan.id) {
+      _ozet = null;
+      _yukle();
+    }
+  }
+
   void _yukle() {
-    _depo?.ozet(widget.mekan.id).then((o) {
-      if (mounted && o != null) setState(() => _ozet = o);
+    final id = widget.mekan.id;
+    _depo?.ozet(id).then((o) {
+      if (mounted && o != null && widget.mekan.id == id) {
+        setState(() => _ozet = o);
+      }
     });
   }
 
@@ -185,7 +233,15 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
                   ),
                 ),
           ],
-          if (widget.ugrandi)
+          // Elle "Uğradım" denmiş ama yerde bulunulmamışsa form açılmaz;
+          // sunucu reddederdi. Ne gerektiği yazılır.
+          if (widget.ugrandi && !_yerdeBulunuldu)
+            Text(
+              ceviri.degerlendirmekIcinBuYeriSon7,
+              key: const ValueKey('degerlendir-ziyaret-gerek'),
+              style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+            ),
+          if (widget.ugrandi && _yerdeBulunuldu)
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
@@ -269,14 +325,17 @@ class _DegerlendirmeFormuState extends State<DegerlendirmeFormu> {
               width: double.infinity,
               child: FilledButton(
                 key: const ValueKey('degerlendirme-gonder'),
-                onPressed: _secim.isEmpty
+                // Hepsi boşaltılınca önceki değerlendirme silinebilir.
+                onPressed: _secim.isEmpty && widget.onceki.isEmpty
                     ? null
                     : () => Navigator.pop(context, {
                         // Önceden verilip şimdi boşaltılan başlık silinir.
                         for (final b in widget.onceki.keys) b: 0,
                         ..._secim,
                       }),
-                child: Text(ceviri.gonder),
+                child: Text(
+                  _secim.isEmpty ? ceviri.degerlendirmemiSil : ceviri.gonder,
+                ),
               ),
             ),
           ],

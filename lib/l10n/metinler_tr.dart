@@ -3208,4 +3208,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get baskaYolla => 'Başka yolla:';
+
+  @override
+  String get degerlendirmemiSil => 'Değerlendirmemi sil';
 }

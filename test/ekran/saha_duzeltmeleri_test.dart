@@ -150,6 +150,20 @@ void main() {
     expect(find.byKey(const ValueKey('menu-hassasiyet')), findsOneWidget);
   });
 
+  testWidgets('menüden açılan panelin dışına dokunmak haritaya döner', (
+    tester,
+  ) async {
+    await ac(tester, yer('gaziantep-kalesi').konum);
+    await menuyuAc(tester);
+    await tester.tap(find.byKey(const ValueKey('menu-hassasiyet')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hassasiyet-sayfasi')), findsOneWidget);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hassasiyet-sayfasi')), findsNothing);
+    expect(find.byKey(const ValueKey('menu-hassasiyet')), findsNothing);
+  });
+
   testWidgets('haritadan açılan panelde geri oku yoktur', (tester) async {
     await ac(tester, yer('gaziantep-kalesi').konum);
     await kaleyeRota(tester);

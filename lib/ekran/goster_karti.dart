@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,6 +7,7 @@ import '../durum/listelerim.dart';
 import '../model/alerjen.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'panel.dart';
 
 /// Esnafa, görevliye ya da yoldan geçen birine gösterilen hazır cümle.
 ///
@@ -234,7 +236,9 @@ List<GosterBolumu> gosterBolumleri(Listelerim l) {
 const _kendiAnahtar = 'goster_kendi';
 
 Future<void> gosterKartlariniAc(BuildContext context, Listelerim l) {
-  return Navigator.of(context).push(
+  // Menüden açılır: geri tuşu menüye döner, dönüş işareti burada alınır.
+  return molaSayfasiAc(
+    context,
     MaterialPageRoute<void>(builder: (_) => _GosterListesi(listelerim: l)),
   );
 }
@@ -385,6 +389,16 @@ class _BuyukKart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Kart zeminine göre telefonun üst çubuğu koyu ya da açık yazılır;
+    // açık zeminde beyaz simgeler kaybolurdu.
+    final acik = MolaRenk.metin.computeLuminance() > 0.5;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: acik ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      child: _kart(context),
+    );
+  }
+
+  Widget _kart(BuildContext context) {
     return Scaffold(
       key: const ValueKey('goster-karti'),
       backgroundColor: MolaRenk.metin,

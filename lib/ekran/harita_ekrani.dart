@@ -1580,6 +1580,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               ),
             ),
       child: Scaffold(
+        // Arama yazarken açılan klavye alttaki çubukları yukarı itip arama
+        // sonuçlarının üstüne bindirmesin; sonuçlar ekranın üstünde durur.
+        resizeToAvoidBottomInset: false,
         body: Stack(
           children: [
             Positioned.fill(

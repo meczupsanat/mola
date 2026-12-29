@@ -691,14 +691,16 @@ class MekanFotografKutusu extends StatelessWidget {
           ),
           errorBuilder: (_, _, _) => yedek,
         );
-        final kunye = Positioned(
-          right: 8,
+        // Üstte durduğunda (yer penceresi) sağ üstteki düğmelerin altına
+        // girmesin: sola yaslanır, sağda düğme kadar boşluk kalır.
+        final kunye = PositionedDirectional(
+          end: kunyeUstte ? 56 : 8,
           bottom: kunyeUstte ? null : 6,
           top: kunyeUstte ? 6 : null,
-          left: 8,
+          start: 8,
           child: Text(
             foto.kunye,
-            textAlign: TextAlign.right,
+            textAlign: kunyeUstte ? TextAlign.start : TextAlign.end,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -888,17 +890,26 @@ class AltinYazi extends StatelessWidget {
     }
     return Stack(
       children: [
-        // Gölge katmanı: yazı yüzeyden kabarık dursun.
+        // Gölge katmanı: yazı yüzeyden kabarık dursun. Büyük yazı ayarında
+        // ön yazıyla aynı büyür; ekran okuyucu yalnız ön yazıyı okur.
         Transform.translate(
           offset: const Offset(0, 1.6),
-          child: RichText(
-            text: TextSpan(
-              text: yazi,
-              style: s.copyWith(
-                color: const Color(0xE6000000),
-                shadows: const [
-                  Shadow(color: Color(0x99000000), blurRadius: 4),
-                ],
+          child: ExcludeSemantics(
+            child: RichText(
+              textScaler: MediaQuery.textScalerOf(context),
+              textAlign:
+                  DefaultTextStyle.of(context).textAlign ?? TextAlign.start,
+              softWrap: DefaultTextStyle.of(context).softWrap,
+              overflow: DefaultTextStyle.of(context).overflow,
+              maxLines: DefaultTextStyle.of(context).maxLines,
+              text: TextSpan(
+                text: yazi,
+                style: s.copyWith(
+                  color: const Color(0xE6000000),
+                  shadows: const [
+                    Shadow(color: Color(0x99000000), blurRadius: 4),
+                  ],
+                ),
               ),
             ),
           ),

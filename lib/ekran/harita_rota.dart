@@ -44,6 +44,9 @@ extension _HaritaRotasi on _HaritaEkraniState {
   }
 
   Future<void> _pineDokunuldu(YakinMekan y) async {
+    // Menüden kalmış bir dönüş işareti yer penceresine geçmesin: haritadan
+    // açılan pencere geri tuşuyla menüyü açmaz.
+    MenuDonusu.al();
     _yenile(() => _seciliId = y.mekan.id);
     final metre = _merkez == null ? null : metreArasi(_merkez!, y.mekan.konum);
     await mekanPaneliAc(

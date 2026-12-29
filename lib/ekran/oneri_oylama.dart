@@ -116,7 +116,10 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
                           style: soluk,
                         )
                       else
-                        Row(
+                        // Dar ekranda ve büyük yazıda alt satıra geçer.
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 8,
                           children: [
                             _OyDugmesi(
                               etiket: ceviri.olmali0(o.evet),
@@ -124,7 +127,6 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
                               secili: o.oyum == 1,
                               basinca: () => _oyla(o, 1),
                             ),
-                            const SizedBox(width: 10),
                             _OyDugmesi(
                               etiket: ceviri.olmamali0(o.hayir),
                               simge: Icons.thumb_down_alt_outlined,
@@ -157,15 +159,21 @@ class _OyDugmesi extends StatelessWidget {
   final VoidCallback basinca;
 
   @override
-  Widget build(BuildContext context) => secili
-      ? FilledButton.icon(
-          onPressed: basinca,
-          icon: Icon(simge, size: 18),
-          label: Text(etiket),
-        )
-      : OutlinedButton.icon(
-          onPressed: basinca,
-          icon: Icon(simge, size: 18),
-          label: Text(etiket),
-        );
+  Widget build(BuildContext context) {
+    // Seçili ve seçilmemiş düğme aynı boyda dursun.
+    const boy = Size(0, 48);
+    return secili
+        ? FilledButton.icon(
+            onPressed: basinca,
+            style: FilledButton.styleFrom(minimumSize: boy),
+            icon: Icon(simge, size: 18),
+            label: Text(etiket),
+          )
+        : OutlinedButton.icon(
+            onPressed: basinca,
+            style: OutlinedButton.styleFrom(minimumSize: boy),
+            icon: Icon(simge, size: 18),
+            label: Text(etiket),
+          );
+  }
 }

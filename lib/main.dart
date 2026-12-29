@@ -244,7 +244,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     basamaksizVar = _yolServisi is OrsYolServisi;
     if (widget.sunucu case final s?) {
       uygulamaSunucusu = s;
-      ziyaretSayaci = ZiyaretSayaci(s);
+      ziyaretSayaci = ZiyaretSayaci(s)..yukle();
       degerlendirmeDeposu = DegerlendirmeDeposu(s);
     }
     _puanlar.yukle().then((_) {

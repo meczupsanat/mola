@@ -5315,6 +5315,12 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Başka yolla:'**
   String get baskaYolla;
+
+  /// No description provided for @degerlendirmemiSil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmemi sil'**
+  String get degerlendirmemiSil;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {
