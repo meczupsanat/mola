@@ -66,4 +66,25 @@ void main() {
     expect(boslariDoldur([null, 10, null, 12]), [10, 10, 10, 12]);
     expect(boslariDoldur([null, null]), isNull);
   });
+
+  test('kısa son parçadaki yükseklik oynaması dik yokuş sayılmaz', () {
+    final o = [...yoluOrnekle(yol)];
+    // Varıştan 1,5 m önce bir nokta daha; orada veri 1,2 m oynuyor.
+    final son = o.removeLast();
+    o
+      ..add(LatLng(son.latitude - 1.5 / 111320, son.longitude))
+      ..add(son);
+    final h = [for (final _ in o) 20.0];
+    h[h.length - 1] = 21.2;
+    final oz = yokusOzeti(o, h);
+    expect(oz.dikYokusMetre, 0);
+    expect(oz.enDikEgim, lessThan(dikEgim));
+  });
+
+  test('çok uzun yolda varış noktası kesilmez', () {
+    final uzun = [const LatLng(41.0, 29.0), const LatLng(41.2, 29.0)];
+    final o = yoluOrnekle(uzun);
+    expect(o.length, lessThanOrEqualTo(100));
+    expect(o.last, uzun.last);
+  });
 }

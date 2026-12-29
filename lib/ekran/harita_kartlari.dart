@@ -148,10 +148,14 @@ class _RotaKarti extends StatelessWidget {
     this.yolNotu,
     this.aydinlatma,
     this.rotamiGonder,
+    this.kapaliUyari,
   });
 
   /// Akşam ve gece: yolun aydınlatma özeti; gündüz ya da bilinmiyorsa boş.
   final String? aydinlatma;
+
+  /// Hedef şu an ziyarete kapalıysa nedeniyle birlikte uyarı.
+  final String? kapaliUyari;
 
   /// Hedefi ve tahmini varış saatini birine gönderir.
   final VoidCallback? rotamiGonder;
@@ -254,6 +258,31 @@ class _RotaKarti extends StatelessWidget {
                       key: const ValueKey('rota-bilgi'),
                       style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
+                    if (kapaliUyari != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.lock_outline,
+                              size: 16,
+                              color: MolaRenk.uyari,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                kapaliUyari!,
+                                key: const ValueKey('rota-kapali-uyari'),
+                                style: TextStyle(
+                                  color: MolaRenk.uyari,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     if (y?.basamaksizDogrulanamadi ?? false)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
@@ -453,6 +482,8 @@ class _RotaKarti extends StatelessWidget {
                           'Bu yol ${ulasim.kisa} için uzun. Daha hızlı:',
                           'This is a long way. Faster:',
                         )
+                      : uzaklik == null
+                      ? ceviri.baskaYolla
                       : ceviri.uzunYolIcin,
                   key: const ValueKey('uzun-yol'),
                   style: TextStyle(

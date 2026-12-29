@@ -108,7 +108,12 @@ class PinGorunumu {
 
   /// Mantıksal boyut (dp); resim [olcek] katı piksel olarak çizilir.
   Size get boyut => switch (tur) {
-    PinTuru.mekan => _fotoluMu ? const Size(80, 80) : const Size(64, 64),
+    // Seçili pin büyür: tuval de büyür ki ışıltı, alt uç ve sayı rozeti
+    // kenardan kesilmesin.
+    PinTuru.mekan =>
+      _fotoluMu
+          ? (secili ? const Size(96, 96) : const Size(80, 80))
+          : (secili ? const Size(76, 76) : const Size(64, 64)),
     PinTuru.konum => const Size(48, 48),
     PinTuru.igne => const Size(44, 44),
     PinTuru.hizmet => _yalinMi ? const Size(26, 26) : const Size(36, 36),
@@ -272,8 +277,9 @@ class PinGorunumu {
 
   void _mekanCiz(Canvas c) {
     final fotolu = _fotoluMu;
-    final o = Offset(boyut.width / 2, boyut.height - (fotolu ? 33 : 26));
     final dis = fotolu ? (secili ? 30.0 : 26.0) : (secili ? 23.0 : 19.0);
+    // Alt uç (dis + 7) tuvalin tam altına değer; resim alttan bağlanır.
+    final o = Offset(boyut.width / 2, boyut.height - dis - 7);
     // Işıltı
     c.drawCircle(
       o,

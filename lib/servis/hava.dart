@@ -521,6 +521,8 @@ String anlikOzet(AnlikDurum d) {
     Uygunluk.sinirli => ceviri.kesifSinirliIceridekiYerlerDahaRahat,
     Uygunluk.kotu => ceviri.disariCikmamakSanaIyiGelecektir,
   };
-  if (d.nedenler.isEmpty) return '$kesif.';
+  // Keşif iyiyken kalan nedenler yalnız bisikleti ilgilendirir (ör.
+  // rüzgâr): "Keşif için iyi (rüzgâr 30 km/sa)" çelişkili okunurdu.
+  if (d.nedenler.isEmpty || d.kesif == Uygunluk.iyi) return '$kesif.';
   return '$kesif (${d.nedenler.join(', ')}).';
 }

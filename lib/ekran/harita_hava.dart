@@ -19,8 +19,14 @@ extension _HaritaHavasi on _HaritaEkraniState {
         metreArasi(_havaYeri!, yer) > 5000;
     if (eski && !_havaAraniyor) {
       _havaAraniyor = true;
-      final t = await servis.tahmin(yer);
-      _havaAraniyor = false;
+      List<HavaSaati>? t;
+      try {
+        t = await servis.tahmin(yer);
+      } catch (_) {
+        t = null;
+      } finally {
+        _havaAraniyor = false;
+      }
       if (!mounted) return;
       if (t != null && t.isNotEmpty) {
         _yenile(() {

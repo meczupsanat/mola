@@ -3205,4 +3205,7 @@ class MetinlerTr extends Metinler {
   @override
   String get buSurumSunucuyaBagliDegil =>
       'Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.';
+
+  @override
+  String get baskaYolla => 'Başka yolla:';
 }

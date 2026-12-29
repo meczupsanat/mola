@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:latlong2/latlong.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Keşfettikçe açılan harita: kullanıcının yürüdüğü yerler.
@@ -33,15 +36,33 @@ class KesifIzi {
   /// Kaydedilmiş keşifleri yükler.
   Future<void> yukle() async {
     if (_yuklendi) return;
-    final okunan = await _depo.oku();
+    final simdiden = _kareler.isNotEmpty;
+    List<String> okunan;
+    try {
+      okunan = await _depo.oku();
+    } catch (_) {
+      okunan = const [];
+    }
+    // Yükleme sürerken gelen konumlar eski keşiflerin üstüne eklenir.
+    final once = {..._kareler};
+    _kareler.clear();
     for (final s in okunan) {
       final p = s.split(':');
       if (p.length != 2) continue;
       final a = int.tryParse(p[0]), b = int.tryParse(p[1]);
       if (a != null && b != null) _kareler.add((a, b));
     }
+    _kareler.addAll(once);
     _yuklendi = true;
     _sisOnbellek = null;
+    if (simdiden) _yazmayiZamanla();
+  }
+
+  void _yazmayiZamanla() {
+    _yazmaZamanlayici?.cancel();
+    // Yürürken diske seyrek yazılır; uygulama arka plana geçerken de
+    // ayrıca kaydedilir.
+    _yazmaZamanlayici = Timer(const Duration(seconds: 30), kaydet);
   }
 
   static (int, int) kare(LatLng k) =>
@@ -63,14 +84,19 @@ class KesifIzi {
       _kareler.remove(_kareler.first);
     }
     _sisOnbellek = null;
-    _yazmaZamanlayici?.cancel();
-    _yazmaZamanlayici = Timer(const Duration(seconds: 5), kaydet);
+    _yazmayiZamanla();
     return true;
   }
 
   Future<void> kaydet() async {
     _yazmaZamanlayici?.cancel();
-    await _depo.yaz([for (final (a, b) in _kareler) '$a:$b']);
+    // Yükleme bitmeden yazılırsa eski keşifler silinirdi.
+    if (!_yuklendi) return;
+    try {
+      await _depo.yaz([for (final (a, b) in _kareler) '$a:$b']);
+    } catch (_) {
+      // Yazılamazsa bir sonraki kayıtta yeniden denenir.
+    }
   }
 
   /// Keşfedilmemiş her yeri örten sis: bütün dünya, keşfedilen bölgeler
@@ -82,17 +108,74 @@ class KesifIzi {
     final halkalar = kesifSinirlari(_kareler);
     String halka(List<(int, int)> h) =>
         '[${[for (final (a, b) in h) '[${_boylam(b)},${_enlem(a)}]'].join(',')}]';
-    // Mapbox halkaları dönüş yönüne göre ayırır: dünya halkası saat
-    // yönünün tersine; keşif sınırları ters çevrilince keşfedilen yerler
-    // saat yönünde (delik), içlerindeki adacıklar saat yönünün tersine
-    // (yeni sis parçası) olur.
-    final parcalar = <String>[
-      '[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]]',
-      for (final h in halkalar) halka(h.reversed.toList()),
+    // GeoJSON kuralı (RFC 7946): her çokgenin dışı saat yönünün tersine,
+    // delikleri saat yönünde. Keşif sınırlarında keşfedilen bölgenin dışı
+    // saat yönünün tersine (artı alan), içindeki keşfedilmemiş adacıklar
+    // saat yönünde (eksi alan) döner.
+    final disSinirlar = [
+      for (final h in halkalar)
+        if (halkaAlani(h) > 0) h,
+    ];
+    final adaciklar = [
+      for (final h in halkalar)
+        if (halkaAlani(h) < 0) h,
+    ];
+    // Her keşif bölgesi, onu içine alan en küçük adacığın deliğidir; hiçbir
+    // adacığın içinde değilse dünya sisinin deliğidir.
+    final delikler = <int, List<List<(int, int)>>>{};
+    for (final d in disSinirlar) {
+      final nokta = _icNokta(d);
+      int? ev;
+      var evAlani = double.infinity;
+      for (final (i, a) in adaciklar.indexed) {
+        final alan = -halkaAlani(a);
+        if (alan < evAlani && _icinde(nokta, a)) {
+          ev = i;
+          evAlani = alan;
+        }
+      }
+      delikler.putIfAbsent(ev ?? -1, () => []).add(d);
+    }
+    final cokgenler = <String>[
+      [
+        '[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]]',
+        for (final d in delikler[-1] ?? const <List<(int, int)>>[])
+          halka(d.reversed.toList()),
+      ].join(','),
+      for (final (i, a) in adaciklar.indexed)
+        [
+          halka(a.reversed.toList()),
+          for (final d in delikler[i] ?? const <List<(int, int)>>[])
+            halka(d.reversed.toList()),
+        ].join(','),
     ];
     return '{"type":"FeatureCollection","features":[{"type":"Feature",'
-        '"properties":{},"geometry":{"type":"Polygon","coordinates":'
-        '[${parcalar.join(',')}]}}]}';
+        '"properties":{},"geometry":{"type":"MultiPolygon","coordinates":'
+        '[${[for (final c in cokgenler) '[$c]'].join(',')}]}}]}';
+  }
+
+  /// Halkanın ilk kenarının solundaki ilk karenin ortası: keşfedilen
+  /// bölgenin içinde, hiçbir sınırın üstünde olmayan bir nokta.
+  static (double, double) _icNokta(List<(int, int)> h) {
+    final (a0, b0) = h[0];
+    final (a1, b1) = h[1];
+    final de = (a1 - a0).sign, db = (b1 - b0).sign;
+    // Boylam x, enlem y; yön (db, de), sol (-de, db).
+    return (a0 + de * 0.5 + db * 0.5, b0 + db * 0.5 - de * 0.5);
+  }
+
+  /// Işın yöntemi: nokta (enlem, boylam sırası) halkanın içinde mi?
+  static bool _icinde((double, double) n, List<(int, int)> h) {
+    final (y, x) = n;
+    var ic = false;
+    for (var i = 0, j = h.length - 1; i < h.length; j = i++) {
+      final (yi, xi) = h[i];
+      final (yj, xj) = h[j];
+      if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) {
+        ic = !ic;
+      }
+    }
+    return ic;
   }
 
   static String _enlem(int a) => (a * enlemAdimi).toStringAsFixed(6);
@@ -200,18 +283,59 @@ abstract class KesifDeposu {
   Future<void> yaz(List<String> kareler);
 }
 
-/// Telefonun kendi hafızası; veri cihazdan çıkmaz.
+/// Telefonun kendi hafızası; veri cihazdan çıkmaz. Kareler uygulamanın
+/// kendi klasöründe küçük bir dosyada durur (eski sürümlerin ayarlardaki
+/// kaydı ilk okumada oraya taşınır); web'de tarayıcının ayarlarında.
 class CihazKesifDeposu implements KesifDeposu {
   static const _anahtar = 'mola.kesif.kareler';
 
-  @override
-  Future<List<String>> oku() async =>
-      (await SharedPreferences.getInstance()).getStringList(_anahtar) ??
-      const [];
+  Future<File?> _dosya() async {
+    if (kIsWeb) return null;
+    try {
+      final k = await getApplicationSupportDirectory();
+      return File('${k.path}/kesif_kareleri.txt');
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
-  Future<void> yaz(List<String> kareler) async =>
-      (await SharedPreferences.getInstance()).setStringList(_anahtar, kareler);
+  Future<List<String>> oku() async {
+    final t = await SharedPreferences.getInstance();
+    final eski = t.getStringList(_anahtar);
+    final d = await _dosya();
+    if (d == null) return eski ?? const [];
+    if (eski != null) {
+      await _yaz(d, eski);
+      await t.remove(_anahtar);
+      return eski;
+    }
+    if (!await d.exists()) return const [];
+    return (await d.readAsString())
+        .split('\n')
+        .where((s) => s.isNotEmpty)
+        .toList();
+  }
+
+  @override
+  Future<void> yaz(List<String> kareler) async {
+    final d = await _dosya();
+    if (d == null) {
+      await (await SharedPreferences.getInstance()).setStringList(
+        _anahtar,
+        kareler,
+      );
+      return;
+    }
+    await _yaz(d, kareler);
+  }
+
+  /// Önce yanına yazılır, sonra yerine konur: yarım dosya kalmaz.
+  static Future<void> _yaz(File d, List<String> kareler) async {
+    final gecici = File('${d.path}.yeni');
+    await gecici.writeAsString(kareler.join('\n'), flush: true);
+    await gecici.rename(d.path);
+  }
 }
 
 /// Testler için bellekte duran depo.

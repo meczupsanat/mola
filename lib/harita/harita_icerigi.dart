@@ -90,7 +90,8 @@ class HaritaIcerigi {
         'properties': <String, Object>{},
         'geometry': {
           'type': 'Polygon',
-          'coordinates': [_halka(c)],
+          // Çember saat yönünde çizilir; GeoJSON dış halkayı tersine ister.
+          'coordinates': [_halka(c).reversed.toList()],
         },
       },
     ]);
@@ -114,7 +115,8 @@ class HaritaIcerigi {
               [-180, 85],
               [-180, -85],
             ],
-            _halka(c).reversed.toList(),
+            // Delik saat yönünde.
+            _halka(c),
           ],
         },
       },

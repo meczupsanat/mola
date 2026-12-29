@@ -3191,4 +3191,7 @@ class MetinlerAr extends Metinler {
   @override
   String get buSurumSunucuyaBagliDegil =>
       'هذه النسخة غير متصلة بخادم؛ تبقى بياناتك على هذا الهاتف فقط وتُحذف عند حذف التطبيق.';
+
+  @override
+  String get baskaYolla => 'طرق أخرى:';
 }

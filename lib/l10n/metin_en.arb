@@ -866,5 +866,6 @@
   "hemenKalktin": "Quick start",
   "kesif0": "Explored: {p0}",
   "damgaSeti0": "Stamp set: {p0}",
-  "buSurumSunucuyaBagliDegil": "This version is not connected to a server; your data stays only on this phone and is deleted when you delete the app."
+  "buSurumSunucuyaBagliDegil": "This version is not connected to a server; your data stays only on this phone and is deleted when you delete the app.",
+  "baskaYolla": "Other ways:"
 }

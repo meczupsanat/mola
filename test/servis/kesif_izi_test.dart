@@ -64,12 +64,76 @@ void main() {
     await iz.yukle();
     iz.konum(const LatLng(41.0082, 28.9784));
     final g = jsonDecode(iz.sisGeoJson()) as Map;
-    final halkalar =
-        (g['features'] as List).single['geometry']['coordinates'] as List;
+    final geo = (g['features'] as List).single['geometry'] as Map;
+    expect(geo['type'], 'MultiPolygon');
+    final halkalar = (geo['coordinates'] as List).single as List;
     expect(halkalar, hasLength(2));
     // Delik ~90 m genişliğinde, Sultanahmet'in çevresinde.
     final delik = (halkalar[1] as List).cast<List>();
     final enlemler = delik.map((p) => p[1] as num);
     expect(enlemler.reduce((a, b) => a < b ? a : b), closeTo(41.007, 0.002));
+  });
+
+  test(
+    'keşfedilen halkanın içinde kalan yer ayrı bir sis parçası olur',
+    () async {
+      final iz = KesifIzi();
+      await iz.yukle();
+      final (s0, t0) = KesifIzi.kare(const LatLng(41.0, 29.0));
+      LatLng orta(int s, int t) => LatLng(
+        (s0 + s + 0.5) * KesifIzi.enlemAdimi,
+        (t0 + t + 0.5) * KesifIzi.boylamAdimi,
+      );
+      // Bir adanın çevresinde tur: ortadaki 3x3 kare keşfedilmemiş kalır.
+      for (final (s, t) in [
+        (0, 0),
+        (0, 3),
+        (0, 6),
+        (3, 6),
+        (6, 6),
+        (6, 3),
+        (6, 0),
+        (3, 0),
+      ]) {
+        iz.konum(orta(s, t));
+      }
+      expect(iz.kesfedildiMi(orta(3, 3)), isFalse);
+      final g = jsonDecode(iz.sisGeoJson()) as Map;
+      final cokgenler =
+          (g['features'] as List).single['geometry']['coordinates'] as List;
+      // Dünya (bir delikli) ve ortadaki ada.
+      expect(cokgenler, hasLength(2));
+      expect((cokgenler[0] as List), hasLength(2));
+      expect((cokgenler[1] as List), hasLength(1));
+      // Her çokgenin dışı saat yönünün tersine, delikleri saat yönünde.
+      double alan(List h) {
+        var t = 0.0;
+        for (var i = 0; i < h.length - 1; i++) {
+          final p = h[i] as List, q = h[i + 1] as List;
+          t += (p[0] as num) * (q[1] as num) - (q[0] as num) * (p[1] as num);
+        }
+        return t;
+      }
+
+      for (final c in cokgenler.cast<List>()) {
+        expect(alan(c.first as List), greaterThan(0));
+        for (final d in c.skip(1)) {
+          expect(alan(d as List), lessThan(0));
+        }
+      }
+    },
+  );
+
+  test('yükleme bitmeden gelen konum eski keşifleri silmez', () async {
+    final depo = BellekKesifDeposu()..veri = ['10:10', '10:11'];
+    final iz = KesifIzi(depo: depo);
+    iz.konum(const LatLng(37.0662, 37.3833));
+    await iz.kaydet();
+    // Yükleme bitmeden kayıt yapılmaz.
+    expect(depo.veri, ['10:10', '10:11']);
+    await iz.yukle();
+    expect(iz.kareSayisi, 11);
+    await iz.kaydet();
+    expect(depo.veri, hasLength(11));
   });
 }

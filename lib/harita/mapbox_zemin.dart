@@ -138,10 +138,23 @@ class MapboxKamera {
         zoom: mapboxYakinligi(18),
         pitch: 60,
         bearing: yon,
-        padding: mb.MbxEdgeInsets(top: 320, left: 0, bottom: 0, right: 0),
+        // Konum noktası ekranın alt kısmında kalır; boşluk ekranın
+        // yüksekliğine göre (yatay ve küçük ekranda dışarı düşmesin).
+        padding: mb.MbxEdgeInsets(
+          top: _takipBoslugu(),
+          left: 0,
+          bottom: 0,
+          right: 0,
+        ),
       ),
       _sure(900),
     );
+  }
+
+  static double _takipBoslugu() {
+    final gorunum = WidgetsBinding.instance.platformDispatcher.views.first;
+    final yukseklik = gorunum.physicalSize.height / gorunum.devicePixelRatio;
+    return (yukseklik * 0.4).clamp(0, 320).toDouble();
   }
 
   /// Tarif bitince kamera kuzeye döner ve boşluk kalkar.
@@ -224,7 +237,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final h = _harita;
     if (h == null || !_molaStili) return;
     _stilHazir = false;
-    unawaited(_stiliYukle(h));
+    unawaited(_stiliDegistir(h));
   }
 
   void _isigiGuncelleIstegi() => unawaited(_isigiGuncelle());
@@ -235,10 +248,19 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final h = _harita;
     if (h == null || _gorunum.molaMi == _molaStili) return;
     _stilHazir = false;
-    unawaited(_stiliYukle(h));
+    unawaited(_stiliDegistir(h));
   }
 
-  Future<void> _stiliYukle(mb.MapboxMap h) async {
+  /// Yeni stil yüklenemezse eski stil yerinde kalır; içerik ona çizilmeye
+  /// devam eder.
+  Future<void> _stiliDegistir(mb.MapboxMap h) async {
+    if (!await _stiliYukle(h) && mounted) {
+      _stilHazir = true;
+      await _icerigiGuncelle();
+    }
+  }
+
+  Future<bool> _stiliYukle(mb.MapboxMap h) async {
     try {
       if (_gorunum.molaMi) {
         final yer = widget.kamera.merkez ?? widget.baslangic;
@@ -249,8 +271,10 @@ class _MapboxZeminState extends State<MapboxZemin> {
       } else {
         await h.setStyleURI(mb.MapboxStyles.STANDARD);
       }
+      return true;
     } catch (_) {
       // Stil yüklenemezse eski görünüm kalır.
+      return false;
     }
   }
 
@@ -368,8 +392,9 @@ class _MapboxZeminState extends State<MapboxZemin> {
     } catch (_) {}
     if (_gorunum.molaMi != _molaStili) {
       // Seçilen görünüm henüz yüklenmedi (ör. Standard önce açıldı).
-      await _stiliYukle(h);
-      return;
+      // Yüklenemezse eldeki stil kurulur.
+      if (await _stiliYukle(h)) return;
+      _molaStili = !_gorunum.molaMi;
     }
     // Ekran kapandıysa zamanlayıcı ve katman kurulmaz.
     if (!mounted) return;
@@ -689,7 +714,23 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'slot': 'top',
       'layout': {
         'icon-image': ['get', 'gorsel'],
-        'icon-anchor': 'bottom',
+        // Yer pinleri alt uçlarıyla yere basar; tuvalet, şarj ve ulaşım
+        // simgeleri ise noktanın tam üstüne ortalanır.
+        'icon-anchor': [
+          'case',
+          [
+            '==',
+            [
+              'slice',
+              ['get', 'id'],
+              0,
+              7,
+            ],
+            'hizmet:',
+          ],
+          'center',
+          'bottom',
+        ],
         'icon-allow-overlap': true,
         // Pinler her zaman görünür; haritanın kendi yazılarından yalnız
         // pinin ya da grup adının altında kalanlar gizlenir, gerisi kalır.

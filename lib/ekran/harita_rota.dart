@@ -173,8 +173,17 @@ extension _HaritaRotasi on _HaritaEkraniState {
     FocusScope.of(context).unfocus();
     _arama.clear();
     _aramaKontrol.sonuclariKapat();
+    // Başka şehirdeki bir yer seçildiyse o şehre geçilir; pinler ve şehir
+    // hapı onu gösterir, panel kapanınca boş harita kalmaz.
+    final sehir = bolgeBul(_bolgeler, m.konum);
     _tasi(m.konum, 17);
-    _yenile(() => _yakinlik = 17);
+    _yenile(() {
+      _yakinlik = 17;
+      if (sehir != null && sehir.id != _gecerliSehir.id) {
+        _gozAtilan = sehir;
+        _elleNokta = null;
+      }
+    });
     final metre = _merkez == null ? -1.0 : metreArasi(_merkez!, m.konum);
     await _pineDokunuldu(YakinMekan(m, metre));
   }

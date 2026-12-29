@@ -48,6 +48,9 @@ class YokusOzeti {
 /// önerilen üst sınır yaklaşık %8; yürürken de bu eğim yorar.
 const double dikEgim = 8;
 
+/// Eğimin ölçüldüğü en kısa yatay uzunluk (metre).
+const double egimPenceresi = 30;
+
 /// Yolu yaklaşık eşit aralıklı noktalara böler; servise bir seferde en çok
 /// [enFazla] nokta gider.
 List<LatLng> yoluOrnekle(
@@ -82,7 +85,10 @@ List<LatLng> yoluOrnekle(
     kalan -= d;
   }
   if (sonuc.last != noktalar.last) sonuc.add(noktalar.last);
-  return sonuc.length > enFazla ? sonuc.sublist(0, enFazla) : sonuc;
+  // Fazla nokta çıkarsa varış noktası kesilmez; sondan önceki atılır.
+  return sonuc.length > enFazla
+      ? [...sonuc.sublist(0, enFazla - 1), noktalar.last]
+      : sonuc;
 }
 
 /// Servisten boş gelen yükseklikleri komşu değerle doldurur; tek bir boş
@@ -107,6 +113,8 @@ YokusOzeti yokusOzeti(List<LatLng> noktalar, List<double> yukseklikler) {
       : yukseklikler.length;
   // Son çukurdan bu yana yükselme 1 metreyi geçince tırmanış sayılır.
   var dip = n > 0 ? yukseklikler[0] : 0.0;
+  final birikim = <double>[0];
+  final yukseklik = <double>[if (n > 0) yukseklikler[0]];
   for (var i = 1; i < n; i++) {
     final y = yukseklikler[i];
     if (y < dip) {
@@ -115,10 +123,19 @@ YokusOzeti yokusOzeti(List<LatLng> noktalar, List<double> yukseklikler) {
       tirmanis += y - dip;
       dip = y;
     }
-    final fark = yukseklikler[i] - yukseklikler[i - 1];
     final yatay = metreArasi(noktalar[i - 1], noktalar[i]);
     if (yatay < 1) continue;
-    final egim = fark / yatay * 100;
+    birikim.add(birikim.last + yatay);
+    yukseklik.add(y);
+    // Eğim en az 30 metrelik pencerede ölçülür: kısa bir parçadaki
+    // yükseklik verisi oynaması dik yokuş sanılmasın.
+    var j = birikim.length - 2;
+    while (j > 0 && birikim.last - birikim[j] < egimPenceresi) {
+      j--;
+    }
+    final pencere = birikim.last - birikim[j];
+    if (pencere < egimPenceresi) continue;
+    final egim = (y - yukseklik[j]) / pencere * 100;
     if (egim >= dikEgim) {
       dik += yatay;
       if (egim > enDik) enDik = egim;

@@ -5309,6 +5309,12 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.'**
   String get buSurumSunucuyaBagliDegil;
+
+  /// No description provided for @baskaYolla.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka yolla:'**
+  String get baskaYolla;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

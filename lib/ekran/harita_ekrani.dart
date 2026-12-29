@@ -1021,6 +1021,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   /// Rotam'a başla: duraklar sırayla; ilk durağa yol tarifi açılır.
+  /// Rota bir MOLA yerine gidiyorsa ve yer şu an kapalıysa uyarı satırı.
+  String? _kapaliUyarisi(RotaHedefi r) {
+    final m = r.mekanId == null ? null : _mekanBul(r.mekanId!);
+    if (m == null || !m.kapali) return null;
+    final neden = m.kapaliNedeniYazisi;
+    return neden == null
+        ? ceviri.suAnZiyareteKapali
+        : '${ceviri.suAnZiyareteKapali}: $neden';
+  }
+
   void _rotamaBasla() {
     final duraklar = [
       for (final id in widget.listelerim.rotam)
@@ -1029,7 +1039,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     ];
     if (duraklar.isEmpty) return;
     _rotam.basla([for (final m in duraklar) m.id]);
-    setState(() => _gozAtilan = null);
+    // Rota başka şehirdeyse ve kişi orada değilse o şehre bakılır; kişi
+    // rotanın şehrindeyse kendi çevresine döner.
+    final sehir = bolgeBul(_bolgeler, duraklar.first.konum);
+    final burada = bolgeBul(_bolgeler, _konum);
+    setState(
+      () => _gozAtilan = sehir != null && sehir.id != burada?.id ? sehir : null,
+    );
     _rotayaBasla(_hedefi(duraklar.first));
   }
 
@@ -2442,6 +2458,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           : null,
                       aydinlatma: _aydinlatmaYazisi(rotaCizgisi),
                       rotamiGonder: () => _rotamiGonder(rota),
+                      kapaliUyari: _kapaliUyarisi(rota),
                       yolNotu:
                           _rota.yol != null &&
                               _rota.ulasim == UlasimTuru.yuruyus
