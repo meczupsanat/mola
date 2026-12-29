@@ -74,10 +74,10 @@ jobs:
           if [ -n "$ORS_KEY" ]; then
             dosya=$(mktemp)
             printf 'ORS_KEY=%s\n' "$ORS_KEY" > "$dosya"
-            supabase secrets set --env-file "$dosya" --project-ref "$SUPABASE_PROJECT_ID" > /dev/null
+            supabase secrets set --env-file "$dosya" --project-ref "$SUPABASE_PROJECT_ID" --yes > /dev/null
             rm -f "$dosya"
           else
             echo "::notice::ORS_KEY yok; basamaksız yol ve yol zemini çalışmaz."
           fi
-          supabase functions deploy yol --project-ref "$SUPABASE_PROJECT_ID"
+          supabase functions deploy yol --project-ref "$SUPABASE_PROJECT_ID" --yes
           echo "Yol geçidi kuruldu."
