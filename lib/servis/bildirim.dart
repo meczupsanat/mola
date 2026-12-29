@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,11 +14,17 @@ import '../dil.dart';
 /// telefona yazılır; uygulama onu bir dakika içinde okur.
 @pragma('vm:entry-point')
 Future<void> bildirimArkaPlanYaniti(NotificationResponse yanit) async {
+  // Arka plan işinde eklentiler ancak böyle kurulunca çalışır.
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
   final yuk = yanit.actionId;
-  if (yuk == null) return;
+  if (yuk == null || yuk.isEmpty) return;
   final bitis = susmaBitisi(yuk, DateTime.now());
   if (bitis == null) return;
   await CihazSusmaDeposu().yaz(bitis);
+  // Uygulama açıksa haberi hemen alır; telefondaki kaydı yeniden okumaz.
+  IsolateNameServer.lookupPortByName(susmaKapisi)
+      ?.send(bitis.toIso8601String());
 }
 
 /// Uygulama arka plandayken "yanındasın" bildirimini gösteren servis.
@@ -155,13 +164,15 @@ class CihazBildirimci implements Bildirimci {
     try {
       await _eklenti.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_mola'),
           iOS: DarwinInitializationSettings(),
         ),
         onDidReceiveNotificationResponse: (yanit) {
           // Düğmeye basıldıysa düğmenin yükü, bildirime dokunulduysa
           // bildirimin yükü gelir.
-          final id = yanit.actionId ?? yanit.payload;
+          // Düğmesiz dokunuşta düğme yükü boş gelebilir.
+          final dugme = yanit.actionId;
+          final id = dugme != null && dugme.isNotEmpty ? dugme : yanit.payload;
           if (id != null && id.isNotEmpty) dokunuldu(id);
         },
         onDidReceiveBackgroundNotificationResponse: bildirimArkaPlanYaniti,
@@ -172,6 +183,14 @@ class CihazBildirimci implements Bildirimci {
           >()
           ?.requestNotificationsPermission();
       _hazir = true;
+      // Uygulama kapalıyken bildirime basıldıysa açılınca o yer gelir.
+      final acilis = await _eklenti.getNotificationAppLaunchDetails();
+      final r = acilis?.notificationResponse;
+      if (acilis?.didNotificationLaunchApp == true && r != null) {
+        final dugme = r.actionId;
+        final id = dugme != null && dugme.isNotEmpty ? dugme : r.payload;
+        if (id != null && id.isNotEmpty) dokunuldu(id);
+      }
     } catch (_) {
       // Bildirim yoksa uygulama yine çalışır; yalnız arka plan haberi gelmez.
     }

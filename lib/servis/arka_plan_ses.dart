@@ -83,7 +83,7 @@ Future<void> arkaPlanSesiKur() async {
         // Duraklatınca da bildirim kalır; sürdürmek için yeniden ön plana
         // geçmek Android 12'den beri her zaman izinli değil.
         androidStopForegroundOnPause: false,
-        androidNotificationIcon: 'mipmap/ic_launcher',
+        androidNotificationIcon: 'drawable/ic_stat_mola',
       ),
     );
   } catch (_) {

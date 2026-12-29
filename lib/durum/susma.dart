@@ -1,4 +1,10 @@
+import 'dart:isolate';
+import 'dart:ui';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// Bildirimin arka plan işinin susma bitişini açık uygulamaya ilettiği kapı.
+const susmaKapisi = 'mola.susma';
 
 /// Öneri bildirimindeki "1 saat sus" düğmesinin yükü.
 const susBirSaatYuku = 'sus-1-saat';
@@ -12,13 +18,41 @@ bool geceMi(DateTime t) => t.hour < 8 || t.hour >= 22;
 /// Kullanıcının hareketsizlik haberlerini bir süre susturması.
 ///
 /// Bildirim düğmesine uygulama arka plandayken de basılabildiği için bitiş
-/// zamanı telefonda saklanır; uygulama her dakika ve öne gelince yeniden
-/// okur.
+/// zamanı telefonda saklanır. Uygulama açıksa arka plan işi haberi
+/// [susmaKapisi] üzerinden hemen yollar; uygulama yeniden açılınca kayıt
+/// okunur.
 class Susma {
   Susma({this.depo});
 
   final SusmaDeposu? depo;
   DateTime? _bitis;
+  ReceivePort? _kapi;
+
+  /// Arka plan işinin haberini dinlemeye başlar.
+  void dinle() {
+    if (_kapi != null) return;
+    final k = ReceivePort();
+    IsolateNameServer.removePortNameMapping(susmaKapisi);
+    if (!IsolateNameServer.registerPortWithName(k.sendPort, susmaKapisi)) {
+      k.close();
+      return;
+    }
+    _kapi = k;
+    k.listen((m) {
+      final b = m is String ? DateTime.tryParse(m) : null;
+      if (b != null && (_bitis == null || b.isAfter(_bitis!))) {
+        _bitis = b;
+        // Bu işin kendi kaydı da güncel kalsın.
+        depo?.yaz(b);
+      }
+    });
+  }
+
+  void birak() {
+    _kapi?.close();
+    _kapi = null;
+    IsolateNameServer.removePortNameMapping(susmaKapisi);
+  }
 
   DateTime? get bitis => _bitis;
 
@@ -62,7 +96,6 @@ class CihazSusmaDeposu implements SusmaDeposu {
   Future<DateTime?> oku() async {
     try {
       final t = await SharedPreferences.getInstance();
-      await t.reload();
       final v = t.getString(anahtar);
       return v == null ? null : DateTime.tryParse(v);
     } catch (_) {

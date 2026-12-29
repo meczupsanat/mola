@@ -20,6 +20,8 @@ void main() {
       'Open',
       'Meteo',
       'GitHub',
+      'Wikimedia',
+      'Commons',
       'meczup',
       'destek',
       'Müslüm',

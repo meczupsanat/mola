@@ -164,6 +164,7 @@ LocationSettings konumAyarlari({bool tasarruf = false}) {
         // bitirir; konum gelince sistem uygulamayı zaten uyandırır.
         enableWakeLock: false,
         setOngoing: true,
+        notificationIcon: AndroidResource(name: 'ic_stat_mola'),
       ),
     );
   }

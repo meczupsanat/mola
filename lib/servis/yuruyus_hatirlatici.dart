@@ -54,6 +54,7 @@ class YuruyusHatirlatici {
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
             category: AndroidNotificationCategory.reminder,
+            icon: 'ic_stat_mola',
           ),
           iOS: DarwinNotificationDetails(),
         ),

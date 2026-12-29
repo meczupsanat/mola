@@ -4965,7 +4965,7 @@ abstract class Metinler {
   /// No description provided for @konumunTelefondaIslenir.
   ///
   /// In tr, this message translates to:
-  /// **'Konumun telefonda işlenir'**
+  /// **'Konumun MOLA\'da saklanmaz'**
   String get konumunTelefondaIslenir;
 
   /// No description provided for @haritaGoruntusuInternettenGelir.

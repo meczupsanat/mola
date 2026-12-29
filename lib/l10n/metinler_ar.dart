@@ -2966,7 +2966,7 @@ class MetinlerAr extends Metinler {
       'تعذّر الحذف؛ هل تتحقق من اتصالك بالإنترنت وتحاول مجددًا؟';
 
   @override
-  String get konumunTelefondaIslenir => 'يُعالَج موقعك على الهاتف';
+  String get konumunTelefondaIslenir => 'لا يحتفظ MOLA بموقعك';
 
   @override
   String get haritaGoruntusuInternettenGelir => 'صور الخريطة تأتي من الإنترنت';

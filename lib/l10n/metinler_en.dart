@@ -2988,8 +2988,7 @@ class MetinlerEn extends Metinler {
       'It could not be deleted; could you check your internet and try again?';
 
   @override
-  String get konumunTelefondaIslenir =>
-      'Your location is worked out on the phone';
+  String get konumunTelefondaIslenir => 'Your location is not stored by MOLA';
 
   @override
   String get haritaGoruntusuInternettenGelir =>

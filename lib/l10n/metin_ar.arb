@@ -809,7 +809,7 @@
   "sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin": "تُحذف نقاطك على الخادم والأماكن التي زرتها وتقييماتك وأصواتك وبلاغاتك وصور بلاغاتك؛ ويُغلق حسابك المجهول. وتُصفَّر أيضًا نقاطك وإجابات الاستراحة على الهاتف. لا يمكن التراجع عن ذلك.\n\nمفضلاتك وقوائمك واختياراتك في حساسياتي ووزنك محفوظة على هذا الهاتف فقط؛ وتبقى كما هي.",
   "kaydinSilindiYenidenKullanirsanYeniBir": "حُذف سجلك. إذا استخدمت التطبيق مجددًا يُفتح حساب مجهول جديد.",
   "silinemediInternetiniKontrolEdipYenidenDener": "تعذّر الحذف؛ هل تتحقق من اتصالك بالإنترنت وتحاول مجددًا؟",
-  "konumunTelefondaIslenir": "يُعالَج موقعك على الهاتف",
+  "konumunTelefondaIslenir": "لا يحتفظ MOLA بموقعك",
   "haritaGoruntusuInternettenGelir": "صور الخريطة تأتي من الإنترنت",
   "haritaParcalariHaritaServisindenIndirilirBu": "تُنزَّل أجزاء الخريطة من خدمة الخرائط. لذلك قد ترى الخدمة المنطقة التي تنظر إليها؛ لكنها لا تعرف من أنت.",
   "aramaVeYolTarifi": "البحث والاتجاهات",

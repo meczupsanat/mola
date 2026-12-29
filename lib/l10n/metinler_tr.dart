@@ -2979,7 +2979,7 @@ class MetinlerTr extends Metinler {
       'Silinemedi; internetini kontrol edip yeniden dener misin?';
 
   @override
-  String get konumunTelefondaIslenir => 'Konumun telefonda işlenir';
+  String get konumunTelefondaIslenir => 'Konumun MOLA\'da saklanmaz';
 
   @override
   String get haritaGoruntusuInternettenGelir =>

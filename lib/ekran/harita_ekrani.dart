@@ -741,9 +741,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     unawaited(puanGidisleriniYenile());
     gosteriProgrami.addListener(_listelerDegisti);
     unawaited(gosteriPrograminiYenile());
+    _susma.dinle();
     _dakika = Timer.periodic(const Duration(minutes: 1), (_) {
-      // Bildirimdeki "sus" düğmesine arka planda basıldıysa okunur.
-      unawaited(_susma.yenile());
       _hareketsizlikKontrol();
       _gunSonuKontrol();
       _tasarrufGuncelle();
@@ -931,6 +930,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // İzin bir kez alındıktan sonra sensör açık kalır: GPS'i uyandırır ve
     // araçta olunduğunu söyler. Çok az pil harcar.
     _sensorAkis ??= algilayici.akis().listen(_sensorDurumu);
+    // Android, arka plandaki uygulamanın konum hizmetini yeniden açmasına
+    // izin vermez; GPS yalnız uygulama öndeyken bekletilir. Arka planda
+    // konum seyrek okunur (tasarruf), sensör yine aracı ve yürümeyi bildirir.
+    if (!_onPlanda) return;
     _konumKontrol.bekle();
   }
 
@@ -1122,9 +1125,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Arka plana geçmeden, uygulama hâlâ görünürken GPS bekletmeden
+    // çıkarılır; sonra Android onu yeniden açtırmaz.
+    if (state == AppLifecycleState.inactive && _konumKontrol.bekliyor) {
+      _uyan();
+    }
     _onPlanda = state == AppLifecycleState.resumed;
     if (!_onPlanda) unawaited(_kesif.kaydet());
-    if (_onPlanda) unawaited(_susma.yenile());
     if (_onPlanda) unawaited(_tesekkurHaberi());
     // Telefonun ayarlarında konum açılıp dönülmüşse yeniden aranır.
     if (_onPlanda && _konum == null && !_konumKontrol.duraklatildi) {
@@ -1268,6 +1275,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   @override
   void dispose() {
+    _susma.birak();
     _bantDonusu?.cancel();
     PinFotolari.ortak.removeListener(_fotoGeldi);
     kureAyari.removeListener(_kureDegisti);

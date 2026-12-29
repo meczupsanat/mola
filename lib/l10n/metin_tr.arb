@@ -2282,7 +2282,7 @@
   "sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin": "Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.",
   "kaydinSilindiYenidenKullanirsanYeniBir": "Kaydın silindi. Yeniden kullanırsan yeni bir adsız hesap açılır.",
   "silinemediInternetiniKontrolEdipYenidenDener": "Silinemedi; internetini kontrol edip yeniden dener misin?",
-  "konumunTelefondaIslenir": "Konumun telefonda işlenir",
+  "konumunTelefondaIslenir": "Konumun MOLA'da saklanmaz",
   "haritaGoruntusuInternettenGelir": "Harita görüntüsü internetten gelir",
   "haritaParcalariHaritaServisindenIndirilirBu": "Harita parçaları harita servisinden indirilir. Bu yüzden servis, ekranda baktığın bölgeyi görebilir; kim olduğunu bilmez.",
   "aramaVeYolTarifi": "Arama ve yol tarifi",

@@ -195,7 +195,7 @@ void main() {
     await menuyuAc(tester);
     await tester.tap(find.byKey(const ValueKey('menu-gizlilik')));
     await tester.pumpAndSettle();
-    expect(find.text('Konumun telefonda işlenir'), findsOneWidget);
+    expect(find.text("Konumun MOLA'da saklanmaz"), findsOneWidget);
     expect(find.text('Harita görüntüsü internetten gelir'), findsOneWidget);
     final kvkk = find.byKey(const ValueKey('gizlilik-kvkk'));
     await tester.scrollUntilVisible(kvkk, 300);

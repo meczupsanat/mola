@@ -809,7 +809,7 @@
   "sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin": "Your points on the server, the places you stopped at, your ratings, votes, reports and report photos are deleted, and your anonymous account is closed. Your points and break answers on the phone are reset too. This cannot be undone.\n\nYour favourites, lists, Sensitivities choices and weight stay only on this phone; they are kept.",
   "kaydinSilindiYenidenKullanirsanYeniBir": "Your record was deleted. If you use MOLA again, a new anonymous account is opened.",
   "silinemediInternetiniKontrolEdipYenidenDener": "It could not be deleted; could you check your internet and try again?",
-  "konumunTelefondaIslenir": "Your location is worked out on the phone",
+  "konumunTelefondaIslenir": "Your location is not stored by MOLA",
   "haritaGoruntusuInternettenGelir": "Map images come from the internet",
   "haritaParcalariHaritaServisindenIndirilirBu": "Map tiles are downloaded from the map service. So the service can see the area you are looking at; it does not know who you are.",
   "aramaVeYolTarifi": "Search and directions",

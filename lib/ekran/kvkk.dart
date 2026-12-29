@@ -225,6 +225,8 @@ class KvkkEkrani extends StatelessWidget {
             'yuvarlanmış konum; yokuş bilgisi için rota üzerindeki noktalar.\n'
             '• GitHub (ABD): tiyatro programı dosyası indirilirken teknik '
             'bağlantı bilgisi.\n'
+            '• Wikimedia Commons ve Vikiveri (ABD): yer fotoğrafları ve '
+            'bilgileri indirilirken teknik bağlantı bilgisi.\n'
             'Bu sağlayıcıların bir kısmı yurt dışındadır; veriler bu nedenle '
             'KVKK\'nın 9. maddesine uygun olarak yurt dışına aktarılabilir. '
             'Kanunen yetkili kamu kurumlarının talebi halinde de aktarım '
@@ -245,11 +247,13 @@ class KvkkEkrani extends StatelessWidget {
             'weather; points along the route for slope information.\n'
             '• GitHub (USA): technical connection details when the theatre '
             'programme file is downloaded.\n'
+            '• Wikimedia Commons and Wikidata (USA): technical connection '
+            'details when place photos and details are downloaded.\n'
             'Some of these providers are abroad, so data may be transferred '
             'abroad in line with Article 9 of the KVKK. Data may also be '
             'shared with public authorities when the law requires it. Data is '
             'never shared or sold for marketing or advertising.',
-        'يعمل MOLA لتقديم الخدمة مع مقدّمي الخدمات التاليين، ولا يعالجون البيانات إلا لهذا الغرض:\n• Supabase (الخادم ومستودع الصور؛ خادم في أوروبا): حساب الضيف، والنقاط، والزيارات، والتقييمات، والبلاغات والصور، والمسارات المشاركة، والروايات المحلية والتسجيلات الصوتية، والأغاني؛ وطرفا الطريق عندما تطلب وصف طريق المشي.\n• Mapbox (الولايات المتحدة): المنطقة التي تنظر إليها على الشاشة لصور الخريطة؛ والكلمات التي تكتبها عند البحث.\n• OpenRouteService (هايدلبرغ، ألمانيا): يرسل خادم MOLA إليه طرفي الطريق فقط عندما تطلب وصف طريق المشي، دون حسابك.\n• Open-Meteo: موقع مقرَّب إلى نحو كيلومتر واحد لحالة الطقس؛ ونقاط على المسار لمعلومات المنحدرات.\n• GitHub (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل ملف برنامج المسرح.\nبعض هؤلاء المقدّمين خارج تركيا؛ لذا قد تُنقل البيانات إلى الخارج وفقًا للمادة 9 من قانون KVKK. وقد تُنقل أيضًا عند طلب الجهات العامة المخوّلة قانونًا. لا تُشارَك البيانات مع أحد ولا تُباع للتسويق أو الإعلان.',
+        'يعمل MOLA لتقديم الخدمة مع مقدّمي الخدمات التاليين، ولا يعالجون البيانات إلا لهذا الغرض:\n• Supabase (الخادم ومستودع الصور؛ خادم في أوروبا): حساب الضيف، والنقاط، والزيارات، والتقييمات، والبلاغات والصور، والمسارات المشاركة، والروايات المحلية والتسجيلات الصوتية، والأغاني؛ وطرفا الطريق عندما تطلب وصف طريق المشي.\n• Mapbox (الولايات المتحدة): المنطقة التي تنظر إليها على الشاشة لصور الخريطة؛ والكلمات التي تكتبها عند البحث.\n• OpenRouteService (هايدلبرغ، ألمانيا): يرسل خادم MOLA إليه طرفي الطريق فقط عندما تطلب وصف طريق المشي، دون حسابك.\n• Open-Meteo: موقع مقرَّب إلى نحو كيلومتر واحد لحالة الطقس؛ ونقاط على المسار لمعلومات المنحدرات.\n• GitHub (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل ملف برنامج المسرح.\n• Wikimedia Commons وويكي بيانات (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل صور الأماكن ومعلوماتها.\nبعض هؤلاء المقدّمين خارج تركيا؛ لذا قد تُنقل البيانات إلى الخارج وفقًا للمادة 9 من قانون KVKK. وقد تُنقل أيضًا عند طلب الجهات العامة المخوّلة قانونًا. لا تُشارَك البيانات مع أحد ولا تُباع للتسويق أو الإعلان.',
       ),
     ),
     (
