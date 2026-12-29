@@ -4,6 +4,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'ses_kontrol.dart';
+import 'seslendirici.dart';
 import '../dil.dart';
 
 /// Buluttaki mp3 kaydını indirmeden, akışla çalar.
@@ -103,22 +104,36 @@ class AkisSesKontrol extends SesKontrol {
 /// Durdurulunca okunan cümleden yeniden başlar.
 class CihazSesiKontrol extends SesKontrol {
   CihazSesiKontrol({required String metin}) : super(metin) {
+    // Telefonun ses motoru ve olay bildirimleri tektir; yol tarifi
+    // konuşurken gelen bildirimler bu hikâyeye işlenmez.
     _tts
-      ..setLanguage(ingilizceMi ? 'en-US' : 'tr-TR')
-      ..setSpeechRate(0.45)
-      ..setStartHandler(() => guncelle(durum: SesDurumu.caliyor))
+      ..setStartHandler(() {
+        if (_calan) guncelle(durum: SesDurumu.caliyor);
+      })
       ..setProgressHandler((_, baslangic, _, _) {
-        guncelle(okunanParca: _parcaBul(_basladigiKarakter + baslangic));
+        if (_calan) {
+          guncelle(okunanParca: _parcaBul(_basladigiKarakter + baslangic));
+        }
       })
       ..setCompletionHandler(() {
-        if (!_durduruldu) guncelle(durum: SesDurumu.bitti, okunanParca: 0);
+        if (!_calan) return;
+        _calan = false;
+        if (identical(etkin, this)) etkin = null;
+        guncelle(durum: SesDurumu.bitti, okunanParca: 0);
       })
-      ..setErrorHandler((_) => guncelle(durum: SesDurumu.hata));
+      ..setErrorHandler((_) {
+        if (!_calan) return;
+        _calan = false;
+        guncelle(durum: SesDurumu.hata);
+      });
   }
+
+  /// Şu an okunan hikâye; yol tarifi konuşmadan önce durdurulur.
+  static CihazSesiKontrol? etkin;
 
   final _tts = FlutterTts();
   int _basladigiKarakter = 0;
-  bool _durduruldu = false;
+  bool _calan = false;
 
   String get _tamMetin => parcalar.join(' ');
 
@@ -144,26 +159,36 @@ class CihazSesiKontrol extends SesKontrol {
   Future<void> oynat() async {
     if (parcalar.isEmpty) return;
     if (!await acilisiCal()) return;
-    _durduruldu = false;
+    final onceki = etkin;
+    if (onceki != null && !identical(onceki, this)) await onceki.duraklat();
     final bas = durum == SesDurumu.bitti ? 0 : okunanParca;
     _basladigiKarakter = parcalar
         .take(bas)
         .fold<int>(0, (t, p) => t + p.length + 1);
+    final okunacak = _tamMetin.substring(_basladigiKarakter);
+    _calan = true;
+    etkin = this;
     guncelle(durum: SesDurumu.caliyor, okunanParca: bas);
-    await _tts.speak(_tamMetin.substring(_basladigiKarakter));
+    await _tts.setLanguage(sesDili(okunacak));
+    await _tts.setSpeechRate(0.45);
+    await _tts.speak(okunacak);
   }
 
   @override
   Future<void> duraklat() async {
-    _durduruldu = true;
+    if (!_calan) return;
+    _calan = false;
+    if (identical(etkin, this)) etkin = null;
     await _tts.stop();
     guncelle(durum: SesDurumu.duraklatildi);
   }
 
   @override
   void dispose() {
-    _durduruldu = true;
-    _tts.stop();
+    final caliyordu = _calan;
+    _calan = false;
+    if (identical(etkin, this)) etkin = null;
+    if (caliyordu) _tts.stop();
     super.dispose();
   }
 }
