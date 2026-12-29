@@ -350,6 +350,7 @@ void main() {
           haberGunlugu: BellekHaberGunlugu(),
           karoGoster: false,
           canli: false,
+          saat: () => DateTime(2027, 7, 20, 14),
           karsilama: karsilama,
         ),
       ),

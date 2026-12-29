@@ -123,7 +123,11 @@ void main() {
 
   testWidgets('kale yakınına gelince hikâye bildirimi çıkar ve kendiliğinden '
       'kapanır', (tester) async {
-    await ac(tester, gaziantepMerkez);
+    await ac(
+      tester,
+      gaziantepMerkez,
+      saat: () => DateTime(2027, 7, 20, 14),
+    );
     expect(find.textContaining('Gaziantep Kalesi yanındasın'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 7));

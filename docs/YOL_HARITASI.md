@@ -94,3 +94,10 @@ Sonraya kalanlar:
 
 - APK ve saha testinin zamanı
 - Ses kayıtlarını kimin, nasıl hazırlayacağı
+
+## 29 Aralık 2026 — Derin denetim ve 4 dalga iyileştirme
+
+- ✓ Dalga 1 (`721075d`): Web `SusmaAyari` koruması, `yol` Edge Function CORS/sınır/timeout, aynı gün yürüyüş puanı ve sıfırlama, `PinFotolari` bellek/zamanlayıcı/dispose güvenliği, kategori filtresi hizmet sızıntısı, dönüş dönüş yol tarifi geri atlama düzeltmesi, `SnackBarAction` `persist: false`, `"15 dk"` süre sınırı, ses cümle bölme, gece yarısı `sonGiris`, pasif hareket sensörü kontrolü ve 401 yenileme.
+- ✓ Dalga 2 (`fb367d5`): Supabase Storage RLS ve yükleme kotaları, `iceriklerimi_kaldir()` (KVKK m.11), yönetici kilidi, topluluk puan/şikâyet anti-abuse sertleştirmeleri, `site/r/index.html` publishable key uyumu, `basamaksiz` KVKK m.6 açık rıza onayı ve güncellenmiş KVKK aydınlatma metni (TR/EN/AR).
+- ✓ Dalga 3 (`23a0f03`): 15 hatalı Wikimedia fotoğrafı ve Vikiveri eşleşmesinin temizlenmesi, `ResizeImage` bellek koruması, polis evi kaydının çıkarılması, Mersin Atatürk Evi saat ve `Portakal Mahallesi` düzeltmesi, çok dilli uzak ücretler, `MekanPaneli` tutamaç/`AyinKapagi`/kapalı yerde `Dinle` önceliği, gündüz modu kontrast düzeltmeleri, Arapça RTL `O zaman · Şimdi` kaydırıcısı, EN/AR Türkçe sızıntılar, gece hava ay simgesi ve tek satır ayar düğmeleri.
+- ✓ Dalga 4: Pil dostu `SehrinNabziKuresi` (yalnız canlı notta atım), 38 dp kompakt `AltBant` (`BackdropFilter` kaldırıldı), şehir ölçeğinde `sarj` pin gürültüsünün azaltılması ve `28×28` çerçeveli/gölgeli hizmet rozetleri, ince altın kenarlıklı yumuşatılmış `SnackBar`, tek dokunuşlu `"Kaç dakikam var?"` hapı, `AnlikNotlar` değer odaklı hızlı not çipleri, sade gölgeli Wikimedia künyesi, kapalı yerlerde de ana `"Beni oraya götür"` düğmesi, `GirihDeseni`/tek `MOLA` başlığı/9:16 Hikâye biçimli `HatiraKarti`, kategori renkli mühürler (dinlenenlerde ince altın şeref halkası), fotoğraflı ve çakışmasız sağ üst künyeli `SesliKapsulEkrani` ile satır içi hız düğmesi, tüm alt panellerde tutamaca kadar kesintisiz Girih süslemesi, Cormorant `liningFigures()`, derli toplu 112/KADES kartı ve özet kutucuklu `ZiyaretBilgisi`.

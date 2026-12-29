@@ -454,55 +454,29 @@ class MekanPaneli extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  if (!mekan.kapali) ...[
-                    Expanded(
-                      child: FilledButton.icon(
-                        key: const ValueKey('panel-gotur'),
-                        onPressed: kesfet,
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          minimumSize: const Size(0, 52),
-                        ),
-                        icon: const Icon(Icons.directions_walk, size: 20),
-                        label: Text(
-                          ceviri.beniOrayaGotur,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const ValueKey('panel-gotur'),
+                      onPressed: kesfet,
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        minimumSize: const Size(0, 52),
+                      ),
+                      icon: const Icon(Icons.directions_walk, size: 20),
+                      label: Text(
+                        ceviri.beniOrayaGotur,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    _KucukDugme(
-                      anahtar: const ValueKey('panel-dinle'),
-                      ikon: Icons.headphones,
-                      yazi: ceviri.dinle,
-                      basildi: dinle,
-                    ),
-                  ] else ...[
-                    Expanded(
-                      child: FilledButton.icon(
-                        key: const ValueKey('panel-dinle'),
-                        onPressed: dinle,
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          minimumSize: const Size(0, 52),
-                        ),
-                        icon: const Icon(Icons.headphones, size: 20),
-                        label: Text(
-                          ceviri.dinle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    _KucukDugme(
-                      anahtar: const ValueKey('panel-gotur'),
-                      ikon: Icons.directions_walk,
-                      yazi: ceviri.yol,
-                      basildi: kesfet,
-                    ),
-                  ],
+                  ),
+                  const SizedBox(width: 8),
+                  _KucukDugme(
+                    anahtar: const ValueKey('panel-dinle'),
+                    ikon: Icons.headphones,
+                    yazi: ceviri.dinle,
+                    basildi: dinle,
+                  ),
                   const SizedBox(width: 8),
                   _KucukDugme(
                     anahtar: const ValueKey('panel-rota'),
@@ -854,42 +828,74 @@ class ZiyaretBilgisi extends StatelessWidget {
     final eksik = !mekan.ucretBiliniyor || !mekan.erisimBiliniyor;
     final saatler = mekan.saatler;
     final durum = mekan.kapali ? null : saatler?.durum(uygulamaSaati());
+    final muzekart = muzekartYazisi(mekan);
+    final sureYazisi = mekan.gezmeSuresiDk == null
+        ? ceviri.yaklasik0DkGezilirTahmini(mekan.gezmeSuresi)
+        : ceviri.yaklasik0DkGezilir2(mekan.gezmeSuresi);
+    Color durumRengi(Acik a) => switch (a) {
+      Acik.acik => MolaRenk.zumrut,
+      Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
+      Acik.kapali => MolaRenk.uyari,
+    };
+    Widget kutu({
+      Key? key,
+      required IconData ikon,
+      required Color ikonRengi,
+      required String yazi,
+      TextStyle? stil,
+    }) => Container(
+      key: key,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: MolaRenk.yuzeyAcik.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(ikon, size: 15, color: ikonRengi),
+          const SizedBox(width: 6),
+          Flexible(child: Text(yazi, style: stil ?? kucuk)),
+        ],
+      ),
+    );
     return Column(
       key: ValueKey('ziyaret-${mekan.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (durum != null)
-          Padding(
-            key: ValueKey('saat-${mekan.id}'),
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.access_time_filled,
-                  size: 15,
-                  color: switch (durum.acik) {
-                    Acik.acik => MolaRenk.zumrut,
-                    Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
-                    Acik.kapali => MolaRenk.uyari,
-                  },
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    durum.yazi,
-                    style: kucuk?.copyWith(
-                      color: switch (durum.acik) {
-                        Acik.acik => MolaRenk.zumrut,
-                        Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
-                        Acik.kapali => MolaRenk.uyari,
-                      },
-                      fontWeight: FontWeight.w600,
-                    ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (durum != null)
+                kutu(
+                  key: ValueKey('saat-${mekan.id}'),
+                  ikon: Icons.access_time_filled,
+                  ikonRengi: durumRengi(durum.acik),
+                  yazi: durum.yazi,
+                  stil: kucuk?.copyWith(
+                    color: durumRengi(durum.acik),
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ],
-            ),
+              kutu(
+                ikon: Icons.schedule,
+                ikonRengi: MolaRenk.altin,
+                yazi: sureYazisi,
+              ),
+              if (muzekart != null)
+                kutu(
+                  ikon: Icons.card_membership_outlined,
+                  ikonRengi: MolaRenk.altin,
+                  yazi: muzekart,
+                ),
+            ],
           ),
+        ),
         if (saatler?.notYazisi case final n?) satir(Icons.info_outline, n),
         if (mekan.saatBilgisiYok)
           satir(Icons.help_outline, ceviri.saatBilgisiHenuzYokGidersenKapidaki),
@@ -909,16 +915,8 @@ class ZiyaretBilgisi extends StatelessWidget {
             satir(Icons.groups, dil(st.simdiTr!, st.simdiEn ?? st.simdiTr!)),
           satir(Icons.groups_outlined, dil(st.genelTr, st.genelEn)),
         ],
-        satir(
-          Icons.schedule,
-          mekan.gezmeSuresiDk == null
-              ? ceviri.yaklasik0DkGezilirTahmini(mekan.gezmeSuresi)
-              : ceviri.yaklasik0DkGezilir2(mekan.gezmeSuresi),
-        ),
         if (mekan.ucretBiliniyor)
           satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
-        if (muzekartYazisi(mekan) case final mk?)
-          satir(Icons.card_membership_outlined, mk),
         if (mekan.erisilebilirlikYazisi case final e?)
           satir(Icons.accessible, e),
         // Doğrulanmamış bilgiler tek satırda.

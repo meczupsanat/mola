@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mola/durum/okuma_hizi.dart';
 import 'package:mola/ekran/sesli_kapsul.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/ses_kontrol.dart';
@@ -143,5 +144,24 @@ void main() {
     await tester.pump();
     expect(ses.okunanParca, 1);
     expect(ses.durum, SesDurumu.caliyor);
+  });
+
+  testWidgets('okuma hızı düğmesi hızı döngüsel değiştirir', (tester) async {
+    okumaHiziAyari.value = OkumaHizi.normal;
+    addTearDown(() => okumaHiziAyari.value = OkumaHizi.normal);
+    await ac(tester, kayitli: false);
+    final hiz = find.byKey(const ValueKey('ses-hizi'));
+    expect(find.descendant(of: hiz, matching: find.text('1.0×')), findsOneWidget);
+    await tester.tap(hiz);
+    await tester.pump();
+    expect(okumaHiziAyari.value, OkumaHizi.hizli);
+    expect(find.descendant(of: hiz, matching: find.text('1.25×')), findsOneWidget);
+    await tester.tap(hiz);
+    await tester.pump();
+    expect(okumaHiziAyari.value, OkumaHizi.yavas);
+    expect(find.descendant(of: hiz, matching: find.text('0.8×')), findsOneWidget);
+    await tester.tap(hiz);
+    await tester.pump();
+    expect(okumaHiziAyari.value, OkumaHizi.normal);
   });
 }

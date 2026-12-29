@@ -88,7 +88,7 @@ class _KuculenBilgiState extends State<KuculenBilgi> {
             onTap: _ac,
             child: CamKutu(
               bulanik: false,
-              dolgu: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              dolgu: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -106,6 +106,7 @@ class _KuculenBilgiState extends State<KuculenBilgi> {
       );
     }
     return CamKutu(
+      dolgu: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
         children: [
           simge,

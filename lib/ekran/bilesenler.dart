@@ -91,7 +91,7 @@ class CamKutu extends StatelessWidget {
     required this.child,
     this.yaricap = 18,
     this.dolgu = const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-    this.bulanik = true,
+    this.bulanik = false,
   });
 
   final Widget child;
@@ -643,6 +643,8 @@ class MekanFotografKutusu extends StatelessWidget {
     this.dolgu = false,
     this.yukseklik = 170,
     this.kunyeUstte = false,
+    this.kunyeSagUst = false,
+    this.karanlikGolge = false,
   });
 
   final Mekan mekan;
@@ -650,6 +652,12 @@ class MekanFotografKutusu extends StatelessWidget {
 
   /// Fotoğrafın kaynağı üstte yazar; alt kısım başka yazıya kalır.
   final bool kunyeUstte;
+
+  /// Fotoğrafın kaynağı sağ üstte yazar (geri okuyla ve alt başlıkla çakışmasın).
+  final bool kunyeSagUst;
+
+  /// Alt karartma geçişi gündüz modunda da koyu lacivert kalır (açık yazı için).
+  final bool karanlikGolge;
 
   /// Üst alanın tamamını kaplar (detay ekranının başlığı gibi).
   final bool dolgu;
@@ -700,22 +708,29 @@ class MekanFotografKutusu extends StatelessWidget {
         );
         // Üstte durduğunda (yer penceresi) sağ üstteki düğmelerin altına
         // girmesin: sola yaslanır, sağda düğme kadar boşluk kalır.
-        final kunye = PositionedDirectional(
-          end: kunyeUstte ? 56 : 8,
-          bottom: kunyeUstte ? null : 6,
-          top: kunyeUstte ? 6 : null,
-          start: 8,
-          child: Align(
-            alignment: kunyeUstte
-                ? AlignmentDirectional.topStart
-                : AlignmentDirectional.bottomEnd,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0x99000000),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        // kunyeSagUst ise sol üstteki geri okunun uzağında, sağ üstte durur.
+        final kunye = kunyeSagUst
+            ? PositionedDirectional(
+                top: MediaQuery.paddingOf(context).top + 10,
+                start: 56,
+                end: 12,
+                child: Text(
+                  foto.kunye,
+                  textAlign: TextAlign.end,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    color: Color(0xCCFFFFFF),
+                    shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
+                  ),
+                ),
+              )
+            : PositionedDirectional(
+                end: kunyeUstte ? 56 : 8,
+                bottom: kunyeUstte ? null : 6,
+                top: kunyeUstte ? 6 : null,
+                start: 8,
                 child: Text(
                   foto.kunye,
                   textAlign: kunyeUstte ? TextAlign.start : TextAlign.end,
@@ -723,13 +738,11 @@ class MekanFotografKutusu extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 9.5,
-                    color: Color(0xE6FFFFFF),
+                    color: Color(0xCCFFFFFF),
+                    shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
                   ),
                 ),
-              ),
-            ),
-          ),
-        );
+              );
         final golge = Positioned.fill(
           child: IgnorePointer(
             child: DecoratedBox(
@@ -739,7 +752,8 @@ class MekanFotografKutusu extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: [
                     const Color(0x00000000),
-                    MolaRenk.zemin.withValues(alpha: dolgu ? 0.85 : 0.55),
+                    (karanlikGolge ? GeceRenk.zemin : MolaRenk.zemin)
+                        .withValues(alpha: dolgu ? 0.85 : 0.55),
                   ],
                   stops: const [0.45, 1],
                 ),

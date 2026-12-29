@@ -321,6 +321,7 @@ ThemeData molaTemasi() {
         fontFamilyFallback: molaYaziYedegi,
         fontWeight: agirlik,
         color: MolaRenk.metin,
+        fontFeatures: const [FontFeature.liningFigures()],
       );
   final yazi = temel.textTheme;
   final sekil = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
@@ -348,7 +349,8 @@ ThemeData molaTemasi() {
     // Gizlilik sayfasının rengini beğendi; açık lacivert kalktı).
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: MolaRenk.zemin,
-      showDragHandle: true,
+      showDragHandle: false,
+      clipBehavior: Clip.antiAlias,
       dragHandleColor: MolaRenk.altinSoluk,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
@@ -413,16 +415,19 @@ ThemeData molaTemasi() {
       elevation: 6,
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: MolaRenk.yuzeyAcik,
+      backgroundColor: MolaRenk.yuzey,
+      elevation: 1,
       contentTextStyle: yazi.bodyMedium?.copyWith(
         color: MolaRenk.metin,
-        fontSize: 15,
+        fontSize: 13.5,
       ),
       actionTextColor: MolaRenk.altin,
       behavior: SnackBarBehavior.floating,
       // Haritadaki alt bandın (dört simge ve küre) üstünde dursun.
-      insetPadding: const EdgeInsets.fromLTRB(12, 0, 12, 80),
-      shape: sekil,
+      insetPadding: const EdgeInsets.fromLTRB(12, 0, 12, 68),
+      shape: sekil.copyWith(
+        side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.42)),
+      ),
     ),
   );
 }

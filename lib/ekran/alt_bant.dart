@@ -1,4 +1,3 @@
-import 'dart:ui' as ui;
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +24,7 @@ enum BantBicimi {
   damla,
 }
 
-/// Bandın yüzeyi. [saydam]: arkasındaki harita bulanık görünür.
+/// Bandın yüzeyi. [saydam]: arkasındaki harita hafif görünür.
 /// [desenli]: sayfalardaki gibi koyu, ince altın yıldız desenli.
 /// [saydamDesenli]: ikisi birden.
 enum BantYuzeyi { saydam, desenli, saydamDesenli }
@@ -96,8 +95,7 @@ class AltBant extends StatelessWidget {
 
   static const double yukseklik = 50;
 
-  /// Uygulamadaki küçük bandın yüksekliği (Müslüm, 27 Aralık: yarı saydam,
-  /// küçük düzen, yazılar telefonun çubuğuna yaslı).
+  /// Uygulamadaki küçük bandın kompakt yüksekliği (harita alanı için 38 dp).
   static const double kucukYukseklik = 38;
 
   @override
@@ -105,8 +103,7 @@ class AltBant extends StatelessWidget {
     final tumsek = kure == null
         ? 0.0
         : kucuk
-        // Kürenin üst kenarı dalganın tepesine değer (Müslüm: "Küreyi de
-        // banner ın dalga çizgisine temas ettirebilirsin").
+        // Kürenin üst kenarı dalganın tepesine değer.
         ? kureCapi - _yukseklik
         : _cemberli
         // Küre telefonun çubuğuna değer, üstü bandın çizgisi olur.
@@ -140,13 +137,7 @@ class AltBant extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  if (saydam)
-                    BackdropFilter(
-                      filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                      child: CustomPaint(painter: boya),
-                    )
-                  else
-                    CustomPaint(painter: boya),
+                  CustomPaint(painter: boya),
                   if (desen) const GirihDeseni(aralik: 40, saydamlik: 0.16),
                 ],
               ),
@@ -598,8 +589,8 @@ class _DalgaPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            MolaRenk.yuzey.withValues(alpha: saydam ? 0.55 : 0.96),
-            MolaRenk.zemin.withValues(alpha: saydam ? 0.7 : 0.98),
+            MolaRenk.yuzey.withValues(alpha: saydam ? 0.78 : 0.96),
+            MolaRenk.zemin.withValues(alpha: saydam ? 0.88 : 0.98),
           ],
         ).createShader(Offset.zero & s),
     );

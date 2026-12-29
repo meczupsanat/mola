@@ -54,6 +54,7 @@ class HatiraKartiSayfasi extends StatefulWidget {
 class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
   final _kart = GlobalKey();
   bool _paylasiliyor = false;
+  bool _hikaye = false;
 
   Future<void> _paylas() async {
     setState(() => _paylasiliyor = true);
@@ -86,6 +87,27 @@ class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           children: [
+            Center(
+              child: SegmentedButton<bool>(
+                key: const ValueKey('hatira-bicim'),
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: false,
+                    label: Text(arapcaMi ? 'بطاقة' : dil('Kart', 'Card')),
+                  ),
+                  ButtonSegment(
+                    value: true,
+                    label: Text(
+                      arapcaMi ? 'قصة 9:16' : dil('Hikâye 9:16', 'Story 9:16'),
+                    ),
+                  ),
+                ],
+                selected: {_hikaye},
+                onSelectionChanged: (s) => setState(() => _hikaye = s.first),
+              ),
+            ),
+            const SizedBox(height: 14),
             RepaintBoundary(
               key: _kart,
               child: HatiraKarti(
@@ -94,6 +116,7 @@ class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
                 dinlendi: widget.dinlendi,
                 metre: widget.metre,
                 puan: widget.puan,
+                hikayeOrani: _hikaye,
               ),
             ),
             const SizedBox(height: 16),
@@ -193,6 +216,7 @@ class HatiraKarti extends StatelessWidget {
     required this.dinlendi,
     required this.metre,
     required this.puan,
+    this.hikayeOrani = false,
   });
 
   final DateTime gun;
@@ -200,95 +224,133 @@ class HatiraKarti extends StatelessWidget {
   final bool Function(String id) dinlendi;
   final double metre;
   final int puan;
+  final bool hikayeOrani;
 
   /// Kartta gösterilen en çok mühür sayısı.
   static const enFazla = 9;
 
   @override
   Widget build(BuildContext context) {
-    final yazi = Theme.of(context).textTheme;
     final gosterilen = yerler.take(enFazla).toList();
     final kalan = yerler.length - gosterilen.length;
-    return Container(
-      key: const ValueKey('hatira-karti'),
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
-      decoration: BoxDecoration(
-        // MOLA'nın kendi petrol laciverdi; açık mavi değil.
-        gradient: zeminGecisi,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.6)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            'MOLA',
-            style: yazi.titleLarge?.copyWith(
-              color: MolaRenk.altin,
-              letterSpacing: 6,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            hatiraTarihi(gun),
-            style: TextStyle(color: MolaRenk.metinIkincil),
-          ),
-          const SizedBox(height: 18),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              // Büyük yazıda üç sayı yan yana sığsın diye her biri eşit pay.
-              Expanded(
-                child: _Sayi(deger: kmYazisi(metre), etiket: ceviri.kmYurudun),
-              ),
-              Expanded(
-                child: _Sayi(
-                  deger: '${yerler.length}',
-                  etiket: ceviri.yerKesfettin,
-                ),
-              ),
-              Expanded(
-                child: _Sayi(deger: '$puan', etiket: ceviri.puan),
-              ),
-            ],
-          ),
-          if (gosterilen.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final (m, z) in gosterilen)
-                  MolaMuhru(
-                    key: ValueKey('hatira-muhur-${m.id}'),
-                    mekan: m,
-                    tarih: z,
-                    dinlendi: dinlendi(m.id),
-                    cap: 82,
-                  ),
-              ],
-            ),
-            if (kalan > 0) ...[
-              const SizedBox(height: 8),
-              Text(
-                ceviri.ve0YerDaha(kalan),
-                style: TextStyle(color: MolaRenk.metinIkincil),
-              ),
-            ],
-          ] else ...[
-            const SizedBox(height: 16),
+    final icerik = Column(
+      mainAxisSize: hikayeOrani ? MainAxisSize.max : MainAxisSize.min,
+      mainAxisAlignment: hikayeOrani
+          ? MainAxisAlignment.spaceBetween
+          : MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const MolaAmblemi(boyut: 28),
+            const SizedBox(height: 4),
             Text(
-              ceviri.bugunBedeniniYuruttunYarinBirMuhur,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: MolaRenk.metin),
+              hatiraTarihi(gun),
+              style: TextStyle(color: MolaRenk.metinIkincil),
             ),
           ],
-        ],
+        ),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                // Büyük yazıda üç sayı yan yana sığsın diye her biri eşit pay.
+                Expanded(
+                  child: _Sayi(
+                    deger: kmYazisi(metre),
+                    etiket: ceviri.kmYurudun,
+                  ),
+                ),
+                Expanded(
+                  child: _Sayi(
+                    deger: '${yerler.length}',
+                    etiket: ceviri.yerKesfettin,
+                  ),
+                ),
+                Expanded(
+                  child: _Sayi(deger: '$puan', etiket: ceviri.puan),
+                ),
+              ],
+            ),
+            if (gosterilen.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final (m, z) in gosterilen)
+                    MolaMuhru(
+                      key: ValueKey('hatira-muhur-${m.id}'),
+                      mekan: m,
+                      tarih: z,
+                      dinlendi: dinlendi(m.id),
+                      cap: 82,
+                    ),
+                ],
+              ),
+              if (kalan > 0) ...[
+                const SizedBox(height: 8),
+                Text(
+                  ceviri.ve0YerDaha(kalan),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
+                ),
+              ],
+            ] else ...[
+              const SizedBox(height: 16),
+              Text(
+                ceviri.bugunBedeniniYuruttunYarinBirMuhur,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: MolaRenk.metin),
+              ),
+            ],
+          ],
+        ),
+        if (hikayeOrani)
+          Text(
+            arapcaMi
+                ? 'MOLA · امشِ، اكتشف، شارك'
+                : dil('MOLA · Yürü, keşfet, paylaş', 'MOLA · Walk, discover, share'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: MolaRenk.metinIkincil,
+              fontSize: 12,
+              letterSpacing: 0.6,
+            ),
+          ),
+      ],
+    );
+    final kart = ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: DecoratedBox(
+        key: const ValueKey('hatira-karti'),
+        decoration: BoxDecoration(
+          // MOLA'nın kendi petrol laciverdi; açık mavi değil.
+          gradient: zeminGecisi,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.6)),
+        ),
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: IgnorePointer(
+                child: GirihDeseni(aralik: 54, saydamlik: 0.09),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+              child: icerik,
+            ),
+          ],
+        ),
       ),
     );
+    if (!hikayeOrani) return kart;
+    return AspectRatio(aspectRatio: 9 / 16, child: kart);
   }
 }
 

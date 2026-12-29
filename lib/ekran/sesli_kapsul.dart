@@ -1,13 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../durum/calan_hikaye.dart';
+import '../durum/okuma_hizi.dart';
 import '../model/mekan.dart';
 import '../servis/arka_muzik.dart';
 import '../servis/gercek_ses_kontrol.dart';
 import '../servis/ses_kontrol.dart';
 import '../servis/ses_imzasi.dart';
+import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'onay_ekrani.dart';
 import '../dil.dart';
 
 /// Testte gerçek oynatıcı yerine sahtesi verilir.
@@ -158,9 +161,64 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                 SliverAppBar(
                   expandedHeight: yukseklik * 0.4,
                   pinned: true,
+                  backgroundColor: GeceRenk.zemin,
+                  foregroundColor: GeceRenk.metin,
                   flexibleSpace: FlexibleSpaceBar(
-                    title: Text(widget.mekan.ad),
-                    background: TurKahramani(tur: widget.mekan.tur),
+                    title: Text(
+                      widget.mekan.ad,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: GeceRenk.metin,
+                        shadows: const [
+                          Shadow(blurRadius: 6, color: Color(0xCC000000)),
+                        ],
+                      ),
+                    ),
+                    background: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        switch (uygulamaSunucusu) {
+                          final sunucu? => AyinKapagi(
+                            mekanId: widget.mekan.id,
+                            sunucu: sunucu,
+                            rozetUstte: true,
+                            yedek: MekanFotografKutusu(
+                              mekan: widget.mekan,
+                              dolgu: true,
+                              kunyeUstte: true,
+                              kunyeSagUst: true,
+                              karanlikGolge: true,
+                              yedek: TurKahramani(tur: widget.mekan.tur),
+                            ),
+                          ),
+                          null => MekanFotografKutusu(
+                            mekan: widget.mekan,
+                            dolgu: true,
+                            kunyeUstte: true,
+                            kunyeSagUst: true,
+                            karanlikGolge: true,
+                            yedek: TurKahramani(tur: widget.mekan.tur),
+                          ),
+                        },
+                        const IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Color(0x26000000),
+                                  Color(0x00000000),
+                                  Color(0xCC0A1630),
+                                ],
+                                stops: [0, 0.45, 1],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 SliverPadding(
@@ -266,33 +324,58 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                               : MolaRenk.metinIkincil,
                         ),
                       ),
-                      if (sehirMuzigi(widget.mekan) != null)
-                        ValueListenableBuilder<bool>(
-                          valueListenable: muzikAyari,
-                          builder: (_, acik, _) => Center(
-                            child: TextButton.icon(
-                              key: const ValueKey('arka-muzik'),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          ValueListenableBuilder<OkumaHizi>(
+                            valueListenable: okumaHiziAyari,
+                            builder: (_, hiz, _) => TextButton.icon(
+                              key: const ValueKey('ses-hizi'),
                               onPressed: () {
-                                muzikAyari.sec(!acik);
-                                final m = calanHikaye.muzik;
-                                if (acik) {
-                                  m?.kapat();
-                                } else {
-                                  m?.durumDegisti(_ses.durum, widget.mekan);
-                                }
+                                final sonraki = switch (hiz) {
+                                  OkumaHizi.yavas => OkumaHizi.normal,
+                                  OkumaHizi.normal => OkumaHizi.hizli,
+                                  OkumaHizi.hizli => OkumaHizi.yavas,
+                                };
+                                okumaHiziAyari.sec(sonraki);
                               },
-                              icon: Icon(
-                                acik ? Icons.music_note : Icons.music_off,
-                                size: 18,
-                              ),
-                              label: Text(
-                                acik
-                                    ? ceviri.arkadaMuzikAcik
-                                    : ceviri.arkadaMuzikKapali,
-                              ),
+                              icon: const Icon(Icons.speed, size: 18),
+                              label: Text(switch (hiz) {
+                                OkumaHizi.yavas => '0.8×',
+                                OkumaHizi.normal => '1.0×',
+                                OkumaHizi.hizli => '1.25×',
+                              }),
                             ),
                           ),
-                        ),
+                          if (sehirMuzigi(widget.mekan) != null)
+                            ValueListenableBuilder<bool>(
+                              valueListenable: muzikAyari,
+                              builder: (_, acik, _) => TextButton.icon(
+                                key: const ValueKey('arka-muzik'),
+                                onPressed: () {
+                                  muzikAyari.sec(!acik);
+                                  final m = calanHikaye.muzik;
+                                  if (acik) {
+                                    m?.kapat();
+                                  } else {
+                                    m?.durumDegisti(_ses.durum, widget.mekan);
+                                  }
+                                },
+                                icon: Icon(
+                                  acik ? Icons.music_note : Icons.music_off,
+                                  size: 18,
+                                ),
+                                label: Text(
+                                  acik
+                                      ? ceviri.arkadaMuzikAcik
+                                      : ceviri.arkadaMuzikKapali,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                       const SizedBox(height: 20),
                       for (var i = 0; i < _ses.parcalar.length; i++)
                         Padding(

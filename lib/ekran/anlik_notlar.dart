@@ -169,6 +169,53 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                       ),
                       onChanged: (_) => setState(() {}),
                     ),
+                    if (_metin.text.isEmpty) ...[
+                      const SizedBox(height: 6),
+                      Builder(
+                        builder: (_) {
+                          final ipuclari = arapcaMi
+                              ? const [
+                                  'هادئ ومريح الآن',
+                                  'الإضاءة رائعة الآن',
+                                  'الطابور قصير',
+                                  'لاحظت تفصيلًا جميلًا',
+                                ]
+                              : [
+                                  dil('Sakin ve huzurlu', 'Calm and peaceful'),
+                                  dil('Işık harika', 'Great light right now'),
+                                  dil('Sıra kısa', 'Short queue'),
+                                  dil(
+                                    'Güzel bir detay gördüm',
+                                    'Spotted a nice detail',
+                                  ),
+                                ];
+                          return Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: [
+                              for (var i = 0; i < ipuclari.length; i++)
+                                ActionChip(
+                                  key: ValueKey('not-ipucu-$i'),
+                                  visualDensity: VisualDensity.compact,
+                                  label: Text(
+                                    ipuclari[i],
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
+                                  onPressed: () => setState(() {
+                                    _metin.value = TextEditingValue(
+                                      text: ipuclari[i],
+                                      selection: TextSelection.collapsed(
+                                        offset: ipuclari[i].length,
+                                      ),
+                                    );
+                                  }),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 6),
+                    ],
                     Row(
                       children: [
                         Icon(

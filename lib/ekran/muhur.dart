@@ -28,8 +28,6 @@ class MolaMuhru extends StatelessWidget {
 
   Color get renk => !ugrandi
       ? MolaRenk.metinIkincil.withValues(alpha: 0.35)
-      : dinlendi
-      ? MolaRenk.altin
       : turRengi(mekan.tur);
 
   @override
@@ -114,7 +112,7 @@ class _MuhurBoyasi extends CustomPainter {
       canvas.drawCircle(
         merkez,
         r * 0.94,
-        Paint()..color = MolaRenk.altin.withValues(alpha: 0.14),
+        Paint()..color = renk.withValues(alpha: 0.12),
       );
     }
     if (bos) {
@@ -122,7 +120,14 @@ class _MuhurBoyasi extends CustomPainter {
     } else {
       canvas.drawCircle(merkez, r * 0.94, kalem);
       if (altin) {
-        canvas.drawCircle(merkez, r * 0.86, kalem..strokeWidth = r * 0.02);
+        canvas.drawCircle(
+          merkez,
+          r * 0.86,
+          Paint()
+            ..color = MolaRenk.altin.withValues(alpha: 0.9)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = r * 0.02,
+        );
       }
       canvas.drawCircle(merkez, r * 0.62, kalem..strokeWidth = r * 0.025);
     }

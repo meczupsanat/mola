@@ -416,7 +416,15 @@ extension _HaritaYolculugu on _HaritaEkraniState {
       rota: _rota.hedef == null ? const [] : rotaCizgisi,
       metre: metreArasi,
     );
-    return seyrekHizmetler(liste, yakinlik: _yakinlik);
+    final filtrelenmis = [
+      for (final h in liste)
+        if (h.tur != HizmetTuru.sarj ||
+            _seciliHizmetler.contains(HizmetTuru.sarj) ||
+            widget.listelerim.basamaksiz ||
+            (!_uzaktan && _yakinlik >= 15))
+          h,
+    ];
+    return seyrekHizmetler(filtrelenmis, yakinlik: _yakinlik);
   }
 
   void _hizmeteDokunuldu(HizmetNoktasi h) {

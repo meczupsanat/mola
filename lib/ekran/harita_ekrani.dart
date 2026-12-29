@@ -1827,8 +1827,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               for (final h in _gorunenHizmetler(rotaCizgisi))
                                 Marker(
                                   point: h.konum,
-                                  width: 40,
-                                  height: 40,
+                                  width: 48,
+                                  height: 48,
                                   child: Semantics(
                                     button: true,
                                     label: '${h.turYazisi}: ${h.gorunenAd}',
@@ -1836,22 +1836,36 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     excludeSemantics: true,
                                     child: GestureDetector(
                                       key: ValueKey('hizmet-${h.id}'),
+                                      behavior: HitTestBehavior.opaque,
                                       onTap: () => _hizmeteDokunuldu(h),
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: MolaRenk.zemin,
-                                          borderRadius: BorderRadius.circular(
-                                            10,
+                                      child: Center(
+                                        child: Container(
+                                          width: 28,
+                                          height: 28,
+                                          decoration: BoxDecoration(
+                                            color: MolaRenk.zemin,
+                                            borderRadius: BorderRadius.circular(
+                                              8.5,
+                                            ),
+                                            border: Border.all(
+                                              color: hizmetRengi(h.tur),
+                                              width: 1.8,
+                                            ),
+                                            boxShadow: const [
+                                              BoxShadow(
+                                                color: Color(0x4D000000),
+                                                blurRadius: 4,
+                                                offset: Offset(0, 1),
+                                              ),
+                                            ],
                                           ),
-                                          border: Border.all(
+                                          child: Icon(
+                                            hizmetIkonu(h.tur),
+                                            size: h.tur == HizmetTuru.sarj
+                                                ? 17
+                                                : 16,
                                             color: hizmetRengi(h.tur),
-                                            width: 2,
                                           ),
-                                        ),
-                                        child: Icon(
-                                          hizmetIkonu(h.tur),
-                                          size: 20,
-                                          color: hizmetRengi(h.tur),
                                         ),
                                       ),
                                     ),
@@ -2210,6 +2224,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         ),
                         if (_simdikiHava() case final h?)
                           _HavaHapi(hava: h, onTap: _havaNotunuGoster),
+                        _Hap(
+                          anahtar: const ValueKey('kac-dakikam-hapi'),
+                          ikon: Icons.timer_outlined,
+                          ikonRengi: MolaRenk.zumrut,
+                          yazi: ceviri.kacDakikamVar,
+                          onTap: _kacDakikam,
+                        ),
                         // Alt bant görünürken Rotam orada durur.
                         if (widget.listelerim.rotam.isNotEmpty && !_bantGorunur)
                           _Hap(

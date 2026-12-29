@@ -492,53 +492,84 @@ Future<void> menuAc(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
-              key: const ValueKey('menu-112'),
-              leading: KabarikIkon(
-                ikon: Icons.emergency_outlined,
-                renk: MolaRenk.uyari,
-                boyut: 36,
-              ),
-              title: Text(ceviri.acilDurum112),
-              subtitle: Text(ceviri.aramaEkrani112YaziliAcilirAramayi),
-              onTap: () {
-                final haber = ScaffoldMessenger.maybeOf(ctx);
-                Navigator.of(ctx).pop();
-                // Arama açılamazsa (bilgisayarda, tablette) ne yapılacağı
-                // söylenir.
-                launchUrl(Uri(scheme: 'tel', path: '112'))
-                    .catchError((Object _) => false)
-                    .then((acildi) {
-                      if (!acildi) {
-                        haber?.showSnackBar(
-                          SnackBar(content: Text(ceviri.telefonundan112yiAra)),
-                        );
-                      }
-                    });
-              },
-            ),
-            ListTile(
-              key: const ValueKey('menu-kades'),
-              leading: KabarikIkon(
-                ikon: Icons.shield_outlined,
-                renk: MolaRenk.uyari,
-                boyut: 36,
-              ),
-              // Yalnız "KADES"; tam adı ekran okuyucuda ve uzun basınca
-              // (Müslüm: "ismin tam açılımını yazma çok yer tutmuş").
-              title: Tooltip(
-                message: ceviri.kadesKadinDestekUygulamasiYukluyseUygulama,
-                child: Semantics(
-                  label: ceviri.kadesKadinDestekUygulamasi,
-                  excludeSemantics: true,
-                  child: const Text('KADES'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: Material(
+                color: MolaRenk.uyari.withValues(alpha: 0.08),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(
+                    color: MolaRenk.uyari.withValues(alpha: 0.25),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    ListTile(
+                      key: const ValueKey('menu-112'),
+                      dense: true,
+                      leading: KabarikIkon(
+                        ikon: Icons.emergency_outlined,
+                        renk: MolaRenk.uyari,
+                        boyut: 34,
+                      ),
+                      title: Text(ceviri.acilDurum112),
+                      subtitle: Text(ceviri.aramaEkrani112YaziliAcilirAramayi),
+                      onTap: () {
+                        final haber = ScaffoldMessenger.maybeOf(ctx);
+                        Navigator.of(ctx).pop();
+                        // Arama açılamazsa (bilgisayarda, tablette) ne yapılacağı
+                        // söylenir.
+                        launchUrl(Uri(scheme: 'tel', path: '112'))
+                            .catchError((Object _) => false)
+                            .then((acildi) {
+                              if (!acildi) {
+                                haber?.showSnackBar(
+                                  SnackBar(
+                                    content: Text(ceviri.telefonundan112yiAra),
+                                  ),
+                                );
+                              }
+                            });
+                      },
+                    ),
+                    Divider(
+                      height: 1,
+                      indent: 14,
+                      endIndent: 14,
+                      color: MolaRenk.uyari.withValues(alpha: 0.2),
+                    ),
+                    ListTile(
+                      key: const ValueKey('menu-kades'),
+                      dense: true,
+                      leading: KabarikIkon(
+                        ikon: Icons.shield_outlined,
+                        renk: MolaRenk.uyari,
+                        boyut: 34,
+                      ),
+                      // Yalnız "KADES"; tam adı ekran okuyucuda ve uzun basınca
+                      // (Müslüm: "ismin tam açılımını yazma çok yer tutmuş").
+                      title: Tooltip(
+                        message:
+                            ceviri.kadesKadinDestekUygulamasiYukluyseUygulama,
+                        child: Semantics(
+                          label: ceviri.kadesKadinDestekUygulamasi,
+                          excludeSemantics: true,
+                          child: const Text('KADES'),
+                        ),
+                      ),
+                      trailing: Icon(
+                        Icons.open_in_new,
+                        color: MolaRenk.metinIkincil,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        kadesAc();
+                      },
+                    ),
+                  ],
                 ),
               ),
-              trailing: Icon(Icons.open_in_new, color: MolaRenk.metinIkincil),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                kadesAc();
-              },
             ),
             MenuBolumu(
               anahtar: 'kesif',

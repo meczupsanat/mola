@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
+import '../tema.dart';
 import 'bilesenler.dart';
 
 /// Menüden açılan panel ve sayfaların menüye dönebilmesi için.
@@ -54,9 +55,12 @@ Future<T?> molaPaneliAc<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    showDragHandle: tutamac,
+    showDragHandle: false,
+    clipBehavior: Clip.antiAlias,
     backgroundColor: backgroundColor,
-    builder: (ctx) => KlavyePayi(child: _panelIcerigi(ctx, builder, donus)),
+    builder: (ctx) => KlavyePayi(
+      child: _panelIcerigi(ctx, builder, donus, tutamac: tutamac),
+    ),
   );
   if (identical(sonuc, _menuyeDon)) {
     donus?.call();
@@ -87,33 +91,51 @@ class KlavyePayi extends StatelessWidget {
 Widget _panelIcerigi(
   BuildContext ctx,
   WidgetBuilder builder,
-  void Function()? donus,
-) {
-  final icerik = DesenliUst(child: builder(ctx));
-  if (donus == null) return icerik;
-  // Telefonun geri tuşu ve geri oku menüye döner; panelin dışına dokunmak
-  // ya da aşağı çekmek haritaya döner.
-  return _GeriTusu(
+  void Function()? donus, {
+  bool tutamac = true,
+}) {
+  if (!tutamac && donus == null) {
+    return DesenliUst(child: builder(ctx));
+  }
+  final icerik = DesenliUst(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: 8),
-            child: IconButton(
-              key: const ValueKey('panel-geri'),
-              tooltip: ceviri.menuyeDon,
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () => Navigator.of(ctx).pop(_menuyeDon),
+        if (tutamac)
+          Center(
+            child: Container(
+              key: const ValueKey('panel-tutamac'),
+              width: 36,
+              height: 4,
+              margin: const EdgeInsets.only(top: 10, bottom: 8),
+              decoration: BoxDecoration(
+                color: MolaRenk.altinSoluk,
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
           ),
-        ),
-        Flexible(child: icerik),
+        if (donus != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 8),
+              child: IconButton(
+                key: const ValueKey('panel-geri'),
+                tooltip: ceviri.menuyeDon,
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => Navigator.of(ctx).pop(_menuyeDon),
+              ),
+            ),
+          ),
+        Flexible(child: builder(ctx)),
       ],
     ),
   );
+  if (donus == null) return icerik;
+  // Telefonun geri tuşu ve geri oku menüye döner; panelin dışına dokunmak
+  // ya da aşağı çekmek haritaya döner.
+  return _GeriTusu(child: icerik);
 }
 
 /// Telefonun geri tuşu paneli "menüye dön" sonucuyla kapatır; panelin

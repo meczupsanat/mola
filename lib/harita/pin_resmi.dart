@@ -116,7 +116,7 @@ class PinGorunumu {
           : (secili ? const Size(76, 76) : const Size(64, 64)),
     PinTuru.konum => const Size(48, 48),
     PinTuru.igne => const Size(44, 44),
-    PinTuru.hizmet => _yalinMi ? const Size(26, 26) : const Size(36, 36),
+    PinTuru.hizmet => _yalinMi ? const Size(28, 28) : const Size(30, 30),
     PinTuru.balon => _balonDuzeni().boyut,
   };
 
@@ -237,31 +237,17 @@ class PinGorunumu {
       case PinTuru.balon:
         _balonCiz(c);
       case PinTuru.hizmet when _yalinMi:
-        // Şarj noktası kutusuz, yalnız şimşek; koyu gölgesi haritada
-        // okunmasını sağlar (Müslüm: "sadece şimşek sembolü olarak").
-        final orta = Offset(boyut.width / 2, boyut.height / 2);
-        final golge = TextPainter(
-          text: TextSpan(
-            text: String.fromCharCode(simge!.codePoint),
-            style: TextStyle(
-              fontFamily: simge!.fontFamily,
-              package: simge!.fontPackage,
-              fontSize: 22,
-              height: 1,
-              foreground: Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 3.5
-                ..color = GeceRenk.zemin.withValues(alpha: 0.9),
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        golge.paint(c, orta - Offset(golge.width / 2, golge.height / 2));
-        _simgeCiz(c, simge!, orta, 22, _renk);
-      case PinTuru.hizmet:
+        // Şarj noktası kompakt çerçeveli, gölgeli küçük rozet; altındaki
+        // pinden net biçimde ayrılır.
         final kutu = RRect.fromRectAndRadius(
-          const Rect.fromLTWH(3, 3, 30, 30),
-          const Radius.circular(9),
+          const Rect.fromLTWH(2, 2, 24, 24),
+          const Radius.circular(7.5),
+        );
+        c.drawRRect(
+          kutu.shift(const Offset(0, 1)),
+          Paint()
+            ..color = const Color(0x55000000)
+            ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 3),
         );
         c.drawRRect(kutu, Paint()..color = GeceRenk.zemin);
         c.drawRRect(
@@ -269,9 +255,29 @@ class PinGorunumu {
           Paint()
             ..color = _renk
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 2,
+            ..strokeWidth = 1.8,
         );
-        _simgeCiz(c, simge!, const Offset(18, 18), 18, _renk);
+        _simgeCiz(c, simge!, const Offset(14, 14), 16, _renk);
+      case PinTuru.hizmet:
+        final kutu = RRect.fromRectAndRadius(
+          const Rect.fromLTWH(2, 2, 26, 26),
+          const Radius.circular(8),
+        );
+        c.drawRRect(
+          kutu.shift(const Offset(0, 1)),
+          Paint()
+            ..color = const Color(0x55000000)
+            ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 3),
+        );
+        c.drawRRect(kutu, Paint()..color = GeceRenk.zemin);
+        c.drawRRect(
+          kutu,
+          Paint()
+            ..color = _renk
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.8,
+        );
+        _simgeCiz(c, simge!, const Offset(15, 15), 16, _renk);
     }
   }
 

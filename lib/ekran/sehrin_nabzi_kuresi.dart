@@ -268,9 +268,9 @@ class SehrinNabziKuresi extends StatefulWidget {
   /// Boşsa Ayarlar'daki renk takımı kullanılır.
   final KureRengi? renk;
 
-  /// Testlerde küre durur; sürekli dönen küre ekranın yerleşmesini bekleyen
-  /// testleri bitmez kılar. Testte canlıyken yine atar.
-  static bool sessizDonus = true;
+  /// Testlerde ve boşta küre pil için sabit durur; yakında yeni not varken
+  /// ([canli]) atmaya başlar.
+  static bool sessizDonus = false;
 
   @override
   State<SehrinNabziKuresi> createState() => _SehrinNabziKuresiState();

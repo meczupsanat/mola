@@ -252,4 +252,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('hizmet-sarj-test')), findsNothing);
   });
+
+  testWidgets('Kaç dakikam var hapı harita şeridinde görünür ve paneli açar', (
+    tester,
+  ) async {
+    await ac(tester, yer('gaziantep-kalesi').konum, telefon: true);
+    final hap = find.byKey(const ValueKey('kac-dakikam-hapi'));
+    await tester.ensureVisible(hap);
+    await tester.tap(hap);
+    await tester.pumpAndSettle();
+    expect(find.text('Kaç dakikam var?'), findsWidgets);
+  });
+
+  testWidgets('şehir ölçeğinde şarj pinleri basamaksız kapalıyken gizlenir', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(2000, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const sarj = HizmetNoktasi(
+      id: 'sarj-uzak',
+      tur: HizmetTuru.sarj,
+      alt: 'akulu',
+      ad: 'Deneme Şarj',
+      konum: LatLng(37.0665, 37.3836),
+    );
+    final l = Listelerim();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HaritaEkrani(
+          mekanlar: pilotMekanlar,
+          hizmetler: const [sarj],
+          konumKaynagi: YuruyusKaynagi(),
+          listelerim: l,
+          bildirimci: SahteBildirimci(),
+          haberGunlugu: BellekHaberGunlugu(),
+          karoGoster: false,
+          canli: false,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hizmet-sarj-uzak')), findsNothing);
+
+    l.basamaksizDegistir(true);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hizmet-sarj-uzak')), findsOneWidget);
+  });
 }
