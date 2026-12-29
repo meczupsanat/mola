@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/servis/mesafe.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 
 List<String> idler(List<YakinMekan> l) => l.map((y) => y.mekan.id).toList();
@@ -32,6 +33,10 @@ void main() {
     expect(mesafeYazisi(49.6), '50 m');
     expect(mesafeYazisi(999), '999 m');
     expect(mesafeYazisi(1234), '1,2 km');
+    dilAyari.value = Dil.ar;
+    expect(mesafeYazisi(1234), '1٫2 كم');
+    expect(mesafeYazisi(350), '350 م');
+    dilAyari.value = Dil.tr;
   });
 
   test('yürüyüş dakikası yukarı yuvarlanır', () {

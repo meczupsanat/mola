@@ -43,8 +43,12 @@ int yuruyusDakikasi(double metre) {
 
 /// "350 m" ya da "1,2 km" biçiminde gösterim.
 String mesafeYazisi(double metre) {
-  if (metre < 1000) return '${metre.round()} m';
+  if (metre < 1000) {
+    return arapcaMi ? '${metre.round()} م' : '${metre.round()} m';
+  }
   final km = (metre / 1000).toStringAsFixed(1);
+  // Arapçada ondalık ayıracı nokta değil "٫".
+  if (arapcaMi) return '${km.replaceAll('.', '٫')} كم';
   if (ingilizceMi) return '$km km';
   return '${km.replaceAll('.', ',')} km';
 }
