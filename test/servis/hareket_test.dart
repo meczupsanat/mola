@@ -173,4 +173,23 @@ void main() {
       'Kale: 6 dk yürüme · yaklaşık 30 dk gezilir',
     );
   });
+
+  test('saati bilinmeyen çarşı gündüz önerilir, notu yazılır', () {
+    const carsi = Mekan(
+      id: 'deneme-carsi',
+      ad: 'Bakırcılar',
+      tur: MekanTuru.carsiPazar,
+      konum: LatLng(37.0600, 37.3800),
+      ozet: '',
+      hikaye: '',
+      kaynak: '',
+    );
+    // Türkiye saatiyle 12:00 ve 22:00.
+    expect(carsi.onerilirMi(DateTime.utc(2026, 12, 22, 9)), isTrue);
+    expect(carsi.onerilirMi(DateTime.utc(2026, 12, 22, 19)), isFalse);
+    expect(
+      oneriSatiri(oturulan, carsi),
+      contains('saati bilinmiyor, gidersen bize yaz'),
+    );
+  });
 }

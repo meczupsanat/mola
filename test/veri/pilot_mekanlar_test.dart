@@ -67,7 +67,7 @@ void main() {
     }
   });
 
-  test('saati bilinmeyen yere saat uydurulmaz; kapılı yer önerilmez ve bildir notu alır', () {
+  test('saati bilinmeyen yere saat uydurulmaz; kapılı yer gece önerilmez ve bildir notu alır', () {
     // Salı öğlen, Türkiye saati 12:00.
     final ogle = DateTime.utc(2026, 12, 22, 9);
     for (final m in pilotMekanlar) {
@@ -76,7 +76,11 @@ void main() {
       if (!kayitli) expect(m.saatler, isNull, reason: m.id);
       if (m.tur.kapisiVarMi && !kayitli) {
         expect(m.saatBilgisiYok || m.sahneSaatiGosteriye, isTrue, reason: m.id);
-        expect(m.onerilirMi(ogle), isFalse, reason: m.id);
+        // Çarşı ve atölye gündüz "saati bilinmiyor" notuyla önerilir,
+        // gece önerilmez; öteki kapılı yerler hiç önerilmez.
+        final notla = m.saatiBilinmeyenOnerilir;
+        expect(m.onerilirMi(ogle), notla, reason: m.id);
+        expect(m.onerilirMi(DateTime.utc(2026, 12, 22, 19)), isFalse);
       } else if (!m.tur.kapisiVarMi && !kayitli) {
         expect(m.saatBilgisiYok, isFalse, reason: m.id);
         expect(m.onerilirMi(ogle), isTrue, reason: m.id);

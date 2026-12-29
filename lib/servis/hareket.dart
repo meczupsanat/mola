@@ -399,6 +399,11 @@ String oneriSatiri(
       'about ${m.gezmeSuresi} min to visit',
     ),
     if (m.ucretYazisi != null) m.ucretYazisi!,
+    if (m.saatiBilinmeyenOnerilir)
+      dil(
+        'saati bilinmiyor, gidersen bize yaz',
+        'hours unknown, tell us if you go',
+      ),
     ?alerjenIpucu(m.id, hassasiyet),
     if (yesil != null) dil('yanında ${yesil.ad}', 'next to ${yesil.ad}'),
   ];

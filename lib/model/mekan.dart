@@ -251,11 +251,25 @@ class Mekan {
   bool onerilirMi(DateTime simdi) {
     if (kapali) return false;
     final s = saatler;
-    if (s == null) return !tur.kapisiVarMi;
-    final d = s.durum(simdi);
-    if (d == null) return !tur.kapisiVarMi;
+    final d = s?.durum(simdi);
+    if (d == null) {
+      // Saati bilinmeyen çarşı ve atölye gündüz "saati bilinmiyor" notuyla
+      // önerilir (Gemini raporu, Müslüm 29 Aralık: "yapılması gereken her
+      // şeyi"); saat yazılmaz. Gece önerilmez.
+      if (saatiBilinmeyenOnerilir) {
+        final saat = simdi.toUtc().add(const Duration(hours: 3)).hour;
+        return saat >= 10 && saat < 18;
+      }
+      return !tur.kapisiVarMi;
+    }
     return d.gidilir && (d.kalanDk == null || d.kalanDk! >= 30);
   }
+
+  /// Saati bilinmediği hâlde gündüz önerilen yer: öneride "saati
+  /// bilinmiyor" notu çıkar.
+  bool get saatiBilinmeyenOnerilir =>
+      (tur == MekanTuru.carsiPazar || tur == MekanTuru.zanaatAtolyesi) &&
+      saatler == null;
 
   /// Yaklaşık gezme süresi; veri yoksa türün ortalaması.
   int get gezmeSuresi =>
