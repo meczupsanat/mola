@@ -78,7 +78,8 @@ String muhurAciklamasi(
 
 /// Mührün çevresine sığacak ad: uzun adlar kısaltılır.
 String muhurAdi(String ad, {int enFazla = 24}) {
-  final b = ad.toUpperCase();
+  // Yer adları Türkçe: "Camii" büyük harfle "CAMİİ" olur, noktasız I değil.
+  final b = ad.replaceAll('i', 'İ').toUpperCase();
   return b.length <= enFazla
       ? b
       : '${b.substring(0, enFazla - 1).trimRight()}…';
@@ -168,11 +169,22 @@ class _MuhurBoyasi extends CustomPainter {
     TextStyle stil, {
     required bool ust,
   }) {
+    // Arapça harfler birbirine bağlanır ve sağdan sola okunur: harf harf
+    // değil kelime kelime, ters sırayla yaya dizilir.
+    final arapca = RegExp(r'[\u0600-\u06FF]').hasMatch(metin);
+    final parcalar = arapca
+        ? metin
+              .split(' ')
+              .where((k) => k.isNotEmpty)
+              .toList()
+              .reversed
+              .map((k) => ' $k ')
+        : metin.characters;
     final harfler = [
-      for (final h in metin.characters)
+      for (final h in parcalar)
         TextPainter(
           text: TextSpan(text: h, style: stil),
-          textDirection: TextDirection.ltr,
+          textDirection: arapca ? TextDirection.rtl : TextDirection.ltr,
         )..layout(),
     ];
     final toplam = harfler.fold<double>(0, (t, h) => t + h.width);

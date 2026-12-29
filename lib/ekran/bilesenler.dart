@@ -34,7 +34,8 @@ IconData turIkonu(MekanTuru t) => switch (t) {
 /// Pinde yerin kendi türünü anlatan simge: cami, kilise, han, hamam,
 /// sarnıç, kebapçı... Adından çıkarılır; bulunamazsa genel tür simgesi.
 IconData mekanSimgesi(Mekan m) {
-  final ad = m.ad.toLowerCase();
+  // Türkçe küçük harf: "İskele" "i̇skele" olmasın, "ISPARTA" "ısparta" olsun.
+  final ad = m.ad.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
   bool var_(List<String> kelimeler) => kelimeler.any(ad.contains);
   if (m.tur == MekanTuru.muze) {
     if (var_(['hamam'])) return Icons.hot_tub;
@@ -95,7 +96,7 @@ class CamKutu extends StatelessWidget {
 
   final Widget child;
   final double yaricap;
-  final EdgeInsets dolgu;
+  final EdgeInsetsGeometry dolgu;
 
   /// Bulanıklık orta seviye telefonlarda haritayı kaydırırken yorar. Sürekli
   /// ekranda duran küçük haplarda kapatılır; yerine koyu, düz bir zemin gelir.

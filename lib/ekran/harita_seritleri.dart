@@ -192,7 +192,10 @@ class _CipSirasi extends StatelessWidget {
       child: Row(
         children: [
           for (final c in children)
-            Padding(padding: const EdgeInsets.only(right: 6), child: c),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6),
+              child: c,
+            ),
         ],
       ),
     );
@@ -259,7 +262,7 @@ class HavaSeridi extends StatelessWidget {
       excludeSemantics: true,
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../dil.dart';
 import '../model/uzun_hikaye.dart';
 import '../tema.dart';
 
@@ -24,12 +25,11 @@ class HikayeKaynaklari extends StatelessWidget {
         children: [
           if (vikipedi != null)
             Text(
-              'Hikâyede Vikipedi\'deki "${vikipediMaddeAdi(vikipedi.ad)}" maddesinden '
-              'yararlanıldı (CC BY-SA 4.0).',
+              ceviri.hikayedeVikipediMaddesi0(vikipediMaddeAdi(vikipedi.ad)),
               style: soluk,
             ),
           const SizedBox(height: 4),
-          Text('Hikâyenin kaynakları:', style: soluk),
+          Text(ceviri.hikayeninKaynaklari, style: soluk),
           for (final k in hikaye.kaynaklar)
             Semantics(
               link: true,

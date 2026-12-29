@@ -5333,6 +5333,24 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Telefonundan 112\'yi ara.'**
   String get telefonundan112yiAra;
+
+  /// No description provided for @tekYeriTamam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek yeri tamam'**
+  String get tekYeriTamam;
+
+  /// No description provided for @hikayedeVikipediMaddesi0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyede Vikipedi\'deki \"{p0}\" maddesinden yararlanıldı (CC BY-SA 4.0).'**
+  String hikayedeVikipediMaddesi0(Object p0);
+
+  /// No description provided for @hikayeninKaynaklari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hikâyenin kaynakları:'**
+  String get hikayeninKaynaklari;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

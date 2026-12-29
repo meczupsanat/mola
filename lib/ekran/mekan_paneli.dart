@@ -150,15 +150,15 @@ class MekanPaneli extends StatelessWidget {
                               yedek: _DesenliZemin(renk: renk),
                             ),
                             // Sol altta açık ya da kapalı rozeti.
-                            Positioned(
-                              left: 10,
+                            PositionedDirectional(
+                              start: 10,
                               bottom: 10,
                               child: _AcikRozeti(mekan: mekan),
                             ),
                             // Sağ altta kalp ve yer imi.
                             // Düğmelerin 8 piksellik dokunma payı var.
-                            Positioned(
-                              right: 2,
+                            PositionedDirectional(
+                              end: 2,
                               bottom: 0,
                               child: Row(
                                 children: [
@@ -193,9 +193,9 @@ class MekanPaneli extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            Positioned(
+                            PositionedDirectional(
                               top: 0,
-                              right: 0,
+                              end: 0,
                               child: Row(
                                 children: [
                                   if (boy case final b?)
@@ -680,12 +680,21 @@ class ZiyaretBilgisi extends StatelessWidget {
     ];
     final String yazi;
     if (bugun) {
-      final saatler = bugunkuler.map((x) => saat(x.zaman)).join(', ');
+      // Aynı gün iki ayrı oyun varsa her biri kendi saatleriyle yazılır.
+      final oyunlar = <String, List<String>>{};
+      for (final x in bugunkuler) {
+        oyunlar.putIfAbsent(x.oyun, () => []).add(saat(x.zaman));
+      }
+      final liste = [
+        for (final e in oyunlar.entries) '${e.key}, ${e.value.join(', ')}',
+      ].join('; ');
       final tukendi = bugunkuler.every((x) => x.tukendi);
-      yazi = dil(
-        'Bugün: ${ilk.oyun}, $saatler${tukendi ? ' (biletler tükendi)' : ''}',
-        'Today: ${ilk.oyun}, $saatler${tukendi ? ' (sold out)' : ''}',
-      );
+      yazi = arapcaMi
+          ? 'اليوم: $liste${tukendi ? ' (نفدت التذاكر)' : ''}'
+          : dil(
+              'Bugün: $liste${tukendi ? ' (biletler tükendi)' : ''}',
+              'Today: $liste${tukendi ? ' (sold out)' : ''}',
+            );
     } else if (arapcaMi) {
       yazi =
           'العرض التالي: ${ilk.zaman.day} ${_ayAr[ilk.zaman.month - 1]} ${saat(ilk.zaman)}، ${ilk.oyun}';

@@ -14,10 +14,17 @@ import 'panel.dart';
 /// Karşıdaki kişi Türkçe okuyacağı için cümle her zaman Türkçe büyük yazılır;
 /// uygulama başka dildeyse kullanıcının dilindeki hâli altında küçük durur.
 class GosterCumlesi {
-  const GosterCumlesi(this.tr, this.en, this.ar);
+  const GosterCumlesi(this.tr, this.en, this.ar, {this.trArapIcin});
   final String tr;
   final String en;
   final String ar;
+
+  /// Arapça kullanan biri gösterirken karşıdakine giden Türkçe başka
+  /// olabilir (ör. yalnız İngilizce değil Arapça da sorulur).
+  final String? trArapIcin;
+
+  /// Ekranda büyük yazıyla karşıdakine gösterilen Türkçe.
+  String get gosterilen => dilAyari.value == Dil.ar ? (trArapIcin ?? tr) : tr;
 
   /// Kullanıcının kendi dilindeki hâli; Türkçe açıksa boş.
   String? get kendiDili => switch (dilAyari.value) {
@@ -173,7 +180,9 @@ const List<GosterBolumu> _sabitBolumler = [
     GosterCumlesi(
       'Türkçe bilmiyorum. İngilizce konuşabilir misiniz?',
       'I don\'t speak Turkish. Do you speak English?',
-      'لا أتكلم التركية. هل تتكلم الإنجليزية؟',
+      'لا أتكلم التركية. هل تتكلم العربية أو الإنجليزية؟',
+      trArapIcin:
+          'Türkçe bilmiyorum. Arapça ya da İngilizce konuşabilir misiniz?',
     ),
     GosterCumlesi(
       'Lütfen biraz yavaş ve basit anlatır mısınız?',
@@ -340,7 +349,7 @@ class _GosterListesiState extends State<_GosterListesi> {
               _Satir(
                 anahtar: ValueKey('goster-${c.tr.hashCode}'),
                 metin: c.liste,
-                onTap: () => _goster(c.tr, c.kendiDili),
+                onTap: () => _goster(c.gosterilen, c.kendiDili),
               ),
           ],
         ],
@@ -367,7 +376,7 @@ class _Satir extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
             child: Row(
               children: [
                 Expanded(child: Text(metin)),

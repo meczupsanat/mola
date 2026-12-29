@@ -30,7 +30,7 @@ class SemtSayfasi {
   String get baslik => ad ?? ceviri.digerYerler;
 
   String get sayi => tamam
-      ? ceviri.m0YerinHepsiTamam(toplam)
+      ? (toplam == 1 ? ceviri.tekYeriTamam : ceviri.m0YerinHepsiTamam(toplam))
       : ceviri.m0Yerin1Tanesi(toplam, gezilen.length);
 }
 
@@ -57,7 +57,8 @@ List<SemtSayfasi> semtSayfalari({
     final ad = mahalle == null ? '' : semtAdi(mahalle);
     final anahtar = ad.isEmpty ? '' : '$ad|${ilce ?? ''}';
     gruplar.putIfAbsent(anahtar, () => []).add(m);
-    ilceler[anahtar] = ilce;
+    // "Diğer yerler" birçok ilçeden yer toplar; altına tek ilçe yazılmaz.
+    ilceler[anahtar] = anahtar.isEmpty ? null : ilce;
   }
   final sayfalar = <SemtSayfasi>[];
   for (final MapEntry(key: anahtar, value: liste) in gruplar.entries) {

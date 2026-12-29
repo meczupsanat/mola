@@ -199,7 +199,7 @@ class _SesKaydiState extends State<_SesKaydi> {
           ),
           const SizedBox(height: 8),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton(
               key: const ValueKey('ses-gonder'),
               onPressed: _dosya != null && _izin && !_gonderiliyor && !_kayitta

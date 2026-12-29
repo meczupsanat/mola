@@ -249,7 +249,7 @@ class YemekBolumu extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 2, right: 4),
+                  padding: const EdgeInsetsDirectional.only(top: 2, end: 4),
                   child: Icon(ikon, size: 16, color: renk),
                 ),
                 Expanded(

@@ -128,7 +128,7 @@ class AcikNotKarti extends StatelessWidget {
     return Container(
       key: const ValueKey('acik-not'),
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
       decoration: BoxDecoration(
         color: MolaRenk.yuzey.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(16),

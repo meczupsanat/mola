@@ -208,7 +208,7 @@ class SehirEkrani extends StatelessWidget {
                 // Tutamaç panelin kendisinde (altın çizgi); burada ikinci
                 // bir çizgi yok (Müslüm: "2 tane çizgi var").
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 8, 0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 8, 0),
                   child: Row(
                     children: [
                       Expanded(
@@ -570,7 +570,7 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
     }
     return CamKutu(
       key: const ValueKey('damga-defteri'),
-      dolgu: const EdgeInsets.fromLTRB(14, 8, 6, 12),
+      dolgu: const EdgeInsetsDirectional.fromSTEB(14, 8, 6, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -600,12 +600,12 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
           const SizedBox(height: 4),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: Row(
               children: [
                 for (final s in setler)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: _DamgaHalkasi(
                       set: s,
                       secili: s.anahtar == _secili,
@@ -622,7 +622,7 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
             alignment: Alignment.topCenter,
             child: secili == null
                 ? Padding(
-                    padding: const EdgeInsets.only(top: 8, right: 8),
+                    padding: const EdgeInsetsDirectional.only(top: 8, end: 8),
                     child: Text(
                       tamam > 0
                           ? ceviri.birSimgeyeDokunSetAcilsinUgradigin
@@ -634,7 +634,7 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                     ),
                   )
                 : Padding(
-                    padding: const EdgeInsets.only(top: 6, right: 8),
+                    padding: const EdgeInsetsDirectional.only(top: 6, end: 8),
                     child: _DamgaSatiri(set: secili),
                   ),
           ),
@@ -1008,7 +1008,7 @@ class _HazirRotalar extends StatelessWidget {
         children: [
           for (final k in kartlar)
             Padding(
-              padding: const EdgeInsets.only(right: 10),
+              padding: const EdgeInsetsDirectional.only(end: 10),
               child: SizedBox(width: kart, child: k),
             ),
         ],
@@ -1419,7 +1419,7 @@ class _RahatlikKarti extends StatelessWidget {
             ),
             if (su != null)
               Padding(
-                padding: const EdgeInsets.only(left: 32, top: 2),
+                padding: const EdgeInsetsDirectional.only(start: 32, top: 2),
                 child: Text(
                   ceviri.kaynak0(su.kaynak),
                   style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),

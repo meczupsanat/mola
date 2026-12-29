@@ -498,7 +498,7 @@ class _OnayKartiState extends State<_OnayKarti> {
                   children: [
                     for (final f in b.fotograflar)
                       Padding(
-                        padding: const EdgeInsets.only(right: 8),
+                        padding: const EdgeInsetsDirectional.only(end: 8),
                         child: _SecilebilirFoto(
                           yol: f,
                           sunucu: widget.sunucu,
@@ -571,8 +571,8 @@ class _SecilebilirFoto extends StatelessWidget {
       child: Stack(
         children: [
           SunucuFotografi(yol: yol, sunucu: sunucu, boyut: 120),
-          Positioned(
-            right: 4,
+          PositionedDirectional(
+            end: 4,
             top: 4,
             child: Icon(
               secili ? Icons.check_circle : Icons.circle_outlined,
@@ -704,7 +704,7 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                       children: [
                         for (final y in l)
                           Padding(
-                            padding: const EdgeInsets.only(right: 8),
+                            padding: const EdgeInsetsDirectional.only(end: 8),
                             child: Column(
                               children: [
                                 SunucuFotografi(

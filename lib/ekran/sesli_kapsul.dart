@@ -165,49 +165,54 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                         ),
                       ),
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          key: const ValueKey('geri-10'),
-                          tooltip: ceviri.m10SaniyeGeri,
-                          iconSize: 36,
-                          onPressed: _ses.ileriGeriVar
-                              ? () => _ses.atla(const Duration(seconds: -10))
-                              : null,
-                          icon: const Icon(Icons.replay_10),
-                        ),
-                        const SizedBox(width: 16),
-                        IconButton.filled(
-                          key: const ValueKey('oynat'),
-                          tooltip: _ses.durum == SesDurumu.hata
-                              ? ceviri.yenidenDene
-                              : caliyor
-                              ? ceviri.durdur
-                              : ceviri.dinle,
-                          iconSize: 48,
-                          onPressed: _ses.durum == SesDurumu.hata
-                              ? _ses.yenidenDene
-                              : _degistir,
-                          icon: Icon(
-                            _ses.durum == SesDurumu.hata
-                                ? Icons.refresh
-                                : caliyor
-                                ? Icons.pause
-                                : Icons.play_arrow,
+                    // Oynatıcı düğmeleri her dilde soldan sağa: geri, oynat,
+                    // ileri. Arapçada da 10 sn geri solda kalır.
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconButton(
+                            key: const ValueKey('geri-10'),
+                            tooltip: ceviri.m10SaniyeGeri,
+                            iconSize: 36,
+                            onPressed: _ses.ileriGeriVar
+                                ? () => _ses.atla(const Duration(seconds: -10))
+                                : null,
+                            icon: const Icon(Icons.replay_10),
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        IconButton(
-                          key: const ValueKey('ileri-10'),
-                          tooltip: ceviri.m10SaniyeIleri,
-                          iconSize: 36,
-                          onPressed: _ses.ileriGeriVar
-                              ? () => _ses.atla(const Duration(seconds: 10))
-                              : null,
-                          icon: const Icon(Icons.forward_10),
-                        ),
-                      ],
+                          const SizedBox(width: 16),
+                          IconButton.filled(
+                            key: const ValueKey('oynat'),
+                            tooltip: _ses.durum == SesDurumu.hata
+                                ? ceviri.yenidenDene
+                                : caliyor
+                                ? ceviri.durdur
+                                : ceviri.dinle,
+                            iconSize: 48,
+                            onPressed: _ses.durum == SesDurumu.hata
+                                ? _ses.yenidenDene
+                                : _degistir,
+                            icon: Icon(
+                              _ses.durum == SesDurumu.hata
+                                  ? Icons.refresh
+                                  : caliyor
+                                  ? Icons.pause
+                                  : Icons.play_arrow,
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          IconButton(
+                            key: const ValueKey('ileri-10'),
+                            tooltip: ceviri.m10SaniyeIleri,
+                            iconSize: 36,
+                            onPressed: _ses.ileriGeriVar
+                                ? () => _ses.atla(const Duration(seconds: 10))
+                                : null,
+                            icon: const Icon(Icons.forward_10),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(

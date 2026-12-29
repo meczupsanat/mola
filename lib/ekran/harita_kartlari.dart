@@ -44,7 +44,7 @@ class _TarifKarti extends StatelessWidget {
         : a.komut;
     return CamKutu(
       key: const ValueKey('tarif-karti'),
-      dolgu: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+      dolgu: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,7 +114,7 @@ class _TarifKarti extends StatelessWidget {
             ),
           ],
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
               key: const ValueKey('tarifi-bitir'),
               onPressed: bitir,
@@ -223,7 +223,7 @@ class _RotaKarti extends StatelessWidget {
     final uzaklik = y?.metre ?? kus;
     return CamKutu(
       key: const ValueKey('rota-karti'),
-      dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+      dolgu: const EdgeInsetsDirectional.fromSTEB(16, 12, 4, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -360,7 +360,7 @@ class _RotaKarti extends StatelessWidget {
           if (yolaCik != null && !uzunOneri) ...[
             const SizedBox(height: 8),
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: Row(
                 children: [
                   Expanded(
@@ -395,7 +395,7 @@ class _RotaKarti extends StatelessWidget {
             const SizedBox(height: 6),
             // Üç seçenek tek sırada, küçük (Müslüm, 25 Aralık).
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: Row(
                 children: [
                   for (final t in UlasimTuru.values) ...[
@@ -431,7 +431,7 @@ class _RotaKarti extends StatelessWidget {
                 children: [
                   for (final m in yolUstu)
                     Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: ActionChip(
                         key: ValueKey('yol-ustu-${m.id}'),
                         visualDensity: VisualDensity.compact,
@@ -451,7 +451,7 @@ class _RotaKarti extends StatelessWidget {
           if (disHaritaya != null && uzunOneri) ...[
             const SizedBox(height: 10),
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsetsDirectional.only(end: 12),
               child: FilledButton.icon(
                 key: const ValueKey('uzun-toplu'),
                 onPressed: () => disHaritaya!(DisUlasim.toplu),
@@ -460,7 +460,7 @@ class _RotaKarti extends StatelessWidget {
               ),
             ),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const ValueKey('uzun-araba'),
                 onPressed: () => disHaritaya!(DisUlasim.araba),
@@ -510,7 +510,7 @@ class _RotaKarti extends StatelessWidget {
           ],
           if (sonrakiDurak != null)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const ValueKey('sonraki-durak'),
                 onPressed: sonrakiDurak,
@@ -564,7 +564,7 @@ class _AdresKarti extends StatelessWidget {
     final m = metre;
     return CamKutu(
       key: const ValueKey('adres-karti'),
-      dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+      dolgu: const EdgeInsetsDirectional.fromSTEB(16, 12, 4, 12),
       child: Row(
         children: [
           Icon(Icons.place, color: MolaRenk.bakir, size: 30),

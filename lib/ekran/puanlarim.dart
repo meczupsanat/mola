@@ -362,7 +362,7 @@ class _BugunKutusu extends StatelessWidget {
             style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
           ),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const ValueKey('kilo-gir'),
               onPressed: () => _kiloSor(context),

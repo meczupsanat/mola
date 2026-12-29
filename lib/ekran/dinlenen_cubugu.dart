@@ -36,7 +36,7 @@ class DinlenenCubugu extends StatelessWidget {
               onTap: ac,
               child: CamKutu(
                 bulanik: false,
-                dolgu: const EdgeInsets.fromLTRB(14, 4, 4, 4),
+                dolgu: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
                 child: Row(
                   children: [
                     Icon(Icons.headphones, size: 18, color: MolaRenk.altin),

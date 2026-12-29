@@ -3217,4 +3217,15 @@ class MetinlerTr extends Metinler {
 
   @override
   String get telefonundan112yiAra => 'Telefonundan 112\'yi ara.';
+
+  @override
+  String get tekYeriTamam => 'Tek yeri tamam';
+
+  @override
+  String hikayedeVikipediMaddesi0(Object p0) {
+    return 'Hikâyede Vikipedi\'deki \"$p0\" maddesinden yararlanıldı (CC BY-SA 4.0).';
+  }
+
+  @override
+  String get hikayeninKaynaklari => 'Hikâyenin kaynakları:';
 }

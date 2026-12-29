@@ -19,9 +19,11 @@ class GezginNotuKutusu extends StatelessWidget {
     return Container(
       key: const ValueKey('gezgin-notu'),
       margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
       decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: MolaRenk.altin, width: 3)),
+        border: BorderDirectional(
+          start: BorderSide(color: MolaRenk.altin, width: 3),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,9 +76,11 @@ class YerSarkisiKutusu extends StatelessWidget {
     final soluk = yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil);
     return Container(
       key: const ValueKey('yer-sarkisi'),
-      padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
       decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: MolaRenk.bakir, width: 3)),
+        border: BorderDirectional(
+          start: BorderSide(color: MolaRenk.bakir, width: 3),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

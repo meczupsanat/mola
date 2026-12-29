@@ -870,5 +870,8 @@
   "baskaYolla": "Other ways:",
   "degerlendirmemiSil": "Delete my rating",
   "onceYerinAdiniYaz": "Please write the place's name first.",
-  "telefonundan112yiAra": "Call 112 from your phone."
+  "telefonundan112yiAra": "Call 112 from your phone.",
+  "tekYeriTamam": "Its one place is done",
+  "hikayedeVikipediMaddesi0": "The story draws on the Wikipedia article \"{p0}\" (CC BY-SA 4.0).",
+  "hikayeninKaynaklari": "Sources of the story:"
 }

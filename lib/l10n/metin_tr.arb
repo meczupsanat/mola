@@ -2492,5 +2492,15 @@
   "baskaYolla": "Başka yolla:",
   "degerlendirmemiSil": "Değerlendirmemi sil",
   "onceYerinAdiniYaz": "Önce yerin adını yaz.",
-  "telefonundan112yiAra": "Telefonundan 112'yi ara."
+  "telefonundan112yiAra": "Telefonundan 112'yi ara.",
+  "tekYeriTamam": "Tek yeri tamam",
+  "hikayedeVikipediMaddesi0": "Hikâyede Vikipedi'deki \"{p0}\" maddesinden yararlanıldı (CC BY-SA 4.0).",
+  "@hikayedeVikipediMaddesi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "hikayeninKaynaklari": "Hikâyenin kaynakları:"
 }

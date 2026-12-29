@@ -90,7 +90,7 @@ class _TanitimEkraniState extends State<TanitimEkrani> {
             Row(
               children: [
                 const Padding(
-                  padding: EdgeInsets.only(left: 20, top: 4),
+                  padding: EdgeInsetsDirectional.only(start: 20, top: 4),
                   child: MolaAmblemi(boyut: 36),
                 ),
                 const Spacer(),
@@ -496,7 +496,7 @@ class _SesDalgasi extends StatelessWidget {
           Container(
             width: 4,
             height: b.toDouble(),
-            margin: const EdgeInsets.only(right: 4),
+            margin: const EdgeInsetsDirectional.only(end: 4),
             decoration: BoxDecoration(
               gradient: altinMetal,
               borderRadius: BorderRadius.circular(2),

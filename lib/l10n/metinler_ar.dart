@@ -3203,4 +3203,15 @@ class MetinlerAr extends Metinler {
 
   @override
   String get telefonundan112yiAra => 'اتصل بالرقم 112 من هاتفك.';
+
+  @override
+  String get tekYeriTamam => 'اكتمل مكانه الوحيد';
+
+  @override
+  String hikayedeVikipediMaddesi0(Object p0) {
+    return 'استُعين في القصة بمقالة ويكيبيديا \"$p0\" (CC BY-SA 4.0).';
+  }
+
+  @override
+  String get hikayeninKaynaklari => 'مصادر القصة:';
 }

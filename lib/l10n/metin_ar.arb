@@ -870,5 +870,8 @@
   "baskaYolla": "طرق أخرى:",
   "degerlendirmemiSil": "احذف تقييمي",
   "onceYerinAdiniYaz": "اكتب اسم المكان أولًا.",
-  "telefonundan112yiAra": "اتصل بالرقم 112 من هاتفك."
+  "telefonundan112yiAra": "اتصل بالرقم 112 من هاتفك.",
+  "tekYeriTamam": "اكتمل مكانه الوحيد",
+  "hikayedeVikipediMaddesi0": "استُعين في القصة بمقالة ويكيبيديا \"{p0}\" (CC BY-SA 4.0).",
+  "hikayeninKaynaklari": "مصادر القصة:"
 }

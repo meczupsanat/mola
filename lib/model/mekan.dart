@@ -320,8 +320,17 @@ final _bagliBaslangic = RegExp(
   r'^(Yani|Ama|Ancak|Fakat|Ve|Bu yüzden|Bunun|Bu da|O da|Onun|Oysa|Üstelik|Sonra) ',
 );
 
+/// Türkçe küçük harf: "İ" noktalı i, "I" noktasız ı olur.
+String _kucuk(String s) =>
+    s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+
+/// Cümle sonu. "Prof. Dr.", "Hz." gibi kısaltmalardan ve "4. Murad" gibi
+/// sıra sayılarından bölünmez (dört haneli yıl cümle sonu sayılır).
 final _cumleSonu = RegExp(
-  r'(?<=[a-zçğıöşü0-9)"”][.!?])\s+(?=[A-ZÇĞİÖŞÜ"“0-9])',
+  r'(?<=[a-zçğıöşü0-9)"”][.!?])'
+  r'(?<!\b(?:Prof|Dr|Doç|Yrd|Av|Op|St|Hz|Mr|Mrs|Ms|vb|vs|bkz|yy|No|Sn|Alb|Gen|Org)\.)'
+  r'(?<!(?:^|[^0-9])[0-9]{1,2}\.)'
+  r'\s+(?=[A-ZÇĞİÖŞÜ"“0-9])',
 );
 
 /// Yerinde bakılabilecek, gözle görülen ayrıntıları anlatan kelimeler.
@@ -423,7 +432,7 @@ String? bakmaAyrintisi(String metin) {
           _bagliBaslangic.hasMatch(c)) {
         continue;
       }
-      final k = c.toLowerCase();
+      final k = _kucuk(c);
       if (_bakmaDisi.any(k.contains)) continue;
       if (_gecmisSonu.hasMatch(k) && !_bugunIsareti.hasMatch(k)) continue;
       final gorsel = _bakmaDeseni.allMatches(k).length;
@@ -452,7 +461,7 @@ String? hikayeKancasi(String metin) {
   ];
   if (cumleler.isEmpty) return null;
   for (final c in cumleler.take(12)) {
-    final k = c.toLowerCase();
+    final k = _kucuk(c);
     if (_kancaKelimeleri.any(k.contains)) return c;
   }
   return cumleler.first;

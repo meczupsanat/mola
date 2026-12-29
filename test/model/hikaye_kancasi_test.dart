@@ -14,6 +14,13 @@ void main() {
     expect(hikayeKancasi(metin), startsWith('Anlatılana göre'));
   });
 
+  test('kısaltma ve sıra sayısından cümle bölünmez', () {
+    const metin =
+        'Yapı, IV. Murad döneminde Prof. Dr. Semavi Eyice tarafından anlatılan '
+        'bir avluyla birlikte büyütüldü ve bugün de ayakta duruyor.';
+    expect(hikayeKancasi(metin), metin);
+  });
+
   test('kanca yoksa uygun uzunluktaki ilk cümle seçilir', () {
     const metin =
         "Kısa. Kadıköy'de, Kurbağalıdere'nin yakınında bir kültür merkezi var. "

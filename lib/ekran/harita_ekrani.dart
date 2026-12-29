@@ -2339,7 +2339,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   ),
                   if (MediaQuery.accessibleNavigationOf(context))
                     Padding(
-                      padding: const EdgeInsets.only(right: 4, bottom: 8),
+                      padding: const EdgeInsetsDirectional.only(
+                        end: 4,
+                        bottom: 8,
+                      ),
                       child: FloatingActionButton.extended(
                         key: const ValueKey('yakindaki-yerler'),
                         heroTag: 'yakindaki',
@@ -2363,8 +2366,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     ),
                   if (!_bantGorunur)
                     Padding(
-                      padding: EdgeInsets.only(
-                        right: 4,
+                      padding: EdgeInsetsDirectional.only(
+                        end: 4,
                         bottom: rota == null && _aramaKontrol.secilen == null
                             ? 8
                             : 12,

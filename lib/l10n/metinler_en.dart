@@ -3226,4 +3226,15 @@ class MetinlerEn extends Metinler {
 
   @override
   String get telefonundan112yiAra => 'Call 112 from your phone.';
+
+  @override
+  String get tekYeriTamam => 'Its one place is done';
+
+  @override
+  String hikayedeVikipediMaddesi0(Object p0) {
+    return 'The story draws on the Wikipedia article \"$p0\" (CC BY-SA 4.0).';
+  }
+
+  @override
+  String get hikayeninKaynaklari => 'Sources of the story:';
 }

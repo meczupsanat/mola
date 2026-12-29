@@ -243,7 +243,7 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
             ),
           if (widget.ugrandi && _yerdeBulunuldu)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const ValueKey('degerlendir'),
                 onPressed: _degerlendir,
