@@ -204,6 +204,8 @@ String? haftalikMolaCumlesi(List<MolaHissiKaydi> hafta) {
           'Bu hafta $n molanın hiçbiri daha iyi gelmedi',
           'None of your $n breaks this week left you feeling better',
         )
+      : arapcaMi
+      ? 'أشعرتك ${iyi.length} من استراحاتك الـ$n هذا الأسبوع بتحسّن'
       : dil(
           'Bu hafta $n molanın ${iyi.length}\'${_ekKesme(iyi.length)} iyi geldi',
           '${iyi.length} of your $n breaks this week left you feeling better',
@@ -216,6 +218,7 @@ String? haftalikMolaCumlesi(List<MolaHissiKaydi> hafta) {
     ..sort((a, b) => b.value.compareTo(a.value));
   final enCok = [for (final e in turler.take(2)) turCogulu(e.key)];
   if (enCok.isEmpty) return '$ilk.';
+  if (arapcaMi) return '$ilk؛ وأكثرها ${enCok.join(' و')}.';
   final ve = dil(' ve ', ' and ');
   return dil(
     '$ilk; en çok ${enCok.join(ve)}.',

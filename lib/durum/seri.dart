@@ -117,6 +117,7 @@ String? gunSonuOzeti({
           'This week: $haftalik/${Seri.haftalikHedef} days.',
         );
   final mola = molaCumlesi == null ? '' : ' $molaCumlesi';
+  if (arapcaMi) return 'اليوم $cumle.$mola $hafta';
   return dil('Bugün $cumle.$mola $hafta', 'Today $cumle.$mola $hafta');
 }
 

@@ -75,6 +75,7 @@ const Map<String, String> arapcaMetinler = {
   'acı bakla': 'ترمس',
   'Şu an açık': 'مفتوح الآن',
   'Şu an kapalı': 'مغلق الآن',
+  'O zaman': 'في الماضي',
   'Kaç dakikam var?': 'كم دقيقة لديّ؟',
   'Süreye sığan yerleri sırayla Rotam\'a koyarım':
       'أضع الأماكن التي تتسع لها المدة في مساري بالترتيب',
@@ -934,6 +935,10 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '{0} dk': '{0} دقيقة',
+  '{0} sa': '{0} ساعة',
+  '{0} sa {1} dk': '{0} ساعة و{1} دقيقة',
+  '{0}: yüzde {1} o zaman': '{0}: {1} بالمئة من الماضي',
   '{0} dakikalık tur': 'جولة {0} دقيقة',
   '{0} yer Rotam\'da; dönüş dahil yaklaşık {1} dk.':
       '{0} أماكن في مساري؛ نحو {1} دقيقة مع العودة.',

@@ -728,6 +728,9 @@ class ZiyaretBilgisi extends StatelessWidget {
         'Bugün: ${ilk.oyun}, $saatler${tukendi ? ' (biletler tükendi)' : ''}',
         'Today: ${ilk.oyun}, $saatler${tukendi ? ' (sold out)' : ''}',
       );
+    } else if (arapcaMi) {
+      yazi =
+          'العرض التالي: ${ilk.zaman.day} ${_ayAr[ilk.zaman.month - 1]} ${saat(ilk.zaman)}، ${ilk.oyun}';
     } else {
       yazi = dil(
         'Sıradaki gösteri: ${ilk.zaman.day} ${_ayTr[ilk.zaman.month - 1]} ${saat(ilk.zaman)}, ${ilk.oyun}',
@@ -876,6 +879,21 @@ const _ayTr = [
   'Kasım',
   'Aralık',
 ];
+const _ayAr = [
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'أغسطس',
+  'سبتمبر',
+  'أكتوبر',
+  'نوفمبر',
+  'ديسمبر',
+];
+
 const _ayEn = [
   'Jan',
   'Feb',

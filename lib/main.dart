@@ -317,6 +317,11 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       debugShowCheckedModeBanner: false,
       theme: molaTemasi(),
       themeAnimationDuration: Duration.zero,
+      // Flutter'ın kendi yazıları (geri, kopyala, takvim, sürgü) da
+      // seçilen dilde; Arapçada ekran sağdan sola akar.
+      locale: Locale(dilAyari.value.name),
+      supportedLocales: const [Locale('tr'), Locale('en'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Arapçada ekran sağdan sola akar.
       builder: (context, child) => Directionality(
         textDirection: arapcaMi ? TextDirection.rtl : TextDirection.ltr,

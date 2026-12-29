@@ -136,6 +136,7 @@ String sevdiklerCumlesi(List<Mekan> yerler) {
   final adlar = yerler.take(2).map((m) => m.ad).toList();
   final kalan = yerler.length - 2;
   if (kalan > 0) {
+    if (arapcaMi) return '${adlar.join('، ')} و$kalan أماكن أخرى بانتظارك.';
     return dil(
       '${adlar.join(', ')} ve $kalan yer daha seni bekliyor.',
       '${adlar.join(', ')} and ${sayili(kalan, 'more place')} are waiting for you.',

@@ -32,6 +32,18 @@ String yuruyusZamani(DateTime z) {
   ];
   final s =
       '${z.hour.toString().padLeft(2, '0')}.${z.minute.toString().padLeft(2, '0')}';
+  if (arapcaMi) {
+    const gunlerAr = [
+      'الاثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ];
+    return '${gunlerAr[z.weekday - 1]} ${z.day}/${z.month}، $s';
+  }
   return dil(
     '${z.day}.${z.month} ${gunler[z.weekday - 1]} $s',
     '${days[z.weekday - 1]} ${z.day}/${z.month}, $s',
