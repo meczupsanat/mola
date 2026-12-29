@@ -176,7 +176,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('filtre-tamam')));
     await tester.pumpAndSettle();
-    expect(find.text('Filtre'), findsOneWidget);
+    expect(find.text('Kategori'), findsOneWidget);
   });
 
   testWidgets('pine dokununca panel açılır; Kapat paneli kapatır', (
@@ -510,4 +510,21 @@ bool _icinde(HitTestResult sonuc, RenderObject kutu) {
     }
   }
   return false;
+
+  testWidgets('Açık hapı saati bilinmeyen ve kapalı yerleri gizler', (t) async {
+    await ac(t, gaziantepMerkez, saat: () => DateTime(2026, 12, 29, 3));
+    final once = find.byKey(const ValueKey('pin-gaziantep-kalesi'));
+    expect(once, findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('acik-hapi')));
+    await t.pump();
+    // Gece 3'te kale kapalı; pini gizlenir, not gösterilir.
+    expect(find.byKey(const ValueKey('pin-gaziantep-kalesi')), findsNothing);
+    expect(
+      find.text('Saati bilinmeyen yerler bu filtrede gösterilmiyor.'),
+      findsOneWidget,
+    );
+    await t.tap(find.byKey(const ValueKey('acik-hapi')));
+    await t.pump();
+    expect(find.byKey(const ValueKey('pin-gaziantep-kalesi')), findsOneWidget);
+  });
 }

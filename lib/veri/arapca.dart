@@ -5,6 +5,10 @@
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
   'Görünüm': 'المظهر',
+  'Kategori': 'الفئة',
+  'Açık': 'مفتوح',
+  'Saati bilinmeyen yerler bu filtrede gösterilmiyor.':
+      'الأماكن غير المعروفة مواعيدها لا تظهر في هذا المرشّح.',
   'Gündüz': 'نهاري',
   'Gece': 'ليلي',
   'Güneşe göre': 'حسب الشمس',

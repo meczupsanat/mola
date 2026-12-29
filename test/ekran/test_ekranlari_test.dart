@@ -250,7 +250,7 @@ void main() {
     await tester.pump();
     kaynak.git(oturulan);
     await tester.pumpAndSettle();
-    expect(find.text('Filtre'), findsOneWidget);
+    expect(find.text('Kategori'), findsOneWidget);
 
     Future<void> sec(Dil d) async {
       await menuyuAc(tester);
@@ -262,22 +262,22 @@ void main() {
 
     await sec(Dil.en);
     expect(ingilizceMi, isTrue);
-    expect(find.text('Filter'), findsOneWidget);
+    expect(find.text('Category'), findsOneWidget);
     expect(find.textContaining('Around me'), findsOneWidget);
     expect((await SharedPreferences.getInstance()).getString('mola.dil'), 'en');
 
     await sec(Dil.ar);
     expect(arapcaMi, isTrue);
-    expect(find.text('تصفية'), findsOneWidget);
+    expect(find.text('الفئة'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('تصفية'))),
+      Directionality.of(tester.element(find.text('الفئة'))),
       TextDirection.rtl,
     );
 
     await sec(Dil.tr);
-    expect(find.text('Filtre'), findsOneWidget);
+    expect(find.text('Kategori'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('Filtre'))),
+      Directionality.of(tester.element(find.text('Kategori'))),
       TextDirection.ltr,
     );
   });

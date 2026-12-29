@@ -419,6 +419,35 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// 27 Aralık 2026: "Müze + yeme içme").
   Set<Kategori> _kategoriler = {};
 
+  /// "Açık" hapı: yalnız saati bilinen ve şu an açık yerler. Saati
+  /// bilinmeyen yer tahminle gösterilmez (Müslüm: "olmayana saat bilgisi
+  /// verme").
+  bool _sadeceAcik = false;
+
+  bool _simdiAcik(Mekan m) {
+    if (m.kapali) return false;
+    final d = m.saatler?.durum(uygulamaSaati())?.acik;
+    return d == Acik.acik || d == Acik.kapanmakUzere;
+  }
+
+  void _acikDegistir() {
+    setState(() => _sadeceAcik = !_sadeceAcik);
+    if (!_sadeceAcik) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            dil(
+              'Saati bilinmeyen yerler bu filtrede gösterilmiyor.',
+              'Places with unknown hours are not shown in this filter.',
+            ),
+          ),
+          duration: const Duration(seconds: 4),
+        ),
+      );
+  }
+
   Set<MekanTuru> get _seciliTurler => {for (final k in _kategoriler) ?k.tur};
 
   void _kureDegisti() {
@@ -559,6 +588,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     return _istenenler
         .where((m) => !_uzaktan || _aramaVar || _bolge.iceriyorMu(m.konum))
         .where((m) => turler.isEmpty || turler.contains(m.tur))
+        .where((m) => !_sadeceAcik || _simdiAcik(m))
         .where((m) => aranan.isEmpty || aramaBicimi(m.ad).contains(aranan))
         .toList();
   }
@@ -4007,7 +4037,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _UstSerit(
-                    menuAc: _menuyuAc,
                     genis: _aramaGenis,
                     arama: Row(
                       children: [
@@ -4015,65 +4044,84 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           child: CamKutu(
                             bulanik: false,
                             dolgu: const EdgeInsets.symmetric(horizontal: 6),
-                            child: TextField(
-                              key: const ValueKey('arama'),
-                              controller: _arama,
-                              focusNode: _aramaOdak,
-                              textInputAction: TextInputAction.search,
-                              onChanged: _aramaDegisti,
-                              style: TextStyle(color: MolaRenk.metin),
-                              decoration: InputDecoration(
-                                // İnce arama çubuğu (Müslüm, 25 Aralık).
-                                isDense: true,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                ),
-                                prefixIconConstraints: const BoxConstraints(
-                                  minWidth: 38,
-                                  minHeight: 36,
-                                ),
-                                suffixIconConstraints: const BoxConstraints(
-                                  minWidth: 38,
-                                  minHeight: 36,
-                                ),
-                                hintText: widget.yolServisi == null
-                                    ? dil('Bir yer ara', 'Search for a place')
-                                    : dil(
-                                        'Bir yer ya da adres ara',
-                                        'Search for a place or address',
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    key: const ValueKey('arama'),
+                                    controller: _arama,
+                                    focusNode: _aramaOdak,
+                                    textInputAction: TextInputAction.search,
+                                    onChanged: _aramaDegisti,
+                                    style: TextStyle(color: MolaRenk.metin),
+                                    decoration: InputDecoration(
+                                      // İnce arama çubuğu (Müslüm, 25 Aralık).
+                                      isDense: true,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 10,
+                                          ),
+                                      prefixIconConstraints:
+                                          const BoxConstraints(
+                                            minWidth: 38,
+                                            minHeight: 36,
+                                          ),
+                                      suffixIconConstraints:
+                                          const BoxConstraints(
+                                            minWidth: 38,
+                                            minHeight: 36,
+                                          ),
+                                      hintText: widget.yolServisi == null
+                                          ? dil(
+                                              'Bir yer ara',
+                                              'Search for a place',
+                                            )
+                                          : dil(
+                                              'Bir yer ya da adres ara',
+                                              'Search for a place or address',
+                                            ),
+                                      hintStyle: TextStyle(
+                                        color: MolaRenk.metinIkincil,
                                       ),
-                                hintStyle: TextStyle(
-                                  color: MolaRenk.metinIkincil,
+                                      border: InputBorder.none,
+                                      prefixIcon: _aramaGenis
+                                          ? IconButton(
+                                              key: const ValueKey(
+                                                'arama-kapat',
+                                              ),
+                                              tooltip: dil(
+                                                'Aramayı kapat',
+                                                'Close search',
+                                              ),
+                                              icon: Icon(
+                                                Icons.arrow_back,
+                                                color: MolaRenk.altin,
+                                              ),
+                                              onPressed: _aramayiKapat,
+                                            )
+                                          : Icon(
+                                              Icons.search,
+                                              color: MolaRenk.altin,
+                                            ),
+                                      suffixIcon: _aramaVar
+                                          ? IconButton(
+                                              tooltip: dil(
+                                                'Aramayı temizle',
+                                                'Clear search',
+                                              ),
+                                              icon: const Icon(Icons.close),
+                                              onPressed: () {
+                                                _arama.clear();
+                                                _aramaDegisti('');
+                                              },
+                                            )
+                                          : null,
+                                    ),
+                                  ),
                                 ),
-                                border: InputBorder.none,
-                                prefixIcon: _aramaGenis
-                                    ? IconButton(
-                                        key: const ValueKey('arama-kapat'),
-                                        tooltip: dil(
-                                          'Aramayı kapat',
-                                          'Close search',
-                                        ),
-                                        icon: Icon(
-                                          Icons.arrow_back,
-                                          color: MolaRenk.altin,
-                                        ),
-                                        onPressed: _aramayiKapat,
-                                      )
-                                    : Icon(Icons.search, color: MolaRenk.altin),
-                                suffixIcon: _aramaVar
-                                    ? IconButton(
-                                        tooltip: dil(
-                                          'Aramayı temizle',
-                                          'Clear search',
-                                        ),
-                                        icon: const Icon(Icons.close),
-                                        onPressed: () {
-                                          _arama.clear();
-                                          _aramaDegisti('');
-                                        },
-                                      )
-                                    : null,
-                              ),
+                                if (!_aramaGenis)
+                                  _MenuDugmesi(menuAc: _menuyuAc),
+                              ],
                             ),
                           ),
                         ),
@@ -4198,13 +4246,21 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               ? turRengi(_tekKategori!.tur!)
                               : MolaRenk.altin,
                           yazi: switch (_kategoriler.length) {
-                            0 => dil('Filtre', 'Filter'),
+                            0 => dil('Kategori', 'Category'),
                             1 => _kategoriler.first.etiket,
                             final n => dil('$n filtre', '$n filters'),
                           },
                           secili: _kategoriler.isNotEmpty,
                           acilir: true,
                           onTap: _filtreyiGoster,
+                        ),
+                        _Hap(
+                          anahtar: const ValueKey('acik-hapi'),
+                          ikon: Icons.schedule,
+                          ikonRengi: _sadeceAcik ? MolaRenk.zumrut : null,
+                          yazi: dil('Açık', 'Open'),
+                          secili: _sadeceAcik,
+                          onTap: _acikDegistir,
                         ),
                         if (_simdikiHava() case final h?)
                           _HavaHapi(hava: h, onTap: _havaNotunuGoster),

@@ -2,13 +2,8 @@ part of 'harita_ekrani.dart';
 
 /// Üst satır: menü (amblem) ve arama.
 class _UstSerit extends StatelessWidget {
-  const _UstSerit({
-    required this.menuAc,
-    required this.arama,
-    this.genis = false,
-  });
+  const _UstSerit({required this.arama, this.genis = false});
 
-  final VoidCallback menuAc;
   final Widget arama;
 
   /// Arama açıkken kutu bütün satırı kaplar.
@@ -19,46 +14,58 @@ class _UstSerit extends StatelessWidget {
     // Arama kutusu iki durumda da aynı anahtarla aynı satırda kalır;
     // böylece genişlerken klavye kapanmaz ve yazılan silinmez.
     final kutu = Expanded(key: const ValueKey('arama-yeri'), child: arama);
-    if (genis) return Row(children: [kutu]);
+    // MOLA, arama çubuğunun sağında; dokununca menü açılır (Müslüm,
+    // 28 Aralık 2026: "Liste yazısı yerine Mola").
+    return Row(children: [kutu]);
+  }
+}
+
+/// Arama çubuğunun sağındaki MOLA yazısı: menüyü açar.
+class _MenuDugmesi extends StatelessWidget {
+  const _MenuDugmesi({required this.menuAc});
+
+  final VoidCallback menuAc;
+
+  @override
+  Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        CamKutu(
-          bulanik: false,
-          dolgu: EdgeInsets.zero,
-          child: Tooltip(
-            message: dil('Menü', 'Menu'),
-            child: InkWell(
-              key: const ValueKey('menu'),
-              onTap: menuAc,
-              borderRadius: BorderRadius.circular(24),
-              // Büyük yazıda satır taşmasın; ad ve işaret yine okunur.
-              child: MediaQuery.withClampedTextScaling(
-                maxScaleFactor: 1.3,
-                // Müslüm'ün isteğiyle ince: yalnız MOLA ve menü simgesi.
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 11,
-                  ),
-                  child: Semantics(
-                    label: dil('Menü', 'Menu'),
-                    button: true,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        MolaAmblemi(boyut: 20),
-                        SizedBox(width: 6),
-                        Icon(Icons.menu, size: 18, color: MolaRenk.metin),
-                      ],
-                    ),
+        Container(
+          width: 1,
+          height: 22,
+          color: MolaRenk.altin.withValues(alpha: 0.35),
+        ),
+        Tooltip(
+          message: dil('Menü', 'Menu'),
+          child: InkWell(
+            key: const ValueKey('menu'),
+            onTap: menuAc,
+            borderRadius: BorderRadius.circular(20),
+            // Büyük yazıda satır taşmasın; ad ve işaret yine okunur.
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 9,
+                ),
+                child: Semantics(
+                  label: dil('Menü', 'Menu'),
+                  button: true,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      MolaAmblemi(boyut: 18),
+                      const SizedBox(width: 4),
+                      Icon(Icons.menu, size: 16, color: MolaRenk.metin),
+                    ],
                   ),
                 ),
               ),
             ),
           ),
         ),
-        const SizedBox(width: 8),
-        kutu,
       ],
     );
   }
