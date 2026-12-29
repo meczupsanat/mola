@@ -5,6 +5,7 @@ import 'sehir_ekrani.dart';
 import '../durum/sehrin_nabzi.dart';
 import '../model/anlik_not.dart';
 import '../model/calisma_saatleri.dart';
+import '../servis/kac_dakikam.dart';
 import '../servis/saat.dart';
 import '../veri/hazir_rotalar.dart';
 
@@ -850,6 +851,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         return _haritaOrtasi();
       },
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
+      kacDakikamAc: _kacDakikam,
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
       gosterKartiAc: () => gosterKartlariniAc(context, widget.listelerim),
       // Alt bantta duranlar menüde tekrarlanmaz (28 Aralık 2026).
@@ -3032,6 +3034,118 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         ),
       ),
     );
+  }
+
+  /// "Kaç dakikam var?": süre seçilir, sığan yerler sırayla Rotam olur.
+  Future<void> _kacDakikam() async {
+    final baslangic = _merkez;
+    if (baslangic == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            dil(
+              'Konumun bilinmiyor; konum gelince süreye göre yer seçebilirim.',
+              'Your location is unknown; I can pick places once it comes.',
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+    final dakika = await molaPaneliAc<int>(
+      context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                dil('Kaç dakikam var?', 'How much time do I have?'),
+                style: Theme.of(ctx).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                dil(
+                  'Yürüme, gezme ve buraya dönüş bu süreye sığar.',
+                  'Walking, visiting and coming back here fit in this time.',
+                ),
+                style: Theme.of(ctx).textTheme.bodySmall
+                    ?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final d in kacDakikaSecenekleri)
+                    ActionChip(
+                      key: ValueKey('kac-dakika-$d'),
+                      label: Text(
+                        d < 60
+                            ? dil('$d dk', '$d min')
+                            : d % 60 == 0
+                            ? dil('${d ~/ 60} sa', '${d ~/ 60} h')
+                            : dil(
+                                '${d ~/ 60} sa ${d % 60} dk',
+                                '${d ~/ 60} h ${d % 60} min',
+                              ),
+                      ),
+                      onPressed: () => Navigator.of(ctx).pop(d),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (dakika == null || !mounted) return;
+    final duraklar = dakikaRotasi(
+      baslangic,
+      widget.mekanlar,
+      dakika,
+      simdi: uygulamaSaati(),
+      ugranan: widget.listelerim.ugrananlar,
+      istenmeyen: widget.listelerim.istenmeyenler,
+      hassasiyet: widget.listelerim.hassasiyetler,
+    );
+    if (duraklar.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            key: const ValueKey('kac-dakika-bos'),
+            content: Text(
+              dil(
+                'Bu süreye sığan yakın bir yer bulamadım; kısa bir yürüyüş de iyi gelir.',
+                'I found no nearby place that fits this time; a short walk is good too.',
+              ),
+            ),
+          ),
+        );
+      return;
+    }
+    widget.listelerim.rotayiAl(
+      dil('$dakika dakikalık tur', '$dakika-minute walk'),
+      [for (final m in duraklar) m.id],
+    );
+    final sure = dakikaRotasiSuresi(baslangic, duraklar);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          key: const ValueKey('kac-dakika-hazir'),
+          content: Text(
+            dil(
+              '${duraklar.length} yer Rotam\'da; dönüş dahil yaklaşık $sure dk.',
+              '${duraklar.length} places in My route; about $sure min with the way back.',
+            ),
+          ),
+        ),
+      );
+    _rotamiGoster();
   }
 
   void _rotamiGoster() {

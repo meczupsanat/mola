@@ -434,6 +434,7 @@ Future<void> menuAc(
   required Paylasici paylas,
   VoidCallback? tanitimiAc,
   VoidCallback? havaAc,
+  VoidCallback? kacDakikamAc,
   VoidCallback? hassasiyetAc,
   VoidCallback? gosterKartiAc,
   VoidCallback? listelerimAc,
@@ -581,6 +582,29 @@ Future<void> menuAc(
                       Navigator.of(ctx).pop();
                       isaretle();
                       havaAc();
+                    },
+                  ),
+                if (kacDakikamAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-kac-dakikam'),
+                    leading: KabarikIkon(
+                      ikon: Icons.timer_outlined,
+                      renk: MolaRenk.zumrut,
+                      boyut: 36,
+                    ),
+                    title: Text(
+                      dil('Kaç dakikam var?', 'How much time do I have?'),
+                    ),
+                    subtitle: Text(
+                      dil(
+                        'Süreye sığan yerleri sırayla Rotam\'a koyarım',
+                        'I put the places that fit in My route, in order',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      kacDakikamAc();
                     },
                   ),
                 if (gosterKartiAc != null)

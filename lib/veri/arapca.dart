@@ -75,6 +75,15 @@ const Map<String, String> arapcaMetinler = {
   'acı bakla': 'ترمس',
   'Şu an açık': 'مفتوح الآن',
   'Şu an kapalı': 'مغلق الآن',
+  'Kaç dakikam var?': 'كم دقيقة لديّ؟',
+  'Süreye sığan yerleri sırayla Rotam\'a koyarım':
+      'أضع الأماكن التي تتسع لها المدة في مساري بالترتيب',
+  'Yürüme, gezme ve buraya dönüş bu süreye sığar.':
+      'المشي والزيارة والعودة إلى هنا تتسع لهذه المدة.',
+  'Konumun bilinmiyor; konum gelince süreye göre yer seçebilirim.':
+      'موقعك غير معروف؛ يمكنني اختيار الأماكن حسب المدة عندما يصل الموقع.',
+  'Bu süreye sığan yakın bir yer bulamadım; kısa bir yürüyüş de iyi gelir.':
+      'لم أجد مكانًا قريبًا يتسع لهذه المدة؛ والمشي القصير مفيد أيضًا.',
   'Okuma hızı': 'سرعة القراءة',
   'Yavaş': 'بطيئة',
   'Normal': 'عادية',
@@ -925,6 +934,9 @@ const Map<String, String> arapcaMetinler = {
 
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
+  '{0} dakikalık tur': 'جولة {0} دقيقة',
+  '{0} yer Rotam\'da; dönüş dahil yaklaşık {1} dk.':
+      '{0} أماكن في مساري؛ نحو {1} دقيقة مع العودة.',
   '{0} filtre': '{0} مرشحات',
   'Şu an kapalı durak: {0}': 'محطة مغلقة الآن: {0}',
   '"{0}" rotasını paylaş': 'شارك مسار "{0}"',
