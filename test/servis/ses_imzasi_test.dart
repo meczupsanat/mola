@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -74,4 +75,30 @@ void main() {
       expect(k.konusma, 2);
     },
   );
+
+  test('açılış sürerken durdurulursa anlatım başlamaz', () async {
+    var kesildi = 0;
+    late void Function() bitir;
+    final k = _Sahte()
+      ..acilis = () {
+        final c = Completer<void>();
+        bitir = c.complete;
+        return c.future;
+      }
+      ..acilisiKes = () async {
+        kesildi++;
+        bitir();
+      };
+    final ilk = k.degistir();
+    await Future<void>.delayed(Duration.zero);
+    expect(k.durum, SesDurumu.caliyor, reason: 'durdur düğmesi görünür');
+    await k.degistir();
+    await ilk;
+    expect(kesildi, 1);
+    expect(k.konusma, 0);
+    expect(k.durum, SesDurumu.duraklatildi);
+    // Sonraki dokunuşta açılışsız başlar.
+    await k.degistir();
+    expect(k.konusma, 1);
+  });
 }

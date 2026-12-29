@@ -22,9 +22,13 @@ abstract class SesKontrol extends ChangeNotifier {
 
   /// Anlatımdan önce bir kez çalan ses imzası; yoksa doğrudan başlar.
   Future<void> Function()? acilis;
+
+  /// Süren açılış sesini keser; kullanıcı açılış sırasında durdurabilsin.
+  Future<void> Function()? acilisiKes;
   bool _acilisCalindi = false;
 
   bool _acilisSuruyor = false;
+  bool _acilisKesildi = false;
 
   /// İlk oynatmada açılış sesini çalar, sonrakilerde hiçbir şey yapmaz.
   /// Açılış sürerken gelen ikinci dokunuşta ya da ekran kapandıysa false
@@ -37,12 +41,30 @@ abstract class SesKontrol extends ChangeNotifier {
       _acilisCalindi = true;
       _acilisSuruyor = true;
       try {
+        // Açılış çalarken durdur düğmesi görünsün; ekran kurulurken
+        // çağrılabildiği için bir sonraki adımda.
+        await Future<void>.value();
+        if (!_acilisKesildi) guncelle(durum: SesDurumu.caliyor);
         await a();
       } finally {
         _acilisSuruyor = false;
       }
+      if (_acilisKesildi) {
+        _acilisKesildi = false;
+        return false;
+      }
     }
     return !_kapandi;
+  }
+
+  /// Açılış sesi çalıyorsa keser ve true döner; anlatım başlamaz, bir
+  /// sonraki dokunuşta açılışsız başlar.
+  Future<bool> _acilistaysaKes() async {
+    if (!_acilisSuruyor) return false;
+    _acilisKesildi = true;
+    guncelle(durum: SesDurumu.duraklatildi);
+    await acilisiKes?.call();
+    return true;
   }
 
   SesDurumu _durum = SesDurumu.hazir;
@@ -85,7 +107,10 @@ abstract class SesKontrol extends ChangeNotifier {
     await oynat();
   }
 
-  Future<void> degistir() => _durum == SesDurumu.caliyor ? duraklat() : oynat();
+  Future<void> degistir() async {
+    if (await _acilistaysaKes()) return;
+    await (_durum == SesDurumu.caliyor ? duraklat() : oynat());
+  }
 
   @protected
   void guncelle({
@@ -117,6 +142,10 @@ abstract class SesKontrol extends ChangeNotifier {
   @override
   void dispose() {
     _kapandi = true;
+    if (_acilisSuruyor) {
+      _acilisKesildi = true;
+      acilisiKes?.call();
+    }
     super.dispose();
   }
 }

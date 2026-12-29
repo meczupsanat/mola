@@ -42,14 +42,27 @@ String? ortamSesi(Mekan m) {
   return null;
 }
 
+AudioPlayer? _calanImza;
+
+/// Çalan imzayı keser; [sesImzasiCal] hemen döner.
+Future<void> sesImzasiniKes() async {
+  final c = _calanImza;
+  _calanImza = null;
+  try {
+    await c?.stop();
+  } catch (_) {}
+}
+
 /// İmzayı çalar ve bitince döner; bir sorun olursa sessizce geçer.
 Future<void> sesImzasiCal(Mekan m) async {
   final calar = AudioPlayer();
+  _calanImza = calar;
   try {
     await calar.setAsset(molaSesi);
+    if (!identical(_calanImza, calar)) return;
     await calar.play().timeout(const Duration(seconds: 4));
     final ortam = ortamSesi(m);
-    if (ortam != null) {
+    if (ortam != null && identical(_calanImza, calar)) {
       await calar.setAsset(ortam);
       await calar.setVolume(0.7);
       await calar.play().timeout(const Duration(seconds: 9));
@@ -57,6 +70,7 @@ Future<void> sesImzasiCal(Mekan m) async {
   } catch (_) {
     // Ses çalınamazsa anlatım yine başlar.
   } finally {
+    if (identical(_calanImza, calar)) _calanImza = null;
     unawaited(calar.dispose());
   }
 }

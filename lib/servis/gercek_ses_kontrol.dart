@@ -198,8 +198,10 @@ SesKontrol sesKontrolKur({
   required String? sesUrl,
   required String metin,
   Future<void> Function()? acilis,
+  Future<void> Function()? acilisiKes,
 }) =>
     (sesUrl == null
           ? CihazSesiKontrol(metin: metin)
           : AkisSesKontrol(url: sesUrl, metin: metin))
-      ..acilis = acilis;
+      ..acilis = acilis
+      ..acilisiKes = acilisiKes;

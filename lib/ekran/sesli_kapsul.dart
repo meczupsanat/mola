@@ -17,6 +17,7 @@ SesKontrol _varsayilanKurucu(Mekan m) => sesKontrolKur(
   sesUrl: m.sesYolu,
   metin: m.hikayeYazisi,
   acilis: () => sesImzasiCal(m),
+  acilisiKes: sesImzasiniKes,
 );
 
 /// Sunumdaki "Sesli Kapsül": üstte büyük görsel alan, ortada ses dalgası
