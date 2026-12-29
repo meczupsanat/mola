@@ -1,3 +1,5 @@
+import '../durum/okuma_hizi.dart';
+
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../dil.dart';
@@ -30,7 +32,8 @@ class CihazSeslendirici implements Seslendirici {
       await CihazSesiKontrol.etkin?.duraklat();
       // Dil her cümlede yeniden kurulur: uygulama dili değişmiş olabilir.
       await _tts.setLanguage(sesDili(cumle));
-      await _tts.setSpeechRate(0.5);
+      // Yol tarifi okuma hızından biraz hızlı söylenir.
+      await _tts.setSpeechRate(okumaHiziAyari.value.oran + 0.05);
       await _tts.stop();
       await _tts.speak(cumle);
     } catch (_) {

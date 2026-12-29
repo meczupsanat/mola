@@ -1,3 +1,5 @@
+import '../durum/okuma_hizi.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
@@ -889,6 +891,42 @@ Future<void> menuAc(
                         ],
                         selected: {secili},
                         onSelectionChanged: (s) => gorunumAyari.sec(s.first),
+                      ),
+                    ),
+                  ),
+                ),
+                // Hikâyelerin okunma hızı (Gemini raporu, 29 Aralık 2026).
+                ValueListenableBuilder<OkumaHizi>(
+                  valueListenable: okumaHiziAyari,
+                  builder: (_, secili, _) => ListTile(
+                    key: const ValueKey('menu-okuma-hizi'),
+                    leading: KabarikIkon(
+                      ikon: Icons.record_voice_over_outlined,
+                      renk: MolaRenk.yaprak,
+                      boyut: 36,
+                    ),
+                    title: Text(dil('Okuma hızı', 'Reading speed')),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<OkumaHizi>(
+                        key: const ValueKey('okuma-hizi-secimi'),
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: OkumaHizi.yavas,
+                            label: Text(dil('Yavaş', 'Slow')),
+                          ),
+                          ButtonSegment(
+                            value: OkumaHizi.normal,
+                            label: Text(dil('Normal', 'Normal')),
+                          ),
+                          ButtonSegment(
+                            value: OkumaHizi.hizli,
+                            label: Text(dil('Hızlı', 'Fast')),
+                          ),
+                        ],
+                        selected: {secili},
+                        onSelectionChanged: (s) => okumaHiziAyari.sec(s.first),
                       ),
                     ),
                   ),

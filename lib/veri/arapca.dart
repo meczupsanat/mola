@@ -75,6 +75,10 @@ const Map<String, String> arapcaMetinler = {
   'acı bakla': 'ترمس',
   'Şu an açık': 'مفتوح الآن',
   'Şu an kapalı': 'مغلق الآن',
+  'Okuma hızı': 'سرعة القراءة',
+  'Yavaş': 'بطيئة',
+  'Normal': 'عادية',
+  'Hızlı': 'سريعة',
   'saati bilinmiyor, gidersen bize yaz': 'المواعيد غير معروفة، أخبرنا إن ذهبت',
   'Konumun bilinmiyor; yol, konumun gelince çizilir.':
       'موقعك غير معروف؛ سيظهر المسار عند وصوله.',

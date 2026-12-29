@@ -1,3 +1,5 @@
+import '../durum/okuma_hizi.dart';
+
 import 'dart:async';
 
 import 'package:flutter_tts/flutter_tts.dart';
@@ -170,7 +172,7 @@ class CihazSesiKontrol extends SesKontrol {
     etkin = this;
     guncelle(durum: SesDurumu.caliyor, okunanParca: bas);
     await _tts.setLanguage(sesDili(okunacak));
-    await _tts.setSpeechRate(0.45);
+    await _tts.setSpeechRate(okumaHiziAyari.value.oran);
     await _tts.speak(okunacak);
   }
 

@@ -1,3 +1,5 @@
+import 'durum/okuma_hizi.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -59,6 +61,7 @@ Future<void> main() async {
   await gorunumAyari.yukle();
   paletiGuncelle(DateTime.now());
   await muzikAyari.yukle();
+  await okumaHiziAyari.yukle();
   // Depodaki yer düzeltmeleri (bir önceki açılışta indirilen); yenisi arka
   // planda iner, bir sonraki açılışta uygulanır.
   uygulamaMekanlari = await yerGuncellemeleriniUygula(pilotMekanlar);
