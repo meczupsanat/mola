@@ -436,6 +436,7 @@ Future<void> menuAc(
   VoidCallback? gosterKartiAc,
   VoidCallback? listelerimAc,
   VoidCallback? defterAc,
+  VoidCallback? hatiraAc,
   VoidCallback? rotalarimAc,
   int? puan,
   VoidCallback? puanlarAc,
@@ -738,6 +739,28 @@ Future<void> menuAc(
                       Navigator.of(ctx).pop();
                       isaretle();
                       rotalarimAc();
+                    },
+                  ),
+                // Günün hatıra kartı her an açılır; yalnız akşam özetinden
+                // değil (Gemini raporu).
+                if (hatiraAc != null)
+                  ListTile(
+                    key: const ValueKey('menu-hatira'),
+                    leading: KabarikIkon(
+                      ikon: Icons.photo_album_outlined,
+                      renk: MolaRenk.bakir,
+                      boyut: 36,
+                    ),
+                    title: Text(dil('Günün hatırası', 'Today\'s keepsake')),
+                    subtitle: Text(
+                      dil(
+                        'Bugün uğradığın yerlerin kartı',
+                        'A card of the places you visited today',
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      hatiraAc();
                     },
                   ),
                 // Alt bant görünmüyorken (yol tarifinde) Şehir defterim ve

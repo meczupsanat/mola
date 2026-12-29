@@ -855,6 +855,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       // Alt bantta duranlar menüde tekrarlanmaz (28 Aralık 2026).
       listelerimAc: _bantGorunur ? null : _listelerimiGoster,
       defterAc: _bantGorunur ? null : _defteriGoster,
+      hatiraAc: _hatiraKartiniAc,
       rotalarimAc: _rotalarimiGoster,
       puan: _puanlar.toplam,
       puanlarAc: _puanlariGoster,

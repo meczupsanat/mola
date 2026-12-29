@@ -241,15 +241,22 @@ class HatiraKarti extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _Sayi(
-                deger: kmYazisi(metre),
-                etiket: dil('km yürüdün', 'km walked'),
+              // Büyük yazıda üç sayı yan yana sığsın diye her biri eşit pay.
+              Expanded(
+                child: _Sayi(
+                  deger: kmYazisi(metre),
+                  etiket: dil('km yürüdün', 'km walked'),
+                ),
               ),
-              _Sayi(
-                deger: '${yerler.length}',
-                etiket: dil('yer keşfettin', 'places found'),
+              Expanded(
+                child: _Sayi(
+                  deger: '${yerler.length}',
+                  etiket: dil('yer keşfettin', 'places found'),
+                ),
               ),
-              _Sayi(deger: '$puan', etiket: dil('puan', 'points')),
+              Expanded(
+                child: _Sayi(deger: '$puan', etiket: dil('puan', 'points')),
+              ),
             ],
           ),
           if (gosterilen.isNotEmpty) ...[
@@ -305,11 +312,15 @@ class _Sayi extends StatelessWidget {
       children: [
         Text(
           deger,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(color: MolaRenk.altin, fontWeight: FontWeight.w700),
         ),
         Text(
           etiket,
+          textAlign: TextAlign.center,
           style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
         ),
       ],

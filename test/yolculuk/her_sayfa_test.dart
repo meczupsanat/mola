@@ -24,6 +24,7 @@ const sayfalar = [
   'menu-oneri-kutusu',
   'puanlarim',
   'menu-rotalarim',
+  'menu-hatira',
   'menu-hassasiyet',
   'menu-muzekart',
   'menu-harita-gorunumu',
