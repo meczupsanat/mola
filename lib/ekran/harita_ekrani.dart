@@ -980,6 +980,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final simdi = _simdi();
     _adimSay(k, simdi);
+    // Oturuş süresi, kalkınca sıfırlanmadan önce okunur: 20 dakika oturup
+    // yürümeye başlayan dinlenmiş sayılsın (Gemini raporu).
+    final oturulan = _hareketsizlik.sure(simdi);
     _hareketsizlik.konum(k, simdi);
     _havaKontrol();
     for (final m in _ugrama.konum(k, simdi, _istenenler)) {
@@ -999,7 +1002,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     _molaPuaniKonum(k, simdi);
     _hareketsizlikKontrol();
-    _dinlenme.oturus(_hareketsizlik.sure(simdi));
+    _dinlenme.oturus(
+      oturulan > _hareketsizlik.sure(simdi)
+          ? oturulan
+          : _hareketsizlik.sure(simdi),
+    );
     _dinlenmeKontrol(k, simdi);
     _karsilamaKontrol(k, simdi);
     _tasarrufGuncelle();

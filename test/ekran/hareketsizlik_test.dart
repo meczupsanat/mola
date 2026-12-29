@@ -323,6 +323,23 @@ void main() {
     expect(bildirimci.oneriYukleri, hasLength(1));
   });
 
+  testWidgets('20 dakika oturup kalkan dinlenmiş sayılır', (tester) async {
+    await ac(tester, oturulan);
+    arkaPlan(tester);
+    // 2 km yürür, bir yerde 20 dakika oturur, sonra 2 km daha yürür: toplam 3 km'yi geçse de dinlenme önerilmez.
+    final ara = LatLng(oturulan.latitude - 0.018, oturulan.longitude);
+    await yuru(tester, oturulan, ara);
+    await bekle(tester, 20);
+    // Telefon uyurken kalkılmış: ilk konum zaten 200 m ötede gelir.
+    final kalkis = LatLng(ara.latitude - 0.002, ara.longitude);
+    simdi = simdi.add(const Duration(minutes: 3));
+    kaynak.git(kalkis);
+    await tester.pump();
+    final son = LatLng(ara.latitude - 0.018, ara.longitude);
+    await yuru(tester, kalkis, son);
+    expect(bildirimci.oneriYukleri, isNot(contains(dinlenmeYuku)));
+  });
+
   testWidgets('akşam 21.00\'de o gün yürüyene tek bir gün sonu özeti '
       'gelir', (tester) async {
     await ac(tester, oturulan);
