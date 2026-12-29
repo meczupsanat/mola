@@ -187,7 +187,9 @@ class _RotaKarti extends StatelessWidget {
 
   /// Kullanıcı başka uygulamayla gidiyor; varınca MOLA haber verecek.
   final bool varisBekleniyor;
-  final double kusUcusu;
+
+  /// Konum bilinmiyorsa null.
+  final double? kusUcusu;
   final Yol? yol;
   final bool araniyor;
   final UlasimTuru ulasim;
@@ -200,6 +202,7 @@ class _RotaKarti extends StatelessWidget {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     final y = yol;
+    final kus = kusUcusu;
     final String bilgi;
     if (y != null) {
       bilgi = dil(
@@ -209,18 +212,24 @@ class _RotaKarti extends StatelessWidget {
       );
     } else if (araniyor) {
       bilgi = dil('Yol aranıyor…', 'Finding a route…');
+    } else if (kus == null) {
+      bilgi = dil(
+        'Konumun bilinmiyor; yol, konumun gelince çizilir.',
+        'Your location is unknown; the route appears once it arrives.',
+      );
     } else if (uzunOneri) {
       bilgi = dil(
-        'Kuş uçuşu ${mesafeYazisi(kusUcusu)} · yürümek için uzun bir yol',
-        '${mesafeYazisi(kusUcusu)} as the crow flies · a long way to walk',
+        'Kuş uçuşu ${mesafeYazisi(kus)} · yürümek için uzun bir yol',
+        '${mesafeYazisi(kus)} as the crow flies · a long way to walk',
       );
     } else {
       bilgi = dil(
-        'Kuş uçuşu ${mesafeYazisi(kusUcusu)} · yaklaşık '
-            '${yuruyusDakikasi(kusUcusu)} dk yürüme',
-        '${mesafeYazisi(kusUcusu)} as the crow flies · about ${yuruyusDakikasi(kusUcusu)} min walk',
+        'Kuş uçuşu ${mesafeYazisi(kus)} · yaklaşık '
+            '${yuruyusDakikasi(kus)} dk yürüme',
+        '${mesafeYazisi(kus)} as the crow flies · about ${yuruyusDakikasi(kus)} min walk',
       );
     }
+    final uzaklik = y?.metre ?? kus;
     return CamKutu(
       key: const ValueKey('rota-karti'),
       dolgu: const EdgeInsets.fromLTRB(16, 12, 4, 12),
@@ -454,7 +463,8 @@ class _RotaKarti extends StatelessWidget {
                 label: Text(dil('Arabayla git', 'Go by car')),
               ),
             ),
-          ] else if (disHaritaya != null) ...[
+          ] else if (disHaritaya != null &&
+              (uzaklik == null || uzaklik >= kisaYolMetresi)) ...[
             const SizedBox(height: 8),
             Wrap(
               spacing: 6,
@@ -462,7 +472,7 @@ class _RotaKarti extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  (y?.metre ?? kusUcusu) > uzunYolMetresi
+                  (uzaklik ?? 0) > uzunYolMetresi
                       ? dil(
                           'Bu yol ${ulasim.kisa} için uzun. Daha hızlı:',
                           'This is a long way. Faster:',
@@ -470,7 +480,7 @@ class _RotaKarti extends StatelessWidget {
                       : dil('Uzun yol için:', 'For longer trips:'),
                   key: const ValueKey('uzun-yol'),
                   style: TextStyle(
-                    color: (y?.metre ?? kusUcusu) > uzunYolMetresi
+                    color: (uzaklik ?? 0) > uzunYolMetresi
                         ? MolaRenk.altin
                         : MolaRenk.metinIkincil,
                   ),
@@ -520,6 +530,10 @@ class _RotaKarti extends StatelessWidget {
 
 /// Bundan uzun yolda araba ve toplu taşıma öne çıkarılır.
 const uzunYolMetresi = 8000.0;
+
+/// Bundan kısa yolda dış haritaya gitme seçenekleri gösterilmez; 0 m'de
+/// "uzun yol için" demek anlamsız.
+const kisaYolMetresi = 1000.0;
 
 IconData ulasimIkonu(UlasimTuru t) => switch (t) {
   UlasimTuru.yuruyus => Icons.directions_walk,

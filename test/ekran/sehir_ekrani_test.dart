@@ -91,6 +91,8 @@ void main() {
     expect(find.byKey(const ValueKey('hazir-rota-$hanlar')), findsOneWidget);
     expect(find.textContaining('7 durak ·'), findsOneWidget);
     expect(find.text('7 duraktan 1 tanesine uğradın.'), findsOneWidget);
+    // Kale şu an kapalı: rota kartı bunu söyler.
+    expect(find.text('Şu an kapalı durak: Gaziantep Kalesi'), findsOneWidget);
     // İstanbul'un rotası Gaziantep sayfasında yok.
     expect(
       find.byKey(const ValueKey('hazir-rota-istanbul-sultanahmet')),

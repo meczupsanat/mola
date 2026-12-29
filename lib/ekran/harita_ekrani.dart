@@ -3600,7 +3600,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               ? CizgiDeseni.noktali
               : CizgiDeseni.duz,
         )
-      else if (rota != null && !_rota.araniyor)
+      else if (rota != null && !_rota.araniyor && rotaCizgisi.length > 1)
         HaritaCizgisi(noktalar: rotaCizgisi, desen: CizgiDeseni.kesik),
     ];
     return Semantics(
@@ -3683,10 +3683,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _nabiz?.sehriSec(_gecerliSehir.id);
     final cevredekiler = _gorunenler;
     final rota = _rota.hedef;
-    final rotaBaslangici = _merkez ?? _bolge.merkez;
+    // Konum yokken başlangıç bilinmez: başka bir şehirden çizgi çekilmez.
+    final rotaBaslangici = _merkez;
     final rotaCizgisi = rota == null
         ? const <LatLng>[]
-        : _rota.yol?.noktalar ?? [rotaBaslangici, rota.konum];
+        : _rota.yol?.noktalar ?? [?rotaBaslangici, rota.konum];
     // Rota varken yol üstündeki MOLA yerleri çitin dışında olsa da görünür.
     final yolUstu = rota == null
         ? const <Mekan>[]
@@ -3812,7 +3813,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     borderColor: MolaRenk.zemin,
                                     borderStrokeWidth: 2,
                                   )
-                                else if (!_rota.araniyor)
+                                else if (!_rota.araniyor &&
+                                    rotaCizgisi.length > 1)
                                   Polyline(
                                     points: rotaCizgisi,
                                     color: MolaRenk.altin,
@@ -4634,7 +4636,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                   else if (rota != null)
                     _RotaKarti(
                       hedef: rota,
-                      kusUcusu: metreArasi(rotaBaslangici, rota.konum),
+                      kusUcusu: rotaBaslangici == null
+                          ? null
+                          : metreArasi(rotaBaslangici, rota.konum),
                       yol: _rota.yol,
                       araniyor: _rota.araniyor,
                       uzunOneri: _rota.uzunOneri,

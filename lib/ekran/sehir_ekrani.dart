@@ -980,6 +980,21 @@ class _RotaKutusu extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
           ),
+          if ([
+                for (final m in duraklar)
+                  if (m.kapali) m.ad,
+              ]
+              case final kapalilar when kapalilar.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              key: ValueKey('hazir-rota-kapali-${rota.id}'),
+              dil(
+                'Şu an kapalı durak: ${kapalilar.join(', ')}',
+                'Closed for now: ${kapalilar.join(', ')}',
+              ),
+              style: TextStyle(color: MolaRenk.uyari, fontSize: 13),
+            ),
+          ],
           if (gidilen > 0) ...[
             const SizedBox(height: 4),
             Text(

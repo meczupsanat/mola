@@ -150,7 +150,28 @@ class RotaKontrol extends ChangeNotifier {
     }
     if (olculen.isEmpty) return yollar.first;
     final i = enAzYokuslu([for (final x in olculen) (x.metre, x.yokus!)]);
-    return olculen[i < 0 ? 0 : i];
+    var secilen = olculen[i < 0 ? 0 : i];
+    // Akşamsa yokuşu bundan fazla olmayan yollar arasında en aydınlığı
+    // seçilir: yokuştan kaçmak gece aydınlık yolu bırakmak demek olmasın.
+    final oranOlc = aydinlikOrani;
+    final secilenOran = oranOlc?.call(secilen);
+    if (oranOlc != null && secilenOran != null) {
+      var enIyiOran = secilenOran;
+      final sy = secilen.yokus!;
+      for (final x in olculen) {
+        if (identical(x, secilen)) continue;
+        final xy = x.yokus!;
+        if (x.metre > olculen.first.metre * 1.4) continue;
+        if (xy.dikYokusMetre > sy.dikYokusMetre + 20) continue;
+        if (xy.tirmanis > sy.tirmanis + 5) continue;
+        final o = oranOlc(x);
+        if (o != null && o > enIyiOran + 0.1) {
+          secilen = x;
+          enIyiOran = o;
+        }
+      }
+    }
+    return secilen;
   }
 
   /// Akşamları en aydınlık yol; yol %30'dan fazla uzarsa kısa yolda kalınır.

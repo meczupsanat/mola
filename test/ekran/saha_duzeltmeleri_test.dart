@@ -18,9 +18,13 @@ const uzakKoy = LatLng(37.30, 37.38);
 
 class SayanYolServisi extends BedestendenGecenYol {
   final istenenler = <UlasimTuru>[];
+
+  /// Doğrudan, birkaç metrelik yol verir.
+  bool kisa = false;
   @override
-  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) {
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async {
     istenenler.add(tur);
+    if (kisa) return Yol(noktalar: [a, b], metre: 20, saniye: 15);
     return super.yolBul(a, b, tur);
   }
 }
@@ -31,7 +35,7 @@ void main() {
 
   Future<void> ac(
     WidgetTester tester,
-    LatLng nerede, {
+    LatLng? nerede, {
     bool telefon = false,
   }) async {
     tester.view.physicalSize = telefon
@@ -59,7 +63,7 @@ void main() {
       ),
     );
     await tester.pump();
-    kaynak.git(nerede);
+    if (nerede != null) kaynak.git(nerede);
     await tester.pumpAndSettle();
   }
 
@@ -71,6 +75,25 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('panel-gotur')));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('konum yokken rota başka şehirden çizilmez', (tester) async {
+    await ac(tester, null);
+    await kaleyeRota(tester);
+    expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
+    expect(
+      find.text('Konumun bilinmiyor; yol, konumun gelince çizilir.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Kuş uçuşu'), findsNothing);
+  });
+
+  testWidgets('hedefin dibindeyken "uzun yol için" çıkmaz', (tester) async {
+    await ac(tester, yer('gaziantep-kalesi').konum);
+    yollar.kisa = true;
+    await kaleyeRota(tester);
+    expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
+    expect(find.byKey(const ValueKey('uzun-yol')), findsNothing);
+  });
 
   testWidgets('konum düğmesi telefonun alt tuşlarının üstünde kalır', (
     tester,

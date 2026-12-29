@@ -75,6 +75,8 @@ const Map<String, String> arapcaMetinler = {
   'acı bakla': 'ترمس',
   'Şu an açık': 'مفتوح الآن',
   'Şu an kapalı': 'مغلق الآن',
+  'Konumun bilinmiyor; yol, konumun gelince çizilir.':
+      'موقعك غير معروف؛ سيظهر المسار عند وصوله.',
   'Hikâyesini dinlemek için dokun.': 'المس للاستماع إلى قصته.',
   'Yakındaki hikâyeler': 'قصص قريبة',
   'Bir kültür noktasının 50 metre yakınına gelince':
@@ -778,6 +780,7 @@ const Map<String, String> arapcaMetinler = {
 /// Değişken içeren metinler: {0}, {1}… Türkçe metindeki değerlerdir.
 const Map<String, String> arapcaSablonlar = {
   '{0} filtre': '{0} مرشحات',
+  'Şu an kapalı durak: {0}': 'محطة مغلقة الآن: {0}',
   '"{0}" rotasını paylaş': 'شارك مسار "{0}"',
   '"{0}" kaydedildi.': 'تم حفظ "{0}".',
   '"{0}" silindi.': 'تم حذف "{0}".',

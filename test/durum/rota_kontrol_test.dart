@@ -38,6 +38,21 @@ class _IkiYol extends YolServisi {
   ];
 }
 
+class _YollarServisi extends YolServisi {
+  _YollarServisi(this.yollar);
+  final List<Yol> yollar;
+
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async => yollar.first;
+
+  @override
+  Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async =>
+      yollar;
+}
+
 /// Doğuya gidildikçe yükselen arazi: boylamla artan yükseklik.
 class _EgimliArazi implements YukseklikServisi {
   @override
@@ -147,5 +162,29 @@ void main() {
       expect(y?.metre, 420);
       expect(y?.yokus?.duzMu, isTrue);
     });
+
+    test(
+      'Yokuşlardan kaçın açıkken akşam düz yolların en aydınlığı seçilir',
+      () async {
+        const aydinlik = Yol(
+          noktalar: [bas, LatLng(37.0640, 37.3800), LatLng(37.0640, 37.3801)],
+          metre: 440,
+          saniye: 380,
+        );
+        final rota = RotaKontrol(
+          servis: _YollarServisi([dik, duz, aydinlik]),
+          yukseklik: _EgimliArazi(),
+          yokussuzMu: () => true,
+          aydinlikOrani: (y) => y.metre == 440 ? 0.9 : 0.3,
+        );
+        final y = await rota.basla(
+          const RotaHedefi(ad: 'Tepe', konum: son),
+          baslangic: bas,
+          uzun: false,
+        );
+        expect(y?.metre, 440);
+        expect(y?.yokus?.duzMu, isTrue);
+      },
+    );
   });
 }
