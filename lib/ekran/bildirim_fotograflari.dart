@@ -1,6 +1,5 @@
-import 'dart:typed_data';
-
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
@@ -50,6 +49,10 @@ Future<Uint8List?> cihazdanFotoSec(bool kamera) async {
   final x = await ImagePicker().pickImage(
     source: kamera ? ImageSource.camera : ImageSource.gallery,
     requestFullMetadata: false,
+    // Telefon fotoğrafı önce kendisi küçültür: 50 MP'lik bir fotoğraf
+    // belleğe tam boyda açılmaz.
+    maxWidth: 2400,
+    maxHeight: 2400,
   );
   return x?.readAsBytes();
 }
@@ -72,8 +75,14 @@ class BildirimFotograflari extends StatelessWidget {
     final ham = await secici(kamera);
     if (ham == null) return;
     secim.hazirlik(true);
-    final hazir = await hazirla(ham);
-    secim.hazirlik(false);
+    Uint8List? hazir;
+    try {
+      hazir = await hazirla(ham);
+    } catch (_) {
+      hazir = null;
+    } finally {
+      secim.hazirlik(false);
+    }
     if (hazir == null) {
       if (context.mounted) {
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
@@ -151,14 +160,18 @@ class BildirimFotograflari extends StatelessWidget {
                   icon: const Icon(Icons.photo_library_outlined),
                   label: Text(ceviri.fotografEkle),
                 ),
-                TextButton.icon(
-                  key: const ValueKey('bildirim-foto-kamera'),
-                  onPressed: secim.hazirlaniyor
-                      ? null
-                      : () => _ekle(context, true),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(ceviri.fotografCek),
-                ),
+                // Kamera yalnız telefonda; bilgisayarda düğme boşa kalırdı.
+                if (!kIsWeb &&
+                    (defaultTargetPlatform == TargetPlatform.android ||
+                        defaultTargetPlatform == TargetPlatform.iOS))
+                  TextButton.icon(
+                    key: const ValueKey('bildirim-foto-kamera'),
+                    onPressed: secim.hazirlaniyor
+                        ? null
+                        : () => _ekle(context, true),
+                    icon: const Icon(Icons.photo_camera_outlined),
+                    label: Text(ceviri.fotografCek),
+                  ),
               ],
             ),
           if (secim.fotolar.isNotEmpty) ...[

@@ -3220,4 +3220,10 @@ class MetinlerEn extends Metinler {
 
   @override
   String get degerlendirmemiSil => 'Delete my rating';
+
+  @override
+  String get onceYerinAdiniYaz => 'Please write the place\'s name first.';
+
+  @override
+  String get telefonundan112yiAra => 'Call 112 from your phone.';
 }

@@ -9,7 +9,12 @@ const fotoEnBuyukBayt = 900 * 1024;
 /// cihaz ya da çekim bilgisi (EXIF) yazılmaz; yalnız görüntü kalır.
 /// Okunamayan dosyada null döner.
 Uint8List? fotografHazirla(Uint8List ham) {
-  final kaynak = img.decodeImage(ham);
+  final img.Image? kaynak;
+  try {
+    kaynak = img.decodeImage(ham);
+  } catch (_) {
+    return null;
+  }
   if (kaynak == null) return null;
   // Telefonun döndürme bilgisi görüntüye işlenir, sonra bilgi atılır.
   var g = img.bakeOrientation(kaynak);
@@ -20,9 +25,18 @@ Uint8List? fotografHazirla(Uint8List ham) {
     (1024, 65),
   ]) {
     if (g.width > kenar || g.height > kenar) {
+      // Ortalama alarak küçültülür; en yakın piksel tırtıklı görünürdü.
       g = g.width >= g.height
-          ? img.copyResize(g, width: kenar)
-          : img.copyResize(g, height: kenar);
+          ? img.copyResize(
+              g,
+              width: kenar,
+              interpolation: img.Interpolation.average,
+            )
+          : img.copyResize(
+              g,
+              height: kenar,
+              interpolation: img.Interpolation.average,
+            );
       g.exif = img.ExifData();
     }
     final cikti = img.encodeJpg(g, quality: kalite);

@@ -35,7 +35,9 @@ class EskiFotoKutusu extends StatelessWidget {
       foto.varlik(id),
       width: double.infinity,
       fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      // Resim açılamazsa başlık ve kaynak boşta kalmasın: yerine sade bir
+      // kutu durur.
+      errorBuilder: (_, _, _) => const _ResimYok(),
     );
     final m = mekan;
     final onizleme = onizlemeYerFotografi;
@@ -236,4 +238,23 @@ class _SolKirpma extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(_SolKirpma eski) => eski.oran != oran;
+}
+
+/// Açılamayan arşiv fotoğrafının yerinde duran sade kutu.
+class _ResimYok extends StatelessWidget {
+  const _ResimYok();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 120,
+    width: double.infinity,
+    decoration: BoxDecoration(
+      color: MolaRenk.yuzey,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Icon(
+      Icons.image_not_supported_outlined,
+      color: MolaRenk.metinIkincil,
+    ),
+  );
 }

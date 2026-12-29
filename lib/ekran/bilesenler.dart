@@ -103,7 +103,9 @@ class CamKutu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!bulanik) {
+    // Kayan listelerin içinde bulanıklık her karede yeniden hesaplanır ve
+    // telefonu kasar; arkada zaten düz bir sayfa var, düz zemin yeter.
+    if (!bulanik || Scrollable.maybeOf(context) != null) {
       return DecoratedBox(
         decoration: BoxDecoration(
           color: MolaRenk.zemin.withValues(alpha: 0.92),

@@ -64,10 +64,16 @@ class FotoServisi {
       (_gomulu.containsKey(m.id) || _kimlikler.containsKey(m.id));
 
   /// Yerin fotoğrafı; yoksa ya da doğrulanamazsa boş döner.
+  static final Future<MekanFotografi?> _yok = Future.value();
+
   Future<MekanFotografi?> getir(Mekan m) {
-    if (!varMi(m)) return Future.value();
+    // Aynı yer için hep aynı istek döner: yeniden çizimde fotoğraf
+    // baştan beklenmez.
+    if (!varMi(m)) return _yok;
     final hazir = _gomulu[m.id];
-    if (hazir != null) return Future.value(hazir);
+    if (hazir != null) {
+      return _bekleyen.putIfAbsent(m.id, () => Future.value(hazir));
+    }
     return _bekleyen.putIfAbsent(m.id, () => _bul(m));
   }
 

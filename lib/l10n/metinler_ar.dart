@@ -3197,4 +3197,10 @@ class MetinlerAr extends Metinler {
 
   @override
   String get degerlendirmemiSil => 'احذف تقييمي';
+
+  @override
+  String get onceYerinAdiniYaz => 'اكتب اسم المكان أولًا.';
+
+  @override
+  String get telefonundan112yiAra => 'اتصل بالرقم 112 من هاتفك.';
 }

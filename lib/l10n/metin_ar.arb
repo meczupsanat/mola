@@ -868,5 +868,7 @@
   "damgaSeti0": "مجموعة أختام: {p0}",
   "buSurumSunucuyaBagliDegil": "هذه النسخة غير متصلة بخادم؛ تبقى بياناتك على هذا الهاتف فقط وتُحذف عند حذف التطبيق.",
   "baskaYolla": "طرق أخرى:",
-  "degerlendirmemiSil": "احذف تقييمي"
+  "degerlendirmemiSil": "احذف تقييمي",
+  "onceYerinAdiniYaz": "اكتب اسم المكان أولًا.",
+  "telefonundan112yiAra": "اتصل بالرقم 112 من هاتفك."
 }

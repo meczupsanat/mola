@@ -10,6 +10,20 @@ import '../servis/bildirim.dart' show gunAnahtari;
 /// hiçbir şeyi sıfırlamaz; hafta pazartesi baştan başlar. Bir de akşam
 /// özetinin o gün gönderilip gönderilmediğini tutar.
 class Seri extends ChangeNotifier {
+  bool _kapandi = false;
+
+  /// Ekran kapandıktan sonra biten okuma ya da yazma haber vermesin.
+  @override
+  void notifyListeners() {
+    if (!_kapandi) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _kapandi = true;
+    super.dispose();
+  }
+
   Seri({this.depo});
 
   final SeriDeposu? depo;

@@ -1313,6 +1313,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     gosteriProgrami.removeListener(_listelerDegisti);
     if (widget.puanlar == null) _puanlar.dispose();
     if (widget.testNotlari == null) _testNotlari.dispose();
+    // Dışarıdan verilmeyen, bu ekranın kurduğu durumlar da bırakılır.
+    if (widget.seri == null) _seri.dispose();
+    if (widget.molaHisleri == null) _hisler.dispose();
+    _harita.dispose();
     _dakika?.cancel();
     _nabiz?.dispose();
     unawaited(_sensorAkis?.cancel());

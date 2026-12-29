@@ -3211,4 +3211,10 @@ class MetinlerTr extends Metinler {
 
   @override
   String get degerlendirmemiSil => 'Değerlendirmemi sil';
+
+  @override
+  String get onceYerinAdiniYaz => 'Önce yerin adını yaz.';
+
+  @override
+  String get telefonundan112yiAra => 'Telefonundan 112\'yi ara.';
 }

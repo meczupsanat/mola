@@ -87,6 +87,20 @@ class MolaHissiIzleyici {
 /// Mola cevapları: Puanlarım'daki haftalık tablo, gün sonu özeti ve
 /// önerilerin ağırlığı bunlardan çıkar.
 class MolaHisleri extends ChangeNotifier {
+  bool _kapandi = false;
+
+  /// Ekran kapandıktan sonra biten okuma ya da yazma haber vermesin.
+  @override
+  void notifyListeners() {
+    if (!_kapandi) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _kapandi = true;
+    super.dispose();
+  }
+
   MolaHisleri({this.depo});
 
   final MolaHissiDeposu? depo;

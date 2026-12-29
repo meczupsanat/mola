@@ -868,5 +868,7 @@
   "damgaSeti0": "Stamp set: {p0}",
   "buSurumSunucuyaBagliDegil": "This version is not connected to a server; your data stays only on this phone and is deleted when you delete the app.",
   "baskaYolla": "Other ways:",
-  "degerlendirmemiSil": "Delete my rating"
+  "degerlendirmemiSil": "Delete my rating",
+  "onceYerinAdiniYaz": "Please write the place's name first.",
+  "telefonundan112yiAra": "Call 112 from your phone."
 }

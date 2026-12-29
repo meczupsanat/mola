@@ -5321,6 +5321,18 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Değerlendirmemi sil'**
   String get degerlendirmemiSil;
+
+  /// No description provided for @onceYerinAdiniYaz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce yerin adını yaz.'**
+  String get onceYerinAdiniYaz;
+
+  /// No description provided for @telefonundan112yiAra.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonundan 112\'yi ara.'**
+  String get telefonundan112yiAra;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

@@ -50,6 +50,9 @@ Future<bool> geriBildirimAc(
 }) async {
   final eksik = tur == GeriBildirimTuru.eksikYer;
   final fotolar = FotoSecimi();
+  // Uyarı pencerenin içinde yazılır; alttaki çubuk pencerenin arkasında
+  // kalıp görünmezdi.
+  final uyari = ValueNotifier<String?>(null);
   final sonuc = await showDialog<(String, String)>(
     context: context,
     builder: (_) => DenetimliPencere(
@@ -119,6 +122,19 @@ Future<bool> geriBildirimAc(
                   secim: fotolar,
                   secici: fotoSecici ?? cihazdanFotoSec,
                 ),
+                ValueListenableBuilder<String?>(
+                  valueListenable: uyari,
+                  builder: (_, u, _) => u == null
+                      ? const SizedBox.shrink()
+                      : Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            u,
+                            key: const ValueKey('geri-bildirim-uyari'),
+                            style: TextStyle(color: MolaRenk.uyari),
+                          ),
+                        ),
+                ),
               ],
             ),
           ),
@@ -130,23 +146,19 @@ Future<bool> geriBildirimAc(
             FilledButton(
               key: const ValueKey('geri-bildirim-kaydet'),
               onPressed: () {
-                if (eksik && adAlani.text.trim().isEmpty) return;
+                if (eksik && adAlani.text.trim().isEmpty) {
+                  uyari.value = ceviri.onceYerinAdiniYaz;
+                  return;
+                }
                 if (fotolar.hazirlaniyor) return;
                 if (tur == GeriBildirimTuru.fotograf &&
                     fotolar.fotolar.isEmpty) {
-                  ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
-                    SnackBar(content: Text(ceviri.onceEnAzBirFotografEkle)),
-                  );
+                  uyari.value = ceviri.onceEnAzBirFotografEkle;
                   return;
                 }
                 if (!fotolar.gonderilebilir) {
-                  ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        ceviri.fotograflariGondermekIcinKutuyuIsaretleYa,
-                      ),
-                    ),
-                  );
+                  uyari.value =
+                      ceviri.fotograflariGondermekIcinKutuyuIsaretleYa;
                   return;
                 }
                 final turu = turAlani.text;
@@ -165,7 +177,11 @@ Future<bool> geriBildirimAc(
       },
     ),
   );
-  if (sonuc == null) return false;
+  uyari.dispose();
+  if (sonuc == null) {
+    fotolar.dispose();
+    return false;
+  }
   final (ad, not) = sonuc;
   testNotlari.bildir(
     tur,
@@ -177,6 +193,7 @@ Future<bool> geriBildirimAc(
     fotograflar: List.of(fotolar.fotolar),
     fotoIzni: fotolar.izin,
   );
+  fotolar.dispose();
   if (context.mounted) {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
@@ -448,8 +465,19 @@ Future<void> menuAc(
               title: Text(ceviri.acilDurum112),
               subtitle: Text(ceviri.aramaEkrani112YaziliAcilirAramayi),
               onTap: () {
+                final haber = ScaffoldMessenger.maybeOf(ctx);
                 Navigator.of(ctx).pop();
-                launchUrl(Uri(scheme: 'tel', path: '112'));
+                // Arama açılamazsa (bilgisayarda, tablette) ne yapılacağı
+                // söylenir.
+                launchUrl(Uri(scheme: 'tel', path: '112'))
+                    .catchError((Object _) => false)
+                    .then((acildi) {
+                      if (!acildi) {
+                        haber?.showSnackBar(
+                          SnackBar(content: Text(ceviri.telefonundan112yiAra)),
+                        );
+                      }
+                    });
               },
             ),
             ListTile(
@@ -896,23 +924,25 @@ Future<void> menuAc(
                     _kureSec(context);
                   },
                 ),
-                ValueListenableBuilder<bool>(
-                  valueListenable: haritaGorunumuAyari,
-                  builder: (_, mola, _) => SwitchListTile(
-                    key: const ValueKey('menu-harita-gorunumu'),
-                    secondary: KabarikIkon(
-                      ikon: Icons.map_outlined,
-                      renk: MolaRenk.gok,
-                      boyut: 36,
+                // Web'de üç boyutlu harita yok; anahtar orada bir şey yapmaz.
+                if (!kIsWeb)
+                  ValueListenableBuilder<bool>(
+                    valueListenable: haritaGorunumuAyari,
+                    builder: (_, mola, _) => SwitchListTile(
+                      key: const ValueKey('menu-harita-gorunumu'),
+                      secondary: KabarikIkon(
+                        ikon: Icons.map_outlined,
+                        renk: MolaRenk.gok,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.molaHaritaGorunumuDeneme),
+                      subtitle: Text(
+                        ceviri.openstreetmapIleCizilenKendiHaritamiz,
+                      ),
+                      value: mola,
+                      onChanged: (v) => haritaGorunumuAyari.sec(v),
                     ),
-                    title: Text(ceviri.molaHaritaGorunumuDeneme),
-                    subtitle: Text(
-                      ceviri.openstreetmapIleCizilenKendiHaritamiz,
-                    ),
-                    value: mola,
-                    onChanged: (v) => haritaGorunumuAyari.sec(v),
                   ),
-                ),
                 if (takipDegistir != null)
                   ListTile(
                     key: const ValueKey('menu-takip'),

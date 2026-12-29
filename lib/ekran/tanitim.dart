@@ -259,7 +259,13 @@ class _FotoPin extends StatelessWidget {
               ),
             ],
           ),
-          child: ClipOval(child: Image.asset(resim, fit: BoxFit.cover)),
+          child: ClipOval(
+            child: Image.asset(
+              resim,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => ColoredBox(color: MolaRenk.yuzey),
+            ),
+          ),
         ),
         CustomPaint(size: const Size(10, 7), painter: _Uc()),
       ],
@@ -406,7 +412,11 @@ class _DinleGorseli extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset('assets/eski_foto/yeni-cami.jpg', fit: BoxFit.cover),
+          Image.asset(
+            'assets/eski_foto/yeni-cami.jpg',
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => ColoredBox(color: MolaRenk.yuzey),
+          ),
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
