@@ -44,7 +44,7 @@ Future<void> diliSec(WidgetTester tester, Dil d) async {
 Future<void> ekranlariGez(WidgetTester tester, String dilAdi) async {
   await yereDokun(tester, 'emine-gogus-mutfak-muzesi');
   expect(tester.takeException(), isNull, reason: '$dilAdi: yer penceresi');
-  await dokun(tester, find.byKey(const ValueKey('panel-detay')));
+  await panelBuyut(tester);
   expect(tester.takeException(), isNull, reason: '$dilAdi: detay');
   await geri(tester);
 

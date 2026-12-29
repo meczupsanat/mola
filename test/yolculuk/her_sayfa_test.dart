@@ -75,7 +75,7 @@ Future<void> gez(
   // Yer penceresi ve detayı.
   await yereDokun(tester, 'emine-gogus-mutfak-muzesi');
   expect(tester.takeException(), isNull, reason: '${dil.name} yer penceresi');
-  await dokun(tester, find.byKey(const ValueKey('panel-detay')));
+  await panelBuyut(tester);
   expect(tester.takeException(), isNull, reason: '${dil.name} detay');
 }
 
@@ -123,10 +123,10 @@ Future<void> yerleriGez(
   for (final id in yerler) {
     await yereDokun(tester, id);
     expect(tester.takeException(), isNull, reason: '${dil.name} $id pencere');
-    await dokun(tester, find.byKey(const ValueKey('panel-detay')));
+    await panelBuyut(tester);
     expect(tester.takeException(), isNull, reason: '${dil.name} $id detay');
     await geri(tester);
-    if (find.byKey(const ValueKey('panel-detay')).evaluate().isNotEmpty) {
+    if (find.byKey(const ValueKey('panel-gotur')).evaluate().isNotEmpty) {
       await geri(tester);
     }
     // Harita yere yaklaştı; konuma dönülür.

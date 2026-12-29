@@ -75,11 +75,42 @@ void main() {
     await _bekle(t, 1500);
     await _resim(t, 'g1_harita');
     final pin = find.byKey(const ValueKey('pin-gaziantep-kalesi'));
-    if (pin.evaluate().isNotEmpty) {
-      await t.tap(pin, warnIfMissed: false);
+    for (
+      var i = 0;
+      i < 4 && find.byKey(const ValueKey('panel-gotur')).evaluate().isEmpty;
+      i++
+    ) {
+      final hedef = pin.evaluate().isNotEmpty
+          ? pin
+          : find.byKey(const ValueKey('uye-gaziantep-kalesi'));
+      if (hedef.evaluate().isEmpty) break;
+      await t.tap(hedef.first, warnIfMissed: false);
       await _bekle(t);
+      final secim = find.byKey(const ValueKey('secim-gaziantep-kalesi'));
+      if (secim.evaluate().isNotEmpty) {
+        await t.tap(secim, warnIfMissed: false);
+        await _bekle(t);
+      }
+    }
+    if (find.byKey(const ValueKey('panel-gotur')).evaluate().isNotEmpty) {
+      final secim = find.byKey(const ValueKey('secim-gaziantep-kalesi'));
+      if (secim.evaluate().isNotEmpty) {
+        await t.tap(secim, warnIfMissed: false);
+        await _bekle(t);
+      }
       await _resim(t, 'g2_yer_penceresi');
-      await t.tapAt(const Offset(200, 100));
+      final baslik = find.byKey(
+        const ValueKey('panel-baslik-gaziantep-kalesi'),
+      );
+      if (baslik.evaluate().isNotEmpty) {
+        await t.drag(baslik, const Offset(0, -1600));
+        await _bekle(t);
+        await _resim(t, 'g2b_yer_tam');
+        await t.drag(find.byType(ListView).last, const Offset(0, -900));
+        await _bekle(t);
+        await _resim(t, 'g2c_yer_kaymis');
+      }
+      Navigator.of(t.element(find.byKey(const ValueKey('panel-gotur')))).pop();
       await _bekle(t);
     }
     await t.tap(find.byKey(const ValueKey('menu')));

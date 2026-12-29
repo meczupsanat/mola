@@ -23,15 +23,15 @@ void main() {
       // Kale: yer penceresi.
       await yereDokun(tester, 'gaziantep-kalesi');
       await dokun(tester, find.byKey(const ValueKey('panel-favori')));
-      expect(find.text('Sevdiklerimde'), findsOneWidget);
+      expect(find.byTooltip('Sevdiklerimde'), findsOneWidget);
       await dokun(tester, find.byKey(const ValueKey('panel-radar')));
-      expect(find.text('Gideceklerimde'), findsOneWidget);
+      expect(find.byTooltip('Gideceklerimde'), findsOneWidget);
       await dokun(tester, find.byKey(const ValueKey('panel-rota')));
       expect(find.text('Rotamda'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // Detay sayfası: adres ve hikâye.
-      await dokun(tester, find.byKey(const ValueKey('panel-detay')));
+      await panelBuyut(tester);
       expect(find.textContaining('Gaziantep Kalesi'), findsWidgets);
       expect(tester.takeException(), isNull);
       await geri(tester);

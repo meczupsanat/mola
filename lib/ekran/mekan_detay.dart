@@ -166,49 +166,11 @@ class MekanDetayEkrani extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 22),
-                    if (mekan.kapali) ...[
-                      KapaliUyarisi(mekan: mekan),
-                      const SizedBox(height: 16),
-                    ],
-                    ZiyaretBilgisi(mekan: mekan),
-                    BugunBuradaydilar(mekanId: mekan.id),
-                    ZiyaretciDegerlendirmesi(
+                    MekanDetayBolumleri(
                       mekan: mekan,
-                      ugrandi: listelerim.ugrananlar.contains(mekan.id),
+                      listelerim: listelerim,
+                      testNotlari: testNotlari,
                     ),
-                    const SizedBox(height: 16),
-                    if (eskiFotograflar[mekan.id] case final ef?)
-                      EskiFotoKutusu(id: mekan.id, foto: ef),
-                    if (gezginNotlari[mekan.id] case final gn?)
-                      GezginNotuKutusu(not: gn),
-                    Text(
-                      mekan.hikayeYazisi,
-                      style: yazi.bodyLarge?.copyWith(height: 1.6),
-                    ),
-                    if (mekan.not != null) ...[
-                      const SizedBox(height: 14),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: MolaRenk.altin.withValues(alpha: 0.4),
-                          ),
-                        ),
-                        child: Text(
-                          mekan.notYazisi!,
-                          style: yazi.bodyMedium?.copyWith(
-                            color: MolaRenk.altin,
-                          ),
-                        ),
-                      ),
-                    ],
-                    for (final sk in sarkilar(mekan)) ...[
-                      const SizedBox(height: 14),
-                      YerSarkisiKutusu(sarki: sk),
-                    ],
-                    const SizedBox(height: 18),
-                    YemekBolumu(mekanId: mekan.id, listelerim: listelerim),
                     const SizedBox(height: 22),
                     Row(
                       children: [
@@ -261,48 +223,6 @@ class MekanDetayEkrani extends StatelessWidget {
                         color: MolaRenk.metinIkincil,
                       ),
                     ),
-                    if (testNotlari != null) ...[
-                      const SizedBox(height: 22),
-                      GeriBildirimBolumu(
-                        mekan: mekan,
-                        testNotlari: testNotlari!,
-                      ),
-                    ],
-                    if (mekan.adres != null) ...[
-                      const SizedBox(height: 24),
-                      Row(
-                        key: const ValueKey('mekan-adresi'),
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.place_outlined,
-                            size: 18,
-                            color: MolaRenk.altin,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(mekan.adres!, style: yazi.bodyMedium),
-                          ),
-                        ],
-                      ),
-                    ],
-                    const SizedBox(height: 24),
-                    Text(
-                      dil('Kaynak: ${mekan.kaynak}', 'Source: ${mekan.kaynak}'),
-                      style: yazi.bodySmall?.copyWith(
-                        color: MolaRenk.metinIkincil,
-                      ),
-                    ),
-                    if (!ingilizceMi && mekan.uzunHikaye != null)
-                      HikayeKaynaklari(hikaye: mekan.uzunHikaye!),
-                    if (uygulamaSunucusu case final sunucu?)
-                      OnayliFotograflar(
-                        mekanId: mekan.id,
-                        sunucu: sunucu,
-                        ugrandi: listelerim.ugrananlar.contains(mekan.id),
-                      ),
-                    if (uygulamaSunucusu case final sunucu?)
-                      YerinSesleri(mekan: mekan, sunucu: sunucu),
                   ],
                 ),
               ),
@@ -310,6 +230,98 @@ class MekanDetayEkrani extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// Yerin ayrıntıları: saatler, hikâye, notlar, yemekler, fotoğraflar.
+/// Yer penceresi yukarı çekilince aynı pencerede görünür (Müslüm, 28 Aralık
+/// 2026: ayrı "Detay" düğmesi kalktı).
+class MekanDetayBolumleri extends StatelessWidget {
+  const MekanDetayBolumleri({
+    super.key,
+    required this.mekan,
+    required this.listelerim,
+    this.testNotlari,
+  });
+
+  final Mekan mekan;
+  final Listelerim listelerim;
+  final TestNotlari? testNotlari;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (mekan.kapali) ...[
+          KapaliUyarisi(mekan: mekan),
+          const SizedBox(height: 16),
+        ],
+        ZiyaretBilgisi(mekan: mekan),
+        BugunBuradaydilar(mekanId: mekan.id),
+        ZiyaretciDegerlendirmesi(
+          mekan: mekan,
+          ugrandi: listelerim.ugrananlar.contains(mekan.id),
+        ),
+        const SizedBox(height: 16),
+        if (eskiFotograflar[mekan.id] case final ef?)
+          EskiFotoKutusu(id: mekan.id, foto: ef),
+        if (gezginNotlari[mekan.id] case final gn?) GezginNotuKutusu(not: gn),
+        Text(mekan.hikayeYazisi, style: yazi.bodyLarge?.copyWith(height: 1.6)),
+        if (mekan.not != null) ...[
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.4)),
+            ),
+            child: Text(
+              mekan.notYazisi!,
+              style: yazi.bodyMedium?.copyWith(color: MolaRenk.altin),
+            ),
+          ),
+        ],
+        for (final sk in sarkilar(mekan)) ...[
+          const SizedBox(height: 14),
+          YerSarkisiKutusu(sarki: sk),
+        ],
+        const SizedBox(height: 18),
+        YemekBolumu(mekanId: mekan.id, listelerim: listelerim),
+        if (testNotlari != null) ...[
+          const SizedBox(height: 22),
+          GeriBildirimBolumu(mekan: mekan, testNotlari: testNotlari!),
+        ],
+        if (mekan.adres != null) ...[
+          const SizedBox(height: 24),
+          Row(
+            key: const ValueKey('mekan-adresi'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.place_outlined, size: 18, color: MolaRenk.altin),
+              const SizedBox(width: 8),
+              Expanded(child: Text(mekan.adres!, style: yazi.bodyMedium)),
+            ],
+          ),
+        ],
+        const SizedBox(height: 24),
+        Text(
+          dil('Kaynak: ${mekan.kaynak}', 'Source: ${mekan.kaynak}'),
+          style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+        ),
+        if (!ingilizceMi && mekan.uzunHikaye != null)
+          HikayeKaynaklari(hikaye: mekan.uzunHikaye!),
+        if (uygulamaSunucusu case final sunucu?)
+          OnayliFotograflar(
+            mekanId: mekan.id,
+            sunucu: sunucu,
+            ugrandi: listelerim.ugrananlar.contains(mekan.id),
+          ),
+        if (uygulamaSunucusu case final sunucu?)
+          YerinSesleri(mekan: mekan, sunucu: sunucu),
+      ],
     );
   }
 }

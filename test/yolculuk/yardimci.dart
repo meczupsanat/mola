@@ -151,11 +151,22 @@ Future<void> yereDokun(WidgetTester tester, String id) async {
       await tester.tap(secim);
       await tester.pumpAndSettle();
     }
-    if (find.byKey(const ValueKey('panel-detay')).evaluate().isNotEmpty) {
+    if (find.byKey(const ValueKey('panel-gotur')).evaluate().isNotEmpty) {
       return;
     }
   }
   fail('$id için yer penceresi açılmadı');
+}
+
+/// Yer penceresini tam ekrana çeker; ayrıntılar aynı pencerede görünür.
+Future<void> panelBuyut(WidgetTester tester) async {
+  final baslik = find.byWidgetPredicate(
+    (w) =>
+        w.key is ValueKey<String> &&
+        (w.key! as ValueKey<String>).value.startsWith('panel-baslik-'),
+  );
+  await tester.drag(baslik.first, const Offset(0, -1600));
+  await tester.pumpAndSettle();
 }
 
 /// Açık pencereyi ya da sayfayı geri tuşuyla kapatır.
