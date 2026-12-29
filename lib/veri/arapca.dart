@@ -5,6 +5,10 @@
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
   'Görünüm': 'المظهر',
+  'Gece tonları': 'ألوان الليل',
+  'Gündüz tonları': 'ألوان النهار',
+  'Gün batımı': 'الغروب',
+  'Selçuklu yıldızı': 'النجمة السلجوقية',
   'Topluluk': 'المجتمع',
   'Listelerim': 'قوائمي',
   'Listelerim: Sevdiklerim ve Gideceklerim': 'قوائمي: المفضلة وما أريد زيارته',

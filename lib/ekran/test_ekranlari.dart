@@ -312,7 +312,7 @@ Future<void> _dilSec(BuildContext context) => showModalBottomSheet<void>(
 /// haritaya yansır, önizleme sayfada döner.
 Future<void> _kureSec(BuildContext context) => molaPaneliAc<void>(
   context,
-  builder: (ctx) => ValueListenableBuilder<(KureGorunumu, bool)>(
+  builder: (ctx) => ValueListenableBuilder<(KureGorunumu, bool, KureRengi)>(
     valueListenable: kureAyari,
     builder: (ctx, ayar, _) => SafeArea(
       child: SingleChildScrollView(
@@ -337,9 +337,65 @@ Future<void> _kureSec(BuildContext context) => molaPaneliAc<void>(
                 for (final g in KureGorunumu.values)
                   ChoiceChip(
                     key: ValueKey('kure-${g.name}'),
-                    label: Text(g.ad),
+                    // Fener'in altında "Selçuklu yıldızı" yazar (Müslüm).
+                    label: g.aciklama == null
+                        ? Text(g.ad)
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(g.ad),
+                              Text(
+                                g.aciklama!,
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  color: MolaRenk.metinIkincil,
+                                ),
+                              ),
+                            ],
+                          ),
                     selected: ayar.$1 == g,
                     onSelected: (_) => kureAyari.sec(gorunum: g),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            // Seçili kürenin üç renk takımı, her biri küçük önizlemeyle.
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final r in KureRengi.values)
+                  InkWell(
+                    key: ValueKey('kure-renk-${r.name}'),
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => kureAyari.sec(renk: r),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: ayar.$3 == r
+                              ? MolaRenk.altin
+                              : MolaRenk.altin.withValues(alpha: 0.2),
+                          width: ayar.$3 == r ? 1.6 : 1,
+                        ),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IgnorePointer(
+                            child: SehrinNabziKuresi(
+                              canli: false,
+                              onTap: () {},
+                              cap: 34,
+                              renk: r,
+                            ),
+                          ),
+                          Text(r.ad, style: const TextStyle(fontSize: 11.5)),
+                        ],
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -862,7 +918,7 @@ Future<void> menuAc(
                   ),
                   title: Text(dil('Şehrin nabzı küresi', 'City pulse orb')),
                   subtitle: Text(
-                    '${kureAyari.gorunum.ad} · '
+                    '${kureAyari.gorunum.ad} · ${kureAyari.renk.ad} · '
                     '${kureAyari.buyuk ? dil('Büyük', 'Large') : dil('Küçük', 'Small')}',
                   ),
                   onTap: () {

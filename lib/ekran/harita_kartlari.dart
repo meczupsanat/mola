@@ -258,36 +258,6 @@ class _RotaKarti extends StatelessWidget {
                       key: const ValueKey('rota-bilgi'),
                       style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
-                    if (y?.yokus case final yk?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Row(
-                          children: [
-                            Icon(
-                              yk.duzMu
-                                  ? Icons.trending_flat
-                                  : Icons.trending_up,
-                              size: 16,
-                              color: yk.duzMu
-                                  ? MolaRenk.zumrut
-                                  : MolaRenk.bakir,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                yk.yazi,
-                                key: const ValueKey('rota-yokus'),
-                                style: TextStyle(
-                                  color: yk.duzMu
-                                      ? MolaRenk.zumrut
-                                      : MolaRenk.bakir,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
                     if (y?.basamaksizDogrulanamadi ?? false)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
@@ -312,82 +282,49 @@ class _RotaKarti extends StatelessWidget {
                           ],
                         ),
                       ),
-                    if (y?.zemin case final z?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Row(
-                          children: [
-                            Icon(
-                              z.temizMi ? Icons.accessible : Icons.stairs,
-                              size: 16,
-                              color: z.temizMi
+                    // Yolun özellikleri küçük etiketlerle (28 Aralık 2026):
+                    // düzlük, zemin, aydınlatma, banklar.
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          if (y?.yokus case final yk?)
+                            _YolEtiketi(
+                              anahtar: const ValueKey('rota-yokus'),
+                              ikon: yk.duzMu
+                                  ? Icons.trending_flat
+                                  : Icons.trending_up,
+                              yazi: yk.yazi,
+                              renk: yk.duzMu ? MolaRenk.zumrut : MolaRenk.bakir,
+                            ),
+                          if (y?.zemin case final z?)
+                            _YolEtiketi(
+                              anahtar: const ValueKey('rota-zemin'),
+                              ikon: z.temizMi ? Icons.accessible : Icons.stairs,
+                              yazi: z.yazi,
+                              renk: z.temizMi
                                   ? MolaRenk.zumrut
                                   : MolaRenk.bakir,
                             ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                z.yazi,
-                                key: const ValueKey('rota-zemin'),
-                                style: TextStyle(
-                                  color: z.temizMi
-                                      ? MolaRenk.zumrut
-                                      : MolaRenk.bakir,
-                                  fontSize: 13,
-                                ),
-                              ),
+                          if (aydinlatma case final a?)
+                            _YolEtiketi(
+                              anahtar: const ValueKey('rota-aydinlatma'),
+                              ikon: Icons.light_outlined,
+                              yazi: a,
+                              renk: MolaRenk.altinSoluk,
                             ),
-                          ],
-                        ),
+                          if (yolNotu case final n?)
+                            _YolEtiketi(
+                              anahtar: const ValueKey('rota-yol-notu'),
+                              ikon: Icons.event_seat_outlined,
+                              yazi: n,
+                              renk: MolaRenk.metinIkincil,
+                            ),
+                        ],
                       ),
-                    if (aydinlatma case final a?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.light_outlined,
-                              size: 16,
-                              color: MolaRenk.altinSoluk,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                a,
-                                key: const ValueKey('rota-aydinlatma'),
-                                style: TextStyle(
-                                  color: MolaRenk.altinSoluk,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    if (yolNotu case final n?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.event_seat_outlined,
-                              size: 16,
-                              color: MolaRenk.metinIkincil,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                n,
-                                key: const ValueKey('rota-yol-notu'),
-                                style: TextStyle(
-                                  color: MolaRenk.metinIkincil,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    ),
                   ],
                 ),
               ),
@@ -729,6 +666,47 @@ class _KucukSecim extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Rota kartındaki küçük yol etiketi.
+class _YolEtiketi extends StatelessWidget {
+  const _YolEtiketi({
+    required this.anahtar,
+    required this.ikon,
+    required this.yazi,
+    required this.renk,
+  });
+
+  final Key anahtar;
+  final IconData ikon;
+  final String yazi;
+  final Color renk;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: renk.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: renk.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(ikon, size: 14, color: renk),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              yazi,
+              key: anahtar,
+              style: TextStyle(color: renk, fontSize: 12.5),
+            ),
+          ),
+        ],
       ),
     );
   }

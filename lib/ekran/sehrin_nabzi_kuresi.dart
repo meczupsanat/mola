@@ -18,18 +18,195 @@ enum KureGorunumu {
   final String _ad;
   final String _adEn;
   String get ad => dil(_ad, _adEn);
+
+  /// Seçerken adın altındaki açıklama (Müslüm: Fener'deki yıldız Davut
+  /// yıldızı sanılmasın).
+  String? get aciklama =>
+      this == fener ? dil('Selçuklu yıldızı', 'Seljuk star') : null;
 }
 
-/// Kürenin görünümü ve boyu; Ayarlar'dan seçilir, telefonda kalır.
-class KureAyari extends ValueNotifier<(KureGorunumu, bool)> {
+/// Kürenin renk takımı (Müslüm, 28 Aralık 2026: "her birine bir kaç renk
+/// ekleyelim").
+enum KureRengi {
+  gece('Gece tonları', 'Night tones'),
+  gunduz('Gündüz tonları', 'Day tones'),
+  gunBatimi('Gün batımı', 'Sunset');
+
+  const KureRengi(this._ad, this._adEn);
+  final String _ad;
+  final String _adEn;
+  String get ad => dil(_ad, _adEn);
+}
+
+/// Bir kürenin bir renk takımındaki renkleri.
+class _KureRenkleri {
+  const _KureRenkleri({
+    required this.halka,
+    required this.ic,
+    required this.isik,
+    required this.cizgi,
+    required this.lekeler,
+    required this.kenar,
+    required this.parilti,
+    this.lekeKarisimi = BlendMode.screen,
+  });
+
+  /// Fener halkası ya da İnci'nin akan renkleri.
+  final List<Color> halka;
+
+  /// Kürenin iç zemini (iki ton).
+  final List<Color> ic;
+
+  /// Fener'in nefes alan ışığı.
+  final List<Color> isik;
+
+  /// Fener'in yıldız çizgisi.
+  final Color cizgi;
+
+  /// Sıvı cam'ın akan lekeleri.
+  final List<Color> lekeler;
+  final Color kenar;
+  final Color parilti;
+  final BlendMode lekeKarisimi;
+
+  static _KureRenkleri sec(KureGorunumu g, KureRengi r) => switch ((g, r)) {
+    (KureGorunumu.fener, KureRengi.gece) => const _KureRenkleri(
+      halka: [
+        Color(0xFFF6D9A6),
+        Color(0xFFB8763E),
+        Color(0xFFF2C98D),
+        Color(0xFF8A5A2E),
+        Color(0xFFF6D9A6),
+      ],
+      ic: [Color(0xFF2A3566), Color(0xFF0B1530)],
+      isik: [Color(0xFFFFE9C0), Color(0xFFF0B860), Color(0x00E0A85E)],
+      cizgi: Color(0xFFF2C98D),
+      lekeler: [],
+      kenar: Color(0xFFE6A24A),
+      parilti: Color(0xFFE6A24A),
+    ),
+    (KureGorunumu.fener, KureRengi.gunduz) => const _KureRenkleri(
+      halka: [
+        Color(0xFFE9C98F),
+        Color(0xFF9A5418),
+        Color(0xFFD9A55E),
+        Color(0xFF7A4515),
+        Color(0xFFE9C98F),
+      ],
+      ic: [Color(0xFFFFFBF2), Color(0xFFE9DEC8)],
+      isik: [Color(0xFFFFF4D8), Color(0xFFF3C77A), Color(0x00E9B064)],
+      cizgi: Color(0xFF8A4E1C),
+      lekeler: [],
+      kenar: Color(0xFF9A5418),
+      parilti: Color(0xFFB56A1E),
+    ),
+    (KureGorunumu.fener, KureRengi.gunBatimi) => const _KureRenkleri(
+      halka: [
+        Color(0xFFF7C59F),
+        Color(0xFFC0392B),
+        Color(0xFFF2A65A),
+        Color(0xFF7A2E4A),
+        Color(0xFFF7C59F),
+      ],
+      ic: [Color(0xFF5A1E3A), Color(0xFF24091C)],
+      isik: [Color(0xFFFFE0C2), Color(0xFFF08A5D), Color(0x00E36A57)],
+      cizgi: Color(0xFFF7C59F),
+      lekeler: [],
+      kenar: Color(0xFFE36A57),
+      parilti: Color(0xFFE36A57),
+    ),
+    (KureGorunumu.inci, KureRengi.gunduz) => const _KureRenkleri(
+      halka: [
+        Color(0xFFFBE7D0),
+        Color(0xFFE8D6F5),
+        Color(0xFFD2ECF2),
+        Color(0xFFF7E3C2),
+        Color(0xFFF3D1D8),
+        Color(0xFFFBE7D0),
+      ],
+      ic: [],
+      isik: [],
+      cizgi: Color(0xFFE0A85E),
+      lekeler: [],
+      kenar: Color(0xFFE0A85E),
+      parilti: Color(0xFFE6A24A),
+    ),
+    (KureGorunumu.inci, KureRengi.gece) => const _KureRenkleri(
+      halka: [
+        Color(0xFFE6E2F5),
+        Color(0xFFC9D3EE),
+        Color(0xFFD8CDEA),
+        Color(0xFFECE4D8),
+        Color(0xFFD4DCEC),
+        Color(0xFFE6E2F5),
+      ],
+      ic: [],
+      isik: [],
+      cizgi: Color(0xFFC4C1D6),
+      lekeler: [],
+      kenar: Color(0xFFC4C1D6),
+      parilti: Color(0xFF8A7CF0),
+    ),
+    (KureGorunumu.inci, KureRengi.gunBatimi) => const _KureRenkleri(
+      halka: [
+        Color(0xFFF9D2B5),
+        Color(0xFFF2B3B8),
+        Color(0xFFE3B6DE),
+        Color(0xFFF7DDA8),
+        Color(0xFFF4C0A4),
+        Color(0xFFF9D2B5),
+      ],
+      ic: [],
+      isik: [],
+      cizgi: Color(0xFFE36A57),
+      lekeler: [],
+      kenar: Color(0xFFE36A57),
+      parilti: Color(0xFFE36A57),
+    ),
+    (KureGorunumu.cam, KureRengi.gece) => const _KureRenkleri(
+      halka: [],
+      ic: [Color(0xFF16244D), Color(0xFF060C1F)],
+      isik: [],
+      cizgi: Color(0xFFE0A85E),
+      lekeler: [Color(0xFFF2A64A), Color(0xFFE2557A), Color(0xFF2FB8C8)],
+      kenar: Color(0xFFE0A85E),
+      parilti: Color(0xFF8A7CF0),
+    ),
+    (KureGorunumu.cam, KureRengi.gunduz) => const _KureRenkleri(
+      halka: [],
+      ic: [Color(0xFFFFFBF2), Color(0xFFE6D9BF)],
+      isik: [],
+      cizgi: Color(0xFF9A5418),
+      lekeler: [Color(0xFFD98C3A), Color(0xFF2FA67C), Color(0xFF4F8CC9)],
+      kenar: Color(0xFF9A5418),
+      parilti: Color(0xFFB56A1E),
+      lekeKarisimi: BlendMode.multiply,
+    ),
+    (KureGorunumu.cam, KureRengi.gunBatimi) => const _KureRenkleri(
+      halka: [],
+      ic: [Color(0xFF3A1530), Color(0xFF14060F)],
+      isik: [],
+      cizgi: Color(0xFFF2A64A),
+      lekeler: [Color(0xFFF2A64A), Color(0xFFE2557A), Color(0xFF9A5CC8)],
+      kenar: Color(0xFFF2A64A),
+      parilti: Color(0xFFE2557A),
+    ),
+  };
+}
+
+/// Kürenin görünümü, boyu ve renk takımı; Ayarlar'dan seçilir, telefonda
+/// kalır.
+class KureAyari extends ValueNotifier<(KureGorunumu, bool, KureRengi)> {
   // Müslüm, 27 Aralık 2026: "2'yi tut" — köşeleri aşağıda bant, Sıvı cam.
-  KureAyari() : super((KureGorunumu.cam, false));
+  KureAyari() : super((KureGorunumu.cam, false, KureRengi.gece));
 
   static const _gorunumAnahtari = 'mola.kure.gorunum';
   static const _boyAnahtari = 'mola.kure.buyuk';
+  static const _renkAnahtari = 'mola.kure.renk';
 
   KureGorunumu get gorunum => value.$1;
   bool get buyuk => value.$2;
+  KureRengi get renk => value.$3;
   double get cap => buyuk ? 58 : 48;
 
   Future<void> yukle() async {
@@ -42,16 +219,25 @@ class KureAyari extends ValueNotifier<(KureGorunumu, bool)> {
           orElse: () => KureGorunumu.cam,
         ),
         p.getBool(_boyAnahtari) ?? false,
+        KureRengi.values.firstWhere(
+          (r) => r.name == p.getString(_renkAnahtari),
+          orElse: () => KureRengi.gece,
+        ),
       );
     } catch (_) {}
   }
 
-  Future<void> sec({KureGorunumu? gorunum, bool? buyuk}) async {
-    value = (gorunum ?? this.gorunum, buyuk ?? this.buyuk);
+  Future<void> sec({
+    KureGorunumu? gorunum,
+    bool? buyuk,
+    KureRengi? renk,
+  }) async {
+    value = (gorunum ?? this.gorunum, buyuk ?? this.buyuk, renk ?? this.renk);
     try {
       final p = await SharedPreferences.getInstance();
       await p.setString(_gorunumAnahtari, this.gorunum.name);
       await p.setBool(_boyAnahtari, this.buyuk);
+      await p.setString(_renkAnahtari, this.renk.name);
     } catch (_) {}
   }
 }
@@ -68,6 +254,7 @@ class SehrinNabziKuresi extends StatefulWidget {
     required this.onTap,
     this.cap,
     this.gorunum,
+    this.renk,
   });
 
   final bool canli;
@@ -78,6 +265,9 @@ class SehrinNabziKuresi extends StatefulWidget {
 
   /// Boşsa Ayarlar'daki görünüm kullanılır.
   final KureGorunumu? gorunum;
+
+  /// Boşsa Ayarlar'daki renk takımı kullanılır.
+  final KureRengi? renk;
 
   /// Testlerde küre durur; sürekli dönen küre ekranın yerleşmesini bekleyen
   /// testleri bitmez kılar. Testte canlıyken yine atar.
@@ -129,11 +319,12 @@ class _SehrinNabziKuresiState extends State<SehrinNabziKuresi>
   @override
   Widget build(BuildContext context) {
     final ad = dil('Şehrin nabzı', 'City pulse');
-    return ValueListenableBuilder<(KureGorunumu, bool)>(
+    return ValueListenableBuilder<(KureGorunumu, bool, KureRengi)>(
       valueListenable: kureAyari,
       builder: (context, ayar, _) {
         final cap = widget.cap ?? kureAyari.cap;
         final gorunum = widget.gorunum ?? ayar.$1;
+        final renk = widget.renk ?? ayar.$3;
         return Semantics(
           button: true,
           label: widget.canli
@@ -160,6 +351,7 @@ class _SehrinNabziKuresiState extends State<SehrinNabziKuresi>
                             t: _c.value,
                             atiyor: widget.canli,
                             gorunum: gorunum,
+                            renk: renk,
                           ),
                         ),
                       ),
@@ -191,12 +383,19 @@ class _SehrinNabziKuresiState extends State<SehrinNabziKuresi>
 }
 
 class _KurePainter extends CustomPainter {
-  _KurePainter({required this.t, required this.atiyor, required this.gorunum});
+  _KurePainter({
+    required this.t,
+    required this.atiyor,
+    required this.gorunum,
+    this.renk = KureRengi.gece,
+  }) : _r = _KureRenkleri.sec(gorunum, renk);
 
   /// 0–1 arası, 24 saniyelik tur.
   final double t;
   final bool atiyor;
   final KureGorunumu gorunum;
+  final KureRengi renk;
+  final _KureRenkleri _r;
 
   static double _ara(double a, double b, double x) =>
       a + (b - a) * Curves.easeInOut.transform(x.clamp(0, 1));
@@ -283,31 +482,21 @@ class _KurePainter extends CustomPainter {
       o,
       r * 1.05,
       Paint()
-        ..color = MolaRenk.altin.withValues(alpha: 0.22)
+        ..color = _r.parilti.withValues(alpha: 0.22)
         ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 9),
     );
     // Bakır halka: renk geçişi turda iki kez döner.
     c.drawCircle(
       o,
       r,
-      Paint()
-        ..shader = _donenHalka(o, const [
-          Color(0xFFF6D9A6),
-          Color(0xFFB8763E),
-          Color(0xFFF2C98D),
-          Color(0xFF8A5A2E),
-          Color(0xFFF6D9A6),
-        ], t * 2 * math.pi * 2),
+      Paint()..shader = _donenHalka(o, _r.halka, t * 2 * math.pi * 2),
     );
     final ic = r * 0.82;
     c.drawCircle(
       o,
       ic,
       Paint()
-        ..shader = ui.Gradient.radial(o.translate(0, -ic * 0.1), ic, const [
-          Color(0xFF2A3566),
-          Color(0xFF0B1530),
-        ]),
+        ..shader = ui.Gradient.radial(o.translate(0, -ic * 0.1), ic, _r.ic),
     );
     c.save();
     c.clipPath(Path()..addOval(Rect.fromCircle(center: o, radius: ic)));
@@ -342,9 +531,9 @@ class _KurePainter extends CustomPainter {
           o,
           ir,
           [
-            const Color(0xFFFFE9C0).withValues(alpha: guc),
-            const Color(0xFFF0B860).withValues(alpha: guc * 0.85),
-            const Color(0x00E0A85E),
+            _r.isik[0].withValues(alpha: guc),
+            _r.isik[1].withValues(alpha: guc * 0.85),
+            _r.isik[2],
           ],
           const [0, 0.35, 1],
         ),
@@ -355,7 +544,7 @@ class _KurePainter extends CustomPainter {
     final cizgi = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = math.max(1, r * 0.035)
-      ..color = const Color(0xD9F2C98D);
+      ..color = _r.cizgi.withValues(alpha: 0.85);
     final yildiz = Path();
     for (var i = 0; i < 16; i++) {
       final a = -math.pi / 2 + i * math.pi / 8;
@@ -377,7 +566,7 @@ class _KurePainter extends CustomPainter {
     final soluk = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = cizgi.strokeWidth
-      ..color = const Color(0x8CF2C98D);
+      ..color = _r.cizgi.withValues(alpha: 0.55);
     c.drawRect(kare, soluk);
     c.save();
     c.rotate(math.pi / 4);
@@ -397,14 +586,7 @@ class _KurePainter extends CustomPainter {
       o,
       r * 1.2,
       Paint()
-        ..shader = _donenHalka(o, const [
-          Color(0xFFFBE7D0),
-          Color(0xFFE8D6F5),
-          Color(0xFFD2ECF2),
-          Color(0xFFF7E3C2),
-          Color(0xFFF3D1D8),
-          Color(0xFFFBE7D0),
-        ], t * 2 * math.pi * 2)
+        ..shader = _donenHalka(o, _r.halka, t * 2 * math.pi * 2)
         ..maskFilter = ui.MaskFilter.blur(BlurStyle.normal, r * 0.18),
     );
     // Parıltı: sol üstte beyaz ışık, sağ altta hafif gölge.
@@ -437,7 +619,7 @@ class _KurePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
-        ..color = const Color(0xCCE0A85E),
+        ..color = _r.kenar.withValues(alpha: 0.8),
     );
   }
 
@@ -449,24 +631,21 @@ class _KurePainter extends CustomPainter {
       o,
       r * 1.04,
       Paint()
-        ..color = const Color(0x338A7CF0)
+        ..color = _r.parilti.withValues(alpha: 0.2)
         ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 10),
     );
     c.drawCircle(
       o,
       r,
       Paint()
-        ..shader = ui.Gradient.radial(o.translate(0, r * 0.2), r * 1.1, const [
-          Color(0xFF16244D),
-          Color(0xFF060C1F),
-        ]),
+        ..shader = ui.Gradient.radial(o.translate(0, r * 0.2), r * 1.1, _r.ic),
     );
     c.save();
     c.clipPath(Path()..addOval(Rect.fromCircle(center: o, radius: r - 1)));
-    const lekeler = [
-      (Color(0xFFF2A64A), 3, 2, 0.0),
-      (Color(0xFFE2557A), 2, 3, 2.1),
-      (Color(0xFF2FB8C8), 3, 4, 4.2),
+    final lekeler = [
+      (_r.lekeler[0], 3, 2, 0.0),
+      (_r.lekeler[1], 2, 3, 2.1),
+      (_r.lekeler[2], 3, 4, 4.2),
     ];
     final a = t * 2 * math.pi;
     for (final (renk, fx, fy, faz) in lekeler) {
@@ -479,7 +658,7 @@ class _KurePainter extends CustomPainter {
         p,
         rr,
         Paint()
-          ..blendMode = BlendMode.screen
+          ..blendMode = _r.lekeKarisimi
           ..color = renk.withValues(alpha: 0.85)
           ..maskFilter = ui.MaskFilter.blur(BlurStyle.normal, r * 0.22),
       );
@@ -506,11 +685,11 @@ class _KurePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
-        ..color = const Color(0xAAE0A85E),
+        ..color = _r.kenar.withValues(alpha: 0.67),
     );
   }
 
   @override
   bool shouldRepaint(_KurePainter e) =>
-      e.t != t || e.atiyor != atiyor || e.gorunum != gorunum;
+      e.t != t || e.atiyor != atiyor || e.gorunum != gorunum || e.renk != renk;
 }
