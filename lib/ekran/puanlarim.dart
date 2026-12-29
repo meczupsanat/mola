@@ -474,27 +474,35 @@ class _HaftaKutusu extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (var i = 0; i < 7; i++)
-                Column(
-                  children: [
-                    Icon(
-                      hafta[i] ? Icons.circle : Icons.circle_outlined,
-                      size: 18,
-                      color: hafta[i] ? MolaRenk.zumrut : MolaRenk.metinIkincil,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      arapcaMi
-                          ? _gunlerAr[i]
-                          : (ingilizceMi ? _gunlerEn[i] : _gunler[i]),
-                      style: TextStyle(
-                        color: MolaRenk.metinIkincil,
-                        fontSize: 12,
+                // Büyük yazıda gün adları sığmazsa küçülür, taşmaz.
+                Expanded(
+                  child: Column(
+                    children: [
+                      Icon(
+                        hafta[i] ? Icons.circle : Icons.circle_outlined,
+                        size: 18,
+                        color: hafta[i]
+                            ? MolaRenk.zumrut
+                            : MolaRenk.metinIkincil,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 2),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          arapcaMi
+                              ? _gunlerAr[i]
+                              : (ingilizceMi ? _gunlerEn[i] : _gunler[i]),
+                          maxLines: 1,
+                          style: TextStyle(
+                            color: MolaRenk.metinIkincil,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           ),

@@ -10,6 +10,9 @@ Future<void> _bekle(WidgetTester t) async {
 Future<void> mesafeSec(WidgetTester t, int metre) async {
   await t.tap(find.byKey(const ValueKey('bolge-sec')));
   await _bekle(t);
+  // Büyük yazıda çip pencerenin altında kalabilir; kullanıcı gibi kaydırılır.
+  await t.ensureVisible(find.byKey(ValueKey('yaricap-$metre')));
+  await t.pumpAndSettle();
   await t.tap(find.byKey(ValueKey('yaricap-$metre')));
   await _bekle(t);
 }

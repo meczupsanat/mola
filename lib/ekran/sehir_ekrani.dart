@@ -219,8 +219,11 @@ class SehirEkrani extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
+                        // Tek satır: büyük yazıda başlık sekmeleri itmesin.
                         child: DefaultTextStyle.merge(
                           style: Theme.of(context).textTheme.titleLarge,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           child: baslik,
                         ),
                       ),
@@ -252,7 +255,17 @@ class SehirEkrani extends StatelessWidget {
       children: [
         KabarikIkon(ikon: ikon, renk: renk, boyut: 32),
         const SizedBox(height: 4),
-        Text(yazi, maxLines: 1, softWrap: false, overflow: TextOverflow.fade),
+        // Yedi sekme tek satırda; çok büyük yazıda sekme yüksekliğine
+        // sığsın diye büyüme 1,3 katta durur.
+        Builder(
+          builder: (c) => Text(
+            yazi,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.fade,
+            textScaler: MediaQuery.textScalerOf(c).clamp(maxScaleFactor: 1.3),
+          ),
+        ),
       ],
     ),
   );

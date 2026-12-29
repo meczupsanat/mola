@@ -143,6 +143,13 @@ void main() {
   testWidgets('Türkçe, küçük telefon, büyük yazı', (t) async {
     await gez(t, dil: Dil.tr, boyut: const Size(1080, 1920), yazi: 1.3);
   });
+  // Android'in en büyük yazı boyu 2 kata kadar çıkar.
+  testWidgets('Türkçe, küçük telefon, en büyük yazı', (t) async {
+    await gez(t, dil: Dil.tr, boyut: const Size(1080, 1920), yazi: 2.0);
+  });
+  testWidgets('Arapça, küçük telefon, en büyük yazı', (t) async {
+    await gez(t, dil: Dil.ar, boyut: const Size(1080, 1920), yazi: 2.0);
+  });
   testWidgets('İngilizce, küçük telefon', (t) async {
     await gez(t, dil: Dil.en, boyut: const Size(1080, 1920), yazi: 1);
   });
@@ -151,6 +158,9 @@ void main() {
   });
   testWidgets('yerler: Türkçe, küçük telefon, büyük yazı', (t) async {
     await yerleriGez(t, dil: Dil.tr, boyut: const Size(1080, 1920), yazi: 1.3);
+  });
+  testWidgets('yerler: Türkçe, en büyük yazı', (t) async {
+    await yerleriGez(t, dil: Dil.tr, boyut: const Size(1080, 1920), yazi: 2.0);
   });
   testWidgets('yerler: İngilizce, küçük telefon', (t) async {
     await yerleriGez(t, dil: Dil.en, boyut: const Size(1080, 1920), yazi: 1);
