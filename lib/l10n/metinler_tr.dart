@@ -3201,4 +3201,8 @@ class MetinlerTr extends Metinler {
   String damgaSeti0(Object p0) {
     return 'Damga seti: $p0';
   }
+
+  @override
+  String get buSurumSunucuyaBagliDegil =>
+      'Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.';
 }

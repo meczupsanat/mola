@@ -204,10 +204,12 @@ class PinGorunumu {
     final tuval = Canvas(kayit);
     tuval.scale(olcek);
     _ciz(tuval);
-    final resim = await kayit.endRecording().toImage(
+    final cizim = kayit.endRecording();
+    final resim = await cizim.toImage(
       (boyut.width * olcek).ceil(),
       (boyut.height * olcek).ceil(),
     );
+    cizim.dispose();
     final veri = await resim.toByteData(format: ui.ImageByteFormat.png);
     resim.dispose();
     return veri!.buffer.asUint8List();

@@ -207,6 +207,7 @@ const molaIlkYaziKatmani = 'mola-yazi-su';
 List<Object> _ad(String dilKodu) => switch (dilKodu) {
   'en' => [
     'coalesce',
+    ['get', 'name:en'],
     ['get', 'name_en'],
     ['get', 'name:latin'],
     ['get', 'name'],
@@ -656,8 +657,9 @@ Map<String, Object> molaStili(MolaIsik isik, {String dilKodu = 'tr'}) {
           'text-field': ad,
           'text-font': yazi,
           'text-size': _yakinlikla([12, 11, 16, 14]),
-          'text-transform': 'uppercase',
-          'text-letter-spacing': 0.12,
+          // Büyük harfe çevirme Türkçe "i"yi "I" yapıyordu (FATIH); adlar
+          // olduğu gibi, harf aralığıyla yazılır.
+          'text-letter-spacing': 0.08,
           'text-max-width': 8,
         },
         'paint': {

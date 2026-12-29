@@ -53,7 +53,9 @@ const isikGecisPayi = Duration(minutes: 45);
   final cosSaatAcisi =
       math.cos(90.833 * math.pi / 180) / (math.cos(fi) * math.cos(sapma)) -
       math.tan(fi) * math.tan(sapma);
-  if (cosSaatAcisi < -1 || cosSaatAcisi > 1) return null;
+  if (!cosSaatAcisi.isFinite || cosSaatAcisi < -1 || cosSaatAcisi > 1) {
+    return null;
+  }
   final saatAcisi = math.acos(cosSaatAcisi) * 180 / math.pi;
   final ogle = 720 - 4 * boylam - zamanDenklemi;
   Duration dk(double d) => Duration(seconds: (d * 60).round());
@@ -77,6 +79,17 @@ GunIsigi gunIsigi(DateTime an, double enlem, double boylam) {
       utc.isBefore(t.add(isikGecisPayi));
   if (yakin(saatler.dogus)) return GunIsigi.safak;
   if (yakin(saatler.batis)) return GunIsigi.aksam;
+  // UTC günü yerel günden farklı olabilir (ör. doğuda sabah, UTC'de dün):
+  // komşu günlerin gündüzü de denenir.
+  for (final g in [
+    gunesSaatleri(an.subtract(const Duration(days: 1)), enlem, boylam),
+    gunesSaatleri(an.add(const Duration(days: 1)), enlem, boylam),
+  ]) {
+    if (g == null) continue;
+    if (yakin(g.dogus)) return GunIsigi.safak;
+    if (yakin(g.batis)) return GunIsigi.aksam;
+    if (utc.isAfter(g.dogus) && utc.isBefore(g.batis)) return GunIsigi.gunduz;
+  }
   if (utc.isAfter(saatler.dogus) && utc.isBefore(saatler.batis)) {
     return GunIsigi.gunduz;
   }

@@ -5303,6 +5303,12 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Damga seti: {p0}'**
   String damgaSeti0(Object p0);
+
+  /// No description provided for @buSurumSunucuyaBagliDegil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.'**
+  String get buSurumSunucuyaBagliDegil;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

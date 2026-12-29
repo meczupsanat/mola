@@ -3210,4 +3210,8 @@ class MetinlerEn extends Metinler {
   String damgaSeti0(Object p0) {
     return 'Stamp set: $p0';
   }
+
+  @override
+  String get buSurumSunucuyaBagliDegil =>
+      'This version is not connected to a server; your data stays only on this phone and is deleted when you delete the app.';
 }

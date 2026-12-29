@@ -3187,4 +3187,8 @@ class MetinlerAr extends Metinler {
   String damgaSeti0(Object p0) {
     return 'مجموعة أختام: $p0';
   }
+
+  @override
+  String get buSurumSunucuyaBagliDegil =>
+      'هذه النسخة غير متصلة بخادم؛ تبقى بياناتك على هذا الهاتف فقط وتُحذف عند حذف التطبيق.';
 }

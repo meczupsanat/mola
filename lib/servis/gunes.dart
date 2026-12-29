@@ -29,7 +29,7 @@ DateTime? gunBatimi(LatLng k, DateTime gun) {
   final kosHa =
       cos(90.833 * pi / 180) / (cos(enlem) * cos(sapma)) -
       tan(enlem) * tan(sapma);
-  if (kosHa < -1 || kosHa > 1) return null;
+  if (!kosHa.isFinite || kosHa < -1 || kosHa > 1) return null;
   final ha = acos(kosHa) * 180 / pi;
   // UTC dakika.
   final dakika = 720 - 4 * (k.longitude - ha) - zd;

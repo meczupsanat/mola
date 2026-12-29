@@ -111,7 +111,14 @@ class YolTarifi {
       // Yola çıkarken ilk cümle hemen söylenir.
       _soylenenler.add('0');
       final ilk = adimlar.first.komut;
-      _guncelle(k);
+      final g = _guncelle(k);
+      // İlk dönüş başlangıca çok yakınsa (15 m) o dönüş söylenir; yutulmaz.
+      if (g != null && !adimlar[g].varisMi) {
+        _soylenenler
+          ..add('$g-yakin')
+          ..add('$g-uzak');
+        return adimlar[g].komut;
+      }
       return ilk.isEmpty ? null : ilk;
     }
     final gecilen = _guncelle(k);
@@ -141,6 +148,16 @@ class YolTarifi {
   /// Sırayı ilerletir; bu konumda geçilen son dönüşün sırasını döndürür.
   int? _guncelle(LatLng k) {
     int? gecilen;
+    // Paralel sokaktan yola sonraki bir dönüşte katılındıysa sıra o dönüşe
+    // atlar; eski dönüşte takılı kalınmaz.
+    for (var j = _sira + 1; j < adimlar.length && j <= _sira + 3; j++) {
+      if (adimlar[j].varisMi) break;
+      if (_mesafe(k, adimlar[j].konum) <= kesmeMesafesi) {
+        _sira = j;
+        _enYakin = null;
+        break;
+      }
+    }
     // Dönüş noktasına çok yaklaşıldıysa ya da yakınından geçilip
     // uzaklaşılmaya başlandıysa (köşe kesildiyse) sıra ilerler.
     while (_sira < adimlar.length && !adimlar[_sira].varisMi) {

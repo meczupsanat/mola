@@ -36,6 +36,9 @@ class PinFotolari extends ChangeNotifier {
   final Future<Directory?> Function() _klasor;
 
   final _resimler = <String, ui.Image>{};
+
+  /// Bellekte tutulan en çok pin fotoğrafı.
+  static const enFazlaResim = 150;
   final _istenen = <String>{};
 
   /// Alınamayan fotoğraf bir süre beklenip yeniden denenir (Wikimedia çok
@@ -52,7 +55,13 @@ class PinFotolari extends ChangeNotifier {
   /// için küçük pin çapının birkaç katı alınır.
   static const boy = 160;
 
-  ui.Image? resim(String id) => _resimler[id];
+  /// Kullanılan resim sıranın sonuna geçer; en uzun süre kullanılmayan
+  /// bırakılır.
+  ui.Image? resim(String id) {
+    final r = _resimler.remove(id);
+    if (r != null) _resimler[id] = r;
+    return r;
+  }
 
   /// Yerin pin fotoğrafını ister; hazır olunca dinleyenlere haber verir.
   void iste(Mekan m) {
@@ -103,7 +112,17 @@ class PinFotolari extends ChangeNotifier {
       }
       final kod = await ui.instantiateImageCodec(bayt, targetWidth: boy);
       final kare = await kod.getNextFrame();
+      kod.dispose();
+      _resimler.remove(m.id);
       _resimler[m.id] = kare.image;
+      // Bellekte en çok [enFazlaResim] pin fotoğrafı; en eskisi bırakılır,
+      // gerekince dosyadan yeniden okunur.
+      while (_resimler.length > enFazlaResim) {
+        final eski = _resimler.keys.first;
+        _resimler.remove(eski);
+        // Yeniden gerekince istenebilsin.
+        _istenen.remove(eski);
+      }
       notifyListeners();
     } catch (e) {
       debugPrint('Pin fotoğrafı alınamadı (${m.id}): $e');

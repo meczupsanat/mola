@@ -173,7 +173,9 @@ String? yolNotu(
     if (p.longitude < b) b = p.longitude;
     if (p.longitude > d) d = p.longitude;
   }
-  const pay = 0.001;
+  // Tuvalet 150 m'ye kadar sayılır: ön eleme de o kadar geniş (boylamda
+  // 0,001 derece yalnız ~84 m ediyordu).
+  const pay = 0.0025;
   bool kutuda(double la, double lo) =>
       la >= g - pay && la <= k + pay && lo >= b - pay && lo <= d + pay;
   bool yakin(LatLng p) => yol.any((y) => metre(y, p) <= esik);

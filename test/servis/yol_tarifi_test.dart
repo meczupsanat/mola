@@ -75,4 +75,29 @@ void main() {
     expect(t.konum(nokta(0)), isNull);
     expect(t.siradaki, isNull);
   });
+
+  YolAdimi adim(String komut, LatLng k, String tur) =>
+      YolAdimi(komut: komut, metre: 0, konum: k, tur: tur, yon: '');
+
+  test('yola sonraki dönüşte katılınca sıra o dönüşe atlar', () {
+    final t = YolTarifi([
+      adim('Doğuya ilerleyin', nokta(0), 'depart'),
+      adim('Birinci sola', nokta(200), 'turn'),
+      adim('İkinci sağa', nokta(400), 'turn'),
+      adim('Varış', nokta(600), 'arrive'),
+    ]);
+    t.konum(nokta(0));
+    // Paralel sokaktan gelip ikinci dönüşün 30 m yakınına çıkar.
+    t.konum(nokta(370, 15));
+    expect(t.siradaki!.komut, 'İkinci sağa');
+  });
+
+  test('başlangıca çok yakın ilk dönüş yutulmaz', () {
+    final t = YolTarifi([
+      adim('Doğuya ilerleyin', nokta(0), 'depart'),
+      adim('Hemen sola', nokta(10), 'turn'),
+      adim('Varış', nokta(300), 'arrive'),
+    ]);
+    expect(t.konum(nokta(0)), 'Hemen sola');
+  });
 }

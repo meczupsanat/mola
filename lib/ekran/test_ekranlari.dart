@@ -1414,7 +1414,9 @@ class GizlilikEkrani extends StatelessWidget {
     (
       Icons.delete_outline,
       ceviri.uygulamayiSilersen,
-      ceviri.uygulamayiSilmekSunucudakiKaydiSilmezSunucudaki,
+      uygulamaSunucusu == null
+          ? ceviri.buSurumSunucuyaBagliDegil
+          : ceviri.uygulamayiSilmekSunucudakiKaydiSilmezSunucudaki,
     ),
     (
       Icons.fact_check_outlined,
@@ -1492,7 +1494,12 @@ class GizlilikEkrani extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: Theme.of(context).colorScheme.error,
               ),
-              onPressed: () => verilerimiSilAc(context, sunucu),
+              // Silindikten sonra eski hesap numarası ekranda kalmasın.
+              onPressed: () async {
+                if (await verilerimiSilAc(context, sunucu) && context.mounted) {
+                  await Navigator.of(context).maybePop();
+                }
+              },
               icon: const Icon(Icons.delete_forever_outlined),
               label: Text(ceviri.verilerimiSil),
             ),

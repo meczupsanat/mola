@@ -2487,5 +2487,6 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "buSurumSunucuyaBagliDegil": "Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir."
 }

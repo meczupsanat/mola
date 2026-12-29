@@ -73,10 +73,16 @@ class MapboxZemin extends StatefulWidget {
 
 /// Adından büyük bir yapı olduğu anlaşılan yer: kale, sur, hisar, saray,
 /// külliye, bedesten, çarşı, han. Bunların binası birkaç parçadan oluşur.
-bool buyukYapiMi(String ad) => RegExp(
-  r'(kale|sur(lar[ıi])?\b|hisar|saray|külliye|bedesten|çarşı|kervansaray|\bhan[ıi]?\b|kasteli|kışla)',
-  caseSensitive: false,
-).hasMatch(ad.toLowerCase());
+/// Kelime sınırı Türkçe harflerle (Dart'ta \b "ı"yı harf saymaz): "Surları"
+/// yakalanır, "Hanım" ya da "Kalealtı" yakalanmaz (Gemini raporu).
+bool buyukYapiMi(String ad) => _buyukYapi.hasMatch(ad.toLowerCase());
+
+const _harf = 'a-zçğıöşüâîû';
+final _buyukYapi = RegExp(
+  '(?<![$_harf])(kale(si)?|sur(lar[ıi]|u)?|hisar[ıi]?|saray[ıi]?|'
+  'külliye(si)?|bedesten[ıi]?|kervansaray[ıi]?|han[ıi]?|kastel[ıi]?|'
+  'kışla(sı)?)(?![$_harf])|çarşı',
+);
 
 /// Binası altına boyanacak yer. [genis] kale, sur, saray gibi büyük
 /// yapılardır; bunlarda çevredeki birkaç bina parçası birlikte boyanır.
@@ -114,6 +120,8 @@ class MapboxKamera {
         center: _nokta(nokta),
         zoom: mapboxYakinligi(yakinlik),
         pitch: egim(yakinlik),
+        // Rota önizlemesinden kalan boşluk sıfırlanır; harita ortalanır.
+        padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
       ),
       _sure(600),
     );
@@ -207,6 +215,16 @@ class _MapboxZeminState extends State<MapboxZemin> {
     super.initState();
     _gorunum.addListener(_gorunumDegisti);
     gorunumAyari.addListener(_isigiGuncelleIstegi);
+    dilAyari.addListener(_dilDegisti);
+  }
+
+  /// MOLA haritasında yer adları seçilen dilde yazılır; dil değişince
+  /// stil yeniden kurulur.
+  void _dilDegisti() {
+    final h = _harita;
+    if (h == null || !_molaStili) return;
+    _stilHazir = false;
+    unawaited(_stiliYukle(h));
   }
 
   void _isigiGuncelleIstegi() => unawaited(_isigiGuncelle());
@@ -242,6 +260,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
   void dispose() {
     _gorunum.removeListener(_gorunumDegisti);
     gorunumAyari.removeListener(_isigiGuncelleIstegi);
+    dilAyari.removeListener(_dilDegisti);
     _binaZamanlayici?.cancel();
     _isikZamanlayici?.cancel();
     for (final a in _hareketler) {
@@ -352,8 +371,11 @@ class _MapboxZeminState extends State<MapboxZemin> {
       await _stiliYukle(h);
       return;
     }
+    // Ekran kapandıysa zamanlayıcı ve katman kurulmaz.
+    if (!mounted) return;
     if (_molaStili) {
       await _isigiGuncelle();
+      if (!mounted) return;
       _isikZamanlayiciKur();
       await _katmanlariKur(h);
       _stilHazir = true;
@@ -779,9 +801,10 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final olcek = MediaQuery.devicePixelRatioOf(context);
     for (final g in widget.gorunumler.values) {
       if (_eklenenResimler.contains(g.anahtar)) continue;
-      _eklenenResimler.add(g.anahtar);
       final png = await g.png(olcek);
+      // Eklenemezse bir sonraki çizimde yeniden denenir.
       await h.addImage(g.anahtar, olcek, mb.StyleImage.bytes(png));
+      _eklenenResimler.add(g.anahtar);
     }
   }
 

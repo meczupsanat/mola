@@ -19,7 +19,8 @@ class CevrimdisiDurum {
 /// Şehirlerin haritasını internetsiz kullanmak için telefona indirir.
 ///
 /// İki parça indirilir: şehrin tamamı uzaktan bakış için (yakınlık 8–12),
-/// MOLA yerlerinin çevresi sokak ve 3B bina ayrıntısıyla (13–16). Yerlerin
+/// MOLA yerlerinin çevresi sokak ve 3B bina ayrıntısıyla (13'ten, karo
+/// sınırına sığan en yüksek seviyeye, en çok 16). Yerlerin
 /// hikâyeleri zaten uygulamanın içindedir; internet olmadan da açılır.
 abstract class CevrimdisiHarita {
   Future<CevrimdisiDurum> durum(String sehirId);
@@ -99,6 +100,84 @@ Map<String, Object> cevrimdisiCercevesi(List<LatLng> yerler) {
 
 double _cos(double enlem) => math.cos(enlem * math.pi / 180);
 
+/// Çevrimdışı karo sınırı: Mapbox, telefona indirilen karo sayısını
+/// sınırlar (Gemini raporu: 750). Biraz pay bırakılır.
+const cevrimdisiKaroSiniri = 700;
+
+int _karoX(double boylam, int z) =>
+    ((boylam + 180) / 360 * (1 << z)).floor().clamp(0, (1 << z) - 1);
+
+int _karoY(double enlem, int z) {
+  final r = enlem * math.pi / 180;
+  final y = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2;
+  return (y * (1 << z)).floor().clamp(0, (1 << z) - 1);
+}
+
+/// [enAz]..[enCok] yakınlıklarında, kutuların kapladığı (birleşik) karo
+/// sayısı. Kutular (güney, batı, kuzey, doğu).
+int karoSayisi(
+  Iterable<(double, double, double, double)> kutular,
+  int enAz,
+  int enCok,
+) {
+  var toplam = 0;
+  for (var z = enAz; z <= enCok; z++) {
+    final karolar = <int>{};
+    for (final (g, b, k, d) in kutular) {
+      for (var x = _karoX(b, z); x <= _karoX(d, z); x++) {
+        for (var y = _karoY(k, z); y <= _karoY(g, z); y++) {
+          karolar.add(x * (1 << z) + y);
+        }
+      }
+    }
+    toplam += karolar.length;
+  }
+  return toplam;
+}
+
+/// Ayrıntılı parçanın en yüksek yakınlığı: iki parça birlikte sınırı
+/// aşmayacak en ayrıntılı seviye (16'dan 13'e). Vektör karolar daha yakına
+/// büyütülerek çizilir; 14'te bile sokaklar ve binalar okunur.
+int cevrimdisiAyrintiSiniri(List<LatLng> yerler) {
+  if (yerler.isEmpty) return 13;
+  for (var ust = 16; ust > 13; ust--) {
+    if (cevrimdisiKaroToplami(yerler, ust) <= cevrimdisiKaroSiniri) return ust;
+  }
+  return 13;
+}
+
+/// İki parçanın birlikte karo sayısı ([ust] ayrıntı sınırıyla).
+int cevrimdisiKaroToplami(List<LatLng> yerler, int ust) {
+  final c = [
+    for (final p
+        in (cevrimdisiCercevesi(yerler)['coordinates'] as List).first as List)
+      p as List,
+  ];
+  final kutu = (
+    c.map((p) => (p[1] as num).toDouble()).reduce(math.min),
+    c.map((p) => (p[0] as num).toDouble()).reduce(math.min),
+    c.map((p) => (p[1] as num).toDouble()).reduce(math.max),
+    c.map((p) => (p[0] as num).toDouble()).reduce(math.max),
+  );
+  return karoSayisi([kutu], 8, 12) +
+      karoSayisi(_daireKutulari(yerler), 13, ust);
+}
+
+List<(double, double, double, double)> _daireKutulari(List<LatLng> yerler) => [
+  for (final dis in (cevrimdisiAlani(yerler)['coordinates'] as List))
+    () {
+      final halka = [for (final p in (dis as List).first as List) p as List];
+      final enlemler = halka.map((p) => (p[1] as num).toDouble());
+      final boylamlar = halka.map((p) => (p[0] as num).toDouble());
+      return (
+        enlemler.reduce(math.min),
+        boylamlar.reduce(math.min),
+        enlemler.reduce(math.max),
+        boylamlar.reduce(math.max),
+      );
+    }(),
+];
+
 /// Telefonda Mapbox'ın kendi çevrimdışı deposu.
 class MapboxCevrimdisiHarita implements CevrimdisiHarita {
   mb.TileStore? _depo;
@@ -144,6 +223,7 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
 
     Future<void> calis() async {
       try {
+        if (yerler.isEmpty) throw StateError('İndirilecek yer yok');
         final yonetici = _yonetici ??= await mb.OfflineManager.create();
         final depo = await _tileStore();
         akis.add(0.01);
@@ -194,7 +274,11 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
         await parca(
           depo.loadTileRegion(
             _ayrinti(sehirId),
-            secenek(cevrimdisiAlani(yerler), 13, 16),
+            secenek(
+              cevrimdisiAlani(yerler),
+              13,
+              cevrimdisiAyrintiSiniri(yerler),
+            ),
             (p) => akis.add(
               0.3 +
                   0.7 *
