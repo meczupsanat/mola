@@ -92,7 +92,8 @@ class HizmetNoktasi {
   /// Pencerede gösterilecek bilinen bilgiler; bilinmeyen satır yazılmaz,
   /// tahmin yürütülmez.
   List<String> get bilgiler => [
-    if (tarif case (final tr, final en)) dil('Yeri: $tr', 'Where: $en'),
+    if (tarif case (final tr, final en))
+      arapcaMi ? 'المكان: $en' : dil('Yeri: $tr', 'Where: $en'),
     if (ucretYazisi != null)
       ceviri.ucret0('$ucretYazisi')
     else if (ucretli == true)
@@ -196,6 +197,9 @@ String? yolNotu(
     if (oturma > 0) ceviri.m0OturacakYer(oturma),
     if (tuvalet > 0) ceviri.m0Tuvalet(tuvalet),
   ];
+  if (arapcaMi) {
+    return 'على طول الطريق: ${parcalar.join(' و')}';
+  }
   return dil(
     'Yol boyunca ${parcalar.join(' ve ')}',
     'Along the way: ${parcalar.join(' and ')}',

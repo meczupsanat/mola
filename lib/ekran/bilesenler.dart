@@ -677,11 +677,15 @@ class MekanFotografKutusu extends StatelessWidget {
         final resim = Image(
           image:
               onizlemeResmi ??
-              NetworkImage(
-                foto.adres,
-                headers: const {'User-Agent': wikimediaKimligi},
-                // Web'de izin başlığı olmayan sunucunun resmi de görünsün.
-                webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+              ResizeImage.resizeIfNeeded(
+                1080,
+                null,
+                NetworkImage(
+                  foto.adres,
+                  headers: const {'User-Agent': wikimediaKimligi},
+                  // Web'de izin başlığı olmayan sunucunun resmi de görünsün.
+                  webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+                ),
               ),
           fit: BoxFit.cover,
           width: double.infinity,
@@ -701,15 +705,28 @@ class MekanFotografKutusu extends StatelessWidget {
           bottom: kunyeUstte ? null : 6,
           top: kunyeUstte ? 6 : null,
           start: 8,
-          child: Text(
-            foto.kunye,
-            textAlign: kunyeUstte ? TextAlign.start : TextAlign.end,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 9.5,
-              color: Color(0xCCFFFFFF),
-              shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
+          child: Align(
+            alignment: kunyeUstte
+                ? AlignmentDirectional.topStart
+                : AlignmentDirectional.bottomEnd,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0x99000000),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                child: Text(
+                  foto.kunye,
+                  textAlign: kunyeUstte ? TextAlign.start : TextAlign.end,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    color: Color(0xE6FFFFFF),
+                  ),
+                ),
+              ),
             ),
           ),
         );

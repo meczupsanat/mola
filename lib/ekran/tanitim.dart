@@ -446,7 +446,7 @@ class _DinleGorseli extends StatelessWidget {
                       Text(
                         'Yeni Cami',
                         style: yazi.titleLarge?.copyWith(
-                          color: MolaRenk.metin,
+                          color: GeceRenk.metin,
                           shadows: const [
                             Shadow(blurRadius: 8, color: Color(0xCC000000)),
                           ],

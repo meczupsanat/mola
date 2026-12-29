@@ -181,7 +181,11 @@ class Mekan {
   String? get kapaliNedeniYazisi =>
       kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
   String? get ucretYazisi {
-    if (uzakUcretler.containsKey(id)) return uzakUcretler[id];
+    if (uzakUcretler.containsKey(id)) {
+      final u = uzakUcretler[id];
+      if (u == null) return null;
+      return ingilizceMi ? (uzakUcretlerEn[id] ?? u) : u;
+    }
     if (ucret != null) return _en?.ucret ?? ucret;
     final e = ucretEkleri[id];
     return e == null ? null : dil(e.$1, e.$2);
@@ -224,13 +228,11 @@ class Mekan {
       !kapali &&
       tur.kapisiVarMi &&
       tur != MekanTuru.sanatSahne &&
-      !calismaSaatleri.containsKey(id);
+      saatler == null;
 
   /// Saati bilinmeyen sahne: kapısı gösteriye göre açılır.
   bool get sahneSaatiGosteriye =>
-      !kapali &&
-      tur == MekanTuru.sanatSahne &&
-      !calismaSaatleri.containsKey(id);
+      !kapali && tur == MekanTuru.sanatSahne && saatler == null;
 
   /// O an gidilip gezilebilir mi: kapalı değil ve saati biliniyorsa
   /// açık, kapanışa da en az yarım saat var. Kapısı olan yer (müze, sahne,

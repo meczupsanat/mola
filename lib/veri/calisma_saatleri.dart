@@ -132,7 +132,6 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // 08.00-19.00, gişe 18.30, ücretsiz. Mevsim ayrımı yok.
   'mersin-ataturk-evi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '19:00', sonGiris: '18:30')]),
-    yazBilinmiyor: true,
     kaynak: 'muze.gov.tr',
     dogrulandi: '18 Aralık 2026',
   ),

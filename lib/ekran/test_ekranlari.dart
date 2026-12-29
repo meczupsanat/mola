@@ -854,18 +854,44 @@ Future<void> menuAc(
                       child: SegmentedButton<Gorunum>(
                         key: const ValueKey('gorunum-secimi'),
                         showSelectedIcon: false,
+                        style: const ButtonStyle(
+                          padding: WidgetStatePropertyAll(
+                            EdgeInsets.symmetric(horizontal: 6),
+                          ),
+                        ),
                         segments: [
                           ButtonSegment(
                             value: Gorunum.gunduz,
-                            label: Text(ceviri.gunduz),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                ceviri.gunduz,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
                           ),
                           ButtonSegment(
                             value: Gorunum.gece,
-                            label: Text(ceviri.gece),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                ceviri.gece,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
                           ),
                           ButtonSegment(
                             value: Gorunum.gunese,
-                            label: Text(ceviri.guneseGore),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                ceviri.guneseGore,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
                           ),
                         ],
                         selected: {secili},
@@ -890,18 +916,44 @@ Future<void> menuAc(
                       child: SegmentedButton<OkumaHizi>(
                         key: const ValueKey('okuma-hizi-secimi'),
                         showSelectedIcon: false,
+                        style: const ButtonStyle(
+                          padding: WidgetStatePropertyAll(
+                            EdgeInsets.symmetric(horizontal: 6),
+                          ),
+                        ),
                         segments: [
                           ButtonSegment(
                             value: OkumaHizi.yavas,
-                            label: Text(ceviri.yavas),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                ceviri.yavas,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
                           ),
                           ButtonSegment(
                             value: OkumaHizi.normal,
-                            label: Text(ceviri.normal),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                ceviri.normal,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
                           ),
                           ButtonSegment(
                             value: OkumaHizi.hizli,
-                            label: Text(ceviri.hizli),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                ceviri.hizli,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
+                            ),
                           ),
                         ],
                         selected: {secili},

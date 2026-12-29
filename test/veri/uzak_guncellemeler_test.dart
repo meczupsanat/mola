@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/veri/uzak_guncellemeler.dart';
 
@@ -18,6 +19,8 @@ void main() {
   tearDown(() {
     uzakSaatler.clear();
     uzakUcretler.clear();
+    uzakUcretlerEn.clear();
+    dilAyari.value = Dil.tr;
   });
 
   test('bilinmeyen sürüm ve bozuk dosya uygulanmaz', () {
@@ -51,5 +54,24 @@ void main() {
     final c = l.last;
     expect(c.saatler, isNull);
     expect(c.ucretBiliniyor, isFalse);
+  });
+
+  test('çok dilli uzak ücret ve uzak saat bilgisi yok kontrolü', () {
+    final g = YerGuncellemesi.coz('''
+{
+  "surum": 1,
+  "saatler": {"a": {"kis": {"hergun": ["09:00-17:00"]},
+                    "kaynak": "muze.gov.tr", "dogrulandi": "29 Aralık 2026"}},
+  "ucretler": {"a": {"tr": "Yetişkin 200 TL", "en": "Adults 200 TL"}}
+}
+''')!;
+    final l = guncellemeyiUygula([_yer('a')], g);
+    final a = l.single;
+    expect(a.saatBilgisiYok, isFalse);
+    expect(a.ucretYazisi, 'Yetişkin 200 TL');
+    dilAyari.value = Dil.en;
+    expect(a.ucretYazisi, 'Adults 200 TL');
+    dilAyari.value = Dil.ar;
+    expect(a.ucretYazisi, 'Adults 200 TL');
   });
 }

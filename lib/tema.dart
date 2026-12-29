@@ -228,9 +228,11 @@ class MolaRenk {
   static Color get metin => _palet.metin;
   static Color get metinIkincil => _palet.metinIkincil;
 
-  /// Altın, zümrüt ya da nar dolgunun üstündeki yazı ve simge: her iki
-  /// görünümde de koyu.
-  static const altinUstu = Color(0xFF0A1630);
+  /// Altın, zümrüt ya da nar dolgunun üstündeki yazı ve simge: gündüzde
+  /// koyu doygun renklerin üstünde sıcak beyaz, gecede açık altının
+  /// üstünde koyu lacivert.
+  static Color get altinUstu =>
+      _palet.gunduz ? const Color(0xFFFFFBF2) : const Color(0xFF0A1630);
 
   /// Haritadaki pinler ve işaretler: her iki görünümde de koyu kalır, açık
   /// gündüz haritasında da seçilir.

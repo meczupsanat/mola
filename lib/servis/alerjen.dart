@@ -63,6 +63,7 @@ String? alerjenIpucu(String mekanId, Set<Alerjen> hassasiyet) {
   switch (mekanUyumu(mekanId, hassasiyet)) {
     case MekanUyumu.uygunYemekVar:
       final y = icermeyenYemekler(mekanId, hassasiyet).first;
+      if (arapcaMi) return '${y.adEn} يناسبك عادةً، لكن اسأل مع ذلك';
       return dil(
         '${y.ad} genelde sana uyar, yine de sor',
         '${y.adEn} usually suits you, still ask',
@@ -71,6 +72,7 @@ String? alerjenIpucu(String mekanId, Set<Alerjen> hassasiyet) {
       final y = yemekleri(mekanId)
           .firstWhere((e) => yemekDikkat(e, hassasiyet).genelde.isEmpty);
       final o = alerjenListesi(yemekDikkat(y, hassasiyet).olabilir);
+      if (arapcaMi) return '${y.adEn}: قد يحتوي على $o، اسأل دائمًا';
       return dil(
         '${y.ad}: $o içerebilir, mutlaka sor',
         '${y.adEn}: may contain $o, be sure to ask',

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
 import '../durum/gorunum.dart';
+import '../tema.dart';
 import 'gun_isigi.dart';
 import 'harita_gorunumu.dart';
 import 'harita_icerigi.dart';
@@ -310,7 +311,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
         mb.AttributionSettings(
           // Göze batmasın diye soluk; Mapbox boyutunu değiştirmeye izin
           // vermiyor, yalnız rengi ve yeri ayarlanabiliyor.
-          iconColor: 0x99FFFFFF,
+          iconColor: etkinPalet.gunduz ? 0xB3092030 : 0x99FFFFFF,
           position: mb.OrnamentPosition.BOTTOM_RIGHT,
           marginRight: 14,
           marginBottom: widget.logoPayi,
@@ -471,6 +472,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     if (isik == _isik) return;
     final ilk = _isik == null;
     _isik = isik;
+    if (!ilk) _susleriYerlestir(h);
     if (_molaStili) {
       // İlk yüklemede stil zaten o ışıkla yazıldı.
       if (!ilk) await _molaIsiginiUygula(h, isik);

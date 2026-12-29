@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/model/alerjen.dart';
 import 'package:mola/model/mekan.dart';
@@ -127,6 +128,15 @@ void main() {
     expect(yeni.hassasiyetler, {Alerjen.gluten, Alerjen.susam});
     yeni.hassasiyetDegistir(Alerjen.gluten);
     expect(yeni.hassasiyetler, {Alerjen.susam});
+  });
+
+  test('Arapçada alerjen ipucu İngilizce yemek adını kullanır', () {
+    dilAyari.value = Dil.ar;
+    addTearDown(() => dilAyari.value = Dil.tr);
+    final yemek = icermeyenYemekler('imam-cagdas', const {Alerjen.sut}).first;
+    final ipucu = alerjenIpucu('imam-cagdas', const {Alerjen.sut})!;
+    expect(ipucu, contains(yemek.adEn));
+    expect(ipucu, isNot(contains(yemek.ad)));
   });
 }
 

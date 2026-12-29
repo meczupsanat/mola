@@ -188,4 +188,26 @@ void main() {
     expect(find.byKey(const ValueKey('hava-kesif-sinirli')), findsOneWidget);
     expect(find.textContaining('içerideki yerler'), findsOneWidget);
   });
+
+  testWidgets('hava hapı gündüz güneş, gece ay simgesi gösterir', (t) async {
+    await ac(t);
+    await bekle(t);
+    final serit = find.byKey(const ValueKey('hava-seridi'));
+    expect(
+      find.descendant(
+        of: serit,
+        matching: find.byIcon(Icons.wb_sunny_outlined),
+      ),
+      findsOneWidget,
+    );
+    simdi = DateTime(2027, 7, 20, 22);
+    await bekle(t);
+    expect(
+      find.descendant(
+        of: serit,
+        matching: find.byIcon(Icons.nights_stay_outlined),
+      ),
+      findsOneWidget,
+    );
+  });
 }

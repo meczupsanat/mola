@@ -9,10 +9,12 @@ import '../model/sakin_saatler.dart';
 import '../servis/gosteriler.dart';
 import '../servis/saat.dart';
 import '../servis/mesafe.dart';
+import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'degerlendirme.dart';
 import 'mekan_detay.dart';
+import 'onay_ekrani.dart';
 import 'sesli_kapsul.dart';
 import '../dil.dart';
 import 'panel.dart';
@@ -33,6 +35,7 @@ Future<void> mekanPaneliAc(
 }) {
   return molaPaneliAc<void>(
     context,
+    tutamac: false,
     builder: (_) => _MekanPaneliKabugu(
       disBaglam: context,
       mekan: mekan,
@@ -87,7 +90,7 @@ class _MekanPaneliKabuguState extends State<_MekanPaneliKabugu> {
     return DraggableScrollableSheet(
       expand: false,
       controller: _boy,
-      initialChildSize: 0.42,
+      initialChildSize: 0.50,
       minChildSize: 0.2,
       maxChildSize: 1,
       builder: (ctx, kaydirma) => MekanPaneli(
@@ -178,7 +181,7 @@ class MekanPaneli extends StatelessWidget {
     final b = boy;
     if (b == null || !b.isAttached) return;
     b.animateTo(
-      0.42,
+      0.50,
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOut,
     );
@@ -203,22 +206,46 @@ class MekanPaneli extends StatelessWidget {
                 controller: kaydirma,
                 padding: const EdgeInsets.only(bottom: 16),
                 children: [
+                  Center(
+                    child: Container(
+                      width: 36,
+                      height: 4,
+                      margin: const EdgeInsets.only(top: 10, bottom: 8),
+                      decoration: BoxDecoration(
+                        color: MolaRenk.altinSoluk,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
                       child: SizedBox(
                         key: ValueKey('panel-baslik-${mekan.id}'),
-                        height: 172,
+                        height: 152,
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            MekanFotografKutusu(
-                              mekan: mekan,
-                              dolgu: true,
-                              kunyeUstte: true,
-                              yedek: _DesenliZemin(renk: renk),
-                            ),
+                            switch (uygulamaSunucusu) {
+                              final sunucu? => AyinKapagi(
+                                mekanId: mekan.id,
+                                sunucu: sunucu,
+                                rozetUstte: true,
+                                yedek: MekanFotografKutusu(
+                                  mekan: mekan,
+                                  dolgu: true,
+                                  kunyeUstte: true,
+                                  yedek: _DesenliZemin(renk: renk),
+                                ),
+                              ),
+                              null => MekanFotografKutusu(
+                                mekan: mekan,
+                                dolgu: true,
+                                kunyeUstte: true,
+                                yedek: _DesenliZemin(renk: renk),
+                              ),
+                            },
                             // Sol altta açık ya da kapalı rozeti.
                             PositionedDirectional(
                               start: 10,
@@ -427,29 +454,55 @@ class MekanPaneli extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Expanded(
-                    child: FilledButton.icon(
-                      key: const ValueKey('panel-gotur'),
-                      onPressed: kesfet,
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        minimumSize: const Size(0, 52),
-                      ),
-                      icon: const Icon(Icons.directions_walk, size: 20),
-                      label: Text(
-                        ceviri.beniOrayaGotur,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                  if (!mekan.kapali) ...[
+                    Expanded(
+                      child: FilledButton.icon(
+                        key: const ValueKey('panel-gotur'),
+                        onPressed: kesfet,
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          minimumSize: const Size(0, 52),
+                        ),
+                        icon: const Icon(Icons.directions_walk, size: 20),
+                        label: Text(
+                          ceviri.beniOrayaGotur,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  _KucukDugme(
-                    anahtar: const ValueKey('panel-dinle'),
-                    ikon: Icons.headphones,
-                    yazi: ceviri.dinle,
-                    basildi: dinle,
-                  ),
+                    const SizedBox(width: 8),
+                    _KucukDugme(
+                      anahtar: const ValueKey('panel-dinle'),
+                      ikon: Icons.headphones,
+                      yazi: ceviri.dinle,
+                      basildi: dinle,
+                    ),
+                  ] else ...[
+                    Expanded(
+                      child: FilledButton.icon(
+                        key: const ValueKey('panel-dinle'),
+                        onPressed: dinle,
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          minimumSize: const Size(0, 52),
+                        ),
+                        icon: const Icon(Icons.headphones, size: 20),
+                        label: Text(
+                          ceviri.dinle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    _KucukDugme(
+                      anahtar: const ValueKey('panel-gotur'),
+                      ikon: Icons.directions_walk,
+                      yazi: ceviri.yol,
+                      basildi: kesfet,
+                    ),
+                  ],
                   const SizedBox(width: 8),
                   _KucukDugme(
                     anahtar: const ValueKey('panel-rota'),

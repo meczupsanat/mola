@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/model/hizmet.dart';
 import 'package:mola/servis/mesafe.dart';
 
@@ -143,5 +144,19 @@ void main() {
     final uzak = seyrekHizmetler(liste, yakinlik: 12);
     expect(uzak.map((e) => e.id), ['a', 'c', 'd']);
     expect(seyrekHizmetler(liste, yakinlik: 16).length, 4);
+  });
+
+  test('Arapçada yolNotu Arapça bağlaç kullanır', () {
+    dilAyari.value = Dil.ar;
+    addTearDown(() => dilAyari.value = Dil.tr);
+    const yol = [LatLng(41.0080, 28.9800), LatLng(41.0095, 28.9810)];
+    final not = yolNotu(
+      yol,
+      oturmaYerleri: const [(41.0081, 28.9801)],
+      hizmetler: const [_tuvalet],
+      metre: metreArasi,
+    )!;
+    expect(not, contains(' و'));
+    expect(not, isNot(contains(' ve ')));
   });
 }

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/ekran/bilesenler.dart';
 import 'package:mola/ekran/eski_foto.dart';
 import 'package:mola/model/mekan_fotografi.dart';
@@ -12,18 +13,25 @@ void main() {
   tearDown(() {
     MekanFotografKutusu.onizlemeFotografi = null;
     MekanFotografKutusu.onizlemeResmi = null;
+    dilAyari.value = Dil.tr;
   });
 
-  Future<void> kur(WidgetTester t) async {
+  Future<void> kur(
+    WidgetTester t, {
+    TextDirection yon = TextDirection.ltr,
+  }) async {
     final m = pilotMekanlar.firstWhere((m) => m.id == 'ayasofya');
     await t.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: EskiFotoKutusu(
-              id: m.id,
-              foto: eskiFotograflar[m.id]!,
-              mekan: m,
+        home: Directionality(
+          textDirection: yon,
+          child: Scaffold(
+            body: SingleChildScrollView(
+              child: EskiFotoKutusu(
+                id: m.id,
+                foto: eskiFotograflar[m.id]!,
+                mekan: m,
+              ),
             ),
           ),
         ),
@@ -62,5 +70,33 @@ void main() {
     await kur(t);
     expect(find.byKey(const ValueKey('eski-foto')), findsOneWidget);
     expect(find.byKey(const ValueKey('o-zaman-surgu')), findsNothing);
+  });
+
+  testWidgets('Arapça RTL yönünde sürükleme ve etiketler ters yönde çalışır', (
+    t,
+  ) async {
+    dilAyari.value = Dil.ar;
+    MekanFotografKutusu.onizlemeFotografi = const MekanFotografi(
+      adres: 'https://upload.wikimedia.org/deneme.jpg',
+      dosya: 'deneme.jpg',
+      yazar: 'Deneme',
+      lisans: 'CC BY-SA 4.0',
+    );
+    MekanFotografKutusu.onizlemeResmi = MemoryImage(
+      Uint8List.fromList(const [
+        0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, // PNG imzası
+      ]),
+    );
+    await kur(t, yon: TextDirection.rtl);
+    final oZaman = find.text(ceviri.oZaman);
+    final simdi = find.text(ceviri.simdi2);
+    expect(t.getTopLeft(oZaman).dx, greaterThan(t.getTopLeft(simdi).dx));
+    final gorsel = find.byType(AspectRatio);
+    await t.ensureVisible(gorsel);
+    await t.pumpAndSettle();
+    await t.drag(gorsel, const Offset(-120, 0));
+    await t.pump();
+    final surgu = find.byKey(const ValueKey('o-zaman-surgu'));
+    expect(t.widget<Slider>(surgu).value, greaterThan(0.5));
   });
 }

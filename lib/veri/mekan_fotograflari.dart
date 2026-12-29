@@ -104,12 +104,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'HALUK COMERTEL',
     lisans: 'CC BY 3.0',
   ),
-  'budeyri-hani': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2004_8406.jpg/960px-Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2004_8406.jpg',
-    dosya: 'Gaziantep Inceoğlu Hanı in 2004 8406.jpg',
-    yazar: 'Dosseman',
-    lisans: 'CC BY-SA 4.0',
-  ),
   'buyuk-valide-han': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/B%C3%BCy%C3%BCk_Valide_Han_Istanbul.jpg/960px-B%C3%BCy%C3%BCk_Valide_Han_Istanbul.jpg',
     dosya: 'Büyük Valide Han Istanbul.jpg',
@@ -134,12 +128,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Cağaloğlu Hamam.jpg',
     yazar: 'OrkutMuratYilmaz',
     lisans: 'CC BY-SA 4.0',
-  ),
-  'cemberlitas': MekanFotografi(
-    adres: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Gurlitt_Constantine_column_with_statue.jpg',
-    dosya: 'Gurlitt Constantine column with statue.jpg',
-    yazar: 'User:Marsyas',
-    lisans: 'Public domain',
   ),
   'edirnekapi-mihrimah-sultan-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Istanbul_-_Mesquita_de_Mihrimah.JPG/960px-Istanbul_-_Mesquita_de_Mihrimah.JPG',
@@ -381,12 +369,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dmitry A. Mottl',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-n1035582478': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Car_bed_kap_deu2.jpg/960px-Car_bed_kap_deu2.jpg',
-    dosya: 'Car bed kap deu2.jpg',
-    yazar: 'No machine-readable author provided. CrniBombarder!!! ass…',
-    lisans: 'Public domain',
-  ),
   'osm-n10942957525': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ta%C3%A2v%C3%BCn_%C3%87e%C5%9Fmesi_2025-08-30_12.41.00_1791442195.jpg/960px-Ta%C3%A2v%C3%BCn_%C3%87e%C5%9Fmesi_2025-08-30_12.41.00_1791442195.jpg',
     dosya: 'Taâvün Çeşmesi 2025-08-30 12.41.00 1791442195.jpg',
@@ -411,12 +393,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Vano111ru',
     lisans: 'CC BY 4.0',
   ),
-  'osm-n12382547352': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cambridge%2C_Trinity_College%2C_ms._O.17.2_%2811%29.jpg/960px-Cambridge%2C_Trinity_College%2C_ms._O.17.2_%2811%29.jpg',
-    dosya: 'Cambridge, Trinity College, ms. O.17.2 (11).jpg',
-    yazar: 'Lambert de Vos',
-    lisans: 'Public domain',
-  ),
   'osm-n12395478630': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Robotmuseum.jpg/960px-Robotmuseum.jpg',
     dosya: 'Robotmuseum.jpg',
@@ -440,12 +416,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Askeri Müze 970.jpg',
     yazar: 'RHaworth',
     lisans: 'CC BY-SA 4.0',
-  ),
-  'osm-n1352425761': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Mardin_stone_houses_02148.jpg/960px-Mardin_stone_houses_02148.jpg',
-    dosya: 'Mardin stone houses 02148.jpg',
-    yazar: 'Nevit Dilmen',
-    lisans: 'CC BY-SA 3.0',
   ),
   'osm-n2329194003': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Istanbul_asv2021-10_img07_Taksim_Monument.jpg/960px-Istanbul_asv2021-10_img07_Taksim_Monument.jpg',
@@ -632,12 +602,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Istanbul_saray_koleksiyonlar%C4%B1_m%C3%BCzesi.jpg/960px-Istanbul_saray_koleksiyonlar%C4%B1_m%C3%BCzesi.jpg',
     dosya: 'Istanbul saray koleksiyonları müzesi.jpg',
     yazar: 'Melike Oncu',
-    lisans: 'CC BY-SA 4.0',
-  ),
-  'osm-n6271751254': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/St.-Nikolaus-Kirche.jpg/960px-St.-Nikolaus-Kirche.jpg',
-    dosya: 'St.-Nikolaus-Kirche.jpg',
-    yazar: 'Nennglas',
     lisans: 'CC BY-SA 4.0',
   ),
   'osm-n6271794608': MekanFotografi(
@@ -833,12 +797,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Uğur Başak',
     lisans: 'CC BY-SA 3.0',
   ),
-  'osm-w1044162287': MekanFotografi(
-    adres: 'https://upload.wikimedia.org/wikipedia/commons/5/51/Mithat_Pasa_mezari.jpg',
-    dosya: 'Mithat Pasa mezari.jpg',
-    yazar: 'Hbasak',
-    lisans: 'CC BY-SA 3.0',
-  ),
   'osm-w106620854': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Kas%C4%B1m_Pa%C5%9Fa_Camii_11.jpg/960px-Kas%C4%B1m_Pa%C5%9Fa_Camii_11.jpg',
     dosya: 'Kasım Paşa Camii 11.jpg',
@@ -982,12 +940,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Istanbul Beyoglu Pera museum.jpg',
     yazar: 'Tatiana Matlina',
     lisans: 'CC BY-SA 3.0',
-  ),
-  'osm-w1143925673': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Serhazin_S%C3%BCleyman_Amber_A%C4%9Fa_Camii_d%C4%B1%C5%9Fardan.jpg/960px-Serhazin_S%C3%BCleyman_Amber_A%C4%9Fa_Camii_d%C4%B1%C5%9Fardan.jpg',
-    dosya: 'Serhazin Süleyman Amber Ağa Camii dışardan.jpg',
-    yazar: 'Karakalem',
-    lisans: 'CC BY-SA 4.0',
   ),
   'osm-w1151345518': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%C3%9Csk%C3%BCdar_Mihrimah_Sultan_S%C4%B1byan_Mektebi_03.jpg/960px-%C3%9Csk%C3%BCdar_Mihrimah_Sultan_S%C4%B1byan_Mektebi_03.jpg',
@@ -1422,12 +1374,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Aykhan Zayedzadeh',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w175523076': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Golden_Horn_-_Bosphorous_River_cruise_-_Istanbul%2C_Turkey_%2810582900944%29.jpg/960px-Golden_Horn_-_Bosphorous_River_cruise_-_Istanbul%2C_Turkey_%2810582900944%29.jpg',
-    dosya: 'Golden Horn - Bosphorous River cruise - Istanbul, Turkey (10582900944).jpg',
-    yazar: 'David Berkowitz from New York, NY, USA',
-    lisans: 'CC BY 2.0',
-  ),
   'osm-w176212512': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Pine_trees_in_the_Florya_Atat%C3%BCrk_Forest%2C_2023-07-19.jpg/960px-Pine_trees_in_the_Florya_Atat%C3%BCrk_Forest%2C_2023-07-19.jpg',
     dosya: 'Pine trees in the Florya Atatürk Forest, 2023-07-19.jpg',
@@ -1547,12 +1493,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Cafer Ağa Camii.jpg',
     yazar: 'Vano111ru',
     lisans: 'CC BY 4.0',
-  ),
-  'osm-w236642397': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/At_My_Dentist_-_panoramio.jpg/960px-At_My_Dentist_-_panoramio.jpg',
-    dosya: 'At My Dentist - panoramio.jpg',
-    yazar: 'M. PINARCI',
-    lisans: 'CC BY-SA 3.0',
   ),
   'osm-w237058776': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/S%C3%B6%C4%9F%C3%BCtl%C3%BC%C3%A7e%C5%9Fme_Camii.jpg/960px-S%C3%B6%C4%9F%C3%BCtl%C3%BC%C3%A7e%C5%9Fme_Camii.jpg',
@@ -2052,12 +1992,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nennglas',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w331060552': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Taksiarhes_Rum_Kilisesi%2C_Balat.jpg/960px-Taksiarhes_Rum_Kilisesi%2C_Balat.jpg',
-    dosya: 'Taksiarhes Rum Kilisesi, Balat.jpg',
-    yazar: 'Sadrettin',
-    lisans: 'CC BY-SA 4.0',
-  ),
   'osm-w331194094': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Kemalpasha_mosque.jpg/960px-Kemalpasha_mosque.jpg',
     dosya: 'Kemalpasha mosque.jpg',
@@ -2303,12 +2237,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'BOSPHOUR - panoramio - HALUK COMERTEL.jpg',
     yazar: 'HALUK COMERTEL',
     lisans: 'CC BY 3.0',
-  ),
-  'osm-w499172523': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/At_Istanbul_-_Wikimedia_hackathon_boat_tour_2025_704.jpg/960px-At_Istanbul_-_Wikimedia_hackathon_boat_tour_2025_704.jpg',
-    dosya: 'At Istanbul - Wikimedia hackathon boat tour 2025 704.jpg',
-    yazar: 'Photograph by Mike Peel ( www.mikepeel.net ).',
-    lisans: 'CC BY-SA 4.0',
   ),
   'osm-w499944875': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/H%C4%B1rka-i_%C5%9Eerif_Camii_%285%29.jpg/960px-H%C4%B1rka-i_%C5%9Eerif_Camii_%285%29.jpg',
@@ -2580,12 +2508,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Robot8A',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w664978669': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/PopeBenedictXVI.jpg/960px-PopeBenedictXVI.jpg',
-    dosya: 'PopeBenedictXVI.jpg',
-    yazar: 'W1tcherwastaken',
-    lisans: 'CC BY-SA 4.0',
-  ),
   'osm-w685291099': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Santralistanbul_campus_%286%29.jpg/960px-Santralistanbul_campus_%286%29.jpg',
     dosya: 'Santralistanbul campus (6).jpg',
@@ -2664,12 +2586,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Karakalem',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w738210620': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Cars_and_Streets_of_Istanbul%2C_Turkey_22.jpg/960px-Cars_and_Streets_of_Istanbul%2C_Turkey_22.jpg',
-    dosya: 'Cars and Streets of Istanbul, Turkey 22.jpg',
-    yazar: 'Mostafameraji',
-    lisans: 'CC BY-SA 4.0',
-  ),
   'osm-w741851828': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Fenai_Ali_Ef._Camii_-_panoramio.jpg/960px-Fenai_Ali_Ef._Camii_-_panoramio.jpg',
     dosya: 'Fenai Ali Ef. Camii - panoramio.jpg',
@@ -2698,12 +2614,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Da%C4%9F%C4%B1stanl%C4%B1_%C4%B0sa_Ruhi_Pa%C5%9Fa_K%C3%B6%C5%9Fk%C3%BC.jpg/960px-Da%C4%9F%C4%B1stanl%C4%B1_%C4%B0sa_Ruhi_Pa%C5%9Fa_K%C3%B6%C5%9Fk%C3%BC.jpg',
     dosya: 'Dağıstanlı İsa Ruhi Paşa Köşkü.jpg',
     yazar: 'Özgür Arda BAYRAM',
-    lisans: 'CC BY-SA 4.0',
-  ),
-  'osm-w846897431': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/15_Temmuz_Park%C4%B1.jpg/960px-15_Temmuz_Park%C4%B1.jpg',
-    dosya: '15 Temmuz Parkı.jpg',
-    yazar: 'Pamukova Haber',
     lisans: 'CC BY-SA 4.0',
   ),
   'osm-w87522379': MekanFotografi(

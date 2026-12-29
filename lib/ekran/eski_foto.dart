@@ -140,6 +140,7 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
       color: Color(0xFFFFFFFF),
       shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
     );
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Column(
       key: const ValueKey('o-zaman-simdi'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -150,15 +151,16 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
             aspectRatio: 4 / 3,
             child: LayoutBuilder(
               builder: (_, k) => GestureDetector(
-                onHorizontalDragUpdate: (a) => setState(
-                  () => _oran = (a.localPosition.dx / k.maxWidth).clamp(0, 1),
-                ),
+                onHorizontalDragUpdate: (a) => setState(() {
+                  final ham = a.localPosition.dx / k.maxWidth;
+                  _oran = (rtl ? 1 - ham : ham).clamp(0.0, 1.0);
+                }),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
                     bugun,
                     ClipRect(
-                      clipper: _SolKirpma(_oran),
+                      clipper: _SolKirpma(_oran, rtl: rtl),
                       child: SizedBox.expand(
                         child: FittedBox(
                           fit: BoxFit.cover,
@@ -171,8 +173,8 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: k.maxWidth * _oran - 1,
+                    PositionedDirectional(
+                      start: k.maxWidth * _oran - 1,
                       top: 0,
                       bottom: 0,
                       child: const IgnorePointer(
@@ -182,23 +184,23 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: 8,
+                    PositionedDirectional(
+                      start: 8,
                       top: 6,
                       child: Text(ceviri.oZaman, style: etiket),
                     ),
-                    Positioned(
-                      right: 8,
+                    PositionedDirectional(
+                      end: 8,
                       top: 6,
                       child: Text(ceviri.simdi2, style: etiket),
                     ),
-                    Positioned(
-                      right: 8,
+                    PositionedDirectional(
+                      end: 8,
                       bottom: 6,
-                      left: 8,
+                      start: 8,
                       child: Text(
                         widget.bugun.kunye,
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.end,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -229,15 +231,18 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
 }
 
 class _SolKirpma extends CustomClipper<Rect> {
-  const _SolKirpma(this.oran);
+  const _SolKirpma(this.oran, {this.rtl = false});
 
   final double oran;
+  final bool rtl;
 
   @override
-  Rect getClip(Size s) => Rect.fromLTWH(0, 0, s.width * oran, s.height);
+  Rect getClip(Size s) => rtl
+      ? Rect.fromLTWH(s.width * (1 - oran), 0, s.width * oran, s.height)
+      : Rect.fromLTWH(0, 0, s.width * oran, s.height);
 
   @override
-  bool shouldReclip(_SolKirpma eski) => eski.oran != oran;
+  bool shouldReclip(_SolKirpma eski) => eski.oran != oran || eski.rtl != rtl;
 }
 
 /// Açılamayan arşiv fotoğrafının yerinde duran sade kutu.

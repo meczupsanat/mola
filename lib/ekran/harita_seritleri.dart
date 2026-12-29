@@ -156,6 +156,10 @@ class _HavaHapi extends StatelessWidget {
       d.kesif,
     ].reduce((a, b) => a.index >= b.index ? a : b);
     final renk = HavaSeridi.renk(enKotu);
+    final trSaat = hava.zaman.isUtc
+        ? hava.zaman.add(const Duration(hours: 3)).hour
+        : hava.zaman.hour;
+    final gece = trSaat < 6 || trSaat >= 20;
     return Semantics(
       label: ceviri.hava0DereceHissediliyorYuruyus1(
         hava.hissedilen.round(),
@@ -171,6 +175,8 @@ class _HavaHapi extends StatelessWidget {
             ? Icons.warning_amber_rounded
             : enKotu == Uygunluk.sinirli
             ? Icons.info_outline
+            : gece
+            ? Icons.nights_stay_outlined
             : Icons.wb_sunny_outlined,
         ikonRengi: renk,
         yaziRengi: enKotu == Uygunluk.iyi ? MolaRenk.metin : renk,

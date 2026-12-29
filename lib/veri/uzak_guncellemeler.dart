@@ -27,6 +27,9 @@ final Map<String, CalismaSaatleri?> uzakSaatler = {};
 /// Uzaktan gelen ücret yazıları: değer null ise ücret bilgisi kaldırılır.
 final Map<String, String?> uzakUcretler = {};
 
+/// Uzaktan gelen ücret yazılarının İngilizcesi (İngilizce ve Arapçada).
+final Map<String, String?> uzakUcretlerEn = {};
+
 /// Düzeltme dosyası.
 class YerGuncellemesi {
   const YerGuncellemesi({
@@ -35,6 +38,7 @@ class YerGuncellemesi {
     this.kaldir = const {},
     this.saatler = const {},
     this.ucretler = const {},
+    this.ucretlerEn = const {},
   });
 
   /// Var olan yerlerin değişen alanları (ad, ozet, hikaye, not, kapali,
@@ -44,12 +48,27 @@ class YerGuncellemesi {
   final Set<String> kaldir;
   final Map<String, CalismaSaatleri?> saatler;
   final Map<String, String?> ucretler;
+  final Map<String, String?> ucretlerEn;
 
   /// Bozuk ya da bilinmeyen sürümde null.
   static YerGuncellemesi? coz(String ham) {
     try {
       final j = jsonDecode(ham) as Map<String, dynamic>;
       if ((j['surum'] as num?)?.toInt() != yerGuncellemeSurumu) return null;
+      final ucretler = <String, String?>{};
+      final ucretlerEn = <String, String?>{};
+      for (final e in ((j['ucretler'] as Map?) ?? const {}).entries) {
+        final k = '${e.key}';
+        final v = e.value;
+        if (v == null) {
+          ucretler[k] = null;
+        } else if (v is String) {
+          ucretler[k] = v;
+        } else if (v is Map) {
+          ucretler[k] = v['tr'] as String?;
+          ucretlerEn[k] = v['en'] as String?;
+        }
+      }
       return YerGuncellemesi(
         yerler: {
           for (final e in ((j['yerler'] as Map?) ?? const {}).entries)
@@ -66,10 +85,8 @@ class YerGuncellemesi {
                 ? null
                 : saatleriCoz(Map<String, dynamic>.from(e.value as Map)),
         },
-        ucretler: {
-          for (final e in ((j['ucretler'] as Map?) ?? const {}).entries)
-            '${e.key}': e.value as String?,
-        },
+        ucretler: ucretler,
+        ucretlerEn: ucretlerEn,
       );
     } catch (_) {
       return null;
@@ -188,6 +205,9 @@ List<Mekan> guncellemeyiUygula(List<Mekan> taban, YerGuncellemesi g) {
   uzakUcretler
     ..clear()
     ..addAll(g.ucretler);
+  uzakUcretlerEn
+    ..clear()
+    ..addAll(g.ucretlerEn);
   final varOlan = {for (final m in taban) m.id};
   return [
     for (final m in taban)

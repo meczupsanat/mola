@@ -10,25 +10,6 @@ import '../../model/mekan.dart';
 /// Belediye sosyal tesisleri.
 final List<Mekan> yemekMekanlari = [
   Mekan(
-    id: 'osm-n4960234838',
-    ad: 'İstanbul Emniyet Müdürlüğü Polis Evi Ortaköy Sosyal Tesisleri',
-    tur: MekanTuru.molaNoktasi,
-    konum: LatLng(41.0496557, 29.0293926),
-    ozet: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde.',
-    hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
-    kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
-    puan: KulturPuani(
-      derinlik: 0,
-      resmiTaninirlik: 0,
-      yerelKimlik: 0,
-      hikayeGucu: 0,
-      ozgunluk: 1,
-    ),
-    kamuTesisi: true,
-    adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
-  ),
-  Mekan(
     id: 'osm-n6260682189',
     ad: 'Florya Sosyal Tesis Kafe',
     tur: MekanTuru.molaNoktasi,

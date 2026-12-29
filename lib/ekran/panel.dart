@@ -47,12 +47,14 @@ Future<T?> molaPaneliAc<T>(
   BuildContext context, {
   required WidgetBuilder builder,
   Color? backgroundColor,
+  bool tutamac = true,
 }) async {
   final donus = MenuDonusu.al();
   final sonuc = await showModalBottomSheet<Object?>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    showDragHandle: tutamac,
     backgroundColor: backgroundColor,
     builder: (ctx) => KlavyePayi(child: _panelIcerigi(ctx, builder, donus)),
   );

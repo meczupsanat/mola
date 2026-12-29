@@ -43,7 +43,7 @@ class AnlikBalon extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(11),
                 border: Border.all(
-                  color: MolaRenk.altin.withValues(alpha: 0.5),
+                  color: GeceRenk.altin.withValues(alpha: 0.5),
                 ),
                 boxShadow: const [
                   BoxShadow(color: Color(0x66000000), blurRadius: 10),
@@ -59,7 +59,7 @@ class AnlikBalon extends StatelessWidget {
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: MolaRenk.altin,
+                      color: GeceRenk.altin,
                       fontSize: 9.5,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.6,

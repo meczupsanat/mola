@@ -204,6 +204,8 @@ class SaatDurumu {
     Acik.kapali =>
       saat == null
           ? ceviri.suAnKapali
+          : arapcaMi
+          ? 'مغلق الآن · يفتح ${_neAr()} الساعة ${_s(saat!)}'
           : dil(
               'Şu an kapalı · açılış ${_ne()} ${_s(saat!)}',
               'Closed now · opens ${_neEn()} at ${_s(saat!)}',
@@ -220,6 +222,12 @@ class SaatDurumu {
     0 => 'today',
     1 => 'tomorrow',
     _ => 'on ${_gunlerEn[gun! - 1]}',
+  };
+
+  String _neAr() => switch (gunSonra) {
+    0 => 'اليوم',
+    1 => 'غدًا',
+    _ => _gunlerAr[gun! - 1],
   };
 
   static const _gunler = [
@@ -239,6 +247,15 @@ class SaatDurumu {
     'Friday',
     'Saturday',
     'Sunday',
+  ];
+  static const _gunlerAr = [
+    'الاثنين',
+    'الثلاثاء',
+    'الأربعاء',
+    'الخميس',
+    'الجمعة',
+    'السبت',
+    'الأحد',
   ];
 
   static String _s(int dk) =>

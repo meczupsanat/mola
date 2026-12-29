@@ -2,11 +2,6 @@ import '../../model/mekan.dart';
 
 /// yemek.dart'taki yerlerin İngilizcesi.
 const Map<String, MekanCevirisi> yemekCevirileri = {
-  'osm-n4960234838': MekanCevirisi(
-    ozet: 'A municipal social facility; affordable and municipally inspected.',
-    hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
-  ),
   'osm-n6260682189': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',

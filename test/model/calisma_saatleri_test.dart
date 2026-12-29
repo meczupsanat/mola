@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/model/calisma_saatleri.dart';
 
 /// Türkiye saatiyle bir an (UTC+3).
@@ -6,6 +7,8 @@ DateTime tr(int ay, int gun, int saat, [int dk = 0]) =>
     DateTime.utc(2026, ay, gun, saat - 3, dk);
 
 void main() {
+  tearDown(() => dilAyari.value = Dil.tr);
+
   // 17 Aralık 2026 perşembe; 21 Aralık pazartesi.
   final muze = CalismaSaatleri(
     kis: herGun(
@@ -121,5 +124,20 @@ void main() {
     );
     expect(kisCalisan.durum(tr(12, 17, 10))!.acik, Acik.acik);
     expect(kisCalisan.durum(tr(7, 16, 10)), isNull);
+  });
+
+  test('Arapçada kapalı açılış yazısı Türkçe sızdırmaz', () {
+    dilAyari.value = Dil.ar;
+    final yarin = const SaatDurumu(Acik.kapali, saat: 540, gunSonra: 1).yazi;
+    expect(yarin, contains('غدًا'));
+    expect(yarin, isNot(contains('yarın')));
+    final pazartesi = const SaatDurumu(
+      Acik.kapali,
+      saat: 540,
+      gunSonra: 2,
+      gun: 1,
+    ).yazi;
+    expect(pazartesi, contains('الاثنين'));
+    expect(pazartesi, isNot(contains('pazartesi')));
   });
 }

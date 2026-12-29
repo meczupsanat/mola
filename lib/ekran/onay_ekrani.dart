@@ -748,11 +748,15 @@ class AyinKapagi extends StatefulWidget {
     required this.mekanId,
     required this.sunucu,
     required this.yedek,
+    this.rozetUstte = false,
   });
 
   final String mekanId;
   final Sunucu sunucu;
   final Widget yedek;
+
+  /// Yer panelinde alttaki açık/kapalı rozetiyle çakışmaması için rozet üstte.
+  final bool rozetUstte;
 
   @override
   State<AyinKapagi> createState() => _AyinKapagiState();
@@ -787,21 +791,30 @@ class _AyinKapagiState extends State<AyinKapagi> {
               errorBuilder: (_, _, _) => widget.yedek,
             ),
             PositionedDirectional(
-              start: 12,
-              bottom: 12,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.black54,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
+              start: 10,
+              top: widget.rozetUstte ? 10 : null,
+              bottom: widget.rozetUstte ? null : 12,
+              end: widget.rozetUstte ? 56 : null,
+              child: Align(
+                alignment: widget.rozetUstte
+                    ? AlignmentDirectional.topStart
+                    : AlignmentDirectional.bottomStart,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.circular(99),
                   ),
-                  child: Text(
-                    ceviri.ayinKapagiGezginFotografi,
-                    style: const TextStyle(fontSize: 12, color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    child: Text(
+                      ceviri.ayinKapagiGezginFotografi,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12, color: Colors.white),
+                    ),
                   ),
                 ),
               ),
