@@ -53,41 +53,66 @@ Future<T?> molaPaneliAc<T>(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: backgroundColor,
-    builder: (ctx) {
-      final icerik = DesenliUst(child: builder(ctx));
-      if (donus == null) return icerik;
-      return PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) Navigator.of(ctx).pop(_menuyeDon);
-        },
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: IconButton(
-                  key: const ValueKey('panel-geri'),
-                  tooltip: dil('Menüye dön', 'Back to menu'),
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed: () => Navigator.of(ctx).pop(_menuyeDon),
-                ),
-              ),
-            ),
-            Flexible(child: icerik),
-          ],
-        ),
-      );
-    },
+    builder: (ctx) => KlavyePayi(child: _panelIcerigi(ctx, builder, donus)),
   );
   if (identical(sonuc, _menuyeDon)) {
     donus?.call();
     return null;
   }
   return sonuc is T ? sonuc : null;
+}
+
+/// Panelde yazı yazılırken klavye açılınca içerik klavyenin üstüne çıkar;
+/// yazılan kutu klavyenin altında kalmaz.
+class KlavyePayi extends StatelessWidget {
+  const KlavyePayi({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnimatedPadding(
+    duration: const Duration(milliseconds: 120),
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    // Pay burada verildi; içerik bir daha eklemesin.
+    child: MediaQuery.removeViewInsets(
+      context: context,
+      removeBottom: true,
+      child: child,
+    ),
+  );
+}
+
+Widget _panelIcerigi(
+  BuildContext ctx,
+  WidgetBuilder builder,
+  void Function()? donus,
+) {
+  final icerik = DesenliUst(child: builder(ctx));
+  if (donus == null) return icerik;
+  return PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) Navigator.of(ctx).pop(_menuyeDon);
+    },
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: IconButton(
+              key: const ValueKey('panel-geri'),
+              tooltip: dil('Menüye dön', 'Back to menu'),
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => Navigator.of(ctx).pop(_menuyeDon),
+            ),
+          ),
+        ),
+        Flexible(child: icerik),
+      ],
+    ),
+  );
 }
 
 /// Menüden açılan tam sayfalar: sayfanın geri oku ya da telefonun geri
