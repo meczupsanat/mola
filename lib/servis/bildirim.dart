@@ -202,7 +202,26 @@ class CihazBildirimci implements Bildirimci {
         title: dil('${m.ad} yanındasın', 'You are next to ${m.ad}'),
         body: yakinlikGovdesi(m),
         notificationDetails: NotificationDetails(
-          android: _kanal,
+          // Kilit ekranında da görünen "Dinle" düğmesi; dinleme yalnız
+          // basınca başlar (Gemini raporu, 29 Aralık 2026).
+          android: AndroidNotificationDetails(
+            _kanal.channelId,
+            _kanal.channelName,
+            channelDescription: _kanal.channelDescription,
+            importance: _kanal.importance,
+            priority: _kanal.priority,
+            enableVibration: true,
+            category: _kanal.category,
+            visibility: NotificationVisibility.public,
+            actions: [
+              AndroidNotificationAction(
+                m.id,
+                dil('Dinle', 'Listen'),
+                showsUserInterface: true,
+                cancelNotification: true,
+              ),
+            ],
+          ),
           iOS: const DarwinNotificationDetails(),
         ),
         payload: m.id,
