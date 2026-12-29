@@ -94,11 +94,15 @@ class _TanitimEkraniState extends State<TanitimEkrani> {
                   child: MolaAmblemi(boyut: 36),
                 ),
                 const Spacer(),
-                TextButton(
-                  key: const ValueKey('tanitim-gec'),
-                  onPressed: widget.bitti,
-                  child: Text(ceviri.gec),
-                ),
+                // Son sayfada "Geç" yok: orada zaten başlama düğmesi var.
+                if (!son)
+                  TextButton(
+                    key: const ValueKey('tanitim-gec'),
+                    onPressed: widget.bitti,
+                    child: Text(ceviri.gec),
+                  )
+                else
+                  const SizedBox(height: 48),
               ],
             ),
             Expanded(

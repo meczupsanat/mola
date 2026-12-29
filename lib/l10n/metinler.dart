@@ -5351,6 +5351,36 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Hikâyenin kaynakları:'**
   String get hikayeninKaynaklari;
+
+  /// No description provided for @kiloAraligi.
+  ///
+  /// In tr, this message translates to:
+  /// **'25 ile 300 kg arasında bir sayı yaz.'**
+  String get kiloAraligi;
+
+  /// No description provided for @oncekiCumle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki cümle'**
+  String get oncekiCumle;
+
+  /// No description provided for @sonrakiCumle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki cümle'**
+  String get sonrakiCumle;
+
+  /// No description provided for @m0HaritadanCikti.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} haritadan çıktı.'**
+  String m0HaritadanCikti(Object p0);
+
+  /// No description provided for @cevrimdisiHaritaSilinsinMi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez.'**
+  String get cevrimdisiHaritaSilinsinMi;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

@@ -873,5 +873,10 @@
   "telefonundan112yiAra": "Call 112 from your phone.",
   "tekYeriTamam": "Its one place is done",
   "hikayedeVikipediMaddesi0": "The story draws on the Wikipedia article \"{p0}\" (CC BY-SA 4.0).",
-  "hikayeninKaynaklari": "Sources of the story:"
+  "hikayeninKaynaklari": "Sources of the story:",
+  "kiloAraligi": "Enter a number between 25 and 300 kg.",
+  "oncekiCumle": "Previous sentence",
+  "sonrakiCumle": "Next sentence",
+  "m0HaritadanCikti": "{p0} was removed from the map.",
+  "cevrimdisiHaritaSilinsinMi": "Delete this city's offline map? It can't be downloaded again without internet."
 }

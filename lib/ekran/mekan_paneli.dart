@@ -64,8 +64,27 @@ Future<void> mekanPaneliAc(
           kesfet();
         },
         gizle: () {
+          // Yanlışlıkla basılırsa geri alınabilsin.
+          final haber = ScaffoldMessenger.maybeOf(context);
+          final radardaydi = listelerim.radardaMi(mekan.id);
+          final rotadaydi = listelerim.rotadaMi(mekan.id);
           Navigator.of(ctx).pop();
           listelerim.istenmeyeneEkle(mekan.id);
+          haber?.showSnackBar(
+            SnackBar(
+              key: const ValueKey('gizlendi-haberi'),
+              content: Text(ceviri.m0HaritadanCikti(mekan.ad)),
+              action: SnackBarAction(
+                key: const ValueKey('gizlendi-geri-al'),
+                label: ceviri.geriAl,
+                onPressed: () {
+                  listelerim.geriGetir(mekan.id);
+                  if (radardaydi) listelerim.radarDegistir(mekan.id);
+                  if (rotadaydi) listelerim.rotaDegistir(mekan.id);
+                },
+              ),
+            ),
+          );
         },
       ),
     ),

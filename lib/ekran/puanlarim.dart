@@ -284,42 +284,64 @@ class _BugunKutusu extends StatelessWidget {
       context: context,
       builder: (_) => DenetimliPencere(
         ilkler: [puanlar.kilo?.round().toString() ?? ''],
-        kur: (ctx, d) => AlertDialog(
-          title: Text(ceviri.kilon),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                key: const ValueKey('kilo-alani'),
-                controller: d.first,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(suffixText: 'kg'),
-                autofocus: true,
+        kur: (ctx, d) => ListenableBuilder(
+          // Yazdıkça uyarı ve Kaydet düğmesi güncellenir.
+          listenable: d.first,
+          builder: (ctx, _) => AlertDialog(
+            title: Text(ceviri.kilon),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  key: const ValueKey('kilo-alani'),
+                  controller: d.first,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    suffixText: 'kg',
+                    errorText: _kiloHatasi(d.first.text),
+                  ),
+                  autofocus: true,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  ceviri.istegeBagliYalnizBuTelefondaKalir(
+                    ortalamaKilo.round(),
+                  ),
+                  style: TextStyle(color: MolaRenk.metinIkincil),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, ''),
+                child: Text(ceviri.temizle),
               ),
-              const SizedBox(height: 8),
-              Text(
-                ceviri.istegeBagliYalnizBuTelefondaKalir(ortalamaKilo.round()),
-                style: TextStyle(color: MolaRenk.metinIkincil),
+              TextButton(
+                key: const ValueKey('kilo-kaydet'),
+                // Aralık dışı sayı sessizce silinmesin: kutu uyarır.
+                onPressed: _kiloHatasi(d.first.text) != null
+                    ? null
+                    : () => Navigator.pop(ctx, d.first.text),
+                child: Text(ceviri.kaydet),
               ),
             ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, ''),
-              child: Text(ceviri.temizle),
-            ),
-            TextButton(
-              key: const ValueKey('kilo-kaydet'),
-              onPressed: () => Navigator.pop(ctx, d.first.text),
-              child: Text(ceviri.kaydet),
-            ),
-          ],
         ),
       ),
     );
     if (sonuc == null) return;
     puanlar.kiloAyarla(double.tryParse(sonuc.replaceAll(',', '.')));
+  }
+
+  /// Boş bırakılabilir; yazıldıysa 25 ile 300 kg arasında olmalı.
+  static String? _kiloHatasi(String yazi) {
+    final t = yazi.trim();
+    if (t.isEmpty) return null;
+    final k = double.tryParse(t.replaceAll(',', '.'));
+    return k == null || k < 25 || k > 300 ? ceviri.kiloAraligi : null;
   }
 
   @override

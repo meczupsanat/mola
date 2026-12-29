@@ -89,6 +89,9 @@ void main() {
     expect(find.textContaining('42 MB'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('cevrimdisi-sil')));
     await tester.pumpAndSettle();
+    // Silmeden önce sorulur.
+    await tester.tap(find.byKey(const ValueKey('cevrimdisi-sil-onay')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('cevrimdisi-indir')), findsOneWidget);
   });
 

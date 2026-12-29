@@ -279,6 +279,14 @@ class _GosterListesiState extends State<_GosterListesi> {
     super.dispose();
   }
 
+  /// Yazılan bir cümle listeden çıkarılır.
+  Future<void> _sil(String metin) async {
+    final yeni = [..._kendi.where((k) => k != metin)];
+    setState(() => _kendi = yeni);
+    final p = await SharedPreferences.getInstance();
+    await p.setStringList(_kendiAnahtar, yeni);
+  }
+
   Future<void> _kaydet(String metin) async {
     final yeni = [metin, ..._kendi.where((k) => k != metin)].take(10).toList();
     setState(() => _kendi = yeni);
@@ -340,7 +348,11 @@ class _GosterListesiState extends State<_GosterListesi> {
             const SizedBox(height: 16),
             Text(ceviri.yazdiklarin, style: yazi.titleMedium),
             for (final k in _kendi)
-              _Satir(metin: k, onTap: () => _goster(k, null)),
+              _Satir(
+                metin: k,
+                onTap: () => _goster(k, null),
+                sil: () => _sil(k),
+              ),
           ],
           for (final b in bolumler) ...[
             const SizedBox(height: 16),
@@ -359,10 +371,18 @@ class _GosterListesiState extends State<_GosterListesi> {
 }
 
 class _Satir extends StatelessWidget {
-  const _Satir({required this.metin, required this.onTap, this.anahtar});
+  const _Satir({
+    required this.metin,
+    required this.onTap,
+    this.anahtar,
+    this.sil,
+  });
   final String metin;
   final VoidCallback onTap;
   final Key? anahtar;
+
+  /// Kullanıcının yazdığı cümlede silme düğmesi.
+  final VoidCallback? sil;
 
   @override
   Widget build(BuildContext context) {
@@ -380,6 +400,12 @@ class _Satir extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(child: Text(metin)),
+                if (sil != null)
+                  IconButton(
+                    tooltip: ceviri.sil,
+                    onPressed: sil,
+                    icon: Icon(Icons.close, size: 18, color: MolaRenk.metin),
+                  ),
                 Icon(Icons.open_in_full, size: 18, color: MolaRenk.altin),
               ],
             ),

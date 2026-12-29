@@ -1177,6 +1177,27 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
   }
 
   Future<void> _sil() async {
+    // İnternet yokken yeniden indirilemez: silmeden önce sorulur.
+    final evet = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: MolaRenk.yuzey,
+        content: Text(ceviri.cevrimdisiHaritaSilinsinMi),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ceviri.vazgec),
+          ),
+          FilledButton(
+            key: const ValueKey('cevrimdisi-sil-onay'),
+            style: tehlikeDugmeStili(),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ceviri.sil),
+          ),
+        ],
+      ),
+    );
+    if (evet != true) return;
     await widget.cevrimdisi.sil(widget.sehir.id);
     await _oku();
   }

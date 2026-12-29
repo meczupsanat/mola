@@ -67,6 +67,13 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
     _ses.addListener(_okunanaKaydir);
   }
 
+  /// Cihaz sesinde bir önceki ya da sonraki cümleden okur.
+  void _cumleyeGec(int fark) {
+    if (!identical(calanHikaye.ses, _ses)) _yeniOynatici();
+    final hedef = (_ses.okunanParca + fark).clamp(0, _ses.parcalar.length - 1);
+    _ses.cumledenBasla(hedef);
+  }
+
   /// Dinle düğmesi: oynatıcı kapanmışsa önce yenisi alınır.
   void _degistir() {
     if (!identical(calanHikaye.ses, _ses)) {
@@ -91,10 +98,19 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   }
 
   /// Okunan cümle ekranın dışına kayınca görünür yere getirilir.
+  /// Kullanıcı elle kaydırınca otomatik kaydırma 4 saniye bekler; okumak
+  /// istediği yeri elinden almaz.
+  DateTime? _elleKaydirdi;
+
   void _okunanaKaydir() {
     final i = _ses.okunanParca;
     if (i == _sonOkunan || _ses.durum != SesDurumu.caliyor) return;
     _sonOkunan = i;
+    final e = _elleKaydirdi;
+    if (e != null &&
+        DateTime.now().difference(e) < const Duration(seconds: 4)) {
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final c = _cumleAnahtarlari[i]?.currentContext;
       if (c == null || !mounted) return;
@@ -132,169 +148,196 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
         listenable: _ses,
         builder: (context, _) {
           final caliyor = _ses.durum == SesDurumu.caliyor;
-          return CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                expandedHeight: yukseklik * 0.4,
-                pinned: true,
-                flexibleSpace: FlexibleSpaceBar(
-                  title: Text(widget.mekan.ad),
-                  background: TurKahramani(tur: widget.mekan.tur),
+          return NotificationListener<UserScrollNotification>(
+            onNotification: (_) {
+              _elleKaydirdi = DateTime.now();
+              return false;
+            },
+            child: CustomScrollView(
+              slivers: [
+                SliverAppBar(
+                  expandedHeight: yukseklik * 0.4,
+                  pinned: true,
+                  flexibleSpace: FlexibleSpaceBar(
+                    title: Text(widget.mekan.ad),
+                    background: TurKahramani(tur: widget.mekan.tur),
+                  ),
                 ),
-              ),
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  16,
-                  20,
-                  32 + MediaQuery.viewPaddingOf(context).bottom,
-                ),
-                sliver: SliverList.list(
-                  children: [
-                    _Dalga(caliyor: caliyor, ilerleme: _ilerleme()),
-                    if (_ses.ileriGeriVar && _ses.sure != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          '${_sureYazisi(_ses.konum)} / '
-                          '${_sureYazisi(_ses.sure!)}',
-                          textAlign: TextAlign.center,
-                          style: yazi.bodySmall?.copyWith(
-                            color: MolaRenk.metinIkincil,
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    16,
+                    20,
+                    32 + MediaQuery.viewPaddingOf(context).bottom,
+                  ),
+                  sliver: SliverList.list(
+                    children: [
+                      _Dalga(caliyor: caliyor, ilerleme: _ilerleme()),
+                      if (_ses.ileriGeriVar && _ses.sure != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            '${_sureYazisi(_ses.konum)} / '
+                            '${_sureYazisi(_ses.sure!)}',
+                            textAlign: TextAlign.center,
+                            style: yazi.bodySmall?.copyWith(
+                              color: MolaRenk.metinIkincil,
+                            ),
                           ),
                         ),
-                      ),
-                    const SizedBox(height: 8),
-                    // Oynatıcı düğmeleri her dilde soldan sağa: geri, oynat,
-                    // ileri. Arapçada da 10 sn geri solda kalır.
-                    Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          IconButton(
-                            key: const ValueKey('geri-10'),
-                            tooltip: ceviri.m10SaniyeGeri,
-                            iconSize: 36,
-                            onPressed: _ses.ileriGeriVar
-                                ? () => _ses.atla(const Duration(seconds: -10))
-                                : null,
-                            icon: const Icon(Icons.replay_10),
-                          ),
-                          const SizedBox(width: 16),
-                          IconButton.filled(
-                            key: const ValueKey('oynat'),
-                            tooltip: _ses.durum == SesDurumu.hata
-                                ? ceviri.yenidenDene
-                                : caliyor
-                                ? ceviri.durdur
-                                : ceviri.dinle,
-                            iconSize: 48,
-                            onPressed: _ses.durum == SesDurumu.hata
-                                ? _ses.yenidenDene
-                                : _degistir,
-                            icon: Icon(
-                              _ses.durum == SesDurumu.hata
-                                  ? Icons.refresh
+                      const SizedBox(height: 8),
+                      // Oynatıcı düğmeleri her dilde soldan sağa: geri, oynat,
+                      // ileri. Arapçada da 10 sn geri solda kalır.
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconButton(
+                              key: const ValueKey('geri-10'),
+                              // Kayıtta 10 sn geri; cihaz sesinde bir önceki cümle.
+                              tooltip: _ses.ileriGeriVar
+                                  ? ceviri.m10SaniyeGeri
+                                  : ceviri.oncekiCumle,
+                              iconSize: 36,
+                              onPressed: _ses.ileriGeriVar
+                                  ? () =>
+                                        _ses.atla(const Duration(seconds: -10))
+                                  : _ses.parcalar.isEmpty
+                                  ? null
+                                  : () => _cumleyeGec(-1),
+                              icon: Icon(
+                                _ses.ileriGeriVar
+                                    ? Icons.replay_10
+                                    : Icons.skip_previous,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            IconButton.filled(
+                              key: const ValueKey('oynat'),
+                              tooltip: _ses.durum == SesDurumu.hata
+                                  ? ceviri.yenidenDene
                                   : caliyor
-                                  ? Icons.pause
-                                  : Icons.play_arrow,
+                                  ? ceviri.durdur
+                                  : ceviri.dinle,
+                              iconSize: 48,
+                              onPressed: _ses.durum == SesDurumu.hata
+                                  ? _ses.yenidenDene
+                                  : _degistir,
+                              icon: Icon(
+                                _ses.durum == SesDurumu.hata
+                                    ? Icons.refresh
+                                    : caliyor
+                                    ? Icons.pause
+                                    : Icons.play_arrow,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 16),
-                          IconButton(
-                            key: const ValueKey('ileri-10'),
-                            tooltip: ceviri.m10SaniyeIleri,
-                            iconSize: 36,
-                            onPressed: _ses.ileriGeriVar
-                                ? () => _ses.atla(const Duration(seconds: 10))
-                                : null,
-                            icon: const Icon(Icons.forward_10),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _ses.durum == SesDurumu.hata
-                          ? ceviri.sesAcilamadiInternetBaglantiniKontrolEdip
-                          : _ses.kaynakYazisi,
-                      key: const ValueKey('ses-kaynagi'),
-                      textAlign: TextAlign.center,
-                      style: yazi.bodySmall?.copyWith(
-                        color: _ses.durum == SesDurumu.hata
-                            ? MolaRenk.altin
-                            : MolaRenk.metinIkincil,
-                      ),
-                    ),
-                    if (sehirMuzigi(widget.mekan) != null)
-                      ValueListenableBuilder<bool>(
-                        valueListenable: muzikAyari,
-                        builder: (_, acik, _) => Center(
-                          child: TextButton.icon(
-                            key: const ValueKey('arka-muzik'),
-                            onPressed: () {
-                              muzikAyari.sec(!acik);
-                              final m = calanHikaye.muzik;
-                              if (acik) {
-                                m?.kapat();
-                              } else {
-                                m?.durumDegisti(_ses.durum, widget.mekan);
-                              }
-                            },
-                            icon: Icon(
-                              acik ? Icons.music_note : Icons.music_off,
-                              size: 18,
+                            const SizedBox(width: 16),
+                            IconButton(
+                              key: const ValueKey('ileri-10'),
+                              tooltip: _ses.ileriGeriVar
+                                  ? ceviri.m10SaniyeIleri
+                                  : ceviri.sonrakiCumle,
+                              iconSize: 36,
+                              onPressed: _ses.ileriGeriVar
+                                  ? () => _ses.atla(const Duration(seconds: 10))
+                                  : _ses.parcalar.isEmpty
+                                  ? null
+                                  : () => _cumleyeGec(1),
+                              icon: Icon(
+                                _ses.ileriGeriVar
+                                    ? Icons.forward_10
+                                    : Icons.skip_next,
+                              ),
                             ),
-                            label: Text(
-                              acik
-                                  ? ceviri.arkadaMuzikAcik
-                                  : ceviri.arkadaMuzikKapali,
-                            ),
-                          ),
+                          ],
                         ),
                       ),
-                    const SizedBox(height: 20),
-                    for (var i = 0; i < _ses.parcalar.length; i++)
-                      Padding(
-                        key: _cumleAnahtarlari.putIfAbsent(i, GlobalKey.new),
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: AnimatedDefaultTextStyle(
-                          key: ValueKey('metin-$i'),
-                          duration: const Duration(milliseconds: 250),
-                          style: (yazi.bodyLarge ?? const TextStyle()).copyWith(
-                            color: _okunuyor(i)
-                                ? MolaRenk.metin
-                                : MolaRenk.metinIkincil,
-                            fontWeight: _okunuyor(i)
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                          ),
-                          child: InkWell(
-                            key: ValueKey('cumle-$i'),
-                            borderRadius: BorderRadius.circular(6),
-                            onTap: () {
-                              if (!identical(calanHikaye.ses, _ses)) {
-                                _yeniOynatici();
-                              }
-                              _ses.cumledenBasla(i);
-                            },
-                            child: Semantics(
-                              hint: ceviri.buCumledenDinlemekIcinDokun,
-                              child: Text(_ses.parcalar[i]),
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (widget.mekan.not != null)
+                      const SizedBox(height: 4),
                       Text(
-                        widget.mekan.notYazisi!,
-                        style: yazi.bodyMedium?.copyWith(color: MolaRenk.altin),
+                        _ses.durum == SesDurumu.hata
+                            ? ceviri.sesAcilamadiInternetBaglantiniKontrolEdip
+                            : _ses.kaynakYazisi,
+                        key: const ValueKey('ses-kaynagi'),
+                        textAlign: TextAlign.center,
+                        style: yazi.bodySmall?.copyWith(
+                          color: _ses.durum == SesDurumu.hata
+                              ? MolaRenk.altin
+                              : MolaRenk.metinIkincil,
+                        ),
                       ),
-                  ],
+                      if (sehirMuzigi(widget.mekan) != null)
+                        ValueListenableBuilder<bool>(
+                          valueListenable: muzikAyari,
+                          builder: (_, acik, _) => Center(
+                            child: TextButton.icon(
+                              key: const ValueKey('arka-muzik'),
+                              onPressed: () {
+                                muzikAyari.sec(!acik);
+                                final m = calanHikaye.muzik;
+                                if (acik) {
+                                  m?.kapat();
+                                } else {
+                                  m?.durumDegisti(_ses.durum, widget.mekan);
+                                }
+                              },
+                              icon: Icon(
+                                acik ? Icons.music_note : Icons.music_off,
+                                size: 18,
+                              ),
+                              label: Text(
+                                acik
+                                    ? ceviri.arkadaMuzikAcik
+                                    : ceviri.arkadaMuzikKapali,
+                              ),
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 20),
+                      for (var i = 0; i < _ses.parcalar.length; i++)
+                        Padding(
+                          key: _cumleAnahtarlari.putIfAbsent(i, GlobalKey.new),
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: AnimatedDefaultTextStyle(
+                            key: ValueKey('metin-$i'),
+                            duration: const Duration(milliseconds: 250),
+                            style: (yazi.bodyLarge ?? const TextStyle())
+                                .copyWith(
+                                  color: _okunuyor(i)
+                                      ? MolaRenk.metin
+                                      : MolaRenk.metinIkincil,
+                                  fontWeight: _okunuyor(i)
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                ),
+                            child: InkWell(
+                              key: ValueKey('cumle-$i'),
+                              borderRadius: BorderRadius.circular(6),
+                              onTap: () {
+                                if (!identical(calanHikaye.ses, _ses)) {
+                                  _yeniOynatici();
+                                }
+                                _ses.cumledenBasla(i);
+                              },
+                              child: Semantics(
+                                hint: ceviri.buCumledenDinlemekIcinDokun,
+                                child: Text(_ses.parcalar[i]),
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (widget.mekan.not != null)
+                        Text(
+                          widget.mekan.notYazisi!,
+                          style: yazi.bodyMedium?.copyWith(
+                            color: MolaRenk.altin,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         },
       ),

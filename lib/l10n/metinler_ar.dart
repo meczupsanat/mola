@@ -3214,4 +3214,22 @@ class MetinlerAr extends Metinler {
 
   @override
   String get hikayeninKaynaklari => 'مصادر القصة:';
+
+  @override
+  String get kiloAraligi => 'اكتب رقمًا بين 25 و300 كغ.';
+
+  @override
+  String get oncekiCumle => 'الجملة السابقة';
+
+  @override
+  String get sonrakiCumle => 'الجملة التالية';
+
+  @override
+  String m0HaritadanCikti(Object p0) {
+    return 'أُزيل $p0 من الخريطة.';
+  }
+
+  @override
+  String get cevrimdisiHaritaSilinsinMi =>
+      'هل تُحذف خريطة هذه المدينة المحفوظة؟ لا يمكن تنزيلها مجددًا دون إنترنت.';
 }

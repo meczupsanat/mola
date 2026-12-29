@@ -3237,4 +3237,22 @@ class MetinlerEn extends Metinler {
 
   @override
   String get hikayeninKaynaklari => 'Sources of the story:';
+
+  @override
+  String get kiloAraligi => 'Enter a number between 25 and 300 kg.';
+
+  @override
+  String get oncekiCumle => 'Previous sentence';
+
+  @override
+  String get sonrakiCumle => 'Next sentence';
+
+  @override
+  String m0HaritadanCikti(Object p0) {
+    return '$p0 was removed from the map.';
+  }
+
+  @override
+  String get cevrimdisiHaritaSilinsinMi =>
+      'Delete this city\'s offline map? It can\'t be downloaded again without internet.';
 }

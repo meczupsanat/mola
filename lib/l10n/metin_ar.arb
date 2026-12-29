@@ -873,5 +873,10 @@
   "telefonundan112yiAra": "اتصل بالرقم 112 من هاتفك.",
   "tekYeriTamam": "اكتمل مكانه الوحيد",
   "hikayedeVikipediMaddesi0": "استُعين في القصة بمقالة ويكيبيديا \"{p0}\" (CC BY-SA 4.0).",
-  "hikayeninKaynaklari": "مصادر القصة:"
+  "hikayeninKaynaklari": "مصادر القصة:",
+  "kiloAraligi": "اكتب رقمًا بين 25 و300 كغ.",
+  "oncekiCumle": "الجملة السابقة",
+  "sonrakiCumle": "الجملة التالية",
+  "m0HaritadanCikti": "أُزيل {p0} من الخريطة.",
+  "cevrimdisiHaritaSilinsinMi": "هل تُحذف خريطة هذه المدينة المحفوظة؟ لا يمكن تنزيلها مجددًا دون إنترنت."
 }

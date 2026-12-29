@@ -2502,5 +2502,17 @@
       }
     }
   },
-  "hikayeninKaynaklari": "Hikâyenin kaynakları:"
+  "hikayeninKaynaklari": "Hikâyenin kaynakları:",
+  "kiloAraligi": "25 ile 300 kg arasında bir sayı yaz.",
+  "oncekiCumle": "Önceki cümle",
+  "sonrakiCumle": "Sonraki cümle",
+  "m0HaritadanCikti": "{p0} haritadan çıktı.",
+  "@m0HaritadanCikti": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cevrimdisiHaritaSilinsinMi": "Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez."
 }

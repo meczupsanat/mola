@@ -3228,4 +3228,22 @@ class MetinlerTr extends Metinler {
 
   @override
   String get hikayeninKaynaklari => 'Hikâyenin kaynakları:';
+
+  @override
+  String get kiloAraligi => '25 ile 300 kg arasında bir sayı yaz.';
+
+  @override
+  String get oncekiCumle => 'Önceki cümle';
+
+  @override
+  String get sonrakiCumle => 'Sonraki cümle';
+
+  @override
+  String m0HaritadanCikti(Object p0) {
+    return '$p0 haritadan çıktı.';
+  }
+
+  @override
+  String get cevrimdisiHaritaSilinsinMi =>
+      'Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez.';
 }
