@@ -29,19 +29,29 @@ void main() {
     test('3 km yürüyünce bir kez haber verir', () {
       final d = DinlenmeIzleyici();
       d.yuruyus(1000, dk(0));
-      d.yuruyus(1900, dk(20));
-      expect(d.haberZamani(dk(25)), isFalse);
-      d.yuruyus(150, dk(40));
-      expect(d.haberZamani(dk(40)), isTrue);
-      d.yuruyus(1000, dk(55));
-      expect(d.haberZamani(dk(55)), isFalse, reason: 'bir yürüyüşte bir kez');
+      d.yuruyus(1900, dk(14));
+      expect(d.haberZamani(dk(20)), isFalse);
+      d.yuruyus(150, dk(26));
+      expect(d.haberZamani(dk(26)), isTrue);
+      d.yuruyus(1000, dk(38));
+      expect(d.haberZamani(dk(38)), isFalse, reason: 'bir yürüyüşte bir kez');
     });
 
     test('90 dakika yürüyünce de haber verir; az yol yetmez', () {
-      final d = DinlenmeIzleyici()..yuruyus(1000, dk(0));
+      final d = DinlenmeIzleyici();
+      for (var i = 0; i < 10; i++) {
+        d.yuruyus(100, dk(i * 10));
+      }
       expect(d.haberZamani(dk(95)), isFalse, reason: '1 km az');
       d.yuruyus(600, dk(96));
       expect(d.haberZamani(dk(96)), isTrue);
+    });
+
+    test('15 dakika hiç yürünmediyse yürüyüş baştan sayılır', () {
+      final d = DinlenmeIzleyici()..yuruyus(2500, dk(0));
+      d.yuruyus(600, dk(30));
+      expect(d.metre, 600);
+      expect(d.haberZamani(dk(30)), isFalse);
     });
 
     test('15 dakika oturmak yürüyüşü baştan başlatır', () {
