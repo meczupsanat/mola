@@ -24,19 +24,41 @@ UCLAR = [
 KOK = os.path.join(os.path.dirname(__file__), "..", "..")
 
 
+def sabitler():
+    """lib içindeki "gaziantepMerkez = LatLng(..)" gibi adlı konumlar."""
+    sonuc = {}
+    desen = re.compile(
+        r"(\w+)\s*=\s*(?:const\s+)?LatLng\(\s*([-0-9.]+),\s*([-0-9.]+)\s*\)"
+    )
+    for yol in glob.glob(os.path.join(KOK, "lib/**/*.dart"), recursive=True):
+        for m in desen.finditer(open(yol, encoding="utf-8").read()):
+            sonuc[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+    return sonuc
+
+
 def yerler():
     sonuc = {}
+    adli = sabitler()
+    adli_desen = re.compile(r"id:\s*'([^']+)',.*?konum:\s*([A-Za-z_]\w*)\s*,", re.S)
     desen = re.compile(
         r"id:\s*'([^']+)',.*?konum:\s*(?:const\s+)?LatLng\(\s*([-0-9.]+),\s*([-0-9.]+)\s*\)",
         re.S,
     )
-    for yol in glob.glob(os.path.join(KOK, "lib/veri/mekanlar/*.dart")):
+    dosyalar = glob.glob(os.path.join(KOK, "lib/veri/mekanlar/*.dart")) + [
+        os.path.join(KOK, "lib/veri/ornek_mekanlar.dart")
+    ]
+    for yol in dosyalar:
         metin = open(yol, encoding="utf-8").read()
         # Her girintide ve "const Mekan(" yazımında da yakalanır.
         for parca in re.split(r"\n\s*(?:const\s+)?Mekan\(", metin)[1:]:
             m = desen.search(parca)
             if m:
                 sonuc[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+                continue
+            # Konumu adlı bir sabitle verilen yer (ör. gaziantepMerkez).
+            a = adli_desen.search(parca)
+            if a and a.group(2) in adli:
+                sonuc[a.group(1)] = adli[a.group(2)]
     return sonuc
 
 

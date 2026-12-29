@@ -21,9 +21,10 @@ void main() {
   });
 
   test('hiçbir yere yakın değilse şehrin adı ve merkezi', () {
+    // Şehir merkezinden ~40 km güneybatı: yakında hiçbir MOLA yeri yok.
     final uzak = LatLng(
-      gaziantep.merkez.latitude + 0.2,
-      gaziantep.merkez.longitude + 0.2,
+      gaziantep.merkez.latitude - 0.3,
+      gaziantep.merkez.longitude - 0.3,
     );
     final y = anlikNotYeri(uzak, yerler, gaziantep);
     expect(y.ad, gaziantep.ad);
