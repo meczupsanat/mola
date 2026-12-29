@@ -674,6 +674,8 @@ class MekanFotografKutusu extends StatelessWidget {
               NetworkImage(
                 foto.adres,
                 headers: const {'User-Agent': wikimediaKimligi},
+                // Web'de izin başlığı olmayan sunucunun resmi de görünsün.
+                webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
               ),
           fit: BoxFit.cover,
           width: double.infinity,

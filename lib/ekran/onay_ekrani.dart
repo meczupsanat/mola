@@ -663,6 +663,7 @@ class _SunucuFotografiState extends State<SunucuFotografi> {
         builder: (context, s) => s.hasData
             ? Image.network(
                 s.data!,
+                webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                 width: widget.boyut,
                 height: widget.boyut,
                 fit: BoxFit.cover,
@@ -837,6 +838,7 @@ class _AyinKapagiState extends State<AyinKapagi> {
           children: [
             Image.network(
               adres,
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => widget.yedek,
             ),

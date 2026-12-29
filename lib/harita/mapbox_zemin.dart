@@ -862,17 +862,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
         // Ekranın ortasına yakın yerler önce boyanır; çok yer görünürken
         // sınır yüzünden kenardakiler kalır, ortadakiler değil.
         final boyut = await h.getSize();
-        final orta = (boyut.width / 2, boyut.height / 2);
-        final adaylar = <(AltinBina, mb.ScreenCoordinate, double)>[];
-        for (final yer in widget.altinBinalar) {
-          final p = await h.pixelForCoordinate(_nokta(yer.konum));
-          if (p.x < 0 || p.y < 0 || p.x > boyut.width || p.y > boyut.height) {
-            continue;
-          }
-          final dx = p.x - orta.$1, dy = p.y - orta.$2;
-          adaylar.add((yer, p, dx * dx + dy * dy));
-        }
-        adaylar.sort((a, b) => a.$3.compareTo(b.$3));
+        final adaylar = await _ekrandakiBinalar(h, kamera, boyut);
         final tutulan = <String>{};
         for (final (yer, p, _) in adaylar.take(40)) {
           // Harita yeniden kıpırdadıysa bu tur bırakılır; durunca yenisi
@@ -894,6 +884,42 @@ class _MapboxZeminState extends State<MapboxZemin> {
     });
   }
 
+  /// Ekranda görünen altın bina adayları, ekranın ortasına yakın olan önce.
+  /// Kameranın çevresindeki yerler tek bir istekle ekran konumuna çevrilir;
+  /// her yer için ayrı istek kaydırmayı yavaşlatıyordu (Gemini raporu).
+  Future<List<(AltinBina, mb.ScreenCoordinate, double)>> _ekrandakiBinalar(
+    mb.MapboxMap h,
+    mb.CameraState kamera,
+    mb.Size boyut,
+  ) async {
+    final merkez = LatLng(
+      kamera.center.coordinates.lat.toDouble(),
+      kamera.center.coordinates.lng.toDouble(),
+    );
+    // 14,5 yakınlıkta ekran birkaç kilometreyi geçmez.
+    const mesafe = Distance();
+    final yakinlar = [
+      for (final y in widget.altinBinalar)
+        if (mesafe(merkez, y.konum) < 4000) y,
+    ];
+    if (yakinlar.isEmpty) return const [];
+    final noktalar = await h.pixelsForCoordinates([
+      for (final y in yakinlar) _nokta(y.konum),
+    ]);
+    final orta = (boyut.width / 2, boyut.height / 2);
+    final adaylar = <(AltinBina, mb.ScreenCoordinate, double)>[];
+    for (var i = 0; i < yakinlar.length && i < noktalar.length; i++) {
+      final p = noktalar[i];
+      if (p.x < 0 || p.y < 0 || p.x > boyut.width || p.y > boyut.height) {
+        continue;
+      }
+      final dx = p.x - orta.$1, dy = p.y - orta.$2;
+      adaylar.add((yakinlar[i], p, dx * dx + dy * dy));
+    }
+    adaylar.sort((a, b) => a.$3.compareTo(b.$3));
+    return adaylar;
+  }
+
   /// MOLA görünümünde altın binalar: yerin altındaki 3B binaların şekli
   /// haritadan sorgulanır ve ayrı bir katmanda altın renkte çizilir.
   /// Hiçbir harita motoruna özgü "seçili bina" özelliği gerekmez.
@@ -903,17 +929,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
       final ozellikler = <Map<String, Object?>>[];
       if (kamera.zoom >= 14.5) {
         final boyut = await h.getSize();
-        final orta = (boyut.width / 2, boyut.height / 2);
-        final adaylar = <(AltinBina, mb.ScreenCoordinate, double)>[];
-        for (final yer in widget.altinBinalar) {
-          final p = await h.pixelForCoordinate(_nokta(yer.konum));
-          if (p.x < 0 || p.y < 0 || p.x > boyut.width || p.y > boyut.height) {
-            continue;
-          }
-          final dx = p.x - orta.$1, dy = p.y - orta.$2;
-          adaylar.add((yer, p, dx * dx + dy * dy));
-        }
-        adaylar.sort((a, b) => a.$3.compareTo(b.$3));
+        final adaylar = await _ekrandakiBinalar(h, kamera, boyut);
         final secenek = mb.RenderedQueryOptions(layerIds: [molaBinaKatmani]);
         final tutulan = <String>{};
         for (final (yer, p, _) in adaylar.take(40)) {
