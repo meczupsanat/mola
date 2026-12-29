@@ -40,6 +40,13 @@ class DegerlendirmeDeposu {
 
   (DateTime, Future<Map<String, PuanGidisi>>)? _tumu;
 
+  /// "Verilerimi sil"den sonra: silinen hesabın değerlendirmeleri
+  /// önbellekte kalmasın.
+  void temizle() {
+    _ozetler.clear();
+    _tumu = null;
+  }
+
   /// Bütün yerlerin puan gidişi; saatte bir yenilenir. Sorulamazsa boş.
   Future<Map<String, PuanGidisi>> tumGidisler() {
     final simdi = _saat();

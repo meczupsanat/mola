@@ -33,6 +33,11 @@ class Puanlar extends ChangeNotifier {
   double _gunMetre = 0;
   String? _gun;
 
+  /// Bugünün puanı ayrı tutulur: hareketli bir günde 30 kayıt sınırı
+  /// sabah kazanılanı düşürmesin.
+  int _gunPuan = 0;
+  String? _puanGunu;
+
   /// Kalori tahmini için isteğe bağlı kilo; yalnız bu telefonda kalır.
   double? _kilo;
   double? get kilo => _kilo;
@@ -50,12 +55,7 @@ class Puanlar extends ChangeNotifier {
   int get toplam => _toplam;
 
   /// Bugün kazanılan puan.
-  int get bugunkuPuan {
-    final simdi = _saat();
-    return _kayitlar
-        .where((k) => ayniGun(k.zaman, simdi))
-        .fold(0, (t, k) => t + k.puan);
-  }
+  int get bugunkuPuan => _puanGunu == _gunu(_saat()) ? _gunPuan : 0;
 
   /// Bugüne kadar puan getiren toplam yürüyüş.
   double get yuruyusMetresi => _metre;
@@ -141,6 +141,12 @@ class Puanlar extends ChangeNotifier {
   void _ekle(PuanTuru tur, String aciklama, int puan, {String? mekanId}) {
     olaylar?.call(PuanOlayi(tur, puan, mekanId: mekanId));
     _toplam += puan;
+    final bugun = _gunu(_saat());
+    if (_puanGunu != bugun) {
+      _puanGunu = bugun;
+      _gunPuan = 0;
+    }
+    _gunPuan += puan;
     _kayitlar.insert(
       0,
       PuanKaydi(tur: tur, aciklama: aciklama, puan: puan, zaman: _saat()),
@@ -157,12 +163,29 @@ class Puanlar extends ChangeNotifier {
     _artanMetre = 0;
     _gunMetre = 0;
     _gun = null;
+    _gunPuan = 0;
+    _puanGunu = null;
     _odulluYerler.clear();
     _kayitlar.clear();
     _degisti();
   }
 
+  /// Okuma bitmeden diske yazılmaz; yoksa eski puanlar yarım kayıtla
+  /// ezilir. Okumadan önceki değişiklikler okuma bitince birlikte yazılır.
+  bool _okundu = false;
+  bool _okumadanDegisti = false;
+
   void _degisti() {
+    if (depo != null && _yuklendi && !_okundu) {
+      _okumadanDegisti = true;
+      notifyListeners();
+      return;
+    }
+    _yaz();
+    notifyListeners();
+  }
+
+  void _yaz() {
     depo?.yaz(
       jsonEncode({
         'toplam': _toplam,
@@ -174,9 +197,10 @@ class Puanlar extends ChangeNotifier {
         'kilo': ?_kilo,
         'odullu': _odulluYerler.toList(),
         'kayitlar': [for (final k in _kayitlar) k.json],
+        'gunPuan': _gunPuan,
+        'puanGunu': ?_puanGunu,
       }),
     );
-    notifyListeners();
   }
 
   bool _yuklendi = false;
@@ -185,6 +209,16 @@ class Puanlar extends ChangeNotifier {
   Future<void> yukle() async {
     if (_yuklendi) return;
     _yuklendi = true;
+    try {
+      await _oku();
+    } finally {
+      _okundu = true;
+      if (_okumadanDegisti) _yaz();
+      notifyListeners();
+    }
+  }
+
+  Future<void> _oku() async {
     final ham = await depo?.oku();
     if (ham == null) return;
     try {
@@ -219,7 +253,27 @@ class Puanlar extends ChangeNotifier {
         if (kayit != null) _kayitlar.add(kayit);
       }
       _kayitlar.sort((a, b) => b.zaman.compareTo(a.zaman));
-      notifyListeners();
+      if (_kayitlar.length > 30) _kayitlar.removeRange(30, _kayitlar.length);
+      final puanGunu = j['puanGunu'] as String?;
+      final bugun = _gunu(_saat());
+      if (puanGunu != null) {
+        if (puanGunu == bugun && (_puanGunu == null || _puanGunu == bugun)) {
+          _puanGunu = bugun;
+          _gunPuan += (j['gunPuan'] as num?)?.toInt() ?? 0;
+        }
+      } else {
+        // Eski kayıt: bugünün puanı kayıtlardan sayılır.
+        final eski = (j['kayitlar'] as List?) ?? const [];
+        var t = 0;
+        for (final k in eski) {
+          final kayit = PuanKaydi.jsondan(k as Map<String, dynamic>);
+          if (kayit != null && ayniGun(kayit.zaman, _saat())) t += kayit.puan;
+        }
+        if (t > 0) {
+          _puanGunu = bugun;
+          _gunPuan += t;
+        }
+      }
     } catch (_) {
       // Bozuk kayıt puanları sıfırlamaz; yalnız okunamaz.
     }

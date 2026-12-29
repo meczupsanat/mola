@@ -63,19 +63,33 @@ class Seri extends ChangeNotifier {
   }
 
   void _degisti() {
-    depo?.yaz([..._aktifGunler]..sort(), _ozetGunu);
+    // Okuma sürerken yazılırsa diskteki günler silinir; okuma bitince yazılır.
+    if (_yuklendi && !_okundu) {
+      _okumadanDegisti = true;
+    } else {
+      _yaz();
+    }
     notifyListeners();
   }
 
+  void _yaz() => depo?.yaz([..._aktifGunler]..sort(), _ozetGunu);
+
   bool _yuklendi = false;
+  bool _okundu = false;
+  bool _okumadanDegisti = false;
 
   Future<void> yukle() async {
     if (_yuklendi) return;
     _yuklendi = true;
-    final (gunler, ozet) = await depo?.oku() ?? (const <String>[], null);
-    _aktifGunler.addAll(gunler);
-    _ozetGunu ??= ozet;
-    notifyListeners();
+    try {
+      final (gunler, ozet) = await depo?.oku() ?? (const <String>[], null);
+      _aktifGunler.addAll(gunler);
+      _ozetGunu ??= ozet;
+    } finally {
+      _okundu = true;
+      if (_okumadanDegisti) _yaz();
+      notifyListeners();
+    }
   }
 }
 

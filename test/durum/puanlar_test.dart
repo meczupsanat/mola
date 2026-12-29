@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/durum/puanlar.dart';
 
@@ -87,4 +89,40 @@ void main() {
     expect(p.toplam, 2 * Puanlar.damgaSetiPuani);
     expect(p.kayitlar.first.tur, PuanTuru.damgaSeti);
   });
+
+  test('hareketli günde bugünkü puan 30 kayıt sınırına takılmaz', () {
+    final simdi = DateTime(2026, 12, 16, 9);
+    final p = Puanlar(saat: () => simdi);
+    for (var i = 0; i < 40; i++) {
+      p.ugrama('Yer $i', mekanId: 'yer-$i');
+    }
+    expect(p.kayitlar, hasLength(30));
+    expect(p.bugunkuPuan, 40 * 50);
+  });
+
+  test('okuma bitmeden kazanılan puan eski puanları silmez', () async {
+    final depo = _YavasPuanDeposu()
+      ..veri = '{"toplam": 900, "metre": 0, "kayitlar": []}';
+    final p = Puanlar(depo: depo);
+    final okuma = p.yukle();
+    p.ugrama('Kale', mekanId: 'kale');
+    expect(depo.veri, contains('"toplam": 900'));
+    depo.birak();
+    await okuma;
+    expect(p.toplam, 950);
+    final yeni = Puanlar(depo: depo);
+    await yeni.yukle();
+    expect(yeni.toplam, 950);
+  });
+}
+
+class _YavasPuanDeposu extends BellekPuanDeposu {
+  final _kapi = Completer<void>();
+  void birak() => _kapi.complete();
+
+  @override
+  Future<String?> oku() async {
+    await _kapi.future;
+    return super.oku();
+  }
 }

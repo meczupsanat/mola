@@ -285,6 +285,7 @@ class Listelerim extends ChangeNotifier {
   Future<void> yukle() async {
     final d = depo;
     if (d == null) return;
+    _okumaYok = false;
     final okunan = await d.oku();
     final birlestirilecek = _degisti;
     _favori.addAll(okunan['favori'] ?? const []);
@@ -334,11 +335,16 @@ class Listelerim extends ChangeNotifier {
       if (k != null && !_kayitli.any((x) => x.ad == k.ad)) _kayitli.add(k);
     }
     // Okunan zaten diskte; yalnız okumadan önce değişiklik olduysa yazılır.
+    _yuklendi = true;
     if (birlestirilecek) _kaydet();
     super.notifyListeners();
   }
 
   bool _degisti = false;
+
+  /// Okuma bitmeden yazılırsa diskteki listeler yarım hâliyle ezilir;
+  /// okumadan önceki değişiklikler okuma bitince birleştirilip yazılır.
+  bool _yuklendi = false;
 
   void _kaydet() {
     final d = depo;
@@ -375,9 +381,12 @@ class Listelerim extends ChangeNotifier {
   @override
   void notifyListeners() {
     _degisti = true;
-    _kaydet();
+    if (_yuklendi || _okumaYok) _kaydet();
     super.notifyListeners();
   }
+
+  /// yukle hiç çağrılmayan (depolu ama okunmayan) kullanımda eski davranış.
+  bool _okumaYok = true;
 
   void favoriDegistir(String id) {
     if (!_favori.remove(id)) _favori.add(id);

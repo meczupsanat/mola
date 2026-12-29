@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../servis/sunucu.dart';
@@ -105,16 +107,47 @@ abstract class SiraDeposu {
   Future<void> yaz(String veri);
 }
 
+/// Sıra uygulamanın kendi klasöründe bir dosyada durur: fotoğraflar
+/// birkaç megabayt tutar, telefonun ayar dosyasına konmaz (Gemini raporu).
+/// Eski sürümün ayarlardaki sırası ilk okumada dosyaya taşınır.
 class CihazSiraDeposu implements SiraDeposu {
   static const _anahtar = 'mola.geri_bildirim.sira';
 
-  @override
-  Future<String?> oku() async =>
-      (await SharedPreferences.getInstance()).getString(_anahtar);
+  Future<File?> _dosya() async {
+    try {
+      final k = await getApplicationSupportDirectory();
+      return File('${k.path}/geri_bildirim_sirasi.json');
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
-  Future<void> yaz(String veri) async =>
-      (await SharedPreferences.getInstance()).setString(_anahtar, veri);
+  Future<String?> oku() async {
+    final d = await _dosya();
+    final t = await SharedPreferences.getInstance();
+    final eski = t.getString(_anahtar);
+    if (d == null) return eski;
+    if (eski != null) {
+      await d.writeAsString(eski, flush: true);
+      await t.remove(_anahtar);
+      return eski;
+    }
+    return await d.exists() ? d.readAsString() : null;
+  }
+
+  @override
+  Future<void> yaz(String veri) async {
+    final d = await _dosya();
+    if (d == null) {
+      await (await SharedPreferences.getInstance()).setString(_anahtar, veri);
+      return;
+    }
+    // Önce yanına yazılır, sonra yerine konur: yarım dosya kalmaz.
+    final gecici = File('${d.path}.yeni');
+    await gecici.writeAsString(veri, flush: true);
+    await gecici.rename(d.path);
+  }
 }
 
 class BellekSiraDeposu implements SiraDeposu {

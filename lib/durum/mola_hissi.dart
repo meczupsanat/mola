@@ -163,21 +163,39 @@ class MolaHisleri extends ChangeNotifier {
   }
 
   void _degisti() {
-    depo?.yaz([for (final k in _kayitlar) k.toJson()], izleyici.sorulanGun);
+    // Okuma sürerken yazılırsa diskteki cevaplar silinir; okuma bitince
+    // yazılır.
+    if (_yuklendi && !_okundu) {
+      _okumadanDegisti = true;
+    } else {
+      _yaz();
+    }
     notifyListeners();
   }
 
+  void _yaz() =>
+      depo?.yaz([for (final k in _kayitlar) k.toJson()], izleyici.sorulanGun);
+
   bool _yuklendi = false;
+  bool _okundu = false;
+  bool _okumadanDegisti = false;
 
   Future<void> yukle() async {
     if (_yuklendi) return;
     _yuklendi = true;
-    final (liste, gun) = await depo?.oku() ?? (const <Object?>[], null);
-    for (final j in liste) {
-      if (MolaHissiKaydi.fromJson(j) case final k?) _kayitlar.add(k);
+    try {
+      final (liste, gun) = await depo?.oku() ?? (const <Object?>[], null);
+      for (final j in liste) {
+        if (MolaHissiKaydi.fromJson(j) case final k?) _kayitlar.add(k);
+      }
+      // Okumadan önce verilen cevaplar sona kalsın: sıra zamana göre.
+      _kayitlar.sort((a, b) => a.zaman.compareTo(b.zaman));
+      izleyici.soruldu(izleyici.sorulanGun ?? gun);
+    } finally {
+      _okundu = true;
+      if (_okumadanDegisti) _yaz();
+      notifyListeners();
     }
-    izleyici.soruldu(izleyici.sorulanGun ?? gun);
-    notifyListeners();
   }
 }
 

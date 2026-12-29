@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/servis/liste_deposu.dart';
@@ -48,6 +50,21 @@ void main() {
     expect(ucuncu.istenmiyorMu('muze'), isFalse);
   });
 
+  test('okuma bitmeden yapılan değişiklik kayıtlı listeleri silmez', () async {
+    final depo = _YavasDepo()
+      ..veri['favori'] = ['kale', 'han']
+      ..veri['rota'] = ['muze'];
+    final l = Listelerim(depo: depo);
+    final okuma = l.yukle();
+    // Okuma sürerken bir yer sevilir.
+    l.favoriDegistir('bedesten');
+    expect(depo.veri['favori'], ['kale', 'han']);
+    depo.birak();
+    await okuma;
+    expect(depo.veri['favori'], ['bedesten', 'han', 'kale']);
+    expect(depo.veri['rota'], ['muze']);
+  });
+
   test('Rotam sırasıyla saklanır; istenmeyen yer rotadan düşer', () async {
     final depo = BellekListeDeposu();
     Listelerim(depo: depo)
@@ -83,4 +100,15 @@ void main() {
       expect(yeni.gunluk, ['bedesten', 'eski']);
     },
   );
+}
+
+class _YavasDepo extends BellekListeDeposu {
+  final _kapi = Completer<void>();
+  void birak() => _kapi.complete();
+
+  @override
+  Future<Map<String, List<String>>> oku() async {
+    await _kapi.future;
+    return super.oku();
+  }
 }

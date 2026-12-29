@@ -17,6 +17,14 @@ class ZiyaretSayaci {
   final Set<String> _bugunBildirilen = {};
   final Map<String, (DateTime, int)> _sayilar = {};
 
+  /// "Verilerimi sil"den sonra: yeni hesap bugünkü ziyaretleri yeniden
+  /// bildirsin (değerlendirme ziyaret ister).
+  void temizle() {
+    _gun = null;
+    _bugunBildirilen.clear();
+    _sayilar.clear();
+  }
+
   static String _gunu(DateTime t) => '${t.year}-${t.month}-${t.day}';
 
   /// Bir yerde birkaç dakika durulunca çağrılır. Aynı gün aynı yer bir

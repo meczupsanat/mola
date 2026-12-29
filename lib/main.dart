@@ -269,6 +269,8 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     telefondakiKaydiSifirla = () async {
       _puanlar.sifirla();
       _hisler.sifirla();
+      ziyaretSayaci?.temizle();
+      degerlendirmeDeposu?.temizle();
       await _esitleyici?.sifirla();
       await _gonderici?.temizle();
     };
@@ -277,7 +279,8 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
     if (t == null) {
       _tanitimGoruldu = true;
     } else {
-      t.goruldu().then((g) {
+      // Okunamazsa tanıtım gösterilir; boş ekranda kalınmaz.
+      t.goruldu().catchError((Object _) => false).then((g) {
         if (mounted) setState(() => _tanitimGoruldu = g);
       });
     }
