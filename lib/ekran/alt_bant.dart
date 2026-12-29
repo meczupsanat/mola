@@ -40,6 +40,8 @@ class AltBant extends StatelessWidget {
     required this.konumIkonu,
     required this.konumVurgulu,
     this.kure,
+    this.listelerAc,
+    this.defterAc,
     this.kureCapi = 56,
     this.altDolgu = 0,
     this.bicim = BantBicimi.koseAlcak,
@@ -59,6 +61,11 @@ class AltBant extends StatelessWidget {
 
   /// Şehrin nabzı küresi; yoksa bant düz kalır.
   final Widget? kure;
+
+  /// Dört simgeli bant (Müslüm, 28 Aralık 2026): solda Rotam ve
+  /// Listelerim, sağda Şehir defterim ve Konumum.
+  final VoidCallback? listelerAc;
+  final VoidCallback? defterAc;
   final double kureCapi;
 
   /// Telefonun alt çubuğu kadar boşluk: bant onun arkasına da uzanır.
@@ -174,7 +181,37 @@ class AltBant extends StatelessWidget {
                     onTap: rotamAc,
                   ),
                 ),
+                if (listelerAc case final ac?)
+                  Expanded(
+                    child: _BantDugmesi(
+                      kalin: kalin,
+                      dibe: _cemberli,
+                      kucuk: kucuk,
+                      anahtar: const ValueKey('bant-listelerim'),
+                      ikon: Icons.favorite_border,
+                      renk: MolaRenk.mercan,
+                      yazi: dil('Listelerim', 'My lists'),
+                      ipucu: dil(
+                        'Listelerim: Sevdiklerim ve Gideceklerim',
+                        'My lists: favourites and to-go',
+                      ),
+                      onTap: ac,
+                    ),
+                  ),
                 SizedBox(width: kure == null ? 0 : kureCapi + 24),
+                if (defterAc case final ac?)
+                  Expanded(
+                    child: _BantDugmesi(
+                      kalin: kalin,
+                      dibe: _cemberli,
+                      kucuk: kucuk,
+                      anahtar: const ValueKey('bant-defter'),
+                      ikon: Icons.menu_book_outlined,
+                      renk: MolaRenk.bakir,
+                      yazi: dil('Şehir defterim', 'My city notebook'),
+                      onTap: ac,
+                    ),
+                  ),
                 Expanded(
                   child: _BantDugmesi(
                     kalin: kalin,
