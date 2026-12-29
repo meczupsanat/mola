@@ -326,7 +326,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   ),
   'osm-w23236783': MekanCevirisi(
     ozet: 'A tower built by the Genoese in 1348, a museum since 2020.',
-    hikaye: 'A tower dating from 1348. Architect: Köksal Anadol. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    hikaye: 'A tower dating from 1348. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w23261420': MekanCevirisi(
     ozet: 'City wall.',
@@ -2301,10 +2301,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-w1394090867': MekanCevirisi(
     ozet: 'Park.',
     hikaye: 'Park. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w1395835665': MekanCevirisi(
-    ozet: 'Historic building.',
-    hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w1408517425': MekanCevirisi(
     ozet: 'Historic building.',

@@ -1321,7 +1321,7 @@ final List<Mekan> osmMekanlari = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.0256344, 28.974213),
     ozet: '1348\'de Cenevizlilerin yaptığı, 2020\'den beri müze olan kule.',
-    hikaye: '1348 yılından kalma bir kule. Mimarı: Köksal Anadol. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
+    hikaye: '1348 yılından kalma bir kule. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
       derinlik: 3,
@@ -9402,22 +9402,6 @@ final List<Mekan> osmMekanlari = [
       yerelKimlik: 0,
       hikayeGucu: 0,
       ozgunluk: 0,
-    ),
-  ),
-  Mekan(
-    id: 'osm-w1395835665',
-    ad: 'Haseki Hafsa Sultan Türbesi',
-    tur: MekanTuru.tarihiAlan,
-    konum: LatLng(41.0262652, 28.9518703),
-    ozet: 'Tarihî yapı.',
-    hikaye: 'Tarihî yapı. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
-    kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
-    puan: KulturPuani(
-      derinlik: 1,
-      resmiTaninirlik: 1,
-      yerelKimlik: 1,
-      hikayeGucu: 1,
-      ozgunluk: 1,
     ),
   ),
   Mekan(

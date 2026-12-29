@@ -27,16 +27,25 @@ KOK = os.path.join(os.path.dirname(__file__), "..", "..")
 def yerler():
     sonuc = {}
     desen = re.compile(
-        r"id:\s*'([^']+)',.*?konum:\s*LatLng\(\s*([-0-9.]+),\s*([-0-9.]+)\s*\)",
+        r"id:\s*'([^']+)',.*?konum:\s*(?:const\s+)?LatLng\(\s*([-0-9.]+),\s*([-0-9.]+)\s*\)",
         re.S,
     )
     for yol in glob.glob(os.path.join(KOK, "lib/veri/mekanlar/*.dart")):
         metin = open(yol, encoding="utf-8").read()
-        for parca in re.split(r"\n  Mekan\(", metin)[1:]:
+        # Her girintide ve "const Mekan(" yazımında da yakalanır.
+        for parca in re.split(r"\n\s*(?:const\s+)?Mekan\(", metin)[1:]:
             m = desen.search(parca)
             if m:
                 sonuc[m.group(1)] = (float(m.group(2)), float(m.group(3)))
     return sonuc
+
+
+def bilinenler():
+    """lib/veri/semtler.dart'ta semti olan yerler; yeniden sorulmaz."""
+    yol = os.path.join(KOK, "lib/veri/semtler.dart")
+    if not os.path.exists(yol):
+        return set()
+    return set(re.findall(r"^  '([^']+)':", open(yol, encoding="utf-8").read(), re.M))
 
 
 def indir(q):
@@ -88,12 +97,15 @@ def ters(la, lo):
 
 def main():
     hepsi = yerler()
-    print("yer:", len(hepsi))
+    bilinen = bilinenler()
+    hepsi = {k: v for k, v in hepsi.items() if k not in bilinen}
+    print("semti eksik yer:", len(hepsi))
     sonuc = {}
     for n, (yid, (la, lo)) in enumerate(sorted(hepsi.items()), 1):
         a = ters(la, lo)
         bilgi = {}
-        mahalle = a.get("suburb") or a.get("quarter") or a.get("neighbourhood") or a.get("village")
+        mahalle = (a.get("suburb") or a.get("quarter") or a.get("neighbourhood")
+                   or a.get("village") or a.get("hamlet"))
         ilce = a.get("town") or a.get("city_district") or a.get("county")
         if mahalle:
             bilgi["mahalle"] = mahalle

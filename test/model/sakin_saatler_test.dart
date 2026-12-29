@@ -79,5 +79,15 @@ void main() {
       camiMi(_yer('Cami Önü Çay Bahçesi', MekanTuru.molaNoktasi)),
       isFalse,
     );
+    expect(camiMi(_yer('Sinan Paşa Camisi', MekanTuru.tarihiAlan)), isTrue);
+    expect(camiMi(_yer('Cami Manzarası', MekanTuru.seyirNoktasi)), isFalse);
+    expect(
+      camiMi(_yer('Balıklı Mescidi Kütüphanesi', MekanTuru.tarihiAlan)),
+      isFalse,
+    );
+    expect(
+      camiMi(_yer('Selimiye Camii ve Külliyesi', MekanTuru.tarihiAlan)),
+      isTrue,
+    );
   });
 }

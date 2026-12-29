@@ -44,8 +44,11 @@ double _der(double r) => r * 180 / math.pi;
 /// [gun] yerel tarihinde, verilen yerde namaz vakitleri. Kutup bölgelerinde
 /// güneş o açıya inmezse null.
 NamazVakitleri? namazVakitleri(DateTime gun, double enlem, double boylam) {
-  final utcGun = DateTime.utc(gun.year, gun.month, gun.day);
-  final n = utcGun.difference(DateTime.utc(gun.year)).inDays + 1;
+  // Gün Türkiye saatine göre seçilir; telefonu başka saat diliminde olan
+  // gezginde de o günün vakitleri çıksın.
+  final tr = gun.toUtc().add(const Duration(hours: 3));
+  final utcGun = DateTime.utc(tr.year, tr.month, tr.day);
+  final n = utcGun.difference(DateTime.utc(tr.year)).inDays + 1;
   final g = 2 * math.pi / 365 * (n - 1);
   final zamanDenklemi =
       229.18 *
@@ -101,12 +104,18 @@ NamazVakitleri? namazVakitleri(DateTime gun, double enlem, double boylam) {
 
 /// Adından cami ya da mescit olduğu anlaşılan yer. İşletme (ör. adında
 /// "Cami" geçen çay bahçesi) cami sayılmaz.
+///
+/// Ad cami sözüyle biter ya da "... Camii ve Külliyesi" gibi sürer: "Cami
+/// Manzarası", "Balıklı Mescidi Kütüphanesi" cami sayılmaz; "Sinan Paşa
+/// Camisi" sayılır.
 bool camiMi(Mekan m) =>
     !m.tur.isletmeMi &&
     RegExp(
-      r'\b(cami|camii|mescid|mescidi|mosque)\b',
-      caseSensitive: false,
-    ).hasMatch(m.ad.toLowerCase());
+      r'(^|\s)(cami|camii|camisi|mescit|mescid|mescidi|mosque)'
+      r'(\s+(ve\s.*|külliyesi.*|\(.*\))|,.*)?$',
+    ).hasMatch(
+      m.ad.trim().replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase(),
+    );
 
 /// Yerin genel sakinlik bilgisi: kalıcı bir satır ve varsa o anki uyarı.
 class SakinlikTahmini {
@@ -133,8 +142,12 @@ SakinlikTahmini? sakinlikTahmini(Mekan m, DateTime simdi) {
     final v = namazVakitleri(simdi, m.konum.latitude, m.konum.longitude);
     String? tr, en;
     if (v != null) {
-      final cuma = simdi.weekday == DateTime.friday;
+      final trSaati = simdi.toUtc().add(const Duration(hours: 3));
+      final cuma = trSaati.weekday == DateTime.friday;
       for (final (adTr, adEn, t) in v.liste) {
+        // İmsak, sabah namazının kılındığı saat değil; o vakit için
+        // kalabalık uyarısı verilmez.
+        if (adTr == 'sabah') continue;
         final fark = simdi.difference(t).inMinutes;
         // Vakit girmeden 10 dakika önce ile 30 dakika sonrası arası;
         // cuma öğlesi daha uzun.

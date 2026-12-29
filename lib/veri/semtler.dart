@@ -494,7 +494,6 @@ const Map<String, (String?, String?)> yerSemtleri = {
   'osm-w1379168992': ('Binbirdirek Mahallesi', 'Fatih'),
   'osm-w1391771657': ('Hamidiye Mahallesi', 'Kâğıthane'),
   'osm-w1394090867': ('Konaklar Mahallesi', 'Beşiktaş'),
-  'osm-w1395835665': ('Yavuz Sultan Selim Mahallesi', 'Fatih'),
   'osm-w1408517425': ('Birlik Mahallesi', 'Esenler'),
   'osm-w1410877917': ('Hicret Mahallesi', 'Arnavutköy'),
   'osm-w1413036630': ('Güneştepe Mahallesi', 'Güngören'),

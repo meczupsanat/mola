@@ -110,6 +110,11 @@ String dinlenmeBasligi(double metre, Duration gecen) {
   }
   final s = gecen.inHours;
   final dk = gecen.inMinutes % 60;
+  // Arapça cümle "منذ"i kendisi koyar; süre yalın yazılır (çift "منذ" olmasın).
+  if (arapcaMi) {
+    final sa = s == 1 ? 'ساعة' : (s == 2 ? 'ساعتين' : '$s ساعات');
+    return ceviri.m0Yuruyorsun(dk < 5 ? sa : '$sa و$dk دقيقة');
+  }
   final sure = dk < 5
       ? dil('$s saattir', sayili(s, 'hour'))
       : dil(
@@ -131,10 +136,12 @@ String dinlenmeCumlesi(
   final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
   final diger = yerler.length - 1;
   final ek = diger > 0
-      ? dil(
-          ', yakınında $diger yer daha',
-          ', and ${sayili(diger, 'more place')} nearby',
-        )
+      ? (arapcaMi
+            ? '، وبالقرب منه $diger ${diger == 1 ? 'مكان آخر' : 'أماكن أخرى'}'
+            : dil(
+                ', yakınında $diger yer daha',
+                ', and ${sayili(diger, 'more place')} nearby',
+              ))
       : '';
   final park = yesil[ilk.id];
   final parkEki = park == null ? '' : ceviri.yaninda0DaVar(park.ad);

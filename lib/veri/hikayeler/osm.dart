@@ -1685,12 +1685,22 @@ const Map<String, UzunHikaye> osmHikayeleri = {
   ),
   'osm-w530624260': UzunHikaye(
     metin:
+        'Yavuz Selim Camii\'nin avlusunda bir türbe var: Ayşe Hafsa Valide Sultan Türbesi.\n\n'
+        'Kaynak, türbenin 1538\'de yapıldığını yazıyor. Burada Ayşe Hafsa Valide Sultan yatıyor.\n\n'
+        'Yapı 1894\'te yıkıldı ve 1969\'da restore edildi. Yani bugünkü türbe, yıkıldıktan sonra yeniden ayağa kaldırılmış bir yapı. 2013\'te yeniden restorasyon yapılırken ise türbede Şah Sultan\'ın kabrinin de bulunduğu keşfedildi. Yani 2013 restorasyonu, türbede ikinci bir sultanın da yattığını ortaya çıkardı.\n\n'
+        'Bugün türbede hem Hafsa Valide Sultan\'ın hem de Şah Sultan\'ın kabri var.\n\n'
+        'Türbe sekiz kenarlı ve kesme küfeki taşından. Aynı avludaki Yavuz Sultan Selim Türbesi ile aynı biçimde yapılmış.'
+        '\n\n'
         'Bu türbede, Kanuni Sultan Süleyman\'ın annesi yatıyor: Ayşe Hafsa Sultan. Osmanlı\'nın ilk fiilî valide sultanı sayılır.\n\n'
         'Hafsa Sultan 1478 dolaylarında doğdu. Kökeni uzun süre yanlış bilindi. Yüzyıllar boyunca, Batılı kaynaklar da dahil olmak üzere, onun Kırım Hanı Mengli Giray\'ın kızı olduğu kabul edildi. Son araştırmalar ise başka bir şey söylüyor: Hafsa Sultan kökeni bilinmeyen bir cariyeydi. Mengli Giray\'ın kızı Ayşe Hatun ise Yavuz Sultan Selim\'in başka bir eşiydi. Kayıtlarda babasının adının "Abdülmuin" diye geçmesi de onun bir cariye olduğunun işareti sayılıyor.\n\n'
         'Hafsa Sultan, Şehzade Selim\'in eşi oldu; ondan Süleyman ve en az dört kız çocuğu doğdu. Selim 1512\'de padişah oldu, 1520\'de öldü ve tahta oğlu Süleyman geçti. Böylece Hafsa, padişah annesi oldu.\n\n'
         '1520\'den 1534\'teki ölümüne kadar Hafsa Sultan, Osmanlı İmparatorluğu\'nun en etkili kadınlarından biriydi. Bu yüzden "valide sultan" unvanının resmî olmayan ilk sahibi kabul edilir.\n\n'
         'Hafsa Sultan 19 Mart 1534\'te öldü. Türbenin önünde durup düşünün: kökenini bile bilmediğimiz bir kadın, Osmanlı\'nın en güçlü padişahını yetiştirdi.',
     kaynaklar: [
+      HikayeKaynagi(
+        'Vikipedi: Ayşe Hafsa Valide Sultan Türbesi',
+        'https://tr.wikipedia.org/wiki/Ay%C5%9Fe_Hafsa_Valide_Sultan_T%C3%BCrbesi',
+      ),
       HikayeKaynagi(
         'Vikipedi: Ayşe Hafsa Sultan',
         'https://tr.wikipedia.org/wiki/Ay%C5%9Fe_Hafsa_Sultan',
@@ -4855,20 +4865,6 @@ const Map<String, UzunHikaye> osmHikayeleri = {
       HikayeKaynagi(
         'Vikipedi: Molla Hüsrev Camii',
         'https://tr.wikipedia.org/wiki/Molla_H%C3%BCsrev_Camii',
-      ),
-    ],
-  ),
-  'osm-w1395835665': UzunHikaye(
-    metin:
-        'Yavuz Selim Camii\'nin avlusunda bir türbe var: Ayşe Hafsa Valide Sultan Türbesi.\n\n'
-        'Kaynak, türbenin 1538\'de yapıldığını yazıyor. Burada Ayşe Hafsa Valide Sultan yatıyor.\n\n'
-        'Yapı 1894\'te yıkıldı ve 1969\'da restore edildi. Yani bugünkü türbe, yıkıldıktan sonra yeniden ayağa kaldırılmış bir yapı. 2013\'te yeniden restorasyon yapılırken ise türbede Şah Sultan\'ın kabrinin de bulunduğu keşfedildi. Yani 2013 restorasyonu, türbede ikinci bir sultanın da yattığını ortaya çıkardı.\n\n'
-        'Bugün türbede hem Hafsa Valide Sultan\'ın hem de Şah Sultan\'ın kabri var.\n\n'
-        'Türbe sekiz kenarlı ve kesme küfeki taşından. Aynı avludaki Yavuz Sultan Selim Türbesi ile aynı biçimde yapılmış.',
-    kaynaklar: [
-      HikayeKaynagi(
-        'Vikipedi: Ayşe Hafsa Valide Sultan Türbesi',
-        'https://tr.wikipedia.org/wiki/Ay%C5%9Fe_Hafsa_Valide_Sultan_T%C3%BCrbesi',
       ),
     ],
   ),

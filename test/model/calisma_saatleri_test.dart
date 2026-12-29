@@ -68,6 +68,29 @@ void main() {
     expect(kahve.durum(tr(12, 18, 2))!.acik, Acik.kapali);
   });
 
+  test('gece yarısını geçen aralıkta son giriş ertesi gün', () {
+    final sahne = CalismaSaatleri(
+      kis: herGun([Aralik.saat('18:00', '02:00', sonGiris: '01:00')]),
+      kaynak: 'deneme',
+      dogrulandi: '29 Aralık 2026',
+    );
+    expect(sahne.durum(tr(12, 17, 19))!.acik, Acik.acik);
+    expect(sahne.durum(tr(12, 18, 1, 30))!.acik, Acik.girisBitti);
+  });
+
+  test('yaz saati bilinmiyorsa yazın açılışı yazılmaz', () {
+    final yer = CalismaSaatleri(
+      kis: herGun([Aralik.saat('09:00', '17:00')]),
+      yazBilinmiyor: true,
+      kaynak: 'deneme',
+      dogrulandi: '29 Aralık 2026',
+    );
+    // 31 Mart akşamı kapalı; ertesi gün 1 Nisan, yaz.
+    final d = yer.durum(tr(3, 31, 20))!;
+    expect(d.acik, Acik.kapali);
+    expect(d.saat, isNull);
+  });
+
   test('her zaman açık yer', () {
     const meydan = CalismaSaatleri.herZamanAcik(
       kaynak: 'deneme',

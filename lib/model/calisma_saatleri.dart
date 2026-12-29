@@ -11,7 +11,13 @@ class Aralik {
       kapanis = _dk(kapanis) <= _dk(acilis)
           ? _dk(kapanis) + 24 * 60
           : _dk(kapanis),
-      sonGiris = sonGiris == null ? null : _dk(sonGiris);
+      // Gece yarısını aşan aralıkta son giriş de ertesi güne düşebilir
+      // (18:00-02:00, son giriş 01:00).
+      sonGiris = sonGiris == null
+          ? null
+          : (_dk(sonGiris) < _dk(acilis)
+                ? _dk(sonGiris) + 24 * 60
+                : _dk(sonGiris));
 
   final int acilis;
   final int kapanis;
@@ -127,6 +133,11 @@ class CalismaSaatleri {
     }
     for (var i = 1; i <= 7; i++) {
       final g = t.add(Duration(days: i));
+      // Yaz saati bilinmiyorsa yaz ayına düşen günün açılışı da bilinmez;
+      // kış saati yazılmaz.
+      if (yazBilinmiyor && yaz == null && _yazMi(g)) {
+        return const SaatDurumu(Acik.kapali);
+      }
       final ilk = _hafta(g)[g.weekday];
       if (ilk != null && ilk.isNotEmpty) {
         return SaatDurumu(

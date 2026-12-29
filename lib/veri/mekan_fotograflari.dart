@@ -1284,7 +1284,7 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Architecvs',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w1395835665': MekanFotografi(
+  'osm-w530624260': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ayse-hafsa-valide-sultan-turbesi.jpg/960px-Ayse-hafsa-valide-sultan-turbesi.jpg',
     dosya: 'Ayse-hafsa-valide-sultan-turbesi.jpg',
     yazar: 'Cengizhankilicoglu',

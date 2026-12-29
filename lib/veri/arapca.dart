@@ -1329,8 +1329,7 @@ const Map<String, String> arapcaOzetler = {
       'مسجد كبير بمئذنتين شمال حديقة أتاتورك.',
   'A historic library next to an 18th-century masjid.':
       'مكتبة تاريخية بجانب مسجد صغير من القرن الثامن عشر.',
-  'A tower dating from 1348. Architect: Köksal Anadol.':
-      'برج يعود إلى عام 1348. المعماري: Köksal Anadol.',
+  'A tower dating from 1348.': 'برج يعود إلى عام 1348.',
   'The Valide Sultan Mosque in Eminönü, begun in 1597.':
       'مسجد السلطانة الوالدة في أمينونو، بدأ بناؤه عام 1597.',
   'A aqueduct dating from 1564. Architect: Mimar Sinan.':
