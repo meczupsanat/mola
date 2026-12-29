@@ -229,4 +229,35 @@ void main() {
     await s.verilerimiSil();
     expect(s.girisli, isFalse);
   });
+
+  test('aynı anda gelen 401lerde oturum bir kez yenilenir, silinmez', () async {
+    var yenileme = 0;
+    final depo = BellekOturumDeposu();
+    final s = Sunucu(
+      ayar: ayar,
+      depo: depo,
+      istemci: MockClient((r) async {
+        if (r.url.path == '/auth/v1/signup') {
+          return http.Response(jsonEncode(oturumCevabi('e1')), 200);
+        }
+        if (r.url.path == '/auth/v1/token') {
+          yenileme++;
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          // İkinci bir yenileme eski anahtarla gelirse sunucu reddederdi.
+          if (yenileme > 1) return http.Response('{}', 400);
+          return http.Response(jsonEncode(oturumCevabi('e2')), 200);
+        }
+        if (r.headers['Authorization'] == 'Bearer e1') {
+          return http.Response('{}', 401);
+        }
+        return http.Response('7', 200);
+      }),
+    );
+    expect(await s.hazirla(), isTrue);
+    final sonuc = await Future.wait([s.toplam(), s.toplam()]);
+    expect(sonuc, [7, 7]);
+    expect(yenileme, 1);
+    expect(s.oturum!.erisim, 'e2');
+    expect(depo.veri, contains('e2'));
+  });
 }

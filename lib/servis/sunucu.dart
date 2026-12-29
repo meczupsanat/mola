@@ -221,7 +221,19 @@ class Sunucu {
     return jsonDecode(utf8.decode(c.bodyBytes)) as Map<String, dynamic>;
   }
 
-  Future<void> _yenile() async {
+  /// Süren yenileme: aynı anda gelen istekler aynı yenilemeyi bekler;
+  /// ikinci bir yenileme eski anahtarla gidip oturumu silmez.
+  Future<void>? _yenileniyor;
+
+  Future<void> _yenile() {
+    final s = _yenileniyor;
+    if (s != null) return s;
+    final f = _yenileBir().whenComplete(() => _yenileniyor = null);
+    _yenileniyor = f;
+    return f;
+  }
+
+  Future<void> _yenileBir() async {
     final o = _oturum;
     if (o == null) return;
     try {
@@ -231,8 +243,8 @@ class Sunucu {
       await _oturumAc(j);
     } on SunucuHatasi catch (h) {
       // Yenileme anahtarı geçersizse oturum biter; sonra yeni misafir
-      // hesap kurulur.
-      if (h.durum >= 400 && h.durum < 500) {
+      // hesap kurulur. Bu arada oturum değiştiyse dokunulmaz.
+      if (h.durum >= 400 && h.durum < 500 && identical(_oturum, o)) {
         _oturum = null;
         await _depo.yaz(null);
       }
