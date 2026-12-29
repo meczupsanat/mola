@@ -67,7 +67,7 @@ class _OneriKutusuEkraniState extends State<OneriKutusuEkrani> {
     try {
       await widget.sunucu.oneriKutusuOyla(o.id, yeni);
     } catch (_) {
-      _soyle(dil('Oy gönderilemedi.', 'Could not send the vote.'));
+      _soyle(ceviri.oyGonderilemedi);
       await _yukle();
     }
   }
@@ -82,27 +82,16 @@ class _OneriKutusuEkraniState extends State<OneriKutusuEkrani> {
     if (sonuc == null) return;
     try {
       await widget.sunucu.oneriYaz(sonuc.$1, sonuc.$2);
-      _soyle(
-        dil(
-          'Önerin 30 günlük oylamaya açıldı.',
-          'Your suggestion is open for a 30-day vote.',
-        ),
-      );
+      _soyle(ceviri.onerin30GunlukOylamayaAcildi);
       await _yukle();
     } catch (e) {
       final m = e is SunucuHatasi ? e.mesaj : '';
       _soyle(
         m.contains('uygunsuz')
-            ? dil(
-                'Öneride uygunsuz bir söz var.',
-                'The suggestion has an inappropriate word.',
-              )
+            ? ceviri.onerideUygunsuzBirSozVar
             : m.contains('sınır')
-            ? dil(
-                '30 günde en çok 3 öneri açabilirsin.',
-                'You can open at most 3 suggestions in 30 days.',
-              )
-            : dil('Öneri gönderilemedi.', 'The suggestion could not be sent.'),
+            ? ceviri.m30GundeEnCok3Oneri
+            : ceviri.oneriGonderilemedi,
       );
     }
   }
@@ -121,12 +110,12 @@ class _OneriKutusuEkraniState extends State<OneriKutusuEkrani> {
         if (!o.oylamada) o,
     ];
     return DesenliSayfa(
-      appBar: AppBar(title: Text(dil('Öneri kutusu', 'Suggestion box'))),
+      appBar: AppBar(title: Text(ceviri.oneriKutusu)),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('oneri-yaz'),
         onPressed: _yaz,
         icon: const Icon(Icons.lightbulb_outline),
-        label: Text(dil('Öner', 'Suggest')),
+        label: Text(ceviri.oner),
       ),
       body: RefreshIndicator(
         onRefresh: _yukle,
@@ -139,38 +128,25 @@ class _OneriKutusuEkraniState extends State<OneriKutusuEkrani> {
           ),
           children: [
             Text(
-              dil(
-                'MOLA ile ilgili ne istersen öner. Önerin 30 gün oylanır; oy verenlerin üçte ikisi "evet" der ve yeterli oy gelirse MOLA ekibi değerlendirir.',
-                'Suggest anything about MOLA. Your suggestion is voted on for 30 days; if two thirds of voters say yes and enough people vote, the MOLA team reviews it.',
-              ),
+              ceviri.molaIleIlgiliNeIstersenOner,
               style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
             ),
             const SizedBox(height: 16),
             if (_hata)
-              Text(
-                dil(
-                  'Öneriler yüklenemedi. İnternet gelince aşağı çekip yenile.',
-                  'Suggestions could not load. Pull down to refresh when online.',
-                ),
-              )
+              Text(ceviri.onerilerYuklenemediInternetGelinceAsagiCekip)
             else if (l == null)
               const Center(child: CircularProgressIndicator())
             else if (l.isEmpty)
-              Text(
-                dil(
-                  'Henüz öneri yok. İlk öneriyi sen yap.',
-                  'No suggestions yet. Make the first one.',
-                ),
-              ),
+              Text(ceviri.henuzOneriYokIlkOneriyiSen),
             if (oylamada.isNotEmpty) ...[
-              Text(dil('Oylamada', 'Voting'), style: yazi.titleMedium),
+              Text(ceviri.oylamada, style: yazi.titleMedium),
               const SizedBox(height: 8),
               for (final o in oylamada)
                 _OneriKarti(oneri: o, simdi: simdi, oyla: (d) => _oyla(o, d)),
             ],
             if (biten.isNotEmpty) ...[
               const SizedBox(height: 12),
-              Text(dil('Sonuçlananlar', 'Decided'), style: yazi.titleMedium),
+              Text(ceviri.sonuclananlar, style: yazi.titleMedium),
               const SizedBox(height: 8),
               for (final o in biten) _OneriKarti(oneri: o, simdi: simdi),
             ],
@@ -216,19 +192,13 @@ class _OneriKarti extends StatelessWidget {
             ),
             if (o.kararNotu case final n?) ...[
               const SizedBox(height: 4),
-              Text(
-                dil('MOLA ekibi: $n', 'MOLA team: $n'),
-                style: yazi.bodySmall,
-              ),
+              Text(ceviri.molaEkibi0(n), style: yazi.bodySmall),
             ],
             if (oyla != null) ...[
               const SizedBox(height: 8),
               if (o.benim)
                 Text(
-                  dil(
-                    'Senin önerin · ${o.evet} evet, ${o.hayir} hayır',
-                    'Your suggestion · ${o.evet} yes, ${o.hayir} no',
-                  ),
+                  ceviri.seninOnerin0Evet1Hayir(o.evet, o.hayir),
                   style: yazi.bodySmall,
                 )
               else
@@ -237,13 +207,13 @@ class _OneriKarti extends StatelessWidget {
                   children: [
                     ChoiceChip(
                       key: ValueKey('oneri-evet-${o.id}'),
-                      label: Text(dil('Evet · ${o.evet}', 'Yes · ${o.evet}')),
+                      label: Text(ceviri.evet0(o.evet)),
                       selected: o.oyum == 1,
                       onSelected: (_) => oyla!(1),
                     ),
                     ChoiceChip(
                       key: ValueKey('oneri-hayir-${o.id}'),
-                      label: Text(dil('Hayır · ${o.hayir}', 'No · ${o.hayir}')),
+                      label: Text(ceviri.hayir0(o.hayir)),
                       selected: o.oyum == -1,
                       onSelected: (_) => oyla!(-1),
                     ),
@@ -294,25 +264,20 @@ class _OneriYazPaneliState extends State<_OneriYazPaneli> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            dil('Ne önerirsin?', 'What do you suggest?'),
-            style: yazi.titleMedium,
-          ),
+          Text(ceviri.neOnerirsin, style: yazi.titleMedium),
           const SizedBox(height: 10),
           TextField(
             key: const ValueKey('oneri-baslik'),
             controller: _baslik,
             maxLength: 80,
             textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: dil('Kısaca önerin', 'Your suggestion in short'),
-            ),
+            decoration: InputDecoration(labelText: ceviri.kisacaOnerin),
             onChanged: (v) =>
                 setState(() => _benzer = benzerOneriler(v, widget.liste)),
           ),
           if (_benzer.isNotEmpty) ...[
             Text(
-              dil('Bunu mu demek istedin?', 'Did you mean one of these?'),
+              ceviri.bunuMuDemekIstedin,
               style: yazi.bodySmall?.copyWith(color: MolaRenk.altin),
             ),
             for (final o in _benzer)
@@ -327,7 +292,7 @@ class _OneriYazPaneliState extends State<_OneriYazPaneli> {
                           widget.oyVer(o);
                           Navigator.of(context).pop();
                         },
-                        child: Text(dil('Evet de', 'Vote yes')),
+                        child: Text(ceviri.evetDe),
                       )
                     : Text(dil(o.durumAdi.$1, o.durumAdi.$2)),
               ),
@@ -340,10 +305,7 @@ class _OneriYazPaneliState extends State<_OneriYazPaneli> {
             minLines: 2,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
-              labelText: dil(
-                'Biraz anlat (isteğe bağlı)',
-                'Tell a bit more (optional)',
-              ),
+              labelText: ceviri.birazAnlatIstegeBagli,
             ),
           ),
           const SizedBox(height: 8),
@@ -356,7 +318,7 @@ class _OneriYazPaneliState extends State<_OneriYazPaneli> {
                         Navigator.of(context)
                             .pop((_baslik.text.trim(), _aciklama.text.trim()))
                   : null,
-              child: Text(dil('Oylamaya aç', 'Open for voting')),
+              child: Text(ceviri.oylamayaAc),
             ),
           ),
         ],

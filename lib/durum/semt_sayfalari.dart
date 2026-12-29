@@ -27,14 +27,11 @@ class SemtSayfasi {
   int get toplam => gezilen.length + gezilmeyen.length;
   bool get tamam => gezilmeyen.isEmpty;
 
-  String get baslik => ad ?? dil('Diğer yerler', 'Other places');
+  String get baslik => ad ?? ceviri.digerYerler;
 
   String get sayi => tamam
-      ? dil('$toplam yerin hepsi tamam', 'All $toplam places done')
-      : dil(
-          '$toplam yerin ${gezilen.length} tanesi',
-          '${gezilen.length} of $toplam places',
-        );
+      ? ceviri.m0YerinHepsiTamam(toplam)
+      : ceviri.m0Yerin1Tanesi(toplam, gezilen.length);
 }
 
 /// "Balat Mahallesi" gibi adları "Balat" olarak gösterir.

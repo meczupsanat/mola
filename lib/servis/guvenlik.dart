@@ -21,19 +21,9 @@ String rotaMesaji({
 }) {
   final saat = '${_iki(varis.hour)}:${_iki(varis.minute)}';
   return [
-    dil(
-      'MOLA ile $hedefAd yerine gidiyorum. Tahmini varışım $saat.',
-      'I am heading to $hedefAd with MOLA. I expect to arrive at $saat.',
-    ),
-    if (konum != null)
-      dil(
-        'Şu an buradayım: ${_harita(konum)}',
-        'I am here now: ${_harita(konum)}',
-      ),
-    dil(
-      'Gideceğim yer: ${_harita(hedef)}',
-      'Where I am going: ${_harita(hedef)}',
-    ),
+    ceviri.molaIle0YerineGidiyorumTahmini(hedefAd, saat),
+    if (konum != null) ceviri.suAnBuradayim0(_harita(konum)),
+    ceviri.gidecegimYer0(_harita(hedef)),
   ].join('\n');
 }
 
@@ -57,22 +47,13 @@ class AydinlatmaOzeti {
   String get yazi {
     final yuzde = (aydinlik * 100).round();
     if (cogunluklaAydinlik) {
-      return dil(
-        'Yolun çoğu aydınlatılmış sokaklardan geçiyor (%$yuzde)',
-        'Most of the way is on lit streets ($yuzde%)',
-      );
+      return ceviri.yolunCoguAydinlatilmisSokaklardanGeciyor0(yuzde);
     }
     if (aydinlatmasiz >= 0.2) {
       final y = (aydinlatmasiz * 100).round();
-      return dil(
-        'Yolun %$y kadarı aydınlatmasız olarak kayıtlı',
-        'About $y% of the way is recorded as unlit',
-      );
+      return ceviri.yolun0KadariAydinlatmasizOlarakKayitli(y);
     }
-    return dil(
-      'Yolun bir kısmında aydınlatma bilinmiyor; aydınlık kısım %$yuzde',
-      'Lighting is unknown on part of the way; $yuzde% is lit',
-    );
+    return ceviri.yolunBirKismindaAydinlatmaBilinmiyorAydinlik(yuzde);
   }
 }
 

@@ -59,23 +59,15 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
         enlem: k.latitude,
         boylam: k.longitude,
       );
-      _bildir(
-        dil(
-          'Teşekkürler. 3 gezgin "Burayı biliyorum" deyince incelemeye gider.',
-          'Thanks. Once 3 travellers confirm it, it goes for review.',
-        ),
-      );
+      _bildir(ceviri.tesekkurler3GezginBurayiBiliyorumDeyince);
       _yenile();
     } on SunucuHatasi catch (h) {
       _bildir(
         h.mesaj.contains('Uygunsuz')
-            ? dil(
-                'Metinde uygunsuz bir söz var.',
-                'The text has an inappropriate word.',
-              )
+            ? ceviri.metindeUygunsuzBirSozVar
             : h.mesaj.contains('sınır')
             ? dil('Bugün için sınır doldu.', "Today's limit is reached.")
-            : dil('Gönderilemedi.', 'Could not send.'),
+            : ceviri.gonderilemedi,
       );
     }
   }
@@ -85,16 +77,16 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
       await widget.sunucu.yerelYerDogrula(y.id);
       _yenile();
     } on Object {
-      _bildir(dil('Kaydedilemedi.', 'Could not save.'));
+      _bildir(ceviri.kaydedilemedi);
     }
   }
 
   Future<void> _sikayet(YerelYer y) async {
     try {
       await widget.sunucu.yerelYerSikayet(y.id);
-      _bildir(dil('Bildirimin alındı.', 'Thanks, we got your report.'));
+      _bildir(ceviri.bildiriminAlindi);
     } on Object {
-      _bildir(dil('Gönderilemedi.', 'Could not send.'));
+      _bildir(ceviri.gonderilemedi);
     }
   }
 
@@ -110,10 +102,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              dil('Yerel anlatımlar', 'Local accounts'),
-              style: yazi.titleMedium,
-            ),
+            Text(ceviri.yerelAnlatimlar, style: yazi.titleMedium),
             const SizedBox(height: 4),
             Text(
               dil(
@@ -136,7 +125,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
                 }
                 if (l.isEmpty) {
                   return Text(
-                    dil('Henüz anlatılan bir yer yok.', 'No places yet.'),
+                    ceviri.henuzAnlatilanBirYerYok,
                     style: yazi.bodyMedium,
                   );
                 }
@@ -158,18 +147,13 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
               key: const ValueKey('yerel-anlat'),
               onPressed: burada ? _anlat : null,
               icon: const Icon(Icons.record_voice_over_outlined),
-              label: Text(
-                dil('Bulunduğun yeri anlat', 'Describe where you are'),
-              ),
+              label: Text(ceviri.bulundugunYeriAnlat),
             ),
             if (!burada)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  dil(
-                    'Bir yeri anlatmak için o yerde olman gerekiyor.',
-                    'You need to be at the place to describe it.',
-                  ),
+                  ceviri.birYeriAnlatmakIcinOYerde,
                   style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
                 ),
               ),
@@ -198,11 +182,8 @@ class _YerelYerSatiri extends StatelessWidget {
     final durum = yer.onaylandi
         ? null
         : yer.durum == 'onay'
-        ? dil('İnceleniyor', 'Under review')
-        : dil(
-            'Doğrulama: ${yer.dogrulama}/${YerelYer.gerekenDogrulama}',
-            'Confirmations: ${yer.dogrulama}/${YerelYer.gerekenDogrulama}',
-          );
+        ? ceviri.inceleniyor
+        : ceviri.dogrulama01(yer.dogrulama, YerelYer.gerekenDogrulama);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
@@ -225,11 +206,11 @@ class _YerelYerSatiri extends StatelessWidget {
               if (yer.dogrulanabilir)
                 TextButton(
                   onPressed: dogrula,
-                  child: Text(dil('Burayı biliyorum', 'I know this place')),
+                  child: Text(ceviri.burayiBiliyorum),
                 ),
               if (yer.dogruladim)
                 Text(
-                  dil('Doğruladın', 'You confirmed'),
+                  ceviri.dogruladin,
                   style: yazi.labelSmall?.copyWith(
                     color: MolaRenk.metinIkincil,
                   ),
@@ -239,7 +220,7 @@ class _YerelYerSatiri extends StatelessWidget {
                 TextButton(
                   onPressed: sikayet,
                   child: Text(
-                    dil('Şikâyet et', 'Report'),
+                    ceviri.sikayetEt,
                     style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
@@ -275,7 +256,7 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(dil('Bulunduğun yeri anlat', 'Describe where you are')),
+      title: Text(ceviri.bulundugunYeriAnlat),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -285,9 +266,7 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
               controller: _ad,
               maxLength: 80,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: dil('Yerin adı', 'Name of the place'),
-              ),
+              decoration: InputDecoration(labelText: ceviri.yerinAdi),
             ),
             TextField(
               key: const ValueKey('yerel-anlatim'),
@@ -297,11 +276,8 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
               maxLines: 8,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                labelText: dil('Ne anlatılır?', 'What do people tell?'),
-                helperText: dil(
-                  'Konum şu anki yerinden alınır.',
-                  'Your current location is used.',
-                ),
+                labelText: ceviri.neAnlatilir,
+                helperText: ceviri.konumSuAnkiYerindenAlinir,
               ),
             ),
           ],
@@ -310,7 +286,7 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(dil('Vazgeç', 'Cancel')),
+          child: Text(ceviri.vazgec),
         ),
         FilledButton(
           onPressed: _tamam
@@ -319,7 +295,7 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
                   _anlatim.text.trim(),
                 ))
               : null,
-          child: Text(dil('Gönder', 'Send')),
+          child: Text(ceviri.gonder),
         ),
       ],
     );

@@ -133,10 +133,7 @@ class YolTarifi {
     if (kalan <= uzakDuyuru &&
         kalan > yakinDuyuru * 2 &&
         _soylenenler.add('$_sira-uzak')) {
-      return dil(
-        '${_yuvarla(kalan)} metre sonra ${_kucukHarf(a.komut)}',
-        'In ${_yuvarla(kalan)} metres, ${_kucukHarf(a.komut)}',
-      );
+      return ceviri.m0MetreSonra1(_yuvarla(kalan), _kucukHarf(a.komut));
     }
     return null;
   }

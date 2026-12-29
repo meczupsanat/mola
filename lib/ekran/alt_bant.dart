@@ -176,8 +176,8 @@ class AltBant extends StatelessWidget {
                     renk: MolaRenk.altin,
                     rozet: rotamSayisi,
                     yazi: rotamSayisi > 0
-                        ? dil('Rotam · $rotamSayisi', 'My route · $rotamSayisi')
-                        : dil('Rotam', 'My route'),
+                        ? ceviri.rotam0(rotamSayisi)
+                        : ceviri.rotam,
                     onTap: rotamAc,
                   ),
                 ),
@@ -190,11 +190,8 @@ class AltBant extends StatelessWidget {
                       anahtar: const ValueKey('bant-listelerim'),
                       ikon: Icons.favorite_border,
                       renk: MolaRenk.mercan,
-                      yazi: dil('Listelerim', 'My lists'),
-                      ipucu: dil(
-                        'Listelerim: Sevdiklerim ve Gideceklerim',
-                        'My lists: favourites and to-go',
-                      ),
+                      yazi: ceviri.listelerim,
+                      ipucu: ceviri.listelerimSevdiklerimVeGideceklerim,
                       onTap: ac,
                     ),
                   ),
@@ -208,7 +205,7 @@ class AltBant extends StatelessWidget {
                       anahtar: const ValueKey('bant-defter'),
                       ikon: Icons.menu_book_outlined,
                       renk: MolaRenk.bakir,
-                      yazi: dil('Şehir defterim', 'My city notebook'),
+                      yazi: ceviri.sehirDefterim,
                       onTap: ac,
                     ),
                   ),
@@ -220,7 +217,7 @@ class AltBant extends StatelessWidget {
                     anahtar: const ValueKey('bant-konum'),
                     ikon: konumIkonu,
                     renk: konumVurgulu ? MolaRenk.altin : MolaRenk.zumrut,
-                    yazi: dil('Konumum', 'My location'),
+                    yazi: ceviri.konumum,
                     ipucu: konumIpucu,
                     onTap: konumAc,
                   ),

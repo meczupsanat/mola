@@ -25,10 +25,8 @@ class YuruyusHatirlatici {
     return z.isAfter(simdi) ? z : null;
   }
 
-  static String govdesi(BirlikteYuruyus y) => dil(
-    '1 saat sonra ${y.mekanAdi} önünde buluşuyorsunuz.',
-    'You meet at ${y.mekanAdi} in 1 hour.',
-  );
+  static String govdesi(BirlikteYuruyus y) =>
+      ceviri.m1SaatSonra0OnundeBulusuyorsunuz(y.mekanAdi);
 
   /// Listedeki yürüyüşlerle hatırlatmaları eşitler: katıldıkların ve
   /// açtıkların kurulur, ötekiler kaldırılır.
@@ -45,7 +43,7 @@ class YuruyusHatirlatici {
     try {
       await _eklenti.zonedSchedule(
         id: numara(y.id),
-        title: dil('Birlikte yürüyüş', 'Walk together'),
+        title: ceviri.birlikteYuruyus,
         body: govdesi(y),
         scheduledDate: tz.TZDateTime.from(z.toUtc(), tz.UTC),
         notificationDetails: const NotificationDetails(

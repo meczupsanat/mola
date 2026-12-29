@@ -184,26 +184,15 @@ class SaatDurumu {
 
   String get yazi => switch (acik) {
     Acik.acik =>
-      saat == null
-          ? dil('Şu an açık', 'Open now')
-          : dil(
-              'Şu an açık · kapanış ${_s(saat!)}',
-              'Open now · closes at ${_s(saat!)}',
-            ),
+      saat == null ? ceviri.suAnAcik : ceviri.suAnAcikKapanis0(_s(saat!)),
     Acik.kapanmakUzere =>
       sonGiris != null
-          ? dil(
-              'Son giriş ${_s(sonGiris!)}, $kalanDk dk kaldı',
-              'Last entry ${_s(sonGiris!)}, $kalanDk min left',
-            )
-          : dil('$kalanDk dk sonra kapanıyor', 'Closes in $kalanDk min'),
-    Acik.girisBitti => dil(
-      'Girişler bitti · kapanış ${_s(saat!)}',
-      'No more entry · closes at ${_s(saat!)}',
-    ),
+          ? ceviri.sonGiris01DkKaldi(_s(sonGiris!), '$kalanDk')
+          : ceviri.m0DkSonraKapaniyor('$kalanDk'),
+    Acik.girisBitti => ceviri.girislerBittiKapanis0(_s(saat!)),
     Acik.kapali =>
       saat == null
-          ? dil('Şu an kapalı', 'Closed now')
+          ? ceviri.suAnKapali
           : dil(
               'Şu an kapalı · açılış ${_ne()} ${_s(saat!)}',
               'Closed now · opens ${_neEn()} at ${_s(saat!)}',

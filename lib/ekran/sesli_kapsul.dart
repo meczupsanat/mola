@@ -143,7 +143,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                       children: [
                         IconButton(
                           key: const ValueKey('geri-10'),
-                          tooltip: dil('10 saniye geri', 'Back 10 seconds'),
+                          tooltip: ceviri.m10SaniyeGeri,
                           iconSize: 36,
                           onPressed: _ses.ileriGeriVar
                               ? () => _ses.atla(const Duration(seconds: -10))
@@ -154,10 +154,10 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                         IconButton.filled(
                           key: const ValueKey('oynat'),
                           tooltip: _ses.durum == SesDurumu.hata
-                              ? dil('Yeniden dene', 'Try again')
+                              ? ceviri.yenidenDene
                               : caliyor
-                              ? dil('Durdur', 'Stop')
-                              : dil('Dinle', 'Listen'),
+                              ? ceviri.durdur
+                              : ceviri.dinle,
                           iconSize: 48,
                           onPressed: _ses.durum == SesDurumu.hata
                               ? _ses.yenidenDene
@@ -173,7 +173,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                         const SizedBox(width: 16),
                         IconButton(
                           key: const ValueKey('ileri-10'),
-                          tooltip: dil('10 saniye ileri', 'Forward 10 seconds'),
+                          tooltip: ceviri.m10SaniyeIleri,
                           iconSize: 36,
                           onPressed: _ses.ileriGeriVar
                               ? () => _ses.atla(const Duration(seconds: 10))
@@ -185,11 +185,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                     const SizedBox(height: 4),
                     Text(
                       _ses.durum == SesDurumu.hata
-                          ? dil(
-                              'Ses açılamadı. İnternet bağlantını kontrol edip '
-                                  'yeniden dene.',
-                              'Audio could not be played. Check your internet connection and try again.',
-                            )
+                          ? ceviri.sesAcilamadiInternetBaglantiniKontrolEdip
                           : _ses.kaynakYazisi,
                       key: const ValueKey('ses-kaynagi'),
                       textAlign: TextAlign.center,
@@ -220,14 +216,8 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                             ),
                             label: Text(
                               acik
-                                  ? dil(
-                                      'Arkada müzik açık',
-                                      'Background music on',
-                                    )
-                                  : dil(
-                                      'Arkada müzik kapalı',
-                                      'Background music off',
-                                    ),
+                                  ? ceviri.arkadaMuzikAcik
+                                  : ceviri.arkadaMuzikKapali,
                             ),
                           ),
                         ),
@@ -253,10 +243,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                             borderRadius: BorderRadius.circular(6),
                             onTap: () => _ses.cumledenBasla(i),
                             child: Semantics(
-                              hint: dil(
-                                'Bu cümleden dinlemek için dokun',
-                                'Tap to listen from this sentence',
-                              ),
+                              hint: ceviri.buCumledenDinlemekIcinDokun,
                               child: Text(_ses.parcalar[i]),
                             ),
                           ),

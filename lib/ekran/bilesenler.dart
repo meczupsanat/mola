@@ -394,13 +394,10 @@ class PuanRozeti extends StatelessWidget {
         color: MolaRenk.altin.withValues(alpha: 0.12),
       ),
       child: Semantics(
-        label: dil(
-          'MOLA kültür puanı 10 üzerinden $puan',
-          'MOLA culture score $puan out of 10',
-        ),
+        label: ceviri.molaKulturPuani10Uzerinden0(puan),
         excludeSemantics: true,
         child: AltinYazi(
-          dil('MOLA $puan/10', 'MOLA $puan/10'),
+          ceviri.mola010(puan),
           stil: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 13,
@@ -578,7 +575,7 @@ class KapaliUyarisi extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  dil('Şu an ziyarete kapalı', 'Closed to visitors right now'),
+                  ceviri.suAnZiyareteKapali,
                   style: yazi.titleSmall?.copyWith(
                     color: MolaRenk.mercan,
                     fontWeight: FontWeight.w700,
@@ -586,7 +583,7 @@ class KapaliUyarisi extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  neden ?? dil('Nedeni bilinmiyor.', 'Reason unknown.'),
+                  neden ?? ceviri.nedeniBilinmiyor,
                   style: yazi.bodyMedium?.copyWith(color: MolaRenk.metin),
                 ),
               ],

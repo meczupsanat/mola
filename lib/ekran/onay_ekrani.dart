@@ -18,25 +18,23 @@ Future<bool> yoneticiKoduAc(BuildContext context, Sunucu sunucu) async {
   final kod = await showDialog<String>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(dil('Yönetici kodu', 'Admin code')),
+      title: Text(ceviri.yoneticiKodu),
       content: TextField(
         key: const ValueKey('yonetici-kodu-alani'),
         controller: alan,
         obscureText: true,
         autocorrect: false,
         enableSuggestions: false,
-        decoration: InputDecoration(
-          hintText: dil('Kodu yaz', 'Enter the code'),
-        ),
+        decoration: InputDecoration(hintText: ceviri.koduYaz),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(c),
-          child: Text(dil('Vazgeç', 'Cancel')),
+          child: Text(ceviri.vazgec),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(c, alan.text),
-          child: Text(dil('Gönder', 'Submit')),
+          child: Text(ceviri.gonder2),
         ),
       ],
     ),
@@ -47,16 +45,11 @@ Future<bool> yoneticiKoduAc(BuildContext context, Sunucu sunucu) async {
   var oldu = false;
   try {
     oldu = await sunucu.yoneticiOl(kod);
-    mesaj = oldu
-        ? dil('Bu telefon artık yönetici.', 'This phone is now an admin.')
-        : dil('Kod yanlış.', 'Wrong code.');
+    mesaj = oldu ? ceviri.buTelefonArtikYonetici : ceviri.kodYanlis;
   } on SunucuHatasi catch (h) {
     mesaj = h.mesaj.contains('Çok fazla deneme')
-        ? dil(
-            'Çok fazla deneme oldu; bir saat sonra yeniden dene.',
-            'Too many tries; try again in an hour.',
-          )
-        : dil('Sunucuya ulaşılamadı.', 'Could not reach the server.');
+        ? ceviri.cokFazlaDenemeOlduBirSaat
+        : ceviri.sunucuyaUlasilamadi;
   }
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(mesaj)));
@@ -109,20 +102,17 @@ class _OnayEkraniState extends State<OnayEkrani> {
           controller: not,
           maxLength: 300,
           decoration: InputDecoration(
-            labelText: dil(
-              'Kullanıcılara not (isteğe bağlı)',
-              'Note to users (optional)',
-            ),
+            labelText: ceviri.kullanicilaraNotIstegeBagli,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text(dil('Vazgeç', 'Cancel')),
+            child: Text(ceviri.vazgec),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: Text(dil('Kaydet', 'Save')),
+            child: Text(ceviri.kaydet),
           ),
         ],
       ),
@@ -139,12 +129,12 @@ class _OnayEkraniState extends State<OnayEkrani> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(dil('Onay bekleyenler', 'Awaiting approval'))),
+      appBar: AppBar(title: Text(ceviri.onayBekleyenler)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            dil('Fotoğraflar', 'Photos'),
+            ceviri.fotograflar,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
@@ -155,15 +145,11 @@ class _OnayEkraniState extends State<OnayEkrani> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (s.hasError) {
-                return Text(
-                  dil('Liste alınamadı.', 'Could not load the list.'),
-                );
+                return Text(ceviri.listeAlinamadi);
               }
               final l = s.data ?? const [];
               if (l.isEmpty) {
-                return Text(
-                  dil('Onay bekleyen fotoğraf yok.', 'No photos waiting.'),
-                );
+                return Text(ceviri.onayBekleyenFotografYok);
               }
               return Column(
                 children: [
@@ -179,10 +165,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
             },
           ),
           const SizedBox(height: 24),
-          Text(
-            dil('Sesler', 'Recordings'),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text(ceviri.sesler, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           FutureBuilder<List<OnayBekleyenSes>>(
             future: _sesler,
@@ -191,15 +174,11 @@ class _OnayEkraniState extends State<OnayEkrani> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (s.hasError) {
-                return Text(
-                  dil('Liste alınamadı.', 'Could not load the list.'),
-                );
+                return Text(ceviri.listeAlinamadi);
               }
               final l = s.data ?? const [];
               if (l.isEmpty) {
-                return Text(
-                  dil('Onay bekleyen ses yok.', 'No recordings waiting.'),
-                );
+                return Text(ceviri.onayBekleyenSesYok);
               }
               return Column(
                 children: [
@@ -215,10 +194,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
             },
           ),
           const SizedBox(height: 24),
-          Text(
-            dil('Şarkılar', 'Songs'),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text(ceviri.sarkilar, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           FutureBuilder<List<SehirSarkisi>>(
             future: _sarkilar,
@@ -227,15 +203,11 @@ class _OnayEkraniState extends State<OnayEkrani> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (s.hasError) {
-                return Text(
-                  dil('Liste alınamadı.', 'Could not load the list.'),
-                );
+                return Text(ceviri.listeAlinamadi);
               }
               final l = s.data ?? const [];
               if (l.isEmpty) {
-                return Text(
-                  dil('Onay bekleyen şarkı yok.', 'No songs waiting.'),
-                );
+                return Text(ceviri.onayBekleyenSarkiYok);
               }
               return Column(
                 children: [
@@ -252,7 +224,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
           ),
           const SizedBox(height: 24),
           Text(
-            dil('Geçen öneriler', 'Passed suggestions'),
+            ceviri.gecenOneriler,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
@@ -264,12 +236,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
               }
               final l = s.data ?? const <Oneri>[];
               if (s.hasError || l.isEmpty) {
-                return Text(
-                  dil(
-                    'Karar bekleyen öneri yok.',
-                    'No suggestions waiting for a decision.',
-                  ),
-                );
+                return Text(ceviri.kararBekleyenOneriYok);
               }
               return Column(
                 children: [
@@ -287,21 +254,19 @@ class _OnayEkraniState extends State<OnayEkrani> {
                         itemBuilder: (_) => [
                           PopupMenuItem(
                             value: 'yapiliyor',
-                            child: Text(dil('Yapılıyor', 'In progress')),
+                            child: Text(ceviri.yapiliyor),
                           ),
                           PopupMenuItem(
                             value: 'yapildi',
-                            child: Text(dil('Yapıldı', 'Done')),
+                            child: Text(ceviri.yapildi),
                           ),
                           PopupMenuItem(
                             value: 'yapilmayacak',
-                            child: Text(
-                              dil('Yapılmayacak', 'Will not be done'),
-                            ),
+                            child: Text(ceviri.yapilmayacak),
                           ),
                           PopupMenuItem(
                             value: 'gizli',
-                            child: Text(dil('Gizle', 'Hide')),
+                            child: Text(ceviri.gizle),
                           ),
                         ],
                       ),
@@ -312,7 +277,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
           ),
           const SizedBox(height: 24),
           Text(
-            dil('Yerel anlatım yerleri', 'Local-account places'),
+            ceviri.yerelAnlatimYerleri,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
@@ -323,15 +288,11 @@ class _OnayEkraniState extends State<OnayEkrani> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (s.hasError) {
-                return Text(
-                  dil('Liste alınamadı.', 'Could not load the list.'),
-                );
+                return Text(ceviri.listeAlinamadi);
               }
               final l = s.data ?? const [];
               if (l.isEmpty) {
-                return Text(
-                  dil('Onay bekleyen yer yok.', 'No places waiting.'),
-                );
+                return Text(ceviri.onayBekleyenYerYok);
               }
               return Column(
                 children: [
@@ -390,9 +351,8 @@ class _YerelYerKartiState extends State<_YerelYerKarti> {
     } on Object {
       if (mounted) {
         setState(() => _gonderiliyor = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(dil('Kaydedilemedi.', 'Could not save.'))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(ceviri.kaydedilemedi)));
       }
     }
   }
@@ -439,7 +399,7 @@ class _YerelYerKartiState extends State<_YerelYerKarti> {
                 children: [
                   OutlinedButton(
                     onPressed: _gonderiliyor ? null : () => _karar(false),
-                    child: Text(dil('Reddet', 'Reject')),
+                    child: Text(ceviri.reddet),
                   ),
                   const SizedBox(width: 12),
                   FilledButton(
@@ -448,7 +408,7 @@ class _YerelYerKartiState extends State<_YerelYerKarti> {
                             _bakildi.length < yerelOnayKontrolleri.length
                         ? null
                         : () => _karar(true),
-                    child: Text(dil('Onayla', 'Approve')),
+                    child: Text(ceviri.onayla),
                   ),
                 ],
               ),
@@ -504,9 +464,8 @@ class _OnayKartiState extends State<_OnayKarti> {
     } on Object {
       if (mounted) {
         setState(() => _gonderiliyor = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(dil('Kaydedilemedi.', 'Could not save.'))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(ceviri.kaydedilemedi)));
       }
     }
   }
@@ -524,7 +483,7 @@ class _OnayKartiState extends State<_OnayKarti> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                b.mekanAdi ?? dil('Yer belirtilmemiş', 'No place given'),
+                b.mekanAdi ?? ceviri.yerBelirtilmemis,
                 style: yazi.titleMedium,
               ),
               if (b.not.isNotEmpty) ...[
@@ -565,10 +524,7 @@ class _OnayKartiState extends State<_OnayKarti> {
                 ),
               if (b.mekanId == null)
                 Text(
-                  dil(
-                    'Bu bildirim bir yere bağlı değil; yalnız reddedilebilir.',
-                    'This report is not tied to a place; it can only be rejected.',
-                  ),
+                  ceviri.buBildirimBirYereBagliDegil,
                   style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
                 ),
               const SizedBox(height: 8),
@@ -576,14 +532,14 @@ class _OnayKartiState extends State<_OnayKarti> {
                 children: [
                   OutlinedButton(
                     onPressed: _gonderiliyor ? null : () => _karar(false),
-                    child: Text(dil('Reddet', 'Reject')),
+                    child: Text(ceviri.reddet),
                   ),
                   const SizedBox(width: 12),
                   FilledButton(
                     onPressed: _gonderiliyor || !_onaylanabilir
                         ? null
                         : () => _karar(true),
-                    child: Text(dil('Onayla', 'Approve')),
+                    child: Text(ceviri.onayla),
                   ),
                 ],
               ),
@@ -716,14 +672,7 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
             key: const ValueKey('gezgin-fotografi-yok'),
             padding: const EdgeInsets.only(top: 20),
             child: Text(
-              dil(
-                'Henüz gezgin fotoğrafı yok. Yukarıdaki "Fotoğraf paylaş" ile '
-                    'ekleyebilirsin; onaylanınca burada görünür, en çok '
-                    'teşekkür alan gelecek ay bu yerin kapağı olur.',
-                'No traveller photos yet. Add one with "Share a photo" above; '
-                    'once approved it shows here, and the most-thanked photo '
-                    'becomes this place\'s cover next month.',
-              ),
+              ceviri.henuzGezginFotografiYokYukaridakiFotograf,
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: MolaRenk.metinIkincil),
             ),
@@ -739,10 +688,7 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               Text(
-                dil(
-                  'Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.',
-                  'The most-thanked photo of the month becomes this place\'s cover next month.',
-                ),
+                ceviri.ayinEnCokTesekkurAlanFotografi,
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: MolaRenk.metinIkincil),
               ),
@@ -775,10 +721,8 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                                   kucuk: true,
                                   kapali: widget.ugrandi
                                       ? null
-                                      : dil(
-                                          'Buraya uğrayınca fotoğraflara teşekkür edebilirsin.',
-                                          'You can thank photos once you have visited this place.',
-                                        ),
+                                      : ceviri
+                                            .burayaUgrayincaFotograflaraTesekkurEdebilirsin,
                                 ),
                               ],
                             ),
@@ -856,10 +800,7 @@ class _AyinKapagiState extends State<AyinKapagi> {
                     vertical: 4,
                   ),
                   child: Text(
-                    dil(
-                      'Ayın kapağı · gezgin fotoğrafı',
-                      'Cover of the month · traveller photo',
-                    ),
+                    ceviri.ayinKapagiGezginFotografi,
                     style: const TextStyle(fontSize: 12, color: Colors.white),
                   ),
                 ),

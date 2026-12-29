@@ -211,12 +211,12 @@ const List<GosterBolumu> _sabitBolumler = [
 ];
 
 String _bolumAdi(String tr) => switch (tr) {
-  'Yemek' => dil('Yemek', 'Food'),
-  'Erişim' => dil('Erişim', 'Access'),
-  'İletişim' => dil('İletişim', 'Communication'),
-  'Yol' => dil('Yol', 'Getting around'),
-  'Yardım' => dil('Yardım', 'Help'),
-  _ => dil('Senin için', 'For you'),
+  'Yemek' => ceviri.yemek,
+  'Erişim' => ceviri.erisim,
+  'İletişim' => ceviri.iletisim,
+  'Yol' => ceviri.yol,
+  'Yardım' => ceviri.yardim,
+  _ => ceviri.seninIcin,
 };
 
 /// Hassasiyetlerim'deki seçimler en üstte, sonra sabit bölümler.
@@ -287,16 +287,13 @@ class _GosterListesiState extends State<_GosterListesi> {
     final yazi = Theme.of(context).textTheme;
     final bolumler = gosterBolumleri(widget.listelerim);
     return DesenliSayfa(
-      appBar: AppBar(title: Text(dil('Göster kartı', 'Show card'))),
+      appBar: AppBar(title: Text(ceviri.gosterKarti)),
       body: ListView(
         key: const ValueKey('goster-listesi'),
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           Text(
-            dil(
-              'Bir cümleye dokun, ekranı karşındakine göster.',
-              'Tap a sentence and show the screen to the person in front of you.',
-            ),
+            ceviri.birCumleyeDokunEkraniKarsindakineGoster,
             style: TextStyle(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 12),
@@ -307,9 +304,9 @@ class _GosterListesiState extends State<_GosterListesi> {
             maxLines: 4,
             textInputAction: TextInputAction.done,
             decoration: InputDecoration(
-              labelText: dil('Kendi cümleni yaz', 'Write your own sentence'),
+              labelText: ceviri.kendiCumleniYaz,
               suffixIcon: IconButton(
-                tooltip: dil('Göster', 'Show'),
+                tooltip: ceviri.goster,
                 icon: const Icon(Icons.open_in_full),
                 onPressed: () {
                   final m = _yazi.text.trim();
@@ -328,7 +325,7 @@ class _GosterListesiState extends State<_GosterListesi> {
           ),
           if (_kendi.isNotEmpty) ...[
             const SizedBox(height: 16),
-            Text(dil('Yazdıkların', 'Your sentences'), style: yazi.titleMedium),
+            Text(ceviri.yazdiklarin, style: yazi.titleMedium),
             for (final k in _kendi)
               _Satir(metin: k, onTap: () => _goster(k, null)),
           ],
@@ -430,7 +427,7 @@ class _BuyukKart extends StatelessWidget {
               top: 8,
               right: 8,
               child: IconButton.filled(
-                tooltip: dil('Kapat', 'Close'),
+                tooltip: ceviri.kapat,
                 style: IconButton.styleFrom(backgroundColor: MolaRenk.zemin),
                 icon: Icon(Icons.close, color: MolaRenk.metin),
                 onPressed: () => Navigator.of(context).pop(),

@@ -133,17 +133,7 @@ String yonCumlesi(YonOnerisi o) {
   final n = o.yerler.length;
   final ad = o.ad;
   if (ad != null) {
-    return dil(
-      'Bugün bir yer seçmek yerine $ad yönüne yürü; ${o.dakika} dakikada '
-          '$n MOLA yerinin önünden geçeceksin.',
-      'Instead of picking a place today, walk towards $ad; in ${o.dakika} '
-          'minutes you will pass $n MOLA places.',
-    );
+    return ceviri.bugunBirYerSecmekYerine0(ad, o.dakika, n);
   }
-  return dil(
-    'Bugün bir yer seçmek yerine ${yonYazisi(o.yon)} doğru yürü; '
-        '${o.dakika} dakikada $n MOLA yerinin önünden geçeceksin.',
-    'Instead of picking a place today, head ${yonYazisi(o.yon)}; in '
-        '${o.dakika} minutes you will pass $n MOLA places.',
-  );
+  return ceviri.bugunBirYerSecmekYerine02(yonYazisi(o.yon), o.dakika, n);
 }

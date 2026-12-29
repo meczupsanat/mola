@@ -42,10 +42,7 @@ class _BugunBuradaydilarState extends State<BugunBuradaydilar> {
         children: [
           Icon(Icons.people_alt_outlined, size: 18, color: MolaRenk.altin),
           const SizedBox(width: 8),
-          Text(
-            dil('Bugün $_sayi kişi buradaydı', '$_sayi people were here today'),
-            style: yazi.bodyMedium,
-          ),
+          Text(ceviri.bugun0KisiBuradaydi(_sayi), style: yazi.bodyMedium),
         ],
       ),
     );

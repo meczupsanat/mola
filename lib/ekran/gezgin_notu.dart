@@ -26,7 +26,7 @@ class GezginNotuKutusu extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(dil('Gezgin notu', 'Traveller\'s note'), style: soluk),
+          Text(ceviri.gezginNotu, style: soluk),
           const SizedBox(height: 4),
           Text(
             not.metin,
@@ -47,7 +47,7 @@ class GezginNotuKutusu extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  dil('Kaynak: ${not.kaynakAd}', 'Source: ${not.kaynakAd}'),
+                  ceviri.kaynak0(not.kaynakAd),
                   style: soluk?.copyWith(
                     color: MolaRenk.altin,
                     decoration: TextDecoration.underline,
@@ -85,10 +85,7 @@ class YerSarkisiKutusu extends StatelessWidget {
             children: [
               Icon(Icons.music_note, size: 16, color: MolaRenk.bakir),
               const SizedBox(width: 6),
-              Text(
-                dil('Bu yerin şarkısı', 'A song of this place'),
-                style: soluk,
-              ),
+              Text(ceviri.buYerinSarkisi, style: soluk),
             ],
           ),
           const SizedBox(height: 4),
@@ -106,7 +103,7 @@ class YerSarkisiKutusu extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  dil('Kaynak: ${sarki.kaynakAd}', 'Source: ${sarki.kaynakAd}'),
+                  ceviri.kaynak0(sarki.kaynakAd),
                   style: soluk?.copyWith(
                     color: MolaRenk.altin,
                     decoration: TextDecoration.underline,

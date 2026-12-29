@@ -29,23 +29,16 @@ class YokusOzeti {
   /// Rota kartındaki satır.
   String get yazi {
     if (duzMu) {
-      return dil('Yokuşsuz, düz bir yol', 'A flat route, no steep hills');
+      return ceviri.yokussuzDuzBirYol;
     }
     final dik = dikYokusMetre >= 50
-        ? dil(
-            '${mesafeYazisi(_yuvarla(dikYokusMetre))} dik yokuş '
-                '(en dik yerde %${enDikEgim.round()})',
-            '${mesafeYazisi(_yuvarla(dikYokusMetre))} of steep uphill '
-                '(${enDikEgim.round()}% at its steepest)',
+        ? ceviri.m0DikYokusEnDikYerde(
+            mesafeYazisi(_yuvarla(dikYokusMetre)),
+            enDikEgim.round(),
           )
         : null;
-    final toplam = dil(
-      'toplam ${tirmanis.round()} m tırmanış',
-      '${tirmanis.round()} m climb in total',
-    );
-    return dik == null
-        ? dil('Hafif yokuş · $toplam', 'Gentle slopes · $toplam')
-        : '$dik · $toplam';
+    final toplam = ceviri.toplam0MTirmanis(tirmanis.round());
+    return dik == null ? ceviri.hafifYokus0(toplam) : '$dik · $toplam';
   }
 
   static double _yuvarla(double m) => (m / 10).round() * 10.0;

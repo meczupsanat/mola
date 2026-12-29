@@ -23,14 +23,8 @@ class HaritaKaynagi {
   /// Atıf yazısı; dil değişince kendiliğinden değişir. Yer verisinin bir
   /// kısmı da OpenStreetMap'ten geldiği için zemin yokken de yazılır.
   String get atif => mapboxMu
-      ? dil(
-          '© Mapbox © OpenStreetMap katkıcıları',
-          '© Mapbox © OpenStreetMap contributors',
-        )
-      : dil(
-          'Harita anahtarı yok · © OpenStreetMap katkıcıları',
-          'No map key · © OpenStreetMap contributors',
-        );
+      ? ceviri.mapboxOpenstreetmapKatkicilari
+      : ceviri.haritaAnahtariYokOpenstreetmapKatkicilari;
   final List<String> altAlanlar;
   final bool mapboxMu;
 

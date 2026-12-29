@@ -28,12 +28,9 @@ int gosterilenToplam(Puanlar puanlar, PuanEsitleyici? esitleyici) {
 String? kayitYazisi(PuanEsitleyici? esitleyici) {
   if (esitleyici == null) return null;
   if (esitleyici.sunucuToplami != null && esitleyici.bekleyenSayisi == 0) {
-    return dil('Puanların güvenle kayıtlı.', 'Your points are saved.');
+    return ceviri.puanlarinGuvenleKayitli;
   }
-  return dil(
-    'İnternete bağlanınca puanların kaydedilecek.',
-    'Your points will be saved when you are online.',
-  );
+  return ceviri.interneteBaglanincaPuanlarinKaydedilecek;
 }
 
 /// Puanlarım: toplam puan, nereden kazanıldığı ve gelecek ödüller.
@@ -76,10 +73,7 @@ class PuanlarimSayfasi extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AltinYazi(
-                  dil('Puanlarım', 'My points'),
-                  stil: yazi.headlineSmall,
-                ),
+                AltinYazi(ceviri.puanlarim, stil: yazi.headlineSmall),
                 const SizedBox(height: 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -99,9 +93,8 @@ class PuanlarimSayfasi extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Text(
-                          dil(
-                            'puan · ${mesafeYazisi(puanlar.yuruyusMetresi)} yürüdün',
-                            'points · you walked ${mesafeYazisi(puanlar.yuruyusMetresi)}',
+                          ceviri.puan0Yurudun(
+                            mesafeYazisi(puanlar.yuruyusMetresi),
                           ),
                           style: TextStyle(color: MolaRenk.metinIkincil),
                         ),
@@ -163,47 +156,29 @@ class PuanlarimSayfasi extends StatelessWidget {
                 const SizedBox(height: 14),
                 _Kural(
                   ikon: Icons.directions_walk,
-                  yazi: dil(
-                    'Her 10 metre yürüyüş 1 puan',
-                    '1 point for every 10 metres walked',
-                  ),
+                  yazi: ceviri.her10MetreYuruyus1Puan,
                 ),
                 _Kural(
                   ikon: Icons.check_circle_outline,
-                  yazi: dil(
-                    'Uğradığın her yeni yer ${Puanlar.ugramaPuani} puan',
-                    '${Puanlar.ugramaPuani} points for each new place you visit',
-                  ),
+                  yazi: ceviri.ugradiginHerYeniYer0Puan(Puanlar.ugramaPuani),
                 ),
                 _Kural(
                   ikon: Icons.directions_run,
-                  yazi: dil(
-                    'Uzun oturuştan sonra kalkıp 10 dakika yürüyünce '
-                        '${HareketsizlikPuani.yuruyusPuanlari[0]} puan; '
-                        '2. ve 3. saatte '
-                        '${HareketsizlikPuani.yuruyusPuanlari[1]}',
-                    '${HareketsizlikPuani.yuruyusPuanlari[0]} points for '
-                        'getting up and walking 10 minutes after a long '
-                        'sit; ${HareketsizlikPuani.yuruyusPuanlari[1]} '
-                        'at the 2nd and 3rd hour',
+                  yazi: ceviri.uzunOturustanSonraKalkip10Dakika(
+                    HareketsizlikPuani.yuruyusPuanlari[0],
+                    HareketsizlikPuani.yuruyusPuanlari[1],
                   ),
                 ),
                 _Kural(
                   ikon: Icons.bolt,
-                  yazi: dil(
-                    'Haberden sonraki 10 dakikada kalkarsan '
-                        '${HareketsizlikPuani.hizliKalkisPuani} puan daha',
-                    '${HareketsizlikPuani.hizliKalkisPuani} more if you '
-                        'get up within 10 minutes',
+                  yazi: ceviri.haberdenSonraki10DakikadaKalkarsan0(
+                    HareketsizlikPuani.hizliKalkisPuani,
                   ),
                 ),
                 _Kural(
                   ikon: Icons.explore_outlined,
-                  yazi: dil(
-                    'Önerilen yeri seçip orada gezince '
-                        '${HareketsizlikPuani.kesifPuani} puan',
-                    '${HareketsizlikPuani.kesifPuani} points for picking '
-                        'a suggested place and exploring it',
+                  yazi: ceviri.onerilenYeriSecipOradaGezince0(
+                    HareketsizlikPuani.kesifPuani,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -224,11 +199,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            dil(
-                              'Ödüller yakında: puanların MOLA dostu yerlerde '
-                                  'hediye ve indirime dönüşecek.',
-                              'Rewards coming soon: your points will turn into gifts and discounts at MOLA dostu places.',
-                            ),
+                            ceviri.odullerYakindaPuanlarinMolaDostuYerlerde,
                             key: const ValueKey('oduller-yakinda'),
                             style: yazi.bodyMedium,
                           ),
@@ -238,10 +209,7 @@ class PuanlarimSayfasi extends StatelessWidget {
                   ),
                 if (puanlar.kayitlar.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  Text(
-                    dil('Son kazandıkların', 'Recently earned'),
-                    style: yazi.titleMedium,
-                  ),
+                  Text(ceviri.sonKazandiklarin, style: yazi.titleMedium),
                   const SizedBox(height: 6),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxHeight: 220),
@@ -317,7 +285,7 @@ class _BugunKutusu extends StatelessWidget {
       builder: (_) => DenetimliPencere(
         ilkler: [puanlar.kilo?.round().toString() ?? ''],
         kur: (ctx, d) => AlertDialog(
-          title: Text(dil('Kilon', 'Your weight')),
+          title: Text(ceviri.kilon),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -331,12 +299,7 @@ class _BugunKutusu extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                dil(
-                  'İsteğe bağlı. Yalnız bu telefonda kalır; boş bırakırsan '
-                      '${ortalamaKilo.round()} kg sayarım.',
-                  'Optional. It stays on this phone; if empty I use '
-                      '${ortalamaKilo.round()} kg.',
-                ),
+                ceviri.istegeBagliYalnizBuTelefondaKalir(ortalamaKilo.round()),
                 style: TextStyle(color: MolaRenk.metinIkincil),
               ),
             ],
@@ -344,12 +307,12 @@ class _BugunKutusu extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, ''),
-              child: Text(dil('Temizle', 'Clear')),
+              child: Text(ceviri.temizle),
             ),
             TextButton(
               key: const ValueKey('kilo-kaydet'),
               onPressed: () => Navigator.pop(ctx, d.first.text),
-              child: Text(dil('Kaydet', 'Save')),
+              child: Text(ceviri.kaydet),
             ),
           ],
         ),
@@ -383,11 +346,9 @@ class _BugunKutusu extends StatelessWidget {
                           'Bugün henüz yürümedin.',
                           "You haven't walked yet today.",
                         )
-                      : dil(
-                          'Bugün ${mesafeYazisi(metre)} yürüdün, yaklaşık '
-                              '$kcal kalori yaktın.',
-                          'Today you walked ${mesafeYazisi(metre)} and burned '
-                              'about $kcal calories.',
+                      : ceviri.bugun0YurudunYaklasik1Kalori(
+                          mesafeYazisi(metre),
+                          kcal,
                         ),
                   key: const ValueKey('bugun-kalori'),
                   style: yazi.bodyLarge,
@@ -397,10 +358,7 @@ class _BugunKutusu extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            dil(
-              'Ortalama bir yürüyüşe göre tahmindir.',
-              'An estimate based on an average walk.',
-            ),
+            ceviri.ortalamaBirYuruyuseGoreTahmindir,
             style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
           ),
           Align(
@@ -410,14 +368,8 @@ class _BugunKutusu extends StatelessWidget {
               onPressed: () => _kiloSor(context),
               child: Text(
                 puanlar.kilo == null
-                    ? dil(
-                        'Kilonu girersen tahmin sana göre olur',
-                        'Add your weight for a closer estimate',
-                      )
-                    : dil(
-                        'Kilo: ${puanlar.kilo!.round()} kg · değiştir',
-                        'Weight: ${puanlar.kilo!.round()} kg · change',
-                      ),
+                    ? ceviri.kilonuGirersenTahminSanaGoreOlur
+                    : ceviri.kilo0KgDegistir(puanlar.kilo!.round()),
               ),
             ),
           ),
@@ -456,20 +408,12 @@ class _HaftaKutusu extends StatelessWidget {
                     'Bu haftanın hedefi tamam: $sayi gün',
                     'This week\'s goal is done: ${sayili(sayi, 'day')}',
                   )
-                : dil(
-                    'Bu hafta $sayi/${Seri.haftalikHedef} gün',
-                    'This week: $sayi/${Seri.haftalikHedef} days',
-                  ),
+                : ceviri.buHafta01Gun(sayi, Seri.haftalikHedef),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
           Text(
-            dil(
-              'En az 2 km yürüdüğün ya da bir yer gezdiğin günler sayılır. '
-                  'Hafta pazartesi baştan başlar.',
-              'Days when you walk at least 2 km or visit a place count. '
-                  'The week starts again on Monday.',
-            ),
+            ceviri.enAz2KmYurudugunYa,
             style: TextStyle(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 10),
@@ -555,25 +499,16 @@ class _TestOdulleriState extends State<_TestOdulleri> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(o.ad),
-        content: Text(
-          dil(
-            'Bu bir deneme ödülü; test döneminde bir işletmede karşılığı '
-                'yok. ${o.puan} puan bakiyenden düşer, kazandığın toplam '
-                'puan değişmez.',
-            'This is a trial reward; during testing it has no value at a '
-                'business. ${o.puan} points come off your balance; your '
-                'total earned points stay the same.',
-          ),
-        ),
+        content: Text(ceviri.buBirDenemeOduluTestDoneminde(o.puan)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(dil('Vazgeç', 'Cancel')),
+            child: Text(ceviri.vazgec),
           ),
           FilledButton(
             key: const ValueKey('odul-onay'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(dil('Al', 'Get it')),
+            child: Text(ceviri.al),
           ),
         ],
       ),
@@ -585,9 +520,7 @@ class _TestOdulleriState extends State<_TestOdulleri> {
       await showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text(
-            dil('Kasada bu kodu göster', 'Show this code at the till'),
-          ),
+          title: Text(ceviri.kasadaBuKoduGoster),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -602,18 +535,13 @@ class _TestOdulleriState extends State<_TestOdulleri> {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                dil(
-                  'Deneme kodu: gerçek kasada QR olacak.',
-                  'Trial code: at a real till this will be a QR code.',
-                ),
-              ),
+              Text(ceviri.denemeKoduGercekKasadaQrOlacak),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(dil('Tamam', 'OK')),
+              child: Text(ceviri.tamam),
             ),
           ],
         ),
@@ -625,8 +553,8 @@ class _TestOdulleriState extends State<_TestOdulleri> {
         SnackBar(
           content: Text(
             e is SunucuHatasi && e.mesaj.contains('yetmiyor')
-                ? dil('Puanın bu ödüle yetmiyor.', 'Not enough points.')
-                : dil('Ödül alınamadı.', 'Could not get the reward.'),
+                ? ceviri.puaninBuOduleYetmiyor
+                : ceviri.odulAlinamadi,
           ),
         ),
       );
@@ -648,10 +576,7 @@ class _TestOdulleriState extends State<_TestOdulleri> {
               Icon(Icons.redeem, color: MolaRenk.bakir),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  dil('Ödüller (deneme)', 'Rewards (trial)'),
-                  style: yazi.titleMedium,
-                ),
+                child: Text(ceviri.odullerDeneme, style: yazi.titleMedium),
               ),
             ],
           ),
@@ -660,29 +585,19 @@ class _TestOdulleriState extends State<_TestOdulleri> {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(
-                dil('$b puan harcanabilir', '$b points to spend'),
+                ceviri.m0PuanHarcanabilir(b),
                 key: const ValueKey('odul-bakiye'),
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
           const SizedBox(height: 4),
           Text(
-            dil(
-              'Deneme döneminde ödüller denemedir; MOLA dostu yerler '
-                  'katıldıkça gerçek hediye ve indirime dönüşecek.',
-              'During testing, rewards are trials; they will become real '
-                  'gifts and discounts as MOLA dostu places join.',
-            ),
+            ceviri.denemeDonemindeOdullerDenemedirMolaDostu,
             style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 8),
           if (_hata)
-            Text(
-              dil(
-                'Ödüllere şu an ulaşılamıyor.',
-                'Rewards cannot be reached right now.',
-              ),
-            )
+            Text(ceviri.odullereSuAnUlasilamiyor)
           else
             for (final o in _oduller)
               Padding(
@@ -694,14 +609,14 @@ class _TestOdulleriState extends State<_TestOdulleri> {
                     OutlinedButton(
                       key: ValueKey('odul-al-${o.id}'),
                       onPressed: b != null && b >= o.puan ? () => _al(o) : null,
-                      child: Text(dil('${o.puan} puan', '${o.puan} pts')),
+                      child: Text(ceviri.m0Puan(o.puan)),
                     ),
                   ],
                 ),
               ),
           if (_alinan.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(dil('Aldıkların', 'Your rewards'), style: yazi.titleSmall),
+            Text(ceviri.aldiklarin, style: yazi.titleSmall),
             for (final a in _alinan)
               Text(
                 '${a.ad} · ${a.kod}',
@@ -734,13 +649,13 @@ class _YilinMolasi extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  dil('Yılın MOLA\'sı: ${o.yil}', 'Your ${o.yil} on MOLA'),
+                  ceviri.yilinMolaSi02(o.yil),
                   style: yazi.titleMedium,
                 ),
               ),
               IconButton(
                 key: const ValueKey('yil-paylas'),
-                tooltip: dil('Paylaş', 'Share'),
+                tooltip: ceviri.paylas,
                 onPressed: () => SharePlus.instance.share(
                   ShareParams(text: o.paylasimMetni(), subject: 'MOLA'),
                 ),
@@ -752,38 +667,25 @@ class _YilinMolasi extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _Sayi(
-                  deger: o.kilometre,
-                  etiket: dil('km yürüdün', 'km walked'),
-                ),
+                child: _Sayi(deger: o.kilometre, etiket: ceviri.kmYurudun),
               ),
               Expanded(
                 child: _Sayi(
                   deger: '${o.yerler.length}',
-                  etiket: dil('yer keşfettin', 'places found'),
+                  etiket: ceviri.yerKesfettin,
                 ),
               ),
             ],
           ),
           if (o.enSevilenSemt case final s?) ...[
             const SizedBox(height: 8),
-            Text(
-              dil('En çok dolaştığın semt: $s', 'Where you wandered most: $s'),
-            ),
+            Text(ceviri.enCokDolastiginSemt0(s)),
           ],
           if (o.enSevilenTur case final t?)
-            Text(
-              dil(
-                'En sevdiğin tür: ${t.etiket}',
-                'Favourite kind: ${t.etiket}',
-              ),
-            ),
+            Text(ceviri.enSevdiginTur0(t.etiket)),
           if (o.ilkYer case final m?)
             Text(
-              dil(
-                'Yılın ilk durağı: ${m.ad}',
-                'First stop of the year: ${m.ad}',
-              ),
+              ceviri.yilinIlkDuragi0(m.ad),
               style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
             ),
         ],

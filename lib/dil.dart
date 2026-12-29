@@ -1,7 +1,12 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'l10n/metinler.dart';
 import 'veri/arapca.dart';
+
+export 'l10n/metinler.dart' show Metinler;
 
 /// Uygulamanın dili. Türkçe asıl dildir; telefon başka bir dildeyse ya da
 /// kullanıcı menüden seçerse İngilizce ya da Arapça gösterilir. Arapçada
@@ -44,6 +49,11 @@ final dilAyari = DilAyari();
 
 /// Türkçe dışındaki her dil. Arapçada çevirisi olmayan içerik (yer
 /// hikâyeleri, kaynaklar) İngilizce gösterilir.
+/// Seçili dildeki uygulama yazıları (lib/l10n/metin_*.arb dosyalarından).
+Metinler get ceviri =>
+    _ceviriler[dilAyari.value] ??= lookupMetinler(Locale(dilAyari.value.name));
+final _ceviriler = <Dil, Metinler>{};
+
 bool get ingilizceMi => dilAyari.value != Dil.tr;
 
 /// Uygulama Arapça; ekran sağdan sola akar.

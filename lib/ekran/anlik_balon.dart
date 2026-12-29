@@ -24,10 +24,7 @@ class AnlikBalon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: dil(
-        'Anlık not, ${not.yerAdi}: ${not.metin}',
-        'Live note, ${not.yerAdi}: ${not.metin}',
-      ),
+      label: ceviri.anlikNot01(not.yerAdi, not.metin),
       excludeSemantics: true,
       child: GestureDetector(
         key: ValueKey('balon-${not.id}'),
@@ -148,7 +145,7 @@ class AcikNotKarti extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
-                      dil('Senin notun', 'Your note'),
+                      ceviri.seninNotun,
                       style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
                   )
@@ -165,11 +162,8 @@ class AcikNotKarti extends StatelessWidget {
                     ),
                     label: Text(
                       not.tesekkur == 0
-                          ? dil('Teşekkür', 'Thanks')
-                          : dil(
-                              'Teşekkür ${not.tesekkur}',
-                              'Thanks ${not.tesekkur}',
-                            ),
+                          ? ceviri.tesekkur
+                          : ceviri.tesekkur0(not.tesekkur),
                     ),
                   ),
                   TextButton(
@@ -180,21 +174,21 @@ class AcikNotKarti extends StatelessWidget {
                       ),
                     ),
                     onPressed: yanlis,
-                    child: Text(dil('Doğru değil', 'Not right')),
+                    child: Text(ceviri.dogruDegil2),
                   ),
                 ],
                 TextButton(
                   key: const ValueKey('acik-not-nabiz'),
                   style: kucuk,
                   onPressed: nabzaGit,
-                  child: Text(dil('Tüm notlar', 'All notes')),
+                  child: Text(ceviri.tumNotlar),
                 ),
               ],
             ),
           ),
           IconButton(
             key: const ValueKey('acik-not-kapat'),
-            tooltip: dil('Kapat', 'Close'),
+            tooltip: ceviri.kapat,
             onPressed: kapat,
             icon: const Icon(Icons.close, size: 20),
           ),

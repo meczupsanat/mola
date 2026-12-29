@@ -121,8 +121,5 @@ List<Oneri> benzerOneriler(String baslik, List<Oneri> liste, {int en = 3}) {
 }
 
 String oneriSatiri(Oneri o, DateTime simdi) => o.oylamada
-    ? dil(
-        '${o.toplam} oy · en az ${o.esik} gerekli · ${o.kalanGun(simdi)} gün kaldı',
-        '${o.toplam} votes · ${o.esik} needed · ${o.kalanGun(simdi)} days left',
-      )
+    ? ceviri.m0OyEnAz1Gerekli(o.toplam, o.esik, o.kalanGun(simdi))
     : dil(o.durumAdi.$1, o.durumAdi.$2);

@@ -57,7 +57,7 @@ class AkisSesKontrol extends SesKontrol {
   bool get ileriGeriVar => true;
 
   @override
-  String get kaynakYazisi => dil('Ses kaydı', 'Audio recording');
+  String get kaynakYazisi => ceviri.sesKaydi;
 
   @override
   Future<void> oynat() async {
@@ -152,10 +152,7 @@ class CihazSesiKontrol extends SesKontrol {
   bool get ileriGeriVar => false;
 
   @override
-  String get kaynakYazisi => dil(
-    'Cihazın sesiyle okunuyor; ses kaydı yakında',
-    'Read by your device; recording coming soon',
-  );
+  String get kaynakYazisi => ceviri.cihazinSesiyleOkunuyorSesKaydiYakinda;
 
   @override
   Future<void> oynat() async {

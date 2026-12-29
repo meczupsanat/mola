@@ -32,10 +32,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
       final String yuk;
       final VoidCallback ac;
       if (gidecekler.isNotEmpty && sevilenler.isNotEmpty) {
-        baslik = dil(
-          'Bu şehirde sevdiğin ve gitmek istediğin yerler var',
-          'There are places you love and places you want to visit in this city',
-        );
+        baslik = ceviri.buSehirdeSevdiginVeGitmekIstedigin;
         govde = dil(
           'Gitmek istediğin ${gidecekler.length} yer, sevdiğin '
               '${sevilenler.length} yer seni bekliyor.',
@@ -45,18 +42,12 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         yuk = sehirYuku;
         ac = _sehirListesiGoster;
       } else if (gidecekler.isNotEmpty) {
-        baslik = dil(
-          'Bu şehirde gitmek istediğin yerler var',
-          'There are places you want to visit in this city',
-        );
+        baslik = ceviri.buSehirdeGitmekIstediginYerlerVar;
         govde = radarCumlesi(sehir.ad, gidecekler);
         yuk = radarYuku;
         ac = _radarListesiGoster;
       } else {
-        baslik = dil(
-          'Bu şehirde sevdiğin yerler var',
-          'There are places you love in this city',
-        );
+        baslik = ceviri.buSehirdeSevdiginYerlerVar;
         govde = sevdiklerCumlesi(sevilenler);
         yuk = sevdiklerYuku;
         ac = _sevdiklerListesiGoster;
@@ -66,7 +57,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         baslik: baslik,
         govde: govde,
         yuk: yuk,
-        eylem: dil('Göster', 'Show'),
+        eylem: ceviri.goster,
         ac: ac,
       );
       // Şehre geliş haberi verildiyse aynı anda bir de "eski dost" haberi
@@ -83,13 +74,10 @@ extension _HaritaYolculugu on _HaritaEkraniState {
       final metre = metreArasi(k, m.konum);
       _haberVer(
         anahtar: 'mudavim-haberi',
-        baslik: dil(
-          'Yakında eski bir dostun var',
-          'An old favourite is nearby',
-        ),
+        baslik: ceviri.yakindaEskiBirDostunVar,
         govde: mudavimCumlesi(m, metre),
         yuk: m.id,
-        eylem: dil('Aç', 'Open'),
+        eylem: ceviri.ac,
         ac: () => _pineDokunuldu(YakinMekan(m, metre)),
       );
     }
@@ -170,11 +158,10 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              dil(
-                '${sehir.ad} damga defterinde "${s.ad}" seti tamamlandı: '
-                    '${Puanlar.damgaSetiPuani} puan.',
-                '"${s.ad}" set complete in your ${sehir.ad} stamp book: '
-                    '${Puanlar.damgaSetiPuani} points.',
+              ceviri.m0DamgaDefterinde1SetiTamamlandi(
+                sehir.ad,
+                s.ad,
+                Puanlar.damgaSetiPuani,
               ),
             ),
             behavior: SnackBarBehavior.floating,
@@ -204,12 +191,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              dil(
-                '${m.ad}: bu mola nasıl geldi?',
-                '${m.ad}: how was this break?',
-              ),
-            ),
+            Text(ceviri.m0BuMolaNasilGeldi(m.ad)),
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
@@ -267,18 +249,9 @@ extension _HaritaYolculugu on _HaritaEkraniState {
 
   void _oduluGoster(Odul o) {
     final yazi = switch (o.tur) {
-      OdulTuru.yuruyus => dil(
-        'Kalkıp yürüdün: ${o.puan} puan kazandın.',
-        'You got up and walked: you earned ${o.puan} points.',
-      ),
-      OdulTuru.hizliKalkis => dil(
-        'Hemen kalktığın için ${o.puan} puan daha.',
-        '${o.puan} more points for getting up right away.',
-      ),
-      OdulTuru.kesif => dil(
-        '${o.yerAdi} keşfedildi: ${o.puan} puan kazandın.',
-        'You explored ${o.yerAdi}: you earned ${o.puan} points.',
-      ),
+      OdulTuru.yuruyus => ceviri.kalkipYurudun0PuanKazandin(o.puan),
+      OdulTuru.hizliKalkis => ceviri.hemenKalktiginIcin0PuanDaha(o.puan),
+      OdulTuru.kesif => ceviri.m0Kesfedildi1PuanKazandin('${o.yerAdi}', o.puan),
     };
     // Keşiften sonra gezmeyi sürdürmek isteyene sıradaki yer: az önce
     // gezilenden farklı türde, yakındaki, uğranmamış bir yer.
@@ -305,15 +278,12 @@ extension _HaritaYolculugu on _HaritaEkraniState {
         content: Text(
           sonraki == null
               ? yazi
-              : dil(
-                  '$yazi Sıradaki: ${sonraki.ad}, $sonrakiDk dk ötede.',
-                  '$yazi Next: ${sonraki.ad}, $sonrakiDk min away.',
-                ),
+              : ceviri.m0Siradaki12DkOtede(yazi, sonraki.ad, sonrakiDk),
         ),
         action: sonraki == null
             ? null
             : SnackBarAction(
-                label: dil('Götür', 'Take me'),
+                label: ceviri.gotur,
                 onPressed: () => _rotayaBasla(
                   RotaHedefi(
                     ad: sonraki.ad,
@@ -354,7 +324,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
     // Gösterilecek özet varsa gün işaretlenir; yoksa akşam yürüyüşü sonrası
     // yine gelebilir.
     if (!_seri.ozetZamani(simdi)) return;
-    final baslik = dil('Günün özeti', 'Your day');
+    final baslik = ceviri.gununOzeti;
     if (_onPlanda) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -362,7 +332,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
           duration: const Duration(seconds: 10),
           content: Text(metin),
           action: SnackBarAction(
-            label: dil('Kartı gör', 'See card'),
+            label: ceviri.kartiGor,
             onPressed: _hatiraKartiniAc,
           ),
         ),
@@ -402,7 +372,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
           action: yerler.isEmpty
               ? null
               : SnackBarAction(
-                  label: dil('Göster', 'Show'),
+                  label: ceviri.goster,
                   onPressed: _dinlenmeYerleriniGoster,
                 ),
         ),
@@ -480,11 +450,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
                   child: Text(b),
                 ),
               Text(
-                h.kaynak ??
-                    dil(
-                      'Kaynak: OpenStreetMap katkıcıları',
-                      'Source: OpenStreetMap contributors',
-                    ),
+                h.kaynak ?? ceviri.kaynakOpenstreetmapKatkicilari,
                 style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
               ),
               const SizedBox(height: 14),
@@ -494,7 +460,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
                   Navigator.of(ctx).pop();
                   _rotayaBasla(RotaHedefi(ad: h.gorunenAd, konum: h.konum));
                 },
-                child: Text(dil('Beni oraya götür', 'Take me there')),
+                child: Text(ceviri.beniOrayaGotur),
               ),
             ],
           ),
@@ -536,16 +502,10 @@ extension _HaritaYolculugu on _HaritaEkraniState {
       );
     _yerListesiGoster(
       kok: 'yakindaki',
-      baslik: dil('Yakındaki yerler', 'Places nearby'),
+      baslik: ceviri.yakindakiYerler,
       alt: liste.isEmpty
-          ? dil(
-              'Şu an çevrende gösterilecek bir yer yok.',
-              'There are no places to show around you right now.',
-            )
-          : dil(
-              'Haritadaki ${liste.length} yer, en yakından uzağa.',
-              '${liste.length} places on the map, nearest first.',
-            ),
+          ? ceviri.suAnCevrendeGosterilecekBirYer
+          : ceviri.haritadaki0YerEnYakindanUzaga(liste.length),
       liste: liste.take(40).toList(),
       capa: capa,
     );
@@ -556,11 +516,8 @@ extension _HaritaYolculugu on _HaritaEkraniState {
     if (_dinlenmeYerleri.isEmpty || capa == null) return;
     _yerListesiGoster(
       kok: 'dinlenme',
-      baslik: dil('Biraz dinlenmeye ne dersin?', 'How about a rest?'),
-      alt: dil(
-        'Yakındaki açık lokanta, kafe ve parklar.',
-        'Open restaurants, cafés and parks nearby.',
-      ),
+      baslik: ceviri.birazDinlenmeyeNeDersin,
+      alt: ceviri.yakindakiAcikLokantaKafeVeParklar,
       liste: _dinlenmeYerleri,
       capa: capa,
     );
@@ -662,7 +619,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
           action: oneriler.isEmpty
               ? null
               : SnackBarAction(
-                  label: dil('Göster', 'Show'),
+                  label: ceviri.goster,
                   onPressed: _onerileriGoster,
                 ),
         ),

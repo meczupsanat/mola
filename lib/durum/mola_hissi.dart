@@ -183,14 +183,14 @@ class MolaHisleri extends ChangeNotifier {
 
 /// Bir türün çoğul adı, haftalık cümle için.
 String turCogulu(MekanTuru t) => switch (t) {
-  MekanTuru.tarihiAlan => dil('tarihî yerler', 'historic sites'),
-  MekanTuru.muze => dil('müzeler', 'museums'),
-  MekanTuru.molaNoktasi => dil('yeme içme yerleri', 'places to eat'),
-  MekanTuru.dogaAlani => dil('parklar', 'parks'),
-  MekanTuru.seyirNoktasi => dil('seyir noktaları', 'viewpoints'),
-  MekanTuru.sanatSahne => dil('sahneler', 'stages'),
-  MekanTuru.carsiPazar => dil('çarşılar', 'bazaars'),
-  MekanTuru.zanaatAtolyesi => dil('zanaat atölyeleri', 'craft workshops'),
+  MekanTuru.tarihiAlan => ceviri.tarihiYerler,
+  MekanTuru.muze => ceviri.muzeler2,
+  MekanTuru.molaNoktasi => ceviri.yemeIcmeYerleri,
+  MekanTuru.dogaAlani => ceviri.parklar,
+  MekanTuru.seyirNoktasi => ceviri.seyirNoktalari2,
+  MekanTuru.sanatSahne => ceviri.sahneler2,
+  MekanTuru.carsiPazar => ceviri.carsilar,
+  MekanTuru.zanaatAtolyesi => ceviri.zanaatAtolyeleri2,
 };
 
 /// "Bu hafta 5 molanın 4'ü iyi geldi; en çok parklar ve müzeler."
@@ -200,10 +200,7 @@ String? haftalikMolaCumlesi(List<MolaHissiKaydi> hafta) {
   final iyi = hafta.where((k) => k.his == MolaHissi.dahaIyi).toList();
   final n = hafta.length;
   final ilk = iyi.isEmpty
-      ? dil(
-          'Bu hafta $n molanın hiçbiri daha iyi gelmedi',
-          'None of your $n breaks this week left you feeling better',
-        )
+      ? ceviri.buHafta0MolaninHicbiriDaha(n)
       : arapcaMi
       ? 'أشعرتك ${iyi.length} من استراحاتك الـ$n هذا الأسبوع بتحسّن'
       : dil(
@@ -219,11 +216,8 @@ String? haftalikMolaCumlesi(List<MolaHissiKaydi> hafta) {
   final enCok = [for (final e in turler.take(2)) turCogulu(e.key)];
   if (enCok.isEmpty) return '$ilk.';
   if (arapcaMi) return '$ilk؛ وأكثرها ${enCok.join(' و')}.';
-  final ve = dil(' ve ', ' and ');
-  return dil(
-    '$ilk; en çok ${enCok.join(ve)}.',
-    '$ilk; most of all ${enCok.join(ve)}.',
-  );
+  final ve = ceviri.ve;
+  return ceviri.m0EnCok1(ilk, enCok.join(ve));
 }
 
 /// "4'ü", "5'i", "6'sı" gibi iyelik eki.
@@ -263,14 +257,8 @@ String? gunlukMolaCumlesi(List<MolaHissiKaydi> bugun) {
   final iyi = bugun.where((k) => k.his == MolaHissi.dahaIyi).length;
   if (iyi == 0) return null;
   return iyi == 1
-      ? dil(
-          'Bugünkü molan iyi geldi.',
-          'Today\'s break left you feeling better.',
-        )
-      : dil(
-          'Bugün $iyi molan iyi geldi.',
-          '$iyi of today\'s breaks left you feeling better.',
-        );
+      ? ceviri.bugunkuMolanIyiGeldi
+      : ceviri.bugun0MolanIyiGeldi(iyi);
 }
 
 abstract class MolaHissiDeposu {

@@ -26,16 +26,11 @@ class YilOzeti {
   String get kilometre => (metre / 1000).toStringAsFixed(metre < 10000 ? 1 : 0);
 
   String paylasimMetni() => [
-    dil('Yılın MOLA\'sı: $yil', 'My $yil on MOLA'),
-    dil('$kilometre km yürüdüm', 'I walked $kilometre km'),
-    dil(
-      '${yerler.length} yer keşfettim',
-      'I discovered ${yerler.length} places',
-    ),
-    if (enSevilenSemt case final s?)
-      dil('En çok dolaştığım semt: $s', 'Where I wandered most: $s'),
-    if (ilkYer case final m?)
-      dil('İlk durağım: ${m.ad}', 'First stop: ${m.ad}'),
+    ceviri.yilinMolaSi0(yil),
+    ceviri.m0KmYurudum(kilometre),
+    ceviri.m0YerKesfettim(yerler.length),
+    if (enSevilenSemt case final s?) ceviri.enCokDolastigimSemt0(s),
+    if (ilkYer case final m?) ceviri.ilkDuragim0(m.ad),
   ].join('\n');
 }
 

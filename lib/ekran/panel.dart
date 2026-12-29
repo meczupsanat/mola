@@ -103,7 +103,7 @@ Widget _panelIcerigi(
             padding: const EdgeInsets.only(left: 8),
             child: IconButton(
               key: const ValueKey('panel-geri'),
-              tooltip: dil('Menüye dön', 'Back to menu'),
+              tooltip: ceviri.menuyeDon,
               icon: const Icon(Icons.arrow_back),
               onPressed: () => Navigator.of(ctx).pop(_menuyeDon),
             ),

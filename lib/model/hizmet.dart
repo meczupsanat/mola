@@ -75,21 +75,18 @@ class HizmetNoktasi {
   String get gorunenAd {
     if (ad.isNotEmpty) return ad;
     return switch (tur) {
-      HizmetTuru.tuvalet => dil('Umumi tuvalet', 'Public toilet'),
-      HizmetTuru.sarj => dil(
-        'Akülü sandalye şarj noktası',
-        'Wheelchair charging point',
-      ),
-      HizmetTuru.ulasim => dil('Durak', 'Stop'),
+      HizmetTuru.tuvalet => ceviri.umumiTuvalet,
+      HizmetTuru.sarj => ceviri.akuluSandalyeSarjNoktasi,
+      HizmetTuru.ulasim => ceviri.durak,
     };
   }
 
   String get turYazisi => switch (alt) {
-    'havalimani' => dil('Havalimanı', 'Airport'),
-    'otogar' => dil('Otogar', 'Bus terminal'),
-    'minibus' => dil('Minibüs ve dolmuş durağı', 'Minibus stop'),
-    'akulu' => dil('Akülü sandalye şarj noktası', 'Wheelchair charging point'),
-    _ => dil('Umumi tuvalet', 'Public toilet'),
+    'havalimani' => ceviri.havalimani,
+    'otogar' => ceviri.otogar,
+    'minibus' => ceviri.minibusVeDolmusDuragi,
+    'akulu' => ceviri.akuluSandalyeSarjNoktasi,
+    _ => ceviri.umumiTuvalet,
   };
 
   /// Pencerede gösterilecek bilinen bilgiler; bilinmeyen satır yazılmaz,
@@ -97,27 +94,25 @@ class HizmetNoktasi {
   List<String> get bilgiler => [
     if (tarif case (final tr, final en)) dil('Yeri: $tr', 'Where: $en'),
     if (ucretYazisi != null)
-      dil('Ücret: $ucretYazisi', 'Fee: $ucretYazisi')
+      ceviri.ucret0('$ucretYazisi')
     else if (ucretli == true)
-      dil('Ücretli', 'Paid')
+      ceviri.ucretli
     else if (ucretli == false)
-      dil('Ücretsiz', 'Free'),
+      ceviri.ucretsiz,
     if (tur != HizmetTuru.ulasim && ucretli == null && ucretYazisi == null)
-      dil('Ücret bilgisi yok', 'No fee information'),
+      ceviri.ucretBilgisiYok,
     if (tekerlekli == 'yes')
-      dil('Tekerlekli sandalyeye uygun', 'Wheelchair accessible')
+      ceviri.tekerlekliSandalyeyeUygun
     else if (tekerlekli == 'limited')
-      dil('Tekerlekli sandalyeye kısmen uygun', 'Partly wheelchair accessible')
+      ceviri.tekerlekliSandalyeyeKismenUygun
     else if (tekerlekli == 'no')
-      dil('Tekerlekli sandalyeye uygun değil', 'Not wheelchair accessible'),
-    if (bebekBakim) dil('Bebek bakım yeri var', 'Baby changing available'),
+      ceviri.tekerlekliSandalyeyeUygunDegil,
+    if (bebekBakim) ceviri.bebekBakimYeriVar,
     if (saat != null)
-      saat == '24/7'
-          ? dil('Her zaman açık', 'Open 24 hours')
-          : dil('Saatler: $saat', 'Hours: $saat'),
-    if (kurum != null) dil('Sorumlu kurum: $kurum', 'Responsible body: $kurum'),
+      saat == '24/7' ? ceviri.herZamanAcik : ceviri.saatler0('$saat'),
+    if (kurum != null) ceviri.sorumluKurum0('$kurum'),
     if (not case (final tr, final en)) dil(tr, en),
-    if (kaynak != null) dil('Kaynak: $kaynak', 'Source: $kaynak'),
+    if (kaynak != null) ceviri.kaynak0('$kaynak'),
   ];
 }
 
@@ -196,8 +191,8 @@ String? yolNotu(
   }
   if (oturma == 0 && tuvalet == 0) return null;
   final parcalar = [
-    if (oturma > 0) dil('$oturma oturacak yer', '$oturma places to sit'),
-    if (tuvalet > 0) dil('$tuvalet tuvalet', '$tuvalet toilets'),
+    if (oturma > 0) ceviri.m0OturacakYer(oturma),
+    if (tuvalet > 0) ceviri.m0Tuvalet(tuvalet),
   ];
   return dil(
     'Yol boyunca ${parcalar.join(' ve ')}',

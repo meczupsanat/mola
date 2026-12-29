@@ -33,10 +33,10 @@ Future<void> cihazdaPaylas(String metin) async {
 
 /// Eksik yer bildirirken seçilen türler.
 List<(String, String)> get eksikYerTurleri => [
-  ('tarihi', dil('Tarihi yer', 'Historic site')),
-  ('muze', dil('Müze', 'Museum')),
-  ('mola', dil('Yeme içme', 'Food and drink')),
-  ('baska', dil('Başka', 'Other')),
+  ('tarihi', ceviri.tarihiYer),
+  ('muze', ceviri.muze2),
+  ('mola', ceviri.yemeIcme),
+  ('baska', ceviri.baska),
 ];
 
 /// Bir yer ya da eksik bir yer için kısa geri bildirim penceresi.
@@ -60,11 +60,7 @@ Future<bool> geriBildirimAc(
         final turAlani = d[2];
         return AlertDialog(
           backgroundColor: MolaRenk.yuzey,
-          title: Text(
-            eksik
-                ? dil('Eksik bir yer bildir', 'Report a missing place')
-                : tur.etiket,
-          ),
+          title: Text(eksik ? ceviri.eksikBirYerBildir : tur.etiket),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -72,11 +68,7 @@ Future<bool> geriBildirimAc(
               children: [
                 Text(
                   eksik
-                      ? dil(
-                          'Seçtiğin noktadaki yerin adını yaz ve ne tür bir '
-                              'yer olduğunu seç.',
-                          'Write the name of the place at the spot you picked and choose what kind of place it is.',
-                        )
+                      ? ceviri.sectiginNoktadakiYerinAdiniYazVe
                       : dil(
                           '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
                               'Yazmak zorunda değilsin.',
@@ -91,9 +83,7 @@ Future<bool> geriBildirimAc(
                     controller: adAlani,
                     autofocus: true,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: dil('Yerin adı', 'Name of the place'),
-                    ),
+                    decoration: InputDecoration(labelText: ceviri.yerinAdi),
                   ),
                   const SizedBox(height: 12),
                   ListenableBuilder(
@@ -121,10 +111,7 @@ Future<bool> geriBildirimAc(
                   maxLines: 5,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(
-                    labelText: dil(
-                      'Notun (isteğe bağlı)',
-                      'Your note (optional)',
-                    ),
+                    labelText: ceviri.notunIstegeBagli,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -138,7 +125,7 @@ Future<bool> geriBildirimAc(
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(dil('Vazgeç', 'Cancel')),
+              child: Text(ceviri.vazgec),
             ),
             FilledButton(
               key: const ValueKey('geri-bildirim-kaydet'),
@@ -148,14 +135,7 @@ Future<bool> geriBildirimAc(
                 if (tur == GeriBildirimTuru.fotograf &&
                     fotolar.fotolar.isEmpty) {
                   ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        dil(
-                          'Önce en az bir fotoğraf ekle.',
-                          'Add at least one photo first.',
-                        ),
-                      ),
-                    ),
+                    SnackBar(content: Text(ceviri.onceEnAzBirFotografEkle)),
                   );
                   return;
                 }
@@ -163,11 +143,7 @@ Future<bool> geriBildirimAc(
                   ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
                     SnackBar(
                       content: Text(
-                        dil(
-                          'Fotoğrafları göndermek için kutuyu işaretle '
-                              'ya da fotoğrafları çıkar.',
-                          'Tick the box to send the photos, or remove them.',
-                        ),
+                        ceviri.fotograflariGondermekIcinKutuyuIsaretleYa,
                       ),
                     ),
                   );
@@ -182,7 +158,7 @@ Future<bool> geriBildirimAc(
                       : notAlani.text,
                 ));
               },
-              child: Text(dil('Kaydet', 'Save')),
+              child: Text(ceviri.kaydet),
             ),
           ],
         );
@@ -205,12 +181,7 @@ Future<bool> geriBildirimAc(
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         key: ValueKey('geri-bildirim-tamam'),
-        content: Text(
-          dil(
-            'Teşekkürler, notun MOLA ekibine iletildi.',
-            'Thanks, your note was sent to the MOLA team.',
-          ),
-        ),
+        content: Text(ceviri.tesekkurlerNotunMolaEkibineIletildi),
       ),
     );
   }
@@ -234,7 +205,7 @@ class GeriBildirimBolumu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          dil('Bu yer hakkında', 'About this place'),
+          ceviri.buYerHakkinda,
           style: Theme.of(context).textTheme.titleSmall
               ?.copyWith(color: MolaRenk.metinIkincil),
         ),
@@ -252,7 +223,7 @@ class GeriBildirimBolumu extends StatelessWidget {
                 mekan: mekan,
               ),
               icon: const Icon(Icons.flag_outlined, size: 18),
-              label: Text(dil('Kültürel değil', 'Not cultural')),
+              label: Text(ceviri.kulturelDegil),
             ),
             TextButton.icon(
               key: const ValueKey('bildir-bilgi-yanlis'),
@@ -263,7 +234,7 @@ class GeriBildirimBolumu extends StatelessWidget {
                 mekan: mekan,
               ),
               icon: const Icon(Icons.edit_note, size: 18),
-              label: Text(dil('Bilgi yanlış', 'Wrong info')),
+              label: Text(ceviri.bilgiYanlis),
             ),
             TextButton.icon(
               key: const ValueKey('bildir-fotograf'),
@@ -274,7 +245,7 @@ class GeriBildirimBolumu extends StatelessWidget {
                 mekan: mekan,
               ),
               icon: const Icon(Icons.add_a_photo_outlined, size: 18),
-              label: Text(dil('Fotoğraf paylaş', 'Share a photo')),
+              label: Text(ceviri.fotografPaylas),
             ),
           ],
         ),
@@ -325,7 +296,7 @@ Future<void> _kureSec(BuildContext context) => molaPaneliAc<void>(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              dil('Şehrin nabzı küresi', 'City pulse orb'),
+              ceviri.sehrinNabziKuresi,
               style: Theme.of(ctx).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
@@ -408,13 +379,13 @@ Future<void> _kureSec(BuildContext context) => molaPaneliAc<void>(
               children: [
                 ChoiceChip(
                   key: const ValueKey('kure-kucuk'),
-                  label: Text(dil('Küçük', 'Small')),
+                  label: Text(ceviri.kucuk),
                   selected: !ayar.$2,
                   onSelected: (_) => kureAyari.sec(buyuk: false),
                 ),
                 ChoiceChip(
                   key: const ValueKey('kure-buyuk'),
-                  label: Text(dil('Büyük', 'Large')),
+                  label: Text(ceviri.buyuk),
                   selected: ayar.$2,
                   onSelected: (_) => kureAyari.sec(buyuk: true),
                 ),
@@ -474,13 +445,8 @@ Future<void> menuAc(
                 renk: MolaRenk.uyari,
                 boyut: 36,
               ),
-              title: Text(dil('Acil durum: 112', 'Emergency: 112')),
-              subtitle: Text(
-                dil(
-                  'Arama ekranı 112 yazılı açılır, aramayı sen başlatırsın',
-                  'Opens the dialler with 112; you start the call',
-                ),
-              ),
+              title: Text(ceviri.acilDurum112),
+              subtitle: Text(ceviri.aramaEkrani112YaziliAcilirAramayi),
               onTap: () {
                 Navigator.of(ctx).pop();
                 launchUrl(Uri(scheme: 'tel', path: '112'));
@@ -496,17 +462,9 @@ Future<void> menuAc(
               // Yalnız "KADES"; tam adı ekran okuyucuda ve uzun basınca
               // (Müslüm: "ismin tam açılımını yazma çok yer tutmuş").
               title: Tooltip(
-                message: dil(
-                  'KADES: Kadın Destek Uygulaması. Yüklüyse uygulama açılır, '
-                      'değilse indirme sayfası.',
-                  'KADES: women\'s support app. Opens the app if installed, '
-                      'otherwise its store page.',
-                ),
+                message: ceviri.kadesKadinDestekUygulamasiYukluyseUygulama,
                 child: Semantics(
-                  label: dil(
-                    'KADES, Kadın Destek Uygulaması',
-                    'KADES, women\'s support app',
-                  ),
+                  label: ceviri.kadesKadinDestekUygulamasi,
                   excludeSemantics: true,
                   child: const Text('KADES'),
                 ),
@@ -519,7 +477,7 @@ Future<void> menuAc(
             ),
             MenuBolumu(
               anahtar: 'kesif',
-              baslik: dil('Keşif', 'Explore'),
+              baslik: ceviri.kesif,
               children: [
                 if (sehirAc != null && sehirAdi != null)
                   ListTile(
@@ -530,12 +488,7 @@ Future<void> menuAc(
                       boyut: 36,
                     ),
                     title: Text(sehirAdi),
-                    subtitle: Text(
-                      dil(
-                        'Keşfin ve MOLA\'nın rotaları',
-                        'Your exploring and MOLA routes',
-                      ),
-                    ),
+                    subtitle: Text(ceviri.kesfinVeMolaNinRotalari),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -550,12 +503,9 @@ Future<void> menuAc(
                       renk: MolaRenk.altin,
                       boyut: 36,
                     ),
-                    title: Text(dil('Şehrin nabzı', 'City pulse')),
+                    title: Text(ceviri.sehrinNabzi),
                     subtitle: Text(
-                      dil(
-                        'Anlık notlar, rotalar, yürüyüşler, anlatımlar, şarkı',
-                        'Live notes, routes, walks, local stories, song',
-                      ),
+                      ceviri.anlikNotlarRotalarYuruyuslerAnlatimlarSarki,
                     ),
                     onTap: () {
                       Navigator.of(ctx).pop();
@@ -572,12 +522,7 @@ Future<void> menuAc(
                       boyut: 36,
                     ),
                     title: Text(dil('Bugünün havası', "Today's weather")),
-                    subtitle: Text(
-                      dil(
-                        'Çıkmadan önce bilmen gerekenler',
-                        'What to know before you head out',
-                      ),
-                    ),
+                    subtitle: Text(ceviri.cikmadanOnceBilmenGerekenler),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -592,15 +537,8 @@ Future<void> menuAc(
                       renk: MolaRenk.zumrut,
                       boyut: 36,
                     ),
-                    title: Text(
-                      dil('Kaç dakikam var?', 'How much time do I have?'),
-                    ),
-                    subtitle: Text(
-                      dil(
-                        'Süreye sığan yerleri sırayla Rotam\'a koyarım',
-                        'I put the places that fit in My route, in order',
-                      ),
-                    ),
+                    title: Text(ceviri.kacDakikamVar),
+                    subtitle: Text(ceviri.sureyeSiganYerleriSiraylaRotamA),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -615,13 +553,8 @@ Future<void> menuAc(
                       renk: MolaRenk.erguvan,
                       boyut: 36,
                     ),
-                    title: Text(dil('Göster kartı', 'Show card')),
-                    subtitle: Text(
-                      dil(
-                        'Esnafa ya da görevliye göstereceğin hazır cümleler',
-                        'Ready sentences to show to staff or passers-by',
-                      ),
-                    ),
+                    title: Text(ceviri.gosterKarti),
+                    subtitle: Text(ceviri.esnafaYaDaGorevliyeGostereceginHazir),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -634,7 +567,7 @@ Future<void> menuAc(
             // önerisi, Müslüm 28 Aralık 2026).
             MenuBolumu(
               anahtar: 'topluluk',
-              baslik: dil('Topluluk', 'Community'),
+              baslik: ceviri.topluluk,
               children: [
                 if (uygulamaSunucusu case final sunucu?)
                   ListTile(
@@ -644,14 +577,9 @@ Future<void> menuAc(
                       renk: MolaRenk.gok,
                       boyut: 36,
                     ),
-                    title: Text(
-                      dil('Yer önerilerini oyla', 'Vote on suggestions'),
-                    ),
+                    title: Text(ceviri.yerOnerileriniOyla),
                     subtitle: Text(
-                      dil(
-                        'Eksik yer bildirimlerinde önerilen yerler',
-                        'Places suggested in missing-place reports',
-                      ),
+                      ceviri.eksikYerBildirimlerindeOnerilenYerler,
                     ),
                     onTap: () {
                       Navigator.of(ctx).pop();
@@ -674,13 +602,8 @@ Future<void> menuAc(
                       renk: MolaRenk.altinParlak,
                       boyut: 36,
                     ),
-                    title: Text(dil('Öneri kutusu', 'Suggestion box')),
-                    subtitle: Text(
-                      dil(
-                        'MOLA için öner, önerileri oyla',
-                        'Suggest for MOLA, vote on suggestions',
-                      ),
-                    ),
+                    title: Text(ceviri.oneriKutusu),
+                    subtitle: Text(ceviri.molaIcinOnerOnerileriOyla),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -694,15 +617,8 @@ Future<void> menuAc(
                     renk: MolaRenk.zumrut,
                     boyut: 36,
                   ),
-                  title: Text(
-                    dil('Eksik yer bildir', 'Report a missing place'),
-                  ),
-                  subtitle: Text(
-                    dil(
-                      'Haritada olması gereken bir yer',
-                      'A place that should be on the map',
-                    ),
-                  ),
+                  title: Text(ceviri.eksikYerBildir),
+                  subtitle: Text(ceviri.haritadaOlmasiGerekenBirYer),
                   onTap: () {
                     Navigator.of(ctx).pop();
                     if (eksikYerSec != null) {
@@ -721,7 +637,7 @@ Future<void> menuAc(
             ),
             MenuBolumu(
               anahtar: 'benim',
-              baslik: dil('Benim', 'Mine'),
+              baslik: ceviri.benim,
               children: [
                 if (puanlarAc != null)
                   ListTile(
@@ -731,7 +647,7 @@ Future<void> menuAc(
                       renk: MolaRenk.altin,
                       boyut: 36,
                     ),
-                    title: Text(dil('Puanlarım', 'My points')),
+                    title: Text(ceviri.puanlarim),
                     subtitle: puan == null
                         ? null
                         : Text(
@@ -754,13 +670,8 @@ Future<void> menuAc(
                       renk: MolaRenk.zumrut,
                       boyut: 36,
                     ),
-                    title: Text(dil('Rotalarım', 'My routes')),
-                    subtitle: Text(
-                      dil(
-                        'Şu anki rotan ve kaydettiğin rotalar',
-                        'Your current route and the routes you saved',
-                      ),
-                    ),
+                    title: Text(ceviri.rotalarim),
+                    subtitle: Text(ceviri.suAnkiRotanVeKaydettiginRotalar),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -777,13 +688,8 @@ Future<void> menuAc(
                       renk: MolaRenk.bakir,
                       boyut: 36,
                     ),
-                    title: Text(dil('Günün hatırası', 'Today\'s keepsake')),
-                    subtitle: Text(
-                      dil(
-                        'Bugün uğradığın yerlerin kartı',
-                        'A card of the places you visited today',
-                      ),
-                    ),
+                    title: Text(ceviri.gununHatirasi2),
+                    subtitle: Text(ceviri.bugunUgradiginYerlerinKarti),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       hatiraAc();
@@ -799,12 +705,9 @@ Future<void> menuAc(
                       renk: MolaRenk.altin,
                       boyut: 36,
                     ),
-                    title: Text(dil('Şehir defterim', 'My city notebook')),
+                    title: Text(ceviri.sehirDefterim),
                     subtitle: Text(
-                      dil(
-                        'Gezdiğin yerler semt semt; bulunduğun şehir önce',
-                        'Places you visited, by neighbourhood; this city first',
-                      ),
+                      ceviri.gezdiginYerlerSemtSemtBulundugunSehir,
                     ),
                     onTap: () {
                       Navigator.of(ctx).pop();
@@ -820,15 +723,8 @@ Future<void> menuAc(
                       renk: MolaRenk.nar,
                       boyut: 36,
                     ),
-                    title: Text(
-                      dil(
-                        'Sevdiklerim ve Gideceklerim',
-                        'Favourites and places to go',
-                      ),
-                    ),
-                    subtitle: Text(
-                      dil('Kaydettiğin yerler', 'Places you saved'),
-                    ),
+                    title: Text(ceviri.sevdiklerimVeGideceklerim),
+                    subtitle: Text(ceviri.kaydettiginYerler),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -844,12 +740,7 @@ Future<void> menuAc(
                       textColor: MolaRenk.yuzey,
                       child: const Icon(Icons.visibility_off_outlined),
                     ),
-                    title: Text(
-                      dil(
-                        'Gitmek istemediklerim',
-                        'Places I don\'t want to go',
-                      ),
-                    ),
+                    title: Text(ceviri.gitmekIstemediklerim),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -864,12 +755,9 @@ Future<void> menuAc(
                       renk: MolaRenk.bakir,
                       boyut: 36,
                     ),
-                    title: Text(dil('Hassasiyetlerim', 'My sensitivities')),
+                    title: Text(ceviri.hassasiyetlerim),
                     subtitle: Text(
-                      dil(
-                        'Alerjenlerini seç, önerilerde dikkate alalım',
-                        'Pick your allergens so suggestions consider them',
-                      ),
+                      ceviri.alerjenleriniSecOnerilerdeDikkateAlalim,
                     ),
                     onTap: () {
                       Navigator.of(ctx).pop();
@@ -881,7 +769,7 @@ Future<void> menuAc(
             ),
             MenuBolumu(
               anahtar: 'ayarlar',
-              baslik: dil('Ayarlar', 'Settings'),
+              baslik: ceviri.ayarlar,
               children: [
                 // Gündüz, gece ya da güneşe göre (Müslüm, 28 Aralık 2026).
                 ValueListenableBuilder<Gorunum>(
@@ -893,7 +781,7 @@ Future<void> menuAc(
                       renk: MolaRenk.altin,
                       boyut: 36,
                     ),
-                    title: Text(dil('Görünüm', 'Appearance')),
+                    title: Text(ceviri.gorunum),
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: SegmentedButton<Gorunum>(
@@ -902,15 +790,15 @@ Future<void> menuAc(
                         segments: [
                           ButtonSegment(
                             value: Gorunum.gunduz,
-                            label: Text(dil('Gündüz', 'Day')),
+                            label: Text(ceviri.gunduz),
                           ),
                           ButtonSegment(
                             value: Gorunum.gece,
-                            label: Text(dil('Gece', 'Night')),
+                            label: Text(ceviri.gece),
                           ),
                           ButtonSegment(
                             value: Gorunum.gunese,
-                            label: Text(dil('Güneşe göre', 'By the sun')),
+                            label: Text(ceviri.guneseGore),
                           ),
                         ],
                         selected: {secili},
@@ -929,7 +817,7 @@ Future<void> menuAc(
                       renk: MolaRenk.yaprak,
                       boyut: 36,
                     ),
-                    title: Text(dil('Okuma hızı', 'Reading speed')),
+                    title: Text(ceviri.okumaHizi),
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: SegmentedButton<OkumaHizi>(
@@ -938,15 +826,15 @@ Future<void> menuAc(
                         segments: [
                           ButtonSegment(
                             value: OkumaHizi.yavas,
-                            label: Text(dil('Yavaş', 'Slow')),
+                            label: Text(ceviri.yavas),
                           ),
                           ButtonSegment(
                             value: OkumaHizi.normal,
-                            label: Text(dil('Normal', 'Normal')),
+                            label: Text(ceviri.normal),
                           ),
                           ButtonSegment(
                             value: OkumaHizi.hizli,
-                            label: Text(dil('Hızlı', 'Fast')),
+                            label: Text(ceviri.hizli),
                           ),
                         ],
                         selected: {secili},
@@ -962,7 +850,7 @@ Future<void> menuAc(
                     renk: MolaRenk.gok,
                     boyut: 36,
                   ),
-                  title: Text(dil('Dil', 'Language')),
+                  title: Text(ceviri.dil),
                   subtitle: Text(switch (dilAyari.value) {
                     Dil.tr => 'Türkçe',
                     Dil.en => 'English',
@@ -982,12 +870,9 @@ Future<void> menuAc(
                       renk: MolaRenk.bakir,
                       boyut: 36,
                     ),
-                    title: Text(dil('Müzekart\'ım var', 'I have a Müzekart')),
+                    title: Text(ceviri.muzekartImVar),
                     subtitle: Text(
-                      dil(
-                        'Geçtiği yerlerde ücretsiz girişi gösteririm',
-                        'I show free entry where it is accepted',
-                      ),
+                      ceviri.gectigiYerlerdeUcretsizGirisiGosteririm,
                     ),
                     value: kartVar,
                     onChanged: (v) => muzekartAyari.sec(v),
@@ -1001,10 +886,10 @@ Future<void> menuAc(
                     renk: MolaRenk.altin,
                     boyut: 36,
                   ),
-                  title: Text(dil('Şehrin nabzı küresi', 'City pulse orb')),
+                  title: Text(ceviri.sehrinNabziKuresi),
                   subtitle: Text(
                     '${kureAyari.gorunum.ad} · ${kureAyari.renk.ad} · '
-                    '${kureAyari.buyuk ? dil('Büyük', 'Large') : dil('Küçük', 'Small')}',
+                    '${kureAyari.buyuk ? ceviri.buyuk : ceviri.kucuk}',
                   ),
                   onTap: () {
                     Navigator.of(ctx).pop();
@@ -1020,17 +905,9 @@ Future<void> menuAc(
                       renk: MolaRenk.gok,
                       boyut: 36,
                     ),
-                    title: Text(
-                      dil(
-                        'MOLA harita görünümü (deneme)',
-                        'MOLA map style (trial)',
-                      ),
-                    ),
+                    title: Text(ceviri.molaHaritaGorunumuDeneme),
                     subtitle: Text(
-                      dil(
-                        'OpenStreetMap ile çizilen kendi haritamız',
-                        'Our own map, drawn with OpenStreetMap',
-                      ),
+                      ceviri.openstreetmapIleCizilenKendiHaritamiz,
                     ),
                     value: mola,
                     onChanged: (v) => haritaGorunumuAyari.sec(v),
@@ -1048,25 +925,13 @@ Future<void> menuAc(
                     ),
                     title: Text(
                       takipDuraklatildi
-                          ? dil(
-                              'Konum takibini sürdür',
-                              'Resume location tracking',
-                            )
-                          : dil(
-                              'Konum takibini duraklat',
-                              'Pause location tracking',
-                            ),
+                          ? ceviri.konumTakibiniSurdur
+                          : ceviri.konumTakibiniDuraklat,
                     ),
                     subtitle: Text(
                       takipDuraklatildi
-                          ? dil(
-                              'Yakındaki yerleri yeniden haber veririm',
-                              'I will tell you about nearby places again',
-                            )
-                          : dil(
-                              'Pil korunur, bu sırada yakındaki yerleri haber veremem',
-                              'Saves battery; no nearby alerts meanwhile',
-                            ),
+                          ? ceviri.yakindakiYerleriYenidenHaberVeririm
+                          : ceviri.pilKorunurBuSiradaYakindakiYerleri,
                     ),
                     onTap: () {
                       Navigator.of(ctx).pop();
@@ -1080,13 +945,8 @@ Future<void> menuAc(
                     renk: MolaRenk.metinIkincil,
                     boyut: 36,
                   ),
-                  title: Text(dil('Gizlilik', 'Privacy')),
-                  subtitle: Text(
-                    dil(
-                      'Konumun ve verilerin nereye gider',
-                      'Where your location and data go',
-                    ),
-                  ),
+                  title: Text(ceviri.gizlilik),
+                  subtitle: Text(ceviri.konumunVeVerilerinNereyeGider),
                   onTap: () {
                     Navigator.of(ctx).pop();
                     isaretle();
@@ -1104,10 +964,8 @@ Future<void> menuAc(
                       renk: MolaRenk.erguvan,
                       boyut: 36,
                     ),
-                    title: Text(dil('MOLA nedir?', 'What is MOLA?')),
-                    subtitle: Text(
-                      dil('Tanıtımı yeniden gör', 'See the intro again'),
-                    ),
+                    title: Text(ceviri.molaNedir),
+                    subtitle: Text(ceviri.tanitimiYenidenGor),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       tanitimiAc();
@@ -1121,13 +979,8 @@ Future<void> menuAc(
                     renk: MolaRenk.zumrut,
                     boyut: 36,
                   ),
-                  title: Text(dil('Deneme notlarım', 'My test notes')),
-                  subtitle: Text(
-                    dil(
-                      'Bildirimlerin ve mola ölçümü',
-                      'Your reports and the break measurement',
-                    ),
-                  ),
+                  title: Text(ceviri.denemeNotlarim),
+                  subtitle: Text(ceviri.bildirimlerinVeMolaOlcumu),
                   onTap: () {
                     Navigator.of(ctx).pop();
                     isaretle();
@@ -1150,7 +1003,7 @@ Future<void> menuAc(
                       renk: MolaRenk.zumrut,
                       boyut: 36,
                     ),
-                    title: Text(dil('Onay bekleyenler', 'Awaiting approval')),
+                    title: Text(ceviri.onayBekleyenler),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
@@ -1318,24 +1171,18 @@ class TestNotlariEkrani extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: MolaRenk.yuzey,
-        title: Text(dil('Deneme notları silinsin mi?', 'Delete test notes?')),
-        content: Text(
-          dil(
-            'Bütün bildirimlerin ve mola ölçümü bu telefondan silinir. '
-                'Geri alınamaz.',
-            'All your reports and the break measurement will be deleted from this phone. This cannot be undone.',
-          ),
-        ),
+        title: Text(ceviri.denemeNotlariSilinsinMi),
+        content: Text(ceviri.butunBildirimlerinVeMolaOlcumuBu),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(dil('Vazgeç', 'Cancel')),
+            child: Text(ceviri.vazgec),
           ),
           FilledButton(
             key: const ValueKey('test-sifirla-evet'),
             style: tehlikeDugmeStili(),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(dil('Sil', 'Delete')),
+            child: Text(ceviri.sil2),
           ),
         ],
       ),
@@ -1348,11 +1195,11 @@ class TestNotlariEkrani extends StatelessWidget {
     final yazi = Theme.of(context).textTheme;
     return DesenliSayfa(
       appBar: AppBar(
-        title: Text(dil('Deneme notlarım', 'My test notes')),
+        title: Text(ceviri.denemeNotlarim),
         actions: [
           IconButton(
             key: const ValueKey('test-sifirla'),
-            tooltip: dil('Notları sil', 'Delete notes'),
+            tooltip: ceviri.notlariSil,
             onPressed: () => _sifirla(context),
             icon: const Icon(Icons.delete_outline),
           ),
@@ -1362,7 +1209,7 @@ class TestNotlariEkrani extends StatelessWidget {
         key: const ValueKey('test-gonder'),
         onPressed: () => paylas(testNotlari.disaAktar()),
         icon: const Icon(Icons.send),
-        label: Text(dil('Gönder', 'Send')),
+        label: Text(ceviri.gonder),
       ),
       body: ListenableBuilder(
         listenable: testNotlari,
@@ -1378,44 +1225,33 @@ class TestNotlariEkrani extends StatelessWidget {
             ),
             children: [
               Text(
-                dil(
-                  'Bildirimlerin incelensin diye MOLA ekibine de gider. Mola '
-                      'ölçümü yalnız bu telefonda durur; "Gönder"e dokununca '
-                      'paylaşacağın yeri sen seçersin.',
-                  'Your reports also go to the MOLA team for review. The break measurement stays only on this phone; when you tap "Send", you choose where to share it.',
-                ),
+                ceviri.bildirimlerinIncelensinDiyeMolaEkibineDe,
                 style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
               ),
               const SizedBox(height: 18),
-              Text(
-                dil('Masa kalkış ölçümü', 'Leaving the table'),
-                style: yazi.titleMedium,
-              ),
+              Text(ceviri.masaKalkisOlcumu, style: yazi.titleMedium),
               const SizedBox(height: 8),
               _Satir(
-                dil('Saatlik oturuş haberi', 'Hourly sitting notices'),
+                ceviri.saatlikOturusHaberi,
                 '${testNotlari.sayi(OlayTuru.oturusHaberi)}',
               ),
               _Satir(
-                dil('Kalkıp yürüyen', 'Got up and walked'),
+                ceviri.kalkipYuruyen,
                 '${testNotlari.sayi(OlayTuru.masadanKalkti)}'
                 '${kalkis == null ? '' : '  (%$kalkis)'}',
               ),
               _Satir(
-                dil('Gösterilen öneri', 'Suggestions shown'),
+                ceviri.gosterilenOneri,
                 '${testNotlari.sayi(OlayTuru.oneriGosterildi)}',
               ),
               _Satir(
-                dil('Öneriye gidilen', 'Suggestions followed'),
+                ceviri.oneriyeGidilen,
                 '${testNotlari.oneriyeGidilen}'
                 '${oneri == null ? '' : '  (%$oneri)'}',
               ),
               const SizedBox(height: 22),
               Text(
-                dil(
-                  'Bildirimlerin (${testNotlari.bildirimler.length})',
-                  'Your reports (${testNotlari.bildirimler.length})',
-                ),
+                ceviri.bildirimlerin0(testNotlari.bildirimler.length),
                 style: yazi.titleMedium,
               ),
               const SizedBox(height: 4),
@@ -1423,12 +1259,7 @@ class TestNotlariEkrani extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    dil(
-                      'Henüz yok. Bir yerin sayfasındaki "Bu yer hakkında" '
-                          'bölümünden ya da menüden "Eksik yer bildir" ile '
-                          'ekleyebilirsin.',
-                      'None yet. You can add one from "About this place" on a place page, or with "Report a missing place" in the menu.',
-                    ),
+                    ceviri.henuzYokBirYerinSayfasindakiBu,
                     style: yazi.bodyMedium?.copyWith(
                       color: MolaRenk.metinIkincil,
                     ),
@@ -1440,7 +1271,7 @@ class TestNotlariEkrani extends StatelessWidget {
                   title: Text('${b.tur.etiket}: ${b.mekanAdi ?? 'konum'}'),
                   subtitle: b.not.isEmpty ? null : Text(b.not),
                   trailing: IconButton(
-                    tooltip: dil('Bu notu sil', 'Delete this note'),
+                    tooltip: ceviri.buNotuSil,
                     onPressed: () => testNotlari.bildirimSil(b),
                     icon: Icon(Icons.close, size: 18),
                   ),
@@ -1484,32 +1315,20 @@ Future<bool> verilerimiSilAc(BuildContext context, Sunucu sunucu) async {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: MolaRenk.yuzey,
-      title: Text(dil('Verilerin silinsin mi?', 'Delete your data?')),
+      title: Text(ceviri.verilerinSilinsinMi),
       content: Text(
-        dil(
-          'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, '
-              'oyların, bildirimlerin ve bildirim fotoğrafların silinir; '
-              'adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. '
-              'Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim '
-              'seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.',
-          'Your points on the server, the places you stopped at, your '
-              'ratings, votes, reports and report photos are deleted, and '
-              'your anonymous account is closed. Your points and break answers on the phone are '
-              'reset too. This cannot be undone.\n\nYour favourites, lists, '
-              'Sensitivities choices and weight stay only on this phone; they '
-              'are kept.',
-        ),
+        ceviri.sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(dil('Vazgeç', 'Cancel')),
+          child: Text(ceviri.vazgec),
         ),
         FilledButton(
           key: const ValueKey('verilerimi-sil-onay'),
           style: tehlikeDugmeStili(),
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(dil('Sil', 'Delete')),
+          child: Text(ceviri.sil2),
         ),
       ],
     ),
@@ -1529,14 +1348,8 @@ Future<bool> verilerimiSilAc(BuildContext context, Sunucu sunucu) async {
         key: ValueKey(tamam ? 'verilerimi-sil-tamam' : 'verilerimi-sil-hata'),
         content: Text(
           tamam
-              ? dil(
-                  'Kaydın silindi. Yeniden kullanırsan yeni bir adsız hesap açılır.',
-                  'Your record was deleted. If you use MOLA again, a new anonymous account is opened.',
-                )
-              : dil(
-                  'Silinemedi; internetini kontrol edip yeniden dener misin?',
-                  'It could not be deleted; could you check your internet and try again?',
-                ),
+              ? ceviri.kaydinSilindiYenidenKullanirsanYeniBir
+              : ceviri.silinemediInternetiniKontrolEdipYenidenDener,
         ),
       ),
     );
@@ -1550,10 +1363,7 @@ class GizlilikEkrani extends StatelessWidget {
   static List<(IconData, String, String)> get maddeler => [
     (
       Icons.smartphone,
-      dil(
-        'Konumun telefonda işlenir',
-        'Your location is worked out on the phone',
-      ),
+      ceviri.konumunTelefondaIslenir,
       dil(
         'Nerede olduğun, çitin, yakındaki yerler ve bildirimler telefonda '
             "hesaplanır. Konumunun koordinatları MOLA'nın sunucusuna yalnız "
@@ -1563,120 +1373,58 @@ class GizlilikEkrani extends StatelessWidget {
     ),
     (
       Icons.map_outlined,
-      dil(
-        'Harita görüntüsü internetten gelir',
-        'Map images come from the internet',
-      ),
-      dil(
-        'Harita parçaları harita servisinden indirilir. Bu yüzden servis, '
-            'ekranda baktığın bölgeyi görebilir; kim olduğunu bilmez.',
-        'Map tiles are downloaded from the map service. So the service can see the area you are looking at; it does not know who you are.',
-      ),
+      ceviri.haritaGoruntusuInternettenGelir,
+      ceviri.haritaParcalariHaritaServisindenIndirilirBu,
     ),
     (
       Icons.search,
-      dil('Arama ve yol tarifi', 'Search and directions'),
-      dil(
-        'Bir adres aradığında yazdığın kelimeler harita servisine (Mapbox) '
-            'gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e, '
-            'yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. '
-            'Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.',
-        'When you search for an address, the words you type go to the map service (Mapbox). For walking directions, the two ends of the route go to OpenRouteService, and points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone\'s maps app.',
-      ),
+      ceviri.aramaVeYolTarifi,
+      ceviri.birAdresAradigindaYazdiginKelimelerHarita,
     ),
     (
       Icons.wb_sunny_outlined,
-      dil('Hava durumu', 'Weather'),
-      dil(
-        'Hava için yaklaşık konumun (bir kilometre kadar yuvarlanmış) Open-Meteo '
-            'hava servisine gider. Kim olduğun gitmez.',
-        'For the weather, your approximate location (rounded to about a kilometre) goes to the Open-Meteo weather service. Who you are does not.',
-      ),
+      ceviri.havaDurumu,
+      ceviri.havaIcinYaklasikKonumunBirKilometre,
     ),
     (
       Icons.favorite_border,
-      dil('Listelerin', 'Your lists'),
-      dil(
-        'Sevdiklerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve '
-            '"Bu mola nasıl geldi?" cevapların yalnız '
-            'bu telefonda saklanır. Uygulamayı silersen onlar da silinir.',
-        'Your favourites, places to go, the allergens you pick, the weight you enter and your answers to "How was this break?" are kept only on this phone. If you delete the app, they are deleted too.',
-      ),
+      ceviri.listelerin,
+      ceviri.sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo,
     ),
     (
       Icons.cloud_outlined,
-      dil('Puanların sunucuda saklanır', 'Your points are kept on the server'),
-      dil(
-        'Puanların kaybolmasın diye MOLA sana adsız bir misafir hesap açar; '
-            'adın, e-postan ve telefon numaran istenmez. Sunucuda her puanın '
-            'türü ve miktarı, uğradığın yer, yürüdüğün mesafe ve günü tutulur.',
-        'So your points are not lost, MOLA opens an anonymous guest account for you; it does not ask for your name, email or phone number. The server keeps the type and amount of each point, the place you visited, the distance you walked and the day.',
-      ),
+      ceviri.puanlarinSunucudaSaklanir,
+      ceviri.puanlarinKaybolmasinDiyeMolaSanaAdsiz,
     ),
     (
       Icons.people_alt_outlined,
-      dil('Bugün buradaydılar', 'Here today'),
-      dil(
-        'Bir yerde birkaç dakika durunca sunucuya yalnız yerin adı ve gün '
-            'gider; konumun, saatin ve kim olduğun gitmez. Bu kayıtlar 7 gün '
-            'sonra silinir. Başkalarına yalnız o gün en az 3 kişi uğradıysa '
-            'sayı gösterilir.',
-        'When you stay at a place for a few minutes, only the place and the day go to the server; not your location, the time or who you are. These records are deleted after 7 days. Others see only a count, and only if at least 3 people visited that day.',
-      ),
+      ceviri.bugunBuradaydilar,
+      ceviri.birYerdeBirkacDakikaDuruncaSunucuya,
     ),
     (
       Icons.ios_share,
-      dil('Paylaştıkların', 'What you share'),
-      dil(
-        'Paylaştığın rota, yerel anlatım yeri, fotoğraf, ses ya da şarkı adsız '
-            'hesabınla sunucuda saklanır. Fotoğraf, ses, şarkı ve yerel yerler '
-            'önce onaydan geçer. Hepsini Gizlilik\'teki "Verilerimi sil" ile '
-            'silebilirsin.',
-        'Routes, local narrative places, photos, voices or songs you share are kept on the server with your anonymous account. Photos, voices, songs and local places are reviewed first. You can delete all of them with "Delete my data" in Privacy.',
-      ),
+      ceviri.paylastiklarin,
+      ceviri.paylastiginRotaYerelAnlatimYeriFotograf,
     ),
     (
       Icons.rate_review_outlined,
-      dil('Değerlendirmelerin', 'Your ratings'),
-      dil(
-        'Bir yeri değerlendirirsen seçtiğin başlıklar adsız hesabınla '
-            'sunucuda saklanır. Başkalarına yalnız en az 3 kişinin '
-            'değerlendirmesinin özeti gösterilir; kimin ne dediği gösterilmez.',
-        'If you rate a place, the headings you pick are kept on the server with your anonymous account. Others see only a summary, and only once at least 3 people have rated it; nobody sees who said what.',
-      ),
+      ceviri.degerlendirmelerin,
+      ceviri.birYeriDegerlendirirsenSectiginBasliklarAdsiz,
     ),
     (
       Icons.delete_outline,
-      dil('Uygulamayı silersen', 'If you delete the app'),
-      dil(
-        'Uygulamayı silmek sunucudaki kaydı silmez. Sunucudaki kaydını bu '
-            'ekranın sonundaki "Verilerimi sil" düğmesiyle silebilirsin.',
-        'Deleting the app does not delete your record on the server. You can delete it with the "Delete my data" button at the end of this screen.',
-      ),
+      ceviri.uygulamayiSilersen,
+      ceviri.uygulamayiSilmekSunucudakiKaydiSilmezSunucudaki,
     ),
     (
       Icons.fact_check_outlined,
-      dil('Deneme notların', 'Your test notes'),
-      dil(
-        'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA '
-            'ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin '
-            'nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık '
-            'konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim '
-            'olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen '
-            '"Gönder"e dokunursan paylaşırsın.',
-        'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap "Send".',
-      ),
+      ceviri.denemeNotlarin,
+      ceviri.eksikYerOnerilerinVeYerlerHakkindaki,
     ),
     (
       Icons.photo_camera_outlined,
-      dil('Bildirimdeki fotoğraflar', 'Photos in reports'),
-      dil(
-        'Bildirime eklediğin fotoğraflar telefonda küçültülür; konum ve cihaz '
-            'bilgisi silinir. Kapalı bir depoda durur, yalnız MOLA ekibi görür. '
-            'İzin verdiysen ve ekip onaylarsa yerin sayfasında gösterilebilir; '
-            'yüz ya da plaka görünen fotoğraflar yayımlanmaz.',
-        'Photos you add to a report are shrunk on the phone and their location and device details are removed. They sit in a closed store that only the MOLA team can see. If you gave permission and the team approves, they may be shown on the place page; photos showing faces or number plates are not published.',
-      ),
+      ceviri.bildirimdekiFotograflar,
+      ceviri.bildirimeEklediginFotograflarTelefondaKucultulurKonum,
     ),
   ];
 
@@ -1684,7 +1432,7 @@ class GizlilikEkrani extends StatelessWidget {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return DesenliSayfa(
-      appBar: AppBar(title: Text(dil('Gizlilik', 'Privacy'))),
+      appBar: AppBar(title: Text(ceviri.gizlilik)),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           20,
@@ -1724,10 +1472,7 @@ class GizlilikEkrani extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: SelectableText(
-                dil(
-                  'Adsız hesap numaran: $id',
-                  'Your anonymous account number: $id',
-                ),
+                ceviri.adsizHesapNumaran0(id),
                 key: const ValueKey('gizlilik-hesap-no'),
                 style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
               ),
@@ -1738,7 +1483,7 @@ class GizlilikEkrani extends StatelessWidget {
               context,
             ).push(MaterialPageRoute<void>(builder: (_) => const KvkkEkrani())),
             icon: const Icon(Icons.gavel_outlined),
-            label: Text(dil('KVKK aydınlatma metni', 'Privacy notice (KVKK)')),
+            label: Text(ceviri.kvkkAydinlatmaMetni),
           ),
           if (uygulamaSunucusu case final sunucu?) ...[
             const SizedBox(height: 12),
@@ -1749,7 +1494,7 @@ class GizlilikEkrani extends StatelessWidget {
               ),
               onPressed: () => verilerimiSilAc(context, sunucu),
               icon: const Icon(Icons.delete_forever_outlined),
-              label: Text(dil('Verilerimi sil', 'Delete my data')),
+              label: Text(ceviri.verilerimiSil),
             ),
             const SizedBox(height: 24),
             _YonetimDugmeleri(sunucu: sunucu),
@@ -1790,7 +1535,7 @@ class _YonetimDugmeleriState extends State<_YonetimDugmeleri> {
               ),
             ),
             icon: const Icon(Icons.fact_check_outlined),
-            label: Text(dil('Onay bekleyenler', 'Awaiting approval')),
+            label: Text(ceviri.onayBekleyenler),
           );
         }
         return TextButton(
@@ -1801,7 +1546,7 @@ class _YonetimDugmeleriState extends State<_YonetimDugmeleri> {
             }
           },
           child: Text(
-            dil('Yönetici kodu', 'Admin code'),
+            ceviri.yoneticiKodu,
             style: TextStyle(color: MolaRenk.metinIkincil),
           ),
         );

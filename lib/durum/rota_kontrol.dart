@@ -261,12 +261,7 @@ class RotaKontrol extends ChangeNotifier {
     final h = hedef;
     if (t == null || h == null) return null;
     if (metreArasi(k, h.konum) <= varisMetresi) {
-      return TarifAdimi(
-        varisSozu: dil(
-          '${h.ad} burada. Gerçek dünyaya dön ve keşfetmeye başla.',
-          'You have arrived at ${h.ad}. Look up and start exploring.',
-        ),
-      );
+      return TarifAdimi(varisSozu: ceviri.m0BuradaGercekDunyayaDonVe(h.ad));
     }
     final once = tarifSonKonum;
     if (once == null || metreArasi(once, k) >= 4) {

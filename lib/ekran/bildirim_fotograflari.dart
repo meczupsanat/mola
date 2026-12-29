@@ -77,14 +77,7 @@ class BildirimFotograflari extends StatelessWidget {
     if (hazir == null) {
       if (context.mounted) {
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(
-            content: Text(
-              dil(
-                'Bu fotoğraf açılamadı, başka bir tane dener misin?',
-                'This photo could not be opened; could you try another one?',
-              ),
-            ),
-          ),
+          SnackBar(content: Text(ceviri.buFotografAcilamadiBaskaBirTane)),
         );
       }
       return;
@@ -116,10 +109,7 @@ class BildirimFotograflari extends StatelessWidget {
                           width: 72,
                           height: 72,
                           fit: BoxFit.cover,
-                          semanticLabel: dil(
-                            'Eklenen fotoğraf ${i + 1}',
-                            'Added photo ${i + 1}',
-                          ),
+                          semanticLabel: ceviri.eklenenFotograf0(i + 1),
                         ),
                       ),
                       Positioned(
@@ -127,7 +117,7 @@ class BildirimFotograflari extends StatelessWidget {
                         top: 0,
                         child: IconButton(
                           key: ValueKey('bildirim-foto-sil-$i'),
-                          tooltip: dil('Fotoğrafı çıkar', 'Remove photo'),
+                          tooltip: ceviri.fotografiCikar,
                           visualDensity: VisualDensity.compact,
                           style: IconButton.styleFrom(
                             backgroundColor: Colors.black54,
@@ -159,7 +149,7 @@ class BildirimFotograflari extends StatelessWidget {
                       ? null
                       : () => _ekle(context, false),
                   icon: const Icon(Icons.photo_library_outlined),
-                  label: Text(dil('Fotoğraf ekle', 'Add photo')),
+                  label: Text(ceviri.fotografEkle),
                 ),
                 TextButton.icon(
                   key: const ValueKey('bildirim-foto-kamera'),
@@ -167,7 +157,7 @@ class BildirimFotograflari extends StatelessWidget {
                       ? null
                       : () => _ekle(context, true),
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(dil('Fotoğraf çek', 'Take photo')),
+                  label: Text(ceviri.fotografCek),
                 ),
               ],
             ),
@@ -179,19 +169,11 @@ class BildirimFotograflari extends StatelessWidget {
               value: secim.izin,
               onChanged: (v) => secim.izinVer(v ?? false),
               title: Text(
-                dil(
-                  'Fotoğraflar benim; MOLA yerin sayfasında kullanabilir.',
-                  'These photos are mine; MOLA may use them on the place page.',
-                ),
+                ceviri.fotograflarBenimMolaYerinSayfasindaKullanabilir,
               ),
             ),
             Text(
-              dil(
-                'Fotoğrafın konum ve cihaz bilgisi gönderilmeden silinir. '
-                    'Yüz ya da plaka görünen fotoğraflar kullanılmaz.',
-                'Location and device details are removed before sending. '
-                    'Photos showing faces or number plates are not used.',
-              ),
+              ceviri.fotografinKonumVeCihazBilgisiGonderilmeden,
               style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
             ),
           ],

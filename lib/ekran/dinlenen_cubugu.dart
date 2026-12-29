@@ -44,23 +44,21 @@ class DinlenenCubugu extends StatelessWidget {
                     Expanded(
                       child: Text(
                         caliyor
-                            ? dil('Dinleniyor: ${m.ad}', 'Playing: ${m.ad}')
-                            : dil('Duraklatıldı: ${m.ad}', 'Paused: ${m.ad}'),
+                            ? ceviri.dinleniyor0(m.ad)
+                            : ceviri.duraklatildi0(m.ad),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     IconButton(
                       key: const ValueKey('dinlenen-degistir'),
-                      tooltip: caliyor
-                          ? dil('Duraklat', 'Pause')
-                          : dil('Sürdür', 'Resume'),
+                      tooltip: caliyor ? ceviri.duraklat : ceviri.surdur,
                       onPressed: c.degistir,
                       icon: Icon(caliyor ? Icons.pause : Icons.play_arrow),
                     ),
                     IconButton(
                       key: const ValueKey('dinlenen-durdur'),
-                      tooltip: dil('Durdur', 'Stop'),
+                      tooltip: ceviri.durdur,
                       onPressed: c.durdur,
                       icon: const Icon(Icons.stop),
                     ),

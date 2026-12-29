@@ -50,7 +50,7 @@ class EskiFotoKutusu extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            dil('O zaman · ${foto.tarih}', 'Back then · ${foto.tarih}'),
+            ceviri.oZaman0(foto.tarih),
             style: yazi.labelLarge?.copyWith(color: MolaRenk.altin),
           ),
           const SizedBox(height: 8),
@@ -81,7 +81,7 @@ class EskiFotoKutusu extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  dil('Kaynak: ${foto.kaynak}', 'Source: ${foto.kaynak}'),
+                  ceviri.kaynak0(foto.kaynak),
                   style: soluk?.copyWith(
                     color: MolaRenk.altin,
                     decoration: TextDecoration.underline,
@@ -183,12 +183,12 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
                     Positioned(
                       left: 8,
                       top: 6,
-                      child: Text(dil('O zaman', 'Back then'), style: etiket),
+                      child: Text(ceviri.oZaman, style: etiket),
                     ),
                     Positioned(
                       right: 8,
                       top: 6,
-                      child: Text(dil('Şimdi', 'Now'), style: etiket),
+                      child: Text(ceviri.simdi2, style: etiket),
                     ),
                     Positioned(
                       right: 8,
@@ -218,10 +218,8 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
           key: const ValueKey('o-zaman-surgu'),
           value: _oran,
           onChanged: (v) => setState(() => _oran = v),
-          semanticFormatterCallback: (v) => dil(
-            '${widget.ad}: yüzde ${(v * 100).round()} o zaman',
-            '${widget.ad}: ${(v * 100).round()} percent back then',
-          ),
+          semanticFormatterCallback: (v) =>
+              ceviri.m0Yuzde1OZaman(widget.ad, (v * 100).round()),
         ),
       ],
     );

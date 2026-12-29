@@ -78,7 +78,7 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
       unawaited(_calar.play());
     } on Object {
       if (mounted) setState(() => _calan = null);
-      _bildir(dil('Şarkı açılamadı.', 'Could not play the song.'));
+      _bildir(ceviri.sarkiAcilamadi);
     }
   }
 
@@ -101,24 +101,16 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
     final evet = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(dil('Telif bildirimi', 'Copyright report')),
-        content: Text(
-          dil(
-            '"${s.eserAdi}" başkasına ait bir eser ya da kayıt mı? Bildirimin '
-                'incelenir; iki bildirimde şarkı inceleme bitene kadar gizlenir.',
-            'Is "${s.eserAdi}" someone else\'s work or recording? Your report '
-                'will be reviewed; after two reports the song is hidden until '
-                'the review ends.',
-          ),
-        ),
+        title: Text(ceviri.telifBildirimi),
+        content: Text(ceviri.m0BaskasinaAitBirEserYa(s.eserAdi)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text(dil('Vazgeç', 'Cancel')),
+            child: Text(ceviri.vazgec),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: Text(dil('Bildir', 'Report')),
+            child: Text(ceviri.bildir),
           ),
         ],
       ),
@@ -126,9 +118,9 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
     if (evet != true) return;
     try {
       await widget.sunucu.sarkiTelifBildir(s.id);
-      _bildir(dil('Bildirimin alındı.', 'Thanks, we got your report.'));
+      _bildir(ceviri.bildiriminAlindi);
     } on Object {
-      _bildir(dil('Gönderilemedi.', 'Could not send.'));
+      _bildir(ceviri.gonderilemedi);
     }
   }
 
@@ -140,12 +132,7 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
           _SarkiGonderPenceresi(sehir: widget.sehir, sunucu: widget.sunucu),
     );
     if (ok == true) {
-      _bildir(
-        dil(
-          'Teşekkürler. Şarkın incelendikten sonra oylamaya açılır.',
-          'Thanks. Your song will open for voting after review.',
-        ),
-      );
+      _bildir(ceviri.tesekkurlerSarkinIncelendiktenSonraOylamayaAcilir);
     }
   }
 
@@ -160,32 +147,21 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              dil('Şehrin şarkısı', 'The city\'s song'),
-              style: yazi.titleMedium,
-            ),
+            Text(ceviri.sehrinSarkisi, style: yazi.titleMedium),
             const SizedBox(height: 4),
             Text(
-              dil(
-                'Gezginlerin kendi şarkıları ya da kendi seslendirdikleri '
-                    'anonim eserler. En çok oy alan şehrin şarkısı olur.',
-                'Travellers\' own songs or anonymous pieces they perform '
-                    'themselves. The most voted becomes the city\'s song.',
-              ),
+              ceviri.gezginlerinKendiSarkilariYaDaKendi,
               style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
             ),
             const SizedBox(height: 8),
             if (_liste != null && l.isEmpty)
-              Text(
-                dil('Henüz şarkı yok.', 'No songs yet.'),
-                style: yazi.bodyMedium,
-              ),
+              Text(ceviri.henuzSarkiYok, style: yazi.bodyMedium),
             for (final (i, s) in l.indexed)
               ListTile(
                 key: ValueKey('sarki-${s.id}'),
                 contentPadding: EdgeInsets.zero,
                 leading: IconButton(
-                  tooltip: dil('Dinle', 'Listen'),
+                  tooltip: ceviri.dinle,
                   onPressed: () => _cal(s),
                   icon: Icon(
                     _calan == s.id ? Icons.stop_circle : Icons.play_circle,
@@ -195,14 +171,14 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
                 title: Text(i == 0 ? '★ ${s.eserAdi}' : s.eserAdi),
                 subtitle: Text(
                   '${s.gorunenAd} · '
-                  '${s.ozgun ? dil('özgün', 'original') : dil('anonim, kendi seslendirmesi', 'anonymous, own performance')}',
+                  '${s.ozgun ? ceviri.ozgun : ceviri.anonimKendiSeslendirmesi}',
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (!s.benim)
                       IconButton(
-                        tooltip: dil('Oy ver', 'Vote'),
+                        tooltip: ceviri.oyVer,
                         onPressed: () => _oyla(s),
                         icon: Icon(
                           s.oyladim ? Icons.favorite : Icons.favorite_border,
@@ -215,7 +191,7 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
                       itemBuilder: (_) => [
                         PopupMenuItem(
                           value: 'telif',
-                          child: Text(dil('Telif bildir', 'Report copyright')),
+                          child: Text(ceviri.telifBildir),
                         ),
                       ],
                     ),
@@ -227,7 +203,7 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
               key: const ValueKey('sarki-gonder'),
               onPressed: _gonder,
               icon: const Icon(Icons.library_music_outlined),
-              label: Text(dil('Şarkını gönder', 'Send your song')),
+              label: Text(ceviri.sarkiniGonder),
             ),
           ],
         ),
@@ -284,10 +260,7 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
       setState(() {
         _veri = null;
         _dosyaAdi = null;
-        _hata = dil(
-          'Dosya en çok 8 MB olabilir.',
-          'The file can be at most 8 MB.',
-        );
+        _hata = ceviri.dosyaEnCok8MbOlabilir;
       });
       return;
     }
@@ -320,13 +293,10 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
       setState(() {
         _gonderiliyor = false;
         _hata = h.mesaj.contains('Uygunsuz')
-            ? dil(
-                'Adda uygunsuz bir söz var.',
-                'The name has an inappropriate word.',
-              )
+            ? ceviri.addaUygunsuzBirSozVar
             : h.mesaj.contains('sınır')
             ? dil('Bu hafta için sınır doldu.', "This week's limit is reached.")
-            : dil('Gönderilemedi.', 'Could not send.');
+            : ceviri.gonderilemedi;
       });
     }
   }
@@ -335,7 +305,7 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return AlertDialog(
-      title: Text(dil('Şarkını gönder', 'Send your song')),
+      title: Text(ceviri.sarkiniGonder),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -345,17 +315,15 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
               controller: _eser,
               maxLength: 80,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: dil('Eserin adı', 'Title'),
-              ),
+              decoration: InputDecoration(labelText: ceviri.eserinAdi),
             ),
             TextField(
               controller: _ad,
               maxLength: 40,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                labelText: dil('Görünecek ad', 'Name to show'),
-                helperText: dil('Takma ad da olabilir.', 'Can be a nickname.'),
+                labelText: ceviri.gorunecekAd,
+                helperText: ceviri.takmaAdDaOlabilir,
               ),
             ),
             const SizedBox(height: 8),
@@ -367,17 +335,12 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
                   RadioListTile<bool>(
                     contentPadding: EdgeInsets.zero,
                     value: true,
-                    title: Text(dil('Kendi şarkım', 'My own song')),
+                    title: Text(ceviri.kendiSarkim),
                   ),
                   RadioListTile<bool>(
                     contentPadding: EdgeInsets.zero,
                     value: false,
-                    title: Text(
-                      dil(
-                        'Anonim bir eseri ben seslendirdim',
-                        'I performed an anonymous piece',
-                      ),
-                    ),
+                    title: Text(ceviri.anonimBirEseriBenSeslendirdim),
                   ),
                 ],
               ),
@@ -385,38 +348,20 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
             OutlinedButton.icon(
               onPressed: _sec,
               icon: const Icon(Icons.attach_file),
-              label: Text(
-                _dosyaAdi ??
-                    dil('Dosya seç (mp3, m4a)', 'Pick a file (mp3, m4a)'),
-              ),
+              label: Text(_dosyaAdi ?? ceviri.dosyaSecMp3M4a),
             ),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               value: _beyan,
               onChanged: (v) => setState(() => _beyan = v == true),
-              title: Text(
-                dil(
-                  'Eser ve kayıt bana ait ya da eser anonim. Başkasının '
-                      'düzenlemesini, müziğini ya da kaydını kullanmadım.',
-                  'The work and recording are mine, or the work is anonymous. '
-                      'I did not use anyone else\'s arrangement, music or recording.',
-                ),
-                style: yazi.bodySmall,
-              ),
+              title: Text(ceviri.eserVeKayitBanaAitYa, style: yazi.bodySmall),
             ),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               value: _izin,
               onChanged: (v) => setState(() => _izin = v == true),
               title: Text(
-                dil(
-                  'MOLA\'nın bu kaydı uygulamada ücretsiz ve süresiz '
-                      'yayınlamasına izin veriyorum. Telif şikâyeti gelirse '
-                      'kayıt kaldırılabilir.',
-                  'I allow MOLA to publish this recording in the app free of '
-                      'charge and with no time limit. It may be removed if a '
-                      'copyright complaint is made.',
-                ),
+                ceviri.molaNinBuKaydiUygulamadaUcretsiz,
                 style: yazi.bodySmall,
               ),
             ),
@@ -431,11 +376,11 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
       actions: [
         TextButton(
           onPressed: _gonderiliyor ? null : () => Navigator.pop(context, false),
-          child: Text(dil('Vazgeç', 'Cancel')),
+          child: Text(ceviri.vazgec),
         ),
         FilledButton(
           onPressed: _tamam ? _gonder : null,
-          child: Text(dil('Gönder', 'Send')),
+          child: Text(ceviri.gonder),
         ),
       ],
     );
@@ -522,20 +467,20 @@ class _SarkiOnayKartiState extends State<SarkiOnayKarti> {
                 ),
               ),
               IconButton(
-                tooltip: dil('Dinle', 'Listen'),
+                tooltip: ceviri.dinle,
                 onPressed: _dinle,
                 icon: const Icon(Icons.play_arrow),
               ),
               IconButton(
-                tooltip: dil('Durdur', 'Stop'),
+                tooltip: ceviri.durdur,
                 onPressed: _calar.stop,
                 icon: const Icon(Icons.stop),
               ),
             ],
           ),
           Text(
-            '${s.sehir ?? ''} · ${s.ozgun ? dil('özgün', 'original') : dil('anonim', 'anonymous')}'
-            '${s.durum == 'gizli' ? dil(' · ${s.telif} telif bildirimiyle gizlendi', ' · hidden after ${s.telif} copyright reports') : ''}',
+            '${s.sehir ?? ''} · ${s.ozgun ? ceviri.ozgun : ceviri.anonim}'
+            '${s.durum == 'gizli' ? ceviri.m0TelifBildirimiyleGizlendi(s.telif) : ''}',
             style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
           ),
           for (final (i, (tr, en)) in sarkiOnayKontrolleri.indexed)
@@ -552,7 +497,7 @@ class _SarkiOnayKartiState extends State<SarkiOnayKarti> {
             children: [
               OutlinedButton(
                 onPressed: _gonderiliyor ? null : () => _karar(false),
-                child: Text(dil('Reddet', 'Reject')),
+                child: Text(ceviri.reddet),
               ),
               const SizedBox(width: 12),
               FilledButton(
@@ -561,7 +506,7 @@ class _SarkiOnayKartiState extends State<SarkiOnayKarti> {
                         _bakildi.length < sarkiOnayKontrolleri.length
                     ? null
                     : () => _karar(true),
-                child: Text(dil('Oylamaya aç', 'Open for voting')),
+                child: Text(ceviri.oylamayaAc),
               ),
             ],
           ),

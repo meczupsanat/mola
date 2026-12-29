@@ -198,26 +198,14 @@ class Mekan {
     final w = osmTekerlekli[id];
     if (w == null) return null;
     final tuvalet = osmUygunTuvalet.contains(id)
-        ? dil(
-            ' Tekerlekli sandalyeye uygun tuvaleti var.',
-            ' Has a wheelchair-accessible toilet.',
-          )
+        ? ceviri.tekerlekliSandalyeyeUygunTuvaletiVar
         : '';
     final giris = switch (w) {
-      'yes' => dil(
-        'Girişi tekerlekli sandalyeye uygun.',
-        'Wheelchair-accessible entrance.',
-      ),
-      'limited' => dil(
-        'Girişi kısmen uygun: bir basamak ya da dar bir geçiş olabilir.',
-        'Partly accessible entrance: there may be a step or a narrow way in.',
-      ),
-      _ => dil(
-        'Girişte basamak var; tekerlekli sandalyeyle girilemiyor.',
-        'There are steps at the entrance; not wheelchair accessible.',
-      ),
+      'yes' => ceviri.girisiTekerlekliSandalyeyeUygun,
+      'limited' => ceviri.girisiKismenUygunBirBasamakYa,
+      _ => ceviri.giristeBasamakVarTekerlekliSandalyeyleGirilemiyor,
     };
-    return '$giris$tuvalet ${dil('(OpenStreetMap)', '(OpenStreetMap)')}';
+    return '$giris$tuvalet ${ceviri.openstreetmap}';
   }
 
   /// Erişim bilgisi elle yazılmış ya da OpenStreetMap'ten gelmiş mi.

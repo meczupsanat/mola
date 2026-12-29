@@ -80,7 +80,7 @@ class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
   @override
   Widget build(BuildContext context) {
     return DesenliSayfa(
-      appBar: AppBar(title: Text(dil('Günün hatırası', 'Your day'))),
+      appBar: AppBar(title: Text(ceviri.gununHatirasi)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -100,7 +100,7 @@ class _HatiraKartiSayfasiState extends State<HatiraKartiSayfasi> {
               key: const ValueKey('hatira-paylas'),
               onPressed: _paylasiliyor ? null : _paylas,
               icon: const Icon(Icons.ios_share),
-              label: Text(dil('Paylaş', 'Share')),
+              label: Text(ceviri.paylas),
             ),
           ],
         ),
@@ -243,19 +243,16 @@ class HatiraKarti extends StatelessWidget {
             children: [
               // Büyük yazıda üç sayı yan yana sığsın diye her biri eşit pay.
               Expanded(
-                child: _Sayi(
-                  deger: kmYazisi(metre),
-                  etiket: dil('km yürüdün', 'km walked'),
-                ),
+                child: _Sayi(deger: kmYazisi(metre), etiket: ceviri.kmYurudun),
               ),
               Expanded(
                 child: _Sayi(
                   deger: '${yerler.length}',
-                  etiket: dil('yer keşfettin', 'places found'),
+                  etiket: ceviri.yerKesfettin,
                 ),
               ),
               Expanded(
-                child: _Sayi(deger: '$puan', etiket: dil('puan', 'points')),
+                child: _Sayi(deger: '$puan', etiket: ceviri.puan),
               ),
             ],
           ),
@@ -279,17 +276,14 @@ class HatiraKarti extends StatelessWidget {
             if (kalan > 0) ...[
               const SizedBox(height: 8),
               Text(
-                dil('ve $kalan yer daha', 'and $kalan more'),
+                ceviri.ve0YerDaha(kalan),
                 style: TextStyle(color: MolaRenk.metinIkincil),
               ),
             ],
           ] else ...[
             const SizedBox(height: 16),
             Text(
-              dil(
-                'Bugün bedenini yürüttün; yarın bir mühür seni bekliyor.',
-                'You kept moving today; a stamp is waiting for you tomorrow.',
-              ),
+              ceviri.bugunBedeniniYuruttunYarinBirMuhur,
               textAlign: TextAlign.center,
               style: TextStyle(color: MolaRenk.metin),
             ),

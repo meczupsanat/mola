@@ -40,7 +40,7 @@ class _TarifKarti extends StatelessWidget {
     final a = tarif.siradaki;
     final donuseKalan = tarif.kalanMetre;
     final komut = a == null || a.komut.isEmpty
-        ? dil('${hedef.ad} yönünde ilerle', 'Head towards ${hedef.ad}')
+        ? ceviri.m0YonundeIlerle(hedef.ad)
         : a.komut;
     return CamKutu(
       key: const ValueKey('tarif-karti'),
@@ -83,10 +83,7 @@ class _TarifKarti extends StatelessWidget {
           Text(
             kalanMetre == null
                 ? hedef.ad
-                : dil(
-                    '${hedef.ad} · ${mesafeYazisi(kalanMetre!)} kaldı',
-                    '${hedef.ad} · ${mesafeYazisi(kalanMetre!)} to go',
-                  ),
+                : ceviri.m01Kaldi(hedef.ad, mesafeYazisi(kalanMetre!)),
             key: const ValueKey('tarif-kalan'),
             style: TextStyle(color: MolaRenk.metinIkincil),
             maxLines: 1,
@@ -94,10 +91,7 @@ class _TarifKarti extends StatelessWidget {
           ),
           if (yakindakiler.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(
-              dil('Hemen yanında:', 'Right next to you:'),
-              style: TextStyle(color: MolaRenk.altin),
-            ),
+            Text(ceviri.hemenYaninda, style: TextStyle(color: MolaRenk.altin)),
             const SizedBox(height: 4),
             Wrap(
               spacing: 8,
@@ -125,7 +119,7 @@ class _TarifKarti extends StatelessWidget {
               key: const ValueKey('tarifi-bitir'),
               onPressed: bitir,
               icon: const Icon(Icons.close, size: 18),
-              label: Text(dil('Tarifi bitir', 'End directions')),
+              label: Text(ceviri.tarifiBitir),
             ),
           ),
         ],
@@ -205,28 +199,21 @@ class _RotaKarti extends StatelessWidget {
     final kus = kusUcusu;
     final String bilgi;
     if (y != null) {
-      bilgi = dil(
-        '${mesafeYazisi(y.metre)} · yaklaşık ${y.dakika} dk '
-            '${ulasim.kisa}',
-        '${mesafeYazisi(y.metre)} · about ${y.dakika} min ${ulasim.kisa}',
+      bilgi = ceviri.m0Yaklasik1Dk2(
+        mesafeYazisi(y.metre),
+        y.dakika,
+        ulasim.kisa,
       );
     } else if (araniyor) {
-      bilgi = dil('Yol aranıyor…', 'Finding a route…');
+      bilgi = ceviri.yolAraniyor;
     } else if (kus == null) {
-      bilgi = dil(
-        'Konumun bilinmiyor; yol, konumun gelince çizilir.',
-        'Your location is unknown; the route appears once it arrives.',
-      );
+      bilgi = ceviri.konumunBilinmiyorYolKonumunGelinceCizilir;
     } else if (uzunOneri) {
-      bilgi = dil(
-        'Kuş uçuşu ${mesafeYazisi(kus)} · yürümek için uzun bir yol',
-        '${mesafeYazisi(kus)} as the crow flies · a long way to walk',
-      );
+      bilgi = ceviri.kusUcusu0YurumekIcinUzun(mesafeYazisi(kus));
     } else {
-      bilgi = dil(
-        'Kuş uçuşu ${mesafeYazisi(kus)} · yaklaşık '
-            '${yuruyusDakikasi(kus)} dk yürüme',
-        '${mesafeYazisi(kus)} as the crow flies · about ${yuruyusDakikasi(kus)} min walk',
+      bilgi = ceviri.kusUcusu0Yaklasik1Dk(
+        mesafeYazisi(kus),
+        yuruyusDakikasi(kus),
       );
     }
     final uzaklik = y?.metre ?? kus;
@@ -257,7 +244,7 @@ class _RotaKarti extends StatelessWidget {
                         style: TextStyle(color: MolaRenk.altin),
                       ),
                     Text(
-                      dil('Rota: ${hedef.ad}', 'Route: ${hedef.ad}'),
+                      ceviri.rota0(hedef.ad),
                       style: yazi.titleLarge?.copyWith(fontSize: 22),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -277,10 +264,7 @@ class _RotaKarti extends StatelessWidget {
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
-                                dil(
-                                  'Basamaksız yol şu an bulunamadı; bu yolda basamak olabilir.',
-                                  'No step-free path could be found right now; this path may have steps.',
-                                ),
+                                ceviri.basamaksizYolSuAnBulunamadiBu,
                                 key: const ValueKey('rota-basamak-uyari'),
                                 style: TextStyle(
                                   color: MolaRenk.uyari,
@@ -338,7 +322,7 @@ class _RotaKarti extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: dil('Rotayı kapat', 'Close route'),
+                tooltip: ceviri.rotayiKapat,
                 icon: const Icon(Icons.close),
                 onPressed: kapat,
               ),
@@ -356,7 +340,7 @@ class _RotaKarti extends StatelessWidget {
                       style: _inceDugme,
                       onPressed: yolaCik,
                       icon: const Icon(Icons.navigation, size: 18),
-                      label: Text(dil('Yola çık', 'Start')),
+                      label: Text(ceviri.yolaCik),
                     ),
                   ),
                   if (rotamiGonder != null) ...[
@@ -369,7 +353,7 @@ class _RotaKarti extends StatelessWidget {
                         icon: const Icon(Icons.send_outlined, size: 18),
                         label: FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(dil('Rotamı gönder', 'Send my route')),
+                          child: Text(ceviri.rotamiGonder),
                         ),
                       ),
                     ),
@@ -405,14 +389,8 @@ class _RotaKarti extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               yolUstu.length == 1
-                  ? dil(
-                      'Yol üstünde bir MOLA yeri var:',
-                      'There is a MOLA place on the way:',
-                    )
-                  : dil(
-                      'Yol üstünde ${yolUstu.length} MOLA yeri var:',
-                      'There are ${yolUstu.length} MOLA places on the way:',
-                    ),
+                  ? ceviri.yolUstundeBirMolaYeriVar
+                  : ceviri.yolUstunde0MolaYeriVar(yolUstu.length),
               key: const ValueKey('yol-ustu'),
               style: TextStyle(color: MolaRenk.altin),
             ),
@@ -449,9 +427,7 @@ class _RotaKarti extends StatelessWidget {
                 key: const ValueKey('uzun-toplu'),
                 onPressed: () => disHaritaya!(DisUlasim.toplu),
                 icon: const Icon(Icons.directions_bus),
-                label: Text(
-                  dil('Toplu taşımayla git', 'Go by public transport'),
-                ),
+                label: Text(ceviri.topluTasimaylaGit),
               ),
             ),
             Align(
@@ -460,7 +436,7 @@ class _RotaKarti extends StatelessWidget {
                 key: const ValueKey('uzun-araba'),
                 onPressed: () => disHaritaya!(DisUlasim.araba),
                 icon: const Icon(Icons.directions_car, size: 18),
-                label: Text(dil('Arabayla git', 'Go by car')),
+                label: Text(ceviri.arabaylaGit),
               ),
             ),
           ] else if (disHaritaya != null &&
@@ -477,7 +453,7 @@ class _RotaKarti extends StatelessWidget {
                           'Bu yol ${ulasim.kisa} için uzun. Daha hızlı:',
                           'This is a long way. Faster:',
                         )
-                      : dil('Uzun yol için:', 'For longer trips:'),
+                      : ceviri.uzunYolIcin,
                   key: const ValueKey('uzun-yol'),
                   style: TextStyle(
                     color: (uzaklik ?? 0) > uzunYolMetresi
@@ -508,16 +484,13 @@ class _RotaKarti extends StatelessWidget {
                 key: const ValueKey('sonraki-durak'),
                 onPressed: sonrakiDurak,
                 icon: const Icon(Icons.skip_next),
-                label: Text(dil('Bu durağı atla', 'Skip this stop')),
+                label: Text(ceviri.buDuragiAtla),
               ),
             ),
           if (varisBekleniyor) ...[
             const SizedBox(height: 6),
             Text(
-              dil(
-                'Varınca MOLA sana haber verecek.',
-                'MOLA will let you know when you arrive.',
-              ),
+              ceviri.varincaMolaSanaHaberVerecek,
               key: ValueKey('varis-bekleniyor'),
               style: TextStyle(color: MolaRenk.metinIkincil),
             ),
@@ -579,11 +552,7 @@ class _AdresKarti extends StatelessWidget {
                 Text(
                   [
                     if (adres.ayrinti.isNotEmpty) adres.ayrinti,
-                    if (m != null)
-                      dil(
-                        'kuş uçuşu ${mesafeYazisi(m)}',
-                        '${mesafeYazisi(m)} as the crow flies',
-                      ),
+                    if (m != null) ceviri.kusUcusu0(mesafeYazisi(m)),
                   ].join(' · '),
                   style: TextStyle(color: MolaRenk.metinIkincil),
                   maxLines: 2,
@@ -596,10 +565,10 @@ class _AdresKarti extends StatelessWidget {
             key: const ValueKey('yol-tarifi'),
             onPressed: yolTarifi,
             icon: const Icon(Icons.directions),
-            label: Text(dil('Yol tarifi', 'Directions')),
+            label: Text(ceviri.yolTarifi),
           ),
           IconButton(
-            tooltip: dil('Adresi kapat', 'Close address'),
+            tooltip: ceviri.adresiKapat,
             icon: const Icon(Icons.close),
             onPressed: kapat,
           ),

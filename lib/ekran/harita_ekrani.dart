@@ -453,12 +453,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(
-            dil(
-              'Saati bilinmeyen yerler bu filtrede gösterilmiyor.',
-              'Places with unknown hours are not shown in this filter.',
-            ),
-          ),
+          content: Text(ceviri.saatiBilinmeyenYerlerBuFiltredeGosterilmiyor),
           duration: const Duration(seconds: 4),
         ),
       );
@@ -821,14 +816,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            dil(
-              'Şu an olmadı, internetini kontrol edip yeniden dene.',
-              'That did not work; check your connection and try again.',
-            ),
-          ),
-        ),
+        SnackBar(content: Text(ceviri.suAnOlmadiInternetiniKontrolEdip)),
       );
     }
   }
@@ -1052,14 +1040,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           key: const ValueKey('durak-tamam'),
           content: Text(
             sonraki == null
-                ? dil(
-                    '${durak.ad}: rotanı tamamladın. Afiyetle, keyifle.',
-                    '${durak.ad}: you finished your route. Enjoy.',
-                  )
-                : dil(
-                    '${durak.ad} tamam. Sıradaki durak: ${sonraki.ad}.',
-                    '${durak.ad} done. Next stop: ${sonraki.ad}.',
-                  ),
+                ? ceviri.m0RotaniTamamladinAfiyetleKeyifle(durak.ad)
+                : ceviri.m0TamamSiradakiDurak1(durak.ad, sonraki.ad),
           ),
           duration: const Duration(seconds: 5),
         ),
@@ -1093,12 +1075,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _varisGorunumu();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            dil(
-              'Varmak üzeresin: ${hedef.ad}. ${varisCumlesi(sayi)}',
-              'Almost there: ${hedef.ad}. ${varisCumlesi(sayi)}',
-            ),
-          ),
+          content: Text(ceviri.varmakUzeresin01(hedef.ad, varisCumlesi(sayi))),
           duration: const Duration(seconds: 5),
         ),
       );
@@ -1137,16 +1114,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final acildi = await devir.ac(hedef.konum, tur, ad: hedef.ad);
     if (!acildi && mounted) {
       setState(() => _rota.varisBekleyen = null);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            dil(
-              'Harita uygulaması açılamadı.',
-              'The maps app could not be opened.',
-            ),
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(ceviri.haritaUygulamasiAcilamadi)));
     }
   }
 
@@ -1196,7 +1166,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         SnackBar(
           content: Text(bakmaGovdesi(cumle)),
           action: SnackBarAction(
-            label: dil('Yere bak', 'Open'),
+            label: ceviri.yereBak,
             onPressed: () => _bakmaSayfasiniAc(m),
           ),
           persist: false,
@@ -1278,16 +1248,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _geldinBildir(Mekan m) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          dil(
-            '${m.ad} yanındasın. Hikâyesini dinlemek ister misin?',
-            'You are next to ${m.ad}. Would you like to hear its story?',
-          ),
-        ),
-        action: SnackBarAction(
-          label: dil('Dinle', 'Listen'),
-          onPressed: () => _dinle(m),
-        ),
+        content: Text(ceviri.m0YanindasinHikayesiniDinlemekIsterMisin(m.ad)),
+        action: SnackBarAction(label: ceviri.dinle, onPressed: () => _dinle(m)),
         // Düğmeli bildirimler kendiliğinden kapanmaz; haritayı kapatmasın.
         persist: false,
         duration: const Duration(seconds: 6),
@@ -1461,11 +1423,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         HaritaCizgisi(noktalar: rotaCizgisi, desen: CizgiDeseni.kesik),
     ];
     return Semantics(
-      label: dil(
-        'Harita. Yerleri liste olarak dinlemek için '
-            'Yakındaki yerler düğmesini kullan.',
-        'Map. Use the Places nearby button to hear the places as a list.',
-      ),
+      label: ceviri.haritaYerleriListeOlarakDinlemekIcin,
       child: MapboxZemin(
         kamera: _kamera3b,
         baslangic: _bolge.merkez,
@@ -1813,10 +1771,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   width: 60,
                                   height: 60,
                                   child: Semantics(
-                                    label: dil(
-                                      'Bulunduğun yer',
-                                      'Your location',
-                                    ),
+                                    label: ceviri.bulundugunYer,
                                     child: NabizNokta(
                                       canli: widget.canli,
                                       simge: rota != null && !_rota.uzunOneri
@@ -1833,10 +1788,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   alignment: Alignment.topCenter,
                                   child: Icon(
                                     Icons.place,
-                                    semanticLabel: dil(
-                                      'Aradığın adres',
-                                      'The address you searched',
-                                    ),
+                                    semanticLabel: ceviri.aradiginAdres,
                                     key: ValueKey('adres-pin'),
                                     size: 40,
                                     color: MolaRenk.bakir,
@@ -1862,10 +1814,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   alignment: Alignment.topCenter,
                                   child: Icon(
                                     Icons.push_pin,
-                                    semanticLabel: dil(
-                                      'Seçtiğin nokta',
-                                      'The point you picked',
-                                    ),
+                                    semanticLabel: ceviri.sectiginNokta,
                                     key: ValueKey('elle-nokta'),
                                     size: 34,
                                     color: MolaRenk.bakir,
@@ -1992,14 +1941,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                             minHeight: 36,
                                           ),
                                       hintText: widget.yolServisi == null
-                                          ? dil(
-                                              'Bir yer ara',
-                                              'Search for a place',
-                                            )
-                                          : dil(
-                                              'Bir yer ya da adres ara',
-                                              'Search for a place or address',
-                                            ),
+                                          ? ceviri.birYerAra
+                                          : ceviri.birYerYaDaAdresAra,
                                       hintStyle: TextStyle(
                                         color: MolaRenk.metinIkincil,
                                       ),
@@ -2009,10 +1952,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                               key: const ValueKey(
                                                 'arama-kapat',
                                               ),
-                                              tooltip: dil(
-                                                'Aramayı kapat',
-                                                'Close search',
-                                              ),
+                                              tooltip: ceviri.aramayiKapat,
                                               icon: Icon(
                                                 Icons.arrow_back,
                                                 color: MolaRenk.altin,
@@ -2025,10 +1965,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                             ),
                                       suffixIcon: _aramaVar
                                           ? IconButton(
-                                              tooltip: dil(
-                                                'Aramayı temizle',
-                                                'Clear search',
-                                              ),
+                                              tooltip: ceviri.aramayiTemizle,
                                               icon: const Icon(Icons.close),
                                               onPressed: () {
                                                 _arama.clear();
@@ -2078,11 +2015,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                       title: Text(m.ad),
                                       subtitle: Text(
                                         _merkez == null
-                                            ? dil('MOLA yeri', 'MOLA place')
-                                            : dil(
-                                                'MOLA yeri · '
-                                                    '${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
-                                                'MOLA place · ${mesafeYazisi(metreArasi(_merkez!, m.konum))}',
+                                            ? ceviri.molaYeri
+                                            : ceviri.molaYeri0(
+                                                mesafeYazisi(
+                                                  metreArasi(_merkez!, m.konum),
+                                                ),
                                               ),
                                       ),
                                       trailing: m.kapali
@@ -2133,10 +2070,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             anahtar: const ValueKey('takip-duraklatildi'),
                             ikon: Icons.location_disabled,
                             ikonRengi: MolaRenk.uyari,
-                            yazi: dil(
-                              'Takip durdu · Sürdür',
-                              'Paused · Resume',
-                            ),
+                            yazi: ceviri.takipDurduSurdur,
                             onTap: _takibiDegistir,
                           ),
                         _Hap(
@@ -2148,7 +2082,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               : Icons.my_location,
                           yazi: _uzaktan
                               ? _bolge.ad
-                              : '${_elleNokta != null ? dil('Seçtiğin nokta', 'Picked point') : dil('Çevrem', 'Around me')}'
+                              : '${_elleNokta != null ? ceviri.sectiginNokta2 : ceviri.cevrem}'
                                     ' · ${mesafeYazisi(_yaricap)}',
                           acilir: true,
                           onTap: _cevreyiGoster,
@@ -2166,9 +2100,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               ? turRengi(_tekKategori!.tur!)
                               : MolaRenk.altin,
                           yazi: switch (_kategoriler.length) {
-                            0 => dil('Kategori', 'Category'),
+                            0 => ceviri.kategori,
                             1 => _kategoriler.first.etiket,
-                            final n => dil('$n filtre', '$n filters'),
+                            final n => ceviri.m0Filtre(n),
                           },
                           secili: _kategoriler.isNotEmpty,
                           acilir: true,
@@ -2178,7 +2112,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           anahtar: const ValueKey('acik-hapi'),
                           ikon: Icons.schedule,
                           ikonRengi: _sadeceAcik ? MolaRenk.zumrut : null,
-                          yazi: dil('Açık', 'Open'),
+                          yazi: ceviri.acik,
                           secili: _sadeceAcik,
                           onTap: _acikDegistir,
                         ),
@@ -2189,10 +2123,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           _Hap(
                             anahtar: const ValueKey('rotam'),
                             ikon: Icons.route,
-                            yazi: dil(
-                              'Rotam · ${widget.listelerim.rotam.length}',
-                              'My route · ${widget.listelerim.rotam.length}',
-                            ),
+                            yazi: ceviri.rotam0(widget.listelerim.rotam.length),
                             onTap: _rotamiGoster,
                           ),
                       ],
@@ -2214,15 +2145,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             Expanded(
                               child: Text(
                                 _eksikYerIcin
-                                    ? dil(
-                                        'Eksik yeri nişangâhın altına getir.',
-                                        'Bring the missing place under the crosshair.',
-                                      )
-                                    : dil(
-                                        'Haritayı kaydır, nişangâhı istediğin '
-                                            'yere getir.',
-                                        'Move the map to bring the crosshair where you want.',
-                                      ),
+                                    ? ceviri.eksikYeriNisangahinAltinaGetir
+                                    : ceviri
+                                          .haritayiKaydirNisangahiIstediginYereGetir,
                               ),
                             ),
                             TextButton(
@@ -2230,15 +2155,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 _noktaSeciliyor = false;
                                 _eksikYerIcin = false;
                               }),
-                              child: Text(dil('Vazgeç', 'Cancel')),
+                              child: Text(ceviri.vazgec),
                             ),
                             FilledButton(
                               key: const ValueKey('noktayi-sec'),
                               onPressed: _noktayiSec,
                               child: Text(
                                 _eksikYerIcin
-                                    ? dil('Burası', 'Here')
-                                    : dil('Burayı seç', 'Pick this spot'),
+                                    ? ceviri.burasi
+                                    : ceviri.burayiSec,
                               ),
                             ),
                           ],
@@ -2259,12 +2184,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             ),
                             SizedBox(width: 8),
                             Expanded(
-                              child: Text(
-                                dil(
-                                  'Bu bölgenin yerleri hazırlanıyor.',
-                                  'The places in this area are being prepared.',
-                                ),
-                              ),
+                              child: Text(ceviri.buBolgeninYerleriHazirlaniyor),
                             ),
                           ],
                         ),
@@ -2286,21 +2206,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             Expanded(
                               child: Text(
                                 _yaricap < yaricapSecenekleri.last
-                                    ? dil(
-                                        '${mesafeYazisi(_yaricap)} çevrende '
-                                            'şimdilik bir yer yok. Mesafeyi '
-                                            'açabilirsin.',
-                                        'No places within ${mesafeYazisi(_yaricap)} for now. You can widen the distance.',
+                                    ? ceviri.m0CevrendeSimdilikBirYerYok(
+                                        mesafeYazisi(_yaricap),
                                       )
-                                    : dil(
-                                        'Çevrende şimdilik bir MOLA yeri yok.',
-                                        'No MOLA places around you for now.',
-                                      ),
+                                    : ceviri.cevrendeSimdilikBirMolaYeriYok,
                               ),
                             ),
                             TextButton(
                               onPressed: _cevreyiGoster,
-                              child: Text(dil('Göz at', 'Look around')),
+                              child: Text(ceviri.gozAt),
                             ),
                           ],
                         ),
@@ -2313,29 +2227,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         key: const ValueKey('bolge-disi-bilgi'),
                         metin: _konum == null
                             ? _konumYoksaMetin()
-                            : dil(
-                                '${_bolge.ad} yerlerine uzaktan '
-                                    'bakıyorsun. Konum düğmesi seni '
-                                    'kendi çevrene döndürür.',
-                                'You are looking at ${_bolge.ad} from afar. The location button brings you back to your own area.',
+                            : ceviri.m0YerlerineUzaktanBakiyorsunKonumDugmesi(
+                                _bolge.ad,
                               ),
                         kisa: _konum != null
-                            ? dil('Uzaktan bakıyorsun', 'Looking from afar')
+                            ? ceviri.uzaktanBakiyorsun
                             : _konumKontrol.araniyor
-                            ? dil('Konum aranıyor', 'Finding location')
-                            : dil('Konum yok', 'No location'),
+                            ? ceviri.konumAraniyor
+                            : ceviri.konumYok,
                         eylem: _konum == null && !_konumKontrol.araniyor
                             ? TextButton(
                                 key: const ValueKey('konum-coz'),
                                 onPressed: _konumSorununuGider,
                                 child: Text(switch (_konumKontrol.sorun) {
-                                  KonumSorunu.kapali => dil('Aç', 'Turn on'),
+                                  KonumSorunu.kapali => ceviri.ac2,
                                   KonumSorunu.izinYok ||
-                                  KonumSorunu.kaliciIzinYok => dil(
-                                    'İzin ver',
-                                    'Allow',
-                                  ),
-                                  null => dil('Tekrar dene', 'Try again'),
+                                  KonumSorunu.kaliciIzinYok => ceviri.izinVer,
+                                  null => ceviri.tekrarDene,
                                 }),
                               )
                             : null,
@@ -2366,8 +2274,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     rotamSayisi: widget.listelerim.rotam.length,
                     konumAc: _konumumaDon,
                     konumIpucu: _rota.tarif != null
-                        ? dil('Beni izle', 'Follow me')
-                        : dil('Konumuma dön', 'Back to my location'),
+                        ? ceviri.beniIzle
+                        : ceviri.konumumaDon,
                     konumIkonu: _rota.tarif != null
                         ? Icons.gps_fixed
                         : Icons.my_location,
@@ -2408,7 +2316,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         foregroundColor: MolaRenk.altin,
                         onPressed: _yakindakileriListele,
                         icon: const Icon(Icons.list),
-                        label: Text(dil('Yakındaki yerler', 'Places nearby')),
+                        label: Text(ceviri.yakindakiYerler),
                       ),
                     ),
                   if (_balonGoster && _nabiz!.acik != null)
@@ -2447,8 +2355,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             child: FloatingActionButton(
                               heroTag: 'konumum',
                               tooltip: _rota.tarif != null
-                                  ? dil('Beni izle', 'Follow me')
-                                  : dil('Konumuma dön', 'Back to my location'),
+                                  ? ceviri.beniIzle
+                                  : ceviri.konumumaDon,
                               backgroundColor: _rota.tarifSerbest
                                   ? MolaRenk.zumrut
                                   : MolaRenk.yuzey,
@@ -2517,9 +2425,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       varisBekleniyor: _rota.varisBekleyen == rota,
                       durakBilgisi: !_rotam.suruyor
                           ? null
-                          : dil(
-                              'Rotam · durak ${_rotam.sira + 1}/${_rotam.duraklar.length}',
-                              'My route · stop ${_rotam.sira + 1}/${_rotam.duraklar.length}',
+                          : ceviri.rotamDurak01(
+                              _rotam.sira + 1,
+                              _rotam.duraklar.length,
                             ),
                       sonrakiDurak: kalanDuraklar.length > 1
                           ? _sonrakiDurak
@@ -2569,7 +2477,7 @@ class KapaliEtiketi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    dil('Kapalı', 'Closed'),
+    ceviri.kapali,
     style: TextStyle(
       color: MolaRenk.uyari,
       fontSize: 12,

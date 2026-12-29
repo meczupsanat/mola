@@ -142,7 +142,7 @@ class MekanDetayEkrani extends StatelessWidget {
                               onPressed: gotur,
                               icon: const Icon(Icons.directions_walk),
                               label: Text(
-                                dil('Beni oraya götür', 'Take me there'),
+                                ceviri.beniOrayaGotur,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -155,12 +155,12 @@ class MekanDetayEkrani extends StatelessWidget {
                               ? OutlinedButton.icon(
                                   onPressed: () => _dinle(context),
                                   icon: const Icon(Icons.headphones),
-                                  label: Text(dil('Dinle', 'Listen')),
+                                  label: Text(ceviri.dinle),
                                 )
                               : FilledButton.icon(
                                   onPressed: () => _dinle(context),
                                   icon: const Icon(Icons.headphones),
-                                  label: Text(dil('Dinle', 'Listen')),
+                                  label: Text(ceviri.dinle),
                                 ),
                         ),
                       ],
@@ -184,11 +184,8 @@ class MekanDetayEkrani extends StatelessWidget {
                             ),
                             label: Text(
                               favori
-                                  ? dil('Sevdiklerimde', 'In favourites')
-                                  : dil(
-                                      'Sevdiklerime ekle',
-                                      'Add to favourites',
-                                    ),
+                                  ? ceviri.sevdiklerimde
+                                  : ceviri.sevdiklerimeEkle,
                             ),
                           ),
                         ),
@@ -202,8 +199,8 @@ class MekanDetayEkrani extends StatelessWidget {
                             ),
                             label: Text(
                               radar
-                                  ? dil('Gideceklerimde', 'On my to-go list')
-                                  : dil('Gitmek istiyorum', 'I want to go'),
+                                  ? ceviri.gideceklerimde
+                                  : ceviri.gitmekIstiyorum,
                             ),
                           ),
                         ),
@@ -211,14 +208,7 @@ class MekanDetayEkrani extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      dil(
-                        '"Sevdiklerime ekle" dersen aylar sonra yakınından '
-                            'geçince hatırlatırım. "Gitmek istiyorum" dersen o '
-                            'şehre gelince haber veririm.',
-                        'Add it to favourites and I will remind you when you '
-                            'pass nearby months later. Tap "I want to go" and I '
-                            'will let you know when you reach that city.',
-                      ),
+                      ceviri.sevdiklerimeEkleDersenAylarSonraYakinindan,
                       style: yazi.bodySmall?.copyWith(
                         color: MolaRenk.metinIkincil,
                       ),
@@ -308,7 +298,7 @@ class MekanDetayBolumleri extends StatelessWidget {
         ],
         const SizedBox(height: 24),
         Text(
-          dil('Kaynak: ${mekan.kaynak}', 'Source: ${mekan.kaynak}'),
+          ceviri.kaynak0(mekan.kaynak),
           style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
         ),
         if (!ingilizceMi && mekan.uzunHikaye != null)

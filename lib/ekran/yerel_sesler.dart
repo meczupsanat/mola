@@ -67,7 +67,7 @@ class _SesKaydiState extends State<_SesKaydi> {
 
   Future<void> _basla() async {
     if (!await _kaydedici.hasPermission()) {
-      _bildir(dil('Mikrofon izni verilmedi.', 'Microphone permission denied.'));
+      _bildir(ceviri.mikrofonIzniVerilmedi);
       return;
     }
     final dizin = await getTemporaryDirectory();
@@ -102,7 +102,7 @@ class _SesKaydiState extends State<_SesKaydi> {
       _dosya = _saniye >= 3 ? yol : null;
     });
     if (_saniye < 3) {
-      _bildir(dil('Kayıt çok kısa oldu.', 'The recording is too short.'));
+      _bildir(ceviri.kayitCokKisaOldu);
     }
   }
 
@@ -128,18 +128,13 @@ class _SesKaydiState extends State<_SesKaydi> {
       unawaited(File(d).delete().catchError((Object _) => File(d)));
       if (!mounted) return;
       Navigator.pop(context);
-      _bildir(
-        dil(
-          'Teşekkürler. Ses incelendikten sonra yerin sayfasında yayınlanır.',
-          'Thanks. Your recording will appear on the place page after review.',
-        ),
-      );
+      _bildir(ceviri.tesekkurlerSesIncelendiktenSonraYerinSayfasinda);
     } on SunucuHatasi catch (h) {
       setState(() => _gonderiliyor = false);
       _bildir(
         h.mesaj.contains('sınır')
             ? dil('Bugün için sınır doldu.', "Today's limit is reached.")
-            : dil('Gönderilemedi.', 'Could not send.'),
+            : ceviri.gonderilemedi,
       );
     }
   }
@@ -160,22 +155,12 @@ class _SesKaydiState extends State<_SesKaydi> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            dil(
-              '${widget.mekan.ad}: kendi sesinle anlat',
-              '${widget.mekan.ad}: tell it in your own voice',
-            ),
+            ceviri.m0KendiSesinleAnlat(widget.mekan.ad),
             style: yazi.titleMedium,
           ),
           const SizedBox(height: 6),
           Text(
-            dil(
-              'Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. '
-                  'Onaylanırsa 100 puan kazanırsın. Kendi adını, adresini ya da '
-                  'başka birinin bilgisini söyleme.',
-              'Tell the story of this place or what you know about it, up to 2 '
-                  'minutes. If approved you earn 100 points. Do not say your '
-                  'name, address or anyone else\'s details.',
-            ),
+            ceviri.buraninHikayesiniYaDaSeninBildigini,
             style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 16),
@@ -187,10 +172,10 @@ class _SesKaydiState extends State<_SesKaydi> {
                 icon: Icon(_kayitta ? Icons.stop : Icons.mic),
                 label: Text(
                   _kayitta
-                      ? dil('Durdur', 'Stop')
+                      ? ceviri.durdur
                       : (_dosya == null
-                            ? dil('Kaydı başlat', 'Start recording')
-                            : dil('Yeniden kaydet', 'Record again')),
+                            ? ceviri.kaydiBaslat
+                            : ceviri.yenidenKaydet),
                 ),
               ),
               const SizedBox(width: 12),
@@ -198,7 +183,7 @@ class _SesKaydiState extends State<_SesKaydi> {
               const Spacer(),
               if (_dosya != null && !_kayitta)
                 IconButton(
-                  tooltip: dil('Dinle', 'Listen'),
+                  tooltip: ceviri.dinle,
                   onPressed: _dinle,
                   icon: const Icon(Icons.play_arrow),
                 ),
@@ -210,15 +195,7 @@ class _SesKaydiState extends State<_SesKaydi> {
             contentPadding: EdgeInsets.zero,
             value: _izin,
             onChanged: (v) => setState(() => _izin = v == true),
-            title: Text(
-              dil(
-                'Ses benim. MOLA\'nın bu kaydı yerin sayfasında yayınlamasına '
-                    'izin veriyorum.',
-                'This is my voice. I allow MOLA to publish this recording on '
-                    'the place page.',
-              ),
-              style: yazi.bodySmall,
-            ),
+            title: Text(ceviri.sesBenimMolaNinBuKaydi, style: yazi.bodySmall),
           ),
           const SizedBox(height: 8),
           Align(
@@ -228,7 +205,7 @@ class _SesKaydiState extends State<_SesKaydi> {
               onPressed: _dosya != null && _izin && !_gonderiliyor && !_kayitta
                   ? _gonder
                   : null,
-              child: Text(dil('Gönder', 'Send')),
+              child: Text(ceviri.gonder),
             ),
           ),
         ],
@@ -295,10 +272,7 @@ class _YerinSesleriState extends State<YerinSesleri> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (l.isNotEmpty) ...[
-                Text(
-                  dil('Gezginlerin sesinden', 'In travellers\' voices'),
-                  style: yazi.titleSmall,
-                ),
+                Text(ceviri.gezginlerinSesinden, style: yazi.titleSmall),
                 for (final (i, (yol, sn)) in l.indexed)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -306,7 +280,7 @@ class _YerinSesleriState extends State<YerinSesleri> {
                       _calan == yol ? Icons.stop_circle : Icons.play_circle,
                       color: MolaRenk.altin,
                     ),
-                    title: Text(dil('Anlatım ${i + 1}', 'Account ${i + 1}')),
+                    title: Text(ceviri.anlatim0(i + 1)),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -335,12 +309,7 @@ class _YerinSesleriState extends State<YerinSesleri> {
                   onPressed: () =>
                       sesKaydiAc(context, widget.mekan, widget.sunucu),
                   icon: const Icon(Icons.mic_none),
-                  label: Text(
-                    dil(
-                      'Bu yeri kendi sesinle anlat',
-                      'Tell this place in your voice',
-                    ),
-                  ),
+                  label: Text(ceviri.buYeriKendiSesinleAnlat),
                 ),
             ],
           );
@@ -400,9 +369,8 @@ class _SesOnayKartiState extends State<SesOnayKarti> {
       await _calar.play();
     } on Object {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(dil('Ses açılamadı.', 'Could not play.'))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(ceviri.sesAcilamadi)));
       }
     }
   }
@@ -435,7 +403,7 @@ class _SesOnayKartiState extends State<SesOnayKarti> {
                 '${s.sureSn ~/ 60}:${(s.sureSn % 60).toString().padLeft(2, '0')}',
               ),
               IconButton(
-                tooltip: dil('Dinle', 'Listen'),
+                tooltip: ceviri.dinle,
                 onPressed: _dinle,
                 icon: const Icon(Icons.play_arrow),
               ),
@@ -455,7 +423,7 @@ class _SesOnayKartiState extends State<SesOnayKarti> {
             children: [
               OutlinedButton(
                 onPressed: _gonderiliyor ? null : () => _karar(false),
-                child: Text(dil('Reddet', 'Reject')),
+                child: Text(ceviri.reddet),
               ),
               const SizedBox(width: 12),
               FilledButton(
@@ -463,7 +431,7 @@ class _SesOnayKartiState extends State<SesOnayKarti> {
                     _gonderiliyor || _bakildi.length < sesOnayKontrolleri.length
                     ? null
                     : () => _karar(true),
-                child: Text(dil('Onayla', 'Approve')),
+                child: Text(ceviri.onayla),
               ),
             ],
           ),

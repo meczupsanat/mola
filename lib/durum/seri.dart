@@ -96,29 +96,24 @@ String? gunSonuOzeti({
       ),
     if (gezilen > 0)
       dil('$gezilen yer keşfettin', 'you visited ${sayili(gezilen, 'place')}'),
-    if (puan > 0) dil('$puan puan kazandın', 'you earned $puan points'),
+    if (puan > 0) ceviri.m0PuanKazandin(puan),
   ];
   final cumle = switch (parcalar.length) {
     1 => parcalar.first,
     _ when arapcaMi =>
       '${parcalar.sublist(0, parcalar.length - 1).join('، ')} و'
           '${parcalar.last}',
-    _ => dil(
-      '${parcalar.sublist(0, parcalar.length - 1).join(', ')} ve '
-          '${parcalar.last}',
-      '${parcalar.sublist(0, parcalar.length - 1).join(', ')} and '
-          '${parcalar.last}',
+    _ => ceviri.m0Ve1(
+      parcalar.sublist(0, parcalar.length - 1).join(', '),
+      parcalar.last,
     ),
   };
   final hafta = haftalik >= Seri.haftalikHedef
-      ? dil('Bu haftanın hedefi tamam.', 'This week\'s goal is done.')
-      : dil(
-          'Bu hafta $haftalik/${Seri.haftalikHedef} gün.',
-          'This week: $haftalik/${Seri.haftalikHedef} days.',
-        );
+      ? ceviri.buHaftaninHedefiTamam
+      : ceviri.buHafta01Gun2(haftalik, Seri.haftalikHedef);
   final mola = molaCumlesi == null ? '' : ' $molaCumlesi';
   if (arapcaMi) return 'اليوم $cumle.$mola $hafta';
-  return dil('Bugün $cumle.$mola $hafta', 'Today $cumle.$mola $hafta');
+  return ceviri.bugun012(cumle, mola, hafta);
 }
 
 /// 4200 → "4,2"; 3000 → "3".

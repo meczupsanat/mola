@@ -319,9 +319,7 @@ class KvkkEkrani extends StatelessWidget {
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     return DesenliSayfa(
-      appBar: AppBar(
-        title: Text(dil('KVKK aydınlatma metni', 'Privacy notice (KVKK)')),
-      ),
+      appBar: AppBar(title: Text(ceviri.kvkkAydinlatmaMetni)),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           20,

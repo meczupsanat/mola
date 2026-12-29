@@ -13,14 +13,14 @@ import 'bilesenler.dart';
 /// "3 dk önce" biçimi.
 String anlikNotZamani(DateTime zaman, {DateTime? simdi}) {
   final fark = (simdi ?? DateTime.now()).difference(zaman);
-  if (fark.inMinutes < 1) return dil('şimdi', 'now');
+  if (fark.inMinutes < 1) return ceviri.simdi;
   if (fark.inMinutes < 60) {
-    return dil('${fark.inMinutes} dk önce', '${fark.inMinutes} min ago');
+    return ceviri.m0DkOnce(fark.inMinutes);
   }
   if (fark.inHours < 24) {
-    return dil('${fark.inHours} sa önce', '${fark.inHours} h ago');
+    return ceviri.m0SaOnce(fark.inHours);
   }
-  return dil('${fark.inDays} gün önce', '${fark.inDays} d ago');
+  return ceviri.m0GunOnce(fark.inDays);
 }
 
 /// Şehrin nabzı, "Şimdi": bulunduğun yerden kısa bir not bırak, şehirde
@@ -105,16 +105,10 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
       final s = '$e';
       _soyle(
         s.contains('Biraz bekle')
-            ? dil(
-                'İki not arasında bir dakika olmalı.',
-                'Wait a minute between two notes.',
-              )
+            ? ceviri.ikiNotArasindaBirDakikaOlmali
             : s.contains('uygunsuz')
-            ? dil(
-                'Notta uygun olmayan bir söz var.',
-                'The note has an inappropriate word.',
-              )
-            : dil('Not gönderilemedi.', 'The note could not be sent.'),
+            ? ceviri.nottaUygunOlmayanBirSozVar
+            : ceviri.notGonderilemedi,
       );
     } finally {
       if (mounted) setState(() => _gonderiyor = false);
@@ -137,12 +131,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
         ];
       });
     } catch (_) {
-      _soyle(
-        dil(
-          'Şu an olmadı, biraz sonra dene.',
-          'That didn\'t work; try again soon.',
-        ),
-      );
+      _soyle(ceviri.suAnOlmadiBirazSonraDene);
     }
   }
 
@@ -158,20 +147,14 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
           dolgu: const EdgeInsets.fromLTRB(14, 12, 14, 8),
           child: yer == null
               ? Text(
-                  dil(
-                    'Not bırakmak için bu şehirde olman ve konumunun açık olması gerekir. Notları yine de okuyabilirsin.',
-                    'To leave a note you need to be in this city with location on. You can still read the notes.',
-                  ),
+                  ceviri.notBirakmakIcinBuSehirdeOlman,
                   style: TextStyle(color: MolaRenk.metinIkincil),
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      dil(
-                        'Merhaba gezgin, burada şu an ne oluyor?',
-                        'Hello traveller, what\'s happening here right now?',
-                      ),
+                      ceviri.merhabaGezginBuradaSuAnNe,
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     TextField(
@@ -182,10 +165,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                       maxLines: 3,
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
-                        hintText: dil(
-                          'Kısa bir not yaz, çevredekiler görsün',
-                          'Write a short note for people nearby',
-                        ),
+                        hintText: ceviri.kisaBirNotYazCevredekilerGorsun,
                       ),
                       onChanged: (_) => setState(() {}),
                     ),
@@ -214,7 +194,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                           onPressed: _metin.text.trim().isEmpty || _gonderiyor
                               ? null
                               : _paylas,
-                          child: Text(dil('Paylaş', 'Share')),
+                          child: Text(ceviri.paylas),
                         ),
                       ],
                     ),
@@ -223,16 +203,13 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
         ),
         const SizedBox(height: 6),
         Text(
-          dil(
-            'Tam konumun gösterilmez, yalnız yerin adı görünür. Notlar en fazla 3 gün kalır. Yorum yok; Teşekkür ya da Doğru değil.',
-            'Your exact location is never shown, only the place name. Notes stay at most 3 days. No comments; Thanks or Not true.',
-          ),
+          ceviri.tamKonumunGosterilmezYalnizYerinAdi,
           style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
         ),
         const SizedBox(height: 12),
         if (_hata)
           Text(
-            dil('Notlar şu an yüklenemedi.', 'Notes could not be loaded.'),
+            ceviri.notlarSuAnYuklenemedi,
             style: TextStyle(color: MolaRenk.metinIkincil),
           )
         else if (notlar == null)
@@ -244,10 +221,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
           )
         else if (notlar.isEmpty)
           Text(
-            dil(
-              'Bu şehirde son üç günde not yok. İlk notu sen bırak.',
-              'No notes in this city in the last three days. Leave the first one.',
-            ),
+            ceviri.buSehirdeSonUcGundeNot,
             key: const ValueKey('anlik-not-yok'),
             style: TextStyle(color: MolaRenk.metinIkincil),
           )
@@ -315,10 +289,7 @@ class _NotKarti extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  dil(
-                    'Gezginler artık doğru olmadığını söylüyor.',
-                    'Travellers say this is no longer true.',
-                  ),
+                  ceviri.gezginlerArtikDogruOlmadiginiSoyluyor,
                   style: TextStyle(
                     color: MolaRenk.metinIkincil,
                     fontSize: 12.5,
@@ -339,11 +310,8 @@ class _NotKarti extends StatelessWidget {
                     ),
                     label: Text(
                       n.tesekkur > 0
-                          ? dil(
-                              'Teşekkür ${n.tesekkur}',
-                              'Thanks ${n.tesekkur}',
-                            )
-                          : dil('Teşekkür', 'Thanks'),
+                          ? ceviri.tesekkur0(n.tesekkur)
+                          : ceviri.tesekkur,
                     ),
                   ),
                   TextButton.icon(
@@ -358,7 +326,7 @@ class _NotKarti extends StatelessWidget {
                       Icons.do_not_disturb_on_outlined,
                       size: 18,
                     ),
-                    label: Text(dil('Doğru değil', 'Not true')),
+                    label: Text(ceviri.dogruDegil),
                   ),
                 ],
               )
@@ -367,11 +335,8 @@ class _NotKarti extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Text(
                   n.tesekkur > 0
-                      ? dil(
-                          'Senin notun · ${n.tesekkur} teşekkür',
-                          'Your note · ${n.tesekkur} thanks',
-                        )
-                      : dil('Senin notun', 'Your note'),
+                      ? ceviri.seninNotun0Tesekkur(n.tesekkur)
+                      : ceviri.seninNotun,
                   style: TextStyle(
                     color: MolaRenk.metinIkincil,
                     fontSize: 12.5,

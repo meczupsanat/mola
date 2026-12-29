@@ -1,0 +1,2491 @@
+{
+  "@@locale": "tr",
+  "yilinMolaSi0": "Yılın MOLA'sı: {p0}",
+  "@yilinMolaSi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0KmYurudum": "{p0} km yürüdüm",
+  "@m0KmYurudum": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0YerKesfettim": "{p0} yer keşfettim",
+  "@m0YerKesfettim": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "enCokDolastigimSemt0": "En çok dolaştığım semt: {p0}",
+  "@enCokDolastigimSemt0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "ilkDuragim0": "İlk durağım: {p0}",
+  "@ilkDuragim0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sut": "süt",
+  "yumurta": "yumurta",
+  "kuruyemis": "kuruyemiş",
+  "yerFistigi": "yer fıstığı",
+  "susam": "susam",
+  "soya": "soya",
+  "balik": "balık",
+  "kabukluDenizUrunu": "kabuklu deniz ürünü",
+  "yumusakca": "yumuşakça",
+  "kereviz": "kereviz",
+  "hardal": "hardal",
+  "sulfit": "sülfit",
+  "aciBakla": "acı bakla",
+  "et": "et",
+  "tekerlekliSandalyeyeUygunTuvaletiVar": " Tekerlekli sandalyeye uygun tuvaleti var.",
+  "girisiTekerlekliSandalyeyeUygun": "Girişi tekerlekli sandalyeye uygun.",
+  "girisiKismenUygunBirBasamakYa": "Girişi kısmen uygun: bir basamak ya da dar bir geçiş olabilir.",
+  "giristeBasamakVarTekerlekliSandalyeyleGirilemiyor": "Girişte basamak var; tekerlekli sandalyeyle girilemiyor.",
+  "openstreetmap": "(OpenStreetMap)",
+  "umumiTuvalet": "Umumi tuvalet",
+  "akuluSandalyeSarjNoktasi": "Akülü sandalye şarj noktası",
+  "durak": "Durak",
+  "havalimani": "Havalimanı",
+  "otogar": "Otogar",
+  "minibusVeDolmusDuragi": "Minibüs ve dolmuş durağı",
+  "ucret0": "Ücret: {p0}",
+  "@ucret0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "ucretli": "Ücretli",
+  "ucretsiz": "Ücretsiz",
+  "ucretBilgisiYok": "Ücret bilgisi yok",
+  "tekerlekliSandalyeyeUygun": "Tekerlekli sandalyeye uygun",
+  "tekerlekliSandalyeyeKismenUygun": "Tekerlekli sandalyeye kısmen uygun",
+  "tekerlekliSandalyeyeUygunDegil": "Tekerlekli sandalyeye uygun değil",
+  "bebekBakimYeriVar": "Bebek bakım yeri var",
+  "herZamanAcik": "Her zaman açık",
+  "saatler0": "Saatler: {p0}",
+  "@saatler0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sorumluKurum0": "Sorumlu kurum: {p0}",
+  "@sorumluKurum0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "kaynak0": "Kaynak: {p0}",
+  "@kaynak0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0OturacakYer": "{p0} oturacak yer",
+  "@m0OturacakYer": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Tuvalet": "{p0} tuvalet",
+  "@m0Tuvalet": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "hanlar": "Hanlar",
+  "hamamlar": "Hamamlar",
+  "kiliseler": "Kiliseler",
+  "sinagoglar": "Sinagoglar",
+  "camiler": "Camiler",
+  "kalelerVeSurlar": "Kaleler ve surlar",
+  "cesmelerVeSebiller": "Çeşmeler ve sebiller",
+  "turbeler": "Türbeler",
+  "konaklarVeKoskler": "Konaklar ve köşkler",
+  "muzeler": "Müzeler",
+  "carsilarVePazarlar": "Çarşılar ve pazarlar",
+  "seyirNoktalari": "Seyir noktaları",
+  "parklarVeDoga": "Parklar ve doğa",
+  "sahneler": "Sahneler",
+  "zanaatAtolyeleri": "Zanaat atölyeleri",
+  "lezzetDuraklari": "Lezzet durakları",
+  "m0OyEnAz1Gerekli": "{p0} oy · en az {p1} gerekli · {p2} gün kaldı",
+  "@m0OyEnAz1Gerekli": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "suAnAcik": "Şu an açık",
+  "suAnAcikKapanis0": "Şu an açık · kapanış {p0}",
+  "@suAnAcikKapanis0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sonGiris01DkKaldi": "Son giriş {p0}, {p1} dk kaldı",
+  "@sonGiris01DkKaldi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0DkSonraKapaniyor": "{p0} dk sonra kapanıyor",
+  "@m0DkSonraKapaniyor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "girislerBittiKapanis0": "Girişler bitti · kapanış {p0}",
+  "@girislerBittiKapanis0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "suAnKapali": "Şu an kapalı",
+  "hikayesiniDinlemekIcinDokun": "Hikâyesini dinlemek için dokun.",
+  "yakindakiHikayeler": "Yakındaki hikâyeler",
+  "birKulturNoktasinin50MetreYakinina": "Bir kültür noktasının 50 metre yakınına gelince",
+  "varis": "Varış",
+  "baskaBirHaritaUygulamasiylaGidilenHedefe": "Başka bir harita uygulamasıyla gidilen hedefe varınca, bir kez",
+  "karsilama": "Karşılama",
+  "gitmekIstediginYerlerinSehrineGelinceYa": "Gitmek istediğin yerlerin şehrine gelince ya da sevdiğin bir yerin semtine aylar sonra dönünce",
+  "yuruyusOnerisi": "Yürüyüş önerisi",
+  "uzunSureAyniYerdeKalincaYakindaki": "Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez",
+  "m0Yanindasin": "{p0} yanındasın",
+  "@m0Yanindasin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dinle": "Dinle",
+  "varmakUzeresin0": "Varmak üzeresin: {p0}",
+  "@varmakUzeresin0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m1SaatSus": "1 saat sus",
+  "bugunSus": "Bugün sus",
+  "gunSonuOzeti": "Gün sonu özeti",
+  "aksamOGunYuruduysenYaDa": "Akşam, o gün yürüdüysen ya da bir yer gezdiysen bir kez",
+  "hava": "Hava",
+  "cikmadanOnceHavaNotuVeGezerken": "Çıkmadan önce hava notu ve gezerken hava zorlaşınca öneri",
+  "sesKaydi": "Ses kaydı",
+  "cihazinSesiyleOkunuyorSesKaydiYakinda": "Cihazın sesiyle okunuyor; ses kaydı yakında",
+  "m0Civari": "{p0} civarı",
+  "@m0Civari": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m01Arasi": "{p0}-{p1} arası",
+  "@m01Arasi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "ve": " ve ",
+  "gunesCokGucluUv0Sapka": "Güneş çok güçlü (UV {p0}). Şapka, güneş gözlüğü ve güneş kremi; öğle saatlerinde gölgeyi seç.",
+  "@gunesCokGucluUv0Sapka": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "gunesOrtaGucluUv0Sapka": "Güneş orta-güçlü (UV {p0}). Şapka ve güneş kremi iyi olur.",
+  "@gunesOrtaGucluUv0Sapka": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0YagmurBekleniyorEnYuksekOlasilik": "{p0} yağmur bekleniyor, en yüksek olasılık %{p1} ({p2}). Şemsiye al.",
+  "@m0YagmurBekleniyorEnYuksekOlasilik": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "hissedilenSicaklik01CBugun": "Hissedilen sıcaklık {p0}-{p1}°C. Bugün hava gezmeye çok uygun.",
+  "@hissedilenSicaklik01CBugun": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "yarinCikmadanOnce": "Yarın çıkmadan önce",
+  "bugunCikmadanOnce": "Bugün çıkmadan önce",
+  "havaCokSicakHissedilen0C": "Hava çok sıcak: hissedilen {p0}°C",
+  "@havaCokSicakHissedilen0C": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "havaSogukHissedilen0C": "Hava soğuk: hissedilen {p0}°C",
+  "@havaSogukHissedilen0C": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "birSureGolgedeDinlenmekVeSu": "Bir süre gölgede dinlenmek ve su içmek sana iyi gelecektir.",
+  "sicakBirYerdeKisaBirMola": "Sıcak bir yerde kısa bir mola vermek sana iyi gelecektir.",
+  "icerisiSerin": "içerisi serin",
+  "icerisiSicak": "içerisi sıcak",
+  "oturupSogukBirSeyIcebilirsin": "oturup soğuk bir şey içebilirsin",
+  "oturupSicakBirSeyIcebilirsin": "oturup sıcak bir şey içebilirsin",
+  "m0DkOtede12Biraz": "{p0} dk ötede {p1}, {p2}. Biraz dinlenmek sana iyi gelecektir.",
+  "@m0DkOtede12Biraz": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "hissedilen0C": "hissedilen {p0}°C",
+  "@hissedilen0C": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yagisOlasiligi0": "yağış olasılığı %{p0}",
+  "@yagisOlasiligi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "ruzgar0KmSa": "rüzgâr {p0} km/sa",
+  "@ruzgar0KmSa": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buzlanmaOlabilir": "buzlanma olabilir",
+  "kesifIcinIyi": "Keşif için iyi",
+  "kesifSinirliIceridekiYerlerDahaRahat": "Keşif sınırlı: içerideki yerler daha rahat",
+  "disariCikmamakSanaIyiGelecektir": "Dışarı çıkmamak sana iyi gelecektir",
+  "m0MetreSonra1": "{p0} metre sonra {p1}",
+  "@m0MetreSonra1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "molaYuruyuste": "MOLA yürüyüşte",
+  "yakindakiHikayeleriHaberVermekIcinKonumun": "Yakındaki hikâyeleri haber vermek için konumun izleniyor.",
+  "yuruyus": "Yürüyüş",
+  "yokussuzDuzBirYol": "Yokuşsuz, düz bir yol",
+  "m0DikYokusEnDikYerde": "{p0} dik yokuş (en dik yerde %{p1})",
+  "@m0DikYokusEnDikYerde": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "toplam0MTirmanis": "toplam {p0} m tırmanış",
+  "@toplam0MTirmanis": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "hafifYokus0": "Hafif yokuş · {p0}",
+  "@hafifYokus0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "mapboxOpenstreetmapKatkicilari": "© Mapbox © OpenStreetMap katkıcıları",
+  "haritaAnahtariYokOpenstreetmapKatkicilari": "Harita anahtarı yok · © OpenStreetMap katkıcıları",
+  "m1SaatSonra0OnundeBulusuyorsunuz": "1 saat sonra {p0} önünde buluşuyorsunuz.",
+  "@m1SaatSonra0OnundeBulusuyorsunuz": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "birlikteYuruyus": "Birlikte yürüyüş",
+  "bugunBirYerSecmekYerine0": "Bugün bir yer seçmek yerine {p0} yönüne yürü; {p1} dakikada {p2} MOLA yerinin önünden geçeceksin.",
+  "@bugunBirYerSecmekYerine0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "bugunBirYerSecmekYerine02": "Bugün bir yer seçmek yerine {p0} doğru yürü; {p1} dakikada {p2} MOLA yerinin önünden geçeceksin.",
+  "@bugunBirYerSecmekYerine02": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Buradasin": "{p0} buradasın",
+  "@m0Buradasin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Yaninda1VarOnceParkta": "{p0} Yanında {p1} var; önce parkta yürüyüp sonra burada dinlenebilirsin.",
+  "@m0Yaninda1VarOnceParkta": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "kisaBirYuruyusIyiGelir": "Kısa bir yürüyüş iyi gelir.",
+  "m0Kalkip10DakikaYurursenPuan": "{p0} Kalkıp 10 dakika yürürsen puan kazanırsın.",
+  "@m0Kalkip10DakikaYurursenPuan": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0123DkOtede": "{p0}{p1}: {p2}. {p3} dk ötede{p4}. {p5}",
+  "@m0123DkOtede": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      },
+      "p4": {
+        "type": "Object"
+      },
+      "p5": {
+        "type": "Object"
+      }
+    }
+  },
+  "m01DkOtede2Var": "{p0}{p1} dk ötede {p2} var{p3}. {p4}",
+  "@m01DkOtede2Var": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      },
+      "p4": {
+        "type": "Object"
+      }
+    }
+  },
+  "m01DkOtede2Var2": "{p0} {p1} dk ötede {p2} var{p3}. {p4}",
+  "@m01DkOtede2Var2": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      },
+      "p4": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0DkYurume": "{p0} dk yürüme",
+  "@m0DkYurume": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yaklasik0DkGezilir": "yaklaşık {p0} dk gezilir",
+  "@yaklasik0DkGezilir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "saatiBilinmiyorGidersenBizeYaz": "saati bilinmiyor, gidersen bize yaz",
+  "yaninda0": "yanında {p0}",
+  "@yaninda0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "molaIle0YerineGidiyorumTahmini": "MOLA ile {p0} yerine gidiyorum. Tahmini varışım {p1}.",
+  "@molaIle0YerineGidiyorumTahmini": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "suAnBuradayim0": "Şu an buradayım: {p0}",
+  "@suAnBuradayim0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "gidecegimYer0": "Gideceğim yer: {p0}",
+  "@gidecegimYer0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yolunCoguAydinlatilmisSokaklardanGeciyor0": "Yolun çoğu aydınlatılmış sokaklardan geçiyor (%{p0})",
+  "@yolunCoguAydinlatilmisSokaklardanGeciyor0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yolun0KadariAydinlatmasizOlarakKayitli": "Yolun %{p0} kadarı aydınlatmasız olarak kayıtlı",
+  "@yolun0KadariAydinlatmasizOlarakKayitli": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yolunBirKismindaAydinlatmaBilinmiyorAydinlik": "Yolun bir kısmında aydınlatma bilinmiyor; aydınlık kısım %{p0}",
+  "@yolunBirKismindaAydinlatmaBilinmiyorAydinlik": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uzunZamandirUgramadin01Otende": "Uzun zamandır uğramadın. {p0} {p1} ötende.",
+  "@uzunZamandirUgramadin01Otende": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "hikayesiniDinliyorsun": "Hikâyesini dinliyorsun",
+  "m01Yer": "{p0} · {p1} yer",
+  "@m01Yer": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "basamaksizDuzgunZeminliBirYol": "Basamaksız, düzgün zeminli bir yol",
+  "basamaklarVar": "basamaklar var",
+  "m0MArnavutKaldirimi": "{p0} m Arnavut kaldırımı",
+  "@m0MArnavutKaldirimi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0MToprakYaDaBozuk": "{p0} m toprak ya da bozuk zemin",
+  "@m0MToprakYaDaBozuk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "bugun0KisiBuradaydi": "Bugün {p0} kişi buradaydı",
+  "@bugun0KisiBuradaydi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "konumunAraniyorSimdilik0YerleriGosteriliyor": "Konumun aranıyor; şimdilik {p0} yerleri gösteriliyor.",
+  "@konumunAraniyorSimdilik0YerleriGosteriliyor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "konumunAlinamadi0YerleriGosteriliyor": "Konumun alınamadı; {p0} yerleri gösteriliyor.",
+  "@konumunAlinamadi0YerleriGosteriliyor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "neGormekIstersin": "Ne görmek istersin?",
+  "birdenFazlaSecebilirsin": "Birden fazla seçebilirsin.",
+  "goster": "Göster",
+  "neKadarUzagaBakayim": "Ne kadar uzağa bakayım?",
+  "buMesafedekiYerlerHaritadaGorunur": "Bu mesafedeki yerler haritada görünür.",
+  "cevremeDon": "Çevreme dön",
+  "uzaktanGozAt": "Uzaktan göz at",
+  "molaHerZamanBulundugunYerinCevresini": "MOLA her zaman bulunduğun yerin çevresini gösterir. Başka bir şehrin yerlerine buradan bakabilirsin.",
+  "haritadaBirNoktaSec": "Haritada bir nokta seç",
+  "sectiginYerKonumunSayilirCitOraya": "Seçtiğin yer konumun sayılır; çit oraya kurulur.",
+  "sehirSayfasi": "Şehir sayfası",
+  "kisaBirYuruyuseNeDersin": "Kısa bir yürüyüşe ne dersin?",
+  "biriniSecipOradaBirazGezersen0": "Birini seçip orada biraz gezersen {p0} puan kazanırsın.",
+  "@biriniSecipOradaBirazGezersen0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "tamam1SaatYuruyusOnerisiGondermeyecegim": "Tamam, 1 saat yürüyüş önerisi göndermeyeceğim.",
+  "tamamBugunYuruyusOnerisiGondermeyecegim": "Tamam, bugün yürüyüş önerisi göndermeyeceğim.",
+  "gideceklerinListesindekiYerlerBuSehirde": "Gideceklerin listesindeki yerler bu şehirde.",
+  "buSehriSanaSevdirenYerler": "Bu şehri sana sevdiren yerler",
+  "sevdiklerinListesindekiYerlerBuSehirde": "Sevdiklerin listesindeki yerler bu şehirde.",
+  "onceGideceklerinSonraSevdiklerin": "Önce gideceklerin, sonra sevdiklerin.",
+  "listedenCikar": "Listeden çıkar",
+  "sevdiklerim": "Sevdiklerim",
+  "henuzSevdiginBirYerYokBir": "Henüz sevdiğin bir yer yok. Bir yerin sayfasında \"Sevdiklerime ekle\"ye dokunabilirsin.",
+  "gideceklerim": "Gideceklerim",
+  "henuzYerYokBirYerinSayfasinda": "Henüz yer yok. Bir yerin sayfasında \"Gitmek istiyorum\"a dokunursan o şehre gelince MOLA haber verir.",
+  "m0DkYurume1": "{p0} dk yürüme · {p1}",
+  "@m0DkYurume1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "buSehirdeSevdiginVeGitmekIstedigin": "Bu şehirde sevdiğin ve gitmek istediğin yerler var",
+  "buSehirdeGitmekIstediginYerlerVar": "Bu şehirde gitmek istediğin yerler var",
+  "buSehirdeSevdiginYerlerVar": "Bu şehirde sevdiğin yerler var",
+  "yakindaEskiBirDostunVar": "Yakında eski bir dostun var",
+  "ac": "Aç",
+  "m0DamgaDefterinde1SetiTamamlandi": "{p0} damga defterinde \"{p1}\" seti tamamlandı: {p2} puan.",
+  "@m0DamgaDefterinde1SetiTamamlandi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0BuMolaNasilGeldi": "{p0}: bu mola nasıl geldi?",
+  "@m0BuMolaNasilGeldi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "kalkipYurudun0PuanKazandin": "Kalkıp yürüdün: {p0} puan kazandın.",
+  "@kalkipYurudun0PuanKazandin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "hemenKalktiginIcin0PuanDaha": "Hemen kalktığın için {p0} puan daha.",
+  "@hemenKalktiginIcin0PuanDaha": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Kesfedildi1PuanKazandin": "{p0} keşfedildi: {p1} puan kazandın.",
+  "@m0Kesfedildi1PuanKazandin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Siradaki12DkOtede": "{p0} Sıradaki: {p1}, {p2} dk ötede.",
+  "@m0Siradaki12DkOtede": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "gotur": "Götür",
+  "gununOzeti": "Günün özeti",
+  "kartiGor": "Kartı gör",
+  "kaynakOpenstreetmapKatkicilari": "Kaynak: OpenStreetMap katkıcıları",
+  "beniOrayaGotur": "Beni oraya götür",
+  "yakindakiYerler": "Yakındaki yerler",
+  "suAnCevrendeGosterilecekBirYer": "Şu an çevrende gösterilecek bir yer yok.",
+  "haritadaki0YerEnYakindanUzaga": "Haritadaki {p0} yer, en yakından uzağa.",
+  "@haritadaki0YerEnYakindanUzaga": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "birazDinlenmeyeNeDersin": "Biraz dinlenmeye ne dersin?",
+  "yakindakiAcikLokantaKafeVeParklar": "Yakındaki açık lokanta, kafe ve parklar.",
+  "dinleniyor0": "Dinleniyor: {p0}",
+  "@dinleniyor0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "duraklatildi0": "Duraklatıldı: {p0}",
+  "@duraklatildi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "duraklat": "Duraklat",
+  "surdur": "Sürdür",
+  "durdur": "Durdur",
+  "gununHatirasi": "Günün hatırası",
+  "paylas": "Paylaş",
+  "kmYurudun": "km yürüdün",
+  "yerKesfettin": "yer keşfettin",
+  "puan": "puan",
+  "ve0YerDaha": "ve {p0} yer daha",
+  "@ve0YerDaha": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "bugunBedeniniYuruttunYarinBirMuhur": "Bugün bedenini yürüttün; yarın bir mühür seni bekliyor.",
+  "selcukluYildizi": "Selçuklu yıldızı",
+  "sehrinNabzi": "Şehrin nabzı",
+  "m0YakindaYeniNotVar": "{p0}, yakında yeni not var",
+  "@m0YakindaYeniNotVar": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sehreKatki": "Şehre katkı",
+  "gonderdiklerinBaskaGezginlerinSehriDahaIyi": "Gönderdiklerin başka gezginlerin şehri daha iyi tanımasına yardım eder. Fotoğraf, ses, yer ve şarkılar yayınlanmadan önce MOLA ekibi tarafından incelenir. Durumlarını Puanlarım > Katkılarım'da görürsün.",
+  "vazgec": "Vazgeç",
+  "devam": "Devam",
+  "katkilarim": "Katkılarım",
+  "m01OnayliKatkiYerelAnlatim": "{p0} · {p1} onaylı katkı. Yerel anlatım doğrulaman iki kişi sayılır.",
+  "@m01OnayliKatkiYerelAnlatim": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "m01OnayliKatki2Olmana": "{p0} · {p1} onaylı katkı. {p2} olmana {p3} katkı kaldı.",
+  "@m01OnayliKatki2Olmana": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      }
+    }
+  },
+  "henuzBirKatkinYokSunlariGonderebilirsin": "Henüz bir katkın yok. Şunları gönderebilirsin:",
+  "molaKulturPuani10Uzerinden0": "MOLA kültür puanı 10 üzerinden {p0}",
+  "@molaKulturPuani10Uzerinden0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "mola010": "MOLA {p0}/10",
+  "@mola010": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "suAnZiyareteKapali": "Şu an ziyarete kapalı",
+  "nedeniBilinmiyor": "Nedeni bilinmiyor.",
+  "oyunGonderilemediInternetBaglantiniKontrolEt": "Oyun gönderilemedi; internet bağlantını kontrol et.",
+  "yerOnerileri": "Yer önerileri",
+  "kasiflerinYakinindaOnerdigiYerlerHaritadaOlmali": "Kâşiflerin yakınında önerdiği yerler. Haritada olmalı mı? Oyun karar vermez; MOLA ekibi Kültür Kriteri'ne bakıp karar verirken oyları da görür.",
+  "onerilerYuklenemediInternetBaglantiniKontrolEt": "Öneriler yüklenemedi; internet bağlantını kontrol et.",
+  "yakinindaOylanacakOneriYokBiriMenudeki": "Yakınında oylanacak öneri yok.\n\nBiri menüdeki \"Eksik yer bildir\" ile haritada olmayan bir yeri önerdiğinde, o yer burada çıkar. Yakındaki kâşifler \"Olmalı\" ya da \"Olmamalı\" diye oylar; yeterli oy alan öneri MOLA ekibine incelemeye gider.\n\nGezgin rotaları, yerel anlatımlar ve şehrin şarkısı için menüdeki \"Gezginlerin paylaşımları\"na bak.",
+  "seninOnerin0Olmali1Olmamali": "Senin önerin · {p0} olmalı, {p1} olmamalı",
+  "@seninOnerin0Olmali1Olmamali": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "olmali0": "Olmalı · {p0}",
+  "@olmali0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "olmamali0": "Olmamalı · {p0}",
+  "@olmamali0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yemek": "Yemek",
+  "erisim": "Erişim",
+  "iletisim": "İletişim",
+  "yol": "Yol",
+  "yardim": "Yardım",
+  "seninIcin": "Senin için",
+  "gosterKarti": "Göster kartı",
+  "birCumleyeDokunEkraniKarsindakineGoster": "Bir cümleye dokun, ekranı karşındakine göster.",
+  "kendiCumleniYaz": "Kendi cümleni yaz",
+  "yazdiklarin": "Yazdıkların",
+  "kapat": "Kapat",
+  "rotam0": "Rotam · {p0}",
+  "@rotam0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "rotam": "Rotam",
+  "listelerim": "Listelerim",
+  "listelerimSevdiklerimVeGideceklerim": "Listelerim: Sevdiklerim ve Gideceklerim",
+  "sehirDefterim": "Şehir defterim",
+  "konumum": "Konumum",
+  "tesekkurler0": "Teşekkürler · {p0}",
+  "@tesekkurler0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "tesekkurler": "Teşekkürler",
+  "tesekkurEt": "Teşekkür et",
+  "menuyeDon": "Menüye dön",
+  "hassasiyetlerim": "Hassasiyetlerim",
+  "sectikleriniYerOnerirkenVeYemekleriGosterirken": "Seçtiklerini yer önerirken ve yemekleri gösterirken dikkate alırım. Bu bilgi yalnız bu telefonda kalır.",
+  "beslenme": "Beslenme",
+  "herSey": "Her şey",
+  "alkolServisEdilenYerleriOnerme": "Alkol servis edilen yerleri önerme",
+  "meyhaneVeSarapEviGibiYerler": "Meyhane ve şarap evi gibi yerler önerilere ve haberlere girmez; haritada görünmeye devam eder.",
+  "yuruyus2": "Yürüyüş",
+  "yokuslardanKacin": "Yokuşlardan kaçın",
+  "yolTarifindeBirkacYolArasindanEn": "Yol tarifinde birkaç yol arasından en az tırmanılanı seçerim; çok uzarsa kısa yolda kalırım.",
+  "basamaksizYol": "Basamaksız yol",
+  "yolTarifindeBasamaklardanVeBozukZeminden": "Yol tarifinde basamaklardan ve bozuk zeminden kaçınan yolu seçerim.",
+  "alerjenler": "Alerjenler",
+  "yemeklerVeAlerjenler": "Yemekler ve alerjenler",
+  "menuSikDegisiyorOGununYemekleri": "Menü sık değişiyor; o günün yemekleri için mekâna sor.",
+  "hassasiyetleriniMenudenSecersenSanaGoreUyaririm": "Hassasiyetlerini menüden seçersen sana göre uyarırım.",
+  "genelde": "Genelde: ",
+  "bazen": "Bazen: ",
+  "genelTarifindeBilinenBirAlerjenYok": "Genel tarifinde bilinen bir alerjen yok",
+  "genelde0Icerir": "Genelde {p0} içerir",
+  "@genelde0Icerir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "bazen0IcerirMutlakaSor": "Bazen {p0} içerir, mutlaka sor",
+  "@bazen0IcerirMutlakaSor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sectiklerineGeneldeUyar": "Seçtiklerine genelde uyar",
+  "puanlarinGuvenleKayitli": "Puanların güvenle kayıtlı.",
+  "interneteBaglanincaPuanlarinKaydedilecek": "İnternete bağlanınca puanların kaydedilecek.",
+  "puanlarim": "Puanlarım",
+  "puan0Yurudun": "puan · {p0} yürüdün",
+  "@puan0Yurudun": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "her10MetreYuruyus1Puan": "Her 10 metre yürüyüş 1 puan",
+  "ugradiginHerYeniYer0Puan": "Uğradığın her yeni yer {p0} puan",
+  "@ugradiginHerYeniYer0Puan": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uzunOturustanSonraKalkip10Dakika": "Uzun oturuştan sonra kalkıp 10 dakika yürüyünce {p0} puan; 2. ve 3. saatte {p1}",
+  "@uzunOturustanSonraKalkip10Dakika": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "haberdenSonraki10DakikadaKalkarsan0": "Haberden sonraki 10 dakikada kalkarsan {p0} puan daha",
+  "@haberdenSonraki10DakikadaKalkarsan0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "onerilenYeriSecipOradaGezince0": "Önerilen yeri seçip orada gezince {p0} puan",
+  "@onerilenYeriSecipOradaGezince0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "odullerYakindaPuanlarinMolaDostuYerlerde": "Ödüller yakında: puanların MOLA dostu yerlerde hediye ve indirime dönüşecek.",
+  "sonKazandiklarin": "Son kazandıkların",
+  "kilon": "Kilon",
+  "istegeBagliYalnizBuTelefondaKalir": "İsteğe bağlı. Yalnız bu telefonda kalır; boş bırakırsan {p0} kg sayarım.",
+  "@istegeBagliYalnizBuTelefondaKalir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "temizle": "Temizle",
+  "kaydet": "Kaydet",
+  "bugun0YurudunYaklasik1Kalori": "Bugün {p0} yürüdün, yaklaşık {p1} kalori yaktın.",
+  "@bugun0YurudunYaklasik1Kalori": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "ortalamaBirYuruyuseGoreTahmindir": "Ortalama bir yürüyüşe göre tahmindir.",
+  "kilonuGirersenTahminSanaGoreOlur": "Kilonu girersen tahmin sana göre olur",
+  "kilo0KgDegistir": "Kilo: {p0} kg · değiştir",
+  "@kilo0KgDegistir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buHafta01Gun": "Bu hafta {p0}/{p1} gün",
+  "@buHafta01Gun": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "enAz2KmYurudugunYa": "En az 2 km yürüdüğün ya da bir yer gezdiğin günler sayılır. Hafta pazartesi baştan başlar.",
+  "buBirDenemeOduluTestDoneminde": "Bu bir deneme ödülü; test döneminde bir işletmede karşılığı yok. {p0} puan bakiyenden düşer, kazandığın toplam puan değişmez.",
+  "@buBirDenemeOduluTestDoneminde": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "al": "Al",
+  "kasadaBuKoduGoster": "Kasada bu kodu göster",
+  "denemeKoduGercekKasadaQrOlacak": "Deneme kodu: gerçek kasada QR olacak.",
+  "tamam": "Tamam",
+  "puaninBuOduleYetmiyor": "Puanın bu ödüle yetmiyor.",
+  "odulAlinamadi": "Ödül alınamadı.",
+  "odullerDeneme": "Ödüller (deneme)",
+  "m0PuanHarcanabilir": "{p0} puan harcanabilir",
+  "@m0PuanHarcanabilir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "denemeDonemindeOdullerDenemedirMolaDostu": "Deneme döneminde ödüller denemedir; MOLA dostu yerler katıldıkça gerçek hediye ve indirime dönüşecek.",
+  "odullereSuAnUlasilamiyor": "Ödüllere şu an ulaşılamıyor.",
+  "m0Puan": "{p0} puan",
+  "@m0Puan": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "aldiklarin": "Aldıkların",
+  "yilinMolaSi02": "Yılın MOLA'sı: {p0}",
+  "@yilinMolaSi02": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "enCokDolastiginSemt0": "En çok dolaştığın semt: {p0}",
+  "@enCokDolastiginSemt0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "enSevdiginTur0": "En sevdiğin tür: {p0}",
+  "@enSevdiginTur0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yilinIlkDuragi0": "Yılın ilk durağı: {p0}",
+  "@yilinIlkDuragi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sarkiAcilamadi": "Şarkı açılamadı.",
+  "telifBildirimi": "Telif bildirimi",
+  "m0BaskasinaAitBirEserYa": "\"{p0}\" başkasına ait bir eser ya da kayıt mı? Bildirimin incelenir; iki bildirimde şarkı inceleme bitene kadar gizlenir.",
+  "@m0BaskasinaAitBirEserYa": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "bildir": "Bildir",
+  "bildiriminAlindi": "Bildirimin alındı.",
+  "gonderilemedi": "Gönderilemedi.",
+  "tesekkurlerSarkinIncelendiktenSonraOylamayaAcilir": "Teşekkürler. Şarkın incelendikten sonra oylamaya açılır.",
+  "sehrinSarkisi": "Şehrin şarkısı",
+  "gezginlerinKendiSarkilariYaDaKendi": "Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler. En çok oy alan şehrin şarkısı olur.",
+  "henuzSarkiYok": "Henüz şarkı yok.",
+  "ozgun": "özgün",
+  "anonimKendiSeslendirmesi": "anonim, kendi seslendirmesi",
+  "oyVer": "Oy ver",
+  "telifBildir": "Telif bildir",
+  "sarkiniGonder": "Şarkını gönder",
+  "dosyaEnCok8MbOlabilir": "Dosya en çok 8 MB olabilir.",
+  "addaUygunsuzBirSozVar": "Adda uygunsuz bir söz var.",
+  "eserinAdi": "Eserin adı",
+  "gorunecekAd": "Görünecek ad",
+  "takmaAdDaOlabilir": "Takma ad da olabilir.",
+  "kendiSarkim": "Kendi şarkım",
+  "anonimBirEseriBenSeslendirdim": "Anonim bir eseri ben seslendirdim",
+  "dosyaSecMp3M4a": "Dosya seç (mp3, m4a)",
+  "eserVeKayitBanaAitYa": "Eser ve kayıt bana ait ya da eser anonim. Başkasının düzenlemesini, müziğini ya da kaydını kullanmadım.",
+  "molaNinBuKaydiUygulamadaUcretsiz": "MOLA'nın bu kaydı uygulamada ücretsiz ve süresiz yayınlamasına izin veriyorum. Telif şikâyeti gelirse kayıt kaldırılabilir.",
+  "gonder": "Gönder",
+  "anonim": "anonim",
+  "m0TelifBildirimiyleGizlendi": " · {p0} telif bildirimiyle gizlendi",
+  "@m0TelifBildirimiyleGizlendi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "reddet": "Reddet",
+  "oylamayaAc": "Oylamaya aç",
+  "yoneticiKodu": "Yönetici kodu",
+  "koduYaz": "Kodu yaz",
+  "gonder2": "Gönder",
+  "buTelefonArtikYonetici": "Bu telefon artık yönetici.",
+  "kodYanlis": "Kod yanlış.",
+  "cokFazlaDenemeOlduBirSaat": "Çok fazla deneme oldu; bir saat sonra yeniden dene.",
+  "sunucuyaUlasilamadi": "Sunucuya ulaşılamadı.",
+  "kullanicilaraNotIstegeBagli": "Kullanıcılara not (isteğe bağlı)",
+  "onayBekleyenler": "Onay bekleyenler",
+  "fotograflar": "Fotoğraflar",
+  "listeAlinamadi": "Liste alınamadı.",
+  "onayBekleyenFotografYok": "Onay bekleyen fotoğraf yok.",
+  "sesler": "Sesler",
+  "onayBekleyenSesYok": "Onay bekleyen ses yok.",
+  "sarkilar": "Şarkılar",
+  "onayBekleyenSarkiYok": "Onay bekleyen şarkı yok.",
+  "gecenOneriler": "Geçen öneriler",
+  "kararBekleyenOneriYok": "Karar bekleyen öneri yok.",
+  "yapiliyor": "Yapılıyor",
+  "yapildi": "Yapıldı",
+  "yapilmayacak": "Yapılmayacak",
+  "gizle": "Gizle",
+  "yerelAnlatimYerleri": "Yerel anlatım yerleri",
+  "onayBekleyenYerYok": "Onay bekleyen yer yok.",
+  "kaydedilemedi": "Kaydedilemedi.",
+  "onayla": "Onayla",
+  "yerBelirtilmemis": "Yer belirtilmemiş",
+  "buBildirimBirYereBagliDegil": "Bu bildirim bir yere bağlı değil; yalnız reddedilebilir.",
+  "henuzGezginFotografiYokYukaridakiFotograf": "Henüz gezgin fotoğrafı yok. Yukarıdaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.",
+  "ayinEnCokTesekkurAlanFotografi": "Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.",
+  "burayaUgrayincaFotograflaraTesekkurEdebilirsin": "Buraya uğrayınca fotoğraflara teşekkür edebilirsin.",
+  "ayinKapagiGezginFotografi": "Ayın kapağı · gezgin fotoğrafı",
+  "m500MetreCevrendeVeUgradiginYerlerde": "500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.",
+  "buSehirdeHenuzOnayliGezginFotografi": "Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.",
+  "m500MetreCevrendekiVeUgradiginYerler": "500 metre çevrendeki ve uğradığın yerler",
+  "begendiginFotografaTesekkurEtAyinEn": "Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay o yerin kapağı olur.",
+  "buYereUgrayincaYaDaYakinindayken": "Bu yere uğrayınca ya da yakınındayken fotoğraflarına teşekkür edebilirsin.",
+  "yuruVeKesfet": "Yürü ve keşfet",
+  "molaCevrendekiTarihiVeKulturelYerleri": "MOLA çevrendeki tarihî ve kültürel yerleri, hikâyesi olan esnafı haritada gösterir. Gerisini ekrana değil şehre bakarak, yürüyerek keşfedersin.",
+  "konumunCevrendekiYerleriBulmakVeYuruyusunu": "Konumun çevrendeki yerleri bulmak ve yürüyüşünü puana çevirmek için telefonda kullanılır. Hava ve yol tarifi için yaklaşık konumun ilgili servise gider; ayrıntısı menüdeki Gizlilik'te.",
+  "herYerinBirHikayesiVarDinle": "Her yerin bir hikâyesi var. Dinle'ye dokun, telefonu cebine koy ve etrafına bak; sen durdurana kadar anlatmaya devam eder.",
+  "molaVer": "Mola ver",
+  "yurudukceVeYeniYerlerKesfettikcePuan": "Yürüdükçe ve yeni yerler keşfettikçe puan toplarsın. Puanların ileride MOLA dostu yerlerde hediye ve indirime dönüşecek.",
+  "bildirimlerBirYereYaklastigindaYaDa": "Bildirimler, bir yere yaklaştığında ya da uzun süre oturduğunda haber vermek için; gün içinde az gelir.",
+  "gec": "Geç",
+  "kesfetmeyeBasla": "Keşfetmeye başla",
+  "ileri": "İleri",
+  "tahmisKahvesiNe50MKaldi": "Tahmis Kahvesi'ne 50 m kaldı",
+  "kesifPuani": "keşif puanı",
+  "ayrintilar": "Ayrıntılar",
+  "birazDinlen": "Biraz dinlen",
+  "yurumeMesafesindeIcerideDinlenebileceginYerler": "Yürüme mesafesinde içeride dinlenebileceğin yerler",
+  "suAn": "Şu an",
+  "havaTahminineSuAnUlasilamiyorInternet": "Hava tahminine şu an ulaşılamıyor. İnternet gelince bu sayfayı yeniden açtığında güncellenir.",
+  "kaynakOpenMeteo": "Kaynak: Open-Meteo",
+  "m0HenuzMuhurYok": "{p0}: henüz mühür yok",
+  "@m0HenuzMuhurYok": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0AltinMuhurHikayesiYerindeDinlendi": "{p0}: altın mühür, hikâyesi yerinde dinlendi",
+  "@m0AltinMuhurHikayesiYerindeDinlendi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Muhur": "{p0}: mühür",
+  "@m0Muhur": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "mikrofonIzniVerilmedi": "Mikrofon izni verilmedi.",
+  "kayitCokKisaOldu": "Kayıt çok kısa oldu.",
+  "tesekkurlerSesIncelendiktenSonraYerinSayfasinda": "Teşekkürler. Ses incelendikten sonra yerin sayfasında yayınlanır.",
+  "m0KendiSesinleAnlat": "{p0}: kendi sesinle anlat",
+  "@m0KendiSesinleAnlat": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buraninHikayesiniYaDaSeninBildigini": "Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. Onaylanırsa 100 puan kazanırsın. Kendi adını, adresini ya da başka birinin bilgisini söyleme.",
+  "kaydiBaslat": "Kaydı başlat",
+  "yenidenKaydet": "Yeniden kaydet",
+  "sesBenimMolaNinBuKaydi": "Ses benim. MOLA'nın bu kaydı yerin sayfasında yayınlamasına izin veriyorum.",
+  "gezginlerinSesinden": "Gezginlerin sesinden",
+  "anlatim0": "Anlatım {p0}",
+  "@anlatim0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buYeriKendiSesinleAnlat": "Bu yeri kendi sesinle anlat",
+  "sesAcilamadi": "Ses açılamadı.",
+  "sevdiklerimde": "Sevdiklerimde",
+  "sevdiklerimeEkle": "Sevdiklerime ekle",
+  "gideceklerimde": "Gideceklerimde",
+  "gitmekIstiyorum": "Gitmek istiyorum",
+  "haritadaGor": "Haritada gör",
+  "dahaFazla": "Daha fazla",
+  "ugradinGeriAl": "Uğradın · geri al",
+  "ugradim": "Uğradım",
+  "gitmekIstemiyorum": "Gitmek istemiyorum",
+  "rotamda": "Rotamda",
+  "rotamaEkle": "Rotama ekle",
+  "kapali": "Kapalı",
+  "acik": "Açık",
+  "acikKapanis0": "Açık · kapanış {p0}",
+  "@acikKapanis0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "kapanmakUzere": "Kapanmak üzere",
+  "buradasin": "Buradasın",
+  "m01Dk": "{p0} · {p1} dk",
+  "@m01Dk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0DkGezi": "~{p0} dk gezi",
+  "@m0DkGezi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "saatBilgisiHenuzYokGidersenKapidaki": "Saat bilgisi henüz yok. Gidersen kapıdaki saatleri bize bildir.",
+  "kapisiGosteriSaatlerineGoreAcilirProgramina": "Kapısı gösteri saatlerine göre açılır; programına bak.",
+  "saatler01": "Saatler: {p0}, {p1}",
+  "@saatler01": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "yaklasik0DkGezilirTahmini": "Yaklaşık {p0} dk gezilir (tahmini)",
+  "@yaklasik0DkGezilirTahmini": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yaklasik0DkGezilir2": "Yaklaşık {p0} dk gezilir",
+  "@yaklasik0DkGezilir2": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "henuzDogrulanmadi": "Henüz doğrulanmadı: ",
+  "acilisSaatleri": "açılış saatleri",
+  "ucret": "ücret",
+  "erisim2": "erişim",
+  "saatiBilinmeyenYerlerBuFiltredeGosterilmiyor": "Saati bilinmeyen yerler bu filtrede gösterilmiyor.",
+  "suAnOlmadiInternetiniKontrolEdip": "Şu an olmadı, internetini kontrol edip yeniden dene.",
+  "m0RotaniTamamladinAfiyetleKeyifle": "{p0}: rotanı tamamladın. Afiyetle, keyifle.",
+  "@m0RotaniTamamladinAfiyetleKeyifle": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0TamamSiradakiDurak1": "{p0} tamam. Sıradaki durak: {p1}.",
+  "@m0TamamSiradakiDurak1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "varmakUzeresin01": "Varmak üzeresin: {p0}. {p1}",
+  "@varmakUzeresin01": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "haritaUygulamasiAcilamadi": "Harita uygulaması açılamadı.",
+  "yereBak": "Yere bak",
+  "m0YanindasinHikayesiniDinlemekIsterMisin": "{p0} yanındasın. Hikâyesini dinlemek ister misin?",
+  "@m0YanindasinHikayesiniDinlemekIsterMisin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "haritaYerleriListeOlarakDinlemekIcin": "Harita. Yerleri liste olarak dinlemek için Yakındaki yerler düğmesini kullan.",
+  "bulundugunYer": "Bulunduğun yer",
+  "aradiginAdres": "Aradığın adres",
+  "sectiginNokta": "Seçtiğin nokta",
+  "birYerAra": "Bir yer ara",
+  "birYerYaDaAdresAra": "Bir yer ya da adres ara",
+  "aramayiKapat": "Aramayı kapat",
+  "aramayiTemizle": "Aramayı temizle",
+  "molaYeri": "MOLA yeri",
+  "molaYeri0": "MOLA yeri · {p0}",
+  "@molaYeri0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "takipDurduSurdur": "Takip durdu · Sürdür",
+  "sectiginNokta2": "Seçtiğin nokta",
+  "cevrem": "Çevrem",
+  "kategori": "Kategori",
+  "m0Filtre": "{p0} filtre",
+  "@m0Filtre": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "eksikYeriNisangahinAltinaGetir": "Eksik yeri nişangâhın altına getir.",
+  "haritayiKaydirNisangahiIstediginYereGetir": "Haritayı kaydır, nişangâhı istediğin yere getir.",
+  "burasi": "Burası",
+  "burayiSec": "Burayı seç",
+  "buBolgeninYerleriHazirlaniyor": "Bu bölgenin yerleri hazırlanıyor.",
+  "m0CevrendeSimdilikBirYerYok": "{p0} çevrende şimdilik bir yer yok. Mesafeyi açabilirsin.",
+  "@m0CevrendeSimdilikBirYerYok": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cevrendeSimdilikBirMolaYeriYok": "Çevrende şimdilik bir MOLA yeri yok.",
+  "gozAt": "Göz at",
+  "m0YerlerineUzaktanBakiyorsunKonumDugmesi": "{p0} yerlerine uzaktan bakıyorsun. Konum düğmesi seni kendi çevrene döndürür.",
+  "@m0YerlerineUzaktanBakiyorsunKonumDugmesi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uzaktanBakiyorsun": "Uzaktan bakıyorsun",
+  "konumAraniyor": "Konum aranıyor",
+  "konumYok": "Konum yok",
+  "ac2": "Aç",
+  "izinVer": "İzin ver",
+  "tekrarDene": "Tekrar dene",
+  "beniIzle": "Beni izle",
+  "konumumaDon": "Konumuma dön",
+  "rotamDurak01": "Rotam · durak {p0}/{p1}",
+  "@rotamDurak01": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "kvkkAydinlatmaMetni": "KVKK aydınlatma metni",
+  "simdi": "şimdi",
+  "m0DkOnce": "{p0} dk önce",
+  "@m0DkOnce": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0SaOnce": "{p0} sa önce",
+  "@m0SaOnce": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0GunOnce": "{p0} gün önce",
+  "@m0GunOnce": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "ikiNotArasindaBirDakikaOlmali": "İki not arasında bir dakika olmalı.",
+  "nottaUygunOlmayanBirSozVar": "Notta uygun olmayan bir söz var.",
+  "notGonderilemedi": "Not gönderilemedi.",
+  "suAnOlmadiBirazSonraDene": "Şu an olmadı, biraz sonra dene.",
+  "notBirakmakIcinBuSehirdeOlman": "Not bırakmak için bu şehirde olman ve konumunun açık olması gerekir. Notları yine de okuyabilirsin.",
+  "merhabaGezginBuradaSuAnNe": "Merhaba gezgin, burada şu an ne oluyor?",
+  "kisaBirNotYazCevredekilerGorsun": "Kısa bir not yaz, çevredekiler görsün",
+  "tamKonumunGosterilmezYalnizYerinAdi": "Tam konumun gösterilmez, yalnız yerin adı görünür. Notlar en fazla 3 gün kalır. Yorum yok; Teşekkür ya da Doğru değil.",
+  "notlarSuAnYuklenemedi": "Notlar şu an yüklenemedi.",
+  "buSehirdeSonUcGundeNot": "Bu şehirde son üç günde not yok. İlk notu sen bırak.",
+  "gezginlerArtikDogruOlmadiginiSoyluyor": "Gezginler artık doğru olmadığını söylüyor.",
+  "tesekkur0": "Teşekkür {p0}",
+  "@tesekkur0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "tesekkur": "Teşekkür",
+  "dogruDegil": "Doğru değil",
+  "seninNotun0Tesekkur": "Senin notun · {p0} teşekkür",
+  "@seninNotun0Tesekkur": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seninNotun": "Senin notun",
+  "kucult": "Küçült",
+  "oZaman0": "O zaman · {p0}",
+  "@oZaman0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "oZaman": "O zaman",
+  "simdi2": "Şimdi",
+  "m0Yuzde1OZaman": "{p0}: yüzde {p1} o zaman",
+  "@m0Yuzde1OZaman": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "gezginNotu": "Gezgin notu",
+  "buYerinSarkisi": "Bu yerin şarkısı",
+  "menu": "Menü",
+  "hava0DereceHissediliyorYuruyus1": "Hava {p0} derece hissediliyor. Yürüyüş {p1}, bisiklet {p2}, keşif {p3}.",
+  "@hava0DereceHissediliyorYuruyus1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Uzakta": "{p0} uzakta",
+  "@m0Uzakta": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "suAnKapali2": "şu an kapalı",
+  "ugradin": "uğradın",
+  "yaklasik0Dk": "yaklaşık {p0} dk",
+  "@yaklasik0Dk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yaklasik0Sa": "yaklaşık {p0} sa",
+  "@yaklasik0Sa": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yaklasik0Sa1Dk": "yaklaşık {p0} sa {p1} dk",
+  "@yaklasik0Sa1Dk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0RotalarimAEklendiVeRotam": "\"{p0}\" Rotalarım'a eklendi ve Rotam oldu.",
+  "@m0RotalarimAEklendiVeRotam": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sehrinNabzi0": "Şehrin nabzı · {p0}",
+  "@sehrinNabzi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "rota": "Rota",
+  "yuruyus3": "Yürüyüş",
+  "anlatim": "Anlatım",
+  "fotograf": "Fotoğraf",
+  "sarki": "Şarkı",
+  "oneri": "Öneri",
+  "molaIcinAklinaGelenBirFikri": "MOLA için aklına gelen bir fikri öner; diğer gezginler oylasın.",
+  "oneriKutusuMolaIcinOnerOyla": "Öneri kutusu: MOLA için öner, oyla",
+  "hosGeldinBuSehirdeSeni0": "Hoş geldin. Bu şehirde seni {p0} yer bekliyor.",
+  "@hosGeldinBuSehirdeSeni0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "tekrarHosGeldinBuSehirde0": "Tekrar hoş geldin. Bu şehirde {p0} yere uğradın.",
+  "@tekrarHosGeldinBuSehirde0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "molaNinRotalari": "MOLA'nın rotaları",
+  "kaydir": "kaydır →",
+  "m0DamgaDefterimMola1": "{p0} damga defterim (MOLA)\n{p1}",
+  "@m0DamgaDefterimMola1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "damgaDefterin": "Damga defterin",
+  "m01Set": "{p0} / {p1} set",
+  "@m01Set": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "birSimgeyeDokunSetAcilsinUgradigin": "Bir simgeye dokun, set açılsın. Uğradığın her yer bir damga.",
+  "birSimgeyeDokunSetAcilsinTamamladigin": "Bir simgeye dokun, set açılsın. Tamamladığın her set 200 puan.",
+  "m01Damgadan2": "{p0}: {p1} damgadan {p2}",
+  "@m01Damgadan2": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "tamamlandi": "Tamamlandı",
+  "tarihi": "tarihî",
+  "muze": "müze",
+  "lezzet": "lezzet",
+  "doga": "doğa",
+  "seyir": "seyir",
+  "sahne": "sahne",
+  "carsi": "çarşı",
+  "zanaat": "zanaat",
+  "yer": "yer",
+  "suAnKapaliDurak0": "Şu an kapalı durak: {p0}",
+  "@suAnKapaliDurak0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "rotamaAl": "Rotama al",
+  "m0YerDahaSeniBekliyor": "+{p0} yer daha seni bekliyor",
+  "@m0YerDahaSeniBekliyor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "indiriliyor0": "İndiriliyor… %{p0}",
+  "@indiriliyor0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "indirmeYarimKaldiBaglantiniKontrolEdip": "İndirme yarım kaldı; bağlantını kontrol edip yeniden dene.",
+  "cevrimdisiHaritaInternetsizYerlerIcinTelefona": "Çevrimdışı harita: internetsiz yerler için telefona indir",
+  "sil": "Sil",
+  "indir": "İndir",
+  "buSehirdeHenuzBirYerGezmedin": "Bu şehirde henüz bir yer gezmedin; gezdiğin yerler burada birikir.",
+  "m0Yerin1TanesiniGezdin2": "{p0} yerin {p1} tanesini gezdin{p2}",
+  "@m0Yerin1TanesiniGezdin2": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "rahatlik": "Rahatlık",
+  "puanYok": "puan yok",
+  "sebekeSuyuIcinResmiBirAciklama": "Şebeke suyu için resmî bir açıklama bulamadık.",
+  "puanTuikNufusunaGoreBankTuvalet": "Puan, TÜİK nüfusuna göre bank, tuvalet, içme suyu, çeşme, park ve engelli otoparkı sayısından çıkar. Sayılar OpenStreetMap'te kayıtlı olanlardır ({p0}); kaydı eksik ilçe olduğundan düşük görünebilir. Suç verisi kullanılmaz.",
+  "@puanTuikNufusunaGoreBankTuvalet": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "paylasmakIcinRotamABuSehirden": "Paylaşmak için Rotam'a bu şehirden en az iki yer ekle.",
+  "rotanaBirAdVer": "Rotana bir ad ver",
+  "ornekHanlarArasi": "Örnek: Hanlar arası",
+  "rotanPaylasildiBaskasiYurudukcePuanKazanacaksin": "Rotan paylaşıldı. Başkası yürüdükçe puan kazanacaksın.",
+  "rotaAdindaUygunsuzBirSozVar": "Rota adında uygunsuz bir söz var.",
+  "rotaPaylasilamadi": "Rota paylaşılamadı.",
+  "molaRotasi0123": "MOLA rotası: {p0} ({p1})\n{p2}\n{p3}",
+  "@molaRotasi0123": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      }
+    }
+  },
+  "tesekkurlerMolaEkibiBakacak": "Teşekkürler, MOLA ekibi bakacak.",
+  "sikayetGonderilemedi": "Şikâyet gönderilemedi.",
+  "gezginlerinRotalari": "Gezginlerin rotaları",
+  "rotamiPaylas": "Rotamı paylaş",
+  "enCokOyAlanRotalarOne": "En çok oy alan rotalar öne çıkar. Rotanı başkası yürüdükçe sen puan kazanırsın.",
+  "rotalaraSuAnUlasilamiyor": "Rotalara şu an ulaşılamıyor.",
+  "buSehirdeHenuzPaylasilanRotaYok": "Bu şehirde henüz paylaşılan rota yok. İlk sen paylaş.",
+  "m0Durak12KisiYurudu": "{p0} durak · {p1} · {p2} kişi yürüdü",
+  "@m0Durak12KisiYurudu": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "rotayiAl": "Rotayı al",
+  "birlikteYuru": "Birlikte yürü",
+  "sikayetEt": "Şikâyet et",
+  "yalnizBuTelefondaTutulur": "Yalnız bu telefonda tutulur.",
+  "kulturVeTarih": "Kültür ve tarih",
+  "deneyim": "Deneyim",
+  "erisilebilirlik": "Erişilebilirlik",
+  "fiyatinaDeger": "Fiyatına değer",
+  "lezzet2": "Lezzet",
+  "tesekkurlerDegerlendirmenKaydedildi": "Teşekkürler, değerlendirmen kaydedildi.",
+  "degerlendirmekIcinBuYeriSon7": "Değerlendirmek için bu yeri son 7 gün içinde ziyaret etmiş olmalısın.",
+  "bugunlukDegerlendirmeSiniriDolduYarinYeniden": "Bugünlük değerlendirme sınırı doldu, yarın yeniden deneyebilirsin.",
+  "suAnGonderilemediInternetGelinceYeniden": "Şu an gönderilemedi, internet gelince yeniden dene.",
+  "ziyaretciDegerlendirmeleriSonZamanlardaDustuMola": "Ziyaretçi değerlendirmeleri son zamanlarda düştü. MOLA bu yeri inceliyor; düzelmezse haritadan çıkacak.",
+  "ziyaretciler0Kisi": "Ziyaretçiler ({p0} kişi)",
+  "@ziyaretciler0Kisi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "degerlendirmeniDegistir": "Değerlendirmeni değiştir",
+  "burayiDegerlendir": "Burayı değerlendir",
+  "istediginBasliklariSecBosBiraktiklarinGonderilmez": "İstediğin başlıkları seç; boş bıraktıkların gönderilmez.",
+  "buFotografAcilamadiBaskaBirTane": "Bu fotoğraf açılamadı, başka bir tane dener misin?",
+  "eklenenFotograf0": "Eklenen fotoğraf {p0}",
+  "@eklenenFotograf0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "fotografiCikar": "Fotoğrafı çıkar",
+  "fotografEkle": "Fotoğraf ekle",
+  "fotografCek": "Fotoğraf çek",
+  "fotograflarBenimMolaYerinSayfasindaKullanabilir": "Fotoğraflar benim; MOLA yerin sayfasında kullanabilir.",
+  "fotografinKonumVeCihazBilgisiGonderilmeden": "Fotoğrafın konum ve cihaz bilgisi gönderilmeden silinir. Yüz ya da plaka görünen fotoğraflar kullanılmaz.",
+  "anlikNot01": "Anlık not, {p0}: {p1}",
+  "@anlikNot01": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "dogruDegil2": "Doğru değil",
+  "tumNotlar": "Tüm notlar",
+  "sevdiklerimeEkleDersenAylarSonraYakinindan": "\"Sevdiklerime ekle\" dersen aylar sonra yakınından geçince hatırlatırım. \"Gitmek istiyorum\" dersen o şehre gelince haber veririm.",
+  "konumunBilinmiyorKonumGelinceSureyeGore": "Konumun bilinmiyor; konum gelince süreye göre yer seçebilirim.",
+  "kacDakikamVar": "Kaç dakikam var?",
+  "yurumeGezmeVeBurayaDonusBu": "Yürüme, gezme ve buraya dönüş bu süreye sığar.",
+  "m0Dk": "{p0} dk",
+  "@m0Dk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Sa": "{p0} sa",
+  "@m0Sa": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Sa1Dk": "{p0} sa {p1} dk",
+  "@m0Sa1Dk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "buSureyeSiganYakinBirYer": "Bu süreye sığan yakın bir yer bulamadım; kısa bir yürüyüş de iyi gelir.",
+  "m0DakikalikTur": "{p0} dakikalık tur",
+  "@m0DakikalikTur": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0YerRotamDaDonusDahil": "{p0} yer Rotam'da; dönüş dahil yaklaşık {p1} dk.",
+  "@m0YerRotamDaDonusDahil": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "birYerinKartindakiRotamaEkleIle": "Bir yerin kartındaki \"Rotama ekle\" ile durak ekle.",
+  "m0DurakSiralamakIcinBasiliTutup": "{p0} durak. Sıralamak için basılı tutup sürükle.",
+  "@m0DurakSiralamakIcinBasiliTutup": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "rotadanCikar": "Rotadan çıkar",
+  "enKisaSirayaDiz": "En kısa sıraya diz",
+  "kayitli": "Kayıtlı",
+  "rotamaBasla": "Rotama başla",
+  "gitmekIstemediklerim": "Gitmek istemediklerim",
+  "buYerlerHaritadaGorunmezVeYanlarindan": "Bu yerler haritada görünmez ve yanlarından geçerken ses çalmaz.",
+  "haritadanKaldirdiginYerYok": "Haritadan kaldırdığın yer yok.",
+  "geriGetir": "Geri getir",
+  "tesekkurler3GezginBurayiBiliyorumDeyince": "Teşekkürler. 3 gezgin \"Burayı biliyorum\" deyince incelemeye gider.",
+  "metindeUygunsuzBirSozVar": "Metinde uygunsuz bir söz var.",
+  "yerelAnlatimlar": "Yerel anlatımlar",
+  "henuzAnlatilanBirYerYok": "Henüz anlatılan bir yer yok.",
+  "bulundugunYeriAnlat": "Bulunduğun yeri anlat",
+  "birYeriAnlatmakIcinOYerde": "Bir yeri anlatmak için o yerde olman gerekiyor.",
+  "inceleniyor": "İnceleniyor",
+  "dogrulama01": "Doğrulama: {p0}/{p1}",
+  "@dogrulama01": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "burayiBiliyorum": "Burayı biliyorum",
+  "dogruladin": "Doğruladın",
+  "yerinAdi": "Yerin adı",
+  "neAnlatilir": "Ne anlatılır?",
+  "konumSuAnkiYerindenAlinir": "Konum şu anki yerinden alınır.",
+  "m0YonundeIlerle": "{p0} yönünde ilerle",
+  "@m0YonundeIlerle": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m01Kaldi": "{p0} · {p1} kaldı",
+  "@m01Kaldi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "hemenYaninda": "Hemen yanında:",
+  "tarifiBitir": "Tarifi bitir",
+  "m0Yaklasik1Dk2": "{p0} · yaklaşık {p1} dk {p2}",
+  "@m0Yaklasik1Dk2": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "yolAraniyor": "Yol aranıyor…",
+  "konumunBilinmiyorYolKonumunGelinceCizilir": "Konumun bilinmiyor; yol, konumun gelince çizilir.",
+  "kusUcusu0YurumekIcinUzun": "Kuş uçuşu {p0} · yürümek için uzun bir yol",
+  "@kusUcusu0YurumekIcinUzun": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "kusUcusu0Yaklasik1Dk": "Kuş uçuşu {p0} · yaklaşık {p1} dk yürüme",
+  "@kusUcusu0Yaklasik1Dk": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "rota0": "Rota: {p0}",
+  "@rota0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "basamaksizYolSuAnBulunamadiBu": "Basamaksız yol şu an bulunamadı; bu yolda basamak olabilir.",
+  "rotayiKapat": "Rotayı kapat",
+  "yolaCik": "Yola çık",
+  "rotamiGonder": "Rotamı gönder",
+  "yolUstundeBirMolaYeriVar": "Yol üstünde bir MOLA yeri var:",
+  "yolUstunde0MolaYeriVar": "Yol üstünde {p0} MOLA yeri var:",
+  "@yolUstunde0MolaYeriVar": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "topluTasimaylaGit": "Toplu taşımayla git",
+  "arabaylaGit": "Arabayla git",
+  "uzunYolIcin": "Uzun yol için:",
+  "buDuragiAtla": "Bu durağı atla",
+  "varincaMolaSanaHaberVerecek": "Varınca MOLA sana haber verecek.",
+  "kusUcusu0": "kuş uçuşu {p0}",
+  "@kusUcusu0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yolTarifi": "Yol tarifi",
+  "adresiKapat": "Adresi kapat",
+  "m0RotasiniPaylas": "\"{p0}\" rotasını paylaş",
+  "@m0RotasiniPaylas": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "mesajlaGonder": "Mesajla gönder",
+  "duraklarinAdlariBirMesajOlarakGider": "Durakların adları bir mesaj olarak gider",
+  "molaRotam01": "MOLA rotam: {p0}\n{p1}",
+  "@molaRotam01": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "gezginlerlePaylas": "Gezginlerle paylaş",
+  "sehrinNabzindaGorunurYuruyenOldukcaPuan": "Şehrin nabzında görünür; yürüyen oldukça puan kazanırsın",
+  "m0Kaydedildi": "\"{p0}\" kaydedildi.",
+  "@m0Kaydedildi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Silindi": "\"{p0}\" silindi.",
+  "@m0Silindi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "geriAl": "Geri al",
+  "rotalarim": "Rotalarım",
+  "suAnkiRotan": "Şu anki rotan",
+  "rotanBosBirYerinPenceresindekiRotama": "Rotan boş. Bir yerin penceresindeki \"Rotama ekle\" ile durak ekle ya da aşağıdaki rotalardan birine başla.",
+  "m0Durak1": "{p0} durak · {p1}",
+  "@m0Durak1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "basla": "Başla",
+  "duzenle": "Düzenle",
+  "kayitliRotalarin": "Kayıtlı rotaların",
+  "henuzKayitliRotanYokRotaniKaydedebilir": "Henüz kayıtlı rotan yok. Rotanı kaydedebilir ya da şehir sayfasındaki rotalardan birini alabilirsin.",
+  "buRotaninYerleriArtikHaritadaYok": "Bu rotanın yerleri artık haritada yok.",
+  "sil2": "Sil",
+  "yuruyusIptalEdildi": "Yürüyüş iptal edildi.",
+  "iptalEdilemedi": "İptal edilemedi.",
+  "yuruyusunAcildiKatilanlarSaatiVeBulusma": "Yürüyüşün açıldı. Katılanlar saati ve buluşma yerini görür.",
+  "saatEnAz1SaatEn": "Saat en az 1 saat, en çok 30 gün sonrası olabilir.",
+  "nottaUygunsuzBirSozVar": "Notta uygunsuz bir söz var.",
+  "ayniAndaEnCok3Yuruyus": "Aynı anda en çok 3 yürüyüş açabilirsin.",
+  "yuruyusAcilamadi": "Yürüyüş açılamadı.",
+  "yuruyusAc": "Yürüyüş aç",
+  "bulusmaYeriHerZamanBirMola": "Buluşma yeri her zaman bir MOLA yeri. Canlı konum paylaşılmaz, kimin katıldığı görünmez.",
+  "yuruyuslerYuklenemedi": "Yürüyüşler yüklenemedi.",
+  "yaklasanYuruyusYokIlkiniSenAc": "Yaklaşan yürüyüş yok. İlkini sen aç.",
+  "bulusma0": "Buluşma: {p0}",
+  "@bulusma0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0KisiKatiliyor": "{p0} kişi katılıyor",
+  "@m0KisiKatiliyor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "iptalEt": "İptal et",
+  "katiliyorsun": "Katılıyorsun",
+  "katil": "Katıl",
+  "bulusmaYeriMolaYeri": "Buluşma yeri (MOLA yeri)",
+  "gunVeSaatSec": "Gün ve saat seç",
+  "kisaNotIstegeBagli": "Kısa not (isteğe bağlı)",
+  "m10SaniyeGeri": "10 saniye geri",
+  "yenidenDene": "Yeniden dene",
+  "m10SaniyeIleri": "10 saniye ileri",
+  "sesAcilamadiInternetBaglantiniKontrolEdip": "Ses açılamadı. İnternet bağlantını kontrol edip yeniden dene.",
+  "arkadaMuzikAcik": "Arkada müzik açık",
+  "arkadaMuzikKapali": "Arkada müzik kapalı",
+  "buCumledenDinlemekIcinDokun": "Bu cümleden dinlemek için dokun",
+  "oyGonderilemedi": "Oy gönderilemedi.",
+  "onerin30GunlukOylamayaAcildi": "Önerin 30 günlük oylamaya açıldı.",
+  "onerideUygunsuzBirSozVar": "Öneride uygunsuz bir söz var.",
+  "m30GundeEnCok3Oneri": "30 günde en çok 3 öneri açabilirsin.",
+  "oneriGonderilemedi": "Öneri gönderilemedi.",
+  "oneriKutusu": "Öneri kutusu",
+  "oner": "Öner",
+  "molaIleIlgiliNeIstersenOner": "MOLA ile ilgili ne istersen öner. Önerin 30 gün oylanır; oy verenlerin üçte ikisi \"evet\" der ve yeterli oy gelirse MOLA ekibi değerlendirir.",
+  "onerilerYuklenemediInternetGelinceAsagiCekip": "Öneriler yüklenemedi. İnternet gelince aşağı çekip yenile.",
+  "henuzOneriYokIlkOneriyiSen": "Henüz öneri yok. İlk öneriyi sen yap.",
+  "oylamada": "Oylamada",
+  "sonuclananlar": "Sonuçlananlar",
+  "molaEkibi0": "MOLA ekibi: {p0}",
+  "@molaEkibi0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seninOnerin0Evet1Hayir": "Senin önerin · {p0} evet, {p1} hayır",
+  "@seninOnerin0Evet1Hayir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "evet0": "Evet · {p0}",
+  "@evet0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "hayir0": "Hayır · {p0}",
+  "@hayir0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "neOnerirsin": "Ne önerirsin?",
+  "kisacaOnerin": "Kısaca önerin",
+  "bunuMuDemekIstedin": "Bunu mu demek istedin?",
+  "evetDe": "Evet de",
+  "birazAnlatIstegeBagli": "Biraz anlat (isteğe bağlı)",
+  "tarihiYer": "Tarihi yer",
+  "muze2": "Müze",
+  "yemeIcme": "Yeme içme",
+  "baska": "Başka",
+  "eksikBirYerBildir": "Eksik bir yer bildir",
+  "sectiginNoktadakiYerinAdiniYazVe": "Seçtiğin noktadaki yerin adını yaz ve ne tür bir yer olduğunu seç.",
+  "notunIstegeBagli": "Notun (isteğe bağlı)",
+  "onceEnAzBirFotografEkle": "Önce en az bir fotoğraf ekle.",
+  "fotograflariGondermekIcinKutuyuIsaretleYa": "Fotoğrafları göndermek için kutuyu işaretle ya da fotoğrafları çıkar.",
+  "tesekkurlerNotunMolaEkibineIletildi": "Teşekkürler, notun MOLA ekibine iletildi.",
+  "buYerHakkinda": "Bu yer hakkında",
+  "kulturelDegil": "Kültürel değil",
+  "bilgiYanlis": "Bilgi yanlış",
+  "fotografPaylas": "Fotoğraf paylaş",
+  "sehrinNabziKuresi": "Şehrin nabzı küresi",
+  "kucuk": "Küçük",
+  "buyuk": "Büyük",
+  "acilDurum112": "Acil durum: 112",
+  "aramaEkrani112YaziliAcilirAramayi": "Arama ekranı 112 yazılı açılır, aramayı sen başlatırsın",
+  "kadesKadinDestekUygulamasiYukluyseUygulama": "KADES: Kadın Destek Uygulaması. Yüklüyse uygulama açılır, değilse indirme sayfası.",
+  "kadesKadinDestekUygulamasi": "KADES, Kadın Destek Uygulaması",
+  "kesif": "Keşif",
+  "kesfinVeMolaNinRotalari": "Keşfin ve MOLA'nın rotaları",
+  "anlikNotlarRotalarYuruyuslerAnlatimlarSarki": "Anlık notlar, rotalar, yürüyüşler, anlatımlar, şarkı",
+  "cikmadanOnceBilmenGerekenler": "Çıkmadan önce bilmen gerekenler",
+  "sureyeSiganYerleriSiraylaRotamA": "Süreye sığan yerleri sırayla Rotam'a koyarım",
+  "esnafaYaDaGorevliyeGostereceginHazir": "Esnafa ya da görevliye göstereceğin hazır cümleler",
+  "topluluk": "Topluluk",
+  "yerOnerileriniOyla": "Yer önerilerini oyla",
+  "eksikYerBildirimlerindeOnerilenYerler": "Eksik yer bildirimlerinde önerilen yerler",
+  "molaIcinOnerOnerileriOyla": "MOLA için öner, önerileri oyla",
+  "eksikYerBildir": "Eksik yer bildir",
+  "haritadaOlmasiGerekenBirYer": "Haritada olması gereken bir yer",
+  "benim": "Benim",
+  "suAnkiRotanVeKaydettiginRotalar": "Şu anki rotan ve kaydettiğin rotalar",
+  "gununHatirasi2": "Günün hatırası",
+  "bugunUgradiginYerlerinKarti": "Bugün uğradığın yerlerin kartı",
+  "gezdiginYerlerSemtSemtBulundugunSehir": "Gezdiğin yerler semt semt; bulunduğun şehir önce",
+  "sevdiklerimVeGideceklerim": "Sevdiklerim ve Gideceklerim",
+  "kaydettiginYerler": "Kaydettiğin yerler",
+  "alerjenleriniSecOnerilerdeDikkateAlalim": "Alerjenlerini seç, önerilerde dikkate alalım",
+  "ayarlar": "Ayarlar",
+  "gorunum": "Görünüm",
+  "gunduz": "Gündüz",
+  "gece": "Gece",
+  "guneseGore": "Güneşe göre",
+  "okumaHizi": "Okuma hızı",
+  "yavas": "Yavaş",
+  "normal": "Normal",
+  "hizli": "Hızlı",
+  "dil": "Dil",
+  "muzekartImVar": "Müzekart'ım var",
+  "gectigiYerlerdeUcretsizGirisiGosteririm": "Geçtiği yerlerde ücretsiz girişi gösteririm",
+  "molaHaritaGorunumuDeneme": "MOLA harita görünümü (deneme)",
+  "openstreetmapIleCizilenKendiHaritamiz": "OpenStreetMap ile çizilen kendi haritamız",
+  "konumTakibiniSurdur": "Konum takibini sürdür",
+  "konumTakibiniDuraklat": "Konum takibini duraklat",
+  "yakindakiYerleriYenidenHaberVeririm": "Yakındaki yerleri yeniden haber veririm",
+  "pilKorunurBuSiradaYakindakiYerleri": "Pil korunur, bu sırada yakındaki yerleri haber veremem",
+  "gizlilik": "Gizlilik",
+  "konumunVeVerilerinNereyeGider": "Konumun ve verilerin nereye gider",
+  "molaNedir": "MOLA nedir?",
+  "tanitimiYenidenGor": "Tanıtımı yeniden gör",
+  "denemeNotlarim": "Deneme notlarım",
+  "bildirimlerinVeMolaOlcumu": "Bildirimlerin ve mola ölçümü",
+  "denemeNotlariSilinsinMi": "Deneme notları silinsin mi?",
+  "butunBildirimlerinVeMolaOlcumuBu": "Bütün bildirimlerin ve mola ölçümü bu telefondan silinir. Geri alınamaz.",
+  "notlariSil": "Notları sil",
+  "bildirimlerinIncelensinDiyeMolaEkibineDe": "Bildirimlerin incelensin diye MOLA ekibine de gider. Mola ölçümü yalnız bu telefonda durur; \"Gönder\"e dokununca paylaşacağın yeri sen seçersin.",
+  "masaKalkisOlcumu": "Masa kalkış ölçümü",
+  "saatlikOturusHaberi": "Saatlik oturuş haberi",
+  "kalkipYuruyen": "Kalkıp yürüyen",
+  "gosterilenOneri": "Gösterilen öneri",
+  "oneriyeGidilen": "Öneriye gidilen",
+  "bildirimlerin0": "Bildirimlerin ({p0})",
+  "@bildirimlerin0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "henuzYokBirYerinSayfasindakiBu": "Henüz yok. Bir yerin sayfasındaki \"Bu yer hakkında\" bölümünden ya da menüden \"Eksik yer bildir\" ile ekleyebilirsin.",
+  "buNotuSil": "Bu notu sil",
+  "verilerinSilinsinMi": "Verilerin silinsin mi?",
+  "sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin": "Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.",
+  "kaydinSilindiYenidenKullanirsanYeniBir": "Kaydın silindi. Yeniden kullanırsan yeni bir adsız hesap açılır.",
+  "silinemediInternetiniKontrolEdipYenidenDener": "Silinemedi; internetini kontrol edip yeniden dener misin?",
+  "konumunTelefondaIslenir": "Konumun telefonda işlenir",
+  "haritaGoruntusuInternettenGelir": "Harita görüntüsü internetten gelir",
+  "haritaParcalariHaritaServisindenIndirilirBu": "Harita parçaları harita servisinden indirilir. Bu yüzden servis, ekranda baktığın bölgeyi görebilir; kim olduğunu bilmez.",
+  "aramaVeYolTarifi": "Arama ve yol tarifi",
+  "birAdresAradigindaYazdiginKelimelerHarita": "Bir adres aradığında yazdığın kelimeler harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService'e, yokuş bilgisi için rota üzerindeki noktalar Open-Meteo'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.",
+  "havaDurumu": "Hava durumu",
+  "havaIcinYaklasikKonumunBirKilometre": "Hava için yaklaşık konumun (bir kilometre kadar yuvarlanmış) Open-Meteo hava servisine gider. Kim olduğun gitmez.",
+  "listelerin": "Listelerin",
+  "sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo": "Sevdiklerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.",
+  "puanlarinSunucudaSaklanir": "Puanların sunucuda saklanır",
+  "puanlarinKaybolmasinDiyeMolaSanaAdsiz": "Puanların kaybolmasın diye MOLA sana adsız bir misafir hesap açar; adın, e-postan ve telefon numaran istenmez. Sunucuda her puanın türü ve miktarı, uğradığın yer, yürüdüğün mesafe ve günü tutulur.",
+  "bugunBuradaydilar": "Bugün buradaydılar",
+  "birYerdeBirkacDakikaDuruncaSunucuya": "Bir yerde birkaç dakika durunca sunucuya yalnız yerin adı ve gün gider; konumun, saatin ve kim olduğun gitmez. Bu kayıtlar 7 gün sonra silinir. Başkalarına yalnız o gün en az 3 kişi uğradıysa sayı gösterilir.",
+  "paylastiklarin": "Paylaştıkların",
+  "paylastiginRotaYerelAnlatimYeriFotograf": "Paylaştığın rota, yerel anlatım yeri, fotoğraf, ses ya da şarkı adsız hesabınla sunucuda saklanır. Fotoğraf, ses, şarkı ve yerel yerler önce onaydan geçer. Hepsini Gizlilik'teki \"Verilerimi sil\" ile silebilirsin.",
+  "degerlendirmelerin": "Değerlendirmelerin",
+  "birYeriDegerlendirirsenSectiginBasliklarAdsiz": "Bir yeri değerlendirirsen seçtiğin başlıklar adsız hesabınla sunucuda saklanır. Başkalarına yalnız en az 3 kişinin değerlendirmesinin özeti gösterilir; kimin ne dediği gösterilmez.",
+  "uygulamayiSilersen": "Uygulamayı silersen",
+  "uygulamayiSilmekSunucudakiKaydiSilmezSunucudaki": "Uygulamayı silmek sunucudaki kaydı silmez. Sunucudaki kaydını bu ekranın sonundaki \"Verilerimi sil\" düğmesiyle silebilirsin.",
+  "denemeNotlarin": "Deneme notların",
+  "eksikYerOnerilerinVeYerlerHakkindaki": "Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.",
+  "bildirimdekiFotograflar": "Bildirimdeki fotoğraflar",
+  "bildirimeEklediginFotograflarTelefondaKucultulurKonum": "Bildirime eklediğin fotoğraflar telefonda küçültülür; konum ve cihaz bilgisi silinir. Kapalı bir depoda durur, yalnız MOLA ekibi görür. İzin verdiysen ve ekip onaylarsa yerin sayfasında gösterilebilir; yüz ya da plaka görünen fotoğraflar yayımlanmaz.",
+  "adsizHesapNumaran0": "Adsız hesap numaran: {p0}",
+  "@adsizHesapNumaran0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "verilerimiSil": "Verilerimi sil",
+  "m0Yuruyorsun": "{p0} yürüyorsun",
+  "@m0Yuruyorsun": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "birazOturupDinlenmeyeNeDersin": "Biraz oturup dinlenmeye ne dersin?",
+  "yaninda0DaVar": " Yanında {p0} da var.",
+  "@yaninda0DaVar": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m01DkOtede2Var3": "{p0} {p1} dk ötede {p2} var{p3}.{p4}",
+  "@m01DkOtede2Var3": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      },
+      "p4": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0BuradaGercekDunyayaDonVe": "{p0} burada. Gerçek dünyaya dön ve keşfetmeye başla.",
+  "@m0BuradaGercekDunyayaDonVe": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "tarihiYerler": "tarihî yerler",
+  "muzeler2": "müzeler",
+  "yemeIcmeYerleri": "yeme içme yerleri",
+  "parklar": "parklar",
+  "seyirNoktalari2": "seyir noktaları",
+  "sahneler2": "sahneler",
+  "carsilar": "çarşılar",
+  "zanaatAtolyeleri2": "zanaat atölyeleri",
+  "buHafta0MolaninHicbiriDaha": "Bu hafta {p0} molanın hiçbiri daha iyi gelmedi",
+  "@buHafta0MolaninHicbiriDaha": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0EnCok1": "{p0}; en çok {p1}.",
+  "@m0EnCok1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "bugunkuMolanIyiGeldi": "Bugünkü molan iyi geldi.",
+  "bugun0MolanIyiGeldi": "Bugün {p0} molan iyi geldi.",
+  "@bugun0MolanIyiGeldi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0PuanKazandin": "{p0} puan kazandın",
+  "@m0PuanKazandin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Ve1": "{p0} ve {p1}",
+  "@m0Ve1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "buHaftaninHedefiTamam": "Bu haftanın hedefi tamam.",
+  "buHafta01Gun2": "Bu hafta {p0}/{p1} gün.",
+  "@buHafta01Gun2": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "bugun012": "Bugün {p0}.{p1} {p2}",
+  "@bugun012": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "digerYerler": "Diğer yerler",
+  "m0YerinHepsiTamam": "{p0} yerin hepsi tamam",
+  "@m0YerinHepsiTamam": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0Yerin1Tanesi": "{p0} yerin {p1} tanesi",
+  "@m0Yerin1Tanesi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "oncekiRotam": "Önceki rotam",
+  "rota2": "Rota",
+  "onerilenYuruyus0": "Önerilen yürüyüş: {p0}",
+  "@onerilenYuruyus0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "molaYuruyusu": "Mola yürüyüşü",
+  "hemenKalktin": "Hemen kalktın",
+  "kesif0": "Keşif: {p0}",
+  "@kesif0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "damgaSeti0": "Damga seti: {p0}",
+  "@damgaSeti0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  }
+}

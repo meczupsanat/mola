@@ -37,7 +37,7 @@ class _MenuDugmesi extends StatelessWidget {
           color: MolaRenk.altin.withValues(alpha: 0.35),
         ),
         Tooltip(
-          message: dil('Menü', 'Menu'),
+          message: ceviri.menu,
           child: InkWell(
             key: const ValueKey('menu'),
             onTap: menuAc,
@@ -51,7 +51,7 @@ class _MenuDugmesi extends StatelessWidget {
                   vertical: 11,
                 ),
                 child: Semantics(
-                  label: dil('Menü', 'Menu'),
+                  label: ceviri.menu,
                   button: true,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -157,13 +157,11 @@ class _HavaHapi extends StatelessWidget {
     ].reduce((a, b) => a.index >= b.index ? a : b);
     final renk = HavaSeridi.renk(enKotu);
     return Semantics(
-      label: dil(
-        'Hava ${hava.hissedilen.round()} derece hissediliyor. '
-            'Yürüyüş ${d.yuruyus.etiket}, bisiklet ${d.bisiklet.etiket}, '
-            'keşif ${d.kesif.etiket}.',
-        'Feels like ${hava.hissedilen.round()} degrees. '
-            'Walking ${d.yuruyus.etiket}, cycling ${d.bisiklet.etiket}, '
-            'exploring ${d.kesif.etiket}.',
+      label: ceviri.hava0DereceHissediliyorYuruyus1(
+        hava.hissedilen.round(),
+        d.yuruyus.etiket,
+        d.bisiklet.etiket,
+        d.kesif.etiket,
       ),
       button: true,
       excludeSemantics: true,
@@ -207,14 +205,12 @@ String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
   final m = y.mekan;
   final parca = <String>[m.ad, turYazisi(m)];
   if (y.metre >= 0) {
-    parca.add(
-      dil('${mesafeYazisi(y.metre)} uzakta', '${mesafeYazisi(y.metre)} away'),
-    );
+    parca.add(ceviri.m0Uzakta(mesafeYazisi(y.metre)));
   }
   if (m.kapali || m.saatler?.durum(uygulamaSaati())?.acik == Acik.kapali) {
-    parca.add(dil('şu an kapalı', 'closed right now'));
+    parca.add(ceviri.suAnKapali2);
   }
-  if (ugrandi) parca.add(dil('uğradın', 'visited'));
+  if (ugrandi) parca.add(ceviri.ugradin);
   if (digerSayisi > 0) {
     parca.add(
       dil(
@@ -254,13 +250,11 @@ class HavaSeridi extends StatelessWidget {
       ],
     );
     return Semantics(
-      label: dil(
-        'Hava ${hava.hissedilen.round()} derece hissediliyor. '
-            'Yürüyüş ${d.yuruyus.etiket}, bisiklet ${d.bisiklet.etiket}, '
-            'keşif ${d.kesif.etiket}.',
-        'Feels like ${hava.hissedilen.round()} degrees. '
-            'Walking ${d.yuruyus.etiket}, cycling ${d.bisiklet.etiket}, '
-            'exploring ${d.kesif.etiket}.',
+      label: ceviri.hava0DereceHissediliyorYuruyus1(
+        hava.hissedilen.round(),
+        d.yuruyus.etiket,
+        d.bisiklet.etiket,
+        d.kesif.etiket,
       ),
       excludeSemantics: true,
       child: FittedBox(

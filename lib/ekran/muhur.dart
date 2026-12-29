@@ -69,14 +69,11 @@ String muhurAciklamasi(
   required bool ugrandi,
   required bool dinlendi,
 }) {
-  if (!ugrandi) return dil('${m.ad}: henüz mühür yok', '${m.ad}: no stamp yet');
+  if (!ugrandi) return ceviri.m0HenuzMuhurYok(m.ad);
   if (dinlendi) {
-    return dil(
-      '${m.ad}: altın mühür, hikâyesi yerinde dinlendi',
-      '${m.ad}: gold stamp, story heard on the spot',
-    );
+    return ceviri.m0AltinMuhurHikayesiYerindeDinlendi(m.ad);
   }
-  return dil('${m.ad}: mühür', '${m.ad}: stamp');
+  return ceviri.m0Muhur(m.ad);
 }
 
 /// Mührün çevresine sığacak ad: uzun adlar kısaltılır.

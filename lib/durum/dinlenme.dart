@@ -110,7 +110,7 @@ String dinlenmeBasligi(double metre, Duration gecen) {
           '$s saat $dk dakikadır',
           '${sayili(s, 'hour')} ${sayili(dk, 'minute')}',
         );
-  return dil('$sure yürüyorsun', 'You\'ve been walking for $sure');
+  return ceviri.m0Yuruyorsun(sure);
 }
 
 /// Dinlenme önerisinin cümlesi.
@@ -119,10 +119,7 @@ String dinlenmeCumlesi(
   List<Mekan> yerler, {
   Map<String, Mekan> yesil = const {},
 }) {
-  final giris = dil(
-    'Biraz oturup dinlenmeye ne dersin?',
-    'How about sitting down for a rest?',
-  );
+  final giris = ceviri.birazOturupDinlenmeyeNeDersin;
   if (yerler.isEmpty) return giris;
   final ilk = yerler.first;
   final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
@@ -134,13 +131,8 @@ String dinlenmeCumlesi(
         )
       : '';
   final park = yesil[ilk.id];
-  final parkEki = park == null
-      ? ''
-      : dil(' Yanında ${park.ad} da var.', ' ${park.ad} is right next to it.');
-  return dil(
-    '$giris $dk dk ötede ${ilk.ad} var$ek.$parkEki',
-    '$giris ${ilk.ad} is $dk min away$ek.$parkEki',
-  );
+  final parkEki = park == null ? '' : ceviri.yaninda0DaVar(park.ad);
+  return ceviri.m01DkOtede2Var3(giris, dk, ilk.ad, ek, parkEki);
 }
 
 /// Bir yer gezildikten sonra önerilecek sıradaki yer: yakındaki, açık,

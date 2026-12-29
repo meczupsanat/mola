@@ -114,7 +114,7 @@ class _KuculenBilgiState extends State<KuculenBilgi> {
           ?widget.eylem,
           IconButton(
             key: const ValueKey('bilgi-kucult'),
-            tooltip: dil('Küçült', 'Minimise'),
+            tooltip: ceviri.kucult,
             visualDensity: VisualDensity.compact,
             onPressed: _kucult,
             icon: const Icon(Icons.close, size: 18),

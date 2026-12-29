@@ -30,21 +30,16 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  dil('Hassasiyetlerim', 'My sensitivities'),
+                  ceviri.hassasiyetlerim,
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  dil(
-                    'Seçtiklerini yer önerirken ve yemekleri gösterirken '
-                        'dikkate alırım. Bu bilgi yalnız bu telefonda kalır.',
-                    'I take these into account when suggesting places and '
-                        'showing dishes. This stays on this phone only.',
-                  ),
+                  ceviri.sectikleriniYerOnerirkenVeYemekleriGosterirken,
                   style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
                 const SizedBox(height: 18),
-                Text(dil('Beslenme', 'Diet'), style: yazi.titleMedium),
+                Text(ceviri.beslenme, style: yazi.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -52,7 +47,7 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                   children: [
                     ChoiceChip(
                       key: const ValueKey('beslenme-hepsi'),
-                      label: Text(dil('Her şey', 'Everything')),
+                      label: Text(ceviri.herSey),
                       selected: listelerim.beslenme == null,
                       onSelected: (_) => listelerim.beslenmeSec(null),
                     ),
@@ -71,38 +66,22 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                   contentPadding: EdgeInsets.zero,
                   value: listelerim.alkolsuz,
                   onChanged: listelerim.alkolsuzDegistir,
-                  title: Text(
-                    dil(
-                      'Alkol servis edilen yerleri önerme',
-                      'Don\'t suggest places that serve alcohol',
-                    ),
-                  ),
+                  title: Text(ceviri.alkolServisEdilenYerleriOnerme),
                   subtitle: Text(
-                    dil(
-                      'Meyhane ve şarap evi gibi yerler önerilere ve '
-                          'haberlere girmez; haritada görünmeye devam eder.',
-                      'Places like taverns and wine houses stay out of '
-                          'suggestions and alerts; they still show on the map.',
-                    ),
+                    ceviri.meyhaneVeSarapEviGibiYerler,
                     style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
                 const SizedBox(height: 10),
-                Text(dil('Yürüyüş', 'Walking'), style: yazi.titleMedium),
+                Text(ceviri.yuruyus2, style: yazi.titleMedium),
                 SwitchListTile(
                   key: const ValueKey('yokussuz'),
                   contentPadding: EdgeInsets.zero,
                   value: listelerim.yokussuz,
                   onChanged: listelerim.yokussuzDegistir,
-                  title: Text(dil('Yokuşlardan kaçın', 'Avoid steep hills')),
+                  title: Text(ceviri.yokuslardanKacin),
                   subtitle: Text(
-                    dil(
-                      'Yol tarifinde birkaç yol arasından en az tırmanılanı '
-                          'seçerim; çok uzarsa kısa yolda kalırım.',
-                      'I pick the route with the least climbing among a '
-                          'few options; if it gets much longer I keep the '
-                          'short one.',
-                    ),
+                    ceviri.yolTarifindeBirkacYolArasindanEn,
                     style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                 ),
@@ -112,19 +91,14 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                     contentPadding: EdgeInsets.zero,
                     value: listelerim.basamaksiz,
                     onChanged: listelerim.basamaksizDegistir,
-                    title: Text(dil('Basamaksız yol', 'Step-free route')),
+                    title: Text(ceviri.basamaksizYol),
                     subtitle: Text(
-                      dil(
-                        'Yol tarifinde basamaklardan ve bozuk zeminden '
-                            'kaçınan yolu seçerim.',
-                        'I pick a route that avoids steps and rough '
-                            'surfaces.',
-                      ),
+                      ceviri.yolTarifindeBasamaklardanVeBozukZeminden,
                       style: TextStyle(color: MolaRenk.metinIkincil),
                     ),
                   ),
                 const SizedBox(height: 10),
-                Text(dil('Alerjenler', 'Allergens'), style: yazi.titleMedium),
+                Text(ceviri.alerjenler, style: yazi.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -191,7 +165,7 @@ class YemekBolumu extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  dil('Yemekler ve alerjenler', 'Dishes and allergens'),
+                  ceviri.yemeklerVeAlerjenler,
                   style: yazi.titleMedium,
                 ),
               ),
@@ -203,10 +177,7 @@ class YemekBolumu extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                dil(
-                  'Menü sık değişiyor; o günün yemekleri için mekâna sor.',
-                  'The menu changes often; ask about the day\'s dishes.',
-                ),
+                ceviri.menuSikDegisiyorOGununYemekleri,
                 style: yazi.bodyMedium,
               ),
             ),
@@ -214,11 +185,7 @@ class YemekBolumu extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                dil(
-                  'Hassasiyetlerini menüden seçersen sana göre uyarırım.',
-                  'Pick your sensitivities in the menu and I will flag '
-                      'dishes for you.',
-                ),
+                ceviri.hassasiyetleriniMenudenSecersenSanaGoreUyaririm,
                 style: yazi.bodySmall?.copyWith(color: MolaRenk.altin),
               ),
             ),
@@ -243,39 +210,28 @@ class YemekBolumu extends StatelessWidget {
   Widget _satir(Yemek y, Set<Alerjen> h, TextTheme yazi) {
     final d = yemekDikkat(y, h);
     final icerik = [
-      if (y.genelde.isNotEmpty)
-        dil('Genelde: ', 'Usually: ') + alerjenListesi(y.genelde),
-      if (y.olabilir.isNotEmpty)
-        dil('Bazen: ', 'Sometimes: ') + alerjenListesi(y.olabilir),
+      if (y.genelde.isNotEmpty) ceviri.genelde + alerjenListesi(y.genelde),
+      if (y.olabilir.isNotEmpty) ceviri.bazen + alerjenListesi(y.olabilir),
       if (y.genelde.isEmpty && y.olabilir.isEmpty)
-        dil(
-          'Genel tarifinde bilinen bir alerjen yok',
-          'No known allergen in the usual recipe',
-        ),
+        ceviri.genelTarifindeBilinenBirAlerjenYok,
     ].join(' · ');
     // Genelde ve bazen içerilenler ayrı satırda: biri öbürünü gizlemez.
     final uyarilar = <(String, Color, IconData)>[
       if (h.isNotEmpty && d.genelde.isNotEmpty)
         (
-          dil(
-            'Genelde ${alerjenListesi(d.genelde)} içerir',
-            'Usually contains ${alerjenListesi(d.genelde)}',
-          ),
+          ceviri.genelde0Icerir(alerjenListesi(d.genelde)),
           MolaRenk.uyari,
           Icons.warning_amber_rounded,
         ),
       if (h.isNotEmpty && d.olabilir.isNotEmpty)
         (
-          dil(
-            'Bazen ${alerjenListesi(d.olabilir)} içerir, mutlaka sor',
-            'Sometimes contains ${alerjenListesi(d.olabilir)}, be sure to ask',
-          ),
+          ceviri.bazen0IcerirMutlakaSor(alerjenListesi(d.olabilir)),
           MolaRenk.altin,
           Icons.info_outline,
         ),
       if (h.isNotEmpty && d.genelde.isEmpty && d.olabilir.isEmpty)
         (
-          dil('Seçtiklerine genelde uyar', 'Usually fits your picks'),
+          ceviri.sectiklerineGeneldeUyar,
           MolaRenk.zumrut,
           Icons.check_circle_outline,
         ),

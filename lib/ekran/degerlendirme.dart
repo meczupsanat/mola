@@ -17,14 +17,11 @@ List<DegerlendirmeBasligi> sorulanBasliklar(Mekan m) => [
 ];
 
 String baslikAdi(DegerlendirmeBasligi b) => switch (b) {
-  DegerlendirmeBasligi.kultur => dil('Kültür ve tarih', 'Culture and history'),
-  DegerlendirmeBasligi.deneyim => dil('Deneyim', 'Experience'),
-  DegerlendirmeBasligi.erisilebilirlik => dil(
-    'Erişilebilirlik',
-    'Accessibility',
-  ),
-  DegerlendirmeBasligi.fiyat => dil('Fiyatına değer', 'Value for money'),
-  DegerlendirmeBasligi.lezzet => dil('Lezzet', 'Taste'),
+  DegerlendirmeBasligi.kultur => ceviri.kulturVeTarih,
+  DegerlendirmeBasligi.deneyim => ceviri.deneyim,
+  DegerlendirmeBasligi.erisilebilirlik => ceviri.erisilebilirlik,
+  DegerlendirmeBasligi.fiyat => ceviri.fiyatinaDeger,
+  DegerlendirmeBasligi.lezzet => ceviri.lezzet2,
 };
 
 String degerAdi(int d) => dil(degerAdiTr(d), degerAdiEn(d));
@@ -123,22 +120,12 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
     final sonuc = await depo.gonder(widget.mekan.id, secim);
     if (!mounted) return;
     final mesaj = switch (sonuc) {
-      DegerlendirmeSonucu.tamam => dil(
-        'Teşekkürler, değerlendirmen kaydedildi.',
-        'Thanks, your rating was saved.',
-      ),
-      DegerlendirmeSonucu.ziyaretGerekli => dil(
-        'Değerlendirmek için bu yeri son 7 gün içinde ziyaret etmiş olmalısın.',
-        'You can rate this place within 7 days of visiting it.',
-      ),
-      DegerlendirmeSonucu.sinirDoldu => dil(
-        'Bugünlük değerlendirme sınırı doldu, yarın yeniden deneyebilirsin.',
-        'You have reached today\'s rating limit; try again tomorrow.',
-      ),
-      DegerlendirmeSonucu.baglantiYok => dil(
-        'Şu an gönderilemedi, internet gelince yeniden dene.',
-        'Could not send right now; try again when you are online.',
-      ),
+      DegerlendirmeSonucu.tamam => ceviri.tesekkurlerDegerlendirmenKaydedildi,
+      DegerlendirmeSonucu.ziyaretGerekli => ceviri.degerlendirmekIcinBuYeriSon7,
+      DegerlendirmeSonucu.sinirDoldu =>
+        ceviri.bugunlukDegerlendirmeSiniriDolduYarinYeniden,
+      DegerlendirmeSonucu.baglantiYok =>
+        ceviri.suAnGonderilemediInternetGelinceYeniden,
     };
     ScaffoldMessenger.maybeOf(context)
         ?.showSnackBar(SnackBar(content: Text(mesaj)));
@@ -171,24 +158,12 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
               key: const ValueKey('isletme-askida'),
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                dil(
-                  'Ziyaretçi değerlendirmeleri son zamanlarda düştü. MOLA bu '
-                      'yeri inceliyor; düzelmezse haritadan çıkacak.',
-                  'Visitor ratings have dropped recently. MOLA is reviewing '
-                      'this place; if they do not improve, it will leave the '
-                      'map.',
-                ),
+                ceviri.ziyaretciDegerlendirmeleriSonZamanlardaDustuMola,
                 style: yazi.bodySmall?.copyWith(color: MolaRenk.uyari),
               ),
             ),
           if (ozetVar) ...[
-            Text(
-              dil(
-                'Ziyaretçiler (${o.kisi} kişi)',
-                'Visitors (${o.kisi} people)',
-              ),
-              style: yazi.titleSmall,
-            ),
+            Text(ceviri.ziyaretciler0Kisi(o.kisi), style: yazi.titleSmall),
             const SizedBox(height: 6),
             for (final b in sorulanBasliklar(widget.mekan))
               if (o.basliklar[b] case final ort?)
@@ -219,8 +194,8 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
                 icon: const Icon(Icons.rate_review_outlined),
                 label: Text(
                   benimVar
-                      ? dil('Değerlendirmeni değiştir', 'Change your rating')
-                      : dil('Burayı değerlendir', 'Rate this place'),
+                      ? ceviri.degerlendirmeniDegistir
+                      : ceviri.burayiDegerlendir,
                 ),
               ),
             ),
@@ -262,10 +237,7 @@ class _DegerlendirmeFormuState extends State<DegerlendirmeFormu> {
             Text(widget.mekan.ad, style: yazi.titleLarge),
             const SizedBox(height: 4),
             Text(
-              dil(
-                'İstediğin başlıkları seç; boş bıraktıkların gönderilmez.',
-                'Pick the headings you like; empty ones are not sent.',
-              ),
+              ceviri.istediginBasliklariSecBosBiraktiklarinGonderilmez,
               style: yazi.bodySmall,
             ),
             const SizedBox(height: 12),
@@ -304,7 +276,7 @@ class _DegerlendirmeFormuState extends State<DegerlendirmeFormu> {
                         for (final b in widget.onceki.keys) b: 0,
                         ..._secim,
                       }),
-                child: Text(dil('Gönder', 'Send')),
+                child: Text(ceviri.gonder),
               ),
             ),
           ],

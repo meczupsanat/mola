@@ -21,8 +21,7 @@ enum KureGorunumu {
 
   /// Seçerken adın altındaki açıklama (Müslüm: Fener'deki yıldız Davut
   /// yıldızı sanılmasın).
-  String? get aciklama =>
-      this == fener ? dil('Selçuklu yıldızı', 'Seljuk star') : null;
+  String? get aciklama => this == fener ? ceviri.selcukluYildizi : null;
 }
 
 /// Kürenin renk takımı (Müslüm, 28 Aralık 2026: "her birine bir kaç renk
@@ -318,7 +317,7 @@ class _SehrinNabziKuresiState extends State<SehrinNabziKuresi>
 
   @override
   Widget build(BuildContext context) {
-    final ad = dil('Şehrin nabzı', 'City pulse');
+    final ad = ceviri.sehrinNabzi;
     return ValueListenableBuilder<(KureGorunumu, bool, KureRengi)>(
       valueListenable: kureAyari,
       builder: (context, ayar, _) {
@@ -327,9 +326,7 @@ class _SehrinNabziKuresiState extends State<SehrinNabziKuresi>
         final renk = widget.renk ?? ayar.$3;
         return Semantics(
           button: true,
-          label: widget.canli
-              ? dil('$ad, yakında yeni not var', '$ad, new notes nearby')
-              : ad,
+          label: widget.canli ? ceviri.m0YakindaYeniNotVar(ad) : ad,
           excludeSemantics: true,
           child: Tooltip(
             message: ad,

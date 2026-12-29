@@ -171,11 +171,8 @@ class MekanPaneli extends StatelessWidget {
                                         ? GeceRenk.mercan
                                         : GeceRenk.metin,
                                     ipucu: favori
-                                        ? dil('Sevdiklerimde', 'In favourites')
-                                        : dil(
-                                            'Sevdiklerime ekle',
-                                            'Add to favourites',
-                                          ),
+                                        ? ceviri.sevdiklerimde
+                                        : ceviri.sevdiklerimeEkle,
                                     basildi: () =>
                                         listelerim.favoriDegistir(mekan.id),
                                   ),
@@ -188,14 +185,8 @@ class MekanPaneli extends StatelessWidget {
                                         ? GeceRenk.altinParlak
                                         : GeceRenk.metin,
                                     ipucu: radar
-                                        ? dil(
-                                            'Gideceklerimde',
-                                            'On my to-go list',
-                                          )
-                                        : dil(
-                                            'Gitmek istiyorum',
-                                            'I want to go',
-                                          ),
+                                        ? ceviri.gideceklerimde
+                                        : ceviri.gitmekIstiyorum,
                                     basildi: () =>
                                         listelerim.radarDegistir(mekan.id),
                                   ),
@@ -220,14 +211,8 @@ class MekanPaneli extends StatelessWidget {
                                                 ),
                                                 ikon: Icons.map_outlined,
                                                 renk: GeceRenk.metin,
-                                                ipucu: dil(
-                                                  'Haritada gör',
-                                                  'Show on map',
-                                                ),
-                                                yazi: dil(
-                                                  'Haritada gör',
-                                                  'Show on map',
-                                                ),
+                                                ipucu: ceviri.haritadaGor,
+                                                yazi: ceviri.haritadaGor,
                                                 basildi: _haritadaGor,
                                               ),
                                             )
@@ -237,7 +222,7 @@ class MekanPaneli extends StatelessWidget {
                                     anahtar: const ValueKey('panel-kapat'),
                                     ikon: Icons.close,
                                     renk: GeceRenk.metin,
-                                    ipucu: dil('Kapat', 'Close'),
+                                    ipucu: ceviri.kapat,
                                     basildi: kapat,
                                   ),
                                 ],
@@ -289,7 +274,7 @@ class MekanPaneli extends StatelessWidget {
                             ),
                             PopupMenuButton<int>(
                               key: const ValueKey('panel-daha'),
-                              tooltip: dil('Daha fazla', 'More'),
+                              tooltip: ceviri.dahaFazla,
                               icon: Icon(
                                 Icons.more_horiz,
                                 color: MolaRenk.metinIkincil,
@@ -311,11 +296,8 @@ class MekanPaneli extends StatelessWidget {
                                     ),
                                     title: Text(
                                       ugradi
-                                          ? dil(
-                                              'Uğradın · geri al',
-                                              'Visited · undo',
-                                            )
-                                          : dil('Uğradım', 'I was here'),
+                                          ? ceviri.ugradinGeriAl
+                                          : ceviri.ugradim,
                                     ),
                                   ),
                                 ),
@@ -328,12 +310,7 @@ class MekanPaneli extends StatelessWidget {
                                       Icons.block,
                                       color: MolaRenk.metinIkincil,
                                     ),
-                                    title: Text(
-                                      dil(
-                                        'Gitmek istemiyorum',
-                                        'I don\'t want to go',
-                                      ),
-                                    ),
+                                    title: Text(ceviri.gitmekIstemiyorum),
                                   ),
                                 ),
                               ],
@@ -390,7 +367,7 @@ class MekanPaneli extends StatelessWidget {
                       ),
                       icon: const Icon(Icons.directions_walk, size: 20),
                       label: Text(
-                        dil('Beni oraya götür', 'Take me there'),
+                        ceviri.beniOrayaGotur,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -400,7 +377,7 @@ class MekanPaneli extends StatelessWidget {
                   _KucukDugme(
                     anahtar: const ValueKey('panel-dinle'),
                     ikon: Icons.headphones,
-                    yazi: dil('Dinle', 'Listen'),
+                    yazi: ceviri.dinle,
                     basildi: dinle,
                   ),
                   const SizedBox(width: 8),
@@ -409,9 +386,7 @@ class MekanPaneli extends StatelessWidget {
                     ikon: rotada
                         ? Icons.playlist_add_check
                         : Icons.playlist_add,
-                    yazi: rotada
-                        ? dil('Rotamda', 'On my route')
-                        : dil('Rotama ekle', 'Add to route'),
+                    yazi: rotada ? ceviri.rotamda : ceviri.rotamaEkle,
                     basildi: () => listelerim.rotaDegistir(mekan.id),
                   ),
                 ],
@@ -436,30 +411,22 @@ class _AcikRozeti extends StatelessWidget {
     final d = mekan.kapali ? null : mekan.saatler?.durum(uygulamaSaati());
     final (String yazi, Color renk, IconData ikon) = switch (d?.acik) {
       _ when mekan.kapali => (
-        dil('Kapalı', 'Closed'),
+        ceviri.kapali,
         GeceRenk.uyari,
         Icons.lock_outline,
       ),
       Acik.acik => (
-        d!.saat == null
-            ? dil('Açık', 'Open')
-            : dil(
-                'Açık · kapanış ${_saat(d.saat!)}',
-                'Open · until ${_saat(d.saat!)}',
-              ),
+        d!.saat == null ? ceviri.acik : ceviri.acikKapanis0(_saat(d.saat!)),
         GeceRenk.zumrut,
         Icons.circle,
       ),
       Acik.kapanmakUzere => (
-        dil('Kapanmak üzere', 'Closing soon'),
+        ceviri.kapanmakUzere,
         GeceRenk.altinParlak,
         Icons.circle,
       ),
-      Acik.girisBitti || Acik.kapali => (
-        dil('Şu an kapalı', 'Closed now'),
-        GeceRenk.uyari,
-        Icons.lock_outline,
-      ),
+      Acik.girisBitti ||
+      Acik.kapali => (ceviri.suAnKapali, GeceRenk.uyari, Icons.lock_outline),
       null => ('', GeceRenk.metin, Icons.circle),
     };
     if (yazi.isEmpty) return const SizedBox.shrink();
@@ -653,7 +620,7 @@ class KisaZiyaretSatiri extends StatelessWidget {
       if (m != null && m < 25)
         Text(
           key: ValueKey('buradasin-${mekan.id}'),
-          dil('Buradasın', 'You are here'),
+          ceviri.buradasin,
           style: kucuk?.copyWith(
             fontWeight: FontWeight.w600,
             color: MolaRenk.zumrut,
@@ -663,17 +630,8 @@ class KisaZiyaretSatiri extends StatelessWidget {
         // Yürünemeyecek kadar uzakta dakika anlamsız; yalnız mesafe.
         Text(mesafeYazisi(m), style: kucuk)
       else if (m != null)
-        Text(
-          dil(
-            '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} dk',
-            '${mesafeYazisi(m)} · ${yuruyusDakikasi(m)} min',
-          ),
-          style: kucuk,
-        ),
-      Text(
-        dil('~${mekan.gezmeSuresi} dk gezi', '~${mekan.gezmeSuresi} min visit'),
-        style: kucuk,
-      ),
+        Text(ceviri.m01Dk(mesafeYazisi(m), yuruyusDakikasi(m)), style: kucuk),
+      Text(ceviri.m0DkGezi(mekan.gezmeSuresi), style: kucuk),
     ];
     return Wrap(
       spacing: 10,
@@ -802,28 +760,16 @@ class ZiyaretBilgisi extends StatelessWidget {
           ),
         if (saatler?.notYazisi case final n?) satir(Icons.info_outline, n),
         if (mekan.saatBilgisiYok)
-          satir(
-            Icons.help_outline,
-            dil(
-              'Saat bilgisi henüz yok. Gidersen kapıdaki saatleri bize bildir.',
-              'No opening hours yet. If you go, please tell us the hours on the door.',
-            ),
-          ),
+          satir(Icons.help_outline, ceviri.saatBilgisiHenuzYokGidersenKapidaki),
         if (mekan.sahneSaatiGosteriye)
           satir(
             Icons.theater_comedy_outlined,
-            dil(
-              'Kapısı gösteri saatlerine göre açılır; programına bak.',
-              'Open around show times; check its programme.',
-            ),
+            ceviri.kapisiGosteriSaatlerineGoreAcilirProgramina,
           ),
         if (durum != null && saatler != null && !saatler.herZaman)
           satir(
             Icons.verified_outlined,
-            dil(
-              'Saatler: ${saatler.kaynak}, ${saatler.dogrulandi}',
-              'Hours: ${saatler.kaynak}, checked ${saatler.dogrulandi}',
-            ),
+            ceviri.saatler01(saatler.kaynak, saatler.dogrulandi),
           ),
         ..._gosteriSatirlari(satir, kucuk),
         if (sakinlikTahmini(mekan, uygulamaSaati()) case final st?) ...[
@@ -834,14 +780,8 @@ class ZiyaretBilgisi extends StatelessWidget {
         satir(
           Icons.schedule,
           mekan.gezmeSuresiDk == null
-              ? dil(
-                  'Yaklaşık ${mekan.gezmeSuresi} dk gezilir (tahmini)',
-                  'About ${mekan.gezmeSuresi} min to visit (estimate)',
-                )
-              : dil(
-                  'Yaklaşık ${mekan.gezmeSuresi} dk gezilir',
-                  'About ${mekan.gezmeSuresi} min to visit',
-                ),
+              ? ceviri.yaklasik0DkGezilirTahmini(mekan.gezmeSuresi)
+              : ceviri.yaklasik0DkGezilir2(mekan.gezmeSuresi),
         ),
         if (mekan.ucretBiliniyor)
           satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
@@ -853,11 +793,11 @@ class ZiyaretBilgisi extends StatelessWidget {
         if (eksikGoster && (durum == null || eksik))
           satir(
             Icons.help_outline,
-            dil('Henüz doğrulanmadı: ', 'Not verified yet: ') +
+            ceviri.henuzDogrulanmadi +
                 [
-                  if (durum == null) dil('açılış saatleri', 'opening hours'),
-                  if (eksik && !mekan.ucretBiliniyor) dil('ücret', 'fee'),
-                  if (eksik && !mekan.erisimBiliniyor) dil('erişim', 'access'),
+                  if (durum == null) ceviri.acilisSaatleri,
+                  if (eksik && !mekan.ucretBiliniyor) ceviri.ucret,
+                  if (eksik && !mekan.erisimBiliniyor) ceviri.erisim2,
                 ].join(', '),
           ),
       ],

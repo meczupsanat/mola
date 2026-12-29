@@ -34,7 +34,7 @@ class MolaSesYoneticisi extends BaseAudioHandler {
           id: m.id,
           title: m.ad,
           album: 'MOLA',
-          artist: dil('Hikâyesini dinliyorsun', 'Listening to its story'),
+          artist: ceviri.hikayesiniDinliyorsun,
         ),
       );
     }

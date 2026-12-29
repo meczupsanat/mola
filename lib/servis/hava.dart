@@ -149,15 +149,14 @@ String _aralik(List<HavaSaati> s) {
     }
   }
   String tek(List<HavaSaati> g) => g.length == 1
-      ? dil('${_saat(g.first.zaman)} civarı', 'around ${_saat(g.first.zaman)}')
-      : dil(
-          '${_saat(g.first.zaman)}-${_saat(g.last.zaman.add(const Duration(hours: 1)))} arası',
-          'between ${_saat(g.first.zaman)} and '
-              '${_saat(g.last.zaman.add(const Duration(hours: 1)))}',
+      ? ceviri.m0Civari(_saat(g.first.zaman))
+      : ceviri.m01Arasi(
+          _saat(g.first.zaman),
+          _saat(g.last.zaman.add(const Duration(hours: 1))),
         );
   final parcalar = gruplar.map(tek).toList();
   if (parcalar.length == 1) return parcalar.single;
-  final ve = dil(' ve ', ' and ');
+  final ve = ceviri.ve;
   return '${parcalar.sublist(0, parcalar.length - 1).join(', ')}$ve${parcalar.last}';
 }
 
@@ -230,23 +229,9 @@ HazirlikNotu? hazirlikNotu(List<HavaSaati> saatler, DateTime simdi) {
   // Güneş: EPA'ya göre 3 ve üstü koruma, 8 ve üstü ekstra koruma.
   final enYuksekUv = gunun.map((h) => h.uv).reduce(math.max);
   if (enYuksekUv >= 8) {
-    satirlar.add(
-      dil(
-        'Güneş çok güçlü (UV ${_yuvarla(enYuksekUv)}). Şapka, güneş gözlüğü '
-            've güneş kremi; öğle saatlerinde gölgeyi seç.',
-        'The sun is very strong (UV ${_yuvarla(enYuksekUv)}). Hat, '
-            'sunglasses and sunscreen; choose the shade around midday.',
-      ),
-    );
+    satirlar.add(ceviri.gunesCokGucluUv0Sapka(_yuvarla(enYuksekUv)));
   } else if (enYuksekUv >= 3) {
-    satirlar.add(
-      dil(
-        'Güneş orta-güçlü (UV ${_yuvarla(enYuksekUv)}). Şapka ve güneş '
-            'kremi iyi olur.',
-        'The sun is moderate to strong (UV ${_yuvarla(enYuksekUv)}). '
-            'A hat and sunscreen are a good idea.',
-      ),
-    );
+    satirlar.add(ceviri.gunesOrtaGucluUv0Sapka(_yuvarla(enYuksekUv)));
   }
 
   // Yağmur: olasılık %60 ve üstü.
@@ -260,11 +245,10 @@ HazirlikNotu? hazirlikNotu(List<HavaSaati> saatler, DateTime simdi) {
     );
     final enYuksek = enYagisli.yagisOlasiligi;
     satirlar.add(
-      dil(
-        '${_aralik(yagisli)} yağmur bekleniyor, en yüksek olasılık '
-            '%$enYuksek (${_saat(enYagisli.zaman)}). Şemsiye al.',
-        'Rain is likely ${_aralik(yagisli)}, up to $enYuksek% '
-            '(${_saat(enYagisli.zaman)}). Take an umbrella.',
+      ceviri.m0YagmurBekleniyorEnYuksekOlasilik(
+        _aralik(yagisli),
+        enYuksek,
+        _saat(enYagisli.zaman),
       ),
     );
   }
@@ -273,18 +257,11 @@ HazirlikNotu? hazirlikNotu(List<HavaSaati> saatler, DateTime simdi) {
   final enYuksek = gunun.map((h) => h.hissedilen).reduce(math.max);
   if (satirlar.isEmpty) {
     satirlar.add(
-      dil(
-        'Hissedilen sıcaklık ${_yuvarla(enDusuk)}-${_yuvarla(enYuksek)}°C. '
-            'Bugün hava gezmeye çok uygun.',
-        'Feels like ${_yuvarla(enDusuk)}-${_yuvarla(enYuksek)}°C. '
-            'A great day for exploring.',
-      ),
+      ceviri.hissedilenSicaklik01CBugun(_yuvarla(enDusuk), _yuvarla(enYuksek)),
     );
   }
   return HazirlikNotu(
-    baslik: yarin
-        ? dil('Yarın çıkmadan önce', 'Before you head out tomorrow')
-        : dil('Bugün çıkmadan önce', 'Before you head out today'),
+    baslik: yarin ? ceviri.yarinCikmadanOnce : ceviri.bugunCikmadanOnce,
     satirlar: satirlar,
   );
 }
@@ -338,49 +315,25 @@ List<Mekan> havaSiginaklari(
   final sicak = havaZorlugu(h) == HavaZorlugu.sicak;
   final derece = h.hissedilen.round();
   final baslik = sicak
-      ? dil(
-          'Hava çok sıcak: hissedilen $derece°C',
-          'It is very hot: feels like $derece°C',
-        )
-      : dil(
-          'Hava soğuk: hissedilen $derece°C',
-          'It is cold: feels like $derece°C',
-        );
+      ? ceviri.havaCokSicakHissedilen0C(derece)
+      : ceviri.havaSogukHissedilen0C(derece);
   if (siginaklar.isEmpty) {
     return (
       baslik: baslik,
       govde: sicak
-          ? dil(
-              'Bir süre gölgede dinlenmek ve su içmek sana iyi gelecektir.',
-              'Resting in the shade for a while and drinking water will do you good.',
-            )
-          : dil(
-              'Sıcak bir yerde kısa bir mola vermek sana iyi gelecektir.',
-              'A short break somewhere warm will do you good.',
-            ),
+          ? ceviri.birSureGolgedeDinlenmekVeSu
+          : ceviri.sicakBirYerdeKisaBirMola,
     );
   }
   final ilk = siginaklar.first;
   final dk = yuruyusDakikasi(metreArasi(k, ilk.konum));
   final ne = switch ((ilk.tur, sicak)) {
-    (MekanTuru.muze, true) => dil('içerisi serin', 'it is cool inside'),
-    (MekanTuru.muze, false) => dil('içerisi sıcak', 'it is warm inside'),
-    (_, true) => dil(
-      'oturup soğuk bir şey içebilirsin',
-      'you can sit down with a cold drink',
-    ),
-    (_, false) => dil(
-      'oturup sıcak bir şey içebilirsin',
-      'you can sit down with a hot drink',
-    ),
+    (MekanTuru.muze, true) => ceviri.icerisiSerin,
+    (MekanTuru.muze, false) => ceviri.icerisiSicak,
+    (_, true) => ceviri.oturupSogukBirSeyIcebilirsin,
+    (_, false) => ceviri.oturupSicakBirSeyIcebilirsin,
   };
-  return (
-    baslik: baslik,
-    govde: dil(
-      '$dk dk ötede ${ilk.ad}, $ne. Biraz dinlenmek sana iyi gelecektir.',
-      '${ilk.ad} is $dk min away and $ne. A little rest will do you good.',
-    ),
-  );
+  return (baslik: baslik, govde: ceviri.m0DkOtede12Biraz(dk, ilk.ad, ne));
 }
 
 /// Hava tahminini getiren servis.
@@ -503,26 +456,17 @@ AnlikDurum anlikDurum(HavaSaati h) {
 
   final sicak = h.sicakRiski;
   if (sicak.index >= SicakRiski.tehlike.index) {
-    yuruyusIcin(Uygunluk.kotu, dil('hissedilen $his°C', 'feels like $his°C'));
+    yuruyusIcin(Uygunluk.kotu, ceviri.hissedilen0C(his));
   } else if (sicak == SicakRiski.asiriDikkat) {
-    yuruyusIcin(
-      Uygunluk.sinirli,
-      dil('hissedilen $his°C', 'feels like $his°C'),
-    );
+    yuruyusIcin(Uygunluk.sinirli, ceviri.hissedilen0C(his));
   }
   final soguk = h.sogukRiski;
   if (soguk.index >= SogukRiski.yuksek.index) {
-    yuruyusIcin(Uygunluk.kotu, dil('hissedilen $his°C', 'feels like $his°C'));
+    yuruyusIcin(Uygunluk.kotu, ceviri.hissedilen0C(his));
   } else if (soguk == SogukRiski.orta || h.hissedilen <= soguktaMolaEsigi) {
-    yuruyusIcin(
-      Uygunluk.sinirli,
-      dil('hissedilen $his°C', 'feels like $his°C'),
-    );
+    yuruyusIcin(Uygunluk.sinirli, ceviri.hissedilen0C(his));
   }
-  final yagis = dil(
-    'yağış olasılığı %${h.yagisOlasiligi}',
-    '${h.yagisOlasiligi}% chance of rain',
-  );
+  final yagis = ceviri.yagisOlasiligi0(h.yagisOlasiligi);
   if (h.yagisOlasiligi >= 70) {
     yuruyusIcin(Uygunluk.kotu, yagis);
   } else if (h.yagisOlasiligi >= 40) {
@@ -540,17 +484,14 @@ AnlikDurum anlikDurum(HavaSaati h) {
     if (!nedenler.contains(neden)) nedenler.add(neden);
   }
 
-  final ruzgar = dil(
-    'rüzgâr ${_yuvarla(h.ruzgar)} km/sa',
-    'wind ${_yuvarla(h.ruzgar)} km/h',
-  );
+  final ruzgar = ceviri.ruzgar0KmSa(_yuvarla(h.ruzgar));
   if (h.ruzgar >= bisikletRuzgarKotu) {
     bisikletIcin(Uygunluk.kotu, ruzgar);
   } else if (h.ruzgar >= bisikletRuzgarSinirli) {
     bisikletIcin(Uygunluk.sinirli, ruzgar);
   }
   if (h.sicaklik <= 1 && h.yagisOlasiligi >= 40) {
-    bisikletIcin(Uygunluk.kotu, dil('buzlanma olabilir', 'possible ice'));
+    bisikletIcin(Uygunluk.kotu, ceviri.buzlanmaOlabilir);
   } else if (h.yagisOlasiligi >= 60) {
     bisikletIcin(Uygunluk.kotu, yagis);
   } else if (h.yagisOlasiligi >= 30) {
@@ -576,15 +517,9 @@ AnlikDurum anlikDurum(HavaSaati h) {
 /// Şeride ve sayfaya yazılan tek cümlelik özet.
 String anlikOzet(AnlikDurum d) {
   final kesif = switch (d.kesif) {
-    Uygunluk.iyi => dil('Keşif için iyi', 'Good for exploring'),
-    Uygunluk.sinirli => dil(
-      'Keşif sınırlı: içerideki yerler daha rahat',
-      'Exploring is limited: indoor places are more comfortable',
-    ),
-    Uygunluk.kotu => dil(
-      'Dışarı çıkmamak sana iyi gelecektir',
-      'Staying in will do you good',
-    ),
+    Uygunluk.iyi => ceviri.kesifIcinIyi,
+    Uygunluk.sinirli => ceviri.kesifSinirliIceridekiYerlerDahaRahat,
+    Uygunluk.kotu => ceviri.disariCikmamakSanaIyiGelecektir,
   };
   if (d.nedenler.isEmpty) return '$kesif.';
   return '$kesif (${d.nedenler.join(', ')}).';

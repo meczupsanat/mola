@@ -56,7 +56,7 @@ extension _HaritaHavasi on _HaritaEkraniState {
           persist: false,
           content: Text('${not.baslik}: ${not.satirlar.first}'),
           action: SnackBarAction(
-            label: dil('Ayrıntılar', 'Details'),
+            label: ceviri.ayrintilar,
             onPressed: _havaNotunuGoster,
           ),
         ),
@@ -103,7 +103,7 @@ extension _HaritaHavasi on _HaritaEkraniState {
           action: siginaklar.isEmpty
               ? null
               : SnackBarAction(
-                  label: dil('Göster', 'Show'),
+                  label: ceviri.goster,
                   onPressed: _siginaklariGoster,
                 ),
         ),
@@ -118,11 +118,8 @@ extension _HaritaHavasi on _HaritaEkraniState {
     if (_siginaklar.isEmpty || k == null) return;
     _yerListesiGoster(
       kok: 'hava',
-      baslik: dil('Biraz dinlen', 'Take a short rest'),
-      alt: dil(
-        'Yürüme mesafesinde içeride dinlenebileceğin yerler',
-        'Places within walking distance where you can rest indoors',
-      ),
+      baslik: ceviri.birazDinlen,
+      alt: ceviri.yurumeMesafesindeIcerideDinlenebileceginYerler,
       liste: _siginaklar,
       capa: k,
     );
@@ -151,13 +148,13 @@ extension _HaritaHavasi on _HaritaEkraniState {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  not?.baslik ?? dil('Hava', 'Weather'),
+                  not?.baslik ?? ceviri.hava,
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 12),
                 if (anlik != null) ...[
                   Text(
-                    dil('Şu an', 'Right now'),
+                    ceviri.suAn,
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),
@@ -167,14 +164,7 @@ extension _HaritaHavasi on _HaritaEkraniState {
                   const SizedBox(height: 14),
                 ],
                 if (not == null)
-                  Text(
-                    dil(
-                      'Hava tahminine şu an ulaşılamıyor. İnternet gelince '
-                          'bu sayfayı yeniden açtığında güncellenir.',
-                      'The weather forecast cannot be reached right now. '
-                          'Open this page again once you are online.',
-                    ),
-                  )
+                  Text(ceviri.havaTahminineSuAnUlasilamiyorInternet)
                 else
                   for (final s in not.satirlar)
                     Padding(
@@ -183,7 +173,7 @@ extension _HaritaHavasi on _HaritaEkraniState {
                     ),
                 const SizedBox(height: 4),
                 Text(
-                  dil('Kaynak: Open-Meteo', 'Source: Open-Meteo'),
+                  ceviri.kaynakOpenMeteo,
                   style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
                 ),
               ],

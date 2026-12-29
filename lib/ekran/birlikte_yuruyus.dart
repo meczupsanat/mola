@@ -152,9 +152,9 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
     try {
       await widget.sunucu.yuruyusIptal(y.id);
       await uygulamaHatirlaticisi?.kaldir(y.id);
-      _soyle(dil('Yürüyüş iptal edildi.', 'The walk was cancelled.'));
+      _soyle(ceviri.yuruyusIptalEdildi);
     } catch (_) {
-      _soyle(dil('İptal edilemedi.', 'Could not cancel.'));
+      _soyle(ceviri.iptalEdilemedi);
     }
     await yukle();
   }
@@ -162,14 +162,9 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
   Future<void> _sikayet(BirlikteYuruyus y) async {
     try {
       await widget.sunucu.yuruyusSikayet(y.id);
-      _soyle(
-        dil(
-          'Teşekkürler, MOLA ekibi bakacak.',
-          'Thanks, the MOLA team will take a look.',
-        ),
-      );
+      _soyle(ceviri.tesekkurlerMolaEkibiBakacak);
     } catch (_) {
-      _soyle(dil('Şikâyet gönderilemedi.', 'Could not send the report.'));
+      _soyle(ceviri.sikayetGonderilemedi);
     }
   }
 
@@ -197,32 +192,18 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
         zaman: sonuc.$2,
         not: sonuc.$3,
       );
-      _soyle(
-        dil(
-          'Yürüyüşün açıldı. Katılanlar saati ve buluşma yerini görür.',
-          'Your walk is open. People who join see the time and meeting place.',
-        ),
-      );
+      _soyle(ceviri.yuruyusunAcildiKatilanlarSaatiVeBulusma);
       await yukle();
     } catch (e) {
       final m = e is SunucuHatasi ? e.mesaj : '';
       _soyle(
         m.contains('Saat')
-            ? dil(
-                'Saat en az 1 saat, en çok 30 gün sonrası olabilir.',
-                'The time must be between 1 hour and 30 days from now.',
-              )
+            ? ceviri.saatEnAz1SaatEn
             : m.contains('uygunsuz')
-            ? dil(
-                'Notta uygunsuz bir söz var.',
-                'The note has an inappropriate word.',
-              )
+            ? ceviri.nottaUygunsuzBirSozVar
             : m.contains('sınır')
-            ? dil(
-                'Aynı anda en çok 3 yürüyüş açabilirsin.',
-                'You can have at most 3 open walks.',
-              )
-            : dil('Yürüyüş açılamadı.', 'The walk could not be opened.'),
+            ? ceviri.ayniAndaEnCok3Yuruyus
+            : ceviri.yuruyusAcilamadi,
       );
     }
   }
@@ -238,38 +219,27 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                dil('Birlikte yürüyüş', 'Walk together'),
-                style: yazi.titleLarge,
-              ),
+              child: Text(ceviri.birlikteYuruyus, style: yazi.titleLarge),
             ),
             TextButton.icon(
               key: const ValueKey('yuruyus-ac'),
               onPressed: () => ac(),
               icon: const Icon(Icons.add),
-              label: Text(dil('Yürüyüş aç', 'Open a walk')),
+              label: Text(ceviri.yuruyusAc),
             ),
           ],
         ),
         Text(
-          dil(
-            'Buluşma yeri her zaman bir MOLA yeri. Canlı konum paylaşılmaz, kimin katıldığı görünmez.',
-            'The meeting place is always a MOLA place. No live location is shared, and who joins is not shown.',
-          ),
+          ceviri.bulusmaYeriHerZamanBirMola,
           style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
         ),
         const SizedBox(height: 8),
         if (_hata)
-          Text(dil('Yürüyüşler yüklenemedi.', 'Walks could not load.'))
+          Text(ceviri.yuruyuslerYuklenemedi)
         else if (l == null)
           const Center(child: CircularProgressIndicator())
         else if (l.isEmpty)
-          Text(
-            dil(
-              'Yaklaşan yürüyüş yok. İlkini sen aç.',
-              'No upcoming walks. Open the first one.',
-            ),
-          )
+          Text(ceviri.yaklasanYuruyusYokIlkiniSenAc)
         else
           for (final y in l)
             Padding(
@@ -282,21 +252,16 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
                   children: [
                     Text(yuruyusZamani(y.zaman), style: yazi.titleSmall),
                     const SizedBox(height: 2),
-                    Text(
-                      dil('Buluşma: ${y.mekanAdi}', 'Meet at: ${y.mekanAdi}'),
-                    ),
+                    Text(ceviri.bulusma0(y.mekanAdi)),
                     if (y.rotaAdi case final r?)
-                      Text(dil('Rota: $r', 'Route: $r'), style: yazi.bodySmall),
+                      Text(ceviri.rota0(r), style: yazi.bodySmall),
                     if (y.not.isNotEmpty) Text(y.not, style: yazi.bodySmall),
                     const SizedBox(height: 6),
                     Row(
                       children: [
                         Expanded(
                           child: Text(
-                            dil(
-                              '${y.katilimci} kişi katılıyor',
-                              '${y.katilimci} joining',
-                            ),
+                            ceviri.m0KisiKatiliyor(y.katilimci),
                             style: yazi.bodySmall?.copyWith(
                               color: MolaRenk.altin,
                             ),
@@ -306,20 +271,18 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
                           TextButton(
                             key: ValueKey('yuruyus-iptal-${y.id}'),
                             onPressed: () => _iptal(y),
-                            child: Text(dil('İptal et', 'Cancel')),
+                            child: Text(ceviri.iptalEt),
                           )
                         else ...[
                           FilledButton.tonal(
                             key: ValueKey('yuruyus-katil-${y.id}'),
                             onPressed: () => _katil(y),
                             child: Text(
-                              y.katildim
-                                  ? dil('Katılıyorsun', 'You\'re in')
-                                  : dil('Katıl', 'Join'),
+                              y.katildim ? ceviri.katiliyorsun : ceviri.katil,
                             ),
                           ),
                           IconButton(
-                            tooltip: dil('Şikâyet et', 'Report'),
+                            tooltip: ceviri.sikayetEt,
                             onPressed: () => _sikayet(y),
                             icon: const Icon(Icons.flag_outlined, size: 20),
                           ),
@@ -398,9 +361,9 @@ class _YuruyusAcPaneliState extends State<_YuruyusAcPaneli> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(dil('Yürüyüş aç', 'Open a walk'), style: yazi.titleMedium),
+          Text(ceviri.yuruyusAc, style: yazi.titleMedium),
           if (widget.rotaAdi case final r?)
-            Text(dil('Rota: $r', 'Route: $r'), style: yazi.bodySmall),
+            Text(ceviri.rota0(r), style: yazi.bodySmall),
           const SizedBox(height: 10),
           Autocomplete<Mekan>(
             initialValue: TextEditingValue(text: mekan?.ad ?? ''),
@@ -418,10 +381,7 @@ class _YuruyusAcPaneliState extends State<_YuruyusAcPaneli> {
               controller: c,
               focusNode: odak,
               decoration: InputDecoration(
-                labelText: dil(
-                  'Buluşma yeri (MOLA yeri)',
-                  'Meeting place (a MOLA place)',
-                ),
+                labelText: ceviri.bulusmaYeriMolaYeri,
               ),
             ),
           ),
@@ -431,21 +391,14 @@ class _YuruyusAcPaneliState extends State<_YuruyusAcPaneli> {
             onPressed: _zamanSec,
             icon: const Icon(Icons.event),
             label: Text(
-              zaman == null
-                  ? dil('Gün ve saat seç', 'Pick day and time')
-                  : yuruyusZamani(zaman),
+              zaman == null ? ceviri.gunVeSaatSec : yuruyusZamani(zaman),
             ),
           ),
           TextField(
             key: const ValueKey('yuruyus-not'),
             controller: _not,
             maxLength: 200,
-            decoration: InputDecoration(
-              labelText: dil(
-                'Kısa not (isteğe bağlı)',
-                'Short note (optional)',
-              ),
-            ),
+            decoration: InputDecoration(labelText: ceviri.kisaNotIstegeBagli),
           ),
           Align(
             alignment: AlignmentDirectional.centerEnd,
@@ -456,7 +409,7 @@ class _YuruyusAcPaneliState extends State<_YuruyusAcPaneli> {
                         Navigator.of(context)
                             .pop((mekan, zaman, _not.text.trim()))
                   : null,
-              child: Text(dil('Aç', 'Open')),
+              child: Text(ceviri.ac),
             ),
           ),
         ],

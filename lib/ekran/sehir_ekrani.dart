@@ -56,9 +56,9 @@ String yaklasikSure(int dakika) {
   final yuvarlak = (dakika / 5).round() * 5;
   final s = yuvarlak ~/ 60;
   final dk = yuvarlak % 60;
-  if (s == 0) return dil('yaklaşık $dk dk', 'about $dk min');
-  if (dk == 0) return dil('yaklaşık $s sa', 'about $s h');
-  return dil('yaklaşık $s sa $dk dk', 'about $s h $dk min');
+  if (s == 0) return ceviri.yaklasik0Dk(dk);
+  if (dk == 0) return ceviri.yaklasik0Sa(s);
+  return ceviri.yaklasik0Sa1Dk(s, dk);
 }
 
 /// Damga setinin simgesi.
@@ -152,14 +152,7 @@ class SehirEkrani extends StatelessWidget {
   void _al(BuildContext context, String ad, List<Mekan> duraklar) {
     listelerim.rotayiAl(ad, [for (final m in duraklar) m.id]);
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text(
-          dil(
-            '"$ad" Rotalarım\'a eklendi ve Rotam oldu.',
-            '"$ad" is added to My routes and is now My route.',
-          ),
-        ),
-      ),
+      SnackBar(content: Text(ceviri.m0RotalarimAEklendiVeRotam(ad))),
     );
     Navigator.of(context).pop(true);
     rotayiAl();
@@ -229,7 +222,7 @@ class SehirEkrani extends StatelessWidget {
                       ),
                       IconButton(
                         key: const ValueKey('nabiz-kapat'),
-                        tooltip: dil('Kapat', 'Close'),
+                        tooltip: ceviri.kapat,
                         icon: const Icon(Icons.close),
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
@@ -277,9 +270,7 @@ class SehirEkrani extends StatelessWidget {
       child: Builder(
         builder: (tctx) => _nabizCercevesi(
           context,
-          baslik: Text(
-            dil('Şehrin nabzı · ${sehir.ad}', 'City pulse · ${sehir.ad}'),
-          ),
+          baslik: Text(ceviri.sehrinNabzi0(sehir.ad)),
           // Yedi sekme kaydırmadan tek bakışta görünür (Müslüm).
           sekmeler: TabBar(
             key: const ValueKey('nabiz-sekmeleri'),
@@ -300,43 +291,43 @@ class SehirEkrani extends StatelessWidget {
                 const ValueKey('nabiz-simdi'),
                 Icons.bolt,
                 MolaRenk.altinParlak,
-                dil('Şimdi', 'Now'),
+                ceviri.simdi2,
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-rotalar'),
                 Icons.route,
                 MolaRenk.altin,
-                dil('Rota', 'Routes'),
+                ceviri.rota,
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-yuruyusler'),
                 Icons.groups_outlined,
                 MolaRenk.zumrut,
-                dil('Yürüyüş', 'Walks'),
+                ceviri.yuruyus3,
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-anlatimlar'),
                 Icons.record_voice_over_outlined,
                 MolaRenk.erguvan,
-                dil('Anlatım', 'Stories'),
+                ceviri.anlatim,
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-fotograflar'),
                 Icons.photo_library_outlined,
                 MolaRenk.gok,
-                dil('Fotoğraf', 'Photos'),
+                ceviri.fotograf,
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-sarki'),
                 Icons.music_note_outlined,
                 MolaRenk.nar,
-                dil('Şarkı', 'Song'),
+                ceviri.sarki,
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-oneri'),
                 Icons.lightbulb_outline,
                 MolaRenk.altinIsik,
-                dil('Öneri', 'Ideas'),
+                ceviri.oneri,
               ),
             ],
           ),
@@ -409,12 +400,7 @@ class SehirEkrani extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      dil(
-                        'MOLA için aklına gelen bir fikri öner; diğer '
-                            'gezginler oylasın.',
-                        'Suggest an idea for MOLA and let other travellers '
-                            'vote on it.',
-                      ),
+                      ceviri.molaIcinAklinaGelenBirFikri,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 12),
@@ -422,12 +408,7 @@ class SehirEkrani extends StatelessWidget {
                       key: const ValueKey('paylasim-oneri-kutusu'),
                       onPressed: () => oneriKutusuAc(context, sv),
                       icon: const Icon(Icons.lightbulb_outline),
-                      label: Text(
-                        dil(
-                          'Öneri kutusu: MOLA için öner, oyla',
-                          'Suggestion box: suggest and vote',
-                        ),
-                      ),
+                      label: Text(ceviri.oneriKutusuMolaIcinOnerOyla),
                     ),
                   ],
                 ),
@@ -481,14 +462,8 @@ class SehirEkrani extends StatelessWidget {
                 // Sıcak bir karşılama: ilk gelişte ve dönüşte ayrı cümle.
                 Text(
                   ugranan.isEmpty
-                      ? dil(
-                          'Hoş geldin. Bu şehirde seni ${mekanlar.length} yer bekliyor.',
-                          'Welcome. ${mekanlar.length} places are waiting for you in this city.',
-                        )
-                      : dil(
-                          'Tekrar hoş geldin. Bu şehirde ${ugranan.length} yere uğradın.',
-                          'Welcome back. You have visited ${ugranan.length} places in this city.',
-                        ),
+                      ? ceviri.hosGeldinBuSehirdeSeni0(mekanlar.length)
+                      : ceviri.tekrarHosGeldinBuSehirde0(ugranan.length),
                   key: const ValueKey('sehir-karsilama'),
                   style: yazi.bodyMedium?.copyWith(
                     color: MolaRenk.altinIsik,
@@ -519,13 +494,13 @@ class SehirEkrani extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          dil('MOLA\'nın rotaları', 'MOLA routes'),
+                          ceviri.molaNinRotalari,
                           style: yazi.titleLarge,
                         ),
                       ),
                       if (kartlar.length > 1)
                         Text(
-                          dil('kaydır →', 'swipe →'),
+                          ceviri.kaydir,
                           style: TextStyle(
                             color: MolaRenk.metinIkincil,
                             fontSize: 13,
@@ -576,9 +551,9 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
         if (s.damgalar.isNotEmpty)
           '${s.ad}: ${s.damgalar.length}/${s.hedef}${s.tamam ? ' ✓' : ''}',
     ];
-    final metin = dil(
-      '${widget.sehirAdi} damga defterim (MOLA)\n${satirlar.join('\n')}',
-      'My ${widget.sehirAdi} stamp book (MOLA)\n${satirlar.join('\n')}',
+    final metin = ceviri.m0DamgaDefterimMola1(
+      widget.sehirAdi,
+      satirlar.join('\n'),
     );
     await SharePlus.instance.share(ShareParams(text: metin, subject: 'MOLA'));
   }
@@ -603,21 +578,18 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
             children: [
               Expanded(
                 child: Text(
-                  dil('Damga defterin', 'Your stamp book'),
+                  ceviri.damgaDefterin,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
               Text(
-                dil(
-                  '$tamam / ${setler.length} set',
-                  '$tamam / ${setler.length} sets',
-                ),
+                ceviri.m01Set(tamam, setler.length),
                 style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
               ),
               if (damgaVar)
                 IconButton(
                   key: const ValueKey('damga-paylas'),
-                  tooltip: dil('Paylaş', 'Share'),
+                  tooltip: ceviri.paylas,
                   onPressed: _paylas,
                   icon: const Icon(Icons.share_outlined, size: 20),
                 )
@@ -653,14 +625,8 @@ class _DamgaDefteriState extends State<DamgaDefteri> {
                     padding: const EdgeInsets.only(top: 8, right: 8),
                     child: Text(
                       tamam > 0
-                          ? dil(
-                              'Bir simgeye dokun, set açılsın. Uğradığın her yer bir damga.',
-                              'Tap an icon to open its set. Every place you visit is a stamp.',
-                            )
-                          : dil(
-                              'Bir simgeye dokun, set açılsın. Tamamladığın her set 200 puan.',
-                              'Tap an icon to open its set. Each set you finish is 200 points.',
-                            ),
+                          ? ceviri.birSimgeyeDokunSetAcilsinUgradigin
+                          : ceviri.birSimgeyeDokunSetAcilsinTamamladigin,
                       style: TextStyle(
                         color: MolaRenk.metinIkincil,
                         fontSize: 13,
@@ -698,10 +664,7 @@ class _DamgaHalkasi extends StatelessWidget {
     return Semantics(
       button: true,
       selected: secili,
-      label: dil(
-        '${set.ad}: ${set.hedef} damgadan $n',
-        '${set.ad}: $n of ${set.hedef} stamps',
-      ),
+      label: ceviri.m01Damgadan2(set.ad, set.hedef, n),
       excludeSemantics: true,
       child: InkResponse(
         key: ValueKey('damga-${set.anahtar}'),
@@ -748,10 +711,7 @@ class _DamgaSatiri extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = set.damgalar.length;
     return Semantics(
-      label: dil(
-        '${set.ad}: ${set.hedef} damgadan $n',
-        '${set.ad}: $n of ${set.hedef} stamps',
-      ),
+      label: ceviri.m01Damgadan2(set.ad, set.hedef, n),
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -762,7 +722,7 @@ class _DamgaSatiri extends StatelessWidget {
               children: [
                 Expanded(child: Text(set.ad)),
                 Text(
-                  set.tamam ? dil('Tamamlandı', 'Complete') : '$n/${set.hedef}',
+                  set.tamam ? ceviri.tamamlandi : '$n/${set.hedef}',
                   style: TextStyle(
                     color: set.tamam ? MolaRenk.altin : MolaRenk.metinIkincil,
                     fontFeatures: const [FontFeature.tabularFigures()],
@@ -809,14 +769,14 @@ class _KesifKarti extends StatelessWidget {
   final Set<String> ugranan;
 
   static String _kisa(MekanTuru t) => switch (t) {
-    MekanTuru.tarihiAlan => dil('tarihî', 'historic'),
-    MekanTuru.muze => dil('müze', 'museum'),
-    MekanTuru.molaNoktasi => dil('lezzet', 'food'),
-    MekanTuru.dogaAlani => dil('doğa', 'nature'),
-    MekanTuru.seyirNoktasi => dil('seyir', 'views'),
-    MekanTuru.sanatSahne => dil('sahne', 'stage'),
-    MekanTuru.carsiPazar => dil('çarşı', 'bazaar'),
-    MekanTuru.zanaatAtolyesi => dil('zanaat', 'craft'),
+    MekanTuru.tarihiAlan => ceviri.tarihi,
+    MekanTuru.muze => ceviri.muze,
+    MekanTuru.molaNoktasi => ceviri.lezzet,
+    MekanTuru.dogaAlani => ceviri.doga,
+    MekanTuru.seyirNoktasi => ceviri.seyir,
+    MekanTuru.sanatSahne => ceviri.sahne,
+    MekanTuru.carsiPazar => ceviri.carsi,
+    MekanTuru.zanaatAtolyesi => ceviri.zanaat,
   };
 
   @override
@@ -847,7 +807,7 @@ class _KesifKarti extends StatelessWidget {
                     ikon: Icons.explore_outlined,
                     renk: MolaRenk.gok,
                     sayi: '${ugranan.length}/$toplam',
-                    ad: dil('yer', 'places'),
+                    ad: ceviri.yer,
                     anahtar: const ValueKey('kesif-yazisi'),
                   ),
                 ),
@@ -1001,10 +961,7 @@ class _RotaKutusu extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               key: ValueKey('hazir-rota-kapali-${rota.id}'),
-              dil(
-                'Şu an kapalı durak: ${kapalilar.join(', ')}',
-                'Closed for now: ${kapalilar.join(', ')}',
-              ),
+              ceviri.suAnKapaliDurak0(kapalilar.join(', ')),
               style: TextStyle(color: MolaRenk.uyari, fontSize: 13),
             ),
           ],
@@ -1023,7 +980,7 @@ class _RotaKutusu extends StatelessWidget {
             key: ValueKey('hazir-rota-al-${rota.id}'),
             onPressed: al,
             icon: const Icon(Icons.add_road),
-            label: Text(dil('Rotama al', 'Use as my route')),
+            label: Text(ceviri.rotamaAl),
           ),
         ],
       ),
@@ -1143,10 +1100,7 @@ class _SemtSayfasiKutusu extends StatelessWidget {
           if (kalan > 0) ...[
             const SizedBox(height: 6),
             Text(
-              dil(
-                '+$kalan yer daha seni bekliyor',
-                '+$kalan more places to find',
-              ),
+              ceviri.m0YerDahaSeniBekliyor(kalan),
               style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
             ),
           ],
@@ -1243,25 +1197,16 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
     final o = _ilerleme;
     final String yazi;
     if (o != null) {
-      yazi = dil(
-        'İndiriliyor… %${(o * 100).round()}',
-        'Downloading… ${(o * 100).round()}%',
-      );
+      yazi = ceviri.indiriliyor0((o * 100).round());
     } else if (_hata) {
-      yazi = dil(
-        'İndirme yarım kaldı; bağlantını kontrol edip yeniden dene.',
-        'The download stopped; check your connection and try again.',
-      );
+      yazi = ceviri.indirmeYarimKaldiBaglantiniKontrolEdip;
     } else if (d?.indirildi ?? false) {
       yazi = dil(
         'Çevrimdışı harita telefonda · ${_boyut(d!.bayt)}',
         'Offline map on this phone · ${_boyut(d.bayt)}',
       );
     } else {
-      yazi = dil(
-        'Çevrimdışı harita: internetsiz yerler için telefona indir',
-        'Offline map: download it for places without signal',
-      );
+      yazi = ceviri.cevrimdisiHaritaInternetsizYerlerIcinTelefona;
     }
     return Container(
       key: const ValueKey('cevrimdisi-karti'),
@@ -1291,20 +1236,20 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
                 TextButton(
                   key: const ValueKey('cevrimdisi-iptal'),
                   onPressed: _vazgec,
-                  child: Text(dil('Vazgeç', 'Cancel')),
+                  child: Text(ceviri.vazgec),
                 )
               else if (d != null)
                 d.indirildi
                     ? TextButton(
                         key: const ValueKey('cevrimdisi-sil'),
                         onPressed: _sil,
-                        child: Text(dil('Sil', 'Remove')),
+                        child: Text(ceviri.sil),
                       )
                     : TextButton.icon(
                         key: const ValueKey('cevrimdisi-indir'),
                         onPressed: _indir,
                         icon: const Icon(Icons.download, size: 18),
-                        label: Text(dil('İndir', 'Download')),
+                        label: Text(ceviri.indir),
                       ),
             ],
           ),
@@ -1333,11 +1278,7 @@ String defterOzeti({
   required int dinlenen,
 }) {
   if (gezilen == 0) {
-    return dil(
-      'Bu şehirde henüz bir yer gezmedin; gezdiğin yerler burada birikir.',
-      'You haven\'t visited a place in this city yet; the places you visit '
-          'will gather here.',
-    );
+    return ceviri.buSehirdeHenuzBirYerGezmedin;
   }
   final dinleme = dinlenen == 0
       ? ''
@@ -1345,10 +1286,7 @@ String defterOzeti({
           ' · $dinlenen hikâyeyi yerinde dinledin',
           ' · you heard ${sayili(dinlenen, 'story', 'stories')} on the spot',
         );
-  return dil(
-    '$toplam yerin $gezilen tanesini gezdin$dinleme',
-    'You visited $gezilen of $toplam places$dinleme',
-  );
+  return ceviri.m0Yerin1TanesiniGezdin2(toplam, gezilen, dinleme);
 }
 
 /// Şehir adına göre il adı (OpenStreetMap'teki yazılışıyla).
@@ -1419,12 +1357,12 @@ class _RahatlikSatiri extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    dil('Rahatlık', 'Comfort'),
+                    ceviri.rahatlik,
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
                 Text(
-                  ort == null ? dil('puan yok', 'no score') : '$ort/100',
+                  ort == null ? ceviri.puanYok : '$ort/100',
                   style: TextStyle(
                     color: MolaRenk.altin,
                     fontWeight: FontWeight.w700,
@@ -1464,7 +1402,7 @@ class _RahatlikKarti extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(dil('Rahatlık', 'Comfort'), style: yazi.titleMedium),
+            Text(ceviri.rahatlik, style: yazi.titleMedium),
             const SizedBox(height: 8),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1473,11 +1411,7 @@ class _RahatlikKarti extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    su?.yazi ??
-                        dil(
-                          'Şebeke suyu için resmî bir açıklama bulamadık.',
-                          'We found no official statement on tap water.',
-                        ),
+                    su?.yazi ?? ceviri.sebekeSuyuIcinResmiBirAciklama,
                     key: const ValueKey('sehir-su'),
                   ),
                 ),
@@ -1487,7 +1421,7 @@ class _RahatlikKarti extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 32, top: 2),
                 child: Text(
-                  dil('Kaynak: ${su.kaynak}', 'Source: ${su.kaynak}'),
+                  ceviri.kaynak0(su.kaynak),
                   style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
                 ),
               ),
@@ -1504,7 +1438,7 @@ class _RahatlikKarti extends StatelessWidget {
                     trailing: Text(
                       switch (ilcePuani(puanlar, i)) {
                         final p? => '$p/100',
-                        null => dil('puan yok', 'no score'),
+                        null => ceviri.puanYok,
                       },
                       style: TextStyle(
                         color: MolaRenk.altin,
@@ -1527,18 +1461,7 @@ class _RahatlikKarti extends StatelessWidget {
                 ),
               const SizedBox(height: 6),
               Text(
-                dil(
-                  'Puan, TÜİK nüfusuna göre bank, tuvalet, içme suyu, çeşme, park ve '
-                      'engelli otoparkı sayısından çıkar. Sayılar '
-                      'OpenStreetMap\'te kayıtlı olanlardır ($rahatlikTarihi); '
-                      'kaydı eksik ilçe olduğundan düşük görünebilir. Suç '
-                      'verisi kullanılmaz.',
-                  'The score comes from the number of benches, toilets, drinking '
-                      'water points, fountains, parks and accessible parking '
-                      'per head of population. Counts are what is recorded in '
-                      'OpenStreetMap ($rahatlikTarihi); a district with missing '
-                      'records may look worse than it is. No crime data is used.',
-                ),
+                ceviri.puanTuikNufusunaGoreBankTuvalet(rahatlikTarihi),
                 style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
               ),
             ],
@@ -1606,12 +1529,7 @@ class _GezginRotalariState extends State<_GezginRotalari> {
       for (final id in widget.listelerim.rotam) ?widget.yerBul(id),
     ];
     if (duraklar.length < 2) {
-      _soyle(
-        dil(
-          'Paylaşmak için Rotam\'a bu şehirden en az iki yer ekle.',
-          'Add at least two places in this city to My route to share it.',
-        ),
-      );
+      _soyle(ceviri.paylasmakIcinRotamABuSehirden);
       return;
     }
     final ad = await showDialog<String>(
@@ -1619,25 +1537,23 @@ class _GezginRotalariState extends State<_GezginRotalari> {
       builder: (ctx) {
         final c = TextEditingController();
         return AlertDialog(
-          title: Text(dil('Rotana bir ad ver', 'Name your route')),
+          title: Text(ceviri.rotanaBirAdVer),
           content: TextField(
             key: const ValueKey('rota-adi'),
             controller: c,
             maxLength: 60,
             autofocus: true,
-            decoration: InputDecoration(
-              hintText: dil('Örnek: Hanlar arası', 'e.g. Between the inns'),
-            ),
+            decoration: InputDecoration(hintText: ceviri.ornekHanlarArasi),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(dil('Vazgeç', 'Cancel')),
+              child: Text(ceviri.vazgec),
             ),
             FilledButton(
               key: const ValueKey('rota-paylas-gonder'),
               onPressed: () => Navigator.of(ctx).pop(c.text.trim()),
-              child: Text(dil('Paylaş', 'Share')),
+              child: Text(ceviri.paylas),
             ),
           ],
         );
@@ -1651,21 +1567,13 @@ class _GezginRotalariState extends State<_GezginRotalari> {
         [for (final m in duraklar) m.id],
         [for (final m in duraklar) m.ad],
       );
-      _soyle(
-        dil(
-          'Rotan paylaşıldı. Başkası yürüdükçe puan kazanacaksın.',
-          'Your route is shared. You earn points as others walk it.',
-        ),
-      );
+      _soyle(ceviri.rotanPaylasildiBaskasiYurudukcePuanKazanacaksin);
       await _yukle();
     } catch (e) {
       _soyle(
         e is SunucuHatasi && e.mesaj.contains('uygunsuz')
-            ? dil(
-                'Rota adında uygunsuz bir söz var.',
-                'The route name has an inappropriate word.',
-              )
-            : dil('Rota paylaşılamadı.', 'The route could not be shared.'),
+            ? ceviri.rotaAdindaUygunsuzBirSozVar
+            : ceviri.rotaPaylasilamadi,
       );
     }
   }
@@ -1686,13 +1594,11 @@ class _GezginRotalariState extends State<_GezginRotalari> {
   }
 
   Future<void> _baglanti(PaylasilanRota r, List<Mekan> duraklar) async {
-    final metin = dil(
-      'MOLA rotası: ${r.ad} (${widget.sehir.ad})\n'
-          '${[for (final m in duraklar) m.ad].join(' → ')}\n'
-          '${rotaBaglantisi(r.id)}',
-      'MOLA route: ${r.ad} (${widget.sehir.ad})\n'
-          '${[for (final m in duraklar) m.ad].join(' → ')}\n'
-          '${rotaBaglantisi(r.id)}',
+    final metin = ceviri.molaRotasi0123(
+      r.ad,
+      widget.sehir.ad,
+      [for (final m in duraklar) m.ad].join(' → '),
+      rotaBaglantisi(r.id),
     );
     await SharePlus.instance.share(ShareParams(text: metin, subject: 'MOLA'));
   }
@@ -1700,14 +1606,9 @@ class _GezginRotalariState extends State<_GezginRotalari> {
   Future<void> _sikayet(PaylasilanRota r) async {
     try {
       await widget.sunucu.rotaSikayet(r.id);
-      _soyle(
-        dil(
-          'Teşekkürler, MOLA ekibi bakacak.',
-          'Thanks, the MOLA team will take a look.',
-        ),
-      );
+      _soyle(ceviri.tesekkurlerMolaEkibiBakacak);
     } catch (_) {
-      _soyle(dil('Şikâyet gönderilemedi.', 'Could not send the report.'));
+      _soyle(ceviri.sikayetGonderilemedi);
     }
   }
 
@@ -1722,45 +1623,27 @@ class _GezginRotalariState extends State<_GezginRotalari> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                dil('Gezginlerin rotaları', 'Travellers\' routes'),
-                style: yazi.titleLarge,
-              ),
+              child: Text(ceviri.gezginlerinRotalari, style: yazi.titleLarge),
             ),
             TextButton.icon(
               key: const ValueKey('rotami-paylas'),
               onPressed: _paylas,
               icon: const Icon(Icons.ios_share),
-              label: Text(dil('Rotamı paylaş', 'Share my route')),
+              label: Text(ceviri.rotamiPaylas),
             ),
           ],
         ),
         Text(
-          dil(
-            'En çok oy alan rotalar öne çıkar. Rotanı başkası yürüdükçe '
-                'sen puan kazanırsın.',
-            'The most voted routes rise to the top. You earn points as '
-                'others walk your route.',
-          ),
+          ceviri.enCokOyAlanRotalarOne,
           style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
         ),
         const SizedBox(height: 10),
         if (_hata)
-          Text(
-            dil(
-              'Rotalara şu an ulaşılamıyor.',
-              'Routes cannot be reached right now.',
-            ),
-          )
+          Text(ceviri.rotalaraSuAnUlasilamiyor)
         else if (rotalar == null)
           const Center(child: CircularProgressIndicator())
         else if (rotalar.isEmpty)
-          Text(
-            dil(
-              'Bu şehirde henüz paylaşılan rota yok. İlk sen paylaş.',
-              'No shared routes in this city yet. Be the first.',
-            ),
-          )
+          Text(ceviri.buSehirdeHenuzPaylasilanRotaYok)
         else
           for (final r in rotalar)
             if ([for (final id in r.duraklar) ?widget.yerBul(id)]
@@ -1775,13 +1658,10 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                       Text(r.ad, style: yazi.titleMedium),
                       const SizedBox(height: 2),
                       Text(
-                        dil(
-                          '${duraklar.length} durak · '
-                              '${yaklasikSure(rotaDakikasi(duraklar))} · '
-                              '${r.yuruyen} kişi yürüdü',
-                          '${duraklar.length} stops · '
-                              '${yaklasikSure(rotaDakikasi(duraklar))} · '
-                              'walked by ${r.yuruyen}',
+                        ceviri.m0Durak12KisiYurudu(
+                          duraklar.length,
+                          yaklasikSure(rotaDakikasi(duraklar)),
+                          r.yuruyen,
                         ),
                         style: TextStyle(color: MolaRenk.metinIkincil),
                       ),
@@ -1799,19 +1679,17 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                           FilledButton(
                             key: ValueKey('gezgin-rota-al-${r.id}'),
                             onPressed: () => widget.al(r, duraklar),
-                            child: Text(dil('Rotayı al', 'Take route')),
+                            child: Text(ceviri.rotayiAl),
                           ),
                           if (widget.birlikteYuru case final yuru?)
                             OutlinedButton.icon(
                               key: ValueKey('gezgin-rota-yuru-${r.id}'),
                               onPressed: () => yuru(r, duraklar),
                               icon: const Icon(Icons.groups_outlined),
-                              label: Text(
-                                dil('Birlikte yürü', 'Walk together'),
-                              ),
+                              label: Text(ceviri.birlikteYuru),
                             ),
                           Tooltip(
-                            message: dil('Teşekkür et', 'Say thanks'),
+                            message: ceviri.tesekkurEt,
                             child: OutlinedButton.icon(
                               key: ValueKey('gezgin-rota-oy-${r.id}'),
                               onPressed: r.benim ? null : () => _oyla(r),
@@ -1822,22 +1700,19 @@ class _GezginRotalariState extends State<_GezginRotalari> {
                               ),
                               label: Text(
                                 r.oy > 0
-                                    ? dil(
-                                        'Teşekkürler · ${r.oy}',
-                                        'Thanks · ${r.oy}',
-                                      )
-                                    : dil('Teşekkürler', 'Thanks'),
+                                    ? ceviri.tesekkurler0(r.oy)
+                                    : ceviri.tesekkurler,
                               ),
                             ),
                           ),
                           IconButton(
-                            tooltip: dil('Paylaş', 'Share'),
+                            tooltip: ceviri.paylas,
                             onPressed: () => _baglanti(r, duraklar),
                             icon: const Icon(Icons.share_outlined),
                           ),
                           if (!r.benim)
                             IconButton(
-                              tooltip: dil('Şikâyet et', 'Report'),
+                              tooltip: ceviri.sikayetEt,
                               onPressed: () => _sikayet(r),
                               icon: const Icon(Icons.flag_outlined),
                             ),
@@ -1884,7 +1759,7 @@ class _SehirDefteriEkraniState extends State<SehirDefteriEkrani> {
     return DesenliSayfa(
       appBar: AppBar(
         backgroundColor: MolaRenk.zemin,
-        title: Text(dil('Şehir defterim', 'My city notebook')),
+        title: Text(ceviri.sehirDefterim),
       ),
       body: ListenableBuilder(
         listenable: l,
@@ -1933,7 +1808,7 @@ class _SehirDefteriEkraniState extends State<SehirDefteriEkrani> {
               ),
               const SizedBox(height: 2),
               Text(
-                dil('Yalnız bu telefonda tutulur.', 'Kept only on this phone.'),
+                ceviri.yalnizBuTelefondaTutulur,
                 style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
               ),
               const SizedBox(height: 12),

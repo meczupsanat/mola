@@ -149,10 +149,8 @@ String sevdiklerCumlesi(List<Mekan> yerler) {
 }
 
 /// Müdavim hatırlatıcısının cümlesi.
-String mudavimCumlesi(Mekan m, double metre) => dil(
-  'Uzun zamandır uğramadın. ${m.ad} ${mesafeYazisi(metre)} ötende.',
-  'You haven\'t been by in a long time. ${m.ad} is ${mesafeYazisi(metre)} away.',
-);
+String mudavimCumlesi(Mekan m, double metre) =>
+    ceviri.uzunZamandirUgramadin01Otende(m.ad, mesafeYazisi(metre));
 
 abstract class KarsilamaDeposu {
   Future<String?> oku();

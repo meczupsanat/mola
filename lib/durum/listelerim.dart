@@ -162,7 +162,7 @@ class Listelerim extends ChangeNotifier {
   /// rotam" adıyla saklanır.
   void _rotamiSakla() {
     if (_rota.isEmpty || kayitliMi(_rota)) return;
-    final ad = dil('Önceki rotam', 'My previous route');
+    final ad = ceviri.oncekiRotam;
     _kayitli
       ..removeWhere((k) => k.ad == ad)
       ..insert(
@@ -189,7 +189,7 @@ class Listelerim extends ChangeNotifier {
   void rotayiAl(String ad, List<String> duraklar) {
     if (duraklar.isEmpty) return;
     if (!_ayni(_rota, duraklar)) _rotamiSakla();
-    final temiz = ad.trim().isEmpty ? dil('Rota', 'Route') : ad.trim();
+    final temiz = ad.trim().isEmpty ? ceviri.rota2 : ad.trim();
     _kayitli
       ..removeWhere((k) => k.ad == temiz || _ayni(k.duraklar, duraklar))
       ..insert(

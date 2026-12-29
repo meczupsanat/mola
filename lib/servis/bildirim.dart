@@ -93,10 +93,7 @@ String varisCumlesi(int sayi) => dil(
 /// Bir yerin 50 metre yakınına gelince bildirimin gövdesi: varsa yerin
 /// kendi özeti, ardından dinleme daveti.
 String yakinlikGovdesi(Mekan m) {
-  final davet = dil(
-    'Hikâyesini dinlemek için dokun.',
-    'Tap to hear its story.',
-  );
+  final davet = ceviri.hikayesiniDinlemekIcinDokun;
   final ozet = m.davetCumlesi;
   return ozet == null ? davet : '$ozet. $davet';
 }
@@ -111,40 +108,30 @@ class CihazBildirimci implements Bildirimci {
 
   static AndroidNotificationDetails get _kanal => AndroidNotificationDetails(
     'mola-yakin',
-    dil('Yakındaki hikâyeler', 'Nearby stories'),
-    channelDescription: dil(
-      'Bir kültür noktasının 50 metre yakınına gelince',
-      'When you are within 50 metres of a cultural spot',
-    ),
+    ceviri.yakindakiHikayeler,
+    channelDescription: ceviri.birKulturNoktasinin50MetreYakinina,
     importance: Importance.high,
     priority: Priority.high,
     enableVibration: true,
     category: AndroidNotificationCategory.recommendation,
   );
 
-  static AndroidNotificationDetails
-  get _varisKanali => AndroidNotificationDetails(
-    'mola-varis',
-    dil('Varış', 'Arrival'),
-    channelDescription: dil(
-      'Başka bir harita uygulamasıyla gidilen hedefe varınca, bir kez',
-      'Once, when you reach a destination you went to with another maps app',
-    ),
-    importance: Importance.high,
-    priority: Priority.high,
-    enableVibration: true,
-    category: AndroidNotificationCategory.navigation,
-  );
+  static AndroidNotificationDetails get _varisKanali =>
+      AndroidNotificationDetails(
+        'mola-varis',
+        ceviri.varis,
+        channelDescription: ceviri.baskaBirHaritaUygulamasiylaGidilenHedefe,
+        importance: Importance.high,
+        priority: Priority.high,
+        enableVibration: true,
+        category: AndroidNotificationCategory.navigation,
+      );
 
   static AndroidNotificationDetails get _karsilamaKanali =>
       AndroidNotificationDetails(
         'mola-karsilama',
-        dil('Karşılama', 'Welcome'),
-        channelDescription: dil(
-          'Gitmek istediğin yerlerin şehrine gelince ya da sevdiğin bir yerin '
-              'semtine aylar sonra dönünce',
-          'When you arrive in the city of places you want to visit, or return to a favourite neighbourhood months later',
-        ),
+        ceviri.karsilama,
+        channelDescription: ceviri.gitmekIstediginYerlerinSehrineGelinceYa,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         category: AndroidNotificationCategory.recommendation,
@@ -153,11 +140,8 @@ class CihazBildirimci implements Bildirimci {
   static AndroidNotificationDetails get _oneriKanali =>
       AndroidNotificationDetails(
         'mola-oneri',
-        dil('Yürüyüş önerisi', 'Walk suggestion'),
-        channelDescription: dil(
-          'Uzun süre aynı yerde kalınca, yakındaki yerlerle bir kez',
-          'Once, with nearby places, when you stay in one spot for a long time',
-        ),
+        ceviri.yuruyusOnerisi,
+        channelDescription: ceviri.uzunSureAyniYerdeKalincaYakindaki,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         category: AndroidNotificationCategory.recommendation,
@@ -199,7 +183,7 @@ class CihazBildirimci implements Bildirimci {
     try {
       await _eklenti.show(
         id: m.id.hashCode & 0x7fffffff,
-        title: dil('${m.ad} yanındasın', 'You are next to ${m.ad}'),
+        title: ceviri.m0Yanindasin(m.ad),
         body: yakinlikGovdesi(m),
         notificationDetails: NotificationDetails(
           // Kilit ekranında da görünen "Dinle" düğmesi; dinleme yalnız
@@ -216,7 +200,7 @@ class CihazBildirimci implements Bildirimci {
             actions: [
               AndroidNotificationAction(
                 m.id,
-                dil('Dinle', 'Listen'),
+                ceviri.dinle,
                 showsUserInterface: true,
                 cancelNotification: true,
               ),
@@ -235,7 +219,7 @@ class CihazBildirimci implements Bildirimci {
     try {
       await _eklenti.show(
         id: 7,
-        title: dil('Varmak üzeresin: $hedefAd', 'Almost there: $hedefAd'),
+        title: ceviri.varmakUzeresin0(hedefAd),
         body: varisCumlesi(sayi),
         notificationDetails: NotificationDetails(
           android: _varisKanali,
@@ -274,12 +258,12 @@ class CihazBildirimci implements Bildirimci {
                 ? [
                     AndroidNotificationAction(
                       susBirSaatYuku,
-                      dil('1 saat sus', 'Quiet for 1 hour'),
+                      ceviri.m1SaatSus,
                       cancelNotification: true,
                     ),
                     AndroidNotificationAction(
                       susBugunYuku,
-                      dil('Bugün sus', 'Quiet for today'),
+                      ceviri.bugunSus,
                       cancelNotification: true,
                     ),
                   ]
@@ -303,11 +287,8 @@ class CihazBildirimci implements Bildirimci {
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'mola-gun-sonu',
-            dil('Gün sonu özeti', 'End of day summary'),
-            channelDescription: dil(
-              'Akşam, o gün yürüdüysen ya da bir yer gezdiysen bir kez',
-              'Once in the evening, if you walked or visited a place that day',
-            ),
+            ceviri.gunSonuOzeti,
+            channelDescription: ceviri.aksamOGunYuruduysenYaDa,
             importance: Importance.low,
             priority: Priority.low,
             category: AndroidNotificationCategory.status,
@@ -323,11 +304,8 @@ class CihazBildirimci implements Bildirimci {
   static AndroidNotificationDetails get _havaKanali =>
       AndroidNotificationDetails(
         'mola-hava',
-        dil('Hava', 'Weather'),
-        channelDescription: dil(
-          'Çıkmadan önce hava notu ve gezerken hava zorlaşınca öneri',
-          'A weather note before you head out, and a suggestion when the weather turns hard',
-        ),
+        ceviri.hava,
+        channelDescription: ceviri.cikmadanOnceHavaNotuVeGezerken,
         importance: Importance.defaultImportance,
         category: AndroidNotificationCategory.recommendation,
       );

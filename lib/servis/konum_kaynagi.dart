@@ -157,12 +157,9 @@ LocationSettings konumAyarlari({bool tasarruf = false}) {
       distanceFilter: filtre,
       intervalDuration: Duration(seconds: tasarruf ? 30 : 5),
       foregroundNotificationConfig: ForegroundNotificationConfig(
-        notificationTitle: dil('MOLA yürüyüşte', 'MOLA is walking with you'),
-        notificationText: dil(
-          'Yakındaki hikâyeleri haber vermek için konumun izleniyor.',
-          'Your location is tracked to tell you about nearby stories.',
-        ),
-        notificationChannelName: dil('Yürüyüş', 'Walk'),
+        notificationTitle: ceviri.molaYuruyuste,
+        notificationText: ceviri.yakindakiHikayeleriHaberVermekIcinKonumun,
+        notificationChannelName: ceviri.yuruyus,
         // Ekranı kapalı telefonda işlemciyi uyanık tutmak pili hızla
         // bitirir; konum gelince sistem uygulamayı zaten uyandırır.
         enableWakeLock: false,

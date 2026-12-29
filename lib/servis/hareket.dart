@@ -296,10 +296,7 @@ String sureYazisi(Duration d) {
   );
 }
 
-String oneriBasligi(Duration sure) => dil(
-  '${sureYazisi(sure)} buradasın',
-  'You\'ve been here ${sureYazisi(sure)}',
-);
+String oneriBasligi(Duration sure) => ceviri.m0Buradasin(sureYazisi(sure));
 
 /// Öneri bildiriminin cümlesi. Öneri yoksa yalnız yürüyüş önerilir.
 ///
@@ -320,12 +317,7 @@ String oneriCumlesi(
   final one = oneriler[(sira - 1) % oneriler.length];
   final park = yesil[one.id];
   if (park == null) return govde;
-  return dil(
-    '$govde Yanında ${park.ad} var; önce parkta yürüyüp sonra burada '
-        'dinlenebilirsin.',
-    '$govde ${park.ad} is right next to it; walk in the park first, then '
-        'rest here.',
-  );
+  return ceviri.m0Yaninda1VarOnceParkta(govde, park.ad);
 }
 
 String _oneriCumlesi(
@@ -334,15 +326,9 @@ String _oneriCumlesi(
   int sira = 1,
   DateTime? simdi,
 }) {
-  final giris = dil(
-    'Kısa bir yürüyüş iyi gelir.',
-    'A short walk will do you good.',
-  );
+  final giris = ceviri.kisaBirYuruyusIyiGelir;
   if (oneriler.isEmpty) {
-    return dil(
-      '$giris Kalkıp 10 dakika yürürsen puan kazanırsın.',
-      '$giris Get up and walk for 10 minutes to earn points.',
-    );
+    return ceviri.m0Kalkip10DakikaYurursenPuan(giris);
   }
   final one = oneriler[(sira - 1) % oneriler.length];
   final dk = yuruyusDakikasi(metreArasi(k, one.konum));
@@ -363,21 +349,12 @@ String _oneriCumlesi(
   final onSoz = gun == null ? '' : '${gun.yazi} ';
   final davet = one.davetCumlesi;
   if (davet != null) {
-    return dil(
-      '$onSoz${one.ad}: $davet. $dk dk ötede$ek. $puan',
-      '$onSoz${one.ad}: $davet. $dk min away$ek. $puan',
-    );
+    return ceviri.m0123DkOtede(onSoz, one.ad, davet, dk, ek, puan);
   }
   if (gun != null) {
-    return dil(
-      '$onSoz$dk dk ötede ${one.ad} var$ek. $puan',
-      '$onSoz${one.ad} is $dk min away$ek. $puan',
-    );
+    return ceviri.m01DkOtede2Var(onSoz, dk, one.ad, ek, puan);
   }
-  return dil(
-    '$giris $dk dk ötede ${one.ad} var$ek. $puan',
-    '$giris ${one.ad} is $dk min away$ek. $puan',
-  );
+  return ceviri.m01DkOtede2Var2(giris, dk, one.ad, ek, puan);
 }
 
 /// Oturulan yerden önerilen yere gidip gezip dönmenin tahmini süresi (dk).
@@ -393,19 +370,12 @@ String oneriSatiri(
 }) {
   final dk = yuruyusDakikasi(metreArasi(k, m.konum));
   final parcalar = [
-    dil('$dk dk yürüme', '$dk min walk'),
-    dil(
-      'yaklaşık ${m.gezmeSuresi} dk gezilir',
-      'about ${m.gezmeSuresi} min to visit',
-    ),
+    ceviri.m0DkYurume(dk),
+    ceviri.yaklasik0DkGezilir(m.gezmeSuresi),
     if (m.ucretYazisi != null) m.ucretYazisi!,
-    if (m.saatiBilinmeyenOnerilir)
-      dil(
-        'saati bilinmiyor, gidersen bize yaz',
-        'hours unknown, tell us if you go',
-      ),
+    if (m.saatiBilinmeyenOnerilir) ceviri.saatiBilinmiyorGidersenBizeYaz,
     ?alerjenIpucu(m.id, hassasiyet),
-    if (yesil != null) dil('yanında ${yesil.ad}', 'next to ${yesil.ad}'),
+    if (yesil != null) ceviri.yaninda0(yesil.ad),
   ];
   return '${m.ad}: ${parcalar.join(' · ')}';
 }

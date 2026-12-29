@@ -24,23 +24,12 @@ class YolZemini {
 
   String get yazi {
     if (temizMi) {
-      return dil(
-        'Basamaksız, düzgün zeminli bir yol',
-        'A step-free path with an even surface',
-      );
+      return ceviri.basamaksizDuzgunZeminliBirYol;
     }
     final parcalar = [
-      if (basamakMetre >= 1) dil('basamaklar var', 'there are steps'),
-      if (arnavutMetre >= 20)
-        dil(
-          '${arnavutMetre.round()} m Arnavut kaldırımı',
-          '${arnavutMetre.round()} m of cobblestones',
-        ),
-      if (bozukMetre >= 20)
-        dil(
-          '${bozukMetre.round()} m toprak ya da bozuk zemin',
-          '${bozukMetre.round()} m of dirt or rough surface',
-        ),
+      if (basamakMetre >= 1) ceviri.basamaklarVar,
+      if (arnavutMetre >= 20) ceviri.m0MArnavutKaldirimi(arnavutMetre.round()),
+      if (bozukMetre >= 20) ceviri.m0MToprakYaDaBozuk(bozukMetre.round()),
     ];
     final metin = parcalar.join(', ');
     return metin[0].toUpperCase() + metin.substring(1);

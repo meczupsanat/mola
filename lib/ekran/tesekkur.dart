@@ -79,13 +79,11 @@ class _TesekkurDugmesiState extends State<TesekkurDugmesi> {
     );
     final yazi = widget.kucuk
         ? (_sayi > 0 ? '$_sayi' : '')
-        : (_sayi > 0
-              ? dil('Teşekkürler · $_sayi', 'Thanks · $_sayi')
-              : dil('Teşekkürler', 'Thanks'));
+        : (_sayi > 0 ? ceviri.tesekkurler0(_sayi) : ceviri.tesekkurler);
     return Semantics(
       button: true,
       toggled: _benim,
-      label: dil('Teşekkür et', 'Say thanks'),
+      label: ceviri.tesekkurEt,
       child: TextButton.icon(
         key: ValueKey('tesekkur-${widget.tur}-${widget.hedef}'),
         onPressed: _degistir,

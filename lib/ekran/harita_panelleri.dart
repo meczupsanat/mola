@@ -130,14 +130,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
     final baslangic = _merkez;
     if (baslangic == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            dil(
-              'Konumun bilinmiyor; konum gelince süreye göre yer seçebilirim.',
-              'Your location is unknown; I can pick places once it comes.',
-            ),
-          ),
-        ),
+        SnackBar(content: Text(ceviri.konumunBilinmiyorKonumGelinceSureyeGore)),
       );
       return;
     }
@@ -151,15 +144,12 @@ extension _HaritaPanelleri on _HaritaEkraniState {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                dil('Kaç dakikam var?', 'How much time do I have?'),
+                ceviri.kacDakikamVar,
                 style: Theme.of(ctx).textTheme.titleMedium,
               ),
               const SizedBox(height: 4),
               Text(
-                dil(
-                  'Yürüme, gezme ve buraya dönüş bu süreye sığar.',
-                  'Walking, visiting and coming back here fit in this time.',
-                ),
+                ceviri.yurumeGezmeVeBurayaDonusBu,
                 style: Theme.of(ctx).textTheme.bodySmall
                     ?.copyWith(color: MolaRenk.metinIkincil),
               ),
@@ -173,13 +163,10 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                       key: ValueKey('kac-dakika-$d'),
                       label: Text(
                         d < 60
-                            ? dil('$d dk', '$d min')
+                            ? ceviri.m0Dk(d)
                             : d % 60 == 0
-                            ? dil('${d ~/ 60} sa', '${d ~/ 60} h')
-                            : dil(
-                                '${d ~/ 60} sa ${d % 60} dk',
-                                '${d ~/ 60} h ${d % 60} min',
-                              ),
+                            ? ceviri.m0Sa(d ~/ 60)
+                            : ceviri.m0Sa1Dk(d ~/ 60, d % 60),
                       ),
                       onPressed: () => Navigator.of(ctx).pop(d),
                     ),
@@ -206,32 +193,21 @@ extension _HaritaPanelleri on _HaritaEkraniState {
         ..showSnackBar(
           SnackBar(
             key: const ValueKey('kac-dakika-bos'),
-            content: Text(
-              dil(
-                'Bu süreye sığan yakın bir yer bulamadım; kısa bir yürüyüş de iyi gelir.',
-                'I found no nearby place that fits this time; a short walk is good too.',
-              ),
-            ),
+            content: Text(ceviri.buSureyeSiganYakinBirYer),
           ),
         );
       return;
     }
-    widget.listelerim.rotayiAl(
-      dil('$dakika dakikalık tur', '$dakika-minute walk'),
-      [for (final m in duraklar) m.id],
-    );
+    widget.listelerim.rotayiAl(ceviri.m0DakikalikTur(dakika), [
+      for (final m in duraklar) m.id,
+    ]);
     final sure = dakikaRotasiSuresi(baslangic, duraklar);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           key: const ValueKey('kac-dakika-hazir'),
-          content: Text(
-            dil(
-              '${duraklar.length} yer Rotam\'da; dönüş dahil yaklaşık $sure dk.',
-              '${duraklar.length} places in My route; about $sure min with the way back.',
-            ),
-          ),
+          content: Text(ceviri.m0YerRotamDaDonusDahil(duraklar.length, sure)),
         ),
       );
     _rotamiGoster();
@@ -255,19 +231,14 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                 children: [
                   ListTile(
                     title: Text(
-                      dil('Rotam', 'My route'),
+                      ceviri.rotam,
                       style: Theme.of(ctx).textTheme.titleLarge,
                     ),
                     subtitle: Text(
                       duraklar.isEmpty
-                          ? dil(
-                              'Bir yerin kartındaki "Rotama ekle" ile durak ekle.',
-                              'Add stops with "Add to my route" on a place card.',
-                            )
-                          : dil(
-                              '${duraklar.length} durak. Sıralamak için '
-                                  'basılı tutup sürükle.',
-                              '${duraklar.length} stops. Press and hold to drag and reorder.',
+                          ? ceviri.birYerinKartindakiRotamaEkleIle
+                          : ceviri.m0DurakSiralamakIcinBasiliTutup(
+                              duraklar.length,
                             ),
                     ),
                   ),
@@ -299,10 +270,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                             subtitle: Text(turYazisi(duraklar[i])),
                             trailing: IconButton(
                               key: ValueKey('rotadan-cikar-${duraklar[i].id}'),
-                              tooltip: dil(
-                                'Rotadan çıkar',
-                                'Remove from route',
-                              ),
+                              tooltip: ceviri.rotadanCikar,
                               icon: const Icon(Icons.remove_circle_outline),
                               onPressed: () => widget.listelerim.rotaDegistir(
                                 duraklar[i].id,
@@ -319,9 +287,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                         for (final m in enKisaSira(_merkez, duraklar)) m.id,
                       ]),
                       icon: const Icon(Icons.route),
-                      label: Text(
-                        dil('En kısa sıraya diz', 'Sort by shortest path'),
-                      ),
+                      label: Text(ceviri.enKisaSirayaDiz),
                     ),
                   if (duraklar.isNotEmpty)
                     Padding(
@@ -349,8 +315,8 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                                 widget.listelerim.kayitliMi(
                                       widget.listelerim.rotam,
                                     )
-                                    ? dil('Kayıtlı', 'Saved')
-                                    : dil('Kaydet', 'Save'),
+                                    ? ceviri.kayitli
+                                    : ceviri.kaydet,
                               ),
                             ),
                           ),
@@ -363,7 +329,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                                   _bolgeler,
                                   duraklar.first.konum,
                                 );
-                                String ad = dil('Rotam', 'My route');
+                                String ad = ceviri.rotam;
                                 for (final k
                                     in widget.listelerim.kayitliRotalar) {
                                   if (k.duraklar.join() ==
@@ -381,7 +347,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                                 );
                               },
                               icon: const Icon(Icons.ios_share),
-                              label: Text(dil('Paylaş', 'Share')),
+                              label: Text(ceviri.paylas),
                             ),
                           ),
                         ],
@@ -397,7 +363,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                           _rotamaBasla();
                         },
                         icon: const Icon(Icons.flag),
-                        label: Text(dil('Rotama başla', 'Start my route')),
+                        label: Text(ceviri.rotamaBasla),
                       ),
                     ),
                 ],
@@ -424,26 +390,13 @@ extension _HaritaPanelleri on _HaritaEkraniState {
             children: [
               ListTile(
                 title: Text(
-                  dil('Gitmek istemediklerim', 'Places I don\'t want to go'),
+                  ceviri.gitmekIstemediklerim,
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
-                subtitle: Text(
-                  dil(
-                    'Bu yerler haritada görünmez ve '
-                        'yanlarından geçerken ses çalmaz.',
-                    'These places are hidden on the map and no sound plays when you pass by.',
-                  ),
-                ),
+                subtitle: Text(ceviri.buYerlerHaritadaGorunmezVeYanlarindan),
               ),
               if (gizli.isEmpty)
-                ListTile(
-                  title: Text(
-                    dil(
-                      'Haritadan kaldırdığın yer yok.',
-                      'You haven\'t removed any places from the map.',
-                    ),
-                  ),
-                ),
+                ListTile(title: Text(ceviri.haritadanKaldirdiginYerYok)),
               for (final m in gizli)
                 ListTile(
                   leading: Icon(turIkonu(m.tur), color: turRengi(m.tur)),
@@ -452,7 +405,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                   trailing: TextButton(
                     key: ValueKey('geri-getir-${m.id}'),
                     onPressed: () => widget.listelerim.geriGetir(m.id),
-                    child: Text(dil('Geri getir', 'Bring back')),
+                    child: Text(ceviri.geriGetir),
                   ),
                 ),
             ],

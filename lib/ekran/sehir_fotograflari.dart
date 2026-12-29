@@ -94,24 +94,8 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
           return Text(
             key: const ValueKey('sehir-fotografi-yok'),
             widget.konum != null
-                ? dil(
-                    '500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin '
-                        'fotoğrafı yok. Bir '
-                        'yerin sayfasındaki "Fotoğraf paylaş" ile '
-                        'ekleyebilirsin; onaylanınca burada görünür ve oylanır.',
-                    'No approved traveller photos within 500 m or at places you '
-                        'visited yet. Add '
-                        'one with "Share a photo" on a place\'s page; once '
-                        'approved it shows here and can be voted on.',
-                  )
-                : dil(
-                    'Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin '
-                        'sayfasındaki "Fotoğraf paylaş" ile ekleyebilirsin; '
-                        'onaylanınca burada görünür ve oylanır.',
-                    'No approved traveller photos in this city yet. Add one with '
-                        '"Share a photo" on a place\'s page; once approved it shows '
-                        'here and can be voted on.',
-                  ),
+                ? ceviri.m500MetreCevrendeVeUgradiginYerlerde
+                : ceviri.buSehirdeHenuzOnayliGezginFotografi,
             style: kucuk,
           );
         }
@@ -120,23 +104,12 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
           children: [
             if (widget.konum != null) ...[
               Text(
-                dil(
-                  '500 metre çevrendeki ve uğradığın yerler',
-                  'Places within 500 m of you and places you visited',
-                ),
+                ceviri.m500MetreCevrendekiVeUgradiginYerler,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 2),
             ],
-            Text(
-              dil(
-                'Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan '
-                    'fotoğrafı gelecek ay o yerin kapağı olur.',
-                'Thank the photos you like. The most-thanked photo of the '
-                    'month becomes that place\'s cover next month.',
-              ),
-              style: kucuk,
-            ),
+            Text(ceviri.begendiginFotografaTesekkurEtAyinEn, style: kucuk),
             const SizedBox(height: 12),
             FutureBuilder<Map<String, (int, bool)>>(
               future: _tesekkurler,
@@ -177,10 +150,7 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
                                   kucuk: true,
                                   kapali: _oylayabilir(mekan)
                                       ? null
-                                      : dil(
-                                          'Bu yere uğrayınca ya da yakınındayken fotoğraflarına teşekkür edebilirsin.',
-                                          'You can thank its photos once you have visited it or while you are nearby.',
-                                        ),
+                                      : ceviri.buYereUgrayincaYaDaYakinindayken,
                                 ),
                               ],
                             ),

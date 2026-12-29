@@ -183,5 +183,5 @@ String? grupEtiketi(GrupOlcegi olcek, (String?, String?)? semt, int adet) {
     GrupOlcegi.tek => null,
   };
   if (ad == null || ad.isEmpty) return null;
-  return dil('$ad · $adet yer', '$ad · $adet places');
+  return ceviri.m01Yer(ad, adet);
 }

@@ -258,16 +258,13 @@ class PuanKaydi {
   final String aciklama;
 
   String get yazi => switch (tur) {
-    PuanTuru.yuruyus => dil('Yürüyüş', 'Walk'),
+    PuanTuru.yuruyus => ceviri.yuruyus,
     PuanTuru.ugrama => aciklama,
-    PuanTuru.oneri => dil(
-      'Önerilen yürüyüş: $aciklama',
-      'Suggested walk: $aciklama',
-    ),
-    PuanTuru.kalkis => dil('Mola yürüyüşü', 'Break walk'),
-    PuanTuru.hizliKalkis => dil('Hemen kalktın', 'Quick start'),
-    PuanTuru.kesif => dil('Keşif: $aciklama', 'Explored: $aciklama'),
-    PuanTuru.damgaSeti => dil('Damga seti: $aciklama', 'Stamp set: $aciklama'),
+    PuanTuru.oneri => ceviri.onerilenYuruyus0(aciklama),
+    PuanTuru.kalkis => ceviri.molaYuruyusu,
+    PuanTuru.hizliKalkis => ceviri.hemenKalktin,
+    PuanTuru.kesif => ceviri.kesif0(aciklama),
+    PuanTuru.damgaSeti => ceviri.damgaSeti0(aciklama),
   };
   final int puan;
   final DateTime zaman;

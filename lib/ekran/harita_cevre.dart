@@ -14,10 +14,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
   String _konumYoksaMetin() {
     final yer = _bolge.ad;
     if (_konumKontrol.araniyor) {
-      return dil(
-        'Konumun aranıyor; şimdilik $yer yerleri gösteriliyor.',
-        'Finding your location; showing $yer places for now.',
-      );
+      return ceviri.konumunAraniyorSimdilik0YerleriGosteriliyor(yer);
     }
     return switch (_konumKontrol.sorun) {
       KonumSorunu.kapali => dil(
@@ -28,10 +25,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
         "MOLA'nın konum izni yok; $yer yerleri gösteriliyor.",
         'MOLA has no location permission; showing $yer places.',
       ),
-      null => dil(
-        'Konumun alınamadı; $yer yerleri gösteriliyor.',
-        'Your location could not be found; showing $yer places.',
-      ),
+      null => ceviri.konumunAlinamadi0YerleriGosteriliyor(yer),
     };
   }
 
@@ -138,15 +132,12 @@ extension _HaritaCevresi on _HaritaEkraniState {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    dil('Ne görmek istersin?', 'What would you like to see?'),
+                    ceviri.neGormekIstersin,
                     style: Theme.of(ctx).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    dil(
-                      'Birden fazla seçebilirsin.',
-                      'You can pick more than one.',
-                    ),
+                    ceviri.birdenFazlaSecebilirsin,
                     style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                   const SizedBox(height: 12),
@@ -182,7 +173,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
                   FilledButton(
                     key: const ValueKey('filtre-tamam'),
                     onPressed: () => Navigator.of(ctx).pop(),
-                    child: Text(dil('Göster', 'Show')),
+                    child: Text(ceviri.goster),
                   ),
                 ],
               ),
@@ -208,15 +199,12 @@ extension _HaritaCevresi on _HaritaEkraniState {
               children: [
                 if (!_uzaktan) ...[
                   Text(
-                    dil('Ne kadar uzağa bakayım?', 'How far should I look?'),
+                    ceviri.neKadarUzagaBakayim,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    dil(
-                      'Bu mesafedeki yerler haritada görünür.',
-                      'Places within this distance show on the map.',
-                    ),
+                    ceviri.buMesafedekiYerlerHaritadaGorunur,
                     style: TextStyle(color: MolaRenk.metinIkincil),
                   ),
                   const SizedBox(height: 10),
@@ -243,23 +231,19 @@ extension _HaritaCevresi on _HaritaEkraniState {
                     key: const ValueKey('cevreme-don'),
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.my_location, color: MolaRenk.altin),
-                    title: Text(dil('Çevreme dön', 'Back to around me')),
+                    title: Text(ceviri.cevremeDon),
                     onTap: () {
                       Navigator.of(context).pop();
                       _konumumaDon();
                     },
                   ),
                 Text(
-                  dil('Uzaktan göz at', 'Look around from afar'),
+                  ceviri.uzaktanGozAt,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  dil(
-                    'MOLA her zaman bulunduğun yerin çevresini gösterir. Başka '
-                        'bir şehrin yerlerine buradan bakabilirsin.',
-                    'MOLA always shows the area around where you are. You can look at the places of another city from here.',
-                  ),
+                  ceviri.molaHerZamanBulundugunYerinCevresini,
                   style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
                 const SizedBox(height: 12),
@@ -267,15 +251,8 @@ extension _HaritaCevresi on _HaritaEkraniState {
                   key: const ValueKey('elle-konum'),
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.push_pin, color: MolaRenk.altin),
-                  title: Text(
-                    dil('Haritada bir nokta seç', 'Pick a point on the map'),
-                  ),
-                  subtitle: Text(
-                    dil(
-                      'Seçtiğin yer konumun sayılır; çit oraya kurulur.',
-                      'The place you pick counts as your location; the fence is set there.',
-                    ),
-                  ),
+                  title: Text(ceviri.haritadaBirNoktaSec),
+                  subtitle: Text(ceviri.sectiginYerKonumunSayilirCitOraya),
                   onTap: () {
                     Navigator.of(context).pop();
                     _noktaSecmeyeBasla();
@@ -295,7 +272,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
                     subtitle: Text(b.aciklamaYazisi),
                     trailing: IconButton(
                       key: ValueKey('sehir-${b.id}'),
-                      tooltip: dil('Şehir sayfası', 'City page'),
+                      tooltip: ceviri.sehirSayfasi,
                       icon: const Icon(Icons.info_outline),
                       onPressed: () {
                         Navigator.of(context).pop();

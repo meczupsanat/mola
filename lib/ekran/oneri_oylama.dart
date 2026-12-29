@@ -58,12 +58,7 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
       if (!mounted) return;
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
-          content: Text(
-            dil(
-              'Oyun gönderilemedi; internet bağlantını kontrol et.',
-              'Your vote could not be sent; check your connection.',
-            ),
-          ),
+          content: Text(ceviri.oyunGonderilemediInternetBaglantiniKontrolEt),
         ),
       );
     }
@@ -75,48 +70,25 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
     final soluk = yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil);
     final l = _liste;
     return DesenliSayfa(
-      appBar: AppBar(title: Text(dil('Yer önerileri', 'Place suggestions'))),
+      appBar: AppBar(title: Text(ceviri.yerOnerileri)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           Text(
-            dil(
-              'Kâşiflerin yakınında önerdiği yerler. Haritada olmalı mı? '
-                  'Oyun karar vermez; MOLA ekibi Kültür Kriteri\'ne bakıp '
-                  'karar verirken oyları da görür.',
-              'Places other explorers suggested near you. Should they be on '
-                  'the map? Your vote does not decide; the MOLA team sees '
-                  'the votes when it checks the Culture Criteria.',
-            ),
+            ceviri.kasiflerinYakinindaOnerdigiYerlerHaritadaOlmali,
             style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
           ),
           const SizedBox(height: 16),
           if (_hata)
             Text(
-              dil(
-                'Öneriler yüklenemedi; internet bağlantını kontrol et.',
-                'Suggestions could not be loaded; check your connection.',
-              ),
+              ceviri.onerilerYuklenemediInternetBaglantiniKontrolEt,
               style: yazi.bodyMedium,
             )
           else if (l == null)
             const Center(child: CircularProgressIndicator())
           else if (l.isEmpty)
             Text(
-              dil(
-                'Yakınında oylanacak öneri yok.\n\n'
-                    'Biri menüdeki "Eksik yer bildir" ile haritada olmayan '
-                    'bir yeri önerdiğinde, o yer burada çıkar. Yakındaki '
-                    'kâşifler "Olmalı" ya da "Olmamalı" diye oylar; '
-                    'yeterli oy alan öneri MOLA ekibine incelemeye gider.\n\n'
-                    'Gezgin rotaları, yerel anlatımlar ve şehrin şarkısı için '
-                    'menüdeki "Gezginlerin paylaşımları"na bak.',
-                'There are no suggestions to vote on near you.\n\n'
-                    'When someone suggests a missing place with "Report a '
-                    'missing place", it appears here for nearby explorers to '
-                    'vote on.\n\nFor explorers\' routes, local stories and '
-                    'the city song, see "Explorers\' shares" in the menu.',
-              ),
+              ceviri.yakinindaOylanacakOneriYokBiriMenudeki,
               style: yazi.bodyMedium,
             )
           else
@@ -140,30 +112,21 @@ class _OneriOylamaEkraniState extends State<OneriOylamaEkrani> {
                       const SizedBox(height: 8),
                       if (o.benim)
                         Text(
-                          dil(
-                            'Senin önerin · ${o.evet} olmalı, ${o.hayir} olmamalı',
-                            'Your suggestion · ${o.evet} yes, ${o.hayir} no',
-                          ),
+                          ceviri.seninOnerin0Olmali1Olmamali(o.evet, o.hayir),
                           style: soluk,
                         )
                       else
                         Row(
                           children: [
                             _OyDugmesi(
-                              etiket: dil(
-                                'Olmalı · ${o.evet}',
-                                'Yes · ${o.evet}',
-                              ),
+                              etiket: ceviri.olmali0(o.evet),
                               simge: Icons.thumb_up_alt_outlined,
                               secili: o.oyum == 1,
                               basinca: () => _oyla(o, 1),
                             ),
                             const SizedBox(width: 10),
                             _OyDugmesi(
-                              etiket: dil(
-                                'Olmamalı · ${o.hayir}',
-                                'No · ${o.hayir}',
-                              ),
+                              etiket: ceviri.olmamali0(o.hayir),
                               simge: Icons.thumb_down_alt_outlined,
                               secili: o.oyum == -1,
                               basinca: () => _oyla(o, -1),

@@ -47,24 +47,13 @@ Future<bool> katkiTanitimi(BuildContext context) async {
   final devam = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(dil('Şehre katkı', 'Contributing to the city')),
+      title: Text(ceviri.sehreKatki),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              dil(
-                'Gönderdiklerin başka gezginlerin şehri daha iyi tanımasına '
-                    'yardım eder. Fotoğraf, ses, yer ve şarkılar yayınlanmadan '
-                    'önce MOLA ekibi tarafından incelenir. Durumlarını '
-                    'Puanlarım > Katkılarım\'da görürsün.',
-                'What you send helps other travellers know the city better. '
-                    'Photos, recordings, places and songs are reviewed by the '
-                    'MOLA team before they are published. You can follow them '
-                    'in My points > My contributions.',
-              ),
-            ),
+            Text(ceviri.gonderdiklerinBaskaGezginlerinSehriDahaIyi),
             const SizedBox(height: 12),
             for (final (ikon, tr, en) in katkiTurleri)
               Padding(
@@ -84,11 +73,11 @@ Future<bool> katkiTanitimi(BuildContext context) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(c, false),
-          child: Text(dil('Vazgeç', 'Cancel')),
+          child: Text(ceviri.vazgec),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(c, true),
-          child: Text(dil('Devam', 'Continue')),
+          child: Text(ceviri.devam),
         ),
       ],
     ),
@@ -130,10 +119,7 @@ class _KatkilarimState extends State<Katkilarim> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  dil('Katkılarım', 'My contributions'),
-                  style: yazi.titleMedium,
-                ),
+                Text(ceviri.katkilarim, style: yazi.titleMedium),
                 FutureBuilder<int?>(
                   future: _onayli,
                   builder: (context, o) {
@@ -145,13 +131,12 @@ class _KatkilarimState extends State<Katkilarim> {
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         s == null
-                            ? dil(
-                                '${u.ad} · $n onaylı katkı. Yerel anlatım doğrulaman iki kişi sayılır.',
-                                '${u.ad} · $n approved contributions. Your local story confirmations count double.',
-                              )
-                            : dil(
-                                '${u.ad} · $n onaylı katkı. ${s.ad} olmana ${s.esik - n} katkı kaldı.',
-                                '${u.ad} · $n approved contributions. ${s.esik - n} more to become ${s.ad}.',
+                            ? ceviri.m01OnayliKatkiYerelAnlatim(u.ad, n)
+                            : ceviri.m01OnayliKatki2Olmana(
+                                u.ad,
+                                n,
+                                s.ad,
+                                s.esik - n,
                               ),
                         key: const ValueKey('unvan'),
                         style: yazi.bodySmall?.copyWith(color: MolaRenk.altin),
@@ -162,10 +147,7 @@ class _KatkilarimState extends State<Katkilarim> {
                 const SizedBox(height: 8),
                 if (s.connectionState == ConnectionState.done && l.isEmpty) ...[
                   Text(
-                    dil(
-                      'Henüz bir katkın yok. Şunları gönderebilirsin:',
-                      'No contributions yet. You can send:',
-                    ),
+                    ceviri.henuzBirKatkinYokSunlariGonderebilirsin,
                     style: yazi.bodyMedium,
                   ),
                   const SizedBox(height: 8),

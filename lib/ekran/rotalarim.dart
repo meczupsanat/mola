@@ -31,14 +31,12 @@ Future<String?> rotaAdiSor(
           controller: c,
           maxLength: 60,
           autofocus: true,
-          decoration: InputDecoration(
-            hintText: dil('Örnek: Hanlar arası', 'e.g. Between the inns'),
-          ),
+          decoration: InputDecoration(hintText: ceviri.ornekHanlarArasi),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(dil('Vazgeç', 'Cancel')),
+            child: Text(ceviri.vazgec),
           ),
           FilledButton(
             key: const ValueKey('rota-adi-tamam'),
@@ -76,7 +74,7 @@ Future<void> rotaPaylasmaPaneli(
           children: [
             ListTile(
               title: Text(
-                dil('"$ad" rotasını paylaş', 'Share the route "$ad"'),
+                ceviri.m0RotasiniPaylas(ad),
                 style: Theme.of(ctx).textTheme.titleMedium,
               ),
             ),
@@ -87,18 +85,13 @@ Future<void> rotaPaylasmaPaneli(
                 renk: MolaRenk.gok,
                 boyut: 36,
               ),
-              title: Text(dil('Mesajla gönder', 'Send as a message')),
-              subtitle: Text(
-                dil(
-                  'Durakların adları bir mesaj olarak gider',
-                  'The stop names go as a message',
-                ),
-              ),
+              title: Text(ceviri.mesajlaGonder),
+              subtitle: Text(ceviri.duraklarinAdlariBirMesajOlarakGider),
               onTap: () async {
                 Navigator.of(ctx).pop();
-                final metin = dil(
-                  'MOLA rotam: $ad\n${[for (final m in duraklar) m.ad].join(' → ')}',
-                  'My MOLA route: $ad\n${[for (final m in duraklar) m.ad].join(' → ')}',
+                final metin = ceviri.molaRotam01(
+                  ad,
+                  [for (final m in duraklar) m.ad].join(' → '),
                 );
                 await SharePlus.instance.share(
                   ShareParams(text: metin, subject: 'MOLA'),
@@ -113,15 +106,8 @@ Future<void> rotaPaylasmaPaneli(
                   renk: MolaRenk.altin,
                   boyut: 36,
                 ),
-                title: Text(dil('Gezginlerle paylaş', 'Share with travellers')),
-                subtitle: Text(
-                  dil(
-                    'Şehrin nabzında görünür; yürüyen oldukça puan '
-                        'kazanırsın',
-                    'Shows in City pulse; you earn points as others walk '
-                        'it',
-                  ),
-                ),
+                title: Text(ceviri.gezginlerlePaylas),
+                subtitle: Text(ceviri.sehrinNabzindaGorunurYuruyenOldukcaPuan),
                 onTap: () async {
                   Navigator.of(ctx).pop();
                   try {
@@ -132,24 +118,13 @@ Future<void> rotaPaylasmaPaneli(
                       [for (final m in duraklar) m.ad],
                     );
                     soyle(
-                      dil(
-                        'Rotan paylaşıldı. Başkası yürüdükçe puan '
-                            'kazanacaksın.',
-                        'Your route is shared. You earn points as others '
-                            'walk it.',
-                      ),
+                      ceviri.rotanPaylasildiBaskasiYurudukcePuanKazanacaksin,
                     );
                   } catch (e) {
                     soyle(
                       e is SunucuHatasi && e.mesaj.contains('uygunsuz')
-                          ? dil(
-                              'Rota adında uygunsuz bir söz var.',
-                              'The route name has an inappropriate word.',
-                            )
-                          : dil(
-                              'Rota paylaşılamadı.',
-                              'The route could not be shared.',
-                            ),
+                          ? ceviri.rotaAdindaUygunsuzBirSozVar
+                          : ceviri.rotaPaylasilamadi,
                     );
                   }
                 },
@@ -196,9 +171,8 @@ class RotalarimEkrani extends StatelessWidget {
     if (ad == null) return;
     listelerim.rotaKaydet(ad, listelerim.rotam);
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(dil('"$ad" kaydedildi.', '"$ad" is saved.'))),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(ceviri.m0Kaydedildi(ad))));
   }
 
   Future<void> _paylas(BuildContext context, String ad, List<Mekan> d) {
@@ -217,9 +191,9 @@ class RotalarimEkrani extends StatelessWidget {
     listelerim.kayitliRotaSil(k.ad);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(dil('"${k.ad}" silindi.', '"${k.ad}" is deleted.')),
+        content: Text(ceviri.m0Silindi(k.ad)),
         action: SnackBarAction(
-          label: dil('Geri al', 'Undo'),
+          label: ceviri.geriAl,
           onPressed: () => listelerim.rotaKaydet(k.ad, k.duraklar),
         ),
       ),
@@ -232,7 +206,7 @@ class RotalarimEkrani extends StatelessWidget {
     return DesenliSayfa(
       appBar: AppBar(
         backgroundColor: MolaRenk.zemin,
-        title: Text(dil('Rotalarım', 'My routes')),
+        title: Text(ceviri.rotalarim),
       ),
       body: ListenableBuilder(
         listenable: listelerim,
@@ -249,7 +223,7 @@ class RotalarimEkrani extends StatelessWidget {
             ),
             children: [
               Text(
-                buyukHarf(dil('Şu anki rotan', 'Your current route')),
+                buyukHarf(ceviri.suAnkiRotan),
                 style: TextStyle(
                   color: MolaRenk.altin,
                   fontWeight: FontWeight.w700,
@@ -264,25 +238,16 @@ class RotalarimEkrani extends StatelessWidget {
                     ? Padding(
                         padding: const EdgeInsets.symmetric(vertical: 6),
                         child: Text(
-                          dil(
-                            'Rotan boş. Bir yerin penceresindeki "Rotama '
-                                'ekle" ile durak ekle ya da aşağıdaki '
-                                'rotalardan birine başla.',
-                            'Your route is empty. Add stops with "Add to my '
-                                'route" on a place, or start one of the routes '
-                                'below.',
-                          ),
+                          ceviri.rotanBosBirYerinPenceresindekiRotama,
                         ),
                       )
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            dil(
-                              '${simdiki.length} durak · '
-                                  '${yaklasikSure(rotaDakikasi(simdiki))}',
-                              '${simdiki.length} stops · '
-                                  '${yaklasikSure(rotaDakikasi(simdiki))}',
+                            ceviri.m0Durak1(
+                              simdiki.length,
+                              yaklasikSure(rotaDakikasi(simdiki)),
                             ),
                             style: yazi.titleSmall,
                           ),
@@ -305,18 +270,18 @@ class RotalarimEkrani extends StatelessWidget {
                                   basla();
                                 },
                                 icon: const Icon(Icons.flag),
-                                label: Text(dil('Başla', 'Start')),
+                                label: Text(ceviri.basla),
                               ),
                               OutlinedButton(
                                 key: const ValueKey('rotalarim-duzenle'),
                                 onPressed: rotamiAc,
-                                child: Text(dil('Düzenle', 'Edit')),
+                                child: Text(ceviri.duzenle),
                               ),
                               if (!listelerim.kayitliMi(listelerim.rotam))
                                 OutlinedButton(
                                   key: const ValueKey('rotalarim-kaydet'),
                                   onPressed: () => _kaydet(context),
-                                  child: Text(dil('Kaydet', 'Save')),
+                                  child: Text(ceviri.kaydet),
                                 ),
                             ],
                           ),
@@ -325,7 +290,7 @@ class RotalarimEkrani extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               Text(
-                buyukHarf(dil('Kayıtlı rotaların', 'Your saved routes')),
+                buyukHarf(ceviri.kayitliRotalarin),
                 style: TextStyle(
                   color: MolaRenk.altin,
                   fontWeight: FontWeight.w700,
@@ -336,12 +301,7 @@ class RotalarimEkrani extends StatelessWidget {
               const SizedBox(height: 8),
               if (kayitli.isEmpty)
                 Text(
-                  dil(
-                    'Henüz kayıtlı rotan yok. Rotanı kaydedebilir ya da '
-                        'şehir sayfasındaki rotalardan birini alabilirsin.',
-                    'No saved routes yet. Save your route, or take one of '
-                        'the routes on a city page.',
-                  ),
+                  ceviri.henuzKayitliRotanYokRotaniKaydedebilir,
                   key: const ValueKey('rotalarim-bos'),
                   style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
@@ -370,16 +330,10 @@ class RotalarimEkrani extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             d.isEmpty
-                                ? dil(
-                                    'Bu rotanın yerleri artık haritada yok.',
-                                    'This route\'s places are no longer '
-                                        'on the map.',
-                                  )
-                                : dil(
-                                    '${d.length} durak · '
-                                        '${yaklasikSure(rotaDakikasi(d))}',
-                                    '${d.length} stops · '
-                                        '${yaklasikSure(rotaDakikasi(d))}',
+                                ? ceviri.buRotaninYerleriArtikHaritadaYok
+                                : ceviri.m0Durak1(
+                                    d.length,
+                                    yaklasikSure(rotaDakikasi(d)),
                                   ),
                             style: TextStyle(color: MolaRenk.altin),
                           ),
@@ -407,14 +361,14 @@ class RotalarimEkrani extends StatelessWidget {
                                     basla();
                                   },
                                   icon: const Icon(Icons.flag),
-                                  label: Text(dil('Başla', 'Start')),
+                                  label: Text(ceviri.basla),
                                 ),
                               if (d.isNotEmpty)
                                 OutlinedButton.icon(
                                   key: ValueKey('kayitli-paylas-$i'),
                                   onPressed: () => _paylas(context, k.ad, d),
                                   icon: const Icon(Icons.ios_share, size: 18),
-                                  label: Text(dil('Paylaş', 'Share')),
+                                  label: Text(ceviri.paylas),
                                 ),
                               TextButton.icon(
                                 key: ValueKey('kayitli-sil-$i'),
@@ -426,7 +380,7 @@ class RotalarimEkrani extends StatelessWidget {
                                   Icons.delete_outline,
                                   size: 18,
                                 ),
-                                label: Text(dil('Sil', 'Delete')),
+                                label: Text(ceviri.sil2),
                               ),
                             ],
                           ),

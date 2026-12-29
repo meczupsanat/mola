@@ -35,52 +35,21 @@ class TanitimEkrani extends StatefulWidget {
   static List<TanitimSahnesi> get sayfalar => [
     TanitimSahnesi(
       gorsel: () => const _HaritaGorseli(),
-      baslik: dil('Yürü ve keşfet', 'Walk and discover'),
-      metin: dil(
-        'MOLA çevrendeki tarihî ve kültürel yerleri, hikâyesi olan esnafı '
-            'haritada gösterir. Gerisini ekrana değil şehre bakarak, '
-            'yürüyerek keşfedersin.',
-        'MOLA shows the historic and cultural places around you, and the '
-            'craftspeople with a story. The rest you discover on foot, '
-            'looking at the city rather than the screen.',
-      ),
-      not: dil(
-        'Konumun çevrendeki yerleri bulmak ve yürüyüşünü puana çevirmek '
-            'için telefonda kullanılır. Hava ve yol tarifi için yaklaşık '
-            'konumun ilgili servise gider; ayrıntısı menüdeki Gizlilik\'te.',
-        'Your location is used on the phone to find places around you and '
-            'turn your walks into points. For weather and directions your '
-            'approximate location goes to that service; details are under '
-            'Privacy in the menu.',
-      ),
+      baslik: ceviri.yuruVeKesfet,
+      metin: ceviri.molaCevrendekiTarihiVeKulturelYerleri,
+      not: ceviri.konumunCevrendekiYerleriBulmakVeYuruyusunu,
       notSimgesi: Icons.my_location,
     ),
     TanitimSahnesi(
       gorsel: () => const _DinleGorseli(),
-      baslik: dil('Dinle', 'Listen'),
-      metin: dil(
-        'Her yerin bir hikâyesi var. Dinle\'ye dokun, telefonu cebine koy '
-            've etrafına bak; sen durdurana kadar anlatmaya devam eder.',
-        'Every place has a story. Tap Listen, put your phone in your '
-            'pocket and look around; it keeps telling until you stop it.',
-      ),
+      baslik: ceviri.dinle,
+      metin: ceviri.herYerinBirHikayesiVarDinle,
     ),
     TanitimSahnesi(
       gorsel: () => const _MolaGorseli(),
-      baslik: dil('Mola ver', 'Take a break'),
-      metin: dil(
-        'Yürüdükçe ve yeni yerler keşfettikçe puan toplarsın. Puanların '
-            'ileride MOLA dostu yerlerde hediye ve indirime dönüşecek.',
-        'You collect points as you walk and discover new places. Later, '
-            'your points will turn into gifts and discounts at partner '
-            'places.',
-      ),
-      not: dil(
-        'Bildirimler, bir yere yaklaştığında ya da uzun süre oturduğunda '
-            'haber vermek için; gün içinde az gelir.',
-        'Notifications let you know when you are close to a place or '
-            'have been sitting a long while; they come rarely.',
-      ),
+      baslik: ceviri.molaVer,
+      metin: ceviri.yurudukceVeYeniYerlerKesfettikcePuan,
+      not: ceviri.bildirimlerBirYereYaklastigindaYaDa,
       notSimgesi: Icons.notifications_none,
     ),
   ];
@@ -128,7 +97,7 @@ class _TanitimEkraniState extends State<TanitimEkrani> {
                 TextButton(
                   key: const ValueKey('tanitim-gec'),
                   onPressed: widget.bitti,
-                  child: Text(dil('Geç', 'Skip')),
+                  child: Text(ceviri.gec),
                 ),
               ],
             ),
@@ -222,11 +191,7 @@ class _TanitimEkraniState extends State<TanitimEkrani> {
                 child: FilledButton(
                   key: const ValueKey('tanitim-ileri'),
                   onPressed: _ileri,
-                  child: Text(
-                    son
-                        ? dil('Keşfetmeye başla', 'Start exploring')
-                        : dil('İleri', 'Next'),
-                  ),
+                  child: Text(son ? ceviri.kesfetmeyeBasla : ceviri.ileri),
                 ),
               ),
             ),
@@ -562,10 +527,7 @@ class _MolaGorseli extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      dil(
-                        'Tahmis Kahvesi\'ne 50 m kaldı',
-                        'Tahmis Kahvesi is 50 m away',
-                      ),
+                      ceviri.tahmisKahvesiNe50MKaldi,
                       style: yazi.bodyMedium?.copyWith(color: MolaRenk.metin),
                     ),
                   ),
@@ -616,7 +578,7 @@ class _MolaGorseli extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  dil('keşif puanı', 'discovery points'),
+                  ceviri.kesifPuani,
                   style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
                 ),
               ],

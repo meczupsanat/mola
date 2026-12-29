@@ -8,13 +8,8 @@ extension _HaritaListeleri on _HaritaEkraniState {
     if (_oneriler.isEmpty || capa == null) return;
     _yerListesiGoster(
       kok: 'oneri',
-      baslik: dil('Kısa bir yürüyüşe ne dersin?', 'How about a short walk?'),
-      alt: dil(
-        'Birini seçip orada biraz gezersen '
-            '${HareketsizlikPuani.kesifPuani} puan kazanırsın.',
-        'Pick one and spend a little time there to earn '
-            '${HareketsizlikPuani.kesifPuani} points.',
-      ),
+      baslik: ceviri.kisaBirYuruyuseNeDersin,
+      alt: ceviri.biriniSecipOradaBirazGezersen0(HareketsizlikPuani.kesifPuani),
       liste: _oneriler,
       capa: capa,
       alttakiler: [
@@ -24,8 +19,8 @@ extension _HaritaListeleri on _HaritaEkraniState {
               spacing: 8,
               children: [
                 for (final (yuk, yazi) in [
-                  (susBirSaatYuku, dil('1 saat sus', 'Quiet for 1 hour')),
-                  (susBugunYuku, dil('Bugün sus', 'Quiet for today')),
+                  (susBirSaatYuku, ceviri.m1SaatSus),
+                  (susBugunYuku, ceviri.bugunSus),
                 ])
                   TextButton.icon(
                     key: ValueKey(yuk),
@@ -51,14 +46,8 @@ extension _HaritaListeleri on _HaritaEkraniState {
         key: const ValueKey('susma-haberi'),
         content: Text(
           yuk == susBirSaatYuku
-              ? dil(
-                  'Tamam, 1 saat yürüyüş önerisi göndermeyeceğim.',
-                  'OK, no walk suggestions for an hour.',
-                )
-              : dil(
-                  'Tamam, bugün yürüyüş önerisi göndermeyeceğim.',
-                  'OK, no walk suggestions for the rest of today.',
-                ),
+              ? ceviri.tamam1SaatYuruyusOnerisiGondermeyecegim
+              : ceviri.tamamBugunYuruyusOnerisiGondermeyecegim,
         ),
       ),
     );
@@ -78,10 +67,7 @@ extension _HaritaListeleri on _HaritaEkraniState {
               'Seni ${yonelmeEki(r.$1.ad)} çeken yerler',
               'What draws you to ${r.$1.ad}',
             ),
-      alt: dil(
-        'Gideceklerin listesindeki yerler bu şehirde.',
-        'Places from your to-go list are in this city.',
-      ),
+      alt: ceviri.gideceklerinListesindekiYerlerBuSehirde,
       liste: r.$2,
       capa: capa,
     );
@@ -94,14 +80,8 @@ extension _HaritaListeleri on _HaritaEkraniState {
     if (r == null || capa == null) return;
     _yerListesiGoster(
       kok: 'sevdikler',
-      baslik: dil(
-        'Bu şehri sana sevdiren yerler',
-        'The places that make you love this city',
-      ),
-      alt: dil(
-        'Sevdiklerin listesindeki yerler bu şehirde.',
-        'Places from your loved list are in this city.',
-      ),
+      baslik: ceviri.buSehriSanaSevdirenYerler,
+      alt: ceviri.sevdiklerinListesindekiYerlerBuSehirde,
       liste: r.$2,
       capa: capa,
     );
@@ -121,10 +101,7 @@ extension _HaritaListeleri on _HaritaEkraniState {
               'Seni ${yonelmeEki(g.$1.ad)} çeken yerler',
               'What draws you to ${g.$1.ad}',
             ),
-      alt: dil(
-        'Önce gideceklerin, sonra sevdiklerin.',
-        'First the places you want to visit, then the places you love.',
-      ),
+      alt: ceviri.onceGideceklerinSonraSevdiklerin,
       liste: [...g.$2, ...s.$2],
       capa: capa,
     );
@@ -200,7 +177,7 @@ extension _HaritaListeleri on _HaritaEkraniState {
                   ),
                   trailing: IconButton(
                     key: ValueKey('$kok-cikar-${m.id}'),
-                    tooltip: dil('Listeden çıkar', 'Remove from list'),
+                    tooltip: ceviri.listedenCikar,
                     icon: const Icon(Icons.close),
                     onPressed: () => cikar(m.id),
                   ),
@@ -230,27 +207,19 @@ extension _HaritaListeleri on _HaritaEkraniState {
                   children: [
                     bolum(
                       kok: 'favori',
-                      baslik: dil('Sevdiklerim', 'My favourites'),
+                      baslik: ceviri.sevdiklerim,
                       ikon: Icons.favorite,
                       renk: MolaRenk.mercan,
-                      bos: dil(
-                        'Henüz sevdiğin bir yer yok. Bir yerin sayfasında '
-                            '"Sevdiklerime ekle"ye dokunabilirsin.',
-                        'No favourites yet. Tap "Add to favourites" on a place\'s page.',
-                      ),
+                      bos: ceviri.henuzSevdiginBirYerYokBir,
                       liste: sirala(widget.listelerim.favoriler),
                       cikar: widget.listelerim.favoriDegistir,
                     ),
                     bolum(
                       kok: 'radar',
-                      baslik: dil('Gideceklerim', 'Places to go'),
+                      baslik: ceviri.gideceklerim,
                       ikon: Icons.radar,
                       renk: MolaRenk.zumrut,
-                      bos: dil(
-                        'Henüz yer yok. Bir yerin sayfasında "Gitmek istiyorum"a '
-                            'dokunursan o şehre gelince MOLA haber verir.',
-                        'No places yet. Tap "I want to go" on a place and MOLA will let you know when you reach that city.',
-                      ),
+                      bos: ceviri.henuzYerYokBirYerinSayfasinda,
                       liste: sirala(widget.listelerim.radar),
                       cikar: widget.listelerim.radarDegistir,
                     ),
@@ -318,10 +287,11 @@ extension _HaritaListeleri on _HaritaEkraniState {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    dil(
-                                      '${yuruyusDakikasi(metreArasi(capa, m.konum))} '
-                                          'dk yürüme · ${turYazisi(m)}',
-                                      '${yuruyusDakikasi(metreArasi(capa, m.konum))} min walk · ${turYazisi(m)}',
+                                    ceviri.m0DkYurume1(
+                                      yuruyusDakikasi(
+                                        metreArasi(capa, m.konum),
+                                      ),
+                                      turYazisi(m),
                                     ),
                                     style: TextStyle(
                                       color: MolaRenk.metinIkincil,
