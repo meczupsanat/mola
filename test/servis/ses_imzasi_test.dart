@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/ses_imzasi.dart';
 import 'package:mola/servis/ses_kontrol.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
@@ -42,6 +44,17 @@ void main() {
     expect(ses('gulhane-parki'), 'assets/ses/kus.mp3');
     expect(ses('fenerbahce-feneri'), 'assets/ses/marti.mp3');
     expect(ses('ayasofya'), isNull);
+    // Türkçe büyük İ: "İskele" geçen yer de martı sesini alır.
+    const iskele = Mekan(
+      id: 'iskele',
+      ad: 'Kadıköy İskelesi',
+      tur: MekanTuru.tarihiAlan,
+      konum: LatLng(40.99, 29.02),
+      ozet: '',
+      hikaye: '',
+      kaynak: '',
+    );
+    expect(ortamSesi(iskele), 'assets/ses/marti.mp3');
   });
 
   test(

@@ -1344,7 +1344,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final metre = _puanlar.bugunkuMetre;
     _seri.bugun(simdi, metre: metre, gezilen: gezilen);
     if (geceMi(simdi) || _susma.susuyorMu(simdi)) return;
-    if (!_seri.ozetZamani(simdi)) return;
+    if (!_seri.ozetBekliyor(simdi)) return;
     final metin = gunSonuOzeti(
       metre: metre,
       gezilen: gezilen,
@@ -1353,6 +1353,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       molaCumlesi: gunlukMolaCumlesi(_hisler.bugun(simdi)),
     );
     if (metin == null) return;
+    // Gösterilecek özet varsa gün işaretlenir; yoksa akşam yürüyüşü sonrası
+    // yine gelebilir.
+    if (!_seri.ozetZamani(simdi)) return;
     final baslik = dil('Günün özeti', 'Your day');
     if (_onPlanda) {
       ScaffoldMessenger.of(context).showSnackBar(

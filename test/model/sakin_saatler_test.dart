@@ -72,4 +72,12 @@ void main() {
       isNull,
     );
   });
+
+  test('adında Cami geçen çay bahçesi cami sayılmaz', () {
+    expect(camiMi(_yer('Yeni Cami', MekanTuru.tarihiAlan)), isTrue);
+    expect(
+      camiMi(_yer('Cami Önü Çay Bahçesi', MekanTuru.molaNoktasi)),
+      isFalse,
+    );
+  });
 }

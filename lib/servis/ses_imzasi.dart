@@ -31,7 +31,8 @@ const _su = ['çeşme', 'sebil', 'şelale', 'dere', 'pınar'];
 
 /// Yere uygun ortam sesi; uygun ses yoksa null.
 String? ortamSesi(Mekan m) {
-  final ad = m.ad.toLowerCase();
+  // Türkçe büyük İ ve I doğru küçülsün: "İskele" de martı sesini alır.
+  final ad = m.ad.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
   bool icerir(List<String> k) => k.any(ad.contains);
   if (icerir(_deniz)) return 'assets/ses/marti.mp3';
   if (icerir(_su)) return 'assets/ses/su.mp3';

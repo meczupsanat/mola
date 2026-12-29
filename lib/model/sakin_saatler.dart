@@ -99,11 +99,14 @@ NamazVakitleri? namazVakitleri(DateTime gun, double enlem, double boylam) {
   );
 }
 
-/// Adından cami ya da mescit olduğu anlaşılan yer.
-bool camiMi(Mekan m) => RegExp(
-  r'\b(cami|camii|mescid|mescidi|mosque)\b',
-  caseSensitive: false,
-).hasMatch(m.ad.toLowerCase());
+/// Adından cami ya da mescit olduğu anlaşılan yer. İşletme (ör. adında
+/// "Cami" geçen çay bahçesi) cami sayılmaz.
+bool camiMi(Mekan m) =>
+    !m.tur.isletmeMi &&
+    RegExp(
+      r'\b(cami|camii|mescid|mescidi|mosque)\b',
+      caseSensitive: false,
+    ).hasMatch(m.ad.toLowerCase());
 
 /// Yerin genel sakinlik bilgisi: kalıcı bir satır ve varsa o anki uyarı.
 class SakinlikTahmini {

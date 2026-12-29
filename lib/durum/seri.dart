@@ -46,8 +46,13 @@ class Seri extends ChangeNotifier {
 
   int haftalik(DateTime simdi) => hafta(simdi).where((g) => g).length;
 
+  /// Akşam özeti zamanı geldi ve bugün henüz gönderilmedi mi; işaretlemez.
+  /// Gösterecek bir şey yoksa özet o gün yine bekler (Gemini raporu).
+  bool ozetBekliyor(DateTime simdi) =>
+      simdi.hour >= ozetSaati && _ozetGunu != gunAnahtari(simdi);
+
   /// Akşam özeti zamanı geldiyse ve bugün gönderilmediyse bir kez doğru
-  /// döner.
+  /// döner ve günü gönderildi işaretler.
   bool ozetZamani(DateTime simdi) {
     if (simdi.hour < ozetSaati) return false;
     final gun = gunAnahtari(simdi);

@@ -84,4 +84,13 @@ void main() {
       startsWith('Bu şehirde henüz'),
     );
   });
+
+  test('özet bekliyor işaretlemez; gösterilince işaretlenir', () {
+    final s = Seri();
+    final aksam = DateTime(2026, 12, 16, 21, 10);
+    expect(s.ozetBekliyor(aksam), isTrue);
+    expect(s.ozetBekliyor(aksam), isTrue);
+    expect(s.ozetZamani(aksam), isTrue);
+    expect(s.ozetBekliyor(aksam), isFalse);
+  });
 }
