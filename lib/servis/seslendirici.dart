@@ -33,7 +33,7 @@ class CihazSeslendirici implements Seslendirici {
       // Dil her cümlede yeniden kurulur: uygulama dili değişmiş olabilir.
       await _tts.setLanguage(sesDili(cumle));
       // Yol tarifi okuma hızından biraz hızlı söylenir.
-      await _tts.setSpeechRate(okumaHiziAyari.value.oran + 0.05);
+      await _tts.setSpeechRate(okumaHiziAyari.value.cihazOrani + 0.05);
       await _tts.stop();
       await _tts.speak(cumle);
     } catch (_) {

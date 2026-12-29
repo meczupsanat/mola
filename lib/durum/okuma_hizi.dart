@@ -10,8 +10,12 @@ enum OkumaHizi {
 
   const OkumaHizi(this.oran);
 
-  /// flutter_tts konuşma hızı (0-1).
+  /// flutter_tts konuşma hızı (0-1), telefonda.
   final double oran;
+
+  /// Tarayıcının sesinde 1 olağan hızdır; telefondaki 0,45 orada ağır
+  /// çekim gibi okunurdu. Web'de oran ikiyle çarpılır.
+  double get cihazOrani => kIsWeb ? oran * 2.1 : oran;
 }
 
 class OkumaHiziAyari extends ValueNotifier<OkumaHizi> {

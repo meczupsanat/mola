@@ -2,6 +2,7 @@ import '../durum/okuma_hizi.dart';
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -119,6 +120,13 @@ class CihazSesiKontrol extends SesKontrol {
       })
       ..setCompletionHandler(() {
         if (!_calan) return;
+        // Hikâye parça parça okunur; sıradaki parça varsa sürer.
+        if (_parcaSonu < parcalar.length) {
+          final sonraki = _parcaSonu;
+          guncelle(okunanParca: sonraki);
+          unawaited(_oku(sonraki));
+          return;
+        }
         _calan = false;
         if (identical(etkin, this)) etkin = null;
         guncelle(durum: SesDurumu.bitti, okunanParca: 0);
@@ -135,9 +143,12 @@ class CihazSesiKontrol extends SesKontrol {
 
   final _tts = FlutterTts();
   int _basladigiKarakter = 0;
+  int _parcaSonu = 0;
   bool _calan = false;
 
-  String get _tamMetin => parcalar.join(' ');
+  /// Bir seferde okunan en uzun metin: Android 4.000 karakterden uzununu
+  /// okumaz; tarayıcı uzun cümlede yarıda susar, orada cümle cümle okunur.
+  static const _enUzun = 3500;
 
   int _parcaBul(int karakter) {
     var toplam = 0;
@@ -161,15 +172,28 @@ class CihazSesiKontrol extends SesKontrol {
     final onceki = etkin;
     if (onceki != null && !identical(onceki, this)) await onceki.duraklat();
     final bas = durum == SesDurumu.bitti ? 0 : okunanParca;
-    _basladigiKarakter = parcalar
-        .take(bas)
-        .fold<int>(0, (t, p) => t + p.length + 1);
-    final okunacak = _tamMetin.substring(_basladigiKarakter);
     _calan = true;
     etkin = this;
     guncelle(durum: SesDurumu.caliyor, okunanParca: bas);
+    await _oku(bas);
+  }
+
+  Future<void> _oku(int bas) async {
+    _basladigiKarakter = parcalar
+        .take(bas)
+        .fold<int>(0, (t, p) => t + p.length + 1);
+    var son = bas + 1;
+    var uzunluk = parcalar[bas].length;
+    while (!kIsWeb &&
+        son < parcalar.length &&
+        uzunluk + parcalar[son].length + 1 <= _enUzun) {
+      uzunluk += parcalar[son].length + 1;
+      son++;
+    }
+    _parcaSonu = son;
+    final okunacak = parcalar.sublist(bas, son).join(' ');
     await _tts.setLanguage(sesDili(okunacak));
-    await _tts.setSpeechRate(okumaHiziAyari.value.oran);
+    await _tts.setSpeechRate(okumaHiziAyari.value.cihazOrani);
     await _tts.speak(okunacak);
   }
 

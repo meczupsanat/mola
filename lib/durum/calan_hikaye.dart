@@ -48,15 +48,26 @@ class CalanHikaye extends ChangeNotifier {
     _ses = yeni;
     _bitince = bitince;
     _bittiBildirildi = false;
+    _sonDurum = null;
     yeni.addListener(_degisti);
     // Sayfa kurulurken çağrılır; dinleyenler kurulum bitince haber alır.
     _sonraHaberVer();
     return yeni;
   }
 
+  SesDurumu? _sonDurum;
+
   void _degisti() {
     final s = _ses, m = _mekan;
-    if (s != null && m != null) muzik?.durumDegisti(s.durum, m);
+    // Okunan cümle saniyede birkaç kez değişir; müzik yalnız durum
+    // değişince (çalıyor, duraklatıldı, bitti) ayarlanır.
+    if (s != null && m != null && s.durum != _sonDurum) {
+      _sonDurum = s.durum;
+      muzik?.durumDegisti(s.durum, m);
+    }
+    // Aynı hikâye yeniden çalınca bitişi yine haber verilir (ör. önce
+    // uzakta, sonra yerinde dinlenince mühür kazanılsın).
+    if (s?.durum == SesDurumu.caliyor) _bittiBildirildi = false;
     if (_ses?.durum == SesDurumu.bitti && !_bittiBildirildi) {
       _bittiBildirildi = true;
       _bitince?.call();

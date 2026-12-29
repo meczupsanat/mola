@@ -7,7 +7,10 @@ extension _HaritaPanelleri on _HaritaEkraniState {
     final m = calanHikaye.mekan;
     if (m == null) return;
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => SesliKapsulEkrani(mekan: m)),
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            SesliKapsulEkrani(mekan: m, bitince: () => _hikayeBitti(m)),
+      ),
     );
   }
 

@@ -69,7 +69,8 @@ class GercekMuzikCalar implements MuzikCalar {
   @override
   Future<void> baslat(String asset) async {
     try {
-      final c = _calar ??= AudioPlayer();
+      // Müzik telefonun ses odağını almaz; anlatımın sesi kesilmesin.
+      final c = _calar ??= AudioPlayer(handleAudioSessionActivation: false);
       if (_asset != asset) {
         _asset = asset;
         await c.setAsset(asset);
@@ -104,13 +105,27 @@ class GercekMuzikCalar implements MuzikCalar {
 class ArkaMuzik {
   ArkaMuzik({MuzikCalar? calar, ValueListenable<bool>? ayar})
     : _calar = calar ?? GercekMuzikCalar(),
-      _ayar = ayar ?? muzikAyari;
+      _ayar = ayar ?? muzikAyari {
+    // Menüden müzik açılıp kapanınca çalan anlatım hemen uyar.
+    _ayar.addListener(_ayarDegisti);
+  }
 
   final MuzikCalar _calar;
   final ValueListenable<bool> _ayar;
+  SesDurumu? _sonDurum;
+  Mekan? _sonMekan;
+
+  void _ayarDegisti() {
+    final d = _sonDurum, m = _sonMekan;
+    if (d == null || m == null) return;
+    durumDegisti(d, m);
+  }
+
   bool _caliyor = false;
 
   void durumDegisti(SesDurumu d, Mekan m) {
+    _sonDurum = d;
+    _sonMekan = m;
     final asset = sehirMuzigi(m);
     if (d == SesDurumu.caliyor && _ayar.value && asset != null) {
       _caliyor = true;
@@ -124,6 +139,8 @@ class ArkaMuzik {
   }
 
   void kapat() {
+    _sonDurum = null;
+    _sonMekan = null;
     _caliyor = false;
     unawaited(_calar.durdur());
   }

@@ -55,6 +55,10 @@ class HareketsizlikPuani {
   /// gelmemesi (müze içi, uyuyan GPS) ayrılmak sayılmaz.
   static const ayrildiMetre = 150.0;
 
+  /// Bundan uzun süre konum gelmezse kullanıcının kapalı bir yerde (müze
+  /// içi) olduğu düşünülür.
+  static const sessizKonum = Duration(minutes: 2);
+
   /// Haberden sonra puanların geçerli kaldığı süre.
   static const gecerlilik = Duration(hours: 4);
 
@@ -151,10 +155,21 @@ class HareketsizlikPuani {
       if (d <= yerdeMetre) {
         _yerdeIlk ??= simdi;
         _yerdeSon = simdi;
-      } else if (d > ayrildiMetre) {
-        _yerdeIlk = null;
-        _yerdeSon = null;
+      } else if (d > ayrildiMetre && !gezilmezMi(hedef)) {
+        // Uzun süre konum gelmediyse (müze içinde uyuyan GPS) o süre
+        // içeride geçmiş sayılır; ayrılmadan önce süre dolduysa puan verilir.
+        final son = _yerdeSon;
+        if (son != null && simdi.difference(son) > sessizKonum) {
+          _yerdeSon = simdi;
+        }
+        final tamam = _kesifTamam(hedef, capa, simdi);
+        if (!tamam) {
+          _yerdeIlk = null;
+          _yerdeSon = null;
+        }
       }
+      // Seyir noktası gibi yerlerde varmak yeter; dönüş yolunda süre dolunca
+      // puan verilir, uzaklaşmak varışı silmez.
       if (_kesifTamam(hedef, capa, simdi)) {
         _kesifVerildi = true;
         oduller.add(

@@ -21,6 +21,7 @@ class DinlenmeIzleyici {
   static const sureIcinEnAzMetre = 1500.0;
 
   DateTime? _bas;
+  DateTime? _sonAdim;
   double _metre = 0;
   bool _haberVerildi = false;
 
@@ -31,6 +32,10 @@ class DinlenmeIzleyici {
   /// Yürüme hızında gidilen yol.
   void yuruyus(double metre, DateTime simdi) {
     if (metre <= 0) return;
+    // 15 dakikadır yürünmediyse (konum gelmese de) dinlenilmiş sayılır.
+    final son = _sonAdim;
+    if (son != null && simdi.difference(son) >= dinlenmeSuresi) sifirla();
+    _sonAdim = simdi;
     _bas ??= simdi;
     _metre += metre;
   }
@@ -42,6 +47,7 @@ class DinlenmeIzleyici {
 
   void sifirla() {
     _bas = null;
+    _sonAdim = null;
     _metre = 0;
     _haberVerildi = false;
   }

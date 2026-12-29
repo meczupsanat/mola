@@ -65,6 +65,18 @@ void main() {
     expect(biten, 1);
   });
 
+  test('aynı hikâye yeniden dinlenince bitişi yine haber verilir', () {
+    final c = CalanHikaye();
+    var biten = 0;
+    final s = c.al(a, (_) => _Ses(), bitince: () => biten++) as _Ses;
+    s
+      ..oynat()
+      ..bitir()
+      ..oynat()
+      ..bitir();
+    expect(biten, 2);
+  });
+
   testWidgets('çubuk çalarken görünür; durdurunca kalkar', (t) async {
     final c = CalanHikaye();
     var acildi = false;

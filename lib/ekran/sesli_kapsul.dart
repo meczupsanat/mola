@@ -47,11 +47,36 @@ class SesliKapsulEkrani extends StatefulWidget {
 class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   // Oynatıcı sayfada değil, uygulamanın ortak dinleme yerinde durur:
   // sayfadan çıkınca, ekran kapanınca dinleme sürer.
-  late final SesKontrol _ses = calanHikaye.al(
-    widget.mekan,
-    widget.kurucu,
-    bitince: widget.bitince,
-  );
+  late SesKontrol _ses = _al();
+
+  SesKontrol _al() =>
+      calanHikaye.al(widget.mekan, widget.kurucu, bitince: widget.bitince);
+
+  /// Dinleme kilit ekranından ya da başka bir hikâyeden durdurulduysa bu
+  /// sayfanın oynatıcısı kapanmıştır; sayfa yeni bir oynatıcıya geçer.
+  void _ortakDegisti() {
+    if (!mounted || identical(calanHikaye.ses, _ses)) return;
+    // Başka bir yer dinleniyorsa ona dokunulmaz; dinle'ye basınca geçilir.
+    if (calanHikaye.ses != null) return;
+    _yeniOynatici();
+  }
+
+  void _yeniOynatici() {
+    _ses.removeListener(_okunanaKaydir);
+    setState(() => _ses = _al());
+    _ses.addListener(_okunanaKaydir);
+  }
+
+  /// Dinle düğmesi: oynatıcı kapanmışsa önce yenisi alınır.
+  void _degistir() {
+    if (!identical(calanHikaye.ses, _ses)) {
+      _yeniOynatici();
+      _ses.oynat();
+      return;
+    }
+    _ses.degistir();
+  }
+
   final _cumleAnahtarlari = <int, GlobalKey>{};
   int _sonOkunan = -1;
 
@@ -59,6 +84,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
   void initState() {
     super.initState();
     _ses.addListener(_okunanaKaydir);
+    calanHikaye.addListener(_ortakDegisti);
     if (widget.kendiliginBasla && _ses.durum != SesDurumu.caliyor) {
       _ses.oynat();
     }
@@ -85,6 +111,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
 
   @override
   void dispose() {
+    calanHikaye.removeListener(_ortakDegisti);
     _ses.removeListener(_okunanaKaydir);
     calanHikaye.sayfaKapandi(_ses);
     super.dispose();
@@ -161,7 +188,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                           iconSize: 48,
                           onPressed: _ses.durum == SesDurumu.hata
                               ? _ses.yenidenDene
-                              : _ses.degistir,
+                              : _degistir,
                           icon: Icon(
                             _ses.durum == SesDurumu.hata
                                 ? Icons.refresh
@@ -241,7 +268,12 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                           child: InkWell(
                             key: ValueKey('cumle-$i'),
                             borderRadius: BorderRadius.circular(6),
-                            onTap: () => _ses.cumledenBasla(i),
+                            onTap: () {
+                              if (!identical(calanHikaye.ses, _ses)) {
+                                _yeniOynatici();
+                              }
+                              _ses.cumledenBasla(i);
+                            },
                             child: Semantics(
                               hint: ceviri.buCumledenDinlemekIcinDokun,
                               child: Text(_ses.parcalar[i]),

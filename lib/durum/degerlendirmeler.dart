@@ -38,7 +38,7 @@ class DegerlendirmeDeposu {
     return f;
   }
 
-  (DateTime, Future<Map<String, PuanGidisi>>)? _tumu;
+  (DateTime, Future<Map<String, PuanGidisi>?>)? _tumu;
 
   /// "Verilerimi sil"den sonra: silinen hesabın değerlendirmeleri
   /// önbellekte kalmasın.
@@ -47,8 +47,9 @@ class DegerlendirmeDeposu {
     _tumu = null;
   }
 
-  /// Bütün yerlerin puan gidişi; saatte bir yenilenir. Sorulamazsa boş.
-  Future<Map<String, PuanGidisi>> tumGidisler() {
+  /// Bütün yerlerin puan gidişi; saatte bir yenilenir. Sorulamazsa (ör.
+  /// internet yok) null: eldeki puanlar ve askılar silinmez.
+  Future<Map<String, PuanGidisi>?> tumGidisler() {
     final simdi = _saat();
     final son = _tumu;
     if (son != null && simdi.difference(son.$1) < const Duration(hours: 1)) {
@@ -56,7 +57,7 @@ class DegerlendirmeDeposu {
     }
     final f = sunucu
         .degerlendirmeOzetleri()
-        .then((j) {
+        .then<Map<String, PuanGidisi>?>((j) {
           final m = <String, PuanGidisi>{};
           for (final e in j.entries) {
             final g = PuanGidisi.jsondan(e.value);
@@ -66,7 +67,7 @@ class DegerlendirmeDeposu {
         })
         .catchError((Object _) {
           _tumu = null;
-          return <String, PuanGidisi>{};
+          return null;
         });
     _tumu = (simdi, f);
     return f;
@@ -108,9 +109,15 @@ Future<void> puanGidisleriniYenile([DegerlendirmeDeposu? depo]) async {
   final d = depo ?? degerlendirmeDeposu;
   if (d == null) return;
   final yeni = await d.tumGidisler();
+  if (yeni == null) return;
+  // Yalnız puan değil kişi sayısı ve askı da karşılaştırılır: 9. kişiden
+  // 10. kişiye geçince askı eşiği aşılabilir.
+  String ozet(PuanGidisi g) =>
+      '${g.puan}|${g.kisi}|${g.son30}|${g.son30Kisi}|${g.onceki}|'
+      '${g.oncekiKisi}|${g.askiKisi}|${g.askiPuan}';
   if (!mapEquals(
-    yeni.map((k, v) => MapEntry(k, v.puan)),
-    puanGidisleri.value.map((k, v) => MapEntry(k, v.puan)),
+    yeni.map((k, v) => MapEntry(k, ozet(v))),
+    puanGidisleri.value.map((k, v) => MapEntry(k, ozet(v))),
   )) {
     puanGidisleri.value = yeni;
   }

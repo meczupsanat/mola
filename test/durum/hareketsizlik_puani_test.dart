@@ -139,6 +139,17 @@ void main() {
       expect(turler(p.konum(kuzey(790), dk(21))), contains(OdulTuru.kesif));
     });
 
+    test('seyir noktasından dönerken de puan verilir', () {
+      final seyir = yer('seyir', MekanTuru.seyirNoktasi, 800);
+      final p = HareketsizlikPuani()..haberVerildi(oturulan, t0, sira: 1);
+      p.hedefSecildi(seyir, dk(0));
+      p.konum(kuzey(150), dk(1));
+      p.konum(kuzey(800), dk(11));
+      // Manzaraya bakıp geri dönüyor; yerden uzaklaştı.
+      p.konum(kuzey(500), dk(15));
+      expect(turler(p.konum(kuzey(200), dk(21))), contains(OdulTuru.kesif));
+    });
+
     test('kalma süresi gezme süresinin üçte biri, en az 5 dakika', () {
       expect(kalmaDakikasi(muze), 20);
       expect(kalmaDakikasi(yer('k', MekanTuru.tarihiAlan, 0, gezme: 12)), 5);
