@@ -26,7 +26,7 @@ Future<void> menuyuAc(WidgetTester t) async {
 
 /// Açık menüde kapalı bölümleri açar.
 Future<void> bolumleriAc(WidgetTester t) async {
-  for (final b in ['kesif', 'benim', 'ayarlar']) {
+  for (final b in ['kesif', 'topluluk', 'benim', 'ayarlar']) {
     if (find.byKey(ValueKey('menu-bolum-$b-icerik')).evaluate().isEmpty) {
       final baslik = find.byKey(ValueKey('menu-bolum-$b'));
       await t.ensureVisible(baslik);

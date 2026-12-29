@@ -410,6 +410,8 @@ ThemeData molaTemasi() {
       ),
       actionTextColor: MolaRenk.altin,
       behavior: SnackBarBehavior.floating,
+      // Haritadaki alt bandın (dört simge ve küre) üstünde dursun.
+      insetPadding: const EdgeInsets.fromLTRB(12, 0, 12, 80),
       shape: sekil,
     ),
   );

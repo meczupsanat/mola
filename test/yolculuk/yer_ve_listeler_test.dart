@@ -52,6 +52,7 @@ void main() {
 
       // Menüden Sevdiklerim ve Gideceklerim: kale iki listede.
       await haberlerKapansin(tester);
+      // Yol tarifinde alt bant yok; listeler menüden açılır.
       await menudenSec(tester, 'menu-listelerim');
       expect(find.byKey(const ValueKey('listelerim')), findsOneWidget);
       expect(

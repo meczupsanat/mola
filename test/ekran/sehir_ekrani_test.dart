@@ -179,7 +179,7 @@ void main() {
         ..ugrandi('gaziantep-kalesi', zaman: DateTime(2026, 12, 15, 10, 5))
         ..ugrandi('zincirli-bedesten', zaman: DateTime(2026, 12, 17, 14, 30))
         ..yerindeDinlendi('gaziantep-kalesi');
-      await menudenAc(tester, 'menu-defter');
+      await tester.tap(find.byKey(const ValueKey('bant-defter')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('sehir-defteri')), findsOneWidget);
       final yeni = find.byKey(const ValueKey('muhur-zincirli-bedesten'));

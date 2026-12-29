@@ -433,18 +433,25 @@ Future<void> menuAc(
                 renk: MolaRenk.uyari,
                 boyut: 36,
               ),
-              title: Text(
-                dil(
-                  'KADES: Kadın Destek Uygulaması',
-                  'KADES: women\'s support app',
+              // Yalnız "KADES"; tam adı ekran okuyucuda ve uzun basınca
+              // (Müslüm: "ismin tam açılımını yazma çok yer tutmuş").
+              title: Tooltip(
+                message: dil(
+                  'KADES: Kadın Destek Uygulaması. Yüklüyse uygulama açılır, '
+                      'değilse indirme sayfası.',
+                  'KADES: women\'s support app. Opens the app if installed, '
+                      'otherwise its store page.',
+                ),
+                child: Semantics(
+                  label: dil(
+                    'KADES, Kadın Destek Uygulaması',
+                    'KADES, women\'s support app',
+                  ),
+                  excludeSemantics: true,
+                  child: const Text('KADES'),
                 ),
               ),
-              subtitle: Text(
-                dil(
-                  'Yüklüyse Emniyet\'in uygulaması hemen açılır; değilse indirme sayfası',
-                  'Opens the police app at once if installed; otherwise its store page',
-                ),
-              ),
+              trailing: Icon(Icons.open_in_new, color: MolaRenk.metinIkincil),
               onTap: () {
                 Navigator.of(ctx).pop();
                 kadesAc();
@@ -538,6 +545,14 @@ Future<void> menuAc(
                       gosterKartiAc();
                     },
                   ),
+              ],
+            ),
+            // Topluluk: herkesin birlikte büyüttüğü bölüm (Gemini'nin
+            // önerisi, Müslüm 28 Aralık 2026).
+            MenuBolumu(
+              anahtar: 'topluluk',
+              baslik: dil('Topluluk', 'Community'),
+              children: [
                 if (uygulamaSunucusu case final sunucu?)
                   ListTile(
                     key: const ValueKey('menu-oylama'),
@@ -669,6 +684,8 @@ Future<void> menuAc(
                       rotalarimAc();
                     },
                   ),
+                // Alt bant görünmüyorken (yol tarifinde) Şehir defterim ve
+                // Kaydettiğin yerler menüden açılır.
                 if (defterAc != null)
                   ListTile(
                     key: const ValueKey('menu-defter'),

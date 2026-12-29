@@ -171,8 +171,12 @@ void main() {
     kaynak.git(oturulan);
     await tester.pumpAndSettle();
 
-    await menuyuAc(tester);
-    await tester.tap(find.byKey(const ValueKey('menu-listelerim')));
+    // Şehre geliş haberi alt bandın üstünden kalksın.
+    ScaffoldMessenger.of(
+      tester.element(find.byKey(const ValueKey('bant-listelerim'))),
+    ).clearSnackBars();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('bant-listelerim')));
     await tester.pumpAndSettle();
     expect(find.byKey(ValueKey('favori-satir-${fav.id}')), findsOneWidget);
     expect(find.byKey(ValueKey('radar-satir-${rad.id}')), findsOneWidget);

@@ -852,8 +852,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       havaAc: widget.havaServisi == null ? null : _havaNotunuGoster,
       hassasiyetAc: () => hassasiyetleriAc(context, widget.listelerim),
       gosterKartiAc: () => gosterKartlariniAc(context, widget.listelerim),
-      listelerimAc: _listelerimiGoster,
-      defterAc: _defteriGoster,
+      // Alt bantta duranlar menüde tekrarlanmaz (28 Aralık 2026).
+      listelerimAc: _bantGorunur ? null : _listelerimiGoster,
+      defterAc: _bantGorunur ? null : _defteriGoster,
       rotalarimAc: _rotalarimiGoster,
       puan: _puanlar.toplam,
       puanlarAc: _puanlariGoster,
