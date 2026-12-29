@@ -1214,6 +1214,11 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
     await _oku();
   }
 
+  Future<void> _vazgec() async {
+    await widget.cevrimdisi.iptal(widget.sehir.id);
+    if (mounted) setState(() => _ilerleme = null);
+  }
+
   static String _boyut(int bayt) {
     final mb = bayt / (1024 * 1024);
     return mb >= 10 ? '${mb.round()} MB' : '${mb.toStringAsFixed(1)} MB';
@@ -1269,7 +1274,13 @@ class _CevrimdisiKartiState extends State<_CevrimdisiKarti> {
                   style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
                 ),
               ),
-              if (o == null && d != null)
+              if (o != null)
+                TextButton(
+                  key: const ValueKey('cevrimdisi-iptal'),
+                  onPressed: _vazgec,
+                  child: Text(dil('Vazgeç', 'Cancel')),
+                )
+              else if (d != null)
                 d.indirildi
                     ? TextButton(
                         key: const ValueKey('cevrimdisi-sil'),

@@ -25,7 +25,11 @@ abstract class CevrimdisiHarita {
   Future<CevrimdisiDurum> durum(String sehirId);
 
   /// 0'dan 1'e ilerleme verir; bitince kapanır, hata olursa hata verir.
+  /// Yarım kalan indirme telefonda yer tutmasın diye silinir.
   Stream<double> indir(String sehirId, List<LatLng> yerler);
+
+  /// Süren indirmeyi durdurur ve inen parçaları siler; akış hatasız kapanır.
+  Future<void> iptal(String sehirId);
 
   Future<void> sil(String sehirId);
 }
@@ -100,6 +104,10 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
   mb.TileStore? _depo;
   mb.OfflineManager? _yonetici;
 
+  /// Şehre göre süren indirme parçası; iptal onu durdurur.
+  final _suren = <String, mb.Cancelable>{};
+  final _iptalEdilen = <String>{};
+
   Future<mb.TileStore> _tileStore() async =>
       _depo ??= await mb.TileStore.createDefault();
 
@@ -128,22 +136,31 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
   @override
   Stream<double> indir(String sehirId, List<LatLng> yerler) {
     final akis = StreamController<double>();
+    _iptalEdilen.remove(sehirId);
+    Future<T> parca<T>(mb.CancelableFuture<T> f) {
+      _suren[sehirId] = f;
+      return f;
+    }
+
     Future<void> calis() async {
       try {
         final yonetici = _yonetici ??= await mb.OfflineManager.create();
         final depo = await _tileStore();
         akis.add(0.01);
-        await yonetici.loadStylePack(
-          mb.MapboxStyles.STANDARD,
-          mb.StylePackLoadOptions(
-            glyphsRasterizationMode:
-                mb.GlyphsRasterizationMode.IDEOGRAPHS_RASTERIZED_LOCALLY,
-            acceptExpired: false,
-          ),
-          (p) => akis.add(
-            0.1 * _oran(p.completedResourceCount, p.requiredResourceCount),
+        await parca(
+          yonetici.loadStylePack(
+            mb.MapboxStyles.STANDARD,
+            mb.StylePackLoadOptions(
+              glyphsRasterizationMode:
+                  mb.GlyphsRasterizationMode.IDEOGRAPHS_RASTERIZED_LOCALLY,
+              acceptExpired: false,
+            ),
+            (p) => akis.add(
+              0.1 * _oran(p.completedResourceCount, p.requiredResourceCount),
+            ),
           ),
         );
+        if (_iptalEdilen.contains(sehirId)) throw const _Iptal();
         mb.TileRegionLoadOptions secenek(
           Map<String, Object> alan,
           int enAz,
@@ -162,26 +179,37 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
           acceptExpired: true,
           networkRestriction: mb.NetworkRestriction.NONE,
         );
-        await depo.loadTileRegion(
-          _genel(sehirId),
-          secenek(cevrimdisiCercevesi(yerler), 8, 12),
-          (p) => akis.add(
-            0.1 +
-                0.2 * _oran(p.completedResourceCount, p.requiredResourceCount),
+        await parca(
+          depo.loadTileRegion(
+            _genel(sehirId),
+            secenek(cevrimdisiCercevesi(yerler), 8, 12),
+            (p) => akis.add(
+              0.1 +
+                  0.2 *
+                      _oran(p.completedResourceCount, p.requiredResourceCount),
+            ),
           ),
         );
-        await depo.loadTileRegion(
-          _ayrinti(sehirId),
-          secenek(cevrimdisiAlani(yerler), 13, 16),
-          (p) => akis.add(
-            0.3 +
-                0.7 * _oran(p.completedResourceCount, p.requiredResourceCount),
+        if (_iptalEdilen.contains(sehirId)) throw const _Iptal();
+        await parca(
+          depo.loadTileRegion(
+            _ayrinti(sehirId),
+            secenek(cevrimdisiAlani(yerler), 13, 16),
+            (p) => akis.add(
+              0.3 +
+                  0.7 *
+                      _oran(p.completedResourceCount, p.requiredResourceCount),
+            ),
           ),
         );
         akis.add(1);
       } catch (e, s) {
-        akis.addError(e, s);
+        // Yarım kalan parçalar silinir; sınır dolduysa da yer açılır.
+        await sil(sehirId);
+        if (!_iptalEdilen.contains(sehirId)) akis.addError(e, s);
       } finally {
+        _suren.remove(sehirId);
+        _iptalEdilen.remove(sehirId);
         await akis.close();
       }
     }
@@ -194,6 +222,14 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
       gereken <= 0 ? 0 : (bitti / gereken).clamp(0, 1).toDouble();
 
   @override
+  Future<void> iptal(String sehirId) async {
+    final s = _suren[sehirId];
+    if (s == null) return;
+    _iptalEdilen.add(sehirId);
+    s.cancel();
+  }
+
+  @override
   Future<void> sil(String sehirId) async {
     final depo = await _tileStore();
     for (final ad in [_genel(sehirId), _ayrinti(sehirId)]) {
@@ -202,4 +238,8 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
       } catch (_) {}
     }
   }
+}
+
+class _Iptal implements Exception {
+  const _Iptal();
 }

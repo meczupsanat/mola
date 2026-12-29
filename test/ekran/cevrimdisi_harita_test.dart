@@ -29,6 +29,13 @@ class SahteCevrimdisi implements CevrimdisiHarita {
 
   @override
   Future<void> sil(String sehirId) async => indirilen.remove(sehirId);
+
+  int iptalSayisi = 0;
+  @override
+  Future<void> iptal(String sehirId) async {
+    iptalSayisi++;
+    await akis?.close();
+  }
 }
 
 void main() {
@@ -106,6 +113,34 @@ void main() {
     await c.akis!.close();
     await tester.pumpAndSettle();
     expect(find.textContaining('yarım kaldı'), findsOneWidget);
+    expect(find.byKey(const ValueKey('cevrimdisi-indir')), findsOneWidget);
+  });
+
+  testWidgets('süren indirmeden vazgeçilebilir', (tester) async {
+    final c = SahteCevrimdisi();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SehirEkrani(
+          sehir: istanbul,
+          mekanlar: pilotMekanlar.take(3).toList(),
+          rotalar: const [],
+          listelerim: Listelerim(),
+          rotayiAl: () {},
+          cevrimdisi: c,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('cevrimdisi-indir')));
+    await tester.pump();
+    c.akis!.add(0.3);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('cevrimdisi-indir')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('cevrimdisi-iptal')));
+    await tester.pumpAndSettle();
+    expect(c.iptalSayisi, 1);
+    expect(find.textContaining('%30'), findsNothing);
+    expect(find.textContaining('yarım kaldı'), findsNothing);
     expect(find.byKey(const ValueKey('cevrimdisi-indir')), findsOneWidget);
   });
 }
