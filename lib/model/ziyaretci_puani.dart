@@ -95,7 +95,10 @@ class PuanGidisi {
     this.son30Kisi = 0,
     this.onceki,
     this.oncekiKisi = 0,
-  });
+    int? askiKisi,
+    double? askiPuan,
+  }) : askiKisi = askiKisi ?? kisi,
+       askiPuan = askiPuan ?? puan;
 
   /// Değerlendiren kişi sayısı (en az 3).
   final int kisi;
@@ -111,6 +114,12 @@ class PuanGidisi {
   final double? onceki;
   final int oncekiKisi;
 
+  /// Askıya almada sayılan değerlendirenler: yerde 7 gün içinde bulunmuş
+  /// ve hesabı değerlendirdiği gün en az 7 günlük olanlar. son30 ve
+  /// onceki de yalnız bunlardan hesaplanır.
+  final int askiKisi;
+  final double? askiPuan;
+
   static PuanGidisi? jsondan(Object? j) {
     if (j is! Map) return null;
     final kisi = (j['kisi'] as num?)?.toInt() ?? 0;
@@ -123,6 +132,9 @@ class PuanGidisi {
       son30Kisi: (j['son30_kisi'] as num?)?.toInt() ?? 0,
       onceki: (j['onceki'] as num?)?.toDouble(),
       oncekiKisi: (j['onceki_kisi'] as num?)?.toInt() ?? 0,
+      // Eski sunucu bu alanı vermezse hiçbir yer askıya alınmaz.
+      askiKisi: (j['aski_kisi'] as num?)?.toInt() ?? 0,
+      askiPuan: (j['aski_puan'] as num?)?.toDouble(),
     );
   }
 }
@@ -142,12 +154,13 @@ const askiIcinEnAzKisi = 10;
 /// eşiğin altındaysa düzelme olmamıştır: yer haritadan çıkar. Yalnız
 /// birleşik puan düştüyse askıya alınır.
 IsletmeDurumu isletmeDurumu({int? baslangic, PuanGidisi? gidis}) {
-  if (gidis == null || gidis.kisi < askiIcinEnAzKisi) {
+  final aski = gidis?.askiPuan;
+  if (gidis == null || aski == null || gidis.askiKisi < askiIcinEnAzKisi) {
     return IsletmeDurumu.normal;
   }
   final ozet = DegerlendirmeOzeti(
-    kisi: gidis.kisi,
-    basliklar: {DegerlendirmeBasligi.kultur: 1 + gidis.puan / 10 * 3},
+    kisi: gidis.askiKisi,
+    basliklar: {DegerlendirmeBasligi.kultur: 1 + aski / 10 * 3},
   );
   final p = molaPuani(baslangic: baslangic, ozet: ozet) ?? 10;
   if (p >= askiEsigi) return IsletmeDurumu.normal;

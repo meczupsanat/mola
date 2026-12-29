@@ -36,6 +36,17 @@ void main() {
     expect(isletmeDurumu(baslangic: 8, gidis: g), IsletmeDurumu.askida);
   });
 
+  test('yeni hesapların değerlendirmesi askıya aldırmaz', () {
+    const g = PuanGidisi(
+      kisi: 40,
+      puan: 2,
+      son30Kisi: 0,
+      askiKisi: 4,
+      askiPuan: 2,
+    );
+    expect(isletmeDurumu(baslangic: 8, gidis: g), IsletmeDurumu.normal);
+  });
+
   test('sıralama puanı gidiş yoksa başlangıç puanıdır', () {
     expect(siralamaPuani(baslangic: 7), 7);
     const g = PuanGidisi(kisi: 20, puan: 10);
@@ -55,5 +66,16 @@ void main() {
     expect(g.son30Kisi, 4);
     expect(g.onceki, isNull);
     expect(PuanGidisi.jsondan({'kisi': 2, 'puan': 5}), isNull);
+    // Askı alanları gelmezse yer askıya alınmaz.
+    expect(g.askiKisi, 0);
+    final eski = PuanGidisi.jsondan({'kisi': 40, 'puan': 2});
+    expect(isletmeDurumu(baslangic: 8, gidis: eski), IsletmeDurumu.normal);
+    final yeni = PuanGidisi.jsondan({
+      'kisi': 40,
+      'puan': 2,
+      'aski_kisi': 30,
+      'aski_puan': 2,
+    });
+    expect(isletmeDurumu(baslangic: 8, gidis: yeni), IsletmeDurumu.askida);
   });
 }
