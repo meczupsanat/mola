@@ -125,4 +125,23 @@ void main() {
       isNull,
     );
   });
+
+  test('uzaktan bakarken üst üste binen hizmet pinleri seyrelir', () {
+    HizmetNoktasi h(String id, double enlem, HizmetTuru tur) => HizmetNoktasi(
+      id: id,
+      tur: tur,
+      alt: 'x',
+      ad: '',
+      konum: LatLng(enlem, 28.98),
+    );
+    final liste = [
+      h('a', 41.00000, HizmetTuru.tuvalet),
+      h('b', 41.00010, HizmetTuru.tuvalet),
+      h('c', 41.00010, HizmetTuru.sarj),
+      h('d', 41.05000, HizmetTuru.tuvalet),
+    ];
+    final uzak = seyrekHizmetler(liste, yakinlik: 12);
+    expect(uzak.map((e) => e.id), ['a', 'c', 'd']);
+    expect(seyrekHizmetler(liste, yakinlik: 16).length, 4);
+  });
 }

@@ -204,3 +204,27 @@ String? yolNotu(
     'Along the way: ${parcalar.join(' and ')}',
   );
 }
+
+/// Uzaktan bakarken üst üste binen hizmet pinlerini seyreltir: ekranda
+/// yaklaşık [piksel] genişliğindeki her karede her türden tek pin kalır
+/// (Gemini raporu: hizmet pinleri kümelensin). Yakından (16 ve üstü)
+/// hepsi görünür.
+List<HizmetNoktasi> seyrekHizmetler(
+  List<HizmetNoktasi> liste, {
+  required double yakinlik,
+  double piksel = 44,
+}) {
+  if (yakinlik >= 16 || liste.length < 2) return liste;
+  // 256 piksellik karo, yakınlıkta 2^z karoya bölünür.
+  final derece = 360 / (256 * (1 << yakinlik.floor())) * piksel;
+  final gorulen = <(HizmetTuru, int, int)>{};
+  return [
+    for (final h in liste)
+      if (gorulen.add((
+        h.tur,
+        (h.konum.latitude / derece).floor(),
+        (h.konum.longitude / derece).floor(),
+      )))
+        h,
+  ];
+}

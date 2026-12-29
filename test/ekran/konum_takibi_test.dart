@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/servis/hareket_algilayici.dart';
+import 'package:mola/servis/kesif_izi.dart';
 import 'package:mola/servis/konum_kaynagi.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 
@@ -67,6 +68,7 @@ void main() {
     WidgetTester tester, {
     KonumSorunu? sorunu,
     HareketAlgilayici? algilayici,
+    KesifIzi? kesifIzi,
   }) async {
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;
@@ -83,6 +85,7 @@ void main() {
           karoGoster: false,
           canli: false,
           hareketAlgilayici: algilayici,
+          kesifIzi: kesifIzi,
         ),
       ),
     );
@@ -227,5 +230,26 @@ void main() {
     await bekle(tester, 61);
     expect(kaynak.dinleniyor, isFalse);
     expect(find.byKey(const ValueKey('oneri-haberi')), findsOneWidget);
+  });
+
+  testWidgets('araçla geçilen yerde keşif sisi açılmaz', (tester) async {
+    final sensor = SahteAlgilayici();
+    final iz = KesifIzi();
+    await ac(tester, algilayici: sensor, kesifIzi: iz);
+    kaynak.git(otur);
+    await tester.pump();
+    // On dakika oturunca sensör açılır ve kalır.
+    await bekle(tester, 11);
+    expect(sensor.dinleniyor, isTrue);
+    sensor.gonder(HareketDurumu.aracta);
+    await tester.pump();
+    kaynak.git(uzak);
+    await tester.pump();
+    expect(iz.kesfedildiMi(uzak), isFalse);
+    sensor.gonder(HareketDurumu.yuruyor);
+    await tester.pump();
+    kaynak.git(uzak);
+    await tester.pump();
+    expect(iz.kesfedildiMi(uzak), isTrue);
   });
 }

@@ -952,7 +952,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // İlk konum geç de gelse (ör. kapalı alanda uydu bulunamadıysa ya da
     // izin sonradan verildiyse) harita kullanıcının çevresine açılır.
     final ilkGelis = _konum == null;
-    _kesif.konum(k);
+    // Araçla geçilen yol keşfedilmiş sayılmaz; sis yalnız yürürken açılır.
+    if (!_aracta) _kesif.konum(k);
     _konumKontrol.guncelle(k);
     if ((ilkMi || ilkGelis) && _gozAtilan == null && _elleNokta == null) {
       _cevreyeYaklas();
@@ -1425,7 +1426,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // Uzaktan bakarken çit yok: ölçü bakılan şehrin ortası, kişinin kendi
     // konumu değil (Müslüm: uzaktan bakınca şarj noktaları hiç çıkmıyordu).
     final merkez = _uzaktan ? _bolge.merkez : (_merkez ?? _bolge.merkez);
-    return gorunenHizmetler(
+    final liste = gorunenHizmetler(
       widget.hizmetler,
       merkez: merkez,
       // Çit 50 metre olsa da en yakın tuvalet ya da durak bulunabilsin.
@@ -1439,6 +1440,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       rota: _rota.hedef == null ? const [] : rotaCizgisi,
       metre: metreArasi,
     );
+    return seyrekHizmetler(liste, yakinlik: _yakinlik);
   }
 
   void _hizmeteDokunuldu(HizmetNoktasi h) {
