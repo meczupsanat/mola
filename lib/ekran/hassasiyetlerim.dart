@@ -90,7 +90,43 @@ Future<void> hassasiyetleriAc(BuildContext context, Listelerim listelerim) {
                     key: const ValueKey('basamaksiz'),
                     contentPadding: EdgeInsets.zero,
                     value: listelerim.basamaksiz,
-                    onChanged: listelerim.basamaksizDegistir,
+                    onChanged: (v) async {
+                      if (!v) {
+                        listelerim.basamaksizDegistir(false);
+                        return;
+                      }
+                      final onay = await showDialog<bool>(
+                        context: ctx,
+                        builder: (dCtx) => AlertDialog(
+                          backgroundColor: MolaRenk.yuzey,
+                          title: Text(ceviri.basamaksizYol),
+                          content: Text(
+                            arapcaMi
+                                ? 'عند تفعيل هذا الخيار، يُرسل نوع المسار (بلا درجات) ونقطتا البداية والنهاية عبر خادم MOLA إلى OpenRouteService (ألمانيا) لتخطيط طريق مناسب. هل توافق وفق المادة 6 من قانون KVKK؟'
+                                : dil(
+                                    'Bu seçenek açıkken basamaksız rota profili (tekerlekli sandalye) ile rotanın başlangıç ve bitiş noktaları MOLA sunucusu üzerinden OpenRouteService (Almanya) servisine gönderilir. KVKK m.6 kapsamında bu işlem için açık rıza veriyor musun?',
+                                    'When enabled, the step-free (wheelchair) routing profile and the start/end coordinates of your route are sent via the MOLA server to OpenRouteService (Germany). Do you give explicit consent under KVKK Art. 6?',
+                                  ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.of(dCtx).pop(false),
+                              child: Text(ceviri.vazgec),
+                            ),
+                            FilledButton(
+                              key: const ValueKey('basamaksiz-onay'),
+                              onPressed: () => Navigator.of(dCtx).pop(true),
+                              child: Text(
+                                arapcaMi
+                                    ? 'أوافق'
+                                    : dil('Onaylıyorum', 'I consent'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (onay == true) listelerim.basamaksizDegistir(true);
+                    },
                     title: Text(ceviri.basamaksizYol),
                     subtitle: Text(
                       ceviri.yolTarifindeBasamaklardanVeBozukZeminden,

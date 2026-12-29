@@ -4,6 +4,7 @@ import 'package:mola/durum/listelerim.dart';
 import 'package:mola/ekran/hassasiyetlerim.dart';
 import 'package:mola/ekran/mekan_detay.dart';
 import 'package:mola/model/alerjen.dart';
+import 'package:mola/servis/ors_yol.dart';
 
 import 'varis_test.dart' show yer;
 
@@ -76,5 +77,48 @@ void main() {
     await t.pump();
     expect(l.hassasiyetler, {Alerjen.gluten});
     expect(find.textContaining('yalnız bu telefonda'), findsOneWidget);
+  });
+
+  testWidgets('basamaksız yol açılırken KVKK açık rıza onayı ister', (t) async {
+    basamaksizVar = true;
+    addTearDown(() => basamaksizVar = false);
+    t.view.physicalSize = const Size(1200, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final l = Listelerim();
+    await t.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (c) => TextButton(
+            onPressed: () => hassasiyetleriAc(c, l),
+            child: const Text('aç'),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('aç'));
+    await t.pumpAndSettle();
+
+    final dugme = find.byKey(const ValueKey('basamaksiz'));
+    await t.ensureVisible(dugme);
+    await t.tap(dugme);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('basamaksiz-onay')), findsOneWidget);
+    expect(l.basamaksiz, isFalse);
+
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    expect(l.basamaksiz, isFalse);
+
+    await t.tap(dugme);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('basamaksiz-onay')));
+    await t.pumpAndSettle();
+    expect(l.basamaksiz, isTrue);
+
+    await t.tap(dugme);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('basamaksiz-onay')), findsNothing);
+    expect(l.basamaksiz, isFalse);
   });
 }

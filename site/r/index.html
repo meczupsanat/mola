@@ -28,9 +28,11 @@ li::before{content:counter(d);flex:none;width:28px;height:28px;border-radius:50%
   const yok = () => { ad.textContent = "Rota bulunamadı"; alt.textContent = "Bağlantı eksik ya da rota kaldırılmış olabilir."; };
   if (!/^[0-9a-f-]{36}$/i.test(id) || URL_.startsWith("__")) { yok(); }
   else {
+    const baslik = {"apikey": ANAHTAR, "Content-Type": "application/json"};
+    if (!ANAHTAR.startsWith("sb_publishable_")) baslik["Authorization"] = "Bearer " + ANAHTAR;
     fetch(URL_ + "/rest/v1/rpc/rota_ozeti", {
       method: "POST",
-      headers: {"apikey": ANAHTAR, "Authorization": "Bearer " + ANAHTAR, "Content-Type": "application/json"},
+      headers: baslik,
       body: JSON.stringify({p_id: id})
     }).then(c => c.ok ? c.json() : []).then(l => {
       const r = Array.isArray(l) ? l[0] : null;

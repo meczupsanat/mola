@@ -201,6 +201,7 @@ void main() {
       await s.verilerimiSil();
       expect(istekler, [
         'POST /auth/v1/signup',
+        'POST /rest/v1/rpc/iceriklerimi_kaldir',
         'POST /rest/v1/rpc/bildirim_fotograflarim',
         'DELETE /storage/v1/object/bildirim-fotograflari',
         'POST /rest/v1/rpc/ses_kayitlarim',
@@ -259,5 +260,43 @@ void main() {
     expect(yenileme, 1);
     expect(s.oturum!.erisim, 'e2');
     expect(depo.veri, contains('e2'));
+  });
+
+  test('fotoAdresi 401 alınca oturumu yenileyip imzalı adresi döndürür', () async {
+    final depo = BellekOturumDeposu();
+    final s = Sunucu(
+      ayar: ayar,
+      depo: depo,
+      istemci: MockClient((r) async {
+        if (r.url.path == '/auth/v1/signup') {
+          return http.Response(jsonEncode(oturumCevabi('e1')), 200);
+        }
+        if (r.url.path == '/auth/v1/token') {
+          return http.Response(jsonEncode(oturumCevabi('e2')), 200);
+        }
+        if (r.url.path == '/storage/v1/object/sign/bildirim-fotograflari/k1/a.jpg') {
+          if (r.headers['Authorization'] == 'Bearer e1') {
+            return http.Response('{}', 401);
+          }
+          if (r.headers['Authorization'] == 'Bearer e2') {
+            return http.Response(
+              jsonEncode({
+                'signedURL':
+                    '/object/sign/bildirim-fotograflari/k1/a.jpg?token=ok',
+              }),
+              200,
+            );
+          }
+        }
+        return http.Response('{}', 404);
+      }),
+    );
+    expect(await s.hazirla(), isTrue);
+    final adres = await s.fotoAdresi('k1/a.jpg');
+    expect(
+      adres,
+      'https://ornek.supabase.co/storage/v1/object/sign/bildirim-fotograflari/k1/a.jpg?token=ok',
+    );
+    expect(s.oturum!.erisim, 'e2');
   });
 }

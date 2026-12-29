@@ -385,6 +385,8 @@ class Sunucu {
       final ham = await _depo.oku();
       if (ham == null) return;
     }
+    // Yayın kayıtları kaldırılır ki onaylı dosyalar da depodan silinebilsin.
+    await _rpc('iceriklerimi_kaldir', const {});
     // Önce depodaki dosyalar (fotoğraf, ses, şarkı), sonra kayıt.
     for (final (islev, depo) in const [
       ('bildirim_fotograflarim', fotoDeposu),

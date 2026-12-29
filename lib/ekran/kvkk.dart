@@ -57,7 +57,11 @@ class KvkkEkrani extends StatelessWidget {
             '• Uygulama kullanımı: Kazandığın her puanın türü ve miktarı, '
             'uğradığın yer, yürüdüğün mesafe ve günü; bir yerde durduğunda '
             'yerin adı ve gün; yerlere verdiğin değerlendirmeler; önerilen '
-            'yerlere verdiğin oylar; günde kaç yol tarifi istediğin.\n'
+            'yerlere ve öneri kutusuna verdiğin oylar; gönderdiğin teşekkürler; '
+            'aldığın test ödülleri; günde kaç yol tarifi istediğin.\n'
+            '• Topluluk içerikleri: Anlık notlar (en yakın yer ya da semt adıyla), '
+            'birlikte yürüyüş buluşmaları (yer, saat ve not) ile öneri kutusu '
+            'başlık ve açıklamaların.\n'
             '• Bildirimler: Eksik yer ya da yanlış bilgi bildirirken seçtiğin '
             'tür, yer, haritada seçtiğin nokta, yazdığın not ve eklediğin '
             'en çok 3 fotoğraf. Fotoğrafların konum ve cihaz bilgisi '
@@ -70,16 +74,23 @@ class KvkkEkrani extends StatelessWidget {
             'süresi. Kayıt yalnız sen düğmeye bastığında başlar.\n'
             '• Şehrin şarkısı: Gönderdiğin şarkı dosyası, eserin adı ve '
             'görünmesini istediğin ad (takma ad olabilir).\n'
+            '• Basamaksız yol tercihi: Açık rızanla açtığında, rotanın '
+            'tekerlekli sandalye profiliyle hesaplanması gerektiği bilgisi.\n'
             '• Konum: Bulunduğun yerin koordinatları MOLA\'nın sunucusuna '
-            'gönderilmez; yakındaki yerler telefonda hesaplanır. İki istisna var: '
-            'kendin bir yerel anlatım yeri gönderdiğinde ve yürüyüş tarifi '
-            'istediğinde rotanın iki ucu gönderilir.',
+            'sürekli gönderilmez; yakındaki yerler telefonda hesaplanır. '
+            'Dört istisna var: eksik yer bildirirken seçtiğin nokta, yerel '
+            'anlatım yeri gönderdiğinde yerin konumu, anlık notta bağlanan '
+            'yakın yerin noktası ve yürüyüş tarifi istediğinde rotanın iki ucu.',
         '• Identity: Your name, email and phone number are not asked for. '
             'MOLA opens an anonymous guest account with a random number.\n'
             '• App use: The type and amount of each point you earn, the place '
             'you visited, the distance you walked and the day; the place and '
             'day when you stop somewhere; your ratings of places; your votes '
-            'on suggested places; how many walking routes you ask for in a day.\n'
+            'on suggested places and the suggestion box; thanks you send; '
+            'trial rewards you claim; how many walking routes you ask for in a day.\n'
+            '• Community content: Live notes (linked to the nearest place or '
+            'neighbourhood), group walk meetups (place, time and note), and '
+            'suggestion-box titles and descriptions.\n'
             '• Reports: When you report a missing place or wrong information, '
             'the type, the place, the point you picked on the map, your note '
             'and up to 3 photos. Location and device details are removed from '
@@ -94,11 +105,16 @@ class KvkkEkrani extends StatelessWidget {
             'press the button.\n'
             '• City song: The song file you send, its title and the name you '
             'want shown (can be a nickname).\n'
-            '• Location: The coordinates of where you are are not sent to the '
-            'MOLA server; nearby places are worked out on the phone. There are two '
-            'exceptions: when you send a local-account place yourself, and when '
-            'you ask for walking directions, the two ends of the route are sent.',
-        '• الهوية: لا نطلب اسمك ولا بريدك الإلكتروني ولا رقم هاتفك. يفتح لك MOLA حساب ضيف مجهول الاسم برقم عشوائي.\n• استخدام التطبيق: نوع كل نقطة تكسبها ومقدارها، والمكان الذي زرته، والمسافة التي مشيتها واليوم؛ واسم المكان واليوم عندما تتوقف في مكان ما؛ وتقييماتك للأماكن؛ وأصواتك على الأماكن المقترحة؛ وعدد طلبات الطريق التي ترسلها في اليوم.\n• البلاغات: عندما تبلّغ عن مكان ناقص أو معلومة خاطئة: النوع، والمكان، والنقطة التي اخترتها على الخريطة، والملاحظة التي تكتبها، وما يصل إلى 3 صور. تُحذف معلومات الموقع والجهاز من الصور على الهاتف قبل الإرسال.\n• المشاركات: اسم المسار الذي تشاركه ومحطاته؛ وأصواتك وشكاواك على المسارات والروايات المحلية.\n• مكان الرواية المحلية: عندما تصف مكانًا، الاسم والنص الذي تكتبه وموقعك في تلك اللحظة (بوصفه موقع المكان).\n• التسجيل الصوتي: عندما تصف مكانًا بصوتك، التسجيل ومدته. لا يبدأ التسجيل إلا عندما تضغط الزر.\n• أغنية المدينة: ملف الأغنية الذي ترسله، واسم العمل، والاسم الذي تريد أن يظهر (يمكن أن يكون اسمًا مستعارًا).\n• الموقع: لا تُرسل إحداثيات مكان وجودك إلى خادم MOLA؛ تُحسب الأماكن القريبة على الهاتف. والاستثناءان الوحيدان: عندما ترسل بنفسك مكان رواية محلية، وعندما تطلب وصف طريق المشي، فيُرسل طرفا الطريق.',
+            '• Step-free route preference: When turned on with your explicit '
+            'consent, the fact that the route should be computed with the '
+            'wheelchair profile.\n'
+            '• Location: The coordinates of where you are are not continuously '
+            'sent to the MOLA server; nearby places are worked out on the phone. '
+            'There are four exceptions: the point you pick for a missing-place '
+            'report, the place\'s location when you submit a local-account place, '
+            'the nearest place linked to a live note, and the two ends of the '
+            'route when you ask for walking directions.',
+        '• الهوية: لا نطلب اسمك ولا بريدك الإلكتروني ولا رقم هاتفك. يفتح لك MOLA حساب ضيف مجهول الاسم برقم عشوائي.\n• استخدام التطبيق: نوع كل نقطة تكسبها ومقدارها، والمكان الذي زرته، والمسافة التي مشيتها واليوم؛ واسم المكان واليوم عندما تتوقف في مكان ما؛ وتقييماتك للأماكن؛ وأصواتك على الأماكن المقترحة وصندوق الاقتراحات؛ ورسائل الشكر التي ترسلها؛ والمكافآت التجريبية التي تستلمها؛ وعدد طلبات الطريق التي ترسلها في اليوم.\n• محتوى المجتمع: الملاحظات الفورية (مرتبطة بأقرب مكان أو حي)، ومسيرات المشي الجماعية (المكان والوقت والملاحظة)، وعناوين وأوصاف صندوق الاقتراحات.\n• البلاغات: عندما تبلّغ عن مكان ناقص أو معلومة خاطئة: النوع، والمكان، والنقطة التي اخترتها على الخريطة، والملاحظة التي تكتبها، وما يصل إلى 3 صور. تُحذف معلومات الموقع والجهاز من الصور على الهاتف قبل الإرسال.\n• المشاركات: اسم المسار الذي تشاركه ومحطاته؛ وأصواتك وشكاواك على المسارات والروايات المحلية.\n• مكان الرواية المحلية: عندما تصف مكانًا، الاسم والنص الذي تكتبه وموقعك في تلك اللحظة (بوصفه موقع المكان).\n• التسجيل الصوتي: عندما تصف مكانًا بصوتك، التسجيل ومدته. لا يبدأ التسجيل إلا عندما تضغط الزر.\n• أغنية المدينة: ملف الأغنية الذي ترسله، واسم العمل، والاسم الذي تريد أن يظهر (يمكن أن يكون اسمًا مستعارًا).\n• تفضيل الطريق بلا درجات: عند تفعيله بموافقتك الصريحة، يُرسل طلب حساب المسار بنمط الكرسي المتحرك.\n• الموقع: لا تُرسل إحداثيات مكان وجودك باستمرار إلى خادم MOLA؛ تُحسب الأماكن القريبة على الهاتف. وهناك أربعة استثناءات: النقطة التي تختارها في بلاغ المكان الناقص، وموقع المكان عند إرسال رواية محلية، ونقطة أقرب مكان مرتبط بملاحظة فورية، وطرفا الطريق عند طلب وصف طريق المشي.',
       ),
     ),
     (
@@ -109,16 +125,16 @@ class KvkkEkrani extends StatelessWidget {
       ),
       _uc(
         'Sevdiklerin, gideceklerin, Hassasiyetlerim\'de seçtiğin alerjen ve '
-            'beslenme tercihleri, girdiğin kilo, "Bu mola nasıl geldi?" '
-            'sorusuna verdiğin cevaplar ve deneme notların yalnız '
-            'telefonunda saklanır; MOLA bunlara erişmez. Uygulamayı silersen '
-            'bunlar da silinir.',
+            'beslenme tercihleri, girdiğin kilo, yürüyerek açtığın keşif izi '
+            'kareleri, "Bu mola nasıl geldi?" sorusuna verdiğin cevaplar ve '
+            'deneme notların yalnız telefonunda saklanır; MOLA bunlara erişmez. '
+            'Uygulamayı silersen bunlar da silinir.',
         'Your favourites, places to go, the allergens and diet preferences you pick '
-            'in Sensitivities, the weight you enter, your answers to "How was '
-            'this break?" and your trial notes are '
-            'kept only on your phone; MOLA cannot access them. If you delete '
-            'the app, they are deleted too.',
-        'الأماكن التي تحبها، والأماكن التي ستذهب إليها، ومسببات الحساسية وتفضيلات الطعام التي تختارها في «حساسياتي»، والوزن الذي تُدخله، وإجاباتك عن سؤال «كيف كانت هذه الاستراحة؟»، وملاحظات التجربة، تُحفظ على هاتفك فقط؛ ولا يصل إليها MOLA. إذا حذفت التطبيق حُذفت هي أيضًا.',
+            'in Sensitivities, the weight you enter, the discovery trail squares '
+            'you unlock on foot, your answers to "How was this break?" and your '
+            'trial notes are kept only on your phone; MOLA cannot access them. '
+            'If you delete the app, they are deleted too.',
+        'الأماكن التي تحبها، والأماكن التي ستذهب إليها، ومسببات الحساسية وتفضيلات الطعام التي تختارها في «حساسياتي»، والوزن الذي تُدخله، ومربعات أثر الاستكشاف التي تفتحها سيرًا على الأقدام، وإجاباتك عن سؤال «كيف كانت هذه الاستراحة؟»، وملاحظات التجربة، تُحفظ على هاتفك فقط؛ ولا يصل إليها MOLA. إذا حذفت التطبيق حُذفت هي أيضًا.',
       ),
     ),
     (
@@ -147,15 +163,19 @@ class KvkkEkrani extends StatelessWidget {
         'Veriler KVKK\'nın 5. maddesinin 2. fıkrası uyarınca; uygulamanın '
             'sunduğu hizmetin yerine getirilmesi için gerekli olması (c bendi) '
             've temel hak ve özgürlüklerine zarar vermemek kaydıyla MOLA\'nın '
-            'meşru menfaati (f bendi) sebebiyle işlenir. Bildirimlerin, '
-            'değerlendirmelerin ve fotoğrafların gönderilmesi tamamen '
-            'isteğe bağlıdır.',
+            'meşru menfaati (f bendi) sebebiyle işlenir. "Basamaksız yol" '
+            'seçeneğini açtığında ise sağlıkla ilişkili olabilen bu tercih '
+            'KVKK\'nın 6. maddesi uyarınca yalnız açık rızanla işlenir. '
+            'Bildirimlerin, değerlendirmelerin ve fotoğrafların gönderilmesi '
+            'tamamen isteğe bağlıdır.',
         'Data is processed under Article 5(2) of the KVKK because it is '
             'necessary to provide the app\'s service (point c) and for MOLA\'s '
             'legitimate interest, provided it does not harm your fundamental '
-            'rights and freedoms (point f). Sending reports, ratings and photos '
-            'is entirely optional.',
-        'تُعالَج البيانات وفقًا للفقرة الثانية من المادة 5 من قانون KVKK؛ لأنها ضرورية لتقديم خدمة التطبيق (البند ج)، وللمصلحة المشروعة لـ MOLA بشرط ألّا تضرّ بحقوقك وحرياتك الأساسية (البند و). إرسال البلاغات والتقييمات والصور اختياري تمامًا.',
+            'rights and freedoms (point f). If you turn on "Step-free route", '
+            'this preference — which may relate to health — is processed solely '
+            'on your explicit consent under Article 6 of the KVKK. Sending '
+            'reports, ratings and photos is entirely optional.',
+        'تُعالَج البيانات وفقًا للفقرة الثانية من المادة 5 من قانون KVKK؛ لأنها ضرورية لتقديم خدمة التطبيق (البند ج)، وللمصلحة المشروعة لـ MOLA بشرط ألّا تضرّ بحقوقك وحرياتك الأساسية (البند و). وعند تفعيل خيار «طريق بلا درجات»، تُعالَج هذه التفضيلات التي قد تتعلّق بالصحة بموافقتك الصريحة فقط وفق المادة 6 من قانون KVKK. إرسال البلاغات والتقييمات والصور اختياري تمامًا.',
       ),
     ),
     (
@@ -214,13 +234,16 @@ class KvkkEkrani extends StatelessWidget {
             'bunlar verileri yalnız bu iş için işler:\n'
             '• Supabase (sunucu ve fotoğraf deposu; Avrupa\'daki sunucu): '
             'misafir hesap, puanlar, ziyaretler, değerlendirmeler, bildirimler '
-            've fotoğraflar, paylaşılan rotalar, yerel anlatımlar ve ses '
-            'kayıtları ve şarkılar; yürüyüş tarifi istediğinde rotanın iki ucu.\n'
-            '• Mapbox (ABD): harita görüntüleri için ekranda baktığın bölge; '
-            'arama yaptığında yazdığın kelimeler.\n'
+            've fotoğraflar, paylaşılan rotalar, anlık notlar, birlikte '
+            'yürüyüşler, öneri kutusu, yerel anlatımlar ve ses kayıtları ve '
+            'şarkılar; yürüyüş tarifi istediğinde rotanın iki ucu.\n'
+            '• Mapbox (ABD): harita görüntüleri için ekranda baktığın bölge, '
+            'harita yazılımının teknik kullanım ölçümleri ve arama yaptığında '
+            'yazdığın kelimeler.\n'
             '• OpenRouteService (Heidelberg, Almanya): yürüyüş tarifi '
             'istediğinde MOLA\'nın sunucusu yalnız rotanın iki ucunu, hesabın '
-            'olmadan gönderir.\n'
+            'olmadan gönderir. "Basamaksız yol" açıkken tekerlekli sandalye '
+            'profili bilgisi de bu isteğe eklenir.\n'
             '• Open-Meteo: hava durumu için yaklaşık bir kilometreye '
             'yuvarlanmış konum; yokuş bilgisi için rota üzerindeki noktalar.\n'
             '• GitHub (ABD): tiyatro programı dosyası indirilirken teknik '
@@ -228,21 +251,25 @@ class KvkkEkrani extends StatelessWidget {
             '• Wikimedia Commons ve Vikiveri (ABD): yer fotoğrafları ve '
             'bilgileri indirilirken teknik bağlantı bilgisi.\n'
             'Bu sağlayıcıların bir kısmı yurt dışındadır; veriler bu nedenle '
-            'KVKK\'nın 9. maddesine uygun olarak yurt dışına aktarılabilir. '
-            'Kanunen yetkili kamu kurumlarının talebi halinde de aktarım '
-            'yapılabilir. Veriler pazarlama ya da reklam için kimseyle '
-            'paylaşılmaz, satılmaz.',
+            'KVKK\'nın 9. maddesi kapsamındaki uygun güvencelere (standart '
+            'sözleşme hükümleri) ya da ilgili istisnalara dayanılarak yurt '
+            'dışına aktarılabilir. Kanunen yetkili kamu kurumlarının talebi '
+            'halinde de aktarım yapılabilir. Veriler pazarlama ya da reklam '
+            'için kimseyle paylaşılmaz, satılmaz.',
         'To provide the service, MOLA works with the following service '
             'providers, which process data only for this purpose:\n'
             '• Supabase (server and photo store; server in Europe): the guest '
             'account, points, visits, ratings, reports, photos, shared routes, '
-            'local accounts, recordings and songs; the two ends of the route when '
-            'you ask for walking directions.\n'
-            '• Mapbox (USA): the area you look at, for map images; the words '
-            'you type when you search.\n'
+            'live notes, group walks, suggestion box, local accounts, '
+            'recordings and songs; the two ends of the route when you ask for '
+            'walking directions.\n'
+            '• Mapbox (USA): the area you look at for map images, technical '
+            'telemetry from the map software, and the words you type when you '
+            'search.\n'
             '• OpenRouteService (Heidelberg, Germany): when you ask for walking '
             'directions, the MOLA server sends only the two ends of the route, '
-            'without your account.\n'
+            'without your account. When "Step-free route" is enabled, the '
+            'wheelchair profile flag is also included.\n'
             '• Open-Meteo: your location rounded to about a kilometre for the '
             'weather; points along the route for slope information.\n'
             '• GitHub (USA): technical connection details when the theatre '
@@ -250,26 +277,27 @@ class KvkkEkrani extends StatelessWidget {
             '• Wikimedia Commons and Wikidata (USA): technical connection '
             'details when place photos and details are downloaded.\n'
             'Some of these providers are abroad, so data may be transferred '
-            'abroad in line with Article 9 of the KVKK. Data may also be '
-            'shared with public authorities when the law requires it. Data is '
-            'never shared or sold for marketing or advertising.',
-        'يعمل MOLA لتقديم الخدمة مع مقدّمي الخدمات التاليين، ولا يعالجون البيانات إلا لهذا الغرض:\n• Supabase (الخادم ومستودع الصور؛ خادم في أوروبا): حساب الضيف، والنقاط، والزيارات، والتقييمات، والبلاغات والصور، والمسارات المشاركة، والروايات المحلية والتسجيلات الصوتية، والأغاني؛ وطرفا الطريق عندما تطلب وصف طريق المشي.\n• Mapbox (الولايات المتحدة): المنطقة التي تنظر إليها على الشاشة لصور الخريطة؛ والكلمات التي تكتبها عند البحث.\n• OpenRouteService (هايدلبرغ، ألمانيا): يرسل خادم MOLA إليه طرفي الطريق فقط عندما تطلب وصف طريق المشي، دون حسابك.\n• Open-Meteo: موقع مقرَّب إلى نحو كيلومتر واحد لحالة الطقس؛ ونقاط على المسار لمعلومات المنحدرات.\n• GitHub (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل ملف برنامج المسرح.\n• Wikimedia Commons وويكي بيانات (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل صور الأماكن ومعلوماتها.\nبعض هؤلاء المقدّمين خارج تركيا؛ لذا قد تُنقل البيانات إلى الخارج وفقًا للمادة 9 من قانون KVKK. وقد تُنقل أيضًا عند طلب الجهات العامة المخوّلة قانونًا. لا تُشارَك البيانات مع أحد ولا تُباع للتسويق أو الإعلان.',
+            'abroad under appropriate safeguards (standard contractual clauses) '
+            'or applicable exemptions under Article 9 of the KVKK. Data may '
+            'also be shared with public authorities when the law requires it. '
+            'Data is never shared or sold for marketing or advertising.',
+        'يعمل MOLA لتقديم الخدمة مع مقدّمي الخدمات التاليين، ولا يعالجون البيانات إلا لهذا الغرض:\n• Supabase (الخادم ومستودع الصور؛ خادم في أوروبا): حساب الضيف، والنقاط، والزيارات، والتقييمات، والبلاغات والصور، والمسارات المشاركة، والملاحظات الفورية، ومسيرات المشي الجماعية، وصندوق الاقتراحات، والروايات المحلية والتسجيلات الصوتية، والأغاني؛ وطرفا الطريق عندما تطلب وصف طريق المشي.\n• Mapbox (الولايات المتحدة): المنطقة التي تنظر إليها على الشاشة لصور الخريطة، وقياسات الاستخدام التقنية لبرنامج الخريطة، والكلمات التي تكتبها عند البحث.\n• OpenRouteService (هايدلبرغ، ألمانيا): يرسل خادم MOLA إليه طرفي الطريق فقط عندما تطلب وصف طريق المشي، دون حسابك. وعند تفعيل «طريق بلا درجات» يُضاف نمط الكرسي المتحرك إلى الطلب.\n• Open-Meteo: موقع مقرَّب إلى نحو كيلومتر واحد لحالة الطقس؛ ونقاط على المسار لمعلومات المنحدرات.\n• GitHub (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل ملف برنامج المسرح.\n• Wikimedia Commons وويكي بيانات (الولايات المتحدة): معلومات الاتصال التقنية عند تنزيل صور الأماكن ومعلوماتها.\nبعض هؤلاء المقدّمين خارج تركيا؛ لذا قد تُنقل البيانات إلى الخارج استنادًا إلى الضمانات المناسبة (بنود العقد القياسية) أو الاستثناءات المقررة وفق المادة 9 من قانون KVKK. وقد تُنقل أيضًا عند طلب الجهات العامة المخوّلة قانونًا. لا تُشارَك البيانات مع أحد ولا تُباع للتسويق أو الإعلان.',
       ),
     ),
     (
       _uc('8. Ne kadar saklanır', '8. How long it is kept', '8. مدة الحفظ'),
       _uc(
         'Bir yerde durduğunda tutulan kayıtlar ve günlük yol tarifi sayısı 7 '
-            'gün sonra silinir. Diğer '
-            'veriler, misafir hesabın kullanıldığı sürece ve ilgili mevzuatın '
-            'öngördüğü süreler boyunca saklanır; süre bitince silinir ya da '
-            'anonim hale getirilir.',
+            'gün sonra silinir. Anlık notlar en fazla 3 gün (ve yer başına son '
+            '50 notla sınırlı olarak) saklanır. Diğer veriler, misafir hesabın '
+            'kullanıldığı sürece ve ilgili mevzuatın öngördüğü süreler boyunca '
+            'saklanır; süre bitince silinir ya da anonim hale getirilir.',
         'The records kept when you stop at a place, and the daily count of '
-            'walking routes, are deleted after 7 days. '
-            'Other data is kept as long as your guest account is used and for '
-            'the periods required by law; after that it is deleted or made '
-            'anonymous.',
-        'تُحذف السجلات التي تُحفظ عندما تتوقف في مكان ما بعد 7 أيام، وكذلك عدد طلبات الطريق اليومية. تُحفظ البيانات الأخرى ما دام حساب الضيف مستخدمًا وللمدد التي تنص عليها التشريعات؛ وعند انتهاء المدة تُحذف أو تُجعل مجهولة الهوية.',
+            'walking routes, are deleted after 7 days. Live notes are kept for '
+            'at most 3 days (and capped at the latest 50 per place). Other data '
+            'is kept as long as your guest account is used and for the periods '
+            'required by law; after that it is deleted or made anonymous.',
+        'تُحذف السجلات التي تُحفظ عندما تتوقف في مكان ما بعد 7 أيام، وكذلك عدد طلبات الطريق اليومية. وتُحفظ الملاحظات الفورية لمدة لا تتجاوز 3 أيام (بحد أقصى آخر 50 ملاحظة لكل مكان). تُحفظ البيانات الأخرى ما دام حساب الضيف مستخدمًا وللمدد التي تنص عليها التشريعات؛ وعند انتهاء المدة تُحذف أو تُجعل مجهولة الهوية.',
       ),
     ),
     (
