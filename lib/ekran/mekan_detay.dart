@@ -267,7 +267,7 @@ class MekanDetayBolumleri extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         if (eskiFotograflar[mekan.id] case final ef?)
-          EskiFotoKutusu(id: mekan.id, foto: ef),
+          EskiFotoKutusu(id: mekan.id, foto: ef, mekan: mekan),
         if (gezginNotlari[mekan.id] case final gn?) GezginNotuKutusu(not: gn),
         Text(mekan.hikayeYazisi, style: yazi.bodyLarge?.copyWith(height: 1.6)),
         if (mekan.not != null) ...[

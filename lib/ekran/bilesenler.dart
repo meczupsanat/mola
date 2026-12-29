@@ -627,6 +627,12 @@ class _DenetimliPencereState extends State<DenetimliPencere> {
   Widget build(BuildContext context) => widget.kur(context, _denetimler);
 }
 
+/// Önizleme ve testte ağa çıkmadan gösterilen yer fotoğrafı ve resmi;
+/// "O zaman ve şimdi" sürgüsü de bunları kullanır.
+MekanFotografi? get onizlemeYerFotografi =>
+    MekanFotografKutusu.onizlemeFotografi;
+ImageProvider? get onizlemeYerResmi => MekanFotografKutusu.onizlemeResmi;
+
 /// Tarihî ve kültürel bir yerin Wikimedia fotoğrafı, altında yazarı ve
 /// lisansıyla. Fotoğraf yoksa ya da yüklenemezse [yedek] görünür.
 class MekanFotografKutusu extends StatelessWidget {

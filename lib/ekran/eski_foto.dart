@@ -2,20 +2,47 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../dil.dart';
+import '../model/mekan.dart';
+import '../model/mekan_fotografi.dart';
+import '../servis/foto_servisi.dart';
 import '../tema.dart';
 import '../veri/eski_fotograflar.dart';
+import 'bilesenler.dart';
 
 /// "O zaman": yer sayfasında yerin eski fotoğrafı, tarihi ve kaynağıyla.
+/// Yerin bugünkü fotoğrafı da varsa ikisi üst üste durur, altındaki
+/// sürgüyle "O zaman"dan "Şimdi"ye kaydırılır (Gemini raporu; Müslüm,
+/// 29 Aralık 2026: "yapılması gereken her şeyi").
 class EskiFotoKutusu extends StatelessWidget {
-  const EskiFotoKutusu({super.key, required this.id, required this.foto});
+  const EskiFotoKutusu({
+    super.key,
+    required this.id,
+    required this.foto,
+    this.mekan,
+  });
 
   final String id;
   final EskiFoto foto;
+
+  /// Bugünkü fotoğrafı aramak için; yoksa yalnız eski fotoğraf görünür.
+  final Mekan? mekan;
 
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
     final soluk = yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil);
+    final eski = Image.asset(
+      foto.varlik(id),
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
+    final m = mekan;
+    final onizleme = onizlemeYerFotografi;
+    final bugunVar =
+        m != null &&
+        !m.tur.isletmeMi &&
+        (onizleme != null || FotoServisi.ortak.varMi(m));
     return Padding(
       key: const ValueKey('eski-foto'),
       padding: const EdgeInsets.only(bottom: 18),
@@ -27,15 +54,20 @@ class EskiFotoKutusu extends StatelessWidget {
             style: yazi.labelLarge?.copyWith(color: MolaRenk.altin),
           ),
           const SizedBox(height: 8),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              foto.varlik(id),
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
-          ),
+          if (bugunVar)
+            FutureBuilder<MekanFotografi?>(
+              future: onizleme != null
+                  ? Future.value(onizleme)
+                  : FotoServisi.ortak.getir(m),
+              initialData: onizleme,
+              builder: (_, d) {
+                final bugun = d.data;
+                if (bugun == null) return _cerceve(eski);
+                return _OZamanSimdi(eski: eski, bugun: bugun, ad: m.ad);
+              },
+            )
+          else
+            _cerceve(eski),
           const SizedBox(height: 6),
           Text(foto.aciklama, style: yazi.bodyMedium),
           Text(foto.imza, style: soluk),
@@ -62,4 +94,148 @@ class EskiFotoKutusu extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _cerceve(Widget resim) =>
+      ClipRRect(borderRadius: BorderRadius.circular(12), child: resim);
+}
+
+/// Eski ve bugünkü fotoğraf üst üste; sürgü eskisinin ne kadarının
+/// görüneceğini seçer.
+class _OZamanSimdi extends StatefulWidget {
+  const _OZamanSimdi({
+    required this.eski,
+    required this.bugun,
+    required this.ad,
+  });
+
+  final Widget eski;
+  final MekanFotografi bugun;
+  final String ad;
+
+  @override
+  State<_OZamanSimdi> createState() => _OZamanSimdiState();
+}
+
+class _OZamanSimdiState extends State<_OZamanSimdi> {
+  double _oran = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    final bugun = Image(
+      image:
+          onizlemeYerResmi ??
+          NetworkImage(
+            widget.bugun.adres,
+            headers: const {'User-Agent': wikimediaKimligi},
+            webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+          ),
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
+    const etiket = TextStyle(
+      fontSize: 11,
+      fontWeight: FontWeight.w600,
+      color: Color(0xFFFFFFFF),
+      shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
+    );
+    return Column(
+      key: const ValueKey('o-zaman-simdi'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: AspectRatio(
+            aspectRatio: 4 / 3,
+            child: LayoutBuilder(
+              builder: (_, k) => GestureDetector(
+                onHorizontalDragUpdate: (a) => setState(
+                  () => _oran = (a.localPosition.dx / k.maxWidth).clamp(0, 1),
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    bugun,
+                    ClipRect(
+                      clipper: _SolKirpma(_oran),
+                      child: SizedBox.expand(
+                        child: FittedBox(
+                          fit: BoxFit.cover,
+                          clipBehavior: Clip.hardEdge,
+                          child: SizedBox(
+                            width: k.maxWidth,
+                            height: k.maxWidth * 3 / 4,
+                            child: widget.eski,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: k.maxWidth * _oran - 1,
+                      top: 0,
+                      bottom: 0,
+                      child: const IgnorePointer(
+                        child: SizedBox(
+                          width: 2,
+                          child: ColoredBox(color: Color(0xE6FFFFFF)),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 8,
+                      top: 6,
+                      child: Text(dil('O zaman', 'Back then'), style: etiket),
+                    ),
+                    Positioned(
+                      right: 8,
+                      top: 6,
+                      child: Text(dil('Şimdi', 'Now'), style: etiket),
+                    ),
+                    Positioned(
+                      right: 8,
+                      bottom: 6,
+                      left: 8,
+                      child: Text(
+                        widget.bugun.kunye,
+                        textAlign: TextAlign.right,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 9.5,
+                          color: Color(0xCCFFFFFF),
+                          shadows: [
+                            Shadow(blurRadius: 4, color: Color(0xCC000000)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Slider(
+          key: const ValueKey('o-zaman-surgu'),
+          value: _oran,
+          onChanged: (v) => setState(() => _oran = v),
+          semanticFormatterCallback: (v) => dil(
+            '${widget.ad}: yüzde ${(v * 100).round()} o zaman',
+            '${widget.ad}: ${(v * 100).round()} percent back then',
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SolKirpma extends CustomClipper<Rect> {
+  const _SolKirpma(this.oran);
+
+  final double oran;
+
+  @override
+  Rect getClip(Size s) => Rect.fromLTWH(0, 0, s.width * oran, s.height);
+
+  @override
+  bool shouldReclip(_SolKirpma eski) => eski.oran != oran;
 }
