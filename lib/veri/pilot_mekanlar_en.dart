@@ -28,7 +28,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
     hikaye: 'The castle stands on the mound that was the city\'s oldest settlement. Today\'s structure carries repairs and additions from many periods. Part of its walls was damaged in the earthquake of 6 February 2023.',
     not: 'Visiting conditions may have changed after the earthquake; check it is open before you go.',
-    kapaliNedeni: 'Shown as temporarily closed on Google Maps; no reason given (23 December 2026).',
+    kapaliNedeni: 'Damaged in the 2023 earthquakes; according to Anadolu Agency its restoration was finished in December 2025 and it was to reopen soon. On 23 December 2026 Google Maps still showed it as temporarily closed; if it has reopened, let us know.',
   ),
   'zeugma-mozaik-muzesi': MekanCevirisi(
     ozet: 'A museum showing the mosaics recovered from the ancient city of Zeugma.',

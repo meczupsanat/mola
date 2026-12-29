@@ -535,7 +535,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 ### 26 Aralık gece: Rotalarım ve genel deneme
 - ✓ Rotalarım (menü > Benim): şu anki rota ve kayıtlı rotalar; Başla, Paylaş (mesajla ya da gezginlerle), Sil (geri alınabilir). "Rotayı al" artık Rotam'ı silmiyor; önceki rota "Önceki rotam" olarak kalıyor. Rotam penceresinde Kaydet ve Paylaş.
 - ✓ Genel deneme testi (test/yolculuk/her_sayfa_test.dart): 15 menü sayfası, 8 yer, 3 dil, küçük telefon, büyük yazı; rota, arama, filtre, Şehrin nabzı. İki taşma düzeltildi.
-- ○ Gaziantep Kalesi: uygulamada "geçici kapalı (Google, 23 Aralık)" yazıyor; Bakanlığın müze sayfası "şimdi açık" diyor, ücret vermiyor. Resmî duyuru aranacak.
+- ✓ Gaziantep Kalesi (29 Aralık veri turu): kapalılık nedeni kaynağıyla yazıldı. Anadolu Ajansı (3 Aralık 2025): 2023 depremlerinde hasar gördü, restorasyon bitti, "kısa süre içinde" açılacak. Açıldığını gösteren resmî duyuru bulunamadı; Google 23 Aralık 2026'da hâlâ geçici kapalı gösteriyordu. Kapalı işareti kalıyor, açıldıysa kullanıcı bildirsin.
 - ○ "Yanındasın" bildirimi altta konum düğmesinin üstüne biniyor (geçici, küçük).
 
 ### Yeme içme (27 Aralık 00.30, Müslüm: "biraz yeme içme yeri bulmaya çalış")
