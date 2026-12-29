@@ -76,17 +76,20 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: 'turkishmuseums.com',
     dogrulandi: '23 Aralık 2026',
   ),
-  // turkishmuseums.com: yaz (haziran-ekim) 08.30-21.00, gişe 20.30.
+  // turkishmuseums.com (Bakanlığın müze sayfası, 29 Aralık 2026): yaz
+  // 1 nisan-1 ekim 08.30-21.00, gişe 20.30; kış 1 ekim-1 nisan 08.30-17.00,
+  // gişe 16.30. Eski kayıttaki haziran-ekim yaz düzeni bununla çelişiyordu.
   'zeugma-mozaik-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:00', sonGiris: '16:30')]),
     yaz: herGun([Aralik.saat('08:30', '21:00', sonGiris: '20:30')]),
-    yazIlkAy: 6,
-    yazSonAy: 10,
-    kaynak: 'muze.gov.tr',
-    dogrulandi: _tarih,
+    yazIlkAy: 4,
+    yazSonAy: 9,
+    kaynak: 'turkishmuseums.com',
+    dogrulandi: '29 Aralık 2026',
   ),
   // turkishmuseums.com: kış (1 ekim-1 nisan) 08.00-17.00, pazartesi kapalı.
-  // Yaz saati kaynakta yok.
+  // 29 Aralık 2026: sayfa yalnız 14 ağustos-1 ekim için 08.00-19.00 veriyor;
+  // nisan-ağustos arası yazmıyor, o yüzden yaz saati bilinmiyor sayılır.
   'arkeoloji-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '17:00')], kapaliGunler: {1}),
     yazIlkAy: 4,

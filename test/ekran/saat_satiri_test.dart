@@ -37,7 +37,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Şu an açık · kapanış 17:00'), findsOneWidget);
-    expect(find.textContaining('muze.gov.tr'), findsOneWidget);
+    expect(find.textContaining('turkishmuseums.com'), findsWidgets);
     expect(
       find.textContaining('Henüz doğrulanmadı: açılış saatleri'),
       findsNothing,
