@@ -141,6 +141,15 @@ void main() {
     expect(s.first.zaman, DateTime(2027, 7, 20, 13));
     expect(s.first.hissedilen, 38.4);
     expect(s.first.uv, 8.5);
+    // Sıcaklığı boş gelen saat 0 derece sayılmaz.
+    final t = openMeteoCoz({
+      'hourly': {
+        'time': ['2027-07-20T13:00'],
+        'temperature_2m': [null],
+        'apparent_temperature': [30.0],
+      },
+    })!;
+    expect(t, isEmpty);
   });
 
   test('anlık durum: yürüyüş, bisiklet ve keşif', () {

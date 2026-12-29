@@ -433,8 +433,13 @@ List<HavaSaati>? openMeteoCoz(Map<String, dynamic> j) {
   for (var i = 0; i < zaman.length; i++) {
     final t = DateTime.tryParse('${zaman[i]}');
     if (t == null) continue;
-    final l = s['apparent_temperature'];
-    if (l is! List || i >= l.length || l[i] == null) continue;
+    // Sıcaklığı boş gelen saat 0 derece sayılmaz, atlanır.
+    bool bos(String ad) {
+      final l = s[ad];
+      return l is! List || i >= l.length || l[i] == null;
+    }
+
+    if (bos('apparent_temperature') || bos('temperature_2m')) continue;
     sonuc.add(
       HavaSaati(
         zaman: t,

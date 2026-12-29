@@ -1688,8 +1688,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// gezerken hava zorlaşınca yakındaki serin ya da sıcak yerleri gösterir.
   Future<void> _havaKontrol() async {
     final servis = widget.havaServisi;
-    // Elle seçilen nokta ya da şehir varsa oranın havası gösterilir.
-    final yer = _merkez;
+    // Elle seçilen nokta ya da uzaktan bakılan şehir varsa oranın havası
+    // gösterilir; konum yokken de şehrin havası gelir.
+    final yer = _uzaktan ? _bolge.merkez : _merkez;
     if (servis == null || yer == null || !mounted) return;
     final simdi = _simdi();
     final eski =
@@ -2627,6 +2628,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _seciliId = null;
     });
     _tasi(b.merkez, b.yakinlik);
+    unawaited(_havaKontrol());
   }
 
   /// Kategori seçimi: dokununca seçilir ve sayfa kapanır.
