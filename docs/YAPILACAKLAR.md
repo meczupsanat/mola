@@ -3,6 +3,9 @@
 Tek liste. Her yeni sohbet buradan devam eder; bir iş bitince ✓, başlayınca ✱ olur.
 Son güncelleme: 30 Aralık 2026.
 
+30 Aralık incelemesinin bulguları, çözümleri ve açık işleri:
+[INCELEME_30_ARALIK.md](INCELEME_30_ARALIK.md). Gemini ya da Claude, önce onu oku.
+
 ## Kalan işler, sıralı (24 Aralık kontrolü)
 
 Bütün listeler (19 Aralık listesi, 22 Aralık listesi, bu dosya, kanal notları)

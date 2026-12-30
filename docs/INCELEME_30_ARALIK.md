@@ -1,0 +1,192 @@
+# 30 Aralık 2026 incelemesi: bulgular ve yapılanlar
+
+Bu dosya, depoda çalışmaya devam edecek herkes (Gemini, Claude) için yazıldı.
+Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi.
+İnceleme Claude tarafından yapıldı, düzeltmeler Müslüm'ün tek tek onayıyla
+`main` dalına gönderildi.
+
+- **Karşılaştırılan:** `ee4dce0` (önceki son sürüm) ile `6774261` (30 Aralık 13.03).
+- **Bugünkü durum:** `fca6460` ve sonrası.
+- **İncelenen sürümde sonuç:** `flutter analyze` temiz, 627 testin hepsi geçti, eski
+  testler silinmemiş ya da gevşetilmemiş, geçmişte sızmış anahtar bulunmadı.
+
+## Başlamadan önce
+
+1. `git pull` yap; aşağıdaki işler senin son gördüğün sürümden sonra yapıldı.
+2. Aşağıdaki "Müslüm'ün kararları" bölümünü geri alma; değişecekse önce ona sor.
+3. Bir işe aynı anda yalnız bir kişi baksın; aynı dosyalar çakışır.
+4. `flutter analyze` ve `flutter test` temiz olmadan gönderme.
+5. `supabase/` klasörü `main`'e girince canlı sunucuya, `site/` klasörü girince
+   herkese açık web sayfasına kendiliğinden kurulur. İş düzeni gereği bunlarda da önce
+   Müslüm'ün onayı alınır.
+
+## Yapılan düzeltmeler
+
+### 1. Alerjisi olana eksik bilgi (`ee328f3`)
+
+- **Bulgu:** Süt alerjisi seçen birine Dondurmacı Halil için "Cezerye genelde sana
+  uyar" deniyordu; dükkânın asıl ürünü olan dondurma listede yoktu. Kervan Humus'ta
+  süt seçene ve vegana "Humus genelde sana uyar" çıkıyordu; oysa kendi metnimiz
+  humusun tereyağlı ve pastırmalı olduğunu söylüyor.
+- **Çözüm:** `lib/veri/yemekler.dart` içine `dondurma` (genelde süt; gluten, kuruyemiş,
+  yumurta olabilir) ve `tereyagli-humus` (genelde susam ve süt; et olabilir) eklendi,
+  iki yere bağlandı.
+- **Kural:** Bir yerin metninde geçen her yemek `yemekler.dart` içinde de olur.
+- **Test:** `test/servis/alerjen_test.dart`.
+
+### 2. Tehlikeli yerler gezi yeri gibi duruyordu (`ee328f3`)
+
+- **Bulgu:** Peynirlikönü (1.429 m, Türkiye'nin bilinen en derin mağarası) ve
+  Çukurpınar mağaraları uyarısız doğa pini olarak çıkıyordu. Buralara yalnız donanımlı
+  mağaracılar girebilir; Peynirlikönü'nde 2001'de bir mağaracı öldü. Adamkayalar'ın
+  tehlikeli inişi de yazmıyordu.
+- **Çözüm:** İki mağara haritadan çıkarıldı. Adamkayalar'a "Kabartmalara dik ve
+  tehlikeli bir kaya inişiyle ulaşılıyor. Tek başına gitme." notu üç dilde eklendi.
+  `Mekan.notYazisi` artık Arapçası yazılmış notu Arapça gösteriyor.
+- **Kural:** Uzmanlık ya da donanım isteyen yer gezi yeri olarak eklenmez. İki mağarayı
+  geri ekleme.
+- **Test:** `test/veri/tehlikeli_yerler_test.dart`.
+
+### 3. Mersin müze saatleri ve ücretleri (`8db4d11`)
+
+- **Bulgu:** Yeni eklenen saatlerden Bakanlığın müze sitesinde (turkishmuseums.com)
+  karşılığı bulunanların hiçbiri tam tutmuyordu. Yaz saatleri hiç girilmemişti; uygulama
+  yazın açık müzeye "kapalı" diyecekti. Yetişkin ücretleri eksikti. Belediye kafelerinin
+  saat kaynağı "Denizkızı" yazılmıştı, ama incelenen Denizkızı sayfalarında saat yok.
+- **Çözüm:** `lib/veri/calisma_saatleri.dart`, kaynak turkishmuseums.com, 30 Aralık 2026:
+
+| Yer | Kış | Yaz | Yaz ayları |
+| --- | --- | --- | --- |
+| Cennet ve Cehennem | 08.15-16.45 | 08.15-20.45 | Mayıs-Eylül |
+| Astım Mağarası | 08.15-16.45 | 08.00-18.45 | Nisan-Eylül |
+| Narlıkuyu Mozaik Müzesi | 08.15-16.45 | 08.15-18.45 | Nisan-Eylül |
+| Silifke Müzesi | 08.15-16.45 | 08.45-17.15 | Nisan-Eylül |
+| Uzuncaburç | 08.15-16.45 | 08.15-18.45 | Nisan-Eylül |
+| Alahan Manastırı | 08.15-16.45 | 08.15-18.45 | Nisan-Eylül |
+| Aya Tekla | 08.15-16.45 | 08.15-18.45 | Nisan-Eylül |
+| Aziz Pavlus Kilisesi | 08.15-17.00 | 08.15-19.00 | Nisan-Eylül |
+| Aziz Pavlus Kuyusu | 08.15-17.00 | 08.15-19.00 | Nisan-Eylül |
+| Tarsus Müzesi | 08.30-17.00 | 08.30-19.00 | Nisan-Eylül |
+| Kızkalesi | 09.00-17.00 | 10.00-19.00 | Nisan-Ekim |
+| Kanlıdivane | 09.00-17.00 | 10.00-19.00 | Nisan-Ekim |
+| Mamure Kalesi | 08.00-17.00 | 09.00-20.00 | Temmuz-Eylül |
+| Anemurium | 08.00-17.00 | 09.00-20.00 | Temmuz-Eylül |
+
+- Mersin Atatürk Evi'nin saati kaldırıldı: muze.gov.tr ile turkishmuseums.com çelişiyor.
+  `veri/yer_guncellemeleri.json` da eski sürümlerde bu saati kapatıyor.
+- Belediye kafelerinin ve Kervan Humus'un saat kaynağı "Google Haritalar" oldu.
+- `lib/veri/ucret_ekleri.dart`: 12 yerde yetişkin 200 TL (yabancı ziyaretçi Cennet ve
+  Cehennem ile Astım'da 12 €, öbürlerinde 3 €). Alahan ve Aya Tekla ücretsiz.
+  Alahan ve Elaiussa Sebaste Müzekart listesinden çıktı.
+- **Kural:** Doğrulanamayan ya da iki resmî kaynağın çeliştiği saat yazılmaz (Müslüm,
+  24 Aralık). Müzelerde yaz ve kış saati birlikte girilir.
+- **Test:** `test/veri/mersin_verisi_test.dart`.
+
+### 4. Mersin konumları, çift kayıt ve fotoğraflar (`8db4d11`)
+
+- **Bulgu:** 10 yerin konumu dakikaya yuvarlanmıştı; yol tarifi kişiyi araziye
+  götürebilirdi (Olba yaklaşık 2,8 km, Üçayaklı 3,4 km kaymıştı). Cemilli Kalesi iki kez vardı.
+  Olba'nın fotoğrafı aslında Uzuncaburç'taki Zeus Tapınağı'ydı. Tarsus Müzesi'nin
+  fotoğrafı eski binayı gösteriyordu. Kırkkaşık Bedesteni'nin özeti ile hikâyesi
+  çelişiyordu. Uzuncaburç'ta tiyatronun kapalı olduğu yazmıyordu.
+- **Çözüm:** 9 konum Kültür Envanteri ve Vici.org ile düzeltildi (Tece, Yanıkhan,
+  Öküzlü, Tapureli, Üçayaklı, Olba, Mezgitkale, Mancınık Kalesi, Hançerkale).
+  `kaleburnu-kalesi` silindi. Fotoğraf Uzuncaburç'a taşındı, Tarsus Müzesi'ninki
+  kaldırıldı. Kırkkaşık metni "Ulu Cami'ye gelir sağlamak için" oldu. Uzuncaburç'a not
+  eklendi. Mersin'de şimdi 179 yer var.
+- **Kural:** `36.583333` gibi dakikaya yuvarlanmış konum ikinci bir kaynakla
+  denetlenmeden girilmez.
+
+### 5. Şehir sınırları komşu illere taşıyordu (`aa54b30`, `e160b46`)
+
+- **Bulgu:** Mersin 145 km'lik bir çemberdi; Adana, Karaman, Ereğli, Ermenek, Pozantı ve
+  Dipkarpaz "Mersin" sayılıyordu. Aynı sorun Gaziantep'te (Kilis, Birecik, Halfeti) ve
+  İstanbul'da (Gebze, Yalova) vardı. İslahiye ise Gaziantep'in dışında kalıyordu.
+- **Çözüm:** Üç şehir de gerçek il sınırını kullanıyor: `lib/veri/sehir_sinirlari.dart`
+  (Natural Earth, kamu malı) ve `PilotBolge.sinir` / `sinirPayiMetre`. `kapsamMetre`
+  yalnız kaba elemedir. İstanbul'un üçüncü halkası (Adalar ve Tuzla kıyısı) elle çizildi,
+  çünkü kaynakta yok.
+- **Kural:** Yeni bir şehir (ör. Antalya) eklenince sınırı da çokgen olarak eklenir.
+- **Test:** `test/model/pilot_bolge_test.dart`.
+
+### 6. Akış bağlantı yokken "paylaşım yok" diyordu (`e160b46`)
+
+- **Bulgu:** `nabiz_tumu.dart` bütün sunucu hatalarını yutup boş liste gösteriyordu.
+  "En yeni" yalnız anlık notları sıralıyor, öbür kartlar araya karışıyordu.
+- **Çözüm:** Ortak `YuklenemediSatiri` (bilesenler.dart) "yüklenemedi, yeniden dene"
+  diyor; bir tür gelmezse gelenler duruyor. Anlatım, Foto ve Ses sekmelerinde de aynı.
+  En yeni, Yakınımda ve En faydalı bütün kartlara uygulanıyor.
+- **Kural:** `catchError` ile boş liste dönüp "yok" yazma; hatayı kullanıcıya söyle.
+- **Test:** `test/ekran/akis_test.dart`.
+
+### 7. Gizlilik metni uygulamanın yaptığını tam anlatmıyordu (`fca6460`)
+
+- **Bulgu:** Mapbox'a bisiklet, scooter ve yedek yürüyüş tarifinde rotanın iki ucunun,
+  aramada da konumun gittiği yazmıyordu. "Standart sözleşme hükümleri" deniyordu ama
+  böyle bir sözleşme kaydı yok. Süresi dolan notlar, uğrama kayıtları ve yol tarifi
+  sayaçları ancak biri yeni kayıt yazınca siliniyordu. Veri silme sayfası, uygulaması
+  olmayan kişiden yalnız uygulamada görünen numarayı istiyordu.
+- **Çözüm:** Metin üç dilde düzeltildi (`lib/ekran/kvkk.dart`), `site/gizlilik/index.html`
+  aynı metni taşıyor. Adres aramasında konum yaklaşık 1 km'ye yuvarlanıyor
+  (`yol_servisi.dart`). Sunucuda `gunluk_temizlik` işi (pg_cron, her gün 04.17) notları
+  3 günden, öbür iki kaydı 7 günden sonra siliyor; canlı sunucuya kuruldu.
+- **Kural:** Bir veri akışı değişirse önce `kvkk.dart`, sonra aynı metinle web sayfası
+  değişir; test ikisini karşılaştırır.
+- **Test:** `test/veri/gizlilik_sayfasi_test.dart`.
+
+## Müslüm'ün kararları (30 Aralık)
+
+- **Mersin:** "Bütün il kalsın."
+- **Şarj noktaları:** "Şimdiki hali kalsın." Uzaktan bakınca görünmemeleri ve çerçeveli
+  rozet bilerek böyle; geri çevirme. (İncelemede, bir kültür kategorisi seçiliyken yoldaki
+  tuvalet ve bankların da gizlendiği görülmüştü; o davranışa da dokunulmadı.)
+- **İş düzeni:** İşler tek tek yapılır, her işe başlamadan önce onayı alınır. Veri
+  eksikleri (saat, ücret, hikâye) için onay beklenmez. Süreç bitmeden APK kurulması
+  önerilmez.
+
+## İyi olan, korunması gerekenler
+
+- Fotoğraf, ses ve şarkı erişim kuralları gerçekten düzelmiş. Eski kurallarda yüklenen
+  dosyalar hiç görünemiyordu; ikisi de yerel bir veritabanında çalıştırılıp karşılaştırıldı.
+- "Verilerimi sil" eksiksiz çalışıyor; başkasının onaysız fotoğrafı görünmüyor.
+- Aynı günkü yürüyüşün puanı artık sayılıyor.
+- 112 ve KADES kartı menünün en üstünde ve büyük yazıda okunuyor.
+- Yer penceresi ilk bakışta adı gösteriyor. Arapça yönler ve gündüz görünümü düzelmiş.
+- Yanlış eşleşen 15 fotoğraf kaldırılmış.
+- Mersin'deki 10 yeme içme yerinin hepsi gerçek.
+- Play Store paketi, imza anahtarı eklendiğinde kendiliğinden üretilecek şekilde kurulmuş.
+
+## Açık kalan işler
+
+- ○ **Büyük yazı ve küçük telefon:** "Beni oraya götür" düğmesinin yazısı kayboluyor,
+  yalnız simge kalıyor.
+- ○ **Fotoğraf sahibinin adı** açık renkli fotoğraflarda okunmuyor.
+- ○ **Kötüye kullanıma karşı koruma:** Şikâyet ve yönetici girişi sınırları yayından önce
+  gözden geçirilmeli. Depo herkese açık olduğu için ayrıntı buraya yazılmadı; Müslüm'e sor.
+- ○ **Akış'ta paylaşma anı:** `sehir_yuruyusleri` ve `sehir_yerel_yerleri` bunu
+  döndürmüyor; bu kartlar "En yeni"de sona diziliyor.
+- ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
+- ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.
+- ○ **Mersin'in geri kalanı:** Eklenen yaklaşık 100 yerde yalnız konum biçimi, çift kayıt
+  ve fotoğraf adı denetlendi. Hikâyeler tek tek doğrulanmadı.
+- ○ **Fotoğraflar:** Dosya adı, sahibi ve lisansı uygulamada yazdığı haliyle denetlendi;
+  görüntüler açılıp Wikimedia sayfasıyla karşılaştırılmadı.
+- ○ **Arapça metinler** Arapça bilen birine okutulmalı.
+- ○ **Hukukçu:** Yurt dışına aktarımın dayanağı ve bütün gizlilik metni.
+- ○ **Kullanılmayan misafir hesaplar** hiç silinmiyor (metin de böyle söylüyor); süre
+  konup konmayacağı Müslüm'ün kararı.
+- ○ **Gerçek telefonda denenecekler:** Mapbox haritası, çevrimdışı indirme, GPS, adım
+  sayma, arka plan bildirimleri, kilit ekranında dinleme, ses, kamera, pil.
+
+## Müslüm'ün cevabını bekleyen sorular
+
+Bunlar hata değil; önceki kararlarından farklı olduğu için soruluyor.
+
+1. **Açılış şehri:** Pilot Gaziantep'ti, uygulama İstanbul'la açılıyor. Bilerek mi?
+2. **Nabız küresi:** "Hep döner" kararı vardı; şimdi canlı not yoksa duruyor. Hangisi?
+3. **Memoş Tantuni:** Zincirin yalnız ilk yeri alınıyor, ama haritadaki dükkân 1964'teki
+   ilk dükkân değil. Kalsın mı, kural onaylı mı?
+4. **Dördüncü şehir:** Notlarda Antalya onun kararı olarak yazıyor. Doğru mu?
+5. **Hikâyeler:** "Elimizden geldiğince uzun" demişti; yeni Mersin hikâyelerinin çoğu bir
+   iki cümle. Uzatılacak mı?
+6. **Sekme adları:** Şimdi, Şarkı ve Fotoğraf; Akış, Ses ve Foto oldu. Böyle mi kalsın?

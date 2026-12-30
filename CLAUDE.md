@@ -8,3 +8,4 @@
 - Plan ve durum `docs/YOL_HARITASI.md` içinde; iş bitince orayı güncelle.
 - Mekân verisine yalnız kaynağı olan bilgi yazılır; koordinat ve hikâyenin kaynağı `kaynak` alanında durur.
 - Bu depo herkese açık (Public); canlı uygulama gosteriler dalını ve veri/yer_guncellemeleri.json dosyasını okur. Gizli anahtar ve keystore dosyaları asla depoya eklenmez; commit'lerde kişisel e-posta değil GitHub noreply adresi kullanılır.
+- Depoda Claude ve Gemini sırayla çalışır. Son inceleme, düzeltmeler, Müslüm'ün kararları ve açık işler `docs/INCELEME_30_ARALIK.md` içinde; işe başlamadan önce okunur.
