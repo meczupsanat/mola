@@ -5,6 +5,7 @@ import 'package:mola/durum/listelerim.dart';
 import 'package:mola/ekran/nabiz_tumu.dart';
 import 'package:mola/ekran/sehir_fotograflari.dart';
 import 'package:mola/ekran/yerel_anlatimlar.dart';
+import 'package:mola/model/birlikte_yuruyus.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
@@ -98,13 +99,17 @@ void main() {
     expect(find.text(hataYazi), findsNothing);
   });
 
-  testWidgets('sıralama bütün kartlara uygulanır', (t) async {
+  /// Her türden bir iki kart. [paylasmaAni] kapalıyken sunucunun eski sürümü
+  /// gibi yürüyüş ve yerel anlatım ne zaman paylaşıldığını söylemez.
+  final foto = dosya(const Duration(hours: 1), 'jpg');
+  SahteSupabase doluSunucu({required bool paylasmaAni}) {
+    String once(Duration d) =>
+        DateTime.now().toUtc().subtract(d).toIso8601String();
     final s = SahteSupabase();
     s.notlar.addAll([
       not(1, const Duration(hours: 5), tesekkur: 2),
       not(2, const Duration(minutes: 5)),
     ]);
-    final foto = dosya(const Duration(hours: 1), 'jpg');
     s.fotograflar.add({'yol': foto, 'mekan_id': kale.id});
     s.rotalar.add({
       'id': 'r1',
@@ -112,10 +117,7 @@ void main() {
       'ad': 'Rota',
       'duraklar': [bedesten.id, 'bakircilar-carsisi', kale.id],
       'oy': 7,
-      'zaman': DateTime.now()
-          .toUtc()
-          .subtract(const Duration(days: 9))
-          .toIso8601String(),
+      'zaman': once(const Duration(days: 9)),
     });
     s.sarkilar.add({
       'id': 3,
@@ -128,40 +130,112 @@ void main() {
       'sehir': 'gaziantep',
       'mekan_id': bedesten.id,
       'mekan_adi': bedesten.ad,
-      'zaman': DateTime.now()
-          .toUtc()
-          .add(const Duration(hours: 3))
-          .toIso8601String(),
+      // Buluşma ileri bir tarihte; sıralama buna bakmaz.
+      'zaman': once(const Duration(days: -20)),
       'katilimci': 1,
+      if (paylasmaAni) 'olusturma': once(const Duration(hours: 3)),
     });
-    await kur(t, akis(s));
+    s.yereller.addAll([
+      for (final (id, gun) in [(5, 1), (6, 30)])
+        {
+          'id': id,
+          'ad': 'Yerel $id',
+          'anlatim': 'Yirmi harften uzun bir anlatım.',
+          'enlem': bedesten.konum.latitude,
+          'boylam': bedesten.konum.longitude,
+          'durum': 'onaylandi',
+          'dogrulama': 3,
+          if (paylasmaAni) 'olusturma': once(Duration(days: gun)),
+        },
+    ]);
+    return s;
+  }
 
-    List<String> sira() {
-      final anahtarlar = {
-        'tumu-anlatim-1': 'not1',
-        'tumu-anlatim-2': 'not2',
-        'tumu-foto-$foto': 'foto',
-        'tumu-rota-r1': 'rota',
-        'tumu-ses-3': 'ses',
-        'tumu-yuruyus-4': 'yuruyus',
-      };
-      final yer = {
-        for (final e in anahtarlar.entries)
-          e.value: t.getTopLeft(find.byKey(ValueKey(e.key))).dy,
-      };
-      return yer.keys.toList()..sort((a, b) => yer[a]!.compareTo(yer[b]!));
-    }
+  List<String> sira(WidgetTester t) {
+    final anahtarlar = {
+      'tumu-anlatim-1': 'not1',
+      'tumu-anlatim-2': 'not2',
+      'tumu-foto-$foto': 'foto',
+      'tumu-rota-r1': 'rota',
+      'tumu-ses-3': 'ses',
+      'tumu-yuruyus-4': 'yuruyus',
+      'tumu-yerel-5': 'yerel5',
+      'tumu-yerel-6': 'yerel6',
+    };
+    final yer = {
+      for (final e in anahtarlar.entries)
+        e.value: t.getTopLeft(find.byKey(ValueKey(e.key))).dy,
+    };
+    return yer.keys.toList()..sort((a, b) => yer[a]!.compareTo(yer[b]!));
+  }
 
-    expect(sira(), ['not2', 'foto', 'not1', 'ses', 'rota', 'yuruyus']);
+  testWidgets('sıralama bütün kartlara uygulanır', (t) async {
+    await kur(t, akis(doluSunucu(paylasmaAni: true)));
+    expect(sira(t), [
+      'not2',
+      'foto',
+      'yuruyus',
+      'not1',
+      'yerel5',
+      'ses',
+      'rota',
+      'yerel6',
+    ]);
 
     await t.tap(find.byKey(const ValueKey('anlik-sirala-faydali')));
     await t.pumpAndSettle();
-    expect(sira(), ['rota', 'ses', 'not1', 'yuruyus', 'not2', 'foto']);
+    expect(sira(t), [
+      'rota',
+      'ses',
+      'yerel5',
+      'yerel6',
+      'not1',
+      'yuruyus',
+      'not2',
+      'foto',
+    ]);
 
     await t.tap(find.byKey(const ValueKey('anlik-sirala-yakin')));
     await t.pumpAndSettle();
-    // Kalede duran biri: fotoğraf ve rota kalede, şarkının yeri yok.
-    expect(sira(), ['foto', 'rota', 'not2', 'not1', 'yuruyus', 'ses']);
+    // Kalede duran biri: fotoğraf ve rota kalede, şarkının yeri yok. Aynı
+    // uzaklıktakiler kendi içinde yeniden eskiye dizilir.
+    expect(sira(t), [
+      'foto',
+      'rota',
+      'not2',
+      'yuruyus',
+      'not1',
+      'yerel5',
+      'yerel6',
+      'ses',
+    ]);
+  });
+
+  testWidgets('paylaşma anını bilmeyen eski sunucuyla da çalışır', (t) async {
+    await kur(t, akis(doluSunucu(paylasmaAni: false)));
+    expect(sira(t), [
+      'not2',
+      'foto',
+      'not1',
+      'ses',
+      'rota',
+      'yuruyus',
+      'yerel5',
+      'yerel6',
+    ]);
+    expect(find.text('Bazı paylaşımlar yüklenemedi.'), findsNothing);
+  });
+
+  test('yürüyüşe katılınca paylaşma anı kaybolmaz', () {
+    final y = BirlikteYuruyus.jsondan(const {
+      'id': 1,
+      'mekan_id': 'a',
+      'mekan_adi': 'A',
+      'zaman': '2027-01-05T10:00:00+00:00',
+      'olusturma': '2026-12-30T09:00:00+00:00',
+    });
+    expect(y.olusturma!.toUtc(), DateTime.utc(2026, 12, 30, 9));
+    expect(y.katilimDegistir().olusturma, y.olusturma);
   });
 
   testWidgets('Foto ve Anlatım sekmeleri de "yok" yerine hata der', (t) async {

@@ -105,6 +105,7 @@ class SahteSupabase {
               .map((x) => x['ad'])
               .firstOrNull,
           'zaman': g['p_zaman'],
+          'olusturma': DateTime.now().toUtc().toIso8601String(),
           'not': g['p_not'] ?? '',
           'katilimci': 1,
           'katildim': true,

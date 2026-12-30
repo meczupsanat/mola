@@ -13,6 +13,7 @@ class YerelYer {
     this.dogruladim = false,
     this.sehir,
     this.sikayet = 0,
+    this.olusturma,
   });
 
   factory YerelYer.jsondan(Map<String, dynamic> j) => YerelYer(
@@ -29,6 +30,7 @@ class YerelYer {
     dogruladim: j['dogruladim'] == true,
     sehir: j['sehir'] as String?,
     sikayet: (j['sikayet'] as num?)?.toInt() ?? 0,
+    olusturma: DateTime.tryParse('${j['olusturma']}')?.toLocal(),
   );
 
   /// Yöneticiye gitmeden önce gereken "Burayı biliyorum" sayısı.
@@ -44,6 +46,9 @@ class YerelYer {
   final bool dogruladim;
   final String? sehir;
   final int sikayet;
+
+  /// Paylaşıldığı an; eski sunucu göndermiyorsa null.
+  final DateTime? olusturma;
 
   bool get onaylandi => durum == 'onaylandi';
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../durum/test_notlari.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -177,6 +179,36 @@ class MekanPaneli extends StatelessWidget {
   final DraggableScrollableController? boy;
   final TestNotlari? testNotlari;
 
+  bool get _tamBoy => boy != null && boy!.isAttached && boy!.size > 0.9;
+
+  /// Fotoğrafın üstündeki yazı sol üstte, kapatma düğmesinin yanında durur.
+  /// Pencere tam ekranken orada "Haritada gör" de olduğu için o düğmenin
+  /// altına iner; alttaki rozete ve kalbe değmesin diye orada büyümez.
+  Widget _solUstYazi(Widget yazi) {
+    Widget yer(BuildContext context, {required bool asagida}) {
+      final satir = MediaQuery.textScalerOf(context).scale(12) * 1.5;
+      return PositionedDirectional(
+        top: asagida ? 8 + 14 + math.max(18, satir) + 5 : 6,
+        start: 8,
+        end: asagida ? 8 : 56,
+        child: Align(
+          alignment: AlignmentDirectional.topStart,
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: asagida ? 1 : double.infinity,
+            child: yazi,
+          ),
+        ),
+      );
+    }
+
+    final b = boy;
+    if (b == null) return Builder(builder: (c) => yer(c, asagida: false));
+    return ListenableBuilder(
+      listenable: b,
+      builder: (c, _) => yer(c, asagida: _tamBoy),
+    );
+  }
+
   void _haritadaGor() {
     final b = boy;
     if (b == null || !b.isAttached) return;
@@ -231,18 +263,18 @@ class MekanPaneli extends StatelessWidget {
                               final sunucu? => AyinKapagi(
                                 mekanId: mekan.id,
                                 sunucu: sunucu,
-                                rozetUstte: true,
+                                yaziYeri: _solUstYazi,
                                 yedek: MekanFotografKutusu(
                                   mekan: mekan,
                                   dolgu: true,
-                                  kunyeUstte: true,
+                                  yaziYeri: _solUstYazi,
                                   yedek: _DesenliZemin(renk: renk),
                                 ),
                               ),
                               null => MekanFotografKutusu(
                                 mekan: mekan,
                                 dolgu: true,
-                                kunyeUstte: true,
+                                yaziYeri: _solUstYazi,
                                 yedek: _DesenliZemin(renk: renk),
                               ),
                             },
@@ -298,8 +330,7 @@ class MekanPaneli extends StatelessWidget {
                                   if (boy case final b?)
                                     ListenableBuilder(
                                       listenable: b,
-                                      builder: (_, _) =>
-                                          b.isAttached && b.size > 0.9
+                                      builder: (_, _) => _tamBoy
                                           ? Padding(
                                               padding: EdgeInsets.zero,
                                               child: _FotoDugmesi(

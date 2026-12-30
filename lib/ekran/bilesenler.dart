@@ -677,6 +677,60 @@ MekanFotografi? get onizlemeYerFotografi =>
     MekanFotografKutusu.onizlemeFotografi;
 ImageProvider? get onizlemeYerResmi => MekanFotografKutusu.onizlemeResmi;
 
+/// Fotoğrafın üstüne yazılan kısa yazı: sahibinin adı ve lisansı, "Şimdi",
+/// "Ayın kapağı". Fotoğraf ne kadar açık renkli olursa olsun okunsun diye
+/// koyu bir şeridin üstünde durur; gece ve gündüz görünümünde aynıdır.
+class FotografYazisi extends StatelessWidget {
+  const FotografYazisi(this.yazi, {super.key, this.boyut = 12, this.kalinlik})
+    : satir = 1,
+      yon = null;
+
+  /// Fotoğrafı çekenin adı, lisansı ve kaynağı. Dar ekranda ve büyük yazıda
+  /// alt satıra iner; Latin harfli olduğu için Arapçada da soldan yazılır.
+  const FotografYazisi.kunye(this.yazi, {super.key})
+    : boyut = 10.5,
+      kalinlik = null,
+      satir = 3,
+      yon = TextDirection.ltr;
+
+  /// Şerit bembeyaz fotoğrafta bile yazıyla en az 7:1 karşıtlık bırakır.
+  static const Color serit = Color(0xB3000000);
+  static const Color yaziRengi = Color(0xFFFFFFFF);
+
+  final String yazi;
+  final double boyut;
+  final FontWeight? kalinlik;
+  final int satir;
+  final TextDirection? yon;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: serit,
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      child: Text(
+        yazi,
+        maxLines: satir,
+        overflow: TextOverflow.ellipsis,
+        textDirection: yon,
+        style: TextStyle(
+          fontSize: boyut,
+          height: 1.25,
+          fontWeight: kalinlik,
+          color: yaziRengi,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Fotoğrafın üstündeki yazıyı Stack içinde yerine koyar; sayfanın
+/// düğmeleriyle ve başlığıyla çakışmayacak köşeyi o sayfa seçer.
+typedef FotografYazisiYeri = Widget Function(Widget yazi);
+
 /// Tarihî ve kültürel bir yerin Wikimedia fotoğrafı, altında yazarı ve
 /// lisansıyla. Fotoğraf yoksa ya da yüklenemezse [yedek] görünür.
 class MekanFotografKutusu extends StatelessWidget {
@@ -686,19 +740,22 @@ class MekanFotografKutusu extends StatelessWidget {
     this.yedek = const SizedBox.shrink(),
     this.dolgu = false,
     this.yukseklik = 170,
-    this.kunyeUstte = false,
-    this.kunyeSagUst = false,
+    this.yaziYeri = altSagYazi,
     this.karanlikGolge = false,
   });
 
   final Mekan mekan;
   final Widget yedek;
 
-  /// Fotoğrafın kaynağı üstte yazar; alt kısım başka yazıya kalır.
-  final bool kunyeUstte;
+  /// Fotoğrafı çekenin adının duracağı yer.
+  final FotografYazisiYeri yaziYeri;
 
-  /// Fotoğrafın kaynağı sağ üstte yazar (geri okuyla ve alt başlıkla çakışmasın).
-  final bool kunyeSagUst;
+  static Widget altSagYazi(Widget yazi) => PositionedDirectional(
+    start: 8,
+    end: 8,
+    bottom: 6,
+    child: Align(alignment: AlignmentDirectional.bottomEnd, child: yazi),
+  );
 
   /// Alt karartma geçişi gündüz modunda da koyu lacivert kalır (açık yazı için).
   final bool karanlikGolge;
@@ -750,43 +807,6 @@ class MekanFotografKutusu extends StatelessWidget {
           ),
           errorBuilder: (_, _, _) => yedek,
         );
-        // Üstte durduğunda (yer penceresi) sağ üstteki düğmelerin altına
-        // girmesin: sola yaslanır, sağda düğme kadar boşluk kalır.
-        // kunyeSagUst ise sol üstteki geri okunun uzağında, sağ üstte durur.
-        final kunye = kunyeSagUst
-            ? PositionedDirectional(
-                top: MediaQuery.paddingOf(context).top + 10,
-                start: 56,
-                end: 12,
-                child: Text(
-                  foto.kunye,
-                  textAlign: TextAlign.end,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 9.5,
-                    color: Color(0xCCFFFFFF),
-                    shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
-                  ),
-                ),
-              )
-            : PositionedDirectional(
-                end: kunyeUstte ? 56 : 8,
-                bottom: kunyeUstte ? null : 6,
-                top: kunyeUstte ? 6 : null,
-                start: 8,
-                child: Text(
-                  foto.kunye,
-                  textAlign: kunyeUstte ? TextAlign.start : TextAlign.end,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 9.5,
-                    color: Color(0xCCFFFFFF),
-                    shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
-                  ),
-                ),
-              );
         final golge = Positioned.fill(
           child: IgnorePointer(
             child: DecoratedBox(
@@ -811,7 +831,7 @@ class MekanFotografKutusu extends StatelessWidget {
             if (dolgu) Positioned.fill(child: yedek),
             resim,
             golge,
-            kunye,
+            yaziYeri(FotografYazisi.kunye(foto.kunye)),
           ],
         );
         if (dolgu) return icerik;

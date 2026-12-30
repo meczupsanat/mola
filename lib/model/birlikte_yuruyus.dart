@@ -11,6 +11,7 @@ class BirlikteYuruyus {
     this.katilimci = 0,
     this.katildim = false,
     this.benim = false,
+    this.olusturma,
   });
 
   factory BirlikteYuruyus.jsondan(Map<String, dynamic> j) => BirlikteYuruyus(
@@ -24,11 +25,14 @@ class BirlikteYuruyus {
     katilimci: (j['katilimci'] as num?)?.toInt() ?? 0,
     katildim: j['katildim'] == true,
     benim: j['benim'] == true,
+    olusturma: DateTime.tryParse('${j['olusturma']}')?.toLocal(),
   );
 
   final int id;
   final String mekanId;
   final String mekanAdi;
+
+  /// Buluşma saati.
   final DateTime zaman;
   final String? rota;
   final String? rotaAdi;
@@ -36,6 +40,9 @@ class BirlikteYuruyus {
   final int katilimci;
   final bool katildim;
   final bool benim;
+
+  /// Paylaşıldığı an; eski sunucu göndermiyorsa null.
+  final DateTime? olusturma;
 
   BirlikteYuruyus katilimDegistir() => BirlikteYuruyus(
     id: id,
@@ -48,5 +55,6 @@ class BirlikteYuruyus {
     katilimci: katilimci + (katildim ? -1 : 1),
     katildim: !katildim,
     benim: benim,
+    olusturma: olusturma,
   );
 }

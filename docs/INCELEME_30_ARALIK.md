@@ -181,6 +181,31 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - **Test:** `test/ekran/sikayet_onay_test.dart`, `test/durum/geri_bildirim_gonderici_test.dart`.
   Sunucu kuralları yerel bir Postgres'te denendi.
 
+### 10. Fotoğrafın üstündeki yazılar okunmuyordu
+
+- **Bulgu:** Fotoğrafı çekenin adı beyaz ve gölgeli yazılıyordu; açık renkli fotoğrafta,
+  gündüz görünümünde de çoğu fotoğrafta kayboluyordu. "O zaman / Şimdi" yazıları da öyleydi.
+  Yer penceresi tam ekrana açılınca ad "Haritada gör" düğmesinin altında kalıyordu. "Ayın
+  kapağı" rozeti dinleme sayfasında geri okunun altına giriyor, kapak fotoğrafı yüklenmezse
+  yedek fotoğrafın sahibiyle üst üste biniyordu.
+- **Çözüm:** `FotografYazisi` (bilesenler.dart) yazıyı koyu bir şeridin üstüne koyar; bembeyaz
+  fotoğrafta bile en az 7:1 karşıtlık kalır, gece ve gündüz aynıdır. Uzun ad en çok üç satıra
+  iner. Yazının köşesini `yaziYeri` ile sayfanın kendisi seçer.
+- **Kural:** Fotoğrafın üstüne yazı konacaksa `FotografYazisi` kullanılır. 29 Aralık'taki
+  yalnız gölgeli künyeye geri dönülmez.
+- **Test:** `test/ekran/fotograf_yazisi_test.dart`.
+
+### 11. "En yeni"de yürüyüş ve yerel anlatım sona diziliyordu (`20261230190000_akis_paylasma_ani.sql`)
+
+- **Bulgu:** `sehir_yuruyusleri` ve `sehir_yerel_yerleri` kartın ne zaman paylaşıldığını
+  döndürmüyordu.
+- **Çözüm:** İkisi de artık `olusturma` alanını döndürüyor, Akış buna göre sıralıyor. Yürüyüşün
+  `zaman` alanı buluşma saatidir, sıralamada kullanılmaz. Kimin neyi gördüğü ve izinler
+  değişmedi. Eski uygulama yeni sunucuyla, yeni uygulama eski sunucuyla çalışır.
+- **Kural:** Bu iki işlev yeniden yazılacaksa bu dosyadaki son hâlinden başlanır.
+- **Test:** `test/ekran/akis_test.dart`. Sunucu tarafı yerel bir Postgres'te eski hâliyle
+  karşılaştırıldı.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
@@ -218,15 +243,16 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 
 - ○ **Büyük yazı ve küçük telefon:** "Beni oraya götür" düğmesinin yazısı kayboluyor,
   yalnız simge kalıyor.
-- ○ **Fotoğraf sahibinin adı** açık renkli fotoğraflarda okunmuyor.
+- ✓ **Fotoğraf sahibinin adı:** Yapıldı, yukarıda 10. madde.
 - ✓ **Kötüye kullanıma karşı koruma:** Yapıldı, yukarıda 9. madde. Yayına çıkarken
   "Yayın koruması" açılacak (`YAYINLAMA.md`).
 - ○ **Toplu hesap açmaya karşı CAPTCHA:** Yeni bir hizmet hesabı ve gizlilik metninde
   değişiklik ister; Müslüm'ün kararı.
 - ○ **Gerçek ödül:** Puanın bir bölümünü telefon bildirir. İşletmede karşılığı olan ödül
   açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
-- ○ **Akış'ta paylaşma anı:** `sehir_yuruyusleri` ve `sehir_yerel_yerleri` bunu
-  döndürmüyor; bu kartlar "En yeni"de sona diziliyor.
+- ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
+- ○ **Geri oku:** Dinleme sayfasında ve yer sayfasında fotoğrafın üstündeki geri oku, açık renkli
+  fotoğrafta zor seçiliyor. Fotoğraf yazıları düzeltilirken görüldü, dokunulmadı.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.
 - ○ **Mersin'in geri kalanı:** Eklenen yaklaşık 100 yerde yalnız konum biçimi, çift kayıt

@@ -142,6 +142,15 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
     return '$dk:$sn';
   }
 
+  /// Fotoğrafın üstündeki yazı geri okunun, durum çubuğunun ve alttaki
+  /// başlığın uzağında, sağ üstte durur.
+  Widget _sagUstYazi(Widget yazi) => PositionedDirectional(
+    top: MediaQuery.paddingOf(context).top + 10,
+    start: 56,
+    end: 12,
+    child: Align(alignment: AlignmentDirectional.topEnd, child: yazi),
+  );
+
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
@@ -182,12 +191,11 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                           final sunucu? => AyinKapagi(
                             mekanId: widget.mekan.id,
                             sunucu: sunucu,
-                            rozetUstte: true,
+                            yaziYeri: _sagUstYazi,
                             yedek: MekanFotografKutusu(
                               mekan: widget.mekan,
                               dolgu: true,
-                              kunyeUstte: true,
-                              kunyeSagUst: true,
+                              yaziYeri: _sagUstYazi,
                               karanlikGolge: true,
                               yedek: TurKahramani(tur: widget.mekan.tur),
                             ),
@@ -195,8 +203,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                           null => MekanFotografKutusu(
                             mekan: widget.mekan,
                             dolgu: true,
-                            kunyeUstte: true,
-                            kunyeSagUst: true,
+                            yaziYeri: _sagUstYazi,
                             karanlikGolge: true,
                             yedek: TurKahramani(tur: widget.mekan.tur),
                           ),

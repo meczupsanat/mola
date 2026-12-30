@@ -281,19 +281,19 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           uzaklik: yereUzaklik(f.$2),
           fayda: 0,
         ),
-      // Yürüyüş ve yerel anlatımda sunucu paylaşma anını vermiyor (yürüyüşün
-      // zamanı buluşma saatidir); "En yeni"de tarihi bilinenlerden sonra gelir.
+      // Yürüyüşün "zaman"ı buluşma saatidir; sıralama paylaşıldığı ana bakar.
+      // Eski sunucu bu anı vermezse kart tarihi bilinenlerden sonra gelir.
       for (final y in _yuruyusler)
         (
           kart: _yuruyusKarti(y),
-          zaman: null,
+          zaman: y.olusturma,
           uzaklik: yereUzaklik(y.mekanId),
           fayda: y.katilimci,
         ),
       for (final y in _yereller)
         (
           kart: _yerelKarti(y),
-          zaman: null,
+          zaman: y.olusturma,
           uzaklik: uzaklik([y.konum]),
           fayda: y.dogrulama,
         ),

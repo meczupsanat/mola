@@ -134,12 +134,6 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
       fit: BoxFit.cover,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
-    const etiket = TextStyle(
-      fontSize: 11,
-      fontWeight: FontWeight.w600,
-      color: Color(0xFFFFFFFF),
-      shadows: [Shadow(blurRadius: 4, color: Color(0xCC000000))],
-    );
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Column(
       key: const ValueKey('o-zaman-simdi'),
@@ -187,29 +181,28 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
                     PositionedDirectional(
                       start: 8,
                       top: 6,
-                      child: Text(ceviri.oZaman, style: etiket),
+                      child: FotografYazisi(
+                        ceviri.oZaman,
+                        boyut: 11,
+                        kalinlik: FontWeight.w600,
+                      ),
                     ),
                     PositionedDirectional(
                       end: 8,
                       top: 6,
-                      child: Text(ceviri.simdi2, style: etiket),
+                      child: FotografYazisi(
+                        ceviri.simdi2,
+                        boyut: 11,
+                        kalinlik: FontWeight.w600,
+                      ),
                     ),
                     PositionedDirectional(
                       end: 8,
                       bottom: 6,
                       start: 8,
-                      child: Text(
-                        widget.bugun.kunye,
-                        textAlign: TextAlign.end,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 9.5,
-                          color: Color(0xCCFFFFFF),
-                          shadows: [
-                            Shadow(blurRadius: 4, color: Color(0xCC000000)),
-                          ],
-                        ),
+                      child: Align(
+                        alignment: AlignmentDirectional.bottomEnd,
+                        child: FotografYazisi.kunye(widget.bugun.kunye),
                       ),
                     ),
                   ],
