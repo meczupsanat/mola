@@ -70,13 +70,30 @@ Future<bool> geriBildirimAc(
     fotograflar: fotolar,
     fotoIzni: izin,
   );
-  if (context.mounted) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        key: ValueKey('geri-bildirim-tamam'),
-        content: Text(ceviri.tesekkurlerNotunMolaEkibineIletildi),
+  if (!context.mounted) return true;
+  final tesekkur = tur == GeriBildirimTuru.fotograf
+      ? ceviri.fotografIncelenecek
+      : ceviri.tesekkurlerNotunMolaEkibineIletildi;
+  const anahtar = ValueKey('geri-bildirim-tamam');
+  if (ModalRoute.of(context) is PopupRoute) {
+    // Alttan çıkan haber yer penceresinin arkasında kalırdı.
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: anahtar,
+        backgroundColor: MolaRenk.yuzey,
+        content: Text(tesekkur),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(ceviri.tamam),
+          ),
+        ],
       ),
     );
+  } else {
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(key: anahtar, content: Text(tesekkur)));
   }
   return true;
 }
@@ -99,7 +116,11 @@ class _GeriBildirimPenceresi extends StatefulWidget {
 }
 
 class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
-  final _fotolar = FotoSecimi();
+  // Yalnız paylaşılan fotoğraf yayınlanır; hata bildirimine eklenen fotoğrafı
+  // MOLA ekibi görür, yayın izni istenmez.
+  late final _fotolar = FotoSecimi(
+    izinGerek: widget.tur == GeriBildirimTuru.fotograf || widget.eksik,
+  );
   // Uyarı pencerenin içinde yazılır; alttaki çubuk pencerenin arkasında
   // kalıp görünmezdi.
   final _uyari = ValueNotifier<String?>(null);
@@ -115,7 +136,9 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
   Widget build(BuildContext context) {
     final eksik = widget.eksik;
     final tur = widget.tur;
-    final mekan = widget.mekan;
+    final yer = widget.mekan?.ad ?? '';
+    final foto = tur == GeriBildirimTuru.fotograf;
+    final yanlis = tur == GeriBildirimTuru.bilgiYanlis;
     return DenetimliPencere(
       ilkler: const ['', '', ''],
       kur: (ctx, d) {
@@ -133,11 +156,13 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                 Text(
                   eksik
                       ? ceviri.sectiginNoktadakiYerinAdiniYazVe
-                      : dil(
-                          '${mekan?.ad ?? 'Bu yer'} hakkında ne gördün? '
-                              'Yazmak zorunda değilsin.',
-                          'What did you notice about ${mekan?.ad ?? 'this place'}? Writing is optional.',
-                        ),
+                      : switch (tur) {
+                          GeriBildirimTuru.fotograf =>
+                            ceviri.fotografPaylasAciklama(yer),
+                          GeriBildirimTuru.kulturelDegil =>
+                            ceviri.kulturelDegilAciklama(yer),
+                          _ => ceviri.bilgiYanlisAciklama(yer),
+                        },
                   style: TextStyle(color: MolaRenk.metinIkincil),
                 ),
                 const SizedBox(height: 12),
@@ -168,16 +193,19 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                   ),
                   const SizedBox(height: 8),
                 ],
-                TextField(
-                  key: const ValueKey('geri-bildirim-notu'),
-                  controller: notAlani,
-                  minLines: 2,
-                  maxLines: 5,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: InputDecoration(
-                    labelText: ceviri.notunIstegeBagli,
+                if (!foto)
+                  TextField(
+                    key: const ValueKey('geri-bildirim-notu'),
+                    controller: notAlani,
+                    minLines: 2,
+                    maxLines: 5,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: yanlis
+                          ? ceviri.yanlisOlanBilgi
+                          : ceviri.notunIstegeBagli,
+                    ),
                   ),
-                ),
                 const SizedBox(height: 8),
                 BildirimFotograflari(
                   secim: _fotolar,
@@ -212,8 +240,13 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                   return;
                 }
                 if (_fotolar.hazirlaniyor) return;
-                if (tur == GeriBildirimTuru.fotograf &&
+                if (yanlis &&
+                    notAlani.text.trim().isEmpty &&
                     _fotolar.fotolar.isEmpty) {
+                  _uyari.value = ceviri.onceYanlisiYaz;
+                  return;
+                }
+                if (foto && _fotolar.fotolar.isEmpty) {
                   _uyari.value = ceviri.onceEnAzBirFotografEkle;
                   return;
                 }
@@ -233,7 +266,7 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                   _fotolar.izin,
                 ));
               },
-              child: Text(ceviri.kaydet),
+              child: Text(ceviri.gonder),
             ),
           ],
         );

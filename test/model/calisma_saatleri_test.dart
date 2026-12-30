@@ -26,7 +26,7 @@ void main() {
   test('açıkken kapanış saatini söyler', () {
     final d = muze.durum(tr(12, 17, 10))!;
     expect(d.acik, Acik.acik);
-    expect(d.yazi, 'Şu an açık · kapanış 17:00');
+    expect(d.yazi, 'Açık - kapanış 17:00');
     expect(d.gidilir, isTrue);
   });
 
@@ -40,19 +40,12 @@ void main() {
   });
 
   test('kapalıyken bir sonraki açılışı söyler', () {
-    expect(
-      muze.durum(tr(12, 17, 20))!.yazi,
-      'Şu an kapalı · açılış yarın 09:00',
-    );
-    expect(
-      muze.durum(tr(12, 17, 7))!.yazi,
-      'Şu an kapalı · açılış bugün 09:00',
-    );
+    expect(muze.durum(tr(12, 17, 20))!.yazi, 'Kapalı - açılış 09:00');
+    expect(muze.durum(tr(12, 17, 7))!.yazi, 'Kapalı - açılış 09:00');
+    // Pazartesi sabahı gün boyu kapalı: bir saat sonra açılacak sanılmasın.
+    expect(muze.durum(tr(12, 21, 8))!.yazi, 'Kapalı - açılış yarın 09:00');
     // Pazar akşamı: pazartesi kapalı, salı açılır.
-    expect(
-      muze.durum(tr(12, 20, 18))!.yazi,
-      'Şu an kapalı · açılış salı 09:00',
-    );
+    expect(muze.durum(tr(12, 20, 18))!.yazi, 'Kapalı - açılış salı 09:00');
   });
 
   test('yazın yaz saatleri geçerli', () {
@@ -104,7 +97,7 @@ void main() {
       dogrulandi: '17 Aralık 2026',
     );
     expect(meydan.durum(tr(12, 17, 3))!.acik, Acik.acik);
-    expect(meydan.durum(tr(12, 17, 3))!.yazi, 'Şu an açık');
+    expect(meydan.durum(tr(12, 17, 3))!.yazi, 'Açık');
   });
 
   test('cihaz saati başka dilimde olsa da Türkiye saatine bakar', () {
@@ -128,7 +121,12 @@ void main() {
 
   test('Arapçada kapalı açılış yazısı Türkçe sızdırmaz', () {
     dilAyari.value = Dil.ar;
-    final yarin = const SaatDurumu(Acik.kapali, saat: 540, gunSonra: 1).yazi;
+    final yarin = const SaatDurumu(
+      Acik.kapali,
+      saat: 540,
+      gunSonra: 1,
+      gunYaz: true,
+    ).yazi;
     expect(yarin, contains('غدًا'));
     expect(yarin, isNot(contains('yarın')));
     final pazartesi = const SaatDurumu(
@@ -136,6 +134,7 @@ void main() {
       saat: 540,
       gunSonra: 2,
       gun: 1,
+      gunYaz: true,
     ).yazi;
     expect(pazartesi, contains('الاثنين'));
     expect(pazartesi, isNot(contains('pazartesi')));

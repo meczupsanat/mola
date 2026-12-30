@@ -151,8 +151,8 @@
       }
     }
   },
-  "suAnAcik": "Şu an açık",
-  "suAnAcikKapanis0": "Şu an açık · kapanış {p0}",
+  "suAnAcik": "Açık",
+  "suAnAcikKapanis0": "Açık - kapanış {p0}",
   "@suAnAcikKapanis0": {
     "placeholders": {
       "p0": {
@@ -179,7 +179,7 @@
       }
     }
   },
-  "girislerBittiKapanis0": "Girişler bitti · kapanış {p0}",
+  "girislerBittiKapanis0": "Girişler bitti - kapanış {p0}",
   "@girislerBittiKapanis0": {
     "placeholders": {
       "p0": {
@@ -187,7 +187,15 @@
       }
     }
   },
-  "suAnKapali": "Şu an kapalı",
+  "kapaliAcilis0": "Kapalı - açılış {p0}",
+  "@kapaliAcilis0": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "suAnKapali": "Kapalı",
   "hikayesiniDinlemekIcinDokun": "Hikâyesini dinlemek için dokun.",
   "yakindakiHikayeler": "Yakındaki hikâyeler",
   "birKulturNoktasinin50MetreYakinina": "Bir kültür noktasının 50 metre yakınına gelince",
@@ -1846,7 +1854,7 @@
   "fotografiCikar": "Fotoğrafı çıkar",
   "fotografEkle": "Fotoğraf ekle",
   "fotografCek": "Fotoğraf çek",
-  "fotograflarBenimMolaYerinSayfasindaKullanabilir": "Fotoğraflar benim; MOLA yerin sayfasında kullanabilir.",
+  "fotograflarBenimMolaYerinSayfasindaKullanabilir": "Fotoğraflar benim; MOLA yerin sayfasında ve Akış'ta kullanabilir.",
   "fotografinKonumVeCihazBilgisiGonderilmeden": "Fotoğrafın konum ve cihaz bilgisi gönderilmeden silinir. Yüz ya da plaka görünen fotoğraflar kullanılmaz.",
   "anlikNot01": "Anlık not, {p0}: {p1}",
   "@anlikNot01": {
@@ -2543,10 +2551,37 @@
     }
   },
   "gezginlerden": "Gezginlerden",
-  "fotografEkle": "Fotoğraf",
   "notBirak": "Not bırak",
   "tumunuGor": "Tümünü gör",
   "yerNotuYok": "Burası için henüz not yok.",
   "notlarYuklenemedi": "Notlar yüklenemedi.",
-  "yerSesiGezginden": "Bir gezgin anlatıyor"
+  "yerSesiGezginden": "Bir gezgin anlatıyor",
+  "fotografKisa": "Fotoğraf",
+  "bilgiYanlisAciklama": "{p0} sayfasında yanlış olan ne? Doğrusunu biliyorsan onu da yaz. Bunu yalnız MOLA ekibi görür.",
+  "@bilgiYanlisAciklama": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "kulturelDegilAciklama": "{p0} sence neden kültürel bir yer değil? Yazmak zorunda değilsin. Bunu yalnız MOLA ekibi görür.",
+  "@kulturelDegilAciklama": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "fotografPaylasAciklama": "{p0} fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış'ta görünür.",
+  "@fotografPaylasAciklama": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yanlisOlanBilgi": "Yanlış olan bilgi",
+  "onceYanlisiYaz": "Önce neyin yanlış olduğunu yaz.",
+  "fotografIncelenecek": "Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır."
 }

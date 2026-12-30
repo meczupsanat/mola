@@ -3,6 +3,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/durum/gorunum.dart';
 import 'package:mola/main.dart';
 
@@ -31,6 +32,27 @@ void main() {
     await haberlerKapansin(tester);
   }
 
+  /// Müslüm (30 Aralık 2026) kalp, yer imi ve ⋯ düğmelerini sık istedi: yalnız
+  /// bu üçü 30 × 48 olabilir (WCAG 2.2 AA alt sınırı 24). Öbür her düğme 48 × 48.
+  Future<void> yerPenceresiDokunma(WidgetTester t) async {
+    await expectLater(
+      t,
+      meetsGuideline(
+        const MinimumTapTargetGuideline(size: Size(30, 48), link: ''),
+      ),
+    );
+    final sonuc = await androidTapTargetGuideline.evaluate(t);
+    final darlar = (sonuc.reason ?? '').split('SemanticsNode#').skip(1);
+    final sik = [
+      ceviri.sevdiklerimeEkle,
+      ceviri.gitmekIstiyorum,
+      ceviri.dahaFazla,
+    ];
+    for (final d in darlar) {
+      expect(sik.any((s) => d.contains('"$s"')), isTrue, reason: d);
+    }
+  }
+
   for (final gunduz in [false, true]) {
     for (final (ad, kural) in [
       ('dokunma', androidTapTargetGuideline),
@@ -51,7 +73,11 @@ void main() {
         addTearDown(() => gorunumAyari.value = Gorunum.gece);
         await ac(t);
         await yereDokun(t, 'emine-gogus-mutfak-muzesi');
-        await expectLater(t, meetsGuideline(kural));
+        if (ad == 'dokunma') {
+          await yerPenceresiDokunma(t);
+        } else {
+          await expectLater(t, meetsGuideline(kural));
+        }
         h.dispose();
       });
       testWidgets('${gunduz ? 'gündüz' : 'gece'} menü $ad', (t) async {

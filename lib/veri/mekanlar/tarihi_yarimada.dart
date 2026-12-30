@@ -23,9 +23,6 @@ final List<Mekan> tarihiYarimadaMekanlari = [
         'Sinan yapıyı onardı. 19. yüzyılda Sultan Abdülmecid\'in yaptırdığı '
         'Fossati onarımı sırasında usta N. Lanzoni mermer üzerine altın '
         'yaldızlı bir tuğra yaptı.',
-    not:
-        'Ziyaret genelde 09.00 gibi başlar. Cuma namazından yarım saat önce '
-        'kapanır, bir buçuk saat sonra yeniden açılır.',
     kaynak: 'Kültür Envanteri (kulturenvanteri.com)',
     puan: KulturPuani(
       derinlik: 3,

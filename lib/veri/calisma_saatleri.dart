@@ -57,6 +57,25 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Resmî tatillerde kapalı; giriş ücretsiz.',
     notEn: 'Closed on public holidays; free entry.',
   ),
+  // Cami her vakit ibadete açık; bunlar gezginlerin girdiği bölümün saatleri.
+  // Resmî çizelge yok: iki gezi sitesi aynı saati veriyor, cuma arasında
+  // ayrılıyorlar (12.00-14.00 ve 12.30-14.30), en geniş ara alındı. Yaz
+  // saatinde anlaşamıyorlar, o yüzden yazın "bilinmiyor".
+  'ayasofya': CalismaSaatleri(
+    kis: {
+      for (final g in const [1, 2, 3, 4, 6, 7])
+        g: [Aralik.saat('09:00', '19:30', sonGiris: '19:00')],
+      5: [
+        Aralik.saat('09:00', '12:00'),
+        Aralik.saat('14:30', '19:30', sonGiris: '19:00'),
+      ],
+    },
+    yazBilinmiyor: true,
+    kaynak: 'hagiasophia.com ve theistanbulinsider.com',
+    dogrulandi: '30 Aralık 2026',
+    not: 'Gezginlerin girdiği üst katın saatleri. Resmî çizelge yayımlanmıyor; cuma öğlen kapalı, bayramda ve ramazanda değişebilir.',
+    notEn: 'Hours of the upper floor visitors enter. No official timetable is published; closed at midday on Fridays, and hours may change on religious holidays and in Ramadan.',
+  ),
   'hafiza-15-temmuz': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:00', '18:30')], kapaliGunler: {1}),
     yaz: herGun([Aralik.saat('09:00', '19:00')], kapaliGunler: {1}),

@@ -221,17 +221,30 @@ void main() {
           yazi: yazi,
         );
         if (ad == 'panel') {
-          // Fotoğrafın üstünde hiçbir şey yok; ad hemen altında, eksiksiz.
+          // Fotoğrafın üstünde yalnız açık/kapalı bilgisi var; ad hemen
+          // altında, eksiksiz.
           final foto = t.getRect(
             find.byKey(const ValueKey('panel-baslik-topkapi-sarayi')),
           );
           final kunye = find.byKey(const ValueKey('panel-kunye'));
+          final ustte = find.descendant(
+            of: find.byKey(const ValueKey('panel-baslik-topkapi-sarayi')),
+            matching: find.byType(Text),
+          );
+          expect(ustte, findsOneWidget, reason: neden);
+          final rozet = find.byKey(const ValueKey('panel-acik-rozeti'));
           expect(
-            find.descendant(
-              of: find.byKey(const ValueKey('panel-baslik-topkapi-sarayi')),
-              matching: find.byType(Text),
-            ),
-            findsNothing,
+            find.descendant(of: rozet, matching: ustte),
+            findsOneWidget,
+            reason: neden,
+          );
+          final r = t.getRect(rozet);
+          expect(foto.expandToInclude(r), foto, reason: neden);
+          expect(foto.bottom - r.bottom, 8, reason: neden);
+          // Türkçede ve İngilizcede sol, Arapçada sağ alt köşe.
+          expect(
+            dil == Dil.ar ? foto.right - r.right : r.left - foto.left,
+            8,
             reason: neden,
           );
           expect(t.widget<Text>(kunye).data, contains(uzunKunye.kunye));
@@ -244,7 +257,9 @@ void main() {
             expect(r.top, greaterThanOrEqualTo(alt - 1), reason: '$neden: $d');
             expect(r.left, greaterThanOrEqualTo(0), reason: '$neden: $d');
             expect(r.right, lessThanOrEqualTo(320), reason: '$neden: $d');
-            expect(r.shortestSide, greaterThanOrEqualTo(48), reason: d);
+            // Müslüm ikonları sık istedi: eni 30, boyu 48.
+            expect(r.width, greaterThanOrEqualTo(30), reason: d);
+            expect(r.height, greaterThanOrEqualTo(48), reason: d);
           }
         } else {
           expect(

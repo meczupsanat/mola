@@ -194,7 +194,7 @@ class KvkkEkrani extends StatelessWidget {
         'Bildirime eklediğin fotoğraflar kapalı bir depoda saklanır ve yalnız '
             'MOLA ekibi görür. Fotoğrafın sana ait olduğunu ve MOLA\'nın onu '
             'yerin sayfasında kullanabileceğini onaylarsan, ekip incelemesinden '
-            'geçen fotoğraf o yerin sayfasında gösterilebilir. Yüz ya da '
+            'geçen fotoğraf o yerin sayfasında ve şehrin Akış bölümünde gösterilebilir. Yüz ya da '
             'araç plakası seçilebilen fotoğraflar yayımlanmaz. Başkasına ait '
             'ya da başkasını gösteren fotoğraf gönderme.\n\n'
             'Ses kayıtları da kapalı bir depoda saklanır. Sesin sana ait '
@@ -211,7 +211,7 @@ class KvkkEkrani extends StatelessWidget {
         'Photos you add to a report are kept in a closed store that only the '
             'MOLA team can see. If you confirm that the photo is yours and that '
             'MOLA may use it on the place page, a photo that passes the team\'s '
-            'review may be shown on that place\'s page. Photos in which a face '
+            'review may be shown on that place\'s page and in the city feed. Photos in which a face '
             'or a number plate can be made out are not published. Do not send '
             'photos that belong to someone else or show other people.\n\n'
             'Recordings are also kept in a closed store. A recording cannot be '
@@ -226,7 +226,7 @@ class KvkkEkrani extends StatelessWidget {
             'permission to publish it. After the team approves it, it opens '
             'for voting on the city page under the name you chose. If a '
             'copyright report comes in, it is hidden and reviewed again.',
-        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان وفي تدفق المدينة ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.',
+        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان وفي تدفق المدينة. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان وفي تدفق المدينة ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.',
       ),
     ),
     (

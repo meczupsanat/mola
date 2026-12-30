@@ -4,10 +4,6 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
-  'Ziyaret genelde 09.00 gibi başlar. Cuma namazından yarım saat önce '
-          'kapanır, bir buçuk saat sonra yeniden açılır.':
-      'تبدأ الزيارة عادةً نحو الساعة 9:00. يُغلق قبل صلاة الجمعة بنصف ساعة '
-      'ويُعاد فتحه بعدها بساعة ونصف.',
   'Dik ve derin bir düden: yalnız eğitimli ve donanımlı mağaracılar, ekiple girebilir. Ağustos 2001\'de ani bir sel, bin metreden derinde bir mağaracının canını aldı. Ağzına yaklaşma, içine girme.': 'هوة عميقة شديدة الانحدار: لا يدخلها إلا مستكشفو كهوف مدربون ومجهزون ضمن فريق. في أغسطس 2001 أودى سيل مفاجئ بحياة مستكشف على عمق يزيد على ألف متر. ابتعد عن الفتحة ولا تدخل.',
   'Dik ve derin bir düden: yalnız eğitimli ve donanımlı mağaracılar, ekiple girebilir. Hemen yakınındaki Peynirlikönü\'nde 2001\'de ani bir sel bir mağaracının canını aldı. Ağzına yaklaşma, içine girme.': 'هوة عميقة شديدة الانحدار: لا يدخلها إلا مستكشفو كهوف مدربون ومجهزون ضمن فريق. في عام 2001 أودى سيل مفاجئ بحياة مستكشف في هوة بينيرلي أونو المجاورة. ابتعد عن الفتحة ولا تدخل.',
   'Tiyatro bölümü restorasyon nedeniyle ziyarete kapalı.':
@@ -1034,11 +1030,9 @@ const Map<String, String> arapcaSablonlar = {
   'Bugün MOLA ile {0} km yürüdüm.': 'مشيت اليوم {0} كم مع MOLA.',
   'Bugün MOLA ile {0} km yürüdüm ve {1} yer keşfettim.':
       'مشيت اليوم {0} كم مع MOLA واكتشفت {1} أماكن.',
-  'Şu an açık · kapanış {0}': 'مفتوح الآن · يغلق {0}',
   'Son giriş {0}, {1} dk kaldı': 'آخر دخول {0}، بقي {1} دقيقة',
   '{0} dk sonra kapanıyor': 'يغلق بعد {0} دقيقة',
   'Girişler bitti · kapanış {0}': 'انتهى الدخول · يغلق {0}',
-  'Şu an kapalı · açılış {0} {1}': 'مغلق الآن · يفتح {0} {1}',
   'Gerçek dünyaya geri dön ve keşfetmeye başla. Çevrende {0} MOLA yeri seni bekliyor.':
       'عد إلى العالم الحقيقي وابدأ الاستكشاف. {0} من أماكن MOLA تنتظرك حولك.',
   '{0} yanındasın': 'أنت بجانب {0}',

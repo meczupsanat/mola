@@ -145,6 +145,7 @@ class CalismaSaatleri {
           saat: ilk.first.acilis,
           gunSonra: i,
           gun: g.weekday,
+          gunYaz: i > 1 || dk < ilk.first.acilis,
         );
       }
     }
@@ -177,6 +178,7 @@ class SaatDurumu {
     this.kalanDk,
     this.gunSonra = 0,
     this.gun,
+    this.gunYaz = false,
   });
 
   final Acik acik;
@@ -189,6 +191,11 @@ class SaatDurumu {
   /// Kapalıyken sonraki açılışın kaç gün sonra olduğu.
   final int gunSonra;
   final int? gun;
+
+  /// Açılış saatinin yanına gün yazılır mı? Sıradaki açılış belliyse yazılmaz
+  /// (akşam "açılış 09:00"); bugün o saat geçmeden gün boyu kapalı olan yerde
+  /// ya da açılış daha ileriyse yazılır, yoksa insan boşuna gider.
+  final bool gunYaz;
 
   /// Ziyaret edilebilir mi (öneriler kapalı yeri atlar).
   bool get gidilir => acik == Acik.acik || acik == Acik.kapanmakUzere;
@@ -204,30 +211,15 @@ class SaatDurumu {
     Acik.kapali =>
       saat == null
           ? ceviri.suAnKapali
-          : arapcaMi
-          ? 'مغلق الآن · يفتح ${_neAr()} الساعة ${_s(saat!)}'
-          : dil(
-              'Şu an kapalı · açılış ${_ne()} ${_s(saat!)}',
-              'Closed now · opens ${_neEn()} at ${_s(saat!)}',
-            ),
+          : ceviri.kapaliAcilis0(gunYaz ? '${_ne()} ${_s(saat!)}' : _s(saat!)),
   };
 
   String _ne() => switch (gunSonra) {
-    0 => 'bugün',
-    1 => 'yarın',
-    _ => _gunler[gun! - 1],
-  };
-
-  String _neEn() => switch (gunSonra) {
-    0 => 'today',
-    1 => 'tomorrow',
-    _ => 'on ${_gunlerEn[gun! - 1]}',
-  };
-
-  String _neAr() => switch (gunSonra) {
-    0 => 'اليوم',
-    1 => 'غدًا',
-    _ => _gunlerAr[gun! - 1],
+    1 => arapcaMi ? 'غدًا' : dil('yarın', 'tomorrow'),
+    _ =>
+      arapcaMi
+          ? _gunlerAr[gun! - 1]
+          : dil(_gunler[gun! - 1], _gunlerEn[gun! - 1]),
   };
 
   static const _gunler = [

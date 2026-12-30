@@ -223,11 +223,11 @@ class MetinlerTr extends Metinler {
   }
 
   @override
-  String get suAnAcik => 'Şu an açık';
+  String get suAnAcik => 'Açık';
 
   @override
   String suAnAcikKapanis0(Object p0) {
-    return 'Şu an açık · kapanış $p0';
+    return 'Açık - kapanış $p0';
   }
 
   @override
@@ -242,11 +242,16 @@ class MetinlerTr extends Metinler {
 
   @override
   String girislerBittiKapanis0(Object p0) {
-    return 'Girişler bitti · kapanış $p0';
+    return 'Girişler bitti - kapanış $p0';
   }
 
   @override
-  String get suAnKapali => 'Şu an kapalı';
+  String kapaliAcilis0(String p0) {
+    return 'Kapalı - açılış $p0';
+  }
+
+  @override
+  String get suAnKapali => 'Kapalı';
 
   @override
   String get hikayesiniDinlemekIcinDokun => 'Hikâyesini dinlemek için dokun.';
@@ -2247,14 +2252,14 @@ class MetinlerTr extends Metinler {
   String get fotografiCikar => 'Fotoğrafı çıkar';
 
   @override
-  String get fotografEkle => 'Fotoğraf';
+  String get fotografEkle => 'Fotoğraf ekle';
 
   @override
   String get fotografCek => 'Fotoğraf çek';
 
   @override
   String get fotograflarBenimMolaYerinSayfasindaKullanabilir =>
-      'Fotoğraflar benim; MOLA yerin sayfasında kullanabilir.';
+      'Fotoğraflar benim; MOLA yerin sayfasında ve Akış\'ta kullanabilir.';
 
   @override
   String get fotografinKonumVeCihazBilgisiGonderilmeden =>
@@ -3333,4 +3338,32 @@ class MetinlerTr extends Metinler {
 
   @override
   String get yerSesiGezginden => 'Bir gezgin anlatıyor';
+
+  @override
+  String get fotografKisa => 'Fotoğraf';
+
+  @override
+  String bilgiYanlisAciklama(Object p0) {
+    return '$p0 sayfasında yanlış olan ne? Doğrusunu biliyorsan onu da yaz. Bunu yalnız MOLA ekibi görür.';
+  }
+
+  @override
+  String kulturelDegilAciklama(Object p0) {
+    return '$p0 sence neden kültürel bir yer değil? Yazmak zorunda değilsin. Bunu yalnız MOLA ekibi görür.';
+  }
+
+  @override
+  String fotografPaylasAciklama(Object p0) {
+    return '$p0 fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış\'ta görünür.';
+  }
+
+  @override
+  String get yanlisOlanBilgi => 'Yanlış olan bilgi';
+
+  @override
+  String get onceYanlisiYaz => 'Önce neyin yanlış olduğunu yaz.';
+
+  @override
+  String get fotografIncelenecek =>
+      'Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır.';
 }

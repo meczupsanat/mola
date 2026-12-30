@@ -9,6 +9,12 @@ import 'bilesenler.dart';
 
 /// Bildirime eklenecek fotoğraflar ve kullanım izni.
 class FotoSecimi extends ChangeNotifier {
+  FotoSecimi({this.izinGerek = true});
+
+  /// Fotoğraf yayınlanabilir: kullanım izni kutusu çıkar. Değilse fotoğrafı
+  /// yalnız MOLA ekibi görür.
+  final bool izinGerek;
+
   static const enFazla = 3;
 
   final List<Uint8List> fotolar = [];
@@ -19,7 +25,7 @@ class FotoSecimi extends ChangeNotifier {
   bool get dolu => fotolar.length >= enFazla;
 
   /// Fotoğraf varsa izin onayı gerekir.
-  bool get gonderilebilir => fotolar.isEmpty || izin;
+  bool get gonderilebilir => !izinGerek || fotolar.isEmpty || izin;
 
   void ekle(Uint8List f) {
     if (_kapandi || dolu) return;
@@ -186,16 +192,17 @@ class BildirimFotograflari extends StatelessWidget {
               ],
             ),
           if (secim.fotolar.isNotEmpty) ...[
-            CheckboxListTile(
-              key: const ValueKey('bildirim-foto-izni'),
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              value: secim.izin,
-              onChanged: (v) => secim.izinVer(v ?? false),
-              title: Text(
-                ceviri.fotograflarBenimMolaYerinSayfasindaKullanabilir,
+            if (secim.izinGerek)
+              CheckboxListTile(
+                key: const ValueKey('bildirim-foto-izni'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: secim.izin,
+                onChanged: (v) => secim.izinVer(v ?? false),
+                title: Text(
+                  ceviri.fotograflarBenimMolaYerinSayfasindaKullanabilir,
+                ),
               ),
-            ),
             Text(
               ceviri.fotografinKonumVeCihazBilgisiGonderilmeden,
               style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),

@@ -465,13 +465,13 @@ abstract class Metinler {
   /// No description provided for @suAnAcik.
   ///
   /// In tr, this message translates to:
-  /// **'Şu an açık'**
+  /// **'Açık'**
   String get suAnAcik;
 
   /// No description provided for @suAnAcikKapanis0.
   ///
   /// In tr, this message translates to:
-  /// **'Şu an açık · kapanış {p0}'**
+  /// **'Açık - kapanış {p0}'**
   String suAnAcikKapanis0(Object p0);
 
   /// No description provided for @sonGiris01DkKaldi.
@@ -489,13 +489,19 @@ abstract class Metinler {
   /// No description provided for @girislerBittiKapanis0.
   ///
   /// In tr, this message translates to:
-  /// **'Girişler bitti · kapanış {p0}'**
+  /// **'Girişler bitti - kapanış {p0}'**
   String girislerBittiKapanis0(Object p0);
+
+  /// No description provided for @kapaliAcilis0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı - açılış {p0}'**
+  String kapaliAcilis0(String p0);
 
   /// No description provided for @suAnKapali.
   ///
   /// In tr, this message translates to:
-  /// **'Şu an kapalı'**
+  /// **'Kapalı'**
   String get suAnKapali;
 
   /// No description provided for @hikayesiniDinlemekIcinDokun.
@@ -3711,7 +3717,7 @@ abstract class Metinler {
   /// No description provided for @fotografEkle.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraf'**
+  /// **'Fotoğraf ekle'**
   String get fotografEkle;
 
   /// No description provided for @fotografCek.
@@ -3723,7 +3729,7 @@ abstract class Metinler {
   /// No description provided for @fotograflarBenimMolaYerinSayfasindaKullanabilir.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflar benim; MOLA yerin sayfasında kullanabilir.'**
+  /// **'Fotoğraflar benim; MOLA yerin sayfasında ve Akış\'ta kullanabilir.'**
   String get fotograflarBenimMolaYerinSayfasindaKullanabilir;
 
   /// No description provided for @fotografinKonumVeCihazBilgisiGonderilmeden.
@@ -5537,6 +5543,48 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Bir gezgin anlatıyor'**
   String get yerSesiGezginden;
+
+  /// No description provided for @fotografKisa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf'**
+  String get fotografKisa;
+
+  /// No description provided for @bilgiYanlisAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} sayfasında yanlış olan ne? Doğrusunu biliyorsan onu da yaz. Bunu yalnız MOLA ekibi görür.'**
+  String bilgiYanlisAciklama(Object p0);
+
+  /// No description provided for @kulturelDegilAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} sence neden kültürel bir yer değil? Yazmak zorunda değilsin. Bunu yalnız MOLA ekibi görür.'**
+  String kulturelDegilAciklama(Object p0);
+
+  /// No description provided for @fotografPaylasAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış\'ta görünür.'**
+  String fotografPaylasAciklama(Object p0);
+
+  /// No description provided for @yanlisOlanBilgi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış olan bilgi'**
+  String get yanlisOlanBilgi;
+
+  /// No description provided for @onceYanlisiYaz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce neyin yanlış olduğunu yaz.'**
+  String get onceYanlisiYaz;
+
+  /// No description provided for @fotografIncelenecek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır.'**
+  String get fotografIncelenecek;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

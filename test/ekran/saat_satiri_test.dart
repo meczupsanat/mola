@@ -36,7 +36,7 @@ void main() {
       find.byKey(const ValueKey('saat-zeugma-mozaik-muzesi')),
       findsOneWidget,
     );
-    expect(find.text('Şu an açık · kapanış 17:00'), findsOneWidget);
+    expect(find.text('Açık - kapanış 17:00'), findsOneWidget);
     expect(find.textContaining('turkishmuseums.com'), findsWidgets);
     expect(find.text('Saati bilinmiyor'), findsNothing);
   });
@@ -44,7 +44,7 @@ void main() {
   testWidgets('pazartesi kapalı müze kapalı görünür', (t) async {
     // 21 Aralık 2026 pazartesi, 11.00.
     await goster(t, bul('arkeoloji-muzesi'), DateTime.utc(2026, 12, 21, 8));
-    expect(find.text('Şu an kapalı · açılış yarın 08:00'), findsOneWidget);
+    expect(find.text('Kapalı - açılış 08:00'), findsOneWidget);
     expect(
       bul('arkeoloji-muzesi').onerilirMi(DateTime.utc(2026, 12, 21, 8)),
       isFalse,

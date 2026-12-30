@@ -228,6 +228,7 @@ class MekanDetayBolumleri extends StatelessWidget {
     required this.mekan,
     required this.listelerim,
     this.orada = false,
+    this.saatKutusu = true,
     this.testNotlari,
   });
 
@@ -236,6 +237,9 @@ class MekanDetayBolumleri extends StatelessWidget {
 
   /// Kişi gerçekten bu yerde mi (150 metre içinde).
   final bool orada;
+
+  /// Yer penceresinde açık/kapalı bilgisi fotoğrafın üstündedir.
+  final bool saatKutusu;
   final TestNotlari? testNotlari;
 
   @override
@@ -252,7 +256,8 @@ class MekanDetayBolumleri extends StatelessWidget {
           const SizedBox(height: 16),
         ],
         // Kapalı ve tehlikeli yerde üstteki uyarı yeter.
-        if (!mekan.kapali && !mekan.tehlikeli) ZiyaretKutulari(mekan: mekan),
+        if (!mekan.kapali && !mekan.tehlikeli)
+          ZiyaretKutulari(mekan: mekan, saat: saatKutusu),
         if (uygulamaSunucusu case final sunucu?)
           YerAnlikNotlari(
             mekan: mekan,

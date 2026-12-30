@@ -482,7 +482,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'ayasofya': MekanCevirisi(
     ozet: 'The dome Justinian built in 532, about fifteen hundred years old.',
     hikaye: 'Emperor Justinian had Hagia Sophia built in 532; its architect was Isidore of Miletus. In the Ottoman period it was turned into a mosque and Mimar Sinan repaired the building. During the Fossati restoration ordered by Sultan Abdülmecid in the 19th century, the master N. Lanzoni made a gilded tughra on marble.',
-    not: 'Visits usually start around 9:00. It closes half an hour before the Friday prayer and reopens an hour and a half after it.',
   ),
   'sultanahmet-camii': MekanCevirisi(
     ozet: 'Sultan Ahmed I\'s mosque, with six minarets and more than twenty-one thousand tiles.',

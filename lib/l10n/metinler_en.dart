@@ -221,11 +221,11 @@ class MetinlerEn extends Metinler {
   }
 
   @override
-  String get suAnAcik => 'Open now';
+  String get suAnAcik => 'Open';
 
   @override
   String suAnAcikKapanis0(Object p0) {
-    return 'Open now · closes at $p0';
+    return 'Open - closes $p0';
   }
 
   @override
@@ -240,11 +240,16 @@ class MetinlerEn extends Metinler {
 
   @override
   String girislerBittiKapanis0(Object p0) {
-    return 'No more entry · closes at $p0';
+    return 'No more entry - closes $p0';
   }
 
   @override
-  String get suAnKapali => 'Closed now';
+  String kapaliAcilis0(String p0) {
+    return 'Closed - opens $p0';
+  }
+
+  @override
+  String get suAnKapali => 'Closed';
 
   @override
   String get hikayesiniDinlemekIcinDokun => 'Tap to hear its story.';
@@ -2250,14 +2255,14 @@ class MetinlerEn extends Metinler {
   String get fotografiCikar => 'Remove photo';
 
   @override
-  String get fotografEkle => 'Photo';
+  String get fotografEkle => 'Add photo';
 
   @override
   String get fotografCek => 'Take photo';
 
   @override
   String get fotograflarBenimMolaYerinSayfasindaKullanabilir =>
-      'These photos are mine; MOLA may use them on the place page.';
+      'These photos are mine; MOLA may use them on the place page and in the feed.';
 
   @override
   String get fotografinKonumVeCihazBilgisiGonderilmeden =>
@@ -3343,4 +3348,32 @@ class MetinlerEn extends Metinler {
 
   @override
   String get yerSesiGezginden => 'Told by a traveller';
+
+  @override
+  String get fotografKisa => 'Photo';
+
+  @override
+  String bilgiYanlisAciklama(Object p0) {
+    return 'What is wrong on the $p0 page? If you know the right answer, write that too. Only the MOLA team sees this.';
+  }
+
+  @override
+  String kulturelDegilAciklama(Object p0) {
+    return 'Why do you think $p0 is not a cultural place? Writing is optional. Only the MOLA team sees this.';
+  }
+
+  @override
+  String fotografPaylasAciklama(Object p0) {
+    return 'Share your photo of $p0 with other travellers. Once the MOLA team approves it, it appears on the place page and in the feed.';
+  }
+
+  @override
+  String get yanlisOlanBilgi => 'What is wrong';
+
+  @override
+  String get onceYanlisiYaz => 'First write what is wrong.';
+
+  @override
+  String get fotografIncelenecek =>
+      'Thanks. Your photo will be published after review.';
 }

@@ -221,11 +221,11 @@ class MetinlerAr extends Metinler {
   }
 
   @override
-  String get suAnAcik => 'مفتوح الآن';
+  String get suAnAcik => 'مفتوح';
 
   @override
   String suAnAcikKapanis0(Object p0) {
-    return 'مفتوح الآن · يغلق $p0';
+    return 'مفتوح - يغلق $p0';
   }
 
   @override
@@ -240,11 +240,16 @@ class MetinlerAr extends Metinler {
 
   @override
   String girislerBittiKapanis0(Object p0) {
-    return 'انتهى الدخول · يغلق $p0';
+    return 'انتهى الدخول - يغلق $p0';
   }
 
   @override
-  String get suAnKapali => 'مغلق الآن';
+  String kapaliAcilis0(String p0) {
+    return 'مغلق - يفتح $p0';
+  }
+
+  @override
+  String get suAnKapali => 'مغلق';
 
   @override
   String get hikayesiniDinlemekIcinDokun => 'المس للاستماع إلى قصته.';
@@ -2235,14 +2240,14 @@ class MetinlerAr extends Metinler {
   String get fotografiCikar => 'إزالة الصورة';
 
   @override
-  String get fotografEkle => 'صورة';
+  String get fotografEkle => 'إضافة صورة';
 
   @override
   String get fotografCek => 'التقاط صورة';
 
   @override
   String get fotograflarBenimMolaYerinSayfasindaKullanabilir =>
-      'الصور لي؛ يمكن لـ MOLA استخدامها في صفحة المكان.';
+      'الصور لي؛ يمكن لـ MOLA استخدامها في صفحة المكان وفي التدفق.';
 
   @override
   String get fotografinKonumVeCihazBilgisiGonderilmeden =>
@@ -3318,4 +3323,31 @@ class MetinlerAr extends Metinler {
 
   @override
   String get yerSesiGezginden => 'يرويها أحد الرحالة';
+
+  @override
+  String get fotografKisa => 'صورة';
+
+  @override
+  String bilgiYanlisAciklama(Object p0) {
+    return 'ما الخطأ في صفحة $p0؟ إن كنت تعرف الصواب فاكتبه أيضًا. لا يرى هذا إلا فريق MOLA.';
+  }
+
+  @override
+  String kulturelDegilAciklama(Object p0) {
+    return 'لماذا ترى أن $p0 ليس مكانًا ثقافيًا؟ الكتابة اختيارية. لا يرى هذا إلا فريق MOLA.';
+  }
+
+  @override
+  String fotografPaylasAciklama(Object p0) {
+    return 'شارك صورتك لـ $p0 مع الرحالة الآخرين. بعد موافقة فريق MOLA تظهر في صفحة المكان وفي التدفق.';
+  }
+
+  @override
+  String get yanlisOlanBilgi => 'المعلومة الخاطئة';
+
+  @override
+  String get onceYanlisiYaz => 'اكتب أولًا ما هو الخطأ.';
+
+  @override
+  String get fotografIncelenecek => 'شكرًا. ستُنشر صورتك بعد مراجعتها.';
 }

@@ -225,13 +225,20 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 
 Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde aynıdır.
 
-- **Fotoğraf:** Üstünde hiçbir şey yok, boyu değişmedi (152). Sahibi ve lisansı hemen altında
+- **Fotoğraf:** Üstünde yalnız açık/kapalı bilgisi durur (sol alt köşe, koyu şeritte; açıkken
+  yeşil, kapalıyken kırmızı), boyu değişmedi (152). Sahibi ve lisansı hemen altında
   yazar; lisans gereği kaldırılamaz. "Haritada gör" ve kapatma düğmesi kalktı. Pencere aşağı
   çekerek, geri tuşuyla ya da dışına dokunarak kapanır; ekran okuyucu tutamaktan kapatır.
-- **Kalp, yer imi ve ⋯:** Fotoğrafın altında, MOLA puanının karşısında. Yerin adı bütün satırı
-  kullanır.
-- **Çerçeveler (`ZiyaretKutulari`):** Saat, gezi süresi, ücret ve Müzekart her yerde bu sırayla.
-  Bilinmeyen de çerçevede "Saati bilinmiyor" diye yazar; saat uydurulmaz. Ücretin ilk cümlesi
+- **Kalp, yer imi ve ⋯:** Fotoğrafın altında, sağ kenarda, sık durur (her biri 30 × 48).
+  Tür ile MOLA puanı tam karşısında tek satırdadır. Yer darsa tür puanın altına iner, puan
+  hiçbir telefonda alta inmez (Müslüm'ün telefonu 360 genişliğinde; ilk hâlinde puan orada
+  alta düşmüştü). 48 pikselin altındaki en yalnız bu üç düğmede ve onun isteğiyle var. Yerin adı bütün satırı kullanır.
+- **Açık/kapalı yazısı:** "Açık - kapanış 17:00", "Kapalı - açılış 09:00" (Müslüm: "Şu an
+  demeye gerek var mı"). Gün adı yalnız karışacaksa yazar: açılış yarından sonraysa ya da
+  bugün o saat geçmeden gün boyu kapalıysa (`gunYaz`). Bilinmiyorsa "Saati bilinmiyor"
+  yazar; saat uydurulmaz.
+- **Çerçeveler (`ZiyaretKutulari`):** Gezi süresi, ücret ve Müzekart her yerde bu sırayla;
+  saat fotoğrafın üstünde olduğu için burada yinelenmez. Ücretin ilk cümlesi
   çerçevede (`ucretOzeti`), ayrıntısı ve kaynağı aşağıdaki satırda. Kapalı ve tehlikeli yerde
   çerçeve yerine yalnız uyarı kutusu durur; o yerlerde "genelde sakin" tahmini de yazmaz.
 - **Gezginlerden:** Yerin sayfasında tek not durur: en çok teşekkür alan, yoksa en yenisi.
@@ -245,8 +252,15 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
   (uygulama ve site) buna göre güncellendi. Eski sunucuda işlev yoksa Akış hata vermez.
 - **Günlük not sınırı:** Müslüm 26 Aralık'ta "olmasın" demişti; 29 Aralık'ta eklenen sınır
   denemede kalktı, yalnız "Yayın koruması" açıkken işler. İki not arasındaki bir dakika kalır.
-- **Ayasofya:** Ücret ve cuma notu eklendi (istanbul.com, Ekim 2026). Resmî saat çizelgesi ve
-  T.C. vatandaşının üst kat ücreti bulunamadı.
+- **Bildirim pencereleri:** "Bilgi yanlış" ile "Fotoğraf paylaş" aynı yazıyla açılıyordu.
+  Şimdi ilki neyin yanlış olduğunu sorar ve yalnız MOLA ekibinin göreceğini söyler (boş
+  gönderilmez, eklenen fotoğraf için yayın izni istenmez). İkincisi yalnız fotoğraf ister,
+  onaydan sonra nerede görüneceğini söyler. Gönderince teşekkür pencerenin üstünde çıkar.
+- **Ayasofya:** Ücret eklendi (istanbul.com, Ekim 2026). Kış saati iki gezi sitesinden
+  (09.00-19.30, cuma öğlen kapalı); resmî çizelge yok, yaz saatinde anlaşamadıkları için
+  yazın "Saati bilinmiyor" yazar. T.C. vatandaşının üst kat ücreti bulunamadı.
+- **Dil dosyaları:** Aynı anahtar iki kez yazılırsa son yazılan öncekini sessizce ezer; bunu
+  artık bir test yakalıyor.
 - **Kural:** `anlik_not_yaz` yeniden yazılacaksa bu dosyadaki son hâlinden başlanır.
 - **Test:** `test/ekran/yer_penceresi_test.dart`, `fotograf_yazisi_test.dart`,
   `dalga5_ozellikler_test.dart`, `test/yolculuk/sehrin_nabzi_test.dart`. Sunucu tarafı yerel

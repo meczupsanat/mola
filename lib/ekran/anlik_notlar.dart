@@ -684,7 +684,7 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
                     dugme(
                       'yer-foto-paylas',
                       Icons.add_a_photo_outlined,
-                      ceviri.fotografEkle,
+                      ceviri.fotografKisa,
                       () => geriBildirimAc(
                         context,
                         testNotlari: testNotlari,

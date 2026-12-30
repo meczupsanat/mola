@@ -164,8 +164,8 @@ class MekanPaneli extends StatelessWidget {
 
   final TestNotlari? testNotlari;
 
-  /// Fotoğrafın üstü boş durur (Müslüm, 30 Aralık 2026: "Fotoğrafların üstü
-  /// çok dolu"); sahibinin adı ve lisansı hemen altında yazar.
+  /// Fotoğrafın üstünde yalnız açık/kapalı bilgisi durur (Müslüm, 30 Aralık
+  /// 2026); sahibinin adı ve lisansı hemen altında yazar.
   Widget _fotografDuzeni(Widget resim, String? yazi) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -176,7 +176,22 @@ class MekanPaneli extends StatelessWidget {
           child: SizedBox(
             key: ValueKey('panel-baslik-${mekan.id}'),
             height: 152,
-            child: resim,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                resim,
+                // Müslüm (30 Aralık 2026): açık ya da kapalı bilgisi sol altta.
+                PositionedDirectional(
+                  start: 8,
+                  end: 8,
+                  bottom: 8,
+                  child: Align(
+                    alignment: AlignmentDirectional.bottomStart,
+                    child: _AcikRozeti(mekan: mekan),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -239,82 +254,81 @@ class MekanPaneli extends StatelessWidget {
                     ),
                   },
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 4, 22, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _BaslikSatiri(
-                          mekan: mekan,
-                          renk: renk,
-                          dugmeler: [
-                            _BaslikDugmesi(
-                              anahtar: const ValueKey('panel-favori'),
-                              ikon: favori
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                              renk: favori ? MolaRenk.mercan : MolaRenk.metin,
-                              ipucu: favori
-                                  ? ceviri.sevdiklerimde
-                                  : ceviri.sevdiklerimeEkle,
-                              basildi: () =>
-                                  listelerim.favoriDegistir(mekan.id),
-                            ),
-                            _BaslikDugmesi(
-                              anahtar: const ValueKey('panel-radar'),
-                              ikon: radar
-                                  ? Icons.bookmark
-                                  : Icons.bookmark_border,
-                              renk: radar ? MolaRenk.altin : MolaRenk.metin,
-                              ipucu: radar
-                                  ? ceviri.gideceklerimde
-                                  : ceviri.gitmekIstiyorum,
-                              basildi: () => listelerim.radarDegistir(mekan.id),
-                            ),
-                            PopupMenuButton<int>(
-                              key: const ValueKey('panel-daha'),
-                              tooltip: ceviri.dahaFazla,
-                              icon: Icon(
-                                Icons.more_horiz,
-                                color: MolaRenk.metinIkincil,
+                    padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 6, 0),
+                    child: _BaslikSatiri(
+                      mekan: mekan,
+                      renk: renk,
+                      dugmeler: [
+                        _BaslikDugmesi(
+                          anahtar: const ValueKey('panel-favori'),
+                          ikon: favori ? Icons.favorite : Icons.favorite_border,
+                          renk: favori ? MolaRenk.mercan : MolaRenk.metin,
+                          ipucu: favori
+                              ? ceviri.sevdiklerimde
+                              : ceviri.sevdiklerimeEkle,
+                          basildi: () => listelerim.favoriDegistir(mekan.id),
+                        ),
+                        _BaslikDugmesi(
+                          anahtar: const ValueKey('panel-radar'),
+                          ikon: radar ? Icons.bookmark : Icons.bookmark_border,
+                          renk: radar ? MolaRenk.altin : MolaRenk.metin,
+                          ipucu: radar
+                              ? ceviri.gideceklerimde
+                              : ceviri.gitmekIstiyorum,
+                          basildi: () => listelerim.radarDegistir(mekan.id),
+                        ),
+                        PopupMenuButton<int>(
+                          key: const ValueKey('panel-daha'),
+                          tooltip: ceviri.dahaFazla,
+                          style: _baslikDugmesiBicimi,
+                          icon: Icon(
+                            Icons.more_horiz,
+                            color: MolaRenk.metinIkincil,
+                          ),
+                          onSelected: (s) => s == 0
+                              ? listelerim.ugramaDegistir(mekan.id)
+                              : gizle(),
+                          itemBuilder: (_) => [
+                            PopupMenuItem(
+                              key: const ValueKey('panel-ugradim'),
+                              value: 0,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Icon(
+                                  ugradi
+                                      ? Icons.check_circle
+                                      : Icons.check_circle_outline,
+                                  color: MolaRenk.zumrut,
+                                ),
+                                title: Text(
+                                  ugradi
+                                      ? ceviri.ugradinGeriAl
+                                      : ceviri.ugradim,
+                                ),
                               ),
-                              onSelected: (s) => s == 0
-                                  ? listelerim.ugramaDegistir(mekan.id)
-                                  : gizle(),
-                              itemBuilder: (_) => [
-                                PopupMenuItem(
-                                  key: const ValueKey('panel-ugradim'),
-                                  value: 0,
-                                  child: ListTile(
-                                    contentPadding: EdgeInsets.zero,
-                                    leading: Icon(
-                                      ugradi
-                                          ? Icons.check_circle
-                                          : Icons.check_circle_outline,
-                                      color: MolaRenk.zumrut,
-                                    ),
-                                    title: Text(
-                                      ugradi
-                                          ? ceviri.ugradinGeriAl
-                                          : ceviri.ugradim,
-                                    ),
-                                  ),
+                            ),
+                            PopupMenuItem(
+                              key: const ValueKey('gitmek-istemiyorum'),
+                              value: 1,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Icon(
+                                  Icons.block,
+                                  color: MolaRenk.metinIkincil,
                                 ),
-                                PopupMenuItem(
-                                  key: const ValueKey('gitmek-istemiyorum'),
-                                  value: 1,
-                                  child: ListTile(
-                                    contentPadding: EdgeInsets.zero,
-                                    leading: Icon(
-                                      Icons.block,
-                                      color: MolaRenk.metinIkincil,
-                                    ),
-                                    title: Text(ceviri.gitmekIstemiyorum),
-                                  ),
-                                ),
-                              ],
+                                title: Text(ceviri.gitmekIstemiyorum),
+                              ),
                             ),
                           ],
                         ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 0, 22, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                         Text(
                           mekan.ad,
                           style: yazi.headlineSmall?.copyWith(height: 1.1),
@@ -335,6 +349,7 @@ class MekanPaneli extends StatelessWidget {
                           mekan: mekan,
                           listelerim: listelerim,
                           orada: orada,
+                          saatKutusu: false,
                           testNotlari: testNotlari,
                         ),
                       ],
@@ -466,10 +481,10 @@ class _AltDugmeler extends StatelessWidget {
   }
 }
 
-/// Tür ve MOLA puanı solda; Sevdiklerim, Gitmek istiyorum ve ⋯ karşısında
-/// (Müslüm, 30 Aralık 2026). Yerin adı böylece bütün satırı kullanır. Uzun
-/// türde puan türün altına iner; dar ekranda ve büyük yazıda düğmeler kendi
-/// satırına geçer.
+/// Tür ve MOLA puanı solda; Sevdiklerim, Gitmek istiyorum ve ⋯ tam karşısında,
+/// sağ kenarda (Müslüm, 30 Aralık 2026). Uzun türde tür puanın altına iner;
+/// puan hiçbir telefonda alta inmez. Yerin adı bütün satırı kullanır.
+/// Çok büyük yazıda düğmeler kendi satırına geçer.
 class _BaslikSatiri extends StatelessWidget {
   const _BaslikSatiri({
     required this.mekan,
@@ -483,10 +498,11 @@ class _BaslikSatiri extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sol = Wrap(
-      spacing: 8,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    // Sığarsa tür ve puan yan yana; sığmazsa puan üstte, tür altında.
+    final sol = OverflowBar(
+      spacing: 7,
+      overflowSpacing: 4,
+      overflowDirection: VerticalDirection.up,
       children: [
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -501,7 +517,7 @@ class _BaslikSatiri extends StatelessWidget {
                 style: TextStyle(
                   color: renk,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  letterSpacing: 1,
                   fontSize: 11.5,
                 ),
               ),
@@ -514,7 +530,7 @@ class _BaslikSatiri extends StatelessWidget {
     final sag = Row(mainAxisSize: MainAxisSize.min, children: dugmeler);
     return LayoutBuilder(
       builder: (context, k) {
-        final kalan = k.maxWidth - 48 * dugmeler.length;
+        final kalan = k.maxWidth - _baslikDugmesiEni * dugmeler.length;
         if (kalan < MediaQuery.textScalerOf(context).scale(11.5) * 11) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -526,10 +542,12 @@ class _BaslikSatiri extends StatelessWidget {
           );
         }
         return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
+                // Puanın ortası 48 piksellik düğmelerin ortasına gelir.
+                padding: const EdgeInsets.only(top: 9, bottom: 6),
                 child: sol,
               ),
             ),
@@ -540,6 +558,16 @@ class _BaslikSatiri extends StatelessWidget {
     );
   }
 }
+
+/// Kalp, yer imi ve ⋯ yan yana sık durur (Müslüm, 30 Aralık 2026): böylece
+/// tür ile puan dar telefonda da tek satıra sığar. Boyu 48 piksel kalır.
+const _baslikDugmesiEni = 30.0;
+final _baslikDugmesiBicimi = IconButton.styleFrom(
+  padding: EdgeInsets.zero,
+  minimumSize: const Size(_baslikDugmesiEni, 48),
+  fixedSize: const Size(_baslikDugmesiEni, 48),
+  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+);
 
 class _BaslikDugmesi extends StatelessWidget {
   const _BaslikDugmesi({
@@ -561,8 +589,78 @@ class _BaslikDugmesi extends StatelessWidget {
     key: anahtar,
     tooltip: ipucu,
     onPressed: basildi,
+    style: _baslikDugmesiBicimi,
     icon: Icon(ikon, size: 23, color: renk),
   );
+}
+
+/// Fotoğrafın sol altındaki açık/kapalı bilgisi. Koyu şeridin üstünde
+/// durduğu için renkleri gece paletindendir; bembeyaz fotoğrafta da okunur.
+/// Saati bilinmeyen yerde bunu söyler, uydurmaz.
+class _AcikRozeti extends StatelessWidget {
+  const _AcikRozeti({required this.mekan});
+
+  final Mekan mekan;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = mekan.kapali ? null : mekan.saatler?.durum(uygulamaSaati());
+    if (d == null && !mekan.kapali && mekan.sahneSaatiGosteriye) {
+      return const SizedBox.shrink();
+    }
+    final (String yazi, Color renk, IconData ikon) = switch (d?.acik) {
+      _ when mekan.tehlikeli => (
+        ceviri.tehlikeli,
+        GeceRenk.uyari,
+        Icons.warning_amber_rounded,
+      ),
+      _ when mekan.kapali => (
+        ceviri.kapali,
+        GeceRenk.uyari,
+        Icons.lock_outline,
+      ),
+      Acik.acik => (d!.yazi, GeceRenk.zumrut, Icons.access_time_filled),
+      Acik.kapanmakUzere || Acik.girisBitti => (
+        d!.yazi,
+        GeceRenk.altinParlak,
+        Icons.access_time_filled,
+      ),
+      Acik.kapali => (d!.yazi, GeceRenk.uyari, Icons.access_time_filled),
+      null => (
+        ceviri.saatiBilinmiyor,
+        GeceRenk.metin,
+        Icons.access_time_filled,
+      ),
+    };
+    return Container(
+      key: const ValueKey('panel-acik-rozeti'),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: FotografYazisi.serit,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(ikon, size: 13, color: renk),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              yazi,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: renk,
+                fontSize: 12,
+                height: 1.25,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Fotoğrafı olmayan yerin başlığında türün renginde desenli zemin.
@@ -688,9 +786,12 @@ class KisaZiyaretSatiri extends StatelessWidget {
 /// çerçevelerde (Müslüm, 30 Aralık 2026). Bilinmeyen saat ve ücret de
 /// çerçevede "bilinmiyor" diye yazar; saat uydurulmaz.
 class ZiyaretKutulari extends StatelessWidget {
-  const ZiyaretKutulari({super.key, required this.mekan});
+  const ZiyaretKutulari({super.key, required this.mekan, this.saat = true});
 
   final Mekan mekan;
+
+  /// Açık/kapalı bilgisi fotoğrafın üstündeyse burada tekrar yazmaz.
+  final bool saat;
 
   @override
   Widget build(BuildContext context) {
@@ -742,7 +843,9 @@ class ZiyaretKutulari extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        if (girilmez)
+        if (!saat)
+          ...const <Widget>[]
+        else if (girilmez)
           kutu(
             mekan.tehlikeli ? Icons.warning_amber_rounded : Icons.lock_outline,
             MolaRenk.uyari,
