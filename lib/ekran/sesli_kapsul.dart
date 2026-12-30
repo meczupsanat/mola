@@ -170,6 +170,7 @@ class _SesliKapsulEkraniState extends State<SesliKapsulEkrani> {
                 SliverAppBar(
                   expandedHeight: yukseklik * 0.4,
                   pinned: true,
+                  leading: FotografGeriDugmesi.varsa(context),
                   backgroundColor: GeceRenk.zemin,
                   foregroundColor: GeceRenk.metin,
                   flexibleSpace: FlexibleSpaceBar(

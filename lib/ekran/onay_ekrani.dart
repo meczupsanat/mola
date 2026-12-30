@@ -796,9 +796,15 @@ class _SecilebilirFoto extends StatelessWidget {
           PositionedDirectional(
             end: 4,
             top: 4,
-            child: Icon(
-              secili ? Icons.check_circle : Icons.circle_outlined,
-              color: secili ? MolaRenk.altin : Colors.white,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                color: FotografYazisi.serit,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                secili ? Icons.check_circle : Icons.circle_outlined,
+                color: secili ? GeceRenk.altinParlak : FotografYazisi.yaziRengi,
+              ),
             ),
           ),
         ],

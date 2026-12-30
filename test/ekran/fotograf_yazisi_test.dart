@@ -266,6 +266,62 @@ void main() {
     }
   });
 
+  testWidgets('geri oku koyu yuvarlakta; adla çakışmaz, geri götürür', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(320, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    for (final (dil, gunduz) in [
+      (Dil.tr, false),
+      (Dil.en, true),
+      (Dil.ar, true),
+    ]) {
+      dilAyari.value = dil;
+      gorunumAyari.value = gunduz ? Gorunum.gunduz : Gorunum.gece;
+      paletiGuncelle(DateTime.now());
+      for (final (ad, sayfa) in [
+        ('yer', MekanDetayEkrani(mekan: ayasofya, listelerim: Listelerim())),
+        ('dinleme', SesliKapsulEkrani(mekan: ayasofya, kurucu: (_) => _Ses())),
+      ]) {
+        final neden = '$ad, ${dil.name}';
+        await kur(t, Scaffold(key: ValueKey(neden)), yazi: 2);
+        unawaited(
+          Navigator.of(t.element(find.byType(Scaffold)))
+              .push(MaterialPageRoute<void>(builder: (_) => sayfa)),
+        );
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        final geri = find.byType(FotografGeriDugmesi);
+        expect(geri, findsOneWidget, reason: neden);
+        final dugme = t.widget<BackButton>(find.byType(BackButton)).style!;
+        expect(dugme.backgroundColor!.resolve({}), FotografYazisi.serit);
+        expect(dugme.foregroundColor!.resolve({}), FotografYazisi.yaziRengi);
+        final kutu = t.getRect(find.byType(BackButton));
+        expect(kutu.shortestSide, greaterThanOrEqualTo(48), reason: neden);
+        expect(
+          kutu.overlaps(
+            t.getRect(
+              find.widgetWithText(FotografYazisi, uzunKunye.kunye).first,
+            ),
+          ),
+          isFalse,
+          reason: neden,
+        );
+        await t.tap(geri);
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        expect(geri, findsNothing, reason: neden);
+        expect(t.takeException(), isNull, reason: neden);
+      }
+    }
+  });
+
+  testWidgets('geri gidilecek sayfa yoksa ok da yok', (t) async {
+    await kur(t, MekanDetayEkrani(mekan: ayasofya, listelerim: Listelerim()));
+    expect(find.byType(FotografGeriDugmesi), findsNothing);
+  });
+
   group('ayın kapağı', () {
     Sunucu sunucu() => Sunucu(
       ayar: const SunucuAyari(

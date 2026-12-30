@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../dil.dart';
 import '../servis/fotograf_hazirla.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 
 /// Bildirime eklenecek fotoğraflar ve kullanım izni.
 class FotoSecimi extends ChangeNotifier {
@@ -139,7 +140,7 @@ class BildirimFotograflari extends StatelessWidget {
                           tooltip: ceviri.fotografiCikar,
                           visualDensity: VisualDensity.compact,
                           style: IconButton.styleFrom(
-                            backgroundColor: Colors.black54,
+                            backgroundColor: FotografYazisi.serit,
                           ),
                           icon: const Icon(
                             Icons.close,

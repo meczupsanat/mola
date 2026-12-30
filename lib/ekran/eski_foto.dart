@@ -174,7 +174,18 @@ class _OZamanSimdiState extends State<_OZamanSimdi> {
                       child: const IgnorePointer(
                         child: SizedBox(
                           width: 2,
-                          child: ColoredBox(color: Color(0xE6FFFFFF)),
+                          // Koyu kenar: çizgi açık fotoğrafta da seçilir.
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: Color(0xE6FFFFFF),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Color(0xB3000000),
+                                  blurRadius: 3,
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),

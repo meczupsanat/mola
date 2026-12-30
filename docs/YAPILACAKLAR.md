@@ -368,7 +368,7 @@ hakkında değil yer ve yol hakkında bilgi verilir; tercihler deneyimle ilgilid
   - ✓ Onaylanan fotoğrafı yerin sayfasına koyma işi: onay ekranından (24 Aralık).
 
 - ○ 19 Aralık listesinden kalanlar (24 Aralık kontrolünde görüldü):
-  - ○ Mola bitince tek dokunuşla "nasıl hissediyorsun?" sorusu (Claude'un
+  - ✓ (24 Aralık, şerit olarak) Mola bitince tek dokunuşla "nasıl hissediyorsun?" sorusu (Claude'un
     önerisiydi; yapılmadı, Müslüm'e soruldu)
   - ✓ Kaynaklarda Wanderlog yerine resmî kaynak (24 Aralık)
   - ✓ Telefon yeniden açılınca: zamanlanmış bildirim yok, madde kapandı
@@ -497,27 +497,27 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 
 
 ## Sıradaki işler (Müslüm, 26 Aralık 17.00: "bunu sıraya al")
-- ○ Rotalarım: menünün "Benim" bölümünde sayfa. Üstte şu anki rota, altında ad
+- ✓ (26 Aralık gece) Rotalarım: menünün "Benim" bölümünde sayfa. Üstte şu anki rota, altında ad
   verilip kaydedilen rotalar; her birinde Başla, Paylaş, Sil. "Rotayı al"
   kullanıcının rotasını silmez, listeye yeni rota ekler. "Rotam" penceresine
   "Kaydet" ve "Paylaş" gelir (paylaşmak için şehir sayfasına gitmek gerekmez).
 
 ## Şehir sayfası ve sosyal pencere (Müslüm, 26 Aralık 17.19-17.28)
-- ○ Şehir sayfası tek ekrana insin: Keşfin tek satır simge ve sayı; damga
+- ✓ Şehir sayfası tek ekrana insin: Keşfin tek satır simge ve sayı; damga
   defteri simge şeridi (doluluk halkası, dokununca set açılır); MOLA'nın
   rotaları sağa sola kayan kartlar (sonraki kartın kenarı görünür); Rahatlık
   tek satır, dokununca ayrıntı; çevrimdışı harita en altta ince satır.
   Şehir defterim "Benim" menüsüne (bulunduğun şehir önce).
-- ○ Sosyal pencere: ana ekranda tek düğme, sekmeler: Şimdi, Rotalar,
+- ✓ Sosyal pencere: ana ekranda tek düğme, sekmeler: Şimdi, Rotalar,
   Yürüyüşler, Anlatımlar, Şarkı ve fotoğraf; bulunduğun şehre göre dolar.
   Menüdeki "Gezginlerin paylaşımları" buraya katılır.
-- ○ Anlık paylaşım (Müslüm'ün kararları): karakter sınırı; tam konum yok, yer
+- ✓ Anlık paylaşım (Müslüm'ün kararları): karakter sınırı; tam konum yok, yer
   ya da çevre adı gösterilir ("Sultanahmet Meydanı"); anlık yayınlanır;
   belli sayıdan sonra en eskiden başlayarak silinir; yorum zinciri yok,
   Teşekkür ve "Doğru değil" (3 kişi derse not solar). 140 karakter, çevrede son 50 not ya da 3 gün. Günlük sınır yok (Müslüm), iki not arası 1 dakika. Şehrin nabzı: altta ortada daire; üstünde yazı yok (Müslüm, 17.49: "yazı olmasın madem"), adı ekran okuyucuda ve uzun basınca; Siri'nin eski küresi gibi: koyu kürenin içinde geniş, yarı saydam, birbirine dolanıp kıvrılan renkli şeritler (Müslüm, 17.55: "evet işte bu"); alt çubuk yok, küre altta ortada tek başına, menü ve arama üstte kalır; ikonlar renkli kalır, her tür kendi rengiyle (Müslüm, 17.57) ve kabartmalı, kenarları içe kıvrılan küçük düğme üstünde, ortası öne çıkar (Müslüm, 18.12); balon şekli konuşma balonu kalır, ucundaki altın nokta fener gibi parlar, yeni notta yere ışık halkası yayılır (Müslüm: "dediğin gibi yapalım"); hareket kalp atışı gibi, derine çekilip öne gelir; renkler bakır, gül, mor, mavi. Yalnız yakında yeni not varken atar, sessizken durgun (Müslüm: "Hala evet"); Ekranlar daha sıcak (Müslüm: "soğuk olmasın"). Önizleme: https://claude.ai/artifact/ASinDbEX9eWUHM1HSVFje2
-- ○ Balon küçük: üstte yalnız yerin adı ("Sultanahmet Meydanı"), altında mesaj (Müslüm, 18.05).
-- ○ Balona dokununca büyür ve harita o yere yakınlaşır; tam not, Teşekkür, Doğru değil görünür (Müslüm, 18.07). Balon tasarımı: lacivertten mora ısınan zemin, bakır kenar, altın yer adı, altında yeri gösteren parlak nokta.
-- ○ Anlık paylaşımlar haritada balon olarak (Müslüm'ün fikri, 26 Aralık 17.31):
+- ✓ Balon küçük: üstte yalnız yerin adı ("Sultanahmet Meydanı"), altında mesaj (Müslüm, 18.05).
+- ✓ Balona dokununca büyür ve harita o yere yakınlaşır; tam not, Teşekkür, Doğru değil görünür (Müslüm, 18.07). Balon tasarımı: lacivertten mora ısınan zemin, bakır kenar, altın yer adı, altında yeri gösteren parlak nokta.
+- ✓ Anlık paylaşımlar haritada balon olarak (Müslüm'ün fikri, 26 Aralık 17.31):
   önerim paylaşılan çevrenin üstünde küçük balon, birkaç saniyede solar, en
   fazla 3 balon, ses ve titreşim yok, rotada yürürken çıkmaz, dokununca
   sosyal pencerenin "Şimdi" sekmesi açılır, ayarlardan kapatılır. Onay bekliyor.
@@ -527,7 +527,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Şehrin nabzı penceresi: Şimdi (anlık notlar), Rotalar, Yürüyüşler, Anlatımlar, Şarkı. Not 140 harf, yer adıyla görünür, 1 dk ara, yer başına son 50 not ve en fazla 3 gün, 3 "Doğru değil" ile solar.
 - ✓ Şehrin nabzı küresi altta ortada; yakında yeni not varken kalp gibi atar. Haritada en yeni 3 not balon, 10 sn sonra solar, yürürken çıkmaz; dokununca büyür, Teşekkür ve Doğru değil.
 - ✓ Menüde renkli, kabartmalı ikonlar; lacivert morla ısındı, kartlarda bakır kenar; şehir sayfasında karşılama cümlesi.
-- ○ Sırada: Rotalarım.
+- ✓ Rotalarım yapıldı (aşağıda).
 
 ### Veri turu (26 Aralık 21.45)
 - ✓ Giriş ücreti eklendi (Bakanlık müze sitesi, Aralık 2026): Zeugma Mozaik Müzesi, Galata Kulesi, Galata Mevlevihanesi, Rumeli Hisarı, İslam Bilim ve Teknoloji Tarihi Müzesi, Mersin Müzesi. Uzaktan güncelleme dosyasına da yazıldı, kurulu APK'da da görünür.
@@ -539,7 +539,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Rotalarım (menü > Benim): şu anki rota ve kayıtlı rotalar; Başla, Paylaş (mesajla ya da gezginlerle), Sil (geri alınabilir). "Rotayı al" artık Rotam'ı silmiyor; önceki rota "Önceki rotam" olarak kalıyor. Rotam penceresinde Kaydet ve Paylaş.
 - ✓ Genel deneme testi (test/yolculuk/her_sayfa_test.dart): 15 menü sayfası, 8 yer, 3 dil, küçük telefon, büyük yazı; rota, arama, filtre, Şehrin nabzı. İki taşma düzeltildi.
 - ✓ Gaziantep Kalesi (29 Aralık veri turu): kapalılık nedeni kaynağıyla yazıldı. Anadolu Ajansı (3 Aralık 2025): 2023 depremlerinde hasar gördü, restorasyon bitti, "kısa süre içinde" açılacak. Açıldığını gösteren resmî duyuru bulunamadı; Google 23 Aralık 2026'da hâlâ geçici kapalı gösteriyordu. Kapalı işareti kalıyor, açıldıysa kullanıcı bildirsin.
-- ○ "Yanındasın" bildirimi altta konum düğmesinin üstüne biniyor (geçici, küçük).
+- ✓ "Yanındasın" bildirimi artık konum düğmesinin ve alt bandın üstünde duruyor.
 
 ### Yeme içme (27 Aralık 00.30, Müslüm: "biraz yeme içme yeri bulmaya çalış")
 - ✓ 27 Aralık: OpenStreetMap lokantaları geri alındı (Müslüm: "Sadece sosyal tesisleri direkt alıyorduk"; kent lokantaları ve benzerleri dışarıda, "düşük imkanlı insanların hakkını girmeyelim"). Yalnız 9 belediye sosyal tesisi kaldı; diğer her yeme içme yeri Kültür Kriteri'nden geçmeli.

@@ -191,6 +191,9 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - **Çözüm:** `FotografYazisi` (bilesenler.dart) yazıyı koyu bir şeridin üstüne koyar; bembeyaz
   fotoğrafta bile en az 7:1 karşıtlık kalır, gece ve gündüz aynıdır. Uzun ad en çok üç satıra
   iner. Yazının köşesini `yaziYeri` ile sayfanın kendisi seçer.
+- **Düğmeler (Müslüm: "Tamam onuda yap"):** Dinleme ve yer sayfasındaki geri oku aynı koyulukta
+  bir yuvarlağın içinde (`FotografGeriDugmesi`). Onay ekranındaki seçim halkası, eklenen
+  fotoğrafı silme düğmesi ve "O zaman / Şimdi" çizgisi de açık fotoğrafta seçiliyor.
 - **Kural:** Fotoğrafın üstüne yazı konacaksa `FotografYazisi` kullanılır. 29 Aralık'taki
   yalnız gölgeli künyeye geri dönülmez.
 - **Test:** `test/ekran/fotograf_yazisi_test.dart`.
@@ -251,8 +254,7 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - ○ **Gerçek ödül:** Puanın bir bölümünü telefon bildirir. İşletmede karşılığı olan ödül
   açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
 - ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
-- ○ **Geri oku:** Dinleme sayfasında ve yer sayfasında fotoğrafın üstündeki geri oku, açık renkli
-  fotoğrafta zor seçiliyor. Fotoğraf yazıları düzeltilirken görüldü, dokunulmadı.
+- ✓ **Geri oku:** Yapıldı, yukarıda 10. madde.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.
 - ○ **Mersin'in geri kalanı:** Eklenen yaklaşık 100 yerde yalnız konum biçimi, çift kayıt

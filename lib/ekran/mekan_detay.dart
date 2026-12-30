@@ -84,6 +84,7 @@ class MekanDetayEkrani extends StatelessWidget {
               SliverAppBar(
                 expandedHeight: 260,
                 pinned: true,
+                leading: FotografGeriDugmesi.varsa(context),
                 backgroundColor: MolaRenk.zemin,
                 flexibleSpace: FlexibleSpaceBar(
                   background: switch (uygulamaSunucusu) {

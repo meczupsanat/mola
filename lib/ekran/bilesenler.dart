@@ -727,6 +727,33 @@ class FotografYazisi extends StatelessWidget {
   );
 }
 
+/// Fotoğrafın üstünde duran geri düğmesi: açık renkli fotoğrafta da seçilsin
+/// diye ok, [FotografYazisi] ile aynı koyulukta bir yuvarlağın içindedir.
+class FotografGeriDugmesi extends StatelessWidget {
+  const FotografGeriDugmesi({super.key});
+
+  /// Geri gidilecek sayfa yoksa düğme de yoktur.
+  static Widget? varsa(BuildContext context) =>
+      (ModalRoute.canPopOf(context) ?? false)
+      ? const FotografGeriDugmesi()
+      : null;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: BackButton(
+      style: IconButton.styleFrom(
+        foregroundColor: FotografYazisi.yaziRengi,
+        backgroundColor: FotografYazisi.serit,
+        fixedSize: const Size.square(40),
+        minimumSize: const Size.square(40),
+        padding: EdgeInsets.zero,
+        // Görünen yuvarlak 40, dokunma alanı 48 piksel.
+        tapTargetSize: MaterialTapTargetSize.padded,
+      ),
+    ),
+  );
+}
+
 /// Fotoğrafın üstündeki yazıyı Stack içinde yerine koyar; sayfanın
 /// düğmeleriyle ve başlığıyla çakışmayacak köşeyi o sayfa seçer.
 typedef FotografYazisiYeri = Widget Function(Widget yazi);
