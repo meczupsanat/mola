@@ -1,7 +1,7 @@
 # MOLA: kararlaştırılan ve bekleyen işler
 
 Tek liste. Her yeni sohbet buradan devam eder; bir iş bitince ✓, başlayınca ✱ olur.
-Son güncelleme: 24 Aralık 2026.
+Son güncelleme: 30 Aralık 2026.
 
 ## Kalan işler, sıralı (24 Aralık kontrolü)
 
@@ -576,3 +576,19 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - Bekleyen (Müslüm'ün kararı): imza anahtarı; yayın ayarları (küçültme ve kod denetimi) imza anahtarıyla birlikte.
 - Yapılmayan: yer verisini sıkıştırılmış dosyalara taşımak (büyük değişiklik, uygulamanın açılışında fark edilir bir yavaşlık şimdilik yok); harita stilinde Arapça yazı biçimi ve gece ışıltısı kendi harita stiline geçişte.
 - Telefonda denenecekler: yol tarifinin sunucudan gelmesi, kilit ekranında Dinle, arka planda Bugün sus, çevrimdışı karolar, keşif sisi.
+
+## 29–30 Aralık 2026 — Derin denetim, görsel tasarım, canlı sunucu, yayın ve GitHub düzenlemesi
+- ✓ **Dalga 1 (`4e69ee8`):** Kritik istemci, harita, puan, yol geçidi (`yol` Edge Function CORS/sınır/timeout), `PinFotolari` bellek/dispose, kategori filtresi, ses/bildirim ve oturum yenileme düzeltmeleri.
+- ✓ **Dalga 2 (`ed05ad7`):** Supabase Storage RLS ve yükleme kotaları (`supabase/migrations/20261229200000_guvenlik_ve_storage_rls.sql`), `iceriklerimi_kaldir()` (KVKK m.11), topluluk anti-abuse kuralları, `Basamaksız yol` KVKK m.6 açık rıza onayı ve güncel TR/EN/AR KVKK aydınlatma metni.
+- ✓ **Dalga 3 (`bc20849`):** 15 hatalı Wikimedia/Vikiveri eşleşmesinin temizlenmesi, `ResizeImage` koruması, polis evi kaydının çıkarılması, Mersin Atatürk Evi saat/mahalle düzeltmesi, çok dilli uzak ücretler, gündüz modu kontrastları ve Arapça RTL düzeltmeleri.
+- ✓ **Dalga 4 (`0b6dca6`):** Müslüm'ün görsel ön izleme onaylarıyla kompakt alt bant, pil dostu Nabız küresi, çerçeveli `28×28` şarj/hizmet rozeti, yumuşatılmış UV/SnackBar, `"Kaç dakikam var?"` hapı, kapalı yerlerde de birincil `"Beni oraya götür"`, kategori renkli mühürlü 9:16 `HatiraKarti`, fotoğraflı/hız düğmeli `SesliKapsulEkrani`, tutamaca kadar kesintisiz Girih panel süslemesi ve 112/KADES kartı.
+- ✓ **Dalga 5 (`8939886`) & Şehrin Nabzı Akış/Anlatım (`39ed995`):** Konum kapalıyken İstanbul (Tarihî Yarımada) varsayılan açılışı, `"Uzaktan bakıyorsun"` bandının kaldırılması (X ile kapanan şehir bandı korundu), yer panelinde tek sabit `⚡ Anlık notlar` özet kartı + ayrı kaydırılabilir pencere, Şehrin Nabzı'nda birleşik **Akış** sekmesi (açılır anlık not kutusuyla) ve **Anlatım** sekmesinin kendi özgün yapısına dönmesi (625/625 test yeşil).
+- ✓ **Canlı Supabase yayını (`a6a5254`):** `supabase/setup-cli@v1` için `github-token` eklendi; `20261229200000_guvenlik_ve_storage_rls.sql`, misafir giriş, yönetici kodu ve `yol` Edge Function canlı sunucuya uygulandı (`Sunucu (Supabase)` yeşil).
+- ✓ **Play Store yayın hazırlığı (`82c0c20`):** Canlı TR/EN/AR Gizlilik Politikası ve Veri Silme sayfası (`site/gizlilik/index.html` → `https://meczupsanat.github.io/mola/gizlilik/` ve `#veri-silme`, GitHub Pages yayında), `"Deneme notlarım"` yayın (`release`) kilidi + widget testi, Android release imzalama (`android/app/build.gradle.kts`, `.gitignore`) + CI `.aab` (`mola-play-aab`) üretimi ve `docs/YAYINLAMA.md` kontrol listesi.
+- ✓ **GitHub düzenlemesi (`acb9bbb`):** 14 eski tek seferlik dal ve 16 tek seferlik workflow temizlendi (yalnız `main` + canlı `gosteriler` dalı ve 4 ana workflow kaldı: `CI`, `Gösteriler`, `Sunucu (Supabase)`, `Web sayfası`), `README.md` ve `CLAUDE.md` güncellendi, `.github/SECURITY.md` + Türkçe Issue/PR şablonları + 9 Türkçe etiket eklendi, Secret Scanning + Push Protection + Dependabot güvenlik güncellemeleri açıldı.
+
+### Yayına çıkarken kalan adımlar (proje sahibi tarafı — ayrıntı: `docs/YAYINLAMA.md`)
+- ○ Upload keystore (`upload-keystore.jks`) oluşturup yedeklemek ve 4 GitHub Secret'ı (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) eklemek; ardından CI'dan `mola-play-aab` indirmek.
+- ○ Gerçek Android cihazda 1–2 gün saha testi (Mapbox harita, GPS/yürüyüş takibi, ön plan bildirimi, ekran kapalı sesli hikâye, fotoğraf yükleme, `Verilerimi sil`, TR/EN/AR) ve Play Console `FOREGROUND_SERVICE_LOCATION` incelemesi için kısa ekran videosu.
+- ○ `lib/ekran/kvkk.dart` ve `site/gizlilik/index.html` metinlerinin hukukçu gözden geçirmesi; Play Console Gizlilik/Veri Silme URL'lerinin ve Data Safety/izin beyanlarının girilmesi; Kapalı test kanalından başlanması.
+- ○ İleri sürümler (V1.1+): Hesap bağlama / yedekleme (e-posta veya Google ile giriş), misafir hesap kötüye kullanım koruması (CAPTCHA), iOS sürümü ve açık kaynak lisansı kararı (şu an tüm hakları saklı).

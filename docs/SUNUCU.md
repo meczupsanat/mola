@@ -22,10 +22,12 @@ hesabıyla bir proje açtı.
 | `SUPABASE_PROJECT_ID` | Gizli değil; iş akışlarında `rsdgnraigiamxnkqpeqc` olarak yazılı (Mola projesi, Avrupa). Secret eklenirse o kullanılır. |
 | `SUPABASE_DB_PASSWORD` | Proje açılırken belirlenen veritabanı şifresi (unutulduysa Database > Settings > Reset database password) |
 | `SUPABASE_ACCESS_TOKEN` | supabase.com/dashboard/account/tokens > Generate new token |
+| `ORS_KEY` | OpenRouteService API anahtarı; yürüyüş ve basamaksız yol geçidi (`supabase/functions/yol`) için sunucu sırrı olarak yazılır, uygulamanın içine girmez. |
+| `YONETICI_KODU` | Yönetici onay ekranı kodu; sunucu yalnız şifrelenmiş özetini saklar. |
 
-Bu üçü girilince `Sunucu (Supabase)` işi tabloları kurar ve misafir girişini
-açar; uygulama derlemesi sunucu adresini ve herkese açık anahtarı kendisi
-alır.
+Bu ayarlarla `Sunucu (Supabase)` işi (`.github/workflows/supabase.yml`) tabloları kurar, misafir girişini açar, yönetici kodunu günceller ve `yol` Edge Function'ını yayınlar. Uygulama derlemesi sunucu adresini ve herkese açık anahtarı kendisi alır.
+
+**Canlı durum (30 Aralık 2026):** `20261229200000_guvenlik_ve_storage_rls.sql` migrasyonu, Storage RLS ve yükleme kotaları, `iceriklerimi_kaldir()` (KVKK m.11), yönetici kodu ve `yol` Edge Function canlı Supabase projesinde kurulu ve aktiftir (`a6a5254`, `Sunucu (Supabase)` iş akışı yeşil).
 
 ## Bekleyenler
 
