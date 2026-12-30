@@ -146,6 +146,10 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   haritaya girer (`KULTUR_KRITERI.md`); Silifke Caddesi'ndeki merkez dükkân kalıyor.
 - **Dördüncü şehir:** "Evet Antalya." Önce Mersin, Gaziantep ve İstanbul tamamlanır, sonra
   Antalya eklenir.
+- **Mersin hikâyeleri:** "Sen uzat." `mersin_il.dart` içindeki yerlerin uzun hikâyelerini
+  Claude yazıyor: `lib/veri/hikayeler/mersin_il.dart`. Çakışmamak için Gemini bu iki dosyaya
+  dokunmasın, Gaziantep verisiyle devam etsin. Kaynağı olmayan yere uzun hikâye yazılmaz.
+- **Sekme adları:** "Kalsın." Akış, Ses ve Foto.
 - **İş düzeni:** İşler tek tek yapılır, her işe başlamadan önce onayı alınır. Veri
   eksikleri (saat, ücret, hikâye) için onay beklenmez. Süreç bitmeden APK kurulması
   önerilmez.
@@ -184,7 +188,7 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - ○ **Gerçek telefonda denenecekler:** Mapbox haritası, çevrimdışı indirme, GPS, adım
   sayma, arka plan bildirimleri, kilit ekranında dinleme, ses, kamera, pil.
 
-## Müslüm'ün cevabını bekleyen sorular
+## Müslüm'e sorulan altı soru (hepsi cevaplandı)
 
 Bunlar hata değil; önceki kararlarından farklı olduğu için tek tek soruluyor. ✓ olanlar
 cevaplandı.
@@ -193,6 +197,5 @@ cevaplandı.
 2. ✓ **Nabız küresi:** Cevaplandı, yukarıdaki kararlara taşındı.
 3. ✓ **Memoş Tantuni:** Cevaplandı, yukarıdaki kararlara taşındı.
 4. ✓ **Dördüncü şehir:** Cevaplandı, yukarıdaki kararlara taşındı.
-5. **Hikâyeler:** "Elimizden geldiğince uzun" demişti; yeni Mersin hikâyelerinin çoğu bir
-   iki cümle. Uzatılacak mı?
-6. **Sekme adları:** Şimdi, Şarkı ve Fotoğraf; Akış, Ses ve Foto oldu. Böyle mi kalsın?
+5. ✓ **Mersin hikâyeleri:** Cevaplandı, yukarıdaki kararlara taşındı.
+6. ✓ **Sekme adları:** Cevaplandı, yukarıdaki kararlara taşındı.
