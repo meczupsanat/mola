@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import '../durum/test_notlari.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +10,7 @@ import '../servis/gosteriler.dart';
 import '../servis/saat.dart';
 import '../servis/mesafe.dart';
 import '../servis/sunucu.dart';
+import '../servis/ucret_ozeti.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'degerlendirme.dart';
@@ -30,6 +29,7 @@ Future<void> mekanPaneliAc(
   BuildContext context, {
   required Mekan mekan,
   required double? metre,
+  bool orada = false,
   required Listelerim listelerim,
   required VoidCallback kesfet,
   TestNotlari? testNotlari,
@@ -42,6 +42,7 @@ Future<void> mekanPaneliAc(
       disBaglam: context,
       mekan: mekan,
       metre: metre,
+      orada: orada,
       listelerim: listelerim,
       kesfet: kesfet,
       testNotlari: testNotlari,
@@ -50,12 +51,12 @@ Future<void> mekanPaneliAc(
   );
 }
 
-/// Denetleyiciyi pencere çıkış animasyonu bitince bırakır.
-class _MekanPaneliKabugu extends StatefulWidget {
+class _MekanPaneliKabugu extends StatelessWidget {
   const _MekanPaneliKabugu({
     required this.disBaglam,
     required this.mekan,
     required this.metre,
+    required this.orada,
     required this.listelerim,
     required this.kesfet,
     this.testNotlari,
@@ -65,50 +66,33 @@ class _MekanPaneliKabugu extends StatefulWidget {
   final BuildContext disBaglam;
   final Mekan mekan;
   final double? metre;
+  final bool orada;
   final Listelerim listelerim;
   final VoidCallback kesfet;
   final TestNotlari? testNotlari;
   final ValueChanged<Mekan>? hikayeBitti;
 
   @override
-  State<_MekanPaneliKabugu> createState() => _MekanPaneliKabuguState();
-}
-
-class _MekanPaneliKabuguState extends State<_MekanPaneliKabugu> {
-  final _boy = DraggableScrollableController();
-
-  @override
-  void dispose() {
-    _boy.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final mekan = widget.mekan;
-    final listelerim = widget.listelerim;
-    final disBaglam = widget.disBaglam;
-    final hikayeBitti = widget.hikayeBitti;
     return DraggableScrollableSheet(
       expand: false,
-      controller: _boy,
       initialChildSize: 0.50,
       minChildSize: 0.2,
       maxChildSize: 1,
       builder: (ctx, kaydirma) => MekanPaneli(
         mekan: mekan,
-        metre: widget.metre,
+        metre: metre,
+        orada: orada,
         listelerim: listelerim,
         kaydirma: kaydirma,
-        boy: _boy,
-        testNotlari: widget.testNotlari,
+        testNotlari: testNotlari,
         dinle: () {
           Navigator.of(ctx).pop();
           Navigator.of(disBaglam).push(
             MaterialPageRoute<void>(
               builder: (_) => SesliKapsulEkrani(
                 mekan: mekan,
-                bitince: hikayeBitti == null ? null : () => hikayeBitti(mekan),
+                bitince: hikayeBitti == null ? null : () => hikayeBitti!(mekan),
               ),
             ),
           );
@@ -116,7 +100,7 @@ class _MekanPaneliKabuguState extends State<_MekanPaneliKabugu> {
         kapat: () => Navigator.of(ctx).pop(),
         kesfet: () {
           Navigator.of(ctx).pop();
-          widget.kesfet();
+          kesfet();
         },
         gizle: () {
           // Yanlışlıkla basılırsa geri alınabilsin.
@@ -157,13 +141,16 @@ class MekanPaneli extends StatelessWidget {
     required this.kapat,
     required this.kesfet,
     required this.gizle,
+    this.orada = false,
     this.kaydirma,
-    this.boy,
     this.testNotlari,
   });
 
   final Mekan mekan;
   final double? metre;
+
+  /// Kişi gerçekten bu yerde mi (seçtiği nokta değil, kendi konumu).
+  final bool orada;
   final Listelerim listelerim;
   final VoidCallback dinle;
   final VoidCallback kapat;
@@ -175,49 +162,39 @@ class MekanPaneli extends StatelessWidget {
   final VoidCallback gizle;
   final ScrollController? kaydirma;
 
-  /// Pencerenin boyu: tam ekrandayken "Haritada gör" görünür.
-  final DraggableScrollableController? boy;
   final TestNotlari? testNotlari;
 
-  bool get _tamBoy => boy != null && boy!.isAttached && boy!.size > 0.9;
-
-  /// Fotoğrafın üstündeki yazı sol üstte, kapatma düğmesinin yanında durur.
-  /// Pencere tam ekranken orada "Haritada gör" de olduğu için o düğmenin
-  /// altına iner; alttaki rozete ve kalbe değmesin diye orada büyümez.
-  Widget _solUstYazi(Widget yazi) {
-    Widget yer(BuildContext context, {required bool asagida}) {
-      final satir = MediaQuery.textScalerOf(context).scale(12) * 1.5;
-      return PositionedDirectional(
-        top: asagida ? 8 + 14 + math.max(18, satir) + 5 : 6,
-        start: 8,
-        end: asagida ? 8 : 56,
-        child: Align(
-          alignment: AlignmentDirectional.topStart,
-          child: MediaQuery.withClampedTextScaling(
-            maxScaleFactor: asagida ? 1 : double.infinity,
-            child: yazi,
+  /// Fotoğrafın üstü boş durur (Müslüm, 30 Aralık 2026: "Fotoğrafların üstü
+  /// çok dolu"); sahibinin adı ve lisansı hemen altında yazar.
+  Widget _fotografDuzeni(Widget resim, String? yazi) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: SizedBox(
+            key: ValueKey('panel-baslik-${mekan.id}'),
+            height: 152,
+            child: resim,
           ),
         ),
-      );
-    }
-
-    final b = boy;
-    if (b == null) return Builder(builder: (c) => yer(c, asagida: false));
-    return ListenableBuilder(
-      listenable: b,
-      builder: (c, _) => yer(c, asagida: _tamBoy),
-    );
-  }
-
-  void _haritadaGor() {
-    final b = boy;
-    if (b == null || !b.isAttached) return;
-    b.animateTo(
-      0.50,
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeOut,
-    );
-  }
+      ),
+      if (yazi != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 5, 22, 0),
+          child: Text(
+            yazi,
+            key: const ValueKey('panel-kunye'),
+            style: TextStyle(
+              fontSize: 10.5,
+              height: 1.25,
+              color: MolaRenk.metinIkincil,
+            ),
+          ),
+        ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -238,167 +215,60 @@ class MekanPaneli extends StatelessWidget {
                 controller: kaydirma,
                 padding: const EdgeInsets.only(bottom: 16),
                 children: [
-                  Center(
-                    child: Container(
-                      width: 36,
-                      height: 4,
-                      margin: const EdgeInsets.only(top: 10, bottom: 8),
-                      decoration: BoxDecoration(
-                        color: MolaRenk.altinSoluk,
-                        borderRadius: BorderRadius.circular(2),
+                  // Kapatma düğmesi yok: pencere aşağı kayar, geri tuşu ve
+                  // dışına dokunmak da kapatır. Ekran okuyucu tutamaktan
+                  // kapatır.
+                  PanelTutamaci(kapat: kapat),
+                  switch (uygulamaSunucusu) {
+                    final sunucu? => AyinKapagi(
+                      mekanId: mekan.id,
+                      sunucu: sunucu,
+                      duzen: _fotografDuzeni,
+                      yedek: MekanFotografKutusu(
+                        mekan: mekan,
+                        dolgu: true,
+                        duzen: _fotografDuzeni,
+                        yedek: _DesenliZemin(renk: renk),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: SizedBox(
-                        key: ValueKey('panel-baslik-${mekan.id}'),
-                        height: 152,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            switch (uygulamaSunucusu) {
-                              final sunucu? => AyinKapagi(
-                                mekanId: mekan.id,
-                                sunucu: sunucu,
-                                yaziYeri: _solUstYazi,
-                                yedek: MekanFotografKutusu(
-                                  mekan: mekan,
-                                  dolgu: true,
-                                  yaziYeri: _solUstYazi,
-                                  yedek: _DesenliZemin(renk: renk),
-                                ),
-                              ),
-                              null => MekanFotografKutusu(
-                                mekan: mekan,
-                                dolgu: true,
-                                yaziYeri: _solUstYazi,
-                                yedek: _DesenliZemin(renk: renk),
-                              ),
-                            },
-                            // Sol altta açık ya da kapalı rozeti.
-                            PositionedDirectional(
-                              start: 10,
-                              bottom: 10,
-                              child: _AcikRozeti(mekan: mekan),
-                            ),
-                            // Sağ altta kalp ve yer imi.
-                            // Düğmelerin 8 piksellik dokunma payı var.
-                            PositionedDirectional(
-                              end: 2,
-                              bottom: 0,
-                              child: Row(
-                                children: [
-                                  _FotoDugmesi(
-                                    anahtar: const ValueKey('panel-favori'),
-                                    ikon: favori
-                                        ? Icons.favorite
-                                        : Icons.favorite_border,
-                                    renk: favori
-                                        ? GeceRenk.mercan
-                                        : GeceRenk.metin,
-                                    ipucu: favori
-                                        ? ceviri.sevdiklerimde
-                                        : ceviri.sevdiklerimeEkle,
-                                    basildi: () =>
-                                        listelerim.favoriDegistir(mekan.id),
-                                  ),
-                                  _FotoDugmesi(
-                                    anahtar: const ValueKey('panel-radar'),
-                                    ikon: radar
-                                        ? Icons.bookmark
-                                        : Icons.bookmark_border,
-                                    renk: radar
-                                        ? GeceRenk.altinParlak
-                                        : GeceRenk.metin,
-                                    ipucu: radar
-                                        ? ceviri.gideceklerimde
-                                        : ceviri.gitmekIstiyorum,
-                                    basildi: () =>
-                                        listelerim.radarDegistir(mekan.id),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            PositionedDirectional(
-                              top: 0,
-                              end: 0,
-                              child: Row(
-                                children: [
-                                  if (boy case final b?)
-                                    ListenableBuilder(
-                                      listenable: b,
-                                      builder: (_, _) => _tamBoy
-                                          ? Padding(
-                                              padding: EdgeInsets.zero,
-                                              child: _FotoDugmesi(
-                                                anahtar: const ValueKey(
-                                                  'panel-haritada-gor',
-                                                ),
-                                                ikon: Icons.map_outlined,
-                                                renk: GeceRenk.metin,
-                                                ipucu: ceviri.haritadaGor,
-                                                yazi: ceviri.haritadaGor,
-                                                basildi: _haritadaGor,
-                                              ),
-                                            )
-                                          : const SizedBox.shrink(),
-                                    ),
-                                  _FotoDugmesi(
-                                    anahtar: const ValueKey('panel-kapat'),
-                                    ikon: Icons.close,
-                                    renk: GeceRenk.metin,
-                                    ipucu: ceviri.kapat,
-                                    basildi: kapat,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    null => MekanFotografKutusu(
+                      mekan: mekan,
+                      dolgu: true,
+                      duzen: _fotografDuzeni,
+                      yedek: _DesenliZemin(renk: renk),
                     ),
-                  ),
+                  },
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
+                    padding: const EdgeInsets.fromLTRB(22, 4, 22, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // Tür, mesafe ve MOLA puanı.
-                        Row(
-                          children: [
-                            Icon(turIkonu(mekan.tur), size: 15, color: renk),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: Text(
-                                buyukHarf(turYazisi(mekan)),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: renk,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.2,
-                                  fontSize: 11.5,
-                                ),
-                              ),
+                        _BaslikSatiri(
+                          mekan: mekan,
+                          renk: renk,
+                          dugmeler: [
+                            _BaslikDugmesi(
+                              anahtar: const ValueKey('panel-favori'),
+                              ikon: favori
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              renk: favori ? MolaRenk.mercan : MolaRenk.metin,
+                              ipucu: favori
+                                  ? ceviri.sevdiklerimde
+                                  : ceviri.sevdiklerimeEkle,
+                              basildi: () =>
+                                  listelerim.favoriDegistir(mekan.id),
                             ),
-                            const SizedBox(width: 8),
-                            MolaPuanRozeti(mekan: mekan),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                mekan.ad,
-                                style: yazi.headlineSmall?.copyWith(
-                                  height: 1.1,
-                                ),
-                              ),
+                            _BaslikDugmesi(
+                              anahtar: const ValueKey('panel-radar'),
+                              ikon: radar
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              renk: radar ? MolaRenk.altin : MolaRenk.metin,
+                              ipucu: radar
+                                  ? ceviri.gideceklerimde
+                                  : ceviri.gitmekIstiyorum,
+                              basildi: () => listelerim.radarDegistir(mekan.id),
                             ),
                             PopupMenuButton<int>(
                               key: const ValueKey('panel-daha'),
@@ -445,7 +315,11 @@ class MekanPaneli extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 2),
+                        Text(
+                          mekan.ad,
+                          style: yazi.headlineSmall?.copyWith(height: 1.1),
+                        ),
+                        const SizedBox(height: 4),
                         Text(
                           mekan.ozetYazisi,
                           style: yazi.bodyMedium?.copyWith(
@@ -456,12 +330,11 @@ class MekanPaneli extends StatelessWidget {
                         const SizedBox(height: 8),
                         if (!mekan.tehlikeli)
                           KisaZiyaretSatiri(mekan: mekan, metre: m),
-                        // Buradan aşağısı pencere yukarı çekilince görünür.
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 10),
                         MekanDetayBolumleri(
                           mekan: mekan,
                           listelerim: listelerim,
-                          metre: m,
+                          orada: orada,
                           testNotlari: testNotlari,
                         ),
                       ],
@@ -593,80 +466,88 @@ class _AltDugmeler extends StatelessWidget {
   }
 }
 
-/// Fotoğrafın sol altındaki küçük açık ya da kapalı rozeti; saati
-/// bilinmeyen yerde hiç görünmez.
-class _AcikRozeti extends StatelessWidget {
-  const _AcikRozeti({required this.mekan});
+/// Tür ve MOLA puanı solda; Sevdiklerim, Gitmek istiyorum ve ⋯ karşısında
+/// (Müslüm, 30 Aralık 2026). Yerin adı böylece bütün satırı kullanır. Uzun
+/// türde puan türün altına iner; dar ekranda ve büyük yazıda düğmeler kendi
+/// satırına geçer.
+class _BaslikSatiri extends StatelessWidget {
+  const _BaslikSatiri({
+    required this.mekan,
+    required this.renk,
+    required this.dugmeler,
+  });
 
   final Mekan mekan;
+  final Color renk;
+  final List<Widget> dugmeler;
 
   @override
   Widget build(BuildContext context) {
-    final d = mekan.kapali ? null : mekan.saatler?.durum(uygulamaSaati());
-    final (String yazi, Color renk, IconData ikon) = switch (d?.acik) {
-      _ when mekan.tehlikeli => (
-        ceviri.tehlikeli,
-        GeceRenk.uyari,
-        Icons.warning_amber_rounded,
-      ),
-      _ when mekan.kapali => (
-        ceviri.kapali,
-        GeceRenk.uyari,
-        Icons.lock_outline,
-      ),
-      Acik.acik => (
-        d!.saat == null ? ceviri.acik : ceviri.acikKapanis0(_saat(d.saat!)),
-        GeceRenk.zumrut,
-        Icons.circle,
-      ),
-      Acik.kapanmakUzere => (
-        ceviri.kapanmakUzere,
-        GeceRenk.altinParlak,
-        Icons.circle,
-      ),
-      Acik.girisBitti ||
-      Acik.kapali => (ceviri.suAnKapali, GeceRenk.uyari, Icons.lock_outline),
-      null => ('', GeceRenk.metin, Icons.circle),
-    };
-    if (yazi.isEmpty) return const SizedBox.shrink();
-    return Container(
-      key: const ValueKey('panel-acik-rozeti'),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: const Color(0xB3000000),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(ikon, size: ikon == Icons.circle ? 8 : 12, color: renk),
-          const SizedBox(width: 5),
-          Text(
-            yazi,
-            style: TextStyle(
-              color: GeceRenk.metin,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
+    final sol = Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(turIkonu(mekan.tur), size: 15, color: renk),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                buyukHarf(turYazisi(mekan)),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: renk,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                  fontSize: 11.5,
+                ),
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
+        MolaPuanRozeti(mekan: mekan),
+      ],
+    );
+    final sag = Row(mainAxisSize: MainAxisSize.min, children: dugmeler);
+    return LayoutBuilder(
+      builder: (context, k) {
+        final kalan = k.maxWidth - 48 * dugmeler.length;
+        if (kalan < MediaQuery.textScalerOf(context).scale(11.5) * 11) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 6),
+              sol,
+              Align(alignment: AlignmentDirectional.centerEnd, child: sag),
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: sol,
+              ),
+            ),
+            sag,
+          ],
+        );
+      },
     );
   }
 }
 
-String _saat(int dk) =>
-    '${(dk ~/ 60).toString().padLeft(2, '0')}:${(dk % 60).toString().padLeft(2, '0')}';
-
-/// Fotoğrafın üstündeki koyu, yuvarlak düğme.
-class _FotoDugmesi extends StatelessWidget {
-  const _FotoDugmesi({
+class _BaslikDugmesi extends StatelessWidget {
+  const _BaslikDugmesi({
     required this.anahtar,
     required this.ikon,
     required this.renk,
     required this.ipucu,
     required this.basildi,
-    this.yazi,
   });
 
   final Key anahtar;
@@ -674,61 +555,14 @@ class _FotoDugmesi extends StatelessWidget {
   final Color renk;
   final String ipucu;
   final VoidCallback basildi;
-  final String? yazi;
 
   @override
-  Widget build(BuildContext context) {
-    // Görünen düğme 32 piksel; çevresindeki 8 piksel de dokunmayı alır,
-    // dokunma alanı 48 piksele çıkar.
-    return Tooltip(
-      message: ipucu,
-      child: Semantics(
-        label: ipucu,
-        button: true,
-        excludeSemantics: true,
-        onTap: basildi,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: basildi,
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Material(
-              color: const Color(0xB3000000),
-              shape: const StadiumBorder(),
-              child: InkWell(
-                key: anahtar,
-                customBorder: const StadiumBorder(),
-                onTap: basildi,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: yazi == null ? 7 : 10,
-                    vertical: 7,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(ikon, size: 18, color: renk),
-                      if (yazi case final y?) ...[
-                        const SizedBox(width: 5),
-                        Text(
-                          y,
-                          style: TextStyle(
-                            color: GeceRenk.metin,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => IconButton(
+    key: anahtar,
+    tooltip: ipucu,
+    onPressed: basildi,
+    icon: Icon(ikon, size: 23, color: renk),
+  );
 }
 
 /// Fotoğrafı olmayan yerin başlığında türün renginde desenli zemin.
@@ -822,8 +656,8 @@ class KisaZiyaretSatiri extends StatelessWidget {
         ?.copyWith(color: MolaRenk.metinIkincil);
     final m = metre;
     final parcalar = <Widget>[
-      // MOLA puanı başlıktaki tür satırında durur; açık ya da kapalı
-      // durumu fotoğraftaki rozette.
+      // MOLA puanı başlıktaki tür satırında, saat ve gezi süresi alttaki
+      // çerçevelerde durur.
       // Yerin dibindeyken "0 m · 0 dk" yerine düz bir söz.
       if (m != null && m < 25)
         Text(
@@ -839,13 +673,122 @@ class KisaZiyaretSatiri extends StatelessWidget {
         Text(mesafeYazisi(m), style: kucuk)
       else if (m != null)
         Text(ceviri.m01Dk(mesafeYazisi(m), yuruyusDakikasi(m)), style: kucuk),
-      Text(ceviri.m0DkGezi(mekan.gezmeSuresi), style: kucuk),
     ];
+    if (parcalar.isEmpty) return const SizedBox.shrink();
     return Wrap(
       spacing: 10,
       runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: parcalar,
+    );
+  }
+}
+
+/// Saat, gezi süresi, ücret ve Müzekart: her yerde aynı sırada, küçük
+/// çerçevelerde (Müslüm, 30 Aralık 2026). Bilinmeyen saat ve ücret de
+/// çerçevede "bilinmiyor" diye yazar; saat uydurulmaz.
+class ZiyaretKutulari extends StatelessWidget {
+  const ZiyaretKutulari({super.key, required this.mekan});
+
+  final Mekan mekan;
+
+  @override
+  Widget build(BuildContext context) {
+    final kucuk = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: MolaRenk.metinIkincil, height: 1.35);
+    Widget kutu(
+      IconData ikon,
+      Color ikonRengi,
+      String yazi, {
+      Key? key,
+      bool vurgulu = false,
+    }) => Container(
+      key: key,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: MolaRenk.yuzeyAcik.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(ikon, size: 15, color: ikonRengi),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              yazi,
+              style: vurgulu
+                  ? kucuk?.copyWith(
+                      color: ikonRengi,
+                      fontWeight: FontWeight.w600,
+                    )
+                  : kucuk,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final girilmez = mekan.kapali || mekan.tehlikeli;
+    final durum = girilmez ? null : mekan.saatler?.durum(uygulamaSaati());
+    final ucret = mekan.ucretYazisi;
+    // Lokantada, atölyede ve çarşıda giriş ücreti beklenmez.
+    final ucretBeklenir =
+        !girilmez && !mekan.tur.isletmeMi && mekan.tur != MekanTuru.carsiPazar;
+    return Wrap(
+      key: ValueKey('ziyaret-kutulari-${mekan.id}'),
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        if (girilmez)
+          kutu(
+            mekan.tehlikeli ? Icons.warning_amber_rounded : Icons.lock_outline,
+            MolaRenk.uyari,
+            mekan.tehlikeli ? ceviri.tehlikeli : ceviri.kapali,
+            key: ValueKey('girilmez-${mekan.id}'),
+            vurgulu: true,
+          )
+        else if (durum != null)
+          kutu(
+            Icons.access_time_filled,
+            switch (durum.acik) {
+              Acik.acik => MolaRenk.zumrut,
+              Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
+              Acik.kapali => MolaRenk.uyari,
+            },
+            durum.yazi,
+            key: ValueKey('saat-${mekan.id}'),
+            vurgulu: true,
+          )
+        else if (!mekan.sahneSaatiGosteriye)
+          kutu(
+            Icons.access_time_filled,
+            MolaRenk.metinIkincil,
+            ceviri.saatiBilinmiyor,
+          ),
+        if (!girilmez)
+          kutu(
+            Icons.schedule,
+            MolaRenk.altin,
+            ceviri.m0DkGezi(mekan.gezmeSuresi),
+          ),
+        if (ucret != null)
+          kutu(
+            Icons.confirmation_number_outlined,
+            MolaRenk.altin,
+            ucretOzeti(ucret).$1,
+          )
+        else if (ucretBeklenir)
+          kutu(
+            Icons.confirmation_number_outlined,
+            MolaRenk.metinIkincil,
+            ceviri.ucretiBilinmiyor,
+          ),
+        if (muzekartYazisi(mekan) case final m?)
+          kutu(Icons.card_membership_outlined, MolaRenk.altin, m),
+      ],
     );
   }
 }
@@ -857,7 +800,11 @@ class ZiyaretBilgisi extends StatelessWidget {
     super.key,
     required this.mekan,
     this.eksikGoster = true,
+    this.kutular = true,
   });
+
+  /// Çerçeveler ayrı yerde gösteriliyorsa yalnız ayrıntı satırları çıkar.
+  final bool kutular;
 
   /// Doğrulanmamış bilgi notu: önizlemede gizlenir, detayda görünür.
   final bool eksikGoster;
@@ -936,77 +883,19 @@ class ZiyaretBilgisi extends StatelessWidget {
         ],
       ),
     );
-    final eksik = !mekan.ucretBiliniyor || !mekan.erisimBiliniyor;
     final saatler = mekan.saatler;
     final durum = mekan.kapali ? null : saatler?.durum(uygulamaSaati());
-    final muzekart = muzekartYazisi(mekan);
-    final sureYazisi = mekan.gezmeSuresiDk == null
-        ? ceviri.yaklasik0DkGezilirTahmini(mekan.gezmeSuresi)
-        : ceviri.yaklasik0DkGezilir2(mekan.gezmeSuresi);
-    Color durumRengi(Acik a) => switch (a) {
-      Acik.acik => MolaRenk.zumrut,
-      Acik.kapanmakUzere || Acik.girisBitti => MolaRenk.bakir,
-      Acik.kapali => MolaRenk.uyari,
-    };
-    Widget kutu({
-      Key? key,
-      required IconData ikon,
-      required Color ikonRengi,
-      required String yazi,
-      TextStyle? stil,
-    }) => Container(
-      key: key,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: MolaRenk.yuzeyAcik.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: MolaRenk.altin.withValues(alpha: 0.2)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(ikon, size: 15, color: ikonRengi),
-          const SizedBox(width: 6),
-          Flexible(child: Text(yazi, style: stil ?? kucuk)),
-        ],
-      ),
-    );
+    final ucret = mekan.ucretYazisi;
+    final ucretAyrinti = ucret == null ? null : ucretOzeti(ucret).$2;
     return Column(
       key: ValueKey('ziyaret-${mekan.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (durum != null)
-                kutu(
-                  key: ValueKey('saat-${mekan.id}'),
-                  ikon: Icons.access_time_filled,
-                  ikonRengi: durumRengi(durum.acik),
-                  yazi: durum.yazi,
-                  stil: kucuk?.copyWith(
-                    color: durumRengi(durum.acik),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              kutu(
-                ikon: Icons.schedule,
-                ikonRengi: MolaRenk.altin,
-                yazi: sureYazisi,
-              ),
-              if (muzekart != null)
-                kutu(
-                  ikon: Icons.card_membership_outlined,
-                  ikonRengi: MolaRenk.altin,
-                  yazi: muzekart,
-                ),
-            ],
+        if (kutular)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: ZiyaretKutulari(mekan: mekan),
           ),
-        ),
         if (saatler?.notYazisi case final n?) satir(Icons.info_outline, n),
         if (mekan.saatBilgisiYok)
           satir(Icons.help_outline, ceviri.saatBilgisiHenuzYokGidersenKapidaki),
@@ -1021,26 +910,22 @@ class ZiyaretBilgisi extends StatelessWidget {
             ceviri.saatler01(saatler.kaynak, saatler.dogrulandi),
           ),
         ..._gosteriSatirlari(satir, kucuk),
-        if (sakinlikTahmini(mekan, uygulamaSaati()) case final st?) ...[
+        if (mekan.kapali ? null : sakinlikTahmini(mekan, uygulamaSaati())
+            case final st?) ...[
           if (st.simdiTr != null)
             satir(Icons.groups, dil(st.simdiTr!, st.simdiEn ?? st.simdiTr!)),
           satir(Icons.groups_outlined, dil(st.genelTr, st.genelEn)),
         ],
-        if (mekan.ucretBiliniyor)
-          satir(Icons.confirmation_number_outlined, mekan.ucretYazisi!),
+        if (ucretAyrinti != null)
+          satir(
+            Icons.confirmation_number_outlined,
+            ceviri.ucret0(ucretAyrinti),
+          ),
         if (mekan.erisilebilirlikYazisi case final e?)
           satir(Icons.accessible, e),
-        // Doğrulanmamış bilgiler tek satırda.
-        if (eksikGoster && (durum == null || eksik))
-          satir(
-            Icons.help_outline,
-            ceviri.henuzDogrulanmadi +
-                [
-                  if (durum == null) ceviri.acilisSaatleri,
-                  if (eksik && !mekan.ucretBiliniyor) ceviri.ucret,
-                  if (eksik && !mekan.erisimBiliniyor) ceviri.erisim2,
-                ].join(', '),
-          ),
+        // Bilinmeyen saat ve ücret çerçevede yazar; burada yalnız erişim.
+        if (eksikGoster && !mekan.erisimBiliniyor)
+          satir(Icons.help_outline, ceviri.henuzDogrulanmadi + ceviri.erisim2),
       ],
     );
   }

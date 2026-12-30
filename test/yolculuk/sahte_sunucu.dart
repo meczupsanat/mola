@@ -17,6 +17,10 @@ class SahteSupabase {
   final puanlar = <String, int>{};
   final sarkilar = <Map<String, dynamic>>[];
   final yereller = <Map<String, dynamic>>[];
+  final sesler = <Map<String, dynamic>>[];
+
+  /// Bu işlevler sunucuda henüz yok (404).
+  final yok = <String>{};
 
   /// Bu işlevler sunucu hatası verir; '*' hepsi demektir.
   final bozuk = <String>{};
@@ -53,6 +57,9 @@ class SahteSupabase {
     cagrilar.add(islev);
     if (bozuk.contains('*') || bozuk.contains(islev)) {
       return http.Response('{"message":"yok"}', 503);
+    }
+    if (yok.contains(islev)) {
+      return http.Response('{"code":"PGRST202"}', 404);
     }
     final g = r.body.isEmpty
         ? <String, dynamic>{}
@@ -163,6 +170,12 @@ class SahteSupabase {
         return _json([
           for (final f in fotograflar)
             if (istenen.contains(f['mekan_id'])) f,
+        ]);
+      case 'sehir_sesleri':
+        final istenen = (g['p_mekanlar'] as List).toSet();
+        return _json([
+          for (final s in sesler)
+            if (istenen.contains(s['mekan_id'])) s,
         ]);
       case 'anlik_not_tepki':
         return _json(true);

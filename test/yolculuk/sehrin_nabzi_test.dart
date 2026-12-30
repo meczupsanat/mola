@@ -127,6 +127,24 @@ void main() {
     await dokun(tester, find.byKey(const ValueKey('nabiz-kapat')));
     expect(panel, findsNothing);
     expect(find.byKey(const ValueKey('sehrin-nabzi')), findsOneWidget);
+
+    // Nottaki yerin adı sayfasını açar, "Yere git" haritada rota çizer.
+    await dokun(tester, find.byKey(const ValueKey('sehrin-nabzi')));
+    await dokun(
+      tester,
+      find.descendant(
+        of: find.byKey(const ValueKey('tumu-anlatim-7')),
+        matching: find.byIcon(Icons.chevron_right),
+      ),
+    );
+    expect(panel, findsNothing);
+    expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
+    await geri(tester);
+    await dokun(tester, find.byKey(const ValueKey('sehrin-nabzi')));
+    await dokun(tester, find.byKey(const ValueKey('tumu-yere-git-7')));
+    expect(panel, findsNothing);
+    expect(find.byKey(const ValueKey('panel-gotur')), findsNothing);
+    expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

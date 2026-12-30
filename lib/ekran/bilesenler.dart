@@ -833,6 +833,10 @@ class FotografGeriDugmesi extends StatelessWidget {
 /// düğmeleriyle ve başlığıyla çakışmayacak köşeyi o sayfa seçer.
 typedef FotografYazisiYeri = Widget Function(Widget yazi);
 
+/// Fotoğrafı ve sahibinin yazısını birlikte yerleştirir. Verilirse yazı
+/// fotoğrafın üstüne konmaz; fotoğraf henüz yoksa yazı boştur.
+typedef FotografDuzeni = Widget Function(Widget resim, String? yazi);
+
 /// Tarihî ve kültürel bir yerin Wikimedia fotoğrafı, altında yazarı ve
 /// lisansıyla. Fotoğraf yoksa ya da yüklenemezse [yedek] görünür.
 class MekanFotografKutusu extends StatelessWidget {
@@ -843,6 +847,7 @@ class MekanFotografKutusu extends StatelessWidget {
     this.dolgu = false,
     this.yukseklik = 170,
     this.yaziYeri = altSagYazi,
+    this.duzen,
     this.karanlikGolge = false,
   });
 
@@ -851,6 +856,9 @@ class MekanFotografKutusu extends StatelessWidget {
 
   /// Fotoğrafı çekenin adının duracağı yer.
   final FotografYazisiYeri yaziYeri;
+
+  /// Yazıyı fotoğrafın dışına alan yerleşim; [yaziYeri] yerine geçer.
+  final FotografDuzeni? duzen;
 
   static Widget altSagYazi(Widget yazi) => PositionedDirectional(
     start: 8,
@@ -876,15 +884,16 @@ class MekanFotografKutusu extends StatelessWidget {
   Widget build(BuildContext context) {
     final onizleme = onizlemeFotografi;
     final servis = FotoServisi.ortak;
+    final fotografsiz = duzen?.call(yedek, null) ?? yedek;
     // İşletmelerin fotoğrafı izinleri olmadan gösterilmez.
-    if (mekan.tur.isletmeMi) return yedek;
-    if (onizleme == null && !servis.varMi(mekan)) return yedek;
+    if (mekan.tur.isletmeMi) return fotografsiz;
+    if (onizleme == null && !servis.varMi(mekan)) return fotografsiz;
     return FutureBuilder<MekanFotografi?>(
       future: onizleme != null ? Future.value(onizleme) : servis.getir(mekan),
       initialData: onizleme,
       builder: (context, durum) {
         final foto = durum.data;
-        if (foto == null) return yedek;
+        if (foto == null) return fotografsiz;
         final resim = Image(
           image:
               onizlemeResmi ??
@@ -927,15 +936,20 @@ class MekanFotografKutusu extends StatelessWidget {
             ),
           ),
         );
+        final d = duzen;
         final icerik = Stack(
           fit: dolgu ? StackFit.expand : StackFit.loose,
           children: [
             if (dolgu) Positioned.fill(child: yedek),
             resim,
-            golge,
-            yaziYeri(FotografYazisi.kunye(foto.kunye)),
+            // Gölge üstteki yazı içindir; üstü boş fotoğraf kararmaz.
+            if (d == null) ...[
+              golge,
+              yaziYeri(FotografYazisi.kunye(foto.kunye)),
+            ],
           ],
         );
+        if (d != null) return d(icerik, ceviri.fotograf0(foto.kunye));
         if (dolgu) return icerik;
         return Padding(
           padding: const EdgeInsets.only(bottom: 14),

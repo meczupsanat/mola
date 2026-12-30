@@ -1219,7 +1219,7 @@
   "onayla": "Onayla",
   "yerBelirtilmemis": "Yer belirtilmemiş",
   "buBildirimBirYereBagliDegil": "Bu bildirim bir yere bağlı değil; yalnız reddedilebilir.",
-  "henuzGezginFotografiYokYukaridakiFotograf": "Henüz gezgin fotoğrafı yok. Yukarıdaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.",
+  "henuzGezginFotografiYokYukaridakiFotograf": "Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.",
   "ayinEnCokTesekkurAlanFotografi": "Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.",
   "burayaUgrayincaFotograflaraTesekkurEdebilirsin": "Buraya uğrayınca fotoğraflara teşekkür edebilirsin.",
   "ayinKapagiGezginFotografi": "Ayın kapağı · gezgin fotoğrafı",
@@ -1284,7 +1284,7 @@
   "buraninHikayesiniYaDaSeninBildigini": "Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. Onaylanırsa 100 puan kazanırsın. Kendi adını, adresini ya da başka birinin bilgisini söyleme.",
   "kaydiBaslat": "Kaydı başlat",
   "yenidenKaydet": "Yeniden kaydet",
-  "sesBenimMolaNinBuKaydi": "Ses benim. MOLA'nın bu kaydı yerin sayfasında yayınlamasına izin veriyorum.",
+  "sesBenimMolaNinBuKaydi": "Ses benim. MOLA'nın bu kaydı yerin sayfasında ve Akış'ta yayınlamasına izin veriyorum.",
   "gezginlerinSesinden": "Gezginlerin sesinden",
   "anlatim0": "Anlatım {p0}",
   "@anlatim0": {
@@ -2531,5 +2531,22 @@
   "yayinKorumasi": "Yayın koruması",
   "yayinKorumasiAcik": "Açık: yeni hesapların oyu 3 gün sonra sayılır, ilk gün daha az paylaşabilirler.",
   "yayinKorumasiKapali": "Kapalı: deneme döneminde oy ve puan kısıtlanmaz. Uygulamayı yayına çıkarırken aç.",
-  "yoneticiKoduKisa": "Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler."
+  "yoneticiKoduKisa": "Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler.",
+  "saatiBilinmiyor": "Saati bilinmiyor",
+  "ucretiBilinmiyor": "Ücreti bilinmiyor",
+  "fotograf0": "Fotoğraf: {p0}",
+  "@fotograf0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "gezginlerden": "Gezginlerden",
+  "fotografEkle": "Fotoğraf",
+  "notBirak": "Not bırak",
+  "tumunuGor": "Tümünü gör",
+  "yerNotuYok": "Burası için henüz not yok.",
+  "notlarYuklenemedi": "Notlar yüklenemedi.",
+  "yerSesiGezginden": "Bir gezgin anlatıyor"
 }

@@ -1,7 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
+import '../durum/test_notlari.dart';
 import '../model/anlik_not.dart';
 import '../model/mekan.dart';
 import '../model/pilot_bolge.dart';
@@ -12,6 +14,8 @@ import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
 import 'bilesenler.dart';
 import 'panel.dart';
+import 'test_ekranlari.dart';
+import 'yerel_sesler.dart';
 
 /// "3 dk önce" biçimi.
 String anlikNotZamani(DateTime zaman, {DateTime? simdi}) {
@@ -65,7 +69,27 @@ String tesekkurOzetiYazisi(int toplam) => arapcaMi
     : dil('Notlarına $toplam teşekkür geldi', '$toplam thanks on your notes');
 
 String yereGitYazisi() =>
-    arapcaMi ? 'عرض المكان' : dil('Yere git', 'View place');
+    arapcaMi ? 'اذهب إلى هناك' : dil('Yere git', 'Take me there');
+
+/// Nottaki yerin adı; sayfası açılabiliyorsa sonunda ok durur.
+Widget notYerAdi(Text ad, VoidCallback? sayfayiAc) => sayfayiAc == null
+    ? ad
+    : Semantics(
+        button: true,
+        child: InkWell(
+          onTap: sayfayiAc,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: ad),
+                Icon(Icons.chevron_right, size: 16, color: MolaRenk.altin),
+              ],
+            ),
+          ),
+        ),
+      );
 
 /// Şehrin nabzı, "Şimdi": bulunduğun yerden kısa bir not bırak, şehirde
 /// son üç günde bırakılan notları gör. Tam konum gösterilmez; not en yakın
@@ -78,6 +102,7 @@ class AnlikNotlar extends StatefulWidget {
     required this.mekanlar,
     this.konum,
     this.yereGit,
+    this.rotaCiz,
   });
 
   final PilotBolge sehir;
@@ -85,8 +110,11 @@ class AnlikNotlar extends StatefulWidget {
   final List<Mekan> mekanlar;
   final LatLng? konum;
 
-  /// Karttaki yer adına ya da "Yere git" bağlantısına dokununca çağrılır.
+  /// Karttaki yer adına dokununca yerin sayfası açılır.
   final ValueChanged<Mekan>? yereGit;
+
+  /// "Yere git": haritada rota çizer (Müslüm, 30 Aralık 2026).
+  final ValueChanged<Mekan>? rotaCiz;
 
   @override
   State<AnlikNotlar> createState() => _AnlikNotlarState();
@@ -400,6 +428,13 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                   final m = notMekaniBul(n, widget.mekanlar);
                   return m == null ? null : () => cb(m);
                 }(),
+                rotaCiz: () {
+                  final cb = widget.rotaCiz;
+                  if (cb == null) return null;
+                  final m = notMekaniBul(n, widget.mekanlar);
+                  // Tehlikeli yere yol çizilmez.
+                  return m == null || m.tehlikeli ? null : () => cb(m);
+                }(),
               ),
             ),
       ],
@@ -407,21 +442,49 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
   }
 }
 
-/// Yer panelindeki sosyal köprü: çok sayıda not olsa bile yer ayrıntılarını
-/// aşağı itmez. Tek satırlık özet kart gösterir; "Tümünü gör" ya da "Anlatım
-/// bırak" dokunulunca tüm notları ve yazma alanını kaydırılabilir ayrı bir
-/// alt pencerede açar.
+/// Not bırakmak için yere en çok bu kadar uzak olunabilir (metre).
+const yerNotuMetresi = 150.0;
+
+/// Not bu yere mi ait: adı aynıdır ya da tam bu yerin noktasına yazılmıştır.
+/// Yan yana duran başka yerin notu buraya karışmaz.
+bool yerinNotuMu(AnlikNot n, Mekan mekan) =>
+    n.yerAdi == mekan.ad || metreArasi(n.nokta, mekan.konum) <= 5;
+
+/// Yer sayfasında görünecek tek not: en çok teşekkür alan, teşekkür yoksa ya
+/// da eşitse en yenisi (Müslüm, 30 Aralık 2026). Solmuş not öne çıkmaz.
+AnlikNot? oneCikanNot(List<AnlikNot> notlar) {
+  AnlikNot? secilen;
+  for (final n in notlar) {
+    if (n.soldu) continue;
+    if (secilen == null ||
+        n.tesekkur > secilen.tesekkur ||
+        (n.tesekkur == secilen.tesekkur && n.zaman.isAfter(secilen.zaman))) {
+      secilen = n;
+    }
+  }
+  return secilen;
+}
+
+/// "Gezginlerden": yer sayfasında tek bir not gösterir, öbürleri "Tümünü
+/// gör" ile ayrı pencerede açılır. Orada olan ya da daha önce uğramış olan
+/// not, fotoğraf ve sesi buradan paylaşır. Uzaktan bakan bölümü yalnız not
+/// varsa ve düğmesiz görür (Müslüm, 30 Aralık 2026: "uzaktan bakan için
+/// ekranda fazlalık").
 class YerAnlikNotlari extends StatefulWidget {
   const YerAnlikNotlari({
     super.key,
     required this.mekan,
     required this.sunucu,
     required this.yakinda,
+    this.testNotlari,
   });
 
   final Mekan mekan;
   final Sunucu sunucu;
   final bool yakinda;
+
+  /// Fotoğraf paylaşmak için; yoksa fotoğraf düğmesi çıkmaz.
+  final TestNotlari? testNotlari;
 
   @override
   State<YerAnlikNotlari> createState() => _YerAnlikNotlariState();
@@ -430,6 +493,7 @@ class YerAnlikNotlari extends StatefulWidget {
 class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
   PilotBolge? _sehir;
   List<AnlikNot>? _notlar;
+  bool _hata = false;
 
   @override
   void initState() {
@@ -441,18 +505,18 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
   Future<void> _yukle() async {
     final sehir = _sehir;
     if (sehir == null) return;
+    if (_hata) setState(() => _hata = false);
     try {
       final tumu = await widget.sunucu.anlikNotlar(sehir.id);
       if (!mounted) return;
-      final uygun = [
-        for (final n in tumu)
-          if (n.yerAdi == widget.mekan.ad ||
-              metreArasi(n.nokta, widget.mekan.konum) <= 80)
-            n,
-      ]..sort((a, b) => b.zaman.compareTo(a.zaman));
-      setState(() => _notlar = uygun);
+      setState(
+        () => _notlar = [
+          for (final n in tumu)
+            if (yerinNotuMu(n, widget.mekan)) n,
+        ]..sort((a, b) => b.zaman.compareTo(a.zaman)),
+      );
     } catch (_) {
-      if (mounted) setState(() => _notlar = const []);
+      if (mounted) setState(() => _hata = true);
     }
   }
 
@@ -469,166 +533,175 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
         ilkNotlar: _notlar ?? const <AnlikNot>[],
         baslangictaYaz: baslangictaYaz,
         onDegisti: (guncel) {
-          if (mounted) setState(() => _notlar = guncel);
+          if (mounted) {
+            setState(() {
+              _notlar = guncel;
+              _hata = false;
+            });
+          }
         },
+      ),
+    );
+  }
+
+  Widget _govde(BuildContext context) {
+    final soluk = TextStyle(color: MolaRenk.metinIkincil, fontSize: 13);
+    final notlar = _notlar;
+    if (notlar == null) {
+      if (!_hata) {
+        // Yüklenirken yer tutar; altındaki yazılar zıplamaz.
+        return Text(' ', style: soluk);
+      }
+      return Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        children: [
+          Text(ceviri.notlarYuklenemedi, style: soluk),
+          TextButton(
+            key: const ValueKey('yer-not-yenile'),
+            onPressed: _yukle,
+            child: Text(ceviri.yenidenDene),
+          ),
+        ],
+      );
+    }
+    final n = oneCikanNot(notlar);
+    if (n == null) {
+      return Text(
+        ceviri.yerNotuYok,
+        key: const ValueKey('yer-not-yok'),
+        style: soluk,
+      );
+    }
+    return InkWell(
+      key: ValueKey('yer-not-one-cikan-${n.id}'),
+      onTap: () => _panelAc(baslangictaYaz: false),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            n.metin,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 4),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(anlikNotZamani(n.zaman), style: soluk),
+              if (n.tesekkur > 0) ...[
+                const SizedBox(width: 10),
+                Icon(
+                  n.benimTesekkur ? Icons.favorite : Icons.favorite_border,
+                  size: 14,
+                  color: MolaRenk.altin,
+                ),
+                const SizedBox(width: 3),
+                Text(
+                  '${n.tesekkur}',
+                  style: TextStyle(
+                    color: MolaRenk.altin,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final sehir = _sehir;
-    if (sehir == null) return const SizedBox.shrink();
-    final notlar = _notlar ?? const <AnlikNot>[];
-    if (notlar.isEmpty && !widget.yakinda) return const SizedBox.shrink();
-
-    if (notlar.isEmpty) {
-      return Padding(
-        key: const ValueKey('yer-anlik-notlari'),
-        padding: const EdgeInsets.only(top: 10),
-        child: OutlinedButton.icon(
-          key: const ValueKey('yer-not-ac'),
-          onPressed: () => _panelAc(baslangictaYaz: true),
-          icon: const Icon(Icons.bolt, size: 19),
-          label: Text(
-            arapcaMi
-                ? 'اترك ملاحظة من هنا'
-                : dil('Buradan anlık not bırak', 'Leave a live note here'),
+    final notVar = _sehir != null;
+    final sayi = _notlar?.length ?? 0;
+    if (!widget.yakinda && sayi == 0) return const SizedBox.shrink();
+    final testNotlari = widget.testNotlari;
+    Widget dugme(String anahtar, IconData ikon, String yazi, VoidCallback f) =>
+        TextButton.icon(
+          key: ValueKey(anahtar),
+          onPressed: f,
+          style: TextButton.styleFrom(
+            foregroundColor: MolaRenk.altin,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
           ),
-        ),
-      );
-    }
-
-    final ilk = notlar.first;
-    final yazi = Theme.of(context).textTheme;
+          icon: Icon(ikon, size: 18),
+          label: Text(yazi),
+        );
     return Padding(
       key: const ValueKey('yer-anlik-notlari'),
-      padding: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: CamKutu(
-        dolgu: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        dolgu: const EdgeInsets.fromLTRB(14, 8, 14, 4),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(Icons.bolt, size: 17, color: MolaRenk.altin),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    arapcaMi
-                        ? 'ملاحظات لحظية'
-                        : dil('Anlık notlar', 'Live notes'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: yazi.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    sayi > 0
+                        ? '${ceviri.gezginlerden} · $sayi'
+                        : ceviri.gezginlerden,
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: MolaRenk.altin.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    '${notlar.length}',
-                    style: TextStyle(
-                      color: MolaRenk.altin,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                TextButton(
-                  key: const ValueKey('yer-not-tumu'),
-                  onPressed: () => _panelAc(baslangictaYaz: false),
-                  style: TextButton.styleFrom(
-                    foregroundColor: MolaRenk.altin,
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    visualDensity: VisualDensity.compact,
-                    minimumSize: const Size(0, 32),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        arapcaMi ? 'عرض الكل' : dil('Tümünü gör', 'See all'),
-                        style: const TextStyle(fontSize: 12.5),
+                  if (sayi > 0)
+                    TextButton(
+                      key: const ValueKey('yer-not-tumu'),
+                      onPressed: () => _panelAc(baslangictaYaz: false),
+                      style: TextButton.styleFrom(
+                        foregroundColor: MolaRenk.altin,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
                       ),
-                      const Icon(Icons.chevron_right, size: 16),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _panelAc(baslangictaYaz: false),
-              child: Text(
-                ilk.metin,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: yazi.bodyMedium,
+                      child: Text(ceviri.tumunuGor),
+                    )
+                  else
+                    const SizedBox(height: 34),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                Text(
-                  anlikNotZamani(ilk.zaman),
-                  style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
-                ),
-                if (ilk.tesekkur > 0) ...[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Text(
-                      '·',
-                      style: TextStyle(color: MolaRenk.metinIkincil),
+            if (notVar) _govde(context),
+            const SizedBox(height: 4),
+            if (widget.yakinda)
+              Wrap(
+                spacing: 4,
+                children: [
+                  if (notVar)
+                    dugme(
+                      'yer-not-ac',
+                      Icons.edit_outlined,
+                      ceviri.notBirak,
+                      () => _panelAc(baslangictaYaz: true),
                     ),
-                  ),
-                  Icon(
-                    ilk.benimTesekkur ? Icons.favorite : Icons.favorite_border,
-                    size: 14,
-                    color: MolaRenk.altin,
-                  ),
-                  const SizedBox(width: 3),
-                  Text(
-                    '${ilk.tesekkur}',
-                    style: TextStyle(
-                      color: MolaRenk.altin,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                  if (testNotlari != null)
+                    dugme(
+                      'yer-foto-paylas',
+                      Icons.add_a_photo_outlined,
+                      ceviri.fotografEkle,
+                      () => geriBildirimAc(
+                        context,
+                        testNotlari: testNotlari,
+                        tur: GeriBildirimTuru.fotograf,
+                        mekan: widget.mekan,
+                      ),
                     ),
-                  ),
+                  if (!kIsWeb)
+                    dugme(
+                      'yer-ses-anlat',
+                      Icons.mic_none,
+                      ceviri.sesKaydi,
+                      () => sesKaydiAc(context, widget.mekan, widget.sunucu),
+                    ),
                 ],
-                const Spacer(),
-                if (widget.yakinda)
-                  TextButton.icon(
-                    key: const ValueKey('yer-not-ac'),
-                    onPressed: () => _panelAc(baslangictaYaz: true),
-                    style: TextButton.styleFrom(
-                      foregroundColor: MolaRenk.altin,
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      visualDensity: VisualDensity.compact,
-                      minimumSize: const Size(0, 30),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    icon: const Icon(Icons.add, size: 16),
-                    label: Text(
-                      arapcaMi ? 'أضف ملاحظة' : dil('Not bırak', 'Add note'),
-                      style: const TextStyle(fontSize: 12.5),
-                    ),
-                  ),
-              ],
-            ),
+              ),
+            if (!widget.yakinda) const SizedBox(height: 6),
           ],
         ),
       ),
@@ -665,6 +738,10 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
   late bool _formAcik = widget.baslangictaYaz && widget.yakinda;
   bool _gonderiyor = false;
 
+  /// Pencerenin içinde görünür; alttan çıkan haber pencerenin arkasında
+  /// kalırdı.
+  String? _mesaj;
+
   @override
   void dispose() {
     _metin.dispose();
@@ -672,7 +749,7 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
   }
 
   void _soyle(String mesaj) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(mesaj)));
+    if (mounted) setState(() => _mesaj = mesaj);
   }
 
   Future<void> _yukle() async {
@@ -681,9 +758,7 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
       if (!mounted) return;
       final uygun = [
         for (final n in tumu)
-          if (n.yerAdi == widget.mekan.ad ||
-              metreArasi(n.nokta, widget.mekan.konum) <= 80)
-            n,
+          if (yerinNotuMu(n, widget.mekan)) n,
       ]..sort((a, b) => b.zaman.compareTo(a.zaman));
       setState(() => _notlar = uygun);
       widget.onDegisti(uygun);
@@ -695,7 +770,10 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
   Future<void> _paylas() async {
     final metin = _metin.text.trim();
     if (metin.isEmpty || _gonderiyor) return;
-    setState(() => _gonderiyor = true);
+    setState(() {
+      _gonderiyor = true;
+      _mesaj = null;
+    });
     try {
       await widget.sunucu.anlikNotYaz(
         sehir: widget.sehir.id,
@@ -722,6 +800,7 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
   }
 
   Future<void> _tepki(AnlikNot n, {required bool yanlis}) async {
+    if (_mesaj != null) setState(() => _mesaj = null);
     try {
       final yeni = await widget.sunucu.anlikNotTepki(n.id, yanlis: yanlis);
       if (!mounted) return;
@@ -754,7 +833,7 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 8, 8),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Row(
               children: [
                 Expanded(
@@ -782,16 +861,22 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
                     ],
                   ),
                 ),
-                IconButton(
-                  key: const ValueKey('yer-notlari-kapat'),
-                  tooltip: ceviri.kapat,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
               ],
             ),
           ),
           const Divider(height: 1),
+          if (_mesaj case final m?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  m,
+                  key: const ValueKey('yer-not-mesaj'),
+                  style: TextStyle(color: MolaRenk.uyari),
+                ),
+              ),
+            ),
           Flexible(
             child: ListView(
               shrinkWrap: true,
@@ -940,12 +1025,14 @@ class _NotKarti extends StatelessWidget {
     required this.tesekkur,
     required this.yanlis,
     this.yereGit,
+    this.rotaCiz,
   });
 
   final AnlikNot not;
   final VoidCallback tesekkur;
   final VoidCallback yanlis;
   final VoidCallback? yereGit;
+  final VoidCallback? rotaCiz;
 
   @override
   Widget build(BuildContext context) {
@@ -972,13 +1059,10 @@ class _NotKarti extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: yereGit == null
-                      ? baslik
-                      : GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: yereGit,
-                          child: baslik,
-                        ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: notYerAdi(baslik, yereGit),
+                  ),
                 ),
                 Text(
                   anlikNotZamani(n.zaman),
@@ -1051,10 +1135,10 @@ class _NotKarti extends StatelessWidget {
                           ),
                         ),
                 ),
-                if (yereGit != null)
+                if (rotaCiz != null)
                   TextButton(
                     key: ValueKey('anlik-yere-git-${n.id}'),
-                    onPressed: yereGit,
+                    onPressed: rotaCiz,
                     style: TextButton.styleFrom(
                       foregroundColor: MolaRenk.altin,
                       padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1067,7 +1151,7 @@ class _NotKarti extends StatelessWidget {
                           yereGitYazisi(),
                           style: const TextStyle(fontSize: 12.5),
                         ),
-                        const Icon(Icons.chevron_right, size: 16),
+                        const Icon(Icons.directions_walk, size: 16),
                       ],
                     ),
                   ),

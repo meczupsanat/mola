@@ -55,6 +55,10 @@ extension _HaritaRotasi on _HaritaEkraniState {
       context,
       mekan: y.mekan,
       metre: metre,
+      // Elle seçilen nokta değil, gerçek konum.
+      orada:
+          _konum != null &&
+          metreArasi(_konum!, y.mekan.konum) <= yerNotuMetresi,
       listelerim: widget.listelerim,
       testNotlari: _testNotlari,
       hikayeBitti: _hikayeBitti,

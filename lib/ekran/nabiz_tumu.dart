@@ -52,6 +52,7 @@ class NabizTumuAkisi extends StatefulWidget {
     required this.sekmeAc,
     this.konum,
     this.yereGit,
+    this.rotaCiz,
   });
 
   final PilotBolge sehir;
@@ -60,6 +61,9 @@ class NabizTumuAkisi extends StatefulWidget {
   final Listelerim listelerim;
   final LatLng? konum;
   final ValueChanged<Mekan>? yereGit;
+
+  /// Nottaki "Yere git": haritada rota çizer.
+  final ValueChanged<Mekan>? rotaCiz;
   final void Function(PaylasilanRota rota, List<Mekan> duraklar) rotaAl;
   final ValueChanged<int> sekmeAc;
 
@@ -82,6 +86,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
   List<(String yol, String mekanId)> _fotograflar = const [];
   List<SehirSarkisi> _sarkilar = const [];
   List<YerelYer> _yereller = const [];
+  List<YerSesi> _yerSesleri = const [];
 
   @override
   void initState() {
@@ -163,6 +168,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
       fotograflar,
       sarkilar,
       yereller,
+      yerSesleri,
     ) = await (
       al(sv.anlikNotlar(sehir), _notlar),
       al(sv.sehirRotalari(sehir), _rotalar),
@@ -172,6 +178,12 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           : al(sv.sehirFotograflari(fotoIds), _fotograflar),
       al(sv.sehirSarkilari(sehir), _sarkilar),
       al(sv.sehirYerelYerleri(sehir), _yereller),
+      widget.mekanlar.isEmpty
+          ? Future.value(const <YerSesi>[])
+          : al(
+              sv.sehirSesleri([for (final m in widget.mekanlar) m.id]),
+              _yerSesleri,
+            ),
     ).wait;
     if (!mounted) return;
     setState(() {
@@ -181,6 +193,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
       _fotograflar = fotograflar;
       _sarkilar = sarkilar;
       _yereller = yereller;
+      _yerSesleri = yerSesleri;
       _hata = hata;
       _yukleniyor = false;
     });
@@ -297,6 +310,14 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           uzaklik: uzaklik([y.konum]),
           fayda: y.dogrulama,
         ),
+      for (final s in _yerSesleri)
+        if (_yerBul(s.mekanId) case final m?)
+          (
+            kart: _yerSesiKarti(s, m),
+            zaman: s.zaman,
+            uzaklik: uzaklik([m.konum]),
+            fayda: 0,
+          ),
       for (final s in _sarkilar)
         (
           kart: _sesKarti(s),
@@ -513,6 +534,11 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     final yereGit = (widget.yereGit != null && mekan != null)
         ? () => widget.yereGit!(mekan)
         : null;
+    // Tehlikeli yere yol çizilmez.
+    final rotaCiz =
+        (widget.rotaCiz != null && mekan != null && !mekan.tehlikeli)
+        ? () => widget.rotaCiz!(mekan)
+        : null;
     return Opacity(
       opacity: n.soldu ? 0.55 : 1,
       child: CamKutu(
@@ -530,19 +556,21 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: yereGit,
-                    child: Text(
-                      buyukHarf(n.yerAdi),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: MolaRenk.altin,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 11.5,
-                        letterSpacing: 0.6,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: notYerAdi(
+                      Text(
+                        buyukHarf(n.yerAdi),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: MolaRenk.altin,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 11.5,
+                          letterSpacing: 0.6,
+                        ),
                       ),
+                      yereGit,
                     ),
                   ),
                 ),
@@ -640,10 +668,10 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                         ),
                       ),
                     ),
-                  if (yereGit != null)
+                  if (rotaCiz != null)
                     TextButton(
                       key: ValueKey('tumu-yere-git-${n.id}'),
-                      onPressed: yereGit,
+                      onPressed: rotaCiz,
                       style: TextButton.styleFrom(
                         foregroundColor: MolaRenk.altin,
                         padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -660,7 +688,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                               style: const TextStyle(fontSize: 12.5),
                             ),
                           ),
-                          const Icon(Icons.chevron_right, size: 16),
+                          const Icon(Icons.directions_walk, size: 16),
                         ],
                       ),
                     ),
@@ -864,9 +892,32 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     ),
   );
 
-  Widget _sesKarti(SehirSarkisi s) => GestureDetector(
-    key: ValueKey('tumu-ses-${s.id}'),
-    onTap: () => widget.sekmeAc(5),
+  Widget _sesKarti(SehirSarkisi s) => _sesGovdesi(
+    anahtar: 'tumu-ses-${s.id}',
+    ac: () => widget.sekmeAc(5),
+    baslik: s.eserAdi,
+    alt: s.gorunenAd,
+  );
+
+  /// Yer için kaydedilen ses: dokununca o yerin sayfası açılır, orada
+  /// dinlenir.
+  Widget _yerSesiKarti(YerSesi s, Mekan m) => _sesGovdesi(
+    anahtar: 'tumu-yer-sesi-${s.yol}',
+    ac: widget.yereGit == null ? null : () => widget.yereGit!(m),
+    baslik: m.ad,
+    alt:
+        '${ceviri.yerSesiGezginden} · '
+        '${s.sure ~/ 60}:${(s.sure % 60).toString().padLeft(2, '0')}',
+  );
+
+  Widget _sesGovdesi({
+    required String anahtar,
+    required VoidCallback? ac,
+    required String baslik,
+    required String alt,
+  }) => GestureDetector(
+    key: ValueKey(anahtar),
+    onTap: ac,
     child: CamKutu(
       dolgu: const EdgeInsets.fromLTRB(14, 11, 14, 11),
       child: Row(
@@ -893,14 +944,14 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  s.eserAdi,
+                  baslik,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                if (s.gorunenAd.isNotEmpty)
+                if (alt.isNotEmpty)
                   Text(
-                    s.gorunenAd,
+                    alt,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

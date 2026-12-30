@@ -1416,7 +1416,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get henuzGezginFotografiYokYukaridakiFotograf =>
-      'Henüz gezgin fotoğrafı yok. Yukarıdaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.';
+      'Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.';
 
   @override
   String get ayinEnCokTesekkurAlanFotografi =>
@@ -1552,7 +1552,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get sesBenimMolaNinBuKaydi =>
-      'Ses benim. MOLA\'nın bu kaydı yerin sayfasında yayınlamasına izin veriyorum.';
+      'Ses benim. MOLA\'nın bu kaydı yerin sayfasında ve Akış\'ta yayınlamasına izin veriyorum.';
 
   @override
   String get gezginlerinSesinden => 'Gezginlerin sesinden';
@@ -2247,7 +2247,7 @@ class MetinlerTr extends Metinler {
   String get fotografiCikar => 'Fotoğrafı çıkar';
 
   @override
-  String get fotografEkle => 'Fotoğraf ekle';
+  String get fotografEkle => 'Fotoğraf';
 
   @override
   String get fotografCek => 'Fotoğraf çek';
@@ -3304,4 +3304,33 @@ class MetinlerTr extends Metinler {
   @override
   String get yoneticiKoduKisa =>
       'Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler.';
+
+  @override
+  String get saatiBilinmiyor => 'Saati bilinmiyor';
+
+  @override
+  String get ucretiBilinmiyor => 'Ücreti bilinmiyor';
+
+  @override
+  String fotograf0(Object p0) {
+    return 'Fotoğraf: $p0';
+  }
+
+  @override
+  String get gezginlerden => 'Gezginlerden';
+
+  @override
+  String get notBirak => 'Not bırak';
+
+  @override
+  String get tumunuGor => 'Tümünü gör';
+
+  @override
+  String get yerNotuYok => 'Burası için henüz not yok.';
+
+  @override
+  String get notlarYuklenemedi => 'Notlar yüklenemedi.';
+
+  @override
+  String get yerSesiGezginden => 'Bir gezgin anlatıyor';
 }

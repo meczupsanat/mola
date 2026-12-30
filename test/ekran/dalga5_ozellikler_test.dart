@@ -64,6 +64,7 @@ void main() {
     ]);
 
     Mekan? secilen;
+    Mekan? rotali;
     await t.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -76,6 +77,7 @@ void main() {
                 mekanlar: pilotMekanlar,
                 konum: bedesten.konum,
                 yereGit: (m) => secilen = m,
+                rotaCiz: (m) => rotali = m,
               ),
             ],
           ),
@@ -110,12 +112,20 @@ void main() {
       lessThan(t.getTopLeft(find.byKey(const ValueKey('anlik-not-3'))).dy),
     );
 
-    // Yere git doğru mekanı döndürür.
+    // "Yere git" rota çizer, yerin adı sayfasını açar.
     final yereGit = find.byKey(const ValueKey('anlik-yere-git-1'));
     await t.ensureVisible(yereGit);
     await t.pumpAndSettle();
     await t.tap(yereGit);
     await t.pump();
+    expect(rotali?.id, kale.id);
+    expect(secilen, isNull);
+    await t.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey('anlik-not-1')),
+        matching: find.byIcon(Icons.chevron_right),
+      ),
+    );
     expect(secilen?.id, kale.id);
   });
 
@@ -139,8 +149,9 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('yer-anlik-notlari')), findsNothing);
+    await t.pumpWidget(const SizedBox());
 
-    // 5 not ekle; yer panelinde yalnız en yeni 1 özet görünmeli.
+    // 5 not ekle; yer panelinde yalnız en çok teşekkür alan görünmeli.
     final simdi = DateTime.now().toUtc();
     for (var i = 1; i <= 5; i++) {
       sahte.notlar.add({
@@ -151,7 +162,7 @@ void main() {
         'boylam': kale.konum.longitude,
         'metin': 'Kale anlatımı #$i',
         'olusturma': simdi.subtract(Duration(minutes: i * 10)).toIso8601String(),
-        'tesekkur': i == 1 ? 6 : 1,
+        'tesekkur': i == 3 ? 6 : 1,
         'yanlis': 0,
         'benim': false,
       });
@@ -176,8 +187,9 @@ void main() {
     await t.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('yer-anlik-notlari')), findsOneWidget);
-    expect(find.text('5'), findsOneWidget);
-    expect(find.text('Kale anlatımı #1'), findsOneWidget);
+    expect(find.text('Gezginlerden · 5'), findsOneWidget);
+    expect(find.text('Kale anlatımı #3'), findsOneWidget);
+    expect(find.text('Kale anlatımı #1'), findsNothing);
     expect(find.text('Kale anlatımı #2'), findsNothing);
     expect(find.text('Kale anlatımı #5'), findsNothing);
 
@@ -195,7 +207,8 @@ void main() {
       ),
     );
     expect(find.byKey(const ValueKey('anlik-not-5')), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('yer-notlari-kapat')));
+    expect(find.byKey(const ValueKey('yer-notlari-kapat')), findsNothing);
+    await t.binding.handlePopRoute();
     await t.pumpAndSettle();
 
     // "Anlatım bırak" pencereyi yazma alanı açık başlatır ve paylaşır.
@@ -215,14 +228,31 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('yer-anlik-notlari')),
-        matching: find.text('Sakin ve huzurlu'),
+    // Yer sayfasında en çok teşekkür alan not kalır, sayı artar.
+    expect(find.text('Kale anlatımı #3'), findsWidgets);
+    expect(find.text('Gezginlerden · 6'), findsOneWidget);
+
+    // Uzaktan bakan notu ve "Tümünü gör"ü görür, paylaşma düğmelerini görmez.
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: YerAnlikNotlari(
+            mekan: kale,
+            sunucu: sahte.sunucu(),
+            yakinda: false,
+          ),
+        ),
       ),
-      findsOneWidget,
     );
-    expect(find.text('6'), findsOneWidget);
+    await t.pumpAndSettle();
+    expect(find.text('Kale anlatımı #3'), findsOneWidget);
+    expect(find.byKey(const ValueKey('yer-not-ac')), findsNothing);
+    expect(find.byKey(const ValueKey('yer-ses-anlat')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('yer-not-tumu')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('yer-notlari-paneli')), findsOneWidget);
+    expect(find.byKey(const ValueKey('yer-not-form-ac')), findsNothing);
   });
 
   testWidgets('NabizTumuAkisi birleşik akışı ve aksiyonları çalıştırır', (
@@ -294,6 +324,7 @@ void main() {
     });
 
     Mekan? gidilen;
+    Mekan? rotali;
     PaylasilanRota? alinanRota;
     int? acilanSekme;
 
@@ -310,6 +341,7 @@ void main() {
                 listelerim: Listelerim(),
                 konum: kale.konum,
                 yereGit: (m) => gidilen = m,
+                rotaCiz: (m) => rotali = m,
                 rotaAl: (r, _) => alinanRota = r,
                 sekmeAc: (i) => acilanSekme = i,
               ),
@@ -355,6 +387,14 @@ void main() {
     await t.ensureVisible(yereGit);
     await t.pumpAndSettle();
     await t.tap(yereGit);
+    expect(rotali?.id, kale.id);
+    expect(gidilen, isNull);
+    await t.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey('tumu-anlatim-10')),
+        matching: find.byIcon(Icons.chevron_right),
+      ),
+    );
     expect(gidilen?.id, kale.id);
 
     final rotaAl = find.byKey(const ValueKey('tumu-rota-al-r1'));

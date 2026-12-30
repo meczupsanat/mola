@@ -8,8 +8,11 @@ void main() {
     final idler = pilotMekanlar.map((m) => m.id).toSet();
     for (final e in ucretEkleri.entries) {
       expect(idler, contains(e.key));
-      expect(e.value.$1, contains('Aralık 2026'));
-      expect(e.value.$2, contains('December 2026'));
+      expect(e.value.$1, matches(RegExp(r'\((?!.*\().*(Ekim|Aralık) 2026\)')));
+      expect(
+        e.value.$2,
+        matches(RegExp(r'\((?!.*\().*(October|December) 2026\)')),
+      );
     }
   });
 

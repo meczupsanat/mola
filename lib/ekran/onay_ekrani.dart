@@ -977,6 +977,7 @@ class AyinKapagi extends StatefulWidget {
     required this.sunucu,
     required this.yedek,
     this.yaziYeri = _altSolYazi,
+    this.duzen,
   });
 
   final String mekanId;
@@ -985,6 +986,9 @@ class AyinKapagi extends StatefulWidget {
 
   /// "Ayın kapağı" rozetinin duracağı yer.
   final FotografYazisiYeri yaziYeri;
+
+  /// Yazıyı fotoğrafın dışına alan yerleşim; [yedek] de aynısını kullanır.
+  final FotografDuzeni? duzen;
 
   static Widget _altSolYazi(Widget yazi) => PositionedDirectional(
     start: 10,
@@ -1022,16 +1026,22 @@ class _AyinKapagiState extends State<AyinKapagi> {
           fit: BoxFit.cover,
           // Rozet yalnız gezgin fotoğrafı görününce çıkar; fotoğraf gelmezse
           // [yedek] kendi sahibinin adıyla durur, iki yazı üst üste binmez.
-          frameBuilder: (context, resim, kare, hemen) => Stack(
-            fit: StackFit.expand,
-            children: [
-              resim,
-              if (kare != null || hemen)
-                widget.yaziYeri(
-                  FotografYazisi(ceviri.ayinKapagiGezginFotografi),
-                ),
-            ],
-          ),
+          frameBuilder: (context, resim, kare, hemen) {
+            final geldi = kare != null || hemen;
+            if (widget.duzen case final d?) {
+              return d(resim, geldi ? ceviri.ayinKapagiGezginFotografi : null);
+            }
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                resim,
+                if (geldi)
+                  widget.yaziYeri(
+                    FotografYazisi(ceviri.ayinKapagiGezginFotografi),
+                  ),
+              ],
+            );
+          },
           errorBuilder: (_, _, _) => widget.yedek,
         );
       },

@@ -227,18 +227,23 @@ class MekanDetayBolumleri extends StatelessWidget {
     super.key,
     required this.mekan,
     required this.listelerim,
-    this.metre,
+    this.orada = false,
     this.testNotlari,
   });
 
   final Mekan mekan;
   final Listelerim listelerim;
-  final double? metre;
+
+  /// Kişi gerçekten bu yerde mi (150 metre içinde).
+  final bool orada;
   final TestNotlari? testNotlari;
 
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
+    final yakinda = orada || listelerim.ugradiMi(mekan.id);
+    // Fotoğraf ve ses "Gezginlerden" kutusundaysa aşağıda tekrar çıkmaz.
+    final paylasimKutuda = yakinda && uygulamaSunucusu != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -246,16 +251,18 @@ class MekanDetayBolumleri extends StatelessWidget {
           KapaliUyarisi(mekan: mekan),
           const SizedBox(height: 16),
         ],
-        ZiyaretBilgisi(mekan: mekan),
-        BugunBuradaydilar(mekanId: mekan.id),
+        // Kapalı ve tehlikeli yerde üstteki uyarı yeter.
+        if (!mekan.kapali && !mekan.tehlikeli) ZiyaretKutulari(mekan: mekan),
         if (uygulamaSunucusu case final sunucu?)
           YerAnlikNotlari(
             mekan: mekan,
             sunucu: sunucu,
-            yakinda:
-                (metre != null && metre! >= 0 && metre! <= 150) ||
-                listelerim.ugradiMi(mekan.id),
+            yakinda: yakinda,
+            testNotlari: testNotlari,
           ),
+        BugunBuradaydilar(mekanId: mekan.id),
+        const SizedBox(height: 4),
+        ZiyaretBilgisi(mekan: mekan, kutular: false),
         ZiyaretciDegerlendirmesi(
           mekan: mekan,
           ugrandi: listelerim.ugrananlar.contains(mekan.id),
@@ -287,7 +294,11 @@ class MekanDetayBolumleri extends StatelessWidget {
         YemekBolumu(mekanId: mekan.id, listelerim: listelerim),
         if (testNotlari != null) ...[
           const SizedBox(height: 22),
-          GeriBildirimBolumu(mekan: mekan, testNotlari: testNotlari!),
+          GeriBildirimBolumu(
+            mekan: mekan,
+            testNotlari: testNotlari!,
+            fotograf: !paylasimKutuda,
+          ),
         ],
         if (mekan.adres != null) ...[
           const SizedBox(height: 24),
@@ -315,7 +326,7 @@ class MekanDetayBolumleri extends StatelessWidget {
             ugrandi: listelerim.ugrananlar.contains(mekan.id),
           ),
         if (uygulamaSunucusu case final sunucu?)
-          YerinSesleri(mekan: mekan, sunucu: sunucu),
+          YerinSesleri(mekan: mekan, sunucu: sunucu, anlat: !paylasimKutuda),
       ],
     );
   }

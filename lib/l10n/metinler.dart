@@ -2350,7 +2350,7 @@ abstract class Metinler {
   /// No description provided for @henuzGezginFotografiYokYukaridakiFotograf.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz gezgin fotoğrafı yok. Yukarıdaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.'**
+  /// **'Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.'**
   String get henuzGezginFotografiYokYukaridakiFotograf;
 
   /// No description provided for @ayinEnCokTesekkurAlanFotografi.
@@ -2572,7 +2572,7 @@ abstract class Metinler {
   /// No description provided for @sesBenimMolaNinBuKaydi.
   ///
   /// In tr, this message translates to:
-  /// **'Ses benim. MOLA\'nın bu kaydı yerin sayfasında yayınlamasına izin veriyorum.'**
+  /// **'Ses benim. MOLA\'nın bu kaydı yerin sayfasında ve Akış\'ta yayınlamasına izin veriyorum.'**
   String get sesBenimMolaNinBuKaydi;
 
   /// No description provided for @gezginlerinSesinden.
@@ -3711,7 +3711,7 @@ abstract class Metinler {
   /// No description provided for @fotografEkle.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraf ekle'**
+  /// **'Fotoğraf'**
   String get fotografEkle;
 
   /// No description provided for @fotografCek.
@@ -5483,6 +5483,60 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler.'**
   String get yoneticiKoduKisa;
+
+  /// No description provided for @saatiBilinmiyor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saati bilinmiyor'**
+  String get saatiBilinmiyor;
+
+  /// No description provided for @ucretiBilinmiyor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücreti bilinmiyor'**
+  String get ucretiBilinmiyor;
+
+  /// No description provided for @fotograf0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf: {p0}'**
+  String fotograf0(Object p0);
+
+  /// No description provided for @gezginlerden.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gezginlerden'**
+  String get gezginlerden;
+
+  /// No description provided for @notBirak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not bırak'**
+  String get notBirak;
+
+  /// No description provided for @tumunuGor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü gör'**
+  String get tumunuGor;
+
+  /// No description provided for @yerNotuYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burası için henüz not yok.'**
+  String get yerNotuYok;
+
+  /// No description provided for @notlarYuklenemedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlar yüklenemedi.'**
+  String get notlarYuklenemedi;
+
+  /// No description provided for @yerSesiGezginden.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gezgin anlatıyor'**
+  String get yerSesiGezginden;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

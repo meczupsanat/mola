@@ -248,10 +248,14 @@ class GeriBildirimBolumu extends StatelessWidget {
     super.key,
     required this.mekan,
     required this.testNotlari,
+    this.fotograf = true,
   });
 
   final Mekan mekan;
   final TestNotlari testNotlari;
+
+  /// "Fotoğraf paylaş" düğmesi burada mı durur.
+  final bool fotograf;
 
   @override
   Widget build(BuildContext context) {
@@ -290,17 +294,18 @@ class GeriBildirimBolumu extends StatelessWidget {
               icon: const Icon(Icons.edit_note, size: 18),
               label: Text(ceviri.bilgiYanlis),
             ),
-            TextButton.icon(
-              key: const ValueKey('bildir-fotograf'),
-              onPressed: () => geriBildirimAc(
-                context,
-                testNotlari: testNotlari,
-                tur: GeriBildirimTuru.fotograf,
-                mekan: mekan,
+            if (fotograf)
+              TextButton.icon(
+                key: const ValueKey('bildir-fotograf'),
+                onPressed: () => geriBildirimAc(
+                  context,
+                  testNotlari: testNotlari,
+                  tur: GeriBildirimTuru.fotograf,
+                  mekan: mekan,
+                ),
+                icon: const Icon(Icons.add_a_photo_outlined, size: 18),
+                label: Text(ceviri.fotografPaylas),
               ),
-              icon: const Icon(Icons.add_a_photo_outlined, size: 18),
-              label: Text(ceviri.fotografPaylas),
-            ),
           ],
         ),
       ],

@@ -72,6 +72,7 @@ import '../durum/gorunum.dart';
 import '../tema.dart';
 import '../veri/pilot_bolgeler.dart';
 import 'alt_bant.dart';
+import 'anlik_notlar.dart' show yerNotuMetresi;
 import 'anlik_balon.dart';
 import 'rotalarim.dart';
 import 'sehrin_nabzi_kuresi.dart';

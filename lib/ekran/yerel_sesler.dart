@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:just_audio/just_audio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
@@ -221,10 +221,18 @@ class _SesKaydiState extends State<_SesKaydi> {
 
 /// Yerin sayfasında: onaylı yerel sesler ve "kendi sesinle anlat".
 class YerinSesleri extends StatefulWidget {
-  const YerinSesleri({super.key, required this.mekan, required this.sunucu});
+  const YerinSesleri({
+    super.key,
+    required this.mekan,
+    required this.sunucu,
+    this.anlat = true,
+  });
 
   final Mekan mekan;
   final Sunucu sunucu;
+
+  /// Ses kaydetme düğmesi burada mı durur.
+  final bool anlat;
 
   @override
   State<YerinSesleri> createState() => _YerinSesleriState();
@@ -267,48 +275,49 @@ class _YerinSesleriState extends State<YerinSesleri> {
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(top: 20),
-      child: FutureBuilder<List<(String, int)>>(
-        future: _liste,
-        builder: (context, s) {
-          final l = s.data ?? const <(String, int)>[];
-          return Column(
+    return FutureBuilder<List<(String, int)>>(
+      future: _liste,
+      builder: (context, s) {
+        final l = s.data ?? const <(String, int)>[];
+        final anlat = widget.anlat && !kIsWeb;
+        if (l.isEmpty && !anlat) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (l.isNotEmpty) ...[
+              if (l.isNotEmpty)
                 Text(ceviri.gezginlerinSesinden, style: yazi.titleSmall),
-                for (final (i, (yol, sn)) in l.indexed)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      _calan == yol ? Icons.stop_circle : Icons.play_circle,
-                      color: MolaRenk.altin,
-                    ),
-                    title: Text(ceviri.anlatim0(i + 1)),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '${sn ~/ 60}:${(sn % 60).toString().padLeft(2, '0')}',
-                        ),
-                        FutureBuilder<Map<String, (int, bool)>>(
-                          future: _tesekkurler,
-                          builder: (context, t) => TesekkurDugmesi(
-                            tur: 'ses',
-                            hedef: yol,
-                            sunucu: widget.sunucu,
-                            sayi: t.data?[yol]?.$1 ?? 0,
-                            benim: t.data?[yol]?.$2 ?? false,
-                            kucuk: true,
-                          ),
-                        ),
-                      ],
-                    ),
-                    onTap: () => _cal(yol),
+              for (final (i, (yol, sn)) in l.indexed)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    _calan == yol ? Icons.stop_circle : Icons.play_circle,
+                    color: MolaRenk.altin,
                   ),
-              ],
-              if (!kIsWeb)
+                  title: Text(ceviri.anlatim0(i + 1)),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${sn ~/ 60}:${(sn % 60).toString().padLeft(2, '0')}',
+                      ),
+                      FutureBuilder<Map<String, (int, bool)>>(
+                        future: _tesekkurler,
+                        builder: (context, t) => TesekkurDugmesi(
+                          tur: 'ses',
+                          hedef: yol,
+                          sunucu: widget.sunucu,
+                          sayi: t.data?[yol]?.$1 ?? 0,
+                          benim: t.data?[yol]?.$2 ?? false,
+                          kucuk: true,
+                        ),
+                      ),
+                    ],
+                  ),
+                  onTap: () => _cal(yol),
+                ),
+              if (anlat)
                 TextButton.icon(
                   key: const ValueKey('yer-ses-anlat'),
                   onPressed: () =>
@@ -317,9 +326,9 @@ class _YerinSesleriState extends State<YerinSesleri> {
                   label: Text(ceviri.buYeriKendiSesinleAnlat),
                 ),
             ],
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

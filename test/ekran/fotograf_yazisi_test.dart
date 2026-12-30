@@ -103,7 +103,6 @@ void main() {
     lisans: 'CC BY-SA 3.0',
   );
   final ayasofya = pilotMekanlar.firstWhere((m) => m.id == 'ayasofya');
-  // Saati bilinen yer: fotoğrafın sol altında açık/kapalı rozeti de durur.
   final saatli = pilotMekanlar.firstWhere((m) => m.id == 'topkapi-sarayi');
   final beyaz = img.encodePng(
     img.fill(
@@ -161,18 +160,16 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
   }
 
-  Widget panel([ScrollController? k, DraggableScrollableController? b]) =>
-      MekanPaneli(
-        mekan: saatli,
-        metre: 400,
-        listelerim: Listelerim(),
-        dinle: () {},
-        kapat: () {},
-        kesfet: () {},
-        gizle: () {},
-        kaydirma: k,
-        boy: b,
-      );
+  Widget panel([ScrollController? k]) => MekanPaneli(
+    mekan: saatli,
+    metre: 400,
+    listelerim: Listelerim(),
+    dinle: () {},
+    kapat: () {},
+    kesfet: () {},
+    gizle: () {},
+    kaydirma: k,
+  );
 
   test('şerit bembeyaz fotoğrafta bile en az 7:1 karşıtlık bırakır', () {
     double isik(Color c) => c.computeLuminance();
@@ -185,8 +182,8 @@ void main() {
     expect(oran, greaterThanOrEqualTo(7));
   });
 
-  testWidgets('dört sayfada da ad şeritli; küçük ekran, büyük yazı ve üç '
-      'dilde düğmelerle çakışmaz', (t) async {
+  testWidgets('ad fotoğrafın üstünde şeritli, yer penceresinde fotoğrafın '
+      'altında; küçük ekran, büyük yazı ve üç dil', (t) async {
     t.view.physicalSize = const Size(320, 640);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -199,16 +196,8 @@ void main() {
       dilAyari.value = dil;
       gorunumAyari.value = gunduz ? Gorunum.gunduz : Gorunum.gece;
       paletiGuncelle(DateTime.now());
-      final boy = DraggableScrollableController();
       final sayfalar = <String, Widget>{
         'panel': Scaffold(body: panel()),
-        'tam boy panel': Scaffold(
-          body: DraggableScrollableSheet(
-            controller: boy,
-            initialChildSize: 1,
-            builder: (_, k) => panel(k, boy),
-          ),
-        ),
         'yer sayfası': MekanDetayEkrani(
           mekan: ayasofya,
           listelerim: Listelerim(),
@@ -231,38 +220,45 @@ void main() {
           KeyedSubtree(key: ValueKey(neden), child: sayfa),
           yazi: yazi,
         );
-        final kunye = find.widgetWithText(FotografYazisi, uzunKunye.kunye);
-        expect(kunye, findsWidgets, reason: neden);
-        final kutu = t.getRect(kunye.first);
-        for (final d in [
-          'panel-kapat',
-          'panel-haritada-gor',
-          'panel-favori',
-          'panel-radar',
-          'panel-acik-rozeti',
-        ]) {
-          final dugme = find.byKey(ValueKey(d));
-          if (dugme.evaluate().isEmpty) continue;
+        if (ad == 'panel') {
+          // Fotoğrafın üstünde hiçbir şey yok; ad hemen altında, eksiksiz.
+          final foto = t.getRect(
+            find.byKey(const ValueKey('panel-baslik-topkapi-sarayi')),
+          );
+          final kunye = find.byKey(const ValueKey('panel-kunye'));
           expect(
-            kutu.overlaps(t.getRect(dugme)),
-            isFalse,
-            reason: '$neden: $d ile çakışıyor',
+            find.descendant(
+              of: find.byKey(const ValueKey('panel-baslik-topkapi-sarayi')),
+              matching: find.byType(Text),
+            ),
+            findsNothing,
+            reason: neden,
+          );
+          expect(t.widget<Text>(kunye).data, contains(uzunKunye.kunye));
+          expect(foto.height, 152, reason: neden);
+          var alt = foto.bottom;
+          expect(t.getRect(kunye).top, greaterThanOrEqualTo(alt));
+          alt = t.getRect(kunye).bottom;
+          for (final d in ['panel-favori', 'panel-radar', 'panel-daha']) {
+            final r = t.getRect(find.byKey(ValueKey(d)));
+            expect(r.top, greaterThanOrEqualTo(alt - 1), reason: '$neden: $d');
+            expect(r.left, greaterThanOrEqualTo(0), reason: '$neden: $d');
+            expect(r.right, lessThanOrEqualTo(320), reason: '$neden: $d');
+            expect(r.shortestSide, greaterThanOrEqualTo(48), reason: d);
+          }
+        } else {
+          expect(
+            find.widgetWithText(FotografYazisi, uzunKunye.kunye),
+            findsWidgets,
+            reason: neden,
           );
         }
-        if (ad.contains('panel')) {
-          expect(find.byKey(const ValueKey('panel-acik-rozeti')), findsOne);
-        }
-        expect(
-          find.byKey(const ValueKey('panel-haritada-gor')),
-          ad == 'tam boy panel' ? findsOne : findsNothing,
-        );
         expect(t.takeException(), isNull, reason: neden);
       }
       expect(find.byKey(const ValueKey('o-zaman-simdi')), findsOneWidget);
       expect(find.widgetWithText(FotografYazisi, ceviri.oZaman), findsOne);
       expect(find.widgetWithText(FotografYazisi, ceviri.simdi2), findsOne);
       await t.pumpWidget(const SizedBox());
-      boy.dispose();
     }
   });
 

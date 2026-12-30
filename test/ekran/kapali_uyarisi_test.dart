@@ -18,32 +18,32 @@ void main() {
     expect(find.text(m.kapaliNedeni!), findsOneWidget);
   });
 
-  testWidgets(
-    'kapalı yerde MekanPaneli Beni oraya götür düğmesini ana tutar',
-    (tester) async {
-      final m = pilotMekanlar.firstWhere(
-        (m) => m.id == 'hasan-suzer-etnografya-muzesi',
-      );
-      await goster(
-        tester,
-        MekanPaneli(
-          mekan: m,
-          metre: 120,
-          listelerim: Listelerim(),
-          dinle: () {},
-          kapat: () {},
-          kesfet: () {},
-          gizle: () {},
-        ),
-      );
-      expect(find.text(m.ad), findsOneWidget);
-      expect(
-        tester.widget(find.byKey(const ValueKey('panel-gotur'))),
-        isA<FilledButton>(),
-      );
-      expect(find.byKey(const ValueKey('panel-dinle')), findsOneWidget);
-      expect(find.byKey(const ValueKey('panel-acik-rozeti')), findsOneWidget);
-      expect(find.text('Kapalı'), findsOneWidget);
-    },
-  );
+  testWidgets('kapalı yerde MekanPaneli Beni oraya götür düğmesini ana tutar', (
+    tester,
+  ) async {
+    final m = pilotMekanlar.firstWhere(
+      (m) => m.id == 'hasan-suzer-etnografya-muzesi',
+    );
+    await goster(
+      tester,
+      MekanPaneli(
+        mekan: m,
+        metre: 120,
+        listelerim: Listelerim(),
+        dinle: () {},
+        kapat: () {},
+        kesfet: () {},
+        gizle: () {},
+      ),
+    );
+    expect(find.text(m.ad), findsOneWidget);
+    expect(
+      tester.widget(find.byKey(const ValueKey('panel-gotur'))),
+      isA<FilledButton>(),
+    );
+    expect(find.byKey(const ValueKey('panel-dinle')), findsOneWidget);
+    expect(find.text('Şu an ziyarete kapalı'), findsOneWidget);
+    expect(find.text('Saati bilinmiyor'), findsNothing);
+    expect(find.textContaining('Genelde sakin'), findsNothing);
+  });
 }

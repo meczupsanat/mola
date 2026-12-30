@@ -87,6 +87,32 @@ class KlavyePayi extends StatelessWidget {
   );
 }
 
+/// Panelin üstündeki küçük çizgi. Kapatma düğmesi olmayan panelde ekran
+/// okuyucu buradan kapatır.
+class PanelTutamaci extends StatelessWidget {
+  const PanelTutamaci({super.key, required this.kapat});
+  final VoidCallback kapat;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: ceviri.kapat,
+    onTap: kapat,
+    child: Center(
+      child: Container(
+        key: const ValueKey('panel-tutamac'),
+        width: 36,
+        height: 4,
+        margin: const EdgeInsets.only(top: 10, bottom: 8),
+        decoration: BoxDecoration(
+          color: MolaRenk.altinSoluk,
+          borderRadius: BorderRadius.circular(2),
+        ),
+      ),
+    ),
+  );
+}
+
 Widget _panelIcerigi(
   BuildContext ctx,
   WidgetBuilder builder,
@@ -101,19 +127,7 @@ Widget _panelIcerigi(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (tutamac)
-          Center(
-            child: Container(
-              key: const ValueKey('panel-tutamac'),
-              width: 36,
-              height: 4,
-              margin: const EdgeInsets.only(top: 10, bottom: 8),
-              decoration: BoxDecoration(
-                color: MolaRenk.altinSoluk,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
+        if (tutamac) PanelTutamaci(kapat: () => Navigator.of(ctx).maybePop()),
         if (donus != null)
           Align(
             alignment: AlignmentDirectional.centerStart,

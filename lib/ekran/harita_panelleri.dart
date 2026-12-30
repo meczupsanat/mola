@@ -32,6 +32,13 @@ extension _HaritaPanelleri on _HaritaEkraniState {
   PilotBolge get _gecerliSehir =>
       _gozAtilan ?? bolgeBul(_bolgeler, _merkez) ?? _bolge;
 
+  void _yereRotaCiz(Mekan m) {
+    if (!mounted) return;
+    unawaited(
+      _rotayaBasla(RotaHedefi(ad: m.ad, konum: m.konum, mekanId: m.id)),
+    );
+  }
+
   void _sehriGoster(PilotBolge sehir, {bool yalnizPaylasimlar = false}) {
     // Şehrin nabzı, yer penceresi gibi alttan açılır ve aşağı yukarı kayar.
     if (yalnizPaylasimlar && widget.esitleyici?.sunucu != null) {
@@ -68,6 +75,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                   : metreArasi(_konum!, m.konum);
               _pineDokunuldu(YakinMekan(m, metre));
             },
+            rotaCiz: _yereRotaCiz,
           ),
         ),
       );
@@ -99,6 +107,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
             final metre = _konum == null ? -1.0 : metreArasi(_konum!, m.konum);
             _pineDokunuldu(YakinMekan(m, metre));
           },
+          rotaCiz: _yereRotaCiz,
         ),
       ),
     );

@@ -4,6 +4,10 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
+  'Ziyaret genelde 09.00 gibi başlar. Cuma namazından yarım saat önce '
+          'kapanır, bir buçuk saat sonra yeniden açılır.':
+      'تبدأ الزيارة عادةً نحو الساعة 9:00. يُغلق قبل صلاة الجمعة بنصف ساعة '
+      'ويُعاد فتحه بعدها بساعة ونصف.',
   'Dik ve derin bir düden: yalnız eğitimli ve donanımlı mağaracılar, ekiple girebilir. Ağustos 2001\'de ani bir sel, bin metreden derinde bir mağaracının canını aldı. Ağzına yaklaşma, içine girme.': 'هوة عميقة شديدة الانحدار: لا يدخلها إلا مستكشفو كهوف مدربون ومجهزون ضمن فريق. في أغسطس 2001 أودى سيل مفاجئ بحياة مستكشف على عمق يزيد على ألف متر. ابتعد عن الفتحة ولا تدخل.',
   'Dik ve derin bir düden: yalnız eğitimli ve donanımlı mağaracılar, ekiple girebilir. Hemen yakınındaki Peynirlikönü\'nde 2001\'de ani bir sel bir mağaracının canını aldı. Ağzına yaklaşma, içine girme.': 'هوة عميقة شديدة الانحدار: لا يدخلها إلا مستكشفو كهوف مدربون ومجهزون ضمن فريق. في عام 2001 أودى سيل مفاجئ بحياة مستكشف في هوة بينيرلي أونو المجاورة. ابتعد عن الفتحة ولا تدخل.',
   'Tiyatro bölümü restorasyon nedeniyle ziyarete kapalı.':

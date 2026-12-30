@@ -111,12 +111,16 @@ class SehirEkrani extends StatelessWidget {
     this.yalnizPaylasimlar = false,
     this.kaydirma,
     this.yereGit,
+    this.rotaCiz,
   });
 
   final PilotBolge sehir;
 
   /// Anlık nottan "Yere git" seçildiğinde ilgili yerin panelini açar.
   final ValueChanged<Mekan>? yereGit;
+
+  /// Akış'taki "Yere git": sayfa kapanır, haritada rota çizilir.
+  final ValueChanged<Mekan>? rotaCiz;
 
   /// Şehrin nabzı alttan açılan panelde açılınca panelin kaydırıcısı;
   /// başlık bununla sürüklenir, panel aşağı yukarı kayar.
@@ -275,6 +279,12 @@ class SehirEkrani extends StatelessWidget {
             Navigator.of(context).pop();
             yereGit!(m);
           };
+    final rotaAc = rotaCiz == null
+        ? null
+        : (Mekan m) {
+            Navigator.of(context).pop();
+            rotaCiz!(m);
+          };
     return DefaultTabController(
       length: 7,
       child: Builder(
@@ -350,6 +360,7 @@ class SehirEkrani extends StatelessWidget {
                   listelerim: listelerim,
                   konum: konum,
                   yereGit: yerAc,
+                  rotaCiz: rotaAc,
                   rotaAl: (rota, duraklar) {
                     paylasilanRotaTakibi.al(rota);
                     _al(context, rota.ad, duraklar);

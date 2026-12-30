@@ -1408,7 +1408,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get henuzGezginFotografiYokYukaridakiFotograf =>
-      'لا توجد صور من الرحالة بعد. أضف صورة عبر «شارك صورة» في الأعلى؛ تظهر هنا بعد الموافقة، والصورة الأكثر شكرًا تصبح غلاف هذا المكان في الشهر التالي.';
+      'لا توجد صور من الرحالة بعد. يمكنك إضافة صورة من الأعلى؛ تظهر هنا بعد الموافقة، والصورة الأكثر شكرًا تصبح غلاف هذا المكان في الشهر التالي.';
 
   @override
   String get ayinEnCokTesekkurAlanFotografi =>
@@ -1544,7 +1544,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get sesBenimMolaNinBuKaydi =>
-      'الصوت صوتي. أسمح لـ MOLA بنشر هذا التسجيل في صفحة المكان.';
+      'الصوت صوتي. أسمح لـ MOLA بنشر هذا التسجيل في صفحة المكان وفي التدفق.';
 
   @override
   String get gezginlerinSesinden => 'بأصوات الرحالة';
@@ -2235,7 +2235,7 @@ class MetinlerAr extends Metinler {
   String get fotografiCikar => 'إزالة الصورة';
 
   @override
-  String get fotografEkle => 'إضافة صورة';
+  String get fotografEkle => 'صورة';
 
   @override
   String get fotografCek => 'التقاط صورة';
@@ -3289,4 +3289,33 @@ class MetinlerAr extends Metinler {
   @override
   String get yoneticiKoduKisa =>
       'رمز المدير قصير. رمز من 16 حرفًا على الأقل يمنع محاولات الآخرين من جعلك تنتظر.';
+
+  @override
+  String get saatiBilinmiyor => 'ساعات العمل غير معروفة';
+
+  @override
+  String get ucretiBilinmiyor => 'الرسوم غير معروفة';
+
+  @override
+  String fotograf0(Object p0) {
+    return 'الصورة: $p0';
+  }
+
+  @override
+  String get gezginlerden => 'من الرحالة';
+
+  @override
+  String get notBirak => 'اترك ملاحظة';
+
+  @override
+  String get tumunuGor => 'عرض الكل';
+
+  @override
+  String get yerNotuYok => 'لا توجد ملاحظات عن هذا المكان بعد.';
+
+  @override
+  String get notlarYuklenemedi => 'تعذر تحميل الملاحظات.';
+
+  @override
+  String get yerSesiGezginden => 'يرويها أحد الرحالة';
 }

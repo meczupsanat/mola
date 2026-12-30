@@ -199,7 +199,7 @@ class KvkkEkrani extends StatelessWidget {
             'ya da başkasını gösteren fotoğraf gönderme.\n\n'
             'Ses kayıtları da kapalı bir depoda saklanır. Sesin sana ait '
             'olduğunu ve MOLA\'nın onu yayınlayabileceğini onaylamadan kayıt '
-            'gönderilemez. Ekip incelemesinden geçen kayıt yerin sayfasında '
+            'gönderilemez. Ekip incelemesinden geçen kayıt yerin sayfasında ve şehrin Akış bölümünde '
             'herkesin dinleyebileceği şekilde yayınlanır. Sesinden '
             'tanınabileceğini unutma; kayıtta adını, adresini ya da başkasının '
             'bilgisini söyleme. Kaydını "Verilerimi sil" ile kaldırabilirsin.\n\n'
@@ -217,7 +217,7 @@ class KvkkEkrani extends StatelessWidget {
             'Recordings are also kept in a closed store. A recording cannot be '
             'sent unless you confirm it is your voice and that MOLA may '
             'publish it. A recording that passes the team\'s review is '
-            'published on the place page for anyone to hear. Remember that '
+            'published on the place page and in the city feed for anyone to hear. Remember that '
             'people may recognise your voice; do not say your name, address '
             'or anyone else\'s details. You can remove your recordings with '
             '"Delete my data".\n\n'
@@ -226,7 +226,7 @@ class KvkkEkrani extends StatelessWidget {
             'permission to publish it. After the team approves it, it opens '
             'for voting on the city page under the name you chose. If a '
             'copyright report comes in, it is hidden and reviewed again.',
-        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.',
+        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان وفي تدفق المدينة ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.',
       ),
     ),
     (

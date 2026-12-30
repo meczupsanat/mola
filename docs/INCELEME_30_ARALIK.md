@@ -195,7 +195,8 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   bir yuvarlağın içinde (`FotografGeriDugmesi`). Onay ekranındaki seçim halkası, eklenen
   fotoğrafı silme düğmesi ve "O zaman / Şimdi" çizgisi de açık fotoğrafta seçiliyor.
 - **Kural:** Fotoğrafın üstüne yazı konacaksa `FotografYazisi` kullanılır. 29 Aralık'taki
-  yalnız gölgeli künyeye geri dönülmez.
+  yalnız gölgeli künyeye geri dönülmez. Yer penceresi ayrıdır: orada fotoğrafın üstüne
+  hiçbir şey konmaz (13. madde).
 - **Test:** `test/ekran/fotograf_yazisi_test.dart`.
 
 ### 11. "En yeni"de yürüyüş ve yerel anlatım sona diziliyordu (`20261230190000_akis_paylasma_ani.sql`)
@@ -219,6 +220,37 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   yan yana dizilir. Yer sayfasındaki ve Rotam'daki düğme çiftleri `DugmeCifti` kullanır.
 - **Kural:** Ana düğmenin yazısı `ellipsis` ile kesilmez. Yan yana iki düğme `DugmeCifti` ile konur.
 - **Test:** `test/ekran/gotur_dugmesi_test.dart`.
+
+### 13. Yer penceresi sadeleşti (Müslüm: "Fotoğrafların üstü çok dolu")
+
+Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde aynıdır.
+
+- **Fotoğraf:** Üstünde hiçbir şey yok, boyu değişmedi (152). Sahibi ve lisansı hemen altında
+  yazar; lisans gereği kaldırılamaz. "Haritada gör" ve kapatma düğmesi kalktı. Pencere aşağı
+  çekerek, geri tuşuyla ya da dışına dokunarak kapanır; ekran okuyucu tutamaktan kapatır.
+- **Kalp, yer imi ve ⋯:** Fotoğrafın altında, MOLA puanının karşısında. Yerin adı bütün satırı
+  kullanır.
+- **Çerçeveler (`ZiyaretKutulari`):** Saat, gezi süresi, ücret ve Müzekart her yerde bu sırayla.
+  Bilinmeyen de çerçevede "Saati bilinmiyor" diye yazar; saat uydurulmaz. Ücretin ilk cümlesi
+  çerçevede (`ucretOzeti`), ayrıntısı ve kaynağı aşağıdaki satırda. Kapalı ve tehlikeli yerde
+  çerçeve yerine yalnız uyarı kutusu durur; o yerlerde "genelde sakin" tahmini de yazmaz.
+- **Gezginlerden:** Yerin sayfasında tek not durur: en çok teşekkür alan, yoksa en yenisi.
+  Gerisi "Tümünü gör"de. Bölüm orada olana ve daha önce uğramış olana hep görünür; uzaktan
+  bakana yalnız not varsa, düğmesiz görünür (Müslüm: "uzaktan bakan için ekranda fazlalık").
+  Not, fotoğraf ve ses yakındayken buradan paylaşılır. "Orada olmak" gerçek konuma bakar,
+  haritada elle seçilen noktaya değil. Yandaki yerin notu artık bu sayfaya karışmaz.
+- **Yere git:** Akış'taki notta "Yere git" haritada rota çizer, yerin adı sayfasını açar.
+- **Sesler Akış'ta:** Yer için kaydedilen ses onaydan sonra Akış'a da düşer
+  (`20261230210000_yer_sesleri_akista.sql`, `sehir_sesleri`). Kayıt izni ve gizlilik metni
+  (uygulama ve site) buna göre güncellendi. Eski sunucuda işlev yoksa Akış hata vermez.
+- **Günlük not sınırı:** Müslüm 26 Aralık'ta "olmasın" demişti; 29 Aralık'ta eklenen sınır
+  denemede kalktı, yalnız "Yayın koruması" açıkken işler. İki not arasındaki bir dakika kalır.
+- **Ayasofya:** Ücret ve cuma notu eklendi (istanbul.com, Ekim 2026). Resmî saat çizelgesi ve
+  T.C. vatandaşının üst kat ücreti bulunamadı.
+- **Kural:** `anlik_not_yaz` yeniden yazılacaksa bu dosyadaki son hâlinden başlanır.
+- **Test:** `test/ekran/yer_penceresi_test.dart`, `fotograf_yazisi_test.dart`,
+  `dalga5_ozellikler_test.dart`, `test/yolculuk/sehrin_nabzi_test.dart`. Sunucu tarafı yerel
+  bir Postgres'te denendi.
 
 ## Müslüm'ün kararları (30 Aralık)
 
@@ -265,6 +297,7 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
 - ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
 - ✓ **Geri oku:** Yapıldı, yukarıda 10. madde.
+- ○ **Kaç kişinin sevdiği:** Yerin sayfasında görünsün (Müslüm, 16 Aralık); henüz yapılmadı.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.
 - ○ **Mersin'in geri kalanı:** Eklenen yaklaşık 100 yerde yalnız konum biçimi, çift kayıt

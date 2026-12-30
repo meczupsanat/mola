@@ -38,10 +38,7 @@ void main() {
     );
     expect(find.text('Şu an açık · kapanış 17:00'), findsOneWidget);
     expect(find.textContaining('turkishmuseums.com'), findsWidgets);
-    expect(
-      find.textContaining('Henüz doğrulanmadı: açılış saatleri'),
-      findsNothing,
-    );
+    expect(find.text('Saati bilinmiyor'), findsNothing);
   });
 
   testWidgets('pazartesi kapalı müze kapalı görünür', (t) async {
@@ -54,21 +51,15 @@ void main() {
     );
   });
 
-  testWidgets('yazın kış saati taşınmaz, doğrulanmadı yazar', (t) async {
+  testWidgets('yazın kış saati taşınmaz, bilinmiyor yazar', (t) async {
     await goster(t, bul('arkeoloji-muzesi'), DateTime.utc(2026, 7, 16, 8));
     expect(find.byKey(const ValueKey('saat-arkeoloji-muzesi')), findsNothing);
-    expect(
-      find.textContaining('Henüz doğrulanmadı: açılış saatleri'),
-      findsOneWidget,
-    );
+    expect(find.text('Saati bilinmiyor'), findsOneWidget);
   });
 
   testWidgets('saati bilinmeyen yerde uydurma saat yok', (t) async {
     await goster(t, bul('yerebatan-sarnici'), DateTime.utc(2026, 12, 17, 8));
     expect(find.byKey(const ValueKey('saat-yerebatan-sarnici')), findsNothing);
-    expect(
-      find.textContaining('Henüz doğrulanmadı: açılış saatleri'),
-      findsOneWidget,
-    );
+    expect(find.text('Saati bilinmiyor'), findsOneWidget);
   });
 }

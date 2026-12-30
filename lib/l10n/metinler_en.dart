@@ -1416,7 +1416,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get henuzGezginFotografiYokYukaridakiFotograf =>
-      'No traveller photos yet. Add one with \"Share a photo\" above; once approved it shows here, and the most-thanked photo becomes this place\'s cover next month.';
+      'No traveller photos yet. You can add one above; once approved it shows here, and the most-thanked photo becomes this place\'s cover next month.';
 
   @override
   String get ayinEnCokTesekkurAlanFotografi =>
@@ -1553,7 +1553,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get sesBenimMolaNinBuKaydi =>
-      'This is my voice. I allow MOLA to publish this recording on the place page.';
+      'This is my voice. I allow MOLA to publish this recording on the place page and in the feed.';
 
   @override
   String get gezginlerinSesinden => 'In travellers\' voices';
@@ -2250,7 +2250,7 @@ class MetinlerEn extends Metinler {
   String get fotografiCikar => 'Remove photo';
 
   @override
-  String get fotografEkle => 'Add photo';
+  String get fotografEkle => 'Photo';
 
   @override
   String get fotografCek => 'Take photo';
@@ -3314,4 +3314,33 @@ class MetinlerEn extends Metinler {
   @override
   String get yoneticiKoduKisa =>
       'Your admin code is short. A code of at least 16 characters keeps other people\'s attempts from making you wait.';
+
+  @override
+  String get saatiBilinmiyor => 'Hours unknown';
+
+  @override
+  String get ucretiBilinmiyor => 'Fee unknown';
+
+  @override
+  String fotograf0(Object p0) {
+    return 'Photo: $p0';
+  }
+
+  @override
+  String get gezginlerden => 'From travellers';
+
+  @override
+  String get notBirak => 'Leave a note';
+
+  @override
+  String get tumunuGor => 'See all';
+
+  @override
+  String get yerNotuYok => 'No notes for this place yet.';
+
+  @override
+  String get notlarYuklenemedi => 'Notes couldn\'t be loaded.';
+
+  @override
+  String get yerSesiGezginden => 'Told by a traveller';
 }

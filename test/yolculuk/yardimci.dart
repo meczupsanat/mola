@@ -160,12 +160,14 @@ Future<void> yereDokun(WidgetTester tester, String id) async {
 
 /// Yer penceresini tam ekrana çeker; ayrıntılar aynı pencerede görünür.
 Future<void> panelBuyut(WidgetTester tester) async {
-  final baslik = find.byWidgetPredicate(
-    (w) =>
-        w.key is ValueKey<String> &&
-        (w.key! as ValueKey<String>).value.startsWith('panel-baslik-'),
-  );
-  await tester.drag(baslik.first, const Offset(0, -1600));
+  // Fotoğraf listenin başındadır; düğmelere dokunurken kaymış olabilir.
+  final liste = find
+      .ancestor(
+        of: find.byKey(const ValueKey('panel-favori')),
+        matching: find.byType(ListView),
+      )
+      .first;
+  await tester.drag(liste, const Offset(0, -1600));
   await tester.pumpAndSettle();
 }
 

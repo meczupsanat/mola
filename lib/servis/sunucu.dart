@@ -135,6 +135,9 @@ class SunucuHatasi implements Exception {
   String toString() => 'SunucuHatasi($durum): $mesaj';
 }
 
+/// Bir gezginin bir yer için kaydettiği, onaylanmış ses.
+typedef YerSesi = ({String yol, int sure, String mekanId, DateTime zaman});
+
 /// MOLA sunucusu (Supabase) ile konuşan ince katman. Ek paket gerekmez:
 /// giriş ve puan işlevleri düz HTTP ile çağrılır.
 class Sunucu {
@@ -824,6 +827,27 @@ class Sunucu {
     return [
       for (final r in (c as List? ?? const []))
         ('${(r as Map)['yol']}', '${r['mekan_id']}'),
+    ];
+  }
+
+  /// Yerlerin onaylı ses kayıtları, en yeni önce. Eski sunucu bu işlevi
+  /// bilmez (404); o zaman liste boştur, hata sayılmaz.
+  Future<List<YerSesi>> sehirSesleri(List<String> mekanlar) async {
+    final Object? c;
+    try {
+      c = await _rpc('sehir_sesleri', {'p_mekanlar': mekanlar});
+    } on SunucuHatasi catch (e) {
+      if (e.durum == 404) return const [];
+      rethrow;
+    }
+    return [
+      for (final r in (c as List? ?? const []))
+        (
+          yol: '${(r as Map)['yol']}',
+          sure: (r['sure_sn'] as num).toInt(),
+          mekanId: '${r['mekan_id']}',
+          zaman: DateTime.parse('${r['zaman']}').toLocal(),
+        ),
     ];
   }
 

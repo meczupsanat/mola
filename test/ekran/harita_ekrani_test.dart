@@ -56,7 +56,7 @@ Future<void> panelBuyut(WidgetTester tester) async {
         w.key is ValueKey<String> &&
         (w.key! as ValueKey<String>).value.startsWith('panel-baslik-'),
   );
-  if (find.byKey(const ValueKey('panel-haritada-gor')).evaluate().isEmpty) {
+  if (tester.getTopLeft(baslik.first).dy > 120) {
     await tester.drag(baslik.first, const Offset(0, -1600));
     await tester.pumpAndSettle();
   }
@@ -123,11 +123,7 @@ void main() {
 
   testWidgets('kale yakınına gelince hikâye bildirimi çıkar ve kendiliğinden '
       'kapanır', (tester) async {
-    await ac(
-      tester,
-      gaziantepMerkez,
-      saat: () => DateTime(2027, 7, 20, 14),
-    );
+    await ac(tester, gaziantepMerkez, saat: () => DateTime(2027, 7, 20, 14));
     expect(find.textContaining('Gaziantep Kalesi yanındasın'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 7));
@@ -204,19 +200,28 @@ void main() {
     expect(find.text('Kategori'), findsOneWidget);
   });
 
-  testWidgets('pine dokununca panel açılır; Kapat paneli kapatır', (
-    tester,
-  ) async {
-    await ac(tester, gaziantepMerkez);
-    await tester.pumpAndSettle(const Duration(seconds: 5));
-    await yereDokun(tester, 'gaziantep-kalesi');
-    expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
-    expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
-    expect(find.byTooltip('Kapat'), findsOneWidget);
-    await tester.tap(find.byTooltip('Kapat'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('panel-gotur')), findsNothing);
-  });
+  testWidgets(
+    'pine dokununca panel açılır; geri tuşu ve aşağı çekmek kapatır',
+    (tester) async {
+      await ac(tester, gaziantepMerkez);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      await yereDokun(tester, 'gaziantep-kalesi');
+      expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
+      expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('panel-gotur')), findsNothing);
+      await yereDokun(tester, 'gaziantep-kalesi');
+      expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
+      await tester.fling(
+        find.byKey(const ValueKey('panel-baslik-gaziantep-kalesi')),
+        const Offset(0, 500),
+        2000,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('panel-gotur')), findsNothing);
+    },
+  );
 
   testWidgets('önizleme kartından favoriye eklenir ve çıkarılır', (
     tester,
@@ -261,7 +266,9 @@ void main() {
     // Ayrı Detay düğmesi yok: pencere yukarı çekilince hikâye aynı
     // pencerede okunur, düğmeler altta sabit kalır.
     await panelBuyut(tester);
-    expect(find.byKey(const ValueKey('panel-haritada-gor')), findsOneWidget);
+    // Fotoğrafın üstünde düğme yok; pencere kayarak kapanır.
+    expect(find.byKey(const ValueKey('panel-haritada-gor')), findsNothing);
+    expect(find.byKey(const ValueKey('panel-kapat')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('panel-favori')));
     await tester.pump();
     expect(find.byTooltip('Sevdiklerimde'), findsOneWidget);

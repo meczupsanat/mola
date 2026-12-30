@@ -9,6 +9,14 @@ const Map<String, (String, String)> ucretEkleri = {
     'Ücretsiz; randevuyla ziyaret edilir. (Boğaziçi Üniversitesi, Aralık 2026)',
     'Free; visits by appointment. (Boğaziçi University, December 2026)',
   ),
+  // Cami; ücret yalnız yabancı ziyaretçinin girdiği üst kat için. T.C.
+  // vatandaşının üst kat ücreti resmî kaynakta bulunamadı.
+  'ayasofya': (
+    'İbadet ücretsiz, üst kat yabancı ziyaretçi 25 €. (istanbul.com, Ekim '
+        '2026)',
+    'Free for worship, upper floor €25 for foreign visitors. (istanbul.com, '
+        'October 2026)',
+  ),
   'osm-w498861869': (
     'Yetişkin 60 TL; sanat tarihi, arkeoloji ve müzecilik öğrencileri 30 TL. 18 yaş altı ve 65 yaş üstü T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
     'Adults 60 TL; art history, archaeology and museum studies students 30 TL. Free for Turkish citizens under 18 and 65 and over. (turkishmuseums.com, December 2026)',
