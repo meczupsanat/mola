@@ -727,6 +727,81 @@ class FotografYazisi extends StatelessWidget {
   );
 }
 
+/// [yazi] bu genişliğe, en çok [satir] satırda ve hiçbir sözcüğü bölünmeden
+/// sığar mı? Kişinin yazı boyutu ayarı hesaba katılır.
+bool yaziSigar(
+  BuildContext context,
+  String yazi,
+  double genislik, {
+  TextStyle? stil,
+  int satir = 2,
+}) {
+  if (genislik <= 0) return false;
+  final olcen = TextPainter(
+    text: TextSpan(
+      text: yazi,
+      style: DefaultTextStyle.of(context).style.merge(stil),
+    ),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: satir,
+  )..layout(maxWidth: genislik);
+  final sigar = !olcen.didExceedMaxLines && olcen.minIntrinsicWidth <= genislik;
+  olcen.dispose();
+  return sigar;
+}
+
+/// Yan yana iki düğme. Yazılardan biri kendi yarısına iki satırda da
+/// sığmazsa (küçük telefon, büyük yazı) düğmeler alt alta geçer; yazı
+/// kesilmez, sözcük ortadan bölünmez.
+class DugmeCifti extends StatelessWidget {
+  const DugmeCifti({
+    super.key,
+    required this.yazilar,
+    required this.ilk,
+    required this.ikinci,
+    this.ara = 10,
+  });
+
+  /// İki düğmenin yazıları; yalnız ölçmek için.
+  final (String, String) yazilar;
+  final Widget ilk;
+  final Widget ikinci;
+  final double ara;
+
+  /// Düğmenin yazı dışındaki eni: kenar boşlukları, simge ve arası.
+  static const double _pay = 66;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final stil =
+        tema.filledButtonTheme.style?.textStyle?.resolve(const {}) ??
+        tema.textTheme.labelLarge;
+    return LayoutBuilder(
+      builder: (context, k) {
+        final en = (k.maxWidth - ara) / 2 - _pay;
+        final yanYana =
+            yaziSigar(context, yazilar.$1, en, stil: stil) &&
+            yaziSigar(context, yazilar.$2, en, stil: stil);
+        if (yanYana) {
+          return Row(
+            children: [
+              Expanded(child: ilk),
+              SizedBox(width: ara),
+              Expanded(child: ikinci),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [ilk, const SizedBox(height: 8), ikinci],
+        );
+      },
+    );
+  }
+}
+
 /// Fotoğrafın üstünde duran geri düğmesi: açık renkli fotoğrafta da seçilsin
 /// diye ok, [FotografYazisi] ile aynı koyulukta bir yuvarlağın içindedir.
 class FotografGeriDugmesi extends StatelessWidget {

@@ -485,47 +485,106 @@ class MekanPaneli extends StatelessWidget {
                 16,
                 10 + MediaQuery.viewPaddingOf(context).bottom,
               ),
-              child: Row(
-                children: [
-                  // Tehlikeli yere yol tarifi verilmez, rotaya eklenmez.
-                  if (!mekan.tehlikeli) ...[
-                    Expanded(
-                      child: FilledButton.icon(
-                        key: const ValueKey('panel-gotur'),
-                        onPressed: kesfet,
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          minimumSize: const Size(0, 52),
-                        ),
-                        icon: const Icon(Icons.directions_walk, size: 20),
-                        label: Text(
-                          ceviri.beniOrayaGotur,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  _KucukDugme(
-                    anahtar: const ValueKey('panel-dinle'),
-                    ikon: Icons.headphones,
-                    yazi: ceviri.dinle,
-                    basildi: dinle,
-                  ),
-                  if (!mekan.tehlikeli) ...[
-                    const SizedBox(width: 8),
-                    _KucukDugme(
-                      anahtar: const ValueKey('panel-rota'),
-                      ikon: rotada
-                          ? Icons.playlist_add_check
-                          : Icons.playlist_add,
-                      yazi: rotada ? ceviri.rotamda : ceviri.rotamaEkle,
-                      basildi: () => listelerim.rotaDegistir(mekan.id),
-                    ),
-                  ],
-                ],
+              child: _AltDugmeler(
+                gotur: kesfet,
+                dinle: dinle,
+                rotaDegistir: () => listelerim.rotaDegistir(mekan.id),
+                rotada: rotada,
+                tehlikeli: mekan.tehlikeli,
               ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Yer penceresinin altındaki sabit düğmeler. "Beni oraya götür" normal
+/// telefonda tek satırdır; sığmazsa iki satıra iner, iki satıra da sığmazsa
+/// (küçük telefon, büyük yazı) üstte kendi satırına geçer.
+class _AltDugmeler extends StatelessWidget {
+  const _AltDugmeler({
+    required this.gotur,
+    required this.dinle,
+    required this.rotaDegistir,
+    required this.rotada,
+    required this.tehlikeli,
+  });
+
+  final VoidCallback gotur;
+  final VoidCallback dinle;
+  final VoidCallback rotaDegistir;
+  final bool rotada;
+  final bool tehlikeli;
+
+  Widget _ana(Widget yazi) => FilledButton.icon(
+    key: const ValueKey('panel-gotur'),
+    onPressed: gotur,
+    style: FilledButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      minimumSize: const Size(0, 52),
+    ),
+    icon: const Icon(Icons.directions_walk, size: 20),
+    label: yazi,
+  );
+
+  Widget _dinle({bool genis = false}) => _KucukDugme(
+    anahtar: const ValueKey('panel-dinle'),
+    ikon: Icons.headphones,
+    yazi: ceviri.dinle,
+    basildi: dinle,
+    genis: genis,
+  );
+
+  Widget _rota({bool genis = false}) => _KucukDugme(
+    anahtar: const ValueKey('panel-rota'),
+    ikon: rotada ? Icons.playlist_add_check : Icons.playlist_add,
+    yazi: rotada ? ceviri.rotamda : ceviri.rotamaEkle,
+    basildi: rotaDegistir,
+    genis: genis,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    // Tehlikeli yere yol tarifi verilmez, rotaya eklenmez.
+    if (tehlikeli) return Row(children: [_dinle()]);
+    final yazi = ceviri.beniOrayaGotur;
+    final stil = Theme.of(context).filledButtonTheme.style?.textStyle
+        ?.resolve(const {});
+    return LayoutBuilder(
+      builder: (context, k) {
+        // Kenar boşlukları 24, simge 20, arası 8.
+        final en = k.maxWidth - 2 * (_KucukDugme.en(context) + 8) - 52;
+        if (yaziSigar(context, yazi, en, stil: stil)) {
+          return Row(
+            children: [
+              Expanded(
+                child: _ana(
+                  Text(yazi, maxLines: 2, textAlign: TextAlign.center),
+                ),
+              ),
+              const SizedBox(width: 8),
+              _dinle(),
+              const SizedBox(width: 8),
+              _rota(),
+            ],
+          );
+        }
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _ana(
+              FittedBox(fit: BoxFit.scaleDown, child: Text(yazi, maxLines: 1)),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(child: _dinle(genis: true)),
+                const SizedBox(width: 8),
+                Expanded(child: _rota(genis: true)),
+              ],
             ),
           ],
         );
@@ -702,6 +761,7 @@ class _KucukDugme extends StatelessWidget {
     required this.ikon,
     required this.yazi,
     required this.basildi,
+    this.genis = false,
   });
 
   final Key anahtar;
@@ -709,14 +769,21 @@ class _KucukDugme extends StatelessWidget {
   final String yazi;
   final VoidCallback basildi;
 
+  /// Bulunduğu yeri doldurur; simge yazının üstünde değil yanında durur.
+  final bool genis;
+
+  // Büyük yazıda düğme biraz genişler, yazı yine de sığmazsa küçülür;
+  // böylece "Detaylar" yarıda kesilmez.
+  static double _olcek(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5);
+
+  static double en(BuildContext context) => 64 * _olcek(context);
+
   @override
   Widget build(BuildContext context) {
-    // Büyük yazıda düğme biraz genişler, yazı yine de sığmazsa küçülür;
-    // böylece "Detaylar" yarıda kesilmez.
-    final olcek = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.5);
     return SizedBox(
-      width: 64 * olcek,
-      height: 56 * olcek,
+      width: genis ? null : en(context),
+      height: genis ? 48 : 56 * _olcek(context),
       child: OutlinedButton(
         key: anahtar,
         onPressed: basildi,
@@ -727,11 +794,12 @@ class _KucukDugme extends StatelessWidget {
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Column(
+          child: Flex(
+            direction: genis ? Axis.horizontal : Axis.vertical,
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(ikon, size: 19, color: MolaRenk.altin),
-              const SizedBox(height: 2),
+              SizedBox(width: genis ? 6 : 0, height: genis ? 0 : 2),
               Text(yazi, maxLines: 1, style: const TextStyle(fontSize: 12)),
             ],
           ),

@@ -135,38 +135,33 @@ class MekanDetayEkrani extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(mekan.ad, style: yazi.displaySmall),
                     const SizedBox(height: 18),
-                    Row(
-                      children: [
-                        if (gotur != null && !mekan.kapali) ...[
-                          Expanded(
-                            child: FilledButton.icon(
-                              key: const ValueKey('detay-gotur'),
-                              onPressed: gotur,
-                              icon: const Icon(Icons.directions_walk),
-                              label: Text(
-                                ceviri.beniOrayaGotur,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
+                    if (gotur != null && !mekan.kapali)
+                      DugmeCifti(
+                        yazilar: (ceviri.beniOrayaGotur, ceviri.dinle),
+                        ilk: FilledButton.icon(
+                          key: const ValueKey('detay-gotur'),
+                          onPressed: gotur,
+                          icon: const Icon(Icons.directions_walk),
+                          label: Text(
+                            ceviri.beniOrayaGotur,
+                            textAlign: TextAlign.center,
                           ),
-                          const SizedBox(width: 10),
-                        ],
-                        Expanded(
-                          child: (gotur != null && !mekan.kapali)
-                              ? OutlinedButton.icon(
-                                  onPressed: () => _dinle(context),
-                                  icon: const Icon(Icons.headphones),
-                                  label: Text(ceviri.dinle),
-                                )
-                              : FilledButton.icon(
-                                  onPressed: () => _dinle(context),
-                                  icon: const Icon(Icons.headphones),
-                                  label: Text(ceviri.dinle),
-                                ),
                         ),
-                      ],
-                    ),
+                        ikinci: OutlinedButton.icon(
+                          onPressed: () => _dinle(context),
+                          icon: const Icon(Icons.headphones),
+                          label: Text(ceviri.dinle),
+                        ),
+                      )
+                    else
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () => _dinle(context),
+                          icon: const Icon(Icons.headphones),
+                          label: Text(ceviri.dinle),
+                        ),
+                      ),
                     const SizedBox(height: 22),
                     MekanDetayBolumleri(
                       mekan: mekan,
@@ -174,39 +169,37 @@ class MekanDetayEkrani extends StatelessWidget {
                       testNotlari: testNotlari,
                     ),
                     const SizedBox(height: 22),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () =>
-                                listelerim.favoriDegistir(mekan.id),
-                            icon: Icon(
-                              favori ? Icons.favorite : Icons.favorite_border,
-                              color: favori ? MolaRenk.mercan : null,
-                            ),
-                            label: Text(
-                              favori
-                                  ? ceviri.sevdiklerimde
-                                  : ceviri.sevdiklerimeEkle,
-                            ),
-                          ),
+                    DugmeCifti(
+                      yazilar: (
+                        favori ? ceviri.sevdiklerimde : ceviri.sevdiklerimeEkle,
+                        radar ? ceviri.gideceklerimde : ceviri.gitmekIstiyorum,
+                      ),
+                      ilk: OutlinedButton.icon(
+                        onPressed: () => listelerim.favoriDegistir(mekan.id),
+                        icon: Icon(
+                          favori ? Icons.favorite : Icons.favorite_border,
+                          color: favori ? MolaRenk.mercan : null,
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () => listelerim.radarDegistir(mekan.id),
-                            icon: Icon(
-                              radar ? Icons.radar : Icons.add_location_alt,
-                              color: radar ? MolaRenk.zumrut : null,
-                            ),
-                            label: Text(
-                              radar
-                                  ? ceviri.gideceklerimde
-                                  : ceviri.gitmekIstiyorum,
-                            ),
-                          ),
+                        label: Text(
+                          favori
+                              ? ceviri.sevdiklerimde
+                              : ceviri.sevdiklerimeEkle,
+                          textAlign: TextAlign.center,
                         ),
-                      ],
+                      ),
+                      ikinci: OutlinedButton.icon(
+                        onPressed: () => listelerim.radarDegistir(mekan.id),
+                        icon: Icon(
+                          radar ? Icons.radar : Icons.add_location_alt,
+                          color: radar ? MolaRenk.zumrut : null,
+                        ),
+                        label: Text(
+                          radar
+                              ? ceviri.gideceklerimde
+                              : ceviri.gitmekIstiyorum,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(

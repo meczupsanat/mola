@@ -307,65 +307,62 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                   if (duraklar.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              key: const ValueKey('rotam-kaydet'),
-                              onPressed:
-                                  widget.listelerim.kayitliMi(
+                      child: DugmeCifti(
+                        ara: 8,
+                        yazilar: (
+                          widget.listelerim.kayitliMi(widget.listelerim.rotam)
+                              ? ceviri.kayitli
+                              : ceviri.kaydet,
+                          ceviri.paylas,
+                        ),
+                        ilk: OutlinedButton.icon(
+                          key: const ValueKey('rotam-kaydet'),
+                          onPressed:
+                              widget.listelerim.kayitliMi(
+                                widget.listelerim.rotam,
+                              )
+                              ? null
+                              : () async {
+                                  final ad = await rotaAdiSor(ctx);
+                                  if (ad == null) return;
+                                  widget.listelerim.rotaKaydet(
+                                    ad,
                                     widget.listelerim.rotam,
-                                  )
-                                  ? null
-                                  : () async {
-                                      final ad = await rotaAdiSor(ctx);
-                                      if (ad == null) return;
-                                      widget.listelerim.rotaKaydet(
-                                        ad,
-                                        widget.listelerim.rotam,
-                                      );
-                                    },
-                              icon: const Icon(Icons.bookmark_add_outlined),
-                              label: Text(
-                                widget.listelerim.kayitliMi(
-                                      widget.listelerim.rotam,
-                                    )
-                                    ? ceviri.kayitli
-                                    : ceviri.kaydet,
-                              ),
-                            ),
+                                  );
+                                },
+                          icon: const Icon(Icons.bookmark_add_outlined),
+                          label: Text(
+                            widget.listelerim.kayitliMi(widget.listelerim.rotam)
+                                ? ceviri.kayitli
+                                : ceviri.kaydet,
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              key: const ValueKey('rotam-paylas'),
-                              onPressed: () {
-                                final sehir = bolgeBul(
-                                  _bolgeler,
-                                  duraklar.first.konum,
-                                );
-                                String ad = ceviri.rotam;
-                                for (final k
-                                    in widget.listelerim.kayitliRotalar) {
-                                  if (k.duraklar.join() ==
-                                      widget.listelerim.rotam.join()) {
-                                    ad = k.ad;
-                                  }
-                                }
-                                rotaPaylasmaPaneli(
-                                  ctx,
-                                  ad: ad,
-                                  duraklar: duraklar,
-                                  sunucu: widget.esitleyici?.sunucu,
-                                  sehirId: sehir?.id,
-                                  sehirAdi: sehir?.ad,
-                                );
-                              },
-                              icon: const Icon(Icons.ios_share),
-                              label: Text(ceviri.paylas),
-                            ),
-                          ),
-                        ],
+                        ),
+                        ikinci: OutlinedButton.icon(
+                          key: const ValueKey('rotam-paylas'),
+                          onPressed: () {
+                            final sehir = bolgeBul(
+                              _bolgeler,
+                              duraklar.first.konum,
+                            );
+                            String ad = ceviri.rotam;
+                            for (final k in widget.listelerim.kayitliRotalar) {
+                              if (k.duraklar.join() ==
+                                  widget.listelerim.rotam.join()) {
+                                ad = k.ad;
+                              }
+                            }
+                            rotaPaylasmaPaneli(
+                              ctx,
+                              ad: ad,
+                              duraklar: duraklar,
+                              sunucu: widget.esitleyici?.sunucu,
+                              sehirId: sehir?.id,
+                              sehirAdi: sehir?.ad,
+                            );
+                          },
+                          icon: const Icon(Icons.ios_share),
+                          label: Text(ceviri.paylas),
+                        ),
                       ),
                     ),
                   if (duraklar.isNotEmpty)

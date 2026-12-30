@@ -209,6 +209,17 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - **Test:** `test/ekran/akis_test.dart`. Sunucu tarafı yerel bir Postgres'te eski hâliyle
   karşılaştırıldı.
 
+### 12. "Beni oraya götür" düğmesinin yazısı kayboluyordu (Müslüm: "Düzelt, sonra APK")
+
+- **Bulgu:** Küçük telefonda ya da büyük yazıda düğmede yalnız yürüyen adam kalıyordu. Yer
+  sayfasındaki eş düğme normal telefonda da kesiliyordu; "Sevdiklerime ekle" gibi yazılar
+  sözcüğün ortasından bölünüyordu.
+- **Çözüm:** Yazı önce ölçülür (`yaziSigar`). Sığıyorsa düğme eskisi gibi tek satırdır,
+  sığmazsa iki satıra iner, o da yetmezse kendi satırına geçer; Dinle ve Rotama ekle altına
+  yan yana dizilir. Yer sayfasındaki ve Rotam'daki düğme çiftleri `DugmeCifti` kullanır.
+- **Kural:** Ana düğmenin yazısı `ellipsis` ile kesilmez. Yan yana iki düğme `DugmeCifti` ile konur.
+- **Test:** `test/ekran/gotur_dugmesi_test.dart`.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
@@ -244,8 +255,7 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 
 ## Açık kalan işler
 
-- ○ **Büyük yazı ve küçük telefon:** "Beni oraya götür" düğmesinin yazısı kayboluyor,
-  yalnız simge kalıyor.
+- ✓ **Büyük yazı ve küçük telefon:** Yapıldı, yukarıda 12. madde.
 - ✓ **Fotoğraf sahibinin adı:** Yapıldı, yukarıda 10. madde.
 - ✓ **Kötüye kullanıma karşı koruma:** Yapıldı, yukarıda 9. madde. Yayına çıkarken
   "Yayın koruması" açılacak (`YAYINLAMA.md`).
