@@ -140,6 +140,12 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - **Şarj noktaları:** "Şimdiki hali kalsın." Uzaktan bakınca görünmemeleri ve çerçeveli
   rozet bilerek böyle; geri çevirme. (İncelemede, bir kültür kategorisi seçiliyken yoldaki
   tuvalet ve bankların da gizlendiği görülmüştü; o davranışa da dokunulmadı.)
+- **Açılış şehri:** "İstanbul kalsın." Konum kapalıyken uygulama İstanbul'la açılır.
+- **Nabız küresi:** "Yalnız yeni not varken" döner; eski "hep döner" kararının yerine geçti.
+- **Memoş Tantuni:** "Kalsın." Zincirleşen köklü markanın yalnız ilk ya da merkez yeri
+  haritaya girer (`KULTUR_KRITERI.md`); Silifke Caddesi'ndeki merkez dükkân kalıyor.
+- **Dördüncü şehir:** "Evet Antalya." Önce Mersin, Gaziantep ve İstanbul tamamlanır, sonra
+  Antalya eklenir.
 - **İş düzeni:** İşler tek tek yapılır, her işe başlamadan önce onayı alınır. Veri
   eksikleri (saat, ücret, hikâye) için onay beklenmez. Süreç bitmeden APK kurulması
   önerilmez.
@@ -180,13 +186,13 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 
 ## Müslüm'ün cevabını bekleyen sorular
 
-Bunlar hata değil; önceki kararlarından farklı olduğu için soruluyor.
+Bunlar hata değil; önceki kararlarından farklı olduğu için tek tek soruluyor. ✓ olanlar
+cevaplandı.
 
-1. **Açılış şehri:** Pilot Gaziantep'ti, uygulama İstanbul'la açılıyor. Bilerek mi?
-2. **Nabız küresi:** "Hep döner" kararı vardı; şimdi canlı not yoksa duruyor. Hangisi?
-3. **Memoş Tantuni:** Zincirin yalnız ilk yeri alınıyor, ama haritadaki dükkân 1964'teki
-   ilk dükkân değil. Kalsın mı, kural onaylı mı?
-4. **Dördüncü şehir:** Notlarda Antalya onun kararı olarak yazıyor. Doğru mu?
+1. ✓ **Açılış şehri:** Cevaplandı, yukarıdaki kararlara taşındı.
+2. ✓ **Nabız küresi:** Cevaplandı, yukarıdaki kararlara taşındı.
+3. ✓ **Memoş Tantuni:** Cevaplandı, yukarıdaki kararlara taşındı.
+4. ✓ **Dördüncü şehir:** Cevaplandı, yukarıdaki kararlara taşındı.
 5. **Hikâyeler:** "Elimizden geldiğince uzun" demişti; yeni Mersin hikâyelerinin çoğu bir
    iki cümle. Uzatılacak mı?
 6. **Sekme adları:** Şimdi, Şarkı ve Fotoğraf; Akış, Ses ve Foto oldu. Böyle mi kalsın?
