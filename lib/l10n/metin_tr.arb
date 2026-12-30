@@ -2518,5 +2518,18 @@
   },
   "cevrimdisiHaritaSilinsinMi": "Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez.",
   "paylasimlarYuklenemedi": "Paylaşımlar yüklenemedi. İnternet bağlantını kontrol et.",
-  "baziPaylasimlarYuklenemedi": "Bazı paylaşımlar yüklenemedi."
+  "baziPaylasimlarYuklenemedi": "Bazı paylaşımlar yüklenemedi.",
+  "yeniHesapSiniri": "Hesabın yeni olduğu için bugünlük bu kadar. Yarın daha çok paylaşabilirsin.",
+  "bugunlukSinirDoldu": "Bugünlük sınırın doldu. Yarın yeniden deneyebilirsin.",
+  "odulIcinHesapUygunDegil": "Ödül almak için hesabın en az 7 günlük olmalı. Haftada en çok 3 ödül alabilirsin.",
+  "sikayetler": "Şikâyetler",
+  "sikayetYok": "Bakılacak şikâyet yok.",
+  "sikayetKalsin": "Kalsın",
+  "sikayetKaldir": "Kaldır",
+  "sikayetKaldirilsinMi": "Bu içerik kaldırılsın mı? Kimse göremez.",
+  "sikayetGizlendi": "Şikâyetle gizlendi",
+  "yayinKorumasi": "Yayın koruması",
+  "yayinKorumasiAcik": "Açık: yeni hesapların oyu 3 gün sonra sayılır, ilk gün daha az paylaşabilirler.",
+  "yayinKorumasiKapali": "Kapalı: deneme döneminde oy ve puan kısıtlanmaz. Uygulamayı yayına çıkarırken aç.",
+  "yoneticiKoduKisa": "Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler."
 }

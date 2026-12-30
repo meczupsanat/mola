@@ -14,6 +14,7 @@ import '../model/oneri.dart';
 import '../model/anlik_not.dart';
 import '../model/paylasilan_rota.dart';
 import '../model/sehir_sarkisi.dart';
+import '../model/sikayet.dart';
 import '../model/yerel_yer.dart';
 
 /// Derlemede verilen sunucu adresi ve herkese açık anahtar. İkisi de
@@ -763,6 +764,37 @@ class Sunucu {
   /// Yönetici kodu doğruysa bu hesap yönetici olur. Saatte en çok 5 deneme.
   Future<bool> yoneticiOl(String kod) async =>
       (await _rpc('yonetici_ol', {'p_kod': kod})) == true;
+
+  /// Yöneticinin bakacağı şikâyetler; gizlenenler ve çok şikâyet alan önce.
+  Future<List<SikayetEdilen>> sikayetKuyrugu() async {
+    final c = await _rpc('sikayet_kuyrugu', const {});
+    return [
+      for (final r in (c as List? ?? const []))
+        SikayetEdilen.jsondan(Map<String, dynamic>.from(r as Map)),
+    ];
+  }
+
+  /// Şikâyet kararı: [kalsin] ise içerik görünür kalır ve bir daha
+  /// kendiliğinden gizlenmez; değilse kaldırılır.
+  Future<void> sikayetKarar(SikayetEdilen s, bool kalsin) async {
+    await _rpc('sikayet_karar', {
+      'p_tur': s.tur,
+      'p_id': s.id,
+      'p_kalsin': kalsin,
+    });
+  }
+
+  /// Yayın koruması açık mı, yönetici kodu yeterince uzun mu.
+  Future<KorumaDurumu> korumaDurumu() async {
+    final c = await _rpc('koruma_durumu', const {});
+    return KorumaDurumu.jsondan(
+      c is Map ? Map<String, dynamic>.from(c) : const {},
+    );
+  }
+
+  Future<void> korumaAyarla(bool acik) async {
+    await _rpc('koruma_ayarla', {'p_acik': acik});
+  }
 
   /// Onay bekleyen, gönderenin izin verdiği fotoğraflı bildirimler.
   Future<List<OnayBekleyen>> onayBekleyenFotograflar() async {

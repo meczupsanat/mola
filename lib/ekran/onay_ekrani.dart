@@ -4,6 +4,7 @@ import 'tesekkur.dart';
 
 import '../dil.dart';
 import '../model/oneri.dart';
+import '../model/sikayet.dart';
 import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
@@ -78,6 +79,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
   late Future<List<SehirSarkisi>> _sarkilar = widget.sunucu
       .onayBekleyenSarkilar();
   late Future<List<Oneri>> _oneriler = _gecenOneriler();
+  late Future<List<SikayetEdilen>> _sikayetler = widget.sunucu.sikayetKuyrugu();
 
   Future<List<Oneri>> _gecenOneriler() async => [
     for (final o in await widget.sunucu.oneriKutusu())
@@ -90,6 +92,7 @@ class _OnayEkraniState extends State<OnayEkrani> {
     _sesler = widget.sunucu.onayBekleyenSesler();
     _sarkilar = widget.sunucu.onayBekleyenSarkilar();
     _oneriler = _gecenOneriler();
+    _sikayetler = widget.sunucu.sikayetKuyrugu();
   });
 
   Future<void> _karar(Oneri o, String durum) async {
@@ -133,6 +136,36 @@ class _OnayEkraniState extends State<OnayEkrani> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          YayinKorumasi(sunucu: widget.sunucu),
+          const SizedBox(height: 24),
+          Text(
+            ceviri.sikayetler,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<SikayetEdilen>>(
+            future: _sikayetler,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (s.hasError) return Text(ceviri.listeAlinamadi);
+              final l = s.data ?? const <SikayetEdilen>[];
+              if (l.isEmpty) return Text(ceviri.sikayetYok);
+              return Column(
+                children: [
+                  for (final x in l)
+                    _SikayetKarti(
+                      key: ValueKey('sikayet-${x.tur}-${x.id}'),
+                      sikayet: x,
+                      sunucu: widget.sunucu,
+                      bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 24),
           Text(
             ceviri.fotograflar,
             style: Theme.of(context).textTheme.titleMedium,
@@ -308,6 +341,195 @@ class _OnayEkraniState extends State<OnayEkrani> {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Yayın koruması anahtarı: deneme döneminde kapalı, yayına çıkarken açılır.
+class YayinKorumasi extends StatefulWidget {
+  const YayinKorumasi({super.key, required this.sunucu});
+
+  final Sunucu sunucu;
+
+  @override
+  State<YayinKorumasi> createState() => _YayinKorumasiState();
+}
+
+class _YayinKorumasiState extends State<YayinKorumasi> {
+  KorumaDurumu? _durum;
+  bool _hata = false;
+  bool _gonderiliyor = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _yukle();
+  }
+
+  Future<void> _yukle() async {
+    if (_hata) setState(() => _hata = false);
+    try {
+      final d = await widget.sunucu.korumaDurumu();
+      if (mounted) setState(() => _durum = d);
+    } on Object {
+      if (mounted) setState(() => _hata = true);
+    }
+  }
+
+  Future<void> _cevir(bool acik) async {
+    setState(() => _gonderiliyor = true);
+    try {
+      await widget.sunucu.korumaAyarla(acik);
+      await _yukle();
+    } on Object {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(ceviri.kaydedilemedi)));
+      }
+    }
+    if (mounted) setState(() => _gonderiliyor = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _durum;
+    if (d == null) {
+      return _hata
+          ? YuklenemediSatiri(yenidenDene: _yukle)
+          : const Center(child: CircularProgressIndicator());
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          key: const ValueKey('yayin-korumasi'),
+          contentPadding: EdgeInsets.zero,
+          value: d.yayinda,
+          onChanged: _gonderiliyor ? null : _cevir,
+          title: Text(ceviri.yayinKorumasi),
+          subtitle: Text(
+            d.yayinda ? ceviri.yayinKorumasiAcik : ceviri.yayinKorumasiKapali,
+          ),
+        ),
+        if (!d.kodUzun)
+          Text(
+            ceviri.yoneticiKoduKisa,
+            key: const ValueKey('yonetici-kodu-kisa'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+      ],
+    );
+  }
+}
+
+/// Şikâyet edilmiş bir içerik: kalsın ya da kaldır.
+class _SikayetKarti extends StatefulWidget {
+  const _SikayetKarti({
+    super.key,
+    required this.sikayet,
+    required this.sunucu,
+    required this.bitti,
+  });
+
+  final SikayetEdilen sikayet;
+  final Sunucu sunucu;
+  final VoidCallback bitti;
+
+  @override
+  State<_SikayetKarti> createState() => _SikayetKartiState();
+}
+
+class _SikayetKartiState extends State<_SikayetKarti> {
+  bool _gonderiliyor = false;
+
+  Future<void> _karar(bool kalsin) async {
+    if (!kalsin) {
+      final evet = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(widget.sikayet.baslik),
+          content: Text(ceviri.sikayetKaldirilsinMi),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(ceviri.vazgec),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(ceviri.sikayetKaldir),
+            ),
+          ],
+        ),
+      );
+      if (evet != true || !mounted) return;
+    }
+    setState(() => _gonderiliyor = true);
+    try {
+      await widget.sunucu.sikayetKarar(widget.sikayet, kalsin);
+      widget.bitti();
+    } on Object {
+      if (mounted) {
+        setState(() => _gonderiliyor = false);
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(ceviri.kaydedilemedi)));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final x = widget.sikayet;
+    final yazi = Theme.of(context).textTheme;
+    final tur = switch (x.tur) {
+      'rota' => ceviri.rota,
+      'yuruyus' => ceviri.birlikteYuruyus,
+      'yer' => ceviri.yerelAnlatimlar,
+      'sarki' => ceviri.sarki,
+      _ => dil('Anlık not', 'Live note'),
+    };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: CamKutu(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(x.baslik, style: yazi.titleMedium),
+              Text(
+                [
+                  tur,
+                  if (x.sehir.isNotEmpty) x.sehir,
+                  dil('${x.sikayet} şikâyet', '${x.sikayet} reports'),
+                  if (x.gizli) ceviri.sikayetGizlendi,
+                ].join(' · '),
+                style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+              ),
+              if (x.metin.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(x.metin, style: yazi.bodyMedium),
+              ],
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton(
+                    key: ValueKey('sikayet-kaldir-${x.tur}-${x.id}'),
+                    onPressed: _gonderiliyor ? null : () => _karar(false),
+                    child: Text(ceviri.sikayetKaldir),
+                  ),
+                  FilledButton(
+                    key: ValueKey('sikayet-kalsin-${x.tur}-${x.id}'),
+                    onPressed: _gonderiliyor ? null : () => _karar(true),
+                    child: Text(ceviri.sikayetKalsin),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -66,9 +66,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
       _bildir(
         h.mesaj.contains('Uygunsuz')
             ? ceviri.metindeUygunsuzBirSozVar
-            : h.mesaj.contains('sınır')
-            ? dil('Bugün için sınır doldu.', "Today's limit is reached.")
-            : ceviri.gonderilemedi,
+            : sinirMesaji(h) ?? ceviri.gonderilemedi,
       );
     }
   }
@@ -86,8 +84,8 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
     try {
       await widget.sunucu.yerelYerSikayet(y.id);
       _bildir(ceviri.bildiriminAlindi);
-    } on Object {
-      _bildir(ceviri.gonderilemedi);
+    } on Object catch (e) {
+      _bildir(sinirMesaji(e) ?? ceviri.gonderilemedi);
     }
   }
 

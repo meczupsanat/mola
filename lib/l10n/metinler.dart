@@ -5405,6 +5405,84 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Bazı paylaşımlar yüklenemedi.'**
   String get baziPaylasimlarYuklenemedi;
+
+  /// No description provided for @yeniHesapSiniri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın yeni olduğu için bugünlük bu kadar. Yarın daha çok paylaşabilirsin.'**
+  String get yeniHesapSiniri;
+
+  /// No description provided for @bugunlukSinirDoldu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük sınırın doldu. Yarın yeniden deneyebilirsin.'**
+  String get bugunlukSinirDoldu;
+
+  /// No description provided for @odulIcinHesapUygunDegil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödül almak için hesabın en az 7 günlük olmalı. Haftada en çok 3 ödül alabilirsin.'**
+  String get odulIcinHesapUygunDegil;
+
+  /// No description provided for @sikayetler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyetler'**
+  String get sikayetler;
+
+  /// No description provided for @sikayetYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakılacak şikâyet yok.'**
+  String get sikayetYok;
+
+  /// No description provided for @sikayetKalsin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalsın'**
+  String get sikayetKalsin;
+
+  /// No description provided for @sikayetKaldir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get sikayetKaldir;
+
+  /// No description provided for @sikayetKaldirilsinMi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu içerik kaldırılsın mı? Kimse göremez.'**
+  String get sikayetKaldirilsinMi;
+
+  /// No description provided for @sikayetGizlendi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyetle gizlendi'**
+  String get sikayetGizlendi;
+
+  /// No description provided for @yayinKorumasi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayın koruması'**
+  String get yayinKorumasi;
+
+  /// No description provided for @yayinKorumasiAcik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık: yeni hesapların oyu 3 gün sonra sayılır, ilk gün daha az paylaşabilirler.'**
+  String get yayinKorumasiAcik;
+
+  /// No description provided for @yayinKorumasiKapali.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı: deneme döneminde oy ve puan kısıtlanmaz. Uygulamayı yayına çıkarırken aç.'**
+  String get yayinKorumasiKapali;
+
+  /// No description provided for @yoneticiKoduKisa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler.'**
+  String get yoneticiKoduKisa;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

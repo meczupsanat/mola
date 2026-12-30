@@ -3245,4 +3245,48 @@ class MetinlerAr extends Metinler {
 
   @override
   String get baziPaylasimlarYuklenemedi => 'تعذّر تحميل بعض المشاركات.';
+
+  @override
+  String get yeniHesapSiniri =>
+      'حسابك جديد، لذا هذا يكفي لليوم. يمكنك مشاركة المزيد غدًا.';
+
+  @override
+  String get bugunlukSinirDoldu => 'بلغت حدّ اليوم. يمكنك المحاولة غدًا.';
+
+  @override
+  String get odulIcinHesapUygunDegil =>
+      'يجب أن يكون عمر حسابك 7 أيام على الأقل لتحصل على مكافأة. يمكنك الحصول على 3 مكافآت أسبوعيًا كحد أقصى.';
+
+  @override
+  String get sikayetler => 'الشكاوى';
+
+  @override
+  String get sikayetYok => 'لا توجد شكاوى للمراجعة.';
+
+  @override
+  String get sikayetKalsin => 'إبقاء';
+
+  @override
+  String get sikayetKaldir => 'إزالة';
+
+  @override
+  String get sikayetKaldirilsinMi => 'هل تريد إزالة هذا المحتوى؟ لن يراه أحد.';
+
+  @override
+  String get sikayetGizlendi => 'أُخفي بسبب الشكاوى';
+
+  @override
+  String get yayinKorumasi => 'حماية الإطلاق';
+
+  @override
+  String get yayinKorumasiAcik =>
+      'مفعّلة: تُحتسب أصوات الحسابات الجديدة بعد 3 أيام، ويمكنها مشاركة قدر أقل في يومها الأول.';
+
+  @override
+  String get yayinKorumasiKapali =>
+      'متوقفة: لا تُقيَّد الأصوات والنقاط أثناء التجربة. فعّلها عند إطلاق التطبيق.';
+
+  @override
+  String get yoneticiKoduKisa =>
+      'رمز المدير قصير. رمز من 16 حرفًا على الأقل يمنع محاولات الآخرين من جعلك تنتظر.';
 }

@@ -1609,7 +1609,7 @@ class _GezginRotalariState extends State<_GezginRotalari> {
       _soyle(
         e is SunucuHatasi && e.mesaj.contains('uygunsuz')
             ? ceviri.rotaAdindaUygunsuzBirSozVar
-            : ceviri.rotaPaylasilamadi,
+            : sinirMesaji(e) ?? ceviri.rotaPaylasilamadi,
       );
     }
   }
@@ -1643,8 +1643,8 @@ class _GezginRotalariState extends State<_GezginRotalari> {
     try {
       await widget.sunucu.rotaSikayet(r.id);
       _soyle(ceviri.tesekkurlerMolaEkibiBakacak);
-    } catch (_) {
-      _soyle(ceviri.sikayetGonderilemedi);
+    } catch (e) {
+      _soyle(sinirMesaji(e) ?? ceviri.sikayetGonderilemedi);
     }
   }
 

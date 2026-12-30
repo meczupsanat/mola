@@ -67,9 +67,15 @@ class GeriBildirimGonderici {
         final yuklenenler = [...?(b['yuklenenler'] as List?)?.cast<String>()];
         final bekleyen = [...?(b['fotolar'] as List?)?.cast<String>()];
         while (bekleyen.isNotEmpty) {
-          yuklenenler.add(
-            await sunucu.fotografYukle(base64Decode(bekleyen.first)),
-          );
+          try {
+            yuklenenler.add(
+              await sunucu.fotografYukle(base64Decode(bekleyen.first)),
+            );
+          } on SunucuHatasi catch (h) {
+            // Sunucu fotoğrafı almadıysa (ör. günlük sınır) bildirimin
+            // kendisi yine gider; tehlike ya da kapanma haberi kaybolmaz.
+            if (h.durum < 400 || h.durum >= 500 || h.durum == 401) rethrow;
+          }
           bekleyen.removeAt(0);
           b['fotolar'] = bekleyen;
           b['yuklenenler'] = yuklenenler;

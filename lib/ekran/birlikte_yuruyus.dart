@@ -163,8 +163,8 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
     try {
       await widget.sunucu.yuruyusSikayet(y.id);
       _soyle(ceviri.tesekkurlerMolaEkibiBakacak);
-    } catch (_) {
-      _soyle(ceviri.sikayetGonderilemedi);
+    } catch (e) {
+      _soyle(sinirMesaji(e) ?? ceviri.sikayetGonderilemedi);
     }
   }
 
@@ -201,6 +201,8 @@ class BirlikteYuruyuslerState extends State<BirlikteYuruyusler> {
             ? ceviri.saatEnAz1SaatEn
             : m.contains('uygunsuz')
             ? ceviri.nottaUygunsuzBirSozVar
+            : m.contains('İlk gün')
+            ? ceviri.yeniHesapSiniri
             : m.contains('sınır')
             ? ceviri.ayniAndaEnCok3Yuruyus
             : ceviri.yuruyusAcilamadi,

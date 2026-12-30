@@ -3268,4 +3268,50 @@ class MetinlerEn extends Metinler {
 
   @override
   String get baziPaylasimlarYuklenemedi => 'Some posts couldn\'t be loaded.';
+
+  @override
+  String get yeniHesapSiniri =>
+      'Your account is new, so that\'s all for today. You can share more tomorrow.';
+
+  @override
+  String get bugunlukSinirDoldu =>
+      'You\'ve reached today\'s limit. You can try again tomorrow.';
+
+  @override
+  String get odulIcinHesapUygunDegil =>
+      'Your account must be at least 7 days old to claim a reward. You can claim up to 3 a week.';
+
+  @override
+  String get sikayetler => 'Reports';
+
+  @override
+  String get sikayetYok => 'No reports to review.';
+
+  @override
+  String get sikayetKalsin => 'Keep';
+
+  @override
+  String get sikayetKaldir => 'Remove';
+
+  @override
+  String get sikayetKaldirilsinMi =>
+      'Remove this? Nobody will be able to see it.';
+
+  @override
+  String get sikayetGizlendi => 'Hidden by reports';
+
+  @override
+  String get yayinKorumasi => 'Launch protection';
+
+  @override
+  String get yayinKorumasiAcik =>
+      'On: votes from new accounts count after 3 days, and they can share less on their first day.';
+
+  @override
+  String get yayinKorumasiKapali =>
+      'Off: votes and points are not limited during the trial. Turn it on when the app launches.';
+
+  @override
+  String get yoneticiKoduKisa =>
+      'Your admin code is short. A code of at least 16 characters keeps other people\'s attempts from making you wait.';
 }

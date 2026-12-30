@@ -89,6 +89,8 @@ class _OneriKutusuEkraniState extends State<OneriKutusuEkrani> {
       _soyle(
         m.contains('uygunsuz')
             ? ceviri.onerideUygunsuzBirSozVar
+            : m.contains('İlk gün')
+            ? ceviri.yeniHesapSiniri
             : m.contains('sınır')
             ? ceviri.m30GundeEnCok3Oneri
             : ceviri.oneriGonderilemedi,

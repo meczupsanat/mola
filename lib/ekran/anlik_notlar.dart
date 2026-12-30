@@ -180,7 +180,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
             ? ceviri.ikiNotArasindaBirDakikaOlmali
             : s.contains('uygunsuz')
             ? ceviri.nottaUygunOlmayanBirSozVar
-            : ceviri.notGonderilemedi,
+            : sinirMesaji(e) ?? ceviri.notGonderilemedi,
       );
     } finally {
       if (mounted) setState(() => _gonderiyor = false);
@@ -714,7 +714,7 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
             ? ceviri.ikiNotArasindaBirDakikaOlmali
             : s.contains('uygunsuz')
             ? ceviri.nottaUygunOlmayanBirSozVar
-            : ceviri.notGonderilemedi,
+            : sinirMesaji(e) ?? ceviri.notGonderilemedi,
       );
     } finally {
       if (mounted) setState(() => _gonderiyor = false);

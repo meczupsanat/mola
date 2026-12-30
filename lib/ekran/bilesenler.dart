@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../model/mekan.dart';
 import '../model/mekan_fotografi.dart';
 import '../servis/foto_servisi.dart';
+import '../servis/sunucu.dart';
 import '../tema.dart';
 import '../dil.dart';
 
@@ -82,6 +83,15 @@ IconData mekanSimgesi(Mekan m) {
   if (var_(['abide', 'sütun', 'meydan'])) return Icons.account_balance;
   if (var_(['gar'])) return Icons.train_outlined;
   return turIkonu(m.tur);
+}
+
+/// Sunucu "sınır doldu" dediyse kullanıcıya gösterilecek yazı; başka bir
+/// hataysa null.
+String? sinirMesaji(Object hata) {
+  if (hata is! SunucuHatasi) return null;
+  if (hata.mesaj.contains('İlk gün')) return ceviri.yeniHesapSiniri;
+  if (hata.mesaj.contains('sınır')) return ceviri.bugunlukSinirDoldu;
+  return null;
 }
 
 /// Sunucuya ulaşılamadığında "yok" demek yerine gösterilen satır.

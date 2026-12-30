@@ -114,4 +114,40 @@ void main() {
     // Telefondaki not listesine fotoğraf yazılmaz.
     expect(notlar.bildirimler.single.json.containsKey('fotolar'), isFalse);
   });
+
+  test('sunucu fotoğrafı almazsa bildirimin kendisi yine gider', () async {
+    Map<String, dynamic>? govde;
+    final s = Sunucu(
+      ayar: ayar,
+      istemci: MockClient((r) async {
+        if (r.url.path.startsWith('/auth/v1/')) {
+          return http.Response(jsonEncode(oturum()), 200);
+        }
+        if (r.url.path.startsWith('/storage/v1/object/')) {
+          return http.Response('{"statusCode":"403"}', 400);
+        }
+        govde = jsonDecode(r.body) as Map<String, dynamic>;
+        return http.Response('', 204);
+      }),
+    );
+    final notlar = TestNotlari();
+    final g = GeriBildirimGonderici(
+      sunucu: s,
+      notlar: notlar,
+      depo: BellekSiraDeposu(),
+    );
+    await g.baslat();
+    notlar.bildir(
+      GeriBildirimTuru.bilgiYanlis,
+      not: 'Merdiven çökmüş, tehlikeli',
+      fotograflar: [
+        Uint8List.fromList([1, 2]),
+      ],
+      fotoIzni: true,
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(govde?['p_not'], 'Merdiven çökmüş, tehlikeli');
+    expect(govde?.containsKey('p_fotograflar'), isFalse);
+    expect(g.bekleyenSayisi, 0);
+  });
 }

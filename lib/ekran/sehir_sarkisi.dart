@@ -124,8 +124,8 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
     try {
       await widget.sunucu.sarkiTelifBildir(s.id);
       _bildir(ceviri.bildiriminAlindi);
-    } on Object {
-      _bildir(ceviri.gonderilemedi);
+    } on Object catch (e) {
+      _bildir(sinirMesaji(e) ?? ceviri.gonderilemedi);
     }
   }
 

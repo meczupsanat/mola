@@ -155,6 +155,32 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   Kaynağı yetmeyen yer kısa kalır.
 - **Test:** `test/veri/uzun_hikaye_test.dart`.
 
+### 9. Topluluk koruması (`20261230180000_topluluk_korumasi.sql`)
+
+- **Bulgu:** Şikâyet, oy, paylaşım, yükleme, yol tarifi ve yönetici girişindeki sınırlar
+  yayın için yeterli değildi. Depo herkese açık olduğu için ayrıntı buraya yazılmaz.
+- **Çözüm:**
+  - **Şikâyet:** Her şikâyet ilk andan Onay ekranındaki "Şikâyetler" bölümüne düşer.
+    İçerik ancak güvenilir hesapların şikâyetiyle kendiliğinden gizlenir. Yöneticinin
+    "Kalsın" kararı kalıcıdır. Rota, yerel anlatım, birlikte yürüyüş ve şarkıda aynı kural;
+    "Doğru değil" denen anlık notlar da aynı listede.
+  - **Yönetici girişi:** Kod en az 16 karakterse başkalarının denemesi yöneticiyi
+    bekletmez. "Sunucu (Supabase)" iş akışını elle çalıştırmak bekleyen sınırı sıfırlar.
+  - **Ortak kaynaklar:** Depo alanı ve yol servisinin günlük hakkı sınırlandı. Hak dolunca
+    yedek yürüyüş yolu kullanılır.
+  - **Yayın koruması anahtarı:** Müslüm'ün sözü (30 Aralık): "Önemli olan yayına çıkınca
+    yaşamamak bunları". Deneme döneminde kapalıdır, oy ve puan kısıtlanmaz. Açılınca yeni
+    hesabın oyu 3 gün sonra sayılır, ilk gün daha az paylaşır. Hesap sayısı 200'e
+    ulaşırsa kendiliğinden açılır.
+  - **Bildirim:** Sunucu fotoğrafı almazsa bildirimin yazısı yine gider.
+- **Kural:** Yeni bir şikâyet, oy ya da paylaşım işlevi eklenince aynı yardımcıları kullanır:
+  `sikayet_hazirla`, `oy_siniri`, `yeni_hesap_mi`. Yeni şehir (ör. Antalya) eklenince
+  `sehir_gecerli` ve tablolardaki şehir listeleri de güncellenir.
+- **Kural:** Eski bir işlevi yeniden yazarken bu dosyadaki son hâlinden başla; daha eski
+  bir migrasyondan kopyalamak korumayı geri alır.
+- **Test:** `test/ekran/sikayet_onay_test.dart`, `test/durum/geri_bildirim_gonderici_test.dart`.
+  Sunucu kuralları yerel bir Postgres'te denendi.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
@@ -193,8 +219,12 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 - ○ **Büyük yazı ve küçük telefon:** "Beni oraya götür" düğmesinin yazısı kayboluyor,
   yalnız simge kalıyor.
 - ○ **Fotoğraf sahibinin adı** açık renkli fotoğraflarda okunmuyor.
-- ○ **Kötüye kullanıma karşı koruma:** Şikâyet ve yönetici girişi sınırları yayından önce
-  gözden geçirilmeli. Depo herkese açık olduğu için ayrıntı buraya yazılmadı; Müslüm'e sor.
+- ✓ **Kötüye kullanıma karşı koruma:** Yapıldı, yukarıda 9. madde. Yayına çıkarken
+  "Yayın koruması" açılacak (`YAYINLAMA.md`).
+- ○ **Toplu hesap açmaya karşı CAPTCHA:** Yeni bir hizmet hesabı ve gizlilik metninde
+  değişiklik ister; Müslüm'ün kararı.
+- ○ **Gerçek ödül:** Puanın bir bölümünü telefon bildirir. İşletmede karşılığı olan ödül
+  açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
 - ○ **Akış'ta paylaşma anı:** `sehir_yuruyusleri` ve `sehir_yerel_yerleri` bunu
   döndürmüyor; bu kartlar "En yeni"de sona diziliyor.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.

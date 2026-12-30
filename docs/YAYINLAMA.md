@@ -79,6 +79,8 @@ Play Console → **Uygulama içeriği → Gizlilik politikası** ve **Veri güve
 
 ## 5. Sürüm numarası ve yayın öncesi son kontroller
 
+- **Yayın koruması:** Uygulamayı başkalarına açmadan önce Menü → Onay bekleyenler → **Yayın koruması** düğmesini açın. Deneme döneminde kapalıdır.
+- **Yönetici kodu:** `YONETICI_KODU` en az 16 karakter olsun; başka yerde kullanılmayan, tahmin edilemeyen bir söz seçin. Kod değişince telefonda yeniden girilir.
 - **Sürüm artırma:** Her Play Store yüklemesinde `pubspec.yaml` içindeki `version: 1.0.0+1` satırının `+` sonrasındaki derleme numarasını (`versionCode`) artırın (ör. `1.0.0+2`).
 - **Gerçek Android cihaz testi (1–2 gün saha testi):**
   - Harita (Mapbox) açılışı, konum kapalıyken İstanbul (Tarihî Yarımada) varsayılan görünümü ve konum açma.

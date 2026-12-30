@@ -594,7 +594,7 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ○ Upload keystore (`upload-keystore.jks`) oluşturup yedeklemek ve 4 GitHub Secret'ı (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) eklemek; ardından CI'dan `mola-play-aab` indirmek.
 - ○ Gerçek Android cihazda 1–2 gün saha testi (Mapbox harita, GPS/yürüyüş takibi, ön plan bildirimi, ekran kapalı sesli hikâye, fotoğraf yükleme, `Verilerimi sil`, TR/EN/AR) ve Play Console `FOREGROUND_SERVICE_LOCATION` incelemesi için kısa ekran videosu.
 - ○ `lib/ekran/kvkk.dart` ve `site/gizlilik/index.html` metinlerinin hukukçu gözden geçirmesi; Play Console Gizlilik/Veri Silme URL'lerinin ve Data Safety/izin beyanlarının girilmesi; Kapalı test kanalından başlanması.
-- ○ İleri sürümler (V1.1+): Hesap bağlama / yedekleme (e-posta veya Google ile giriş), misafir hesap kötüye kullanım koruması (CAPTCHA), iOS sürümü ve açık kaynak lisansı kararı (şu an tüm hakları saklı).
+- ○ İleri sürümler (V1.1+): Hesap bağlama / yedekleme (e-posta veya Google ile giriş), misafir hesap açılışında CAPTCHA (topluluk koruması 30 Aralık'ta yapıldı), iOS sürümü ve açık kaynak lisansı kararı (şu an tüm hakları saklı).
 
 ### Veri turu (30 Aralık 2026 — Tur 1: Mersin)
 - ✓ **Mersin'e 9 doğrulanmış yeni yer eklendi:** Dondurmacı Halil (1960, 9/10), Gülnar Oteli Gastronomi Konağı (belediye konağı, Aralık 2026 Michelin Bib Gourmand), Denizden Restoran ve Yöreden Kafe (Denizkızı sosyal tesisleri), Memoş Tantuni Merkez (1964, 7/10, zincirleşen markaların yalnız ilk/merkez yeri kuralıyla elle onaylı), Mersin Garı (1886/1955, Vikiveri `Q6820602` + Commons fotoğrafı), Yoğurt Pazarı (1829–1830), Taş Bina (`kapali: true`, Kent Müzesi restorasyonu + Commons fotoğrafı) ve Karamancılar Konağı (`kapali: true`, Mutfak Kültürü Evi restorasyonu).
@@ -637,3 +637,8 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 ### Veri turu (30 Aralık 2026 — Tur 2b: Gaziantep Kalite Düzeltmesi)
 - ✓ `omeriye-camii` hatalı Vikiveri eşleşmesi (`Q20896012` — Kıbrıs Lefkoşa Ömeriye Camii) kaldırıldı; `imam-cagdas` (`lahmacun`) ve `kosk-kebap` (`kiyma-kebabi`, `simit-kebabi`) alerjen eşleşmeleri eklendi.
 - ○ `gaziantep-zooloji-muzesi` yuvarlak koordinatı `(37.033, 37.3)` müze binasının kesin konumu doğrulanınca ve Gaziantep 800 m çevrimdışı harita hücre kotasıyla (52 < 53) uyumlu biçimde güncellenecek (hayvanat bahçesi genel koordinatı `37.039678, 37.295269` yeni hücre açıp `cevrimdisi_harita_test.dart`'ı kırdığı için bu turda geri alındı).
+
+### Topluluk koruması (30 Aralık 2026)
+- ✓ Şikâyet, oy, paylaşım, yükleme, yol tarifi ve yönetici girişi sınırları yazıldı (`20261230180000_topluluk_korumasi.sql`); Onay ekranında "Şikâyetler" ve "Yayın koruması". Ayrıntı: `INCELEME_30_ARALIK.md`, 9. madde.
+- ○ Yayına çıkarken "Yayın koruması" açılacak; yönetici kodu en az 16 karakter olacak (`YAYINLAMA.md`).
+- ○ Gerçek ödülden önce uğramayı yerinde doğrulama; CAPTCHA (Müslüm'ün kararı).

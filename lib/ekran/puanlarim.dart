@@ -576,6 +576,8 @@ class _TestOdulleriState extends State<_TestOdulleri> {
           content: Text(
             e is SunucuHatasi && e.mesaj.contains('yetmiyor')
                 ? ceviri.puaninBuOduleYetmiyor
+                : e is SunucuHatasi && e.mesaj.contains('uygun değil')
+                ? ceviri.odulIcinHesapUygunDegil
                 : ceviri.odulAlinamadi,
           ),
         ),

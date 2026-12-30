@@ -124,7 +124,7 @@ Future<void> rotaPaylasmaPaneli(
                     soyle(
                       e is SunucuHatasi && e.mesaj.contains('uygunsuz')
                           ? ceviri.rotaAdindaUygunsuzBirSozVar
-                          : ceviri.rotaPaylasilamadi,
+                          : sinirMesaji(e) ?? ceviri.rotaPaylasilamadi,
                     );
                   }
                 },

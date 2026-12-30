@@ -3259,4 +3259,49 @@ class MetinlerTr extends Metinler {
 
   @override
   String get baziPaylasimlarYuklenemedi => 'Bazı paylaşımlar yüklenemedi.';
+
+  @override
+  String get yeniHesapSiniri =>
+      'Hesabın yeni olduğu için bugünlük bu kadar. Yarın daha çok paylaşabilirsin.';
+
+  @override
+  String get bugunlukSinirDoldu =>
+      'Bugünlük sınırın doldu. Yarın yeniden deneyebilirsin.';
+
+  @override
+  String get odulIcinHesapUygunDegil =>
+      'Ödül almak için hesabın en az 7 günlük olmalı. Haftada en çok 3 ödül alabilirsin.';
+
+  @override
+  String get sikayetler => 'Şikâyetler';
+
+  @override
+  String get sikayetYok => 'Bakılacak şikâyet yok.';
+
+  @override
+  String get sikayetKalsin => 'Kalsın';
+
+  @override
+  String get sikayetKaldir => 'Kaldır';
+
+  @override
+  String get sikayetKaldirilsinMi => 'Bu içerik kaldırılsın mı? Kimse göremez.';
+
+  @override
+  String get sikayetGizlendi => 'Şikâyetle gizlendi';
+
+  @override
+  String get yayinKorumasi => 'Yayın koruması';
+
+  @override
+  String get yayinKorumasiAcik =>
+      'Açık: yeni hesapların oyu 3 gün sonra sayılır, ilk gün daha az paylaşabilirler.';
+
+  @override
+  String get yayinKorumasiKapali =>
+      'Kapalı: deneme döneminde oy ve puan kısıtlanmaz. Uygulamayı yayına çıkarırken aç.';
+
+  @override
+  String get yoneticiKoduKisa =>
+      'Yönetici kodun kısa. En az 16 karakterlik bir kod, başkalarının denemeleri yüzünden beklemeni önler.';
 }
