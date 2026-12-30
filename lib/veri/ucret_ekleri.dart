@@ -5,6 +5,10 @@
 
 /// Yerin kimliği: (Türkçe, İngilizce) ücret yazısı.
 const Map<String, (String, String)> ucretEkleri = {
+  'hafiza-15-temmuz': (
+    'Giriş ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Free entry. (turkishmuseums.com, December 2026)',
+  ),
   'osm-w103339340': (
     'Yetişkin 200 TL, yabancı ziyaretçi 15 €. 18 yaş altı ve 65 yaş üstü T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
     'Adults 200 TL, foreign visitors €15. Free for Turkish citizens under 18 and 65 and over. (turkishmuseums.com, December 2026)',
