@@ -134,6 +134,18 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   değişir; test ikisini karşılaştırır.
 - **Test:** `test/veri/gizlilik_sayfasi_test.dart`.
 
+### 8. Mersin'in ilçe yerlerinde hikâyeler kısaydı
+
+- **Bulgu:** `mersin_il.dart` içindeki 120 yerin hepsinin hikâyesi bir iki cümleydi (ortanca
+  196 harf).
+- **Çözüm:** `lib/veri/hikayeler/mersin_il.dart` dosyasında uzun hikâyeler yazılıyor; ilk
+  38 yer bitti (Mamure, Anemurium, Alahan, Kızkalesi, Uzuncaburç, Tarsus ve ötekiler).
+  Kalan yerler sürüyor. Haritadan çıkan üç kayıt: Peynirlikönü ve Çukurpınar mağaraları
+  (tehlikeli) ile Kaleburnu Kalesi ("Cemilli Kalesi"nin çift kaydı).
+- **Kural:** Her hikâye altındaki kaynağa dayanır, efsane ve rivayet metinde ayrılır.
+  Kaynağı yetmeyen yer kısa kalır.
+- **Test:** `test/veri/uzun_hikaye_test.dart`.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
