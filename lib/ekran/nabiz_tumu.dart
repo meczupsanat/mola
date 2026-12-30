@@ -10,6 +10,7 @@ import '../model/paylasilan_rota.dart';
 import '../model/pilot_bolge.dart';
 import '../model/sehir_sarkisi.dart';
 import '../model/yerel_yer.dart';
+import '../servis/anlik_yer.dart';
 import '../servis/mesafe.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
@@ -17,9 +18,11 @@ import 'anlik_notlar.dart';
 import 'bilesenler.dart';
 import 'birlikte_yuruyus.dart';
 
-/// Şehrin nabzındaki "Tümü" birleşik akışı: şehrin değerli paylaşımlarını
-/// (anlatım, rota, yürüyüş, fotoğraf, ses ve yerel yer) tek sosyal akışta
-/// karıştırarak gösterir.
+enum _AkisSirasi { yeni, yakin, faydali }
+
+/// Şehrin nabzındaki "Akış" sekmesi: anlık not bırakma kutusu, sıralama
+/// seçenekleri ve şehrin değerli paylaşımlarını (anlık not, rota, yürüyüş,
+/// yerel anlatım, fotoğraf ve ses) bir arada gösteren sosyal akış.
 class NabizTumuAkisi extends StatefulWidget {
   const NabizTumuAkisi({
     super.key,
@@ -49,7 +52,11 @@ class NabizTumuAkisi extends StatefulWidget {
 class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
   static const double _fotoCevre = 500;
 
+  final _metin = TextEditingController();
   bool _yukleniyor = true;
+  bool _yazAcik = false;
+  bool _gonderiyor = false;
+  _AkisSirasi _sira = _AkisSirasi.yeni;
   List<AnlikNot> _notlar = const [];
   List<PaylasilanRota> _rotalar = const [];
   List<BirlikteYuruyus> _yuruyusler = const [];
@@ -61,6 +68,18 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
   void initState() {
     super.initState();
     _yukle();
+  }
+
+  @override
+  void dispose() {
+    _metin.dispose();
+    super.dispose();
+  }
+
+  ({String ad, LatLng nokta})? get _yer {
+    final k = widget.konum;
+    if (k == null || !widget.sehir.iceriyorMu(k)) return null;
+    return anlikNotYeri(k, widget.mekanlar, widget.sehir);
   }
 
   List<Mekan> get _fotoMekanlari {
@@ -98,6 +117,12 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     return widget.sehir.ad;
   }
 
+  void _soyle(String mesaj) {
+    ScaffoldMessenger.maybeOf(
+      context,
+    )?.showSnackBar(SnackBar(content: Text(mesaj)));
+  }
+
   Future<void> _yukle() async {
     final fotoIds = [for (final m in _fotoMekanlari) m.id];
     final sonuclar = await Future.wait<Object>([
@@ -133,26 +158,83 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     });
   }
 
-  Future<void> _notTesekkur(AnlikNot n) async {
+  List<AnlikNot> _siraliNotlar(List<AnlikNot> ham) {
+    final kopya = [...ham];
+    switch (_sira) {
+      case _AkisSirasi.yeni:
+        kopya.sort((a, b) => b.zaman.compareTo(a.zaman));
+      case _AkisSirasi.yakin:
+        final k = widget.konum;
+        if (k == null) {
+          kopya.sort((a, b) => b.zaman.compareTo(a.zaman));
+        } else {
+          kopya.sort(
+            (a, b) => metreArasi(k, a.nokta).compareTo(metreArasi(k, b.nokta)),
+          );
+        }
+      case _AkisSirasi.faydali:
+        kopya.sort((a, b) {
+          final fark = b.tesekkur.compareTo(a.tesekkur);
+          return fark != 0 ? fark : b.zaman.compareTo(a.zaman);
+        });
+    }
+    return kopya;
+  }
+
+  Future<void> _paylas() async {
+    final yer = _yer;
+    final metin = _metin.text.trim();
+    if (yer == null || metin.isEmpty || _gonderiyor) return;
+    setState(() => _gonderiyor = true);
     try {
-      final yeni = await widget.sunucu.anlikNotTepki(n.id, yanlis: false);
+      await widget.sunucu.anlikNotYaz(
+        sehir: widget.sehir.id,
+        yerAdi: yer.ad,
+        nokta: yer.nokta,
+        metin: metin,
+      );
+      _metin.clear();
+      FocusManager.instance.primaryFocus?.unfocus();
+      if (mounted) setState(() => _yazAcik = false);
+      await _yukle();
+    } catch (e) {
+      final s = '$e';
+      _soyle(
+        s.contains('Biraz bekle')
+            ? ceviri.ikiNotArasindaBirDakikaOlmali
+            : s.contains('uygunsuz')
+            ? ceviri.nottaUygunOlmayanBirSozVar
+            : ceviri.notGonderilemedi,
+      );
+    } finally {
+      if (mounted) setState(() => _gonderiyor = false);
+    }
+  }
+
+  Future<void> _notTepki(AnlikNot n, {required bool yanlis}) async {
+    try {
+      final yeni = await widget.sunucu.anlikNotTepki(n.id, yanlis: yanlis);
       if (!mounted) return;
       setState(() {
         _notlar = [
           for (final x in _notlar)
-            x.id == n.id ? x.tepkiyle(tesekkurEtti: yeni) : x,
+            x.id == n.id
+                ? x.tepkiyle(
+                    tesekkurEtti: yanlis ? null : yeni,
+                    yanlisDedi: yanlis ? yeni : null,
+                  )
+                : x,
         ];
       });
     } catch (_) {
-      ScaffoldMessenger.maybeOf(
-        context,
-      )?.showSnackBar(SnackBar(content: Text(ceviri.suAnOlmadiBirazSonraDene)));
+      _soyle(ceviri.suAnOlmadiBirazSonraDene);
     }
   }
 
   List<Widget> _karisikAkis() {
-    final anlatimlar = <Widget>[
-      for (final n in _notlar) _anlatimKarti(n),
+    final siraliNot = _siraliNotlar(_notlar);
+    final anliklar = <Widget>[
+      for (final n in siraliNot) _anlikKarti(n),
     ];
     final rotalar = <Widget>[
       for (final r in _rotalar)
@@ -166,21 +248,21 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     final yuruyusler = <Widget>[
       for (final y in _yuruyusler) _yuruyusKarti(y),
     ];
-    final sarkilar = <Widget>[
-      for (final s in _sarkilar) _sesKarti(s),
-    ];
     final yereller = <Widget>[
       for (final y in _yereller) _yerelKarti(y),
+    ];
+    final sarkilar = <Widget>[
+      for (final s in _sarkilar) _sesKarti(s),
     ];
 
     // Türleri dönüşümlü dizerek tek bakışta şehrin bütün rengini gösterir.
     final gruplar = [
-      anlatimlar,
+      anliklar,
       rotalar,
       fotograflar,
       yuruyusler,
-      sarkilar,
       yereller,
+      sarkilar,
     ];
     final out = <Widget>[];
     var enUzun = 0;
@@ -208,9 +290,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     final dk = yuvarlak % 60;
     if (s == 0) return arapcaMi ? '$dk د' : dil('$dk dk', '$dk min');
     if (dk == 0) return arapcaMi ? '$s س' : dil('$s sa', '$s hr');
-    return arapcaMi
-        ? '$s س $dk د'
-        : dil('$s sa $dk dk', '$s hr $dk min');
+    return arapcaMi ? '$s س $dk د' : dil('$s sa $dk dk', '$s hr $dk min');
   }
 
   Widget _turRozeti(IconData ikon, String yazi, Color renk) => Container(
@@ -242,7 +322,143 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     ),
   );
 
-  Widget _anlatimKarti(AnlikNot n) {
+  Widget _yazmaKutusu() {
+    final yer = _yer;
+    final ipuclari = anlikNotIpuclari();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CamKutu(
+          key: const ValueKey('tumu-yaz-kutusu'),
+          dolgu: const EdgeInsets.fromLTRB(14, 10, 8, 8),
+          child: yer == null
+              ? Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        ceviri.notBirakmakIcinBuSehirdeOlman,
+                        style: TextStyle(color: MolaRenk.metinIkincil),
+                      ),
+                    ),
+                    IconButton(
+                      key: const ValueKey('tumu-yaz-kapat'),
+                      tooltip: ceviri.kapat,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.close, size: 20),
+                      onPressed: () => setState(() => _yazAcik = false),
+                    ),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            ceviri.merhabaGezginBuradaSuAnNe,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        IconButton(
+                          key: const ValueKey('tumu-yaz-kapat'),
+                          tooltip: ceviri.kapat,
+                          visualDensity: VisualDensity.compact,
+                          icon: const Icon(Icons.close, size: 20),
+                          onPressed: () => setState(() => _yazAcik = false),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 6),
+                      child: TextField(
+                        key: const ValueKey('anlik-not-metin'),
+                        controller: _metin,
+                        maxLength: anlikNotSinir,
+                        minLines: 1,
+                        maxLines: 3,
+                        textCapitalization: TextCapitalization.sentences,
+                        decoration: InputDecoration(
+                          hintText: ceviri.kisaBirNotYazCevredekilerGorsun,
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                    ),
+                    if (_metin.text.isEmpty) ...[
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (var i = 0; i < ipuclari.length; i++)
+                            ActionChip(
+                              key: ValueKey('not-ipucu-$i'),
+                              visualDensity: VisualDensity.compact,
+                              label: Text(
+                                ipuclari[i],
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                              onPressed: () => setState(() {
+                                final s = ipuclari[i];
+                                _metin.value = TextEditingValue(
+                                  text: s,
+                                  selection: TextSelection.collapsed(
+                                    offset: s.length,
+                                  ),
+                                );
+                              }),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                    ],
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 6),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 18,
+                            color: MolaRenk.altin,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              yer.ad,
+                              key: const ValueKey('anlik-not-yeri'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: MolaRenk.metinIkincil,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                          FilledButton(
+                            key: const ValueKey('anlik-not-paylas'),
+                            onPressed: _metin.text.trim().isEmpty || _gonderiyor
+                                ? null
+                                : _paylas,
+                            child: Text(ceviri.paylas),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+        if (yer != null) ...[
+          const SizedBox(height: 5),
+          Text(
+            ceviri.tamKonumunGosterilmezYalnizYerinAdi,
+            style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _anlikKarti(AnlikNot n) {
     final mekan = notMekaniBul(n, widget.mekanlar);
     final yereGit = (widget.yereGit != null && mekan != null)
         ? () => widget.yereGit!(mekan)
@@ -251,15 +467,15 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
       opacity: n.soldu ? 0.55 : 1,
       child: CamKutu(
         key: ValueKey('tumu-anlatim-${n.id}'),
-        dolgu: const EdgeInsets.fromLTRB(14, 11, 14, 8),
+        dolgu: const EdgeInsets.fromLTRB(14, 11, 14, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 _turRozeti(
-                  Icons.edit_note,
-                  arapcaMi ? 'حكاية' : dil('Anlatım', 'Story'),
+                  Icons.bolt,
+                  arapcaMi ? 'لحظي' : dil('Anlık', 'Live'),
                   MolaRenk.altin,
                 ),
                 const SizedBox(width: 8),
@@ -291,38 +507,75 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             ),
             const SizedBox(height: 8),
             Text(n.metin, style: const TextStyle(height: 1.4)),
+            if (n.soldu)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  ceviri.gezginlerArtikDogruOlmadiginiSoyluyor,
+                  style: TextStyle(
+                    color: MolaRenk.metinIkincil,
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
             const SizedBox(height: 4),
             SizedBox(
               width: double.infinity,
               child: Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
+                spacing: 4,
                 runSpacing: 2,
                 children: [
                   if (!n.benim)
-                    TextButton.icon(
-                      key: ValueKey('tumu-tesekkur-${n.id}'),
-                      onPressed: () => _notTesekkur(n),
-                      style: TextButton.styleFrom(
-                        foregroundColor: n.benimTesekkur
-                            ? MolaRenk.altinParlak
-                            : MolaRenk.altin,
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      icon: Icon(
-                        n.benimTesekkur
-                            ? Icons.favorite
-                            : Icons.favorite_border,
-                        size: 16,
-                      ),
-                      label: Text(
-                        n.tesekkur > 0
-                            ? ceviri.tesekkur0(n.tesekkur)
-                            : ceviri.tesekkur,
-                        style: const TextStyle(fontSize: 12.5),
-                      ),
+                    Wrap(
+                      spacing: 2,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        TextButton.icon(
+                          key: ValueKey('tumu-tesekkur-${n.id}'),
+                          onPressed: () => _notTepki(n, yanlis: false),
+                          style: TextButton.styleFrom(
+                            foregroundColor: n.benimTesekkur
+                                ? MolaRenk.altinParlak
+                                : MolaRenk.altin,
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          icon: Icon(
+                            n.benimTesekkur
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            size: 16,
+                          ),
+                          label: Text(
+                            n.tesekkur > 0
+                                ? ceviri.tesekkur0(n.tesekkur)
+                                : ceviri.tesekkur,
+                            style: const TextStyle(fontSize: 12.5),
+                          ),
+                        ),
+                        TextButton.icon(
+                          key: ValueKey('tumu-yanlis-${n.id}'),
+                          onPressed: () => _notTepki(n, yanlis: true),
+                          style: TextButton.styleFrom(
+                            foregroundColor: n.benimYanlis
+                                ? MolaRenk.nar
+                                : MolaRenk.metinIkincil,
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          icon: const Icon(
+                            Icons.do_not_disturb_on_outlined,
+                            size: 16,
+                          ),
+                          label: Text(
+                            ceviri.dogruDegil,
+                            style: const TextStyle(fontSize: 12.5),
+                          ),
+                        ),
+                      ],
                     )
                   else
                     Padding(
@@ -398,7 +651,10 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             ],
           ),
           const SizedBox(height: 8),
-          Text(r.ad, style: yazi.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            r.ad,
+            style: yazi.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 3),
           Text(
             [for (final m in duraklar) m.ad].join(' → '),
@@ -425,7 +681,9 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                 onPressed: () => widget.rotaAl(r, duraklar),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: MolaRenk.altin,
-                  side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.7)),
+                  side: BorderSide(
+                    color: MolaRenk.altin.withValues(alpha: 0.7),
+                  ),
                   visualDensity: VisualDensity.compact,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -495,7 +753,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
 
   Widget _yuruyusKarti(BirlikteYuruyus y) => GestureDetector(
     key: ValueKey('tumu-yuruyus-${y.id}'),
-    onTap: () => widget.sekmeAc(3),
+    onTap: () => widget.sekmeAc(2),
     child: CamKutu(
       dolgu: const EdgeInsets.fromLTRB(14, 11, 14, 10),
       child: Column(
@@ -566,12 +824,12 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: MolaRenk.erguvan.withValues(alpha: 0.2),
+              color: MolaRenk.nar.withValues(alpha: 0.2),
               border: Border.all(
-                color: MolaRenk.erguvan.withValues(alpha: 0.5),
+                color: MolaRenk.nar.withValues(alpha: 0.5),
               ),
             ),
-            child: Icon(Icons.play_arrow_rounded, color: MolaRenk.erguvan),
+            child: Icon(Icons.play_arrow_rounded, color: MolaRenk.nar),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -581,7 +839,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                 _turRozeti(
                   Icons.mic_none_outlined,
                   arapcaMi ? 'صوت' : dil('Ses', 'Audio'),
-                  MolaRenk.erguvan,
+                  MolaRenk.nar,
                 ),
                 const SizedBox(height: 5),
                 Text(
@@ -611,7 +869,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
 
   Widget _yerelKarti(YerelYer y) => GestureDetector(
     key: ValueKey('tumu-yerel-${y.id}'),
-    onTap: () => widget.sekmeAc(1),
+    onTap: () => widget.sekmeAc(3),
     child: CamKutu(
       dolgu: const EdgeInsets.fromLTRB(14, 11, 14, 11),
       child: Column(
@@ -619,7 +877,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
         children: [
           _turRozeti(
             Icons.record_voice_over_outlined,
-            arapcaMi ? 'مكان محلي' : dil('Yerel anlatım', 'Local story'),
+            arapcaMi ? 'حكاية' : dil('Anlatım', 'Story'),
             MolaRenk.erguvan,
           ),
           const SizedBox(height: 6),
@@ -683,65 +941,109 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           ),
           const SizedBox(height: 10),
         ],
-        CamKutu(
-          key: const ValueKey('tumu-hizli-paylas'),
-          dolgu: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
-          child: Row(
-            children: [
-              Icon(
-                Icons.add_circle_outline,
-                size: 20,
-                color: MolaRenk.altin,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => widget.sekmeAc(1),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Text(
-                      arapcaMi
-                          ? 'شارك شيئًا قيّمًا حول $yakinYer...'
-                          : dil(
-                              '$yakinYer çevresinden değerli bir şey paylaş...',
-                              'Share something valuable around $yakinYer...',
-                            ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: MolaRenk.metinIkincil,
-                        fontSize: 13,
+        if (_yazAcik)
+          _yazmaKutusu()
+        else
+          CamKutu(
+            key: const ValueKey('tumu-hizli-paylas'),
+            dolgu: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.add_circle_outline,
+                  size: 20,
+                  color: MolaRenk.altin,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _yazAcik = true),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Text(
+                        arapcaMi
+                            ? 'شارك ملاحظة لحظية حول $yakinYer...'
+                            : dil(
+                                '$yakinYer çevresinden anlık bir not paylaş...',
+                                'Share a live note around $yakinYer...',
+                              ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: MolaRenk.metinIkincil,
+                          fontSize: 13,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              IconButton(
-                key: const ValueKey('tumu-paylas-foto'),
-                tooltip: arapcaMi ? 'صور' : dil('Fotoğraflar', 'Photos'),
-                visualDensity: VisualDensity.compact,
-                icon: Icon(
-                  Icons.photo_camera_outlined,
-                  size: 20,
-                  color: MolaRenk.gok,
+                IconButton(
+                  key: const ValueKey('tumu-paylas-foto'),
+                  tooltip: arapcaMi ? 'صور' : dil('Fotoğraflar', 'Photos'),
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    Icons.photo_camera_outlined,
+                    size: 20,
+                    color: MolaRenk.gok,
+                  ),
+                  onPressed: () => widget.sekmeAc(4),
                 ),
-                onPressed: () => widget.sekmeAc(4),
-              ),
-              IconButton(
-                key: const ValueKey('tumu-paylas-ses'),
-                tooltip: arapcaMi ? 'صوت' : dil('Ses', 'Audio'),
-                visualDensity: VisualDensity.compact,
-                icon: Icon(
-                  Icons.mic_none_outlined,
-                  size: 20,
-                  color: MolaRenk.erguvan,
+                IconButton(
+                  key: const ValueKey('tumu-paylas-ses'),
+                  tooltip: arapcaMi ? 'صوت' : dil('Ses', 'Audio'),
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    Icons.mic_none_outlined,
+                    size: 20,
+                    color: MolaRenk.nar,
+                  ),
+                  onPressed: () => widget.sekmeAc(5),
                 ),
-                onPressed: () => widget.sekmeAc(5),
+              ],
+            ),
+          ),
+        if (_notlar.length >= 3) ...[
+          const SizedBox(height: 10),
+          Wrap(
+            key: const ValueKey('anlik-siralama'),
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              ChoiceChip(
+                key: const ValueKey('anlik-sirala-yeni'),
+                visualDensity: VisualDensity.compact,
+                label: Text(
+                  arapcaMi ? 'الأحدث' : dil('En yeni', 'Newest'),
+                  style: const TextStyle(fontSize: 12),
+                ),
+                selected: _sira == _AkisSirasi.yeni,
+                onSelected: (_) => setState(() => _sira = _AkisSirasi.yeni),
+              ),
+              if (widget.konum != null)
+                ChoiceChip(
+                  key: const ValueKey('anlik-sirala-yakin'),
+                  visualDensity: VisualDensity.compact,
+                  label: Text(
+                    arapcaMi ? 'الأقرب' : dil('Yakınımda', 'Nearby'),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  selected: _sira == _AkisSirasi.yakin,
+                  onSelected: (_) => setState(() => _sira = _AkisSirasi.yakin),
+                ),
+              ChoiceChip(
+                key: const ValueKey('anlik-sirala-faydali'),
+                visualDensity: VisualDensity.compact,
+                label: Text(
+                  arapcaMi ? 'الأكثر فائدة' : dil('En faydalı', 'Most helpful'),
+                  style: const TextStyle(fontSize: 12),
+                ),
+                selected: _sira == _AkisSirasi.faydali,
+                onSelected: (_) => setState(() => _sira = _AkisSirasi.faydali),
               ),
             ],
           ),
-        ),
+        ],
         const SizedBox(height: 12),
         if (_yukleniyor)
           const Center(
@@ -767,12 +1069,15 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
-                  onPressed: () => widget.sekmeAc(1),
-                  icon: const Icon(Icons.edit_note, size: 19),
+                  onPressed: () => setState(() => _yazAcik = true),
+                  icon: const Icon(Icons.bolt, size: 19),
                   label: Text(
                     arapcaMi
-                        ? 'ابدأ بأول حكاية'
-                        : dil('İlk anlatımı sen bırak', 'Share the first story'),
+                        ? 'ابدأ بأول ملاحظة'
+                        : dil(
+                            'İlk anlık notu sen bırak',
+                            'Share the first live note',
+                          ),
                   ),
                 ),
               ],

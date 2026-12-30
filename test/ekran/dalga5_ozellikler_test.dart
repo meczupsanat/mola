@@ -232,18 +232,45 @@ void main() {
     final bedesten = _yer('zincirli-bedesten');
     final simdi = DateTime.now().toUtc();
     final sahte = SahteSupabase();
-    sahte.notlar.add({
-      'id': 10,
-      'sehir': 'gaziantep',
-      'yer_adi': kale.ad,
-      'enlem': kale.konum.latitude,
-      'boylam': kale.konum.longitude,
-      'metin': 'Benim 5 teşekkürlü anlatımım.',
-      'olusturma': simdi.subtract(const Duration(minutes: 10)).toIso8601String(),
-      'tesekkur': 5,
-      'yanlis': 0,
-      'benim': true,
-    });
+    sahte.notlar.addAll([
+      {
+        'id': 10,
+        'sehir': 'gaziantep',
+        'yer_adi': kale.ad,
+        'enlem': kale.konum.latitude,
+        'boylam': kale.konum.longitude,
+        'metin': 'Benim 5 teşekkürlü anlatımım.',
+        'olusturma':
+            simdi.subtract(const Duration(minutes: 10)).toIso8601String(),
+        'tesekkur': 5,
+        'yanlis': 0,
+        'benim': true,
+      },
+      {
+        'id': 11,
+        'sehir': 'gaziantep',
+        'yer_adi': bedesten.ad,
+        'enlem': bedesten.konum.latitude,
+        'boylam': bedesten.konum.longitude,
+        'metin': 'En faydalı not.',
+        'olusturma': simdi.subtract(const Duration(hours: 2)).toIso8601String(),
+        'tesekkur': 9,
+        'yanlis': 0,
+        'benim': false,
+      },
+      {
+        'id': 12,
+        'sehir': 'gaziantep',
+        'yer_adi': kale.ad,
+        'enlem': kale.konum.latitude,
+        'boylam': kale.konum.longitude,
+        'metin': 'Eski not.',
+        'olusturma': simdi.subtract(const Duration(hours: 4)).toIso8601String(),
+        'tesekkur': 1,
+        'yanlis': 0,
+        'benim': false,
+      },
+    ]);
     sahte.rotalar.add({
       'id': 'r1',
       'sehir': 'gaziantep',
@@ -295,6 +322,7 @@ void main() {
 
     expect(find.byKey(const ValueKey('tumu-tesekkur-ozeti')), findsOneWidget);
     expect(find.text('Notlarına 5 teşekkür geldi'), findsOneWidget);
+    expect(find.byKey(const ValueKey('anlik-siralama')), findsOneWidget);
     expect(find.byKey(const ValueKey('tumu-anlatim-10')), findsOneWidget);
     expect(find.byKey(const ValueKey('tumu-rota-r1')), findsOneWidget);
     expect(find.byKey(const ValueKey('tumu-yuruyus-20')), findsOneWidget);
@@ -304,7 +332,29 @@ void main() {
     await t.tap(find.byKey(const ValueKey('tumu-paylas-ses')));
     expect(acilanSekme, 5);
 
-    await t.tap(find.byKey(const ValueKey('tumu-yere-git-10')));
+    // Inline anlık not yazma kutusu Akış içinde açılır ve paylaşır.
+    await t.tap(find.textContaining('anlık bir not'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tumu-yaz-kutusu')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('not-ipucu-0')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('anlik-not-paylas')));
+    await t.pumpAndSettle();
+    expect(sahte.notlar, hasLength(4));
+    expect(find.text('Sakin ve huzurlu'), findsOneWidget);
+
+    // Sıralama: En faydalı seçilince 11 (9 teşekkür) en üstteki anlık kart olur.
+    await t.tap(find.byKey(const ValueKey('anlik-sirala-faydali')));
+    await t.pumpAndSettle();
+    expect(
+      t.getTopLeft(find.byKey(const ValueKey('tumu-anlatim-11'))).dy,
+      lessThan(t.getTopLeft(find.byKey(const ValueKey('tumu-anlatim-10'))).dy),
+    );
+
+    final yereGit = find.byKey(const ValueKey('tumu-yere-git-10'));
+    await t.ensureVisible(yereGit);
+    await t.pumpAndSettle();
+    await t.tap(yereGit);
     expect(gidilen?.id, kale.id);
 
     final rotaAl = find.byKey(const ValueKey('tumu-rota-al-r1'));
@@ -312,5 +362,11 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(rotaAl);
     expect(alinanRota?.id, 'r1');
+
+    final yuruyus = find.byKey(const ValueKey('tumu-yuruyus-20'));
+    await t.ensureVisible(yuruyus);
+    await t.pumpAndSettle();
+    await t.tap(yuruyus);
+    expect(acilanSekme, 2);
   });
 }

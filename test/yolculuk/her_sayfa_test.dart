@@ -231,11 +231,11 @@ void main() {
     expect(t.takeException(), isNull, reason: 'filtre');
     await geri(t);
 
-    // Şehrin nabzı: Tümü açılır, Anlatım sekmesinde not yaz, tüm sekmeler.
+    // Şehrin nabzı: Akış açılır, doğrudan Akış içinde anlık not yaz, tüm sekmeler.
     await dokun(t, find.byKey(const ValueKey('sehrin-nabzi')));
     expect(find.byKey(const ValueKey('nabiz-tumu-akisi')), findsOneWidget);
-    await dokun(t, find.byKey(const ValueKey('nabiz-anlatim')));
-    expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
+    await dokun(t, find.textContaining('anlık bir not'));
+    expect(find.byKey(const ValueKey('anlik-not-metin')), findsOneWidget);
     await t.enterText(
       find.byKey(const ValueKey('anlik-not-metin')),
       'Kalenin surlarında rüzgâr var, sıkı giyinin.',
@@ -247,11 +247,11 @@ void main() {
     for (final s in [
       'nabiz-rotalar',
       'nabiz-yuruyusler',
+      'nabiz-anlatimlar',
       'nabiz-fotograflar',
       'nabiz-ses',
       'nabiz-oneri',
-      'nabiz-tumu',
-      'nabiz-anlatim',
+      'nabiz-akis',
     ]) {
       // Sekmenin yazısına dokunulur; simgeyle yazı arası boşluk sayılmaz.
       await dokun(

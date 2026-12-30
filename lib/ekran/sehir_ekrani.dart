@@ -27,7 +27,6 @@ import 'package:latlong2/latlong.dart';
 import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
-import 'anlik_notlar.dart';
 import 'nabiz_tumu.dart';
 import 'birlikte_yuruyus.dart';
 import 'oneri_kutusu.dart';
@@ -297,16 +296,10 @@ class SehirEkrani extends StatelessWidget {
             unselectedLabelColor: MolaRenk.metinIkincil,
             tabs: [
               _nabizSekmesi(
-                const ValueKey('nabiz-tumu'),
+                const ValueKey('nabiz-akis'),
                 Icons.auto_awesome,
                 MolaRenk.altinParlak,
-                arapcaMi ? 'الكل' : dil('Tümü', 'All'),
-              ),
-              _nabizSekmesi(
-                const ValueKey('nabiz-anlatim'),
-                Icons.edit_note,
-                MolaRenk.altin,
-                arapcaMi ? 'حكايات' : dil('Anlatım', 'Stories'),
+                arapcaMi ? 'التدفق' : dil('Akış', 'Feed'),
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-rotalar'),
@@ -321,6 +314,12 @@ class SehirEkrani extends StatelessWidget {
                 arapcaMi ? 'مشي' : dil('Yürüyüş', 'Walks'),
               ),
               _nabizSekmesi(
+                const ValueKey('nabiz-anlatimlar'),
+                Icons.record_voice_over_outlined,
+                MolaRenk.erguvan,
+                arapcaMi ? 'حكايات' : dil('Anlatım', 'Stories'),
+              ),
+              _nabizSekmesi(
                 const ValueKey('nabiz-fotograflar'),
                 Icons.photo_library_outlined,
                 MolaRenk.gok,
@@ -329,7 +328,7 @@ class SehirEkrani extends StatelessWidget {
               _nabizSekmesi(
                 const ValueKey('nabiz-ses'),
                 Icons.mic_none_outlined,
-                MolaRenk.erguvan,
+                MolaRenk.nar,
                 arapcaMi ? 'صوت' : dil('Ses', 'Audio'),
               ),
               _nabizSekmesi(
@@ -360,16 +359,6 @@ class SehirEkrani extends StatelessWidget {
               ),
               _sekme(
                 context,
-                _AnlatimSekmesi(
-                  sehir: sehir,
-                  sunucu: sv,
-                  mekanlar: mekanlar,
-                  konum: konum,
-                  yereGit: yerAc,
-                ),
-              ),
-              _sekme(
-                context,
                 _GezginRotalari(
                   sehir: sehir,
                   sunucu: sv,
@@ -380,9 +369,9 @@ class SehirEkrani extends StatelessWidget {
                     _al(context, rota.ad, duraklar);
                   },
                   birlikteYuru: (rota, duraklar) async {
-                    // Yürüyüş açma paneli Yürüyüş sekmesinde (indeks 3); sekme
+                    // Yürüyüş açma paneli Yürüyüş sekmesinde (indeks 2); sekme
                     // kurulunca açılır.
-                    DefaultTabController.of(tctx).animateTo(3);
+                    DefaultTabController.of(tctx).animateTo(2);
                     for (var i = 0; i < 60 && !_acici.hazir; i++) {
                       await WidgetsBinding.instance.endOfFrame;
                     }
@@ -405,6 +394,10 @@ class SehirEkrani extends StatelessWidget {
                   mekanlar: mekanlar,
                   acici: _acici,
                 ),
+              ),
+              _sekme(
+                context,
+                YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
               ),
               _sekme(
                 context,
@@ -1874,81 +1867,6 @@ class _SehirDefteriEkraniState extends State<SehirDefteriEkrani> {
   }
 }
 
-/// Anlatım sekmesi: anlık notlar ile yazılı kaynağı olmayan yerel yerleri
-/// tek sekmede iki sade seçenekle birleştirir.
-class _AnlatimSekmesi extends StatefulWidget {
-  const _AnlatimSekmesi({
-    required this.sehir,
-    required this.sunucu,
-    required this.mekanlar,
-    this.konum,
-    this.yereGit,
-  });
-
-  final PilotBolge sehir;
-  final Sunucu sunucu;
-  final List<Mekan> mekanlar;
-  final LatLng? konum;
-  final ValueChanged<Mekan>? yereGit;
-
-  @override
-  State<_AnlatimSekmesi> createState() => _AnlatimSekmesiState();
-}
-
-class _AnlatimSekmesiState extends State<_AnlatimSekmesi> {
-  bool _yerelGoster = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            ChoiceChip(
-              key: const ValueKey('anlatim-alt-anlik'),
-              visualDensity: VisualDensity.compact,
-              label: Text(
-                arapcaMi ? 'لحظية' : dil('Anlık', 'Live'),
-                style: const TextStyle(fontSize: 12.5),
-              ),
-              selected: !_yerelGoster,
-              onSelected: (_) => setState(() => _yerelGoster = false),
-            ),
-            ChoiceChip(
-              key: const ValueKey('anlatim-alt-yerel'),
-              visualDensity: VisualDensity.compact,
-              label: Text(
-                arapcaMi ? 'أماكن محلية' : dil('Yerel yerler', 'Local spots'),
-                style: const TextStyle(fontSize: 12.5),
-              ),
-              selected: _yerelGoster,
-              onSelected: (_) => setState(() => _yerelGoster = true),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (!_yerelGoster)
-          AnlikNotlar(
-            sehir: widget.sehir,
-            sunucu: widget.sunucu,
-            mekanlar: widget.mekanlar,
-            konum: widget.konum,
-            yereGit: widget.yereGit,
-          )
-        else
-          YerelAnlatimlar(
-            sehir: widget.sehir,
-            sunucu: widget.sunucu,
-            konum: widget.konum,
-          ),
-      ],
-    );
-  }
-}
-
 /// Ses sekmesi: şehrin şarkısı oylaması ve yer sayfalarındaki sesli
 /// anlatım kaydına kısa yönlendirme.
 class _SesSekmesi extends StatelessWidget {
@@ -1973,7 +1891,7 @@ class _SesSekmesi extends StatelessWidget {
               Icon(
                 Icons.mic_none_outlined,
                 size: 20,
-                color: MolaRenk.erguvan,
+                color: MolaRenk.nar,
               ),
               const SizedBox(width: 10),
               Expanded(

@@ -491,11 +491,11 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
         child: OutlinedButton.icon(
           key: const ValueKey('yer-not-ac'),
           onPressed: () => _panelAc(baslangictaYaz: true),
-          icon: const Icon(Icons.edit_note, size: 19),
+          icon: const Icon(Icons.bolt, size: 19),
           label: Text(
             arapcaMi
-                ? 'اترك حكاية من هنا'
-                : dil('Buradan anlatım bırak', 'Leave a story here'),
+                ? 'اترك ملاحظة من هنا'
+                : dil('Buradan anlık not bırak', 'Leave a live note here'),
           ),
         ),
       );
@@ -513,13 +513,13 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
           children: [
             Row(
               children: [
-                Icon(Icons.edit_note, size: 17, color: MolaRenk.altin),
+                Icon(Icons.bolt, size: 17, color: MolaRenk.altin),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     arapcaMi
-                        ? 'حكايات'
-                        : dil('Anlatımlar', 'Stories'),
+                        ? 'ملاحظات لحظية'
+                        : dil('Anlık notlar', 'Live notes'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: yazi.titleSmall?.copyWith(
@@ -626,8 +626,8 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
                     icon: const Icon(Icons.add, size: 16),
                     label: Text(
                       arapcaMi
-                          ? 'أضف حكاية'
-                          : dil('Anlatım bırak', 'Add story'),
+                          ? 'أضف ملاحظة'
+                          : dil('Not bırak', 'Add note'),
                       style: const TextStyle(fontSize: 12.5),
                     ),
                   ),
@@ -773,10 +773,10 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
                       ),
                       Text(
                         arapcaMi
-                            ? 'حكايات من هنا · ${_notlar.length}'
+                            ? 'ملاحظات لحظية · ${_notlar.length}'
                             : dil(
-                                'Buradan anlatımlar · ${_notlar.length}',
-                                'Stories from here · ${_notlar.length}',
+                                'Anlık notlar · ${_notlar.length}',
+                                'Live notes · ${_notlar.length}',
                               ),
                         style: TextStyle(
                           color: MolaRenk.metinIkincil,
@@ -813,13 +813,13 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
                       child: OutlinedButton.icon(
                         key: const ValueKey('yer-not-form-ac'),
                         onPressed: () => setState(() => _formAcik = true),
-                        icon: const Icon(Icons.edit_note, size: 19),
+                        icon: const Icon(Icons.bolt, size: 19),
                         label: Text(
                           arapcaMi
-                              ? 'اترك حكاية من هنا'
+                              ? 'اترك ملاحظة من هنا'
                               : dil(
-                                  'Buradan anlatım bırak',
-                                  'Leave a story here',
+                                  'Buradan anlık not bırak',
+                                  'Leave a live note here',
                                 ),
                         ),
                       ),
@@ -887,10 +887,10 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
                       arapcaMi
-                          ? 'لا توجد حكايات هنا بعد. شارك ملاحظة قيّمة مع المسافرين.'
+                          ? 'لا توجد ملاحظات لحظية هنا بعد. شارك ملاحظة قيّمة مع المسافرين.'
                           : dil(
-                              'Henüz buradan bir anlatım yok. Değerli bir gözlem paylaşabilirsin.',
-                              'No stories from here yet. Share a helpful observation.',
+                              'Henüz buradan bir anlık not yok. Değerli bir gözlem paylaşabilirsin.',
+                              'No live notes from here yet. Share a helpful observation.',
                             ),
                       style: TextStyle(color: MolaRenk.metinIkincil),
                     ),

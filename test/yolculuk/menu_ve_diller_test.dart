@@ -60,9 +60,9 @@ Future<void> ekranlariGez(WidgetTester tester, String dilAdi) async {
   await menudenSec(tester, 'menu-paylasimlar');
   expect(find.byKey(const ValueKey('nabiz-tumu-akisi')), findsOneWidget);
   for (final s in [
-    'anlatim',
     'rotalar',
     'yuruyusler',
+    'anlatimlar',
     'fotograflar',
     'ses',
     'oneri',
