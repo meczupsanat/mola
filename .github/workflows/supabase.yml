@@ -42,6 +42,7 @@ jobs:
         if: steps.denetle.outputs.tamam == 'evet'
         with:
           version: latest
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Projeye bağlan
         if: steps.denetle.outputs.tamam == 'evet'
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
