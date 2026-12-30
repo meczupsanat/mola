@@ -7,6 +7,7 @@ import 'package:mola/durum/test_notlari.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/ekran/mekan_detay.dart';
 import 'package:mola/ekran/tanitim.dart';
+import 'package:mola/ekran/test_ekranlari.dart';
 import 'package:mola/main.dart';
 import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/karsilama.dart';
@@ -397,5 +398,58 @@ void main() {
       '${m.ad}, ${m.tur.etiket}, 120 m uzakta, uğradın, yanında 2 yer daha',
     );
     expect(pinEtiketi(YakinMekan(m, -1)), '${m.ad}, ${m.tur.etiket}');
+  });
+
+  testWidgets('Deneme notlarım yayın sürümünde yalnız yöneticiye görünür', (
+    tester,
+  ) async {
+    Future<void> acMenu({
+      required bool yonetici,
+      bool? denemeNotlariGoster,
+    }) async {
+      final notlar = TestNotlari(saat: () => DateTime(2026, 12, 30, 12));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (ctx) => TextButton(
+                key: const ValueKey('menu-ac-test'),
+                onPressed: () => menuAc(
+                  ctx,
+                  testNotlari: notlar,
+                  bakilanNokta: () => null,
+                  paylas: (_) async {},
+                  yonetici: yonetici,
+                  denemeNotlariGoster: denemeNotlariGoster,
+                ),
+                child: const Text('Aç'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('menu-ac-test')));
+      await tester.pumpAndSettle();
+    }
+
+    // Yayın sürümü (normal kullanıcı): gizli.
+    await acMenu(yonetici: false, denemeNotlariGoster: false);
+    expect(find.byKey(const ValueKey('menu-test-notlari')), findsNothing);
+    Navigator.of(
+      tester.element(find.byKey(const ValueKey('menu-112'))),
+    ).pop();
+    await tester.pumpAndSettle();
+
+    // Yayın sürümü (yönetici) / açık izin: görünür.
+    await acMenu(yonetici: true, denemeNotlariGoster: true);
+    expect(find.byKey(const ValueKey('menu-test-notlari')), findsOneWidget);
+    Navigator.of(
+      tester.element(find.byKey(const ValueKey('menu-112'))),
+    ).pop();
+    await tester.pumpAndSettle();
+
+    // Geliştirme/test modunda varsayılan olarak görünür.
+    await acMenu(yonetici: false);
+    expect(find.byKey(const ValueKey('menu-test-notlari')), findsOneWidget);
   });
 }

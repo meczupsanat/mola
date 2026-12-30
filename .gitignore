@@ -57,3 +57,8 @@ tool/gosteriler/cikti/
 tool/sarj/aday/
 tool/belge/metin/
 tool/arastir/cikti/
+
+# Android yayın imza dosyaları (asla depoya girmez)
+android/key.properties
+*.jks
+*.keystore

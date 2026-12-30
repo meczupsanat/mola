@@ -479,6 +479,7 @@ Future<void> menuAc(
   VoidCallback? eksikYerSec,
   bool yonetici = false,
   VoidCallback? onayAc,
+  bool? denemeNotlariGoster,
 }) {
   void isaretle() {
     if (geriDon != null) MenuDonusu.isaretle(geriDon);
@@ -1125,30 +1126,31 @@ Future<void> menuAc(
                       tanitimiAc();
                     },
                   ),
-                // Deneme döneminde herkese açık; yayında yalnız yöneticiye.
-                ListTile(
-                  key: const ValueKey('menu-test-notlari'),
-                  leading: KabarikIkon(
-                    ikon: Icons.fact_check_outlined,
-                    renk: MolaRenk.zumrut,
-                    boyut: 36,
-                  ),
-                  title: Text(ceviri.denemeNotlarim),
-                  subtitle: Text(ceviri.bildirimlerinVeMolaOlcumu),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    isaretle();
-                    molaSayfasiAc(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => TestNotlariEkrani(
-                          testNotlari: testNotlari,
-                          paylas: paylas,
+                // Yayın sürümünde yalnız yöneticiye görünür; geliştirme/testte açık.
+                if (denemeNotlariGoster ?? (yonetici || !kReleaseMode))
+                  ListTile(
+                    key: const ValueKey('menu-test-notlari'),
+                    leading: KabarikIkon(
+                      ikon: Icons.fact_check_outlined,
+                      renk: MolaRenk.zumrut,
+                      boyut: 36,
+                    ),
+                    title: Text(ceviri.denemeNotlarim),
+                    subtitle: Text(ceviri.bildirimlerinVeMolaOlcumu),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      molaSayfasiAc(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => TestNotlariEkrani(
+                            testNotlari: testNotlari,
+                            paylas: paylas,
+                          ),
                         ),
-                      ),
-                    );
-                  },
-                ),
+                      );
+                    },
+                  ),
                 if (yonetici && onayAc != null)
                   ListTile(
                     key: const ValueKey('menu-onay'),

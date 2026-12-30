@@ -85,6 +85,21 @@ jobs:
           fi
           echo "SUPABASE_URL=https://$SUPABASE_PROJECT_ID.supabase.co" >> "$GITHUB_ENV"
           echo "SUPABASE_KEY=$anahtar" >> "$GITHUB_ENV"
+      - name: İmza anahtarını hazırla
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+            printf 'storeFile=upload-keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" > android/key.properties
+            echo "RELEASE_SIGNED=true" >> "$GITHUB_ENV"
+          else
+            echo "::notice::Android yayın imza anahtarı gizli değerleri eklenmemiş; APK debug anahtarıyla imzalanıyor, Play Store AAB atlanıyor."
+          fi
       - name: Android APK
         env:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
@@ -97,3 +112,18 @@ jobs:
           name: mola-android
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
+      - name: Android App Bundle (Play Store)
+        if: env.RELEASE_SIGNED == 'true'
+        env:
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
+        run: |
+          flutter build appbundle --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
+      - uses: actions/upload-artifact@v4
+        if: env.RELEASE_SIGNED == 'true'
+        with:
+          name: mola-play-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 14
+      - name: İmza dosyalarını temizle
+        if: always()
+        run: rm -f android/app/upload-keystore.jks android/key.properties

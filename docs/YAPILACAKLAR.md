@@ -466,7 +466,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Grup pinlerinin altında ilçe ya da mahalle adı ("Fatih · 24 yer"); haritanın semt adları yalnız pin altında kalınca gizlenir.
 - ✓ Menü: en üstte 112 ve KADES (Emniyet'in uygulamasının mağaza sayfası), sonra Keşif, Benim, Ayarlar; logonun yanında ≡ ve "Menü".
 - ✓ "Onay bekleyenler" menüde yalnız yönetici kodlu hesapta.
-- ○ "Deneme notlarım" deneme döneminde herkese açık; yayına çıkarken yalnız yöneticiye.
+- ✓ "Deneme notlarım" deneme döneminde herkese açık; yayına çıkarken yalnız yöneticiye.
 
 ## Sosyal özellikler (25 Aralık, Müslüm: "hepsine katılıyorum")
 Önizleme: https://claude.ai/artifact/LwqeCjn7ZCgcUz8fCyaY88
