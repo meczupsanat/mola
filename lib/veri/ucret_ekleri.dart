@@ -186,4 +186,12 @@ const Map<String, (String, String)> ucretEkleri = {
     'Tam 350 TL; 3 yaş üstü çocuk, öğrenci, öğretmen ve 65 yaş üstüne 200 TL. (istanbuloyuncakmuzesi.com, Aralık 2026)',
     'Full 350 TL; 200 TL for children over 3, students, teachers and over-65s. (istanbuloyuncakmuzesi.com, December 2026)',
   ),
+  'cennet-cehennem-obruklari': (
+    'Yabancı ziyaretçi 12 €; T.C. vatandaşlarında Müzekart geçerli. (muze.gov.tr, Aralık 2026)',
+    'Foreign visitors €12; Müzekart accepted for Turkish citizens. (muze.gov.tr, December 2026)',
+  ),
+  'silifke-ataturk-evi': (
+    'Ücretsiz. (muze.gov.tr, Aralık 2026)',
+    'Free. (muze.gov.tr, December 2026)',
+  ),
 };

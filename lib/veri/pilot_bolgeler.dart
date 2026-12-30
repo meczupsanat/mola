@@ -42,20 +42,21 @@ const PilotBolge istanbul = PilotBolge(
   yakinlik: 14,
 );
 
-/// Mersin: veri şimdilik şehir merkezinde (Akdeniz, Yenişehir, Toroslar).
+/// Mersin: tüm Mersin ili (Tarsus'tan Anamur'a); harita şehir merkezinde açılır.
 const PilotBolge mersin = PilotBolge(
   id: 'mersin',
   ad: 'Mersin',
-  aciklama: 'Şehir merkezi',
-  aciklamaEn: 'City centre',
+  aciklama: 'Mersin, Tarsus, Erdemli, Silifke, Mut ve Anamur',
+  aciklamaEn: 'Mersin, Tarsus, Erdemli, Silifke, Mut and Anamur',
   tanitim:
-      'Şehrin ortasında dokuz bin yıllık Yumuktepe Höyüğü, sahile yakın '
-      'müzeler ve Uray Caddesi\'nin 19. yüzyıl kiliseleri.',
+      'Yumuktepe\'den Tarsus\'a, Kızkalesi ve Kanlıdivane\'den Uzuncaburç, '
+      'Alahan ve Anemurium\'a uzanan dokuz bin yıllık Kilikya mirası.',
   tanitimEn:
-      'The nine-thousand-year-old Yumuktepe mound in the middle of the city, '
-      'museums near the shore and the 19th-century churches of Uray Street.',
+      'Nine thousand years of Cilician heritage stretching from Yumuktepe '
+      'and Tarsus to Kızkalesi, Kanlıdivane, Uzuncaburç, Alahan and Anemurium.',
   merkez: LatLng(36.7955, 34.6200),
-  kapsamMetre: 15000,
+  kapsamMerkezi: LatLng(36.60, 33.92),
+  kapsamMetre: 145000,
 );
 
 /// Verisi hazır olan şehirler, sırasıyla.

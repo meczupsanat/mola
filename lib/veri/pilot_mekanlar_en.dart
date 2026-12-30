@@ -1450,4 +1450,559 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'It was founded in 2012 as a private collection museum on the ground floor of the TURAŞ gas production plant. Its first collection was water taps, later widened to kitchenware; today it shows objects of kitchen culture and ethnographic pieces about social life. It grew from the pieces of Gökhan and Göksel Turhan, official collectors attached to Hagia Sophia since 2006. Since 2023 it has been an official public museum under the Ministry of Culture and Tourism, attached to the Hagia Sophia Museum.',
     not: 'Visiting hours are unverified.',
   ),
+  'dondurmaci-halil': MekanCevirisi(
+    ozet:
+        'A long-standing Mersin shop on Silifke Street making cezerye, kerebiç and ice cream since 1960.',
+    hikaye:
+        'Halil Kürek began selling lemonade, ice cream and cezerye on the streets of Mersin and opened his permanent shop on Silifke Street in 1960. Remembered in the city\'s memory for his cezerye, kerebiç and ice cream, Halil Usta is also recalled for his support to soldiers boarding landing craft during the Cyprus operation. The shop continues the same tradition today in Kiremithane.',
+  ),
+  'gulnar-oteli-gastronomi-konagi': MekanCevirisi(
+    ozet:
+        'A Michelin Bib Gourmand regional culinary house run by Mersin Metropolitan Municipality in a restored stone mansion.',
+    hikaye:
+        'Restored by Mersin Metropolitan Municipality and operated by Denizkızı Turizm A.Ş., the historic Gülnar Hotel serves traditional Mersin and Hatay cuisine. Alongside its dining rooms, the stone-walled, high-ceilinged building houses exhibitions, workshops and a local seed bank. In December 2026 it received a Bib Gourmand distinction from the Michelin Guide for quality cooking at reasonable prices.',
+  ),
+  'denizden-restoran-mersin': MekanCevirisi(
+    ozet:
+        'A municipal social-facility restaurant on the Yenişehir seafront run by Mersin Metropolitan Municipality.',
+    hikaye:
+        'A municipal social facility operated by Denizkızı Turizm A.Ş. on the seafront along Adnan Menderes Boulevard. With its affordable and inspected menu, it offers a public stop for dining and rest along the coastal walk.',
+  ),
+  'yoreden-kafe-mersin': MekanCevirisi(
+    ozet:
+        'A municipal social-facility café along the Kültür Parkı seafront operated by Mersin Metropolitan Municipality.',
+    hikaye:
+        'A municipal café operated by Denizkızı Turizm A.Ş. along the waterfront of Kültür Parkı in Yenişehir. A public stop to rest and enjoy local products along the coastal promenade.',
+  ),
+  'memos-tantuni-mersin': MekanCevirisi(
+    ozet:
+        'The central Akdeniz shop of a long-standing Mersin tantuni house founded in 1964 on Büyük Hamam Street.',
+    hikaye:
+        'Hasan Tahsin Yelkenaç started out in 1964 in a small shop on Mersin\'s historic Büyük Hamam Street. When his sons Cengiz and Mehmet Can joined him in 1979, the shop became known by customers\' nickname for Mehmet Can, "Memoş". Although the brand later expanded to other cities, MOLA lists only the long-standing central shop on Silifke Street in Mersin.',
+  ),
+  'mersin-gari': MekanCevirisi(
+    ozet:
+        'The 1886 terminus of the Adana–Mersin railway; the current station building dates from 1955.',
+    hikaye:
+        'The first station building at the terminus of the Adana–Mersin railway was built by the Mersin–Tarsus–Adana Railway Company (MTA) and opened on 2 August 1886. The line passed to the Baghdad Railway Company in 1906 and was bought by the Turkish State Railways (TCDD) on 27 April 1933. The modern station building standing today was built by TCDD and opened in 1955.',
+    not:
+        'Train services are temporarily suspended due to high-speed rail works; the historic station building can be seen from outside.',
+  ),
+  'mersin-yogurt-pazari': MekanCevirisi(
+    ozet:
+        'Established in 1829–1830, Mersin\'s oldest known square and first trading ground.',
+    hikaye:
+        'According to local historical research, Yoğurt Pazarı was created in 1829–1830 when Tarsus regiment commander Derviş Mehmet Ağa cleared the scrubland and levelled the ground, making it Mersin\'s oldest known square and earliest marketplace. Its eastern side bordered the Bezmialem Valide Sultan foundation land where the Old Mosque stands. Today it remains part of the historic bazaar fabric.',
+  ),
+  'mersin-tas-bina': MekanCevirisi(
+    ozet:
+        'An early-20th-century former Metropolitan Municipality building being converted into the City Museum.',
+    hikaye:
+        'Standing on Atatürk Street, the historic Stone Building (Taş Bina) has been one of Mersin\'s landmarks since the early 1900s and served for many years as the Metropolitan Municipality headquarters. Mersin Metropolitan Municipality launched its restoration to preserve the original stonework and turn the building into exhibition halls and the Mersin City Museum.',
+    kapaliNedeni:
+        'Being restored by Mersin Metropolitan Municipality to become the City Museum; an official opening has not yet been confirmed (30 December 2026).',
+  ),
+  'karamancilar-konagi': MekanCevirisi(
+    ozet:
+        'A 19th-century mansion on Uray Street being restored as the Mersin Culinary Culture House.',
+    hikaye:
+        'Located on Uray Street in the historic core of old Mersin, Karamancılar Mansion is a 19th-century example of civil architecture covering around 2,300 square metres. Expropriated in 2017, the two-block mansion is being restored by Mersin Metropolitan Municipality as the Mersin Culinary Culture House, planned to host Kuvayi Milliye and culinary exhibitions as well as workshops.',
+    kapaliNedeni:
+        'Being restored by Mersin Metropolitan Municipality as the Mersin Culinary Culture House; an official opening has not yet been confirmed (30 December 2026).',
+  ),
+  'refah-sehitleri-aniti': MekanCevirisi(
+    ozet: 'A monument in Atatürk Park honouring the sailors and aviators lost in the 1941 Refah tragedy.',
+    hikaye: 'Standing along the seafront inside Atatürk Park, west of Mersin Port and facing the Atatürk House and Cyprus Peace Monument, the memorial commemorates those lost aboard the freighter Refah in 1941.',
+  ),
+  'mersin-kultur-parki': MekanCevirisi(
+    ozet: 'A broad coastal city park along the Mersin seafront with walking paths and green spaces.',
+    hikaye: 'Stretching along the Yenişehir and Mezitli shoreline, Kültür Park is Mersin\'s main coastal park, bringing together walking and cycling paths, green lawns, open-air spaces and municipal social facilities.',
+  ),
+  'gumuskum-tabiat-parki': MekanCevirisi(
+    ozet: 'A coastal nature park in Davultepe, Mezitli, also known as 100. Yıl (Gümüşkum) Nature Park.',
+    hikaye: 'Situated on the Mediterranean shore about 12 km southwest of central Mersin in the Davultepe area of Mezitli, Gümüşkum (100. Yıl) Nature Park protects coastal woodland and shoreline habitats.',
+  ),
+  'tece-kalesi': MekanCevirisi(
+    ozet: 'Ruins of a historic castle located in the Tece area of Mezitli.',
+    hikaye: 'Standing in the Tece area along Mersin\'s western coastal belt, Tece Castle survives as a ruined fortification linked to the historic coastal defence network of Cilicia.',
+  ),
+  'bizden-kafe-mersin': MekanCevirisi(
+    ozet: 'A municipal social-facility café in Kültür Park operated by Mersin Metropolitan Municipality\'s Denizkızı company.',
+    hikaye: 'Located inside Kültür Park in Yenişehir, Bizden Kafe is run by Denizkızı Turizm A.Ş., a subsidiary of Mersin Metropolitan Municipality, serving as a public coastal break stop.',
+  ),
+  'tarsusi-kafe-mersin': MekanCevirisi(
+    ozet: 'A municipal social-facility café near the Mersin Archaeology and Naval Museums.',
+    hikaye: 'Set in Gazi Mahallesi within walking distance of the Mersin Archaeology and Naval Museums, Tarsusi Kafe is operated by Denizkızı Turizm A.Ş., the municipal enterprise of Mersin Metropolitan Municipality.',
+  ),
+  'buyuksehir-belediye-kafe-mersin': MekanCevirisi(
+    ozet: 'A municipal social-facility café in Kültür Mahallesi, Akdeniz, run by Mersin Metropolitan Municipality.',
+    hikaye: 'Located in central Kültür Mahallesi, Büyükşehir Belediye Kafe is operated as a public social-facility café by Denizkızı Turizm A.Ş. for Mersin Metropolitan Municipality.',
+  ),
+  'gozlukule-hoyugu': MekanCevirisi(
+    ozet: 'A multi-layered archaeological mound in Tarsus spanning from the Neolithic to the Islamic period.',
+    hikaye: 'Rising about 25 metres high and roughly 300 metres wide in southwestern Tarsus, Gözlükule Mound is one of the key archaeological sites documenting the millennia-long stratigraphy of Cilicia.',
+  ),
+  'kleopatra-kapisi': MekanCevirisi(
+    ozet: 'The sole surviving gate of Tarsus\'s historic city walls, named after Queen Cleopatra VII.',
+    hikaye: 'Also known as the Sea Gate, Cleopatra\'s Gate stands at the entrance to Tarsus as the only surviving gate of the city\'s historic fortifications. It takes its name from Queen Cleopatra VII of Egypt, who arrived in Tarsus in 41 BC.',
+  ),
+  'aziz-pavlus-kilisesi-tarsus': MekanCevirisi(
+    ozet: 'A historic basilica in Tarsus preserved as a memorial museum to St. Paul, on the UNESCO Tentative List.',
+    hikaye: 'While tradition dates the original church to 1102, the present dome-less basilica was rebuilt in the 19th century by the local Arab Orthodox community. It operates as a memorial museum under the Ministry of Culture and Tourism.',
+  ),
+  'danyal-makami': MekanCevirisi(
+    ozet: 'A revered shrine and mosque complex in Tarsus traditionally believed to hold the tomb of the Prophet Daniel.',
+    hikaye: 'Located beside the Makam Mosque in Caminur Mahallesi, the complex is visited as the burial place attributed to the Prophet Daniel. Excavations beneath the sanctuary also uncovered earlier Roman bridge arches.',
+  ),
+  'tarsus-ulu-camii': MekanCevirisi(
+    ozet: 'A historic 1579 congregational mosque built by the Ramadanids in the heart of Tarsus.',
+    hikaye: 'Standing in Caminur Mahallesi, Tarsus Grand Mosque (Ulu Cami) was built in 1579 during the Ramadanid period. Featuring fine cut-stone masonry and a broad courtyard, it serves as the city\'s principal historic mosque.',
+  ),
+  'kubat-pasa-medresesi': MekanCevirisi(
+    ozet: 'A 1557 stone courtyard madrasa from the Ramadanid period near Tarsus Grand Mosque.',
+    hikaye: 'Located close to Tarsus Grand Mosque and the Shrine of Daniel, Kubat Paşa Madrasa was commissioned in 1557 by Ramadanid governor Kubat Paşa. Its porticoed courtyard represents one of the notable surviving madrasas in Cilicia.',
+  ),
+  'kirkkasik-bedesteni': MekanCevirisi(
+    ozet: 'A 1579 covered bazaar next to Tarsus Grand Mosque, today housing local crafts and regional goods.',
+    hikaye: 'Standing just west of Tarsus Grand Mosque, Kırkkaşık Bedesten was built in 1579 under Ramadanid Ibrahim Bey. Following restoration, it operates as a lively covered bazaar for handicrafts and regional products.',
+  ),
+  'tarsus-eski-cami': MekanCevirisi(
+    ozet: 'Tarsus\'s oldest mosque, converted in 1415 from a 12th-century Gothic church.',
+    hikaye: 'Also known as Kilise Camii (Church Mosque), the building began as a 12th-century Gothic church before being converted into a mosque in 1415 under Ramadanid rule. It is regarded as the oldest mosque in Tarsus.',
+  ),
+  'sahmeran-hamami': MekanCevirisi(
+    ozet: 'A historic bathhouse in central Tarsus linked by folklore to the Anatolian legend of Shahmaran.',
+    hikaye: 'Located steps away from the Shrine of Daniel and the Old Mosque, Şahmeran Hamamı is traditionally tied to the Anatolian legend of Shahmaran, whose story has long been associated with Tarsus.',
+  ),
+  'tarsus-roma-yolu': MekanCevirisi(
+    ozet: 'An excavated basalt-paved ancient Roman street in the centre of Tarsus.',
+    hikaye: 'Uncovered during excavations in central Tarsus, the ancient Roman Road preserves heavy basalt paving slabs and original drainage channels from the city\'s Roman urban grid.',
+  ),
+  'donuktas': MekanCevirisi(
+    ozet: 'A monumental Roman temple ruin in Tarsus, among the largest surviving temple podiums in Anatolia.',
+    hikaye: 'Situated in Tekke Mahallesi, Donuktaş consists of the massive concrete and masonry remains of a Roman-era temple. Although its exact dedication remains debated, scholars link it to imperial or civic worship in Roman Tarsus.',
+  ),
+  'bac-koprusu': MekanCevirisi(
+    ozet: 'A historic stone bridge commissioned in the 6th century by Byzantine Emperor Justinian I.',
+    hikaye: 'Also known as Justinian\'s Bridge, Baç Bridge spans the Berdan (Kydnos) River and dates to the reign of Emperor Justinian I. Its Turkish name recalls the medieval \'baç\' toll collected from travellers crossing it.',
+  ),
+  'tarsus-saat-kulesi': MekanCevirisi(
+    ozet: 'A late-19th-century stone clock tower standing beside the northeast corner of Tarsus Grand Mosque.',
+    hikaye: 'Initiated in 1894 under District Governor Ziya Bey, the clock tower rises on the northeast corner of Tarsus Grand Mosque and remains one of the landmarks of central Tarsus.',
+  ),
+  'tarsus-amerikan-koleji': MekanCevirisi(
+    ozet: 'A historic school founded in 1888 in Tarsus with a preserved late-19th-century campus.',
+    hikaye: 'Established in 1888, Tarsus American College holds a prominent place in the modern cultural heritage of Tarsus with over a century of educational history and its preserved campus buildings.',
+  ),
+  'miralay-ahmet-bey-camii': MekanCevirisi(
+    ozet: 'A historic Ottoman-era mosque in Tarsus\'s Kızılmurat quarter endowed by Miralay Ahmet Bey.',
+    hikaye: 'Standing in the historic Kızılmurat neighbourhood, the mosque bears the name of Miralay Ahmet Bey, who endowed the mosque along with adjacent civic structures such as a madrasa.',
+  ),
+  'tarsus-muzesi': MekanCevirisi(
+    ozet: 'Tarsus\'s archaeology and ethnography museum showcasing finds from Gözlükule and surrounding Cilicia.',
+    hikaye: 'Located in central Tarsus, the museum displays archaeological artefacts spanning from prehistoric times to the Ottoman era alongside ethnographic collections illustrating local Çukurova heritage.',
+  ),
+  'nusret-mayin-gemisi-kultur-parki': MekanCevirisi(
+    ozet: 'An open-air memorial park in Tarsus preserving the historic Gallipoli minelayer Nusret.',
+    hikaye: 'The historic minelayer Nusret, famed for laying the mines that shaped the 1915 naval battle at Gallipoli, is preserved and displayed in this dedicated cultural park in Tarsus.',
+  ),
+  'tarsus-selalesi': MekanCevirisi(
+    ozet: 'A scenic 4–5 m waterfall on the Berdan (Kydnos) River surrounded by ancient rock-cut tombs.',
+    hikaye: 'Just north of central Tarsus, the Berdan (Kydnos) River plunges 4 to 5 metres over conglomerate rock ledges. Flanking rock-cut tombs recall the site\'s long history as an ancient necropolis and riverside retreat.',
+  ),
+  'eshab-i-kehf-tarsus': MekanCevirisi(
+    ozet: 'A pilgrimage cave northwest of Tarsus revered by both Muslims and Christians as the Cave of the Seven Sleepers.',
+    hikaye: 'Located in the Dedeler area northwest of Tarsus, the cave is traditionally revered as the resting place of the Seven Sleepers (Eshab-ı Kehf). An adjoining mosque was commissioned by Ottoman Sultan Abdülaziz in 1873.',
+  ),
+  'taskuyu-magarasi': MekanCevirisi(
+    ozet: 'A natural dripstone cave about 10 km northwest of Tarsus formed along marble and limestone strata.',
+    hikaye: 'Near Taşkuyu village, about 10 km northwest of Tarsus, Taşkuyu Cave features striking stalactite and stalagmite formations carved along the contact between marble and limestone rock.',
+  ),
+  'gulek-kalesi': MekanCevirisi(
+    ozet: 'A dramatic medieval cliffside castle overlooking the strategic Cilician Gates (Gülek Pass).',
+    hikaye: 'Perched high on a sheer rock overlooking the Cilician Gates through the Taurus Mountains, Gülek Castle historically guarded the vital route linking Central Anatolia with the Cilician plain.',
+  ),
+  'ibrahim-pasa-tabyalari': MekanCevirisi(
+    ozet: 'Early-19th-century stone fortifications built by Ibrahim Pasha to defend the Cilician Gates.',
+    hikaye: 'Constructed on commanding heights above the Gülek Pass during the 1830s by Ibrahim Pasha of Egypt, these stone redoubts fortified the mountain gateway between Anatolia and Cilicia.',
+  ),
+  'kizlar-kalesi-tarsus': MekanCevirisi(
+    ozet: 'Ruins of a historic rural castle in Çavuşlu, Tarsus.',
+    hikaye: 'Also known as Çavuşlu Kız Kalesi, these hilltop fortifications survive as part of the medieval defensive network guarding the rural approaches north of Tarsus.',
+  ),
+  'eski-tarsus-evleri': MekanCevirisi(
+    ozet: 'Preserved 19th- and early-20th-century historic Tarsus houses with projecting wooden bays and courtyards.',
+    hikaye: 'Clustered around St. Paul\'s Well in Kızılmurat Mahallesi, the restored Old Tarsus Houses preserve traditional stone-and-timber architecture with shaded courtyards and projecting wooden oriels.',
+  ),
+  'kervan-humus-tarsus': MekanCevirisi(
+    ozet: 'A historic Tarsus eatery serving traditional warm hummus across three generations since 1950.',
+    hikaye: 'Founded in 1950 in Abacı İşhanı, Kervan Humus has served Tarsus\'s signature warm hummus for three generations, becoming a staple of the city\'s culinary heritage.',
+  ),
+  'ahenk-kafe-tarsus': MekanCevirisi(
+    ozet: 'A municipal social-facility café in Tarsus operated by Mersin Metropolitan Municipality\'s Denizkızı company.',
+    hikaye: 'Situated in İsmetpaşa Mahallesi, Ahenk Kafe is operated by Denizkızı Turizm A.Ş. as one of Mersin Metropolitan Municipality\'s public social-facility cafés in Tarsus.',
+  ),
+  'gozne-kalesi': MekanCevirisi(
+    ozet: 'A hilltop medieval castle overlooking the southern slopes near Gözne plateau in Toroslar.',
+    hikaye: 'Within walking distance south of the Gözne highland settlement, Gözne Castle watches over the mountain approaches descending from the Taurus range toward Mersin.',
+  ),
+  'candir-kalesi': MekanCevirisi(
+    ozet: 'One of the largest mountain castles around Mersin, perched on rocky heights in Toroslar.',
+    hikaye: 'Rising steeply in the Çandır area of Toroslar, Çandır Castle is a substantial medieval stronghold built across sheer cliff ledges guarding the mountain routes above Mersin.',
+  ),
+  'belenkeslik-kalesi': MekanCevirisi(
+    ozet: 'A historic watch-and-defence castle about 20 km north of central Mersin.',
+    hikaye: 'Located near Belenkeşlik and Soğucak in Toroslar, this medieval fortification overlooks the historic corridor between the Mersin coast and the highland plateaus.',
+  ),
+  'sinap-kalesi': MekanCevirisi(
+    ozet: 'A medieval watch castle situated in the Çamlıyayla highlands of the Taurus Mountains.',
+    hikaye: 'Located in the mountainous Çamlıyayla district, Sinap Castle survives as a medieval fortification built to monitor highland approaches toward the Cilician coast.',
+  ),
+  'namrun-kalesi': MekanCevirisi(
+    ozet: 'The monumental castle of Lambron (Namrun) crowning a ridge above Çamlıyayla.',
+    hikaye: 'Known historically as Lambron and linked by scholars to the earlier Assyrian stronghold of Illubru, Namrun Castle occupies a commanding ridge in Çamlıyayla and served as a major medieval fortress in Cilicia.',
+  ),
+  'evciler-kalesi': MekanCevirisi(
+    ozet: 'A small historic watch castle crowning an 890-metre peak in the Taurus Mountains.',
+    hikaye: 'Standing roughly 40 km from Mersin, east of Güzelyayla and north of Ayvagediği, Evciler Castle occupies an 890 m summit overlooking Kızılbağ Pond and surrounding mountain passes.',
+  ),
+  'kaleburnu-kalesi': MekanCevirisi(
+    ozet: 'A historic rural castle in Cemilli, Mezitli, also known as Cemilli Castle.',
+    hikaye: 'Situated roughly 30 km west of central Mersin near Cemilli in Mezitli, Kaleburnu (Cemilli) Castle survives as a historic defensive outpost overlooking inland valleys.',
+  ),
+  'kuzucubelen-kalesi': MekanCevirisi(
+    ozet: 'A ruined ancient watchtower known locally as Taş Kale in Kuzucubelen, Mezitli.',
+    hikaye: 'Built on the edge of a raised rock slab near Kuzucubelen village, this rectangular watchtower (covering roughly 47 square metres) stands locally as Taş Kale, reflecting Cilicia\'s ancient rural defence system.',
+  ),
+  'kiz-kalesi-mersin': MekanCevirisi(
+    ozet: 'Mersin\'s iconic sea castle built on an islet about 600 m off the Erdemli shore.',
+    hikaye: 'Set on a small island facing the ancient harbour of Korykos, the Maiden\'s Castle (Kızkalesi) is the best-known landmark of the Mersin coastline and forms part of the UNESCO Tentative List site of Korykos.',
+  ),
+  'korikos-kara-kalesi': MekanCevirisi(
+    ozet: 'The onshore fortress and ruins of ancient Korykos, on the UNESCO World Heritage Tentative List.',
+    hikaye: 'A major ancient port city of Cilicia added to the UNESCO Tentative List in 2014, Korykos pairs its mainland fortress (Land Castle), city walls and necropolis with the famous sea castle offshore.',
+  ),
+  'kanlidivane': MekanCevirisi(
+    ozet: 'Ancient Kanytelis, famed for its early basilicas and reliefs built around a giant natural sinkhole.',
+    hikaye: 'Founded around the 3rd century BC and renamed Neapolis in the 4th century AD, Kanlıdivane (Kanytelis) wraps around a deep limestone sinkhole. Thought to have been an upland extension of Elaiussa Sebaste, it preserves basilicas, rock reliefs, cisterns and monumental tombs.',
+  ),
+  'elaiussa-sebaste': MekanCevirisi(
+    ozet: 'A sprawling ancient Roman port city in Ayaş preserving a theatre, agora, baths and necropolis.',
+    hikaye: 'Taking its name from the Greek word for olive (\'elaion\'), Elaiussa Sebaste flourished as a wealthy Cilician port city. Excavations reveal a Roman theatre, agora, bath complex, Byzantine basilica and extensive necropolis.',
+  ),
+  'akkale-erdemli': MekanCevirisi(
+    ozet: 'Coastal Roman-era ruins in Kumkuyu preserving a multi-storey palace complex, cistern and bath.',
+    hikaye: 'Overlooking the sea near Kumkuyu in Erdemli, Akkale preserves a late Roman complex featuring a multi-storey residence, cruciform cistern, bathhouse and olive-oil workshop.',
+  ),
+  'lamas-su-kemeri': MekanCevirisi(
+    ozet: 'A 15-km ancient Roman aqueduct extended in Byzantine times to supply water along the Erdemli coast.',
+    hikaye: 'Largely built under the Roman Empire and extended in the Byzantine period, the Lamas Aqueduct stretches roughly 15 kilometres, demonstrating the water-engineering scale of ancient Cilician cities.',
+  ),
+  'dagli-kalesi': MekanCevirisi(
+    ozet: 'An ancient hilltop castle located south of Dağlı village in the Erdemli uplands.',
+    hikaye: 'Located south of Dağlı village about 17 km from Erdemli, this early fortification preserves ancient stone masonry atop steep defensive slopes.',
+  ),
+  'yeniyurt-kalesi': MekanCevirisi(
+    ozet: 'Ruins of an ancient fortification near Yeniyurt village in rural Erdemli.',
+    hikaye: 'Named after the neighbouring village because its ancient name is unknown, Yeniyurt Castle formed part of the defensive network in the rugged hinterland of Erdemli.',
+  ),
+  'hisarin-kale': MekanCevirisi(
+    ozet: 'Ruins of Hisarin (Hisar) Castle in the rural hills of Erdemli.',
+    hikaye: 'Also referred to as Hisar Kale, these ruined fortifications survive as one of the historic hilltop strongholds in the Erdemli countryside.',
+  ),
+  'okuzlu-antik-kenti': MekanCevirisi(
+    ozet: 'A rural ancient settlement in Erdemli named after its bull-head (bucranium) column reliefs.',
+    hikaye: 'Its original ancient name lost, Öküzlü takes its modern name from the carved bull-head (bucranium) reliefs on its column capitals, several examples of which are exhibited in the Mersin Museum.',
+  ),
+  'catioren': MekanCevirisi(
+    ozet: 'An ancient site in the Olba Territorium hinterland north of Ayaş with temple, tower and tomb ruins.',
+    hikaye: 'Located roughly 8 km north of Ayaş, Çatıören lies in the archaeological region known as the Olba Territorium and preserves temple, tower and funerary structures.',
+  ),
+  'emirzeli': MekanCevirisi(
+    ozet: 'The ancient settlement ruins of Emirzeli (İmirzeli) in the Erdemli hinterland.',
+    hikaye: 'Also known as İmirzeli, the ruins preserve remnants of a Hellenistic, Roman and Byzantine rural settlement in the hills of Rough Cilicia.',
+  ),
+  'yanikhan': MekanCevirisi(
+    ozet: 'Ruins of an ancient rural settlement located in the Erdemli countryside.',
+    hikaye: 'Yanıkhan survives as an ancient stone settlement in the hills of Erdemli, reflecting the dense rural habitation of Cilicia in antiquity.',
+  ),
+  'gomec-kulesi': MekanCevirisi(
+    ozet: 'A surviving Roman-period stone watchtower in rural Erdemli.',
+    hikaye: 'Representative of the tower tradition in Rough Cilicia, Gömeç Tower preserves Roman-era cut-stone masonry standing in the Erdemli uplands.',
+  ),
+  'sarayin-kulesi': MekanCevirisi(
+    ozet: 'A Hellenistic-period stone watchtower in the Erdemli district.',
+    hikaye: 'Dating to the Hellenistic era, Sarayın Tower belongs to the fortified watchtower network characteristic of ancient Rough Cilicia.',
+  ),
+  'kabacam-oren-yeri': MekanCevirisi(
+    ozet: 'A late Roman settlement ruin in the Erdemli hills north of Yemişkumu.',
+    hikaye: 'Also called Kabaşam, the site lies inland north of the coastal D.400 highway near Yemişkumu and preserves remains of a late Roman rural settlement.',
+  ),
+  'tapureli-antik-kenti': MekanCevirisi(
+    ozet: 'An extensive ancient city ruin near Tapureli village in Erdemli whose original name remains unknown.',
+    hikaye: 'Named after the neighbouring village, Tapureli preserves substantial ancient ruins in the Erdemli highlands. Later scholarship determined that the name \'Bemisos\' once proposed by explorer J. T. Bent stemmed from a misreading.',
+  ),
+  'ucayakli-villa-rustika': MekanCevirisi(
+    ozet: 'Ruins of Üçayaklı, a Roman–Byzantine rural estate (villa rustica) in Erdemli.',
+    hikaye: 'Located near Küstüllü in Erdemli, Üçayaklı preserves the stone remains of a villa rustica—a rural estate residence typical of Roman and Byzantine Cilicia.',
+  ),
+  'veyselli-kaya-kabartmalari': MekanCevirisi(
+    ozet: 'Ancient rock-cut reliefs reached by a short trail between Veyselli and Yeniyurt villages in Erdemli.',
+    hikaye: 'Set off-road roughly 27 km from Erdemli between the villages of Veyselli and Yeniyurt, these carved rock reliefs are approached via an approximately 2 km footpath.',
+  ),
+  'guzeloluk-camii': MekanCevirisi(
+    ozet: 'A rare surviving 19th-century Ottoman rural mosque in the highland village of Güzeloluk, Erdemli.',
+    hikaye: 'Standing in the highland village of Güzeloluk, this 19th-century mosque is one of the few surviving Ottoman-period mosques in rural Erdemli.',
+  ),
+  'pasa-turbesi': MekanCevirisi(
+    ozet: 'A historic mausoleum near Ayaş regarded as one of the earliest Turkish monuments in Mersin.',
+    hikaye: 'Standing just north of the coastal D.400 highway near Ayaş, Paşa Türbesi is recognized as one of the oldest surviving Turkish architectural monuments in Mersin Province.',
+  ),
+  'demircioren-erdemli': MekanCevirisi(
+    ozet: 'Ruins of a Hellenistic to early Byzantine settlement in the hills north of Kızkalesi.',
+    hikaye: 'Located inland north of Kızkalesi in Rough Cilicia, Demirciören preserves structural remains dating from the Hellenistic period through early Byzantine times.',
+  ),
+  'cennet-cehennem-obruklari': MekanCevirisi(
+    ozet: 'Two dramatic limestone sinkholes near Narlıkuyu, the larger housing a 5th-century chapel inside its mouth.',
+    hikaye: 'Located 25 km from Silifke and 2 km from Narlıkuyu, the Heaven and Hell (Cennet ve Cehennem) sinkholes combine dramatic karst geology with ancient heritage, including a ruined Temple of Zeus and an early Byzantine church built at the cavern entrance.',
+    ucret: 'Foreign visitors €12; Müzekart accepted for Turkish citizens. (muze.gov.tr, December 2026)',
+  ),
+  'astim-magarasi': MekanCevirisi(
+    ozet: 'A 200-metre natural dripstone cave near Cennet and Cehennem sinkholes known for its humid microclimate.',
+    hikaye: 'Situated near Narlıkuyu in Silifke, Astım (Dilek) Cave spans roughly 200 metres of illuminated limestone galleries rich in stalactites and stalagmites.',
+  ),
+  'narlikuyu-mozaik-muzesi': MekanCevirisi(
+    ozet: 'A small museum in Narlıkuyu preserving the 4th-century Roman bath mosaic of the Three Graces.',
+    hikaye: 'Located on the Narlıkuyu waterfront in Silifke, the museum protects the celebrated floor mosaic depicting the Three Graces (Aglaia, Euphrosyne and Thalia) from a 4th-century Roman bathhouse.',
+  ),
+  'adamkayalar': MekanCevirisi(
+    ozet: 'Dramatic Roman-period human figure reliefs carved into the sheer walls of Şeytan Deresi canyon.',
+    hikaye: 'Near Hüseyinler village in Silifke, Adamkayalar features life-size high reliefs carved directly into a cliff wall overlooking the gorge, commemorating local figures from the Roman period.',
+  ),
+  'uzuncaburc-diocaesarea': MekanCevirisi(
+    ozet: 'Ancient Diocaesarea, celebrated for its Temple of Zeus Olbios, theatre, colonnaded street and tall tower.',
+    hikaye: 'High in the hills north of Silifke, Uzuncaburç (ancient Diocaesarea) grew from the sanctuary of the Olbian priestly kingdom into a thriving Roman city. Its surviving Temple of Zeus Olbios, Temple of Tyche, theatre and eponymous five-storey tower make it one of Cilicia\'s finest sites.',
+  ),
+  'olba-antik-kenti': MekanCevirisi(
+    ozet: 'The historic seat of the ancient Olbian priestly kingdom at Ura near Silifke.',
+    hikaye: 'A few kilometres east of Uzuncaburç at modern Ura, ancient Olba preserves a Roman aqueduct, theatre, fountain complex and rock-cut tombs from a once-influential Cilician city.',
+  ),
+  'aya-tekla-yeralti-kilisesi': MekanCevirisi(
+    ozet: 'One of Christianity\'s earliest pilgrimage sites, centred on the rock-cut cave church of St. Thecla.',
+    hikaye: 'Known locally as Meryemlik near Silifke, the site grew around the cave traditionally believed to have sheltered St. Thecla, becoming a major early Christian pilgrimage sanctuary complete with cisterns and basilica remains.',
+  ),
+  'silifke-kalesi': MekanCevirisi(
+    ozet: 'A commanding moated hilltop fortress towering 185 metres above Silifke and the Göksu Valley.',
+    hikaye: 'Crowning the rocky hill west of central Silifke, the fortress encloses a large plateau defended by a deep rock-cut moat and towers. It guarded the strategic crossing of the Göksu (Calycadnus) Valley across successive empires.',
+  ),
+  'silifke-muzesi': MekanCevirisi(
+    ozet: 'Silifke\'s archaeology and ethnography museum housing artefacts dating back to 2700 BC.',
+    hikaye: 'Presenting thousands of artefacts from ancient Rough Cilicia alongside regional ethnography, the Silifke Museum documents local history stretching back nearly five millennia.',
+  ),
+  'silifke-ataturk-evi': MekanCevirisi(
+    ozet: 'The historic house museum where Atatürk stayed during his first visit to Silifke in January 1925.',
+    hikaye: 'Converted into a memorial and ethnography museum, this house preserves the rooms and personal items used by Mustafa Kemal Atatürk when he spent the night in Silifke on 27 January 1925.',
+    ucret: 'Free (muze.gov.tr).',
+  ),
+  'tasucu-ataturk-evi': MekanCevirisi(
+    ozet: 'A museum house in Taşucu built as a replica of Atatürk\'s birthplace in Thessaloniki.',
+    hikaye: 'Opened on 12 May 2005 in Taşucu, Silifke, this museum reproduces the layout and proportions of Mustafa Kemal Atatürk\'s childhood home in Thessaloniki.',
+  ),
+  'arslan-eyce-amphora-muzesi': MekanCevirisi(
+    ozet: 'A private maritime museum in Taşucu displaying hundreds of ancient Mediterranean amphorae.',
+    hikaye: 'Located on the main street of Taşucu in Silifke, this private collection showcases ancient clay amphorae tracing centuries of Mediterranean seafaring and trade.',
+  ),
+  'taskopru-silifke': MekanCevirisi(
+    ozet: 'A historic stone bridge spanning the Göksu River through the heart of Silifke.',
+    hikaye: 'Connecting the two banks of the Göksu River in central Silifke, Taşköprü was originally constructed with seven arches and survives today with five arches after later restorations.',
+  ),
+  'jupiter-tapinagi-silifke': MekanCevirisi(
+    ozet: 'Remains of the monumental Roman Temple of Jupiter (Zeus) in central Silifke.',
+    hikaye: 'Standing in the middle of modern Silifke (ancient Seleucia ad Calycadnum), this peripteral Roman temple preserves its podium and towering Corinthian columns.',
+  ),
+  'tekir-ambari': MekanCevirisi(
+    ozet: 'A colossal rock-cut Byzantine cistern at the foot of Silifke Castle.',
+    hikaye: 'Also called Tekfur Ambarı, this monumental cistern carved into the rock below Silifke Castle measures 46 m long, 23 m wide and 14 m deep, reinforced with neatly dressed masonry walls.',
+  ),
+  'cambazli-kilisesi': MekanCevirisi(
+    ozet: 'A remarkably preserved 5th-century early Byzantine basilica in Cambazlı village, Silifke.',
+    hikaye: 'Located in Cambazlı village in the hills above Silifke, this three-aisled basilica preserves its interior colonnades and apse walls, standing as one of the region\'s best-preserved 5th-century churches.',
+  ),
+  'hasanaliler-kilisesi': MekanCevirisi(
+    ozet: 'Ruins of the early Byzantine church known locally as Çanlı Kilise in Hasanaliler, Silifke.',
+    hikaye: 'Located roughly 4 km north of Narlıkuyu in Hasanaliler, these surviving walls are known locally as Çanlı Kilise and represent the early Christian architecture of Rough Cilicia.',
+  ),
+  'imbriogion': MekanCevirisi(
+    ozet: 'Ancient Imbriogon near Demircili, famed for its striking two-storey Roman temple tombs.',
+    hikaye: 'Situated beside Demircili village in Silifke, ancient Imbriogon is celebrated for its remarkably intact two-storey Roman mausoleums standing amid the rural landscape.',
+  ),
+  'isikkale': MekanCevirisi(
+    ozet: 'A Roman-to-Byzantine rural ancient settlement in Karadedeli, Silifke.',
+    hikaye: 'Located near Karadedeli village in Rough Cilicia, Işıkkale preserves continuous occupation remains including houses, cisterns, workshops and a church from the Roman and Byzantine eras.',
+  ),
+  'karakabakli': MekanCevirisi(
+    ozet: 'Ruins of an unnamed Roman-era rural village near Karakabaklı in Silifke.',
+    hikaye: 'Although its ancient name is unknown, Karakabaklı preserves fine Roman-period stone houses, vaulted arches and paved streets in the hills above Silifke.',
+  ),
+  'mezgitkale': MekanCevirisi(
+    ozet: 'A monumental four-columned Roman mausoleum known locally as the Fearless King\'s Tomb.',
+    hikaye: 'Standing in the rural hills near Öztürkmenli in Silifke, Mezgitkale is a tetrastyle Roman mausoleum framed by four front columns and celebrated as one of Rough Cilicia\'s finest funerary monuments.',
+  ),
+  'meydankale': MekanCevirisi(
+    ozet: 'Ruins of Meydankale (Sivrikale), a hilltop ancient fortress in rural Silifke.',
+    hikaye: 'Also referred to as Sivrikale, Meydankale crowns a rocky elevation in the Silifke countryside as part of Cilicia\'s historic inland fortification system.',
+  ),
+  'mancinik-kalesi': MekanCevirisi(
+    ozet: 'A ruined Hellenistic castle perched in the rural hills of Silifke.',
+    hikaye: 'Dating back to the Hellenistic period, Mancınık Castle stands on rugged ground in the Silifke hinterland, illustrating the dense ancient defensive network of Rough Cilicia.',
+  ),
+  'hancerkale': MekanCevirisi(
+    ozet: 'An ancient watchtower locally called a castle in Ovacık village, Silifke.',
+    hikaye: 'Situated south of the mosque in Ovacık village, Hançerkale is known locally as a castle but functioned in antiquity as a rural stone watchtower.',
+  ),
+  'sinekkale': MekanCevirisi(
+    ozet: 'A well-preserved Roman–Byzantine rural estate (villa rustica) in Silifke.',
+    hikaye: 'Sinekkale preserves the stone architecture of a large Roman–Byzantine villa rustica, reflecting agricultural wealth and rural architecture in Rough Cilicia.',
+  ),
+  'tokmar-kalesi': MekanCevirisi(
+    ozet: 'A medieval coastal fortress perched on a sheer cliff overlooking the Mediterranean near Akdere.',
+    hikaye: 'Reached off the Silifke–Aydıncık coastal highway, Tokmar Castle crowns a rocky headland shielded by steep cliffs on its southern side, commanding sweeping views over the sea.',
+  ),
+  'akkum-kulesi': MekanCevirisi(
+    ozet: 'A Hellenistic-period stone watchtower near Narlıkuyu in Silifke.',
+    hikaye: 'Part of the coastal defensive system of Rough Cilicia, Akkum Tower survives from the Hellenistic era with carefully fitted masonry blocks.',
+  ),
+  'boyan-kulesi': MekanCevirisi(
+    ozet: 'A surviving Hellenistic watchtower in the Narlıkuyu area of Silifke.',
+    hikaye: 'Dating to the Hellenistic period, Boyan Tower formed part of the network of watchtowers guarding the approaches between the Narlıkuyu shore and the Olbian hills.',
+  ),
+  'korasion': MekanCevirisi(
+    ozet: 'Ruins of the ancient Roman and Byzantine port town of Korasion at Susanoğlu.',
+    hikaye: 'Situated along the Mediterranean shore at Susanoğlu in Silifke, ancient Korasion preserves fortifications, cisterns and church remains from Roman and Byzantine times.',
+  ),
+  'haci-pasa-saat-kulesi': MekanCevirisi(
+    ozet: 'The historic Hacı Paşa Clock Tower in the coastal town of Taşucu, Silifke.',
+    hikaye: 'Standing in Taşucu, Silifke, Hacı Paşa Clock Tower is a recognized local heritage landmark of the coastal district.',
+  ),
+  'friedrich-barbarossa-aniti': MekanCevirisi(
+    ozet: 'A stone memorial marking the Silifke crossing where Emperor Frederick Barbarossa drowned in 1190.',
+    hikaye: 'Set near the Göksu River (historic Saleph) in Silifke, this monument commemorates Holy Roman Emperor Frederick I Barbarossa, who drowned here during the Third Crusade in June 1190.',
+  ),
+  'kibris-sehitligi-silifke': MekanCevirisi(
+    ozet: 'A memorial cemetery and forest in Silifke dedicated to the fallen of the 1974 Cyprus operation.',
+    hikaye: 'Situated west of the D.715 road linking Silifke to Gülnar, this memorial forest and monument honour the soldiers who lost their lives during the 1974 Cyprus Peace Operation.',
+  ),
+  'goksu-deltasi': MekanCevirisi(
+    ozet: 'A Ramsar-protected wetland and the second-largest delta on Türkiye\'s Mediterranean coast.',
+    hikaye: 'Formed where the Göksu River meets the Mediterranean at Silifke, the delta is Türkiye\'s second-largest Mediterranean delta after Çukurova and has been protected as a Ramsar wetland since 1994.',
+  ),
+  'alahan-manastiri': MekanCevirisi(
+    ozet: 'A 5th-century stone monastery overlooking the Göksu Valley near Mut, on the UNESCO Tentative List.',
+    hikaye: 'Perched on a high mountain terrace above the Göksu Valley in Mut, Alahan Monastery is celebrated for its masterly stone reliefs, basilica remains and dramatic setting, ranking among Anatolia\'s finest early Christian monuments.',
+  ),
+  'mut-kalesi': MekanCevirisi(
+    ozet: 'A historic cut-stone castle in central Mut shaped prominently during the Karamanid era.',
+    hikaye: 'Standing in the heart of Mut, the castle features dressed-stone foundations and fortified walls whose most prominent historical chapter belongs to the Karamanid Beylik.',
+  ),
+  'laal-pasa-camii': MekanCevirisi(
+    ozet: 'A 15th-century Karamanid mosque in Mut commissioned under Sultan Ibrahim Bey II by Laal Paşa.',
+    hikaye: 'One of Mut\'s principal historic mosques, Laal Paşa Mosque was built during the Karamanid period on the orders of Ibrahim Bey II and bears the name of his trusted statesman and tutor Laal Paşa.',
+  ),
+  'tashan-mut': MekanCevirisi(
+    ozet: 'An 18th-century Ottoman inn south of Mut Castle, today lively as a local women\'s market.',
+    hikaye: 'Built between 1723 and 1725 by Ottoman governor Hacı Sunullah Paşa just south of Mut Castle, Taşhan has been restored and now serves as a vibrant local market.',
+  ),
+  'yerkopru-selalesi-mut': MekanCevirisi(
+    ozet: 'A protected natural monument waterfall cascading from a natural travertine bridge in Mut.',
+    hikaye: 'Designated a Natural Monument in 2011, Yerköprü Waterfall lies deep in the Göksu Valley of Mut, where turquoise waters tumble over a natural rock bridge framed by steep canyon walls.',
+  ),
+  'kravga-koprusu': MekanCevirisi(
+    ozet: 'A historic stone bridge near Kravga (Gravga) in rural Mut.',
+    hikaye: 'Also known as Gravga Bridge, this historic masonry crossing survives in the rural valley landscape of Mut.',
+  ),
+  'kilise-tepe-hoyugu': MekanCevirisi(
+    ozet: 'A key Bronze Age to Byzantine archaeological mound near Kışla village in the Göksu Valley.',
+    hikaye: 'Rising about 20 km southeast of Mut near Kışla village, Kilise Tepe Mound has yielded vital archaeological evidence on the Bronze Age, Iron Age and Byzantine history of the Göksu corridor.',
+  ),
+  'balabolu': MekanCevirisi(
+    ozet: 'The hilltop ruins of Balabolu (ancient Adrassus) west of Yalnızcabağ in Mut.',
+    hikaye: 'Set about 5 km west of Yalnızcabağ village off the Mut–Ermenek road, Balabolu preserves the ruins of ancient Adrassus, including rock-cut tombs and church remains.',
+  ),
+  'claudiopolis': MekanCevirisi(
+    ozet: 'Ancient Claudiopolis (Ninica), the Roman colony underlying modern Mut in the Göksu Valley.',
+    hikaye: 'Founded as a colony of Roman Emperor Claudius, Claudiopolis (also called Ninica) stood alongside Seleucia as one of the leading cities watered by the Calycadnus (Göksu) River.',
+  ),
+  'dalisandos': MekanCevirisi(
+    ozet: 'Ancient Dalisandos in Isauria, located near Yeşilyurt village north of Mut.',
+    hikaye: 'Known from classical sources as an Isaurian settlement, Dalisandos is placed near the village of Yeşilyurt (formerly Sınabiç), about 6 km north of modern Mut.',
+  ),
+  'meydancik-kalesi': MekanCevirisi(
+    ozet: 'An ancient hilltop stronghold in Gülnar known in Hittite records as Kirshu.',
+    hikaye: 'Known originally by its Hittite name Kirshu and later as Beydili Kale in Ottoman times, Meydancık Castle preserves important Luwian, Hittite and Persian-era archaeological remains in Gülnar.',
+  ),
+  'aynaligol-gilindire-magarasi': MekanCevirisi(
+    ozet: 'A spectacular 555-metre coastal cave near Aydıncık containing a crystal-clear Ice Age subterranean lake.',
+    hikaye: 'Discovered by chance by a shepherd 7.5 km southeast of Aydıncık, Gilindire (Mirror Lake) Cave stretches 555 metres to a depth of –46 metres, culminating in an atmospheric underground lake framed by stalactites and stalagmites.',
+  ),
+  'kelenderis': MekanCevirisi(
+    ozet: 'The ancient Cilician port city of Kelenderis along the waterfront of modern Aydıncık.',
+    hikaye: 'An influential ancient harbour of Rough Cilicia located in modern Aydıncık, Kelenderis has been under systematic excavation since 1987, uncovering Roman and Byzantine urban remains.',
+  ),
+  'dortayak-aydincik': MekanCevirisi(
+    ozet: 'A pyramid-roofed Roman mausoleum rising on four sturdy stone piers near Aydıncık.',
+    hikaye: 'Recorded in 1812 by British naval captain Francis Beaufort during his survey of the coast, Dörtayak is a Roman-period monumental tomb or cenotaph named after its four thick supporting piers.',
+  ),
+  'aydincik-tabiat-parki': MekanCevirisi(
+    ozet: 'A coastal pine-forested nature park in Aydıncık, also known as İncekum Nature Park.',
+    hikaye: 'Known locally as İncekum Nature Park, Aydıncık Nature Park protects coastal pine woodland and quiet Mediterranean coves.',
+  ),
+  'softa-kalesi': MekanCevirisi(
+    ozet: 'A dramatic coastal fortress perched above ancient Sycae in Bozyazı.',
+    hikaye: 'Rising steeply above the Mediterranean near Tekmen in Bozyazı, Softa Castle overlooks the site of ancient Sycae and guarded coastal shipping and roads.',
+  ),
+  'yelbiz-kalesi': MekanCevirisi(
+    ozet: 'A hilltop fortress ruin perched at 600 metres amid forested slopes northeast of Bozyazı.',
+    hikaye: 'Accessed via a wooded road heading west from Tekedüzü village, Yelbiz Castle occupies a 600-metre ridge overlooking Bozyazı and the surrounding coastal valleys.',
+  ),
+  'mamure-kalesi': MekanCevirisi(
+    ozet: 'One of Türkiye\'s best-preserved medieval coastal castles, stretching along the Anamur seafront.',
+    hikaye: 'Standing right beside the Mediterranean near Bozdoğan in Anamur, Mamure Castle ranks among the largest and best-preserved medieval fortifications in Türkiye, complete with outer walls, moat and an inner mosque.',
+  ),
+  'anemurium': MekanCevirisi(
+    ozet: 'An expansive Roman and early Byzantine port city at Türkiye\'s southernmost tip near Anamur.',
+    hikaye: 'Sprawling along the sea at Cape Anamur, ancient Anemurium preserves city walls, baths, an odeon, early churches, mosaics and a vast necropolis of over 350 vaulted tombs.',
+  ),
+  'anamur-muzesi': MekanCevirisi(
+    ozet: 'Anamur\'s archaeology and ethnography museum housing finds from Anemurium and western Cilicia.',
+    hikaye: 'Established in Anamur, the museum holds archaeological artefacts from Anemurium and neighbouring sites alongside regional ethnographic exhibits.',
+    kapaliNedeni: 'Listed as temporarily closed on Google Maps and turkiyemuseums.com (30 December 2026).',
+  ),
+  'anamur-deniz-feneri': MekanCevirisi(
+    ozet: 'A coastal lighthouse marking Cape Anamur, the southernmost point of the Anatolian peninsula.',
+    hikaye: 'Standing on the dramatic headland near ancient Anemurium, Anamur Lighthouse guides Mediterranean vessels from the southernmost tip of Anatolia.',
+  ),
+  'alakopru': MekanCevirisi(
+    ozet: 'A surviving historic stone bridge spanning the Dragon River in Anamur.',
+    hikaye: 'Built during the Karamanid era and still standing across the Dragon Stream near Akine in Anamur, Alaköprü is a landmark medieval masonry bridge.',
+  ),
+  'cukurpinar-magarasi': MekanCevirisi(
+    ozet: 'One of Türkiye\'s deepest cave systems, located at 1,880 metres on the Taşeli Plateau north of Anamur.',
+    hikaye: 'Discovered in 1990 on Çukurpınar Plateau about 46 km north of Anamur, this high-altitude karst cave ranks among Türkiye\'s longest and deepest known caves.',
+  ),
+  'peynirlikonu-magarasi': MekanCevirisi(
+    ozet: 'Türkiye\'s deepest known cave (EGMA Sinkhole), plunging 1,429 metres on the Taşeli Plateau.',
+    hikaye: 'Located within Sugözü in Anamur, Peynirlikönü (EGMA) Sinkhole reaches a depth of 1,429 metres through fractured limestone, making it the deepest cave documented in Türkiye.',
+  ),
+  'aziz-pavlus-su-kuyusu': MekanCevirisi(
+    ozet: 'A historic courtyard well in old Tarsus traditionally attributed to the Apostle St. Paul.',
+    hikaye: 'Set in the courtyard of a restored house in the historic Kızılmurat quarter of Tarsus, the well is traditionally associated with the home of St. Paul of Tarsus and is open to visitors as an archaeological site.',
+  ),
+  'alaeddin-camii-silifke': MekanCevirisi(
+    ozet: 'A historic Silifke mosque dating back to the reign of Seljuk Sultan Alâeddin Keykubat I.',
+    hikaye: 'Also known as the Central Mosque, Alâeddin Mosque stands in Pazarkaşı Mahallesi in Silifke and traces its origins to the 13th-century reign of Anatolian Seljuk Sultan Alâeddin Keykubat I.',
+  ),
+  'afrodisias-tisan': MekanCevirisi(
+    ozet: 'An ancient Cilician port city near Cape Tisan known for its surviving Byzantine floor mosaics.',
+    hikaye: 'Lying near Cape Tisan in Yeşilovacık, Silifke, Aphrodisias of Cilicia (distinct from Aphrodisias in Caria) preserves ancient harbour walls, church ruins and colourful Byzantine floor mosaics.',
+  ),
 };

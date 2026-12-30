@@ -25,6 +25,20 @@ const Map<String, (String, String)?> muzekartYerleri = {
   'zeugma-mozaik-muzesi': null,
   'arkeoloji-muzesi': null, // Gaziantep
   'mersin-arkeoloji-muzesi': null,
+  'tarsus-muzesi': null,
+  'aziz-pavlus-kilisesi-tarsus': null,
+  'aziz-pavlus-su-kuyusu': null,
+  'kanlidivane': null,
+  'elaiussa-sebaste': null,
+  'kiz-kalesi-mersin': null,
+  'cennet-cehennem-obruklari': null,
+  'astim-magarasi': null,
+  'narlikuyu-mozaik-muzesi': null,
+  'uzuncaburc-diocaesarea': null,
+  'silifke-muzesi': null,
+  'alahan-manastiri': null,
+  'mamure-kalesi': null,
+  'anemurium': null,
   'osm-w103339340': null, // Eski Şark Eserleri (Arkeoloji Müzeleri)
   // Millî Saraylar
   'topkapi-sarayi': (

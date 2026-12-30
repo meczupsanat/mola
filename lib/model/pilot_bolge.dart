@@ -18,6 +18,7 @@ class PilotBolge {
     this.tanitim,
     this.tanitimEn,
     required this.merkez,
+    this.kapsamMerkezi,
     this.kapsamMetre = 30000,
     this.yakinlik = 15,
   });
@@ -43,6 +44,9 @@ class PilotBolge {
   /// Uzaktan göz atarken haritanın açıldığı nokta.
   final LatLng merkez;
 
+  /// Kapsam çemberinin merkezi; boşsa [merkez] kullanılır.
+  final LatLng? kapsamMerkezi;
+
   /// Uzaktan göz atarken gösterilecek yerlerin merkeze en uzak mesafesi.
   /// Şehrin tamamını kapsayacak kadar geniş tutulur; bir sınır çizgisi
   /// değildir ve haritaya çizilmez.
@@ -52,7 +56,8 @@ class PilotBolge {
   final double yakinlik;
 
   /// Nokta bu şehrin kapsamında mı.
-  bool iceriyorMu(LatLng p) => metreArasi(merkez, p) <= kapsamMetre;
+  bool iceriyorMu(LatLng p) =>
+      metreArasi(kapsamMerkezi ?? merkez, p) <= kapsamMetre;
 }
 
 /// Verilen konumu kapsayan ilk şehir; hiçbiri kapsamıyorsa boş.

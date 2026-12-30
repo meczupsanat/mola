@@ -48,6 +48,7 @@ geçerlidir.
 - [Karar] 8–10: girer.
 - [Karar] 6–7: elle bakılır, benzerleriyle kıyaslanır, uygunsa girer.
 - [Öneri] 0–5: girmez.
+- [Karar, 30 Aralık 2026] Köklü olup sonradan zincirleşen yerel markaların (ör. Mersin'de Memoş Tantuni) şubeleri alınmaz; yalnızca kurucu / ilk merkez yeri Kültür Kriteri ve proje sahibi onayıyla alınabilir.
 
 ## Öneri olarak kalanlar
 

@@ -18,10 +18,10 @@ class CevrimdisiDurum {
 
 /// Şehirlerin haritasını internetsiz kullanmak için telefona indirir.
 ///
-/// İki parça indirilir: şehrin tamamı uzaktan bakış için (yakınlık 8–12),
-/// MOLA yerlerinin çevresi sokak ve 3B bina ayrıntısıyla (13'ten, karo
-/// sınırına sığan en yüksek seviyeye, en çok 16). Yerlerin
-/// hikâyeleri zaten uygulamanın içindedir; internet olmadan da açılır.
+/// İki parça indirilir: şehrin tamamı uzaktan bakış için (8–12; geniş illerde
+/// 8–10/11), MOLA yerlerinin çevresi hemen sonraki seviyeden başlayarak sokak
+/// ve 3B bina ayrıntısıyla (karo sınırına sığan en yüksek seviyeye, en çok 16).
+/// Yerlerin hikâyeleri zaten uygulamanın içindedir; internet olmadan da açılır.
 abstract class CevrimdisiHarita {
   Future<CevrimdisiDurum> durum(String sehirId);
 
@@ -146,21 +146,42 @@ int cevrimdisiAyrintiSiniri(List<LatLng> yerler) {
   return 13;
 }
 
-/// İki parçanın birlikte karo sayısı ([ust] ayrıntı sınırıyla).
-int cevrimdisiKaroToplami(List<LatLng> yerler, int ust) {
+(double, double, double, double) _cerceveKutusu(List<LatLng> yerler) {
   final c = [
     for (final p
         in (cevrimdisiCercevesi(yerler)['coordinates'] as List).first as List)
       p as List,
   ];
-  final kutu = (
+  return (
     c.map((p) => (p[1] as num).toDouble()).reduce(math.min),
     c.map((p) => (p[0] as num).toDouble()).reduce(math.min),
     c.map((p) => (p[1] as num).toDouble()).reduce(math.max),
     c.map((p) => (p[0] as num).toDouble()).reduce(math.max),
   );
-  return karoSayisi([kutu], 8, 12) +
-      karoSayisi(_daireKutulari(yerler), 13, ust);
+}
+
+/// Uzaktan bakış parçasının en yüksek yakınlığı (12'den 10'a). Geniş
+/// illerde boş deniz ve dağ karolarını 12'de indirmek yerine genel
+/// çerçeve 11 veya 10'da bırakılır; yer çevreleri hemen sonraki seviyeden
+/// devam eder.
+int cevrimdisiGenelSiniri(List<LatLng> yerler) {
+  if (yerler.isEmpty) return 12;
+  final kutu = _cerceveKutusu(yerler);
+  final daireler = _daireKutulari(yerler);
+  for (var genelUst = 12; genelUst > 10; genelUst--) {
+    final toplam =
+        karoSayisi([kutu], 8, genelUst) +
+        karoSayisi(daireler, genelUst + 1, 13);
+    if (toplam <= cevrimdisiKaroSiniri) return genelUst;
+  }
+  return 10;
+}
+
+/// İki parçanın birlikte karo sayısı ([ust] ayrıntı sınırıyla).
+int cevrimdisiKaroToplami(List<LatLng> yerler, int ust) {
+  final genelUst = cevrimdisiGenelSiniri(yerler);
+  return karoSayisi([_cerceveKutusu(yerler)], 8, genelUst) +
+      karoSayisi(_daireKutulari(yerler), genelUst + 1, ust);
 }
 
 List<(double, double, double, double)> _daireKutulari(List<LatLng> yerler) => [
@@ -259,10 +280,11 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
           acceptExpired: true,
           networkRestriction: mb.NetworkRestriction.NONE,
         );
+        final genelUst = cevrimdisiGenelSiniri(yerler);
         await parca(
           depo.loadTileRegion(
             _genel(sehirId),
-            secenek(cevrimdisiCercevesi(yerler), 8, 12),
+            secenek(cevrimdisiCercevesi(yerler), 8, genelUst),
             (p) => akis.add(
               0.1 +
                   0.2 *
@@ -276,7 +298,7 @@ class MapboxCevrimdisiHarita implements CevrimdisiHarita {
             _ayrinti(sehirId),
             secenek(
               cevrimdisiAlani(yerler),
-              13,
+              genelUst + 1,
               cevrimdisiAyrintiSiniri(yerler),
             ),
             (p) => akis.add(

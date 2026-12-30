@@ -4,6 +4,7 @@ import '../model/mekan.dart';
 import 'mekanlar/gaziantep.dart';
 import 'mekanlar/istanbul_hatti.dart';
 import 'mekanlar/mersin.dart';
+import 'mekanlar/mersin_il.dart';
 import 'mekanlar/osm.dart';
 import 'mekanlar/tarihi_yarimada.dart';
 import 'mekanlar/yemek.dart';
@@ -12,6 +13,7 @@ import 'ornek_mekanlar.dart';
 export 'mekanlar/gaziantep.dart';
 export 'mekanlar/istanbul_hatti.dart';
 export 'mekanlar/mersin.dart';
+export 'mekanlar/mersin_il.dart';
 export 'mekanlar/osm.dart' show osmMekanlari;
 export 'mekanlar/tarihi_yarimada.dart';
 
@@ -25,6 +27,7 @@ final List<Mekan> pilotMekanlar = [
   ...gaziantepEkleri,
   ...tarihiYarimadaMekanlari,
   ...mersinMekanlari,
+  ...mersinIlMekanlari,
   ...istanbulHattiMekanlari,
   // OpenStreetMap'ten toplu çekilip ölçülerden geçenler (18 Aralık 2026).
   ...osmMekanlari,

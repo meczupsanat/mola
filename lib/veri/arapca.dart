@@ -1879,6 +1879,276 @@ const Map<String, String> arapcaOzetler = {
   'Room 101 of the Pera Palace Hotel, where Atatürk stayed, turned into a museum.': 'الغرفة 101 في فندق بيرا بالاس التي أقام فيها أتاتورك، وقد حُوّلت إلى متحف.',
   'A museum of kitchen culture and everyday objects, from water taps to cookware.':
       'متحف لثقافة المطبخ وأدوات الحياة اليومية، من الصنابير إلى أواني الطبخ.',
+  'Dondurmacı ve cezeryeci': 'محل مثلجات وجزرية',
+  'Belediye gastronomi konağı': 'قصر فن الطهو البلدي',
+  'Tantunici': 'مطعم طنطوني',
+  'Humusçu': 'مطعم حمص',
+  'A long-standing Mersin shop on Silifke Street making cezerye, kerebiç and ice cream since 1960.':
+      'محل عريق في مرسين بشارع سيليفكه يصنع الجزرية والكربيچ والمثلجات منذ عام 1960.',
+  'A Michelin Bib Gourmand regional culinary house run by Mersin Metropolitan Municipality in a restored stone mansion.':
+      'قصر حجري مرمم تديره بلدية مرسين الكبرى ويقدم المطبخ المحلي، حائز جائزة بيب غورماند من ميشلان.',
+  'A municipal social-facility restaurant on the Yenişehir seafront run by Mersin Metropolitan Municipality.':
+      'مطعم منشأة اجتماعية بلدية على ساحل يني شهير تديره بلدية مرسين الكبرى.',
+  'A municipal social-facility café along the Kültür Parkı seafront operated by Mersin Metropolitan Municipality.':
+      'مقهى منشأة اجتماعية بلدية على ساحل متنزه الثقافة تديره بلدية مرسين الكبرى.',
+  'The central Akdeniz shop of a long-standing Mersin tantuni house founded in 1964 on Büyük Hamam Street.':
+      'المحل المركزي في أكدينيز لمطعم طنطوني عريق في مرسين تأسس عام 1964 في شارع الحمام الكبير.',
+  'The 1886 terminus of the Adana–Mersin railway; the current station building dates from 1955.':
+      'المحطة النهائية لخط سكة حديد أضنة–مرسين التي افتُتحت عام 1886؛ ويعود مبناها الحالي إلى عام 1955.',
+  'Established in 1829–1830, Mersin\'s oldest known square and first trading ground.':
+      'أقدم ساحة معروفة وأول سوق تجارية في مرسين، تأسست بين عامي 1829 و1830.',
+  'An early-20th-century former Metropolitan Municipality building being converted into the City Museum.':
+      'مبنى البلدية الكبرى السابق من مطلع القرن العشرين، ويجري تحويله إلى متحف المدينة.',
+  'A 19th-century mansion on Uray Street being restored as the Mersin Culinary Culture House.':
+      'قصر من القرن التاسع عشر في شارع أوراي، يجري ترميمه ليصبح بيت ثقافة مطبخ مرسين.',
+  'An Ottoman mosque built in 1870 beside the 1865 fountain of Sultan Abdülaziz.':
+      'مسجد عثماني بُني عام 1870 بجانب السبيل الذي أنشأه السلطان عبد العزيز عام 1865.',
+  'A monument in Atatürk Park honouring the sailors and aviators lost in the 1941 Refah tragedy.':
+      'نصب تذكاري في متنزه أتاتورك تكريمًا للبحارة والطيارين الذين قضوا في مأساة السفينة رفاه عام 1941.',
+  'A broad coastal city park along the Mersin seafront with walking paths and green spaces.':
+      'متنزه ساحلي واسع على امتداد واجهة مرسين البحرية يضم ممرات مشي ومساحات خضراء.',
+  'A coastal nature park in Davultepe, Mezitli, also known as 100. Yıl (Gümüşkum) Nature Park.':
+      'متنزه طبيعي ساحلي في دافول تيبيه بميزيتلي، يُعرف أيضًا باسم متنزه 100 عام (غوموشكوم).',
+  'Ruins of a historic castle located in the Tece area of Mezitli.':
+      'أطلال قلعة تاريخية تقع في منطقة تيجي بمقاطعة ميزيتلي.',
+  'A municipal social-facility café in Kültür Park operated by Mersin Metropolitan Municipality\'s Denizkızı company.':
+      'مقهى منشأة اجتماعية بلدية في متنزه الثقافة تديره شركة دينيزكيزي التابعة لبلدية مرسين الكبرى.',
+  'A municipal social-facility café near the Mersin Archaeology and Naval Museums.':
+      'مقهى منشأة اجتماعية بلدية قرب متحفي الآثار والبحرية في مرسين.',
+  'A municipal social-facility café in Kültür Mahallesi, Akdeniz, run by Mersin Metropolitan Municipality.':
+      'مقهى منشأة اجتماعية بلدية في حي كولتور بأكدينيز تديره بلدية مرسين الكبرى.',
+  'A multi-layered archaeological mound in Tarsus spanning from the Neolithic to the Islamic period.':
+      'تل أثري متعدد الطبقات في طرسوس يمتد تاريخه من العصر الحجري الحديث حتى العصور الإسلامية.',
+  'The sole surviving gate of Tarsus\'s historic city walls, named after Queen Cleopatra VII.':
+      'البوابة الوحيدة الباقية من أسوار طرسوس التاريخية، وسُمّيت نسبةً إلى الملكة كليوباترا السابعة.',
+  'A historic basilica in Tarsus preserved as a memorial museum to St. Paul, on the UNESCO Tentative List.':
+      'كنيسة تاريخية في طرسوس محفوظة كمتحف تذكاري للقديس بولس، ومدرجة على القائمة المؤقتة لليونسكو.',
+  'A revered shrine and mosque complex in Tarsus traditionally believed to hold the tomb of the Prophet Daniel.':
+      'مقام ومسجد في طرسوس يُعتقد تقليديًا أنه يضم قبر النبي دانيال عليه السلام.',
+  'A historic 1579 congregational mosque built by the Ramadanids in the heart of Tarsus.':
+      'مسجد جامع تاريخي يعود لعام 1579 شيّده بنو رمضان في قلب مدينة طرسوس.',
+  'A 1557 stone courtyard madrasa from the Ramadanid period near Tarsus Grand Mosque.':
+      'مدرسة تاريخية ذات فناء حجري تعود لعام 1557 من عصر بني رمضان قرب الجامع الكبير بطرسوس.',
+  'A 1579 covered bazaar next to Tarsus Grand Mosque, today housing local crafts and regional goods.':
+      'سوق مغطى يعود لعام 1579 بجوار الجامع الكبير بطرسوس يضم اليوم حرفًا يدوية ومنتجات محلية.',
+  'Tarsus\'s oldest mosque, converted in 1415 from a 12th-century Gothic church.':
+      'أقدم مسجد في طرسوس، حُوّل عام 1415 من كنيسة قوطية تعود للقرن الثاني عشر.',
+  'A historic bathhouse in central Tarsus linked by folklore to the Anatolian legend of Shahmaran.':
+      'حمام تاريخي في وسط طرسوس يرتبط في التراث الشعبي بأسطورة شاهمران الأناضولية.',
+  'An excavated basalt-paved ancient Roman street in the centre of Tarsus.':
+      'طريق روماني أثري مرصوف بالبازلت كُشف عنه في وسط مدينة طرسوس.',
+  'A monumental Roman temple ruin in Tarsus, among the largest surviving temple podiums in Anatolia.':
+      'أطلال معبد روماني ضخم في طرسوس، يُعد من أكبر بقايا المعابد الرومانية في الأناضول.',
+  'A historic stone bridge commissioned in the 6th century by Byzantine Emperor Justinian I.':
+      'جسر حجري تاريخي أمر ببنائه الإمبراطور البيزنطي جستنيان الأول في القرن السادس الميلادي.',
+  'A late-19th-century stone clock tower standing beside the northeast corner of Tarsus Grand Mosque.':
+      'برج ساعة حجري من أواخر القرن التاسع عشر يقع عند الزاوية الشمالية الشرقية للجامع الكبير بطرسوس.',
+  'A historic school founded in 1888 in Tarsus with a preserved late-19th-century campus.':
+      'مؤسسة تعليمية عريقة تأسست عام 1888 في طرسوس وتتميز بحرمها التاريخي المحفوظ.',
+  'A historic Ottoman-era mosque in Tarsus\'s Kızılmurat quarter endowed by Miralay Ahmet Bey.':
+      'مسجد تاريخي من العصر العثماني في حي قزل مراد بطرسوس أوقفه ميرالاي أحمد بك.',
+  'Tarsus\'s archaeology and ethnography museum showcasing finds from Gözlükule and surrounding Cilicia.':
+      'متحف طرسوس للآثار والإثنوغرافيا ويضم مكتشفات من تل غوزلوكولي ومحيط قيليقية.',
+  'An open-air memorial park in Tarsus preserving the historic Gallipoli minelayer Nusret.':
+      'متنزه ثقافي مفتوح في طرسوس يعرض سفينة زراعة الألغام التاريخية نصرت من معركة جناق قلعة.',
+  'A scenic 4–5 m waterfall on the Berdan (Kydnos) River surrounded by ancient rock-cut tombs.':
+      'شلال طبيعي على نهر بردان (كيدنوس) بارتفاع 4–5 أمتار تحيط به مقابر صخرية أثرية.',
+  'A pilgrimage cave northwest of Tarsus revered by both Muslims and Christians as the Cave of the Seven Sleepers.':
+      'كهف ديني شمال غرب طرسوس يُقدَّس لدى المسلمين والمسيحيين بوصفه كهف أصحاب الكهف.',
+  'A natural dripstone cave about 10 km northwest of Tarsus formed along marble and limestone strata.':
+      'كهف طبيعي يقع على بُعد نحو 10 كم شمال غرب طرسوس ويتميز بتكويناته الكلسية من الصواعد والهوابط.',
+  'A dramatic medieval cliffside castle overlooking the strategic Cilician Gates (Gülek Pass).':
+      'قلعة من العصور الوسطى تطل على ممر غولك (البوابات القيليقية) الاستراتيجي في جبال طوروس.',
+  'Early-19th-century stone fortifications built by Ibrahim Pasha to defend the Cilician Gates.':
+      'تحصينات حجرية من القرن التاسع عشر بناها إبراهيم باشا لتأمين ممر غولك الجبلي.',
+  'Ruins of a historic rural castle in Çavuşlu, Tarsus.':
+      'أطلال قلعة تاريخية ريفية في تشافوشلو بمقاطعة طرسوس.',
+  'Preserved 19th- and early-20th-century historic Tarsus houses with projecting wooden bays and courtyards.':
+      'منازل طرسوس التاريخية المحفوظة من القرنين التاسع عشر والعشرين بنوافذها الخشبية البارزة وأفنيتها.',
+  'A historic Tarsus eatery serving traditional warm hummus across three generations since 1950.':
+      'مطعم عريق في طرسوس يقدم الحمص الساخن التقليدي عبر ثلاثة أجيال منذ عام 1950.',
+  'A municipal social-facility café in Tarsus operated by Mersin Metropolitan Municipality\'s Denizkızı company.':
+      'مقهى منشأة اجتماعية بلدية في طرسوس تديره شركة دينيزكيزي التابعة لبلدية مرسين الكبرى.',
+  'A hilltop medieval castle overlooking the southern slopes near Gözne plateau in Toroslar.':
+      'قلعة من العصور الوسطى تطل على المنحدرات الجنوبية قرب هضبة غوزنه في طوروسلار.',
+  'One of the largest mountain castles around Mersin, perched on rocky heights in Toroslar.':
+      'من أكبر قلاع الجبال حول مرسين، تتربع فوق مرتفعات صخرية في منطقة تشاندير بطوروسلار.',
+  'A historic watch-and-defence castle about 20 km north of central Mersin.':
+      'قلعة مراقبة ودفاع تاريخية تقع على بُعد نحو 20 كم شمال وسط مرسين.',
+  'A medieval watch castle situated in the Çamlıyayla highlands of the Taurus Mountains.':
+      'قلعة مراقبة من العصور الوسطى تقع في مرتفعات تشاملي يايلا بجبال طوروس.',
+  'The monumental castle of Lambron (Namrun) crowning a ridge above Çamlıyayla.':
+      'قلعة لامبرون (نامرون) المهيبة التي تتربع فوق مرتفع صخري في تشاملي يايلا.',
+  'A small historic watch castle crowning an 890-metre peak in the Taurus Mountains.':
+      'قلعة مراقبة تاريخية صغيرة تتربع على قمة بارتفاع 890 مترًا في جبال طوروس.',
+  'A historic rural castle in Cemilli, Mezitli, also known as Cemilli Castle.':
+      'قلعة تاريخية ريفية في جيميلي بميزيتلي، وتُعرف أيضًا باسم قلعة جيميلي.',
+  'A ruined ancient watchtower known locally as Taş Kale in Kuzucubelen, Mezitli.':
+      'برج مراقبة أثري في كوزوجوبيلين بميزيتلي يُعرف محليًا باسم القلعة الحجرية (تاش كالي).',
+  'Mersin\'s iconic sea castle built on an islet about 600 m off the Erdemli shore.':
+      'قلعة البحر الأيقونية في مرسين، مشيّدة على جزيرة صغيرة تبعد نحو 600 متر عن ساحل إردملي.',
+  'The onshore fortress and ruins of ancient Korykos, on the UNESCO World Heritage Tentative List.':
+      'القلعة البرية وأطلال مدينة كوريكوس الأثرية المدرجة على القائمة المؤقتة للتراث العالمي لليونسكو.',
+  'Ancient Kanytelis, famed for its early basilicas and reliefs built around a giant natural sinkhole.':
+      'مدينة كانيتيليس (قانلي ديفانه) الأثرية المبنية حول حفرة كارستية عملاقة وتضم بازيليكات ومنحوتات صخرية.',
+  'A sprawling ancient Roman port city in Ayaş preserving a theatre, agora, baths and necropolis.':
+      'مدينة ميناء رومانية أثرية واسعة في أياش تضم مسرحًا وأغورا وحمامات ومقابر.',
+  'Coastal Roman-era ruins in Kumkuyu preserving a multi-storey palace complex, cistern and bath.':
+      'أطلال ساحلية من العصر الروماني في كومكويو تضم مجمعًا متعدد الطوابق وصهريجًا وحمامًا.',
+  'A 15-km ancient Roman aqueduct extended in Byzantine times to supply water along the Erdemli coast.':
+      'قناة مياه رومانية أثرية بطول نحو 15 كم استُكملت في العصر البيزنطي على ساحل إردملي.',
+  'An ancient hilltop castle located south of Dağlı village in the Erdemli uplands.':
+      'قلعة أثرية فوق مرتفع صخري جنوب قرية داغلي في مرتفعات إردملي.',
+  'Ruins of an ancient fortification near Yeniyurt village in rural Erdemli.':
+      'أطلال قلعة أثرية قرب قرية ييني يورت في ريف إردملي.',
+  'Ruins of Hisarin (Hisar) Castle in the rural hills of Erdemli.':
+      'أطلال قلعة حصارين (حصار) في التلال الريفية لمقاطعة إردملي.',
+  'A rural ancient settlement in Erdemli named after its bull-head (bucranium) column reliefs.':
+      'مستوطنة أثرية ريفية في إردملي سُمّيت نسبةً إلى نقوش رؤوس الثيران على تيجان أعمدتها.',
+  'An ancient site in the Olba Territorium hinterland north of Ayaş with temple, tower and tomb ruins.':
+      'موقع أثري في نطاق أولبا شمال أياش يضم بقايا معبد وبرج ومقابر.',
+  'The ancient settlement ruins of Emirzeli (İmirzeli) in the Erdemli hinterland.':
+      'أطلال مستوطنة إميرزيلي (إيميرزيلي) الأثرية في مرتفعات إردملي.',
+  'Ruins of an ancient rural settlement located in the Erdemli countryside.':
+      'أطلال مستوطنة أثرية ريفية في تلال مقاطعة إردملي.',
+  'A surviving Roman-period stone watchtower in rural Erdemli.':
+      'برج مراقبة حجري من العصر الروماني في ريف إردملي.',
+  'A Hellenistic-period stone watchtower in the Erdemli district.':
+      'برج مراقبة حجري يعود للعصر الهلنستي في مقاطعة إردملي.',
+  'A late Roman settlement ruin in the Erdemli hills north of Yemişkumu.':
+      'أطلال مستوطنة من العصر الروماني المتأخر في تلال إردملي شمال يميشكومو.',
+  'An extensive ancient city ruin near Tapureli village in Erdemli whose original name remains unknown.':
+      'أطلال مدينة أثرية واسعة قرب قرية تابوريلي في إردملي لا يزال اسمها الأصلي غير مؤكد.',
+  'Ruins of Üçayaklı, a Roman–Byzantine rural estate (villa rustica) in Erdemli.':
+      'أطلال أوتش أياكلي، وهي ضيعة ريفية رومانية بيزنطية في إردملي.',
+  'Ancient rock-cut reliefs reached by a short trail between Veyselli and Yeniyurt villages in Erdemli.':
+      'نقوش صخرية أثرية تقع بين قريتي فيسيلي وييني يورت في إردملي ويُوصل إليها عبر مسار مشي.',
+  'A rare surviving 19th-century Ottoman rural mosque in the highland village of Güzeloluk, Erdemli.':
+      'مسجد ريفي عثماني نادر من القرن التاسع عشر في قرية غوزيل أولوك المرتفعة بإردملي.',
+  'A historic mausoleum near Ayaş regarded as one of the earliest Turkish monuments in Mersin.':
+      'ضريح تاريخي قرب أياش يُعد من أقدم الآثار التركية الباقية في ولاية مرسين.',
+  'Ruins of a Hellenistic to early Byzantine settlement in the hills north of Kızkalesi.':
+      'أطلال مستوطنة من العصر الهلنستي إلى البيزنطي المبكر في التلال شمال قلعة البنت.',
+  'Two dramatic limestone sinkholes near Narlıkuyu, the larger housing a 5th-century chapel inside its mouth.':
+      'حفرتان كارستيتان هائلتان قرب نارليكويو تضم الكبرى منهما كنيسة من القرن الخامس عند مدخلها.',
+  'A 200-metre natural dripstone cave near Cennet and Cehennem sinkholes known for its humid microclimate.':
+      'كهف طبيعي بطول نحو 200 متر قرب حفرتي الجنة والنار يتميز بهوائه الرطب وتكويناته الكلسية.',
+  'A small museum in Narlıkuyu preserving the 4th-century Roman bath mosaic of the Three Graces.':
+      'متحف صغير في نارليكويو يحفظ فسيفساء الحوريات الثلاث من حمام روماني يعود للقرن الرابع.',
+  'Dramatic Roman-period human figure reliefs carved into the sheer walls of Şeytan Deresi canyon.':
+      'منحوتات صخرية بشرية لافتة من العصر الروماني محفورة على جدار وادي شيطان دريسي في سليفكه.',
+  'Ancient Diocaesarea, celebrated for its Temple of Zeus Olbios, theatre, colonnaded street and tall tower.':
+      'مدينة ديوكايساريا (أوزونجابورتش) الأثرية المشهورة بمعبد زيوس أولبيوس ومسرحها وبرجها الشاهق.',
+  'The historic seat of the ancient Olbian priestly kingdom at Ura near Silifke.':
+      'مركز مملكة أولبا الكهنوتية القديمة في منطقة أورا قرب سليفكه.',
+  'One of Christianity\'s earliest pilgrimage sites, centred on the rock-cut cave church of St. Thecla.':
+      'من أقدم مواقع الحج المسيحية في كنيسة القديسة تقلا المحفورة تحت الأرض في مريمليك قرب سليفكه.',
+  'A commanding moated hilltop fortress towering 185 metres above Silifke and the Göksu Valley.':
+      'قلعة حصينة محاطة بخندق ترتفع 185 مترًا فوق سليفكه ووادي غوكسو.',
+  'Silifke\'s archaeology and ethnography museum housing artefacts dating back to 2700 BC.':
+      'متحف سليفكه للآثار والإثنوغرافيا ويضم مقتنيات يعود أقدمها إلى 2700 قبل الميلاد.',
+  'The historic house museum where Atatürk stayed during his first visit to Silifke in January 1925.':
+      'بيت متحفي تاريخي أقام فيه أتاتورك خلال زيارته الأولى إلى سليفكه في يناير 1925.',
+  'A museum house in Taşucu built as a replica of Atatürk\'s birthplace in Thessaloniki.':
+      'بيت متحفي في تاش أوجو بُني نسخةً مطابقة لمنزل ولادة أتاتورك في سالونيك.',
+  'A private maritime museum in Taşucu displaying hundreds of ancient Mediterranean amphorae.':
+      'متحف خاص في تاش أوجو يعرض مئات الجرار الأثرية (الأمفورات) من تاريخ التجارة المتوسطية.',
+  'A historic stone bridge spanning the Göksu River through the heart of Silifke.':
+      'جسر حجري تاريخي يعبر نهر غوكسو في قلب مدينة سليفكه.',
+  'Remains of the monumental Roman Temple of Jupiter (Zeus) in central Silifke.':
+      'أطلال معبد جوبيتر (زيوس) الروماني الضخم في وسط مدينة سليفكه.',
+  'A colossal rock-cut Byzantine cistern at the foot of Silifke Castle.':
+      'صهريج بيزنطي ضخم منحوت في الصخر عند سفح قلعة سليفكه.',
+  'A remarkably preserved 5th-century early Byzantine basilica in Cambazlı village, Silifke.':
+      'بازيليكا بيزنطية مبكرة محفوظة بشكل لافت من القرن الخامس في قرية جامبازلي بسليفكه.',
+  'Ruins of the early Byzantine church known locally as Çanlı Kilise in Hasanaliler, Silifke.':
+      'أطلال كنيسة بيزنطية مبكرة تُعرف محليًا باسم تشانلي كليسي في حسن عليلر بسليفكه.',
+  'Ancient Imbriogon near Demircili, famed for its striking two-storey Roman temple tombs.':
+      'مدينة إمبريوغون الأثرية قرب ديميرجيلي بسليفكه، المشهورة بأضرحتها الرومانية ذات الطابقين.',
+  'A Roman-to-Byzantine rural ancient settlement in Karadedeli, Silifke.':
+      'مستوطنة ريفية أثرية شهدت استيطانًا مستمرًا من العصر الروماني إلى البيزنطي في قره ديديلي بسليفكه.',
+  'Ruins of an unnamed Roman-era rural village near Karakabaklı in Silifke.':
+      'أطلال قرية ريفية من العصر الروماني قرب قره قاباقلي في سليفكه.',
+  'A monumental four-columned Roman mausoleum known locally as the Fearless King\'s Tomb.':
+      'ضريح روماني ضخم ذو أربعة أعمدة يُعرف محليًا باسم قبر الملك الشجاع في سليفكه.',
+  'Ruins of Meydankale (Sivrikale), a hilltop ancient fortress in rural Silifke.':
+      'أطلال قلعة ميدان كالي (سيفري كالي) الأثرية في ريف سليفكه.',
+  'A ruined Hellenistic castle perched in the rural hills of Silifke.':
+      'أطلال قلعة من العصر الهلنستي تتربع في تلال ريف سليفكه.',
+  'An ancient watchtower locally called a castle in Ovacık village, Silifke.':
+      'برج مراقبة أثري يُعرف محليًا باسم القلعة في قرية أوفاجيك بسليفكه.',
+  'A well-preserved Roman–Byzantine rural estate (villa rustica) in Silifke.':
+      'أطلال ضيعة ريفية رومانية بيزنطية محفوظة في ريف سليفكه.',
+  'A medieval coastal fortress perched on a sheer cliff overlooking the Mediterranean near Akdere.':
+      'قلعة ساحلية من العصور الوسطى تتربع فوق جرف صخري مطل على البحر المتوسط قرب أكديري.',
+  'A Hellenistic-period stone watchtower near Narlıkuyu in Silifke.':
+      'برج مراقبة حجري يعود للعصر الهلنستي قرب نارليكويو في سليفكه.',
+  'A surviving Hellenistic watchtower in the Narlıkuyu area of Silifke.':
+      'برج مراقبة من العصر الهلنستي في منطقة نارليكويو بسليفكه.',
+  'Ruins of the ancient Roman and Byzantine port town of Korasion at Susanoğlu.':
+      'أطلال مدينة الميناء الرومانية والبيزنطية القديمة كوراسيون في سوسان أوغلو بسليفكه.',
+  'The historic Hacı Paşa Clock Tower in the coastal town of Taşucu, Silifke.':
+      'برج ساعة حاجي باشا التاريخي في بلدة تاش أوجو الساحلية بسليفكه.',
+  'A stone memorial marking the Silifke crossing where Emperor Frederick Barbarossa drowned in 1190.':
+      'نصب تذكاري يخلّد ذكرى غرق الإمبراطور فريدريك بربروسا في نهر غوكسو بسليفكه عام 1190.',
+  'A memorial cemetery and forest in Silifke dedicated to the fallen of the 1974 Cyprus operation.':
+      'غابة ومقبرة تذكارية في سليفكه تخليدًا لشهداء عملية قبرص عام 1974.',
+  'A Ramsar-protected wetland and the second-largest delta on Türkiye\'s Mediterranean coast.':
+      'دلتا محمية بموجب اتفاقية رامسار وثاني أكبر دلتا على الساحل المتوسطي التركي.',
+  'A 5th-century stone monastery overlooking the Göksu Valley near Mut, on the UNESCO Tentative List.':
+      'دير حجري من القرن الخامس يطل على وادي غوكسو قرب موت ومدرج على القائمة المؤقتة لليونسكو.',
+  'A historic cut-stone castle in central Mut shaped prominently during the Karamanid era.':
+      'قلعة حجرية تاريخية في وسط مدينة موت برز دورها في عهد إمارة قرمان.',
+  'A 15th-century Karamanid mosque in Mut commissioned under Sultan Ibrahim Bey II by Laal Paşa.':
+      'مسجد من القرن الخامس عشر في موت بُني في عهد إمارة قرمان بأمر من إبراهيم بك الثاني.',
+  'An 18th-century Ottoman inn south of Mut Castle, today lively as a local women\'s market.':
+      'خان عثماني من القرن الثامن عشر جنوب قلعة موت، يضم اليوم سوقًا نسائية محلية حيوية.',
+  'A protected natural monument waterfall cascading from a natural travertine bridge in Mut.':
+      'شلال ومعلم طبيعي محمي في موت تنهمر مياهه الفيروزية فوق جسر صخري طبيعي.',
+  'A historic stone bridge near Kravga (Gravga) in rural Mut.':
+      'جسر حجري تاريخي قرب كرافغا (غرافغا) في ريف موت.',
+  'A key Bronze Age to Byzantine archaeological mound near Kışla village in the Göksu Valley.':
+      'تل أثري مهم يمتد من العصر البرونزي إلى البيزنطي قرب قرية قشلة في وادي غوكسو.',
+  'The hilltop ruins of Balabolu (ancient Adrassus) west of Yalnızcabağ in Mut.':
+      'أطلال مدينة بالابولو (أدراسوس القديمة) غرب قرية يالنيزجاباغ في موت.',
+  'Ancient Claudiopolis (Ninica), the Roman colony underlying modern Mut in the Göksu Valley.':
+      'مدينة كلاوديوبوليس (نينيكا) القديمة، المستعمرة الرومانية التي تقوم عليها موت الحديثة.',
+  'Ancient Dalisandos in Isauria, located near Yeşilyurt village north of Mut.':
+      'مدينة داليساندوس الأثرية في إيساوريا قرب قرية يشيل يورت شمال موت.',
+  'An ancient hilltop stronghold in Gülnar known in Hittite records as Kirshu.':
+      'قلعة أثرية فوق مرتفع صخري في غولنار عُرفت في المصادر الحثية باسم كيرشو.',
+  'A spectacular 555-metre coastal cave near Aydıncık containing a crystal-clear Ice Age subterranean lake.':
+      'كهف ساحلي مذهل بطول 555 مترًا قرب أيدنجيك يضم بحيرة جوفية صافية تعود للعصر الجليدي.',
+  'The ancient Cilician port city of Kelenderis along the waterfront of modern Aydıncık.':
+      'مدينة الميناء القيليقية القديمة كيلينديريس على ساحل أيدنجيك الحديثة.',
+  'A pyramid-roofed Roman mausoleum rising on four sturdy stone piers near Aydıncık.':
+      'ضريح روماني ذو سقف هرمي يقوم على أربع دعائم حجرية ضخمة قرب أيدنجيك.',
+  'A coastal pine-forested nature park in Aydıncık, also known as İncekum Nature Park.':
+      'متنزه طبيعي ساحلي تكسوه غابات الصنوبر في أيدنجيك يُعرف أيضًا باسم إنجيكوم.',
+  'A dramatic coastal fortress perched above ancient Sycae in Bozyazı.':
+      'قلعة ساحلية شاهقة تطل على موقع سيكاي الأثري في بوزيازي.',
+  'A hilltop fortress ruin perched at 600 metres amid forested slopes northeast of Bozyazı.':
+      'أطلال قلعة تاريخية على ارتفاع 600 متر وسط التلال الحرجية شمال شرق بوزيازي.',
+  'One of Türkiye\'s best-preserved medieval coastal castles, stretching along the Anamur seafront.':
+      'من أفضل القلاع الساحلية المحفوظة في تركيا من العصور الوسطى على شاطئ أنامور.',
+  'An expansive Roman and early Byzantine port city at Türkiye\'s southernmost tip near Anamur.':
+      'مدينة ميناء رومانية وبيزنطية مبكرة واسعة عند أقصى نقطة جنوبية في تركيا قرب أنامور.',
+  'Anamur\'s archaeology and ethnography museum housing finds from Anemurium and western Cilicia.':
+      'متحف أنامور للآثار والإثنوغرافيا ويضم مكتشفات من أنيموريوم وغرب قيليقية.',
+  'A coastal lighthouse marking Cape Anamur, the southernmost point of the Anatolian peninsula.':
+      'منارة ساحلية تقع عند رأس أنامور، أقصى نقطة جنوبية في شبه جزيرة الأناضول.',
+  'A surviving historic stone bridge spanning the Dragon River in Anamur.':
+      'جسر حجري تاريخي لا يزال قائمًا فوق نهر دراغون في أكيني بأنامور.',
+  'One of Türkiye\'s deepest cave systems, located at 1,880 metres on the Taşeli Plateau north of Anamur.':
+      'أحد أعمق الكهوف في تركيا ويقع على ارتفاع 1880 مترًا في هضبة تاش إيلي شمال أنامور.',
+  'Türkiye\'s deepest known cave (EGMA Sinkhole), plunging 1,429 metres on the Taşeli Plateau.':
+      'أعمق كهف معروف في تركيا (هوة إيغما) ويصل عمقه إلى 1429 مترًا في هضبة تاش إيلي.',
+  'A historic courtyard well in old Tarsus traditionally attributed to the Apostle St. Paul.':
+      'بئر تاريخية في فناء منزل بطرسوس القديمة تُنسب تقليديًا إلى الرسول القديس بولس.',
+  'A historic Silifke mosque dating back to the reign of Seljuk Sultan Alâeddin Keykubat I.':
+      'مسجد تاريخي في سليفكه يعود بناؤه إلى عهد السلطان السلجوقي علاء الدين كيقباذ الأول.',
+  'An ancient Cilician port city near Cape Tisan known for its surviving Byzantine floor mosaics.':
+      'مدينة ميناء قيليقية أثرية قرب رأس تيسان بسليفكه تشتهر بفسيفسائها البيزنطية.',
 };
 
 /// OpenStreetMap'ten gelen yerlerin kısa hikâyesine eklenen cümle.

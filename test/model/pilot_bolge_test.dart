@@ -26,6 +26,21 @@ void main() {
     expect(istanbul.iceriyorMu(gaziantepMerkez), isFalse);
   });
 
+  test('Mersin şehri Tarsus\'tan Anamur\'a tüm ili kapsar ama Gaziantep\'le çakışmaz', () {
+    const icerde = {
+      'Tarsus': LatLng(36.9156, 34.8976),
+      'Kızkalesi': LatLng(36.4564, 34.1481),
+      'Silifke': LatLng(36.3767, 33.9156),
+      'Alahan': LatLng(36.7794, 33.3656),
+      'Anemurium': LatLng(36.0242, 32.8025),
+    };
+    icerde.forEach((ad, p) {
+      expect(mersin.iceriyorMu(p), isTrue, reason: ad);
+    });
+    expect(mersin.iceriyorMu(gaziantepMerkez), isFalse);
+    expect(mersin.iceriyorMu(const LatLng(37.1036, 36.6786)), isFalse);
+  });
+
   test('bolgeBul konumun şehrini verir', () {
     expect(bolgeBul(pilotBolgeler, gaziantepMerkez)?.id, 'gaziantep');
     expect(

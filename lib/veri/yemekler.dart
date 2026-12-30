@@ -120,6 +120,25 @@ const yemekKatalogu = <String, Yemek>{
     adEn: 'Boza',
     olabilir: {Alerjen.gluten},
   ),
+  'tantuni': Yemek(
+    id: 'tantuni',
+    ad: 'Tantuni',
+    adEn: 'Tantuni',
+    genelde: {Alerjen.et},
+    olabilir: _lavas,
+  ),
+  'cezerye': Yemek(
+    id: 'cezerye',
+    ad: 'Cezerye',
+    adEn: 'Cezerye',
+    genelde: {Alerjen.kuruyemis},
+  ),
+  'kerebic': Yemek(
+    id: 'kerebic',
+    ad: 'Kerebiç',
+    adEn: 'Kerebiç',
+    genelde: {Alerjen.gluten, Alerjen.kuruyemis},
+  ),
 };
 
 /// Yerlerin metinlerinde adı geçen yemekleri.
@@ -140,6 +159,9 @@ const mekanYemekleri = <String, List<String>>{
   'metanet-lokantasi': ['beyran'],
   'katmerci-zekeriya-usta': ['katmer'],
   'vefa-bozacisi': ['boza'],
+  'dondurmaci-halil': ['cezerye', 'kerebic'],
+  'memos-tantuni-mersin': ['tantuni'],
+  'kervan-humus-tarsus': ['humus'],
 };
 
 /// Menüsü sık değişen yerler: yemek yemek alerjen bilgisi verilemez.
@@ -147,6 +169,8 @@ const menusuDegisenler = {
   'havara-gogus-mutfagi',
   'mutfak-sanatlari-merkezi',
   'yesemek-gaziantep-mutfagi',
+  'gulnar-oteli-gastronomi-konagi',
+  'denizden-restoran-mersin',
 };
 
 const alerjenKaynagi =

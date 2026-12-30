@@ -10677,18 +10677,21 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w396129316',
-    ad: 'Eski Camii',
+    ad: 'Mersin Eski Camii',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(36.7983796, 34.6302171),
-    ozet: 'Cami.',
-    hikaye: 'Cami. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
+    adres: 'Cami Şerif Mah., Uray Caddesi, Akdeniz, Mersin',
+    ozet:
+        'Sultan Abdülaziz\'in 1865\'teki çeşmesinin yanına 1870\'te yaptırdığı Osmanlı camisi.',
+    hikaye:
+        'Osmanlı döneminde Mersin kıyı kesimi Bezmialem Valide Sultan Vakfı\'na aitti. Padişah Abdülaziz 1865\'te o dönemde deniz kıyısında olan bu noktaya bir çeşme, beş yıl sonra (1870) yanına camiyi yaptırdı. Tek minareli, dikdörtgen planlı ve kubbe yerine ahşap çatılı küçük bir yapıdır; güneybatı köşesindeki çeşmesiyle birlikte 1901, 1943 ve 2008\'de onarıldı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org); Vikiveri (wikidata.org)',
     puan: KulturPuani(
-      derinlik: 0,
+      derinlik: 3,
       resmiTaninirlik: 1,
-      yerelKimlik: 0,
-      hikayeGucu: 1,
-      ozgunluk: 0,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
     ),
   ),
   Mekan(

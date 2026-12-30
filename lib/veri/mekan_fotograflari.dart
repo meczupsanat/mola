@@ -8,6 +8,18 @@
 import '../model/mekan_fotografi.dart';
 
 const Map<String, MekanFotografi> gomuluFotograflar = {
+  'adamkayalar': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Adamkayalar1.jpg',
+    dosya: 'Adamkayalar1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY 3.0',
+  ),
+  'afrodisias-tisan': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Tisan_mosaic.jpg',
+    dosya: 'Tisan_mosaic.jpg',
+    yazar: 'Celal Kundak',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'aga-camii-gaziantep': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gaziantep_A%C4%9Fa_Camii_2273.jpg/960px-Gaziantep_A%C4%9Fa_Camii_2273.jpg',
     dosya: 'Gaziantep Ağa Camii 2273.jpg',
@@ -19,6 +31,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Church of Aghios Stephanos in Yeşilköy 01.jpg',
     yazar: 'Alessandro57',
     lisans: 'CC BY-SA 4.0',
+  ),
+  'alahan-manastiri': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Alahan_Monastery%2C_Mersin_Province.jpg/960px-Alahan_Monastery%2C_Mersin_Province.jpg',
+    dosya: 'Alahan Monastery, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
   ),
   'alauddevle-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Gaziantep_-_panoramio_-_HALUK_COMERTEL_%283%29.jpg/960px-Gaziantep_-_panoramio_-_HALUK_COMERTEL_%283%29.jpg',
@@ -38,6 +56,18 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'anamur-deniz-feneri': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Anemurium_Citadel_Cape_Anamur_5350b.jpg/960px-Anemurium_Citadel_Cape_Anamur_5350b.jpg',
+    dosya: 'Anemurium Citadel Cape Anamur 5350b.jpg',
+    yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'anemurium': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Turkey%2C_Anamur_-_Anemurion_01.jpg/960px-Turkey%2C_Anamur_-_Anemurion_01.jpg',
+    dosya: 'Turkey, Anamur - Anemurion 01.jpg',
+    yazar: 'Островский Александр, Киев',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'arkeoloji-muzeleri': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Istanbularcheology.jpg/960px-Istanbularcheology.jpg',
     dosya: 'Istanbularcheology.jpg',
@@ -49,6 +79,18 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Gaziantep Museum Stele Gözlühöyük.jpg',
     yazar: 'Ingeborg Simon',
     lisans: 'CC BY-SA 3.0',
+  ),
+  'arslan-eyce-amphora-muzesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Arslan_Eyce_%C3%96zel_Amphora_M%C3%BCzesi.jpg/960px-Arslan_Eyce_%C3%96zel_Amphora_M%C3%BCzesi.jpg',
+    dosya: 'Arslan Eyce Özel Amphora Müzesi.jpg',
+    yazar: 'Cobija',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'astim-magarasi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ast%C4%B1m_Ma%C4%9Faras%C4%B1_Foto%C4%9Fraf%C4%B1.jpg/960px-Ast%C4%B1m_Ma%C4%9Faras%C4%B1_Foto%C4%9Fraf%C4%B1.jpg',
+    dosya: 'Astım Mağarası Fotoğrafı.jpg',
+    yazar: 'Wayway21',
+    lisans: 'CC BY-SA 4.0',
   ),
   'ataturk-ani-muzesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Gaziantep_Atat%C3%BCrk_M%C3%BCzesi_2878.jpg/960px-Gaziantep_Atat%C3%BCrk_M%C3%BCzesi_2878.jpg',
@@ -62,11 +104,29 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Lenka Janochová',
     lisans: 'CC BY-SA 3.0',
   ),
+  'aya-tekla-yeralti-kilisesi': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Ayatekla.jpg',
+    dosya: 'Ayatekla.jpg',
+    yazar: 'Bocachete',
+    lisans: 'Public domain',
+  ),
   'ayasofya': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/960px-Hagia_Sophia_Mars_2013.jpg',
     dosya: 'Hagia Sophia Mars 2013.jpg',
     yazar: 'Arild Vågen',
     lisans: 'CC BY-SA 3.0',
+  ),
+  'aydincik-tabiat-parki': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Aydincik_Incekum.jpg/960px-Aydincik_Incekum.jpg',
+    dosya: 'Aydincik Incekum.jpg',
+    yazar: 'Gukkumavuk',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'aynaligol-gilindire-magarasi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/31.Gilindire_Cave_Ayd%C4%B1nc%C4%B1k.jpg/960px-31.Gilindire_Cave_Ayd%C4%B1nc%C4%B1k.jpg',
+    dosya: '31.Gilindire Cave Aydıncık.jpg',
+    yazar: 'MehmetNasuh1949',
+    lisans: 'CC BY-SA 4.0',
   ),
   'aziz-bedros-kilisesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Aziz_Bedros_Ermeni_kilisesi-Gaziantep_-_panoramio.jpg/960px-Aziz_Bedros_Ermeni_kilisesi-Gaziantep_-_panoramio.jpg',
@@ -74,16 +134,46 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'HALUK COMERTEL',
     lisans: 'CC BY 3.0',
   ),
+  'aziz-pavlus-kilisesi-tarsus': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Tarsus_Ecclesia_Sancti_Pauli_Apostoli.jpg/960px-Tarsus_Ecclesia_Sancti_Pauli_Apostoli.jpg',
+    dosya: 'Tarsus Ecclesia Sancti Pauli Apostoli.jpg',
+    yazar: 'Nedim Ardoğa (cropped by Rabanus Flavus)',
+    lisans: 'GFDL',
+  ),
+  'aziz-pavlus-su-kuyusu': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/St_Paul_well%2C_Tarsus.jpg/960px-St_Paul_well%2C_Tarsus.jpg',
+    dosya: 'St Paul well, Tarsus.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'bac-koprusu': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Ba%C3%A7_Bridge.jpg',
+    dosya: 'Baç Bridge.jpg',
+    yazar: 'Levent Coşkun',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'bakircilar-carsisi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/A_jam-packed_bazaar_in_Gaziantep_T%C3%BCrkiye.jpg/960px-A_jam-packed_bazaar_in_Gaziantep_T%C3%BCrkiye.jpg',
     dosya: 'A jam-packed bazaar in Gaziantep Türkiye.jpg',
     yazar: 'Qrdaaa',
     lisans: 'CC BY-SA 4.0',
   ),
+  'balino-panayia-balat': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Istanbul_Balat_Balino_Rum_Kilisesi_2015_9745.jpg/960px-Istanbul_Balat_Balino_Rum_Kilisesi_2015_9745.jpg',
+    dosya: 'Istanbul Balat Balino Rum Kilisesi 2015 9745.jpg',
+    yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'bayazhan-kent-muzesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Bayazhan_Gaziantep_City_Museum_7212.jpg/960px-Bayazhan_Gaziantep_City_Museum_7212.jpg',
     dosya: 'Bayazhan Gaziantep City Museum 7212.jpg',
     yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'belenkeslik-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Belenke%C5%9Flik_Castle.jpg/960px-Belenke%C5%9Flik_Castle.jpg',
+    dosya: 'Belenkeşlik Castle.jpg',
+    yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 4.0',
   ),
   'beyazit-camii': MekanFotografi(
@@ -96,6 +186,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Cistern_of_Philoxenos.JPG/960px-Cistern_of_Philoxenos.JPG',
     dosya: 'Cistern of Philoxenos.JPG',
     yazar: 'Bollweevil',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'boyan-kulesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Turm_Boyan02.jpg/960px-Turm_Boyan02.jpg',
+    dosya: 'Turm Boyan02.jpg',
+    yazar: 'Ingeborg Simon',
     lisans: 'CC BY-SA 3.0',
   ),
   'bozdogan-kemeri': MekanFotografi(
@@ -129,11 +225,77 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'OrkutMuratYilmaz',
     lisans: 'CC BY-SA 4.0',
   ),
+  'cambazli-kilisesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/CambazliKirche3.jpg/960px-CambazliKirche3.jpg',
+    dosya: 'CambazliKirche3.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY 3.0',
+  ),
+  'candir-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/%C3%87and%C4%B1r_castle%2C_Mersin_Province%2C_Turkey.jpg/960px-%C3%87and%C4%B1r_castle%2C_Mersin_Province%2C_Turkey.jpg',
+    dosya: 'Çandır castle, Mersin Province, Turkey.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'catioren': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Cati%C3%B6ren1.jpg/960px-Cati%C3%B6ren1.jpg',
+    dosya: 'Catiören1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'cennet-cehennem-obruklari': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/b/b7/023_Cennetobrugu.07.2006_resize.JPG',
+    dosya: '023 Cennetobrugu.07.2006 resize.JPG',
+    yazar: 'Gothika',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'dagli-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Da%C4%9Fl%C4%B1_Castle%2C_Mersin_Province.jpg/960px-Da%C4%9Fl%C4%B1_Castle%2C_Mersin_Province.jpg',
+    dosya: 'Dağlı Castle, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'danyal-makami': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Ruins_in_the_basement_of_Danyal%27s_mosque.jpg/960px-Ruins_in_the_basement_of_Danyal%27s_mosque.jpg',
+    dosya: 'Ruins in the basement of Danyal\'s mosque.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'donuktas': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Donukta%C5%9F_gate.jpg/960px-Donukta%C5%9F_gate.jpg',
+    dosya: 'Donuktaş gate.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'dortayak-aydincik': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/D%C3%B6rtayak.jpg/960px-D%C3%B6rtayak.jpg',
+    dosya: 'Dörtayak.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'edirnekapi-mihrimah-sultan-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Istanbul_-_Mesquita_de_Mihrimah.JPG/960px-Istanbul_-_Mesquita_de_Mihrimah.JPG',
     dosya: 'Istanbul - Mesquita de Mihrimah.JPG',
     yazar: 'Josep Renalias',
     lisans: 'CC BY-SA 3.0',
+  ),
+  'elaiussa-sebaste': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Elaiussa_Sebaste%2C_Cilicia%2C_Turkey_%2839344774672%29.jpg/960px-Elaiussa_Sebaste%2C_Cilicia%2C_Turkey_%2839344774672%29.jpg',
+    dosya: 'Elaiussa Sebaste, Cilicia, Turkey (39344774672).jpg',
+    yazar: 'Carole Raddato from FRANKFURT, Germany',
+    lisans: 'CC BY-SA 2.0',
+  ),
+  'emirzeli': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Emirzeli%2C_Church%2C_Mersin_Province%2C_Turkey.JPG/960px-Emirzeli%2C_Church%2C_Mersin_Province%2C_Turkey.JPG',
+    dosya: 'Emirzeli, Church, Mersin Province, Turkey.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'evciler-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Evciler_Kalesi_2026-10-25_17.54.19_1792949094.jpeg/960px-Evciler_Kalesi_2026-10-25_17.54.19_1792949094.jpeg',
+    dosya: 'Evciler Kalesi 2026-10-25 17.54.19 1792949094.jpeg',
+    yazar: 'Seyfettin33',
+    lisans: 'CC BY-SA 4.0',
   ),
   'fatih-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Fatih_Cami_on_a_beautiful_spring_day.jpg/960px-Fatih_Cami_on_a_beautiful_spring_day.jpg',
@@ -153,6 +315,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Stambouliote',
     lisans: 'CC BY-SA 3.0',
   ),
+  'friedrich-barbarossa-aniti': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Gedenkstein_Barbarossa_G%C3%B6ksu01.jpg/960px-Gedenkstein_Barbarossa_G%C3%B6ksu01.jpg',
+    dosya: 'Gedenkstein Barbarossa Göksu01.jpg',
+    yazar: 'Ingeborg Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'gaziantep-gari': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gaziantep_Gar%C4%B1.jpg/960px-Gaziantep_Gar%C4%B1.jpg',
     dosya: 'Gaziantep Garı.jpg',
@@ -165,10 +333,46 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'goksu-deltasi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/KilG%C3%B6ksu07.jpg/960px-KilG%C3%B6ksu07.jpg',
+    dosya: 'KilGöksu07.jpg',
+    yazar: 'Ziegler175',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'gomec-kulesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/G%C3%B6mec1.jpg/960px-G%C3%B6mec1.jpg',
+    dosya: 'Gömec1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'gozne-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/G%C3%B6zne_Castle_%28east%29.JPG/960px-G%C3%B6zne_Castle_%28east%29.JPG',
+    dosya: 'Gözne Castle (east).JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'gulek-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/G%C3%BClek_Castle_gate.jpg/960px-G%C3%BClek_Castle_gate.jpg',
+    dosya: 'Gülek Castle gate.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'gumuskum-tabiat-parki': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%BCm%C3%BC%C5%9Fkum.jpg/960px-G%C3%BCm%C3%BC%C5%9Fkum.jpg',
+    dosya: 'Gümüşkum.jpg',
+    yazar: 'Özdenozdemir',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'guven-han': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Gaziantep_G%C3%BCven_I%C5%9F_Han%C4%B1_in_2025_9523.jpg/960px-Gaziantep_G%C3%BCven_I%C5%9F_Han%C4%B1_in_2025_9523.jpg',
     dosya: 'Gaziantep Güven Iş Hanı in 2025 9523.jpg',
     yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'guzeloluk-camii': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/G%C3%BCzeloluk_Mosque_mihrab.JPG/960px-G%C3%BCzeloluk_Mosque_mihrab.JPG',
+    dosya: 'Güzeloluk Mosque mihrab.JPG',
+    yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 4.0',
   ),
   'haci-nasir-camii': MekanFotografi(
@@ -176,6 +380,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Gaziantep Haci Nasir Camii in 2019 4666.jpg',
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
+  ),
+  'haci-pasa-saat-kulesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hac%C4%B1_Pa%C5%9Fa_Saat_Kulesi.JPG/960px-Hac%C4%B1_Pa%C5%9Fa_Saat_Kulesi.JPG',
+    dosya: 'Hacı Paşa Saat Kulesi.JPG',
+    yazar: 'Cobija',
+    lisans: 'CC BY-SA 3.0',
   ),
   'haci-veli-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Gaziantep_Hac%C4%B1_Veli_Camii_6807.jpg/960px-Gaziantep_Hac%C4%B1_Veli_Camii_6807.jpg',
@@ -189,17 +399,35 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'hancerkale': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Han%C3%A7erkale.JPG/960px-Han%C3%A7erkale.JPG',
+    dosya: 'Hançerkale.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'handan-bey-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Gaziantep_Handabey_Cami_sept_2019_4493.jpg/960px-Gaziantep_Handabey_Cami_sept_2019_4493.jpg',
     dosya: 'Gaziantep Handabey Cami sept 2019 4493.jpg',
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'hasanaliler-kilisesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Hasanaliler1.jpg/960px-Hasanaliler1.jpg',
+    dosya: 'Hasanaliler1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'haydarpasa-gari': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Haydarpasa_train_station.jpg/960px-Haydarpasa_train_station.jpg',
     dosya: 'Haydarpasa train station.jpg',
     yazar: 'Starliner',
     lisans: 'CC BY-SA 3.0',
+  ),
+  'hisarin-kale': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hisar%C4%B1n_Castle.jpg/960px-Hisar%C4%B1n_Castle.jpg',
+    dosya: 'Hisarın Castle.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
   ),
   'hisvahan': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Gaziantep_1250478.jpg/960px-Gaziantep_1250478.jpg',
@@ -213,17 +441,65 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'ibrahim-pasa-tabyalari': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Casemate_of_%C4%B0brahim_Pasha%2C_Mersin_Province.jpg/960px-Casemate_of_%C4%B0brahim_Pasha%2C_Mersin_Province.jpg',
+    dosya: 'Casemate of İbrahim Pasha, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'imbriogion': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Imbriogon5.jpg/960px-Imbriogon5.jpg',
+    dosya: 'Imbriogon5.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'isikkale': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/I%C5%9F%C4%B1kkale%2C_Silifke.jpg/960px-I%C5%9F%C4%B1kkale%2C_Silifke.jpg',
+    dosya: 'Işıkkale, Silifke.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'jupiter-tapinagi-silifke': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/SilifkeTempel.jpg/960px-SilifkeTempel.jpg',
+    dosya: 'SilifkeTempel.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'kabacam-oren-yeri': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Kaba%C3%A7am.jpg/960px-Kaba%C3%A7am.jpg',
+    dosya: 'Kabaçam.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'kaleburnu-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Cemilli_Castle.JPG/960px-Cemilli_Castle.JPG',
+    dosya: 'Cemilli Castle.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'kalenderhane-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kalenderhane_Camii_SE_Istanbul.jpg/960px-Kalenderhane_Camii_SE_Istanbul.jpg',
     dosya: 'Kalenderhane Camii SE Istanbul.jpg',
     yazar: 'Stilbes',
     lisans: 'CC BY-SA 3.0',
   ),
+  'kanlidivane': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Kanlidivane_sinkhole.JPG/960px-Kanlidivane_sinkhole.JPG',
+    dosya: 'Kanlidivane sinkhole.JPG',
+    yazar: 'Daniel Phelps / U.S. Air Force',
+    lisans: 'Public domain',
+  ),
   'kapalicarsi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_Beyaz%C4%B1t_.jpg/960px-%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_Beyaz%C4%B1t_.jpg',
     dosya: 'Ворота Beyazıt .jpg',
     yazar: 'Masygreen',
     lisans: 'CC BY-SA 4.0',
+  ),
+  'karakabakli': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Karakabakl%C4%B1.jpg/960px-Karakabakl%C4%B1.jpg',
+    dosya: 'Karakabaklı.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
   ),
   'karatarla-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gaziantep_Karatarla_Camii_4655.jpg/960px-Gaziantep_Karatarla_Camii_4655.jpg',
@@ -243,11 +519,53 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'AlahattinKanlıoğlu',
     lisans: 'CC BY-SA 4.0',
   ),
+  'kelenderis': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Kelenderis1.jpg/960px-Kelenderis1.jpg',
+    dosya: 'Kelenderis1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'kendirli-kilisesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/French-Built_Church_Bullet-Pocked_from_Independence_Era_Battles_-_Gaziantep_%28Antep%29_-_Turkey_%285768446385%29_%282%29.jpg/960px-French-Built_Church_Bullet-Pocked_from_Independence_Era_Battles_-_Gaziantep_%28Antep%29_-_Turkey_%285768446385%29_%282%29.jpg',
     dosya: 'French-Built Church Bullet-Pocked from Independence Era Battles - Gaziantep (Antep) - Turkey (5768446385) (2).jpg',
     yazar: 'Adam Jones from Kelowna, BC, Canada',
     lisans: 'CC BY-SA 2.0',
+  ),
+  'kibris-sehitligi-silifke': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Cyprus_Memorial_cemetery_in_Silifke.jpg/960px-Cyprus_Memorial_cemetery_in_Silifke.jpg',
+    dosya: 'Cyprus Memorial cemetery in Silifke.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'kilise-tepe-hoyugu': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Kilise_Tepe_02.jpg/960px-Kilise_Tepe_02.jpg',
+    dosya: 'Kilise Tepe 02.jpg',
+    yazar: 'Ingeborg Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'kirkkasik-bedesteni': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/K%C4%B1rkka%C5%9F%C4%B1kBazaarTarsus.JPG/960px-K%C4%B1rkka%C5%9F%C4%B1kBazaarTarsus.JPG',
+    dosya: 'KırkkaşıkBazaarTarsus.JPG',
+    yazar: 'CeeGee',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'kiz-kalesi-mersin': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kizkalesi%2C_Erdemli.IMG_3490.jpg/960px-Kizkalesi%2C_Erdemli.IMG_3490.jpg',
+    dosya: 'Kizkalesi,_Erdemli.IMG_3490.jpg',
+    yazar: 'YG01',
+    lisans: 'CC BY 4.0',
+  ),
+  'kleopatra-kapisi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Cleopatra%27s_Gate%2C_Tarsus%2C_Mersin_Province.jpg/960px-Cleopatra%27s_Gate%2C_Tarsus%2C_Mersin_Province.jpg',
+    dosya: 'Cleopatra\'s Gate, Tarsus, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'korikos-kara-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Fortressarmenians5.jpg/960px-Fortressarmenians5.jpg',
+    dosya: 'Fortressarmenians5.jpg',
+    yazar: 'Artaxiad',
+    lisans: 'CC BY-SA 3.0',
   ),
   'kozluca-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gaziantep_Kozluca_Camii_in_2024_0451.jpg/960px-Gaziantep_Kozluca_Camii_in_2024_0451.jpg',
@@ -291,11 +609,29 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'laal-pasa-camii': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Laal_Pasha_Mosque.jpg/960px-Laal_Pasha_Mosque.jpg',
+    dosya: 'Laal Pasha Mosque.jpg',
+    yazar: 'Nedim Ardoğa (talk)',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'laleli-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Istanbul_asv2020-02_img06_Laleli_Mosque.jpg/960px-Istanbul_asv2020-02_img06_Laleli_Mosque.jpg',
     dosya: 'Istanbul asv2020-02 img06 Laleli Mosque.jpg',
     yazar: 'A.Savin',
     lisans: 'FAL',
+  ),
+  'mamure-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Castle_in_Mamure%2C_Anamur%2C_Turkey_from_the_Sea.jpg/960px-Castle_in_Mamure%2C_Anamur%2C_Turkey_from_the_Sea.jpg',
+    dosya: 'Castle in Mamure, Anamur, Turkey from the Sea.jpg',
+    yazar: 'Beñat Irasuegi',
+    lisans: 'CC BY-SA 2.0',
+  ),
+  'mancinik-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Manc%C4%B1n%C4%B1k_Castle%2C_Mersin_province%2C_Turkey.jpg/960px-Manc%C4%B1n%C4%B1k_Castle%2C_Mersin_province%2C_Turkey.jpg',
+    dosya: 'Mancınık Castle, Mersin province, Turkey.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
   ),
   'mersin-arkeoloji-muzesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Mersin_Archaeological_Museum.jpg/960px-Mersin_Archaeological_Museum.jpg',
@@ -306,6 +642,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
   'mersin-deniz-feneri': MekanFotografi(
     adres: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Mersin_lighthouse_from_the_south.jpg',
     dosya: 'Mersin lighthouse from the south.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'mersin-gari': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/1955_station_of_Mersin.jpg/960px-1955_station_of_Mersin.jpg',
+    dosya: '1955 station of Mersin.jpg',
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 3.0',
   ),
@@ -321,6 +663,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 4.0',
   ),
+  'mersin-tas-bina': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ta%C5%9F_Bina%2C_Mersin_2026-11-12_13.16.59_1794867766.jpeg/960px-Ta%C5%9F_Bina%2C_Mersin_2026-11-12_13.16.59_1794867766.jpeg',
+    dosya: 'Taş Bina, Mersin 2026-11-12 13.16.59 1794867766.jpeg',
+    yazar: 'Seyfettin33',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'mersin-ulu-camii': MekanFotografi(
     adres: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Mersin_Grandmosque.jpg',
     dosya: 'Mersin Grandmosque.jpg',
@@ -333,10 +681,34 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'meydancik-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Meydanc%C4%B1k_Castle%2C_Mersin_Province.jpg/960px-Meydanc%C4%B1k_Castle%2C_Mersin_Province.jpg',
+    dosya: 'Meydancık Castle, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'meydankale': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Meydankale%2C_Mersin%2C_Turkey.JPG/960px-Meydankale%2C_Mersin%2C_Turkey.JPG',
+    dosya: 'Meydankale, Mersin, Turkey.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'mezgitkale': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Mezgitkale%2C_Mersin_Province%2C_Turkey.jpg/960px-Mezgitkale%2C_Mersin_Province%2C_Turkey.jpg',
+    dosya: 'Mezgitkale, Mersin Province, Turkey.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'milli-mucadele-muzesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%C5%9Eahinbey_Milli_M%C3%BCcadele_M%C3%BCzesi_in_2024_Courtyard_8100.jpg/960px-%C5%9Eahinbey_Milli_M%C3%BCcadele_M%C3%BCzesi_in_2024_Courtyard_8100.jpg',
     dosya: 'Şahinbey Milli Mücadele Müzesi in 2024 Courtyard 8100.jpg',
     yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'miralay-ahmet-bey-camii': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Miralay_Ahmet_Bey_Camii_2026-11-22_14.38.05_1795427197.jpeg/960px-Miralay_Ahmet_Bey_Camii_2026-11-22_14.38.05_1795427197.jpeg',
+    dosya: 'Miralay Ahmet Bey Camii 2026-11-22 14.38.05 1795427197.jpeg',
+    yazar: 'Seyfettin33',
     lisans: 'CC BY-SA 4.0',
   ),
   'misir-carsisi': MekanFotografi(
@@ -351,10 +723,28 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Kurmanbek',
     lisans: 'CC BY-SA 4.0',
   ),
+  'mut-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/MutKale1.jpg/960px-MutKale1.jpg',
+    dosya: 'MutKale1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'naib-hamami': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Gaziantep_Naib_Hamam_in_2024_8024.jpg/960px-Gaziantep_Naib_Hamam_in_2024_8024.jpg',
     dosya: 'Gaziantep Naib Hamam in 2024 8024.jpg',
     yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'namrun-kalesi': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Lampron_castle.jpg',
+    dosya: 'Lampron castle.jpg',
+    yazar: 'Victor Langlois',
+    lisans: 'Public domain',
+  ),
+  'narlikuyu-mozaik-muzesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Narl%C4%B1kuyu_Mozaik_M%C3%BCzesi.jpg/960px-Narl%C4%B1kuyu_Mozaik_M%C3%BCzesi.jpg',
+    dosya: 'Narlıkuyu Mozaik Müzesi.jpg',
+    yazar: 'Cobija',
     lisans: 'CC BY-SA 4.0',
   ),
   'nuri-mehmet-pasa-camii': MekanFotografi(
@@ -368,6 +758,18 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Nuruosmaniye Camii.jpg',
     yazar: 'Dmitry A. Mottl',
     lisans: 'CC BY-SA 4.0',
+  ),
+  'okuzlu-antik-kenti': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%C3%96k%C3%BCzl%C3%BC_basilica.JPG/960px-%C3%96k%C3%BCzl%C3%BC_basilica.JPG',
+    dosya: 'Öküzlü basilica.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'olba-antik-kenti': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/UzuncaburcZeus.jpg/960px-UzuncaburcZeus.jpg',
+    dosya: 'UzuncaburcZeus.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY 3.0',
   ),
   'osm-n10942957525': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ta%C3%A2v%C3%BCn_%C3%87e%C5%9Fmesi_2025-08-30_12.41.00_1791442195.jpg/960px-Ta%C3%A2v%C3%BCn_%C3%87e%C5%9Fmesi_2025-08-30_12.41.00_1791442195.jpg',
@@ -1236,12 +1638,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Architecvs',
     lisans: 'CC BY-SA 4.0',
   ),
-  'osm-w530624260': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ayse-hafsa-valide-sultan-turbesi.jpg/960px-Ayse-hafsa-valide-sultan-turbesi.jpg',
-    dosya: 'Ayse-hafsa-valide-sultan-turbesi.jpg',
-    yazar: 'Cengizhankilicoglu',
-    lisans: 'CC BY-SA 4.0',
-  ),
   'osm-w1408517425': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Esenler_-_At%C4%B1%C5%9Falani_Fountain_-_20250622092431.jpg/960px-Esenler_-_At%C4%B1%C5%9Falani_Fountain_-_20250622092431.jpg',
     dosya: 'Esenler - Atışalani Fountain - 20250622092431.jpg',
@@ -1678,12 +2074,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Hoca_Ali_Camii_-_3.jpg/960px-Hoca_Ali_Camii_-_3.jpg',
     dosya: 'Hoca Ali Camii - 3.jpg',
     yazar: 'Sadrettin',
-    lisans: 'CC BY-SA 4.0',
-  ),
-  'balino-panayia-balat': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Istanbul_Balat_Balino_Rum_Kilisesi_2015_9745.jpg/960px-Istanbul_Balat_Balino_Rum_Kilisesi_2015_9745.jpg',
-    dosya: 'Istanbul Balat Balino Rum Kilisesi 2015 9745.jpg',
-    yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
   'osm-w309052097': MekanFotografi(
@@ -2382,6 +2772,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Kayra',
     lisans: 'CC BY-SA 4.0',
   ),
+  'osm-w530624260': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ayse-hafsa-valide-sultan-turbesi.jpg/960px-Ayse-hafsa-valide-sultan-turbesi.jpg',
+    dosya: 'Ayse-hafsa-valide-sultan-turbesi.jpg',
+    yazar: 'Cengizhankilicoglu',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'osm-w533352553': MekanFotografi(
     adres: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Defterdar_Camii.jpg',
     dosya: 'Defterdar Camii.jpg',
@@ -2730,10 +3126,22 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Tereqeme',
     lisans: 'CC BY-SA 4.0',
   ),
+  'pasa-turbesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pa%C5%9Fa_T%C3%BCrbesi.JPG/960px-Pa%C5%9Fa_T%C3%BCrbesi.JPG',
+    dosya: 'Paşa Türbesi.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'pisirici-mescidi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Pi%C5%9Firici_Kasteli%2C_%C5%9Eahinbey%2C_Gaziantep_1250776.jpg/960px-Pi%C5%9Firici_Kasteli%2C_%C5%9Eahinbey%2C_Gaziantep_1250776.jpg',
     dosya: 'Pişirici Kasteli, Şahinbey, Gaziantep 1250776.jpg',
     yazar: 'Nevit Dilmen ( talk )',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'refah-sehitleri-aniti': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Refah_monument_from_the_south%2C_Mersin.JPG/960px-Refah_monument_from_the_south%2C_Mersin.JPG',
+    dosya: 'Refah monument from the south, Mersin.JPG',
+    yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 3.0',
   ),
   'rustem-pasa-camii': MekanFotografi(
@@ -2766,6 +3174,36 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'silifke-ataturk-evi': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/b/b7/058_Atat%C3%BCrkevi.Silifke.07.2006_resize.JPG',
+    dosya: '058 Atatürkevi.Silifke.07.2006 resize.JPG',
+    yazar: 'Avniyazici',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'silifke-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/SilifkeKale4.jpg/960px-SilifkeKale4.jpg',
+    dosya: 'SilifkeKale4.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'silifke-muzesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Silifke_Museum.JPG/960px-Silifke_Museum.JPG',
+    dosya: 'Silifke Museum.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'sinap-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Sinap_Castle%2C_Mersin_Province.JPG/960px-Sinap_Castle%2C_Mersin_Province.JPG',
+    dosya: 'Sinap Castle, Mersin Province.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'sinekkale': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sinekkale.jpg/960px-Sinekkale.jpg',
+    dosya: 'Sinekkale.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'sire-hani': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%C5%9Eirehan-Gaziantep_-_panoramio.jpg/960px-%C5%9Eirehan-Gaziantep_-_panoramio.jpg',
     dosya: 'Şirehan-Gaziantep - panoramio.jpg',
@@ -2782,6 +3220,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Gaziantep_%C5%9Eirvani_Cami_4471.jpg/960px-Gaziantep_%C5%9Eirvani_Cami_4471.jpg',
     dosya: 'Gaziantep Şirvani Cami 4471.jpg',
     yazar: 'Dosseman',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'softa-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Softa_Castle_1.jpg/960px-Softa_Castle_1.jpg',
+    dosya: 'Softa Castle 1.jpg',
+    yazar: 'Isabeau',
     lisans: 'CC BY-SA 4.0',
   ),
   'sokullu-camii': MekanFotografi(
@@ -2820,11 +3264,89 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Verity Cridland',
     lisans: 'CC BY 2.0',
   ),
+  'tapureli-antik-kenti': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Tapureli_18.jpg/960px-Tapureli_18.jpg',
+    dosya: 'Tapureli 18.jpg',
+    yazar: 'Ingeborg Simon',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'tarsus-amerikan-koleji': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/TarsusAmericanCollege_%282%29.JPG/960px-TarsusAmericanCollege_%282%29.JPG',
+    dosya: 'TarsusAmericanCollege (2).JPG',
+    yazar: 'CeeGee',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'tarsus-eski-cami': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Tarsus_Old_Mosque.jpg/960px-Tarsus_Old_Mosque.jpg',
+    dosya: 'Tarsus Old Mosque.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'tarsus-muzesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Tarsus75thAnniversaryCulturalCenter_%282%29.JPG/960px-Tarsus75thAnniversaryCulturalCenter_%282%29.JPG',
+    dosya: 'Tarsus75thAnniversaryCulturalCenter (2).JPG',
+    yazar: 'CeeGee',
+    lisans: 'CC BY-SA 4.0',
+  ),
+  'tarsus-roma-yolu': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Roman_road_in_Tarsus%2C_Mersin_Province.jpg/960px-Roman_road_in_Tarsus%2C_Mersin_Province.jpg',
+    dosya: 'Roman road in Tarsus, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'tarsus-saat-kulesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Tarsus_Clock_Tower_%2816034876117%29.jpg/960px-Tarsus_Clock_Tower_%2816034876117%29.jpg',
+    dosya: 'Tarsus Clock Tower (16034876117).jpg',
+    yazar: 'SALTOnline',
+    lisans: 'No restrictions',
+  ),
+  'tarsus-selalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Berdan_Waterfall_in_Tarsus.jpg/960px-Berdan_Waterfall_in_Tarsus.jpg',
+    dosya: 'Berdan Waterfall in Tarsus.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'tarsus-ulu-camii': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/8/83/Ulucami%2C_Tarsus%2C_Mersin_Province.jpg',
+    dosya: 'Ulucami, Tarsus, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'taskopru-silifke': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Silifke_Bridge_Mersin_Province.JPG/960px-Silifke_Bridge_Mersin_Province.JPG',
+    dosya: 'Silifke Bridge Mersin Province.JPG',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'tasucu-ataturk-evi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ta%C5%9Fucu_Atat%C3%BCrk_Evi.jpg/960px-Ta%C5%9Fucu_Atat%C3%BCrk_Evi.jpg',
+    dosya: 'Taşucu Atatürk Evi.jpg',
+    yazar: 'Cobija',
+    lisans: 'CC0',
+  ),
+  'tece-kalesi': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/7/78/Tece_Castle.jpg',
+    dosya: 'Tece Castle.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 4.0',
+  ),
   'tekfur-sarayi-muzesi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Palace_of_Porphyrogenitus_2007_016.jpg/960px-Palace_of_Porphyrogenitus_2007_016.jpg',
     dosya: 'Palace of Porphyrogenitus 2007 016.jpg',
     yazar: 'Gryffindor',
     lisans: 'Public domain',
+  ),
+  'tekir-ambari': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tekir_Ambar%C4%B1_%283%29.jpg/960px-Tekir_Ambar%C4%B1_%283%29.jpg',
+    dosya: 'Tekir Ambarı (3).jpg',
+    yazar: 'Cobija',
+    lisans: 'CC0',
+  ),
+  'tokmar-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/TokmarKalesi1.jpg/960px-TokmarKalesi1.jpg',
+    dosya: 'TokmarKalesi1.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY-SA 3.0',
   ),
   'topkapi-sarayi': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Topkapi_Palace_Seen_From_Harem.JPG/960px-Topkapi_Palace_Seen_From_Harem.JPG',
@@ -2850,10 +3372,22 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
+  'ucayakli-villa-rustika': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/%C3%9C%C3%A7ayak_K%C3%BCst%C3%BCll%C3%BC_ruins%2C_Mersin_Province.jpg/960px-%C3%9C%C3%A7ayak_K%C3%BCst%C3%BCll%C3%BC_ruins%2C_Mersin_Province.jpg',
+    dosya: 'Üçayak Küstüllü ruins, Mersin Province.jpg',
+    yazar: 'Nedim Ardoğa',
+    lisans: 'CC BY-SA 3.0',
+  ),
   'ulu-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Gaziantep_1250705.jpg/960px-Gaziantep_1250705.jpg',
     dosya: 'Gaziantep 1250705.jpg',
     yazar: 'Nevit Dilmen ( talk )',
+    lisans: 'CC BY-SA 3.0',
+  ),
+  'yanikhan': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Yan%C4%B1khan.jpg/960px-Yan%C4%B1khan.jpg',
+    dosya: 'Yanıkhan.jpg',
+    yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 3.0',
   ),
   'yedikule-hisari': MekanFotografi(
@@ -2873,6 +3407,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Gaziantep TÜRKİYE - panoramio.jpg',
     yazar: 'Emin Başar ÖZDEMİR',
     lisans: 'CC BY 3.0',
+  ),
+  'yeniyurt-kalesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Yeniyurt_Kale_03.jpg/960px-Yeniyurt_Kale_03.jpg',
+    dosya: 'Yeniyurt Kale 03.jpg',
+    yazar: 'Ingeborg Simon',
+    lisans: 'CC BY-SA 3.0',
   ),
   'yerebatan-sarnici': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Cisterna_Bas%C3%ADlica%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-28%2C_DD_58-60_HDR.jpg/960px-Cisterna_Bas%C3%ADlica%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-28%2C_DD_58-60_HDR.jpg',

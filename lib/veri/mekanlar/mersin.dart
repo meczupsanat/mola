@@ -521,4 +521,196 @@ final List<Mekan> mersinMekanlari = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'dondurmaci-halil',
+    ad: 'Dondurmacı Halil',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(36.7945217, 34.6244982),
+    adres: 'Silifke Caddesi, Kiremithane Mah., Akdeniz, Mersin',
+    ozet:
+        '1960\'tan beri Silifke Caddesi\'nde cezerye, kerebiç ve dondurma yapan köklü Mersin dükkânı.',
+    hikaye:
+        'Halil Kürek\'in sokaklarda limonata, dondurma ve cezerye satarak başladığı yolculuk 1960\'ta Silifke Caddesi\'ndeki dükkânıyla kalıcı hâle geldi. Cezeryesi, kerebiçi ve dondurmasıyla Mersin\'in kent belleğinde yer eden Halil Usta, Kıbrıs Harekâtı sırasında çıkarma gemilerine binen askerlere yaptığı destekle de anılır. Dükkân bugün de Kiremithane Mahallesi\'nde aynı geleneği sürdürüyor.',
+    kaynak:
+        'Kültür Envanteri / MuseConnect (museconnect.art); Sabah (sabah.com.tr); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'gulnar-oteli-gastronomi-konagi',
+    ad: 'Gülnar Oteli Gastronomi Konağı',
+    tur: MekanTuru.molaNoktasi,
+    kamuTesisi: true,
+    konum: LatLng(36.7989563, 34.6298560),
+    adres: 'Cami Şerif Mah., 5226. Sok. No: 6, Akdeniz, Mersin',
+    ozet:
+        'Mersin Büyükşehir Belediyesi\'nin tarihî taş konakta işlettiği, Michelin Bib Gourmand ödüllü yöresel mutfak konağı.',
+    hikaye:
+        'Mersin Büyükşehir Belediyesi tarafından restore edilerek Denizkızı Turizm A.Ş. bünyesinde açılan tarihî Gülnar Oteli, bugün Mersin ve Hatay mutfağının yöresel yemeklerini sunan bir gastronomi konağı. Taş duvarlı ve yüksek tavanlı yapıda mutfak bölümünün yanı sıra sergi, atölye ve yerel tohum bankası da yer alıyor. Konak, Aralık 2026\'da Michelin Rehberi tarafından uygun fiyatlı nitelikli mutfaklara verilen Bib Gourmand ödülüne layık görüldü.',
+    kaynak:
+        'Mersin Büyükşehir Belediyesi (mersin.bel.tr); Denizkızı Turizm A.Ş. (denizkizi.com.tr); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'denizden-restoran-mersin',
+    ad: 'Denizden Restoran',
+    tur: MekanTuru.molaNoktasi,
+    kamuTesisi: true,
+    konum: LatLng(36.7795287, 34.5951260),
+    adres: 'İnönü Mah., Adnan Menderes Blv. No: 25, Yenişehir, Mersin',
+    ozet:
+        'Mersin Büyükşehir Belediyesi\'nin Yenişehir sahilindeki sosyal tesis restoranı.',
+    hikaye:
+        'Mersin Büyükşehir Belediyesi iştiraki Denizkızı Turizm A.Ş. tarafından Adnan Menderes Bulvarı üzerinde, deniz kıyısında işletilen belediye sosyal tesisi. Uygun fiyatlı ve denetlenen menüsüyle sahil yürüyüşünde dinlenme ve yemek molası için kamuya açık bir durak.',
+    kaynak:
+        'Denizkızı Turizm A.Ş. (denizkizi.com.tr); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    puan: KulturPuani(
+      derinlik: 0,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+  ),
+  Mekan(
+    id: 'yoreden-kafe-mersin',
+    ad: 'Yöreden Kafe',
+    tur: MekanTuru.molaNoktasi,
+    kamuTesisi: true,
+    konum: LatLng(36.7757791, 34.5795176),
+    adres: 'Dumlupınar Mah., Adnan Menderes Blv. No: 31, Yenişehir, Mersin',
+    ozet:
+        'Kültür Parkı sahil hattında Mersin Büyükşehir Belediyesi\'nin işlettiği sosyal tesis kafesi.',
+    hikaye:
+        'Mersin Büyükşehir Belediyesi iştiraki Denizkızı Turizm A.Ş. tarafından Yenişehir Kültür Parkı kıyısında işletilen belediye kafesi. Sahil yürüyüş yolu üzerinde dinlenmek ve yerel ürünlerle mola vermek için kamuya açık bir durak.',
+    kaynak:
+        'Mersin Büyükşehir Belediyesi (mersin.bel.tr); Denizkızı Turizm A.Ş. (denizkizi.com.tr); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    puan: KulturPuani(
+      derinlik: 0,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+  ),
+  Mekan(
+    id: 'memos-tantuni-mersin',
+    ad: 'Memoş Tantuni (Merkez)',
+    tur: MekanTuru.molaNoktasi,
+    elleOnayli: true,
+    konum: LatLng(36.7891295, 34.6164215),
+    adres: 'Turgutreis Mah., Silifke Cad. No: 154/A, Akdeniz, Mersin',
+    ozet:
+        '1964\'te Büyük Hamam Sokağı\'nda kurulan köklü Mersin tantunicisinin Akdeniz merkez dükkânı.',
+    hikaye:
+        'Hasan Tahsin Yelkenaç 1964 yılında Mersin\'in tarihî Büyük Hamam Sokağı\'ndaki küçük bir dükkânda işe başladı. 1979\'da oğulları Cengiz ve Mehmet Can\'ın katılmasıyla dükkân, müşterilerin Mehmet Can\'a taktığı "Memoş" lakabıyla anılır oldu. Zamanla farklı illere yayılan markanın MOLA haritasında yalnızca Mersin merkezdeki köklü Silifke Caddesi dükkânı yer alır.',
+    kaynak:
+        'Memoş Tantuni resmî sitesi (memostantuni.com); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 2,
+      ozgunluk: 0,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-gari',
+    ad: 'Mersin Garı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.8031917, 34.6338388),
+    adres: 'Yeni Mah., İstiklal Caddesi, Akdeniz, Mersin',
+    ozet:
+        'Adana–Mersin demiryolunun 1886\'da açılan son istasyonu; bugünkü binası 1955 yapımı.',
+    hikaye:
+        'Adana–Mersin demiryolunun bitiş noktası olan ilk gar binası Mersin–Tarsus–Adana Demiryolu Şirketi (MTA) tarafından yaptırılıp 2 Ağustos 1886\'da hizmete girdi. Hat 1906\'da Bağdat Demiryolları Şirketi\'ne geçti; 27 Nisan 1933\'te TCDD tarafından satın alındı. Bugün ayakta olan modern gar binası TCDD tarafından inşa edilip 1955 yılında açıldı.',
+    kaynak:
+        'Vikipedi (wikipedia.org); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    not:
+        'Hızlı tren çalışmaları nedeniyle tren seferleri dönemsel olarak durduruldu; gar binası dışarıdan görülebilir.',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-yogurt-pazari',
+    ad: 'Yoğurt Pazarı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.7987720, 34.6291870),
+    adres: 'Cami Şerif Mah., Akdeniz, Mersin',
+    ozet:
+        '1829–1830\'da kurulan, Mersin\'in bilinen en eski meydanı ve ilk ticaret noktası.',
+    hikaye:
+        'Yerel tarih araştırmalarına göre 1829–1830 yıllarında Tarsus Alaybeyi Derviş Mehmet Ağa\'nın çalılıkları temizletip düzleterek oluşturduğu Yoğurt Pazarı, Mersin\'in bilinen en eski meydanı ve ilk ticaret alanıdır. Doğu yönü Eski Cami\'nin bulunduğu Bezmialem Valide Sultan Vakfı arazisine komşuydu. Bugün hâlâ eski çarşı dokusunun ortasında kent belleğini taşır.',
+    kaynak:
+        'Yumuktepe Mersin Tarih Arşivi (H. Şinasi Develi, yumuktepe.com); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'mersin-tas-bina',
+    ad: 'Taş Bina',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.7953024, 34.6274566),
+    adres: 'Çankaya Mah., Atatürk Caddesi, Akdeniz, Mersin',
+    ozet:
+        '1900\'lerin başından kalma eski Büyükşehir Belediye binası; Kent Müzesi\'ne dönüştürülüyor.',
+    hikaye:
+        'Atatürk Caddesi üzerinde yükselen tarihî Taş Bina, 1900\'lü yılların başından bu yana Mersin\'in simge yapılarından biridir ve uzun yıllar Mersin Büyükşehir Belediyesi hizmet binası olarak kullanıldı. Mersin Büyükşehir Belediyesi yapının özgün taş dokusunu koruyarak restorasyonunu başlattı ve yapıyı sergi salonları ile Mersin Kent Müzesi\'ne dönüştürüyor.',
+    kaynak:
+        'Mersin Büyükşehir Belediyesi (mersin.bel.tr); DHA; konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    kapali: true,
+    kapaliNedeni:
+        'Mersin Büyükşehir Belediyesi tarafından Kent Müzesi\'ne dönüştürülmek üzere restore ediliyor; ziyarete açıldığına dair resmî duyuru henüz doğrulanmadı (30 Aralık 2026).',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'karamancilar-konagi',
+    ad: 'Karamancılar Konağı',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.8006838, 34.6340086),
+    adres: 'Cami Şerif Mah., Uray Cad. No: 16, Akdeniz, Mersin',
+    ozet:
+        'Uray Caddesi\'nde 19. yüzyıl sivil mimari örneği; Mersin Mutfak Kültürü Evi olarak restore ediliyor.',
+    hikaye:
+        'Eski Mersin\'in tarihî çekirdeği Uray Caddesi üzerinde bulunan Karamancılar Konağı, 19. yüzyıldan kalma yaklaşık 2.300 metrekarelik bir sivil mimari örneğidir. 2017\'de kamulaştırılan iki bloklu konak, Mersin Büyükşehir Belediyesi tarafından "Karamancılar Konağı Mersin Mutfak Kültürü Evi" olarak restore ediliyor; tamamlandığında Kuvayi Milliye ve Mutfak Kültürü sergileriyle atölyelere ev sahipliği yapması planlanıyor.',
+    kaynak:
+        'Mersin Büyükşehir Belediyesi (mersin.bel.tr); Arkitera (arkitera.com); konum OpenStreetMap katkıcıları (openstreetmap.org)',
+    kapali: true,
+    kapaliNedeni:
+        'Mersin Büyükşehir Belediyesi tarafından Mersin Mutfak Kültürü Evi olarak restore ediliyor; ziyarete açıldığına dair resmî duyuru henüz doğrulanmadı (30 Aralık 2026).',
+    puan: KulturPuani(
+      derinlik: 2,
+      resmiTaninirlik: 2,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+  ),
 ];

@@ -11,6 +11,8 @@ void main() {
           if (b.iceriyorMu(m.konum)) m.konum,
       ];
       if (yerler.isEmpty) continue;
+      final genelUst = cevrimdisiGenelSiniri(yerler);
+      expect(genelUst, inInclusiveRange(10, 12), reason: b.id);
       final ust = cevrimdisiAyrintiSiniri(yerler);
       expect(ust, inInclusiveRange(13, 16), reason: b.id);
       expect(
@@ -20,7 +22,7 @@ void main() {
       );
       // ignore: avoid_print
       print(
-        '${b.id}: ${yerler.length} yer, ayrıntı en çok $ust, karo ${cevrimdisiKaroToplami(yerler, ust)}',
+        '${b.id}: ${yerler.length} yer, genel 8..$genelUst, ayrıntı en çok $ust, karo ${cevrimdisiKaroToplami(yerler, ust)}',
       );
     }
   });

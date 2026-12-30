@@ -2615,8 +2615,10 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Stage. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w396129316': MekanCevirisi(
-    ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    ozet:
+        'An Ottoman mosque built in 1870 beside the 1865 fountain of Sultan Abdülaziz.',
+    hikaye:
+        'In the Ottoman period the Mersin shore belonged to the Bezmialem Valide Sultan foundation. Sultan Abdülaziz built a fountain at this then-waterfront spot in 1865, and added the neighbouring mosque five years later in 1870. It is a modest rectangular building with a single minaret and a wooden roof instead of a dome, repaired in 1901, 1943 and 2008.',
   ),
   'osm-w751138467': MekanCevirisi(
     ozet: 'Tomb.',
