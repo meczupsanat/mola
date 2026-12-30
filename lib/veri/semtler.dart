@@ -205,7 +205,6 @@ const Map<String, (String?, String?)> yerSemtleri = {
   'jupiter-tapinagi-silifke': (null, 'Silifke'),
   'kabacam-oren-yeri': (null, 'Erdemli'),
   'kadir-usta': ('Kozanlı', 'Şahinbey'),
-  'kaleburnu-kalesi': ('Cemilli Mahallesi', 'Mezitli'),
   'kalenderhane-camii': ('Kalenderhane Mahallesi', 'Fatih'),
   'kaleoglu-magarasi': ('Karagöz Mahallesi', 'Şahinbey'),
   'kamiloba-havuzlu-cesme': ('Kamiloba Mahallesi', 'Büyükçekmece'),

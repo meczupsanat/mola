@@ -8,7 +8,9 @@
   },
   "yeni": [],
   "kaldir": [],
-  "saatler": {},
+  "saatler": {
+    "mersin-ataturk-evi": null
+  },
   "ucretler": {
     "osm-w103339340": "Yetişkin 200 TL, yabancı ziyaretçi 15 €. 18 yaş altı ve 65 yaş üstü T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)",
     "hafiza-15-temmuz": "Giriş ücretsiz. (turkishmuseums.com, Aralık 2026)"

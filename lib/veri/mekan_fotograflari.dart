@@ -471,12 +471,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 4.0',
   ),
-  'kaleburnu-kalesi': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Cemilli_Castle.JPG/960px-Cemilli_Castle.JPG',
-    dosya: 'Cemilli Castle.JPG',
-    yazar: 'Nedim Ardoğa',
-    lisans: 'CC BY-SA 3.0',
-  ),
   'kalenderhane-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kalenderhane_Camii_SE_Istanbul.jpg/960px-Kalenderhane_Camii_SE_Istanbul.jpg',
     dosya: 'Kalenderhane Camii SE Istanbul.jpg',
@@ -765,7 +759,7 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 3.0',
   ),
-  'olba-antik-kenti': MekanFotografi(
+  'uzuncaburc-diocaesarea': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/UzuncaburcZeus.jpg/960px-UzuncaburcZeus.jpg',
     dosya: 'UzuncaburcZeus.jpg',
     yazar: 'Klaus-Peter Simon',
@@ -3280,12 +3274,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Tarsus_Old_Mosque.jpg/960px-Tarsus_Old_Mosque.jpg',
     dosya: 'Tarsus Old Mosque.jpg',
     yazar: 'Nedim Ardoğa',
-    lisans: 'CC BY-SA 4.0',
-  ),
-  'tarsus-muzesi': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Tarsus75thAnniversaryCulturalCenter_%282%29.JPG/960px-Tarsus75thAnniversaryCulturalCenter_%282%29.JPG',
-    dosya: 'Tarsus75thAnniversaryCulturalCenter (2).JPG',
-    yazar: 'CeeGee',
     lisans: 'CC BY-SA 4.0',
   ),
   'tarsus-roma-yolu': MekanFotografi(

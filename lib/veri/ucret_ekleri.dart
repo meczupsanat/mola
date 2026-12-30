@@ -187,8 +187,84 @@ const Map<String, (String, String)> ucretEkleri = {
     'Full 350 TL; 200 TL for children over 3, students, teachers and over-65s. (istanbuloyuncakmuzesi.com, December 2026)',
   ),
   'cennet-cehennem-obruklari': (
-    'Yabancı ziyaretçi 12 €; T.C. vatandaşlarında Müzekart geçerli. (muze.gov.tr, Aralık 2026)',
-    'Foreign visitors €12; Müzekart accepted for Turkish citizens. (muze.gov.tr, December 2026)',
+    'Yetişkin 200 TL, yabancı ziyaretçi 12 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €12. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'astim-magarasi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 12 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €12. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'narlikuyu-mozaik-muzesi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'silifke-muzesi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'uzuncaburc-diocaesarea': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'aziz-pavlus-kilisesi-tarsus': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'aziz-pavlus-su-kuyusu': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'tarsus-muzesi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'kiz-kalesi-mersin': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'kanlidivane': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'mamure-kalesi': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'anemurium': (
+    'Yetişkin 200 TL, yabancı ziyaretçi 3 €. 18 yaş altı ve 65 yaş üstü '
+        'T.C. vatandaşları ücretsiz. (turkishmuseums.com, Aralık 2026)',
+    'Adults 200 TL, foreign visitors €3. Free for Turkish citizens under 18 '
+        'and 65 and over. (turkishmuseums.com, December 2026)',
+  ),
+  'alahan-manastiri': (
+    'Ücretsiz. (Kültür ve Turizm Bakanlığı 2027 tarife listesi, Aralık 2026)',
+    'Free. (Ministry of Culture and Tourism 2027 price list, December 2026)',
+  ),
+  'aya-tekla-yeralti-kilisesi': (
+    'Ücretsiz. (Kültür ve Turizm Bakanlığı 2027 tarife listesi, Aralık 2026)',
+    'Free. (Ministry of Culture and Tourism 2027 price list, December 2026)',
   ),
   'silifke-ataturk-evi': (
     'Ücretsiz. (muze.gov.tr, Aralık 2026)',

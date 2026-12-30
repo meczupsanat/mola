@@ -176,7 +176,6 @@ const Map<String, String> _elleKimlikler = {
   'sinap-kalesi': 'Q7521794',
   'namrun-kalesi': 'Q1801490',
   'evciler-kalesi': 'Q65049581',
-  'kaleburnu-kalesi': 'Q16829084',
   'kuzucubelen-kalesi': 'Q60788759',
   'kiz-kalesi-mersin': 'Q1957163',
   'korikos-kara-kalesi': 'Q2167586',

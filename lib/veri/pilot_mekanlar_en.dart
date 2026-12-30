@@ -1666,10 +1666,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A small historic watch castle crowning an 890-metre peak in the Taurus Mountains.',
     hikaye: 'Standing roughly 40 km from Mersin, east of Güzelyayla and north of Ayvagediği, Evciler Castle occupies an 890 m summit overlooking Kızılbağ Pond and surrounding mountain passes.',
   ),
-  'kaleburnu-kalesi': MekanCevirisi(
-    ozet: 'A historic rural castle in Cemilli, Mezitli, also known as Cemilli Castle.',
-    hikaye: 'Situated roughly 30 km west of central Mersin near Cemilli in Mezitli, Kaleburnu (Cemilli) Castle survives as a historic defensive outpost overlooking inland valleys.',
-  ),
   'kuzucubelen-kalesi': MekanCevirisi(
     ozet: 'A ruined ancient watchtower known locally as Taş Kale in Kuzucubelen, Mezitli.',
     hikaye: 'Built on the edge of a raised rock slab near Kuzucubelen village, this rectangular watchtower (covering roughly 47 square metres) stands locally as Taş Kale, reflecting Cilicia\'s ancient rural defence system.',
@@ -1783,6 +1779,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'uzuncaburc-diocaesarea': MekanCevirisi(
     ozet: 'Ancient Diocaesarea, celebrated for its Temple of Zeus Olbios, theatre, colonnaded street and tall tower.',
     hikaye: 'High in the hills north of Silifke, Uzuncaburç (ancient Diocaesarea) grew from the sanctuary of the Olbian priestly kingdom into a thriving Roman city. Its surviving Temple of Zeus Olbios, Temple of Tyche, theatre and eponymous five-storey tower make it one of Cilicia\'s finest sites.',
+    not: 'The theatre section is closed for restoration.',
   ),
   'olba-antik-kenti': MekanCevirisi(
     ozet: 'The historic seat of the ancient Olbian priestly kingdom at Ura near Silifke.',

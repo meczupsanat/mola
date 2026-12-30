@@ -4,6 +4,8 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
+  'Tiyatro bölümü restorasyon nedeniyle ziyarete kapalı.':
+      'قسم المسرح مغلق أمام الزوار بسبب الترميم.',
   'Kabartmalara dik ve tehlikeli bir kaya inişiyle ulaşılıyor. Tek başına gitme.':
       'الوصول إلى النقوش يكون عبر نزول صخري شديد الانحدار وخطِر. لا تذهب وحدك.',
   'Görünüm': 'المظهر',
@@ -1983,8 +1985,6 @@ const Map<String, String> arapcaOzetler = {
       'قلعة لامبرون (نامرون) المهيبة التي تتربع فوق مرتفع صخري في تشاملي يايلا.',
   'A small historic watch castle crowning an 890-metre peak in the Taurus Mountains.':
       'قلعة مراقبة تاريخية صغيرة تتربع على قمة بارتفاع 890 مترًا في جبال طوروس.',
-  'A historic rural castle in Cemilli, Mezitli, also known as Cemilli Castle.':
-      'قلعة تاريخية ريفية في جيميلي بميزيتلي، وتُعرف أيضًا باسم قلعة جيميلي.',
   'A ruined ancient watchtower known locally as Taş Kale in Kuzucubelen, Mezitli.':
       'برج مراقبة أثري في كوزوجوبيلين بميزيتلي يُعرف محليًا باسم القلعة الحجرية (تاش كالي).',
   'Mersin\'s iconic sea castle built on an islet about 600 m off the Erdemli shore.':
