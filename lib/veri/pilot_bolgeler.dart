@@ -1,7 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../model/pilot_bolge.dart';
-import 'mersin_siniri.dart';
+import 'sehir_sinirlari.dart';
 import 'ornek_mekanlar.dart';
 
 /// Gaziantep: veri şimdilik kaleden Zeugma'ya, Bey Mahallesi'nden
@@ -19,8 +19,10 @@ const PilotBolge gaziantep = PilotBolge(
       'A UNESCO Creative City of Gastronomy since 2015. The castle, the inns '
       'and the coppersmiths\' bazaar sit side by side on the Kültür Yolu.',
   merkez: gaziantepMerkez,
-  // İlçelerdeki Roma köprüleri ve anıt mezarlar için (Araban 61 km).
-  kapsamMetre: 65000,
+  // Çember yalnız kaba elemedir; şehri il sınırı belirler.
+  kapsamMetre: 90000,
+  sinir: gaziantepSiniri,
+  sinirPayiMetre: 0,
 );
 
 /// İstanbul: Tarihi Yarımada'da yoğun; Silivri'den Moda'ya uzanan hatta
@@ -39,7 +41,9 @@ const PilotBolge istanbul = PilotBolge(
       'since 1985. A culture line runs from Silivri Castle past Sinan\'s '
       'bridges and Yedikule to Moda Pier.',
   merkez: LatLng(41.0082, 28.9784),
-  kapsamMetre: 66000,
+  // Çember yalnız kaba elemedir; şehri il sınırı belirler.
+  kapsamMetre: 110000,
+  sinir: istanbulSiniri,
   yakinlik: 14,
 );
 

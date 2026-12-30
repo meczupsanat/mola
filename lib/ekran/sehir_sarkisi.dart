@@ -37,6 +37,7 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
   final _calar = AudioPlayer();
   List<SehirSarkisi>? _liste;
   int? _calan;
+  bool _hata = false;
 
   @override
   void initState() {
@@ -53,9 +54,13 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
   Future<void> _getir() async {
     try {
       final l = await widget.sunucu.sehirSarkilari(widget.sehir.id);
-      if (mounted) setState(() => _liste = l);
+      if (!mounted) return;
+      setState(() {
+        _liste = l;
+        _hata = false;
+      });
     } on Object {
-      if (mounted) setState(() => _liste = const []);
+      if (mounted) setState(() => _hata = true);
     }
   }
 
@@ -154,7 +159,9 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
               style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
             ),
             const SizedBox(height: 8),
-            if (_liste != null && l.isEmpty)
+            if (_hata)
+              YuklenemediSatiri(yenidenDene: () => unawaited(_getir()))
+            else if (_liste != null && l.isEmpty)
               Text(ceviri.henuzSarkiYok, style: yazi.bodyMedium),
             for (final (i, s) in l.indexed)
               ListTile(

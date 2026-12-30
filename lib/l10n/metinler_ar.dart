@@ -3232,4 +3232,11 @@ class MetinlerAr extends Metinler {
   @override
   String get cevrimdisiHaritaSilinsinMi =>
       'هل تُحذف خريطة هذه المدينة المحفوظة؟ لا يمكن تنزيلها مجددًا دون إنترنت.';
+
+  @override
+  String get paylasimlarYuklenemedi =>
+      'تعذّر تحميل المشاركات. تحقّق من اتصالك بالإنترنت.';
+
+  @override
+  String get baziPaylasimlarYuklenemedi => 'تعذّر تحميل بعض المشاركات.';
 }

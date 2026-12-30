@@ -3246,4 +3246,11 @@ class MetinlerTr extends Metinler {
   @override
   String get cevrimdisiHaritaSilinsinMi =>
       'Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez.';
+
+  @override
+  String get paylasimlarYuklenemedi =>
+      'Paylaşımlar yüklenemedi. İnternet bağlantını kontrol et.';
+
+  @override
+  String get baziPaylasimlarYuklenemedi => 'Bazı paylaşımlar yüklenemedi.';
 }

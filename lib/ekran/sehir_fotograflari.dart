@@ -7,6 +7,7 @@ import '../model/mekan.dart';
 import '../servis/mesafe.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
+import 'bilesenler.dart';
 import 'onay_ekrani.dart';
 import 'tesekkur.dart';
 
@@ -62,14 +63,24 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
     return false;
   }
 
-  late final Future<List<(String, String)>> _liste = _yakindakiler.isEmpty
-      ? Future.value(const <(String, String)>[])
-      : widget.sunucu
-            .sehirFotograflari([for (final m in _yakindakiler) m.id])
-            .catchError((Object _) => const <(String, String)>[]);
-  late final Future<Map<String, (int, bool)>> _tesekkurler = _liste.then(
-    (l) => tesekkurleriYukle(widget.sunucu, 'foto', [for (final f in l) f.$1]),
-  );
+  late Future<List<(String, String)>> _liste = _getir();
+  late Future<Map<String, (int, bool)>> _tesekkurler = _sayilar();
+
+  Future<List<(String, String)>> _getir() async => _yakindakiler.isEmpty
+      ? const []
+      : widget.sunucu.sehirFotograflari([for (final m in _yakindakiler) m.id]);
+
+  Future<Map<String, (int, bool)>> _sayilar() => _liste
+      .then(
+        (l) =>
+            tesekkurleriYukle(widget.sunucu, 'foto', [for (final f in l) f.$1]),
+      )
+      .catchError((Object _) => const <String, (int, bool)>{});
+
+  void _yenile() => setState(() {
+    _liste = _getir();
+    _tesekkurler = _sayilar();
+  });
 
   String _ad(String id) {
     for (final m in widget.mekanlar) {
@@ -91,6 +102,7 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
           if (s.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
           }
+          if (s.hasError) return YuklenemediSatiri(yenidenDene: _yenile);
           return Text(
             key: const ValueKey('sehir-fotografi-yok'),
             widget.konum != null

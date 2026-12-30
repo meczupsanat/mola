@@ -5381,6 +5381,18 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez.'**
   String get cevrimdisiHaritaSilinsinMi;
+
+  /// No description provided for @paylasimlarYuklenemedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşımlar yüklenemedi. İnternet bağlantını kontrol et.'**
+  String get paylasimlarYuklenemedi;
+
+  /// No description provided for @baziPaylasimlarYuklenemedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı paylaşımlar yüklenemedi.'**
+  String get baziPaylasimlarYuklenemedi;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

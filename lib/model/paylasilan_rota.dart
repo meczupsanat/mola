@@ -8,6 +8,7 @@ class PaylasilanRota {
     this.yuruyen = 0,
     this.oyum = false,
     this.benim = false,
+    this.zaman,
   });
 
   factory PaylasilanRota.jsondan(Map<String, dynamic> j) => PaylasilanRota(
@@ -18,6 +19,7 @@ class PaylasilanRota {
     yuruyen: (j['yuruyen'] as num?)?.toInt() ?? 0,
     oyum: j['oyum'] == true,
     benim: j['benim'] == true,
+    zaman: DateTime.tryParse('${j['zaman']}')?.toLocal(),
   );
 
   final String id;
@@ -34,6 +36,9 @@ class PaylasilanRota {
   /// Bu kullanıcının paylaştığı rota mı.
   final bool benim;
 
+  /// Paylaşıldığı an.
+  final DateTime? zaman;
+
   PaylasilanRota oyuDegistir() => PaylasilanRota(
     id: id,
     ad: ad,
@@ -42,6 +47,7 @@ class PaylasilanRota {
     yuruyen: yuruyen,
     oyum: !oyum,
     benim: benim,
+    zaman: zaman,
   );
 }
 

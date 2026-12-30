@@ -31,11 +31,12 @@ class YerelAnlatimlar extends StatefulWidget {
 class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
   late Future<List<YerelYer>> _liste = _getir();
 
-  Future<List<YerelYer>> _getir() => widget.sunucu
-      .sehirYerelYerleri(widget.sehir.id)
-      .catchError((Object _) => const <YerelYer>[]);
+  Future<List<YerelYer>> _getir() =>
+      widget.sunucu.sehirYerelYerleri(widget.sehir.id);
 
-  void _yenile() => setState(() => _liste = _getir());
+  void _yenile() => setState(() {
+    _liste = _getir();
+  });
 
   void _bildir(String mesaj) {
     if (!mounted) return;
@@ -123,6 +124,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
                 if (s.connectionState != ConnectionState.done) {
                   return const SizedBox(height: 8);
                 }
+                if (s.hasError) return YuklenemediSatiri(yenidenDene: _yenile);
                 if (l.isEmpty) {
                   return Text(
                     ceviri.henuzAnlatilanBirYerYok,

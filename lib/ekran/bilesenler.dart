@@ -84,6 +84,34 @@ IconData mekanSimgesi(Mekan m) {
   return turIkonu(m.tur);
 }
 
+/// Sunucuya ulaşılamadığında "yok" demek yerine gösterilen satır.
+class YuklenemediSatiri extends StatelessWidget {
+  const YuklenemediSatiri({super.key, required this.yenidenDene, this.mesaj});
+
+  final VoidCallback yenidenDene;
+
+  /// Boşsa "Paylaşımlar yüklenemedi…" yazar.
+  final String? mesaj;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        mesaj ?? ceviri.paylasimlarYuklenemedi,
+        style: TextStyle(color: MolaRenk.metinIkincil),
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        key: const ValueKey('yeniden-yukle'),
+        onPressed: yenidenDene,
+        icon: const Icon(Icons.refresh, size: 19),
+        label: Text(ceviri.yenidenDene),
+      ),
+    ],
+  );
+}
+
 /// Haritanın üstünde duran, arkasını hafifçe bulanıklaştıran cam yüzey.
 class CamKutu extends StatelessWidget {
   const CamKutu({

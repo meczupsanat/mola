@@ -67,6 +67,48 @@ void main() {
     });
   });
 
+  test('Gaziantep ve İstanbul da komşu illere taşmaz', () {
+    const disarida = {
+      'Kilis': LatLng(36.7184, 37.1212),
+      'Birecik': LatLng(37.0253, 37.9769),
+      'Halfeti': LatLng(37.2458, 37.8686),
+      'Pazarcık': LatLng(37.4867, 37.2917),
+      'Gebze': LatLng(40.8028, 29.4307),
+      'Darıca': LatLng(40.7736, 29.4003),
+      'Çayırova': LatLng(40.8165, 29.3725),
+      'Yalova': LatLng(40.6550, 29.2769),
+    };
+    disarida.forEach((ad, p) {
+      expect(bolgeBul(pilotBolgeler, p), isNull, reason: ad);
+    });
+    const gaziantepte = {
+      'Nizip': LatLng(37.0097, 37.7940),
+      'Rumkale': LatLng(37.271, 37.838),
+      'Zeugma, Belkıs': LatLng(37.058, 37.866),
+      'Karkamış': LatLng(36.835, 37.998),
+      'İslahiye': LatLng(37.025, 36.632),
+      'Araban': LatLng(37.425, 37.690),
+    };
+    gaziantepte.forEach((ad, p) {
+      expect(bolgeBul(pilotBolgeler, p)?.id, 'gaziantep', reason: ad);
+    });
+    const istanbulda = {
+      'Silivri': LatLng(41.0742, 28.2482),
+      'Büyükada': LatLng(40.858, 29.120),
+      'Sivriada': LatLng(40.876, 28.970),
+      'Tuzla': LatLng(40.816, 29.303),
+      'Sabiha Gökçen': LatLng(40.8986, 29.3092),
+      'Boğaz ortası': LatLng(41.08, 29.05),
+      'Şile': LatLng(41.1756, 29.6126),
+      'Ağva': LatLng(41.137, 29.855),
+      'Çatalca': LatLng(41.1436, 28.4619),
+      'Rumeli Feneri': LatLng(41.235, 29.111),
+    };
+    istanbulda.forEach((ad, p) {
+      expect(bolgeBul(pilotBolgeler, p)?.id, 'istanbul', reason: ad);
+    });
+  });
+
   test('bolgeBul konumun şehrini verir', () {
     expect(bolgeBul(pilotBolgeler, gaziantepMerkez)?.id, 'gaziantep');
     expect(

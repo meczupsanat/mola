@@ -2514,5 +2514,7 @@
       }
     }
   },
-  "cevrimdisiHaritaSilinsinMi": "Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez."
+  "cevrimdisiHaritaSilinsinMi": "Bu şehrin çevrimdışı haritası silinsin mi? İnternet yokken yeniden indirilemez.",
+  "paylasimlarYuklenemedi": "Paylaşımlar yüklenemedi. İnternet bağlantını kontrol et.",
+  "baziPaylasimlarYuklenemedi": "Bazı paylaşımlar yüklenemedi."
 }

@@ -878,5 +878,7 @@
   "oncekiCumle": "الجملة السابقة",
   "sonrakiCumle": "الجملة التالية",
   "m0HaritadanCikti": "أُزيل {p0} من الخريطة.",
-  "cevrimdisiHaritaSilinsinMi": "هل تُحذف خريطة هذه المدينة المحفوظة؟ لا يمكن تنزيلها مجددًا دون إنترنت."
+  "cevrimdisiHaritaSilinsinMi": "هل تُحذف خريطة هذه المدينة المحفوظة؟ لا يمكن تنزيلها مجددًا دون إنترنت.",
+  "paylasimlarYuklenemedi": "تعذّر تحميل المشاركات. تحقّق من اتصالك بالإنترنت.",
+  "baziPaylasimlarYuklenemedi": "تعذّر تحميل بعض المشاركات."
 }

@@ -15,6 +15,11 @@ class SahteSupabase {
   final notlar = <Map<String, dynamic>>[];
   final fotograflar = <Map<String, dynamic>>[];
   final puanlar = <String, int>{};
+  final sarkilar = <Map<String, dynamic>>[];
+  final yereller = <Map<String, dynamic>>[];
+
+  /// Bu işlevler sunucu hatası verir; '*' hepsi demektir.
+  final bozuk = <String>{};
   var _sira = 0;
 
   int get puanToplami => puanlar.values.fold(0, (a, b) => a + b);
@@ -46,6 +51,9 @@ class SahteSupabase {
     if (!yol.startsWith('/rest/v1/rpc/')) return http.Response('', 200);
     final islev = yol.substring('/rest/v1/rpc/'.length);
     cagrilar.add(islev);
+    if (bozuk.contains('*') || bozuk.contains(islev)) {
+      return http.Response('{"message":"yok"}', 503);
+    }
     final g = r.body.isEmpty
         ? <String, dynamic>{}
         : Map<String, dynamic>.from(jsonDecode(r.body) as Map);
@@ -108,6 +116,10 @@ class SahteSupabase {
           for (final x in yuruyusler)
             if (x['sehir'] == g['p_sehir']) x,
         ]);
+      case 'sehir_sarkilari_listesi':
+        return _json(sarkilar);
+      case 'sehir_yerel_yerleri':
+        return _json(yereller);
       case 'oneri_yaz':
         final id = oneriler.length + 1;
         oneriler.add({

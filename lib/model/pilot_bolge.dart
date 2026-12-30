@@ -56,10 +56,10 @@ class PilotBolge {
   /// değildir ve haritaya çizilmez.
   final double kapsamMetre;
 
-  /// Şehrin gerçek sınırı (kapalı çokgen); boşsa yalnız kapsam çemberi
+  /// Şehrin gerçek sınırı (kapalı çokgenler); boşsa yalnız kapsam çemberi
   /// geçerlidir. Çember komşu illere taşıyorsa (Mersin: Adana, Karaman)
   /// kullanılır.
-  final List<LatLng>? sinir;
+  final List<List<LatLng>>? sinir;
 
   /// Sınır çizgisi yaklaşık olduğu için dışında tanınan pay; kıyı ve
   /// adacıklar da böylece içeride kalır.
@@ -72,7 +72,8 @@ class PilotBolge {
   bool iceriyorMu(LatLng p) {
     if (metreArasi(kapsamMerkezi ?? merkez, p) > kapsamMetre) return false;
     final s = sinir;
-    return s == null || _cokgende(s, p) || _uzaklik(s, p) <= sinirPayiMetre;
+    return s == null ||
+        s.any((h) => _cokgende(h, p) || _uzaklik(h, p) <= sinirPayiMetre);
   }
 }
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show mergeSort, visibleForTesting;
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +20,23 @@ import 'bilesenler.dart';
 import 'birlikte_yuruyus.dart';
 
 enum _AkisSirasi { yeni, yakin, faydali }
+
+/// Akıştaki bir kart ve sıralamada kullanılan bilgileri.
+typedef _AkisKarti = ({
+  Widget kart,
+  DateTime? zaman,
+  double? uzaklik,
+  int fayda,
+});
+
+/// Fotoğraf ve şarkı dosyalarının adı yüklendiği anla başlar
+/// ("hesap/1767091200000-ab12.jpg"); başka biçimdeyse null.
+@visibleForTesting
+DateTime? dosyaZamani(String yol) {
+  final ms = int.tryParse(yol.split('/').last.split('-').first);
+  if (ms == null || ms < 1000000000000) return null;
+  return DateTime.fromMillisecondsSinceEpoch(ms);
+}
 
 /// Şehrin nabzındaki "Akış" sekmesi: anlık not bırakma kutusu, sıralama
 /// seçenekleri ve şehrin değerli paylaşımlarını (anlık not, rota, yürüyüş,
@@ -54,6 +72,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
 
   final _metin = TextEditingController();
   bool _yukleniyor = true;
+  bool _hata = false;
   bool _yazAcik = false;
   bool _gonderiyor = false;
   _AkisSirasi _sira = _AkisSirasi.yeni;
@@ -123,61 +142,53 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
   }
 
   Future<void> _yukle() async {
+    var hata = false;
+    // Gelmeyen türde eldeki liste kalır; "paylaşım yok" denmez.
+    Future<List<T>> al<T>(Future<List<T>> istek, List<T> eldeki) async {
+      try {
+        return await istek;
+      } catch (_) {
+        hata = true;
+        return eldeki;
+      }
+    }
+
+    final sv = widget.sunucu;
+    final sehir = widget.sehir.id;
     final fotoIds = [for (final m in _fotoMekanlari) m.id];
-    final sonuclar = await Future.wait<Object>([
-      widget.sunucu
-          .anlikNotlar(widget.sehir.id)
-          .catchError((Object _) => const <AnlikNot>[]),
-      widget.sunucu
-          .sehirRotalari(widget.sehir.id)
-          .catchError((Object _) => const <PaylasilanRota>[]),
-      widget.sunucu
-          .sehirYuruyusleri(widget.sehir.id)
-          .catchError((Object _) => const <BirlikteYuruyus>[]),
-      (fotoIds.isEmpty
-              ? Future.value(const <(String, String)>[])
-              : widget.sunucu.sehirFotograflari(fotoIds))
-          .catchError((Object _) => const <(String, String)>[]),
-      widget.sunucu
-          .sehirSarkilari(widget.sehir.id)
-          .catchError((Object _) => const <SehirSarkisi>[]),
-      widget.sunucu
-          .sehirYerelYerleri(widget.sehir.id)
-          .catchError((Object _) => const <YerelYer>[]),
-    ]);
+    final (
+      notlar,
+      rotalar,
+      yuruyusler,
+      fotograflar,
+      sarkilar,
+      yereller,
+    ) = await (
+      al(sv.anlikNotlar(sehir), _notlar),
+      al(sv.sehirRotalari(sehir), _rotalar),
+      al(sv.sehirYuruyusleri(sehir), _yuruyusler),
+      fotoIds.isEmpty
+          ? Future.value(const <(String, String)>[])
+          : al(sv.sehirFotograflari(fotoIds), _fotograflar),
+      al(sv.sehirSarkilari(sehir), _sarkilar),
+      al(sv.sehirYerelYerleri(sehir), _yereller),
+    ).wait;
     if (!mounted) return;
     setState(() {
-      _notlar = sonuclar[0] as List<AnlikNot>;
-      _rotalar = sonuclar[1] as List<PaylasilanRota>;
-      _yuruyusler = sonuclar[2] as List<BirlikteYuruyus>;
-      _fotograflar = sonuclar[3] as List<(String, String)>;
-      _sarkilar = sonuclar[4] as List<SehirSarkisi>;
-      _yereller = sonuclar[5] as List<YerelYer>;
+      _notlar = notlar;
+      _rotalar = rotalar;
+      _yuruyusler = yuruyusler;
+      _fotograflar = fotograflar;
+      _sarkilar = sarkilar;
+      _yereller = yereller;
+      _hata = hata;
       _yukleniyor = false;
     });
   }
 
-  List<AnlikNot> _siraliNotlar(List<AnlikNot> ham) {
-    final kopya = [...ham];
-    switch (_sira) {
-      case _AkisSirasi.yeni:
-        kopya.sort((a, b) => b.zaman.compareTo(a.zaman));
-      case _AkisSirasi.yakin:
-        final k = widget.konum;
-        if (k == null) {
-          kopya.sort((a, b) => b.zaman.compareTo(a.zaman));
-        } else {
-          kopya.sort(
-            (a, b) => metreArasi(k, a.nokta).compareTo(metreArasi(k, b.nokta)),
-          );
-        }
-      case _AkisSirasi.faydali:
-        kopya.sort((a, b) {
-          final fark = b.tesekkur.compareTo(a.tesekkur);
-          return fark != 0 ? fark : b.zaman.compareTo(a.zaman);
-        });
-    }
-    return kopya;
+  void _yenidenYukle() {
+    setState(() => _yukleniyor = true);
+    _yukle();
   }
 
   Future<void> _paylas() async {
@@ -230,42 +241,90 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     }
   }
 
-  List<Widget> _karisikAkis() {
-    final siraliNot = _siraliNotlar(_notlar);
-    final anliklar = <Widget>[for (final n in siraliNot) _anlikKarti(n)];
-    final rotalar = <Widget>[
+  /// Bütün türleri seçili sıraya göre tek listede dizer. Eşitlikte ve
+  /// bilgisi olmayan kartlarda sunucudan gelen sıra korunur.
+  List<Widget> _akis() {
+    final k = widget.konum;
+    double? uzaklik(Iterable<LatLng> noktalar) {
+      if (k == null) return null;
+      double? enKisa;
+      for (final n in noktalar) {
+        final d = metreArasi(k, n);
+        if (enKisa == null || d < enKisa) enKisa = d;
+      }
+      return enKisa;
+    }
+
+    double? yereUzaklik(String mekanId) => uzaklik([?_yerBul(mekanId)?.konum]);
+
+    final kartlar = <_AkisKarti>[
+      for (final n in _notlar)
+        (
+          kart: _anlikKarti(n),
+          zaman: n.zaman,
+          uzaklik: uzaklik([n.nokta]),
+          fayda: n.tesekkur,
+        ),
       for (final r in _rotalar)
         if ([for (final id in r.duraklar) ?_yerBul(id)] case final duraklar
             when duraklar.length >= 2)
-          _rotaKarti(r, duraklar),
+          (
+            kart: _rotaKarti(r, duraklar),
+            zaman: r.zaman,
+            uzaklik: uzaklik([for (final m in duraklar) m.konum]),
+            fayda: r.oy,
+          ),
+      for (final f in _fotograflar)
+        (
+          kart: _fotoKarti(f.$1, f.$2),
+          zaman: dosyaZamani(f.$1),
+          uzaklik: yereUzaklik(f.$2),
+          fayda: 0,
+        ),
+      // Yürüyüş ve yerel anlatımda sunucu paylaşma anını vermiyor (yürüyüşün
+      // zamanı buluşma saatidir); "En yeni"de tarihi bilinenlerden sonra gelir.
+      for (final y in _yuruyusler)
+        (
+          kart: _yuruyusKarti(y),
+          zaman: null,
+          uzaklik: yereUzaklik(y.mekanId),
+          fayda: y.katilimci,
+        ),
+      for (final y in _yereller)
+        (
+          kart: _yerelKarti(y),
+          zaman: null,
+          uzaklik: uzaklik([y.konum]),
+          fayda: y.dogrulama,
+        ),
+      for (final s in _sarkilar)
+        (
+          kart: _sesKarti(s),
+          zaman: dosyaZamani(s.yol),
+          uzaklik: null,
+          fayda: s.oy,
+        ),
     ];
-    final fotograflar = <Widget>[
-      for (final f in _fotograflar) _fotoKarti(f.$1, f.$2),
-    ];
-    final yuruyusler = <Widget>[for (final y in _yuruyusler) _yuruyusKarti(y)];
-    final yereller = <Widget>[for (final y in _yereller) _yerelKarti(y)];
-    final sarkilar = <Widget>[for (final s in _sarkilar) _sesKarti(s)];
 
-    // Türleri dönüşümlü dizerek tek bakışta şehrin bütün rengini gösterir.
-    final gruplar = [
-      anliklar,
-      rotalar,
-      fotograflar,
-      yuruyusler,
-      yereller,
-      sarkilar,
-    ];
-    final out = <Widget>[];
-    var enUzun = 0;
-    for (final g in gruplar) {
-      if (g.length > enUzun) enUzun = g.length;
+    int zamanla(_AkisKarti a, _AkisKarti b) => switch ((a.zaman, b.zaman)) {
+      (final x?, final y?) => y.compareTo(x),
+      (null, null) => 0,
+      (null, _) => 1,
+      (_, null) => -1,
+    };
+    int sirala(_AkisKarti a, _AkisKarti b) {
+      final fark = switch (_sira) {
+        _AkisSirasi.yeni => 0,
+        _AkisSirasi.yakin => (a.uzaklik ?? double.infinity).compareTo(
+          b.uzaklik ?? double.infinity,
+        ),
+        _AkisSirasi.faydali => b.fayda.compareTo(a.fayda),
+      };
+      return fark != 0 ? fark : zamanla(a, b);
     }
-    for (var i = 0; i < enUzun; i++) {
-      for (final g in gruplar) {
-        if (i < g.length) out.add(g[i]);
-      }
-    }
-    return out;
+
+    mergeSort(kartlar, compare: sirala);
+    return [for (final k in kartlar) k.kart];
   }
 
   String _kisaSure(List<Mekan> duraklar) {
@@ -894,7 +953,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     final toplamTesekkur = _notlar
         .where((n) => n.benim)
         .fold<int>(0, (t, n) => t + n.tesekkur);
-    final kartlar = _karisikAkis();
+    final kartlar = _akis();
     final yakinYer = _enYakinYerAdi();
 
     return Column(
@@ -989,7 +1048,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
               ],
             ),
           ),
-        if (_notlar.length >= 3) ...[
+        if (kartlar.length >= 3) ...[
           const SizedBox(height: 10),
           Wrap(
             key: const ValueKey('anlik-siralama'),
@@ -1038,6 +1097,12 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
               child: CircularProgressIndicator(),
             ),
           )
+        else if (kartlar.isEmpty && _hata)
+          CamKutu(
+            key: const ValueKey('tumu-yuklenemedi'),
+            dolgu: const EdgeInsets.all(16),
+            child: YuklenemediSatiri(yenidenDene: _yenidenYukle),
+          )
         else if (kartlar.isEmpty)
           CamKutu(
             dolgu: const EdgeInsets.all(16),
@@ -1069,9 +1134,18 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
               ],
             ),
           )
-        else
+        else ...[
+          if (_hata)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: YuklenemediSatiri(
+                mesaj: ceviri.baziPaylasimlarYuklenemedi,
+                yenidenDene: _yenidenYukle,
+              ),
+            ),
           for (final k in kartlar)
             Padding(padding: const EdgeInsets.only(bottom: 10), child: k),
+        ],
       ],
     );
   }

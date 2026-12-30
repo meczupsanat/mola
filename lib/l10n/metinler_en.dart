@@ -3255,4 +3255,11 @@ class MetinlerEn extends Metinler {
   @override
   String get cevrimdisiHaritaSilinsinMi =>
       'Delete this city\'s offline map? It can\'t be downloaded again without internet.';
+
+  @override
+  String get paylasimlarYuklenemedi =>
+      'Couldn\'t load posts. Check your internet connection.';
+
+  @override
+  String get baziPaylasimlarYuklenemedi => 'Some posts couldn\'t be loaded.';
 }

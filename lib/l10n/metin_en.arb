@@ -878,5 +878,7 @@
   "oncekiCumle": "Previous sentence",
   "sonrakiCumle": "Next sentence",
   "m0HaritadanCikti": "{p0} was removed from the map.",
-  "cevrimdisiHaritaSilinsinMi": "Delete this city's offline map? It can't be downloaded again without internet."
+  "cevrimdisiHaritaSilinsinMi": "Delete this city's offline map? It can't be downloaded again without internet.",
+  "paylasimlarYuklenemedi": "Couldn't load posts. Check your internet connection.",
+  "baziPaylasimlarYuklenemedi": "Some posts couldn't be loaded."
 }
