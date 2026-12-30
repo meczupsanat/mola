@@ -890,6 +890,12 @@ class MetinlerTr extends Metinler {
   String get suAnZiyareteKapali => 'Şu an ziyarete kapalı';
 
   @override
+  String get tehlikeli => 'Tehlikeli';
+
+  @override
+  String get girmeHayatiTehlikeVar => 'Girme, hayatî tehlike var';
+
+  @override
   String get nedeniBilinmiyor => 'Nedeni bilinmiyor.';
 
   @override

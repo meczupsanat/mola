@@ -423,7 +423,8 @@ class MekanPaneli extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        KisaZiyaretSatiri(mekan: mekan, metre: m),
+                        if (!mekan.tehlikeli)
+                          KisaZiyaretSatiri(mekan: mekan, metre: m),
                         // Buradan aşağısı pencere yukarı çekilince görünür.
                         const SizedBox(height: 18),
                         MekanDetayBolumleri(
@@ -455,38 +456,43 @@ class MekanPaneli extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Expanded(
-                    child: FilledButton.icon(
-                      key: const ValueKey('panel-gotur'),
-                      onPressed: kesfet,
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        minimumSize: const Size(0, 52),
-                      ),
-                      icon: const Icon(Icons.directions_walk, size: 20),
-                      label: Text(
-                        ceviri.beniOrayaGotur,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                  // Tehlikeli yere yol tarifi verilmez, rotaya eklenmez.
+                  if (!mekan.tehlikeli) ...[
+                    Expanded(
+                      child: FilledButton.icon(
+                        key: const ValueKey('panel-gotur'),
+                        onPressed: kesfet,
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          minimumSize: const Size(0, 52),
+                        ),
+                        icon: const Icon(Icons.directions_walk, size: 20),
+                        label: Text(
+                          ceviri.beniOrayaGotur,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
+                    const SizedBox(width: 8),
+                  ],
                   _KucukDugme(
                     anahtar: const ValueKey('panel-dinle'),
                     ikon: Icons.headphones,
                     yazi: ceviri.dinle,
                     basildi: dinle,
                   ),
-                  const SizedBox(width: 8),
-                  _KucukDugme(
-                    anahtar: const ValueKey('panel-rota'),
-                    ikon: rotada
-                        ? Icons.playlist_add_check
-                        : Icons.playlist_add,
-                    yazi: rotada ? ceviri.rotamda : ceviri.rotamaEkle,
-                    basildi: () => listelerim.rotaDegistir(mekan.id),
-                  ),
+                  if (!mekan.tehlikeli) ...[
+                    const SizedBox(width: 8),
+                    _KucukDugme(
+                      anahtar: const ValueKey('panel-rota'),
+                      ikon: rotada
+                          ? Icons.playlist_add_check
+                          : Icons.playlist_add,
+                      yazi: rotada ? ceviri.rotamda : ceviri.rotamaEkle,
+                      basildi: () => listelerim.rotaDegistir(mekan.id),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -508,6 +514,11 @@ class _AcikRozeti extends StatelessWidget {
   Widget build(BuildContext context) {
     final d = mekan.kapali ? null : mekan.saatler?.durum(uygulamaSaati());
     final (String yazi, Color renk, IconData ikon) = switch (d?.acik) {
+      _ when mekan.tehlikeli => (
+        ceviri.tehlikeli,
+        GeceRenk.uyari,
+        Icons.warning_amber_rounded,
+      ),
       _ when mekan.kapali => (
         ceviri.kapali,
         GeceRenk.uyari,

@@ -133,6 +133,8 @@ extension _HaritaYolculugu on _HaritaEkraniState {
 
   void _ugrandi(Mekan m) {
     if (!widget.listelerim.ugrandi(m.id)) return;
+    // Tehlikeli yer puanla özendirilmez.
+    if (m.tehlikeli) return;
     _puanlar.ugrama(m.ad, mekanId: m.id);
     _damgaSetleriniOdullendir(m);
     if (_molaPuani.suruyor && _oneriler.any((o) => o.id == m.id)) {

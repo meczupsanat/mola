@@ -599,14 +599,20 @@ class KapaliUyarisi extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.lock_clock, size: 20, color: MolaRenk.mercan),
+          Icon(
+            mekan.tehlikeli ? Icons.warning_amber_rounded : Icons.lock_clock,
+            size: 20,
+            color: MolaRenk.mercan,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  ceviri.suAnZiyareteKapali,
+                  mekan.tehlikeli
+                      ? ceviri.girmeHayatiTehlikeVar
+                      : ceviri.suAnZiyareteKapali,
                   style: yazi.titleSmall?.copyWith(
                     color: MolaRenk.mercan,
                     fontWeight: FontWeight.w700,

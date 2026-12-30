@@ -885,6 +885,12 @@ class MetinlerAr extends Metinler {
   String get suAnZiyareteKapali => 'مغلق أمام الزوار الآن';
 
   @override
+  String get tehlikeli => 'خطر';
+
+  @override
+  String get girmeHayatiTehlikeVar => 'لا تدخل: خطر على الحياة';
+
+  @override
   String get nedeniBilinmiyor => 'السبب غير معروف.';
 
   @override

@@ -70,11 +70,12 @@ class Mekan {
     this.kamuTesisi = false,
     this.kapali = false,
     this.kapaliNedeni,
+    this.tehlikeli = false,
     this.gezmeSuresiDk,
     this.ucret,
     this.erisilebilirlik,
     this.adres,
-  });
+  }) : assert(!tehlikeli || (kapali && kapaliNedeni != null));
 
   final String id;
   final String ad;
@@ -115,6 +116,12 @@ class Mekan {
 
   /// Kapalı olmasının bilinen nedeni; bilinmiyorsa boş.
   final String? kapaliNedeni;
+
+  /// Yalnız uzmanların girebildiği, hayatî tehlikesi olan yer (ör. derin
+  /// düden). Haritada uyarısıyla durur (Müslüm, 30 Aralık 2026) ama
+  /// uygulama kimseyi oraya çağırmaz: önerilmez, yol tarifi düğmesi ve
+  /// uğrama puanı yoktur. [kapali] da işaretlenir, nedeni tehlikeyi anlatır.
+  final bool tehlikeli;
 
   /// Yerin rahatça gezilmesi için gereken yaklaşık süre (dakika);
   /// bilinmiyorsa türüne göre bir tahmin kullanılır ([gezmeSuresi]).
@@ -185,8 +192,12 @@ class Mekan {
     return ar ?? _en?.not ?? not;
   }
 
-  String? get kapaliNedeniYazisi =>
-      kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
+  String? get kapaliNedeniYazisi {
+    if (kapaliNedeni == null) return null;
+    final ar = arapcaMi ? arapcaMetinler[kapaliNedeni] : null;
+    return ar ?? _en?.kapaliNedeni ?? kapaliNedeni;
+  }
+
   String? get ucretYazisi {
     if (uzakUcretler.containsKey(id)) {
       final u = uzakUcretler[id];

@@ -3,6 +3,54 @@ import '../../model/uzun_hikaye.dart';
 /// Mersin'in ilçelerindeki yerlerin uzun hikâyeleri. Her hikâye yalnız altındaki
 /// kaynaklara dayanır; efsane ve rivayetler metinde açıkça ayrılır.
 const Map<String, UzunHikaye> mersinIlHikayeleri = {
+  'peynirlikonu-magarasi': UzunHikaye(
+    metin:
+        'Önce uyarı: buraya girmeyin, ağzına da yaklaşmayın. Peynirlikönü dik ve derin bir düden. Yalnız eğitimli ve donanımlı mağaracılar, büyük ekiplerle ve günler süren hazırlıkla inebilir.\n\n'
+        'Boğaziçi Üniversitesi\'nin mağaracıları burayı 1990\'ların başında buldu ve yıl yıl daha derine indi. 2000\'de ulaştıkları derinlik 1.322 metreydi; bu, o günün Türkiye rekoruydu.\n\n'
+        'Ağustos 2001\'de bir ekip yeniden aşağıdaydı. Gece yağan yağmurun ardından sel suları mağarayı doldurdu ve dışarıyla bağlantı kesildi. Bin metreden derinde çalışan genç bir mağaracı sele kapılarak hayatını kaybetti. Üniversite öğrencisiydi. Arkadaşları onu hemen çıkaramadı; ailesine ancak üç yıl sonra kavuşabildi.\n\n'
+        '2004 yazında Türk ve Bulgar mağaracılar geri döndü. 700 ve 1.300 metrede yer altı kampları kurdular, arkadaşlarını bulup ailesine teslim ettiler. 5 Ağustos\'ta da mağaranın sonundaki büyük göle, 1.429 metreye ulaştılar. Burası bugün Türkiye\'nin bilinen en derin mağarası. Öbür adı EGMA, iki mağaracının adlarının baş harflerinden geliyor.\n\n'
+        'O gün aşağıdakiler bu işin eğitimini almış kişilerdi ve yine de selden kaçamadılar. Buranın hikâyesini uzaktan dinleyin; mağaranın kendisini mağaracılara bırakın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Egma Sinkhole',
+        'https://en.wikipedia.org/wiki/Egma_Sinkhole',
+      ),
+      HikayeKaynagi(
+        'Hürriyet, 23 Ağustos 2001',
+        'https://www.hurriyet.com.tr/gundem/magaraci-ilk-gun-oldu-kuskusu-11679',
+      ),
+      HikayeKaynagi(
+        'Hürriyet, 6 Ağustos 2004',
+        'https://www.hurriyet.com.tr/gundem/kayip-magaraci-rekor-denemesinde-bulundu-247237',
+      ),
+      HikayeKaynagi(
+        'Mağaracılık Federasyonu: Mağara kurtarma tarihçesi',
+        'https://tumaf.org/arama-kurtarma/tarihce-2/',
+      ),
+    ],
+  ),
+  'cukurpinar-magarasi': UzunHikaye(
+    metin:
+        'Önce uyarı: buraya girmeyin, ağzına da yaklaşmayın. Çukurpınar 1.196 metre derinliğinde bir düden. Yalnız eğitimli ve donanımlı mağaracılar inebilir.\n\n'
+        'Mağarayı bilim insanları değil, yaylaya çıkan Kükür köyünden biri buldu. Boğaziçi Üniversitesi\'nin mağaracıları 24 Temmuz 1989\'da araştırmaya başladı ve işi beş aşamada, 6 Eylül 1992\'de bitirdi. Ortaya 3.350 metre uzunluğunda bir yer altı dünyası çıktı. Bu derinlikle Türkiye\'nin en derin üçüncü mağarası sayılıyor.\n\n'
+        'İçinde iki gölcük var. Suları yerin altından yol bulup Anamur\'un Dragon Çayı\'na karışıyor. Yani aşağıda, kıyıya yakın bir köprüde baktığınız suyun bir bölümü buradan, dağın içinden geliyor.\n\n'
+        'Bu suyun bir de acı yüzü var. Hemen yakındaki Peynirlikönü Mağarası\'nda, Ağustos 2001\'de yağmurun ardından gelen ani sel, bin metreden derinde çalışan genç bir mağaracının canını aldı. O, bu işin eğitimini almış biriydi ve yanında ekibi vardı.\n\n'
+        'Bu yüzden Çukurpınar haritada bir gezi yeri olarak değil, bilinmesi gereken bir yer olarak duruyor. Hikâyesini dinleyin, manzarayı uzaktan izleyin ve düdenin ağzından uzak durun.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Çukurpınar Cave',
+        'https://en.wikipedia.org/wiki/%C3%87ukurp%C4%B1nar_Cave',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Egma Sinkhole',
+        'https://en.wikipedia.org/wiki/Egma_Sinkhole',
+      ),
+      HikayeKaynagi(
+        'Mağaracılık Federasyonu: Mağara kurtarma tarihçesi',
+        'https://tumaf.org/arama-kurtarma/tarihce-2/',
+      ),
+    ],
+  ),
   'mamure-kalesi': UzunHikaye(
     metin:
         'Anamur\'un altı kilometre doğusunda, dalgaların surlara vurduğu yerde koca bir kale duruyor. Mamure Kalesi 23.500 metrekarelik bir alanı kaplıyor; 39 kulesi ve burcu geniş sur yollarıyla birbirine bağlanıyor, çevresini de bir hendek dolaşıyor.\n\n'

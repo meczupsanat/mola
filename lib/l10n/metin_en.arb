@@ -225,6 +225,8 @@
   "molaKulturPuani10Uzerinden0": "MOLA culture score {p0} out of 10",
   "mola010": "MOLA {p0}/10",
   "suAnZiyareteKapali": "Closed to visitors right now",
+  "tehlikeli": "Dangerous",
+  "girmeHayatiTehlikeVar": "Do not enter: danger to life",
   "nedeniBilinmiyor": "Reason unknown.",
   "oyunGonderilemediInternetBaglantiniKontrolEt": "Your vote could not be sent; check your connection.",
   "yerOnerileri": "Place suggestions",

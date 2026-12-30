@@ -883,6 +883,8 @@
     }
   },
   "suAnZiyareteKapali": "Şu an ziyarete kapalı",
+  "tehlikeli": "Tehlikeli",
+  "girmeHayatiTehlikeVar": "Girme, hayatî tehlike var",
   "nedeniBilinmiyor": "Nedeni bilinmiyor.",
   "oyunGonderilemediInternetBaglantiniKontrolEt": "Oyun gönderilemedi; internet bağlantını kontrol et.",
   "yerOnerileri": "Yer önerileri",

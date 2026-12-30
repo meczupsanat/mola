@@ -31,7 +31,9 @@ extension _HaritaRotasi on _HaritaEkraniState {
                   ),
                   title: Text(y.mekan.ad),
                   subtitle: Text(turYazisi(y.mekan)),
-                  trailing: y.mekan.kapali ? const KapaliEtiketi() : null,
+                  trailing: y.mekan.kapali
+                      ? KapaliEtiketi(tehlikeli: y.mekan.tehlikeli)
+                      : null,
                   onTap: () => Navigator.pop(ctx, y),
                 ),
               const SizedBox(height: 8),

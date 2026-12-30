@@ -102,6 +102,10 @@ String varisCumlesi(int sayi) => dil(
 /// Bir yerin 50 metre yakınına gelince bildirimin gövdesi: varsa yerin
 /// kendi özeti, ardından dinleme daveti.
 String yakinlikGovdesi(Mekan m) {
+  // Tehlikeli yerin yanında davet değil uyarı gider.
+  if (m.tehlikeli) {
+    return '${ceviri.girmeHayatiTehlikeVar}. ${m.kapaliNedeniYazisi}';
+  }
   final davet = ceviri.hikayesiniDinlemekIcinDokun;
   final ozet = m.davetCumlesi;
   return ozet == null ? davet : '$ozet. $davet';
@@ -217,12 +221,13 @@ class CihazBildirimci implements Bildirimci {
             category: _kanal.category,
             visibility: NotificationVisibility.public,
             actions: [
-              AndroidNotificationAction(
-                m.id,
-                ceviri.dinle,
-                showsUserInterface: true,
-                cancelNotification: true,
-              ),
+              if (!m.tehlikeli)
+                AndroidNotificationAction(
+                  m.id,
+                  ceviri.dinle,
+                  showsUserInterface: true,
+                  cancelNotification: true,
+                ),
             ],
           ),
           iOS: const DarwinNotificationDetails(),

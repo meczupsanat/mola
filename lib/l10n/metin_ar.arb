@@ -225,6 +225,8 @@
   "molaKulturPuani10Uzerinden0": "تقييم MOLA الثقافي {p0} من 10",
   "mola010": "MOLA {p0}/10",
   "suAnZiyareteKapali": "مغلق أمام الزوار الآن",
+  "tehlikeli": "خطر",
+  "girmeHayatiTehlikeVar": "لا تدخل: خطر على الحياة",
   "nedeniBilinmiyor": "السبب غير معروف.",
   "oyunGonderilemediInternetBaglantiniKontrolEt": "تعذّر إرسال صوتك؛ تحقّق من اتصالك بالإنترنت.",
   "yerOnerileri": "اقتراحات الأماكن",

@@ -1954,6 +1954,16 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A coastal pine-forested nature park in Aydıncık, also known as İncekum Nature Park.',
     hikaye: 'Known locally as İncekum Nature Park, Aydıncık Nature Park protects coastal pine woodland and quiet Mediterranean coves.',
   ),
+  'cukurpinar-magarasi': MekanCevirisi(
+    ozet: 'Do not enter, danger to life: a 1,196-metre-deep sinkhole that only equipped cavers can descend.',
+    hikaye: 'On the Taşeli Plateau about 40 km north of Anamur, this 1,196-metre sinkhole is among Türkiye\'s deepest caves. Cavers from Boğaziçi University explored it between 1989 and 1992. Only equipped cavers can descend.',
+    kapaliNedeni: 'A steep, deep sinkhole: only trained, equipped cavers working in a team can enter. In 2001 a flash flood killed a caver in the neighbouring Peynirlikönü sinkhole. Stay away from the opening and do not go in.',
+  ),
+  'peynirlikonu-magarasi': MekanCevirisi(
+    ozet: 'Do not enter, danger to life: Türkiye\'s deepest known cave at 1,429 metres. A caver died here in 2001.',
+    hikaye: 'At 1,429 metres this sinkhole on the Taşeli Plateau is Türkiye\'s deepest known cave. A flash flood killed a caver here in 2001. Only equipped cavers can descend.',
+    kapaliNedeni: 'A steep, deep sinkhole: only trained, equipped cavers working in a team can enter. In August 2001 a flash flood killed a caver more than a thousand metres down. Stay away from the opening and do not go in.',
+  ),
   'softa-kalesi': MekanCevirisi(
     ozet: 'A dramatic coastal fortress perched above ancient Sycae in Bozyazı.',
     hikaye: 'Rising steeply above the Mediterranean near Tekmen in Bozyazı, Softa Castle overlooks the site of ancient Sycae and guarded coastal shipping and roads.',

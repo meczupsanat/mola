@@ -4,6 +4,8 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
+  'Dik ve derin bir düden: yalnız eğitimli ve donanımlı mağaracılar, ekiple girebilir. Ağustos 2001\'de ani bir sel, bin metreden derinde bir mağaracının canını aldı. Ağzına yaklaşma, içine girme.': 'هوة عميقة شديدة الانحدار: لا يدخلها إلا مستكشفو كهوف مدربون ومجهزون ضمن فريق. في أغسطس 2001 أودى سيل مفاجئ بحياة مستكشف على عمق يزيد على ألف متر. ابتعد عن الفتحة ولا تدخل.',
+  'Dik ve derin bir düden: yalnız eğitimli ve donanımlı mağaracılar, ekiple girebilir. Hemen yakınındaki Peynirlikönü\'nde 2001\'de ani bir sel bir mağaracının canını aldı. Ağzına yaklaşma, içine girme.': 'هوة عميقة شديدة الانحدار: لا يدخلها إلا مستكشفو كهوف مدربون ومجهزون ضمن فريق. في عام 2001 أودى سيل مفاجئ بحياة مستكشف في هوة بينيرلي أونو المجاورة. ابتعد عن الفتحة ولا تدخل.',
   'Tiyatro bölümü restorasyon nedeniyle ziyarete kapalı.':
       'قسم المسرح مغلق أمام الزوار بسبب الترميم.',
   'Kabartmalara dik ve tehlikeli bir kaya inişiyle ulaşılıyor. Tek başına gitme.':
@@ -1226,6 +1228,8 @@ const Map<String, String> arapcaSablonlar = {
 /// Yer özetleri: İngilizce özet → Arapça. Aynı özeti taşıyan bütün yerler
 /// (ör. "Mosque.") tek satırla çevrilir.
 const Map<String, String> arapcaOzetler = {
+  'Do not enter, danger to life: Türkiye\'s deepest known cave at 1,429 metres. A caver died here in 2001.': 'لا تدخل، خطر على الحياة: أعمق كهف معروف في تركيا بعمق 1429 مترًا. توفي هنا مستكشف كهوف عام 2001.',
+  'Do not enter, danger to life: a 1,196-metre-deep sinkhole that only equipped cavers can descend.': 'لا تدخل، خطر على الحياة: هوة عمقها 1196 مترًا لا ينزلها إلا مستكشفو كهوف مجهزون.',
   'A butcher-grill in the side street facing the castle, cooking külbastı and kıyma since 1985.':
       'جزار ومشواة في الزقاق المقابل للقلعة، يطهو الكولباستي والكيما منذ 1985.',
   'A kebab house on the north side of the castle, open since 1996.':

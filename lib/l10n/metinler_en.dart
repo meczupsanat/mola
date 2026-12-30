@@ -891,6 +891,12 @@ class MetinlerEn extends Metinler {
   String get suAnZiyareteKapali => 'Closed to visitors right now';
 
   @override
+  String get tehlikeli => 'Dangerous';
+
+  @override
+  String get girmeHayatiTehlikeVar => 'Do not enter: danger to life';
+
+  @override
   String get nedeniBilinmiyor => 'Reason unknown.';
 
   @override

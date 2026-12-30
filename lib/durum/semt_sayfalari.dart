@@ -53,6 +53,8 @@ List<SemtSayfasi> semtSayfalari({
   final gruplar = <String, List<Mekan>>{};
   final ilceler = <String, String?>{};
   for (final m in yerler) {
+    // Semt sayfası "gezilmeyen" diye tehlikeli yere çağırmaz.
+    if (m.tehlikeli) continue;
     final (mahalle, ilce) = semtler[m.id] ?? (null, null);
     final ad = mahalle == null ? '' : semtAdi(mahalle);
     final anahtar = ad.isEmpty ? '' : '$ad|${ilce ?? ''}';

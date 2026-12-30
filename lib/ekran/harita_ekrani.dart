@@ -1070,6 +1070,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final m = r.mekanId == null ? null : _mekanBul(r.mekanId!);
     if (m == null || !m.kapali) return null;
     final neden = m.kapaliNedeniYazisi;
+    if (m.tehlikeli) return '${ceviri.girmeHayatiTehlikeVar}. $neden';
     return neden == null
         ? ceviri.suAnZiyareteKapali
         : '${ceviri.suAnZiyareteKapali}: $neden';
@@ -1224,7 +1225,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Bir yerde iki dakika kalınca hikâyesinden gözle görülen bir ayrıntıyı
   /// gösterir: aynı yer için günde bir kez, susulduysa ya da araçtayken hiç.
   Future<void> _yavasBak(Mekan m, DateTime simdi) async {
-    final cumle = m.bakmaCumlesi;
+    final cumle = m.tehlikeli ? null : m.bakmaCumlesi;
     if (cumle == null || _susma.susuyorMu(simdi) || _aracta) return;
     if (!await _gunluk.bugunIlkMi('$bakmaYukOneki${m.id}', simdi)) return;
     if (!mounted) return;
@@ -1315,8 +1316,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void _geldinBildir(Mekan m) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ceviri.m0YanindasinHikayesiniDinlemekIsterMisin(m.ad)),
-        action: SnackBarAction(label: ceviri.dinle, onPressed: () => _dinle(m)),
+        // Tehlikeli yerin yanında davet değil uyarı çıkar.
+        content: Text(
+          m.tehlikeli
+              ? '${ceviri.m0Yanindasin(m.ad)}. ${yakinlikGovdesi(m)}'
+              : ceviri.m0YanindasinHikayesiniDinlemekIsterMisin(m.ad),
+        ),
+        action: m.tehlikeli
+            ? SnackBarAction(
+                label: ceviri.yereBak,
+                onPressed: () => _bakmaSayfasiniAc(m),
+              )
+            : SnackBarAction(label: ceviri.dinle, onPressed: () => _dinle(m)),
         // Düğmeli bildirimler kendiliğinden kapanmaz; haritayı kapatmasın.
         persist: false,
         duration: const Duration(seconds: 6),
@@ -2131,7 +2142,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                               ),
                                       ),
                                       trailing: m.kapali
-                                          ? const KapaliEtiketi()
+                                          ? KapaliEtiketi(
+                                              tehlikeli: m.tehlikeli,
+                                            )
                                           : null,
                                       onTap: () => _molaSonucunaGit(m),
                                     ),
@@ -2586,11 +2599,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
 /// Listelerde kalıcı kapalı yerin yanına konan küçük "Kapalı" etiketi.
 class KapaliEtiketi extends StatelessWidget {
-  const KapaliEtiketi({super.key});
+  const KapaliEtiketi({super.key, this.tehlikeli = false});
+
+  /// Tehlikeli yerde "Kapalı" yerine "Tehlikeli" yazar.
+  final bool tehlikeli;
 
   @override
   Widget build(BuildContext context) => Text(
-    ceviri.kapali,
+    tehlikeli ? ceviri.tehlikeli : ceviri.kapali,
     style: TextStyle(
       color: MolaRenk.uyari,
       fontSize: 12,

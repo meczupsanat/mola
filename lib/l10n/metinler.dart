@@ -1453,6 +1453,18 @@ abstract class Metinler {
   /// **'Şu an ziyarete kapalı'**
   String get suAnZiyareteKapali;
 
+  /// No description provided for @tehlikeli.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tehlikeli'**
+  String get tehlikeli;
+
+  /// No description provided for @girmeHayatiTehlikeVar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Girme, hayatî tehlike var'**
+  String get girmeHayatiTehlikeVar;
+
   /// No description provided for @nedeniBilinmiyor.
   ///
   /// In tr, this message translates to:

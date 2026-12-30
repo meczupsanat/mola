@@ -40,11 +40,16 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   Çukurpınar mağaraları uyarısız doğa pini olarak çıkıyordu. Buralara yalnız donanımlı
   mağaracılar girebilir; Peynirlikönü'nde 2001'de bir mağaracı öldü. Adamkayalar'ın
   tehlikeli inişi de yazmıyordu.
-- **Çözüm:** İki mağara haritadan çıkarıldı. Adamkayalar'a "Kabartmalara dik ve
-  tehlikeli bir kaya inişiyle ulaşılıyor. Tek başına gitme." notu üç dilde eklendi.
-  `Mekan.notYazisi` artık Arapçası yazılmış notu Arapça gösteriyor.
-- **Kural:** Uzmanlık ya da donanım isteyen yer gezi yeri olarak eklenmez. İki mağarayı
-  geri ekleme.
+- **Çözüm:** İki mağara önce çıkarıldı, sonra Müslüm'ün sözüyle uyarısıyla geri kondu:
+  "1 ve 2 yi geri koy ama tehlikesini bildir. Ölen mağaracıdan da bahsedersin insanlar
+  tehlikesini daha net anlar." Özet, sayfanın başındaki kırmızı uyarı ve hikâye tehlikeyi ve
+  Ağustos 2001'deki sel kazasını anlatıyor (üç dilde; kişinin adı yazılmaz).
+  `Mekan.tehlikeli` işaretli yerde "Tehlikeli" rozeti çıkar; yer önerilmez, damga setine
+  ve semt sayfasına girmez, "Beni oraya götür" ve "Rotama ekle" düğmeleri ile uğrama puanı
+  yoktur, yanına gelene davet yerine uyarı bildirimi gider. Adamkayalar'a "Kabartmalara
+  dik ve tehlikeli bir kaya inişiyle ulaşılıyor. Tek başına gitme." notu üç dilde eklendi.
+- **Kural:** Uzmanlık ya da donanım isteyen yer ancak `tehlikeli: true` ve `kapaliNedeni`
+  ile eklenir. Bu iki mağaranın uyarısını kaldırma.
 - **Test:** `test/veri/tehlikeli_yerler_test.dart`.
 
 ### 3. Mersin müze saatleri ve ücretleri (`8db4d11`)
@@ -93,7 +98,7 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   Öküzlü, Tapureli, Üçayaklı, Olba, Mezgitkale, Mancınık Kalesi, Hançerkale).
   `kaleburnu-kalesi` silindi. Fotoğraf Uzuncaburç'a taşındı, Tarsus Müzesi'ninki
   kaldırıldı. Kırkkaşık metni "Ulu Cami'ye gelir sağlamak için" oldu. Uzuncaburç'a not
-  eklendi. Mersin'de şimdi 179 yer var.
+  eklendi. Mersin'de iki mağara geri gelince 181 yer var.
 - **Kural:** `36.583333` gibi dakikaya yuvarlanmış konum ikinci bir kaynakla
   denetlenmeden girilmez.
 
@@ -140,8 +145,8 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   196 harf).
 - **Çözüm:** `lib/veri/hikayeler/mersin_il.dart` dosyasında uzun hikâyeler yazılıyor; ilk
   38 yer bitti (Mamure, Anemurium, Alahan, Kızkalesi, Uzuncaburç, Tarsus ve ötekiler).
-  Kalan yerler sürüyor. Haritadan çıkan üç kayıt: Peynirlikönü ve Çukurpınar mağaraları
-  (tehlikeli) ile Kaleburnu Kalesi ("Cemilli Kalesi"nin çift kaydı).
+  Kalan yerler sürüyor. Haritadan çıkan tek kayıt Kaleburnu Kalesi ("Cemilli
+  Kalesi"nin çift kaydı).
 - **Kural:** Her hikâye altındaki kaynağa dayanır, efsane ve rivayet metinde ayrılır.
   Kaynağı yetmeyen yer kısa kalır.
 - **Test:** `test/veri/uzun_hikaye_test.dart`.
@@ -162,6 +167,7 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
   Claude yazıyor: `lib/veri/hikayeler/mersin_il.dart`. Çakışmamak için Gemini bu iki dosyaya
   dokunmasın, Gaziantep verisiyle devam etsin. Kaynağı olmayan yere uzun hikâye yazılmaz.
 - **Sekme adları:** "Kalsın." Akış, Ses ve Foto.
+- **Derin mağaralar:** "Geri koy ama tehlikesini bildir." Yukarıda 2. madde.
 - **İş düzeni:** İşler tek tek yapılır, her işe başlamadan önce onayı alınır. Veri
   eksikleri (saat, ücret, hikâye) için onay beklenmez. Süreç bitmeden APK kurulması
   önerilmez.
