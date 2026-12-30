@@ -143,10 +143,14 @@ Müslüm, 29-30 Aralık'taki değişikliklerin baştan sona incelenmesini istedi
 
 - **Bulgu:** `mersin_il.dart` içindeki 120 yerin hepsinin hikâyesi bir iki cümleydi (ortanca
   196 harf).
-- **Çözüm:** `lib/veri/hikayeler/mersin_il.dart` dosyasında uzun hikâyeler yazılıyor; ilk
-  38 yer bitti (Mamure, Anemurium, Alahan, Kızkalesi, Uzuncaburç, Tarsus ve ötekiler).
-  Kalan yerler sürüyor. Haritadan çıkan tek kayıt Kaleburnu Kalesi ("Cemilli
-  Kalesi"nin çift kaydı).
+- **Çözüm:** `lib/veri/hikayeler/mersin_il.dart` dosyasında 105 uzun hikâye var; il listesindeki
+  yerlerin 17'si dışında hepsi tamam. Her hikâye kaynağıyla bir kez daha karşılaştırıldı,
+  kaynağın söylemediği ayrıntılar çıkarıldı. Haritadan çıkan tek kayıt Kaleburnu Kalesi
+  ("Cemilli Kalesi"nin çift kaydı).
+- **Kısa kalanlar (yeterli kaynak bulunamadı ya da işletme):** Tarsus Saat Kulesi, Miralay
+  Ahmet Bey Camii, Eski Tarsus Evleri, Hacı Paşa Saat Kulesi, Alaeddin Camii (Silifke),
+  Belenkeşlik Kalesi, Sarayın Kulesi, Hançerkale, Demirciören Ören Yeri, Korasion, Kıbrıs Şehitliği,
+  Mersin Kültür Parkı ile beş kafe ve lokanta. Kaynak bulunursa aynı dosyaya eklenir.
 - **Kural:** Her hikâye altındaki kaynağa dayanır, efsane ve rivayet metinde ayrılır.
   Kaynağı yetmeyen yer kısa kalır.
 - **Test:** `test/veri/uzun_hikaye_test.dart`.

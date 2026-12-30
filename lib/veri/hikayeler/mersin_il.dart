@@ -629,4 +629,921 @@ const Map<String, UzunHikaye> mersinIlHikayeleri = {
       ),
     ],
   ),
+  'refah-sehitleri-aniti': UzunHikaye(
+    metin:
+        'Atatürk Parkı\'nda, denize yirmi metre kala, kalın gövdeli bir dikilitaş duruyor. Bu anıt iki gemiyi ve geri dönemeyen denizcileri hatırlatıyor.\n\n'
+        '23 Haziran 1941\'de, saat 17.30\'da Refah vapuru Mersin\'den ayrıldı. Kırk yaşında bir kömür gemisiydi. İçinde İngiltere\'ye eğitime giden denizciler ve genç Hava Harp Okulu öğrencileriyle birlikte 200 kişi vardı. Gemiyi inceleyen komutan onu bu yolculuğa uygun bulmamıştı: yatacak yer yetersizdi, filika da yalnız iki taneydi. Türkiye savaşta tarafsızdı; bunu göstermek için geminin yanlarına bayrak boyandı, gece ışıkları yakıldı.\n\n'
+        'O gece 22.30 sularında Refah torpillendi ve dört saat içinde battı. 168 kişi öldü, 32 kişi kurtuldu. Bir filikadaki 28 kişi yirmi saat sonra Türkiye kıyısına ulaşabildi. Saldırıyı hiçbir ülke üstlenmedi.\n\n'
+        'Anıt aynı zamanda 1890\'da Japonya açıklarında batan Ertuğrul fırkateynini de anıyor. Zaten fikir de oradan doğdu: 1970\'te Japonya\'daki Ertuğrul anıtını gören Deniz Kuvvetleri Komutanı Celal Eyiceoğlu, benzerinin Mersin\'de yapılmasını istedi.\n\n'
+        'Duvarlardaki yazıları okuyun, sonra denize dönün. Refah\'ın son ayrıldığı liman bu kıyıdaydı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Mersin Martyrs\' Memorial',
+        'https://en.wikipedia.org/wiki/Mersin_Martyrs%27_Memorial',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Refah tragedy',
+        'https://en.wikipedia.org/wiki/Refah_tragedy',
+      ),
+    ],
+  ),
+  'gumuskum-tabiat-parki': UzunHikaye(
+    metin:
+        'Mersin\'in güneybatısında, denizin kıyısında 1,8 kilometrelik bir kumsal ve onu gölgeleyen çamlar var. Gümüşkum, adını kumunun renginden alıyor.\n\n'
+        'Burası yalnız insanların kumsalı değil. Yeşil deniz kaplumbağaları ile iribaş deniz kaplumbağaları kumsalın bir bölümüne yumurta bırakıyor. Parkın içinde yaralı kaplumbağaların iyileştirildiği bir merkez de var. Kumların arasında ise nesli tehlikede olan kum zambağı açıyor.\n\n'
+        '1977\'de dinlenme yeri olan koruluk, 2011\'de tabiat parkı ilan edildi. 2015 yazında bu koruma kaldırıldı. Mersinliler buna karşı çıktı, ses çıkardı ve yaklaşık bir ay içinde karar geri alındı. Yani bu kumsalı bugün hâlâ bir park olarak görebiliyorsanız, bunda şehrin payı büyük.\n\n'
+        'Kumsalda yürürken işaretli yuvalara basmayın, akşamları ışık ve gürültü yapmayın, kum zambağını koparmayın. Kaplumbağalar karanlığı ve sessizliği sever; onlara bırakacağınız en güzel hediye bu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: 100th Anniversary (Gümüşkum) Nature Park',
+        'https://en.wikipedia.org/wiki/100th_Anniversary_(G%C3%BCm%C3%BC%C5%9Fkum)_Nature_Park',
+      ),
+    ],
+  ),
+  'tece-kalesi': UzunHikaye(
+    metin:
+        'Tece\'nin evleri arasında üç katlı bir kulenin duvarları hâlâ direniyor. Çoğu kale tepelere kurulur; bu ise alçakta, kıyı yolunun dibinde. Çünkü görevi yolu tutmaktı.\n\n'
+        'Kalenin kim tarafından yapıldığını anlatan bir kayıt yok. Biçimi Geç Roma ya da Bizans dönemini düşündürüyor. Sonra Haçlılar ve Kilikya Ermeni Krallığı da onu kullandı. 1981\'de kaleyi inceleyen arkeolog Robert Edwards, ayakta kalan kulenin 12. ve 13. yüzyıl Ermeni ustalarının işine benzediğini yazdı.\n\n'
+        'Çevresinde bir zamanlar dikdörtgen bir sur vardı; yedi küçük kulesinin izleri seçiliyor. Surların içinde 1.560 metrekarelik bir alan kalıyordu. Bugün ayakta duran kulenin kuzey duvarı 13, doğu duvarı 12 metre yüksekliğinde. Duvarların kalınlığı bir buçuk metre.\n\n'
+        'Duvarın dış yüzüne bakın: taşların ortası kabarık bırakılmış. İç yüzde ise taşlar düzgün kesilmiş. Dışarıya güç, içeriye özen göstermişler.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Tece Castle',
+        'https://en.wikipedia.org/wiki/Tece_Castle',
+      ),
+    ],
+  ),
+  'tarsus-muzesi': UzunHikaye(
+    metin:
+        'Tarsus\'un neresini kazsanız altından bir şey çıkıyor. O şeylerin yolu da çoğu zaman bu müzeye düşüyor: arşivinde 35 binden fazla eser var.\n\n'
+        'Eserler 1969-1970\'te toplanmaya başladı ve müze 1971\'de, 16. yüzyıldan kalma Kubat Paşa Medresesi\'nde açıldı. 1999\'da bugünkü yerine, 75. Yıl Kültür Merkezi\'ne taşındı.\n\n'
+        'Müzenin iki büyük salonu var. Arkeoloji salonu Cilalı Taş Devri\'nden Bizans\'a yaklaşık yedi bin yılı anlatıyor. Gözlükule Höyüğü, Donuktaş Tapınağı ve Aziz Pavlus Kuyusu\'ndan çıkan buluntular burada. Etnografya salonunda Yörük ve Türkmen eşyaları, dokumalar, silahlar ve eski bir Tarsus evinin köşesi canlandırılmış.\n\n'
+        'Müzenin en kalabalık bölümü ise paralar: 28 bini aşkın sikke. En eskileri MÖ 5. yüzyıldan, Pers İmparatorluğu zamanından. Bir de el yazması altı kitap var.\n\n'
+        'Önce müzeyi gezip sonra şehre çıkın. Sokakta gördüğünüz taşlar bir anda tanıdık gelecek.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Tarsus Museum',
+        'https://en.wikipedia.org/wiki/Tarsus_Museum',
+      ),
+    ],
+  ),
+  'tarsus-eski-cami': UzunHikaye(
+    metin:
+        'Tarsus\'ta bir cami var ki kapısı alıştığınız yöne değil, batıya bakıyor. Çünkü bu yapı kilise olarak doğdu. Halk ona Eski Cami ya da Kilise Camii der.\n\n'
+        '1102\'de, Haçlıların Tarsus\'u elinde tuttuğu yıllarda bir kilise olarak yapıldı. Adının büyük olasılıkla Aziz Pavlus Katedrali olduğu düşünülüyor; ama onu yakındaki Aziz Pavlus Kilisesi\'yle karıştırmayın, ikisi ayrı yapılar. 1359\'da şehir Ramazanoğulları\'na geçti. 1415\'te Ramazanoğlu Ahmed Bey kiliseyi camiye çevirdi.\n\n'
+        'Yapıya dikkatle bakınca iki hayatını da görebiliyorsunuz. Dış yüzünde kör kemerler, girişinde yarım sütunlar var. İçerideki granit yarım sütunların daha da eski yapılardan alındığı sanılıyor. Yani bu çatının altında eski bir yapının taşları, Haçlıların planı ve Ramazanoğulları\'nın camisi bir arada.\n\n'
+        'Burası hâlâ ibadete açık bir cami. Namaz vakti dışında, sessizce girin ve sütunlara bakın. Dokuz yüzyıldır insanlar aynı çatının altında başka başka dillerde dua etti.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Tarsus Old Mosque',
+        'https://en.wikipedia.org/wiki/Tarsus_Old_Mosque',
+      ),
+    ],
+  ),
+  'danyal-makami': UzunHikaye(
+    metin:
+        'Bu caminin altında bir ırmak yatağı, bir Roma köprüsü ve bir mezar var. 2002\'de abdest yeri yapmak için toprak kazılınca, metrelerce derinde koca bir taş kemer ortaya çıktı.\n\n'
+        'Köprü 1. yüzyıldan. O zamanlar Berdan Çayı şehrin içinden akardı. 6. yüzyılda İmparator Justinianus seli önlemek için ırmağı doğuya çevirince köprü işsiz kaldı. Sonra Araplar bir bölümünü mezar olarak kullandı. Yüzyıllar içinde gelen seller her yeri toprağın altına gömdü. 2006\'daki kazıda kemer ile küçük mezar odası gün ışığına çıktı.\n\n'
+        'Mezarda yazıt yok. Ama halk burada Danyal\'ın yattığına inanıyor. Anlatılana göre Danyal bir kıtlık yılında Tarsus\'a davet edilmiş, gelişiyle bereket gelmiş ve burada gömülmüş. Eski bir Arapça kaynak da Hz. Ömer zamanında büyük bir tabut bulunduğunu, korunsun diye ırmağın altına gömüldüğünü anlatır.\n\n'
+        'Cami 1857\'de, mezar daha bulunmadan yapılmıştı. Yani insanlar onu, görmedikleri ama inandıkları bir mezarın yanına yaptı. Kemeri gören bir yerde durup taşlarına bakın; onları kurşunla kaplanmış demir kenetler tutuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Mausoleum of Danyal',
+        'https://en.wikipedia.org/wiki/Mausoleum_of_Danyal',
+      ),
+    ],
+  ),
+  'kubat-pasa-medresesi': UzunHikaye(
+    metin:
+        'Taş kapıdan içeri girince küçük bir avlu ve çevresinde on altı oda çıkıyor karşınıza. Her odanın bir ocağı var. Kubat Paşa Medresesi\'nde öğrenciler bu ocakların başında ders çalıştı.\n\n'
+        'Medreseyi 1557\'de Ramazanoğulları\'ndan Kubat Paşa yaptırdı. Kardeşi Piri Paşa gibi o da Osmanlı\'ya bağlı bir beydi. Kesme taş yapıda Selçuklu üslubunun izleri var. İlk hâli iki katlıydı.\n\n'
+        'Sonra binanın çeşitli hayatları oldu. 1970\'te onarılıp müze yapıldı ve Tarsus Müzesi\'nin ilk evi oldu. Bu onarım yapının biçimini epey değiştirdi. Müze 1999\'da taşındı. Karşısındaki Danyal Makamı onarılırken bir süre cami olarak da kullanıldı.\n\n'
+        'En güzel sürpriz ise 2012\'de çıktı. Yeni bir onarım sırasında giriş kapısının dibinde, Roma döneminden kaldığı sanılan eski Yunanca bir yazıt bulundu. Kapıdan geçerken aşağıya da bakın: medresenin eşiğinde, ondan yüzyıllar önce yazılmış bir taş duruyormuş.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Kubat Pasha Madrasa',
+        'https://en.wikipedia.org/wiki/Kubat_Pasha_Madrasa',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tarsus Museum',
+        'https://en.wikipedia.org/wiki/Tarsus_Museum',
+      ),
+    ],
+  ),
+  'sahmeran-hamami': UzunHikaye(
+    metin:
+        'Tarsus\'ta herkesin bildiği bir hikâye var ve sonu bu hamamda geçiyor.\n\n'
+        'Anlatılana göre yılanların bir şahı varmış: yarısı kadın, yarısı yılan olan Şahmeran. Yerin altındaki mağarasında yaşar, insanlardan uzak dururmuş. Bir gün genç bir adamla karşılaşmış ve ona güvenmiş. Ama delikanlı sırrını saklayamamış. Şahmeran mağarasından çıkmış ve kasabalılar onu bu hamamda öldürmüş. Duvardaki kırmızı lekelerin onun kanı olduğu söylenir. Hikâyenin pek çok çeşidi var; bazıları olayın başka bir yerde geçtiğini anlatır.\n\n'
+        'Hamamın kendisi ise gerçek ve çok eski. Ramazanoğulları onu 14. ile 16. yüzyıllar arasında, daha eski bir Roma hamamının temelleri üzerine kurdu. 1873\'te onarıldı. Moloz taştan, dört eyvanlı ve kubbeli bir yapı.\n\n'
+        'Duvarlara bakarken masalın asıl sorusunu düşünün: Şahmeran\'ı öldüren kasabalılar mıydı, yoksa tutulmayan bir söz mü?',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Shahmeran Hamam',
+        'https://en.wikipedia.org/wiki/Shahmeran_Hamam',
+      ),
+    ],
+  ),
+  'tarsus-roma-yolu': UzunHikaye(
+    metin:
+        '1993\'te Tarsus\'ta bir inşaat için çukur kazılırken koyu renkli taşlara rastlandı. Toprağın altından antik bir cadde çıktı. İnşaat durdu, yol kaldı.\n\n'
+        'Yol 6,5 metre genişliğinde ve sert bazalt taşlarıyla döşeli. İki yanında, sütunların oturduğu taş kaideler sıralanıyor. Asıl marifeti ise göremediğiniz yerde: yolun altından bir kanalizasyon geçiyor. O dönemin Anadolu yolları arasında bu özelliğiyle eşsiz olduğu söyleniyor. Kirli su, yürüyenlerin ayağının altından sessizce akıp gidiyordu.\n\n'
+        'Tarsus o çağda ünlü bir şehirdi; Aziz Pavlus da burada doğdu. Bu taşlara kimlerin bastığını bilmiyoruz, ama yol onun şehrine ait.\n\n'
+        'Bugün cadde yükselen şehrin içinde bir çukurda kalmış gibi duruyor. Oysa çukurda olan yol değil; şehir, yüzyıllar içinde kendi üstüne basa basa yükselmiş. Kenarında durun ve bugünkü sokakla arasındaki farkı gözünüzle ölçün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Ancient road in Tarsus',
+        'https://en.wikipedia.org/wiki/Ancient_road_in_Tarsus',
+      ),
+    ],
+  ),
+  'nusret-mayin-gemisi-kultur-parki': UzunHikaye(
+    metin:
+        'Denizden kilometrelerce uzakta, Tarsus\'un içinde karaya oturmuş bir savaş gemisi var. Üstelik sıradan bir gemi değil: Çanakkale\'nin kaderini değiştiren Nusret\'in kendisi.\n\n'
+        '1911\'de Almanya\'nın Kiel şehrinde kızağa konan bu küçük gemi, 1915\'te Çanakkale Boğazı\'na 26 mayın döşedi. 18 Mart\'ta Bouvet, Irresistible ve Ocean zırhlıları bu mayınlara çarpıp battı, Inflexible ağır yara aldı.\n\n'
+        'Savaştan sonra kahramanın hayatı zor geçti. Dalgıç gemisi oldu, 1955\'te emekli edildi, 1962\'de satılıp yük gemisine çevrildi. Sonunda Mersin Limanı\'nda battı ve yıllarca suyun altında kaldı. 1999\'da sudan çıkarıldı.\n\n'
+        'Tarsus Belediyesi gemiye sahip çıktı. 4 Ekim 2002\'de Nusret, Mersin\'den Tarsus\'a taşındı: 27 kilometrelik yol dört buçuk saat sürdü. Onarıldı ve ziyarete açıldı.\n\n'
+        'Yanındaki bölümde geminin komutanı Tophaneli Hakkı Bey ile Seyit Onbaşı da anılıyor. Gövdenin yanında durup boyuna bakın: 40 metre. Koca zırhlıları durduran gemi bu kadar küçüktü.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Ottoman minelayer Nusret',
+        'https://en.wikipedia.org/wiki/Ottoman_minelayer_Nusret',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tarsus Çanakkale Park Museum',
+        'https://en.wikipedia.org/wiki/Tarsus_%C3%87anakkale_Park_Museum',
+      ),
+    ],
+  ),
+  'eshab-i-kehf-tarsus': UzunHikaye(
+    metin:
+        'Tarsus\'un 14 kilometre ötesinde, küçük bir tepenin eteğinde bir mağara var. Büyüklüğüyle değil, içinde uyunduğuna inanılan uykuyla ünlü.\n\n'
+        'Eshab-ı Kehf, "mağara arkadaşları" demek. Hem Hristiyanların hem Müslümanların anlattığı bu hikâyeye göre, inançları yüzünden baskı gören birkaç genç bir mağaraya sığınmış ve orada uykuya dalmış. Uyandıklarında bir gece geçtiğini sanmışlar; oysa yüzyıllar geçmiş. Batıda onlara Yedi Uyurlar deniyor. Kur\'an\'da bu olay Kehf suresinde anlatılır; surenin adı da zaten mağara demek.\n\n'
+        'Mağaranın gerçekte nerede olduğu bilinmiyor. Türkiye\'de ve başka ülkelerde aynı adla anılan pek çok mağara var. Tarsus\'taki de bu adaylardan biri ve yüzyıllardır ziyaret ediliyor.\n\n'
+        'Yanındaki camiyi 1873\'te Sultan Abdülaziz yaptırdı. Üç şerefeli uzun minaresi daha sonra eklendi.\n\n'
+        'Mağaraya inince birkaç dakika sessiz durun. İçerisi küçük ve sakin. Hikâyenin doğru yeri burası olsun olmasın, zamanın burada yavaşladığını hissedeceksiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Eshab-ı Kehf Cave',
+        'https://en.wikipedia.org/wiki/Eshab-%C4%B1_Kehf_Cave',
+      ),
+    ],
+  ),
+  'taskuyu-magarasi': UzunHikaye(
+    metin:
+        '2006\'da Taşkuyu köyü yakınında yol yapan işçiler, dağın içinde bir boşlukla karşılaştı. Tesadüfen bulunan bu mağara 470 metre uzunluğundaydı.\n\n'
+        'Mağara sekiz yıl sonra, 26 Aralık 2014\'te ziyarete açıldı. Yolu büyük ölçüde düz, iki yanı korkuluklu; yine de tekerlekli sandalyeye uygun değil. İçeride suyun oyduğu yuvarlak oyuklar, yer yer dev dikitler ve yerden tavana uzanan sütunlar var. Yerde, kenarları taştan kıvrımlı küçük havuzlar geniş alanlar kaplıyor. Bir köşede çok nadir görülen mağara incileri sergileniyor: damlayan suyun yıllarca döndüre döndüre yuvarladığı küçük taşlar.\n\n'
+        'Mağaranın içi yaz kış 19 ile 24 derece arasında. Yani temmuz sıcağında serin, ocak ayazında ılık.\n\n'
+        'Bazı sarkıtların kırık olduğunu göreceksiniz. Büyük olasılıkla ilk girenler kopardı. Bir sarkıtın büyümesi insan ömründen çok daha uzun sürer; o yüzden hiçbirine dokunmayın. Işıkların arasından yürürken bir ara durun ve düşen damlayı dinleyin: mağara hâlâ kendini yapıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Show Caves: Taşkuyu Mağarası',
+        'https://www.showcaves.com/english/tr/showcaves/Taskuyu.html',
+      ),
+    ],
+  ),
+  'ibrahim-pasa-tabyalari': UzunHikaye(
+    metin:
+        'Gülek Boğazı\'nın kuzeyinde, otoyolun yakınındaki tepelerde Mısır\'dan gelen bir ordunun izleri var. Bu taş tabyalar 1833\'ten kalma.\n\n'
+        'O yıllarda Mısır\'ı yöneten Kavalalı Mehmet Ali Paşa, Osmanlı\'nın valisiydi ama neredeyse kendi başına buyruktu. Çukurova\'nın yönetimini de istedi, reddedilince ayaklandı. Oğlu İbrahim Paşa ordusuyla gelip Çukurova\'yı aldı. Elinde tutmak için ne yapması gerektiğini biliyordu: Anadolu\'nun içlerinden Çukurova\'ya inen tek büyük kapıyı, Gülek Boğazı\'nı kapatmak.\n\n'
+        'Bunun için boğazın iki yanındaki yükseklere iki büyük tabya, güneylerine de toprak mevziler yaptırdı. Biri Akçatekir\'in güneydoğusundaki Ak Tabya, öbürü batısında. İbrahim Paşa\'nın buradaki günleri kısa sürdü, ama tabyalar kaldı.\n\n'
+        'Bugün buraya yalnız yürüyerek ulaşılıyor; yol yaklaşık bir buçuk kilometre. Suyunuzu alın, yapıların içine girmeyin. Yukarıdan geçide bakınca paşanın hesabını hemen anlayacaksınız: her şey bu dar aralıktan geçmek zorunda.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Casemates of İbrahim Pasha',
+        'https://en.wikipedia.org/wiki/Casemates_of_%C4%B0brahim_Pasha',
+      ),
+    ],
+  ),
+  'kizlar-kalesi-tarsus': UzunHikaye(
+    metin:
+        'Çavuşlu köyü yakınındaki bir tepede iki katlı taş bir yapı duruyor. Çevresinde dolanıp kapısını ararsanız bulamazsınız. Çünkü Kızlar Kalesi\'nin kapısı yok.\n\n'
+        '4. yüzyılda, Geç Roma döneminde bir gözetleme kulesi olarak yapıldı. İçeri büyük olasılıkla tahta bir merdivenle giriliyordu. Tehlike yaklaşınca merdiven yukarı çekilir, kule de kapanırdı. Basit ama çok akıllıca bir kilit.\n\n'
+        'İç odalar kemerli ve tonozlu. Duvarlardaki onarım izleri kulenin sonraki yüzyıllarda da işe yaradığını gösteriyor. Tepe denizden yaklaşık 500 metre, yoldan ise 70 metre yüksekte. Yani nöbetçi, gelen geçeni herkesten önce görüyordu.\n\n'
+        'Adı "kızların kalesi" demek. Anadolu\'da bu adı taşıyan çok kale var; buradakinin neden böyle anıldığını anlatan bir kayıt bulamadık.\n\n'
+        'Son bölümü toprak yol. Kuleye vardığınızda kapısız duvarın dibinde durun ve yukarı bakın. Merdiveni kim çekerse kalenin sahibi oydu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Kızlar Castle',
+        'https://en.wikipedia.org/wiki/K%C4%B1zlar_Castle',
+      ),
+    ],
+  ),
+  'kuzucubelen-kalesi': UzunHikaye(
+    metin:
+        'Mezitli\'nin dağlarında, Kuzucubelen köyünün batısında iki katlı küçük bir kale bekliyor. Büyük savaşların değil, yolların kalesiydi.\n\n'
+        'Akdeniz kıyısından Kapadokya\'ya giden bir yol buradan geçerdi. Kale, kıyıdaki Tece Kalesi ile yukarıdaki Başnalar arasında bu yolu gözledi. Tüccarlar, haberciler ve askerler onun önünden geçmek zorundaydı.\n\n'
+        'Ne zaman yapıldığı kesin bilinmiyor. Burada daha eski, Roma ya da Bizans döneminden bir kullanım olduğu düşünülüyor. Taş işçiliği ve planı ise bugünkü yapının 12. ya da 13. yüzyılda, Kilikya Ermeni Krallığı zamanında kurulduğunu düşündürüyor.\n\n'
+        'Planı dikdörtgen, kapısı kuzeybatıda. Duvarları ayakta, ama içerideki kemerler çökmüş; bu yüzden içeri girmeyin. Çevresinde bir kilisenin, bir manastırın ve bir sarnıcın kalıntıları var. Demek ki burada yalnız asker değil, dua eden ve su biriktiren bir topluluk da yaşıyordu.\n\n'
+        'Kapının baktığı yöne siz de bakın. Kalenin gözü hep yoldaydı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Kuzucubelen Castle',
+        'https://en.wikipedia.org/wiki/Kuzucubelen_Castle',
+      ),
+    ],
+  ),
+  'lamas-su-kemeri': UzunHikaye(
+    metin:
+        'Limonlu ile Kızkalesi arasında giderken yolun bir yanında kemerler belirip kayboluyor. Hepsi aynı uzun hikâyenin parçaları: suyu şehre götüren 15 kilometreden uzun bir yolculuk.\n\n'
+        'Su, eski adı Lamas olan Limonlu Çayı\'ndan alınıyordu. Romalılar 1. ya da 2. yüzyılda bu hattı, kıyıdaki Elaiussa Sebaste şehrine kadar uzattı. Yüzyıllar geçti, o şehir küçüldü, komşusu Korykos büyüdü. 5. ya da 6. yüzyılda Bizanslılar hattı oraya kadar sürdürdü. Yani su, zenginliğin peşinden gitti.\n\n'
+        'Mühendisliğin sırrı eğimde. Çayla Korykos arasında kanal hep aynı küçük eğimle iniyor; su ne duruyor ne de taşıyor. Su yer yer açık kanallardan, yer yer galerilerden geçiyor; galerilerde bakım pencereleri var. Vadilere gelince de kemerlerin sırtına çıkıyor. Hat boyunca yedi su kemeri sıralanıyor.\n\n'
+        'Kanalın içi bir insanın çömelerek geçebileceği kadar: 1,1 metre yüksek, 1,7 metre geniş. Bir kemerin altında durun ve düşünün: bu taşların taşıdığı şey yalnız suydu, ama o su olmadan ne tiyatro olurdu ne hamam.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Lamas Aqueduct',
+        'https://en.wikipedia.org/wiki/Lamas_Aqueduct',
+      ),
+    ],
+  ),
+  'dagli-kalesi': UzunHikaye(
+    metin:
+        'Dağlı köyünün üstünde, 900 metrenin üzerindeki bir tepede Karakız Vadisi\'ni seyreden yıkık bir kale var. Ona ulaşmak kolay değil: köyden sonra araba yolu yok, yaklaşık iki kilometre yürüyüp yer yer tırmanmak gerekiyor.\n\n'
+        'Kaleyi Romalılar yaptı, Bizanslılar ve Kilikya Ermenileri kullanmaya devam etti. Büyük olasılıkla vadiden geçen kervan yolunu denetliyordu.\n\n'
+        'Kapının yanındaki kayaya bakın: iki asker ve hamile bir kadın kabartması var. Yanındaki yazıt çok silinmiş. Prof. Bogos Levon Zekiyan, Ermenice olduğu sanılan bu yazıttan yalnız dört sözcük okuyabildi: "oğluna", "Ermeniler", "kral" ve "tarih". Bir hikâyenin dört kırıntısı. Gerisini kimse bilmiyor.\n\n'
+        'İçeride halkın kraliçenin odası dediği büyük bir oda duruyor. Karanlık bölmelerin zindan olabileceği düşünülüyor.\n\n'
+        'Yalnız gitmeyin, sağlam ayakkabı giyin ve hava kararmadan dönün. Yukarıda bu dört sözcüğü yan yana koyun ve kendi hikâyenizi kurun.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Dağlı Castle',
+        'https://en.wikipedia.org/wiki/Da%C4%9Fl%C4%B1_Castle',
+      ),
+    ],
+  ),
+  'yeniyurt-kalesi': UzunHikaye(
+    metin:
+        'Limonlu Çayı ile Kayacı Vadisi\'ne yukarıdan bakan bir tepede, üst üste iki ayrı çağın kalesi yatıyor.\n\n'
+        'İlkini Helenistik dönemde, vadiyi denetlemek isteyenler kurdu. O günlerdeki adını bilmiyoruz. Orta Çağ\'da kale yeniden yapıldı; bunu Bizanslıların mı yoksa Kilikya Ermenilerinin mi yaptığı kesin değil. Kullanılan malzeme, bölgedeki öteki kalelerden farklı oluşuyla dikkat çekiyor.\n\n'
+        'Bugün büyük bölümü yıkık. Yine de dikkatli bir göz üç kulenin izini, bir bazilikanın kalıntılarını, birkaç evi ve bir mezarlığı seçebiliyor. Bunlar bir şey anlatıyor: burası yalnız askerlerin durduğu bir nokta değildi. İnsanlar burada evlendi, dua etti, öldü ve buraya gömüldü.\n\n'
+        'En yakın sahil yerleşimi olan Ayaş buraya 20 kilometre. Dağın bu yüzünde kendinizi kıyıdan çok uzakta hissedeceksiniz. Tepenin kenarında durup aşağıdaki suya bakın: vadiyi de, kaleyi de var eden o.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Yeniyurt Castle',
+        'https://en.wikipedia.org/wiki/Yeniyurt_Castle',
+      ),
+    ],
+  ),
+  'hisarin-kale': UzunHikaye(
+    metin:
+        'Çalılıkların arasında, denize kuş uçuşu üç kilometre uzaklıkta, taşları yapboz gibi birbirine geçmiş bir duvar yükseliyor. Hisarin\'in ustaları harç kullanmak yerine çok köşeli dev taşları birbirine uydurmuş.\n\n'
+        'Bu işçilik kalenin çok eski olduğunu, belki Seleukoslar ya da Romalılar dönemine uzandığını düşündürüyor. Vadinin doğusundaki antik yerleşimi koruyan bir garnizondu. Duvarda bir Herakles kabartması var; bu işaret, bölgeyi yöneten rahip kralların Olba ülkesinin simgelerindendi. Yani duvar, kime ait olduğunu üstünde taşıyor.\n\n'
+        'Sur iki katmanlı ve içeriden destek duvarlarıyla tutuluyor. Kuzeydeki bölmelerin atölye olduğu sanılıyor. Kuzeydoğuda üç anıt mezar, güneyde başka mezarlar ve odalar var.\n\n'
+        'Kaleye doğrudan bir yol gitmiyor. Ayaş ile Esenpınar arasındaki köy yolundan sonra çalılıkların içinden yürünüyor; uzun pantolon ve sağlam ayakkabı şart. Duvara varınca iki taşın birleştiği çizgiyi gözünüzle izleyin. Hiçbir köşe ötekine benzemiyor, ama hepsi yerini buluyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Hisarın Castle',
+        'https://en.wikipedia.org/wiki/Hisar%C4%B1n_Castle',
+      ),
+    ],
+  ),
+  'okuzlu-antik-kenti': UzunHikaye(
+    metin:
+        'Adını kaybetmiş bir şehre köylüler yeni bir ad vermiş. Sütun başlıklarında öküz kabartmaları görünce buraya Öküzlü demişler. O başlıklar bugün Mersin\'deki müzede, ad ise burada kalmış.\n\n'
+        'Batısandal yakınındaki yerleşim büyük olasılıkla Helenistik dönemde kuruldu. 5. ya da 6. yüzyılda, Bizans\'ın ilk çağında baştan yapıldı. Ortasında 500 dolaylarından kalma, üç bölümlü büyük bir bazilika var. 500 metre güneyde ikinci, daha küçük bir kilise duruyor.\n\n'
+        'Kuzeyde evler sıralanıyor. Bazılarının temeli doğrudan kayaya oyulmuş; birinin ortasında sütunlarla çevrili bir avlusu var. Yol boyunca lahitler dizili. Bazı sarnıçlar bugün bile su tutuyor.\n\n'
+        'Buraya yalnız bakmak için değil, yürümek için gelin. Lahitlerin sıralandığı yolu izleyin, evlerin temellerine bakın. Ev sahipleri çoktan gitmiş, ama kayaya oydukları odalar hâlâ yerinde.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Öküzlü',
+        'https://en.wikipedia.org/wiki/%C3%96k%C3%BCzl%C3%BC',
+      ),
+      HikayeKaynagi(
+        'Mersin Üniversitesi: Erdemli Turizm Destinasyonu',
+        'https://cdn.mersin.edu.tr/public/bulut/birim_1137/Mersin_Turizm_Destinasyonlar_Kitaplar/6-_Erdemli_Turizm_Destinayonu.pdf',
+      ),
+    ],
+  ),
+  'catioren': UzunHikaye(
+    metin:
+        'Ayaş\'tan dağa çıkan yolun batısında, hakkında neredeyse hiçbir belge olmayan bir şehir var. Eski adını bilmiyoruz. Türkçe adı ise açık konuşuyor: Çatıören, çatılı harabe.\n\n'
+        'Tepenin üstünde, bir bölümü doğrudan kayaya oyulmuş bir tapınak duruyor. Sahibini duvardaki bir kabartma ele veriyor: birbirine dolanmış iki yılanlı bir asa. Bu, yolcuların, tüccarların ve habercilerin tanrısı Hermes\'in işareti. Tapınağın MÖ 2. ya da 1. yüzyıldan kaldığı düşünülüyor. Dört duvarı ve merdiveni hâlâ ayakta.\n\n'
+        'Aşağıda, yolun kenarında ise büyük olasılıkla 6. yüzyıldan bir kilise var; iki duvarı ile apsisi duruyor. İkisinin arasında en az altı yüzyıl geçmiş. Görünüşe göre köy bu süre boyunca hiç boşalmamış, yalnız dua ettiği yer değişmiş.\n\n'
+        'Çevrede sarnıçlar ve mezarlar da var. Önce kiliseye, sonra tepeye, tapınağa yürüyün. Yolların tanrısına yürüyerek gitmek ona en yakışan ziyaret.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Çatıören',
+        'https://en.wikipedia.org/wiki/%C3%87at%C4%B1%C3%B6ren',
+      ),
+    ],
+  ),
+  'emirzeli': UzunHikaye(
+    metin:
+        'Kanlıdivane\'den dağa doğru süren yol sizi Emirzeli\'ye getiriyor. Burada bir kale kulesi, üç kilise ve aralarında iki bin yıl var.\n\n'
+        'Kuzeydeki kale MÖ 2. yüzyılda, çok köşeli dev taşlarla yapıldı. O günlerde bölge, rahip kralların yönettiği Olba ülkesiydi ve Emirzeli bu ülkenin önemli kasabalarındandı. Kaleden bugün yalnız doğu duvarındaki kule ayakta. Taşlarının bir bölümünün sonraki yapılarda kullanıldığı sanılıyor.\n\n'
+        'Kalenin güneyinde Roma döneminden taş bir çardağın parçaları var. Güneydeki tepede ise 5. ya da 6. yüzyıldan üç bazilika yan yana duruyor. İkincisi yer yer ayakta. Küçücük bir kasabaya üç büyük kilise: burası o yıllarda epey kalabalık olmalı.\n\n'
+        'Sonra herkes gitti. Çok sonra bir Türkmen obası gelip kalıntıların hemen doğusuna yerleşti; bugünkü köy onların. Köylülerin selamını alarak gezin. Bu taşların arasında yaşam bir kez durdu ama yeniden başladı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Emirzeli',
+        'https://en.wikipedia.org/wiki/Emirzeli',
+      ),
+    ],
+  ),
+  'yanikhan': UzunHikaye(
+    metin:
+        'Limonlu\'nun beş kilometre kuzeybatısında, taşların ve çalıların arasında otuzdan fazla evin yıkıntısı var. Yanıkhan bir şehir değil, bir köydü. Bu yüzden değerli: büyük tarihin değil, sıradan insanların köyü.\n\n'
+        'Köy 5. ve 6. yüzyıllarda, Bizans\'ın ilk çağında yaşadı. Eski adını bilmiyoruz. Ama bir kişinin adını biliyoruz: Georgios Konon. Bir yazıt, köyün bazilikasını onun yaptırdığını söylüyor. Bir başka yazıtta da bölgenin yöneticisi Matronianus\'un adı geçiyor.\n\n'
+        'Bazilikanın bir büyük, iki küçük apsisi var ve bir bölümü ayakta. İçindeki iki mezardan birinin Georgios\'a ait olabileceği düşünülüyor. Batıda bir sarnıç, yüz metre doğuda da ikinci bir kilise bulunuyor. Köyü bilim dünyasına 1959\'da Michael Gough tanıttı.\n\n'
+        'Evlerin arasında dolaşırken taşlara tırmanmayın, çoğu gevşek. Yıkılmış bir evin önünde durun: bin beş yüz yıl önce biri her sabah buradan işine gidiyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Yanıkhan',
+        'https://en.wikipedia.org/wiki/Yan%C4%B1khan',
+      ),
+    ],
+  ),
+  'gomec-kulesi': UzunHikaye(
+    metin:
+        'Kızkalesi\'nin üç kilometre kuzeyinde, bir tepenin başında 11 metrelik bir kule neredeyse olduğu gibi duruyor. Taşlarının arasında harç yok; iki bin yıldır yalnız kendi ağırlıklarıyla ayaktalar.\n\n'
+        'Gömeç Kulesi tek başına değildi. Göksu ile Limonlu arasındaki tepelerde buna benzer kuleler sıralanıyordu ve aralarında üç beş kilometre vardı. Büyük olasılıkla birbirlerine işaret veriyorlardı. Bekledikleri düşman denizden geliyordu: korsanlar. Kulelerin, korsanların bu kıyıları kasıp kavurduğu MÖ 133 ile MS 74 arasında yapıldığı düşünülüyor.\n\n'
+        'Dört katlı kulenin tek kapısı güneyde. Kapı içeriden kalaslarla kilitleniyordu. Kuzey duvarında hiç pencere yok. En üstte, dişli siperleriyle bir gözetleme sahanlığı var. Barış zamanında ise kule bir ambar gibi kullanılıyor, yanında bir işlikte zeytin sıkılıyordu.\n\n'
+        'Tepeye çıkınca iki kilometre güneydoğuya, Sarayın Kulesi\'ne doğru bakın. Orada bir ateş yandığını düşünün: bütün kıyı birkaç dakika içinde uyanırdı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Tower of Gömeç',
+        'https://en.wikipedia.org/wiki/Tower_of_G%C3%B6me%C3%A7',
+      ),
+    ],
+  ),
+  'kabacam-oren-yeri': UzunHikaye(
+    metin:
+        'Yemişkumu kumsalından dağa doğru üç kilometre gidince köy yolu bir anda eski bir köyün ortasından geçiyor. Kabaçam\'ı gezmek için arabadan inmeniz yeterli; kalıntıların çoğu yolun hemen batısında.\n\n'
+        'Burası Roma\'nın sonunda ya da Bizans\'ın başında kurulmuş bir yerleşim. Eski adı da hikâyesi de bilinmiyor. Yine de taşlar epey şey anlatıyor. Birkaç zeytinyağı işliği var; demek ki köylüler geçimini zeytinden sağlıyordu. Bir üzüm kabartması, bağların da olduğunu düşündürüyor. Bir başka taşta ise güçlü Herkül\'ün kabartması var.\n\n'
+        'Kilisenin, evlerin ve bir kulenin kalıntıları seçiliyor. Mezarlıkta kayaya oyulmuş eski lahitlerle Osmanlı mezarları yan yana. Buradan güneye bir Roma yolu inerdi; bugün çalıların arasında neredeyse kaybolmuş.\n\n'
+        'Güneye bakınca Hisarin Kalesi görünüyor. Köylüler zeytinini sıkarken belki kale de onlara göz kulak oluyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Kabaçam',
+        'https://en.wikipedia.org/wiki/Kaba%C3%A7am',
+      ),
+    ],
+  ),
+  'tapureli-antik-kenti': UzunHikaye(
+    metin:
+        'Limonlu Çayı\'nın kanyonunun kıyısında, 1.080 metrede, sık ormanın içinde bir şehir saklanıyor. Eski çağda bu ırmak bir sınırdı: bir yanı Dağlık Kilikya, öbür yanı Ovalık Kilikya. Tapureli tam o sınırın üstünde.\n\n'
+        'Şehri Helenistik dönemde kurdular, Roma ve ilk Bizans dönemlerinde yeniden yaptılar. Bugün çoğu yıkık. Ama ağaçların arasında tam beş kilise, evler, sarnıçlar ve bir mezarlık var. Doğudaki kiliseden çıkan eserler Mersin Arkeoloji Müzesi\'nde sergileniyor.\n\n'
+        'En zarif parça ise yatay bir güneş saati. Birisi bu dağ şehrinde zamanı ölçmek istemiş. Taşın üstüne düşen gölge, belki dua vaktini, belki tarladan dönüş saatini gösteriyordu.\n\n'
+        'Adını, 3,5 kilometre uzaktaki Türkmen köyünden alıyor. Kanyonun kenarı uçurum, o yüzden ağaçların bittiği yere yaklaşmayın ve yalnız gitmeyin. Ormanda biraz oturun: güneş saati durdu, ama gölgeler hâlâ aynı yönden aynı yöne yürüyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Tapureli ruins',
+        'https://en.wikipedia.org/wiki/Tapureli_ruins',
+      ),
+    ],
+  ),
+  'ucayakli-villa-rustika': UzunHikaye(
+    metin:
+        '915 metrede, iki Türkmen köyünün arasındaki düzlükte bir ev var. Tapınak değil, kale değil: Bizans\'ın ilk çağında yaşamış varlıklı bir ailenin çiftlik evi.\n\n'
+        'Evin iki, belki üç katı vardı. Taş duvarları, kemerleri ve balkonları taşıyan çıkmaları duruyor. Ahşap döşemeler ve tavanlar gitmiş. İkinci kattaki pencereler geniş; ev sahipleri manzarayı seviyormuş.\n\n'
+        'Asıl şaşırtıcı olan ayrıntılar. Balkonlardan biri tuvaletti ve gideri vardı. Çatıdan inen geniş bir oluk, yağmur suyunu evin arkasındaki sarnıca taşıyordu. Bin beş yüz yıl önce dağın başında yağmur suyunu toplayan, tuvaleti içeride olan bir ev!\n\n'
+        'Arkadaki küçük yapı büyük olasılıkla evin hizmet binasıydı. Deniz kuş uçuşu 20 kilometre uzakta; yazın kıyı kavrulurken burası serin olmalı.\n\n'
+        'Duvarların dibine fazla sokulmadan ikinci kat pencerelerine bakın. O pencerede bir zamanlar biri durmuş ve sizin geldiğiniz yolu gözlemişti.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Üçayaklı ruins',
+        'https://en.wikipedia.org/wiki/%C3%9C%C3%A7ayakl%C4%B1_ruins',
+      ),
+    ],
+  ),
+  'veyselli-kaya-kabartmalari': UzunHikaye(
+    metin:
+        'Yeniyurt ile Veyselli köyleri arasında, küçük bir kayalığın kuzey yüzünden dört kişi size bakıyor: üç asker ve bir kadın. Her biri yaklaşık bir metre boyunda ve Roma döneminden beri burada.\n\n'
+        'Kim olduklarını bilmiyoruz. Yanlarında bugüne kalan bir açıklama yok. Askerler kardeş miydi, kadın anneleri mi yoksa eşlerden biri miydi, bilemiyoruz. Ama biri onların unutulmasını istememiş ve yüzlerini kayaya emanet etmiş.\n\n'
+        'Bu bölgede kayaya insan oymak bir gelenekti. En ünlü örneği Kızkalesi\'nin kuzeyindeki Adamkayalar. Veyselli\'nin farkı sadeliği: ne bir uçurum ne bir kanyon, yalnız yerden üç metre yukarıda dört yüz.\n\n'
+        'Yolun son iki kilometresine araba girmiyor; yürümek gerekiyor. Su alın ve geldiğiniz yolu aklınızda tutun. Karşılarına geçince bir selam verin; buralara çok az misafir geliyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Veyselli rock reliefs',
+        'https://en.wikipedia.org/wiki/Veyselli_rock_reliefs',
+      ),
+    ],
+  ),
+  'guzeloluk-camii': UzunHikaye(
+    metin:
+        'Erdemli\'nin dağ köylerinden Güzeloluk\'ta bir cami var. Erdemli\'nin köylerindeki tek tarihî cami ve içinde bir sır saklıyor: ustası bir Hristiyandı.\n\n'
+        'Yazıtı 1873\'ü gösteriyor. Köydeki levhaya göre camiyi köylüler birlikte yaptırdı; bir araştırmaya göre ise Böcüoğlu İbrahim adlı biri. Yapan ustalar Osmanlı Ermenileriydi: Todiri ve yardımcısı Nikolos. Todiri bildiği güzelliği esirgemedi. Minberi ve kapısı, köy camilerinde pek görülmeyen süslerle dolu; araştırmacılar bunlarda kilise işçiliğinin izini buluyor.\n\n'
+        'Kare planlı, tek kubbeli taş yapının içi 400 kişi alıyor. Minare 1908\'de eklendi. 1970\'te bir yıldırım onu yarı yarıya yıktı, 1978\'de onarıldı.\n\n'
+        'İçeri girerken kapıda bir an durun ve süslere yakından bakın. Bir köy, inancına bakmadan en iyi ustayı çağırmış; usta da başkasının ibadet yerine kendi elinin en iyisini bırakmış.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Güzeloluk Mosque',
+        'https://en.wikipedia.org/wiki/G%C3%BCzeloluk_Mosque',
+      ),
+    ],
+  ),
+  'pasa-turbesi': UzunHikaye(
+    metin:
+        'Ayaş ile Kızkalesi arasında, ana yolun hemen kuzeyinde küçük bir türbe var. Çoğu araba fark etmeden geçiyor. Oysa burada, iki antik şehrin arasında bir Selçuklu komutanının anısı duruyor.\n\n'
+        '13. yüzyılda bu kıyılar Selçuklularla Kilikya Ermeni Krallığı arasında bir sınır, çoğu zaman da savaş alanıydı. Türbenin yazıtında Aktaş oğlu Sinan\'ın adı geçiyor. Söylenene göre Sinan 1220\'de ölen bir Selçuklu komutanıydı, türbe ise çok sonra, 1312\'de yapıldı. Bir araştırmacı ise burada Horasan\'dan gelmiş başka birinin yatıyor olabileceğini düşünüyor.\n\n'
+        'Yapı düzgün taşlardan, kare planlı; üstünü altıgen bir çatı örtüyor. Kapısı kuzeydoğuya bakıyor. Zamanla çevresinde bir mezarlık oluşmuş. Kuzeyinde bir de dilek ağacı var; insanlar dileklerini onun dallarına bırakıyor.\n\n'
+        'Türbeye saygıyla yaklaşın, ağaca plastik bağlamayın. Sonra arkanızı dönüp denize bakın: iki devletin uğruna savaştığı kıyı işte bu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Paşa Türbesi',
+        'https://en.wikipedia.org/wiki/Pasha%27s_Tomb',
+      ),
+    ],
+  ),
+  'astim-magarasi': UzunHikaye(
+    metin:
+        'Cennet Obruğu\'nun 600 metre güneybatısında yerde bir mağara ağzı var. Demir bir döner merdiven sizi aşağıya, başka bir iklime indiriyor.\n\n'
+        'İçeride birbirine bağlı galeriler uzanıyor. Dev sarkıtlar ve dikitler dört bir yanı süslüyor. Hepsi binlerce yılda, damla damla oluşmuş.\n\n'
+        'Halk ona Astım Mağarası diyor, çünkü havasının astımı olanlara iyi geldiğine inanılıyor. Bu bir inanış; mağara ilacın ya da doktorun yerini tutmaz. Üstelik içerisi çok nemli: yazın yüzde 85, kışın yüzde 95. Nefes darlığınız varsa inmeden önce doktorunuza sorun, ilacınızı yanınıza alın ve kendinizi zorlamayın.\n\n'
+        'Eskiden buraya gelenler dilek tutup girişteki ağaçlara çaput bağlarmış. Bu yüzden Dilek Mağarası adıyla da anılıyor.\n\n'
+        'Merdiven dik ve ıslak olabilir, tutunarak inin. Aşağıda sesinizi alçaltın ve bir damlanın düşmesini bekleyin. Gördüğünüz her şeyi o yaptı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Türkiye Müzeleri: Mersin Astım Mağarası',
+        'https://turkishmuseums.com/museum/detail/2159-mersin-astim-cave/2159/4',
+      ),
+      HikayeKaynagi(
+        'Mersin Üniversitesi: Silifke Turizm Destinasyonu',
+        'https://cdn.mersin.edu.tr/public/bulut/birim_1137/Mersin_Turizm_Destinasyonlar_Kitaplar/10-_Silifke_Turizm_Destinayonu.pdf',
+      ),
+    ],
+  ),
+  'narlikuyu-mozaik-muzesi': UzunHikaye(
+    metin:
+        'Balık lokantalarının dizildiği küçük Narlıkuyu koyunda, bir odalık bir müze var. İçindeki tek eser yerde yatıyor: üç kız kardeşin dansı.\n\n'
+        'Bunlar Yunan mitolojisinin zarafet tanrıçaları: Aglaia, Euphrosyne ve Thalia. Çevrelerinde keklikler ve güvercinler dolaşıyor. Yöre halkı onlara Üç Güzeller diyor. Mozaik, 4. yüzyılda yapılmış bir hamamın tabanıydı.\n\n'
+        'Hamamı Korykos valisi Poimenios yaptırdı. Suyu, Cennet Obruğu\'nun altından gelen yer altı deresinden alıyordu. Vali işinden o kadar gurur duymuş ki girişe bir yazıt koydurmuş. Yazıt gelene soruyor: bu güzel suyun gizli kaynağını kim buldu? Cevabı da kendisi veriyor: imparatorların dostu, kutsal adaların dürüst yöneticisi Poimenios. O kutsal adaların İstanbul\'daki Prens Adaları olduğu sanılıyor.\n\n'
+        'Müzeden çıkınca koya inin ve elinizi suya sokun. Bu küçük koya hâlâ tatlı su karışıyor. Poimenios\'un övündüğü su bu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Narlıkuyu Museum',
+        'https://en.wikipedia.org/wiki/Narl%C4%B1kuyu_Museum',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Narlıkuyu',
+        'https://en.wikipedia.org/wiki/Narl%C4%B1kuyu',
+      ),
+    ],
+  ),
+  'jupiter-tapinagi-silifke': UzunHikaye(
+    metin:
+        'Silifke\'nin ortasında, apartmanların arasında tek bir sütun göğe uzanıyor. On metrelik bu sütunun bir zamanlar kırka yakın kardeşi vardı.\n\n'
+        'Tapınak 2. yüzyılda, Roma döneminde yapıldı. Yaklaşık 40 metre uzunluğunda, 21 metre genişliğindeydi ve dört yanını Korint başlıklı sütunlar çeviriyordu. Göksu\'nun taşkınları yüzyıllar içinde şehrin zeminini yükseltti ve eski Silifke\'nin çoğu toprağın altında kaldı. Tapınak iki metrelik bir platformun üstüne kurulduğu için görünmeye devam etti. Bizans döneminde de kilise olarak kullanıldı.\n\n'
+        'Eski tarihçi Zosimos buraya dair güzel bir hikâye anlatır. Bir yıl çekirgeler Silifke\'nin tarlalarını sarmış. Çaresiz kalan halk Apollon\'a yalvarmış. Tanrı da onlara çekirge yiyen kuşlar göndermiş. Tarlalar kurtulunca halk şükranını göstermek için bir tapınak yaptırmış.\n\n'
+        'Çitin kenarında durup sütunun tepesine bakın. Kuşlar bugün de oraya konmayı seviyor olmalı.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Temple of Jupiter (Silifke)',
+        'https://en.wikipedia.org/wiki/Temple_of_Jupiter_(Silifke)',
+      ),
+    ],
+  ),
+  'cambazli-kilisesi': UzunHikaye(
+    metin:
+        '925 metre yükseklikteki Cambazlı köyünde, evlerin arasında zarif sütunlar duruyor. Çatısı gitmiş ama güney yanındaki sütun sırası, yaprak süslü Korint başlıklarıyla hâlâ ayakta.\n\n'
+        'Bu, 5. yüzyıldan kalma üç bölümlü bir bazilika. Yaklaşık 13\'e 20 metre. Kuzeydeki sütunlar yıkılmış, apsis duvarının bir bölümü ise yerinde.\n\n'
+        'Dağın başındaki bu köyde neden böyle bir kilise var? Cevabı yol veriyor. Cambazlı, kıyıdaki liman şehri Korykos ile yukarıdaki kutsal şehir Diokaisareia\'yı, yani Kızkalesi ile Uzuncaburç\'u bağlayan Roma yolunun üstündeydi. Yolcular ve tüccarlar burada mola vermiş olmalı. Yerleşimin geçmişi daha da eskiye, Helenistik dönemin sonuna uzanıyor. Eski adını bilmiyoruz.\n\n'
+        'Köyün çevresinde anıt mezarlar, kaya mezarları ve sarnıçlar da var. Siz de eski yolcuların yaptığını yapın: sütunların gölgesinde biraz oturun, köylüyle iki laf edin, sonra yola devam edin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Cambazlı ruins',
+        'https://en.wikipedia.org/wiki/Cambazl%C4%B1_ruins',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Cambazlı',
+        'https://en.wikipedia.org/wiki/Cambazl%C4%B1',
+      ),
+    ],
+  ),
+  'hasanaliler-kilisesi': UzunHikaye(
+    metin:
+        'Cennet ve Cehennem\'i görmeye giden kalabalık, birkaç kilometre ötedeki bu kilisenin yanından habersiz geçiyor. Oysa Hasanaliler\'de, köy camisinin hemen kuzeyinde 6. yüzyıldan kalma bir bazilika duruyor.\n\n'
+        'Yapı üç bölümlü. Girişi batıda; içeri girenler önce narteks denen ön bölümden geçerdi. En akıllıca yanı ise göremediğiniz yerde: kilisenin altında bir sarnıç var. Bu taşlık arazide su her şeydi. Kiliseyi yapanlar, dua edilen yerin altına yaşamı sürdüren suyu saklamış.\n\n'
+        'Köy bugün Narlıkuyu\'nun bir mahallesi, denize dört kilometre uzakta. Kilisenin yanında yükselen cami, buranın hâlâ bir ibadet yeri olduğunu hatırlatıyor. Bin beş yüz yıl arayla yapılmış iki yapı yan yana.\n\n'
+        'Buraya Cennet Obruğu\'ndan sonra uğrayın. Kalabalıktan çıkıp sessizliğe girince kulağınız dinlenecek. Taşların arasında gezerken yere dikkat edin; sarnıcın üstünde yürüyor olabilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Hasanaliler Church',
+        'https://en.wikipedia.org/wiki/Hasanaliler_Church',
+      ),
+    ],
+  ),
+  'imbriogion': UzunHikaye(
+    metin:
+        'Silifke\'den Uzuncaburç\'a çıkarken, sekizinci kilometrede yolun kenarında küçük tapınaklar beliriyor. Ama bunlar tapınak değil, ev de değil. Burada zengin Silifkeliler yatıyor.\n\n'
+        'Demircili\'nin eski adı Imbriogon\'du. Büyük olasılıkla 2. yüzyılda, Silifke\'nin varlıklı aileleri için bir yazlık olarak kuruldu. Bugün bizim yaylaya çıktığımız gibi onlar da sıcaktan kaçıp buraya gelirdi. Sevdikleri yerde kalmak istemişler ki mezarlarını da buraya yaptırmışlar.\n\n'
+        '2. ve 3. yüzyıllardan yedi anıt mezar var. Bazıları iki katlı, en yükseği yedi buçuk metre. Birinin alt katında sade İyon, üst katında süslü Korint sütunları kullanılmış; içinde bir zamanlar üç lahit duruyordu.\n\n'
+        'Tepede bir Roma hamamı ile deniz tanrısını gösteren bir mozaik de bulundu. Hristiyanlık döneminden hiçbir iz yok; demek ki yazlık kısa sürede boşaldı.\n\n'
+        'Mezarların önünden yürüyün. Yol kenarına yapılmalarının sebebi vardı: gelen geçen adlarını okusun, onlar da unutulmasın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Imbriogon',
+        'https://en.wikipedia.org/wiki/Imbriogon',
+      ),
+    ],
+  ),
+  'isikkale': UzunHikaye(
+    metin:
+        'Atakent\'ten Toroslar\'a doğru altı kilometre çıkınca yol eski bir kasabanın tam ortasından geçiyor. Evler iki yanda, sanki sakinleri az önce çıkmış gibi. Adı da pek güzel: Işıkkale.\n\n'
+        'Eski adını bilmiyoruz. Helenistik dönemde kuruldu, Roma ve ilk Bizans çağlarında yaşamaya devam etti. Yapıların çoğu, çok köşeli taşların birbirine uydurulmasıyla örülmüş.\n\n'
+        'Burada bir kral ya da bir savaş yok; emek var. Kasabanın dört bir yanında zeytin presleri ve şarap işlikleri göreceksiniz. İnsanlar üzümü ve zeytini burada ezip sıkıyor, ürünlerini belki de aşağıdaki kıyıya indiriyordu. Sarnıçlar yağmuru topluyordu. Sonradan yapılan üç bölümlü bazilika da kasabanın bir ara iyice büyüdüğünü gösteriyor.\n\n'
+        'Komşuları da çok yakın: güneyinde Karakabaklı, kuzeyinde Sinekkale. Üçünü aynı gün gezebilirsiniz. Bir zeytin presinin başında durup taşın ortasındaki oyuğa bakın. Bu yağ bir zamanlar evleri aydınlattı; belki kalenin adı da en çok buna yakışıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Işıkkale',
+        'https://en.wikipedia.org/wiki/I%C5%9F%C4%B1kkale',
+      ),
+    ],
+  ),
+  'karakabakli': UzunHikaye(
+    metin:
+        'Antik şehirlerde çoğu zaman tapınakları, tiyatroları geziyoruz. Karakabaklı\'da ise insanların evlerine giriyorsunuz.\n\n'
+        'Karadedeli köyünün yanındaki bu yerleşim Helenistik dönemde kuruldu, Roma ve ilk Bizans çağlarında büyüdü. Yedi ev bugün bile iyi durumda: dördü tek katlı, üçü iki katlı. Buraları inceleyen Semavi Eyice, ayakta kalan yapı oranının başka antik yerleşimlerin çoğundan yüksek olduğunu yazdı.\n\n'
+        'Evlerin planı birbirine benzemiyor. Kimi büyük, kimi küçük; demek ki zenginle yoksul aynı sokakta oturuyordu. Yerleşimde bazilikalar, sarnıçlar, dört ayaklı bir anıt kapı ve bir bölümü ortaya çıkarılmış bir Roma yolu da var.\n\n'
+        '7. ve 8. yüzyıllarda Araplarla Bizanslılar arasındaki savaşlar sürerken köylüler büyük olasılıkla burayı bırakıp gitti. Bir daha da dönmediler.\n\n'
+        'Roma yolunun taşlarına basarak evlerin arasından yürüyün. Pencerelere, kapı eşiklerine bakın. Büyük bir olay değil, bir mahalle görüyorsunuz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Karakabaklı',
+        'https://en.wikipedia.org/wiki/Karakabakl%C4%B1',
+      ),
+    ],
+  ),
+  'mezgitkale': UzunHikaye(
+    metin:
+        'Halk buraya Korkusuz Kral\'ın mezarı diyor. Ne kral var ortada ne de kale. Ama hikâye, gerçeğinden daha az ilginç değil.\n\n'
+        'Öztürkmenli köyü yakınındaki bu küçük yapı 2. ya da 3. yüzyıldan kalma bir anıt mezar. Büyük olasılıkla zengin bir Romalı toprak sahibi, ailesi için yaptırdı. Kare planlı, her kenarı 7,8 metre. Önünde dört Korint sütunu duruyor ve neredeyse olduğu gibi ayakta.\n\n'
+        'Duvarlarına bakınca "korkusuz" sözünün nereden çıktığını anlıyorsunuz. Kuzey duvarında bir kalkan, bir kılıç ve iki akrep kabartması var. Batı duvarında da eski bir bereket simgesi seçiliyor. Mezarın sahibi sanki hırsızlara gözdağı vermek istemiş.\n\n'
+        'Yapı sonra unutuldu; Osmanlı döneminde biri içine ocak yapıp ev olarak kullandı. Yanında kayaya oyulmuş büyük bir sarnıç ile bir zeytinyağı işliği var.\n\n'
+        'Akrepleri bulun. Neredeyse iki bin yıldır nöbetteler.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Mezgitkale',
+        'https://en.wikipedia.org/wiki/Mezgitkale',
+      ),
+    ],
+  ),
+  'meydankale': UzunHikaye(
+    metin:
+        'Akdeniz kıyısından Uzuncaburç\'a çıkan yolun tam orta yerinde, derin bir kanyonun kıyısında bir kale var. Meydankale\'nin işi bu yolu gözlemekti.\n\n'
+        'Kaleyi Seleukoslar döneminde, çok köşeli taşlarla yaptılar. Sonraki çağlarda duvarlar yeniden örüldü. İki farklı işçiliği yan yana görebiliyorsunuz: biri köşeli taşların yapbozu, öbürü yüzü kabarık bırakılmış düzgün bloklar. Eski adı bilinmiyor; Meydankale Türkçe bir ad.\n\n'
+        'İçeride gözetleme kuleleri, burçlar, sarnıçlar ve bir mezarlık var. En heyecan verici bölüm ise doğuda: kayaya oyulmuş bir merdiven, kanyonun dibindeki dereye iniyor. Kuşatma altındaki bir kale için böyle bir merdiven hayat demek; kapı tutulsa bile suya ulaşılabilir.\n\n'
+        'Atakent\'ten 15 kilometrelik bir yolla geliniyor. Merdivenden inmeye kalkışmayın, basamaklar eski ve kanyon derin. Üst başında durup aşağıya bakmanız, bir kovayla bu yolu çıkanları düşünmeniz yeter.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Meydankale',
+        'https://en.wikipedia.org/wiki/Meydankale',
+      ),
+    ],
+  ),
+  'sinekkale': UzunHikaye(
+    metin:
+        'Sineklerin kalesi. Adı pek davetkâr değil, ama burada bin beş yüz yılı aşkın yaşında bir çiftlik evi sizi bekliyor.\n\n'
+        'Sinekkale bir kale değil, Roma\'nın son dönemiyle Bizans\'ın ilk çağında kullanılmış iki katlı bir köy eviydi. Yaklaşık 24\'e 21 metre. Alt katta beş, üst katta altı oda vardı. Üst kattaki taş çıkıntılar bir zamanlar balkonu taşıyordu. Evde sarnıç, iki yıkanma odası ve bir tuvalet bile vardı.\n\n'
+        'Yandaki yapılardan birinin kapı üstünde Olba ülkesinin eski bir simgesi kazılı. Demek ki buranın geçmişi evin kendisinden de eski, ya da o taş başka bir yerden getirildi.\n\n'
+        'Evi 1970\'lerin başında Semavi Eyice tanıttı; sonra Alman ve Fransız araştırmacılar da peşine düştü.\n\n'
+        'Son 500 metre çalılıkların arasından yürünüyor. Eve varınca balkonun altında durun. Akşamüstü serinliğinde buraya çıkıp denize doğru bakan birini görmek hiç zor değil.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Sinekkale',
+        'https://en.wikipedia.org/wiki/Sinekkale',
+      ),
+    ],
+  ),
+  'mancinik-kalesi': UzunHikaye(
+    metin:
+        'Şeytan Deresi kanyonunun kenarında, çok köşeli taşlarla örülmüş sessiz bir kale var. Mancınık Kalesi\'nin gerçek adını kimse bilmiyor, ama ustasından küçük bir iz kalmış.\n\n'
+        'Duvarlardaki yazıtların çoğu silinmiş. Okunabilen birkaç sözcükten biri "oikodomos", eski Yunanca "yapı ustası" demek. Bir kralın değil, bir ustanın sözü. Bu sözcük ve taş işçiliği, kalenin Helenistik dönemden kaldığını düşündürüyor. İlk arkeolojik araştırmayı 1987\'de Levent Zoroğlu yaptı.\n\n'
+        'Kale, kanyonu yukarıdan gören bir uçurumun üstünde. Denize kuş uçuşu on kilometre. Yedi kilometre güneydoğuda, aynı kanyonun duvarında ünlü Adamkayalar kabartmaları var; ama ikisinin tarih boyunca bir ilgisi olmamış.\n\n'
+        'Narlıkuyu ve Cennet\'ten kuzeye süren yoldan geliniyor. Son 500 metre taşlık bir patika. Doğu yanı uçurum, o yüzden kenara gitmeyin ve taşlara tırmanmayın. Duvarın dibinde elinizi taşların birleştiği yere koyun: iki bin yılı aşkın süre önce bir usta tam orada durup işine baktı ve beğendi.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Mancınık Castle',
+        'https://en.wikipedia.org/wiki/Manc%C4%B1n%C4%B1k_Castle',
+      ),
+    ],
+  ),
+  'akkum-kulesi': UzunHikaye(
+    metin:
+        'Kızkalesi\'nin kuzeybatısında, Şeytan Deresi\'nin batı yamacında korsanları bekleyen bir kule var. Akkum Kulesi yaklaşık 5\'e 4,5 metre; küçük ama kurnaz bir yapı.\n\n'
+        'Kapısının üstüne bakın. Taşta bir topuz ve bir çelenk kazılı: bunlar rahip kralların yönettiği Olba ülkesinin işaretleri. Biraz yukarıda dışarı taşan bir çıkma var. Altı delikti; kapıyı zorlayan saldırgana yukarıdan taş atılabiliyordu. Kapının içinde de kilit kalaslarının oyukları duruyor.\n\n'
+        'Akkum tek değildi. Boyan, Gömeç, Sarayın ve Yalama ile birlikte birbirini gören beş kuleden biriydi. Büyük olasılıkla MÖ 133 ile MS 74 arasında, korsanların kıyıyı tehdit ettiği yıllarda yapıldılar ve birbirlerine işaret verdiler. Tehlike yokken alt katlarda tahıl saklanıyor, yanındaki işlikte zeytin sıkılıyordu.\n\n'
+        'Yapının içine girmeyin, çevresinde dolaşın. Topuz ile çelengi bulunca kapının iki bin yıllık mesajını okumuş oluyorsunuz: güç de bizim, zafer de.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Ancient History Sites: Akkum Tower',
+        'https://www.ancient-history-sites.com/sites/akkum-tower/',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Tower of Gömeç',
+        'https://en.wikipedia.org/wiki/Tower_of_G%C3%B6me%C3%A7',
+      ),
+    ],
+  ),
+  'boyan-kulesi': UzunHikaye(
+    metin:
+        'Hasanaliler\'in bir kilometre doğusunda, 9,5 metrelik bir kule tek başına duruyor. Boyan, kıyıyı gözleyen beş kulelik zincirin en batıdaki halkasıydı.\n\n'
+        'Taşları harçsız, düzgün sıralar hâlinde örülmüş. İçinde bir zemin kat, iki üst kat ve en üstte savunma sahanlığı vardı. Ahşap döşemeler taş çıkıntılara otururdu; sahanlıkta biriken yağmur suyu için kuzey duvarında bir kanal bile düşünülmüş.\n\n'
+        'Güneydeki kapının üstünde iki soluk işaret seçiliyor: bir topuz ve bir çelenk. Olba ülkesinin simgeleri. Kapının üstünde, saldırganlara karşı kullanılan bir açıklık da var. Ama sonradan kapının önüne bir sundurma yapılınca bu açıklık işe yaramaz olmuş. Bu küçük ayrıntı belki de güzel bir haber taşıyor: bir gün tehlike geçmiş ve insanlar savunmayı değil, gölgeyi düşünmeye başlamış.\n\n'
+        'Bizans döneminde kulenin çevresine evler, bir işlik ve bir sarnıç yapıldı. Kapıdaki işaretleri arayın; kulenin bütün hikâyesi o kapının üstünde.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Ancient History Sites: Boyan Tower',
+        'https://www.ancient-history-sites.com/sites/boyan-tower/',
+      ),
+    ],
+  ),
+  'friedrich-barbarossa-aniti': UzunHikaye(
+    metin:
+        'Silifke\'nin dokuz kilometre batısında, yol kenarında bir kaide var ama üstü boş. Bu eksik anıt, Avrupa tarihini değiştiren bir ölümün hikâyesini anlatıyor.\n\n'
+        '1190 yazında Alman İmparatoru I. Friedrich, kızıl sakalı yüzünden Barbarossa diye anılan yaşlı savaşçı, büyük bir Haçlı ordusuyla Anadolu\'yu geçiyordu. Konya önlerinde savaşmış, Toroslar\'ı aşmıştı. 10 Haziran\'da Göksu\'ya geldi ve ırmakta boğuldu. Karşıya geçerken mi, serinlemek isterken mi, eski anlatılar birbirini tutmuyor.\n\n'
+        '1971\'de Batı Almanya Büyükelçiliği ölüm yerinin yakınına bir yazıt koydu. Yol genişletilince 11 Mayıs 2012\'de buraya, imparatorun büyük bir heykeliyle yeni bir anıt yapıldı. Heykel bir yıl sonra ortadan kayboldu.\n\n'
+        'Silifkelilerin güzel bir önerisi var: Friedrich\'in yanına Selçuklu Sultanı II. Kılıçarslan\'ın heykeli de konsun. Kılıçarslan orduya geçiş izni vermiş, oğulları ise savaşı seçmişti.\n\n'
+        'Yazıyı okuyun, sonra ırmağa bakın. Akıntı güçlüdür, suya girmeyin; bunu bir imparator bile hafife almış olabilir.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Frederick Barbarossa Memorial (Silifke)',
+        'https://en.wikipedia.org/wiki/Frederick_Barbarossa_Memorial_(Silifke)',
+      ),
+    ],
+  ),
+  'taskopru-silifke': UzunHikaye(
+    metin:
+        'Silifke\'nin iki yakasını birleştiren bu köprüden her gün binlerce kişi geçiyor. Çoğu, altındaki kemerlerin bir kısmının 1.900 yaşını geçtiğini bilmiyor.\n\n'
+        'Köprüyü 77-78 yıllarında bölgenin valisi Lucius Octavius Memor yaptırdı ve İmparator Vespasianus ile oğulları Titus ve Domitianus\'a adadı. Roma\'nın Göksu\'ya vurduğu bu taş kelepçe on sekiz yüzyıl dayandı.\n\n'
+        '19. yüzyılda köprü artık yıkıktı. 1870\'te Silifke\'yi yöneten Mehmet Ali Paşa onu yeniden ayağa kaldırdı. 1972\'de bir onarım daha gördü. Bugün 120 metre uzunluğundaki köprünün yedi kemeri var; bunlardan üçü hâlâ Romalı, ötekiler Osmanlı. Çevre yolu yapılana kadar Mersin ile Antalya arasındaki bütün trafik buradan geçti.\n\n'
+        'Irmağın kıyısından kemerlere bakın ve hangilerinin Roma\'dan kaldığını bulmaya çalışın. Bulsanız da bulmasanız da sonuç aynı: iki imparatorluk aynı köprüde, aynı suyun üstünde yan yana duruyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Stone Bridge (Silifke)',
+        'https://en.wikipedia.org/wiki/Silifke_Bridge',
+      ),
+    ],
+  ),
+  'tasucu-ataturk-evi': UzunHikaye(
+    metin:
+        'Taşucu\'nda, Selanik\'ten kopup gelmiş gibi duran üç katlı ahşap bir ev var. Atatürk bu evde hiç kalmadı. Yine de ev onun hikâyesini anlatıyor.\n\n'
+        'Atatürk Taşucu\'nu severdi; 1925, 1926, 1931 ve 1935\'te tam dört kez geldi. Kasabayı çocukluğunun geçtiği Selanik\'e benzettiği anlatılır. Taşucu Belediyesi de 2000\'lerde bu sözün karşılığını verdi: Selanik\'teki evin bir benzerini buraya yaptı. Müze 2005\'te açıldı.\n\n'
+        'Alt kattaki panolar onun hayatını baştan sona sırasıyla anlatıyor. Orta katta mutfak, kitaplık ve misafir odası; en üst katta annesi Zübeyde Hanım\'ın odası ile bir çalışma odası var. Üst katın bir de balkonu bulunuyor.\n\n'
+        'Selanik\'teki doğduğu eve herkes gidemez. Burada ise kapıdan girip bir çocuğun büyüdüğü evin havasını soluyabiliyorsunuz. Üst katta annesinin odasında biraz durun. Bir ülkenin kurucusu da bir zamanlar bu odanın kapısında bekleyen bir çocuktu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Taşucu Atatürk Museum',
+        'https://en.wikipedia.org/wiki/Ta%C5%9Fucu_Atat%C3%BCrk_Museum',
+      ),
+    ],
+  ),
+  'arslan-eyce-amphora-muzesi': UzunHikaye(
+    metin:
+        'Silifkeli Arslan Eyce tam kırk yıl boyunca aynı şeyi topladı: denizin dibinden çıkan testiler. Bu merakı bir müzeye dönüştü.\n\n'
+        'Amforalar eski dünyanın kargo kutularıydı. İki kulplu, dar boyunlu bu kaplarla gemiler şarap, zeytinyağı, tahıl taşırdı. Fırtına bir gemiyi batırınca yükü de onunla dibe iner, yüzyıllarca orada kalırdı. Müzedekilerin çoğu işte böyle batıklardan geliyor.\n\n'
+        'Koleksiyonu 1997\'de Kültür Bakanlığı koruma altına aldı ve müze 2003\'te açıldı. Bina da konuya yakışıyor: 19. yüzyıldan kalma eski bir depo. Eski adı Holmi olan Taşucu zaten önemli bir limandı.\n\n'
+        'İçeride 400 amfora var. En eskisi MÖ 3200\'den, en yenisi 1800\'lerden. Yani beş bin yıl boyunca denizciler hep aynı çözümü kullanmış.\n\n'
+        'Biçimlerine dikkat edin: her birinin karnı, boynu ve dibi farklı. Uzmanlar bir amforanın hangi limandan geldiğini çoğu zaman biçiminden anlar.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Arslan Eyce Private Amphora Museum',
+        'https://en.wikipedia.org/wiki/Arslan_Eyce_Private_Amphora_Museum',
+      ),
+    ],
+  ),
+  'laal-pasa-camii': UzunHikaye(
+    metin:
+        'Mut\'un ortasında, bir yanında kale, bir yanında taş hanla duran zarif bir cami var. Düzgün taşlardan örülmüş büyük kubbesi, 1444 dolaylarından beri bu meydanı bekliyor.\n\n'
+        'Laal Paşa, Karamanoğulları\'nın yetiştirdiği bir devlet adamıydı. Gençliğinde sarayda eğitildi, sonra Niğde ve Mut gibi şehirleri yönetti. Camiyi de beyi İbrahim\'in isteğiyle yaptırdı.\n\n'
+        'Yapı bir fırtınadan sağ çıktı. 1471\'den sonra Osmanlı komutanı Gedik Ahmed Paşa Karaman topraklarını aldı ve beyliğin birçok yapısı yıkıldı. Bu cami ayakta kaldı. Üstelik kare planı ve tek büyük kubbesi, sonraki Osmanlı camilerinde çok sevilecek bir biçimin erken örneklerinden. Girişteki revakı beş küçük kubbe örtüyor. Minare zamanla yıkıldı ve yakın dönemde yeniden yapıldı.\n\n'
+        'Avluda külahlı iki küçük türbe var. Evliya Çelebi, Laal Paşa\'nın birincisinde yattığını yazar. Avluda biraz oturun: beyliği tarihe karıştı, ama paşanın camisinde hâlâ ezan okunuyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Laal Pasha Mosque',
+        'https://en.wikipedia.org/wiki/Laal_Pasha_Mosque',
+      ),
+    ],
+  ),
+  'tashan-mut': UzunHikaye(
+    metin:
+        'Mut Kalesi\'nin güneyindeki bu handa bir zamanlar develer dinlenirdi. Bugün aynı kapıdan içeri girince Mutlu kadınların elinden çıkan ürünlerle karşılaşıyorsunuz.\n\n'
+        'Taşhan\'ı 1723-1725 arasında Osmanlı yöneticisi Hacı Sunullah Paşa yaptırdı. O yıllarda Akdeniz kıyısından Konya\'ya giden kervanlar Mut\'ta mola verirdi. Dikdörtgen planlı bu sağlam yapı onlara güvenli bir gece sunuyordu.\n\n'
+        'Kervan çağı bitince han çarşıya dönüştü. Sonra kapıları kapandı ve yaklaşık otuz yıl öyle kaldı. 2020\'de sahibi olan aile ile Mersin Büyükşehir Belediyesi el ele verdi; bina onarıldı ve 26 Eylül 2020\'de Üretici Kadın Pazarı olarak açıldı. Açılışın onur konuğu, Mutlu halk müziği ustası Musa Eroğlu\'ydu.\n\n'
+        'Bir hanın en güzel kaderi belki de bu: üç yüz yıl sonra yine insanların uğradığı, alışveriş ettiği, dinlendiği bir yer olmak. Kapısı açıksa içeri girin ve biraz oturun. Kervancılar da aynısını yapıyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Taşhan, Mut',
+        'https://en.wikipedia.org/wiki/Ta%C5%9Fhan,_Mut',
+      ),
+    ],
+  ),
+  'yerkopru-selalesi-mut': UzunHikaye(
+    metin:
+        'Derin bir kanyonun içinde, dağın karnından çıkan su yaklaşık 30 metre yüksekten dökülüyor. Yerköprü\'yü özel yapan yalnız şelale değil; suyun oraya nasıl geldiği.\n\n'
+        '110 milyon yıllık kireçtaşının çatlaklarından çıkan dar bir kaynak, yer altındaki bir tünelden geliyor. Tünel 200 metreden uzun ve on metre kadar geniş. İçinde sarkıtlı bir mağara var. Gezende Barajı\'ndan gelen su bu mağarada kaynak suyuyla buluşuyor ve birlikte dışarı çıkıyor. Suyun toprağın altından geçtiği yere Yerköprü denmesi hiç şaşırtıcı değil.\n\n'
+        'Şelale 2001\'de tabiat anıtı olarak koruma altına alındı. 2013\'te bir heyelan yolunu kapattı, sonra karşı yakadan yeni bir yol yapıldı.\n\n'
+        'Çayın üstündeki köprüden ahşap merdivenlerle iniliyor. Basamaklar ıslak ve kaygan olabilir. Kanyona girince önce sesi, sonra serinliği hissedeceksiniz; şelaleyi en son görüyorsunuz. Akıntı güçlü, suya girmeyin.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Yerköprü Waterfall (Mersin)',
+        'https://en.wikipedia.org/wiki/Yerk%C3%B6pr%C3%BC_Waterfall_(Mersin)',
+      ),
+    ],
+  ),
+  'kravga-koprusu': UzunHikaye(
+    metin:
+        'Mut\'un kuzeybatısında, Göksu\'nun üzerinde üç kemeri birbirine benzemeyen eski bir köprü var. Biri 16, biri 20, öteki 8 metre. Sanki usta ırmağın dediğini yapmış, simetriyi unutmuş.\n\n'
+        'Köprüyü 14. yüzyılda Karamanoğulları yaptı. Ama belki her şeye sıfırdan başlamadılar. Kemerlerin alt bölümündeki taş işçiliği yukarıdakinden farklı; bu da burada daha önce, büyük olasılıkla bir Roma köprüsü olduğunu düşündürüyor. Beylik, imparatorluğun ayakları üstüne basmış.\n\n'
+        'Boyu 83 metreyi geçiyor, eni ise yalnız 3,6 metre. Bir atlı ile yüklü bir katırın yan yana geçebileceği kadar. Kemerlerin arasındaki boşluklar taşkında suyu geçirmek ve köprünün ağırlığını hafifletmek için.\n\n'
+        'Tam altı yüzyıl boyunca iş gördü ve 1990\'da emekli edildi. Artık araç geçmiyor. Kıyıdan bütününe bakın ve alttaki taşlarla üsttekileri karşılaştırın. İki ayrı çağın birleştiği çizgiyi bulabilirsiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Kravga Bridge',
+        'https://en.wikipedia.org/wiki/Kravga_Bridge',
+      ),
+    ],
+  ),
+  'balabolu': UzunHikaye(
+    metin:
+        'Mut\'un 45 kilometre batısında, bir tepenin çevresi baştan aşağı mezarlarla dolu. Kayalara oyulmuş odalar, lahitler ve onları bekleyen taş aslanlar. Burası eski Adrassos.\n\n'
+        'Kasaba Roma ve Bizans çağlarında yaşadı. 960\'ta adı bütün Doğu\'da duyuldu: buranın çevresindeki geçitlerde Bizans ordusu, akından dönen Hamdani ordusunu pusuya düşürüp ağır bir yenilgiye uğrattı. Tarihe Andrassos Savaşı diye geçen bu olay iki devlet arasındaki dengeyi değiştirdi.\n\n'
+        '13. yüzyılda kasabayı, Karamanoğulları\'nın atası sayılan Nure Sofi aldı. Beyliğin hikâyesi bu dağlarda başlıyordu.\n\n'
+        'Bugün yapıların çoğu yıkık. Tepenin üstünde bir kilise olduğu anlaşılıyor. Yamaçlarda kayaya oyulmuş odalar, bir sarnıç ve bir su kanalı var. Asıl görülecek yer ise mezarlık: bazı lahitlerin üstünde hayvan figürleri, özellikle aslanlar kazılı.\n\n'
+        'Aslanların arasında yürüyün ve lahitlere oturmayın. Onlar hâlâ görevlerinin başında.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Balabolu',
+        'https://en.wikipedia.org/wiki/Balabolu',
+      ),
+    ],
+  ),
+  'claudiopolis': UzunHikaye(
+    metin:
+        'Mut\'ta sokakta yürürken büyük olasılıkla bir Roma şehrinin üstünde yürüyorsunuz. Adı Klaudiopolis\'ti, yani İmparator Claudius\'un şehri.\n\n'
+        'Claudius burada bir Roma kolonisi kurdu. Koloni, uzaktaki küçük bir Roma demekti. Şehre uzun ve gururlu bir ad verildi: Colonia Iulia Felix Augusta Ninica. Kısaca Ninika. Şehir kendi parasını da bastı.\n\n'
+        'Eski yazarlar şehri iki Toros sırasının arasındaki ovada diye tarif eder. Bugünkü Mut bu tarife uyuyor: Göksu\'nun kollarının buluştuğu yerin yakınında, kuzeyden gelen dağ geçidinin ağzında. Yukarıdan inen de kıyıdan çıkan da buradan geçerdi. Hristiyanlık döneminde burası bir piskoposluk oldu.\n\n'
+        'Şehrin çoğu bugünkü Mut\'un altında kaldı. Sonradan yapılan kalenin çevresi de bir zamanlar Klaudiopolis\'ti. Kalenin yanında durup çevrenize bakın: evlerin arasında, bahçe duvarlarında gözünüze ilişen işlenmiş bir taş, Claudius\'un şehrinden kalmış olabilir.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Claudiopolis (Cilicia)',
+        'https://en.wikipedia.org/wiki/Claudiopolis_(Cilicia)',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Mut Castle',
+        'https://en.wikipedia.org/wiki/Mut_Castle',
+      ),
+    ],
+  ),
+  'dalisandos': UzunHikaye(
+    metin:
+        'Mut\'un altı kilometre kuzeyinde, Sınabıç yakınında eski bir dağ şehrinin bulunduğu düşünülüyor. Dalisandos adındaki bu şehir, Bizans tarihinin en tuhaf taht kavgalarından birine karıştı.\n\n'
+        '478\'de İmparator Zenon, kayınvalidesi olan dul imparatoriçe Verina\'yı saraydan uzaklaştırıp buraya sürdü. İstanbul\'un görkeminden Toroslar\'ın bu sessiz kasabasına... Ama Verina\'nın hikâyesi burada bitmedi.\n\n'
+        'Dalisandos aynı zamanda Leontios adlı bir komutanın memleketiydi. 484\'te Leontios, Zenon\'a karşı ayaklananların başına geçti. Ona Tarsus\'ta tacı kim giydirdi dersiniz? Yine Verina. Bunu belki isteyerek, belki zorla yaptı; eski yazarlar emin değil. Ayaklanma başarısız oldu.\n\n'
+        'Şehrin piskoposları 381\'den 787\'ye kadar büyük kilise toplantılarına katıldı. Sonra adı yavaş yavaş kayıtlardan silindi.\n\n'
+        'Bugün burada görkemli yapılar aramayın. Bir taşın üstüne oturup Mut Ovası\'na bakın ve sürgündeki imparatoriçeyi düşünün. Her sabah bu manzaraya uyanıyor ve belki de İstanbul\'u özlüyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Dalisandus (Isauria)',
+        'https://en.wikipedia.org/wiki/Dalisandus_(Isauria)',
+      ),
+    ],
+  ),
+  'meydancik-kalesi': UzunHikaye(
+    metin:
+        'Gülnar\'ın güneyinde, 700 metrelik bir tepenin düzlüğünde unutulmuş bir krallığın başkenti yatıyor. Adı Kirşu\'ydu.\n\n'
+        'Hititler yıkıldıktan sonra Anadolu\'da küçük devletler doğdu. Luvi halkının Göksu\'nun batısında kurduğu Pirindu da bunlardan biriydi ve buradan yönetiliyordu. MÖ 6. yüzyılda Babil Kralı Neriglissar ta Irak\'tan gelip şehri yağmaladı. Sonra Persler, İskender\'in ardından Mısırlı Ptolemaioslar ve Seleukoslar geldi.\n\n'
+        'Kale 750 metre uzunluğunda; tek kapısı kuzeydoğu köşesinde. Ortadaki sarayda arkeologları büyük bir sürpriz bekliyordu: gömülü tam 5.215 sikke. İskender\'den sonraki çeşitli krallıkların parasıydı ve bugün Silifke Müzesi\'nde sergileniyor. Hitit Kralı II. Muvatalli\'nin bir mührü de bulundu; demek ki tepenin geçmişi Pirindu\'dan bile eski.\n\n'
+        'Güney uçta geniş bir kuyu ağzı var. 23 metre derine kadar kazıldı ama ne olduğu hâlâ anlaşılamadı. Sarnıç mı, sunak mı, gizli bir geçit mi? Ağzına yaklaşmadan bakın ve kendi tahmininizi yapın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Meydancık Castle',
+        'https://en.wikipedia.org/wiki/Meydanc%C4%B1k_Castle',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Silifke Museum',
+        'https://en.wikipedia.org/wiki/Silifke_Museum',
+      ),
+    ],
+  ),
+  'yelbiz-kalesi': UzunHikaye(
+    metin:
+        'Bozyazı\'nın kuzeydoğusunda, sık ormanın içindeki 600 metrelik bir tepede kale kılığında bir manastır saklanıyor. Yöre halkı ona Örümcek Kalesi anlamına gelen Yelbiz Kalesi diyor.\n\n'
+        'Bizans döneminden kaldığı sanılıyor. Dışarıdan bakınca kale: batısında altı yedi metrelik iki kule duruyor. İçeri girince ise başka bir dünya var. İki geniş salon, bir avlu, bir kilisenin parçası, yuvarlak kemerli pencereler ve iki sarnıç. Yerde geometrik desenli mozaiklerin kalıntıları seçiliyor.\n\n'
+        'Demek ki burada yaşayanlar hem dua etti hem de korunmak zorunda kaldı. Kıyı güvenli değildi; dağın içindeki bu orman onlara hem sessizlik hem saklanacak yer verdi.\n\n'
+        'Tekedüzü köyünden batıya, ormanın içinden geliniyor. Son 350 metrede yol yok. Yalnız gitmeyin, telefonun çekmeyebileceğini düşünün. Mozaiklerin üstüne basmayın. Avluda durduğunuzda rüzgârın çamlarda çıkardığı sesi duyacaksınız; keşişler de her gün onu duyuyordu.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Yelbiz Castle',
+        'https://en.wikipedia.org/wiki/Yelbiz_Castle',
+      ),
+    ],
+  ),
+  'anamur-muzesi': UzunHikaye(
+    metin:
+        'Anemurium\'un mozaikleri, kandilleri ve paraları uzun yıllar gurbetteydi. Anamur\'un kendi müzesi yoktu; buluntular Silifke ve Alanya müzelerinde duruyordu.\n\n'
+        '1976\'da müze için yer ayrıldı ama inşaat bir türlü bitmedi. Kapılar ancak 1992\'de açılabildi ve eserler eve döndü.\n\n'
+        'Müze küçük, tek katta gezilen iki salonu var. Arkeoloji salonunda Anemurium\'un yanı sıra Bozyazı\'daki Nagidos ve Aydıncık\'taki Kelenderis\'ten gelen eserler sergileniyor: Roma ve öncesinden paralar, mozaikler, yağ kandilleri, takılar. Etnografya salonunda ise daha yakın bir geçmiş var. Halılar, kahve takımları, bir barutluk, kılıçlar, bakır bir kazan ve eski saatler.\n\n'
+        'Toplam 11 bini aşkın parçanın 7 binden fazlası sikke. Yani bu kıyıdan ne kadar çok ticaret geçtiğini tek başına paralar anlatıyor.\n\n'
+        'Anemurium\'a gitmeden önce buraya uğrayın. Kandilleri görünce, o yıkık evlerin gece nasıl aydınlandığını gözünüzde canlandırabileceksiniz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Anamur Museum',
+        'https://en.wikipedia.org/wiki/Anamur_Museum',
+      ),
+    ],
+  ),
+  'anamur-deniz-feneri': UzunHikaye(
+    metin:
+        'Anadolu\'nun en güney ucunda, karanın bittiği yerde siyah beyaz çizgili bir fener var. Bundan ötesi deniz, onun da ötesi Kıbrıs.\n\n'
+        'Feneri 1911\'de, Osmanlı\'nın son yıllarında bir Fransız şirketi yaptı. Kendisi yalnız on metre boyunda. Ama burnun yüksekliğiyle birlikte ışığı denizden 68 metre yukarıda yanıyor ve 20 deniz mili, yani yaklaşık 37 kilometre öteden görülüyor.\n\n'
+        'Uzun yıllar yakıtla çalıştı; 1999\'dan beri elektrikle. Denizcilerle konuştuğu dil ise basit: ışığı art arda iki kez çakıyor. Denizciler bir feneri bu ritminden tanır. Karanlıkta iki kısa ışık gören kaptan, haritaya bakmadan "Anamur Burnu" der.\n\n'
+        'Fenerin yanında, aynı burunda antik Anemurium\'un kalesi var. İki bin yıl önce de gemiciler yolunu bu burna bakarak bulurdu.\n\n'
+        'Burada kayalıklar dik, kenara yaklaşmayın. Güvenli bir yerde durup güneye bakın. Hava açıksa ufuktaki ince çizgi Kıbrıs olabilir.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Anamur Lighthouse',
+        'https://en.wikipedia.org/wiki/Anamur_Lighthouse',
+      ),
+    ],
+  ),
+  'alakopru': UzunHikaye(
+    metin:
+        'Anamur\'dan Ermenek\'e çıkan yolda, Dragon Çayı\'nın üstünde altı yüz yıllık bir kemer hâlâ işinin başında. Alaköprü\'nün üstünden bugün bile geçiliyor.\n\n'
+        'Köprüyü Karamanoğulları yaptı. Beyliğin kalbi dağdaki Ermenek\'teydi, gözü ise denizdeydi. Kıyıdaki Anamur\'u elde tutmak için dağla deniz arasında kesintisiz bir yol gerekiyordu. Dragon Çayı baharda coşunca geçit vermezdi; çözüm bu köprü oldu.\n\n'
+        'Üstünde yazıt yok, kesin yılı da bilinmiyor; yapımına 14. yüzyılda başlandığı kabul ediliyor. Ana kemer neredeyse 20 metre açıklıkla çayı tek adımda geçiyor. Yanındaki küçük kemer ise bir emniyet kapısı: su yükselince fazlası oradan akıyor ve köprü yükten kurtuluyor.\n\n'
+        'Kıyıya inip kemeri aşağıdan izleyin; suyun kenarında kayalar kaygan olabilir. Karamanoğulları Osmanlı\'nın en inatçı rakibiydi ve sonunda tarihten silindiler. Ama kurdukları yol, altı yüzyıldır iki şehri birbirine bağlıyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Ala Bridge',
+        'https://en.wikipedia.org/wiki/Ala_Bridge',
+      ),
+    ],
+  ),
+  'aziz-pavlus-su-kuyusu': UzunHikaye(
+    metin:
+        'Tarsus\'un eski mahallesinde, küçük bir avlunun ortasında bir kuyu var. 38 metre derinliğinde ve hâlâ su veriyor. İnanışa göre bu suyu Aziz Pavlus\'un ailesi içti.\n\n'
+        'Pavlus burada, Saul adıyla doğdu. 1. yüzyılda Tarsus önemli bir Roma şehriydi. O büyüdü, yola çıktı ve Hristiyanlığı Akdeniz\'in şehirlerine taşıdı. Doğduğu şehrin büyük bölümü ise yüzyıllar içinde toprağın altında kaldı.\n\n'
+        '1999\'daki bir kurtarma kazısında kuyunun yanında eski bir evin kalıntıları bulundu. Bunların Pavlus\'un evinden kaldığına inanılıyor.\n\n'
+        'Kuyunun ağzı bir metreden biraz geniş, taşları düzgün kesilmiş. Kuyu ile Aziz Pavlus Kilisesi birlikte UNESCO Dünya Mirası Geçici Listesi\'nde.\n\n'
+        'Kuyunun başında durup aşağıya bakın. Evin gerçekten kime ait olduğunu bilemeyiz. Ama su aynı su ve iki bin yıldır bu mahallenin susuzluğunu gideriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Saint Paul\'s Well',
+        'https://en.wikipedia.org/wiki/Saint_Paul%27s_Well',
+      ),
+    ],
+  ),
+  'tarsus-selalesi': UzunHikaye(
+    metin:
+        'Bu suyun soğuğu az kalsın dünya tarihini değiştiriyordu. MÖ 333\'te Büyük İskender, Toroslar\'dan inen bu ırmakta yüzdü ve ağır hastalandı. Suyun çevredeki akarsulardan çok daha soğuk olduğu anlatılır.\n\n'
+        'Irmağın bugünkü adı Berdan. Eskiden Tarsus\'un tam içinden akardı; Kleopatra\'nın gemisi de şehre o yatakta yelken açarak geldi. 6. yüzyılda taşkınlar yüzünden ırmak yeni bir yatağa çevrildi ve burada kayaların üstünden dökülmeye başladı. Yani şelale, biraz da insan eliyle doğdu. Yakınında Bizans döneminden bir mezarlık var.\n\n'
+        'Gelmeden önce bilmeniz gereken bir şey var: Berdan Barajı yapıldıktan sonra suyun çoğu sulama kanallarına gidiyor. Şelaleyi gürül gürül görmek için yağışlı bir dönemi seçin; kurak aylarda yalnız kayalarla karşılaşabilirsiniz.\n\n'
+        'Yine de Tarsuslular burayı pikniğe gelecek kadar seviyor. Kayalar ıslakken kaygan olur, kenara yaklaşmayın.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Tarsus Waterfall',
+        'https://en.wikipedia.org/wiki/Tarsus_Waterfall',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Berdan River',
+        'https://en.wikipedia.org/wiki/Berdan_River',
+      ),
+      HikayeKaynagi(
+        'Mersin Üniversitesi: Tarsus Turizm Destinasyonu',
+        'https://cdn.mersin.edu.tr/public/bulut/birim_1137/Mersin_Turizm_Destinasyonlar_Kitaplar/11-_Tarsus_Turizm_Destinayonu.pdf',
+      ),
+    ],
+  ),
+  'evciler-kalesi': UzunHikaye(
+    metin:
+        '890 metrelik bir tepenin üstünde, Kızılbağ Göleti\'ne bakan küçük bir kale var. Hakkında tek bir tarihî belge bile bulunmuyor. Kimin yaptırdığını, içinde kimin nöbet tuttuğunu anlatan hiçbir satır yok.\n\n'
+        'Geriye yalnız taşlar kalıyor. Onlara bakan araştırmacılar, kalenin Orta Çağ\'da Bizanslılar ya da Kilikya Ermenileri tarafından yapılmış olabileceğini düşünüyor. 1979\'da kale ayrıntılı olarak incelendi. Planı küçük bir dikdörtgen; içinde üç katlı bir kule var.\n\n'
+        'Evciler, dağ yollarının kıyısındaki küçük kalelerden biri. Böyle yerlerde büyük olaylar yaşanmamış olabilir, ama birileri burada kışı geçirdi, ateş yaktı ve aşağıdaki yolu bekledi.\n\n'
+        'Yıkık duvarlara tırmanmadan çevresinde dolaşın, sonra göletin üstünden dağlara bakın. Belgesi olmayan bir kalenin güzel yanı şu: hikâyesini sizin tamamlamanıza izin veriyor.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Wikipedia: Evciler Castle',
+        'https://en.wikipedia.org/wiki/Evciler_Castle',
+      ),
+    ],
+  ),
+  'dortayak-aydincik': UzunHikaye(
+    metin:
+        'Aydıncık\'ta dört ayağın üstünde duran, tepesi piramide benzeyen bir yapı var. Halk ona türbe der. Haklılar da: burası gerçekten bir mezar, ama iki bin yıla yakın bir geçmişi olan bir Roma mezarı.\n\n'
+        '2. yüzyılda yapıldığı sanılıyor. O günlerde Aydıncık\'ın adı Kelenderis\'ti ve denizcilerin uğradığı eski bir limandı. Dörtayak\'ın kimin için yapıldığını bilmiyoruz. Ama gösterişine bakılırsa, unutulmak istemeyen biriydi.\n\n'
+        'Yapının güzelliği karışımında. Dört yana açılan taşıyıcıları Roma\'yı, sivri çatısı Mısır piramitlerini hatırlatıyor. Bir liman şehrinde bu hiç şaşırtıcı değil; gemiler yük kadar fikir de taşır.\n\n'
+        'Adı da çok yerli: Dörtayak. Kaybolan ismin yerine halk, gördüğünü söylemiş. Altından yukarı bakın, sonra birkaç adım geri çekilip denizle birlikte görün. Mezarın sahibi amacına ulaşmış sayılır: adını bilmesek de hâlâ ondan söz ediyoruz.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Mersin Üniversitesi: Aydıncık Turizm Destinasyonu',
+        'https://cdn.mersin.edu.tr/public/bulut/birim_1137/Mersin_Turizm_Destinasyonlar_Kitaplar/3-_Aydnck_Turizm_Destinayonu.pdf',
+      ),
+      HikayeKaynagi(
+        'Wikipedia: Kelenderis',
+        'https://en.wikipedia.org/wiki/Kelenderis',
+      ),
+    ],
+  ),
+  'aydincik-tabiat-parki': UzunHikaye(
+    metin:
+        'Aydıncık Koyu\'nun doğusunda orman ile deniz birbirine o kadar yaklaşıyor ki ikisinin kokusu karışıyor. Tabiat parkı işte bu kıyıda.\n\n'
+        'Çevrenizdeki ağaçları tanımaya çalışın. Uzun gövdeli olanlar kızılçam. Yaprağını parmağınızın arasında hafifçe ovunca hoş bir koku bırakan çalı mersin; ilin adıyla aynı adı taşıyor. Defne ile dikenli yapraklı kermes meşesi de burada büyüyor.\n\n'
+        'Denizin de sakinleri var. Akdeniz martısı bu kıyıda dolaşıyor. Asıl nadir komşu ise Akdeniz foku: dünyada çok az kalmış bir deniz memelisi. Görmeniz büyük şans olur; görürseniz yaklaşmayın, ses çıkarmayın, uzaktan izleyin.\n\n'
+        'Doğu yanında ünlü Gilindire, yani Aynalıgöl Mağarası var. İkisini aynı güne sığdırabilirsiniz: önce yerin altındaki göl, sonra çamların altındaki deniz. Ormanda ateş yakmayın ve çöpünüzü geri götürün.',
+    kaynaklar: [
+      HikayeKaynagi(
+        'Mersin Üniversitesi: Aydıncık Turizm Destinasyonu',
+        'https://cdn.mersin.edu.tr/public/bulut/birim_1137/Mersin_Turizm_Destinasyonlar_Kitaplar/3-_Aydnck_Turizm_Destinayonu.pdf',
+      ),
+    ],
+  ),
 };
