@@ -8,6 +8,7 @@ import '../model/mekan_fotografi.dart';
 import '../servis/foto_servisi.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
+import '../veri/yemek_turleri.dart';
 import '../dil.dart';
 
 Color turRengi(MekanTuru t) => switch (t) {
@@ -24,7 +25,7 @@ Color turRengi(MekanTuru t) => switch (t) {
 IconData turIkonu(MekanTuru t) => switch (t) {
   MekanTuru.tarihiAlan => Icons.account_balance,
   MekanTuru.muze => Icons.museum_outlined,
-  MekanTuru.molaNoktasi => Icons.local_cafe_outlined,
+  MekanTuru.molaNoktasi => Icons.restaurant,
   MekanTuru.dogaAlani => Icons.park_outlined,
   MekanTuru.seyirNoktasi => Icons.landscape_outlined,
   MekanTuru.sanatSahne => Icons.theater_comedy_outlined,
@@ -46,28 +47,24 @@ IconData mekanSimgesi(Mekan m) {
     if (var_(['mozaik', 'arkeoloji', 'cam eser'])) return Icons.museum;
     return Icons.museum_outlined;
   }
+  // Yeme içmede yerin yazan türüne bakılır; bilinmeyende çatal bıçak.
+  // Fincan yalnız gerçekten kahveci ve kafe olanda çıkar (Müslüm, 31 Aralık
+  // 2026: "pinlerin hepsi içme ikonu, yeme ikonu hiç yok").
   if (m.tur == MekanTuru.molaNoktasi) {
-    if (var_(['kahve', 'kurukahveci'])) return Icons.coffee;
-    if (var_(['baklava', 'güllüoğlu', 'katmer', 'tatlı'])) {
+    final tur = (yemekTurleri[m.id]?.$1 ?? '')
+        .replaceAll('İ', 'i')
+        .toLowerCase();
+    bool biri(List<String> k) => k.any(tur.contains) || (tur == '' && var_(k));
+    if (biri(['baklava', 'katmer', 'tatlı', 'pastane', 'şeker', 'muhallebi'])) {
       return Icons.cake_outlined;
     }
-    if (var_(['boza'])) return Icons.local_drink_outlined;
-    if (var_(['müze', 'msm', 'mutfak sanat'])) return Icons.museum_outlined;
-    if (var_([
-      'kebap',
-      'lahmacun',
-      'ciğer',
-      'lokanta',
-      'mutfağı',
-      'usta',
-      'firik',
-      'havara',
-      'yeri',
-      'çağdaş',
-    ])) {
-      return Icons.restaurant;
-    }
-    return Icons.local_cafe_outlined;
+    if (biri(['dondurma'])) return Icons.icecream_outlined;
+    if (biri(['fırın', 'börek'])) return Icons.bakery_dining_outlined;
+    if (biri(['kahve', 'kafe', 'cafe', 'çay'])) return Icons.coffee;
+    if (biri(['boza', 'şerbet', 'turşu'])) return Icons.local_drink_outlined;
+    if (biri(['şarap', 'meyhane'])) return Icons.wine_bar_outlined;
+    if (biri(['müze', 'mutfak merkezi'])) return Icons.museum_outlined;
+    return Icons.restaurant;
   }
   if (var_(['sinagog', 'havra'])) return Icons.synagogue;
   if (var_(['kilise', 'kariye'])) return Icons.church;

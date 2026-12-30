@@ -644,3 +644,7 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ✓ Şikâyet, oy, paylaşım, yükleme, yol tarifi ve yönetici girişi sınırları yazıldı (`20261230180000_topluluk_korumasi.sql`); Onay ekranında "Şikâyetler" ve "Yayın koruması". Ayrıntı: `INCELEME_30_ARALIK.md`, 9. madde.
 - ○ Yayına çıkarken "Yayın koruması" açılacak; yönetici kodu en az 16 karakter olacak (`YAYINLAMA.md`).
 - ○ Gerçek ödülden önce uğramayı yerinde doğrulama; CAPTCHA (Müslüm'ün kararı).
+
+### Müslüm'ün telefon denemesi (31 Aralık 2026)
+- ✓ Aylık şehrin şarkısı, kâşif adı, kazanınca ne olacağı, Akış'taki +, yeme ve havalimanı simgeleri, kümeye dokununca kayma, tek küre, haritada kasma. Ayrıntı: `INCELEME_30_ARALIK.md`, 14. madde.
+- ○ İstanbul'un doğusu OpenStreetMap'ten; İstanbul'un köklü lokantaları.

@@ -78,7 +78,7 @@ IconData damgaSetiIkonu(String anahtar) => switch (anahtar) {
   'doga' => Icons.park_outlined,
   'sahneler' => Icons.theater_comedy_outlined,
   'zanaat' => Icons.handyman_outlined,
-  'lezzet' => Icons.local_cafe_outlined,
+  'lezzet' => Icons.restaurant,
   _ => Icons.verified_outlined,
 };
 

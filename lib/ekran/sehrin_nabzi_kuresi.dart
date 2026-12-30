@@ -7,10 +7,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../dil.dart';
 import '../tema.dart';
 
+/// Şimdilik yalnız Selçuklu yıldızı kullanılır (Müslüm, 31 Aralık 2026:
+/// "diğerleri Siri yı andırıyor"). Öbürlerinin çizimi ileride gerekirse
+/// diye durur; seçimde ve haritada çıkmaz.
+const acikKureler = [KureGorunumu.fener];
+
 /// Kürenin görünümü. Müslüm, 27 Aralık 2026: Fener, İnci ve Sıvı cam
 /// "güzel"; büyük ve küçük boy da seçilebilir kalsın.
 enum KureGorunumu {
-  fener('Fener', 'Lantern'),
+  fener('Selçuklu yıldızı', 'Seljuk star'),
   inci('İnci', 'Pearl'),
   cam('Sıvı cam', 'Liquid glass');
 
@@ -18,10 +23,6 @@ enum KureGorunumu {
   final String _ad;
   final String _adEn;
   String get ad => dil(_ad, _adEn);
-
-  /// Seçerken adın altındaki açıklama (Müslüm: Fener'deki yıldız Davut
-  /// yıldızı sanılmasın).
-  String? get aciklama => this == fener ? ceviri.selcukluYildizi : null;
 }
 
 /// Kürenin renk takımı (Müslüm, 28 Aralık 2026: "her birine bir kaç renk
@@ -196,8 +197,7 @@ class _KureRenkleri {
 /// Kürenin görünümü, boyu ve renk takımı; Ayarlar'dan seçilir, telefonda
 /// kalır.
 class KureAyari extends ValueNotifier<(KureGorunumu, bool, KureRengi)> {
-  // Müslüm, 27 Aralık 2026: "2'yi tut" — köşeleri aşağıda bant, Sıvı cam.
-  KureAyari() : super((KureGorunumu.cam, false, KureRengi.gece));
+  KureAyari() : super((KureGorunumu.fener, false, KureRengi.gece));
 
   static const _gorunumAnahtari = 'mola.kure.gorunum';
   static const _boyAnahtari = 'mola.kure.buyuk';
@@ -213,9 +213,10 @@ class KureAyari extends ValueNotifier<(KureGorunumu, bool, KureRengi)> {
       final p = await SharedPreferences.getInstance();
       final ad = p.getString(_gorunumAnahtari);
       value = (
-        KureGorunumu.values.firstWhere(
+        // Eskiden Sıvı cam ya da İnci seçmiş olan da yıldızı görür.
+        acikKureler.firstWhere(
           (g) => g.name == ad,
-          orElse: () => KureGorunumu.cam,
+          orElse: () => KureGorunumu.fener,
         ),
         p.getBool(_boyAnahtari) ?? false,
         KureRengi.values.firstWhere(

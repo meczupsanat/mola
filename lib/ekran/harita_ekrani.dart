@@ -156,6 +156,14 @@ IconData hizmetIkonu(HizmetTuru t) => switch (t) {
   HizmetTuru.tuvalet => Icons.wc,
 };
 
+/// Noktanın kendi simgesi: havalimanında uçak, minibüs durağında minibüs
+/// (Müslüm, 31 Aralık 2026: "Havalimanında otobüs ikonu var").
+IconData hizmetSimgesi(HizmetNoktasi h) => switch (h.alt) {
+  'havalimani' => Icons.flight,
+  'minibus' => Icons.airport_shuttle_outlined,
+  _ => hizmetIkonu(h.tur),
+};
+
 Color hizmetRengi(HizmetTuru t) => switch (t) {
   HizmetTuru.ulasim => MolaRenk.gok,
   HizmetTuru.sarj => MolaRenk.zumrut,
@@ -330,6 +338,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Son çizimdeki pin kümeleri; 3B haritada dokunulan pini bulmak için.
   var _sonKumeler = const <Kume<YakinMekan>>[];
   Timer? _yakinlikZamanlayici;
+
+  /// 3B haritada pinlerin en son çevresine göre seçildiği nokta.
+  LatLng? _pinOrtasi;
 
   /// Telefonda harita Mapbox'ın 3B motoruyla çizilir; web ve testler düz
   /// karo haritayı kullanır.
@@ -669,9 +680,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   /// Ekranda görünen (ya da merkeze en yakın) en çok 130 küme başının
-  /// fotoğrafı istenir; bellek sınırı (150) aşılıp döngüye girilmez.
+  /// fotoğrafı istenir; bellek sınırı (150) aşılıp döngüye girilmez. 3B
+  /// haritada her fotoğraflı pin ayrı bir resim olarak hazırlanır: orada
+  /// ekranın ortasına en yakın 60 yer yeter.
   Set<String> _fotoIstenecekler(List<Kume<YakinMekan>> kumeler) {
-    const enCok = PinFotolari.enFazlaResim - 20;
+    final enCok = _ucBoyutlu ? 60 : PinFotolari.enFazlaResim - 20;
     var adaylar = kumeler;
     if (!_ucBoyutlu) {
       try {
@@ -730,15 +743,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _kumeSecimiAc(k);
       return;
     }
-    // Kümenin ortasına yaklaş; yerler ayrılana kadar her dokunuşta 2 kat.
-    var enlem = 0.0, boylam = 0.0;
-    for (final y in k.uyeler) {
-      enlem += y.mekan.konum.latitude;
-      boylam += y.mekan.konum.longitude;
-    }
-    final orta = LatLng(enlem / k.uyeler.length, boylam / k.uyeler.length);
+    // Dokunulan pine yaklaşılır. Kümenin ortası (bütün üyelerin ortalaması)
+    // ilçe ölçeğinde pinden kilometrelerce uzakta kalıyor, harita sağa sola
+    // kayıyordu (Müslüm, 31 Aralık 2026).
     final yeni = (_yakinlik + 2).clamp(0.0, 18.0).toDouble();
-    _tasi(orta, yeni);
+    _tasi(k.bas.mekan.konum, yeni);
     setState(() => _yakinlik = yeni);
   }
 
@@ -1392,7 +1401,19 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     List<LatLng> rotaCizgisi,
     List<Mekan> kalanDuraklar,
   ) {
-    final kumeler = _kumeler(gorunenler);
+    final pinSiniri = pinYaricapi(_yakinlik);
+    final pinOrtasi = _pinOrtasi = _haritaOrtasi() ?? _bolge.merkez;
+    final kumeler = _kumeler(
+      pinSiniri == null
+          ? gorunenler
+          : [
+              for (final y in gorunenler)
+                if (y.mekan.id == _seciliId ||
+                    _rota.hedef != null ||
+                    metreArasi(pinOrtasi, y.mekan.konum) <= pinSiniri)
+                  y,
+            ],
+    );
     _sonKumeler = kumeler;
     final fotoIstenecek = _fotoIstenecekler(kumeler);
     final gorunumler = <String, PinGorunumu>{};
@@ -1441,7 +1462,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           konum: h.konum,
           gorsel: kaydet(
             PinGorunumu.hizmet(
-              simge: hizmetIkonu(h.tur),
+              simge: hizmetSimgesi(h),
               renk: hizmetRengi(h.tur),
             ),
           ),
@@ -1558,11 +1579,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           }
         },
         elleOynatildi: _tarifteKaydirildi,
-        kameraDegisti: (_, yakinlik) {
+        kameraDegisti: (merkez, yakinlik) {
           // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
           // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
           // kamera kısa bir süre durunca yenilenir.
-          if ((yakinlik - _yakinlik).abs() <= 0.25) return;
+          if ((yakinlik - _yakinlik).abs() <= 0.25 &&
+              !pinlerTazelensinMi(_pinOrtasi, merkez, yakinlik)) {
+            return;
+          }
           _yakinlikZamanlayici?.cancel();
           _yakinlikZamanlayici = Timer(const Duration(milliseconds: 220), () {
             if (mounted) setState(() => _yakinlik = yakinlik);
@@ -1874,7 +1898,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                             ],
                                           ),
                                           child: Icon(
-                                            hizmetIkonu(h.tur),
+                                            hizmetSimgesi(h),
                                             size: h.tur == HizmetTuru.sarj
                                                 ? 17
                                                 : 16,

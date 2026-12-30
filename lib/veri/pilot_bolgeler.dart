@@ -44,7 +44,9 @@ const PilotBolge istanbul = PilotBolge(
   // Çember yalnız kaba elemedir; şehri il sınırı belirler.
   kapsamMetre: 110000,
   sinir: istanbulSiniri,
-  yakinlik: 14,
+  // Bütün şehir görünür; ilçe grubuna dokununca yaklaşır (Müslüm, 31 Aralık
+  // 2026: "harita daraltılmış gibi, onu açalım").
+  yakinlik: 11,
 );
 
 /// Mersin: tüm Mersin ili (Tarsus'tan Anamur'a); harita şehir merkezinde açılır.

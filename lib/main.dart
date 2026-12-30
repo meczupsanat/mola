@@ -18,6 +18,7 @@ import 'ekran/harita_ekrani.dart';
 import 'ekran/sehrin_nabzi_kuresi.dart';
 import 'ekran/tanitim.dart';
 import 'ekran/test_ekranlari.dart';
+import 'ekran/kasif_adi.dart';
 import 'servis/bildirim.dart';
 import 'servis/harita_devri.dart';
 import 'servis/harita_kaynagi.dart';
@@ -271,6 +272,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       _hisler.sifirla();
       ziyaretSayaci?.temizle();
       degerlendirmeDeposu?.temizle();
+      await kasifAdiSakla('');
       await _esitleyici?.sifirla();
       await _gonderici?.temizle();
     };

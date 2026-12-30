@@ -449,21 +449,52 @@ class Sunucu {
     return yol();
   }
 
-  /// Bulunulan yerde, yazılı kaynağı olmayan bir yeri anlatır.
-  Future<void> yerelYerOner({
+  /// Bulunulan yerde, yazılı kaynağı olmayan bir yeri anlatır; kaydın
+  /// numarasını döndürür.
+  Future<int?> yerelYerOner({
     required String sehir,
     required String ad,
     required String anlatim,
     required double enlem,
     required double boylam,
   }) async {
-    await _rpc('yerel_yer_oner', {
+    final c = await _rpc('yerel_yer_oner', {
       'p_sehir': sehir,
       'p_ad': ad,
       'p_anlatim': anlatim,
       'p_enlem': enlem,
       'p_boylam': boylam,
     });
+    return c is num ? c.toInt() : null;
+  }
+
+  /// Kendi gönderdiğinin altında görünecek adı yazar (tur: 'foto', 'ses',
+  /// 'yer'). Boş ad, yazılanı siler.
+  Future<void> kasifAdiYaz(String tur, List<String> hedefler, String ad) async {
+    await _rpc('kasif_adi_yaz', {
+      'p_tur': tur,
+      'p_hedefler': hedefler,
+      'p_ad': ad,
+    });
+  }
+
+  /// Yayındaki katkıların kâşif adları; adını yazmayan listede yoktur.
+  Future<Map<String, String>> kasifAdlari(
+    String tur,
+    List<String> hedefler,
+  ) async {
+    final sonuc = <String, String>{};
+    // Sunucu bir istekte en çok 100 kayda bakar.
+    for (var i = 0; i < hedefler.length; i += 100) {
+      final c = await _rpc('kasif_adlari_getir', {
+        'p_tur': tur,
+        'p_hedefler': hedefler.sublist(i, min(i + 100, hedefler.length)),
+      });
+      for (final r in (c as List? ?? const [])) {
+        sonuc['${(r as Map)['hedef']}'] = '${r['ad']}';
+      }
+    }
+    return sonuc;
   }
 
   Future<List<YerelYer>> sehirYerelYerleri(String sehir) async {
@@ -565,6 +596,21 @@ class Sunucu {
     ];
   }
 
+  /// Bu ayın şarkısı: geçen ay en çok oy alan. Henüz seçilmediyse ya da
+  /// sunucu eskiyse null.
+  Future<SehirSarkisi?> sehrinSarkisi(String sehir) async {
+    try {
+      final c = await _rpc('sehrin_sarkisi', {'p_sehir': sehir});
+      final l = c as List? ?? const [];
+      return l.isEmpty
+          ? null
+          : SehirSarkisi.jsondan(Map<String, dynamic>.from(l.first as Map));
+    } on SunucuHatasi catch (h) {
+      if (h.durum == 404) return null;
+      rethrow;
+    }
+  }
+
   Future<void> sarkiOyla(int id, bool oy) async {
     await _rpc('sarki_oyla', {'p_id': id, 'p_oy': oy});
   }
@@ -586,8 +632,9 @@ class Sunucu {
   }
 
   /// Kaydedilen sesi (m4a) hesabın klasörüne yükler, sonra onaya gönderir.
-  /// izin: "Ses benim; MOLA yerin sayfasında yayınlayabilir".
-  Future<void> sesGonder({
+  /// izin: "Ses benim; MOLA yerin sayfasında yayınlayabilir". Depodaki yolunu
+  /// döndürür.
+  Future<String> sesGonder({
     required String mekanId,
     required String mekanAdi,
     required Uint8List ses,
@@ -624,6 +671,7 @@ class Sunucu {
       'p_sure_sn': sureSn,
       'p_izin': izin,
     });
+    return yol();
   }
 
   /// Bir yerin onaylı sesleri: (depo yolu, süre).

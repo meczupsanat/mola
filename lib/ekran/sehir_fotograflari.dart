@@ -10,6 +10,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'onay_ekrani.dart';
 import 'tesekkur.dart';
+import 'kasif_adi.dart';
 
 /// Şehrin nabzındaki Fotoğraflar sekmesi: şehirdeki yerlerin onaylı gezgin
 /// fotoğrafları. Teşekkür, fotoğraf oylamasıdır: ayın en çok teşekkür alan
@@ -77,8 +78,18 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
       )
       .catchError((Object _) => const <String, (int, bool)>{});
 
+  late Future<Map<String, String>> _adlar = _adlariGetir();
+
+  Future<Map<String, String>> _adlariGetir() => _liste
+      .then(
+        (l) =>
+            kasifAdlariYukle(widget.sunucu, 'foto', [for (final f in l) f.$1]),
+      )
+      .catchError((Object _) => const <String, String>{});
+
   void _yenile() => setState(() {
     _liste = _getir();
+    _adlar = _adlariGetir();
     _tesekkurler = _sayilar();
   });
 
@@ -152,6 +163,11 @@ class _SehirFotograflariState extends State<SehirFotograflari> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                                FutureBuilder<Map<String, String>>(
+                                  future: _adlar,
+                                  builder: (_, a) =>
+                                      KasifSatiri(ad: a.data?[yol]),
                                 ),
                                 TesekkurDugmesi(
                                   tur: 'foto',

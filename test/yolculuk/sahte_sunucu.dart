@@ -19,6 +19,12 @@ class SahteSupabase {
   final yereller = <Map<String, dynamic>>[];
   final sesler = <Map<String, dynamic>>[];
 
+  /// Bu ayın şarkısı; boşsa henüz seçilmemiş.
+  final ayinSarkisi = <Map<String, dynamic>>[];
+
+  /// Kâşif adları: 'tür:hedef' → ad.
+  final kasifler = <String, String>{};
+
   /// Bu işlevler sunucuda henüz yok (404).
   final yok = <String>{};
 
@@ -126,6 +132,21 @@ class SahteSupabase {
         ]);
       case 'sehir_sarkilari_listesi':
         return _json(sarkilar);
+      case 'sehrin_sarkisi':
+        return _json(ayinSarkisi);
+      case 'kasif_adi_yaz':
+        for (final h in g['p_hedefler'] as List) {
+          kasifler['${g['p_tur']}:$h'] = '${g['p_ad']}';
+        }
+        return http.Response('', 204);
+      case 'kasif_adlari_getir':
+        return _json([
+          for (final h in g['p_hedefler'] as List)
+            if (kasifler['${g['p_tur']}:$h'] case final ad?)
+              {'hedef': h, 'ad': ad},
+        ]);
+      case 'yerel_yer_oner':
+        return _json(7);
       case 'sehir_yerel_yerleri':
         return _json(yereller);
       case 'oneri_yaz':

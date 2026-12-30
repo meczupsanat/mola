@@ -443,7 +443,7 @@ extension _HaritaYolculugu on _HaritaEkraniState {
             children: [
               Row(
                 children: [
-                  Icon(hizmetIkonu(h.tur), color: hizmetRengi(h.tur)),
+                  Icon(hizmetSimgesi(h), color: hizmetRengi(h.tur)),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

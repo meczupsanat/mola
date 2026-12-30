@@ -33,6 +33,7 @@ class TestNotlari extends ChangeNotifier {
     String not = '',
     List<Uint8List> fotograflar = const [],
     bool fotoIzni = false,
+    String kasifAdi = '',
   }) {
     final b = GeriBildirim(
       tur: tur,
@@ -44,6 +45,7 @@ class TestNotlari extends ChangeNotifier {
       zaman: _saat(),
       fotograflar: fotograflar,
       fotoIzni: fotoIzni,
+      kasifAdi: kasifAdi,
     );
     _bildirimler.insert(0, b);
     _kaydet();
@@ -206,6 +208,7 @@ class GeriBildirim {
     this.boylam,
     this.fotograflar = const [],
     this.fotoIzni = false,
+    this.kasifAdi = '',
   });
 
   final GeriBildirimTuru tur;
@@ -217,6 +220,10 @@ class GeriBildirim {
   /// Gönderen fotoğrafların kendisine ait olduğunu ve MOLA'nın onları yerin
   /// sayfasında kullanabileceğini onayladı.
   final bool fotoIzni;
+
+  /// Fotoğrafın altında görünecek ad; boşsa adsız yayınlanır. Yalnız sunucuya
+  /// giden sırada tutulur.
+  final String kasifAdi;
   final String? mekanId;
   final String? mekanAdi;
   final double? enlem;

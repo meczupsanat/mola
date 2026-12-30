@@ -18,6 +18,7 @@ import '../tema.dart';
 import 'anlik_notlar.dart';
 import 'bilesenler.dart';
 import 'birlikte_yuruyus.dart';
+import 'kasif_adi.dart';
 
 enum _AkisSirasi { yeni, yakin, faydali }
 
@@ -87,6 +88,9 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
   List<SehirSarkisi> _sarkilar = const [];
   List<YerelYer> _yereller = const [];
   List<YerSesi> _yerSesleri = const [];
+
+  /// Katkıların altında görünen adlar: (tür, hedef) → ad.
+  Map<(String, String), String> _kasifler = const {};
 
   @override
   void initState() {
@@ -197,6 +201,25 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
       _hata = hata;
       _yukleniyor = false;
     });
+    // Adlar listeyi bekletmez; sonradan yerine oturur.
+    final hedefler = {
+      'foto': [for (final f in fotograflar) f.$1],
+      'yer': [for (final y in yereller) '${y.id}'],
+      'ses': [for (final s in yerSesleri) s.yol],
+    };
+    final adlar = await Future.wait([
+      for (final MapEntry(:key, :value) in hedefler.entries)
+        kasifAdlariYukle(sv, key, value),
+    ]);
+    if (!mounted) return;
+    final yeni = {
+      for (final (i, tur) in hedefler.keys.indexed)
+        for (final MapEntry(:key, :value) in adlar[i].entries)
+          (tur, key): value,
+    };
+    if (yeni.isNotEmpty || _kasifler.isNotEmpty) {
+      setState(() => _kasifler = yeni);
+    }
   }
 
   void _yenidenYukle() {
@@ -823,6 +846,10 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                 child: _ImzaliFoto(sunucu: widget.sunucu, yol: yol),
               ),
             ),
+            if (_kasifler[('foto', yol)] case final ad?) ...[
+              const SizedBox(height: 6),
+              KasifSatiri(ad: ad),
+            ],
           ],
         ),
       ),
@@ -906,7 +933,10 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
     ac: widget.yereGit == null ? null : () => widget.yereGit!(m),
     baslik: m.ad,
     alt:
-        '${ceviri.yerSesiGezginden} · '
+        '${switch (_kasifler[('ses', s.yol)]) {
+          final ad? => ceviri.kasif0(ad),
+          null => ceviri.yerSesiGezginden,
+        }} · '
         '${s.sure ~/ 60}:${(s.sure % 60).toString().padLeft(2, '0')}',
   );
 
@@ -994,6 +1024,10 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
           ),
+          if (_kasifler[('yer', '${y.id}')] case final ad?) ...[
+            const SizedBox(height: 4),
+            KasifSatiri(ad: ad),
+          ],
         ],
       ),
     ),
@@ -1049,26 +1083,42 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             dolgu: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
             child: Row(
               children: [
-                Icon(Icons.add_circle_outline, size: 20, color: MolaRenk.altin),
-                const SizedBox(width: 8),
+                // Simge de yazı gibi not kutusunu açar (Müslüm, 31 Aralık
+                // 2026: "tıklıyorum hiç bir şey olmuyor").
                 Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => setState(() => _yazAcik = true),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Text(
-                        arapcaMi
-                            ? 'شارك ملاحظة لحظية حول $yakinYer...'
-                            : dil(
-                                '$yakinYer çevresinden anlık bir not paylaş...',
-                                'Share a live note around $yakinYer...',
+                  child: Semantics(
+                    button: true,
+                    child: InkWell(
+                      key: const ValueKey('tumu-not-ac'),
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => setState(() => _yazAcik = true),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.add_circle_outline,
+                              size: 22,
+                              color: MolaRenk.altin,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                arapcaMi
+                                    ? 'شارك ملاحظة لحظية حول $yakinYer...'
+                                    : dil(
+                                        '$yakinYer çevresinden anlık bir not paylaş...',
+                                        'Share a live note around $yakinYer...',
+                                      ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: MolaRenk.metinIkincil,
+                                  fontSize: 13,
+                                ),
                               ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: MolaRenk.metinIkincil,
-                          fontSize: 13,
+                            ),
+                          ],
                         ),
                       ),
                     ),

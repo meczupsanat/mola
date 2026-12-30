@@ -841,9 +841,6 @@ class MetinlerTr extends Metinler {
       'Bugün bedenini yürüttün; yarın bir mühür seni bekliyor.';
 
   @override
-  String get selcukluYildizi => 'Selçuklu yıldızı';
-
-  @override
   String get sehrinNabzi => 'Şehrin nabzı';
 
   @override
@@ -1263,7 +1260,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get gezginlerinKendiSarkilariYaDaKendi =>
-      'Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler. En çok oy alan şehrin şarkısı olur.';
+      'Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler.';
 
   @override
   String get henuzSarkiYok => 'Henüz şarkı yok.';
@@ -1421,11 +1418,11 @@ class MetinlerTr extends Metinler {
 
   @override
   String get henuzGezginFotografiYokYukaridakiFotograf =>
-      'Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.';
+      'Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay boyunca bu yerin kapağı olur.';
 
   @override
   String get ayinEnCokTesekkurAlanFotografi =>
-      'Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.';
+      'Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca bu yerin kapağı olur, sahibi 100 puan kazanır.';
 
   @override
   String get burayaUgrayincaFotograflaraTesekkurEdebilirsin =>
@@ -1436,11 +1433,11 @@ class MetinlerTr extends Metinler {
 
   @override
   String get m500MetreCevrendeVeUgradiginYerlerde =>
-      '500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.';
+      '500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf\" ile ekleyebilirsin; onaylanınca burada oylanır. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.';
 
   @override
   String get buSehirdeHenuzOnayliGezginFotografi =>
-      'Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.';
+      'Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf\" ile ekleyebilirsin; onaylanınca burada oylanır. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.';
 
   @override
   String get m500MetreCevrendekiVeUgradiginYerler =>
@@ -1448,7 +1445,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get begendiginFotografaTesekkurEtAyinEn =>
-      'Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay o yerin kapağı olur.';
+      'Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.';
 
   @override
   String get buYereUgrayincaYaDaYakinindayken =>
@@ -1538,7 +1535,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get tesekkurlerSesIncelendiktenSonraYerinSayfasinda =>
-      'Teşekkürler. Ses incelendikten sonra yerin sayfasında yayınlanır.';
+      'Teşekkürler. Ses incelendikten sonra yerin sayfasında ve Akış\'ta yayınlanır.';
 
   @override
   String m0KendiSesinleAnlat(Object p0) {
@@ -1547,7 +1544,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get buraninHikayesiniYaDaSeninBildigini =>
-      'Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. Onaylanırsa 100 puan kazanırsın. Kendi adını, adresini ya da başka birinin bilgisini söyleme.';
+      'Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. MOLA ekibi inceler; sorun yoksa anlatımın MOLA\'ya eklenir, yerin sayfasında ve Akış\'ta dinlenir, 100 puan kazanırsın. Kayıtta kendi adını, adresini ya da başka birinin bilgisini söyleme.';
 
   @override
   String get kaydiBaslat => 'Kaydı başlat';
@@ -3354,7 +3351,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String fotografPaylasAciklama(Object p0) {
-    return '$p0 fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış\'ta görünür.';
+    return '$p0 fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış\'ta görünür, 100 puan kazanırsın. Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca bu yerin kapağı olur; seninki olursa 100 puan daha.';
   }
 
   @override
@@ -3366,4 +3363,73 @@ class MetinlerTr extends Metinler {
   @override
   String get fotografIncelenecek =>
       'Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır.';
+
+  @override
+  String get kasifAdin => 'Kâşif adın (isteğe bağlı)';
+
+  @override
+  String get kasifAdinAciklama =>
+      'Onaylanınca katkının altında \"Kâşif: adın\" yazar, herkes görür. Takma ad olabilir; boş bırakırsan adsız yayınlanır.';
+
+  @override
+  String get kasifAdiKurali =>
+      'Ad 2-40 harf olmalı; bağlantı, @ ya da / içermemeli.';
+
+  @override
+  String kasif0(Object p0) {
+    return 'Kâşif: $p0';
+  }
+
+  @override
+  String get katkiGittiAdYazilamadi =>
+      'Gönderdiğin bize ulaştı ama adın yazılamadı; onaylanırsa adsız yayınlanır.';
+
+  @override
+  String ayinKapagiKasif(Object p0) {
+    return 'Ayın kapağı · Kâşif: $p0';
+  }
+
+  @override
+  String get buAyinSarkisi => 'Bu ayın şarkısı';
+
+  @override
+  String get buAyinOylamasi => 'Bu ayın oylaması';
+
+  @override
+  String sarkiKazanirsa(Object p0) {
+    return 'Bu ay en çok oy alan şarkı $p0 boyunca şehrin şarkısı olur, gönderen 100 puan kazanır. Oylar her ay baştan sayılır.';
+  }
+
+  @override
+  String sarkiGonderAciklama(Object p0) {
+    return 'MOLA ekibi inceler; sorun yoksa 100 puan kazanırsın ve şarkın oylamaya açılır. Bu ay en çok oyu alırsa $p0 boyunca adınla birlikte şehrin şarkısı olur ve 100 puan daha kazanırsın.';
+  }
+
+  @override
+  String get yerelAnlatimAciklama =>
+      'Kitaplarda yazmayan ama buranın insanlarının bildiği yerler. Anlattığın yer onaylanırsa MOLA\'ya eklenir, istersen kâşifi olarak adın yazılır ve 100 puan kazanırsın. Doğruladığın yer onaylanırsa 20 puan.';
+
+  @override
+  String get yerelAnlatimSonucu =>
+      '3 gezgin \"Burayı biliyorum\" deyince MOLA ekibi inceler. Sorun yoksa yer MOLA\'ya eklenir, şehrin sayfasında ve Akış\'ta görünür, 100 puan kazanırsın.';
+
+  @override
+  String get katkiFotograf =>
+      'Fotoğraf: Onaylanınca yerin sayfasında ve Akış\'ta görünür, 100 puan. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, 100 puan daha.';
+
+  @override
+  String get katkiSes =>
+      'Ses: Bir yeri kendi sesinle anlatırsın; onaylanınca MOLA\'ya eklenir, yerin sayfasında ve Akış\'ta herkes dinler. 100 puan.';
+
+  @override
+  String get katkiYerelAnlatim =>
+      'Yerel anlatım: Kitaplarda olmayan bir yeri anlatırsın; 3 kişi doğrulayıp onaylanınca MOLA\'ya eklenir. Sana 100, doğrulayana 20 puan.';
+
+  @override
+  String get katkiSarki =>
+      'Şarkı: Kendi şarkını ya da seslendirdiğin anonim bir eseri gönderirsin; onaylanınca oylamaya açılır, 100 puan. Ayın en çok oy alanı gelecek ay boyunca şehrin şarkısı olur, 100 puan daha.';
+
+  @override
+  String get katkiRota =>
+      'Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan.';
 }

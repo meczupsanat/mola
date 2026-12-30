@@ -830,7 +830,6 @@
     }
   },
   "bugunBedeniniYuruttunYarinBirMuhur": "Bugün bedenini yürüttün; yarın bir mühür seni bekliyor.",
-  "selcukluYildizi": "Selçuklu yıldızı",
   "sehrinNabzi": "Şehrin nabzı",
   "m0YakindaYeniNotVar": "{p0}, yakında yeni not var",
   "@m0YakindaYeniNotVar": {
@@ -1170,7 +1169,7 @@
   "gonderilemedi": "Gönderilemedi.",
   "tesekkurlerSarkinIncelendiktenSonraOylamayaAcilir": "Teşekkürler. Şarkın incelendikten sonra oylamaya açılır.",
   "sehrinSarkisi": "Şehrin şarkısı",
-  "gezginlerinKendiSarkilariYaDaKendi": "Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler. En çok oy alan şehrin şarkısı olur.",
+  "gezginlerinKendiSarkilariYaDaKendi": "Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler.",
   "henuzSarkiYok": "Henüz şarkı yok.",
   "ozgun": "özgün",
   "anonimKendiSeslendirmesi": "anonim, kendi seslendirmesi",
@@ -1227,14 +1226,14 @@
   "onayla": "Onayla",
   "yerBelirtilmemis": "Yer belirtilmemiş",
   "buBildirimBirYereBagliDegil": "Bu bildirim bir yere bağlı değil; yalnız reddedilebilir.",
-  "henuzGezginFotografiYokYukaridakiFotograf": "Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.",
-  "ayinEnCokTesekkurAlanFotografi": "Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.",
+  "henuzGezginFotografiYokYukaridakiFotograf": "Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay boyunca bu yerin kapağı olur.",
+  "ayinEnCokTesekkurAlanFotografi": "Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca bu yerin kapağı olur, sahibi 100 puan kazanır.",
   "burayaUgrayincaFotograflaraTesekkurEdebilirsin": "Buraya uğrayınca fotoğraflara teşekkür edebilirsin.",
   "ayinKapagiGezginFotografi": "Ayın kapağı · gezgin fotoğrafı",
-  "m500MetreCevrendeVeUgradiginYerlerde": "500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.",
-  "buSehirdeHenuzOnayliGezginFotografi": "Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.",
+  "m500MetreCevrendeVeUgradiginYerlerde": "500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf\" ile ekleyebilirsin; onaylanınca burada oylanır. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.",
+  "buSehirdeHenuzOnayliGezginFotografi": "Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf\" ile ekleyebilirsin; onaylanınca burada oylanır. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.",
   "m500MetreCevrendekiVeUgradiginYerler": "500 metre çevrendeki ve uğradığın yerler",
-  "begendiginFotografaTesekkurEtAyinEn": "Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay o yerin kapağı olur.",
+  "begendiginFotografaTesekkurEtAyinEn": "Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.",
   "buYereUgrayincaYaDaYakinindayken": "Bu yere uğrayınca ya da yakınındayken fotoğraflarına teşekkür edebilirsin.",
   "yuruVeKesfet": "Yürü ve keşfet",
   "molaCevrendekiTarihiVeKulturelYerleri": "MOLA çevrendeki tarihî ve kültürel yerleri, hikâyesi olan esnafı haritada gösterir. Gerisini ekrana değil şehre bakarak, yürüyerek keşfedersin.",
@@ -1280,7 +1279,7 @@
   },
   "mikrofonIzniVerilmedi": "Mikrofon izni verilmedi.",
   "kayitCokKisaOldu": "Kayıt çok kısa oldu.",
-  "tesekkurlerSesIncelendiktenSonraYerinSayfasinda": "Teşekkürler. Ses incelendikten sonra yerin sayfasında yayınlanır.",
+  "tesekkurlerSesIncelendiktenSonraYerinSayfasinda": "Teşekkürler. Ses incelendikten sonra yerin sayfasında ve Akış'ta yayınlanır.",
   "m0KendiSesinleAnlat": "{p0}: kendi sesinle anlat",
   "@m0KendiSesinleAnlat": {
     "placeholders": {
@@ -1289,7 +1288,7 @@
       }
     }
   },
-  "buraninHikayesiniYaDaSeninBildigini": "Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. Onaylanırsa 100 puan kazanırsın. Kendi adını, adresini ya da başka birinin bilgisini söyleme.",
+  "buraninHikayesiniYaDaSeninBildigini": "Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. MOLA ekibi inceler; sorun yoksa anlatımın MOLA'ya eklenir, yerin sayfasında ve Akış'ta dinlenir, 100 puan kazanırsın. Kayıtta kendi adını, adresini ya da başka birinin bilgisini söyleme.",
   "kaydiBaslat": "Kaydı başlat",
   "yenidenKaydet": "Yeniden kaydet",
   "sesBenimMolaNinBuKaydi": "Ses benim. MOLA'nın bu kaydı yerin sayfasında ve Akış'ta yayınlamasına izin veriyorum.",
@@ -2573,7 +2572,7 @@
       }
     }
   },
-  "fotografPaylasAciklama": "{p0} fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış'ta görünür.",
+  "fotografPaylasAciklama": "{p0} fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış'ta görünür, 100 puan kazanırsın. Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca bu yerin kapağı olur; seninki olursa 100 puan daha.",
   "@fotografPaylasAciklama": {
     "placeholders": {
       "p0": {
@@ -2583,5 +2582,50 @@
   },
   "yanlisOlanBilgi": "Yanlış olan bilgi",
   "onceYanlisiYaz": "Önce neyin yanlış olduğunu yaz.",
-  "fotografIncelenecek": "Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır."
+  "fotografIncelenecek": "Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır.",
+  "kasifAdin": "Kâşif adın (isteğe bağlı)",
+  "kasifAdinAciklama": "Onaylanınca katkının altında \"Kâşif: adın\" yazar, herkes görür. Takma ad olabilir; boş bırakırsan adsız yayınlanır.",
+  "kasifAdiKurali": "Ad 2-40 harf olmalı; bağlantı, @ ya da / içermemeli.",
+  "kasif0": "Kâşif: {p0}",
+  "@kasif0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "katkiGittiAdYazilamadi": "Gönderdiğin bize ulaştı ama adın yazılamadı; onaylanırsa adsız yayınlanır.",
+  "ayinKapagiKasif": "Ayın kapağı · Kâşif: {p0}",
+  "@ayinKapagiKasif": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buAyinSarkisi": "Bu ayın şarkısı",
+  "buAyinOylamasi": "Bu ayın oylaması",
+  "sarkiKazanirsa": "Bu ay en çok oy alan şarkı {p0} boyunca şehrin şarkısı olur, gönderen 100 puan kazanır. Oylar her ay baştan sayılır.",
+  "@sarkiKazanirsa": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sarkiGonderAciklama": "MOLA ekibi inceler; sorun yoksa 100 puan kazanırsın ve şarkın oylamaya açılır. Bu ay en çok oyu alırsa {p0} boyunca adınla birlikte şehrin şarkısı olur ve 100 puan daha kazanırsın.",
+  "@sarkiGonderAciklama": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yerelAnlatimAciklama": "Kitaplarda yazmayan ama buranın insanlarının bildiği yerler. Anlattığın yer onaylanırsa MOLA'ya eklenir, istersen kâşifi olarak adın yazılır ve 100 puan kazanırsın. Doğruladığın yer onaylanırsa 20 puan.",
+  "yerelAnlatimSonucu": "3 gezgin \"Burayı biliyorum\" deyince MOLA ekibi inceler. Sorun yoksa yer MOLA'ya eklenir, şehrin sayfasında ve Akış'ta görünür, 100 puan kazanırsın.",
+  "katkiFotograf": "Fotoğraf: Onaylanınca yerin sayfasında ve Akış'ta görünür, 100 puan. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, 100 puan daha.",
+  "katkiSes": "Ses: Bir yeri kendi sesinle anlatırsın; onaylanınca MOLA'ya eklenir, yerin sayfasında ve Akış'ta herkes dinler. 100 puan.",
+  "katkiYerelAnlatim": "Yerel anlatım: Kitaplarda olmayan bir yeri anlatırsın; 3 kişi doğrulayıp onaylanınca MOLA'ya eklenir. Sana 100, doğrulayana 20 puan.",
+  "katkiSarki": "Şarkı: Kendi şarkını ya da seslendirdiğin anonim bir eseri gönderirsin; onaylanınca oylamaya açılır, 100 puan. Ayın en çok oy alanı gelecek ay boyunca şehrin şarkısı olur, 100 puan daha.",
+  "katkiRota": "Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan."
 }

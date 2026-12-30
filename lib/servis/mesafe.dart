@@ -35,6 +35,22 @@ List<YakinMekan> yakindakiler(
   return sonuc;
 }
 
+/// Sokak ölçeğinde (15 ve üstü) 3B haritaya yalnız ekranın çevresindeki
+/// pinler verilir: "Tümü" seçiliyken İstanbul'un bin kadar pinini birden
+/// çizmek haritayı kasıyordu (Müslüm, 31 Aralık 2026). Ekran bu ölçekte
+/// birkaç kilometreyi geçmez; yarıçap onun en az iki katıdır. Daha uzaktan
+/// bakarken yerler zaten ilçe ve mahalle gruplarında toplanır: sınır yok.
+double? pinYaricapi(double yakinlik) => yakinlik < 15
+    ? null
+    : (5000 * math.pow(2, 15 - yakinlik)).clamp(2000, 5000).toDouble();
+
+/// Kamera, pinlerin son seçildiği [eski] noktadan yarıçapın üçte biri kadar
+/// uzaklaştıysa pinler yenilenir; kenardaki pinler görünmeden önce gelir.
+bool pinlerTazelensinMi(LatLng? eski, LatLng yeni, double yakinlik) {
+  final r = pinYaricapi(yakinlik);
+  return r != null && (eski == null || metreArasi(eski, yeni) > r / 3);
+}
+
 /// Ortalama yürüme hızıyla (4,8 km/sa) dakika cinsinden süre.
 int yuruyusDakikasi(double metre) {
   if (metre <= 0) return 0;

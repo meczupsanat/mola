@@ -7,33 +7,13 @@ import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 
-/// Katkı türleri: ne işe yarar, nasıl onaylanır, kaç puan.
-const katkiTurleri = [
-  (
-    Icons.photo_camera_outlined,
-    'Fotoğraf: Bildirime eklediğin fotoğraf onaylanınca yerin sayfasında görünür. 100 puan.',
-    'Photo: A photo you add to a report appears on the place page once approved. 100 points.',
-  ),
-  (
-    Icons.mic_none,
-    'Ses: Bir yeri kendi sesinle anlatırsın; onaylanınca herkes dinler. 100 puan.',
-    'Voice: You tell a place in your own voice; once approved anyone can listen. 100 points.',
-  ),
-  (
-    Icons.record_voice_over_outlined,
-    'Yerel anlatım: Kitaplarda olmayan bir yeri anlatırsın; 3 kişi doğrulayıp onaylanınca 100 puan, doğrulayana 20 puan.',
-    'Local account: You describe a place no book mentions; once 3 people confirm and it is approved, 100 points, and 20 to each confirmer.',
-  ),
-  (
-    Icons.library_music_outlined,
-    'Şarkı: Kendi şarkını ya da seslendirdiğin anonim bir eseri gönderirsin; onaylanınca oylamaya açılır. 100 puan.',
-    'Song: You send your own song or an anonymous piece you perform; once approved it opens for voting. 100 points.',
-  ),
-  (
-    Icons.alt_route,
-    'Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan.',
-    'Route: You share the places you visited as a route; when someone walks half of it, 10 points.',
-  ),
+/// Katkı türleri: ne işe yarar, nasıl onaylanır, sonunda ne olur, kaç puan.
+List<(IconData, String)> get katkiTurleri => [
+  (Icons.photo_camera_outlined, ceviri.katkiFotograf),
+  (Icons.mic_none, ceviri.katkiSes),
+  (Icons.record_voice_over_outlined, ceviri.katkiYerelAnlatim),
+  (Icons.library_music_outlined, ceviri.katkiSarki),
+  (Icons.alt_route, ceviri.katkiRota),
 ];
 
 const _tanitimAnahtari = 'katki_tanitimi_goruldu';
@@ -55,7 +35,7 @@ Future<bool> katkiTanitimi(BuildContext context) async {
           children: [
             Text(ceviri.gonderdiklerinBaskaGezginlerinSehriDahaIyi),
             const SizedBox(height: 12),
-            for (final (ikon, tr, en) in katkiTurleri)
+            for (final (ikon, metin) in katkiTurleri)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
@@ -63,7 +43,7 @@ Future<bool> katkiTanitimi(BuildContext context) async {
                   children: [
                     Icon(ikon, size: 20, color: MolaRenk.altin),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(dil(tr, en))),
+                    Expanded(child: Text(metin)),
                   ],
                 ),
               ),
@@ -151,7 +131,7 @@ class _KatkilarimState extends State<Katkilarim> {
                     style: yazi.bodyMedium,
                   ),
                   const SizedBox(height: 8),
-                  for (final (ikon, tr, en) in katkiTurleri)
+                  for (final (ikon, metin) in katkiTurleri)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Row(
@@ -159,9 +139,7 @@ class _KatkilarimState extends State<Katkilarim> {
                         children: [
                           Icon(ikon, size: 18, color: MolaRenk.altin),
                           const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(dil(tr, en), style: yazi.bodySmall),
-                          ),
+                          Expanded(child: Text(metin, style: yazi.bodySmall)),
                         ],
                       ),
                     ),

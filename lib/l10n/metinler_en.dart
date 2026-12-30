@@ -842,9 +842,6 @@ class MetinlerEn extends Metinler {
       'You kept moving today; a stamp is waiting for you tomorrow.';
 
   @override
-  String get selcukluYildizi => 'Seljuk star';
-
-  @override
   String get sehrinNabzi => 'City pulse';
 
   @override
@@ -1264,7 +1261,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get gezginlerinKendiSarkilariYaDaKendi =>
-      'Travellers\' own songs or anonymous pieces they perform themselves. The most voted becomes the city\'s song.';
+      'Travellers\' own songs or anonymous pieces they perform themselves.';
 
   @override
   String get henuzSarkiYok => 'No songs yet.';
@@ -1421,11 +1418,11 @@ class MetinlerEn extends Metinler {
 
   @override
   String get henuzGezginFotografiYokYukaridakiFotograf =>
-      'No traveller photos yet. You can add one above; once approved it shows here, and the most-thanked photo becomes this place\'s cover next month.';
+      'No traveller photos yet. You can add one above; once approved it shows here, and the most-thanked photo is this place\'s cover for all of next month.';
 
   @override
   String get ayinEnCokTesekkurAlanFotografi =>
-      'The most-thanked photo of the month becomes this place\'s cover next month.';
+      'The most-thanked photo of the month is this place\'s cover for all of next month and its owner earns 100 points.';
 
   @override
   String get burayaUgrayincaFotograflaraTesekkurEdebilirsin =>
@@ -1437,11 +1434,11 @@ class MetinlerEn extends Metinler {
 
   @override
   String get m500MetreCevrendeVeUgradiginYerlerde =>
-      'No approved traveller photos within 500 m or at places you visited yet. Add one with \"Share a photo\" on a place\'s page; once approved it shows here and can be voted on.';
+      'No approved traveller photos within 500 m or at places you visited yet. Add one with \"Photo\" on a place\'s page; once approved it is voted on here. The most-thanked photo of the month is that place\'s cover for all of next month and its owner earns 100 points.';
 
   @override
   String get buSehirdeHenuzOnayliGezginFotografi =>
-      'No approved traveller photos in this city yet. Add one with \"Share a photo\" on a place\'s page; once approved it shows here and can be voted on.';
+      'No approved traveller photos in this city yet. Add one with \"Photo\" on a place\'s page; once approved it is voted on here. The most-thanked photo of the month is that place\'s cover for all of next month and its owner earns 100 points.';
 
   @override
   String get m500MetreCevrendekiVeUgradiginYerler =>
@@ -1449,7 +1446,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get begendiginFotografaTesekkurEtAyinEn =>
-      'Thank the photos you like. The most-thanked photo of the month becomes that place\'s cover next month.';
+      'Thank the photos you like. The most-thanked photo of the month is that place\'s cover for all of next month and its owner earns 100 points.';
 
   @override
   String get buYereUgrayincaYaDaYakinindayken =>
@@ -1539,7 +1536,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get tesekkurlerSesIncelendiktenSonraYerinSayfasinda =>
-      'Thanks. Your recording will appear on the place page after review.';
+      'Thanks. Your recording will appear on the place page and in the feed after review.';
 
   @override
   String m0KendiSesinleAnlat(Object p0) {
@@ -1548,7 +1545,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get buraninHikayesiniYaDaSeninBildigini =>
-      'Tell the story of this place or what you know about it, up to 2 minutes. If approved you earn 100 points. Do not say your name, address or anyone else\'s details.';
+      'Tell the story of this place or what you know about it, up to 2 minutes. The MOLA team reviews it; if all is well your account is added to MOLA, can be heard on the place page and in the feed, and you earn 100 points. Do not say your name, address or anyone else\'s details in the recording.';
 
   @override
   String get kaydiBaslat => 'Start recording';
@@ -3364,7 +3361,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String fotografPaylasAciklama(Object p0) {
-    return 'Share your photo of $p0 with other travellers. Once the MOLA team approves it, it appears on the place page and in the feed.';
+    return 'Share your photo of $p0 with other travellers. Once the MOLA team approves it, it appears on the place page and in the feed and you earn 100 points. The most-thanked photo of the month is this place\'s cover for all of next month; if it is yours, 100 more points.';
   }
 
   @override
@@ -3376,4 +3373,73 @@ class MetinlerEn extends Metinler {
   @override
   String get fotografIncelenecek =>
       'Thanks. Your photo will be published after review.';
+
+  @override
+  String get kasifAdin => 'Your explorer name (optional)';
+
+  @override
+  String get kasifAdinAciklama =>
+      'Once approved, \"Explorer: your name\" is shown under your contribution for everyone. It can be a nickname; leave it empty to stay anonymous.';
+
+  @override
+  String get kasifAdiKurali =>
+      'The name must be 2-40 letters, without links, @ or /.';
+
+  @override
+  String kasif0(Object p0) {
+    return 'Explorer: $p0';
+  }
+
+  @override
+  String get katkiGittiAdYazilamadi =>
+      'We received it, but your name could not be saved; if approved it is published without a name.';
+
+  @override
+  String ayinKapagiKasif(Object p0) {
+    return 'Cover of the month · Explorer: $p0';
+  }
+
+  @override
+  String get buAyinSarkisi => 'Song of this month';
+
+  @override
+  String get buAyinOylamasi => 'This month\'s vote';
+
+  @override
+  String sarkiKazanirsa(Object p0) {
+    return 'The song with the most votes this month is the city\'s song for all of $p0, and its sender earns 100 points. Votes start over each month.';
+  }
+
+  @override
+  String sarkiGonderAciklama(Object p0) {
+    return 'The MOLA team reviews it; if all is well you earn 100 points and your song opens for voting. If it gets the most votes this month, it is the city\'s song for all of $p0 with your name on it, and you earn 100 more points.';
+  }
+
+  @override
+  String get yerelAnlatimAciklama =>
+      'Places no book mentions but locals know. If the place you describe is approved it is added to MOLA, with your name as its explorer if you like, and you earn 100 points. 20 points for each place you confirm that gets approved.';
+
+  @override
+  String get yerelAnlatimSonucu =>
+      'Once 3 travellers say \"I know this place\", the MOLA team reviews it. If all is well the place is added to MOLA, appears on the city page and in the feed, and you earn 100 points.';
+
+  @override
+  String get katkiFotograf =>
+      'Photo: Once approved it appears on the place page and in the feed, 100 points. The most-thanked photo of the month is that place\'s cover for all of next month, 100 more points.';
+
+  @override
+  String get katkiSes =>
+      'Voice: You tell a place in your own voice; once approved it is added to MOLA and anyone can listen on the place page and in the feed. 100 points.';
+
+  @override
+  String get katkiYerelAnlatim =>
+      'Local account: You describe a place no book mentions; once 3 people confirm it and it is approved, it is added to MOLA. 100 points for you, 20 for each confirmer.';
+
+  @override
+  String get katkiSarki =>
+      'Song: You send your own song or an anonymous piece you perform; once approved it opens for voting, 100 points. The most voted song of the month is the city\'s song for all of next month, 100 more points.';
+
+  @override
+  String get katkiRota =>
+      'Route: You share the places you visited as a route; when someone walks half of it, 10 points.';
 }

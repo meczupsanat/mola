@@ -76,6 +76,9 @@ class KvkkEkrani extends StatelessWidget {
             'süresi. Kayıt yalnız sen düğmeye bastığında başlar.\n'
             '• Şehrin şarkısı: Gönderdiğin şarkı dosyası, eserin adı ve '
             'görünmesini istediğin ad (takma ad olabilir).\n'
+            '• Kâşif adı: İstersen fotoğrafın, sesin ya da yerel anlatımın '
+            'altında görünmesi için yazdığın ad (takma ad olabilir). Boş '
+            'bırakabilirsin.\n'
             '• Basamaksız yol tercihi: Açık rızanla açtığında, rotanın '
             'tekerlekli sandalye profiliyle hesaplanması gerektiği bilgisi.\n'
             '• Konum: Bulunduğun yerin koordinatları MOLA\'nın sunucusuna '
@@ -109,6 +112,9 @@ class KvkkEkrani extends StatelessWidget {
             'press the button.\n'
             '• City song: The song file you send, its title and the name you '
             'want shown (can be a nickname).\n'
+            '• Explorer name: The name you write, if you like, to be shown '
+            'under your photo, recording or local account (can be a '
+            'nickname). You can leave it empty.\n'
             '• Step-free route preference: When turned on with your explicit '
             'consent, the fact that the route should be computed with the '
             'wheelchair profile.\n'
@@ -120,7 +126,7 @@ class KvkkEkrani extends StatelessWidget {
             'of the route when you ask for walking directions (the '
             'start is usually where you are). Section 7 lists the '
             'location details that go to service providers.',
-        '• الهوية: لا نطلب اسمك ولا بريدك الإلكتروني ولا رقم هاتفك. يفتح لك MOLA حساب ضيف مجهول الاسم برقم عشوائي.\n• استخدام التطبيق: نوع كل نقطة تكسبها ومقدارها، والمكان الذي زرته، والمسافة التي مشيتها واليوم؛ واسم المكان واليوم عندما تتوقف في مكان ما؛ وتقييماتك للأماكن؛ وأصواتك على الأماكن المقترحة وصندوق الاقتراحات؛ ورسائل الشكر التي ترسلها؛ والمكافآت التجريبية التي تستلمها؛ وعدد طلبات الطريق التي ترسلها في اليوم.\n• محتوى المجتمع: الملاحظات الفورية (مرتبطة بأقرب مكان أو حي)، ومسيرات المشي الجماعية (المكان والوقت والملاحظة)، وعناوين وأوصاف صندوق الاقتراحات.\n• البلاغات: عندما تبلّغ عن مكان ناقص أو معلومة خاطئة: النوع، والمكان، والنقطة التي اخترتها على الخريطة، والملاحظة التي تكتبها، وما يصل إلى 3 صور. تُحذف معلومات الموقع والجهاز من الصور على الهاتف قبل الإرسال.\n• المشاركات: اسم المسار الذي تشاركه ومحطاته؛ وأصواتك وشكاواك على المسارات والروايات المحلية.\n• مكان الرواية المحلية: عندما تصف مكانًا، الاسم والنص الذي تكتبه وموقعك في تلك اللحظة (بوصفه موقع المكان).\n• التسجيل الصوتي: عندما تصف مكانًا بصوتك، التسجيل ومدته. لا يبدأ التسجيل إلا عندما تضغط الزر.\n• أغنية المدينة: ملف الأغنية الذي ترسله، واسم العمل، والاسم الذي تريد أن يظهر (يمكن أن يكون اسمًا مستعارًا).\n• تفضيل الطريق بلا درجات: عند تفعيله بموافقتك الصريحة، يُرسل طلب حساب المسار بنمط الكرسي المتحرك.\n• الموقع: لا تُرسل إحداثيات مكان وجودك باستمرار إلى خادم MOLA؛ تُحسب الأماكن القريبة على الهاتف. وهناك أربعة استثناءات: النقطة التي تختارها في بلاغ المكان الناقص، وموقع المكان عند إرسال رواية محلية، ونقطة أقرب مكان مرتبط بملاحظة فورية، وطرفا الطريق عند طلب وصف طريق المشي (وتكون البداية غالبًا مكان وجودك). ويوضح القسم 7 معلومات الموقع التي تُرسل إلى مقدّمي الخدمات.',
+        '• الهوية: لا نطلب اسمك ولا بريدك الإلكتروني ولا رقم هاتفك. يفتح لك MOLA حساب ضيف مجهول الاسم برقم عشوائي.\n• استخدام التطبيق: نوع كل نقطة تكسبها ومقدارها، والمكان الذي زرته، والمسافة التي مشيتها واليوم؛ واسم المكان واليوم عندما تتوقف في مكان ما؛ وتقييماتك للأماكن؛ وأصواتك على الأماكن المقترحة وصندوق الاقتراحات؛ ورسائل الشكر التي ترسلها؛ والمكافآت التجريبية التي تستلمها؛ وعدد طلبات الطريق التي ترسلها في اليوم.\n• محتوى المجتمع: الملاحظات الفورية (مرتبطة بأقرب مكان أو حي)، ومسيرات المشي الجماعية (المكان والوقت والملاحظة)، وعناوين وأوصاف صندوق الاقتراحات.\n• البلاغات: عندما تبلّغ عن مكان ناقص أو معلومة خاطئة: النوع، والمكان، والنقطة التي اخترتها على الخريطة، والملاحظة التي تكتبها، وما يصل إلى 3 صور. تُحذف معلومات الموقع والجهاز من الصور على الهاتف قبل الإرسال.\n• المشاركات: اسم المسار الذي تشاركه ومحطاته؛ وأصواتك وشكاواك على المسارات والروايات المحلية.\n• مكان الرواية المحلية: عندما تصف مكانًا، الاسم والنص الذي تكتبه وموقعك في تلك اللحظة (بوصفه موقع المكان).\n• التسجيل الصوتي: عندما تصف مكانًا بصوتك، التسجيل ومدته. لا يبدأ التسجيل إلا عندما تضغط الزر.\n• أغنية المدينة: ملف الأغنية الذي ترسله، واسم العمل، والاسم الذي تريد أن يظهر (يمكن أن يكون اسمًا مستعارًا).\n• اسم المستكشف: الاسم الذي تكتبه إن أردت ليظهر تحت صورتك أو تسجيلك أو روايتك المحلية (يمكن أن يكون اسمًا مستعارًا). ويمكنك تركه فارغًا.\n• تفضيل الطريق بلا درجات: عند تفعيله بموافقتك الصريحة، يُرسل طلب حساب المسار بنمط الكرسي المتحرك.\n• الموقع: لا تُرسل إحداثيات مكان وجودك باستمرار إلى خادم MOLA؛ تُحسب الأماكن القريبة على الهاتف. وهناك أربعة استثناءات: النقطة التي تختارها في بلاغ المكان الناقص، وموقع المكان عند إرسال رواية محلية، ونقطة أقرب مكان مرتبط بملاحظة فورية، وطرفا الطريق عند طلب وصف طريق المشي (وتكون البداية غالبًا مكان وجودك). ويوضح القسم 7 معلومات الموقع التي تُرسل إلى مقدّمي الخدمات.',
       ),
     ),
     (
@@ -206,8 +212,12 @@ class KvkkEkrani extends StatelessWidget {
             'Şehrin şarkısı için gönderdiğin kayıt, eserin sana ait ya da '
             'anonim olduğunu ve MOLA\'ya yayın izni verdiğini beyan etmeden '
             'gönderilemez. Ekip onayından sonra şehrin sayfasında görünecek '
-            'adınla oylamaya açılır. Telif bildirimi gelirse kayıt '
-            'gizlenip yeniden incelenir.',
+            'adınla oylamaya açılır; ayın en çok oy alanı sonraki ay boyunca '
+            'şehrin şarkısı olarak gösterilir. Telif bildirimi gelirse kayıt '
+            'gizlenip yeniden incelenir.\n\n'
+            'Kâşif adı yazarsan, onaylanan katkının altında herkes görür. Ad '
+            'telefonunda da hatırlanır; "Verilerimi sil" dediğinde ikisinden '
+            'de silinir.',
         'Photos you add to a report are kept in a closed store that only the '
             'MOLA team can see. If you confirm that the photo is yours and that '
             'MOLA may use it on the place page, a photo that passes the team\'s '
@@ -224,9 +234,14 @@ class KvkkEkrani extends StatelessWidget {
             'A song you send for the city song cannot be sent unless you '
             'declare that the work is yours or anonymous and give MOLA '
             'permission to publish it. After the team approves it, it opens '
-            'for voting on the city page under the name you chose. If a '
-            'copyright report comes in, it is hidden and reviewed again.',
-        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان وفي تدفق المدينة. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان وفي تدفق المدينة ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.',
+            'for voting on the city page under the name you chose; the most '
+            'voted song of the month is shown as the city\'s song for all of '
+            'the next month. If a copyright report comes in, it is hidden and '
+            'reviewed again.\n\n'
+            'If you write an explorer name, everyone can see it under your '
+            'approved contribution. It is also remembered on your phone; '
+            '"Delete my data" removes it from both.',
+        'تُحفظ الصور التي تضيفها إلى البلاغ في مستودع مغلق لا يراه إلا فريق MOLA. إذا أكّدت أن الصورة لك وأن MOLA يمكنه استخدامها في صفحة المكان، فقد تُعرض الصورة التي تجتاز مراجعة الفريق في صفحة ذلك المكان وفي تدفق المدينة. لا تُنشر الصور التي يمكن فيها تمييز وجه أو لوحة سيارة. لا ترسل صورًا تعود لغيرك أو تُظهر أشخاصًا آخرين.\n\nتُحفظ التسجيلات الصوتية أيضًا في مستودع مغلق. لا يمكن إرسال تسجيل ما لم تؤكد أنه بصوتك وأن MOLA يمكنه نشره. يُنشر التسجيل الذي يجتاز مراجعة الفريق في صفحة المكان وفي تدفق المدينة ليسمعه الجميع. تذكّر أن الناس قد يعرفونك من صوتك؛ لا تذكر في التسجيل اسمك ولا عنوانك ولا معلومات غيرك. يمكنك إزالة تسجيلاتك بزر «احذف بياناتي».\n\nلا يمكن إرسال تسجيل لأغنية المدينة ما لم تُقرّ بأن العمل لك أو مجهول المؤلف، وبأنك تمنح MOLA إذن نشره. بعد موافقة الفريق يُفتح للتصويت في صفحة المدينة بالاسم الذي اخترته؛ وتُعرض الأغنية الأكثر تصويتًا في الشهر كأغنية للمدينة طوال الشهر التالي. إذا وصل بلاغ حقوق نشر يُخفى التسجيل ويُراجَع من جديد.\n\nإذا كتبت اسم مستكشف فسيراه الجميع تحت مساهمتك التي تمت الموافقة عليها. ويُحفظ الاسم على هاتفك أيضًا؛ ويحذفه زر «احذف بياناتي» من المكانين.',
       ),
     ),
     (

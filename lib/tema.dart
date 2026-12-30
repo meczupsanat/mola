@@ -347,6 +347,9 @@ ThemeData molaTemasi() {
     ),
     // Pencereler sayfalarla aynı koyu lacivertte (22 Aralık, Müslüm
     // Gizlilik sayfasının rengini beğendi; açık lacivert kalktı).
+    // Her pencere aynı zeminde durur; kendi rengini vermeyen pencere
+    // kahverengi kalıyordu.
+    dialogTheme: DialogThemeData(backgroundColor: MolaRenk.yuzey),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: MolaRenk.zemin,
       showDragHandle: false,

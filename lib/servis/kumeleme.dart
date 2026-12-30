@@ -25,6 +25,59 @@ class Kume<T> {
 double pikselBasinaMetre(double enlem, double yakinlik) =>
     156543.03392 * math.cos(enlem * math.pi / 180) / math.pow(2, yakinlik);
 
+/// Pinleri yaklaşık [_kenar] metrelik karelere ayırır; bir pinin komşusu
+/// bütün listede değil yalnız çevresindeki dokuz karede aranır. "Tümü"
+/// seçiliyken İstanbul'da 900'den çok yer var: herkesi herkesle ölçmek her
+/// ekran yenilemesinde haritayı donduruyordu (Müslüm, 31 Aralık 2026).
+class _Izgara<T> {
+  _Izgara(double metre, double enlem)
+    : _enlemAdim = metre / 110500,
+      _boylamAdim = metre / (111320 * math.cos(enlem * math.pi / 180) * 0.98);
+
+  final double _enlemAdim;
+  final double _boylamAdim;
+  final _kareler = <(int, int), List<(int, T)>>{};
+  var _sayi = 0;
+
+  (int, int) _kare(LatLng p) =>
+      ((p.latitude / _enlemAdim).floor(), (p.longitude / _boylamAdim).floor());
+
+  void ekle(LatLng p, T oge) => (_kareler[_kare(p)] ??= []).add((_sayi++, oge));
+
+  /// Çevredeki [uygun] ögelerden ilk eklenen; yoksa boş.
+  T? ilk(LatLng p, bool Function(T) uygun) {
+    final (e, b) = _kare(p);
+    (int, T)? bulunan;
+    for (var i = e - 1; i <= e + 1; i++) {
+      for (var j = b - 1; j <= b + 1; j++) {
+        for (final o in _kareler[(i, j)] ?? const []) {
+          if (bulunan != null && o.$1 > bulunan.$1) break;
+          if (uygun(o.$2)) {
+            bulunan = o;
+            break;
+          }
+        }
+      }
+    }
+    return bulunan?.$2;
+  }
+}
+
+/// Karelerin, listedeki en uzun pin aralığını (en güneydeki enlem) kapsayan
+/// kenarı.
+_Izgara<Kume<T>> _izgaraKur<T>(
+  Iterable<LatLng> konumlar,
+  double yakinlik,
+  double piksel,
+) {
+  var guney = 90.0, kuzey = 0.0;
+  for (final k in konumlar) {
+    guney = math.min(guney, k.latitude.abs());
+    kuzey = math.max(kuzey, k.latitude.abs());
+  }
+  return _Izgara(piksel * pikselBasinaMetre(guney, yakinlik) * 1.02, kuzey);
+}
+
 /// [ogeler] önem sırasıyla verilmeli (en önemli ilk).
 /// Yakınlık [birlesmeyiBirak] ve üstündeyse hiçbir yer birleşmez.
 /// Pinleri birleştirme mesafesi (ekran pikseli). Sokak ölçeğinde pinler
@@ -49,18 +102,15 @@ List<Kume<T>> kumele<T>(
   }
   const mesafe = Distance();
   final kumeler = <Kume<T>>[];
+  final izgara = _izgaraKur<T>(ogeler.map(konum), yakinlik, pikselEsigi);
   for (final o in ogeler) {
     final k = konum(o);
     final esik = pikselEsigi * pikselBasinaMetre(k.latitude, yakinlik);
-    Kume<T>? bulunan;
-    for (final kume in kumeler) {
-      if (mesafe(konum(kume.bas), k) < esik) {
-        bulunan = kume;
-        break;
-      }
-    }
+    final bulunan = izgara.ilk(k, (b) => mesafe(konum(b.bas), k) < esik);
     if (bulunan == null) {
-      kumeler.add(Kume(o, [o]));
+      final yeni = Kume(o, [o]);
+      kumeler.add(yeni);
+      izgara.ekle(k, yeni);
     } else {
       bulunan.uyeler.add(o);
     }
@@ -154,16 +204,21 @@ List<Kume<T>> semtleKumele<T>(
 
   // Üst üste binen pinler birleşir; daha değerli olan baş kalır.
   final sonuc = <Kume<T>>[];
+  final izgara = _izgaraKur<T>(
+    adaylar.map((k) => konum(k.bas)),
+    yakinlik,
+    pikselEsigi * 0.8,
+  );
   for (final k in adaylar) {
-    Kume<T>? komsu;
-    for (final s in sonuc) {
-      if (piksel(s.bas, k.bas) < pikselEsigi * 0.8) {
-        komsu = s;
-        break;
-      }
-    }
+    final yer = konum(k.bas);
+    final komsu = izgara.ilk(
+      yer,
+      (s) => piksel(s.bas, k.bas) < pikselEsigi * 0.8,
+    );
     if (komsu == null) {
-      sonuc.add(Kume(k.bas, [...k.uyeler]));
+      final yeni = Kume(k.bas, [...k.uyeler]);
+      sonuc.add(yeni);
+      izgara.ekle(yer, yeni);
     } else {
       komsu.uyeler
         ..addAll(k.uyeler)

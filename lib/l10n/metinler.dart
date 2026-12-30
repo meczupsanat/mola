@@ -1375,12 +1375,6 @@ abstract class Metinler {
   /// **'Bugün bedenini yürüttün; yarın bir mühür seni bekliyor.'**
   String get bugunBedeniniYuruttunYarinBirMuhur;
 
-  /// No description provided for @selcukluYildizi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Selçuklu yıldızı'**
-  String get selcukluYildizi;
-
   /// No description provided for @sehrinNabzi.
   ///
   /// In tr, this message translates to:
@@ -2056,7 +2050,7 @@ abstract class Metinler {
   /// No description provided for @gezginlerinKendiSarkilariYaDaKendi.
   ///
   /// In tr, this message translates to:
-  /// **'Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler. En çok oy alan şehrin şarkısı olur.'**
+  /// **'Gezginlerin kendi şarkıları ya da kendi seslendirdikleri anonim eserler.'**
   String get gezginlerinKendiSarkilariYaDaKendi;
 
   /// No description provided for @henuzSarkiYok.
@@ -2356,13 +2350,13 @@ abstract class Metinler {
   /// No description provided for @henuzGezginFotografiYokYukaridakiFotograf.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay bu yerin kapağı olur.'**
+  /// **'Henüz gezgin fotoğrafı yok. Yukarıdan ekleyebilirsin; onaylanınca burada görünür, en çok teşekkür alan gelecek ay boyunca bu yerin kapağı olur.'**
   String get henuzGezginFotografiYokYukaridakiFotograf;
 
   /// No description provided for @ayinEnCokTesekkurAlanFotografi.
   ///
   /// In tr, this message translates to:
-  /// **'Ayın en çok teşekkür alan fotoğrafı gelecek ay bu yerin kapağı olur.'**
+  /// **'Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca bu yerin kapağı olur, sahibi 100 puan kazanır.'**
   String get ayinEnCokTesekkurAlanFotografi;
 
   /// No description provided for @burayaUgrayincaFotograflaraTesekkurEdebilirsin.
@@ -2380,13 +2374,13 @@ abstract class Metinler {
   /// No description provided for @m500MetreCevrendeVeUgradiginYerlerde.
   ///
   /// In tr, this message translates to:
-  /// **'500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.'**
+  /// **'500 metre çevrende ve uğradığın yerlerde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf\" ile ekleyebilirsin; onaylanınca burada oylanır. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.'**
   String get m500MetreCevrendeVeUgradiginYerlerde;
 
   /// No description provided for @buSehirdeHenuzOnayliGezginFotografi.
   ///
   /// In tr, this message translates to:
-  /// **'Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf paylaş\" ile ekleyebilirsin; onaylanınca burada görünür ve oylanır.'**
+  /// **'Bu şehirde henüz onaylı gezgin fotoğrafı yok. Bir yerin sayfasındaki \"Fotoğraf\" ile ekleyebilirsin; onaylanınca burada oylanır. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.'**
   String get buSehirdeHenuzOnayliGezginFotografi;
 
   /// No description provided for @m500MetreCevrendekiVeUgradiginYerler.
@@ -2398,7 +2392,7 @@ abstract class Metinler {
   /// No description provided for @begendiginFotografaTesekkurEtAyinEn.
   ///
   /// In tr, this message translates to:
-  /// **'Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay o yerin kapağı olur.'**
+  /// **'Beğendiğin fotoğrafa teşekkür et. Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca o yerin kapağı olur, sahibi 100 puan kazanır.'**
   String get begendiginFotografaTesekkurEtAyinEn;
 
   /// No description provided for @buYereUgrayincaYaDaYakinindayken.
@@ -2548,7 +2542,7 @@ abstract class Metinler {
   /// No description provided for @tesekkurlerSesIncelendiktenSonraYerinSayfasinda.
   ///
   /// In tr, this message translates to:
-  /// **'Teşekkürler. Ses incelendikten sonra yerin sayfasında yayınlanır.'**
+  /// **'Teşekkürler. Ses incelendikten sonra yerin sayfasında ve Akış\'ta yayınlanır.'**
   String get tesekkurlerSesIncelendiktenSonraYerinSayfasinda;
 
   /// No description provided for @m0KendiSesinleAnlat.
@@ -2560,7 +2554,7 @@ abstract class Metinler {
   /// No description provided for @buraninHikayesiniYaDaSeninBildigini.
   ///
   /// In tr, this message translates to:
-  /// **'Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. Onaylanırsa 100 puan kazanırsın. Kendi adını, adresini ya da başka birinin bilgisini söyleme.'**
+  /// **'Buranın hikâyesini ya da senin bildiğini anlat; en çok 2 dakika. MOLA ekibi inceler; sorun yoksa anlatımın MOLA\'ya eklenir, yerin sayfasında ve Akış\'ta dinlenir, 100 puan kazanırsın. Kayıtta kendi adını, adresini ya da başka birinin bilgisini söyleme.'**
   String get buraninHikayesiniYaDaSeninBildigini;
 
   /// No description provided for @kaydiBaslat.
@@ -5565,7 +5559,7 @@ abstract class Metinler {
   /// No description provided for @fotografPaylasAciklama.
   ///
   /// In tr, this message translates to:
-  /// **'{p0} fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış\'ta görünür.'**
+  /// **'{p0} fotoğrafını öbür gezginlerle paylaş. MOLA ekibi onaylayınca yerin sayfasında ve Akış\'ta görünür, 100 puan kazanırsın. Ayın en çok teşekkür alan fotoğrafı gelecek ay boyunca bu yerin kapağı olur; seninki olursa 100 puan daha.'**
   String fotografPaylasAciklama(Object p0);
 
   /// No description provided for @yanlisOlanBilgi.
@@ -5585,6 +5579,108 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Teşekkürler. Fotoğrafın incelendikten sonra yayınlanır.'**
   String get fotografIncelenecek;
+
+  /// No description provided for @kasifAdin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kâşif adın (isteğe bağlı)'**
+  String get kasifAdin;
+
+  /// No description provided for @kasifAdinAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onaylanınca katkının altında \"Kâşif: adın\" yazar, herkes görür. Takma ad olabilir; boş bırakırsan adsız yayınlanır.'**
+  String get kasifAdinAciklama;
+
+  /// No description provided for @kasifAdiKurali.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad 2-40 harf olmalı; bağlantı, @ ya da / içermemeli.'**
+  String get kasifAdiKurali;
+
+  /// No description provided for @kasif0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kâşif: {p0}'**
+  String kasif0(Object p0);
+
+  /// No description provided for @katkiGittiAdYazilamadi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderdiğin bize ulaştı ama adın yazılamadı; onaylanırsa adsız yayınlanır.'**
+  String get katkiGittiAdYazilamadi;
+
+  /// No description provided for @ayinKapagiKasif.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayın kapağı · Kâşif: {p0}'**
+  String ayinKapagiKasif(Object p0);
+
+  /// No description provided for @buAyinSarkisi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayın şarkısı'**
+  String get buAyinSarkisi;
+
+  /// No description provided for @buAyinOylamasi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayın oylaması'**
+  String get buAyinOylamasi;
+
+  /// No description provided for @sarkiKazanirsa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay en çok oy alan şarkı {p0} boyunca şehrin şarkısı olur, gönderen 100 puan kazanır. Oylar her ay baştan sayılır.'**
+  String sarkiKazanirsa(Object p0);
+
+  /// No description provided for @sarkiGonderAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'MOLA ekibi inceler; sorun yoksa 100 puan kazanırsın ve şarkın oylamaya açılır. Bu ay en çok oyu alırsa {p0} boyunca adınla birlikte şehrin şarkısı olur ve 100 puan daha kazanırsın.'**
+  String sarkiGonderAciklama(Object p0);
+
+  /// No description provided for @yerelAnlatimAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kitaplarda yazmayan ama buranın insanlarının bildiği yerler. Anlattığın yer onaylanırsa MOLA\'ya eklenir, istersen kâşifi olarak adın yazılır ve 100 puan kazanırsın. Doğruladığın yer onaylanırsa 20 puan.'**
+  String get yerelAnlatimAciklama;
+
+  /// No description provided for @yerelAnlatimSonucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'3 gezgin \"Burayı biliyorum\" deyince MOLA ekibi inceler. Sorun yoksa yer MOLA\'ya eklenir, şehrin sayfasında ve Akış\'ta görünür, 100 puan kazanırsın.'**
+  String get yerelAnlatimSonucu;
+
+  /// No description provided for @katkiFotograf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf: Onaylanınca yerin sayfasında ve Akış\'ta görünür, 100 puan. Ayın en çok teşekkür alanı gelecek ay boyunca o yerin kapağı olur, 100 puan daha.'**
+  String get katkiFotograf;
+
+  /// No description provided for @katkiSes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses: Bir yeri kendi sesinle anlatırsın; onaylanınca MOLA\'ya eklenir, yerin sayfasında ve Akış\'ta herkes dinler. 100 puan.'**
+  String get katkiSes;
+
+  /// No description provided for @katkiYerelAnlatim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel anlatım: Kitaplarda olmayan bir yeri anlatırsın; 3 kişi doğrulayıp onaylanınca MOLA\'ya eklenir. Sana 100, doğrulayana 20 puan.'**
+  String get katkiYerelAnlatim;
+
+  /// No description provided for @katkiSarki.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şarkı: Kendi şarkını ya da seslendirdiğin anonim bir eseri gönderirsin; onaylanınca oylamaya açılır, 100 puan. Ayın en çok oy alanı gelecek ay boyunca şehrin şarkısı olur, 100 puan daha.'**
+  String get katkiSarki;
+
+  /// No description provided for @katkiRota.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan.'**
+  String get katkiRota;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

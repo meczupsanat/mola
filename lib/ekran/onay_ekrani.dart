@@ -11,6 +11,7 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'yerel_sesler.dart';
 import 'sehir_sarkisi.dart';
+import 'kasif_adi.dart';
 import '../model/sehir_sarkisi.dart';
 
 /// Yönetici kodunu sorar; doğruysa bu telefon onay ekranını görür.
@@ -564,6 +565,11 @@ class _YerelYerKarti extends StatefulWidget {
 class _YerelYerKartiState extends State<_YerelYerKarti> {
   final Set<int> _bakildi = {};
   bool _gonderiliyor = false;
+  late final Future<Map<String, String>> _ad = kasifAdlariYukle(
+    widget.sunucu,
+    'yer',
+    ['${widget.yer.id}'],
+  );
 
   Future<void> _karar(bool onay) async {
     setState(() => _gonderiliyor = true);
@@ -603,6 +609,11 @@ class _YerelYerKartiState extends State<_YerelYerKarti> {
               ),
               const SizedBox(height: 6),
               Text(y.anlatim, style: yazi.bodyMedium),
+              FutureBuilder<Map<String, String>>(
+                future: _ad,
+                builder: (_, a) =>
+                    KasifSatiri(ad: a.data?['${y.id}'], satir: 2),
+              ),
               Text(
                 '${y.konum.latitude.toStringAsFixed(5)}, ${y.konum.longitude.toStringAsFixed(5)}',
                 style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
@@ -667,6 +678,11 @@ const onayKontrolleri = [
 
 class _OnayKartiState extends State<_OnayKarti> {
   late final Set<String> _secilen = {...widget.bekleyen.fotograflar};
+  late final Future<Map<String, String>> _adlar = kasifAdlariYukle(
+    widget.sunucu,
+    'foto',
+    widget.bekleyen.fotograflar,
+  );
   final Set<int> _bakildi = {};
   bool _gonderiliyor = false;
 
@@ -712,6 +728,11 @@ class _OnayKartiState extends State<_OnayKarti> {
                 const SizedBox(height: 6),
                 Text(b.not, style: yazi.bodyMedium),
               ],
+              FutureBuilder<Map<String, String>>(
+                future: _adlar,
+                builder: (_, a) =>
+                    KasifSatiri(ad: a.data?.values.firstOrNull, satir: 2),
+              ),
               const SizedBox(height: 12),
               SizedBox(
                 height: 120,
@@ -885,6 +906,9 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
   late final Future<Map<String, (int, bool)>> _tesekkurler = _liste.then(
     (l) => tesekkurleriYukle(widget.sunucu, 'foto', l),
   );
+  late final Future<Map<String, String>> _adlar = _liste.then(
+    (l) => kasifAdlariYukle(widget.sunucu, 'foto', l),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -921,12 +945,19 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                     ?.copyWith(color: MolaRenk.metinIkincil),
               ),
               const SizedBox(height: 8),
-              FutureBuilder<Map<String, (int, bool)>>(
-                future: _tesekkurler,
+              FutureBuilder<(Map<String, (int, bool)>, Map<String, String>)>(
+                future: (_tesekkurler, _adlar).wait,
                 builder: (context, t) {
-                  final sayilar = t.data ?? const {};
+                  final (sayilar, adlar) =
+                      t.data ??
+                      (const <String, (int, bool)>{}, const <String, String>{});
                   return SizedBox(
-                    height: 150,
+                    // Ad satırı büyük yazıda da sığsın.
+                    height:
+                        150 +
+                        (adlar.isEmpty
+                            ? 0
+                            : MediaQuery.textScalerOf(context).scale(20)),
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: [
@@ -940,6 +971,11 @@ class _OnayliFotograflarState extends State<OnayliFotograflar> {
                                   sunucu: widget.sunucu,
                                   boyut: 110,
                                 ),
+                                if (adlar[y] case final ad?)
+                                  SizedBox(
+                                    width: 110,
+                                    child: KasifSatiri(ad: ad),
+                                  ),
                                 TesekkurDugmesi(
                                   tur: 'foto',
                                   hedef: y,
@@ -1003,11 +1039,18 @@ class AyinKapagi extends StatefulWidget {
 
 class _AyinKapagiState extends State<AyinKapagi> {
   late final Future<String?> _adres = _yukle();
+  String? _kasif;
 
   Future<String?> _yukle() async {
     try {
       final y = await widget.sunucu.mekanKapagi(widget.mekanId);
-      return y == null ? null : await widget.sunucu.fotoAdresi(y);
+      if (y == null) return null;
+      final (adres, adlar) = await (
+        widget.sunucu.fotoAdresi(y),
+        kasifAdlariYukle(widget.sunucu, 'foto', [y]),
+      ).wait;
+      _kasif = adlar[y];
+      return adres;
     } catch (_) {
       return null;
     }
@@ -1020,6 +1063,9 @@ class _AyinKapagiState extends State<AyinKapagi> {
       builder: (context, s) {
         final adres = s.data;
         if (adres == null) return widget.yedek;
+        final yazi = _kasif == null
+            ? ceviri.ayinKapagiGezginFotografi
+            : ceviri.ayinKapagiKasif(_kasif!);
         return Image.network(
           adres,
           webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
@@ -1029,16 +1075,13 @@ class _AyinKapagiState extends State<AyinKapagi> {
           frameBuilder: (context, resim, kare, hemen) {
             final geldi = kare != null || hemen;
             if (widget.duzen case final d?) {
-              return d(resim, geldi ? ceviri.ayinKapagiGezginFotografi : null);
+              return d(resim, geldi ? yazi : null);
             }
             return Stack(
               fit: StackFit.expand,
               children: [
                 resim,
-                if (geldi)
-                  widget.yaziYeri(
-                    FotografYazisi(ceviri.ayinKapagiGezginFotografi),
-                  ),
+                if (geldi) widget.yaziYeri(FotografYazisi(yazi)),
               ],
             );
           },

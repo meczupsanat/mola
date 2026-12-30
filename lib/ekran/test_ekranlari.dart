@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../durum/okuma_hizi.dart';
 
 import 'package:flutter/services.dart';
@@ -13,6 +15,7 @@ import '../durum/gorunum.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'bildirim_fotograflari.dart';
+import 'kasif_adi.dart';
 import 'kvkk.dart';
 import '../dil.dart';
 import 'panel.dart';
@@ -49,17 +52,19 @@ Future<bool> geriBildirimAc(
   FotoSecici? fotoSecici,
 }) async {
   final eksik = tur == GeriBildirimTuru.eksikYer;
-  final sonuc = await showDialog<(String, String, List<Uint8List>, bool)>(
-    context: context,
-    builder: (_) => _GeriBildirimPenceresi(
-      tur: tur,
-      eksik: eksik,
-      mekan: mekan,
-      fotoSecici: fotoSecici,
-    ),
-  );
+  final sonuc =
+      await showDialog<(String, String, List<Uint8List>, bool, String)>(
+        context: context,
+        builder: (_) => _GeriBildirimPenceresi(
+          tur: tur,
+          eksik: eksik,
+          mekan: mekan,
+          fotoSecici: fotoSecici,
+        ),
+      );
   if (sonuc == null) return false;
-  final (ad, not, fotolar, izin) = sonuc;
+  final (ad, not, fotolar, izin, kasif) = sonuc;
+  if (fotolar.isNotEmpty && izin) unawaited(kasifAdiSakla(kasif));
   testNotlari.bildir(
     tur,
     mekanId: mekan?.id,
@@ -69,6 +74,7 @@ Future<bool> geriBildirimAc(
     not: not,
     fotograflar: fotolar,
     fotoIzni: izin,
+    kasifAdi: kasif,
   );
   if (!context.mounted) return true;
   final tesekkur = tur == GeriBildirimTuru.fotograf
@@ -140,8 +146,9 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
     final foto = tur == GeriBildirimTuru.fotograf;
     final yanlis = tur == GeriBildirimTuru.bilgiYanlis;
     return DenetimliPencere(
-      ilkler: const ['', '', ''],
+      ilkler: const ['', '', '', ''],
       kur: (ctx, d) {
+        final kasifAlani = d[3];
         final adAlani = d[0];
         final notAlani = d[1];
         final turAlani = d[2];
@@ -211,6 +218,17 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                   secim: _fotolar,
                   secici: widget.fotoSecici ?? cihazdanFotoSec,
                 ),
+                // Yalnız yayınlanacak fotoğrafın altına ad yazılır.
+                ListenableBuilder(
+                  listenable: _fotolar,
+                  builder: (_, _) =>
+                      _fotolar.izinGerek && _fotolar.fotolar.isNotEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: KasifAdiAlani(denetim: kasifAlani),
+                        )
+                      : const SizedBox.shrink(),
+                ),
                 ValueListenableBuilder<String?>(
                   valueListenable: _uyari,
                   builder: (_, u, _) => u == null
@@ -255,6 +273,10 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                       ceviri.fotograflariGondermekIcinKutuyuIsaretleYa;
                   return;
                 }
+                if (kasifAdiUyarisi(kasifAlani.text) case final u?) {
+                  _uyari.value = u;
+                  return;
+                }
                 final turu = turAlani.text;
                 final not = notAlani.text.trim();
                 Navigator.of(ctx).pop((
@@ -264,6 +286,7 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
                       : notAlani.text,
                   List<Uint8List>.of(_fotolar.fotolar),
                   _fotolar.izin,
+                  kasifAdiTemiz(kasifAlani.text),
                 ));
               },
               child: Text(ceviri.gonder),
@@ -394,36 +417,23 @@ Future<void> _kureSec(BuildContext context) => molaPaneliAc<void>(
             const SizedBox(height: 16),
             Center(child: SehrinNabziKuresi(canli: false, onTap: () {})),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              alignment: WrapAlignment.center,
-              children: [
-                for (final g in KureGorunumu.values)
-                  ChoiceChip(
-                    key: ValueKey('kure-${g.name}'),
-                    // Fener'in altında "Selçuklu yıldızı" yazar (Müslüm).
-                    label: g.aciklama == null
-                        ? Text(g.ad)
-                        : Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(g.ad),
-                              Text(
-                                g.aciklama!,
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  color: MolaRenk.metinIkincil,
-                                ),
-                              ),
-                            ],
-                          ),
-                    selected: ayar.$1 == g,
-                    onSelected: (_) => kureAyari.sec(gorunum: g),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 14),
+            if (acikKureler.length > 1) ...[
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final g in acikKureler)
+                    ChoiceChip(
+                      key: ValueKey('kure-${g.name}'),
+                      label: Text(g.ad),
+                      selected: ayar.$1 == g,
+                      onSelected: (_) => kureAyari.sec(gorunum: g),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+            ],
             // Seçili kürenin üç renk takımı, her biri küçük önizlemeyle.
             Wrap(
               spacing: 12,

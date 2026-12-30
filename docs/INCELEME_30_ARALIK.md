@@ -266,6 +266,35 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
   `dalga5_ozellikler_test.dart`, `test/yolculuk/sehrin_nabzi_test.dart`. Sunucu tarafı yerel
   bir Postgres'te denendi.
 
+### 14. Müslüm'ün telefonunda gördüğü sorunlar (31 Aralık, `20261231020000_ayin_sarkisi_kasif_adi.sql`)
+
+- **Şehrin şarkısı:** Süresi yazmıyordu, gerçekten de yoktu; en çok oylanan hep üstte
+  duruyordu. Artık Ayın kapağı gibi aylık: ayın en çok oy alanı sonraki ay boyunca şehrin
+  şarkısıdır, gönderen 100 puan alır, oylar her ay baştan sayılır. Geçen ay hiç oy yoksa
+  son şarkı sürer. Sunucuda `sehrin_sarkisi(p_sehir)`, zamanlayıcı yok; ayın ilk isteğinde
+  yazılır. Ay İstanbul saatiyle bölünür.
+- **Fotoğraf:** Kazananın ne kadar süre kapak olacağı ve puanı gönderme penceresinde,
+  Akış'ta ve yerin sayfasında yazıyor.
+- **Ses ve yerel anlatım:** Onaylanınca MOLA'ya ekleneceği yazıyor. Fotoğraf, ses ve yerel
+  anlatıma isteğe bağlı **kâşif adı** eklendi (`lib/ekran/kasif_adi.dart`; sunucuda
+  `kasif_adi_yaz`, `kasif_adlari_getir`). Ad ayrı tablodadır: hesap silinince o da silinir.
+  Onaylanan katkının adı değiştirilemez, çünkü onay ekranında görülen ad yayınlanır.
+  Eksik yer bildirimi yayınlanmadığı için ad istemez; fotoğrafı varsa fotoğrafa yazılır.
+- **Akış'taki +:** Dokunma alanı yalnız yazıdaydı, şimdi bütün satır not kutusunu açar.
+- **Yeme içme pinleri:** Türü bilinmeyen yer fincanla çiziliyordu. `mekanSimgesi` artık
+  `yemek_turleri.dart`'a bakar, bilinmeyen yer çatal bıçaktır.
+- **Yanlış yere yakınlaşma:** Kümeye dokununca üyelerin ortalamasına gidiliyordu; artık
+  dokunulan pine gidilir.
+- **Havalimanı:** Uçak simgesi (`hizmetSimgesi`), minibüs durağı da kendi simgesiyle.
+- **Nabız küresi:** Şimdilik yalnız Selçuklu yıldızı (`acikKureler`). Öbürleri silinmedi;
+  Müslüm isterse listeye geri eklenir.
+- **"Tümü"nde kasma:** Kümeleme her çizimde bütün yerleri birbiriyle karşılaştırıyordu
+  (113 ms); ızgarayla 2 ms, sonuç aynı. Sokak yakınlığında yalnız çevredeki pinler çizilir
+  (`pinYaricapi`), 3B haritada fotoğraflı pin en çok 60. Gerçek telefonda ölçülmedi.
+- **İstanbul:** Harita artık bütün şehri göstererek açılır. Doğusu gerçekten boş: 18
+  Aralık'taki OpenStreetMap çekimi 29,08 boylamında bitiyordu. Açık kalan işlerde.
+- **Eski uygulama** yeni sunucuyla çalışmaya devam eder; hiçbir işlevin imzası değişmedi.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
@@ -311,6 +340,12 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
   açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
 - ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
 - ✓ **Geri oku:** Yapıldı, yukarıda 10. madde.
+- ○ **İstanbul'un doğusu:** Maltepe, Kartal, Pendik, Tuzla, Ataşehir, Ümraniye, Şile ve
+  çevresi aynı ölçülerle (7 puan ve üstü) OpenStreetMap'ten çekilecek (`tool/osm/cek.py`
+  kutusu genişler). Müslüm, 31 Aralık: "Yarın ... osm den veri çekme işine geçeriz."
+- ○ **İstanbul'un köklü lokantaları:** 65 yeme içme yerinin 55'i belediye tesisi.
+  Kriterden geçen eski lokanta, pastane ve şekerciler eklenecek (Müslüm: "İstanbul gibi
+  bir yer için bu kabul edilemez").
 - ○ **Kaç kişinin sevdiği:** Yerin sayfasında görünsün (Müslüm, 16 Aralık); henüz yapılmadı.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.

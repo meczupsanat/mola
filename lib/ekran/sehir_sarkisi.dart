@@ -13,12 +13,21 @@ import '../tema.dart';
 import 'bilesenler.dart';
 import 'katkilar.dart';
 
+/// İçinde bulunulan aydan sonraki ay, yılıyla: "Ocak 2027". Sunucu ayı
+/// İstanbul saatiyle böler.
+String sonrakiAy(BuildContext context, {DateTime? simdi}) {
+  final n = (simdi ?? DateTime.now()).toUtc().add(const Duration(hours: 3));
+  return MaterialLocalizations.of(context)
+      .formatMonthYear(DateTime(n.year, n.month + 1));
+}
+
 /// Şarkı dosyasının en büyük boyutu (bayt).
 const enBuyukSarki = 8 * 1024 * 1024;
 
 /// Şehrin sayfasında: gezginlerin gönderdiği şarkılar, oylama ve
-/// "Şarkını gönder". En çok oy alan "şehrin şarkısı"dır. Şarkı kendiliğinden
-/// çalmaz; yalnız kullanıcı basınca çalar.
+/// "Şarkını gönder". Oylar her ay baştan sayılır; ayın en çok oy alanı,
+/// sonraki ay boyunca "şehrin şarkısı"dır. Şarkı kendiliğinden çalmaz; yalnız
+/// kullanıcı basınca çalar.
 class SehirSarkisiBolumu extends StatefulWidget {
   const SehirSarkisiBolumu({
     super.key,
@@ -36,6 +45,7 @@ class SehirSarkisiBolumu extends StatefulWidget {
 class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
   final _calar = AudioPlayer();
   List<SehirSarkisi>? _liste;
+  SehirSarkisi? _secilen;
   int? _calan;
   bool _hata = false;
 
@@ -53,10 +63,14 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
 
   Future<void> _getir() async {
     try {
-      final l = await widget.sunucu.sehirSarkilari(widget.sehir.id);
+      final (l, secilen) = await (
+        widget.sunucu.sehirSarkilari(widget.sehir.id),
+        widget.sunucu.sehrinSarkisi(widget.sehir.id),
+      ).wait;
       if (!mounted) return;
       setState(() {
         _liste = l;
+        _secilen = secilen;
         _hata = false;
       });
     } on Object {
@@ -141,6 +155,15 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
     }
   }
 
+  Widget _calDugmesi(SehirSarkisi s) => IconButton(
+    tooltip: _calan == s.id ? ceviri.durdur : ceviri.dinle,
+    onPressed: () => _cal(s),
+    icon: Icon(
+      _calan == s.id ? Icons.stop_circle : Icons.play_circle,
+      color: MolaRenk.altin,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final yazi = Theme.of(context).textTheme;
@@ -155,27 +178,43 @@ class _SehirSarkisiBolumuState extends State<SehirSarkisiBolumu> {
             Text(ceviri.sehrinSarkisi, style: yazi.titleMedium),
             const SizedBox(height: 4),
             Text(
-              ceviri.gezginlerinKendiSarkilariYaDaKendi,
+              '${ceviri.gezginlerinKendiSarkilariYaDaKendi} '
+              '${ceviri.sarkiKazanirsa(sonrakiAy(context))}',
+              key: const ValueKey('sarki-kurali'),
               style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
             ),
             const SizedBox(height: 8),
+            if (_secilen case final s?) ...[
+              DecoratedBox(
+                key: const ValueKey('ayin-sarkisi'),
+                decoration: BoxDecoration(
+                  color: MolaRenk.altin.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: MolaRenk.altin.withValues(alpha: 0.45),
+                  ),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsetsDirectional.only(end: 12),
+                  leading: _calDugmesi(s),
+                  title: Text('★ ${s.eserAdi}'),
+                  subtitle: Text('${ceviri.buAyinSarkisi} · ${s.gorunenAd}'),
+                ),
+              ),
+              const SizedBox(height: 12),
+              if (l.isNotEmpty)
+                Text(ceviri.buAyinOylamasi, style: yazi.titleSmall),
+            ],
             if (_hata)
               YuklenemediSatiri(yenidenDene: () => unawaited(_getir()))
             else if (_liste != null && l.isEmpty)
               Text(ceviri.henuzSarkiYok, style: yazi.bodyMedium),
-            for (final (i, s) in l.indexed)
+            for (final s in l)
               ListTile(
                 key: ValueKey('sarki-${s.id}'),
                 contentPadding: EdgeInsets.zero,
-                leading: IconButton(
-                  tooltip: ceviri.dinle,
-                  onPressed: () => _cal(s),
-                  icon: Icon(
-                    _calan == s.id ? Icons.stop_circle : Icons.play_circle,
-                    color: MolaRenk.altin,
-                  ),
-                ),
-                title: Text(i == 0 ? '★ ${s.eserAdi}' : s.eserAdi),
+                leading: _calDugmesi(s),
+                title: Text(s.eserAdi),
                 subtitle: Text(
                   '${s.gorunenAd} · '
                   '${s.ozgun ? ceviri.ozgun : ceviri.anonimKendiSeslendirmesi}',
@@ -325,6 +364,11 @@ class _SarkiGonderPenceresiState extends State<_SarkiGonderPenceresi> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Text(
+              ceviri.sarkiGonderAciklama(sonrakiAy(context)),
+              style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+            ),
+            const SizedBox(height: 8),
             TextField(
               controller: _eser,
               maxLength: 80,

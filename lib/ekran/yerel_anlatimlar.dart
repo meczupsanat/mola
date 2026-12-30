@@ -7,6 +7,7 @@ import '../model/yerel_yer.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
+import 'kasif_adi.dart';
 import 'katkilar.dart';
 
 /// Şehrin sayfasında: gezginlerin anlattığı, yazılı kaynağı olmayan yerler.
@@ -31,8 +32,15 @@ class YerelAnlatimlar extends StatefulWidget {
 class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
   late Future<List<YerelYer>> _liste = _getir();
 
-  Future<List<YerelYer>> _getir() =>
-      widget.sunucu.sehirYerelYerleri(widget.sehir.id);
+  Map<String, String> _adlar = const {};
+
+  Future<List<YerelYer>> _getir() async {
+    final l = await widget.sunucu.sehirYerelYerleri(widget.sehir.id);
+    _adlar = await kasifAdlariYukle(widget.sunucu, 'yer', [
+      for (final y in l) '${y.id}',
+    ]);
+    return l;
+  }
 
   void _yenile() => setState(() {
     _liste = _getir();
@@ -47,20 +55,28 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
     final k = widget.konum;
     if (k == null || !widget.sehir.iceriyorMu(k)) return;
     if (!await katkiTanitimi(context) || !mounted) return;
-    final sonuc = await showDialog<(String, String)>(
+    final sonuc = await showDialog<(String, String, String)>(
       context: context,
       builder: (_) => const _AnlatimPenceresi(),
     );
     if (sonuc == null) return;
     try {
-      await widget.sunucu.yerelYerOner(
+      final id = await widget.sunucu.yerelYerOner(
         sehir: widget.sehir.id,
         ad: sonuc.$1,
         anlatim: sonuc.$2,
         enlem: k.latitude,
         boylam: k.longitude,
       );
-      _bildir(ceviri.tesekkurler3GezginBurayiBiliyorumDeyince);
+      final adli =
+          id == null ||
+          await kasifAdiYaz(widget.sunucu, 'yer', ['$id'], sonuc.$3);
+      await kasifAdiSakla(sonuc.$3);
+      _bildir(
+        adli
+            ? ceviri.tesekkurler3GezginBurayiBiliyorumDeyince
+            : ceviri.katkiGittiAdYazilamadi,
+      );
       _yenile();
     } on SunucuHatasi catch (h) {
       _bildir(
@@ -104,14 +120,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
             Text(ceviri.yerelAnlatimlar, style: yazi.titleMedium),
             const SizedBox(height: 4),
             Text(
-              dil(
-                'Kitaplarda yazmayan ama buranın insanlarının bildiği yerler. '
-                    'Bir yeri anlatırsan ve onaylanırsa 100 puan, doğruladığın '
-                    'yer onaylanırsa 20 puan kazanırsın.',
-                "Places no book mentions but locals know. If a place you "
-                    "describe is approved you earn 100 points; 20 for each "
-                    "place you confirm that gets approved.",
-              ),
+              ceviri.yerelAnlatimAciklama,
               style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
             ),
             const SizedBox(height: 12),
@@ -135,6 +144,7 @@ class _YerelAnlatimlarState extends State<YerelAnlatimlar> {
                       _YerelYerSatiri(
                         key: ValueKey('yerel-${y.id}'),
                         yer: y,
+                        kasif: _adlar['${y.id}'],
                         dogrula: () => _dogrula(y),
                         sikayet: () => _sikayet(y),
                       ),
@@ -168,11 +178,13 @@ class _YerelYerSatiri extends StatelessWidget {
   const _YerelYerSatiri({
     super.key,
     required this.yer,
+    this.kasif,
     required this.dogrula,
     required this.sikayet,
   });
 
   final YerelYer yer;
+  final String? kasif;
   final VoidCallback dogrula;
   final VoidCallback sikayet;
 
@@ -201,6 +213,7 @@ class _YerelYerSatiri extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(yer.anlatim, style: yazi.bodyMedium),
+          KasifSatiri(ad: kasif),
           Row(
             children: [
               if (yer.dogrulanabilir)
@@ -242,11 +255,13 @@ class _AnlatimPenceresi extends StatefulWidget {
 class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
   final _ad = TextEditingController();
   final _anlatim = TextEditingController();
+  final _kasif = TextEditingController();
 
   @override
   void dispose() {
     _ad.dispose();
     _anlatim.dispose();
+    _kasif.dispose();
     super.dispose();
   }
 
@@ -260,7 +275,13 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Text(
+              ceviri.yerelAnlatimSonucu,
+              style: TextStyle(color: MolaRenk.metinIkincil),
+            ),
+            const SizedBox(height: 8),
             TextField(
               key: const ValueKey('yerel-ad'),
               controller: _ad,
@@ -280,6 +301,7 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
                 helperText: ceviri.konumSuAnkiYerindenAlinir,
               ),
             ),
+            KasifAdiAlani(denetim: _kasif),
           ],
         ),
       ),
@@ -290,10 +312,14 @@ class _AnlatimPenceresiState extends State<_AnlatimPenceresi> {
         ),
         FilledButton(
           onPressed: _tamam
-              ? () => Navigator.pop(context, (
-                  _ad.text.trim(),
-                  _anlatim.text.trim(),
-                ))
+              ? () {
+                  if (kasifAdiUyarisi(_kasif.text) != null) return;
+                  Navigator.pop(context, (
+                    _ad.text.trim(),
+                    _anlatim.text.trim(),
+                    kasifAdiTemiz(_kasif.text),
+                  ));
+                }
               : null,
           child: Text(ceviri.gonder),
         ),

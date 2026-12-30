@@ -836,9 +836,6 @@ class MetinlerAr extends Metinler {
       'حرّكت جسدك اليوم؛ ختمٌ ينتظرك غدًا.';
 
   @override
-  String get selcukluYildizi => 'النجمة السلجوقية';
-
-  @override
   String get sehrinNabzi => 'نبض المدينة';
 
   @override
@@ -1256,7 +1253,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get gezginlerinKendiSarkilariYaDaKendi =>
-      'أغانٍ كتبها الرحالة أو أعمال شعبية غنّوها بأنفسهم. الأغنية الأكثر تصويتًا تصبح أغنية المدينة.';
+      'أغانٍ كتبها الرحالة أو أعمال شعبية غنّوها بأنفسهم.';
 
   @override
   String get henuzSarkiYok => 'لا أغاني بعد.';
@@ -1413,11 +1410,11 @@ class MetinlerAr extends Metinler {
 
   @override
   String get henuzGezginFotografiYokYukaridakiFotograf =>
-      'لا توجد صور من الرحالة بعد. يمكنك إضافة صورة من الأعلى؛ تظهر هنا بعد الموافقة، والصورة الأكثر شكرًا تصبح غلاف هذا المكان في الشهر التالي.';
+      'لا توجد صور من الرحالة بعد. يمكنك إضافة صورة من الأعلى؛ تظهر هنا بعد الموافقة، والصورة الأكثر شكرًا تصبح غلاف هذا المكان طوال الشهر التالي.';
 
   @override
   String get ayinEnCokTesekkurAlanFotografi =>
-      'الصورة الأكثر شكرًا هذا الشهر تصبح غلاف هذا المكان في الشهر القادم.';
+      'الصورة الأكثر شكرًا هذا الشهر تصبح غلاف هذا المكان طوال الشهر القادم ويكسب صاحبها 100 نقطة.';
 
   @override
   String get burayaUgrayincaFotograflaraTesekkurEdebilirsin =>
@@ -1428,11 +1425,11 @@ class MetinlerAr extends Metinler {
 
   @override
   String get m500MetreCevrendeVeUgradiginYerlerde =>
-      'لا توجد بعد صور معتمدة للمسافرين ضمن 500 متر منك أو في الأماكن التي زرتها. يمكنك إضافة صورة من \"شارك صورة\" في صفحة أي مكان؛ وبعد اعتمادها تظهر هنا ويُصوَّت عليها.';
+      'لا توجد بعد صور معتمدة للمسافرين ضمن 500 متر منك أو في الأماكن التي زرتها. يمكنك إضافة صورة من \"صورة\" في صفحة أي مكان؛ وبعد اعتمادها يُصوَّت عليها هنا. الصورة الأكثر شكرًا في الشهر تصبح غلاف ذلك المكان طوال الشهر التالي ويكسب صاحبها 100 نقطة.';
 
   @override
   String get buSehirdeHenuzOnayliGezginFotografi =>
-      'لا توجد بعد صور معتمدة للمسافرين في هذه المدينة. يمكنك إضافة صورة من \"شارك صورة\" في صفحة أي مكان؛ وبعد اعتمادها تظهر هنا ويُصوَّت عليها.';
+      'لا توجد بعد صور معتمدة للمسافرين في هذه المدينة. يمكنك إضافة صورة من \"صورة\" في صفحة أي مكان؛ وبعد اعتمادها يُصوَّت عليها هنا. الصورة الأكثر شكرًا في الشهر تصبح غلاف ذلك المكان طوال الشهر التالي ويكسب صاحبها 100 نقطة.';
 
   @override
   String get m500MetreCevrendekiVeUgradiginYerler =>
@@ -1440,7 +1437,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get begendiginFotografaTesekkurEtAyinEn =>
-      'اشكر الصور التي تعجبك. الصورة الأكثر شكرًا في الشهر تصبح غلاف ذلك المكان في الشهر التالي.';
+      'اشكر الصور التي تعجبك. الصورة الأكثر شكرًا في الشهر تصبح غلاف ذلك المكان طوال الشهر التالي ويكسب صاحبها 100 نقطة.';
 
   @override
   String get buYereUgrayincaYaDaYakinindayken =>
@@ -1530,7 +1527,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get tesekkurlerSesIncelendiktenSonraYerinSayfasinda =>
-      'شكرًا. يُنشر الصوت في صفحة المكان بعد مراجعته.';
+      'شكرًا. يُنشر الصوت في صفحة المكان وفي التدفق بعد مراجعته.';
 
   @override
   String m0KendiSesinleAnlat(Object p0) {
@@ -1539,7 +1536,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get buraninHikayesiniYaDaSeninBildigini =>
-      'احكِ قصة هذا المكان أو ما تعرفه عنه؛ دقيقتان على الأكثر. إن وُوفق عليه تكسب 100 نقطة. لا تذكر اسمك أو عنوانك أو معلومات شخص آخر.';
+      'احكِ قصة هذا المكان أو ما تعرفه عنه؛ دقيقتان على الأكثر. يراجعها فريق MOLA؛ إن لم تكن هناك مشكلة تُضاف روايتك إلى MOLA وتُسمع في صفحة المكان وفي التدفق وتكسب 100 نقطة. لا تذكر في التسجيل اسمك أو عنوانك أو معلومات شخص آخر.';
 
   @override
   String get kaydiBaslat => 'ابدأ التسجيل';
@@ -3339,7 +3336,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String fotografPaylasAciklama(Object p0) {
-    return 'شارك صورتك لـ $p0 مع الرحالة الآخرين. بعد موافقة فريق MOLA تظهر في صفحة المكان وفي التدفق.';
+    return 'شارك صورتك لـ $p0 مع الرحالة الآخرين. بعد موافقة فريق MOLA تظهر في صفحة المكان وفي التدفق وتكسب 100 نقطة. الصورة الأكثر شكرًا في الشهر تصبح غلاف هذا المكان طوال الشهر التالي؛ وإن كانت صورتك تكسب 100 نقطة أخرى.';
   }
 
   @override
@@ -3350,4 +3347,73 @@ class MetinlerAr extends Metinler {
 
   @override
   String get fotografIncelenecek => 'شكرًا. ستُنشر صورتك بعد مراجعتها.';
+
+  @override
+  String get kasifAdin => 'اسمك كمستكشف (اختياري)';
+
+  @override
+  String get kasifAdinAciklama =>
+      'بعد الموافقة يظهر \"المستكشف: اسمك\" تحت مساهمتك ويراه الجميع. يمكن أن يكون اسمًا مستعارًا؛ وإن تركته فارغًا تُنشر المساهمة بلا اسم.';
+
+  @override
+  String get kasifAdiKurali =>
+      'يجب أن يكون الاسم من 2 إلى 40 حرفًا، بلا روابط أو @ أو /.';
+
+  @override
+  String kasif0(Object p0) {
+    return 'المستكشف: $p0';
+  }
+
+  @override
+  String get katkiGittiAdYazilamadi =>
+      'وصلنا ما أرسلته لكن تعذّر حفظ اسمك؛ إن وُوفق عليه يُنشر بلا اسم.';
+
+  @override
+  String ayinKapagiKasif(Object p0) {
+    return 'غلاف الشهر · المستكشف: $p0';
+  }
+
+  @override
+  String get buAyinSarkisi => 'أغنية هذا الشهر';
+
+  @override
+  String get buAyinOylamasi => 'تصويت هذا الشهر';
+
+  @override
+  String sarkiKazanirsa(Object p0) {
+    return 'الأغنية الأكثر تصويتًا هذا الشهر تصبح أغنية المدينة طوال $p0، ويكسب مرسلها 100 نقطة. يبدأ التصويت من جديد كل شهر.';
+  }
+
+  @override
+  String sarkiGonderAciklama(Object p0) {
+    return 'يراجعها فريق MOLA؛ إن لم تكن هناك مشكلة تكسب 100 نقطة وتُفتح أغنيتك للتصويت. وإن نالت أكثر الأصوات هذا الشهر تصبح أغنية المدينة طوال $p0 مع اسمك، وتكسب 100 نقطة أخرى.';
+  }
+
+  @override
+  String get yerelAnlatimAciklama =>
+      'أماكن لا تذكرها الكتب لكن يعرفها أهل المكان. إن وُوفق على المكان الذي وصفته يُضاف إلى MOLA ويُكتب اسمك كمستكشفه إن أردت، وتكسب 100 نقطة. ولكل مكان أكّدته ووُوفق عليه 20 نقطة.';
+
+  @override
+  String get yerelAnlatimSonucu =>
+      'حين يقول 3 رحالة \"أعرف هذا المكان\" يراجعه فريق MOLA. إن لم تكن هناك مشكلة يُضاف المكان إلى MOLA ويظهر في صفحة المدينة وفي التدفق، وتكسب 100 نقطة.';
+
+  @override
+  String get katkiFotograf =>
+      'صورة: بعد الموافقة تظهر في صفحة المكان وفي التدفق، 100 نقطة. الصورة الأكثر شكرًا في الشهر تصبح غلاف ذلك المكان طوال الشهر التالي، 100 نقطة أخرى.';
+
+  @override
+  String get katkiSes =>
+      'صوت: تروي مكانًا بصوتك؛ بعد الموافقة يُضاف إلى MOLA ويسمعه الجميع في صفحة المكان وفي التدفق. 100 نقطة.';
+
+  @override
+  String get katkiYerelAnlatim =>
+      'رواية محلية: تصف مكانًا لا تذكره الكتب؛ بعد أن يؤكده 3 أشخاص ويُوافَق عليه يُضاف إلى MOLA. لك 100 نقطة ولكل من أكّده 20 نقطة.';
+
+  @override
+  String get katkiSarki =>
+      'أغنية: ترسل أغنيتك أو عملًا شعبيًا تؤديه؛ بعد الموافقة تُفتح للتصويت، 100 نقطة. الأغنية الأكثر تصويتًا في الشهر تصبح أغنية المدينة طوال الشهر التالي، 100 نقطة أخرى.';
+
+  @override
+  String get katkiRota =>
+      'مسار: تشارك الأماكن التي زرتها كمسار؛ حين يمشي أحدهم نصفه تكسب 10 نقاط.';
 }

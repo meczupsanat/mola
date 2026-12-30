@@ -11,6 +11,7 @@ import '../dil.dart';
 import '../model/mekan.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
+import 'kasif_adi.dart';
 import 'katkilar.dart';
 import 'tesekkur.dart';
 
@@ -45,6 +46,7 @@ class _SesKaydi extends StatefulWidget {
 class _SesKaydiState extends State<_SesKaydi> {
   final _kaydedici = AudioRecorder();
   final _calar = AudioPlayer();
+  final _kasif = TextEditingController();
   Timer? _sayac;
   int _saniye = 0;
   bool _kayitta = false;
@@ -55,6 +57,7 @@ class _SesKaydiState extends State<_SesKaydi> {
   @override
   void dispose() {
     _sayac?.cancel();
+    _kasif.dispose();
     unawaited(_kaydedici.dispose());
     unawaited(_calar.dispose());
     super.dispose();
@@ -115,20 +118,27 @@ class _SesKaydiState extends State<_SesKaydi> {
 
   Future<void> _gonder() async {
     final d = _dosya;
-    if (d == null || !_izin) return;
+    if (d == null || !_izin || kasifAdiUyarisi(_kasif.text) != null) return;
     setState(() => _gonderiliyor = true);
     try {
-      await widget.sunucu.sesGonder(
+      final ad = kasifAdiTemiz(_kasif.text);
+      final yol = await widget.sunucu.sesGonder(
         mekanId: widget.mekan.id,
         mekanAdi: widget.mekan.ad,
         ses: await File(d).readAsBytes(),
         sureSn: _saniye.clamp(3, enUzunSesSn),
         izin: _izin,
       );
+      final adli = await kasifAdiYaz(widget.sunucu, 'ses', [yol], ad);
+      unawaited(kasifAdiSakla(ad));
       unawaited(File(d).delete().catchError((Object _) => File(d)));
       if (!mounted) return;
+      _bildir(
+        adli
+            ? ceviri.tesekkurlerSesIncelendiktenSonraYerinSayfasinda
+            : ceviri.katkiGittiAdYazilamadi,
+      );
       Navigator.pop(context);
-      _bildir(ceviri.tesekkurlerSesIncelendiktenSonraYerinSayfasinda);
     } on SunucuHatasi catch (h) {
       if (!mounted) return;
       setState(() => _gonderiliyor = false);
@@ -155,65 +165,69 @@ class _SesKaydiState extends State<_SesKaydi> {
         20,
         20 + MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            ceviri.m0KendiSesinleAnlat(widget.mekan.ad),
-            style: yazi.titleMedium,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            ceviri.buraninHikayesiniYaDaSeninBildigini,
-            style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              FilledButton.icon(
-                key: const ValueKey('ses-kayit'),
-                onPressed: _gonderiliyor ? null : (_kayitta ? _dur : _basla),
-                icon: Icon(_kayitta ? Icons.stop : Icons.mic),
-                label: Text(
-                  _kayitta
-                      ? ceviri.durdur
-                      : (_dosya == null
-                            ? ceviri.kaydiBaslat
-                            : ceviri.yenidenKaydet),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text('$dk / 2:00', style: yazi.bodyMedium),
-              const Spacer(),
-              if (_dosya != null && !_kayitta)
-                IconButton(
-                  tooltip: ceviri.dinle,
-                  onPressed: _dinle,
-                  icon: const Icon(Icons.play_arrow),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          CheckboxListTile(
-            key: const ValueKey('ses-izin'),
-            contentPadding: EdgeInsets.zero,
-            value: _izin,
-            onChanged: (v) => setState(() => _izin = v == true),
-            title: Text(ceviri.sesBenimMolaNinBuKaydi, style: yazi.bodySmall),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: FilledButton(
-              key: const ValueKey('ses-gonder'),
-              onPressed: _dosya != null && _izin && !_gonderiliyor && !_kayitta
-                  ? _gonder
-                  : null,
-              child: Text(ceviri.gonder),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              ceviri.m0KendiSesinleAnlat(widget.mekan.ad),
+              style: yazi.titleMedium,
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text(
+              ceviri.buraninHikayesiniYaDaSeninBildigini,
+              style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                FilledButton.icon(
+                  key: const ValueKey('ses-kayit'),
+                  onPressed: _gonderiliyor ? null : (_kayitta ? _dur : _basla),
+                  icon: Icon(_kayitta ? Icons.stop : Icons.mic),
+                  label: Text(
+                    _kayitta
+                        ? ceviri.durdur
+                        : (_dosya == null
+                              ? ceviri.kaydiBaslat
+                              : ceviri.yenidenKaydet),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text('$dk / 2:00', style: yazi.bodyMedium),
+                const Spacer(),
+                if (_dosya != null && !_kayitta)
+                  IconButton(
+                    tooltip: ceviri.dinle,
+                    onPressed: _dinle,
+                    icon: const Icon(Icons.play_arrow),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            CheckboxListTile(
+              key: const ValueKey('ses-izin'),
+              contentPadding: EdgeInsets.zero,
+              value: _izin,
+              onChanged: (v) => setState(() => _izin = v == true),
+              title: Text(ceviri.sesBenimMolaNinBuKaydi, style: yazi.bodySmall),
+            ),
+            KasifAdiAlani(denetim: _kasif),
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton(
+                key: const ValueKey('ses-gonder'),
+                onPressed:
+                    _dosya != null && _izin && !_gonderiliyor && !_kayitta
+                    ? _gonder
+                    : null,
+                child: Text(ceviri.gonder),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -244,6 +258,9 @@ class _YerinSesleriState extends State<YerinSesleri> {
       .catchError((Object _) => const <(String, int)>[]);
   late final Future<Map<String, (int, bool)>> _tesekkurler = _liste.then(
     (l) => tesekkurleriYukle(widget.sunucu, 'ses', [for (final (y, _) in l) y]),
+  );
+  late final Future<Map<String, String>> _adlar = _liste.then(
+    (l) => kasifAdlariYukle(widget.sunucu, 'ses', [for (final (y, _) in l) y]),
   );
   final _calar = AudioPlayer();
   String? _calan;
@@ -296,6 +313,10 @@ class _YerinSesleriState extends State<YerinSesleri> {
                     color: MolaRenk.altin,
                   ),
                   title: Text(ceviri.anlatim0(i + 1)),
+                  subtitle: FutureBuilder<Map<String, String>>(
+                    future: _adlar,
+                    builder: (context, a) => KasifSatiri(ad: a.data?[yol]),
+                  ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -366,6 +387,11 @@ const sesOnayKontrolleri = [
 
 class _SesOnayKartiState extends State<SesOnayKarti> {
   final _calar = AudioPlayer();
+  late final Future<Map<String, String>> _ad = kasifAdlariYukle(
+    widget.sunucu,
+    'ses',
+    [widget.ses.yol],
+  );
   final Set<int> _bakildi = {};
   bool _gonderiliyor = false;
 
@@ -422,6 +448,10 @@ class _SesOnayKartiState extends State<SesOnayKarti> {
                 icon: const Icon(Icons.play_arrow),
               ),
             ],
+          ),
+          FutureBuilder<Map<String, String>>(
+            future: _ad,
+            builder: (_, a) => KasifSatiri(ad: a.data?[s.yol], satir: 2),
           ),
           for (final (i, (tr, en)) in sesOnayKontrolleri.indexed)
             CheckboxListTile(
