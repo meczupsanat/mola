@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:latlong2/latlong.dart';
 
 import '../servis/mesafe.dart';
@@ -20,6 +22,8 @@ class PilotBolge {
     required this.merkez,
     this.kapsamMerkezi,
     this.kapsamMetre = 30000,
+    this.sinir,
+    this.sinirPayiMetre = 2000,
     this.yakinlik = 15,
   });
 
@@ -52,12 +56,59 @@ class PilotBolge {
   /// değildir ve haritaya çizilmez.
   final double kapsamMetre;
 
+  /// Şehrin gerçek sınırı (kapalı çokgen); boşsa yalnız kapsam çemberi
+  /// geçerlidir. Çember komşu illere taşıyorsa (Mersin: Adana, Karaman)
+  /// kullanılır.
+  final List<LatLng>? sinir;
+
+  /// Sınır çizgisi yaklaşık olduğu için dışında tanınan pay; kıyı ve
+  /// adacıklar da böylece içeride kalır.
+  final double sinirPayiMetre;
+
   /// Uzaktan göz atarken haritanın yakınlaştırma düzeyi.
   final double yakinlik;
 
   /// Nokta bu şehrin kapsamında mı.
-  bool iceriyorMu(LatLng p) =>
-      metreArasi(kapsamMerkezi ?? merkez, p) <= kapsamMetre;
+  bool iceriyorMu(LatLng p) {
+    if (metreArasi(kapsamMerkezi ?? merkez, p) > kapsamMetre) return false;
+    final s = sinir;
+    return s == null || _cokgende(s, p) || _uzaklik(s, p) <= sinirPayiMetre;
+  }
+}
+
+/// Noktadan doğuya çizilen ışın çokgeni tek sayıda kesiyorsa içeridedir.
+bool _cokgende(List<LatLng> s, LatLng p) {
+  var icinde = false;
+  for (var i = 0, j = s.length - 1; i < s.length; j = i++) {
+    final a = s[i], b = s[j];
+    if ((a.latitude > p.latitude) != (b.latitude > p.latitude) &&
+        p.longitude <
+            (b.longitude - a.longitude) *
+                    (p.latitude - a.latitude) /
+                    (b.latitude - a.latitude) +
+                a.longitude) {
+      icinde = !icinde;
+    }
+  }
+  return icinde;
+}
+
+/// Noktanın çokgenin kenarlarına en kısa uzaklığı (metre).
+double _uzaklik(List<LatLng> s, LatLng p) {
+  const enlemMetre = 111000.0;
+  final boylamMetre = 111320.0 * math.cos(p.latitude * math.pi / 180);
+  double x(LatLng n) => (n.longitude - p.longitude) * boylamMetre;
+  double y(LatLng n) => (n.latitude - p.latitude) * enlemMetre;
+  var enAz = double.infinity;
+  for (var i = 0, j = s.length - 1; i < s.length; j = i++) {
+    final ax = x(s[j]), ay = y(s[j]);
+    final dx = x(s[i]) - ax, dy = y(s[i]) - ay;
+    final boy = dx * dx + dy * dy;
+    final t = boy == 0 ? 0.0 : (-(ax * dx + ay * dy) / boy).clamp(0.0, 1.0);
+    final ux = ax + t * dx, uy = ay + t * dy;
+    enAz = math.min(enAz, math.sqrt(ux * ux + uy * uy));
+  }
+  return enAz;
 }
 
 /// Verilen konumu kapsayan ilk şehir; hiçbiri kapsamıyorsa boş.

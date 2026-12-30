@@ -1,6 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../model/pilot_bolge.dart';
+import 'mersin_siniri.dart';
 import 'ornek_mekanlar.dart';
 
 /// Gaziantep: veri şimdilik kaleden Zeugma'ya, Bey Mahallesi'nden
@@ -56,7 +57,9 @@ const PilotBolge mersin = PilotBolge(
       'and Tarsus to Kızkalesi, Kanlıdivane, Uzuncaburç, Alahan and Anemurium.',
   merkez: LatLng(36.7955, 34.6200),
   kapsamMerkezi: LatLng(36.60, 33.92),
+  // Çember yalnız kaba elemedir; şehri il sınırı belirler.
   kapsamMetre: 145000,
+  sinir: mersinSiniri,
 );
 
 /// Verisi hazır olan şehirler, sırasıyla.
