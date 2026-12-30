@@ -133,6 +133,22 @@ const yemekKatalogu = <String, Yemek>{
     adEn: 'Cezerye',
     genelde: {Alerjen.kuruyemis},
   ),
+  'dondurma': Yemek(
+    id: 'dondurma',
+    ad: 'Dondurma',
+    adEn: 'Ice cream',
+    genelde: {Alerjen.sut},
+    // Külah, fıstıklı ve yumurtalı çeşitler.
+    olabilir: {Alerjen.gluten, Alerjen.kuruyemis, Alerjen.yumurta},
+  ),
+  // Kervan Humus: en sade çeşidi bile tereyağlı, pastırmalısı da var.
+  'tereyagli-humus': Yemek(
+    id: 'tereyagli-humus',
+    ad: 'Tereyağlı sıcak humus',
+    adEn: 'Hot hummus with butter',
+    genelde: {Alerjen.susam, Alerjen.sut},
+    olabilir: {Alerjen.et},
+  ),
   'kerebic': Yemek(
     id: 'kerebic',
     ad: 'Kerebiç',
@@ -159,9 +175,9 @@ const mekanYemekleri = <String, List<String>>{
   'metanet-lokantasi': ['beyran'],
   'katmerci-zekeriya-usta': ['katmer'],
   'vefa-bozacisi': ['boza'],
-  'dondurmaci-halil': ['cezerye', 'kerebic'],
+  'dondurmaci-halil': ['dondurma', 'cezerye', 'kerebic'],
   'memos-tantuni-mersin': ['tantuni'],
-  'kervan-humus-tarsus': ['humus'],
+  'kervan-humus-tarsus': ['tereyagli-humus'],
 };
 
 /// Menüsü sık değişen yerler: yemek yemek alerjen bilgisi verilemez.

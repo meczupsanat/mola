@@ -4,6 +4,8 @@
 
 /// Sabit metinler: Türkçe → Arapça.
 const Map<String, String> arapcaMetinler = {
+  'Kabartmalara dik ve tehlikeli bir kaya inişiyle ulaşılıyor. Tek başına gitme.':
+      'الوصول إلى النقوش يكون عبر نزول صخري شديد الانحدار وخطِر. لا تذهب وحدك.',
   'Görünüm': 'المظهر',
   'Bugün uğradığın yerlerin kartı': 'بطاقة الأماكن التي زرتها اليوم',
   'Gece tonları': 'ألوان الليل',
@@ -2139,10 +2141,6 @@ const Map<String, String> arapcaOzetler = {
       'منارة ساحلية تقع عند رأس أنامور، أقصى نقطة جنوبية في شبه جزيرة الأناضول.',
   'A surviving historic stone bridge spanning the Dragon River in Anamur.':
       'جسر حجري تاريخي لا يزال قائمًا فوق نهر دراغون في أكيني بأنامور.',
-  'One of Türkiye\'s deepest cave systems, located at 1,880 metres on the Taşeli Plateau north of Anamur.':
-      'أحد أعمق الكهوف في تركيا ويقع على ارتفاع 1880 مترًا في هضبة تاش إيلي شمال أنامور.',
-  'Türkiye\'s deepest known cave (EGMA Sinkhole), plunging 1,429 metres on the Taşeli Plateau.':
-      'أعمق كهف معروف في تركيا (هوة إيغما) ويصل عمقه إلى 1429 مترًا في هضبة تاش إيلي.',
   'A historic courtyard well in old Tarsus traditionally attributed to the Apostle St. Paul.':
       'بئر تاريخية في فناء منزل بطرسوس القديمة تُنسب تقليديًا إلى الرسول القديس بولس.',
   'A historic Silifke mosque dating back to the reign of Seljuk Sultan Alâeddin Keykubat I.':

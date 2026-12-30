@@ -1778,6 +1778,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'adamkayalar': MekanCevirisi(
     ozet: 'Dramatic Roman-period human figure reliefs carved into the sheer walls of Şeytan Deresi canyon.',
     hikaye: 'Near Hüseyinler village in Silifke, Adamkayalar features life-size high reliefs carved directly into a cliff wall overlooking the gorge, commemorating local figures from the Roman period.',
+    not: 'The reliefs are reached by a steep, dangerous scramble down the rock. Do not go alone.',
   ),
   'uzuncaburc-diocaesarea': MekanCevirisi(
     ozet: 'Ancient Diocaesarea, celebrated for its Temple of Zeus Olbios, theatre, colonnaded street and tall tower.',
@@ -1984,14 +1985,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'alakopru': MekanCevirisi(
     ozet: 'A surviving historic stone bridge spanning the Dragon River in Anamur.',
     hikaye: 'Built during the Karamanid era and still standing across the Dragon Stream near Akine in Anamur, Alaköprü is a landmark medieval masonry bridge.',
-  ),
-  'cukurpinar-magarasi': MekanCevirisi(
-    ozet: 'One of Türkiye\'s deepest cave systems, located at 1,880 metres on the Taşeli Plateau north of Anamur.',
-    hikaye: 'Discovered in 1990 on Çukurpınar Plateau about 46 km north of Anamur, this high-altitude karst cave ranks among Türkiye\'s longest and deepest known caves.',
-  ),
-  'peynirlikonu-magarasi': MekanCevirisi(
-    ozet: 'Türkiye\'s deepest known cave (EGMA Sinkhole), plunging 1,429 metres on the Taşeli Plateau.',
-    hikaye: 'Located within Sugözü in Anamur, Peynirlikönü (EGMA) Sinkhole reaches a depth of 1,429 metres through fractured limestone, making it the deepest cave documented in Türkiye.',
   ),
   'aziz-pavlus-su-kuyusu': MekanCevirisi(
     ozet: 'A historic courtyard well in old Tarsus traditionally attributed to the Apostle St. Paul.',

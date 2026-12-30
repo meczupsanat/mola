@@ -177,7 +177,14 @@ class Mekan {
     return c.endsWith('.') ? c.substring(0, c.length - 1) : c;
   }
 
-  String? get notYazisi => not == null ? null : (_en?.not ?? not);
+  /// Arapçası yazılmış notlar (güvenlik uyarıları gibi) Arapça, öbürleri
+  /// İngilizce gösterilir.
+  String? get notYazisi {
+    if (not == null) return null;
+    final ar = arapcaMi ? arapcaMetinler[not] : null;
+    return ar ?? _en?.not ?? not;
+  }
+
   String? get kapaliNedeniYazisi =>
       kapaliNedeni == null ? null : (_en?.kapaliNedeni ?? kapaliNedeni);
   String? get ucretYazisi {

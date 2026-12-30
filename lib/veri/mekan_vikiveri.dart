@@ -253,8 +253,6 @@ const Map<String, String> _elleKimlikler = {
   'anamur-muzesi': 'Q28220948',
   'anamur-deniz-feneri': 'Q85623158',
   'alakopru': 'Q24889917',
-  'cukurpinar-magarasi': 'Q65040292',
-  'peynirlikonu-magarasi': 'Q4529784',
   'aziz-pavlus-su-kuyusu': 'Q105944717',
   'alaeddin-camii-silifke': 'Q98091552',
   'afrodisias-tisan': 'Q4779720',

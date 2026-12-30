@@ -607,3 +607,6 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ✓ **Hatalı veri koruması:** `nusret-mayin-gemisi-kultur-parki` ve `akkale-erdemli` için hatalı Vikiveri eşleşmeleri dışlandı; Vikipedi'deki yazım/içerik hataları (Kleoptra, Donultaş, Uzuncaburç'taki Anazarba karıştırması vb.) düzeltilerek özgün özetler yazıldı.
 - ✓ **Geniş il çevrimdışı harita uyarlaması:** `lib/harita/cevrimdisi_harita.dart` içine `cevrimdisiGenelSiniri` eklendi; geniş illerde (Mersin, ileride Antalya) boş deniz/dağ karolarını 12. seviyede indirmek yerine genel çerçeve `8–11` (veya `8–10`) seviyesinde bırakılır, yer çevreleri hemen sonraki seviyeden devam eder (Mersin 932 → 475 karo ≤ 700; İstanbul `8..12` 374, Gaziantep `8..12` 502).
 
+### İnceleme düzeltmeleri (30 Aralık 2026, Müslüm'ün onayıyla)
+- ✓ **Alerjen:** Dondurmacı Halil'e dondurma (süt), Kervan Humus'a tereyağlı sıcak humus (susam, süt; bazen et) işlendi. Süt seçene ve vegana artık "uyar" denmiyor. Kural: bir yerin metninde geçen her yemek `yemekler.dart` içinde de olur.
+- ✓ **Tehlikeli yerler:** Peynirlikönü (1.429 m) ve Çukurpınar mağaraları haritadan çıkarıldı (Mersin 182 → 180 yer); yalnız donanımlı mağaracılar girebilir. Adamkayalar'a tehlikeli iniş uyarısı eklendi (TR/EN/AR).

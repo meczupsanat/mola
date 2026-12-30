@@ -67,6 +67,27 @@ void main() {
     );
   });
 
+  test('Mersin tatlıcısında dondurma, humusçuda tereyağı gizlenmez', () {
+    const sut = {Alerjen.sut};
+    // Asıl ürün dondurma: sütten kaçınana "uyar" denen yemekler arasında yok.
+    expect(
+      yemekleri('dondurmaci-halil').map((y) => y.id),
+      contains('dondurma'),
+    );
+    expect(
+      icermeyenYemekler('dondurmaci-halil', sut).map((y) => y.id),
+      isNot(contains('dondurma')),
+    );
+    // Humus tereyağlı servis ediliyor: süt seçene ve vegana önerilmez.
+    expect(mekanUyumu('kervan-humus-tarsus', sut), MekanUyumu.hepsiIcerir);
+    expect(alerjenIpucu('kervan-humus-tarsus', sut), isNull);
+    // Pastırmalısı da var: vejetaryene "uyar" değil "sor" denir.
+    expect(
+      mekanUyumu('kervan-humus-tarsus', const {Alerjen.et}),
+      MekanUyumu.sorulmali,
+    );
+  });
+
   test('hassasiyete uymayan mola noktası yerine bir başkası önerilir', () {
     final baklavaci = yer('elmacipazari-gulluoglu');
     final cigerci = yer('lokus-ciger');
