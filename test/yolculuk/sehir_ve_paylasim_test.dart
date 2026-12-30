@@ -52,6 +52,7 @@ void main() {
 
     // Şehrin nabzı: hızlı ipucu çipi metni doldurur, ardından anlık not bırak.
     await menudenSec(tester, 'menu-paylasimlar');
+    await dokun(tester, find.byKey(const ValueKey('nabiz-anlatim')));
     expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
     await dokun(tester, find.byKey(const ValueKey('not-ipucu-0')));
     expect(find.text('Sakin ve huzurlu'), findsOneWidget);

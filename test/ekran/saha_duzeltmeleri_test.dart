@@ -275,7 +275,7 @@ void main() {
       tur: HizmetTuru.sarj,
       alt: 'akulu',
       ad: 'Deneme Şarj',
-      konum: LatLng(37.0665, 37.3836),
+      konum: LatLng(41.0082, 28.9784),
     );
     final l = Listelerim();
     await tester.pumpWidget(

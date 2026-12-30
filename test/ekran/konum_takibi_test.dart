@@ -131,6 +131,7 @@ void main() {
   testWidgets('konum kapalıysa nedeni yazar, düğme ayarı açar', (tester) async {
     await ac(tester, sorunu: KonumSorunu.kapali);
     await tester.pump();
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
     expect(find.textContaining('konumu kapalı'), findsOneWidget);
     expect(find.text('Aç'), findsOneWidget);
     kaynak.sorunu = null;
@@ -143,12 +144,14 @@ void main() {
     // Konum sonradan gelince not kalkar.
     kaynak.git(otur);
     await tester.pump();
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
     expect(find.byKey(const ValueKey('konum-coz')), findsNothing);
   });
 
   testWidgets('izin yoksa İzin ver düğmesi çıkar', (tester) async {
     await ac(tester, sorunu: KonumSorunu.izinYok);
     await tester.pump();
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
     expect(find.textContaining('konum izni yok'), findsOneWidget);
     expect(find.text('İzin ver'), findsOneWidget);
   });

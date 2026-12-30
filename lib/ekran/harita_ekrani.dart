@@ -2283,6 +2283,29 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                         ),
                       ),
                     )
+                  else if (_uzaktan && _konum == null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: KuculenBilgi(
+                        key: const ValueKey('bolge-disi-bilgi'),
+                        metin: _konumYoksaMetin(),
+                        kisa: _konumKontrol.araniyor
+                            ? ceviri.konumAraniyor
+                            : ceviri.konumYok,
+                        eylem: !_konumKontrol.araniyor
+                            ? TextButton(
+                                key: const ValueKey('konum-coz'),
+                                onPressed: _konumSorununuGider,
+                                child: Text(switch (_konumKontrol.sorun) {
+                                  KonumSorunu.kapali => ceviri.ac2,
+                                  KonumSorunu.izinYok ||
+                                  KonumSorunu.kaliciIzinYok => ceviri.izinVer,
+                                  null => ceviri.tekrarDene,
+                                }),
+                              )
+                            : null,
+                      ),
+                    )
                   else if (bolgeBos)
                     Padding(
                       padding: EdgeInsets.only(top: 8),
@@ -2331,35 +2354,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             ),
                           ],
                         ),
-                      ),
-                    )
-                  else if (_uzaktan)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: KuculenBilgi(
-                        key: const ValueKey('bolge-disi-bilgi'),
-                        metin: _konum == null
-                            ? _konumYoksaMetin()
-                            : ceviri.m0YerlerineUzaktanBakiyorsunKonumDugmesi(
-                                _bolge.ad,
-                              ),
-                        kisa: _konum != null
-                            ? ceviri.uzaktanBakiyorsun
-                            : _konumKontrol.araniyor
-                            ? ceviri.konumAraniyor
-                            : ceviri.konumYok,
-                        eylem: _konum == null && !_konumKontrol.araniyor
-                            ? TextButton(
-                                key: const ValueKey('konum-coz'),
-                                onPressed: _konumSorununuGider,
-                                child: Text(switch (_konumKontrol.sorun) {
-                                  KonumSorunu.kapali => ceviri.ac2,
-                                  KonumSorunu.izinYok ||
-                                  KonumSorunu.kaliciIzinYok => ceviri.izinVer,
-                                  null => ceviri.tekrarDene,
-                                }),
-                              )
-                            : null,
                       ),
                     ),
                 ],

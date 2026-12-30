@@ -61,6 +61,11 @@ extension _HaritaPanelleri on _HaritaEkraniState {
             rotayiAl: () {
               if (mounted) _rotamiGoster();
             },
+            yereGit: (m) {
+              if (!mounted) return;
+              final metre = _konum == null ? -1.0 : metreArasi(_konum!, m.konum);
+              _pineDokunuldu(YakinMekan(m, metre));
+            },
           ),
         ),
       );
@@ -86,6 +91,11 @@ extension _HaritaPanelleri on _HaritaEkraniState {
           yalnizPaylasimlar: yalnizPaylasimlar,
           rotayiAl: () {
             if (mounted) _rotamiGoster();
+          },
+          yereGit: (m) {
+            if (!mounted) return;
+            final metre = _konum == null ? -1.0 : metreArasi(_konum!, m.konum);
+            _pineDokunuldu(YakinMekan(m, metre));
           },
         ),
       ),

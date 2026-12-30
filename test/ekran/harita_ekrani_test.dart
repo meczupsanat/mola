@@ -316,7 +316,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsNothing);
+    expect(find.text('Gaziantep'), findsOneWidget);
     // Ekrandaki alan şehrin merkezini kapsar; dıştaki yerler kaydırınca
     // görünür, merkeze 3 km'deki her yer ise hemen ekranda olmalı.
     final sehirdekiler = pilotMekanlar
@@ -339,14 +340,20 @@ void main() {
 
   testWidgets('konum alınamazsa da tüm noktalar görünür', (tester) async {
     await ac(tester, null);
+    expect(find.text('İstanbul'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bolge-disi-bilgi')), findsOneWidget);
     expect(find.textContaining('Konumun alınamadı'), findsOneWidget);
-    expect(pin('zeugma-mozaik-muzesi'), findsOneWidget);
+    expect(find.byType(MolaPini), findsWidgets);
   });
 
   testWidgets('Gitmek istemiyorum noktayı kaldırır; Geri getir geri koyar', (
     tester,
   ) async {
     await ac(tester, null);
+    await tester.tap(find.byKey(const ValueKey('bolge-sec')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
+    await tester.pumpAndSettle();
     await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.byKey(const ValueKey('panel-daha')));
     await tester.pumpAndSettle();
@@ -374,6 +381,10 @@ void main() {
     tester,
   ) async {
     await ac(tester, null);
+    await tester.tap(find.byKey(const ValueKey('bolge-sec')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
+    await tester.pumpAndSettle();
     await yereDokun(tester, 'gaziantep-kalesi');
     await tester.tap(find.byKey(const ValueKey('panel-daha')));
     await tester.pumpAndSettle();
@@ -418,6 +429,11 @@ void main() {
 
   testWidgets('İstanbul seçilince Gaziantep yerleri gizlenir', (tester) async {
     await ac(tester, null);
+    expect(hapYazisi('İstanbul'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('bolge-sec')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('bolge-gaziantep')));
+    await tester.pumpAndSettle();
     expect(hapYazisi('Gaziantep'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('bolge-sec')));
     await tester.pumpAndSettle();

@@ -429,6 +429,7 @@ class MekanPaneli extends StatelessWidget {
                         MekanDetayBolumleri(
                           mekan: mekan,
                           listelerim: listelerim,
+                          metre: m,
                           testNotlari: testNotlari,
                         ),
                       ],

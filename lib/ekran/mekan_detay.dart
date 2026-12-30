@@ -17,6 +17,7 @@ import 'gezgin_notu.dart';
 import '../veri/yer_sarkilari.dart';
 import 'eski_foto.dart';
 import 'bugun_buradaydilar.dart';
+import 'anlik_notlar.dart';
 import 'degerlendirme.dart';
 import '../veri/eski_fotograflar.dart';
 import '../veri/gezgin_notlari.dart';
@@ -232,11 +233,13 @@ class MekanDetayBolumleri extends StatelessWidget {
     super.key,
     required this.mekan,
     required this.listelerim,
+    this.metre,
     this.testNotlari,
   });
 
   final Mekan mekan;
   final Listelerim listelerim;
+  final double? metre;
   final TestNotlari? testNotlari;
 
   @override
@@ -251,6 +254,14 @@ class MekanDetayBolumleri extends StatelessWidget {
         ],
         ZiyaretBilgisi(mekan: mekan),
         BugunBuradaydilar(mekanId: mekan.id),
+        if (uygulamaSunucusu case final sunucu?)
+          YerAnlikNotlari(
+            mekan: mekan,
+            sunucu: sunucu,
+            yakinda:
+                (metre != null && metre! >= 0 && metre! <= 150) ||
+                listelerim.ugradiMi(mekan.id),
+          ),
         ZiyaretciDegerlendirmesi(
           mekan: mekan,
           ugrandi: listelerim.ugrananlar.contains(mekan.id),

@@ -80,27 +80,30 @@ void main() {
     await tester.pump(const Duration(seconds: 11));
     expect(find.byKey(const ValueKey('balon-7')), findsNothing);
 
-    // Küreye dokununca Şehrin nabzı açılır, not orada da durur.
+    // Küreye dokununca Şehrin nabzı Tümü akışıyla açılır, not orada da durur.
     await haberlerKapansin(tester);
     await dokun(tester, find.byKey(const ValueKey('sehrin-nabzi')));
-    expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
+    expect(find.byKey(const ValueKey('nabiz-tumu-akisi')), findsOneWidget);
     expect(find.text('Avluda bugün kuyruk yok, hemen giriliyor.'), findsOne);
 
-    // Yedi sekme kaydırmadan telefon ekranına sığar (Müslüm).
+    // Yedi sekme kaydırmadan telefon ekranına sığar.
     final ekran = tester.view.physicalSize / tester.view.devicePixelRatio;
     for (final s in [
-      'nabiz-simdi',
+      'nabiz-tumu',
+      'nabiz-anlatim',
       'nabiz-rotalar',
       'nabiz-yuruyusler',
-      'nabiz-anlatimlar',
       'nabiz-fotograflar',
-      'nabiz-sarki',
+      'nabiz-ses',
       'nabiz-oneri',
     ]) {
       final r = tester.getRect(find.byKey(ValueKey(s)));
       expect(r.left, greaterThanOrEqualTo(0), reason: s);
       expect(r.right, lessThanOrEqualTo(ekran.width + 0.01), reason: s);
     }
+    // Anlatım sekmesi: anlık notlar ve alt sekmeler.
+    await dokun(tester, find.byKey(const ValueKey('nabiz-anlatim')));
+    expect(find.byKey(const ValueKey('anlik-notlar')), findsOneWidget);
     // Fotoğraflar sekmesi: şehirdeki onaylı fotoğraflar, teşekkürle oylanır.
     await dokun(tester, find.byKey(const ValueKey('nabiz-fotograflar')));
     expect(
@@ -108,7 +111,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Gaziantep Kalesi'), findsWidgets);
-    await dokun(tester, find.byKey(const ValueKey('nabiz-simdi')));
+    await dokun(tester, find.byKey(const ValueKey('nabiz-tumu')));
 
     // Pencere yer penceresi gibi alttan açılır; başlıktan yukarı çekilince
     // büyür, kapatınca harita geri gelir.

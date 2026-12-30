@@ -17,14 +17,20 @@ extension _HaritaCevresi on _HaritaEkraniState {
       return ceviri.konumunAraniyorSimdilik0YerleriGosteriliyor(yer);
     }
     return switch (_konumKontrol.sorun) {
-      KonumSorunu.kapali => dil(
-        'Telefonunun konumu kapalı; $yer yerleri gösteriliyor.',
-        "Your phone's location is off; showing $yer places.",
-      ),
-      KonumSorunu.izinYok || KonumSorunu.kaliciIzinYok => dil(
-        "MOLA'nın konum izni yok; $yer yerleri gösteriliyor.",
-        'MOLA has no location permission; showing $yer places.',
-      ),
+      KonumSorunu.kapali =>
+        arapcaMi
+            ? 'الموقع في هاتفك مغلق؛ تُعرض أماكن $yer.'
+            : dil(
+                'Telefonunun konumu kapalı; $yer yerleri gösteriliyor.',
+                "Your phone's location is off; showing $yer places.",
+              ),
+      KonumSorunu.izinYok || KonumSorunu.kaliciIzinYok =>
+        arapcaMi
+            ? 'لا يملك مولا إذن الموقع؛ تُعرض أماكن $yer.'
+            : dil(
+                "MOLA'nın konum izni yok; $yer yerleri gösteriliyor.",
+                'MOLA has no location permission; showing $yer places.',
+              ),
       null => ceviri.konumunAlinamadi0YerleriGosteriliyor(yer),
     };
   }

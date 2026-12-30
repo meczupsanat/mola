@@ -28,6 +28,7 @@ import '../servis/mesafe.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
 import 'anlik_notlar.dart';
+import 'nabiz_tumu.dart';
 import 'birlikte_yuruyus.dart';
 import 'oneri_kutusu.dart';
 import 'panel.dart';
@@ -110,9 +111,13 @@ class SehirEkrani extends StatelessWidget {
     this.konum,
     this.yalnizPaylasimlar = false,
     this.kaydirma,
+    this.yereGit,
   });
 
   final PilotBolge sehir;
+
+  /// Anlık nottan "Yere git" seçildiğinde ilgili yerin panelini açar.
+  final ValueChanged<Mekan>? yereGit;
 
   /// Şehrin nabzı alttan açılan panelde açılınca panelin kaydırıcısı;
   /// başlık bununla sürüklenir, panel aşağı yukarı kayar.
@@ -263,15 +268,21 @@ class SehirEkrani extends StatelessWidget {
     ),
   );
 
-  /// Şehrin nabzı: gezginlerin şehirdeki her şeyi sekmelerde.
+  /// Şehrin nabzı: birleşik sosyal akış ve konu sekmeleri.
   Widget _nabiz(BuildContext context, Sunucu sv) {
+    final yerAc = yereGit == null
+        ? null
+        : (Mekan m) {
+            Navigator.of(context).pop();
+            yereGit!(m);
+          };
     return DefaultTabController(
       length: 7,
       child: Builder(
         builder: (tctx) => _nabizCercevesi(
           context,
           baslik: Text(ceviri.sehrinNabzi0(sehir.ad)),
-          // Yedi sekme kaydırmadan tek bakışta görünür (Müslüm).
+          // Yedi sekme kaydırmadan tek bakışta görünür.
           sekmeler: TabBar(
             key: const ValueKey('nabiz-sekmeleri'),
             isScrollable: false,
@@ -284,50 +295,48 @@ class SehirEkrani extends StatelessWidget {
             labelColor: MolaRenk.altin,
             indicatorColor: MolaRenk.altin,
             unselectedLabelColor: MolaRenk.metinIkincil,
-            // İkonlar renkli, her biri kendi renginde ve kabarık düğme
-            // üstünde (Müslüm: "ikonlar renkli ve buton şeklinde").
             tabs: [
               _nabizSekmesi(
-                const ValueKey('nabiz-simdi'),
-                Icons.bolt,
+                const ValueKey('nabiz-tumu'),
+                Icons.auto_awesome,
                 MolaRenk.altinParlak,
-                ceviri.simdi2,
+                arapcaMi ? 'الكل' : dil('Tümü', 'All'),
+              ),
+              _nabizSekmesi(
+                const ValueKey('nabiz-anlatim'),
+                Icons.edit_note,
+                MolaRenk.altin,
+                arapcaMi ? 'حكايات' : dil('Anlatım', 'Stories'),
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-rotalar'),
                 Icons.route,
                 MolaRenk.altin,
-                ceviri.rota,
+                arapcaMi ? 'مسارات' : dil('Rota', 'Routes'),
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-yuruyusler'),
                 Icons.groups_outlined,
                 MolaRenk.zumrut,
-                ceviri.yuruyus3,
-              ),
-              _nabizSekmesi(
-                const ValueKey('nabiz-anlatimlar'),
-                Icons.record_voice_over_outlined,
-                MolaRenk.erguvan,
-                ceviri.anlatim,
+                arapcaMi ? 'مشي' : dil('Yürüyüş', 'Walks'),
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-fotograflar'),
                 Icons.photo_library_outlined,
                 MolaRenk.gok,
-                ceviri.fotograf,
+                arapcaMi ? 'صور' : dil('Foto', 'Photos'),
               ),
               _nabizSekmesi(
-                const ValueKey('nabiz-sarki'),
-                Icons.music_note_outlined,
-                MolaRenk.nar,
-                ceviri.sarki,
+                const ValueKey('nabiz-ses'),
+                Icons.mic_none_outlined,
+                MolaRenk.erguvan,
+                arapcaMi ? 'صوت' : dil('Ses', 'Audio'),
               ),
               _nabizSekmesi(
                 const ValueKey('nabiz-oneri'),
                 Icons.lightbulb_outline,
                 MolaRenk.altinIsik,
-                ceviri.oneri,
+                arapcaMi ? 'أفكار' : dil('Öneri', 'Ideas'),
               ),
             ],
           ),
@@ -335,11 +344,28 @@ class SehirEkrani extends StatelessWidget {
             children: [
               _sekme(
                 context,
-                AnlikNotlar(
+                NabizTumuAkisi(
+                  sehir: sehir,
+                  sunucu: sv,
+                  mekanlar: mekanlar,
+                  listelerim: listelerim,
+                  konum: konum,
+                  yereGit: yerAc,
+                  rotaAl: (rota, duraklar) {
+                    paylasilanRotaTakibi.al(rota);
+                    _al(context, rota.ad, duraklar);
+                  },
+                  sekmeAc: (i) => DefaultTabController.of(tctx).animateTo(i),
+                ),
+              ),
+              _sekme(
+                context,
+                _AnlatimSekmesi(
                   sehir: sehir,
                   sunucu: sv,
                   mekanlar: mekanlar,
                   konum: konum,
+                  yereGit: yerAc,
                 ),
               ),
               _sekme(
@@ -354,9 +380,9 @@ class SehirEkrani extends StatelessWidget {
                     _al(context, rota.ad, duraklar);
                   },
                   birlikteYuru: (rota, duraklar) async {
-                    // Yürüyüş açma paneli Yürüyüşler sekmesinde; sekme
+                    // Yürüyüş açma paneli Yürüyüş sekmesinde (indeks 3); sekme
                     // kurulunca açılır.
-                    DefaultTabController.of(tctx).animateTo(2);
+                    DefaultTabController.of(tctx).animateTo(3);
                     for (var i = 0; i < 60 && !_acici.hazir; i++) {
                       await WidgetsBinding.instance.endOfFrame;
                     }
@@ -382,10 +408,6 @@ class SehirEkrani extends StatelessWidget {
               ),
               _sekme(
                 context,
-                YerelAnlatimlar(sehir: sehir, sunucu: sv, konum: konum),
-              ),
-              _sekme(
-                context,
                 SehirFotograflari(
                   sunucu: sv,
                   mekanlar: mekanlar,
@@ -393,7 +415,7 @@ class SehirEkrani extends StatelessWidget {
                   konum: konum,
                 ),
               ),
-              _sekme(context, SehirSarkisiBolumu(sehir: sehir, sunucu: sv)),
+              _sekme(context, _SesSekmesi(sehir: sehir, sunucu: sv)),
               _sekme(
                 context,
                 Column(
@@ -1851,3 +1873,125 @@ class _SehirDefteriEkraniState extends State<SehirDefteriEkrani> {
     );
   }
 }
+
+/// Anlatım sekmesi: anlık notlar ile yazılı kaynağı olmayan yerel yerleri
+/// tek sekmede iki sade seçenekle birleştirir.
+class _AnlatimSekmesi extends StatefulWidget {
+  const _AnlatimSekmesi({
+    required this.sehir,
+    required this.sunucu,
+    required this.mekanlar,
+    this.konum,
+    this.yereGit,
+  });
+
+  final PilotBolge sehir;
+  final Sunucu sunucu;
+  final List<Mekan> mekanlar;
+  final LatLng? konum;
+  final ValueChanged<Mekan>? yereGit;
+
+  @override
+  State<_AnlatimSekmesi> createState() => _AnlatimSekmesiState();
+}
+
+class _AnlatimSekmesiState extends State<_AnlatimSekmesi> {
+  bool _yerelGoster = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            ChoiceChip(
+              key: const ValueKey('anlatim-alt-anlik'),
+              visualDensity: VisualDensity.compact,
+              label: Text(
+                arapcaMi ? 'لحظية' : dil('Anlık', 'Live'),
+                style: const TextStyle(fontSize: 12.5),
+              ),
+              selected: !_yerelGoster,
+              onSelected: (_) => setState(() => _yerelGoster = false),
+            ),
+            ChoiceChip(
+              key: const ValueKey('anlatim-alt-yerel'),
+              visualDensity: VisualDensity.compact,
+              label: Text(
+                arapcaMi ? 'أماكن محلية' : dil('Yerel yerler', 'Local spots'),
+                style: const TextStyle(fontSize: 12.5),
+              ),
+              selected: _yerelGoster,
+              onSelected: (_) => setState(() => _yerelGoster = true),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (!_yerelGoster)
+          AnlikNotlar(
+            sehir: widget.sehir,
+            sunucu: widget.sunucu,
+            mekanlar: widget.mekanlar,
+            konum: widget.konum,
+            yereGit: widget.yereGit,
+          )
+        else
+          YerelAnlatimlar(
+            sehir: widget.sehir,
+            sunucu: widget.sunucu,
+            konum: widget.konum,
+          ),
+      ],
+    );
+  }
+}
+
+/// Ses sekmesi: şehrin şarkısı oylaması ve yer sayfalarındaki sesli
+/// anlatım kaydına kısa yönlendirme.
+class _SesSekmesi extends StatelessWidget {
+  const _SesSekmesi({required this.sehir, required this.sunucu});
+
+  final PilotBolge sehir;
+  final Sunucu sunucu;
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SehirSarkisiBolumu(sehir: sehir, sunucu: sunucu),
+        const SizedBox(height: 12),
+        CamKutu(
+          dolgu: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.mic_none_outlined,
+                size: 20,
+                color: MolaRenk.erguvan,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  arapcaMi
+                      ? 'يمكنك أيضًا تسجيل حكاية صوتية لمدة دقيقتين من صفحة أي مكان على الخريطة.'
+                      : dil(
+                          'Haritadan herhangi bir yerin sayfasını açarak kendi sesinle 2 dakikalık bir anlatım da bırakabilirsin.',
+                          'You can also open any place on the map and record a 2-minute story in your own voice.',
+                        ),
+                  style: yazi.bodySmall?.copyWith(color: MolaRenk.metinIkincil),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+

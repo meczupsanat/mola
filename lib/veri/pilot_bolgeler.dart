@@ -59,4 +59,4 @@ const PilotBolge mersin = PilotBolge(
 );
 
 /// Verisi hazır olan şehirler, sırasıyla.
-const List<PilotBolge> pilotBolgeler = [gaziantep, istanbul, mersin];
+const List<PilotBolge> pilotBolgeler = [istanbul, gaziantep, mersin];

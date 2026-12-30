@@ -85,7 +85,7 @@ void main() {
     expect(find.byKey(const ValueKey('sehir-sayfasi')), findsOneWidget);
     expect(find.text('Gaziantep'), findsWidgets);
     final toplam = pilotMekanlar
-        .where((m) => pilotBolgeler.first.iceriyorMu(m.konum))
+        .where((m) => gaziantep.iceriyorMu(m.konum))
         .length;
     expect(find.text('1/$toplam'), findsOneWidget);
     expect(find.byKey(const ValueKey('hazir-rota-$hanlar')), findsOneWidget);
