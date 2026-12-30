@@ -37,6 +37,7 @@ void main() {
     expect(icermeyenYemekler('imam-cagdas', fistik).map((y) => y.id), [
       'alinazik',
       'patlican-kebabi',
+      'lahmacun',
     ]);
     expect(mekanUyumu('imam-cagdas', const {}), MekanUyumu.bilinmiyor);
     expect(mekanUyumu('havara-gogus-mutfagi', fistik), MekanUyumu.bilinmiyor);

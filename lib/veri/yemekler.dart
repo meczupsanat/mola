@@ -161,7 +161,7 @@ const yemekKatalogu = <String, Yemek>{
 const mekanYemekleri = <String, List<String>>{
   'tahmis-kahvesi': ['turk-kahvesi'],
   'kurukahveci-mehmet-efendi': ['turk-kahvesi'],
-  'imam-cagdas': ['alinazik', 'patlican-kebabi', 'baklava'],
+  'imam-cagdas': ['alinazik', 'patlican-kebabi', 'lahmacun', 'baklava'],
   'firik-by-acioglu': ['bey-kebabi', 'humus'],
   'elmacipazari-gulluoglu': ['baklava'],
   'kebapci-halil-usta': ['kusleme', 'simit-kebabi'],
@@ -182,6 +182,7 @@ const mekanYemekleri = <String, List<String>>{
   'boztoprak-baklava': ['baklava'],
   'zeki-inal-baklava': ['baklava'],
   'kasap-selcuk-usta': ['kulbasti', 'kiyma-kebabi'],
+  'kosk-kebap': ['kiyma-kebabi', 'simit-kebabi'],
 };
 
 /// Menüsü sık değişen yerler: yemek yemek alerjen bilgisi verilemez.

@@ -57,7 +57,6 @@ const Map<String, String> _elleKimlikler = {
   'mevlevihane-vakif-muzesi': 'Q116739391',
   'hasan-suzer-etnografya-muzesi': 'Q6012177',
   'alauddevle-camii': 'Q117384985',
-  'omeriye-camii': 'Q20896012',
   'sirvani-camii': 'Q8082547',
   'bayazhan-kent-muzesi': 'Q6005866',
   'ataturk-ani-muzesi': 'Q131744262',
