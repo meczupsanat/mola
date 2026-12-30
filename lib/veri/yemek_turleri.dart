@@ -38,7 +38,10 @@ const Map<String, (String, String)> yemekTurleri = {
   'vefa-bozacisi': ('Bozacı', 'Boza shop'),
   'kervan-humus-tarsus': ('Humusçu', 'Hummus house'),
   'dondurmaci-halil': ('Dondurmacı ve cezeryeci', 'Ice cream and cezerye shop'),
-  'gulnar-oteli-gastronomi-konagi': ('Belediye gastronomi konağı', 'Municipal gastronomy house'),
+  'gulnar-oteli-gastronomi-konagi': (
+    'Belediye gastronomi konağı',
+    'Municipal gastronomy house',
+  ),
   'memos-tantuni-mersin': ('Tantunici', 'Tantuni house'),
 };
 

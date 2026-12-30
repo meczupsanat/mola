@@ -622,3 +622,8 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ✓ **Şarj noktaları:** Şimdiki hali kalıyor (Müslüm, 30 Aralık 2026).
 - ✓ **Gizlilik metni:** Uygulamanın yaptığına göre düzeltildi (Mapbox'a giden konum, saklama süreleri, hesap numarası olmadan silme); web sayfası uygulamayla aynı metni taşıyor. Adres aramasında konum 1 km'ye yuvarlanıyor. Süresi dolan notlar, uğrama kayıtları ve yol tarifi sayaçları sunucuda her gün siliniyor (`gunluk_temizlik`).
 - ○ Yurt dışına aktarımın hukuki dayanağı ve uzun süre kullanılmayan misafir hesapların silinmesi: hukukçu ve Müslüm'ün kararı.
+
+### Veri turu (30 Aralık 15.45, yalnız İstanbul)
+- ✓ Deniz Müzesi giriş ücreti (turkishmuseums.com: yetişkin 60 TL, öğrenci 30 TL).
+- ○ Tekfur Sarayı Müzesi: İBB sayfasında yabancıya 50 TL ve 300 TL diye iki ayrı ücret yazıyor, tarih yok; eklenmedi.
+- ○ İstanbul'da ücreti bilinmeyen 43 müze daha var (Galatasaray, Doğançay, Gazhane, Kandilli, Adalar Müzesi gibi); her turda birkaçına bakılıyor.

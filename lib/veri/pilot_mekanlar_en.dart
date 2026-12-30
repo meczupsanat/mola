@@ -1451,64 +1451,43 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     not: 'Visiting hours are unverified.',
   ),
   'dondurmaci-halil': MekanCevirisi(
-    ozet:
-        'A long-standing Mersin shop on Silifke Street making cezerye, kerebiç and ice cream since 1960.',
-    hikaye:
-        'Halil Kürek began selling lemonade, ice cream and cezerye on the streets of Mersin and opened his permanent shop on Silifke Street in 1960. Remembered in the city\'s memory for his cezerye, kerebiç and ice cream, Halil Usta is also recalled for his support to soldiers boarding landing craft during the Cyprus operation. The shop continues the same tradition today in Kiremithane.',
+    ozet: 'A long-standing Mersin shop on Silifke Street making cezerye, kerebiç and ice cream since 1960.',
+    hikaye: 'Halil Kürek began selling lemonade, ice cream and cezerye on the streets of Mersin and opened his permanent shop on Silifke Street in 1960. Remembered in the city\'s memory for his cezerye, kerebiç and ice cream, Halil Usta is also recalled for his support to soldiers boarding landing craft during the Cyprus operation. The shop continues the same tradition today in Kiremithane.',
   ),
   'gulnar-oteli-gastronomi-konagi': MekanCevirisi(
-    ozet:
-        'A Michelin Bib Gourmand regional culinary house run by Mersin Metropolitan Municipality in a restored stone mansion.',
-    hikaye:
-        'Restored by Mersin Metropolitan Municipality and operated by Denizkızı Turizm A.Ş., the historic Gülnar Hotel serves traditional Mersin and Hatay cuisine. Alongside its dining rooms, the stone-walled, high-ceilinged building houses exhibitions, workshops and a local seed bank. In December 2026 it received a Bib Gourmand distinction from the Michelin Guide for quality cooking at reasonable prices.',
+    ozet: 'A Michelin Bib Gourmand regional culinary house run by Mersin Metropolitan Municipality in a restored stone mansion.',
+    hikaye: 'Restored by Mersin Metropolitan Municipality and operated by Denizkızı Turizm A.Ş., the historic Gülnar Hotel serves traditional Mersin and Hatay cuisine. Alongside its dining rooms, the stone-walled, high-ceilinged building houses exhibitions, workshops and a local seed bank. In December 2026 it received a Bib Gourmand distinction from the Michelin Guide for quality cooking at reasonable prices.',
   ),
   'denizden-restoran-mersin': MekanCevirisi(
-    ozet:
-        'A municipal social-facility restaurant on the Yenişehir seafront run by Mersin Metropolitan Municipality.',
-    hikaye:
-        'A municipal social facility operated by Denizkızı Turizm A.Ş. on the seafront along Adnan Menderes Boulevard. With its affordable and inspected menu, it offers a public stop for dining and rest along the coastal walk.',
+    ozet: 'A municipal social-facility restaurant on the Yenişehir seafront run by Mersin Metropolitan Municipality.',
+    hikaye: 'A municipal social facility operated by Denizkızı Turizm A.Ş. on the seafront along Adnan Menderes Boulevard. With its affordable and inspected menu, it offers a public stop for dining and rest along the coastal walk.',
   ),
   'yoreden-kafe-mersin': MekanCevirisi(
-    ozet:
-        'A municipal social-facility café along the Kültür Parkı seafront operated by Mersin Metropolitan Municipality.',
-    hikaye:
-        'A municipal café operated by Denizkızı Turizm A.Ş. along the waterfront of Kültür Parkı in Yenişehir. A public stop to rest and enjoy local products along the coastal promenade.',
+    ozet: 'A municipal social-facility café along the Kültür Parkı seafront operated by Mersin Metropolitan Municipality.',
+    hikaye: 'A municipal café operated by Denizkızı Turizm A.Ş. along the waterfront of Kültür Parkı in Yenişehir. A public stop to rest and enjoy local products along the coastal promenade.',
   ),
   'memos-tantuni-mersin': MekanCevirisi(
-    ozet:
-        'The central Akdeniz shop of a long-standing Mersin tantuni house founded in 1964 on Büyük Hamam Street.',
-    hikaye:
-        'Hasan Tahsin Yelkenaç started out in 1964 in a small shop on Mersin\'s historic Büyük Hamam Street. When his sons Cengiz and Mehmet Can joined him in 1979, the shop became known by customers\' nickname for Mehmet Can, "Memoş". Although the brand later expanded to other cities, MOLA lists only the long-standing central shop on Silifke Street in Mersin.',
+    ozet: 'The central Akdeniz shop of a long-standing Mersin tantuni house founded in 1964 on Büyük Hamam Street.',
+    hikaye: 'Hasan Tahsin Yelkenaç started out in 1964 in a small shop on Mersin\'s historic Büyük Hamam Street. When his sons Cengiz and Mehmet Can joined him in 1979, the shop became known by customers\' nickname for Mehmet Can, "Memoş". Although the brand later expanded to other cities, MOLA lists only the long-standing central shop on Silifke Street in Mersin.',
   ),
   'mersin-gari': MekanCevirisi(
-    ozet:
-        'The 1886 terminus of the Adana–Mersin railway; the current station building dates from 1955.',
-    hikaye:
-        'The first station building at the terminus of the Adana–Mersin railway was built by the Mersin–Tarsus–Adana Railway Company (MTA) and opened on 2 August 1886. The line passed to the Baghdad Railway Company in 1906 and was bought by the Turkish State Railways (TCDD) on 27 April 1933. The modern station building standing today was built by TCDD and opened in 1955.',
-    not:
-        'Train services are temporarily suspended due to high-speed rail works; the historic station building can be seen from outside.',
+    ozet: 'The 1886 terminus of the Adana–Mersin railway; the current station building dates from 1955.',
+    hikaye: 'The first station building at the terminus of the Adana–Mersin railway was built by the Mersin–Tarsus–Adana Railway Company (MTA) and opened on 2 August 1886. The line passed to the Baghdad Railway Company in 1906 and was bought by the Turkish State Railways (TCDD) on 27 April 1933. The modern station building standing today was built by TCDD and opened in 1955.',
+    not: 'Train services are temporarily suspended due to high-speed rail works; the historic station building can be seen from outside.',
   ),
   'mersin-yogurt-pazari': MekanCevirisi(
-    ozet:
-        'Established in 1829–1830, Mersin\'s oldest known square and first trading ground.',
-    hikaye:
-        'According to local historical research, Yoğurt Pazarı was created in 1829–1830 when Tarsus regiment commander Derviş Mehmet Ağa cleared the scrubland and levelled the ground, making it Mersin\'s oldest known square and earliest marketplace. Its eastern side bordered the Bezmialem Valide Sultan foundation land where the Old Mosque stands. Today it remains part of the historic bazaar fabric.',
+    ozet: 'Established in 1829–1830, Mersin\'s oldest known square and first trading ground.',
+    hikaye: 'According to local historical research, Yoğurt Pazarı was created in 1829–1830 when Tarsus regiment commander Derviş Mehmet Ağa cleared the scrubland and levelled the ground, making it Mersin\'s oldest known square and earliest marketplace. Its eastern side bordered the Bezmialem Valide Sultan foundation land where the Old Mosque stands. Today it remains part of the historic bazaar fabric.',
   ),
   'mersin-tas-bina': MekanCevirisi(
-    ozet:
-        'An early-20th-century former Metropolitan Municipality building being converted into the City Museum.',
-    hikaye:
-        'Standing on Atatürk Street, the historic Stone Building (Taş Bina) has been one of Mersin\'s landmarks since the early 1900s and served for many years as the Metropolitan Municipality headquarters. Mersin Metropolitan Municipality launched its restoration to preserve the original stonework and turn the building into exhibition halls and the Mersin City Museum.',
-    kapaliNedeni:
-        'Being restored by Mersin Metropolitan Municipality to become the City Museum; an official opening has not yet been confirmed (30 December 2026).',
+    ozet: 'An early-20th-century former Metropolitan Municipality building being converted into the City Museum.',
+    hikaye: 'Standing on Atatürk Street, the historic Stone Building (Taş Bina) has been one of Mersin\'s landmarks since the early 1900s and served for many years as the Metropolitan Municipality headquarters. Mersin Metropolitan Municipality launched its restoration to preserve the original stonework and turn the building into exhibition halls and the Mersin City Museum.',
+    kapaliNedeni: 'Being restored by Mersin Metropolitan Municipality to become the City Museum; an official opening has not yet been confirmed (30 December 2026).',
   ),
   'karamancilar-konagi': MekanCevirisi(
-    ozet:
-        'A 19th-century mansion on Uray Street being restored as the Mersin Culinary Culture House.',
-    hikaye:
-        'Located on Uray Street in the historic core of old Mersin, Karamancılar Mansion is a 19th-century example of civil architecture covering around 2,300 square metres. Expropriated in 2017, the two-block mansion is being restored by Mersin Metropolitan Municipality as the Mersin Culinary Culture House, planned to host Kuvayi Milliye and culinary exhibitions as well as workshops.',
-    kapaliNedeni:
-        'Being restored by Mersin Metropolitan Municipality as the Mersin Culinary Culture House; an official opening has not yet been confirmed (30 December 2026).',
+    ozet: 'A 19th-century mansion on Uray Street being restored as the Mersin Culinary Culture House.',
+    hikaye: 'Located on Uray Street in the historic core of old Mersin, Karamancılar Mansion is a 19th-century example of civil architecture covering around 2,300 square metres. Expropriated in 2017, the two-block mansion is being restored by Mersin Metropolitan Municipality as the Mersin Culinary Culture House, planned to host Kuvayi Milliye and culinary exhibitions as well as workshops.',
+    kapaliNedeni: 'Being restored by Mersin Metropolitan Municipality as the Mersin Culinary Culture House; an official opening has not yet been confirmed (30 December 2026).',
   ),
   'refah-sehitleri-aniti': MekanCevirisi(
     ozet: 'A monument in Atatürk Park honouring the sailors and aviators lost in the 1941 Refah tragedy.',
@@ -1731,7 +1710,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Dating to the Hellenistic era, Sarayın Tower belongs to the fortified watchtower network characteristic of ancient Rough Cilicia.',
   ),
   'kabacam-oren-yeri': MekanCevirisi(
-    ozet: 'A late Roman settlement ruin in the Erdemli hills north of Yemişkumu.',
+    ozet:
+        'A late Roman settlement ruin in the Erdemli hills north of Yemişkumu.',
     hikaye: 'Also called Kabaşam, the site lies inland north of the coastal D.400 highway near Yemişkumu and preserves remains of a late Roman rural settlement.',
   ),
   'tapureli-antik-kenti': MekanCevirisi(
@@ -1819,7 +1799,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Standing in the middle of modern Silifke (ancient Seleucia ad Calycadnum), this peripteral Roman temple preserves its podium and towering Corinthian columns.',
   ),
   'tekir-ambari': MekanCevirisi(
-    ozet: 'A colossal rock-cut Byzantine cistern at the foot of Silifke Castle.',
+    ozet:
+        'A colossal rock-cut Byzantine cistern at the foot of Silifke Castle.',
     hikaye: 'Also called Tekfur Ambarı, this monumental cistern carved into the rock below Silifke Castle measures 46 m long, 23 m wide and 14 m deep, reinforced with neatly dressed masonry walls.',
   ),
   'cambazli-kilisesi': MekanCevirisi(
@@ -1835,7 +1816,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Situated beside Demircili village in Silifke, ancient Imbriogon is celebrated for its remarkably intact two-storey Roman mausoleums standing amid the rural landscape.',
   ),
   'isikkale': MekanCevirisi(
-    ozet: 'A Roman-to-Byzantine rural ancient settlement in Karadedeli, Silifke.',
+    ozet:
+        'A Roman-to-Byzantine rural ancient settlement in Karadedeli, Silifke.',
     hikaye: 'Located near Karadedeli village in Rough Cilicia, Işıkkale preserves continuous occupation remains including houses, cisterns, workshops and a church from the Roman and Byzantine eras.',
   ),
   'karakabakli': MekanCevirisi(
@@ -1871,7 +1853,8 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     hikaye: 'Part of the coastal defensive system of Rough Cilicia, Akkum Tower survives from the Hellenistic era with carefully fitted masonry blocks.',
   ),
   'boyan-kulesi': MekanCevirisi(
-    ozet: 'A surviving Hellenistic watchtower in the Narlıkuyu area of Silifke.',
+    ozet:
+        'A surviving Hellenistic watchtower in the Narlıkuyu area of Silifke.',
     hikaye: 'Dating to the Hellenistic period, Boyan Tower formed part of the network of watchtowers guarding the approaches between the Narlıkuyu shore and the Olbian hills.',
   ),
   'korasion': MekanCevirisi(

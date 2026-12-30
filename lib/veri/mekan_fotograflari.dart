@@ -9,13 +9,15 @@ import '../model/mekan_fotografi.dart';
 
 const Map<String, MekanFotografi> gomuluFotograflar = {
   'adamkayalar': MekanFotografi(
-    adres: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Adamkayalar1.jpg',
+    adres:
+        'https://upload.wikimedia.org/wikipedia/commons/1/11/Adamkayalar1.jpg',
     dosya: 'Adamkayalar1.jpg',
     yazar: 'Klaus-Peter Simon',
     lisans: 'CC BY 3.0',
   ),
   'afrodisias-tisan': MekanFotografi(
-    adres: 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Tisan_mosaic.jpg',
+    adres:
+        'https://upload.wikimedia.org/wikipedia/commons/5/5d/Tisan_mosaic.jpg',
     dosya: 'Tisan_mosaic.jpg',
     yazar: 'Celal Kundak',
     lisans: 'CC BY-SA 4.0',
@@ -3313,7 +3315,8 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     lisans: 'CC0',
   ),
   'tece-kalesi': MekanFotografi(
-    adres: 'https://upload.wikimedia.org/wikipedia/commons/7/78/Tece_Castle.jpg',
+    adres:
+        'https://upload.wikimedia.org/wikipedia/commons/7/78/Tece_Castle.jpg',
     dosya: 'Tece Castle.jpg',
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 4.0',
