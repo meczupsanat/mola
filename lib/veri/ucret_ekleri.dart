@@ -274,4 +274,12 @@ const Map<String, (String, String)> ucretEkleri = {
     'Ücretsiz. (muze.gov.tr, Aralık 2026)',
     'Free. (muze.gov.tr, December 2026)',
   ),
+  'yesemek-tas-ocagi': (
+    'Ücretsiz. (muze.gov.tr, Aralık 2026)',
+    'Free. (muze.gov.tr, December 2026)',
+  ),
+  'islam-bilim-tarihi-muzesi-gaziantep': (
+    'Ücretsiz. (Google Haritalar / Gezimanya, Aralık 2026)',
+    'Free. (Google Maps / Gezimanya, December 2026)',
+  ),
 };

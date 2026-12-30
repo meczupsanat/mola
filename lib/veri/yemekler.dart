@@ -178,6 +178,10 @@ const mekanYemekleri = <String, List<String>>{
   'dondurmaci-halil': ['dondurma', 'cezerye', 'kerebic'],
   'memos-tantuni-mersin': ['tantuni'],
   'kervan-humus-tarsus': ['tereyagli-humus'],
+  'orkide-pastanesi': ['katmer', 'dondurma'],
+  'boztoprak-baklava': ['baklava'],
+  'zeki-inal-baklava': ['baklava'],
+  'kasap-selcuk-usta': ['kulbasti', 'kiyma-kebabi'],
 };
 
 /// Menüsü sık değişen yerler: yemek yemek alerjen bilgisi verilemez.

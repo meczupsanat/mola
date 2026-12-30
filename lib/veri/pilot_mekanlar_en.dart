@@ -1988,4 +1988,30 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'An ancient Cilician port city near Cape Tisan known for its surviving Byzantine floor mosaics.',
     hikaye: 'Lying near Cape Tisan in Yeşilovacık, Silifke, Aphrodisias of Cilicia (distinct from Aphrodisias in Caria) preserves ancient harbour walls, church ruins and colourful Byzantine floor mosaics.',
   ),
+  'yesemek-tas-ocagi': MekanCevirisi(
+    ozet: 'A Hittite-era open-air quarry and sculpture workshop on the UNESCO World Heritage Tentative List.',
+    hikaye: 'Lying roughly 22 km southeast of İslahiye, Yesemek operated from the 14th to the 8th century BC as the largest known ancient quarry and sculpture workshop in the Near East. Hundreds of unfinished basalt sphinxes, portal lions and Mountain God reliefs remain scattered across the hillside in successive stages of carving. It was added to the UNESCO Tentative List in 2012.',
+    ucret: 'Free (muze.gov.tr, December 2026).',
+  ),
+  'islam-bilim-tarihi-muzesi-gaziantep': MekanCevirisi(
+    ozet: 'An interactive museum displaying 103 replicas of scientific instruments attributed to 54 Islamic scholars.',
+    hikaye: 'Established by Şahinbey Municipality in a historic school building, the museum traces the history of science across astronomy, medicine, chemistry, physics, geography and navigation through 103 replicas and interactive stations.',
+    ucret: 'Free (Google Maps / Gezimanya, December 2026).',
+  ),
+  'araban-kalesi': MekanCevirisi(
+    ozet: 'Ruins of a historic castle crowning a mound overlooking the town and plain of Araban.',
+    hikaye: 'Rising above the district centre of Araban in northeastern Gaziantep, this historic castle mound once commanded views across the surrounding agricultural plain and ancient trade corridors.',
+  ),
+  'mekki-kutnu': MekanCevirisi(
+    ozet: 'The traditional kutnu weaving workshop of Living Human Treasure Abdülkadir Mekki inside historic Yeni Han.',
+    hikaye: 'Holding the Ministry of Culture and Tourism\'s Living Human Treasure title, fourth-generation weaver Abdülkadir Mekki has kept Gaziantep\'s historic kutnu textile craft alive inside Yeni Han for over half a century.',
+  ),
+  'yemenici-hayri-usta': MekanCevirisi(
+    ozet: 'The traditional leather yemeni workshop of Living Human Treasure Mehmet Orhan Çakıroğlu.',
+    hikaye: 'Recognized as a Living Human Treasure by the Ministry of Culture and Tourism in 2021, fourth-generation master Mehmet Orhan Çakıroğlu carries on a family tradition spanning over 110 years. Yemenis crafted by the workshop have been worn in international films including Troy, Harry Potter and 300.',
+  ),
+  'orkide-pastanesi': MekanCevirisi(
+    ozet: 'A heritage Gaziantep patisserie run by the fourth generation of the Özgüler family, operating as Orkide since 1965.',
+    hikaye: 'Tracing its family confectionery roots to 1885 in local press reports and operating under the Orkide name since 1965 according to its official site, this central Gazi Muhtar Paşa shop is known for its katmer and ice cream. Only the central branch is included under MOLA\'s rule for franchised local brands.',
+  ),
 };

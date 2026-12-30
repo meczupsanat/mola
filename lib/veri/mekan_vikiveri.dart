@@ -257,4 +257,5 @@ const Map<String, String> _elleKimlikler = {
   'aziz-pavlus-su-kuyusu': 'Q105944717',
   'alaeddin-camii-silifke': 'Q98091552',
   'afrodisias-tisan': 'Q4779720',
+  'yesemek-tas-ocagi': 'Q26959195',
 };

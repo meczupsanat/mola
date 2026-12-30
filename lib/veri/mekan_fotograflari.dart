@@ -761,12 +761,6 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 3.0',
   ),
-  'uzuncaburc-diocaesarea': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/UzuncaburcZeus.jpg/960px-UzuncaburcZeus.jpg',
-    dosya: 'UzuncaburcZeus.jpg',
-    yazar: 'Klaus-Peter Simon',
-    lisans: 'CC BY 3.0',
-  ),
   'osm-n10942957525': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ta%C3%A2v%C3%BCn_%C3%87e%C5%9Fmesi_2025-08-30_12.41.00_1791442195.jpg/960px-Ta%C3%A2v%C3%BCn_%C3%87e%C5%9Fmesi_2025-08-30_12.41.00_1791442195.jpg',
     dosya: 'Taâvün Çeşmesi 2025-08-30 12.41.00 1791442195.jpg',
@@ -778,6 +772,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Çobançeşme (Yenibosna).jpg',
     yazar: 'Sadrettin',
     lisans: 'CC BY-SA 4.0',
+  ),
+  'osm-n11813667091': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Waterfall_Park.IMG_2062.jpg/960px-Waterfall_Park.IMG_2062.jpg',
+    dosya: 'Waterfall Park.IMG 2062.jpg',
+    yazar: 'YG01',
+    lisans: 'CC BY 4.0',
   ),
   'osm-n11978636718': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Kay%C4%B1%C5%9Fda%C4%9F%C4%B1_Suyu_%C3%87e%C5%9Fmesi_%28Sahray%C4%B1cedid%29.jpg/960px-Kay%C4%B1%C5%9Fda%C4%9F%C4%B1_Suyu_%C3%87e%C5%9Fmesi_%28Sahray%C4%B1cedid%29.jpg',
@@ -1964,6 +1964,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Maksym Kozlenko',
     lisans: 'CC BY-SA 4.0',
   ),
+  'osm-w255538601': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Akkent_Park%C4%B1_%28Gaziantep_Tram%29.IMG_2536.jpg/960px-Akkent_Park%C4%B1_%28Gaziantep_Tram%29.IMG_2536.jpg',
+    dosya: 'Akkent Parkı (Gaziantep Tram).IMG 2536.jpg',
+    yazar: 'YG01',
+    lisans: 'CC BY 4.0',
+  ),
   'osm-w260976707': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/T%C3%BCrkiye_%C4%B0%C5%9F_Bankas%C4%B1_M%C3%BCzesi.jpg/960px-T%C3%BCrkiye_%C4%B0%C5%9F_Bankas%C4%B1_M%C3%BCzesi.jpg',
     dosya: 'Türkiye İş Bankası Müzesi.jpg',
@@ -3140,6 +3146,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nedim Ardoğa',
     lisans: 'CC BY-SA 3.0',
   ),
+  'rumkale': MekanFotografi(
+    adres: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Hromkla_Halfeti.jpg',
+    dosya: 'Hromkla Halfeti.jpg',
+    yazar: 'Ferrus',
+    lisans: 'Public domain',
+  ),
   'rustem-pasa-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/R%C3%BCstem_Pasha_Mosque_in_2024_5321.jpg/960px-R%C3%BCstem_Pasha_Mosque_in_2024_5321.jpg',
     dosya: 'Rüstem Pasha Mosque in 2024 5321.jpg',
@@ -3375,6 +3387,12 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     yazar: 'Nevit Dilmen ( talk )',
     lisans: 'CC BY-SA 3.0',
   ),
+  'uzuncaburc-diocaesarea': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/UzuncaburcZeus.jpg/960px-UzuncaburcZeus.jpg',
+    dosya: 'UzuncaburcZeus.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY 3.0',
+  ),
   'yanikhan': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Yan%C4%B1khan.jpg/960px-Yan%C4%B1khan.jpg',
     dosya: 'Yanıkhan.jpg',
@@ -3410,6 +3428,18 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     dosya: 'Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg',
     yazar: 'Diego Delso',
     lisans: 'CC BY-SA 4.0',
+  ),
+  'yesemek-tas-ocagi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/YesemekStreitwagen.jpg/960px-YesemekStreitwagen.jpg',
+    dosya: 'YesemekStreitwagen.jpg',
+    yazar: 'Klaus-Peter Simon',
+    lisans: 'CC BY 3.0',
+  ),
+  'zeugma-mozaik-muzesi': MekanFotografi(
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Zeugma_museum.jpg/960px-Zeugma_museum.jpg',
+    dosya: 'Zeugma museum.jpg',
+    yazar: 'atomsaskal',
+    lisans: 'CC BY-SA 3.0',
   ),
   'zeyrek-camii': MekanFotografi(
     adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Molla_Zeyrek_Camii.jpg/960px-Molla_Zeyrek_Camii.jpg',
