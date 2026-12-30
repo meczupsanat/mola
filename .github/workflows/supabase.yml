@@ -13,6 +13,13 @@ on:
     paths: ['supabase/**', '.github/workflows/supabase.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase
+  cancel-in-progress: false
+
 jobs:
   kur:
     runs-on: ubuntu-latest

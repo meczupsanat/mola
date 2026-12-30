@@ -7,4 +7,4 @@
 - Hangi yerin haritaya gireceğini `docs/KULTUR_KRITERI.md` belirler. [Öneri] işaretli kurallar onaylanmadan kesin kural gibi uygulanmaz.
 - Plan ve durum `docs/YOL_HARITASI.md` içinde; iş bitince orayı güncelle.
 - Mekân verisine yalnız kaynağı olan bilgi yazılır; koordinat ve hikâyenin kaynağı `kaynak` alanında durur.
-- Bu depo Private. Commit'lerde kişisel e-posta değil GitHub noreply adresi kullanılır.
+- Bu depo herkese açık (Public); canlı uygulama gosteriler dalını ve veri/yer_guncellemeleri.json dosyasını okur. Gizli anahtar ve keystore dosyaları asla depoya eklenmez; commit'lerde kişisel e-posta değil GitHub noreply adresi kullanılır.

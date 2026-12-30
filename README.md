@@ -1,51 +1,70 @@
 # MOLA
 
-MOLA, şehirleri kültürel bir keşif alanına çeviren bir şehir keşfi uygulaması. Yürürken çevrendeki kültürel yerler haritada belirir; bir pine dokununca hikâyesini okursun, yakında dinleyebileceksin. Harita yalnızca kültürel değeri olan yerleri gösterir; hangi yerin gireceğine [MOLA Kültür Kriteri](docs/KULTUR_KRITERI.md) karar verir.
+[![CI](https://github.com/meczupsanat/mola/actions/workflows/ci.yml/badge.svg)](https://github.com/meczupsanat/mola/actions/workflows/ci.yml)
 
-İlk pilot şehir **Gaziantep**. V1'in kapsamı ve sırası [docs/YOL_HARITASI.md](docs/YOL_HARITASI.md) içinde.
+**MOLA**, şehirleri yürüyerek kültürel bir keşif alanına çeviren ve yalnızca değer taşıyan paylaşımları öne çıkaran bir şehir keşfi ve topluluk uygulamasıdır. Haritaya hangi yerin gireceğine [MOLA Kültür Kriteri](docs/KULTUR_KRITERI.md) karar verir.
 
-## Şu an neler çalışıyor (17 Aralık 2026)
+**Canlı bağlantılar:** [Web sayfası](https://meczupsanat.github.io/mola/) · [Gizlilik Politikası (KVKK)](https://meczupsanat.github.io/mola/gizlilik/) · [Hesap ve Veri Silme](https://meczupsanat.github.io/mola/gizlilik/#veri-silme)
 
-- **Çit seninle gelir:** çevrendeki kültürel yerler 50 m ile 5 km arasında seçtiğin mesafede görünür. Çevrede yer yoksa harita standart harita gibi kalır. İstersen haritada bir nokta ya da şehir seçip uzaktan bakabilirsin.
-- **Veri:** Gaziantep Kültür Yolu ve İstanbul Tarihi Yarımada'dan 109 yer (Türkçe ve İngilizce), kaynaklarıyla. Kapalı yerler nedeniyle birlikte gösterilir.
-- **Üst alan:** iki satır. Amblem menüyü açar, ortada arama, sağda mola; altta Çevrem (mesafe ve şehir), Filtre, hava ve Rotam hapları.
-- **Pin, panel ve detay:** hikâye, ziyaret süresi, açılış saatleri ("şu an açık", resmî kaynağıyla; bilinmeyen "doğrulanmadı"), ücret ve erişim (bilinenler), yemekler ve alerjen uyarısı, Favori ve Radar, Rotama ekle, Uğradım, Gitmek istemiyorum.
-- **Şehir sayfası:** şehrin tanıtımı, keşif ilerlemesi, tarihli gezi günlüğü ve her şehre bir hazır rota ("Rotama al").
-- **Sesli Kapsül:** hikâye okunur, okunan cümle vurgulanır, bir cümleye dokununca oradan başlar; gerçek kayıt gelene kadar telefonun sesi.
-- **Yol:** adres arama, yürüyüş, bisiklet ve scooter rotası (yol üstündeki MOLA yerleriyle), araba ve toplu taşıma için telefonun seçtiği harita uygulamasına devir, varmak üzereyken tek bildirim, çok duraklı Rotam.
-- **Yerinde kalınca:** bir süre hareketsiz kalınca yakındaki uğranmamış ve o an açık yerler önerilir; 50 m'ye girince günde bir kez haber verilir. Oturunca konum seyrek okunur, menüden takip duraklatılabilir.
-- **Mola:** düğme yok, kendiliğinden çalışır. Aynı yerde 1., 2. ve 3. saatte yakındaki yerlerle bir öneri gelir; kalkıp yürüyene ve önerilen yeri gezene puan verilir. Bildirimde "1 saat sus" ve "Bugün sus" vardır.
-- **Puan ve sağlık:** yürüyüş ve uğrama puanı, yakılan kalori tahmini, yaz ve kış için hava notu ve anlık yürüyüş/bisiklet/keşif durumu.
-- **Pilot testi:** geri bildirim, olay günlüğü ve masa kalkış ölçümü; tanıtım ve gizlilik sayfası; İngilizce.
+## Kapsam (30 Aralık 2026)
+
+- **Şehirler:** Gaziantep, İstanbul (Silivri'den Moda'ya ve Tarihî Yarımada) ve Mersin — toplam **1.135+ kültürel yer** (açık veriler ve elle doğrulanmış kaynaklarla).
+- **Diller:** Türkçe (`TR`), İngilizce (`EN`) ve Arapça (`AR`, tam **RTL** düzeni).
+- **Platformlar:** Android ve Web.
+
+## Öne Çıkan Özellikler
+
+- **Kültür haritası ve hareketli çit:** Yakındaki kültürel yerler seçilen mesafede (50 m – 5 km) görünür; konum kapalıyken İstanbul (Tarihî Yarımada) varsayılan olarak açılır. Gece ve gündüz temaları, kümeleme, kategori filtreleri, şarj ve hizmet noktaları.
+- **Yer paneli ve detaylar:** Hikâye, ziyaret süresi, açılış saatleri, ücret/Müzekart ve erişim bilgisi, yemekler ve alerjen uyarıları, "O zaman / Şimdi" karşılaştırması, kaynak bağlantıları ve yakın anlık notlar özeti.
+- **Sesli Kapsül:** Cümle vurgulu hikâye okuma, hız ayarı, gerçek fotoğraf desteği ve kilit ekranında/arka planda dinleme.
+- **Şehrin Nabzı (değer odaklı topluluk):** Birleşik **Akış** ile **Anlatım**, **Rota**, **Yürüyüş**, **Foto**, **Ses** ve **Öneri** bölümleri; teşekkür sistemi, şikâyet/moderasyon ve yönetici onay ekranı.
+- **Mola ve erişilebilirlik:** Uzun süre oturuşta nazik yürüyüş/mola hatırlatması, **Basamaksız yol** (açık rızayla tekerlekli sandalye profili), **Hassasiyetlerim**, **Acil 112** ve **KADES** hızlı erişimi.
+- **Damga defteri ve Hatıra kartı:** Şehir setleri, ziyaret/yürüyüş puanları, kategori renkli mühürler ve paylaşılabilir hatıra/rota kartları.
+- **Gizlilik ve KVKK:** Ad, e-posta veya telefon istemeyen adsız misafir hesap; fotoğraf EXIF temizliği; uygulama içinden tek dokunuşla **Verilerimi sil** ve 3 dilli [web gizlilik sayfası](https://meczupsanat.github.io/mola/gizlilik/).
 
 ## Teknoloji
 
-- [Flutter](https://flutter.dev) 3.50 (Dart 3.14): tek koddan web (PC ve telefon tarayıcısı) ve Android.
-- Harita: `flutter_map` + `latlong2`; görünüm Mapbox (anahtar yoksa zemin çizilmez, yalnız MOLA yerleri görünür). Konum: `geolocator`. Hava: Open-Meteo.
-- Her gönderimde GitHub Actions testleri çalıştırır, web sürümünü derler; `main`'e gönderimde Android test APK'sı da derlenir (Actions sekmesindeki "Artifacts").
+- **İstemci:** [Flutter](https://flutter.dev) 3.50 (Dart 3.14) — tek kod tabanından Android ve Web.
+- **Harita ve yönlendirme:** `flutter_map` + `latlong2`, Mapbox harita görünümü, OpenRouteService (yürüyüş ve basamaksız yol geçidi), Open-Meteo (hava ve yokuş).
+- **Sunucu ve veri:** Supabase (PostgreSQL, RLS politikaları, Storage, Edge Functions), GitHub Pages (`site/`), günlük tiyatro programı akışı (`gosteriler` dalı).
+- **Otomasyon (GitHub Actions):**
+  - `CI` — `flutter analyze`, `flutter test`, web derlemesi, imzalı/debug Android APK ve Play Store `.aab` üretimi.
+  - `Sunucu (Supabase)` — migrasyonlar, misafir giriş, yönetici kodu ve `yol` Edge Function kurulumu.
+  - `Web sayfası (GitHub Pages)` — `site/` yayını (ana sayfa, rota bağlantıları, TR/EN/AR KVKK sayfası).
+  - `Gösteriler` — her gün resmî tiyatro programlarını çekip `gosteriler` dalını günceller.
 
-## Klasörler
+## Klasör Yapısı
 
+```text
+lib/        Uygulama kodu (ekran, durum, servis, model, veri, tema, harita)
+site/       GitHub Pages web sayfaları (ana sayfa, /r/ rota, /gizlilik/ KVKK)
+supabase/   Veritabanı migrasyonları (RLS/RPC) ve yol Edge Function'ı
+veri/       Uzak yer güncellemeleri (yer_guncellemeleri.json)
+tool/       Veri çekme, doğrulama ve önizleme yardımcı betikleri
+test/       Birim, ekran ve yolculuk testleri
+docs/       Kültür Kriteri, yol haritası, yapılacaklar, sunucu ve yayın rehberleri
 ```
-lib/
-  main.dart            Uygulamanın girişi
-  dil.dart             Türkçe / İngilizce
-  tema.dart            Koyu zümrüt renkler
-  model/               Mekan, bölge, kültür puanı
-  servis/              Mesafe, konum, yol, hava, bildirim, ses, kalori
-  veri/                Pilot yerler (TR ve EN)
-  durum/               Listeler, puanlar, mola, test notları
-  ekran/               Harita, panel, detay, sesli kapsül, mola, puanlar
-test/                  Birim ve ekran testleri
-tool/                  Veri betiği ve ekran görüntüleri
-docs/                  Yol haritası ve Kültür Kriteri
-```
 
-## Geliştirme
+## Belgeler
 
-```
+- [MOLA Kültür Kriteri](docs/KULTUR_KRITERI.md)
+- [Yol Haritası](docs/YOL_HARITASI.md)
+- [Yapılacaklar](docs/YAPILACAKLAR.md)
+- [Sunucu (Supabase)](docs/SUNUCU.md)
+- [Google Play Yayınlama Kontrol Listesi](docs/YAYINLAMA.md)
+- [Veri Kaynakları](docs/KAYNAKLAR.md)
+
+## Geliştirme ve Doğrulama
+
+```bash
 flutter pub get
 flutter analyze
 flutter test
 flutter run -d chrome
 ```
+
+Güvenlik ve KVKK bildirimleri için lütfen herkese açık Issue açmak yerine [SECURITY.md](.github/SECURITY.md) dosyasındaki yönergeleri izleyin.
+
+## Telif ve Lisans
+
+Bu depodaki uygulama kodunun tüm hakları saklıdır; ayrıca açık kaynak lisansı eklenmemiştir. Kültürel yer bilgileri, metinler ve fotoğraflar kendi alıntılanan kaynaklarının (resmî kurumlar, Wikimedia Commons, OpenStreetMap vb.) koşullarına tabidir.

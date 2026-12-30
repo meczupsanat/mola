@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Gizlilik Politikası ve KVKK Aydınlatma Metni
+    url: https://meczupsanat.github.io/mola/gizlilik/
+    about: Kişisel veri işleme bilgileri ve hesap/veri silme rehberi (TR / EN / AR).
+  - name: Güvenlik ve KVKK bildirimi (e-posta)
+    url: mailto:destek@meczup.org
+    about: Güvenlik açığı, RLS sorunu veya kişisel veri başvurusu için herkese açık Issue yerine e-posta gönderin.

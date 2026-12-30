@@ -1,0 +1,46 @@
+name: Eksik/yanlış yer veya özellik önerisi
+description: Haritada eksik veya hatalı bir kültürel yer bildir ya da yeni bir özellik öner.
+title: "[Öneri] "
+labels: ["veri-harita"]
+body:
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Bildirim türü
+      options:
+        - Eksik yer
+        - Yanlış bilgi
+        - Özellik önerisi
+    validations:
+      required: true
+  - type: dropdown
+    id: sehir
+    attributes:
+      label: Şehir
+      options:
+        - Gaziantep
+        - İstanbul
+        - Mersin
+        - Diğer
+    validations:
+      required: true
+  - type: input
+    id: ad
+    attributes:
+      label: Yer adı veya konu başlığı
+      placeholder: Örn. Yesemek Açık Hava Müzesi
+    validations:
+      required: true
+  - type: input
+    id: kaynak
+    attributes:
+      label: Kaynak bağlantısı (yer bildirimleri için)
+      description: MOLA'ya yalnızca kaynağı olan yer bilgisi eklenir (bkz. docs/KULTUR_KRITERI.md).
+      placeholder: https://...
+  - type: textarea
+    id: detay
+    attributes:
+      label: Ayrıntılar
+      placeholder: Konum, açılış saati, giriş ücreti düzeltmesi veya önerinizin kullanıcıya sağlayacağı değer.
+    validations:
+      required: true

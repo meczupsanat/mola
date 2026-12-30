@@ -1,0 +1,57 @@
+name: Hata bildirimi
+description: Uygulamada çalışmayan, çöken veya yanlış görünen bir durumu bildir.
+title: "[Hata] "
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Güvenlik açığı veya kişisel veri / KVKK ihlali için lütfen herkese açık kayıt açmak yerine **[destek@meczup.org](mailto:destek@meczup.org)** adresine yazın.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - Web
+    validations:
+      required: true
+  - type: dropdown
+    id: dil
+    attributes:
+      label: Uygulama dili
+      options:
+        - Türkçe (TR)
+        - English (EN)
+        - العربية (AR)
+    validations:
+      required: true
+  - type: textarea
+    id: ozet
+    attributes:
+      label: Sorunun özeti
+      placeholder: Ne oldu? Kısa ve net anlatın.
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Tekrarlama adımları
+      placeholder: |
+        1. Şu ekranı açtım...
+        2. Şu düğmeye dokundum...
+        3. Şu hata ortaya çıktı...
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Beklenen ve gerçekleşen sonuç
+      placeholder: Beklediğiniz davranış ile gerçekte olanı karşılaştırın.
+    validations:
+      required: true
+  - type: textarea
+    id: ekler
+    attributes:
+      label: Ekran görüntüsü, cihaz modeli veya sürüm (isteğe bağlı)
+      placeholder: Varsa ekran görüntüsünü buraya sürükleyip bırakabilir, Android/tarayıcı sürümünü yazabilirsiniz.

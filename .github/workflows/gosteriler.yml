@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: gosteriler
+  cancel-in-progress: true
+
 jobs:
   cek:
     runs-on: ubuntu-latest
