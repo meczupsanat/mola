@@ -616,3 +616,6 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ✓ **Gaziantep ve İstanbul sınırı:** Onlar da il sınırına geçti; Kilis, Birecik, Halfeti, Gebze ve Yalova artık dışarıda (`lib/veri/sehir_sinirlari.dart`).
 - ✓ **Akış:** İnternet yokken "paylaşım yok" yerine "yüklenemedi, yeniden dene" yazıyor (Anlatım, Foto ve Ses sekmelerinde de). Sıralama bütün kartlara uygulanıyor.
 - ○ Yürüyüş ve yerel anlatım kartlarında sunucu paylaşma anını vermiyor; "En yeni"de sona diziliyorlar. `sehir_yuruyusleri` ve `sehir_yerel_yerleri` bunu döndürmeli.
+- ✓ **Şarj noktaları:** Şimdiki hali kalıyor (Müslüm, 30 Aralık 2026).
+- ✓ **Gizlilik metni:** Uygulamanın yaptığına göre düzeltildi (Mapbox'a giden konum, saklama süreleri, hesap numarası olmadan silme); web sayfası uygulamayla aynı metni taşıyor. Adres aramasında konum 1 km'ye yuvarlanıyor. Süresi dolan notlar, uğrama kayıtları ve yol tarifi sayaçları sunucuda her gün siliniyor (`gunluk_temizlik`).
+- ○ Yurt dışına aktarımın hukuki dayanağı ve uzun süre kullanılmayan misafir hesapların silinmesi: hukukçu ve Müslüm'ün kararı.

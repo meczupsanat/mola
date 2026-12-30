@@ -1453,7 +1453,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get konumunCevrendekiYerleriBulmakVeYuruyusunu =>
-      'Your location is used on the phone to find places around you and turn your walks into points. For weather and directions your approximate location goes to that service; details are under Privacy in the menu.';
+      'Your location is used on the phone to find places around you and turn your walks into points. For weather and address search your approximate location goes to that service, and for directions the two ends of the route; details are under Privacy in the menu.';
 
   @override
   String get herYerinBirHikayesiVarDinle =>
@@ -3003,7 +3003,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get birAdresAradigindaYazdiginKelimelerHarita =>
-      'When you search for an address, the words you type go to the map service (Mapbox). For walking directions, the two ends of the route go to OpenRouteService, and points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone\'s maps app.';
+      'When you search for an address, the words you type and a location rounded to about a kilometre go to the map service (Mapbox). For walking directions, the two ends of the route go to OpenRouteService; for cycling and scooter directions, and as a fallback for walking, they go to Mapbox. Points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone\'s maps app.';
 
   @override
   String get havaDurumu => 'Weather';

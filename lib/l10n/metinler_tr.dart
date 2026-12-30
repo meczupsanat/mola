@@ -1452,7 +1452,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get konumunCevrendekiYerleriBulmakVeYuruyusunu =>
-      'Konumun çevrendeki yerleri bulmak ve yürüyüşünü puana çevirmek için telefonda kullanılır. Hava ve yol tarifi için yaklaşık konumun ilgili servise gider; ayrıntısı menüdeki Gizlilik\'te.';
+      'Konumun çevrendeki yerleri bulmak ve yürüyüşünü puana çevirmek için telefonda kullanılır. Hava ve adres aramada yaklaşık konumun, yol tarifinde rotanın iki ucu ilgili servise gider; ayrıntısı menüdeki Gizlilik\'te.';
 
   @override
   String get herYerinBirHikayesiVarDinle =>
@@ -2994,7 +2994,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get birAdresAradigindaYazdiginKelimelerHarita =>
-      'Bir adres aradığında yazdığın kelimeler harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e, yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.';
+      'Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e; bisiklet ve scooter tarifinde, yürüyüşte de yedek olarak, Mapbox\'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.';
 
   @override
   String get havaDurumu => 'Hava durumu';

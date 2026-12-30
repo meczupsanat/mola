@@ -147,7 +147,12 @@ class MapboxYolServisi extends YolServisi {
       'q': q,
       'language': arapcaMi ? 'ar' : (ingilizceMi ? 'en' : 'tr'),
       'limit': '5',
-      if (yakin != null) 'proximity': '${yakin.longitude},${yakin.latitude}',
+      // Yakındaki sonuçlar öne gelsin yeter: konum yaklaşık bir kilometreye
+      // yuvarlanır, tam yeri Mapbox'a gitmez.
+      if (yakin != null)
+        'proximity':
+            '${yakin.longitude.toStringAsFixed(2)},'
+            '${yakin.latitude.toStringAsFixed(2)}',
       'access_token': anahtar,
     };
     // Önce Search Box: otogar, havalimanı, cami gibi yerleri de bulur.

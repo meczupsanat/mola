@@ -39,7 +39,7 @@ void main() {
         return http.Response('{"features":[]}', 200);
       }),
     );
-    await servis.adresAra('Zeugma', yakin: const LatLng(37.06, 37.38));
+    await servis.adresAra('Zeugma', yakin: const LatLng(37.06123, 37.37987));
     // Önce yerleri de bulan Search Box, boşsa adres araması.
     expect(gidenler.map((u) => u.path), [
       '/search/searchbox/v1/forward',

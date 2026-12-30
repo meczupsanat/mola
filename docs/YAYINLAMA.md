@@ -60,10 +60,10 @@ Play Console → **Uygulama içeriği → Gizlilik politikası** ve **Veri güve
 - **Reklam ve izleme:** Reklam yok, üçüncü taraf reklam SDK'sı yok, pazarlama amaçlı veri satışı/paylaşımı yok.
 - **Üçüncü taraf sağlayıcılar** (`lib/ekran/kvkk.dart` ile birebir):
   - **Supabase (Avrupa):** misafir hesap, puanlar, ziyaretler, değerlendirmeler, bildirimler ve fotoğraflar, paylaşılan rotalar, anlık notlar, birlikte yürüyüşler, öneri kutusu, yerel anlatımlar, ses kayıtları ve şarkılar; yürüyüş tarifi uç noktaları.
-  - **Mapbox (ABD):** görüntülenen harita bölgesi, teknik kullanım ölçümleri, arama metinleri.
+  - **Mapbox (ABD):** görüntülenen harita bölgesi, teknik kullanım ölçümleri, arama metinleri ve ~1 km yuvarlanmış konum; bisiklet ve scooter tarifinde (yürüyüşte yedek olarak) rotanın iki ucu.
   - **OpenRouteService (Almanya):** yürüyüş rotası iki ucu (hesapsız); açık rızayla **Basamaksız yol** açıkken tekerlekli sandalye profili bayrağı.
   - **Open-Meteo:** hava durumu için ~1 km yuvarlanmış konum; yokuş hesabı için rota noktaları.
-  - **GitHub (ABD) / Wikimedia Commons & Vikiveri (ABD):** tiyatro programı, fotoğraf ve bilgi indirilirken teknik bağlantı bilgileri.
+  - **GitHub (ABD) / Wikimedia Commons & Vikiveri (ABD):** tiyatro programı, yer güncellemeleri, fotoğraf ve bilgi indirilirken teknik bağlantı bilgileri.
 
 ## 4. Hassas Android izinleri ve inceleme beyanları
 
@@ -87,4 +87,5 @@ Play Console → **Uygulama içeriği → Gizlilik politikası** ve **Veri güve
   - Menü → Gizlilik → KVKK aydınlatma metni ve **Verilerimi sil** akışı.
   - TR / EN / AR (RTL) dil geçişleri ve dar ekran kontrolleri.
 - **Hukukçu kontrolü:** Yayından önce `lib/ekran/kvkk.dart` ve `site/gizlilik/index.html` metinlerinin (ve özellikle telif / ses / fotoğraf / çocuk güvenliği / Basamaksız yol açık rıza beyanının) bir hukukçu tarafından gözden geçirilmesi önerilir.
+- **Yurt dışına aktarım (KVKK m.9):** Metin artık yalnız aktarımın yapıldığını söylüyor; "standart sözleşme hükümleri" ifadesi, imzalı bir sözleşme kaydı olmadığı için çıkarıldı. Dayanağı (standart sözleşme ve Kurul'a bildirim ya da bir istisna) hukukçu belirlemeli, sonra metne eklenmeli.
 - **Play Console testi:** Doğrudan açık yayın yerine önce **Kapalı test** kanalına yükleyip (yeni kişisel geliştirici hesaplarında 12 testçi / 14 gün kuralı geçerliyse tamamlayıp) ardından üretime geçin.
