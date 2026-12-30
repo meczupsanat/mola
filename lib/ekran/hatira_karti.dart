@@ -314,7 +314,10 @@ class HatiraKarti extends StatelessWidget {
           Text(
             arapcaMi
                 ? 'MOLA · امشِ، اكتشف، شارك'
-                : dil('MOLA · Yürü, keşfet, paylaş', 'MOLA · Walk, discover, share'),
+                : dil(
+                    'MOLA · Yürü, keşfet, paylaş',
+                    'MOLA · Walk, discover, share',
+                  ),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: MolaRenk.metinIkincil,

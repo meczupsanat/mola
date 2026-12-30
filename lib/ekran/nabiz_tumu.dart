@@ -118,9 +118,8 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
   }
 
   void _soyle(String mesaj) {
-    ScaffoldMessenger.maybeOf(
-      context,
-    )?.showSnackBar(SnackBar(content: Text(mesaj)));
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(mesaj)));
   }
 
   Future<void> _yukle() async {
@@ -233,27 +232,19 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
 
   List<Widget> _karisikAkis() {
     final siraliNot = _siraliNotlar(_notlar);
-    final anliklar = <Widget>[
-      for (final n in siraliNot) _anlikKarti(n),
-    ];
+    final anliklar = <Widget>[for (final n in siraliNot) _anlikKarti(n)];
     final rotalar = <Widget>[
       for (final r in _rotalar)
-        if ([for (final id in r.duraklar) ?_yerBul(id)]
-            case final duraklar when duraklar.length >= 2)
+        if ([for (final id in r.duraklar) ?_yerBul(id)] case final duraklar
+            when duraklar.length >= 2)
           _rotaKarti(r, duraklar),
     ];
     final fotograflar = <Widget>[
       for (final f in _fotograflar) _fotoKarti(f.$1, f.$2),
     ];
-    final yuruyusler = <Widget>[
-      for (final y in _yuruyusler) _yuruyusKarti(y),
-    ];
-    final yereller = <Widget>[
-      for (final y in _yereller) _yerelKarti(y),
-    ];
-    final sarkilar = <Widget>[
-      for (final s in _sarkilar) _sesKarti(s),
-    ];
+    final yuruyusler = <Widget>[for (final y in _yuruyusler) _yuruyusKarti(y)];
+    final yereller = <Widget>[for (final y in _yereller) _yerelKarti(y)];
+    final sarkilar = <Widget>[for (final s in _sarkilar) _sesKarti(s)];
 
     // Türleri dönüşümlü dizerek tek bakışta şehrin bütün rengini gösterir.
     final gruplar = [
@@ -776,9 +767,8 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           const SizedBox(height: 8),
           Text(
             y.rotaAdi?.isNotEmpty == true ? y.rotaAdi! : y.mekanAdi,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
           Row(
@@ -793,7 +783,10 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
                         ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
+                  style: TextStyle(
+                    color: MolaRenk.metinIkincil,
+                    fontSize: 12.5,
+                  ),
                 ),
               ),
               Text(
@@ -825,9 +818,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: MolaRenk.nar.withValues(alpha: 0.2),
-              border: Border.all(
-                color: MolaRenk.nar.withValues(alpha: 0.5),
-              ),
+              border: Border.all(color: MolaRenk.nar.withValues(alpha: 0.5)),
             ),
             child: Icon(Icons.play_arrow_rounded, color: MolaRenk.nar),
           ),
@@ -883,9 +874,8 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           const SizedBox(height: 6),
           Text(
             y.ad,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 2),
           Text(
@@ -949,11 +939,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
             dolgu: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
             child: Row(
               children: [
-                Icon(
-                  Icons.add_circle_outline,
-                  size: 20,
-                  color: MolaRenk.altin,
-                ),
+                Icon(Icons.add_circle_outline, size: 20, color: MolaRenk.altin),
                 const SizedBox(width: 8),
                 Expanded(
                   child: GestureDetector(
@@ -1085,10 +1071,7 @@ class _NabizTumuAkisiState extends State<NabizTumuAkisi> {
           )
         else
           for (final k in kartlar)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: k,
-            ),
+            Padding(padding: const EdgeInsets.only(bottom: 10), child: k),
       ],
     );
   }

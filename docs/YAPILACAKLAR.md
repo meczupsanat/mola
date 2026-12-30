@@ -530,7 +530,7 @@ Müslüm: "en beğenilen ayasıfya fotoğrafı 1 ay boyunca ayasofya için kulla
 - ✓ Giriş ücreti eklendi (Bakanlık müze sitesi, Aralık 2026): Zeugma Mozaik Müzesi, Galata Kulesi, Galata Mevlevihanesi, Rumeli Hisarı, İslam Bilim ve Teknoloji Tarihi Müzesi, Mersin Müzesi. Uzaktan güncelleme dosyasına da yazıldı, kurulu APK'da da görünür.
 - ✓ Rumkale: Bakanlık sitesi 18 Nisan 2018'den beri ziyarete kapalı diyor, DÖSİM listesi ise ücretsiz gösteriyor; kapalı işaretlenmedi, nota yazıldı.
 - ✓ 27 Aralık veri turu: İstanbul Arkeoloji Müzeleri ücreti eklendi (turkishmuseums.com: vatandaşa 200 TL, yabancıya 15 €). Uzaktan güncelleme dosyasına da yazıldı.
-- ○ Sıradaki ücret adayları: Hasan Süzer Etnografya (il müdürlüğü sayfası ücret ve saat vermiyor), Eski Şark Eserleri (Arkeoloji Müzeleri'nin bileti kapsıyor mu, kaynakta yazmıyor), Büyük Saray Mozaikleri (kapalı görünüyor), Hafıza 15 Temmuz (ücretsiz), Gaziantep Mevlevihane Vakıf Müzesi (Bakanlık sayfası ücret vermiyor, saatleri çelişkili).
+- ○ Sıradaki ücret adayları: Hasan Süzer Etnografya (il müdürlüğü sayfası ücret ve saat vermiyor), Eski Şark Eserleri (✓ 30 Aralık: kendi sayfasından 200 TL / 15 €; ortak bilet sayfada yazmıyor), Büyük Saray Mozaikleri (kapalı görünüyor), Hafıza 15 Temmuz (ücretsiz), Gaziantep Mevlevihane Vakıf Müzesi (Bakanlık sayfası ücret vermiyor, saatleri çelişkili).
 
 ### 26 Aralık gece: Rotalarım ve genel deneme
 - ✓ Rotalarım (menü > Benim): şu anki rota ve kayıtlı rotalar; Başla, Paylaş (mesajla ya da gezginlerle), Sil (geri alınabilir). "Rotayı al" artık Rotam'ı silmiyor; önceki rota "Önceki rotam" olarak kalıyor. Rotam penceresinde Kaydet ve Paylaş.

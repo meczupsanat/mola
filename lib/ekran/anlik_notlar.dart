@@ -62,12 +62,10 @@ Mekan? notMekaniBul(AnlikNot n, List<Mekan> mekanlar) {
 
 String tesekkurOzetiYazisi(int toplam) => arapcaMi
     ? '$toplam شكر على ملاحظاتك'
-    : dil(
-        'Notlarına $toplam teşekkür geldi',
-        '$toplam thanks on your notes',
-      );
+    : dil('Notlarına $toplam teşekkür geldi', '$toplam thanks on your notes');
 
-String yereGitYazisi() => arapcaMi ? 'عرض المكان' : dil('Yere git', 'View place');
+String yereGitYazisi() =>
+    arapcaMi ? 'عرض المكان' : dil('Yere git', 'View place');
 
 /// Şehrin nabzı, "Şimdi": bulunduğun yerden kısa bir not bırak, şehirde
 /// son üç günde bırakılan notları gör. Tam konum gösterilmez; not en yakın
@@ -215,9 +213,7 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
     final notlar = _notlar;
     final toplamTesekkur = notlar == null
         ? 0
-        : notlar
-              .where((n) => n.benim)
-              .fold<int>(0, (t, n) => t + n.tesekkur);
+        : notlar.where((n) => n.benim).fold<int>(0, (t, n) => t + n.tesekkur);
     final sirali = notlar == null ? null : _siraliNotlar(notlar);
     return Column(
       key: const ValueKey('anlik-notlar'),
@@ -285,7 +281,9 @@ class _AnlikNotlarState extends State<AnlikNotlar> {
                         onSec: (s) => setState(() {
                           _metin.value = TextEditingValue(
                             text: s,
-                            selection: TextSelection.collapsed(offset: s.length),
+                            selection: TextSelection.collapsed(
+                              offset: s.length,
+                            ),
                           );
                         }),
                       ),
@@ -625,9 +623,7 @@ class _YerAnlikNotlariState extends State<YerAnlikNotlari> {
                     ),
                     icon: const Icon(Icons.add, size: 16),
                     label: Text(
-                      arapcaMi
-                          ? 'أضف ملاحظة'
-                          : dil('Not bırak', 'Add note'),
+                      arapcaMi ? 'أضف ملاحظة' : dil('Not bırak', 'Add note'),
                       style: const TextStyle(fontSize: 12.5),
                     ),
                   ),
@@ -840,7 +836,8 @@ class _YerNotlariPaneliState extends State<_YerNotlariPaneli> {
                               maxLines: 3,
                               textCapitalization: TextCapitalization.sentences,
                               decoration: InputDecoration(
-                                hintText: ceviri.kisaBirNotYazCevredekilerGorsun,
+                                hintText:
+                                    ceviri.kisaBirNotYazCevredekilerGorsun,
                               ),
                               onChanged: (_) => setState(() {}),
                             ),

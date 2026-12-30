@@ -692,8 +692,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final merkez = _haritaOrtasi() ?? _merkez ?? _bolge.merkez;
     final sirali = [...adaylar]
       ..sort(
-        (a, b) => metreArasi(merkez, a.bas.mekan.konum)
-            .compareTo(metreArasi(merkez, b.bas.mekan.konum)),
+        (a, b) => metreArasi(
+          merkez,
+          a.bas.mekan.konum,
+        ).compareTo(metreArasi(merkez, b.bas.mekan.konum)),
       );
     return {for (final k in sirali.take(enCok)) k.bas.mekan.id};
   }

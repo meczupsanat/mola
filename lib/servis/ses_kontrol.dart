@@ -12,11 +12,8 @@ final _parcaSonu = RegExp(
 );
 
 /// Hikâye metnini cümlelere böler; eşzamanlı metin bu parçalarla yürür.
-List<String> metniParcala(String metin) => metin
-    .trim()
-    .split(_parcaSonu)
-    .where((p) => p.trim().isNotEmpty)
-    .toList();
+List<String> metniParcala(String metin) =>
+    metin.trim().split(_parcaSonu).where((p) => p.trim().isNotEmpty).toList();
 
 /// Sesli Kapsül ekranının konuştuğu oynatıcı.
 ///

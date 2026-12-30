@@ -401,7 +401,10 @@ class Sunucu {
       final c = await _istemci
           .delete(
             _adres('/storage/v1/object/$depo'),
-            headers: {..._ortakBasliklar, 'Authorization': 'Bearer ${o.erisim}'},
+            headers: {
+              ..._ortakBasliklar,
+              'Authorization': 'Bearer ${o.erisim}',
+            },
             body: jsonEncode({'prefixes': yollar}),
           )
           .timeout(const Duration(seconds: 30));

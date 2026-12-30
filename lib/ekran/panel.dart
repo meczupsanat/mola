@@ -58,9 +58,8 @@ Future<T?> molaPaneliAc<T>(
     showDragHandle: false,
     clipBehavior: Clip.antiAlias,
     backgroundColor: backgroundColor,
-    builder: (ctx) => KlavyePayi(
-      child: _panelIcerigi(ctx, builder, donus, tutamac: tutamac),
-    ),
+    builder: (ctx) =>
+        KlavyePayi(child: _panelIcerigi(ctx, builder, donus, tutamac: tutamac)),
   );
   if (identical(sonuc, _menuyeDon)) {
     donus?.call();

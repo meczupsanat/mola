@@ -1888,11 +1888,7 @@ class _SesSekmesi extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.mic_none_outlined,
-                size: 20,
-                color: MolaRenk.nar,
-              ),
+              Icon(Icons.mic_none_outlined, size: 20, color: MolaRenk.nar),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -1912,4 +1908,3 @@ class _SesSekmesi extends StatelessWidget {
     );
   }
 }
-

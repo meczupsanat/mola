@@ -63,7 +63,9 @@ extension _HaritaPanelleri on _HaritaEkraniState {
             },
             yereGit: (m) {
               if (!mounted) return;
-              final metre = _konum == null ? -1.0 : metreArasi(_konum!, m.konum);
+              final metre = _konum == null
+                  ? -1.0
+                  : metreArasi(_konum!, m.konum);
               _pineDokunuldu(YakinMekan(m, metre));
             },
           ),
