@@ -2065,18 +2065,13 @@ const Map<String, String> arapcaOzetler = {
   'A historic courtyard well in old Tarsus traditionally attributed to the Apostle St. Paul.': 'بئر تاريخية في فناء منزل بطرسوس القديمة تُنسب تقليديًا إلى الرسول القديس بولس.',
   'A historic Silifke mosque dating back to the reign of Seljuk Sultan Alâeddin Keykubat I.': 'مسجد تاريخي في سليفكه يعود بناؤه إلى عهد السلطان السلجوقي علاء الدين كيقباذ الأول.',
   'An ancient Cilician port city near Cape Tisan known for its surviving Byzantine floor mosaics.': 'مدينة ميناء قيليقية أثرية قرب رأس تيسان بسليفكه تشتهر بفسيفسائها البيزنطية.',
-  'A Hittite-era open-air quarry and sculpture workshop on the UNESCO World Heritage Tentative List.':
-      'محجر وورشة نحت حثية في الهواء الطلق بإصلاحية مدرجة على القائمة المؤقتة للتراث العالمي لليونسكو.',
-  'An interactive museum displaying 103 replicas of scientific instruments attributed to 54 Islamic scholars.':
-      'متحف تفاعلي يعرض 103 نسخ طبق الأصل من الأدوات العلمية المنسوبة إلى 54 عالمًا مسلمًا.',
+  'A Hittite-era open-air quarry and sculpture workshop on the UNESCO World Heritage Tentative List.': 'محجر وورشة نحت حثية في الهواء الطلق بإصلاحية مدرجة على القائمة المؤقتة للتراث العالمي لليونسكو.',
+  'An interactive museum displaying 103 replicas of scientific instruments attributed to 54 Islamic scholars.': 'متحف تفاعلي يعرض 103 نسخ طبق الأصل من الأدوات العلمية المنسوبة إلى 54 عالمًا مسلمًا.',
   'Ruins of a historic castle crowning a mound overlooking the town and plain of Araban.':
       'أطلال قلعة تاريخية فوق تل يشرف على بلدة وسهل عربان شمال شرق غازي عنتاب.',
-  'The traditional kutnu weaving workshop of Living Human Treasure Abdülkadir Mekki inside historic Yeni Han.':
-      'ورشة نسج قماش الكوتنو التقليدي لحامل لقب الكنز البشري الحي عبد القادر مكي داخل خان ييني التاريخي.',
-  'The traditional leather yemeni workshop of Living Human Treasure Mehmet Orhan Çakıroğlu.':
-      'ورشة صناعة أحذية اليمني الجلدية التقليدية لحامل لقب الكنز البشري الحي محمد أورهان تشاكير أوغلو.',
-  'A heritage Gaziantep patisserie run by the fourth generation of the Özgüler family, operating as Orkide since 1965.':
-      'حلواني عريق في غازي عنتاب يديره الجيل الرابع من عائلة أوزغولر باسم أوركيد منذ عام 1965.',
+  'The traditional kutnu weaving workshop of Living Human Treasure Abdülkadir Mekki inside historic Yeni Han.': 'ورشة نسج قماش الكوتنو التقليدي لحامل لقب الكنز البشري الحي عبد القادر مكي داخل خان ييني التاريخي.',
+  'The traditional leather yemeni workshop of Living Human Treasure Mehmet Orhan Çakıroğlu.': 'ورشة صناعة أحذية اليمني الجلدية التقليدية لحامل لقب الكنز البشري الحي محمد أورهان تشاكير أوغلو.',
+  'A heritage Gaziantep patisserie run by the fourth generation of the Özgüler family, operating as Orkide since 1965.': 'حلواني عريق في غازي عنتاب يديره الجيل الرابع من عائلة أوزغولر باسم أوركيد منذ عام 1965.',
 };
 
 /// OpenStreetMap'ten gelen yerlerin kısa hikâyesine eklenen cümle.

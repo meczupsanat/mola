@@ -2568,7 +2568,8 @@ final List<Mekan> gaziantepEkleri = [
     adres: 'Türktepe Mah., Hamdi Kutlar Cd. No:1, Şahinbey',
     ozet: 'Yaşayan İnsan Hazinesi Mehmet Orhan Çakıroğlu\'nun 110 yılı aşkın aile geleneğini sürdürdüğü yemeni atölyesi.',
     hikaye: '2021 yılında KTB Yaşayan İnsan Hazinesi (02.0051) seçilen 4. kuşak yemeni ustası Mehmet Orhan Çakıroğlu, babasının adıyla tescillediği atölyesinde Gaziantep\'in köklü yemeni geleneğini sürdürmektedir. Atölyenin ürettiği yemeniler Truva, Harry Potter ve 300 Spartalı gibi uluslararası yapımlarda kullanılmıştır.',
-    kaynak: 'yakegm.ktb.gov.tr (Yaşayan İnsan Hazinesi 02.0051); Google Haritalar',
+    kaynak:
+        'yakegm.ktb.gov.tr (Yaşayan İnsan Hazinesi 02.0051); Google Haritalar',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 2,

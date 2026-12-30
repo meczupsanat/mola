@@ -626,7 +626,8 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 ### Veri turu (30 Aralık 15.45, yalnız İstanbul)
 - ✓ Deniz Müzesi giriş ücreti (turkishmuseums.com: yetişkin 60 TL, öğrenci 30 TL).
 - ○ Tekfur Sarayı Müzesi: İBB sayfasında yabancıya 50 TL ve 300 TL diye iki ayrı ücret yazıyor, tarih yok; eklenmedi.
-- ○ İstanbul'da ücreti bilinmeyen 43 müze daha var (Galatasaray, Doğançay, Gazhane, Kandilli, Adalar Müzesi gibi); her turda birkaçına bakılıyor.
+- ✓ 30 Aralık akşam: Kandilli Rasathanesi Müzesi ücretsiz, randevuyla (Boğaziçi Üniversitesi sayfası). Müze Gazhane ve Adalar Müzesi için resmî ücret sayfası bulunamadı.
+- ○ İstanbul'da ücreti bilinmeyen 42 müze daha var (Galatasaray, Doğançay, Gazhane, Kandilli, Adalar Müzesi gibi); her turda birkaçına bakılıyor.
 
 ### Veri turu (30 Aralık 2026 — Tur 2: Gaziantep)
 - ✓ **6 doğrulanmış yeni yer eklendi** (`lib/veri/mekanlar/gaziantep.dart`; toplam yer sayısı 1.266 → **1.272**): Yesemek Taş Ocağı ve Heykel Atölyesi (UNESCO Geçici Listesi, `muze.gov.tr`: ücretsiz), Gaziantep İslam Bilim Tarihi Müzesi (Şahinbey Belediyesi, ücretsiz), Araban Kalesi, Mekki Kutnu Atölyesi (Yaşayan İnsan Hazinesi Abdülkadir Mekki, Yeni Han Z/20), Yemenici Hayri Usta (2021 KTB Yaşayan İnsan Hazinesi 02.0051 Mehmet Orhan Çakıroğlu) ve Orkide Pastanesi (Gazi Muhtar Paşa merkez, zincirleşen markaların ilk/merkez yeri kuralı; 8/10).
