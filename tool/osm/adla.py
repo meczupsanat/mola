@@ -1,19 +1,23 @@
 import json, urllib.parse, urllib.request, time
 UA={"User-Agent":"mola-data/1.0 (github.com/meczupsanat/mola)"}
-IST="Hasanpaşa|Çiya|Develi|Sarmacı|Fener İşkembe|İşkembeci|Nuri Toplar|Kurukahvecioğlu|Malta Kuru|Küveloğlu|Lades|Kök Kardeş|Nato Lok|Matbah|Deraliye|Özcan Turşu|Petek Turşu|Asri Turşu|Soydan|Yaman Turşu|Paçacı|Sabırtaşı|Sabirtasi|Safa Mey|Şehzade.*Ca[ğg]|Kuzguncuk Fırın|Odabaşı|Ortaköy Helva|Yeniköy Kahve|Roma Dondurma|Yakup|Karaköy Poğaça|Galata Fırın|Galata Simit|Boğazkesen|Cihangir.*Simit|Beşçeşmeler|Özsüt|Eyüp.*Muhallebi|Göreme Muhallebi|Day Day|Kafe Ara|Ara Kafe|Hayvore|Çiğ ?börek|Yeniköy Börek|Giritli|Unkapanı Pilav|Mısır Çarşısı|Barbaros Yoğurt|Kıztaşı Muhallebi|Zeynel Muhallebi|Çengelköy.*Börek|Çınaraltı|Pierre Loti|Piyer Loti|Bambi|Şampiyon Kokoreç|Neolokal|Balkan Lok|Lale İşkembe|Kiva|Tarihi Karadeniz|Konyalı|Borsa Lok|Şahin Lok|Balıkçı Sabahattin|Karaköy Lokantası|Lades|Helvacı|Koska|Bebek Kahve|Saray Muhallebi|Pilavcı|Brezilya|Fazıl Bey|Ali Usta"
-GAZ="Abdo|Bayaz|Hışva|Ömer Güllü|Tahin|Sakıp|Sakıb|Bey Kebap|Hacı Baba|Udma|Çelebioğlu|Çağdaş Tat|Kelebek|Omaç|Katmer|Metanet|Emine Göğüş|Eyüpoğlu|Eyüboğlu|Bakır Eser|Kültür Tarihi|Baydar|Gar "
-MER="Gastronomi|Ziya Efendi|Hasan Usta|Göçtü|Ada Kebap|Bedii|Taarsa|Sarnıç|Yedi Kardeş|Kardeşler|Murat Usta|Balıkçı Kadir|Cezerye|Künefe|Dağpazarı|Al Oda|Alaoda|Arsinoe|Titiopolis|Sağlıklı|Roma Yolu"
-def al(q):
-    for i in range(4):
-        for u in ("https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"):
-            try: return json.load(urllib.request.urlopen(urllib.request.Request(u,urllib.parse.urlencode({"data":q}).encode(),UA),timeout=70))["elements"]
-            except Exception as x: print("olmadı",u,str(x)[:80])
-        time.sleep(8)
-    return []
-Q={
-"I":'''[out:json][timeout:60];(nwr["name"~"Antiochia|Çok ?Çok|Cok ?Cok|Haçapuri|Hacapuri|Jash|Despina|Dubb|Ara Kafe|Kafe Ara|Cafe Ara|Pizzeria Pera|Pera Thai|Neolokal|Asmalı Cavit|Cibalikap|Odabaş|Çiğ ?[Bb]örek|Çibörek|Türk.*Fatih Tutak|Cuma|Tatar",i]["amenity"](40.95,28.88,41.10,29.08););out center tags;''',
-"G":'''[out:json][timeout:60];(way["highway"]["name"~"İnönü Cad"](37.050,37.375,37.065,37.395););out center tags;'''}
-for s,q in Q.items():
-    for e in al(q):
-        c=e.get("center",e); t=e["tags"]
-        print("BUL",json.dumps([s,e["type"][0]+str(e["id"]),round(c["lat"],6),round(c["lon"],6),{k:t[k] for k in t if k in("name","amenity","shop","highway","addr:street","opening_hours")}],ensure_ascii=False))
+def al(u,d=None): return json.load(urllib.request.urlopen(urllib.request.Request(u,d,UA),timeout=60))
+q='[out:json][timeout:40];(way(around:130,37.06600,37.37930)["building"];way(around:130,37.06600,37.37930)["highway"];node(around:130,37.06600,37.37930)["entrance"];nwr(around:130,37.06600,37.37930)["name"];);out geom tags;'
+ok=False
+for i in range(4):
+    for u in ("https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"):
+        try:
+            for e in al(u,urllib.parse.urlencode({"data":q}).encode())["elements"]:
+                g=e.get("geometry") or [{"lat":e.get("lat"),"lon":e.get("lon")}]
+                print("BUL",json.dumps([e["type"][0]+str(e["id"]),e.get("tags"),[[round(p["lat"],6),round(p["lon"],6)] for p in g if p and p.get("lat")]],ensure_ascii=False))
+            ok=True;break
+        except Exception as x: print("olmadı",u,str(x)[:80])
+    if ok: break
+    time.sleep(5)
+for s in ("Gaziantep Kalesi panorama müzesi","Gaziantep Castle museum interior","Gaziantep Defence Heroism Panorama Museum","Gaziantep Savunması ve Kahramanlık Panoraması Müzesi","Gaziantep Kalesi galeri"):
+    try:
+        r=al("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(dict(action="query",format="json",generator="search",gsrsearch=s,gsrnamespace=6,gsrlimit=15,prop="imageinfo",iiprop="url|extmetadata|size",iiurlwidth=960)))
+        for p in r.get("query",{}).get("pages",{}).values():
+            m=p["imageinfo"][0]; x=m.get("extmetadata",{})
+            print("BUL",json.dumps(["F",p["title"],m.get("thumburl"),x.get("Artist",{}).get("value","")[:160],x.get("LicenseShortName",{}).get("value"),x.get("LicenseUrl",{}).get("value"),x.get("ImageDescription",{}).get("value","")[:200],x.get("Categories",{}).get("value","")[:200]],ensure_ascii=False))
+    except Exception as x: print("BUL",s,str(x)[:80])
+    time.sleep(1)
