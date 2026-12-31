@@ -8,14 +8,16 @@ permissions:
   contents: read
 
 jobs:
-  cek:
+  parca:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        ad: [tarihi, turizm, ibadet, doga, yemekisaret, yemek, koklu, tuvalet, ulasim, bank]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tool/osm/dogu.py
-        env:
-          SEMTSIZ: '1'
+      - run: python tool/osm/parca.py ${{ matrix.ad }}
