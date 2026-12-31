@@ -12,7 +12,7 @@ def ors(a,b,kac,alt=True):
     g={'coordinates':[P[a],P[b]],'extra_info':['waytype','surface'],'instructions':True,'language':'tr'}
     if alt: g['alternative_routes']={'target_count':3}
     if kac: g['options']={'avoid_features':['ferries']}
-    s,j=al('https://api.openrouteservice.org/v2/directions/foot-walking/geojson',json.dumps(g).encode(),{'Authorization':os.environ['ORS_KEY'],'Content-Type':'application/json'})
+    s,j=al('https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson',json.dumps(g).encode(),{'Authorization':os.environ['ORS_KEY'],'Content-Type':'application/json'})
     if s!=200: return f'{s} {json.dumps(j)[:200]}'
     o=[]
     for f in j['features']:
@@ -27,6 +27,5 @@ def mb(a,b,tur,kac):
     return ' || '.join(f"{r['distance']/1000:.1f}km/{r['duration']/60:.0f}dk vapur={[(st['name'],round(st['distance']),round(st['duration']/60),st['maneuver']['type'],st['maneuver']['instruction'][:60]) for l in r['legs'] for st in l['steps'] if st['mode']=='ferry']} modlar={sorted({st['mode'] for l in r['legs'] for st in l['steps']})}" for r in j['routes'])
 for a,b in C:
     for k in (False,True):
-        print('SONUC',a,b,'ORS yuru','vapursuz' if k else 'simdiki',ors(a,b,k)); time.sleep(1)
-        for t in ('walking','cycling'):
-            print('SONUC',a,b,'MB',t,'vapursuz' if k else 'simdiki',mb(a,b,t,k))
+        print('SONUC',a,b,'ORS yuru','vapursuz' if k else 'simdiki',ors(a,b,k)); time.sleep(2)
+        print('SONUC',a,b,'ORS tek yol','vapursuz' if k else 'simdiki',ors(a,b,k,False)); time.sleep(2)
