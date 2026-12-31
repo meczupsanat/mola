@@ -84,4 +84,93 @@ void main() {
     expect(a.single.ad, 'Büyükçekmece Otogarı');
     expect(gidenler, ['/search/searchbox/v1/forward']);
   });
+
+  test('Mapbox vapurlu yol verince karadan yol da sorulur; yoksa vapur '
+      'parçası işaretlenir', () async {
+    final gidenler = <Uri>[];
+    var karaVar = false;
+    Map<String, Object?> adim(
+      String mod,
+      String ad,
+      List<List<double>> k, {
+      String tur = 'turn',
+    }) => {
+      'mode': mod,
+      'name': ad,
+      'distance': 100,
+      'duration': 60,
+      'geometry': {'coordinates': k},
+      'maneuver': {
+        'type': tur,
+        'instruction': '$ad caddesine dönün Feribot.',
+        'location': k.first,
+      },
+    };
+    const n = [
+      [28.97, 41.01],
+      [28.98, 41.01],
+      [29.02, 40.99],
+      [29.03, 40.99],
+    ];
+    final servis = MapboxYolServisi(
+      'anahtar',
+      istemci: MockClient((r) async {
+        gidenler.add(r.url);
+        final kara = karaVar && r.url.queryParameters['exclude'] == 'ferry';
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'routes': [
+                {
+                  'distance': 300,
+                  'duration': 180,
+                  'geometry': {'coordinates': n},
+                  'legs': [
+                    {
+                      'steps': [
+                        adim('walking', '', [n[0], n[1]], tur: 'depart'),
+                        adim(kara ? 'walking' : 'ferry', 'Sirkeci - Harem', [
+                          n[1],
+                          n[2],
+                        ]),
+                        adim('walking', '', [n[2], n[3]]),
+                        adim('walking', '', [n[3], n[3]], tur: 'arrive'),
+                      ],
+                    },
+                  ],
+                },
+              ],
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    for (final tur in UlasimTuru.values) {
+      gidenler.clear();
+      karaVar = false;
+      final y = await servis.yolBul(
+        const LatLng(41.01, 28.97),
+        const LatLng(40.99, 29.03),
+        tur,
+      );
+      expect(gidenler.map((u) => u.queryParameters['exclude']), [
+        null,
+        'ferry',
+      ], reason: tur.name);
+      final v = y!.vapurlar.single;
+      expect((v.ad, v.bas, v.son), ('Sirkeci - Harem', 1, 2));
+      expect(y.adimlar[1].vapurMu, isTrue);
+      expect(y.adimlar[1].komut, 'Sirkeci - Harem vapuruna bin');
+      // Süre ve yokuş değişince vapur bilgisi kaybolmaz.
+      expect(y.sureyle(5).yokusla(null).vapurlar, hasLength(1));
+      karaVar = true;
+      final k = await servis.yolBul(
+        const LatLng(41.01, 28.97),
+        const LatLng(40.99, 29.03),
+        tur,
+      );
+      expect(k!.vapurlar, isEmpty);
+    }
+  });
 }

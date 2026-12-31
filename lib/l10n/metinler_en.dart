@@ -3544,4 +3544,21 @@ class MetinlerEn extends Metinler {
 
   @override
   String get hemenYaninda => 'Right next to you:';
+
+  @override
+  String get vapuraBin => 'Take the ferry';
+
+  @override
+  String m0VapurunaBin(Object p0) {
+    return 'Take the $p0 ferry';
+  }
+
+  @override
+  String buYoldaVapurVar0SeferSaatlerineBak(Object p0) {
+    return 'This route includes a ferry ($p0). Check the timetable; waiting is not included in the time.';
+  }
+
+  @override
+  String get buYoldaVapurVarSeferSaatlerineBak =>
+      'This route includes a ferry. Check the timetable; waiting is not included in the time.';
 }

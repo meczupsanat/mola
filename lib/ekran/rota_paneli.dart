@@ -504,6 +504,21 @@ class _RotaKartiState extends State<_RotaKarti> {
             anahtar: const ValueKey('rota-basamak-uyari'),
           ),
         ),
+      if (y != null && y.vapurlar.isNotEmpty)
+        pay(
+          _satir(
+            Icons.directions_boat_outlined,
+            switch (y.vapurlar.map((v) => v.ad).where((a) => a.isNotEmpty)) {
+              final adlar when adlar.isNotEmpty =>
+                ceviri.buYoldaVapurVar0SeferSaatlerineBak(
+                  adlar.toSet().join(', '),
+                ),
+              _ => ceviri.buYoldaVapurVarSeferSaatlerineBak,
+            },
+            MolaRenk.altin,
+            anahtar: const ValueKey('rota-vapur'),
+          ),
+        ),
       if (y != null && y.metre > uzunYolMetresi && w.disHaritaya != null)
         pay(
           _satir(
@@ -879,17 +894,19 @@ class _YolBilgisi extends StatelessWidget {
   }
 }
 
-/// "Sola dön", "Düz devam et"...
-String hareketYazisi(String yon) => switch (yon) {
-  'left' => ceviri.solaDon,
-  'right' => ceviri.sagaDon,
-  'slight left' => ceviri.hafifSolaDon,
-  'slight right' => ceviri.hafifSagaDon,
-  'sharp left' => ceviri.keskinSolaDon,
-  'sharp right' => ceviri.keskinSagaDon,
-  'uturn' => ceviri.geriDon,
-  _ => ceviri.duzDevamEt,
-};
+/// "Sola dön", "Düz devam et", "Vapura bin"...
+String hareketYazisi(YolAdimi a) => a.vapurMu
+    ? ceviri.vapuraBin
+    : switch (a.yon) {
+        'left' => ceviri.solaDon,
+        'right' => ceviri.sagaDon,
+        'slight left' => ceviri.hafifSolaDon,
+        'slight right' => ceviri.hafifSagaDon,
+        'sharp left' => ceviri.keskinSolaDon,
+        'sharp right' => ceviri.keskinSagaDon,
+        'uturn' => ceviri.geriDon,
+        _ => ceviri.duzDevamEt,
+      };
 
 /// Sonraki dönüş bundan yakınsa "Ardından" şeridi çıkar; uzaktaki dönüşü
 /// şimdiden söylemek kafa karıştırır.
@@ -966,7 +983,7 @@ class _DonusSeridi extends StatelessWidget {
                       ),
                       if (adiyla)
                         Text(
-                          hareketYazisi(a.yon),
+                          hareketYazisi(a),
                           key: const ValueKey('tarif-hareket'),
                           style: TextStyle(
                             fontSize: 14.5,
@@ -1007,7 +1024,7 @@ class _DonusSeridi extends StatelessWidget {
                       color: MolaRenk.altin,
                       semanticLabel: sonraki.varisMi
                           ? hedef.ad
-                          : hareketYazisi(sonraki.yon),
+                          : hareketYazisi(sonraki),
                     ),
                   ],
                 ),

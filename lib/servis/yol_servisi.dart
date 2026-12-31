@@ -56,6 +56,22 @@ enum UlasimTuru {
   final double sureCarpani;
 }
 
+/// Yolun vapurla geçilen parçası: [Yol.noktalar] içinde [bas]'tan [son]'a.
+class VapurParcasi {
+  const VapurParcasi({
+    required this.ad,
+    required this.bas,
+    required this.son,
+    required this.metre,
+  });
+
+  /// Hattın adı, ör. "Kadıköy - Eminönü"; bilinmiyorsa boş.
+  final String ad;
+  final int bas;
+  final int son;
+  final double metre;
+}
+
 /// A noktasından B noktasına bulunan yol.
 class Yol {
   const Yol({
@@ -65,38 +81,43 @@ class Yol {
     this.adimlar = const [],
     this.yokus,
     this.zemin,
+    this.vapurlar = const [],
     this.basamaksizDogrulanamadi = false,
   });
 
   /// Basamak ve zemin bilgisi; yalnız OpenRouteService yollarında var.
   final YolZemini? zemin;
 
+  /// Vapurla geçilen parçalar. Karadan yol varken vapurlu yol seçilmez;
+  /// yalnız başka yol yoksa (ör. Kadıköy, Adalar) doludur ve ekranda söylenir.
+  final List<VapurParcasi> vapurlar;
+
   /// Basamaksız yol istendi ama bulunamadı; bu yol basamaklı olabilir.
   /// Kullanıcıya rota kartında söylenir, sessizce geçilmez.
   final bool basamaksizDogrulanamadi;
 
-  Yol basamaksizBulunamadi() => Yol(
+  Yol _degisik({
+    double? saniye,
+    YokusOzeti? Function()? yokus,
+    bool? basamaksizDogrulanamadi,
+  }) => Yol(
     noktalar: noktalar,
     metre: metre,
-    saniye: saniye,
+    saniye: saniye ?? this.saniye,
     adimlar: adimlar,
-    yokus: yokus,
+    yokus: yokus == null ? this.yokus : yokus(),
     zemin: zemin,
-    basamaksizDogrulanamadi: true,
+    vapurlar: vapurlar,
+    basamaksizDogrulanamadi:
+        basamaksizDogrulanamadi ?? this.basamaksizDogrulanamadi,
   );
+
+  Yol basamaksizBulunamadi() => _degisik(basamaksizDogrulanamadi: true);
 
   /// Yürüyüş yolunun yokuş özeti; ölçülemediyse boş.
   final YokusOzeti? yokus;
 
-  Yol yokusla(YokusOzeti? o) => Yol(
-    noktalar: noktalar,
-    metre: metre,
-    saniye: saniye,
-    adimlar: adimlar,
-    yokus: o,
-    zemin: zemin,
-    basamaksizDogrulanamadi: basamaksizDogrulanamadi,
-  );
+  Yol yokusla(YokusOzeti? o) => _degisik(yokus: () => o);
 
   /// Dönüş dönüş yol tarifi; servis vermediyse boştur.
   final List<YolAdimi> adimlar;
@@ -109,15 +130,39 @@ class Yol {
   int get dakika => (saniye / 60).ceil();
 
   /// Aynı yol, başka süreyle (bisiklet ve scooter aynı yolu kullanır).
-  Yol sureyle(double s) => Yol(
-    noktalar: noktalar,
-    metre: metre,
-    saniye: s,
-    adimlar: adimlar,
-    yokus: yokus,
-    zemin: zemin,
-    basamaksizDogrulanamadi: basamaksizDogrulanamadi,
-  );
+  Yol sureyle(double s) => _degisik(saniye: s);
+
+  /// Yolun parçaları, sırasıyla: karada gidilenler ve vapurla geçilenler.
+  /// Vapur yoksa tek parçadır.
+  List<({List<LatLng> noktalar, bool vapur})> get parcalar {
+    if (vapurlar.isEmpty) return [(noktalar: noktalar, vapur: false)];
+    final sonuc = <({List<LatLng> noktalar, bool vapur})>[];
+    var i = 0;
+    void ekle(int bas, int son, bool vapur) {
+      if (son > bas) {
+        sonuc.add((noktalar: noktalar.sublist(bas, son + 1), vapur: vapur));
+      }
+    }
+
+    for (final v in vapurlar) {
+      ekle(i, v.bas, false);
+      ekle(v.bas, v.son, true);
+      i = v.son;
+    }
+    ekle(i, noktalar.length - 1, false);
+    return sonuc;
+  }
+}
+
+/// Karadan giden yol varken vapurlu yollar elenir (Müslüm, 31 Aralık 2026:
+/// yürüyüş çizgisi Bakırköy'den Yenikapı'ya denizin üstünden gidiyordu).
+/// Hepsi vapurluysa oldukları gibi kalır.
+List<Yol> vapursuzlariSec(List<Yol> yollar) {
+  final kara = [
+    for (final y in yollar)
+      if (y.vapurlar.isEmpty) y,
+  ];
+  return kara.isEmpty ? yollar : kara;
 }
 
 /// MOLA'yı standart harita gibi de kullanmak için: adres arama ve yol tarifi.
@@ -201,6 +246,28 @@ class MapboxYolServisi extends YolServisi {
     UlasimTuru tur, {
     required bool alternatif,
   }) async {
+    var yollar = await _sor(a, b, tur, alternatif: alternatif);
+    if (yollar.isNotEmpty && yollar.every((y) => y.vapurlar.isNotEmpty)) {
+      // Karadan yol var mı diye bir kez daha sorulur. Baştan sorulmaz:
+      // Kadıköy gibi yerlerde Mapbox vapuru yine kullanır ama iskeleyi
+      // değiştirip yolu 40 kilometreye uzatır; o zaman ilk yanıt kalır.
+      final kara = await _sor(a, b, tur, alternatif: alternatif, kara: true);
+      if (kara.any((y) => y.vapurlar.isEmpty)) yollar = kara;
+    }
+    yollar = vapursuzlariSec(yollar);
+    if (tur.sureCarpani == 1) return yollar;
+    return [
+      for (final yol in yollar) yol.sureyle(yol.saniye * tur.sureCarpani),
+    ];
+  }
+
+  Future<List<Yol>> _sor(
+    LatLng a,
+    LatLng b,
+    UlasimTuru tur, {
+    required bool alternatif,
+    bool kara = false,
+  }) async {
     final adres = Uri.https(
       'api.mapbox.com',
       '/directions/v5/mapbox/${tur.mapboxAdi}/'
@@ -210,6 +277,7 @@ class MapboxYolServisi extends YolServisi {
         'overview': 'full',
         'steps': 'true',
         if (alternatif) 'alternatives': 'true',
+        if (kara) 'exclude': 'ferry',
         'language': arapcaMi ? 'ar' : (ingilizceMi ? 'en' : 'tr'),
         'access_token': anahtar,
       },
@@ -217,11 +285,7 @@ class MapboxYolServisi extends YolServisi {
     try {
       final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
       if (c.statusCode != 200) return const [];
-      final yollar = yollariOku(utf8.decode(c.bodyBytes));
-      if (tur.sureCarpani == 1) return yollar;
-      return [
-        for (final yol in yollar) yol.sureyle(yol.saniye * tur.sureCarpani),
-      ];
+      return yollariOku(utf8.decode(c.bodyBytes));
     } catch (_) {
       return const [];
     }
@@ -282,5 +346,51 @@ Yol? _yolOku(Map y) {
     metre: (y['distance'] as num? ?? 0).toDouble(),
     saniye: (y['duration'] as num? ?? 0).toDouble(),
     adimlar: adimlariOku(y),
+    vapurlar: _vapurlar(y, noktalar),
   );
+}
+
+/// Mapbox yolundaki vapur adımlarının çizgideki yeri.
+List<VapurParcasi> _vapurlar(Map yol, List<LatLng> noktalar) {
+  final bacaklar = yol['legs'];
+  if (bacaklar is! List) return const [];
+  final sonuc = <VapurParcasi>[];
+  var imlec = 0;
+  // Adımın ucu çizginin bir köşesidir; yuvarlama payıyla en yakını aranır.
+  int? bul(Object? k) {
+    if (k is! List || k.length < 2) return null;
+    final en = (k[1] as num).toDouble(), boy = (k[0] as num).toDouble();
+    for (var i = imlec; i < noktalar.length; i++) {
+      if ((noktalar[i].latitude - en).abs() < 1.5e-5 &&
+          (noktalar[i].longitude - boy).abs() < 1.5e-5) {
+        return i;
+      }
+    }
+    return null;
+  }
+
+  for (final b in bacaklar) {
+    if (b is! Map || b['steps'] is! List) continue;
+    for (final a in b['steps'] as List) {
+      if (a is! Map || a['mode'] != 'ferry') continue;
+      final geo = a['geometry'];
+      final k = geo is Map ? geo['coordinates'] : null;
+      if (k is! List || k.length < 2) continue;
+      final bas = bul(k.first);
+      if (bas == null) continue;
+      imlec = bas + 1;
+      final son = bul(k.last);
+      if (son == null) continue;
+      imlec = son;
+      sonuc.add(
+        VapurParcasi(
+          ad: yolAdiOku(a['name']),
+          bas: bas,
+          son: son,
+          metre: (a['distance'] as num? ?? 0).toDouble(),
+        ),
+      );
+    }
+  }
+  return sonuc;
 }

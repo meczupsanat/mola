@@ -5861,6 +5861,30 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Hemen yanında:'**
   String get hemenYaninda;
+
+  /// No description provided for @vapuraBin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vapura bin'**
+  String get vapuraBin;
+
+  /// No description provided for @m0VapurunaBin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} vapuruna bin'**
+  String m0VapurunaBin(Object p0);
+
+  /// No description provided for @buYoldaVapurVar0SeferSaatlerineBak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yolda vapur var ({p0}). Sefer saatlerine bak; bekleme süreye eklenmedi.'**
+  String buYoldaVapurVar0SeferSaatlerineBak(Object p0);
+
+  /// No description provided for @buYoldaVapurVarSeferSaatlerineBak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.'**
+  String get buYoldaVapurVarSeferSaatlerineBak;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

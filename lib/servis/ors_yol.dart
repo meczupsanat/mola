@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
@@ -109,13 +110,14 @@ class OrsYolServisi extends YolServisi {
                 'language': ingilizceMi ? 'en' : 'tr',
               }),
             )
-            .timeout(const Duration(seconds: 15));
+            // Geçit gerekirse vapursuz yolu ikinci kez sorar.
+            .timeout(const Duration(seconds: 20));
       }
 
       var c = await cagir();
       if (c?.statusCode == 401) c = await cagir(yenile: true);
       if (c == null || c.statusCode != 200) return await yedek();
-      final yollar = orsYollariniOku(utf8.decode(c.bodyBytes));
+      final yollar = vapursuzlariSec(orsYollariniOku(utf8.decode(c.bodyBytes)));
       return yollar.isEmpty ? await yedek() : yollar;
     } catch (_) {
       // Sunucuya ulaşılamazsa, sınır dolduysa ya da internet yoksa Mapbox'a
@@ -130,6 +132,7 @@ List<Yol> orsYollariniOku(String govde) {
   final veri = jsonDecode(govde);
   if (veri is! Map || veri['features'] is! List) return const [];
   final sonuc = <Yol>[];
+  String? ilkEk, ilkCizgi;
   for (final f in veri['features'] as List) {
     if (f is! Map) continue;
     final geo = f['geometry'];
@@ -142,20 +145,140 @@ List<Yol> orsYollariniOku(String govde) {
     ];
     if (noktalar.length < 2) continue;
     final ozet = oz['summary'] is Map ? oz['summary'] as Map : const {};
+    // Servis, öteki yollara bazen ilk yolun zemin ve yol türü bilgisini
+    // kopyalıyor (31 Aralık 2026'da ölçüldü). Öyle bilgi kullanılmaz; ilk
+    // yol vapurluysa ya da yol vapura benziyorsa o yol hiç gösterilmez.
+    final ek = jsonEncode(oz['extras']);
+    final cizgi = jsonEncode(geo['coordinates']);
+    final kopya = ek == ilkEk && cizgi != ilkCizgi;
+    final ekKendinin = !kopya && _ekUyuyor(oz, noktalar.length);
+    ilkEk ??= ek;
+    ilkCizgi ??= cizgi;
+    if (!ekKendinin &&
+        sonuc.isNotEmpty &&
+        (sonuc.first.vapurlar.isNotEmpty || _vapuraBenziyor(oz, noktalar))) {
+      continue;
+    }
+    final vapurlar = ekKendinin
+        ? _vapurlar(oz, noktalar)
+        : const <VapurParcasi>[];
     sonuc.add(
       Yol(
         noktalar: noktalar,
         metre: (ozet['distance'] as num? ?? 0).toDouble(),
-        saniye: (ozet['duration'] as num? ?? 0).toDouble(),
-        adimlar: _adimlar(oz, noktalar),
-        zemin: _zemin(oz, noktalar),
+        saniye: _sure(oz, (ozet['duration'] as num? ?? 0).toDouble(), vapurlar),
+        adimlar: _adimlar(oz, noktalar, vapurlar),
+        vapurlar: vapurlar,
+        zemin: ekKendinin ? _zemin(oz, noktalar) : null,
       ),
     );
   }
   return sonuc;
 }
 
-List<YolAdimi> _adimlar(Map oz, List<LatLng> noktalar) {
+/// Ek bilginin aralıkları bu yolun son noktasında mı bitiyor?
+bool _ekUyuyor(Map oz, int nokta) {
+  final ek = oz['extras'];
+  if (ek is! Map) return true;
+  for (final e in ek.values) {
+    final v = e is Map ? e['values'] : null;
+    if (v is! List || v.isEmpty) continue;
+    final son = v.last;
+    if (son is List && son.length > 1 && (son[1] as num) != nokta - 1) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/// Yol türü bilinmeyen yolda vapur izi: iki noktası arasında 700 metreden
+/// uzun düz çizgi ya da "Sirkeci - Harem", "Adalar Hattı" gibi uzun bir adım.
+bool _vapuraBenziyor(Map oz, List<LatLng> noktalar) {
+  const d = Distance();
+  for (var i = 1; i < noktalar.length; i++) {
+    if (d(noktalar[i - 1], noktalar[i]) > 700) return true;
+  }
+  final hat = RegExp(
+    r'\S - \S|hatt[ıi]|vapur|feribot|ferry',
+    caseSensitive: false,
+  );
+  return _adimlarHam(oz).any(
+    (a) =>
+        (a['distance'] as num? ?? 0) > 700 &&
+        hat.hasMatch((a['name'] ?? '').toString()),
+  );
+}
+
+/// Yolun vapurla geçilen aralıkları (waytype 9); bitişikler birleşir.
+List<VapurParcasi> _vapurlar(Map oz, List<LatLng> noktalar) {
+  final ek = oz['extras'];
+  final tur = ek is Map ? ek['waytype'] : null;
+  if (tur is! Map || tur['values'] is! List) return const [];
+  final araliklar = <(int, int)>[];
+  for (final v in tur['values'] as List) {
+    if (v is! List || v.length < 3 || (v[2] as num).toInt() != 9) continue;
+    final bas = (v[0] as num).toInt().clamp(0, noktalar.length - 1);
+    final son = (v[1] as num).toInt().clamp(0, noktalar.length - 1);
+    if (son <= bas) continue;
+    if (araliklar.isNotEmpty && araliklar.last.$2 >= bas) {
+      araliklar.last = (araliklar.last.$1, son);
+    } else {
+      araliklar.add((bas, son));
+    }
+  }
+  const d = Distance();
+  return [
+    for (final (bas, son) in araliklar)
+      VapurParcasi(
+        ad: _adimlarHam(oz)
+            .where((a) => _ortusur(a, bas, son))
+            .map((a) => yolAdiOku(a['name']))
+            .firstWhere((ad) => ad.isNotEmpty, orElse: () => ''),
+        bas: bas,
+        son: son,
+        metre: [for (var i = bas; i < son; i++) d(noktalar[i], noktalar[i + 1])]
+            .fold(0, (t, x) => t + x),
+      ),
+  ];
+}
+
+Iterable<Map> _adimlarHam(Map oz) sync* {
+  final bolumler = oz['segments'];
+  if (bolumler is! List) return;
+  for (final b in bolumler) {
+    if (b is! Map || b['steps'] is! List) continue;
+    yield* (b['steps'] as List).whereType<Map>();
+  }
+}
+
+/// Adımın en az yarısı verilen aralıkta mı?
+bool _ortusur(Map adim, int bas, int son) {
+  final wp = adim['way_points'];
+  if (wp is! List || wp.length < 2) return false;
+  final a = (wp[0] as num).toInt(), b = (wp[1] as num).toInt();
+  final ortak = math.min(b, son) - math.max(a, bas);
+  return ortak > 0 && ortak * 2 >= b - a;
+}
+
+/// OpenRouteService yürüyüşte vapuru da yürüme hızıyla sayıyor (5,7 km için
+/// 68 dakika). Vapur parçası saatte 15 km ile hesaplanır; iskelede bekleme
+/// bilinmediği için eklenmez, ekranda ayrıca söylenir.
+double _sure(Map oz, double saniye, List<VapurParcasi> vapurlar) {
+  var s = saniye;
+  for (final a in _adimlarHam(oz)) {
+    if (!vapurlar.any((v) => _ortusur(a, v.bas, v.son))) continue;
+    final eski = (a['duration'] as num? ?? 0).toDouble();
+    final yeni = (a['distance'] as num? ?? 0) / (15 / 3.6);
+    if (yeni < eski) s -= eski - yeni;
+  }
+  return s;
+}
+
+List<YolAdimi> _adimlar(
+  Map oz,
+  List<LatLng> noktalar,
+  List<VapurParcasi> vapurlar,
+) {
   final sonuc = <YolAdimi>[];
   final bolumler = oz['segments'];
   if (bolumler is! List) return sonuc;
@@ -166,14 +289,17 @@ List<YolAdimi> _adimlar(Map oz, List<LatLng> noktalar) {
       final wp = a['way_points'];
       final i = wp is List && wp.isNotEmpty ? (wp.first as num).toInt() : 0;
       final (tur, yon) = _hareket((a['type'] as num? ?? 6).toInt());
+      final vapur =
+          tur != 'arrive' && vapurlar.any((v) => _ortusur(a, v.bas, v.son));
+      final ad = yolAdiOku(a['name']);
       sonuc.add(
         YolAdimi(
-          komut: (a['instruction'] ?? '').toString(),
+          komut: vapur ? vapurKomutu(ad) : (a['instruction'] ?? '').toString(),
           metre: (a['distance'] as num? ?? 0).toDouble(),
           konum: noktalar[i.clamp(0, noktalar.length - 1)],
-          tur: tur,
+          tur: vapur ? YolAdimi.vapurTuru : tur,
           yon: yon,
-          yolAdi: yolAdiOku(a['name']),
+          yolAdi: ad,
         ),
       );
     }

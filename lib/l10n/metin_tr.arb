@@ -2699,5 +2699,23 @@
       }
     }
   },
-  "hemenYaninda": "Hemen yanında:"
+  "hemenYaninda": "Hemen yanında:",
+  "vapuraBin": "Vapura bin",
+  "m0VapurunaBin": "{p0} vapuruna bin",
+  "@m0VapurunaBin": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buYoldaVapurVar0SeferSaatlerineBak": "Bu yolda vapur var ({p0}). Sefer saatlerine bak; bekleme süreye eklenmedi.",
+  "@buYoldaVapurVar0SeferSaatlerineBak": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "buYoldaVapurVarSeferSaatlerineBak": "Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi."
 }

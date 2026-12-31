@@ -98,10 +98,12 @@ String mesafeYazisi(double metre) {
   return (metre: enIyi, sira: sira);
 }
 
-/// Bir yer rotaya bundan yakınsa "yolda" sayılır (Müslüm, 31 Aralık 2026:
-/// "kişi hedefini bırakıp başka yöne 1 km gitmek istemeyecektir ... 100
-/// metre mantıklı"). Çit mesafesinden bağımsızdır.
-const double yolUstuMetresi = 100;
+/// Bir yer rotaya bundan yakınsa "yolda" sayılır. Çit mesafesinden
+/// bağımsızdır (Müslüm, 31 Aralık 2026: "200 metre yap 100 çok az oldu").
+const double yolUstuMetresi = 200;
+
+/// Yoldayken bir yer bundan yakınsa "Hemen yanında" yazar.
+const double yanindaMetresi = 100;
 
 /// Yol üstündeki bir yer ve yolun çizgisine uzaklığı.
 typedef YoldakiYer = ({Mekan mekan, double metre});
@@ -143,6 +145,29 @@ List<YoldakiYer> yolUstundekiler(
   }
   bulunan.sort((a, b) => a.$2.compareTo(b.$2));
   return [for (final b in bulunan) b.$1];
+}
+
+/// [yolUstundekiler]'in birkaç parçalı yol için olanı (ör. vapurdan önceki ve
+/// sonraki yürüyüş). Yer, en yakın geçilen parçada bir kez sayılır.
+List<YoldakiYer> parcalarUstundekiler(
+  Iterable<List<LatLng>> parcalar,
+  List<Mekan> mekanlar, {
+  double esikMetre = yolUstuMetresi,
+  String? haric,
+}) {
+  final enYakin = <String, YoldakiYer>{};
+  for (final p in parcalar) {
+    for (final y in yolUstundekiler(
+      p,
+      mekanlar,
+      esikMetre: esikMetre,
+      haric: haric,
+    )) {
+      final eski = enYakin[y.mekan.id];
+      if (eski == null || y.metre < eski.metre) enYakin[y.mekan.id] = y;
+    }
+  }
+  return enYakin.values.toList();
 }
 
 /// Durakları [bas] noktasından başlayarak hep en yakın bir sonrakine

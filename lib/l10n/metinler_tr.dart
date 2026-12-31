@@ -3534,4 +3534,21 @@ class MetinlerTr extends Metinler {
 
   @override
   String get hemenYaninda => 'Hemen yanında:';
+
+  @override
+  String get vapuraBin => 'Vapura bin';
+
+  @override
+  String m0VapurunaBin(Object p0) {
+    return '$p0 vapuruna bin';
+  }
+
+  @override
+  String buYoldaVapurVar0SeferSaatlerineBak(Object p0) {
+    return 'Bu yolda vapur var ($p0). Sefer saatlerine bak; bekleme süreye eklenmedi.';
+  }
+
+  @override
+  String get buYoldaVapurVarSeferSaatlerineBak =>
+      'Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.';
 }

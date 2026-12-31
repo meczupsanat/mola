@@ -958,5 +958,9 @@
   "rotaninTamaminiGoster": "Show the whole route",
   "m0BaskaUygulamadaAcilir": "{p0}, opens in another maps app",
   "yer0Yola1Uzakta": "{p0}, {p1} from the route",
-  "hemenYaninda": "Right next to you:"
+  "hemenYaninda": "Right next to you:",
+  "vapuraBin": "Take the ferry",
+  "m0VapurunaBin": "Take the {p0} ferry",
+  "buYoldaVapurVar0SeferSaatlerineBak": "This route includes a ferry ({p0}). Check the timetable; waiting is not included in the time.",
+  "buYoldaVapurVarSeferSaatlerineBak": "This route includes a ferry. Check the timetable; waiting is not included in the time."
 }

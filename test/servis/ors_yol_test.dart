@@ -200,4 +200,168 @@ void main() {
     expect(yenilendi, 1);
     expect(y!.zemin, isNotNull);
   });
+
+  /// Son parçası vapurla geçilen yol; [vapur] yanlışsa aynı yol karadan.
+  Map<String, Object?> vapurluYol({bool vapur = true}) => {
+    'geometry': {
+      'coordinates': [
+        [28.9700, 41.0080],
+        [28.9705, 41.0080],
+        [28.9710, 41.0080],
+        [29.0200, 40.9950],
+        [29.0205, 40.9950],
+      ],
+    },
+    'properties': {
+      'summary': {'distance': 4570.0, 'duration': 3290.0},
+      'segments': [
+        {
+          'steps': [
+            {
+              'distance': 85.0,
+              'duration': 61.0,
+              'type': 11,
+              'instruction': 'Doğuya yürüyün',
+              'way_points': [0, 2],
+            },
+            {
+              'distance': 4400.0,
+              'duration': 3168.0,
+              'type': 1,
+              'name': 'Kadıköy - Eminönü',
+              'instruction': 'Kadıköy - Eminönü tarafına doğru sağa dönün',
+              'way_points': [2, 3],
+            },
+            {
+              'distance': 85.0,
+              'duration': 61.0,
+              'type': 0,
+              'name': '-',
+              'instruction': 'Sola dönün',
+              'way_points': [3, 4],
+            },
+            {
+              'distance': 0.0,
+              'type': 10,
+              'instruction': 'Vardınız',
+              'way_points': [4, 4],
+            },
+          ],
+        },
+      ],
+      'extras': {
+        'waytype': {
+          'values': [
+            [0, 2, 7],
+            [2, 3, vapur ? 9 : 7],
+            [3, 4, 7],
+          ],
+        },
+      },
+    },
+  };
+
+  test('vapurla geçilen parça ayrılır, "Vapura bin" denir ve süresi yürüme '
+      'hızıyla sayılmaz', () {
+    final y = orsYollariniOku(
+      jsonEncode({
+        'features': [vapurluYol()],
+      }),
+    ).single;
+    final v = y.vapurlar.single;
+    expect((v.ad, v.bas, v.son), ('Kadıköy - Eminönü', 2, 3));
+    expect(v.metre, closeTo(4370, 100));
+    expect(y.parcalar.map((p) => (p.noktalar.length, p.vapur)), [
+      (3, false),
+      (2, true),
+      (2, false),
+    ]);
+    expect(y.adimlar.map((a) => a.vapurMu), [false, true, false, false]);
+    expect(y.adimlar[1].komut, 'Kadıköy - Eminönü vapuruna bin');
+    // 4,4 km saatte 15 km ile 18 dakika, üstüne 2 dakika yürüyüş.
+    expect(y.saniye / 60, closeTo(19.6, 0.5));
+  });
+
+  test('karadan yol varsa vapurlu yol gösterilmez, yoksa kalır', () async {
+    Future<List<Yol>> sor(List<bool> vapurlular) => OrsYolServisi(
+      _gecit,
+      ic: _Mapbox(),
+      basamaksiz: () => false,
+      istemci: MockClient(
+        (r) async => http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'features': [for (final v in vapurlular) vapurluYol(vapur: v)],
+            }),
+          ),
+          200,
+        ),
+      ),
+    ).yollarBul(_a, _b, UlasimTuru.yuruyus);
+    final karma = await sor([true, false, true]);
+    expect(karma.single.vapurlar, isEmpty);
+    expect(karma.single.parcalar.single.noktalar, hasLength(5));
+    expect(await sor([true, true]), hasLength(2));
+  });
+
+  test('servisin ilk yoldan kopyaladığı bilgi öteki yola yazılmaz', () {
+    final ilk = (_yanit['features']! as List).first as Map;
+    Map<String, Object?> oteki(List<List<double>> k, {String ad = '-'}) => {
+      'geometry': {'coordinates': k},
+      'properties': {
+        'summary': {'distance': 900.0, 'duration': 700.0},
+        'segments': [
+          {
+            'steps': [
+              {
+                'distance': 900.0,
+                'type': 11,
+                'name': ad,
+                'instruction': 'Yürüyün',
+                'way_points': [0, k.length - 1],
+              },
+            ],
+          },
+        ],
+        'extras': (ilk['properties'] as Map)['extras'],
+      },
+    };
+    const kisa = [
+      [28.9700, 41.0080],
+      [28.9705, 41.0085],
+      [28.9710, 41.0085],
+      [28.9715, 41.0085],
+      [28.9720, 41.0080],
+    ];
+    const uzun = [
+      [28.9700, 41.0080],
+      [28.9900, 41.0080],
+      [28.9720, 41.0080],
+    ];
+    List<Yol> oku(Object? y) => orsYollariniOku(
+      jsonEncode({
+        'features': [ilk, y],
+      }),
+    );
+    final yollar = oku(oteki(kisa));
+    expect(yollar, hasLength(2));
+    expect(yollar[0].zemin, isNotNull);
+    expect(yollar[1].zemin, isNull);
+    // Denizden geçtiği belli olan ya da vapur hattı adı taşıyan yol elenir.
+    expect(oku(oteki(uzun)), hasLength(1));
+    expect(oku(oteki(kisa, ad: 'Sirkeci - Harem')), hasLength(1));
+    // İlk yol vapurluysa türü bilinmeyen yol karadan sayılmaz.
+    final vapurlu = vapurluYol();
+    final kopya = oteki(kisa);
+    (kopya['properties']! as Map)['extras'] =
+        (vapurlu['properties']! as Map)['extras'];
+    final v = vapursuzlariSec(
+      orsYollariniOku(
+        jsonEncode({
+          'features': [vapurlu, kopya],
+        }),
+      ),
+    );
+    expect(v.single.vapurlar, hasLength(1));
+  });
 }

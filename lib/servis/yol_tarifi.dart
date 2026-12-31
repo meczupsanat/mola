@@ -35,6 +35,11 @@ class YolAdimi {
 
   bool get varisMi => tur == 'arrive';
 
+  /// Bu adım vapurla geçiliyor.
+  bool get vapurMu => tur == vapurTuru;
+
+  static const vapurTuru = 'ferry';
+
   /// Yolun adı büyük yazılıp altına "Sola dön" konabilecek hareketler.
   /// Dönel kavşakta kaçıncı çıkış olduğu önemlidir; orada Mapbox'ın cümlesi
   /// olduğu gibi kalır.
@@ -45,6 +50,11 @@ class YolAdimi {
       tur != 'rotary' &&
       tur != 'exit rotary';
 }
+
+/// Vapur adımında söylenen cümle; servisler "... Feribot caddesine dönün"
+/// diyordu.
+String vapurKomutu(String hat) =>
+    hat.isEmpty ? ceviri.vapuraBin : ceviri.m0VapurunaBin(hat);
 
 /// Yol adı; servis "-" ya da boş verdiyse boş.
 String yolAdiOku(Object? ad) {
@@ -108,14 +118,18 @@ List<YolAdimi> adimlariOku(Map yol) {
       if (h is! Map || h['location'] is! List) continue;
       final k = h['location'] as List;
       if (k.length < 2) continue;
+      final vapur = a['mode'] == 'ferry';
+      final ad = yolAdiOku(a['name']);
       sonuc.add(
         YolAdimi(
-          komut: komutuDuzelt((h['instruction'] ?? '').toString()),
+          komut: vapur
+              ? vapurKomutu(ad)
+              : komutuDuzelt((h['instruction'] ?? '').toString()),
           metre: (a['distance'] as num? ?? 0).toDouble(),
           konum: LatLng((k[1] as num).toDouble(), (k[0] as num).toDouble()),
-          tur: (h['type'] ?? '').toString(),
+          tur: vapur ? YolAdimi.vapurTuru : (h['type'] ?? '').toString(),
           yon: (h['modifier'] ?? '').toString(),
-          yolAdi: yolAdiOku(a['name']),
+          yolAdi: ad,
         ),
       );
     }

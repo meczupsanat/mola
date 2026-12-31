@@ -8,7 +8,9 @@ Son güncelleme: 31 Aralık 2026.
 
 31 Aralık: ✓ Rota ekranı yenilendi (inceleme belgesi, 19. madde).
 ✓ Telefonda görüldü: rota iki kutunun arasında (Müslüm'ün ekran görüntüsü).
-✓ "Yolda" sırası yalnız çizgiye 100 metreden yakın yerler (20. madde).
+✓ "Yolda" sırası yalnız çizgiye 200 metreden yakın yerler (20 ve 21. madde).
+✓ Yürüyüş yolu denizin üstünden geçmiyor; başka yol yoksa vapur olduğu yazıyor (21. madde).
+○ Söz bekleyenler: uzun yolda eksik tırmanış, 8 km'den uzak yerde süreler, "5 sa 52 dk", Yarımada'da kasma (21. madde).
 
 ## İleri sürüm: Sürüklen (Müslüm, 31 Aralık 2026)
 

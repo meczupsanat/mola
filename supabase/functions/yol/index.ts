@@ -3,7 +3,8 @@
 // Yalnız oturum açmış (misafir dahil) kullanıcılar, günde sınırlı sayıda
 // ve yalnız kısa yürüyüş yolları için çağırabilir.
 
-const ORS = "https://api.openrouteservice.org/v2/directions";
+// Servis Kasım 2026'da bu adrese taşındı; eskisi artık 410 veriyor.
+const ORS = "https://api.heigit.org/openrouteservice/v2/directions";
 const PROFILLER = new Set(["foot-walking", "wheelchair"]);
 const GUNLUK_SINIR = 300;
 // İki nokta arası en çok 40 km (uygulama 8 km'den uzununu zaten istemez).
@@ -29,6 +30,21 @@ function cevap(durum: number, govde: unknown): Response {
     status: durum,
     headers: { "Content-Type": "application/json", ...CORS },
   });
+}
+
+/// Yanıttaki bütün yollar vapura biniyor mu? (waytype 9)
+function hepsiVapurlu(metin: string): boolean {
+  try {
+    const yollar = JSON.parse(metin).features;
+    return Array.isArray(yollar) && yollar.length > 0 &&
+      yollar.every((y) =>
+        (y?.properties?.extras?.waytype?.values ?? []).some(
+          (v: number[]) => v[2] === 9,
+        )
+      );
+  } catch {
+    return false;
+  }
 }
 
 Deno.serve(async (istek: Request) => {
@@ -90,9 +106,8 @@ Deno.serve(async (istek: Request) => {
   const sayi = Number(await sayac.json());
   if (!(sayi <= GUNLUK_SINIR)) return cevap(429, { hata: "günlük sınır" });
   const dil = govde.language === "tr" ? "tr" : "en";
-  let ors: Response;
-  try {
-    ors = await fetch(`${ORS}/${profil}/geojson`, {
+  const sor = (vapursuz: boolean, sure: number): Promise<Response> =>
+    fetch(`${ORS}/${profil}/geojson`, {
       method: "POST",
       headers: { Authorization: anahtar, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -103,17 +118,33 @@ Deno.serve(async (istek: Request) => {
         ...(profil === "foot-walking"
           ? { alternative_routes: { target_count: 3 } }
           : {}),
+        ...(vapursuz ? { options: { avoid_features: ["ferries"] } } : {}),
       }),
-      signal: AbortSignal.timeout(12_000),
+      signal: AbortSignal.timeout(sure),
     });
+  let ors: Response;
+  try {
+    ors = await sor(false, 12_000);
   } catch {
     return cevap(502, { hata: "yol servisi yanıt vermedi" });
   }
   if (!ors.ok) {
+    // Servis taşınır ya da anahtar düşerse uygulama sessizce Mapbox'a
+    // geçiyor; neden günlükte görünsün.
+    console.error("ORS", ors.status);
     return cevap(ors.status === 429 ? 429 : 502, { hata: "yol bulunamadı" });
   }
-  return new Response(await ors.text(), {
-    status: ors.status,
+  let metin = await ors.text();
+  if (hepsiVapurlu(metin)) {
+    // Karadan yol varsa o verilir. Deniz aşırı yerde (Kadıköy, Adalar) böyle
+    // yol yoktur; servis uzun süre arar, beklemeden vapurlu yolla kalınır.
+    try {
+      const kara = await sor(true, 5_000);
+      if (kara.ok) metin = await kara.text();
+    } catch { /* vapurlu yol kalır */ }
+  }
+  return new Response(metin, {
+    status: 200,
     headers: { "Content-Type": "application/json", ...CORS },
   });
 });

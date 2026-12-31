@@ -49,6 +49,9 @@ LatLng _ara(double x, double y) => LatLng(
 );
 
 class _UcYol extends YolServisi {
+  /// Yolların ikinci parçası vapurla geçilsin mi?
+  static bool vapurlu = false;
+
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
 
@@ -63,15 +66,26 @@ class _UcYol extends YolServisi {
       noktalar: n,
       metre: m,
       saniye: m / hiz * tur.sureCarpani,
+      vapurlar: [
+        if (vapurlu)
+          const VapurParcasi(
+            ad: 'Kadıköy - Eminönü - Adalar',
+            bas: 1,
+            son: 2,
+            metre: 300,
+          ),
+      ],
       adimlar: [
         YolAdimi(komut: 'Kuzeye ilerleyin', metre: 60, konum: n.first),
         YolAdimi(
-          komut: "İzmir Caddesi'ne doğru sola dönün.",
+          komut: vapurlu
+              ? vapurKomutu('Kadıköy - Eminönü - Adalar')
+              : "İzmir Caddesi'ne doğru sola dönün.",
           metre: 90,
           konum: n[1],
-          tur: 'turn',
+          tur: vapurlu ? YolAdimi.vapurTuru : 'turn',
           yon: 'left',
-          yolAdi: 'İzmir Caddesi',
+          yolAdi: vapurlu ? 'Kadıköy - Eminönü - Adalar' : 'İzmir Caddesi',
         ),
         YolAdimi(
           komut: 'Sağa dönün.',
@@ -159,6 +173,7 @@ void main() {
   tearDown(() {
     uygulamaSaati = DateTime.now;
     dilAyari.value = Dil.tr;
+    _UcYol.vapurlu = false;
   });
 
   late YuruyusKaynagi kaynak;
@@ -398,7 +413,7 @@ void main() {
         value.substring('yol-ustu-'.length),
   };
 
-  testWidgets('"Yolda" sırasında yalnız seçili yolun 100 metre yakınındakiler '
+  testWidgets('"Yolda" sırasında yalnız seçili yolun 200 metre yakınındakiler '
       'yazar; haritadaki yerler eksilmez', (t) async {
     await ac(t);
     int haritadaki() => t
@@ -412,7 +427,7 @@ void main() {
     final yollar = await _UcYol().yollarBul(_bas, _hedef, UlasimTuru.yuruyus);
     Set<String> beklenen(Yol y) => {
       for (final m in pilotMekanlar)
-        if (m.id != id && cizgiyeUzaklik(m.konum, y.noktalar).metre <= 100)
+        if (m.id != id && cizgiyeUzaklik(m.konum, y.noktalar).metre <= 200)
           m.id,
     };
     // Yollar farklı yerlerden geçiyor ki test bir şey ölçsün.
@@ -424,11 +439,17 @@ void main() {
       await t.pumpAndSettle();
       expect(yoldakiler(t), beklenen(yollar[i]), reason: '$i. yol');
       // Adın yanında yolun çizgisine uzaklığı yazar.
-      final m = pilotMekanlar.firstWhere(
-        (m) => m.id == beklenen(yollar[i]).single,
-      );
-      final uzak = cizgiyeUzaklik(m.konum, yollar[i].noktalar).metre;
-      expect(find.textContaining('${m.ad} · ${mesafeYazisi(uzak)}'), findsOne);
+      for (final m in pilotMekanlar) {
+        if (!beklenen(yollar[i]).contains(m.id)) continue;
+        final uzak = cizgiyeUzaklik(m.konum, yollar[i].noktalar).metre;
+        expect(
+          find.textContaining(
+            '${m.ad} · ${mesafeYazisi(uzak)}',
+            skipOffstage: false,
+          ),
+          findsOne,
+        );
+      }
       await resim(t, 'yolda-$i');
     }
 
@@ -563,6 +584,46 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
       expect(t.takeException(), isNull);
       if (ad != 'yatay') isaretGorunur(t);
+      await bitir(t);
+    });
+  }
+
+  for (final (ad, yazi, dil) in [
+    ('vapur', 1.0, Dil.tr),
+    ('vapur-buyuk', 2.0, Dil.tr),
+    ('vapur-arapca', 1.0, Dil.ar),
+  ]) {
+    testWidgets('$ad: mecbur kalınan vapur söylenir, denizin üstü kesik '
+        'çizgidir', (t) async {
+      _UcYol.vapurlu = true;
+      await ac(t, yazi: yazi, dil: dil);
+      await rotaAc(t);
+      await resim(t, '$ad-1');
+      expect(t.takeException(), isNull);
+      expect(
+        find.byKey(const ValueKey('rota-vapur'), skipOffstage: false),
+        findsOne,
+      );
+      expect(find.byKey(const ValueKey('yola-cik')).hitTestable(), findsOne);
+      rotaGorunur(t);
+      // Her yol üç çizgi: yürüyüş, vapur, yürüyüş.
+      final cizgiler = [
+        for (final k in t.widgetList<PolylineLayer>(find.byType(PolylineLayer)))
+          ...k.polylines,
+      ];
+      expect(
+        cizgiler.where((c) => c.pattern.segments != null),
+        hasLength(3),
+        reason: 'üç yolun vapur parçası kesik',
+      );
+      await t.tap(find.byKey(const ValueKey('yola-cik')));
+      await t.pumpAndSettle();
+      kaynak.git(LatLng(_bas.latitude + 0.00003, _bas.longitude + 0.00001));
+      await t.pumpAndSettle();
+      await resim(t, '$ad-2');
+      expect(t.takeException(), isNull);
+      expect(find.text(ceviri.vapuraBin), findsOneWidget);
+      expect(find.byIcon(Icons.directions_boat), findsWidgets);
       await bitir(t);
     });
   }

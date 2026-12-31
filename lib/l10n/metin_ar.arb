@@ -958,5 +958,9 @@
   "rotaninTamaminiGoster": "عرض المسار كاملًا",
   "m0BaskaUygulamadaAcilir": "{p0}، يُفتح في تطبيق خرائط آخر",
   "yer0Yola1Uzakta": "{p0}، على بُعد {p1} من الطريق",
-  "hemenYaninda": "بجانبك تمامًا:"
+  "hemenYaninda": "بجانبك تمامًا:",
+  "vapuraBin": "اركب العبّارة",
+  "m0VapurunaBin": "اركب عبّارة {p0}",
+  "buYoldaVapurVar0SeferSaatlerineBak": "يتضمن هذا الطريق عبّارة ({p0}). راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.",
+  "buYoldaVapurVarSeferSaatlerineBak": "يتضمن هذا الطريق عبّارة. راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب."
 }

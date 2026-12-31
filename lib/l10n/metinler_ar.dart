@@ -3518,4 +3518,21 @@ class MetinlerAr extends Metinler {
 
   @override
   String get hemenYaninda => 'بجانبك تمامًا:';
+
+  @override
+  String get vapuraBin => 'اركب العبّارة';
+
+  @override
+  String m0VapurunaBin(Object p0) {
+    return 'اركب عبّارة $p0';
+  }
+
+  @override
+  String buYoldaVapurVar0SeferSaatlerineBak(Object p0) {
+    return 'يتضمن هذا الطريق عبّارة ($p0). راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.';
+  }
+
+  @override
+  String get buYoldaVapurVarSeferSaatlerineBak =>
+      'يتضمن هذا الطريق عبّارة. راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.';
 }

@@ -299,7 +299,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
         : yakindakiler(konum, [
             for (final m in _istenenler)
               if (m.id != rota.mekanId) m,
-          ], yaricapMetre: yolUstuMetresi).firstOrNull;
+          ], yaricapMetre: yanindaMetresi).firstOrNull;
     // Pencere haritaya hep yer bırakır: büyük yazıda ve küçük ekranda üst
     // kısmı kendi içinde kayar.
     final ekran = MediaQuery.sizeOf(context).height;

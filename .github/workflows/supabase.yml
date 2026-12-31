@@ -84,6 +84,19 @@ jobs:
             printf 'ORS_KEY=%s\n' "$ORS_KEY" > "$dosya"
             supabase secrets set --env-file "$dosya" --project-ref "$SUPABASE_PROJECT_ID" --yes > /dev/null
             rm -f "$dosya"
+            # Yol servisi yanıt vermezse uygulama sessizce yedeğe geçer
+            # (Kasım 2026'da adres taşınınca böyle oldu); burada uyarı çıksın.
+            ors=$(sed -n 's/^const ORS = "\(.*\)";$/\1/p' supabase/functions/yol/index.ts)
+            kod=$(printf 'header = "Authorization: %s"\n' "$ORS_KEY" | curl -sS -K - \
+              -o /dev/null -w '%{http_code}' --max-time 30 \
+              -H 'Content-Type: application/json' \
+              -d '{"coordinates":[[28.9768,41.0054],[28.9700,41.0100]]}' \
+              "$ors/foot-walking/geojson" || true)
+            if [ "$kod" = "200" ]; then
+              echo "Yol servisi yanıt veriyor."
+            else
+              echo "::warning::Yol servisi $kod verdi; yürüyüş yolu yedeğe düşer, basamaksız yol çalışmaz. Adres: supabase/functions/yol/index.ts"
+            fi
           else
             echo "::notice::ORS_KEY yok; basamaksız yol ve yol zemini çalışmaz."
           fi

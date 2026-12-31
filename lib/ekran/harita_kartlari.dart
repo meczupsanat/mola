@@ -3,6 +3,7 @@ part of 'harita_ekrani.dart';
 /// Dönüş için simge.
 IconData donusIkonu(YolAdimi? a) {
   if (a == null || a.varisMi) return Icons.flag;
+  if (a.vapurMu) return Icons.directions_boat;
   return switch (a.yon) {
     'left' => Icons.turn_left,
     'right' => Icons.turn_right,

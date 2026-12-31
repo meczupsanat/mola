@@ -468,7 +468,7 @@ kalıyordu. Ön izlemeyi görüp "Böyle yap" dedi.
 Müslüm yeni ekranda gördü: "Benim çizdiğim rota da bunların hiç biri yok ki." Sıra, çit
 mesafesi kadar (500 m ile 5 km) uzaktaki yerleri de sayıyordu.
 
-- **Kural:** Yalnız seçili yolun çizgisine 100 metreden yakın yerler yazılır, adın yanında
+- **Kural:** Yalnız seçili yolun çizgisine 100 metreden (aynı akşam 200 oldu, 21. madde) yakın yerler yazılır, adın yanında
   çizgiye uzaklığıyla ("Bağlar Çeşmesi · 40 m"). Yoksa sıra hiç görünmez. Müslüm: "Sanırım
   100 metre mantıklı." (`yolUstuMetresi`, `lib/servis/mesafe.dart`)
 - Yürüyüş, bisiklet ve scooterda aynı; başka yol seçilince sıra da değişir. Yol
@@ -487,7 +487,49 @@ mesafesi kadar (500 m ile 5 km) uzaktaki yerleri de sayıyordu.
 - **Eski dost bildirimi:** Sevilen yerin semtine dönünce gelen hatırlatma artık 60 değil
   30 gün aradan sonra gelir. Müslüm: "1 ay yap dost bildirimini." (`mudavimAraligi`)
 - **Bilinen sınır:** Uzaklık yerin işaretine ölçülür. Büyük bir parkın kenarından geçilse
-  de işareti 100 metreden uzaksa sıraya girmez.
+  de işareti sınırdan (şimdi 200 metre) uzaksa sıraya girmez.
+
+### 21. Yürüyüş yolu denizin üstünden geçiyordu (31 Aralık)
+
+Müslüm uzun bir yürüyüş rotasında çizginin denizin üstünden geçtiğini gördü. İki ayrı neden vardı:
+
+- **Vapur yol sayılıyordu:** Mapbox yürüyüşte vapura da biniyor. Bakırköy'den Yenikapı'ya
+  8,9 kilometrelik vapur hattı, noktalı yürüyüş çizgisiyle çiziliyordu.
+- **Asıl yürüyüş servisi hiç yanıt vermiyordu:** OpenRouteService Kasım 2026'da
+  `api.openrouteservice.org` adresini kapattı (410), yenisi `api.heigit.org/openrouteservice`.
+  Sunucu eski adresi sorduğu için her yürüyüş sessizce Mapbox'a düşüyordu. Basamaksız yol ve
+  yol zemini bilgisi de bu yüzden çalışmıyordu. Aynı anahtar yeni adreste geçerli.
+
+Yapılanlar:
+
+- **Sunucu (`supabase/functions/yol/index.ts`):** Yeni adres. Dönen bütün yollar vapurluysa
+  vapursuz yol 5 saniye sınırla bir kez daha sorulur (deniz aşırı yerde servis bir dakikadan
+  uzun arıyor). Denemesi: `node --experimental-strip-types tool/yol_gecidi_test.mjs`.
+- **Bir daha sessiz bozulmasın:** Sunucu kurulurken (`supabase.yml`) yol servisi sorulur,
+  yanıt vermezse GitHub'da uyarı çıkar.
+- **Uygulama:** Karadan yol varsa vapurlu yol gösterilmez (`vapursuzlariSec`). Mapbox yalnız
+  vapurlu yol verirse `exclude=ferry` ile bir kez daha sorulur. Baştan böyle sorulmuyor, çünkü
+  Kadıköy'e bisiklet yolunu Çubuklu iskelesi üzerinden 41 kilometreye uzatıyordu.
+- **Başka yol yoksa (Kadıköy, Adalar):** Denizin üstü kesik çizgidir, kartta "Bu yolda vapur
+  var" yazar, dönüş şeridi "Vapura bin" der. OpenRouteService vapuru yürüme hızıyla sayıyordu;
+  süre saatte 15 kilometre ile hesaplanır, iskelede bekleme eklenmez ve bu kartta yazar.
+- **"Yolda" sınırı 200 metre:** Müslüm: "Rota üzerinde yer önerisini de 200 metre yap 100 çok
+  az oldu." Haritadaki yerler aynı kaldı. Yoldayken çıkan "Hemen yanında" satırı 100 metrede
+  kaldı (`yanindaMetresi`; Müslüm: "o 100 metrede kalsın"). Vapurla geçilen yerin kıyısı "yolda" sayılmaz.
+- **Denerken bulunan başka hata:** OpenRouteService öteki yollara bazen ilk yolun zemin ve yol
+  türü bilgisini kopyalıyor. Öyle bilgi artık o yolda yazılmaz.
+
+Gerçek yanıtlarla ölçülenler: Avcılar'dan Sultanahmet'e 28,1 km, Bakırköy'den Sultanahmet'e
+10,8 km, ikisi de karadan. Sultanahmet'ten Kadıköy'e 7,7 km, 5,7 kilometresi vapur.
+
+Müslüm'ün sözünü bekleyenler (yapılmadı):
+
+- Uzun yolda toplam tırmanış az çıkıyor. Yükseklik en çok 100 noktadan okunuyor
+  (`yoluOrnekle`), aradaki yokuşlar kayboluyor.
+- 8 kilometreden uzak yerde ulaşım türü seçilmeden süreler ve gerçek yol gelmiyor, rotanın
+  tamamı ekrana sığmıyor.
+- Uzun süreler "352 dk" yazıyor; "5 sa 52 dk" daha okunur.
+- Tarihi Yarımada'da harita çok kasıyor.
 
 ## Müslüm'ün kararları (30 Aralık)
 

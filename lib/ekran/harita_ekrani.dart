@@ -1422,6 +1422,44 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     super.dispose();
   }
 
+  /// Yolun çizgileri: yürüyüş noktalı, bisiklet ve scooter düz; vapurla
+  /// geçilen yer kesik çizgidir ki denizin üstünde yürünüyor sanılmasın.
+  List<HaritaCizgisi> _yolCizgileri(Yol y, {bool soluk = false}) => [
+    for (final p in y.parcalar)
+      HaritaCizgisi(
+        noktalar: p.noktalar,
+        desen: p.vapur
+            ? CizgiDeseni.kesik
+            : _rota.ulasim == UlasimTuru.yuruyus
+            ? CizgiDeseni.noktali
+            : CizgiDeseni.duz,
+        soluk: soluk,
+      ),
+  ];
+
+  /// Aynı çizgi düz haritada (web ve testler).
+  Polyline _duzHaritaCizgisi(HaritaCizgisi c) {
+    final duz = c.desen == CizgiDeseni.duz && !c.soluk;
+    return Polyline(
+      points: c.noktalar,
+      color: c.soluk ? const Color(0xFF8E97B8) : MolaRenk.altin,
+      strokeWidth: c.soluk
+          ? 4.5
+          : switch (c.desen) {
+              CizgiDeseni.noktali => 6,
+              CizgiDeseni.duz => 5,
+              CizgiDeseni.kesik => 4,
+            },
+      borderColor: duz ? MolaRenk.zemin : const Color(0x00000000),
+      borderStrokeWidth: duz ? 2 : 0,
+      pattern: switch (c.desen) {
+        CizgiDeseni.noktali => const StrokePattern.dotted(spacingFactor: 1.6),
+        CizgiDeseni.duz => const StrokePattern.solid(),
+        CizgiDeseni.kesik => StrokePattern.dashed(segments: const [10, 8]),
+      },
+    );
+  }
+
   /// Telefondaki 3B harita: aynı pinler, çit ve rota Mapbox katmanlarında.
   Widget _ucBoyutluHarita(
     List<YakinMekan> gorunenler,
@@ -1559,21 +1597,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       // Seçilmeyen yollar önce çizilir; seçili yol üstte kalır.
       if (_rota.tarif == null)
         for (final y in _rota.secenekler)
-          if (!identical(y, _rota.yol))
-            HaritaCizgisi(
-              noktalar: y.noktalar,
-              desen: _rota.ulasim == UlasimTuru.yuruyus
-                  ? CizgiDeseni.noktali
-                  : CizgiDeseni.duz,
-              soluk: true,
-            ),
+          if (!identical(y, _rota.yol)) ..._yolCizgileri(y, soluk: true),
       if (rota != null && _rota.yol != null)
-        HaritaCizgisi(
-          noktalar: rotaCizgisi,
-          desen: _rota.ulasim == UlasimTuru.yuruyus
-              ? CizgiDeseni.noktali
-              : CizgiDeseni.duz,
-        )
+        ..._yolCizgileri(_rota.yol!)
       else if (rota != null && !_rota.araniyor && rotaCizgisi.length > 1)
         HaritaCizgisi(noktalar: rotaCizgisi, desen: CizgiDeseni.kesik),
     ];
@@ -1670,12 +1696,20 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final rotaCizgisi = rota == null
         ? const <LatLng>[]
         : _rota.yol?.noktalar ?? [?rotaBaslangici, rota.konum];
-    // "Yolda" sırası: seçili yolun 100 metre yakınındakiler. Yol henüz
+    // "Yolda" sırası: seçili yolun 200 metre yakınındakiler. Yol henüz
     // bulunmadıysa çizgi kuş uçuşudur; ona bakıp "yolda" denmez.
     final yol = _rota.yol;
     final yolUstu = rota == null || yol == null
         ? const <YoldakiYer>[]
-        : yolUstundekiler(yol.noktalar, _istenenler, haric: rota.mekanId)
+        // Vapurla geçilen yerin kıyısı "yolda" sayılmaz.
+        : parcalarUstundekiler(
+                [
+                  for (final p in yol.parcalar)
+                    if (!p.vapur) p.noktalar,
+                ],
+                _istenenler,
+                haric: rota.mekanId,
+              )
               // Rotam'ın kendi durakları da yol üstü listesine girmez.
               .where((y) => !_rotam.iceriyorMu(y.mekan.id))
               .toList();
@@ -1796,35 +1830,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 if (_rota.tarif == null)
                                   for (final y in _rota.secenekler)
                                     if (!identical(y, _rota.yol))
-                                      Polyline(
-                                        points: y.noktalar,
-                                        color: const Color(0xFF8E97B8),
-                                        strokeWidth: 4.5,
-                                        pattern:
-                                            _rota.ulasim == UlasimTuru.yuruyus
-                                            ? const StrokePattern.dotted(
-                                                spacingFactor: 1.6,
-                                              )
-                                            : const StrokePattern.solid(),
-                                      ),
-                                if (_rota.yol != null &&
-                                    _rota.ulasim == UlasimTuru.yuruyus)
-                                  Polyline(
-                                    points: rotaCizgisi,
-                                    color: MolaRenk.altin,
-                                    strokeWidth: 6,
-                                    pattern: const StrokePattern.dotted(
-                                      spacingFactor: 1.6,
-                                    ),
-                                  )
-                                else if (_rota.yol != null)
-                                  Polyline(
-                                    points: rotaCizgisi,
-                                    color: MolaRenk.altin,
-                                    strokeWidth: 5,
-                                    borderColor: MolaRenk.zemin,
-                                    borderStrokeWidth: 2,
-                                  )
+                                      for (final c in _yolCizgileri(
+                                        y,
+                                        soluk: true,
+                                      ))
+                                        _duzHaritaCizgisi(c),
+                                if (_rota.yol != null)
+                                  for (final c in _yolCizgileri(_rota.yol!))
+                                    _duzHaritaCizgisi(c)
                                 else if (!_rota.araniyor &&
                                     rotaCizgisi.length > 1)
                                   Polyline(
