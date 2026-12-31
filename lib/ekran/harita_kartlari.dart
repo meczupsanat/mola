@@ -19,6 +19,10 @@ IconData donusIkonu(YolAdimi? a) {
 /// Bundan uzun yolda araba ve toplu taşıma öne çıkarılır.
 const uzunYolMetresi = 8000.0;
 
+/// Kuş uçuşu bundan uzak yere uygulama içinde yol aranmaz (yol geçidinin
+/// sınırı da bu); toplu taşıma ve araba önerilir.
+const enUzakRotaMetresi = 40000.0;
+
 IconData ulasimIkonu(UlasimTuru t) => switch (t) {
   UlasimTuru.yuruyus => Icons.directions_walk,
   UlasimTuru.bisiklet => Icons.directions_bike,

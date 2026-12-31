@@ -770,7 +770,10 @@ class KisaZiyaretSatiri extends StatelessWidget {
         // Yürünemeyecek kadar uzakta dakika anlamsız; yalnız mesafe.
         Text(mesafeYazisi(m), style: kucuk)
       else if (m != null)
-        Text(ceviri.m01Dk(mesafeYazisi(m), yuruyusDakikasi(m)), style: kucuk),
+        Text(
+          '${mesafeYazisi(m)} · ${dakikaYazisi(yuruyusDakikasi(m))}',
+          style: kucuk,
+        ),
     ];
     if (parcalar.isEmpty) return const SizedBox.shrink();
     return Wrap(

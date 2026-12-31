@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/dil.dart';
@@ -86,5 +90,55 @@ void main() {
     final o = yoluOrnekle(uzun);
     expect(o.length, lessThanOrEqualTo(100));
     expect(o.last, uzun.last);
+  });
+
+  test('bina damları düz yolu yokuş göstermez', () {
+    final o = yoluOrnekle(yol, aralik: 60);
+    // Her dördüncü noktada 6 metrelik bir bina.
+    final h = [for (var i = 0; i < o.length; i++) i % 4 == 2 ? 8.0 : 2.0];
+    final ham = yokusOzeti(o, h).tirmanis;
+    final yumusak = yokusOzeti(o, yukseltiyiYumusat(h)).tirmanis;
+    expect(yumusak, lessThan(ham * 0.4));
+    expect(yukseltiyiYumusat([1, 9, 1]), [1, 9, 1]);
+  });
+
+  test('uzun yolda ara yokuşlar kaybolmaz', () {
+    // 20 kilometre; her kilometrede 20 metre çıkılıp inilir.
+    final n = [for (var i = 0; i <= 400; i++) LatLng(41 + i * 0.00045, 29)];
+    final h = [
+      for (var i = 0; i <= 400; i++) (i % 20 < 10 ? i % 20 : 20 - i % 20) * 2.0,
+    ];
+    final oz = yoldanYokusOzeti(n, h);
+    expect(oz.tirmanis, closeTo(400, 30));
+    // Tek köşeli uzun parçada da çalışır.
+    final iki = yoldanYokusOzeti([n.first, n.last], [0, 100]);
+    expect(iki.tirmanis, closeTo(100, 2));
+    expect(iki.dikYokusMetre, 0);
+  });
+
+  test('yükseklik servisi uzun yolu 100 noktalık parçalarla sorar; biri '
+      'gelmezse hiç yazmaz', () async {
+    final sayilar = <int>[];
+    var bozuk = false;
+    final s = OpenMeteoYukseklik(
+      istemci: MockClient((r) async {
+        final n = r.url.queryParameters['latitude']!.split(',').length;
+        sayilar.add(n);
+        if (bozuk && sayilar.length == 2) return http.Response('', 429);
+        return http.Response(jsonEncode({'elevation': List.filled(n, 5)}), 200);
+      }),
+    );
+    final n = [for (var i = 0; i < 250; i++) LatLng(41 + i * 0.0005, 29)];
+    expect(await s.yukseklikler(n), hasLength(250));
+    expect(sayilar, [100, 100, 50]);
+    sayilar.clear();
+    bozuk = true;
+    expect(await s.yukseklikler(n), isNull);
+  });
+
+  test('uzun süre saat ve dakikayla yazılır', () {
+    expect(dakikaYazisi(42), '42 dk');
+    expect(dakikaYazisi(60), '1 sa');
+    expect(dakikaYazisi(352), '5 sa 52 dk');
   });
 }

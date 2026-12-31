@@ -57,6 +57,13 @@ int yuruyusDakikasi(double metre) {
   return (metre / 80).ceil();
 }
 
+/// "42 dk", "5 sa" ya da "5 sa 52 dk" biçiminde süre.
+String dakikaYazisi(int dakika) => dakika < 60
+    ? ceviri.m0Dk(dakika)
+    : dakika % 60 == 0
+    ? ceviri.m0Sa(dakika ~/ 60)
+    : ceviri.m0Sa1Dk(dakika ~/ 60, dakika % 60);
+
 /// "350 m" ya da "1,2 km" biçiminde gösterim.
 String mesafeYazisi(double metre) {
   if (metre < 1000) {

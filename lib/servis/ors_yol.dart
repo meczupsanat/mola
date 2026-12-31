@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import 'yokus.dart';
 import 'yol_servisi.dart';
 import 'yol_tarifi.dart';
 
@@ -170,10 +171,20 @@ List<Yol> orsYollariniOku(String govde) {
         adimlar: _adimlar(oz, noktalar, vapurlar),
         vapurlar: vapurlar,
         zemin: ekKendinin ? _zemin(oz, noktalar) : null,
+        yokus: _yokus(geo['coordinates'] as List, noktalar),
       ),
     );
   }
   return sonuc;
+}
+
+/// Yolun kendi yüksekliğinden yokuş özeti; yükseklik gelmediyse boş.
+YokusOzeti? _yokus(List koseler, List<LatLng> noktalar) {
+  final h = [
+    for (final k in koseler)
+      if (k is List && k.length >= 3 && k[2] is num) (k[2] as num).toDouble(),
+  ];
+  return h.length == noktalar.length ? yoldanYokusOzeti(noktalar, h) : null;
 }
 
 /// Ek bilginin aralıkları bu yolun son noktasında mı bitiyor?

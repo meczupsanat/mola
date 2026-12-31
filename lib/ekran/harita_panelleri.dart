@@ -185,13 +185,7 @@ extension _HaritaPanelleri on _HaritaEkraniState {
                   for (final d in kacDakikaSecenekleri)
                     ActionChip(
                       key: ValueKey('kac-dakika-$d'),
-                      label: Text(
-                        d < 60
-                            ? ceviri.m0Dk(d)
-                            : d % 60 == 0
-                            ? ceviri.m0Sa(d ~/ 60)
-                            : ceviri.m0Sa1Dk(d ~/ 60, d % 60),
-                      ),
+                      label: Text(dakikaYazisi(d)),
                       onPressed: () => Navigator.of(ctx).pop(d),
                     ),
                 ],

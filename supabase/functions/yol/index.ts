@@ -113,6 +113,8 @@ Deno.serve(async (istek: Request) => {
       body: JSON.stringify({
         coordinates: noktalar,
         extra_info: ["waytype", "surface"],
+        // Yokuş, yolun kendi yüksekliğinden hesaplanır.
+        elevation: true,
         instructions: true,
         language: dil,
         ...(profil === "foot-walking"

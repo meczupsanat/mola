@@ -1968,7 +1968,7 @@
     }
   },
   "tarifiBitir": "Tarifi bitir",
-  "m0Yaklasik1Dk2": "{p0} · yaklaşık {p1} dk {p2}",
+  "m0Yaklasik1Dk2": "{p0} · yaklaşık {p1} {p2}",
   "@m0Yaklasik1Dk2": {
     "placeholders": {
       "p0": {
@@ -1992,7 +1992,7 @@
       }
     }
   },
-  "kusUcusu0Yaklasik1Dk": "Kuş uçuşu {p0} · yaklaşık {p1} dk yürüme",
+  "kusUcusu0Yaklasik1Dk": "Kuş uçuşu {p0} · yaklaşık {p1} yürüme",
   "@kusUcusu0Yaklasik1Dk": {
     "placeholders": {
       "p0": {

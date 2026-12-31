@@ -10,7 +10,8 @@ Son güncelleme: 31 Aralık 2026.
 ✓ Telefonda görüldü: rota iki kutunun arasında (Müslüm'ün ekran görüntüsü).
 ✓ "Yolda" sırası yalnız çizgiye 200 metreden yakın yerler (20 ve 21. madde).
 ✓ Yürüyüş yolu denizin üstünden geçmiyor; başka yol yoksa vapur olduğu yazıyor (21. madde).
-○ Söz bekleyenler: uzun yolda eksik tırmanış, 8 km'den uzak yerde süreler, "5 sa 52 dk", Yarımada'da kasma (21. madde).
+✓ Uzun yolda tırmanış doğru, süreler seçim yapmadan geliyor, "5 sa 52 dk" (22. madde).
+○ Tarihi Yarımada'da kasma: Müslüm ile konuşulacak (22. madde).
 
 ## İleri sürüm: Sürüklen (Müslüm, 31 Aralık 2026)
 

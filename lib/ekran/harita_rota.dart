@@ -79,7 +79,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
         tur == null &&
         widget.haritaDevri != null &&
         baslangic != null &&
-        metreArasi(baslangic, hedef.konum) > uzunYolMetresi;
+        metreArasi(baslangic, hedef.konum) > enUzakRotaMetresi;
     _aramaKontrol.secimiBirak();
     // Rota haritaya yol gelir gelmez sığdırılır ([_kontrolDegisti]); yokuş
     // ölçümü beklenmez.
@@ -160,8 +160,13 @@ extension _HaritaRotasi on _HaritaEkraniState {
   /// Haritadaki bütün yolları, iki kutunun arasında görünen alana sığdırır.
   void _rotayiSigdir() {
     if (!mounted || _onizlemeElle) return;
-    if (_rota.yol == null || _rota.tarif != null) return;
-    final noktalar = [for (final y in _rota.secenekler) ...y.noktalar];
+    final hedef = _rota.hedef, merkez = _merkez;
+    if (hedef == null || _rota.tarif != null) return;
+    // Yol yoksa kuş uçuşu çizginin iki ucu görünür.
+    if (_rota.yol == null && (_rota.araniyor || merkez == null)) return;
+    final noktalar = _rota.yol == null
+        ? [merkez!, hedef.konum]
+        : [for (final y in _rota.secenekler) ...y.noktalar];
     final alan = _rotaAlani;
     final bosluk = rotaBoslugu(
       MediaQuery.sizeOf(context),
@@ -217,7 +222,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
         (
           balonYeri(y, yollar),
           PinGorunumu.sure(
-            balonBaslik: ceviri.m0Dk(y.dakika),
+            balonBaslik: dakikaYazisi(y.dakika),
             balonMetin: yolOzelligiYazisi(ozellikler[i], y),
             secili: identical(y, _rota.yol),
           ),

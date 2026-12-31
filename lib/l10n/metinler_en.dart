@@ -2408,7 +2408,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String m0Yaklasik1Dk2(Object p0, Object p1, Object p2) {
-    return '$p0 · about $p1 min $p2';
+    return '$p0 · about $p1 $p2';
   }
 
   @override
@@ -2425,7 +2425,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String kusUcusu0Yaklasik1Dk(Object p0, Object p1) {
-    return '$p0 as the crow flies · about $p1 min walk';
+    return '$p0 as the crow flies · about $p1 walk';
   }
 
   @override

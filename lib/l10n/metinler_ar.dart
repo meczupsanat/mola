@@ -2391,7 +2391,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String m0Yaklasik1Dk2(Object p0, Object p1, Object p2) {
-    return '$p0 · نحو $p1 دقيقة $p2';
+    return '$p0 · نحو $p1 $p2';
   }
 
   @override
@@ -2408,7 +2408,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String kusUcusu0Yaklasik1Dk(Object p0, Object p1) {
-    return '$p0 في خط مستقيم · نحو $p1 دقيقة مشيًا';
+    return '$p0 في خط مستقيم · نحو $p1 مشيًا';
   }
 
   @override

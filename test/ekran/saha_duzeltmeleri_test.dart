@@ -1,3 +1,4 @@
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
@@ -189,11 +190,37 @@ void main() {
     );
   });
 
-  testWidgets('uzak hedefte önce toplu taşıma önerilir, yürüyüş aranmaz', (
+  testWidgets('8 kilometreden uzak hedefte süreler seçim yapmadan gelir', (
     tester,
   ) async {
     await ac(tester, uzakKoy);
     await kaleyeRota(tester);
+    expect(yollar.istenenler.first, UlasimTuru.yuruyus);
+    // Yürüyüş ve bisikletin yolu bir kez sorulur; scooter bisikletinkini
+    // kullanır.
+    expect(yollar.istenenler, hasLength(2));
+    expect(find.byKey(const ValueKey('uzun-toplu')), findsNothing);
+    expect(find.byKey(const ValueKey('yola-cik')), findsOneWidget);
+    expect(find.text('–'), findsNothing);
+  });
+
+  testWidgets('40 kilometreden uzak hedefte önce toplu taşıma önerilir, '
+      'yürüyüş aranmaz; iki uç da ekrandadır', (tester) async {
+    const cokUzak = LatLng(37.50, 37.38);
+    await ac(tester, cokUzak);
+    await kaleyeRota(tester);
+    final kamera = MapCamera.of(tester.element(find.byType(MarkerLayer).first));
+    for (final k in [cokUzak, yer('gaziantep-kalesi').konum]) {
+      final o = kamera.latLngToScreenOffset(k);
+      expect(o.dx, inInclusiveRange(0, 2000));
+      expect(
+        o.dy,
+        inInclusiveRange(
+          0,
+          tester.getRect(find.byKey(const ValueKey('rota-karti'))).top,
+        ),
+      );
+    }
     expect(find.byKey(const ValueKey('uzun-toplu')), findsOneWidget);
     expect(yollar.istenenler, isEmpty);
     expect(find.textContaining('yürümek için uzun'), findsOneWidget);

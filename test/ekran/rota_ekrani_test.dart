@@ -52,6 +52,9 @@ class _UcYol extends YolServisi {
   /// Yolların ikinci parçası vapurla geçilsin mi?
   static bool vapurlu = false;
 
+  /// Süreler bu kadar kat uzar: saatlerce süren yolun yazıları sığıyor mu?
+  static double sureKati = 1;
+
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
 
@@ -65,7 +68,7 @@ class _UcYol extends YolServisi {
     Yol yol(double m, List<LatLng> n) => Yol(
       noktalar: n,
       metre: m,
-      saniye: m / hiz * tur.sureCarpani,
+      saniye: m / hiz * tur.sureCarpani * sureKati,
       vapurlar: [
         if (vapurlu)
           const VapurParcasi(
@@ -174,6 +177,7 @@ void main() {
     uygulamaSaati = DateTime.now;
     dilAyari.value = Dil.tr;
     _UcYol.vapurlu = false;
+    _UcYol.sureKati = 1;
   });
 
   late YuruyusKaynagi kaynak;
@@ -584,6 +588,34 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
       expect(t.takeException(), isNull);
       if (ad != 'yatay') isaretGorunur(t);
+      await bitir(t);
+    });
+  }
+
+  for (final (ad, boy, yazi, dil) in [
+    ('uzun-sure', const Size(360, 780), 1.0, Dil.tr),
+    ('uzun-sure-buyuk', const Size(360, 780), 2.0, Dil.tr),
+    ('uzun-sure-kucuk', const Size(320, 568), 1.0, Dil.en),
+    ('uzun-sure-arapca', const Size(360, 780), 1.0, Dil.ar),
+  ]) {
+    testWidgets('$ad: saatlerce süren yol "5 sa 52 dk" biçiminde yazar', (
+      t,
+    ) async {
+      _UcYol.sureKati = 29.26;
+      await ac(t, boy: boy, yazi: yazi, dil: dil);
+      await rotaAc(t);
+      await resim(t, '$ad-1');
+      expect(t.takeException(), isNull);
+      expect(find.text(dakikaYazisi(352)), findsWidgets);
+      expect(find.byKey(const ValueKey('yola-cik')).hitTestable(), findsOne);
+      rotaGorunur(t);
+      await t.tap(find.byKey(const ValueKey('yola-cik')));
+      await t.pumpAndSettle();
+      kaynak.git(LatLng(_bas.latitude + 0.00003, _bas.longitude + 0.00001));
+      await t.pumpAndSettle();
+      await resim(t, '$ad-2');
+      expect(t.takeException(), isNull);
+      isaretGorunur(t);
       await bitir(t);
     });
   }

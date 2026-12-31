@@ -61,6 +61,16 @@ class _EgimliArazi implements YukseklikServisi {
   ];
 }
 
+/// Kaç nokta sorulduğunu sayan düz arazi.
+class _SayanArazi implements YukseklikServisi {
+  final sayilar = <int>[];
+  @override
+  Future<List<double>?> yukseklikler(List<LatLng> n) async {
+    sayilar.add(n.length);
+    return List.filled(n.length, 10);
+  }
+}
+
 void main() {
   const a = LatLng(37.0600, 37.3800);
   const b = LatLng(37.0620, 37.3820);
@@ -270,6 +280,31 @@ void main() {
       expect(rota.kalan, isNull);
       expect(rota.secenekler, isEmpty);
     });
+  });
+
+  test('uzun yolda seçili yol sık ölçülür, öbürü seçilince ölçülür', () async {
+    const uzak = LatLng(37.0600, 37.5000);
+    const h = RotaHedefi(ad: 'Uzak', konum: uzak);
+    const y1 = Yol(noktalar: [a, uzak], metre: 10700, saniye: 9000);
+    const y2 = Yol(
+      noktalar: [a, LatLng(37.07, 37.44), uzak],
+      metre: 11200,
+      saniye: 9500,
+    );
+    final arazi = _SayanArazi();
+    final rota = RotaKontrol(
+      servis: _YollarServisi([y1, y2]),
+      yukseklik: arazi,
+    );
+    await rota.basla(h, baslangic: a, uzun: false);
+    expect(arazi.sayilar, hasLength(1));
+    expect(arazi.sayilar.single, greaterThan(150));
+    expect(rota.secenekler[0].yokus, isNotNull);
+    expect(rota.secenekler[1].yokus, isNull);
+    rota.yolSec(1);
+    await pumpEventQueue();
+    expect(rota.yol!.yokus, isNotNull);
+    expect(arazi.sayilar, hasLength(2));
   });
 }
 

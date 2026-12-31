@@ -435,7 +435,7 @@ class _RotaKartiState extends State<_RotaKarti> {
       return Semantics(
         label: ceviri.m0Yaklasik1Dk2(
           mesafeYazisi(y.metre),
-          y.dakika,
+          dakikaYazisi(y.dakika),
           w.ulasim.kisa,
         ),
         child: Wrap(
@@ -444,7 +444,7 @@ class _RotaKartiState extends State<_RotaKarti> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              ceviri.m0Dk(y.dakika),
+              dakikaYazisi(y.dakika),
               style: yazi.titleLarge?.copyWith(
                 fontSize: 27,
                 height: 1.15,
@@ -469,7 +469,7 @@ class _RotaKartiState extends State<_RotaKarti> {
     } else {
       bilgi = ceviri.kusUcusu0Yaklasik1Dk(
         mesafeYazisi(kus),
-        yuruyusDakikasi(kus),
+        dakikaYazisi(yuruyusDakikasi(kus)),
       );
     }
     return Text(
@@ -770,7 +770,7 @@ class _TurKutusu extends StatelessWidget {
     return Semantics(
       button: true,
       selected: secili,
-      label: d == null ? etiket : '$etiket, ${ceviri.m0Dk(d)}',
+      label: d == null ? etiket : '$etiket, ${dakikaYazisi(d)}',
       excludeSemantics: true,
       onTap: onTap,
       child: Tooltip(
@@ -799,6 +799,7 @@ class _TurKutusu extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  const SizedBox(height: 4),
                   Icon(
                     ikon,
                     size: 21,
@@ -817,7 +818,14 @@ class _TurKutusu extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          d == null ? '–' : ceviri.m0Dk(d),
+                          // Dar kutuda saat ve dakika alt alta durur.
+                          d == null
+                              ? '–'
+                              : d > 60 && d % 60 != 0
+                              ? '${ceviri.m0Sa(d ~/ 60)}\n'
+                                    '${ceviri.m0Dk(d % 60)}'
+                              : dakikaYazisi(d),
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 13.5,
                             height: 1.2,
@@ -829,6 +837,7 @@ class _TurKutusu extends StatelessWidget {
                         ),
                       ),
                     ),
+                  const SizedBox(height: 4),
                 ],
               ),
             ),
@@ -1124,7 +1133,7 @@ class _SureSeridi extends StatelessWidget {
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  ceviri.m0Dk(_dakika(k.saniye)),
+                                  dakikaYazisi(_dakika(k.saniye)),
                                   style: Theme.of(context).textTheme.titleLarge
                                       ?.copyWith(
                                         fontSize: 26,

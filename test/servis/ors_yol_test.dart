@@ -364,4 +364,27 @@ void main() {
     );
     expect(v.single.vapurlar, hasLength(1));
   });
+
+  test('yokuş yolun kendi yüksekliğinden okunur; yükseklik yoksa boştur', () {
+    final y = vapurluYol(vapur: false);
+    expect(
+      orsYollariniOku(
+        jsonEncode({
+          'features': [y],
+        }),
+      ).single.yokus,
+      isNull,
+    );
+    final k = (y['geometry']! as Map)['coordinates'] as List;
+    for (final (i, x) in k.indexed) {
+      (x as List).add([5.0, 5.0, 5.0, 65.0, 65.0][i]);
+    }
+    final o = orsYollariniOku(
+      jsonEncode({
+        'features': [y],
+      }),
+    ).single;
+    expect(o.noktalar, hasLength(5));
+    expect(o.yokus!.tirmanis, closeTo(60, 2));
+  });
 }

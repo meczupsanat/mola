@@ -522,14 +522,30 @@ Yapılanlar:
 Gerçek yanıtlarla ölçülenler: Avcılar'dan Sultanahmet'e 28,1 km, Bakırköy'den Sultanahmet'e
 10,8 km, ikisi de karadan. Sultanahmet'ten Kadıköy'e 7,7 km, 5,7 kilometresi vapur.
 
-Müslüm'ün sözünü bekleyenler (yapılmadı):
+### 22. Uzun rotada yokuş ve süreler (31 Aralık)
 
-- Uzun yolda toplam tırmanış az çıkıyor. Yükseklik en çok 100 noktadan okunuyor
-  (`yoluOrnekle`), aradaki yokuşlar kayboluyor.
-- 8 kilometreden uzak yerde ulaşım türü seçilmeden süreler ve gerçek yol gelmiyor, rotanın
-  tamamı ekrana sığmıyor.
-- Uzun süreler "352 dk" yazıyor; "5 sa 52 dk" daha okunur.
-- Tarihi Yarımada'da harita çok kasıyor.
+Müslüm: "161 metre bulunduğum konumdan düzlüğe çıkmaya bile yetmez". Haklıydı.
+
+- **Yokuş neden azdı:** Yükseklik, yol ne kadar uzun olursa olsun en çok 100 noktadan
+  okunuyordu; 28 kilometrede noktalar 280 metre arayla düşüyor, aradaki yokuşlar kayboluyordu.
+- **İkinci hata:** Open-Meteo'nun verisi binaların damını da ölçüyor. Dümdüz Florya sahilinde
+  140 metre tırmanış çıkıyordu.
+- **Yürüyüşte çözüm:** Yükseklik artık yol servisinden, yolla aynı yanıtta geliyor
+  (`elevation: true`; `yoldanYokusOzeti`). Ayrı istek yok. Eğim en az 80 metrede ölçülür.
+- **Bisiklet, scooter ve yedek yürüyüşte:** Open-Meteo kaldı ama 60 metrede bir, en çok 300
+  nokta soruluyor ve komşularıyla ortalanıyor (`yukseltiyiYumusat`). Servis dakikada birkaç
+  istekten sonra 429 verdiği için 6 kilometreden uzun öbür yollar ancak seçilince ölçülür.
+  Bir parça gelmezse yokuş hiç yazılmaz. 18 kilometreden uzun bisiklet yolunda hâlâ biraz az
+  çıkabilir.
+- **Ölçülen (yürüyüş):** Avcılar'dan Sultanahmet'e 471 m, Eminönü'nden Taksim'e 103 m,
+  Üsküdar'dan Çamlıca'ya 298 m, Florya'dan Yeşilköy'e 21 m.
+- **Süreler kendiliğinden gelir:** 8 kilometreden uzakta ulaşım türü seçilene kadar yol
+  aranmıyordu. Artık kuş uçuşu 40 kilometreye kadar hemen aranır (`enUzakRotaMetresi`, yol
+  geçidinin sınırı) ve rota ekrana sığar. "Bu yol yürüyüş için uzun" uyarısı durur. Daha
+  uzakta toplu taşıma ve araba önerilir, iki uç yine ekrana sığar.
+- **Süre yazısı:** "352 dk" yerine "5 sa 52 dk" (`dakikaYazisi`).
+
+Sırada: Tarihi Yarımada'da harita çok kasıyor. Müslüm: "bitince kasmayı konuşalım".
 
 ## Müslüm'ün kararları (30 Aralık)
 

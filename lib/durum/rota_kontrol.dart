@@ -155,12 +155,14 @@ class RotaKontrol extends ChangeNotifier {
           (yokussuzMu?.call() ?? false) &&
           y != null) {
         // Hangisinin düz olduğu bilinmeden yol seçilemez: önce ölçülür.
+        // Hepsi aynı sıklıkta ölçülür ki karşılaştırma doğru olsun.
+        final hamlar = yollar;
         final olculen = [
           for (final x in yollar)
             if (x.yokus != null)
               x
             else
-              switch (await yokusOlc(y, x)) {
+              switch (await yokusOlc(y, x, enFazla: 100)) {
                 final o? => x.yokusla(o),
                 null => x,
               },
@@ -168,6 +170,14 @@ class RotaKontrol extends ChangeNotifier {
         if (eskidi()) return null;
         yollar = olculen;
         bulunan = _enAzYokusluYol(yollar);
+        // Uzun yolda bu ölçüm seyrektir, tırmanışı az gösterir: ekrana
+        // yazılmaz, seçilen yol aşağıda sık noktalarla yeniden ölçülür.
+        final secilen = yollar.indexOf(bulunan);
+        yollar = [
+          for (final (i, x) in hamlar.indexed)
+            x.yokus == null && x.metre > seyrekYokusMetresi ? x : yollar[i],
+        ];
+        bulunan = yollar[secilen];
       } else {
         bulunan = _enAydinlikYol(yollar);
       }
@@ -185,21 +195,30 @@ class RotaKontrol extends ChangeNotifier {
     if (y != null) {
       final sira = [bulunan, ...yollar.where((x) => !identical(x, bulunan))];
       for (final x in sira) {
-        if (x.yokus != null) continue;
-        final o = await yokusOlc(y, x);
+        // Uzun yolun ölçümü birkaç istek ister; öbür yollar seçilince
+        // ölçülür.
+        if (!identical(x, bulunan) && x.metre > seyrekYokusMetresi) continue;
+        await _yokusunuOlc(y, x);
         if (eskidi()) return bulunan;
-        if (o == null) continue;
-        final i = _secenekler.indexWhere((e) => identical(e, x));
-        if (i < 0) return yol;
-        final olculu = x.yokusla(o);
-        _secenekler = [..._secenekler]..[i] = olculu;
-        if (identical(yol, x)) yol = olculu;
-        _sakla(istenen, _secenekler);
-        notifyListeners();
       }
       return yol;
     }
     return bulunan;
+  }
+
+  /// [x] yolunun yokuşunu ölçer ve yerine ölçülmüşünü koyar.
+  Future<void> _yokusunuOlc(YukseklikServisi y, Yol x) async {
+    if (x.yokus != null) return;
+    final tur = ulasim;
+    final o = await yokusOlc(y, x);
+    if (o == null || _kapandi || ulasim != tur) return;
+    final i = _secenekler.indexWhere((e) => identical(e, x));
+    if (i < 0) return;
+    final olculu = x.yokusla(o);
+    _secenekler = [..._secenekler]..[i] = olculu;
+    if (identical(yol, x)) yol = olculu;
+    _sakla(tur, _secenekler);
+    notifyListeners();
   }
 
   /// Yolları saklar. Aynı yolları kullanan öbür tür (bisiklet ve scooter)
@@ -235,6 +254,7 @@ class RotaKontrol extends ChangeNotifier {
     if (identical(yol, _secenekler[i])) return;
     yol = _secenekler[i];
     notifyListeners();
+    if (yukseklik case final y?) unawaited(_yokusunuOlc(y, yol!));
   }
 
   Yol _enAzYokusluYol(List<Yol> yollar) {
@@ -380,11 +400,20 @@ class RotaKontrol extends ChangeNotifier {
   }
 }
 
-/// Yolun yokuşunu ölçer; servis cevap vermezse boş döner.
-Future<YokusOzeti?> yokusOlc(YukseklikServisi y, Yol yol) async {
-  final ornek = yoluOrnekle(yol.noktalar);
+/// Bundan uzun yolda 100 nokta seyrek kalır (60 metreden aralıklı), aradaki
+/// yokuşlar kaybolur (metre).
+const double seyrekYokusMetresi = 6000;
+
+/// Yolun yokuşunu ölçer; servis cevap vermezse boş döner. Yalnız yüksekliği
+/// yolla birlikte gelmeyen yollar için (bisiklet, scooter, yedek yürüyüş).
+Future<YokusOzeti?> yokusOlc(
+  YukseklikServisi y,
+  Yol yol, {
+  int enFazla = 300,
+}) async {
+  final ornek = yoluOrnekle(yol.noktalar, aralik: 60, enFazla: enFazla);
   if (ornek.length < 2) return null;
   final h = await y.yukseklikler(ornek);
   if (h == null) return null;
-  return yokusOzeti(ornek, h);
+  return yokusOzeti(ornek, yukseltiyiYumusat(h));
 }

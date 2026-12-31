@@ -3963,7 +3963,7 @@ abstract class Metinler {
   /// No description provided for @m0Yaklasik1Dk2.
   ///
   /// In tr, this message translates to:
-  /// **'{p0} · yaklaşık {p1} dk {p2}'**
+  /// **'{p0} · yaklaşık {p1} {p2}'**
   String m0Yaklasik1Dk2(Object p0, Object p1, Object p2);
 
   /// No description provided for @yolAraniyor.
@@ -3987,7 +3987,7 @@ abstract class Metinler {
   /// No description provided for @kusUcusu0Yaklasik1Dk.
   ///
   /// In tr, this message translates to:
-  /// **'Kuş uçuşu {p0} · yaklaşık {p1} dk yürüme'**
+  /// **'Kuş uçuşu {p0} · yaklaşık {p1} yürüme'**
   String kusUcusu0Yaklasik1Dk(Object p0, Object p1);
 
   /// No description provided for @rota0.

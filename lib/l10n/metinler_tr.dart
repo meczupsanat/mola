@@ -2404,7 +2404,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String m0Yaklasik1Dk2(Object p0, Object p1, Object p2) {
-    return '$p0 · yaklaşık $p1 dk $p2';
+    return '$p0 · yaklaşık $p1 $p2';
   }
 
   @override
@@ -2421,7 +2421,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String kusUcusu0Yaklasik1Dk(Object p0, Object p1) {
-    return 'Kuş uçuşu $p0 · yaklaşık $p1 dk yürüme';
+    return 'Kuş uçuşu $p0 · yaklaşık $p1 yürüme';
   }
 
   @override

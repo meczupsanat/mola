@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
@@ -103,10 +104,61 @@ List<double>? boslariDoldur(List<double?> d) {
   ];
 }
 
+/// Yükseklikleri yolun üstünde komşularıyla ortalar. Open-Meteo'nun verisi
+/// binaların damını da ölçüyor: düz sahilde bile "140 metre tırmanış"
+/// çıkıyordu (31 Aralık 2026, Florya; araziye göre 21 metre).
+List<double> yukseltiyiYumusat(List<double> h) => h.length < 5
+    ? h
+    : [
+        for (var i = 0; i < h.length; i++)
+          () {
+            final p = h.sublist(
+              i == 0 ? 0 : i - 1,
+              i + 2 > h.length ? h.length : i + 2,
+            );
+            return p.reduce((a, b) => a + b) / p.length;
+          }(),
+      ];
+
+/// Köşelerinin yüksekliği bilinen yolun yokuş özeti. Köşeler çok sık ya da
+/// çok seyrek olabilir; önce 40 metrede bir ara yükseklik okunur.
+YokusOzeti yoldanYokusOzeti(List<LatLng> noktalar, List<double> h) {
+  const adim = 40.0;
+  final n = <LatLng>[noktalar.first], y = <double>[h.first];
+  var kalan = adim;
+  for (var i = 1; i < noktalar.length; i++) {
+    final a = noktalar[i - 1], b = noktalar[i];
+    final d = metreArasi(a, b);
+    var gidilen = 0.0;
+    while (d - gidilen >= kalan) {
+      gidilen += kalan;
+      final t = gidilen / d;
+      n.add(
+        LatLng(
+          a.latitude + (b.latitude - a.latitude) * t,
+          a.longitude + (b.longitude - a.longitude) * t,
+        ),
+      );
+      y.add(h[i - 1] + (h[i] - h[i - 1]) * t);
+      kalan = adim;
+    }
+    kalan -= d - gidilen;
+  }
+  n.add(noktalar.last);
+  y.add(h.last);
+  // Yükseklik verisi basamak basamak değişiyor; eğim en az 80 metrede
+  // ölçülmezse tek basamak "%40 yokuş" görünür.
+  return yokusOzeti(n, y, pencereMetre: 80);
+}
+
 /// Örnek noktaların yüksekliklerinden yokuş özetini çıkarır. Yükseklik
 /// verisindeki küçük oynamalar (1 metreden az) tırmanış sayılmaz; uzun ve
 /// hafif yokuşun küçük adımları ise toplanır.
-YokusOzeti yokusOzeti(List<LatLng> noktalar, List<double> yukseklikler) {
+YokusOzeti yokusOzeti(
+  List<LatLng> noktalar,
+  List<double> yukseklikler, {
+  double pencereMetre = egimPenceresi,
+}) {
   var tirmanis = 0.0, dik = 0.0, enDik = 0.0;
   final n = noktalar.length < yukseklikler.length
       ? noktalar.length
@@ -130,11 +182,11 @@ YokusOzeti yokusOzeti(List<LatLng> noktalar, List<double> yukseklikler) {
     // Eğim en az 30 metrelik pencerede ölçülür: kısa bir parçadaki
     // yükseklik verisi oynaması dik yokuş sanılmasın.
     var j = birikim.length - 2;
-    while (j > 0 && birikim.last - birikim[j] < egimPenceresi) {
+    while (j > 0 && birikim.last - birikim[j] < pencereMetre) {
       j--;
     }
     final pencere = birikim.last - birikim[j];
-    if (pencere < egimPenceresi) continue;
+    if (pencere < pencereMetre) continue;
     final egim = (y - yukseklik[j]) / pencere * 100;
     if (egim >= dikEgim) {
       dik += yatay;
@@ -179,7 +231,21 @@ class OpenMeteoYukseklik implements YukseklikServisi {
 
   @override
   Future<List<double>?> yukseklikler(List<LatLng> noktalar) async {
-    if (noktalar.isEmpty || noktalar.length > 100) return null;
+    if (noktalar.isEmpty) return null;
+    // Servis bir istekte en çok 100 nokta alır; uzun yol parça parça sorulur.
+    final sonuc = <double?>[];
+    for (var i = 0; i < noktalar.length; i += 100) {
+      final p = await _parca(
+        noktalar.sublist(i, math.min(i + 100, noktalar.length)),
+      );
+      // Yarım ölçümle tırmanış az çıkar; hiç yazmamak daha doğru.
+      if (p == null) return null;
+      sonuc.addAll(p);
+    }
+    return boslariDoldur(sonuc);
+  }
+
+  Future<List<double?>?> _parca(List<LatLng> noktalar) async {
     String yaz(Iterable<double> d) =>
         d.map((x) => x.toStringAsFixed(5)).join(',');
     final adres = Uri.https('api.open-meteo.com', '/v1/elevation', {
@@ -192,7 +258,7 @@ class OpenMeteoYukseklik implements YukseklikServisi {
       final j = jsonDecode(c.body);
       final e = j is Map ? j['elevation'] : null;
       if (e is! List || e.length != noktalar.length) return null;
-      return boslariDoldur([for (final x in e) x is num ? x.toDouble() : null]);
+      return [for (final x in e) x is num ? x.toDouble() : null];
     } catch (_) {
       return null;
     }

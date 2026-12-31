@@ -826,6 +826,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _sigdirilanNesil = _rota.yolNesli;
       _onizlemeElle = false;
       _rotayiSigdirSonra();
+    } else if (_rota.yol == null &&
+        !_rota.araniyor &&
+        _merkez != null &&
+        !identical(_rota.hedef, _sigdirilanHedef)) {
+      // Yol aranmadı ya da bulunamadı: kuş uçuşu çizgi ekrana sığar.
+      _sigdirilanHedef = _rota.hedef;
+      if (_rota.hedef != null) {
+        _onizlemeElle = false;
+        _rotayiSigdirSonra();
+      }
     }
   }
 
@@ -866,6 +876,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Rota seçerken harita elle oynatıldı: kendiliğinden yeniden sığdırılmaz.
   bool _onizlemeElle = false;
   int _sigdirilanNesil = 0;
+
+  /// Yolu olmadan ekrana sığdırılan son hedef.
+  RotaHedefi? _sigdirilanHedef;
   bool _sigdirBekliyor = false;
 
   /// Tarifin sesi kapatıldı; dönüşlerde yalnız titreşim olur.
