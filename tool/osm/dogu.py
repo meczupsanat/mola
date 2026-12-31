@@ -149,6 +149,8 @@ def main():
             yerler[f"osm-{e['type'][0]}{e['id']}"] = (la, lo)
     bas("viki", viki(elenen["harita"] + elenen["elle"]))
     print("semt sorulacak", len(yerler))
+    if os.environ.get("SEMTSIZ"):
+        return
     semtler = {}
     for yid, (la, lo) in sorted(yerler.items())[:1800]:
         a = semt.ters(la, lo)
