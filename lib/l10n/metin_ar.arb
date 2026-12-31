@@ -956,5 +956,7 @@
   "yolAyrintilariniAc": "عرض تفاصيل الطريق",
   "yolAyrintilariniKapat": "إخفاء تفاصيل الطريق",
   "rotaninTamaminiGoster": "عرض المسار كاملًا",
-  "m0BaskaUygulamadaAcilir": "{p0}، يُفتح في تطبيق خرائط آخر"
+  "m0BaskaUygulamadaAcilir": "{p0}، يُفتح في تطبيق خرائط آخر",
+  "yer0Yola1Uzakta": "{p0}، على بُعد {p1} من الطريق",
+  "hemenYaninda": "بجانبك تمامًا:"
 }

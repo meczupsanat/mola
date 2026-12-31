@@ -226,7 +226,7 @@ class _RotaKarti extends StatefulWidget {
   final VoidCallback? sonrakiDurak;
 
   /// Rotanın yakınından geçtiği MOLA yerleri, yoldaki sırasıyla.
-  final List<Mekan> yolUstu;
+  final List<YoldakiYer> yolUstu;
   final ValueChanged<Mekan> yolUstuSec;
 
   /// Araba ve toplu taşıma; boşsa düğmeler görünmez.
@@ -623,19 +623,34 @@ class _RotaKartiState extends State<_RotaKarti> {
               style: TextStyle(color: MolaRenk.altin),
             ),
             const SizedBox(width: 10),
-            for (final m in w.yolUstu)
+            for (final (:mekan, :metre) in w.yolUstu)
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: ActionChip(
-                  key: ValueKey('yol-ustu-${m.id}'),
+                  key: ValueKey('yol-ustu-${mekan.id}'),
                   visualDensity: VisualDensity.compact,
                   avatar: Icon(
-                    turIkonu(m.tur),
+                    turIkonu(mekan.tur),
                     size: 16,
-                    color: turRengi(m.tur),
+                    color: turRengi(mekan.tur),
                   ),
-                  label: Text(m.ad),
-                  onPressed: () => w.yolUstuSec(m),
+                  // Adın yanında yolun çizgisine uzaklığı yazar.
+                  label: Text.rich(
+                    TextSpan(
+                      text: mekan.ad,
+                      children: [
+                        TextSpan(
+                          text: ' · ${mesafeYazisi(metre)}',
+                          style: TextStyle(color: MolaRenk.metinIkincil),
+                        ),
+                      ],
+                    ),
+                    semanticsLabel: ceviri.yer0Yola1Uzakta(
+                      mekan.ad,
+                      mesafeYazisi(metre),
+                    ),
+                  ),
+                  onPressed: () => w.yolUstuSec(mekan),
                 ),
               ),
           ],
@@ -1010,6 +1025,10 @@ class _SureSeridi extends StatelessWidget {
     required this.altPay,
     required this.ulasim,
     required this.kalan,
+    required this.hedef,
+    required this.yaninda,
+    required this.yanindakiniAc,
+    required this.dinle,
     required this.simdi,
     required this.bitir,
   });
@@ -1017,6 +1036,16 @@ class _SureSeridi extends StatelessWidget {
   final double altPay;
   final UlasimTuru ulasim;
   final ({double metre, double saniye})? kalan;
+
+  /// Gidilen yerin adı; sürenin üstünde yazar.
+  final String hedef;
+
+  /// Şu an yanından geçilen MOLA yeri; yoksa satır çıkmaz.
+  final YakinMekan? yaninda;
+  final ValueChanged<YakinMekan> yanindakiniAc;
+
+  /// Yanındaki yerin hikâyesini okur.
+  final ValueChanged<Mekan> dinle;
   final DateTime simdi;
   final VoidCallback bitir;
 
@@ -1028,67 +1057,133 @@ class _SureSeridi extends StatelessWidget {
       altPay: altPay,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            IconButton.outlined(
-              key: const ValueKey('tarifi-bitir'),
-              tooltip: ceviri.tarifiBitir,
-              onPressed: bitir,
-              style: IconButton.styleFrom(
-                minimumSize: const Size(48, 48),
-                foregroundColor: MolaRenk.metin,
-                side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.6)),
-              ),
-              icon: const Icon(Icons.close),
-            ),
-            if (k != null)
-              Expanded(
-                child: MergeSemantics(
-                  child: Column(
-                    key: const ValueKey('tarif-kalan'),
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            ulasimIkonu(ulasim),
-                            size: 22,
-                            color: MolaRenk.zumrut,
-                            semanticLabel: ulasim.etiket,
+            Row(
+              children: [
+                IconButton.outlined(
+                  key: const ValueKey('tarifi-bitir'),
+                  tooltip: ceviri.tarifiBitir,
+                  onPressed: bitir,
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    foregroundColor: MolaRenk.metin,
+                    side: BorderSide(
+                      color: MolaRenk.altin.withValues(alpha: 0.6),
+                    ),
+                  ),
+                  icon: const Icon(Icons.close),
+                ),
+                Expanded(
+                  child: MergeSemantics(
+                    child: Column(
+                      key: const ValueKey('tarif-kalan'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          hedef,
+                          key: const ValueKey('tarif-hedef'),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            height: 1.25,
+                            fontWeight: FontWeight.w600,
+                            color: MolaRenk.metin,
                           ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              ceviri.m0Dk(_dakika(k.saniye)),
-                              style: Theme.of(context).textTheme.titleLarge
-                                  ?.copyWith(
-                                    fontSize: 26,
-                                    height: 1.1,
-                                    color: MolaRenk.altin,
-                                  ),
+                        ),
+                        if (k != null) ...[
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                ulasimIkonu(ulasim),
+                                size: 22,
+                                color: MolaRenk.zumrut,
+                                semanticLabel: ulasim.etiket,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  ceviri.m0Dk(_dakika(k.saniye)),
+                                  style: Theme.of(context).textTheme.titleLarge
+                                      ?.copyWith(
+                                        fontSize: 26,
+                                        height: 1.1,
+                                        color: MolaRenk.altin,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Text(
+                            '${mesafeYazisi(k.metre)} · ${ceviri.varis0(_saatDakika(simdi.add(Duration(minutes: _dakika(k.saniye)))))}',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              color: MolaRenk.metin,
                             ),
                           ),
                         ],
-                      ),
-                      Text(
-                        '${mesafeYazisi(k.metre)} · ${ceviri.varis0(_saatDakika(simdi.add(Duration(minutes: _dakika(k.saniye)))))}',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 14.5, color: MolaRenk.metin),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              )
-            else
-              const Spacer(),
-            // Süre ortada kalsın: solda kapat düğmesi kadar boşluk.
-            const SizedBox(width: 48),
+                // Süre ortada kalsın: solda kapat düğmesi kadar boşluk.
+                const SizedBox(width: 48),
+              ],
+            ),
+            if (yaninda case final y?) _yanindaSatiri(y),
           ],
         ),
       ),
     );
   }
+
+  /// Dokununca yerin sayfası açılır.
+  Widget _yanindaSatiri(YakinMekan y) => Padding(
+    padding: const EdgeInsets.only(top: 6),
+    child: InkWell(
+      key: ValueKey('tarif-yakin-${y.mekan.id}'),
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => yanindakiniAc(y),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(turIkonu(y.mekan.tur), size: 18, color: turRengi(y.mekan.tur)),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text.rich(
+                TextSpan(
+                  text: '${ceviri.hemenYaninda} ',
+                  style: TextStyle(color: MolaRenk.altin),
+                  children: [
+                    TextSpan(
+                      text: y.mekan.ad,
+                      style: TextStyle(color: MolaRenk.metin),
+                    ),
+                  ],
+                ),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            // Tehlikeli yer dinlemeye davet etmez.
+            if (!y.mekan.tehlikeli)
+              TextButton(
+                key: const ValueKey('tarif-dinle'),
+                onPressed: () => dinle(y.mekan),
+                child: Text(ceviri.dinle),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Haritadaki yolların süre balonu (iki harita motorunda da aynı resim).

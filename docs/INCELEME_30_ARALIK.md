@@ -463,6 +463,32 @@ kalıyordu. Ön izlemeyi görüp "Böyle yap" dedi.
   düz haritayla yapıldı (`test/ekran/rota_ekrani_test.dart`; `MOLA_RESIM=klasör` verilince
   ekranların resmini kaydeder).
 
+### 20. "Yolda" sırası yolda olmayan yerleri yazıyordu (31 Aralık)
+
+Müslüm yeni ekranda gördü: "Benim çizdiğim rota da bunların hiç biri yok ki." Sıra, çit
+mesafesi kadar (500 m ile 5 km) uzaktaki yerleri de sayıyordu.
+
+- **Kural:** Yalnız seçili yolun çizgisine 100 metreden yakın yerler yazılır, adın yanında
+  çizgiye uzaklığıyla ("Bağlar Çeşmesi · 40 m"). Yoksa sıra hiç görünmez. Müslüm: "Sanırım
+  100 metre mantıklı." (`yolUstuMetresi`, `lib/servis/mesafe.dart`)
+- Yürüyüş, bisiklet ve scooterda aynı; başka yol seçilince sıra da değişir. Yol
+  bulunmadıysa (kuş uçuşu çizgi) "Yolda" denmez.
+- **Haritadaki pinler eksilmedi.** Müslüm: "Haritadan eksiltme ama." Çevredeki yerler rota
+  açıkken de görünür.
+- **Yoldayken alt şerit:** Sürenin üstünde gidilen yerin adı yazar. 100 metre içinde bir
+  MOLA yeri varsa en yakını "Hemen yanında" satırında çıkar (yolun üstünde olması
+  gerekmez); dokununca sayfası açılır, "Dinle" hikâyesini okur. Eski yüzen düğmelerin
+  yerini aldı.
+- **Bildirim konumu örtmüyor:** Yoldayken "yanındasın, hikâyesini dinlemek ister misin?"
+  bildirimi ayrıca çıkmaz, satır aynı işi görür; tehlikeli yerin uyarısı yine çıkar. Rota
+  açıkken öbür bildirimler pencerenin üstünde açılır (`_rotaBildirimYeri`).
+- **Küçük telefon ve büyük yazı:** Yoldayken üç düğme sığmazsa menü düğmesi gizlenir;
+  konum işareti dar alanda yukarı kayar.
+- **Eski dost bildirimi:** Sevilen yerin semtine dönünce gelen hatırlatma artık 60 değil
+  30 gün aradan sonra gelir. Müslüm: "1 ay yap dost bildirimini." (`mudavimAraligi`)
+- **Bilinen sınır:** Uzaklık yerin işaretine ölçülür. Büyük bir parkın kenarından geçilse
+  de işareti 100 metreden uzaksa sıraya girmez.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

@@ -46,9 +46,12 @@ EdgeInsets rotaBoslugu(
   required double alt,
 }) {
   final gorunen = math.max(0.0, yukseklik - ust - alt);
-  // İşaret görünen alanın dörtte üçünde: kamera merkezi (ust + alt sınır) / 2
-  // olduğundan üst boşluk görünen alanın yarısı kadar artar.
-  return (ust: ust + gorunen * 0.5, alt: math.min(alt, yukseklik * 0.6));
+  // Kamera merkezi (ust + alt sınır) / 2 olduğundan üst boşluk, işaretin
+  // ortadan aşağı kayacağı yolun iki katı kadar artar.
+  return (
+    ust: ust + gorunen * (2 * _isaretOrani(gorunen) - 1),
+    alt: math.min(alt, yukseklik * 0.6),
+  );
 }
 
 /// İşaretin ekrandaki yüksekliği ([takipBoslugu] ile aynı yer).
@@ -56,4 +59,12 @@ double takipNoktasi(
   double yukseklik, {
   required double ust,
   required double alt,
-}) => ust + math.max(0.0, yukseklik - ust - alt) * 0.75;
+}) {
+  final gorunen = math.max(0.0, yukseklik - ust - alt);
+  return ust + gorunen * _isaretOrani(gorunen);
+}
+
+/// İşaret görünen alanın dörtte üçünde durur; alan darsa alttaki şeride
+/// değmesin diye yukarı kayar, ama ortanın üstüne çıkmaz.
+double _isaretOrani(double gorunen) =>
+    gorunen <= 0 ? 0.5 : math.max(0.5, math.min(0.75, 1 - 48 / gorunen));

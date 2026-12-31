@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mola/dil.dart';
 import 'package:mola/durum/gorunum.dart';
 import 'package:mola/durum/listelerim.dart';
+import 'package:mola/ekran/bilesenler.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/harita/pin_resmi.dart';
 import 'package:mola/model/hizmet.dart';
@@ -18,6 +19,7 @@ import 'package:mola/servis/aydinlatma_verisi.dart';
 import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/guvenlik.dart';
 import 'package:mola/servis/saat.dart';
+import 'package:mola/servis/mesafe.dart';
 import 'package:mola/servis/yokus.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/servis/yol_tarifi.dart';
@@ -310,11 +312,11 @@ void main() {
     expect(find.bySemanticsLabel(RegExp('En kısa')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('En düz')), findsOneWidget);
 
-    // Dört yol bilgisi ve yoldaki yerler.
+    // Yol bilgileri. Bu yolun yakınında yer yok: "Yolda" sırası da yok.
     for (final k in ['bilgi-yokus', 'bilgi-aydinlik', 'bilgi-tuvalet']) {
       expect(find.byKey(ValueKey(k)), findsOneWidget, reason: k);
     }
-    expect(find.byKey(const ValueKey('yol-ustu')), findsOneWidget);
+    expect(find.byKey(const ValueKey('yol-ustu')), findsNothing);
     // Beş ulaşım türü tek sırada.
     final sira = {
       for (final k in [
@@ -388,6 +390,57 @@ void main() {
     await bitir(t);
   });
 
+  /// "Yolda" sırasındaki yerlerin kimlikleri.
+  Set<String> yoldakiler(WidgetTester t) => {
+    for (final e in find.byType(ActionChip).evaluate())
+      if (e.widget.key case ValueKey(:final String value)
+          when value.startsWith('yol-ustu-'))
+        value.substring('yol-ustu-'.length),
+  };
+
+  testWidgets('"Yolda" sırasında yalnız seçili yolun 100 metre yakınındakiler '
+      'yazar; haritadaki yerler eksilmez', (t) async {
+    await ac(t);
+    int haritadaki() => t
+        .widgetList<MolaPini>(find.byType(MolaPini, skipOffstage: false))
+        .fold(0, (n, p) => n + p.adet);
+    final once = haritadaki();
+    await rotaAc(t);
+    expect(haritadaki(), greaterThanOrEqualTo(once));
+
+    final id = _yer('Turgut Özal Koruluğu').id;
+    final yollar = await _UcYol().yollarBul(_bas, _hedef, UlasimTuru.yuruyus);
+    Set<String> beklenen(Yol y) => {
+      for (final m in pilotMekanlar)
+        if (m.id != id && cizgiyeUzaklik(m.konum, y.noktalar).metre <= 100)
+          m.id,
+    };
+    // Yollar farklı yerlerden geçiyor ki test bir şey ölçsün.
+    expect({for (final y in yollar) beklenen(y).join()}, hasLength(3));
+    expect(yoldakiler(t), beklenen(yollar[0]));
+    // Başka yol seçilince sıra o yolun yerleriyle değişir.
+    for (final i in [1, 2]) {
+      await t.tap(find.byKey(ValueKey('yol-balonu-$i')));
+      await t.pumpAndSettle();
+      expect(yoldakiler(t), beklenen(yollar[i]), reason: '$i. yol');
+      // Adın yanında yolun çizgisine uzaklığı yazar.
+      final m = pilotMekanlar.firstWhere(
+        (m) => m.id == beklenen(yollar[i]).single,
+      );
+      final uzak = cizgiyeUzaklik(m.konum, yollar[i].noktalar).metre;
+      expect(find.textContaining('${m.ad} · ${mesafeYazisi(uzak)}'), findsOne);
+      await resim(t, 'yolda-$i');
+    }
+
+    // Bisiklet ve scooterda da aynı kural.
+    for (final tur in ['bisiklet', 'scooter']) {
+      await t.tap(find.byKey(ValueKey('ulasim-$tur')));
+      await t.pumpAndSettle();
+      expect(yoldakiler(t), beklenen(yollar[0]), reason: tur);
+    }
+    await bitir(t);
+  });
+
   /// Konum işareti dönüş şeridi ile süre şeridinin arasında, düğmelerden ayrı.
   void isaretGorunur(WidgetTester t) {
     final ust = t.getRect(find.byKey(const ValueKey('tarif-komut'))).bottom;
@@ -416,6 +469,39 @@ void main() {
     expect(find.byKey(const ValueKey('tarif-kalan')), findsOneWidget);
     expect(find.byKey(const ValueKey('arama')), findsNothing);
     isaretGorunur(t);
+    await bitir(t);
+  });
+
+  testWidgets('yoldayken hedefin adı hep, "Hemen yanında" yalnız 100 metre '
+      'içinde yer varken yazar', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    await t.tap(find.byKey(const ValueKey('yola-cik')));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<Text>(find.byKey(const ValueKey('tarif-hedef'))).data,
+      'Turgut Özal Koruluğu',
+    );
+    final m = _yer('Mehmet Akif Ersoy Koruluğu');
+    final satir = find.byKey(ValueKey('tarif-yakin-${m.id}'));
+    LatLng guneyinde(double metre) =>
+        LatLng(m.konum.latitude - metre / 111320, m.konum.longitude);
+    kaynak.git(guneyinde(120));
+    await t.pumpAndSettle();
+    expect(satir, findsNothing);
+    kaynak.git(guneyinde(80));
+    await t.pumpAndSettle();
+    await resim(t, 'hemen-yaninda');
+    expect(satir, findsOneWidget);
+    expect(find.textContaining('Hemen yanında: ${m.ad}'), findsOneWidget);
+    isaretGorunur(t);
+    // Hikâye daveti satırın içinde; ayrıca bildirim çıkıp işareti örtmez.
+    expect(find.byKey(const ValueKey('tarif-dinle')).hitTestable(), findsOne);
+    expect(find.byType(SnackBar), findsNothing);
+    // Dokununca yerin sayfası açılır; tarif sürer.
+    await t.tap(satir);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('panel-gotur')), findsOneWidget);
     await bitir(t);
   });
 
@@ -468,6 +554,13 @@ void main() {
       await t.tap(find.byKey(const ValueKey('yola-cik')));
       await t.pumpAndSettle();
       await resim(t, '$ad-2');
+      expect(t.takeException(), isNull);
+      final m = _yer('Mehmet Akif Ersoy Koruluğu');
+      kaynak.git(LatLng(m.konum.latitude - 0.0004, m.konum.longitude));
+      await t.pumpAndSettle();
+      await resim(t, '$ad-3');
+      expect(find.byKey(ValueKey('tarif-yakin-${m.id}')), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
       expect(t.takeException(), isNull);
       if (ad != 'yatay') isaretGorunur(t);
       await bitir(t);

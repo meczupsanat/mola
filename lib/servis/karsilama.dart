@@ -11,10 +11,11 @@ import '../dil.dart';
 /// Favori bir yerin bu kadar yakınına gelmek o semte dönmek sayılır.
 const double semtMesafesi = 1000;
 
-/// Bu kadar zamandır o semte uğramadıysan müdavim hatırlatıcısı gelir.
-const Duration mudavimAraligi = Duration(days: 60);
+/// Bu kadar zamandır o semte uğramadıysan müdavim hatırlatıcısı gelir
+/// (Müslüm, 31 Aralık 2026: "1 ay yap dost bildirimini"; önce 60 gündü).
+const Duration mudavimAraligi = Duration(days: 30);
 
-/// İki karşılama: radarındaki yerlerin şehrine gelince ve aylar sonra
+/// İki karşılama: radarındaki yerlerin şehrine gelince ve bir ay sonra
 /// favori bir yerin semtine dönünce. Hepsi telefonda hesaplanır ve saklanır.
 class Karsilama {
   Karsilama({this.depo});

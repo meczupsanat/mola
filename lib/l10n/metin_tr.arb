@@ -2687,5 +2687,17 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "yer0Yola1Uzakta": "{p0}, yola {p1} uzakta",
+  "@yer0Yola1Uzakta": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "hemenYaninda": "Hemen yanında:"
 }

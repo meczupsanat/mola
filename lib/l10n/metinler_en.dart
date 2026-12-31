@@ -3536,4 +3536,12 @@ class MetinlerEn extends Metinler {
   String m0BaskaUygulamadaAcilir(Object p0) {
     return '$p0, opens in another maps app';
   }
+
+  @override
+  String yer0Yola1Uzakta(Object p0, Object p1) {
+    return '$p0, $p1 from the route';
+  }
+
+  @override
+  String get hemenYaninda => 'Right next to you:';
 }

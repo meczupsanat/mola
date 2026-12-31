@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/model/mekan.dart';
@@ -43,8 +45,30 @@ void main() {
       esikMetre: 20,
       haric: kale.id,
     );
-    expect(sonuc.map((m) => m.id), contains('zincirli-bedesten'));
-    expect(sonuc.map((m) => m.id), isNot(contains('gaziantep-kalesi')));
+    expect(sonuc.map((y) => y.mekan.id), contains('zincirli-bedesten'));
+    expect(sonuc.map((y) => y.mekan.id), isNot(contains('gaziantep-kalesi')));
+  });
+
+  test('yalnız yolun 100 metre yakınındaki yer yolda sayılır', () {
+    final kale = pilotMekanlar.firstWhere((m) => m.id == 'gaziantep-kalesi');
+    // Kalenin kuzeyinden doğu-batı geçen, verilen uzaklıktaki yol.
+    List<LatLng> yol(double metre) => [
+      for (final d in [-0.01, 0.0, 0.01])
+        LatLng(kale.konum.latitude + metre / 111320, kale.konum.longitude + d),
+    ];
+    final yakin = yolUstundekiler(yol(90), [kale]);
+    expect(yakin.single.mekan.id, kale.id);
+    expect(yakin.single.metre, closeTo(90, 2));
+    expect(yolUstundekiler(yol(110), [kale]), isEmpty);
+    expect(yolUstundekiler(const [], [kale]), isEmpty);
+    // Kuzey-güney yolda boylam farkı da doğru ölçülür.
+    final boylam =
+        90 / (111320 * math.cos(kale.konum.latitude * math.pi / 180));
+    final dikey = [
+      for (final d in [-0.01, 0.01])
+        LatLng(kale.konum.latitude + d, kale.konum.longitude + boylam),
+    ];
+    expect(yolUstundekiler(dikey, [kale]), hasLength(1));
   });
 
   test('Android adresi telefona harita seçtirir, adı ve konumu taşır', () {

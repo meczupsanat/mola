@@ -54,16 +54,16 @@ void main() {
     );
   });
 
-  test('aylar sonra favori yerin semtine dönünce hatırlatır', () async {
+  test('bir ay sonra favori yerin semtine dönünce hatırlatır', () async {
     final k = Karsilama();
     await k.yukle();
     var simdi = DateTime(2026, 3, 1, 12);
     final yakin = LatLng(kale.konum.latitude - 0.004, kale.konum.longitude);
     // İlk gelişte yalnız kaydedilir.
     expect(k.mudavim(yakin, [kale], simdi), isEmpty);
-    simdi = simdi.add(const Duration(days: 20));
+    simdi = simdi.add(const Duration(days: 29));
     expect(k.mudavim(yakin, [kale], simdi), isEmpty);
-    simdi = simdi.add(const Duration(days: 61));
+    simdi = simdi.add(const Duration(days: 30));
     expect(k.mudavim(yakin, [kale], simdi).single.id, kale.id);
     // Hemen ardından tekrar etmez.
     simdi = simdi.add(const Duration(hours: 2));

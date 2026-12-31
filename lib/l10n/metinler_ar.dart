@@ -3510,4 +3510,12 @@ class MetinlerAr extends Metinler {
   String m0BaskaUygulamadaAcilir(Object p0) {
     return '$p0، يُفتح في تطبيق خرائط آخر';
   }
+
+  @override
+  String yer0Yola1Uzakta(Object p0, Object p1) {
+    return '$p0، على بُعد $p1 من الطريق';
+  }
+
+  @override
+  String get hemenYaninda => 'بجانبك تمامًا:';
 }

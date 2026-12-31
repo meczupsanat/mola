@@ -5849,6 +5849,18 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'{p0}, başka harita uygulamasında açılır'**
   String m0BaskaUygulamadaAcilir(Object p0);
+
+  /// No description provided for @yer0Yola1Uzakta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0}, yola {p1} uzakta'**
+  String yer0Yola1Uzakta(Object p0, Object p1);
+
+  /// No description provided for @hemenYaninda.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hemen yanında:'**
+  String get hemenYaninda;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

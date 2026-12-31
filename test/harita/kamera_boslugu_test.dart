@@ -35,6 +35,9 @@ void main() {
     final y = takipNoktasi(boy, ust: ust, alt: alt);
     expect(y, inExclusiveRange(ust, boy - alt));
     expect(y, greaterThan((ust + boy - alt) / 2));
+    // Dar alanda işaret alttaki şeride değmez.
+    final dar = takipNoktasi(640, ust: 179, alt: 308);
+    expect(dar, lessThanOrEqualTo(640 - 308 - 48));
     // Mapbox'ın boşlukla bulduğu merkez aynı yerdir.
     final b = takipBoslugu(boy, ust: ust, alt: alt);
     expect((b.ust + boy - b.alt) / 2, closeTo(y, 0.01));

@@ -3526,4 +3526,12 @@ class MetinlerTr extends Metinler {
   String m0BaskaUygulamadaAcilir(Object p0) {
     return '$p0, başka harita uygulamasında açılır';
   }
+
+  @override
+  String yer0Yola1Uzakta(Object p0, Object p1) {
+    return '$p0, yola $p1 uzakta';
+  }
+
+  @override
+  String get hemenYaninda => 'Hemen yanında:';
 }

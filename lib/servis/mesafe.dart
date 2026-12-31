@@ -98,18 +98,48 @@ String mesafeYazisi(double metre) {
   return (metre: enIyi, sira: sira);
 }
 
+/// Bir yer rotaya bundan yakınsa "yolda" sayılır (Müslüm, 31 Aralık 2026:
+/// "kişi hedefini bırakıp başka yöne 1 km gitmek istemeyecektir ... 100
+/// metre mantıklı"). Çit mesafesinden bağımsızdır.
+const double yolUstuMetresi = 100;
+
+/// Yol üstündeki bir yer ve yolun çizgisine uzaklığı.
+typedef YoldakiYer = ({Mekan mekan, double metre});
+
 /// Rotanın [esikMetre] yakınındaki yerler, yolda karşılaşılma sırasıyla.
-List<Mekan> yolUstundekiler(
+List<YoldakiYer> yolUstundekiler(
   List<LatLng> cizgi,
   List<Mekan> mekanlar, {
-  double esikMetre = 150,
+  double esikMetre = yolUstuMetresi,
   String? haric,
 }) {
-  final bulunan = <(Mekan, double)>[];
+  if (cizgi.isEmpty) return const [];
+  // Yolun çevresindeki kutunun dışında kalanlar tek tek ölçülmez.
+  var enAz = cizgi.first.latitude, enCok = enAz;
+  var boyAz = cizgi.first.longitude, boyCok = boyAz;
+  for (final p in cizgi) {
+    enAz = math.min(enAz, p.latitude);
+    enCok = math.max(enCok, p.latitude);
+    boyAz = math.min(boyAz, p.longitude);
+    boyCok = math.max(boyCok, p.longitude);
+  }
+  final enPay = esikMetre / 110000;
+  final kosinus = math.cos(math.max(enAz.abs(), enCok.abs()) * math.pi / 180);
+  final boyPay = enPay / math.max(kosinus, 0.01);
+  final bulunan = <(YoldakiYer, double)>[];
   for (final m in mekanlar) {
     if (m.id == haric) continue;
-    final u = cizgiyeUzaklik(m.konum, cizgi);
-    if (u.metre <= esikMetre) bulunan.add((m, u.sira));
+    final k = m.konum;
+    if (k.latitude < enAz - enPay ||
+        k.latitude > enCok + enPay ||
+        k.longitude < boyAz - boyPay ||
+        k.longitude > boyCok + boyPay) {
+      continue;
+    }
+    final u = cizgiyeUzaklik(k, cizgi);
+    if (u.metre <= esikMetre) {
+      bulunan.add(((mekan: m, metre: u.metre), u.sira));
+    }
   }
   bulunan.sort((a, b) => a.$2.compareTo(b.$2));
   return [for (final b in bulunan) b.$1];

@@ -956,5 +956,7 @@
   "yolAyrintilariniAc": "Show route details",
   "yolAyrintilariniKapat": "Hide route details",
   "rotaninTamaminiGoster": "Show the whole route",
-  "m0BaskaUygulamadaAcilir": "{p0}, opens in another maps app"
+  "m0BaskaUygulamadaAcilir": "{p0}, opens in another maps app",
+  "yer0Yola1Uzakta": "{p0}, {p1} from the route",
+  "hemenYaninda": "Right next to you:"
 }

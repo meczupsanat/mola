@@ -96,7 +96,7 @@ void main() {
 
     // Bedestene yaklaşınca dönüş söylenir ve bedesten "hemen yanında" olur.
     final kose = yer('zincirli-bedesten').konum;
-    kaynak.git(arasi(universite, kose, 0.997));
+    kaynak.git(arasi(universite, kose, 0.9999));
     await tester.pumpAndSettle();
     expect(ses.soylenenler.last, 'Sola dönün');
     expect(

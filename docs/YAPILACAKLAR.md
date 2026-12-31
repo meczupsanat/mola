@@ -7,7 +7,8 @@ Son güncelleme: 31 Aralık 2026.
 [INCELEME_30_ARALIK.md](INCELEME_30_ARALIK.md). Gemini ya da Claude, önce onu oku.
 
 31 Aralık: ✓ Rota ekranı yenilendi (inceleme belgesi, 19. madde).
-○ Gerçek telefonda denenecek: rota iki kutunun arasında görünüyor mu.
+✓ Telefonda görüldü: rota iki kutunun arasında (Müslüm'ün ekran görüntüsü).
+✓ "Yolda" sırası yalnız çizgiye 100 metreden yakın yerler (20. madde).
 
 ## Kalan işler, sıralı (24 Aralık kontrolü)
 

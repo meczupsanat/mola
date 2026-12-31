@@ -124,6 +124,24 @@ extension _HaritaRotasi on _HaritaEkraniState {
     );
   }
 
+  /// Rota açıkken bildirimler (ör. "Hikâyesini dinlemek ister misin?")
+  /// pencerenin ve süre şeridinin üstünde açılır; sağdaki düğmeleri örtmez.
+  EdgeInsets _rotaBildirimYeri(BuildContext context) {
+    final ekran = MediaQuery.sizeOf(context);
+    final cihaz = MediaQuery.viewPaddingOf(context).bottom;
+    // Büyük yazıda bildirim uzar: dar kalmasın ve ekrandan taşmasın.
+    final genis = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final bas = _yandaMi ? ekran.width / 2 + 12 : 12.0;
+    final son = genis || _yandaMi ? 12.0 : 84.0;
+    final sagdanMi = Directionality.of(context) == TextDirection.rtl;
+    return EdgeInsets.fromLTRB(
+      sagdanMi && !_yandaMi ? son : bas,
+      0,
+      sagdanMi && !_yandaMi ? bas : son,
+      math.max(8, math.min(_rotaAlani.alt, ekran.height - 280) - cihaz + 8),
+    );
+  }
+
   /// Aynı karede gelen istekler birleşir; kutular ölçüldükten sonra bir kez
   /// sığdırılır.
   void _rotayiSigdirSonra() {
@@ -269,20 +287,19 @@ extension _HaritaRotasi on _HaritaEkraniState {
   Widget _rotaAlti(
     RotaHedefi rota,
     LatLng? baslangic,
-    List<Mekan> yolUstu,
+    List<YoldakiYer> yolUstu,
     double altPay,
   ) {
     final tarif = _rota.tarif;
     final yol = _rota.yol;
     final konum = _konum;
-    final yakin = [
-      if (tarif != null && konum != null)
-        for (final m in _istenenler)
-          if (m.id != rota.mekanId &&
-              metreArasi(konum, m.konum) <=
-                  _HaritaEkraniState.tarifParlamaMetresi)
-            m,
-    ];
+    // Yürürken yanından geçilen en yakın yer ("Hemen yanında" satırı).
+    final yaninda = tarif == null || konum == null
+        ? null
+        : yakindakiler(konum, [
+            for (final m in _istenenler)
+              if (m.id != rota.mekanId) m,
+          ], yaricapMetre: yolUstuMetresi).firstOrNull;
     // Pencere haritaya hep yer bırakır: büyük yazıda ve küçük ekranda üst
     // kısmı kendi içinde kayar.
     final ekran = MediaQuery.sizeOf(context).height;
@@ -293,6 +310,10 @@ extension _HaritaRotasi on _HaritaEkraniState {
         ekran - _ustKenar - altPay - 96 - (_yandaMi ? 0 : 175),
       ),
     );
+    // Yoldayken üç düğme iki şeridin arasına sığmıyorsa (küçük telefon,
+    // büyük yazı) menü gizlenir; tarif bitince geri gelir.
+    final menuSigar =
+        _yandaMi || tarif == null || ekran - _ustKenar - _altBoy >= 220;
     final yuzenler = Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       child: Column(
@@ -301,53 +322,28 @@ extension _HaritaRotasi on _HaritaEkraniState {
         children: [
           ..._altBildirimler(),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: 12,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              // Yürürken yanından geçilen MOLA yerleri; en yakın ikisi.
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 4,
-                  children: [
-                    for (final m in yakin.take(2))
-                      ActionChip(
-                        key: ValueKey('tarif-yakin-${m.id}'),
-                        backgroundColor: MolaRenk.zemin,
-                        side: BorderSide(color: MolaRenk.altin),
-                        avatar: Icon(
-                          turIkonu(m.tur),
-                          size: 16,
-                          color: turRengi(m.tur),
-                        ),
-                        label: Text(m.ad, overflow: TextOverflow.ellipsis),
-                        onPressed: () => _pineDokunuldu(
-                          YakinMekan(m, metreArasi(konum!, m.konum)),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
                   // Rota açıkken arama çubuğu yok; menü buradan açılır.
-                  FloatingActionButton(
-                    key: const ValueKey('menu'),
-                    heroTag: 'rota-menu',
-                    tooltip: ceviri.menu,
-                    backgroundColor: MolaRenk.yuzey,
-                    foregroundColor: MolaRenk.metin,
-                    shape: CircleBorder(
-                      side: BorderSide(
-                        color: MolaRenk.altin.withValues(alpha: 0.5),
+                  if (menuSigar)
+                    FloatingActionButton(
+                      key: const ValueKey('menu'),
+                      heroTag: 'rota-menu',
+                      tooltip: ceviri.menu,
+                      backgroundColor: MolaRenk.yuzey,
+                      foregroundColor: MolaRenk.metin,
+                      shape: CircleBorder(
+                        side: BorderSide(
+                          color: MolaRenk.altin.withValues(alpha: 0.5),
+                        ),
                       ),
+                      onPressed: _menuyuAc,
+                      child: const Icon(Icons.menu),
                     ),
-                    onPressed: _menuyuAc,
-                    child: const Icon(Icons.menu),
-                  ),
                   if (tarif != null && widget.seslendirici != null)
                     FloatingActionButton(
                       key: const ValueKey('tarif-ses'),
@@ -386,6 +382,10 @@ extension _HaritaRotasi on _HaritaEkraniState {
               altPay: altPay,
               ulasim: _rota.ulasim,
               kalan: _rota.kalan,
+              hedef: rota.ad,
+              yaninda: yaninda,
+              yanindakiniAc: _pineDokunuldu,
+              dinle: _dinle,
               simdi: uygulamaSaati(),
               bitir: _tarifiBitir,
             )

@@ -168,12 +168,14 @@ extension _HaritaYolculugu on _HaritaEkraniState {
               ),
             ),
             behavior: SnackBarBehavior.floating,
-            margin: EdgeInsets.fromLTRB(
-              12,
-              0,
-              12,
-              MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
-            ),
+            margin: _rota.hedef != null
+                ? null
+                : EdgeInsets.fromLTRB(
+                    12,
+                    0,
+                    12,
+                    MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
+                  ),
           ),
         );
       }

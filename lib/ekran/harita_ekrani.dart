@@ -1345,6 +1345,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   void _geldinBildir(Mekan m) {
+    // Yoldayken aynı yer süre şeridindeki "Hemen yanında" satırında, "Dinle"
+    // düğmesiyle durur; bildirim konum işaretini örtmesin. Tehlike uyarısı
+    // yine çıkar.
+    if (_rota.tarif != null && !m.tehlikeli) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         // Tehlikeli yerin yanında davet değil uyarı çıkar.
@@ -1363,14 +1367,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         persist: false,
         duration: const Duration(seconds: 6),
         // Sağ alttaki düğmelerin (Konumuma dön, ekran okuyucuda Yakındaki
-        // yerler) üstünde dursun, onları örtmesin.
+        // yerler) üstünde dursun, onları örtmesin. Rota açıkken yerini
+        // süre şeridi belirler (_rotaBildirimYeri).
         behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.fromLTRB(
-          12,
-          0,
-          12,
-          MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
-        ),
+        margin: _rota.hedef != null
+            ? null
+            : EdgeInsets.fromLTRB(
+                12,
+                0,
+                12,
+                MediaQuery.accessibleNavigationOf(context) ? 148 : 80,
+              ),
       ),
     );
   }
@@ -1663,26 +1670,25 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final rotaCizgisi = rota == null
         ? const <LatLng>[]
         : _rota.yol?.noktalar ?? [?rotaBaslangici, rota.konum];
-    // Rota varken yol üstündeki MOLA yerleri çitin dışında olsa da görünür.
-    final yolUstu = rota == null
+    // "Yolda" sırası: seçili yolun 100 metre yakınındakiler. Yol henüz
+    // bulunmadıysa çizgi kuş uçuşudur; ona bakıp "yolda" denmez.
+    final yol = _rota.yol;
+    final yolUstu = rota == null || yol == null
+        ? const <YoldakiYer>[]
+        : yolUstundekiler(yol.noktalar, _istenenler, haric: rota.mekanId)
+              // Rotam'ın kendi durakları da yol üstü listesine girmez.
+              .where((y) => !_rotam.iceriyorMu(y.mekan.id))
+              .toList();
+    // Haritadaki pinler eksilmez (Müslüm: "Haritadan eksiltme ama"): rotanın
+    // çit mesafesi kadar çevresindeki yerler çitin dışında olsa da görünür.
+    final rotaCevresi = rota == null
         ? const <Mekan>[]
         : yolUstundekiler(
-                rotaCizgisi,
-                _istenenler,
-                esikMetre: _yaricap,
-                haric: rota.mekanId,
-              )
-              // Başlangıçta zaten yanında olduğun yerler "yol üstü" sayılmaz.
-              // (Yürüdükçe yaklaşılan yer listeden düşmesin diye yolun
-              // kendi başlangıcına bakılır.)
-              .where(
-                (m) => metreArasi(rotaCizgisi.first, m.konum) > varisMesafesi,
-              )
-              // Hedefin dibindeki yerler varınca zaten görünür.
-              .where((m) => metreArasi(rota.konum, m.konum) > varisMesafesi)
-              // Rotam'ın kendi durakları da yol üstü listesine girmez.
-              .where((m) => !_rotam.iceriyorMu(m.id))
-              .toList();
+            rotaCizgisi,
+            _istenenler,
+            esikMetre: _yaricap,
+            haric: rota.mekanId,
+          ).map((y) => y.mekan).toList();
     final kalanDuraklar = _kalanDuraklar;
     final gorunenler = [
       ...cevredekiler,
@@ -1693,7 +1699,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         for (final m in [
           if (rota != null) ?_hedefYeri(rota),
           ...kalanDuraklar,
-          ...yolUstu,
+          ...rotaCevresi,
+          for (final y in yolUstu) y.mekan,
         ])
           m.id: m,
       }.values)
@@ -1710,7 +1717,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // yürüyüş özeti bandı örtüyordu (Müslüm'ün ekran görüntüsü, 27 Aralık).
     final tema = Theme.of(context);
     return Theme(
-      data: !_bantGorunur
+      data: rota != null
+          ? tema.copyWith(
+              snackBarTheme: tema.snackBarTheme.copyWith(
+                insetPadding: _rotaBildirimYeri(context),
+              ),
+            )
+          : !_bantGorunur
           ? tema
           : tema.copyWith(
               snackBarTheme: tema.snackBarTheme.copyWith(
