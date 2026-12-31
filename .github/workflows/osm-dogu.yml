@@ -1,23 +1,13 @@
 name: OSM İstanbul çekimi (geçici)
-
 on:
   push:
     branches: [osm-istanbul-dogu]
-
 permissions:
   contents: read
-
 jobs:
-  parca:
+  adla:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        ad: [viki, semt0, semt1, adla, adla2]
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python tool/osm/zengin.py ${{ matrix.ad }}
+      - run: python3 tool/osm/adla.py
