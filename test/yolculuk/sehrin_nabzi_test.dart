@@ -103,7 +103,10 @@ void main() {
     }
     // Anlatım sekmesi: kendi esas yapısı (yerel anlatımlar).
     await dokun(tester, find.byKey(const ValueKey('nabiz-anlatimlar')));
-    expect(find.byKey(const ValueKey('sehir-yerel-anlatimlar')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('sehir-yerel-anlatimlar')),
+      findsOneWidget,
+    );
     // Fotoğraflar sekmesi: şehirdeki onaylı fotoğraflar, teşekkürle oylanır.
     await dokun(tester, find.byKey(const ValueKey('nabiz-fotograflar')));
     expect(

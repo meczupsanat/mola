@@ -1856,6 +1856,9 @@ final List<Mekan> osmDoguMekanlari = [
       hikayeGucu: 0,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n11421909485',

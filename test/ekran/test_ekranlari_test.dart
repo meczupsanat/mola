@@ -435,17 +435,13 @@ void main() {
     // Yayın sürümü (normal kullanıcı): gizli.
     await acMenu(yonetici: false, denemeNotlariGoster: false);
     expect(find.byKey(const ValueKey('menu-test-notlari')), findsNothing);
-    Navigator.of(
-      tester.element(find.byKey(const ValueKey('menu-112'))),
-    ).pop();
+    Navigator.of(tester.element(find.byKey(const ValueKey('menu-112')))).pop();
     await tester.pumpAndSettle();
 
     // Yayın sürümü (yönetici) / açık izin: görünür.
     await acMenu(yonetici: true, denemeNotlariGoster: true);
     expect(find.byKey(const ValueKey('menu-test-notlari')), findsOneWidget);
-    Navigator.of(
-      tester.element(find.byKey(const ValueKey('menu-112'))),
-    ).pop();
+    Navigator.of(tester.element(find.byKey(const ValueKey('menu-112')))).pop();
     await tester.pumpAndSettle();
 
     // Geliştirme/test modunda varsayılan olarak görünür.

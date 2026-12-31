@@ -32,7 +32,9 @@ void main() {
         'enlem': kale.konum.latitude,
         'boylam': kale.konum.longitude,
         'metin': 'En yeni ama 1 teşekkürlü not.',
-        'olusturma': simdi.subtract(const Duration(minutes: 5)).toIso8601String(),
+        'olusturma': simdi
+            .subtract(const Duration(minutes: 5))
+            .toIso8601String(),
         'tesekkur': 1,
         'yanlis': 0,
         'benim': false,
@@ -129,131 +131,134 @@ void main() {
     expect(secilen?.id, kale.id);
   });
 
-  testWidgets('YerAnlikNotlari tek kompakt kart gösterir, tümü ayrı panelde açılır', (
-    t,
-  ) async {
-    final kale = _yer('gaziantep-kalesi');
-    final sahte = SahteSupabase();
+  testWidgets(
+    'YerAnlikNotlari tek kompakt kart gösterir, tümü ayrı panelde açılır',
+    (t) async {
+      final kale = _yer('gaziantep-kalesi');
+      final sahte = SahteSupabase();
 
-    // Uzak ve notsuzken gizli.
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: YerAnlikNotlari(
-            mekan: kale,
-            sunucu: sahte.sunucu(),
-            yakinda: false,
+      // Uzak ve notsuzken gizli.
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: YerAnlikNotlari(
+              mekan: kale,
+              sunucu: sahte.sunucu(),
+              yakinda: false,
+            ),
           ),
         ),
-      ),
-    );
-    await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('yer-anlik-notlari')), findsNothing);
-    await t.pumpWidget(const SizedBox());
+      );
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('yer-anlik-notlari')), findsNothing);
+      await t.pumpWidget(const SizedBox());
 
-    // 5 not ekle; yer panelinde yalnız en çok teşekkür alan görünmeli.
-    final simdi = DateTime.now().toUtc();
-    for (var i = 1; i <= 5; i++) {
-      sahte.notlar.add({
-        'id': i,
-        'sehir': 'gaziantep',
-        'yer_adi': kale.ad,
-        'enlem': kale.konum.latitude,
-        'boylam': kale.konum.longitude,
-        'metin': 'Kale anlatımı #$i',
-        'olusturma': simdi.subtract(Duration(minutes: i * 10)).toIso8601String(),
-        'tesekkur': i == 3 ? 6 : 1,
-        'yanlis': 0,
-        'benim': false,
-      });
-    }
+      // 5 not ekle; yer panelinde yalnız en çok teşekkür alan görünmeli.
+      final simdi = DateTime.now().toUtc();
+      for (var i = 1; i <= 5; i++) {
+        sahte.notlar.add({
+          'id': i,
+          'sehir': 'gaziantep',
+          'yer_adi': kale.ad,
+          'enlem': kale.konum.latitude,
+          'boylam': kale.konum.longitude,
+          'metin': 'Kale anlatımı #$i',
+          'olusturma': simdi
+              .subtract(Duration(minutes: i * 10))
+              .toIso8601String(),
+          'tesekkur': i == 3 ? 6 : 1,
+          'yanlis': 0,
+          'benim': false,
+        });
+      }
 
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              YerAnlikNotlari(
-                mekan: kale,
-                sunucu: sahte.sunucu(),
-                yakinda: true,
-              ),
-            ],
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                YerAnlikNotlari(
+                  mekan: kale,
+                  sunucu: sahte.sunucu(),
+                  yakinda: true,
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-    await t.pumpAndSettle();
+      );
+      await t.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('yer-anlik-notlari')), findsOneWidget);
-    expect(find.text('Gezginlerden · 5'), findsOneWidget);
-    expect(find.text('Kale anlatımı #3'), findsOneWidget);
-    expect(find.text('Kale anlatımı #1'), findsNothing);
-    expect(find.text('Kale anlatımı #2'), findsNothing);
-    expect(find.text('Kale anlatımı #5'), findsNothing);
+      expect(find.byKey(const ValueKey('yer-anlik-notlari')), findsOneWidget);
+      expect(find.text('Gezginlerden · 5'), findsOneWidget);
+      expect(find.text('Kale anlatımı #3'), findsOneWidget);
+      expect(find.text('Kale anlatımı #1'), findsNothing);
+      expect(find.text('Kale anlatımı #2'), findsNothing);
+      expect(find.text('Kale anlatımı #5'), findsNothing);
 
-    // "Tümünü gör" ayrı kaydırılabilir pencereyi açar ve tüm 5 notu gösterir.
-    await t.tap(find.byKey(const ValueKey('yer-not-tumu')));
-    await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('yer-notlari-paneli')), findsOneWidget);
-    expect(find.byKey(const ValueKey('anlik-not-1')), findsOneWidget);
-    await t.scrollUntilVisible(
-      find.byKey(const ValueKey('anlik-not-5')),
-      200,
-      scrollable: find.descendant(
-        of: find.byKey(const ValueKey('yer-notlari-paneli')),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    expect(find.byKey(const ValueKey('anlik-not-5')), findsOneWidget);
-    expect(find.byKey(const ValueKey('yer-notlari-kapat')), findsNothing);
-    await t.binding.handlePopRoute();
-    await t.pumpAndSettle();
+      // "Tümünü gör" ayrı kaydırılabilir pencereyi açar ve tüm 5 notu gösterir.
+      await t.tap(find.byKey(const ValueKey('yer-not-tumu')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('yer-notlari-paneli')), findsOneWidget);
+      expect(find.byKey(const ValueKey('anlik-not-1')), findsOneWidget);
+      await t.scrollUntilVisible(
+        find.byKey(const ValueKey('anlik-not-5')),
+        200,
+        scrollable: find.descendant(
+          of: find.byKey(const ValueKey('yer-notlari-paneli')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(find.byKey(const ValueKey('anlik-not-5')), findsOneWidget);
+      expect(find.byKey(const ValueKey('yer-notlari-kapat')), findsNothing);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
 
-    // "Anlatım bırak" pencereyi yazma alanı açık başlatır ve paylaşır.
-    await t.tap(find.byKey(const ValueKey('yer-not-ac')));
-    await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('yer-not-alani')), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('not-ipucu-0')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('yer-not-paylas')));
-    await t.pumpAndSettle();
+      // "Anlatım bırak" pencereyi yazma alanı açık başlatır ve paylaşır.
+      await t.tap(find.byKey(const ValueKey('yer-not-ac')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('yer-not-alani')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('not-ipucu-0')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('yer-not-paylas')));
+      await t.pumpAndSettle();
 
-    expect(sahte.notlar, hasLength(6));
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('yer-notlari-paneli')),
-        matching: find.text('Sakin ve huzurlu'),
-      ),
-      findsOneWidget,
-    );
-    // Yer sayfasında en çok teşekkür alan not kalır, sayı artar.
-    expect(find.text('Kale anlatımı #3'), findsWidgets);
-    expect(find.text('Gezginlerden · 6'), findsOneWidget);
+      expect(sahte.notlar, hasLength(6));
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('yer-notlari-paneli')),
+          matching: find.text('Sakin ve huzurlu'),
+        ),
+        findsOneWidget,
+      );
+      // Yer sayfasında en çok teşekkür alan not kalır, sayı artar.
+      expect(find.text('Kale anlatımı #3'), findsWidgets);
+      expect(find.text('Gezginlerden · 6'), findsOneWidget);
 
-    // Uzaktan bakan notu ve "Tümünü gör"ü görür, paylaşma düğmelerini görmez.
-    await t.pumpWidget(const SizedBox());
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: YerAnlikNotlari(
-            mekan: kale,
-            sunucu: sahte.sunucu(),
-            yakinda: false,
+      // Uzaktan bakan notu ve "Tümünü gör"ü görür, paylaşma düğmelerini görmez.
+      await t.pumpWidget(const SizedBox());
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: YerAnlikNotlari(
+              mekan: kale,
+              sunucu: sahte.sunucu(),
+              yakinda: false,
+            ),
           ),
         ),
-      ),
-    );
-    await t.pumpAndSettle();
-    expect(find.text('Kale anlatımı #3'), findsOneWidget);
-    expect(find.byKey(const ValueKey('yer-not-ac')), findsNothing);
-    expect(find.byKey(const ValueKey('yer-ses-anlat')), findsNothing);
-    await t.tap(find.byKey(const ValueKey('yer-not-tumu')));
-    await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('yer-notlari-paneli')), findsOneWidget);
-    expect(find.byKey(const ValueKey('yer-not-form-ac')), findsNothing);
-  });
+      );
+      await t.pumpAndSettle();
+      expect(find.text('Kale anlatımı #3'), findsOneWidget);
+      expect(find.byKey(const ValueKey('yer-not-ac')), findsNothing);
+      expect(find.byKey(const ValueKey('yer-ses-anlat')), findsNothing);
+      await t.tap(find.byKey(const ValueKey('yer-not-tumu')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('yer-notlari-paneli')), findsOneWidget);
+      expect(find.byKey(const ValueKey('yer-not-form-ac')), findsNothing);
+    },
+  );
 
   testWidgets('NabizTumuAkisi birleşik akışı ve aksiyonları çalıştırır', (
     t,
@@ -270,8 +275,9 @@ void main() {
         'enlem': kale.konum.latitude,
         'boylam': kale.konum.longitude,
         'metin': 'Benim 5 teşekkürlü anlatımım.',
-        'olusturma':
-            simdi.subtract(const Duration(minutes: 10)).toIso8601String(),
+        'olusturma': simdi
+            .subtract(const Duration(minutes: 10))
+            .toIso8601String(),
         'tesekkur': 5,
         'yanlis': 0,
         'benim': true,

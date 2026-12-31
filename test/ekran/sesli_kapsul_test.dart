@@ -151,15 +151,24 @@ void main() {
     addTearDown(() => okumaHiziAyari.value = OkumaHizi.normal);
     await ac(tester, kayitli: false);
     final hiz = find.byKey(const ValueKey('ses-hizi'));
-    expect(find.descendant(of: hiz, matching: find.text('1.0×')), findsOneWidget);
+    expect(
+      find.descendant(of: hiz, matching: find.text('1.0×')),
+      findsOneWidget,
+    );
     await tester.tap(hiz);
     await tester.pump();
     expect(okumaHiziAyari.value, OkumaHizi.hizli);
-    expect(find.descendant(of: hiz, matching: find.text('1.25×')), findsOneWidget);
+    expect(
+      find.descendant(of: hiz, matching: find.text('1.25×')),
+      findsOneWidget,
+    );
     await tester.tap(hiz);
     await tester.pump();
     expect(okumaHiziAyari.value, OkumaHizi.yavas);
-    expect(find.descendant(of: hiz, matching: find.text('0.8×')), findsOneWidget);
+    expect(
+      find.descendant(of: hiz, matching: find.text('0.8×')),
+      findsOneWidget,
+    );
     await tester.tap(hiz);
     await tester.pump();
     expect(okumaHiziAyari.value, OkumaHizi.normal);

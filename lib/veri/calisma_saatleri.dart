@@ -314,6 +314,20 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Yalnız salı, perşembe ve cumartesi açık.',
     notEn: 'Open only on Tuesdays, Thursdays and Saturdays.',
   ),
+  // Google Haritalar'daki haftalık saatler (31 Aralık 2026; ad ve konum bizimkiyle tutuyor).
+  'adalar-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:30', '18:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: '31 Aralık 2026',
+  ),
+  'osm-w112174319': CalismaSaatleri(
+    kis: {
+      for (var g = 1; g <= 5; g++) g: [Aralik.saat('08:30', '17:30')],
+      6: [Aralik.saat('08:30', '13:30')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: '31 Aralık 2026',
+  ),
   // Google Haritalar'daki haftalık saatler (23 Aralık 2026).
   'gaziantep-zooloji-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:00', '18:00')]),

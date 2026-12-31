@@ -628,6 +628,7 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ○ Tekfur Sarayı Müzesi: İBB sayfasında yabancıya 50 TL ve 300 TL diye iki ayrı ücret yazıyor, tarih yok; eklenmedi.
 - ✓ 30 Aralık akşam: Kandilli Rasathanesi Müzesi ücretsiz, randevuyla (Boğaziçi Üniversitesi sayfası). Müze Gazhane ve Adalar Müzesi için resmî ücret sayfası bulunamadı.
 - ✓ 31 Aralık: Yıldız Sarayı (Büyük Mabeyn Köşkü) ücreti ve son girişi, Yıldız Çini ve Porselen Fabrikası ücreti (millisaraylar.gov.tr). Doğançay ve Galatasaray müzeleri için resmî sayfa bulunamadı.
+- ✓ 31 Aralık akşam: Adalar Müzesi ve Sepetçiler Kasrı saatleri, Fikret Otyam Müzesi kalıcı kapalı (Google Haritalar). Ayrıntı INCELEME_30_ARALIK.md madde 18.
 - ○ İstanbul'da ücreti bilinmeyen 40 müze daha var (Galatasaray, Doğançay, Gazhane, Kandilli, Adalar Müzesi gibi); her turda birkaçına bakılıyor.
 
 ### Veri turu (30 Aralık 2026 — Tur 2: Gaziantep)

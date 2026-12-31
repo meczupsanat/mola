@@ -444,6 +444,8 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w459849112': MekanCevirisi(
     ozet: 'A museum named after the painter and journalist Fikret Otyam.',
     hikaye: 'A museum named after the painter and journalist Fikret Otyam.',
+    kapaliNedeni:
+        'It is shown as permanently closed on Google Maps (31 December 2026).',
   ),
   'osm-n11421909485': MekanCevirisi(
     ozet: 'The first pumping station, from 1883, that sent water from Lake Terkos to Istanbul; now a museum.',

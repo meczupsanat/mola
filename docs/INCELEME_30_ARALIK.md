@@ -422,6 +422,10 @@ Müslüm: "Her şeyi Google üzerinden yürt sen."
   Çelikel, Çağlar Boyu Aydınlatma, Sarı Köşk, Beltur Zafer, Şerefiye Sarnıcı.
 - ✓ **Hilmi Nakipoğlu müzesi** taşınmış: konumu ve adresi kendi sitesinden düzeltildi.
 - ✓ Bütün testler: 716'nın hepsi geçti; saati artık bilinen iki yere bakan iki test güncellendi.
+- ✓ 31 Aralık akşam veri turu (İstanbul): Adalar Müzesi (salı-pazar 10.30-18.00) ve Sepetçiler
+  Kasrı (hafta içi 08.30-17.30, cumartesi 08.30-13.30) saatleri Google kaydından; Fikret Otyam
+  Müzesi kalıcı kapalı görünüyor, işaretlendi. X Media Art Museum'un Google kaydı bizim konumdan
+  2 km ötede (Watergarden); konuma dokunulmadı, saat yazılmadı.
 - ○ 31 Aralık'ta bakıldığı için yılbaşı saatleri karışmış olabilir. Odabaşı'nın cuma günü ve
   Amphora Müzesi'nin günleri bu yüzden kesin değil (ikincisi yazılmadı).
 - ○ **Yayından önce:** Google'ın koşulları bu bilgilerin toplu saklanmasına izin vermiyor.
