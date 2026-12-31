@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mola/dil.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/guvenlik.dart';
 import 'package:mola/veri/mekanlar/istanbul_koklu.dart';
@@ -68,6 +69,22 @@ void main() {
           .where((m) => m.konum.longitude < 30 && m.ad.contains(marka))
           .length;
       expect(sayi, 1, reason: marka);
+    }
+  });
+
+  test('yeme içme türlerinin Arapçası var, meyhaneler alkollü sayılır', () {
+    final once = dilAyari.value;
+    addTearDown(() => dilAyari.value = once);
+    for (final e in yemekTurleri.entries) {
+      dilAyari.value = Dil.ar;
+      expect(
+        dil(e.value.$1, e.value.$2),
+        isNot(e.value.$2),
+        reason: e.value.$1,
+      );
+      if (e.value.$1.contains('Meyhane')) {
+        expect(alkolluYerler, contains(e.key));
+      }
     }
   });
 

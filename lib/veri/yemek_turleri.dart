@@ -102,6 +102,7 @@ const alkolluYerler = {
   'agora-meyhanesi',
   'ayaspasa-rus-lokantasi',
   '1924-istanbul',
+  'safa-meyhanesi',
 };
 
 /// Yerin pinde ve pencerede yazan türü. Yeme-içme yerlerinde yerin

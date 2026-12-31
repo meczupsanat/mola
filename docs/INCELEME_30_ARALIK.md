@@ -356,8 +356,12 @@ Müslüm yedi kaynak gönderdi: "verdiğim tüm verileri kullan işte, işe yara
   fırın, muhallebici) seçimde kullanıldı. Google'dan toplu veri çekme önerisi kullanılmadı.
 - **Mersin:** Dağpazarı Kilisesi (Mut) eklendi.
 
+- **Denemede yakalanan:** Yeni yer türleri (Turşucu gibi) Arapçada İngilizce görünüyordu;
+  çevrildi, testi eklendi. Safa Meyhanesi alkollü yerler listesinde.
+
 Açık kalanlar:
 
+- ○ Yemek adları (Kazandibi gibi) Arapçada hâlâ İngilizce açıklamayla görünüyor.
 - ○ Konumu bulunamadığı için eklenmeyenler: Tarihî Odabaşı Çibörekçisi (Şehremini), Kök
   Kardeşler (Beykoz), Paçacı Necip Usta, Sabırtaşı, Tarihî Fener İşkembecisi, Kafe Ara,
   Küveloğlu Han Pide Fırını, Avrupa Pasajı, Haliç Tersaneleri, Kristal İstanbul.
