@@ -545,7 +545,22 @@ Müslüm: "161 metre bulunduğum konumdan düzlüğe çıkmaya bile yetmez". Hak
   uzakta toplu taşıma ve araba önerilir, iki uç yine ekrana sığar.
 - **Süre yazısı:** "352 dk" yerine "5 sa 52 dk" (`dakikaYazisi`).
 
-Sırada: Tarihi Yarımada'da harita çok kasıyor. Müslüm: "bitince kasmayı konuşalım".
+### 23. Tarihi Yarımada'da harita kasması (31 Aralık)
+
+Müslüm: "Yarım ada da aşırı kasıyordu harita". Telefonda ölçülemedi; nedenler koddan bulundu,
+sonuç Müslüm'ün telefonunda görülecek.
+
+- **Altın binalar durmadan boyanıyordu:** Harita her durduğunda ekrandaki 40 yerin binası
+  yeniden soruluyor, bütün boya silinip baştan sürülüyordu. Boyama haritayı yeniden
+  çizdirdiği için "durdu" haberi yine geliyor, iş kendini tekrar başlatıyordu. Yarımada'da
+  274 yer ve sık binalar olduğu için en ağır orada. Şimdi bulunan bina akılda kalıyor
+  (`BinaHafizasi`), yalnız değişene dokunuluyor, süren turun üstüne yenisi başlamıyor.
+- **Rota açıkken görünmeyen pinler:** Ekranın çevresiyle sınırlama rota açılınca kalkıyordu.
+  Artık rota açıkken de geçerli (`pinYaricapi`) ve mahalle ölçeğine kadar uzatıldı.
+  Yarımada'da pin sayısı: 5 kilometrelik çitte 610 yerine 207, çit yokken 1.484 yerine 208.
+  Haritadan yer eksilmez; kaydırınca oradaki pinler gelir.
+- **Değiştirilmeyen:** Pin fotoğrafları. Kümeleme ekranda en çok 50 kadar pin bırakıyor.
+- **Hâlâ kasarsa sıradaki şüpheli:** 3B binalar ve 50 derecelik eğim.
 
 ## Müslüm'ün kararları (30 Aralık)
 

@@ -35,14 +35,14 @@ List<YakinMekan> yakindakiler(
   return sonuc;
 }
 
-/// Sokak ölçeğinde (15 ve üstü) 3B haritaya yalnız ekranın çevresindeki
-/// pinler verilir: "Tümü" seçiliyken İstanbul'un bin kadar pinini birden
-/// çizmek haritayı kasıyordu (Müslüm, 31 Aralık 2026). Ekran bu ölçekte
-/// birkaç kilometreyi geçmez; yarıçap onun en az iki katıdır. Daha uzaktan
-/// bakarken yerler zaten ilçe ve mahalle gruplarında toplanır: sınır yok.
-double? pinYaricapi(double yakinlik) => yakinlik < 15
+/// 3B haritaya yalnız ekranın çevresindeki pinler verilir, rota açıkken de:
+/// "Tümü" seçiliyken İstanbul'un bin kadar pinini birden çizmek haritayı
+/// kasıyordu (Müslüm, 31 Aralık 2026). Yarıçap ekranın gösterdiği yerin en
+/// az iki katıdır; kaydırınca oradakiler gelir. İlçe ölçeğinde (13'ten
+/// uzak) yerler zaten birkaç grupta toplanır: sınır yok.
+double? pinYaricapi(double yakinlik) => yakinlik < 13
     ? null
-    : (5000 * math.pow(2, 15 - yakinlik)).clamp(2000, 5000).toDouble();
+    : (5000 * math.pow(2, 15 - yakinlik)).clamp(2000, 20000).toDouble();
 
 /// Kamera, pinlerin son seçildiği [eski] noktadan yarıçapın üçte biri kadar
 /// uzaklaştıysa pinler yenilenir; kenardaki pinler görünmeden önce gelir.

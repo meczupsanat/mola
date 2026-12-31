@@ -1488,7 +1488,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           : [
               for (final y in gorunenler)
                 if (y.mekan.id == _seciliId ||
-                    _rota.hedef != null ||
+                    y.mekan.id == rota?.mekanId ||
                     metreArasi(pinOrtasi, y.mekan.konum) <= pinSiniri)
                   y,
             ],

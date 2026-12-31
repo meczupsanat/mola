@@ -316,7 +316,9 @@ void main() {
   });
 
   test('yakınken yalnız çevredeki pinler çizilir', () {
-    expect(pinYaricapi(13), isNull);
+    expect(pinYaricapi(12.9), isNull);
+    expect(pinYaricapi(13), 20000);
+    expect(pinYaricapi(14), 10000);
     expect(pinYaricapi(15), 5000);
     expect(pinYaricapi(19), 2000);
     const a = LatLng(41, 29);
