@@ -10,10 +10,10 @@ def al(q):
             except Exception as x: print("olmadı",u,str(x)[:80])
         time.sleep(8)
     return []
-F=['["amenity"~"restaurant|cafe|fast_food|bar|pub|ice_cream|marketplace"]','["shop"]','["craft"]']
-G=['["tourism"]','["historic"]','["amenity"~"place_of_worship|restaurant|cafe|fast_food"]','["shop"]']
-for s,ad,bb,fl in (("I",IST,"40.8,28.6,41.25,29.25",F),("G",GAZ,"37.02,37.3,37.12,37.45",G),("M",MER,"36.2,32.8,37.2,35.0",G)):
-    q="[out:json][timeout:60];("+"".join(f'nwr["name"~"{ad}",i]{f}({bb});' for f in fl)+");out center tags;"
+Q={
+"G":'''[out:json][timeout:60];(nwr["name"~"Abdo|Özen|Helva|Sakıp|Sakip|Çağdaş|Hacı ?[Bb]aba|Şirehan|Kırkayak",i](37.03,37.33,37.10,37.42);way["highway"]["name"~"Dayı Ahmet|Karagöz C|Bozağa|Kemal Köker|Aydınbaba"](37.03,37.33,37.10,37.42););out center tags;''',
+"M":'''[out:json][timeout:60];(nwr["name"~"Kerebi|Hayri|Emin Usta|Mehmet Usta|Bedii|Ada Kebap|Ziya Efendi|Cezerye|İnci|Göksel",i]["highway"!~"."](36.4,34.0,37.0,35.0);way["highway"]["name"~"^(3415|3401)"](36.90,34.87,36.94,34.92););out center tags;'''}
+for s,q in Q.items():
     for e in al(q):
         c=e.get("center",e); t=e["tags"]
-        print("BUL",json.dumps([s,e["type"][0]+str(e["id"]),round(c["lat"],6),round(c["lon"],6),{k:t[k] for k in t if k in("name","amenity","shop","craft","cuisine","historic","tourism","opening_hours","wheelchair","addr:street","addr:housenumber","start_date","wikidata","website","diet:vegetarian")}],ensure_ascii=False))
+        print("BUL",json.dumps([s,e["type"][0]+str(e["id"]),round(c["lat"],6),round(c["lon"],6),{k:t[k] for k in t if k in("name","amenity","shop","highway","addr:street","opening_hours")}],ensure_ascii=False))
