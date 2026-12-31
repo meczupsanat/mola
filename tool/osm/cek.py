@@ -21,8 +21,9 @@ UCLAR = [
 
 # Alan: (güney, batı, kuzey, doğu) ya da (enlem, boylam, metre)
 BOLGELER = {
-    # Silivri'den Moda'ya, Üsküdar dahil.
-    "istanbul": {"bbox": (40.95, 28.05, 41.20, 29.08)},
+    # Bütün il (31 Aralık 2026; önceden boylam 29.08'de bitiyordu). İlin
+    # dışında kalanı isle.py il sınırıyla eler.
+    "istanbul": {"bbox": (40.78, 27.93, 41.62, 29.98)},
     "gaziantep": {"cevre": (37.0662, 37.3833, 20000)},
     "mersin": {"cevre": (36.7955, 34.62, 15000)},
 }

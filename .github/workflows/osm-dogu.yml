@@ -1,0 +1,32 @@
+name: OSM İstanbul çekimi (geçici)
+
+on:
+  push:
+    branches: [osm-istanbul-dogu]
+
+permissions:
+  contents: read
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/osm/dogu.py
+  aydinlatma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tool/osm/aydinlatma.py istanbul
+      - run: |
+          echo "OSMVERI-BASLA aydinlatma"
+          gzip -9 -c tool/osm/aydinlatma/istanbul.json | base64 -w 4000 | sed 's/^/OSMVERI /'
+          echo "OSMVERI-BIT aydinlatma"
