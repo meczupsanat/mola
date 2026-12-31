@@ -17,6 +17,8 @@ import yemek
 G, B, K, D = 40.78, 27.93, 41.62, 29.98
 P = {
     "tarihi": cek.SECICILER[:2],
+    "tarihi2": cek.SECICILER[:2],
+    "tarihi3": cek.SECICILER[:2],
     "turizm": cek.SECICILER[2:4],
     "ibadet": cek.SECICILER[4:5],
     "doga": cek.SECICILER[5:8],
@@ -54,7 +56,7 @@ def iste(q):
 
 def main():
     ad = sys.argv[1]
-    n = 4
+    n = 12
     hepsi, eksik = {}, []
     for i in range(n):
         w, e = B + (D - B) * i / n, B + (D - B) * (i + 1) / n
@@ -71,7 +73,7 @@ def main():
             if ad not in ("koklu", "ulasim") and 40.95 <= la <= 41.20 and 28.05 <= lo <= 29.08:
                 continue
             hepsi[(x["type"], x["id"])] = x
-        time.sleep(5)
+        time.sleep(2)
     print("EKSIK DILIM", eksik)
     dogu.bas(ad, {"elements": list(hepsi.values()), "eksik": eksik})
 
