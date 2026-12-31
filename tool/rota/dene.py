@@ -13,3 +13,7 @@ for a,b in [('sultanahmet','kadikoy'),('bakirkoy','sultanahmet'),('avcilar','sul
         q=urllib.parse.urlencode({'geometries':'geojson','overview':'full','steps':'true','language':'tr','alternatives':'true','exclude':'ferry','access_token':os.environ['MAPBOX_TOKEN']})
         al(f'mb-{pr}-{a}-{b}',f'https://api.mapbox.com/directions/v5/mapbox/{pr}/{P[a][0]},{P[a][1]};{P[b][0]},{P[b][1]}?{q}')
     time.sleep(2)
+import gzip,base64,glob
+for f in sorted(glob.glob('cikti/*.json')):
+    b=base64.b64encode(gzip.compress(open(f,'rb').read(),9)).decode()
+    for i in range(0,len(b),3000): print('VERI',os.path.basename(f),b[i:i+3000],flush=True)
