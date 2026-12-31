@@ -118,4 +118,38 @@ void main() {
     expect(t.konum(nokta(50)), isNull);
     expect(t.siradaki!.komut, 'Sonraki sola');
   });
+
+  test('yol adının sonuna ikinci kez "caddesi" eklenmez', () {
+    expect(
+      komutuDuzelt('Ali Çebi Caddesi caddesine doğru sola dönün'),
+      "Ali Çebi Caddesi'ne doğru sola dönün",
+    );
+    expect(
+      komutuDuzelt('İzmir Cd. caddesinde ilerleyin'),
+      "İzmir Caddesi'nde ilerleyin",
+    );
+    expect(komutuDuzelt('Gül Sokağı caddesine dönün.'), "Gül Sokağı'na dönün.");
+    // Adı "Caddesi" ile bitmeyen yolda söz yerinde kalır.
+    for (final k in [
+      'Divanyolu caddesine dönün',
+      'Sola dönün',
+      'Turn left onto Ali Çebi Caddesi',
+      '',
+    ]) {
+      expect(komutuDuzelt(k), k);
+    }
+  });
+
+  test('yol adı ve kalan yol adımlardan okunur', () {
+    expect(yolAdiOku('-'), '');
+    expect(yolAdiOku(null), '');
+    expect(yolAdiOku(' İzmir Caddesi '), 'İzmir Caddesi');
+    final t = YolTarifi(yoluOku(ornek)!.adimlar);
+    expect(t.kalanYol, isNull);
+    t.konum(nokta(50));
+    expect(t.kalanYol, closeTo(370, 25));
+    t.konum(nokta(195));
+    t.konum(nokta(300));
+    expect(t.kalanYol, closeTo(100, 25));
+  });
 }

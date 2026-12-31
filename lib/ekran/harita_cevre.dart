@@ -40,6 +40,11 @@ extension _HaritaCevresi on _HaritaEkraniState {
       _tarifeOrtala();
       return;
     }
+    if (_rota.yol != null) {
+      _onizlemeElle = false;
+      _rotayiSigdir();
+      return;
+    }
     _yenile(() {
       _elleNokta = null;
       _noktaSeciliyor = false;

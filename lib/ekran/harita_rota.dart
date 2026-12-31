@@ -81,25 +81,374 @@ extension _HaritaRotasi on _HaritaEkraniState {
         baslangic != null &&
         metreArasi(baslangic, hedef.konum) > uzunYolMetresi;
     _aramaKontrol.secimiBirak();
-    final yol = await _rota.basla(
-      hedef,
-      baslangic: baslangic,
-      tur: tur,
-      uzun: uzun,
+    // Rota haritaya yol gelir gelmez sığdırılır ([_kontrolDegisti]); yokuş
+    // ölçümü beklenmez.
+    await _rota.basla(hedef, baslangic: baslangic, tur: tur, uzun: uzun);
+  }
+
+  /// Üstteki kutu ya da alttaki pencere yerleşti: harita onların arasında
+  /// kalan alana göre yeniden ayarlanır.
+  void _boyDegisti({double? ustKenar, double? altBoy}) {
+    if (!mounted) return;
+    final ayni =
+        (ustKenar == null || ustKenar == _ustKenar) &&
+        (altBoy == null || altBoy == _altBoy);
+    _ustKenar = ustKenar ?? _ustKenar;
+    _altBoy = altBoy ?? _altBoy;
+    if (ayni || _rota.hedef == null) return;
+    // Mapbox logosu ve pusula da yeni yerine geçer.
+    _yenile(() {});
+    if (_rota.tarif == null) {
+      _rotayiSigdirSonra();
+    } else if (!_rota.tarifSerbest) {
+      final k = _rota.tarifSonKonum ?? _konum;
+      if (k != null) _tarifKamerasi(k);
+    }
+  }
+
+  /// Ekran alçak ve geniş mi (yatay telefon): pencere altta haritaya yer
+  /// bırakmaz, sola alınır.
+  bool get _yandaMi {
+    final b = MediaQuery.sizeOf(context);
+    return b.width > b.height && b.height < 500;
+  }
+
+  /// Rota ekranında kutuların haritadan kapladığı yer.
+  ({double ust, double alt, double sol}) get _rotaAlani {
+    if (!_yandaMi) return (ust: _ustKenar, alt: _altBoy, sol: 0);
+    final pay = MediaQuery.viewPaddingOf(context);
+    return (
+      ust: pay.top,
+      alt: pay.bottom,
+      sol: MediaQuery.sizeOf(context).width / 2,
     );
-    if (!mounted || yol == null || _rota.tarif != null) return;
-    const bosluk = EdgeInsets.fromLTRB(40, 260, 40, 200);
+  }
+
+  /// Aynı karede gelen istekler birleşir; kutular ölçüldükten sonra bir kez
+  /// sığdırılır.
+  void _rotayiSigdirSonra() {
+    if (_sigdirBekliyor) return;
+    _sigdirBekliyor = true;
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        scheduleMicrotask(() {
+          _sigdirBekliyor = false;
+          _rotayiSigdir();
+        });
+      })
+      ..ensureVisualUpdate();
+  }
+
+  /// Haritadaki bütün yolları, iki kutunun arasında görünen alana sığdırır.
+  void _rotayiSigdir() {
+    if (!mounted || _onizlemeElle) return;
+    if (_rota.yol == null || _rota.tarif != null) return;
+    final noktalar = [for (final y in _rota.secenekler) ...y.noktalar];
+    final alan = _rotaAlani;
+    final bosluk = rotaBoslugu(
+      MediaQuery.sizeOf(context),
+      ust: alan.ust,
+      alt: alan.alt,
+      sol: alan.sol,
+    );
     if (_ucBoyutlu) {
-      unawaited(_kamera3b.sigdir(yol.noktalar, bosluk));
-    } else {
-      _harita.fitCamera(
-        CameraFit.coordinates(
-          coordinates: yol.noktalar,
-          padding: bosluk,
-          maxZoom: 17,
+      unawaited(_kamera3b.sigdir(noktalar, bosluk));
+      return;
+    }
+    try {
+      _harita
+        ..rotate(0)
+        ..fitCamera(
+          CameraFit.coordinates(
+            coordinates: noktalar,
+            padding: bosluk,
+            maxZoom: 17,
+          ),
+        );
+    } catch (_) {
+      // Harita henüz çizilmediyse kutular ölçülünce yeniden denenir.
+    }
+  }
+
+  /// Hedef bir MOLA yeriyse o yer.
+  Mekan? _hedefYeri(RotaHedefi h) {
+    if (h.mekanId == null) return null;
+    for (final m in widget.mekanlar) {
+      if (m.id == h.mekanId) return m;
+    }
+    return null;
+  }
+
+  /// Akşam ve gece yolun aydınlatma özeti; gündüz ya da bilinmiyorsa boş.
+  AydinlatmaOzeti? _aydinlatma(Yol y) {
+    final k = y.noktalar.first;
+    final isik = gunIsigi(uygulamaSaati(), k.latitude, k.longitude);
+    if (isik != GunIsigi.aksam && isik != GunIsigi.gece) return null;
+    return aydinlatmaOlc(y.noktalar, widget.aydinlatma.izgaralar);
+  }
+
+  /// Yolların süre balonları; tek yol varken ve yoldayken çıkmaz.
+  List<(LatLng, PinGorunumu)> _sureBalonlari() {
+    final yollar = _rota.secenekler;
+    if (_rota.tarif != null || yollar.length < 2) return const [];
+    final ozellikler = yolOzellikleri(yollar, [
+      for (final y in yollar) _aydinlatma(y)?.aydinlik,
+    ]);
+    return [
+      for (final (i, y) in yollar.indexed)
+        (
+          balonYeri(y, yollar),
+          PinGorunumu.sure(
+            balonBaslik: ceviri.m0Dk(y.dakika),
+            balonMetin: yolOzelligiYazisi(ozellikler[i], y),
+            secili: identical(y, _rota.yol),
+          ),
         ),
+    ];
+  }
+
+  /// Haritanın altında çıkan bildirimler: dinlenen hikâye, ekran okuyucu
+  /// düğmesi ve açık not.
+  List<Widget> _altBildirimler() => [
+    // Sayfadan çıkınca da süren hikâye: duraklat, durdur.
+    SizedBox(
+      width: double.infinity,
+      child: DinlenenCubugu(ac: _dinleneniAc),
+    ),
+    if (MediaQuery.accessibleNavigationOf(context))
+      Padding(
+        padding: const EdgeInsetsDirectional.only(end: 4, bottom: 8),
+        child: FloatingActionButton.extended(
+          key: const ValueKey('yakindaki-yerler'),
+          heroTag: 'yakindaki',
+          backgroundColor: MolaRenk.yuzey,
+          foregroundColor: MolaRenk.altin,
+          onPressed: _yakindakileriListele,
+          icon: const Icon(Icons.list),
+          label: Text(ceviri.yakindakiYerler),
+        ),
+      ),
+    if (_balonGoster && _nabiz!.acik != null)
+      AcikNotKarti(
+        not: _nabiz!.acik!,
+        tesekkur: () => unawaited(_notaTepki(_nabiz!.acik!, yanlis: false)),
+        yanlis: () => unawaited(_notaTepki(_nabiz!.acik!, yanlis: true)),
+        nabzaGit: () => _sehriGoster(_gecerliSehir, yalnizPaylasimlar: true),
+        kapat: () => _nabiz!.kapat(),
+      ),
+  ];
+
+  /// Nişangâh. Yoldayken kamerayı yeniden kullanıcının arkasına alır; rota
+  /// seçerken rotanın tamamını gösterir.
+  Widget _konumDugmesi() {
+    final yolda = _rota.tarif != null;
+    final secerken = !yolda && _rota.yol != null;
+    return FloatingActionButton(
+      heroTag: 'konumum',
+      tooltip: yolda
+          ? ceviri.beniIzle
+          : secerken
+          ? ceviri.rotaninTamaminiGoster
+          : ceviri.konumumaDon,
+      backgroundColor: _rota.tarifSerbest ? MolaRenk.zumrut : MolaRenk.yuzey,
+      foregroundColor: _rota.tarifSerbest ? MolaRenk.yuzey : MolaRenk.zumrut,
+      shape: CircleBorder(
+        side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.5)),
+      ),
+      onPressed: _konumumaDon,
+      child: Icon(yolda ? Icons.gps_fixed : Icons.my_location),
+    );
+  }
+
+  void _tarifSesiniDegistir() {
+    _yenile(() => _tarifSessiz = !_tarifSessiz);
+    if (_tarifSessiz) unawaited(widget.seslendirici?.sus());
+  }
+
+  /// Rota ekranının altı: yüzen düğmeler ve onların altında pencere.
+  Widget _rotaAlti(
+    RotaHedefi rota,
+    LatLng? baslangic,
+    List<Mekan> yolUstu,
+    double altPay,
+  ) {
+    final tarif = _rota.tarif;
+    final yol = _rota.yol;
+    final konum = _konum;
+    final yakin = [
+      if (tarif != null && konum != null)
+        for (final m in _istenenler)
+          if (m.id != rota.mekanId &&
+              metreArasi(konum, m.konum) <=
+                  _HaritaEkraniState.tarifParlamaMetresi)
+            m,
+    ];
+    // Pencere haritaya hep yer bırakır: büyük yazıda ve küçük ekranda üst
+    // kısmı kendi içinde kayar.
+    final ekran = MediaQuery.sizeOf(context).height;
+    final enCok = math.max(
+      _yandaMi ? 60.0 : 130.0,
+      math.min(
+        ekran * 0.45,
+        ekran - _ustKenar - altPay - 96 - (_yandaMi ? 0 : 175),
+      ),
+    );
+    final yuzenler = Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          ..._altBildirimler(),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            spacing: 12,
+            children: [
+              // Yürürken yanından geçilen MOLA yerleri; en yakın ikisi.
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
+                  children: [
+                    for (final m in yakin.take(2))
+                      ActionChip(
+                        key: ValueKey('tarif-yakin-${m.id}'),
+                        backgroundColor: MolaRenk.zemin,
+                        side: BorderSide(color: MolaRenk.altin),
+                        avatar: Icon(
+                          turIkonu(m.tur),
+                          size: 16,
+                          color: turRengi(m.tur),
+                        ),
+                        label: Text(m.ad, overflow: TextOverflow.ellipsis),
+                        onPressed: () => _pineDokunuldu(
+                          YakinMekan(m, metreArasi(konum!, m.konum)),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 10,
+                children: [
+                  // Rota açıkken arama çubuğu yok; menü buradan açılır.
+                  FloatingActionButton(
+                    key: const ValueKey('menu'),
+                    heroTag: 'rota-menu',
+                    tooltip: ceviri.menu,
+                    backgroundColor: MolaRenk.yuzey,
+                    foregroundColor: MolaRenk.metin,
+                    shape: CircleBorder(
+                      side: BorderSide(
+                        color: MolaRenk.altin.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    onPressed: _menuyuAc,
+                    child: const Icon(Icons.menu),
+                  ),
+                  if (tarif != null && widget.seslendirici != null)
+                    FloatingActionButton(
+                      key: const ValueKey('tarif-ses'),
+                      heroTag: 'tarif-ses',
+                      tooltip: _tarifSessiz
+                          ? ceviri.tarifSesiniAc
+                          : ceviri.tarifSesiniKapat,
+                      backgroundColor: MolaRenk.yuzey,
+                      foregroundColor: _tarifSessiz
+                          ? MolaRenk.metinIkincil
+                          : MolaRenk.zumrut,
+                      shape: CircleBorder(
+                        side: BorderSide(
+                          color: MolaRenk.altin.withValues(alpha: 0.5),
+                        ),
+                      ),
+                      onPressed: _tarifSesiniDegistir,
+                      child: Icon(
+                        _tarifSessiz
+                            ? Icons.volume_off_outlined
+                            : Icons.volume_up_outlined,
+                      ),
+                    ),
+                  _konumDugmesi(),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    final pencere = _BoyutBildiren(
+      degisti: (b) => _boyDegisti(altBoy: b.height),
+      child: tarif != null
+          ? _SureSeridi(
+              altPay: altPay,
+              ulasim: _rota.ulasim,
+              kalan: _rota.kalan,
+              simdi: uygulamaSaati(),
+              bitir: _tarifiBitir,
+            )
+          : _RotaKarti(
+              altPay: altPay,
+              enCok: enCok,
+              kusUcusu: baslangic == null
+                  ? null
+                  : metreArasi(baslangic, rota.konum),
+              yol: yol,
+              araniyor: _rota.araniyor,
+              uzunOneri: _rota.uzunOneri,
+              ulasim: _rota.ulasim,
+              ulasimSec: widget.yolServisi == null
+                  ? null
+                  : (t) => _rotayaBasla(rota, tur: t),
+              dakika: _rota.dakika,
+              simdi: uygulamaSaati(),
+              yolUstu: yolUstu,
+              yolUstuSec: (m) => _pineDokunuldu(
+                YakinMekan(
+                  m,
+                  _merkez == null ? -1 : metreArasi(_merkez!, m.konum),
+                ),
+              ),
+              disHaritaya: widget.haritaDevri == null
+                  ? null
+                  : (t) => _disHaritayaGec(rota, t),
+              varisBekleniyor: _rota.varisBekleyen == rota,
+              sonrakiDurak: _kalanDuraklar.length > 1 ? _sonrakiDurak : null,
+              aydinlatma: yol == null ? null : _aydinlatma(yol),
+              rotamiGonder: () => _rotamiGonder(rota),
+              kapaliUyari: _kapaliUyarisi(rota),
+              sayilar: yol == null
+                  ? (oturma: 0, tuvalet: 0)
+                  : yolSayilari(
+                      yol.noktalar,
+                      oturmaYerleri: oturmaYerleri,
+                      hizmetler: widget.hizmetler,
+                      metre: metreArasi,
+                    ),
+              yolaCik: yol == null ? null : _tarifeBasla,
+            ),
+    );
+    if (_yandaMi) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(child: pencere),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(bottom: altPay),
+              child: yuzenler,
+            ),
+          ),
+        ],
       );
     }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [yuzenler, pencere],
+    );
   }
 
   void _rotayiKapat() {
@@ -109,7 +458,13 @@ extension _HaritaRotasi on _HaritaEkraniState {
   }
 
   /// Tarifte harita elle kaydırıldı: kamera kullanıcıyı izlemeyi bırakır.
-  void _tarifteKaydirildi() => _rota.kaydirildi();
+  void _tarifteKaydirildi() {
+    if (_rota.tarif == null) {
+      _onizlemeElle = _rota.hedef != null;
+    } else {
+      _rota.kaydirildi();
+    }
+  }
 
   /// Nişangâh: tarifte kamerayı yeniden kullanıcının arkasına alır.
   void _tarifeOrtala() {
@@ -119,11 +474,24 @@ extension _HaritaRotasi on _HaritaEkraniState {
   }
 
   void _tarifKamerasi(LatLng k) {
+    final alan = _rotaAlani;
     if (_ucBoyutlu) {
-      unawaited(_kamera3b.takipEt(k, _rota.tarifYonu));
+      unawaited(
+        _kamera3b.takipEt(
+          k,
+          _rota.tarifYonu,
+          ust: alan.ust,
+          alt: alan.alt,
+          sol: alan.sol,
+        ),
+      );
     } else {
       try {
-        _harita.moveAndRotate(k, 17.5, -_rota.tarifYonu);
+        final boy = MediaQuery.sizeOf(context).height;
+        final y = takipNoktasi(boy, ust: alan.ust, alt: alan.alt);
+        _harita
+          ..rotate(-_rota.tarifYonu)
+          ..move(k, 17.5, offset: Offset(alan.sol / 2, y - boy / 2));
       } catch (_) {}
     }
   }
@@ -136,9 +504,11 @@ extension _HaritaRotasi on _HaritaEkraniState {
 
   void _tarifiBitir({String? sonSoz}) {
     if (!_rota.tarifiBitir()) return;
+    _onizlemeElle = false;
+    _rotayiSigdirSonra();
     final ses = widget.seslendirici;
     if (sonSoz != null) {
-      unawaited(ses?.soyle(sonSoz));
+      if (!_tarifSessiz) unawaited(ses?.soyle(sonSoz));
       unawaited(titresim(uzun: true));
     } else {
       unawaited(ses?.sus());
@@ -162,7 +532,9 @@ extension _HaritaRotasi on _HaritaEkraniState {
       return;
     }
     if (adim.soz != null) {
-      unawaited(widget.seslendirici?.soyle(adim.soz!));
+      if (!_tarifSessiz) {
+        unawaited(widget.seslendirici?.soyle(adim.soz!));
+      }
       // Ses kapalıyken ya da duyulmadığında da dönüş anlaşılsın: iki kısa
       // titreşim.
       unawaited(titresim(ikiKez: true));

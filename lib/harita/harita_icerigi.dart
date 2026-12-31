@@ -205,7 +205,8 @@ class HaritaCizgisi {
   final List<LatLng> noktalar;
   final CizgiDeseni desen;
 
-  /// Rotam'ın sonraki durakları gibi ikinci planda kalan çizgi.
+  /// Rotam'ın sonraki durakları ya da seçilmeyen yol gibi ikinci planda
+  /// kalan çizgi.
   final bool soluk;
 }
 

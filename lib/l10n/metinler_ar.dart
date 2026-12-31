@@ -2387,14 +2387,6 @@ class MetinlerAr extends Metinler {
   }
 
   @override
-  String m01Kaldi(Object p0, Object p1) {
-    return '$p0 · بقي $p1';
-  }
-
-  @override
-  String get hemenYaninda => 'بجانبك تمامًا:';
-
-  @override
   String get tarifiBitir => 'إنهاء الاتجاهات';
 
   @override
@@ -2450,9 +2442,6 @@ class MetinlerAr extends Metinler {
 
   @override
   String get arabaylaGit => 'اذهب بالسيارة';
-
-  @override
-  String get uzunYolIcin => 'للمسافات الطويلة:';
 
   @override
   String get buDuragiAtla => 'تخطَّ هذه المحطة';
@@ -3206,9 +3195,6 @@ class MetinlerAr extends Metinler {
       'هذه النسخة غير متصلة بخادم؛ تبقى بياناتك على هذا الهاتف فقط وتُحذف عند حذف التطبيق.';
 
   @override
-  String get baskaYolla => 'طرق أخرى:';
-
-  @override
   String get degerlendirmemiSil => 'احذف تقييمي';
 
   @override
@@ -3421,4 +3407,107 @@ class MetinlerAr extends Metinler {
   @override
   String get katkiRota =>
       'مسار: تشارك الأماكن التي زرتها كمسار؛ حين يمشي أحدهم نصفه تكسب 10 نقاط.';
+
+  @override
+  String get konumundan => 'من موقعك';
+
+  @override
+  String get yolda => 'على الطريق:';
+
+  @override
+  String varis0(Object p0) {
+    return 'الوصول $p0';
+  }
+
+  @override
+  String get duzYol => 'طريق مستوٍ';
+
+  @override
+  String get yokussuz => 'بلا منحدرات';
+
+  @override
+  String get hafifYokus => 'صعود خفيف';
+
+  @override
+  String get dikYokus => 'صعود شديد';
+
+  @override
+  String m0MTirmanis(Object p0) {
+    return 'صعود $p0 م';
+  }
+
+  @override
+  String yuzde0(Object p0) {
+    return '$p0٪';
+  }
+
+  @override
+  String get aydinlik => 'مُضاء';
+
+  @override
+  String get oturacakYer => 'أماكن للجلوس';
+
+  @override
+  String get tuvalet => 'مراحيض';
+
+  @override
+  String get enKisa => 'الأقصر';
+
+  @override
+  String get enDuz => 'الأقل انحدارًا';
+
+  @override
+  String get enAydinlik => 'الأكثر إضاءة';
+
+  @override
+  String get ardindan => 'ثم';
+
+  @override
+  String get solaDon => 'انعطف يسارًا';
+
+  @override
+  String get sagaDon => 'انعطف يمينًا';
+
+  @override
+  String get hafifSolaDon => 'انعطف قليلًا إلى اليسار';
+
+  @override
+  String get hafifSagaDon => 'انعطف قليلًا إلى اليمين';
+
+  @override
+  String get keskinSolaDon => 'انعطف بشدة إلى اليسار';
+
+  @override
+  String get keskinSagaDon => 'انعطف بشدة إلى اليمين';
+
+  @override
+  String get geriDon => 'استدر';
+
+  @override
+  String get duzDevamEt => 'واصل مستقيمًا';
+
+  @override
+  String get tarifSesiniKapat => 'كتم صوت الإرشادات';
+
+  @override
+  String get tarifSesiniAc => 'تشغيل صوت الإرشادات';
+
+  @override
+  String buYol0IcinUzun(Object p0) {
+    return 'الطريق طويل ($p0)؛ المواصلات العامة أو السيارة أسرع.';
+  }
+
+  @override
+  String get yolAyrintilariniAc => 'عرض تفاصيل الطريق';
+
+  @override
+  String get yolAyrintilariniKapat => 'إخفاء تفاصيل الطريق';
+
+  @override
+  String get rotaninTamaminiGoster => 'عرض المسار كاملًا';
+
+  @override
+  String m0BaskaUygulamadaAcilir(Object p0) {
+    return '$p0، يُفتح في تطبيق خرائط آخر';
+  }
 }

@@ -12,6 +12,7 @@ class YolAdimi {
     required this.konum,
     this.tur = '',
     this.yon = '',
+    this.yolAdi = '',
   });
 
   /// Mapbox'ın yazdığı cümle, ör. "Divanyolu Caddesi'ne sağdan dönün".
@@ -29,7 +30,69 @@ class YolAdimi {
   /// left, right, slight left, straight...
   final String yon;
 
+  /// Dönünce girilecek yolun adı, ör. "Divanyolu Caddesi"; adsızsa boş.
+  final String yolAdi;
+
   bool get varisMi => tur == 'arrive';
+
+  /// Yolun adı büyük yazılıp altına "Sola dön" konabilecek hareketler.
+  /// Dönel kavşakta kaçıncı çıkış olduğu önemlidir; orada Mapbox'ın cümlesi
+  /// olduğu gibi kalır.
+  bool get adiylaMi =>
+      yolAdi.isNotEmpty &&
+      !varisMi &&
+      !tur.contains('round') &&
+      tur != 'rotary' &&
+      tur != 'exit rotary';
+}
+
+/// Yol adı; servis "-" ya da boş verdiyse boş.
+String yolAdiOku(Object? ad) {
+  final s = (ad ?? '').toString().trim();
+  return s == '-' ? '' : s;
+}
+
+/// "Ali Çebi Caddesi caddesine doğru" -> "Ali Çebi Caddesi'ne doğru".
+///
+/// Mapbox'ın Türkçe cümleleri her yol adının sonuna "caddesine" ekler; adı
+/// zaten Caddesi, Sokağı ya da Bulvarı ile biten yolda söz iki kez geçiyordu
+/// (Müslüm'ün ekran görüntüsü, 31 Aralık 2026).
+String komutuDuzelt(String komut) {
+  const kisaltma = {
+    'Cd.': 'Caddesi',
+    'Cad.': 'Caddesi',
+    'Sk.': 'Sokağı',
+    'Sok.': 'Sokağı',
+    'Blv.': 'Bulvarı',
+    'Bulv.': 'Bulvarı',
+  };
+  return komut.replaceAllMapped(
+    RegExp(
+      r'(Caddesi|Cadde|Cad\.|Cd\.|Sokağı|Sokak|Sok\.|Sk\.|Bulvarı|Bulvar|'
+      r'Blv\.|Bulv\.|Yolu|Meydanı|Köprüsü|Geçidi|Çıkmazı|Yokuşu|Aralığı|'
+      r'Kavşağı|Tüneli|Parkı)\s+(?:caddesi|cadde)(ne|nde|nden|ye|de|den|)'
+      r'(?=[\s,.;]|$)',
+    ),
+    (m) {
+      final ad = kisaltma[m[1]!] ?? m[1]!;
+      final ek = m[2]!;
+      if (ek.isEmpty) return ad;
+      final sesli = ad.toLowerCase().split('').lastWhere('aeıioöuü'.contains);
+      final kalin = 'aıou'.contains(sesli);
+      final a = kalin ? 'a' : 'e';
+      final sesliBiter = 'aeıioöuü'.contains(ad[ad.length - 1]);
+      // "Cadde" yalın kalmış: Cadde'ye, Cadde'de. Öbür ünlüyle bitenler
+      // iyelikli: Caddesi'ne, Sokağı'nda.
+      final n = !sesliBiter ? '' : 'n';
+      final yonelme = ek == 'ne' || ek == 'ye';
+      if (ad == 'Cadde') {
+        return "$ad'${yonelme ? 'ye' : (ek.endsWith('den') ? 'den' : 'de')}";
+      }
+      if (yonelme) return "$ad'$n$a";
+      final d = n.isEmpty && 'fstkçşhp'.contains(ad[ad.length - 1]) ? 't' : 'd';
+      return "$ad'$n$d$a${ek.endsWith('den') ? 'n' : ''}";
+    },
+  );
 }
 
 /// Mapbox Directions yanıtındaki adımları okur.
@@ -47,11 +110,12 @@ List<YolAdimi> adimlariOku(Map yol) {
       if (k.length < 2) continue;
       sonuc.add(
         YolAdimi(
-          komut: (h['instruction'] ?? '').toString(),
+          komut: komutuDuzelt((h['instruction'] ?? '').toString()),
           metre: (a['distance'] as num? ?? 0).toDouble(),
           konum: LatLng((k[1] as num).toDouble(), (k[0] as num).toDouble()),
           tur: (h['type'] ?? '').toString(),
           yon: (h['modifier'] ?? '').toString(),
+          yolAdi: yolAdiOku(a['name']),
         ),
       );
     }
@@ -98,6 +162,22 @@ class YolTarifi {
   static const gecisMesafesi = 15.0;
 
   YolAdimi? get siradaki => _sira < adimlar.length ? adimlar[_sira] : null;
+
+  /// Sıradakinden sonraki dönüş ("Ardından" şeridi); yoksa boş.
+  YolAdimi? get sonraki =>
+      _sira + 1 < adimlar.length ? adimlar[_sira + 1] : null;
+
+  /// Hedefe yol boyunca kalan uzaklık: sıradaki dönüşe kalan ile sonraki
+  /// adımların toplamı. Adım yoksa ya da konum gelmediyse boştur.
+  double? get kalanYol {
+    final k = _kalanMetre;
+    if (k == null) return null;
+    var toplam = k;
+    for (var i = _sira; i < adimlar.length; i++) {
+      toplam += adimlar[i].metre;
+    }
+    return toplam;
+  }
 
   /// Sıradaki dönüşe kalan yol; konum gelmeden boştur.
   double? get kalanMetre => _kalanMetre;

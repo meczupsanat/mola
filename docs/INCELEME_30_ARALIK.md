@@ -432,6 +432,37 @@ Müslüm: "Her şeyi Google üzerinden yürt sen."
   Deneme sürümünde kaynağıyla duruyor; mağazaya çıkmadan işletmelerin kendi sitelerinden ya
   da kullanıcı bildirimlerinden doğrulanıp kaynağı değiştirilecek.
 
+### 19. Rota ekranı yenilendi (31 Aralık)
+
+Müslüm yeni APK'da denedi: rota, rota seçerken de yoldayken de alttaki kartın altında
+kalıyordu. Ön izlemeyi görüp "Böyle yap" dedi.
+
+- **Nedeni:** Harita, kutuların boyunu bilmiyordu; sabit 260 ve 200 piksel boşluk
+  bırakıyordu. Yoldayken yalnız üst boşluk veriliyordu. Şimdi üstteki kutu ve alttaki
+  pencere ekranda ölçülüyor (`_BoyutBildiren`), kamera ikisinin arasına sığdırıyor
+  (`lib/harita/kamera_boslugu.dart`). Haritayı elle kaydıran kullanıcının görünümü
+  bozulmaz; nişangâh rotanın tamamına döner.
+- **Rota seçerken:** Üstte gidilecek yerin tam adı. Altta ulaşım türleri dakikalarıyla,
+  süre, uzunluk, varış saati, dört yol bilgisi (yokuş, aydınlık, oturacak yer, tuvalet),
+  adlarıyla yoldaki MOLA yerleri, "Yola çık" ve "Rotamı gönder"
+  (`lib/ekran/rota_paneli.dart`).
+- **Üç yol:** Servis verdiyse en çok üç yol çizilir; balona dokununca o yol seçilir. "En
+  düz" ve "En aydınlık" ancak öbür yolların hepsi ölçüldüyse ve fark belirginse yazılır
+  (`lib/servis/yol_secenekleri.dart`).
+- **Yoldayken:** Dönüş üstte, kalan süre ve varış saati alttaki ince şeritte. Konum
+  işareti Selçuklu yıldızı ve ikisinin arasında durur. Tarifin sesi düğmeyle kapanır.
+  Rota açıkken arama çubuğu olmadığı için menü sağdaki düğmelere geçti.
+- **Yokuş ve aydınlatma** artık bisiklet ve scooterda da hesaplanıyor.
+- **"Caddesi caddesine":** Mapbox'ın Türkçe cümlesi düzeltiliyor: "Ali Çebi Caddesi'ne"
+  (`komutuDuzelt`).
+- **Yatay telefonda** kutular solda, harita sağda.
+- **İstek sayısı:** Her rotada yürüyüşün yanında bisiklet yolu da sorulur (scooter
+  bisikletin yolunu kullanır), yani Mapbox'a bir yerine iki istek gider. Tür değiştirince
+  yeniden sorulmaz. Kullanıcı artınca bu sayı izlenmeli.
+- **Telefonda bakılacak:** Mapbox'ın gerçek haritasında sığma ve yoldayken kamera. Testler
+  düz haritayla yapıldı (`test/ekran/rota_ekrani_test.dart`; `MOLA_RESIM=klasör` verilince
+  ekranların resmini kaydeder).
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

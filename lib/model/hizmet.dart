@@ -156,16 +156,15 @@ List<HizmetNoktasi> gorunenHizmetler(
   ];
 }
 
-/// Yol boyunca oturacak yer ve tuvalet sayısı; rota kartında tek satır.
-/// Yalnız yürüyüş rotasında anlamlıdır. İkisi de yoksa boş döner.
-String? yolNotu(
+/// Yol boyunca oturacak yer ve tuvalet sayısı.
+({int oturma, int tuvalet}) yolSayilari(
   List<LatLng> yol, {
   required List<(double, double)> oturmaYerleri,
   required List<HizmetNoktasi> hizmetler,
   required double Function(LatLng, LatLng) metre,
   double esik = 30,
 }) {
-  if (yol.length < 2) return null;
+  if (yol.length < 2) return (oturma: 0, tuvalet: 0);
   // Yolun kapladığı kutunun biraz genişi; uzaktaki noktalar hiç ölçülmez.
   var g = yol.first.latitude, k = g, b = yol.first.longitude, d = b;
   for (final p in yol) {
@@ -192,6 +191,29 @@ String? yolNotu(
       tuvalet += 1;
     }
   }
+  return (oturma: oturma, tuvalet: tuvalet);
+}
+
+/// Aynı sayılar tek cümleyle: "Yol boyunca 4 oturacak yer ve 1 tuvalet".
+/// İkisi de yoksa boş döner.
+String? yolNotu(
+  List<LatLng> yol, {
+  required List<(double, double)> oturmaYerleri,
+  required List<HizmetNoktasi> hizmetler,
+  required double Function(LatLng, LatLng) metre,
+  double esik = 30,
+}) => yolNotuYazisi(
+  yolSayilari(
+    yol,
+    oturmaYerleri: oturmaYerleri,
+    hizmetler: hizmetler,
+    metre: metre,
+    esik: esik,
+  ),
+);
+
+String? yolNotuYazisi(({int oturma, int tuvalet}) sayi) {
+  final (:oturma, :tuvalet) = sayi;
   if (oturma == 0 && tuvalet == 0) return null;
   final parcalar = [
     if (oturma > 0) ceviri.m0OturacakYer(oturma),

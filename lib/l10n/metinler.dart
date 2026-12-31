@@ -3954,18 +3954,6 @@ abstract class Metinler {
   /// **'{p0} yönünde ilerle'**
   String m0YonundeIlerle(Object p0);
 
-  /// No description provided for @m01Kaldi.
-  ///
-  /// In tr, this message translates to:
-  /// **'{p0} · {p1} kaldı'**
-  String m01Kaldi(Object p0, Object p1);
-
-  /// No description provided for @hemenYaninda.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hemen yanında:'**
-  String get hemenYaninda;
-
   /// No description provided for @tarifiBitir.
   ///
   /// In tr, this message translates to:
@@ -4055,12 +4043,6 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Arabayla git'**
   String get arabaylaGit;
-
-  /// No description provided for @uzunYolIcin.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uzun yol için:'**
-  String get uzunYolIcin;
 
   /// No description provided for @buDuragiAtla.
   ///
@@ -5328,12 +5310,6 @@ abstract class Metinler {
   /// **'Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.'**
   String get buSurumSunucuyaBagliDegil;
 
-  /// No description provided for @baskaYolla.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başka yolla:'**
-  String get baskaYolla;
-
   /// No description provided for @degerlendirmemiSil.
   ///
   /// In tr, this message translates to:
@@ -5687,6 +5663,192 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan.'**
   String get katkiRota;
+
+  /// No description provided for @konumundan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konumundan'**
+  String get konumundan;
+
+  /// No description provided for @yolda.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolda:'**
+  String get yolda;
+
+  /// No description provided for @varis0.
+  ///
+  /// In tr, this message translates to:
+  /// **'varış {p0}'**
+  String varis0(Object p0);
+
+  /// No description provided for @duzYol.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düz yol'**
+  String get duzYol;
+
+  /// No description provided for @yokussuz.
+  ///
+  /// In tr, this message translates to:
+  /// **'yokuşsuz'**
+  String get yokussuz;
+
+  /// No description provided for @hafifYokus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif yokuş'**
+  String get hafifYokus;
+
+  /// No description provided for @dikYokus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dik yokuş'**
+  String get dikYokus;
+
+  /// No description provided for @m0MTirmanis.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} m tırmanış'**
+  String m0MTirmanis(Object p0);
+
+  /// No description provided for @yuzde0.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{p0}'**
+  String yuzde0(Object p0);
+
+  /// No description provided for @aydinlik.
+  ///
+  /// In tr, this message translates to:
+  /// **'aydınlık'**
+  String get aydinlik;
+
+  /// No description provided for @oturacakYer.
+  ///
+  /// In tr, this message translates to:
+  /// **'oturacak yer'**
+  String get oturacakYer;
+
+  /// No description provided for @tuvalet.
+  ///
+  /// In tr, this message translates to:
+  /// **'tuvalet'**
+  String get tuvalet;
+
+  /// No description provided for @enKisa.
+  ///
+  /// In tr, this message translates to:
+  /// **'En kısa'**
+  String get enKisa;
+
+  /// No description provided for @enDuz.
+  ///
+  /// In tr, this message translates to:
+  /// **'En düz'**
+  String get enDuz;
+
+  /// No description provided for @enAydinlik.
+  ///
+  /// In tr, this message translates to:
+  /// **'En aydınlık'**
+  String get enAydinlik;
+
+  /// No description provided for @ardindan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ardından'**
+  String get ardindan;
+
+  /// No description provided for @solaDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sola dön'**
+  String get solaDon;
+
+  /// No description provided for @sagaDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağa dön'**
+  String get sagaDon;
+
+  /// No description provided for @hafifSolaDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif sola dön'**
+  String get hafifSolaDon;
+
+  /// No description provided for @hafifSagaDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafif sağa dön'**
+  String get hafifSagaDon;
+
+  /// No description provided for @keskinSolaDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keskin sola dön'**
+  String get keskinSolaDon;
+
+  /// No description provided for @keskinSagaDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keskin sağa dön'**
+  String get keskinSagaDon;
+
+  /// No description provided for @geriDon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri dön'**
+  String get geriDon;
+
+  /// No description provided for @duzDevamEt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düz devam et'**
+  String get duzDevamEt;
+
+  /// No description provided for @tarifSesiniKapat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarifin sesini kapat'**
+  String get tarifSesiniKapat;
+
+  /// No description provided for @tarifSesiniAc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarifin sesini aç'**
+  String get tarifSesiniAc;
+
+  /// No description provided for @buYol0IcinUzun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yol {p0} için uzun; toplu taşıma ya da araba daha hızlı.'**
+  String buYol0IcinUzun(Object p0);
+
+  /// No description provided for @yolAyrintilariniAc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol ayrıntılarını aç'**
+  String get yolAyrintilariniAc;
+
+  /// No description provided for @yolAyrintilariniKapat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol ayrıntılarını kapat'**
+  String get yolAyrintilariniKapat;
+
+  /// No description provided for @rotaninTamaminiGoster.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotanın tamamını göster'**
+  String get rotaninTamaminiGoster;
+
+  /// No description provided for @m0BaskaUygulamadaAcilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0}, başka harita uygulamasında açılır'**
+  String m0BaskaUygulamadaAcilir(Object p0);
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

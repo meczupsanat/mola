@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/listelerim.dart';
+import 'package:mola/ekran/bilesenler.dart';
 import 'package:mola/ekran/harita_ekrani.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/bildirim.dart';
@@ -89,7 +90,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('panel-gotur')));
     await tester.pumpAndSettle();
-    expect(find.text('Rota: Gaziantep Kalesi'), findsOneWidget);
+    expect(find.widgetWithText(CamKutu, 'Gaziantep Kalesi'), findsOneWidget);
   }
 
   testWidgets('rota yol üstündeki MOLA yerlerini gösterir', (tester) async {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -88,6 +90,27 @@ class RotaKontrol extends ChangeNotifier {
   /// Tarifte harita elle kaydırıldı: kamera kullanıcıyı izlemeyi bırakır.
   bool tarifSerbest = false;
 
+  /// Haritada gösterilen yollar (en çok üç); seçili olan [yol]'dur. Yol
+  /// bulunmadıysa boştur.
+  List<Yol> get secenekler => yol == null ? const [] : _secenekler;
+  List<Yol> _secenekler = const [];
+
+  /// Yeni bir yol takımı geldiğinde artar; ekran rotayı buna bakarak
+  /// haritaya sığdırır.
+  int get yolNesli => _yolNesli;
+  int _yolNesli = 0;
+
+  /// Bu hedef için bulunmuş yollar. Ulaşım türü değişince yeniden
+  /// sorulmaz; öbür türlerin süresi de buradan okunur.
+  final _onbellek = <UlasimTuru, List<Yol>>{};
+  LatLng? _onbellekBasi;
+
+  /// Bu türle kaç dakika sürer; bilinmiyorsa boş.
+  int? dakika(UlasimTuru t) =>
+      t == ulasim && yol != null ? yol!.dakika : _onbellek[t]?.first.dakika;
+
+  static const enCokYol = 3;
+
   /// Rotayı kurar ve yolu arar. Bulunan yol hâlâ geçerliyse döner;
   /// arama yoksa, eskidiyse ya da bulunamadıysa boş döner.
   Future<Yol?> basla(
@@ -97,6 +120,16 @@ class RotaKontrol extends ChangeNotifier {
     required bool uzun,
   }) async {
     final s = servis;
+    // Yeni bir gidiş ya da başka bir başlangıç: eski yollar geçersizdir.
+    final bas = _onbellekBasi;
+    if (tur == null ||
+        hedef != yeni ||
+        baslangic == null ||
+        bas == null ||
+        metreArasi(bas, baslangic) > 50) {
+      _onbellek.clear();
+      _onbellekBasi = baslangic;
+    }
     if (hedef != yeni || uzun) {
       tarif = null;
       tarifSerbest = false;
@@ -109,49 +142,106 @@ class RotaKontrol extends ChangeNotifier {
     notifyListeners();
     if (uzun || s == null || baslangic == null) return null;
     final istenen = ulasim;
+    bool eskidi() => _kapandi || hedef != yeni || ulasim != istenen;
+    final hazir = _onbellek[istenen];
+    var yollar = hazir ?? await s.yollarBul(baslangic, yeni.konum, istenen);
+    if (eskidi()) return null;
+    yollar = yollar.take(enCokYol).toList();
+    if (yollar.isNotEmpty) _sakla(istenen, yollar);
     final y = yukseklik;
-    final yokussuz =
-        istenen == UlasimTuru.yuruyus && (yokussuzMu?.call() ?? false);
     Yol? bulunan;
-    if (yokussuz && y != null) {
-      bulunan = await _enAzYokusluYol(s, y, baslangic, yeni.konum);
-    } else if (istenen == UlasimTuru.yuruyus && aydinlikOrani != null) {
-      bulunan = await _enAydinlikYol(s, baslangic, yeni.konum);
-    } else {
-      bulunan = await s.yolBul(baslangic, yeni.konum, istenen);
+    if (yollar.isNotEmpty) {
+      if (istenen == UlasimTuru.yuruyus &&
+          (yokussuzMu?.call() ?? false) &&
+          y != null) {
+        // Hangisinin düz olduğu bilinmeden yol seçilemez: önce ölçülür.
+        final olculen = [
+          for (final x in yollar)
+            if (x.yokus != null)
+              x
+            else
+              switch (await yokusOlc(y, x)) {
+                final o? => x.yokusla(o),
+                null => x,
+              },
+        ];
+        if (eskidi()) return null;
+        yollar = olculen;
+        bulunan = _enAzYokusluYol(yollar);
+      } else {
+        bulunan = _enAydinlikYol(yollar);
+      }
     }
-    if (_kapandi || hedef != yeni || ulasim != istenen) return null;
+    _secenekler = yollar;
     yol = bulunan;
     araniyor = false;
+    _yolNesli++;
     if (tarif != null && bulunan != null) tarif = YolTarifi(bulunan.adimlar);
     notifyListeners();
-    // Yokuş ayrıca ölçülür; ekran yolu beklemeden gösterir.
-    if (bulunan != null &&
-        bulunan.yokus == null &&
-        y != null &&
-        istenen == UlasimTuru.yuruyus) {
-      final o = await yokusOlc(y, bulunan);
-      if (_kapandi || yol != bulunan || o == null) return bulunan;
-      yol = bulunan.yokusla(o);
-      notifyListeners();
+    if (bulunan == null) return null;
+    unawaited(_oburTurler(s, yeni, baslangic));
+    // Yokuş ayrıca ölçülür; ekran yolu beklemeden gösterir. Önce seçili
+    // yol, sonra öbürleri.
+    if (y != null) {
+      final sira = [bulunan, ...yollar.where((x) => !identical(x, bulunan))];
+      for (final x in sira) {
+        if (x.yokus != null) continue;
+        final o = await yokusOlc(y, x);
+        if (eskidi()) return bulunan;
+        if (o == null) continue;
+        final i = _secenekler.indexWhere((e) => identical(e, x));
+        if (i < 0) return yol;
+        final olculu = x.yokusla(o);
+        _secenekler = [..._secenekler]..[i] = olculu;
+        if (identical(yol, x)) yol = olculu;
+        _sakla(istenen, _secenekler);
+        notifyListeners();
+      }
       return yol;
     }
     return bulunan;
   }
 
-  Future<Yol?> _enAzYokusluYol(
-    YolServisi s,
-    YukseklikServisi y,
-    LatLng a,
-    LatLng b,
-  ) async {
-    final yollar = await s.yollarBul(a, b, UlasimTuru.yuruyus);
-    if (yollar.isEmpty) return null;
-    final olculen = <Yol>[];
-    for (final yol in yollar.take(3)) {
-      final o = await yokusOlc(y, yol);
-      if (o != null) olculen.add(yol.yokusla(o));
+  /// Yolları saklar. Aynı yolları kullanan öbür tür (bisiklet ve scooter)
+  /// yalnız süresiyle ayrılır; onun için ayrıca sorulmaz.
+  void _sakla(UlasimTuru t, List<Yol> yollar) {
+    _onbellek[t] = yollar;
+    for (final u in UlasimTuru.values) {
+      if (u == t || u.mapboxAdi != t.mapboxAdi) continue;
+      _onbellek[u] = [
+        for (final y in yollar)
+          y.sureyle(y.saniye * u.sureCarpani / t.sureCarpani),
+      ];
     }
+  }
+
+  /// Öbür ulaşım türlerinin süresi pencerede hazır dursun diye arkadan
+  /// sorulur; gelmezse o türün altında süre yazmaz.
+  Future<void> _oburTurler(YolServisi s, RotaHedefi h, LatLng bas) async {
+    for (final t in UlasimTuru.values) {
+      if (_onbellek.containsKey(t)) continue;
+      if (_kapandi || hedef != h || _onbellekBasi != bas) return;
+      final y = await s.yollarBul(bas, h.konum, t);
+      if (_kapandi || hedef != h || _onbellekBasi != bas) return;
+      if (y.isEmpty || _onbellek.containsKey(t)) continue;
+      _sakla(t, y.take(enCokYol).toList());
+      notifyListeners();
+    }
+  }
+
+  /// Haritadaki yollardan [i]. yolu seçer.
+  void yolSec(int i) {
+    if (tarif != null || i < 0 || i >= secenekler.length) return;
+    if (identical(yol, _secenekler[i])) return;
+    yol = _secenekler[i];
+    notifyListeners();
+  }
+
+  Yol _enAzYokusluYol(List<Yol> yollar) {
+    final olculen = [
+      for (final x in yollar)
+        if (x.yokus != null) x,
+    ];
     if (olculen.isEmpty) return yollar.first;
     final i = enAzYokuslu([for (final x in olculen) (x.metre, x.yokus!)]);
     var secilen = olculen[i < 0 ? 0 : i];
@@ -180,17 +270,16 @@ class RotaKontrol extends ChangeNotifier {
 
   /// Akşamları en aydınlık yol; yol %30'dan fazla uzarsa kısa yolda kalınır.
   /// Gündüzse ilk yol döner.
-  Future<Yol?> _enAydinlikYol(YolServisi s, LatLng a, LatLng b) async {
-    final yollar = await s.yollarBul(a, b, UlasimTuru.yuruyus);
-    if (yollar.isEmpty) return null;
+  Yol _enAydinlikYol(List<Yol> yollar) {
     final ilk = yollar.first;
-    final ilkOran = aydinlikOrani!(ilk);
-    if (ilkOran == null) return ilk;
+    final oran = aydinlikOrani;
+    final ilkOran = oran?.call(ilk);
+    if (oran == null || ilkOran == null) return ilk;
     var enIyi = ilk;
     var enIyiOran = ilkOran;
-    for (final y in yollar.skip(1).take(2)) {
+    for (final y in yollar.skip(1)) {
       if (y.metre > ilk.metre * 1.3) continue;
-      final o = aydinlikOrani!(y);
+      final o = oran(y);
       if (o != null && o > enIyiOran + 0.1) {
         enIyi = y;
         enIyiOran = o;
@@ -237,6 +326,15 @@ class RotaKontrol extends ChangeNotifier {
         : 0;
     notifyListeners();
     return true;
+  }
+
+  /// Hedefe kalan yol ve süre (saniye); yol yoksa boş. Süre, yolun
+  /// başındaki tahminle aynı hızda ilerlendiği varsayılarak bulunur.
+  ({double metre, double saniye})? get kalan {
+    final y = yol;
+    if (y == null) return null;
+    final m = tarif?.kalanYol ?? y.metre;
+    return (metre: m, saniye: y.metre <= 0 ? 0 : y.saniye * m / y.metre);
   }
 
   /// Tarifi bitirir; açık değilse yanlış döner.

@@ -486,15 +486,6 @@ extension _HaritaYolculugu on _HaritaEkraniState {
     );
   }
 
-  /// Akşam ve gece yürüyüş rotasının aydınlatma özeti.
-  String? _aydinlatmaYazisi(List<LatLng> yol) {
-    if (_rota.yol == null || _rota.ulasim != UlasimTuru.yuruyus) return null;
-    final k = yol.first;
-    final isik = gunIsigi(uygulamaSaati(), k.latitude, k.longitude);
-    if (isik != GunIsigi.aksam && isik != GunIsigi.gece) return null;
-    return aydinlatmaOlc(yol, widget.aydinlatma.izgaralar)?.yazi;
-  }
-
   void _rotamiGonder(RotaHedefi rota) {
     final saniye =
         _rota.yol?.saniye ??

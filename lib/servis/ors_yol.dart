@@ -173,6 +173,7 @@ List<YolAdimi> _adimlar(Map oz, List<LatLng> noktalar) {
           konum: noktalar[i.clamp(0, noktalar.length - 1)],
           tur: tur,
           yon: yon,
+          yolAdi: yolAdiOku(a['name']),
         ),
       );
     }

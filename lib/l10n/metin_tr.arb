@@ -1967,18 +1967,6 @@
       }
     }
   },
-  "m01Kaldi": "{p0} · {p1} kaldı",
-  "@m01Kaldi": {
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      },
-      "p1": {
-        "type": "Object"
-      }
-    }
-  },
-  "hemenYaninda": "Hemen yanında:",
   "tarifiBitir": "Tarifi bitir",
   "m0Yaklasik1Dk2": "{p0} · yaklaşık {p1} dk {p2}",
   "@m0Yaklasik1Dk2": {
@@ -2038,7 +2026,6 @@
   },
   "topluTasimaylaGit": "Toplu taşımayla git",
   "arabaylaGit": "Arabayla git",
-  "uzunYolIcin": "Uzun yol için:",
   "buDuragiAtla": "Bu durağı atla",
   "varincaMolaSanaHaberVerecek": "Varınca MOLA sana haber verecek.",
   "kusUcusu0": "kuş uçuşu {p0}",
@@ -2506,7 +2493,6 @@
     }
   },
   "buSurumSunucuyaBagliDegil": "Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.",
-  "baskaYolla": "Başka yolla:",
   "degerlendirmemiSil": "Değerlendirmemi sil",
   "onceYerinAdiniYaz": "Önce yerin adını yaz.",
   "telefonundan112yiAra": "Telefonundan 112'yi ara.",
@@ -2635,5 +2621,71 @@
   "katkiSes": "Ses: Bir yeri kendi sesinle anlatırsın; onaylanınca MOLA'ya eklenir, yerin sayfasında ve Akış'ta herkes dinler. 100 puan.",
   "katkiYerelAnlatim": "Yerel anlatım: Kitaplarda olmayan bir yeri anlatırsın; 3 kişi doğrulayıp onaylanınca MOLA'ya eklenir. Sana 100, doğrulayana 20 puan.",
   "katkiSarki": "Şarkı: Kendi şarkını ya da seslendirdiğin anonim bir eseri gönderirsin; onaylanınca oylamaya açılır, 100 puan. Ayın en çok oy alanı gelecek ay boyunca şehrin şarkısı olur, 100 puan daha.",
-  "katkiRota": "Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan."
+  "katkiRota": "Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan.",
+  "konumundan": "Konumundan",
+  "yolda": "Yolda:",
+  "varis0": "varış {p0}",
+  "@varis0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "duzYol": "Düz yol",
+  "yokussuz": "yokuşsuz",
+  "hafifYokus": "Hafif yokuş",
+  "dikYokus": "Dik yokuş",
+  "m0MTirmanis": "{p0} m tırmanış",
+  "@m0MTirmanis": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yuzde0": "%{p0}",
+  "@yuzde0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "aydinlik": "aydınlık",
+  "oturacakYer": "oturacak yer",
+  "tuvalet": "tuvalet",
+  "enKisa": "En kısa",
+  "enDuz": "En düz",
+  "enAydinlik": "En aydınlık",
+  "ardindan": "Ardından",
+  "solaDon": "Sola dön",
+  "sagaDon": "Sağa dön",
+  "hafifSolaDon": "Hafif sola dön",
+  "hafifSagaDon": "Hafif sağa dön",
+  "keskinSolaDon": "Keskin sola dön",
+  "keskinSagaDon": "Keskin sağa dön",
+  "geriDon": "Geri dön",
+  "duzDevamEt": "Düz devam et",
+  "tarifSesiniKapat": "Tarifin sesini kapat",
+  "tarifSesiniAc": "Tarifin sesini aç",
+  "buYol0IcinUzun": "Bu yol {p0} için uzun; toplu taşıma ya da araba daha hızlı.",
+  "@buYol0IcinUzun": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "yolAyrintilariniAc": "Yol ayrıntılarını aç",
+  "yolAyrintilariniKapat": "Yol ayrıntılarını kapat",
+  "rotaninTamaminiGoster": "Rotanın tamamını göster",
+  "m0BaskaUygulamadaAcilir": "{p0}, başka harita uygulamasında açılır",
+  "@m0BaskaUygulamadaAcilir": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  }
 }

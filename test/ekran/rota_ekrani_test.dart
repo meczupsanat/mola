@@ -1,0 +1,501 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mola/dil.dart';
+import 'package:mola/durum/gorunum.dart';
+import 'package:mola/durum/listelerim.dart';
+import 'package:mola/ekran/harita_ekrani.dart';
+import 'package:mola/harita/pin_resmi.dart';
+import 'package:mola/model/hizmet.dart';
+import 'package:mola/model/mekan.dart';
+import 'package:mola/servis/aydinlatma_verisi.dart';
+import 'package:mola/servis/bildirim.dart';
+import 'package:mola/servis/guvenlik.dart';
+import 'package:mola/servis/saat.dart';
+import 'package:mola/servis/yokus.dart';
+import 'package:mola/servis/yol_servisi.dart';
+import 'package:mola/servis/yol_tarifi.dart';
+import 'package:mola/tema.dart';
+import 'package:mola/veri/pilot_mekanlar.dart';
+
+import 'varis_test.dart' show SahteHaritaDevri;
+import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
+import 'yol_tarifi_ekrani_test.dart' show SahteSeslendirici;
+
+/// Rota ekranı (31 Aralık 2026): yol, konum işareti ve hedef hiçbir zaman
+/// üstteki kutunun ya da alttaki pencerenin altında kalmaz.
+///
+/// `MOLA_RESIM=/bir/klasor flutter test test/ekran/rota_ekrani_test.dart`
+/// ekranların resmini de o klasöre yazar.
+const _bas = LatLng(41.0128, 28.6628);
+
+/// Akşam: aydınlatma bilgisi yalnız akşam ve gece çıkar.
+final _an = DateTime.utc(2026, 12, 31, 18, 24);
+
+Mekan _yer(String ad) => pilotMekanlar.firstWhere((m) => m.ad == ad);
+final _hedef = _yer('Turgut Özal Koruluğu').konum;
+
+LatLng _ara(double x, double y) => LatLng(
+  _bas.latitude + (_hedef.latitude - _bas.latitude) * y,
+  _bas.longitude + (_hedef.longitude - _bas.longitude) * x,
+);
+
+class _UcYol extends YolServisi {
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async =>
+      (await yollarBul(a, b, tur)).first;
+
+  @override
+  Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    final hiz = tur == UlasimTuru.yuruyus ? 1.25 : 4.2;
+    Yol yol(double m, List<LatLng> n) => Yol(
+      noktalar: n,
+      metre: m,
+      saniye: m / hiz * tur.sureCarpani,
+      adimlar: [
+        YolAdimi(komut: 'Kuzeye ilerleyin', metre: 60, konum: n.first),
+        YolAdimi(
+          komut: "İzmir Caddesi'ne doğru sola dönün.",
+          metre: 90,
+          konum: n[1],
+          tur: 'turn',
+          yon: 'left',
+          yolAdi: 'İzmir Caddesi',
+        ),
+        YolAdimi(
+          komut: 'Sağa dönün.',
+          metre: m - 150,
+          konum: n[2],
+          tur: 'turn',
+          yon: 'right',
+        ),
+        YolAdimi(komut: 'Varış', metre: 0, konum: b, tur: 'arrive'),
+      ],
+    );
+    return [
+      yol(902, [a, _ara(0.1, 0.35), _ara(0.6, 0.4), _ara(0.7, 0.9), b]),
+      yol(1010, [a, _ara(-0.4, 0.3), _ara(-0.3, 1.2), _ara(0.6, 1.25), b]),
+      yol(1120, [a, _ara(0.5, -0.3), _ara(1.4, -0.1), _ara(1.5, 0.7), b]),
+    ];
+  }
+}
+
+/// İkinci yolun geçtiği kuzeybatı düz, gerisi hafif yokuşlu.
+class _Arazi implements YukseklikServisi {
+  @override
+  Future<List<double>?> yukseklikler(List<LatLng> n) async => [
+    for (final (i, _) in n.indexed)
+      n.any((p) => p.longitude > _ara(-0.2, 0).longitude)
+          ? 20
+          : 20 + 19 * i / n.length,
+  ];
+}
+
+/// Dört köşe arasında [acik] oranında aydınlık hücreli bir bölge.
+AydinlatmaIzgarasi _isik() {
+  const kolon = 60, satir = 60;
+  return AydinlatmaIzgarasi(
+    guney: _bas.latitude - 0.015,
+    bati: _bas.longitude - 0.015,
+    dla: 0.0005,
+    dlo: 0.0005,
+    kolon: kolon,
+    satir: satir,
+    acik: {
+      for (var i = 0; i < kolon * satir; i++)
+        if (i % 7 < 5) i,
+    },
+    kapali: {
+      for (var i = 0; i < kolon * satir; i++)
+        if (i % 7 == 6) i,
+    },
+  );
+}
+
+void main() {
+  final resimKlasoru = Platform.environment['MOLA_RESIM'];
+
+  setUpAll(() async {
+    // Gerçek yazı tipleri: testin kare harfleri gerçeğinden çok geniştir,
+    // taşma ve sığma ölçüleri yanlış çıkar.
+    Future<void> yukle(String ad, List<String> dosyalar) async {
+      final l = FontLoader(ad);
+      for (final d in dosyalar) {
+        l.addFont(
+          Future.value(ByteData.sublistView(File(d).readAsBytesSync())),
+        );
+      }
+      await l.load();
+    }
+
+    await yukle('IBMPlexSans', [
+      for (final k in ['Regular', 'Medium', 'SemiBold', 'Bold'])
+        'assets/fonts/IBMPlexSans-$k.ttf',
+    ]);
+    await yukle('Cormorant', ['assets/fonts/CormorantGaramond.ttf']);
+    await yukle('IBMPlexSansArabic', [
+      for (final k in ['Regular', 'Medium', 'SemiBold', 'Bold'])
+        'assets/fonts/IBMPlexSansArabic-$k.ttf',
+    ]);
+    final kok = File(Platform.resolvedExecutable).parent.path;
+    final simge = File(
+      '${kok.split('/bin/cache/').first}/bin/cache/artifacts/material_fonts/'
+      'MaterialIcons-Regular.otf',
+    );
+    if (simge.existsSync()) await yukle('MaterialIcons', [simge.path]);
+  });
+
+  tearDown(() {
+    uygulamaSaati = DateTime.now;
+    dilAyari.value = Dil.tr;
+  });
+
+  late YuruyusKaynagi kaynak;
+  late SahteSeslendirici ses;
+
+  Future<void> ac(
+    WidgetTester t, {
+    Size boy = const Size(360, 780),
+    double yazi = 1,
+    Dil dil = Dil.tr,
+    bool gunduz = false,
+  }) async {
+    dilAyari.value = dil;
+    t.view.devicePixelRatio = 3;
+    t.view.physicalSize = boy * 3;
+    t.view.padding = FakeViewPadding(
+      top: boy.width > boy.height ? 72 : 96,
+      bottom: 144,
+    );
+    t.view.viewPadding = FakeViewPadding(
+      top: boy.width > boy.height ? 72 : 96,
+      bottom: 144,
+    );
+    t.platformDispatcher.textScaleFactorTestValue = yazi;
+    gorunumAyari.value = gunduz ? Gorunum.gunduz : Gorunum.gece;
+    paletiGuncelle(_an);
+    addTearDown(() {
+      gorunumAyari.value = Gorunum.gece;
+      paletiGuncelle(_an);
+    });
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearAllTestValues);
+    kaynak = YuruyusKaynagi();
+    ses = SahteSeslendirici();
+    await t.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('kare'),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: molaTemasi(),
+          builder: (_, c) => Directionality(
+            textDirection: dil == Dil.ar
+                ? TextDirection.rtl
+                : TextDirection.ltr,
+            child: c!,
+          ),
+          home: HaritaEkrani(
+            mekanlar: pilotMekanlar,
+            konumKaynagi: kaynak,
+            listelerim: Listelerim(),
+            bildirimci: SahteBildirimci(),
+            haberGunlugu: BellekHaberGunlugu(),
+            karoGoster: false,
+            saat: () => _an,
+            canli: false,
+            yolServisi: _UcYol(),
+            yukseklikServisi: _Arazi(),
+            aydinlatma: AydinlatmaVerisi([_isik()]),
+            haritaDevri: SahteHaritaDevri(),
+            seslendirici: ses,
+            hizmetler: [
+              HizmetNoktasi(
+                id: 'wc1',
+                tur: HizmetTuru.tuvalet,
+                alt: 'tuvalet',
+                ad: 'Tuvalet',
+                konum: _ara(0.62, 0.5),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    kaynak.git(_bas);
+    await t.pumpAndSettle();
+  }
+
+  Future<void> rotaAc(WidgetTester t) async {
+    await t.enterText(find.byKey(const ValueKey('arama')), 'Turgut Özal');
+    await t.pumpAndSettle();
+    final id = _yer('Turgut Özal Koruluğu').id;
+    await t.tap(find.byKey(ValueKey('mola-sonuc-$id')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('panel-gotur')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('panel-gotur')));
+    await t.pumpAndSettle();
+  }
+
+  /// Yer haberi gibi kendiliğinden kapanan pencerelerin süresi dolsun.
+  Future<void> bitir(WidgetTester t) =>
+      t.pumpAndSettle(const Duration(seconds: 15));
+
+  Future<void> resim(WidgetTester t, String ad) async {
+    if (resimKlasoru == null) return;
+    final k = t.renderObject<RenderRepaintBoundary>(
+      find.byKey(const ValueKey('kare')),
+    );
+    await t.runAsync(() async {
+      final g = await k.toImage(pixelRatio: 3);
+      final b = await g.toByteData(format: ui.ImageByteFormat.png);
+      File('$resimKlasoru/$ad.png').writeAsBytesSync(b!.buffer.asUint8List());
+    });
+  }
+
+  MapCamera kamera(WidgetTester t) =>
+      MapCamera.of(t.element(find.byType(MarkerLayer)));
+
+  /// Üç yolun da her köşesi iki kutunun arasında ve düğmelerin solunda.
+  void rotaGorunur(WidgetTester t) {
+    final ust = t.getRect(find.byKey(const ValueKey('rota-basligi'))).bottom;
+    final alt = t.getRect(find.byKey(const ValueKey('rota-karti'))).top;
+    final en = t.view.physicalSize.width / t.view.devicePixelRatio;
+    final cam = kamera(t);
+    for (final p in [
+      _bas, _hedef, _ara(0.6, 0.4), _ara(-0.4, 0.3), //
+      _ara(0.6, 1.25), _ara(1.4, -0.1), _ara(1.5, 0.7),
+    ]) {
+      final o = cam.latLngToScreenOffset(p);
+      expect(o.dy, greaterThan(ust), reason: '$p üst kutunun altında');
+      expect(o.dy, lessThan(alt), reason: '$p pencerenin altında');
+      expect(o.dx, inInclusiveRange(0, en));
+    }
+  }
+
+  testWidgets('rota seçerken yolların tamamı pencerenin üstünde kalır; '
+      'yol bilgileri ve MOLA yerleri görünür', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    await resim(t, '1-rota-secerken');
+    rotaGorunur(t);
+    // Pencere ekranın yarısını geçmez.
+    final alt = t.getRect(find.byKey(const ValueKey('rota-karti'))).top;
+    expect(alt, greaterThan(780 * 0.5));
+
+    // Hedefin adı kesilmeden, iki satıra sığar.
+    final ad = t.renderObject<RenderParagraph>(
+      find.descendant(
+        of: find.byKey(const ValueKey('rota-hedefi')),
+        matching: find.byType(RichText),
+      ),
+    );
+    expect(ad.didExceedMaxLines, isFalse);
+
+    // Üç balon; seçili yol "En kısa".
+    for (var i = 0; i < 3; i++) {
+      expect(find.byKey(ValueKey('yol-balonu-$i')), findsOneWidget);
+    }
+    expect(find.byKey(const ValueKey('yol-balonu-3')), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('En kısa')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('En düz')), findsOneWidget);
+
+    // Dört yol bilgisi ve yoldaki yerler.
+    for (final k in ['bilgi-yokus', 'bilgi-aydinlik', 'bilgi-tuvalet']) {
+      expect(find.byKey(ValueKey(k)), findsOneWidget, reason: k);
+    }
+    expect(find.byKey(const ValueKey('yol-ustu')), findsOneWidget);
+    // Beş ulaşım türü tek sırada.
+    final sira = {
+      for (final k in [
+        'ulasim-yuruyus', 'ulasim-bisiklet', 'ulasim-scooter', //
+        'dis-toplu', 'dis-araba',
+      ])
+        t.getRect(find.byKey(ValueKey(k))).top,
+    };
+    expect(sira, hasLength(1));
+    // Küre rotanın üstünde durmaz.
+    expect(find.byKey(const ValueKey('sehrin-nabzi')), findsNothing);
+    await bitir(t);
+  });
+
+  testWidgets('balona dokununca o yol seçilir', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    expect(find.text('902 m · varış 18:37'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('yol-balonu-1')));
+    await t.pumpAndSettle();
+    expect(find.text('1,0 km · varış 18:38'), findsOneWidget);
+    expect(find.text('Düz yol'), findsOneWidget);
+    rotaGorunur(t);
+    await bitir(t);
+  });
+
+  testWidgets('bisiklet ve scooterda da yokuş ve aydınlatma bilgisi var', (
+    t,
+  ) async {
+    await ac(t);
+    await rotaAc(t);
+    for (final tur in ['bisiklet', 'scooter']) {
+      await t.tap(find.byKey(ValueKey('ulasim-$tur')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('bilgi-yokus')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bilgi-aydinlik')), findsOneWidget);
+      rotaGorunur(t);
+    }
+    await resim(t, '2-scooter');
+    await bitir(t);
+  });
+
+  testWidgets('pencere yukarı çekilince yol bilgileri cümleyle açılır, rota '
+      'yine görünür', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    expect(find.byKey(const ValueKey('rota-aydinlatma')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('rota-tutamac')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('rota-aydinlatma')), findsOneWidget);
+    expect(find.byKey(const ValueKey('rota-yokus')), findsOneWidget);
+    rotaGorunur(t);
+    await resim(t, '3-acik-pencere');
+    await bitir(t);
+  });
+
+  testWidgets('elle kaydırılan harita kendiliğinden geri dönmez; nişangâh '
+      'rotanın tamamını gösterir', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    await t.dragFrom(const Offset(100, 200), const Offset(0, 200));
+    await t.pumpAndSettle();
+    final once = kamera(t).center;
+    await t.tap(find.byKey(const ValueKey('rota-tutamac')));
+    await t.pumpAndSettle();
+    expect(kamera(t).center, once);
+    await t.tap(find.byTooltip('Rotanın tamamını göster'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
+    rotaGorunur(t);
+    await bitir(t);
+  });
+
+  /// Konum işareti dönüş şeridi ile süre şeridinin arasında, düğmelerden ayrı.
+  void isaretGorunur(WidgetTester t) {
+    final ust = t.getRect(find.byKey(const ValueKey('tarif-komut'))).bottom;
+    final alt = t.getRect(find.byKey(const ValueKey('tarif-karti'))).top;
+    final i = t.getRect(find.byKey(const ValueKey('konum-simgesi')));
+    expect(i.top, greaterThan(ust));
+    expect(i.bottom + 12, lessThan(alt));
+    expect(
+      i.overlaps(t.getRect(find.byKey(const ValueKey('tarif-ses')))),
+      isFalse,
+    );
+  }
+
+  testWidgets('yoldayken dönüş üstte, süre altta; konum işareti arada '
+      'görünür', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    await t.tap(find.byKey(const ValueKey('yola-cik')));
+    await t.pumpAndSettle();
+    kaynak.git(LatLng(_bas.latitude + 0.00003, _bas.longitude + 0.00001));
+    await t.pumpAndSettle();
+    await resim(t, '4-yoldayken');
+    expect(find.text('İzmir Caddesi'), findsOneWidget);
+    expect(find.text('Sola dön'), findsOneWidget);
+    expect(find.byKey(const ValueKey('tarif-ardindan')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tarif-kalan')), findsOneWidget);
+    expect(find.byKey(const ValueKey('arama')), findsNothing);
+    isaretGorunur(t);
+    await bitir(t);
+  });
+
+  testWidgets('tarifin sesi kapatılınca dönüş söylenmez', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    await t.tap(find.byKey(const ValueKey('yola-cik')));
+    await t.pumpAndSettle();
+    final once = ses.soylenenler.length;
+    await t.tap(find.byKey(const ValueKey('tarif-ses')));
+    await t.pumpAndSettle();
+    expect(ses.sustu, 1);
+    kaynak.git(_ara(0.1, 0.35));
+    await t.pumpAndSettle();
+    expect(ses.soylenenler, hasLength(once));
+    expect(find.byTooltip('Tarifin sesini aç'), findsOneWidget);
+    await bitir(t);
+  });
+
+  testWidgets('tarif bitince rota yeniden görünen alana sığar', (t) async {
+    await ac(t);
+    await rotaAc(t);
+    await t.tap(find.byKey(const ValueKey('yola-cik')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('tarifi-bitir')));
+    await t.pumpAndSettle();
+    rotaGorunur(t);
+    expect(kamera(t).rotation, 0);
+    await bitir(t);
+  });
+
+  for (final (ad, boy, yazi, dil) in [
+    ('buyuk-yazi', const Size(360, 780), 2.0, Dil.tr),
+    ('kucuk-ekran', const Size(320, 568), 1.0, Dil.tr),
+    ('kucuk-buyuk-yazi', const Size(320, 640), 1.6, Dil.en),
+    ('ingilizce', const Size(360, 780), 1.0, Dil.en),
+    ('arapca', const Size(360, 780), 1.0, Dil.ar),
+    ('arapca-buyuk', const Size(360, 780), 1.6, Dil.ar),
+    ('tablet', const Size(800, 1200), 1.0, Dil.tr),
+    ('yatay', const Size(780, 360), 1.0, Dil.tr),
+    ('gunduz', const Size(360, 780), 1.0, Dil.tr),
+  ]) {
+    testWidgets('$ad: iki ekran da taşmadan açılır', (t) async {
+      await ac(t, boy: boy, yazi: yazi, dil: dil, gunduz: ad == 'gunduz');
+      await rotaAc(t);
+      await resim(t, '$ad-1');
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const ValueKey('yola-cik')).hitTestable(), findsOne);
+      if (ad != 'yatay') rotaGorunur(t);
+      await t.tap(find.byKey(const ValueKey('yola-cik')));
+      await t.pumpAndSettle();
+      await resim(t, '$ad-2');
+      expect(t.takeException(), isNull);
+      if (ad != 'yatay') isaretGorunur(t);
+      await bitir(t);
+    });
+  }
+
+  testWidgets('telefondaki harita için yıldız ve süre balonu resim olur', (
+    t,
+  ) async {
+    await t.runAsync(() async {
+      const secili = PinGorunumu.sure(
+        balonBaslik: '12 dk',
+        balonMetin: 'En kısa',
+        secili: true,
+      );
+      const oteki = PinGorunumu.sure(
+        balonBaslik: '12 dk',
+        balonMetin: 'En düz',
+      );
+      expect(secili.anahtar, isNot(oteki.anahtar));
+      for (final g in [
+        secili,
+        oteki,
+        const PinGorunumu.konum(simge: Icons.directions_walk),
+      ]) {
+        expect(await g.png(3), isNotEmpty);
+      }
+    });
+    await bitir(t);
+  });
+}

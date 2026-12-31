@@ -2404,14 +2404,6 @@ class MetinlerEn extends Metinler {
   }
 
   @override
-  String m01Kaldi(Object p0, Object p1) {
-    return '$p0 · $p1 to go';
-  }
-
-  @override
-  String get hemenYaninda => 'Right next to you:';
-
-  @override
   String get tarifiBitir => 'End directions';
 
   @override
@@ -2467,9 +2459,6 @@ class MetinlerEn extends Metinler {
 
   @override
   String get arabaylaGit => 'Go by car';
-
-  @override
-  String get uzunYolIcin => 'For longer trips:';
 
   @override
   String get buDuragiAtla => 'Skip this stop';
@@ -3229,9 +3218,6 @@ class MetinlerEn extends Metinler {
       'This version is not connected to a server; your data stays only on this phone and is deleted when you delete the app.';
 
   @override
-  String get baskaYolla => 'Other ways:';
-
-  @override
   String get degerlendirmemiSil => 'Delete my rating';
 
   @override
@@ -3447,4 +3433,107 @@ class MetinlerEn extends Metinler {
   @override
   String get katkiRota =>
       'Route: You share the places you visited as a route; when someone walks half of it, 10 points.';
+
+  @override
+  String get konumundan => 'From your location';
+
+  @override
+  String get yolda => 'On the way:';
+
+  @override
+  String varis0(Object p0) {
+    return 'arrive $p0';
+  }
+
+  @override
+  String get duzYol => 'Flat route';
+
+  @override
+  String get yokussuz => 'no hills';
+
+  @override
+  String get hafifYokus => 'Gentle climb';
+
+  @override
+  String get dikYokus => 'Steep climb';
+
+  @override
+  String m0MTirmanis(Object p0) {
+    return '$p0 m climb';
+  }
+
+  @override
+  String yuzde0(Object p0) {
+    return '$p0%';
+  }
+
+  @override
+  String get aydinlik => 'lit';
+
+  @override
+  String get oturacakYer => 'places to sit';
+
+  @override
+  String get tuvalet => 'toilets';
+
+  @override
+  String get enKisa => 'Shortest';
+
+  @override
+  String get enDuz => 'Flattest';
+
+  @override
+  String get enAydinlik => 'Best lit';
+
+  @override
+  String get ardindan => 'Then';
+
+  @override
+  String get solaDon => 'Turn left';
+
+  @override
+  String get sagaDon => 'Turn right';
+
+  @override
+  String get hafifSolaDon => 'Bear left';
+
+  @override
+  String get hafifSagaDon => 'Bear right';
+
+  @override
+  String get keskinSolaDon => 'Sharp left';
+
+  @override
+  String get keskinSagaDon => 'Sharp right';
+
+  @override
+  String get geriDon => 'Turn around';
+
+  @override
+  String get duzDevamEt => 'Go straight';
+
+  @override
+  String get tarifSesiniKapat => 'Mute directions';
+
+  @override
+  String get tarifSesiniAc => 'Unmute directions';
+
+  @override
+  String buYol0IcinUzun(Object p0) {
+    return 'This is a long way ($p0); public transport or a car is faster.';
+  }
+
+  @override
+  String get yolAyrintilariniAc => 'Show route details';
+
+  @override
+  String get yolAyrintilariniKapat => 'Hide route details';
+
+  @override
+  String get rotaninTamaminiGoster => 'Show the whole route';
+
+  @override
+  String m0BaskaUygulamadaAcilir(Object p0) {
+    return '$p0, opens in another maps app';
+  }
 }

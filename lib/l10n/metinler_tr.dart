@@ -2400,14 +2400,6 @@ class MetinlerTr extends Metinler {
   }
 
   @override
-  String m01Kaldi(Object p0, Object p1) {
-    return '$p0 · $p1 kaldı';
-  }
-
-  @override
-  String get hemenYaninda => 'Hemen yanında:';
-
-  @override
   String get tarifiBitir => 'Tarifi bitir';
 
   @override
@@ -2463,9 +2455,6 @@ class MetinlerTr extends Metinler {
 
   @override
   String get arabaylaGit => 'Arabayla git';
-
-  @override
-  String get uzunYolIcin => 'Uzun yol için:';
 
   @override
   String get buDuragiAtla => 'Bu durağı atla';
@@ -3220,9 +3209,6 @@ class MetinlerTr extends Metinler {
       'Bu sürüm sunucuya bağlı değil; verilerin yalnız bu telefonda durur ve uygulamayı silince silinir.';
 
   @override
-  String get baskaYolla => 'Başka yolla:';
-
-  @override
   String get degerlendirmemiSil => 'Değerlendirmemi sil';
 
   @override
@@ -3437,4 +3423,107 @@ class MetinlerTr extends Metinler {
   @override
   String get katkiRota =>
       'Rota: Gezdiğin yerleri rota olarak paylaşırsın; biri rotanın yarısını yürüyünce 10 puan.';
+
+  @override
+  String get konumundan => 'Konumundan';
+
+  @override
+  String get yolda => 'Yolda:';
+
+  @override
+  String varis0(Object p0) {
+    return 'varış $p0';
+  }
+
+  @override
+  String get duzYol => 'Düz yol';
+
+  @override
+  String get yokussuz => 'yokuşsuz';
+
+  @override
+  String get hafifYokus => 'Hafif yokuş';
+
+  @override
+  String get dikYokus => 'Dik yokuş';
+
+  @override
+  String m0MTirmanis(Object p0) {
+    return '$p0 m tırmanış';
+  }
+
+  @override
+  String yuzde0(Object p0) {
+    return '%$p0';
+  }
+
+  @override
+  String get aydinlik => 'aydınlık';
+
+  @override
+  String get oturacakYer => 'oturacak yer';
+
+  @override
+  String get tuvalet => 'tuvalet';
+
+  @override
+  String get enKisa => 'En kısa';
+
+  @override
+  String get enDuz => 'En düz';
+
+  @override
+  String get enAydinlik => 'En aydınlık';
+
+  @override
+  String get ardindan => 'Ardından';
+
+  @override
+  String get solaDon => 'Sola dön';
+
+  @override
+  String get sagaDon => 'Sağa dön';
+
+  @override
+  String get hafifSolaDon => 'Hafif sola dön';
+
+  @override
+  String get hafifSagaDon => 'Hafif sağa dön';
+
+  @override
+  String get keskinSolaDon => 'Keskin sola dön';
+
+  @override
+  String get keskinSagaDon => 'Keskin sağa dön';
+
+  @override
+  String get geriDon => 'Geri dön';
+
+  @override
+  String get duzDevamEt => 'Düz devam et';
+
+  @override
+  String get tarifSesiniKapat => 'Tarifin sesini kapat';
+
+  @override
+  String get tarifSesiniAc => 'Tarifin sesini aç';
+
+  @override
+  String buYol0IcinUzun(Object p0) {
+    return 'Bu yol $p0 için uzun; toplu taşıma ya da araba daha hızlı.';
+  }
+
+  @override
+  String get yolAyrintilariniAc => 'Yol ayrıntılarını aç';
+
+  @override
+  String get yolAyrintilariniKapat => 'Yol ayrıntılarını kapat';
+
+  @override
+  String get rotaninTamaminiGoster => 'Rotanın tamamını göster';
+
+  @override
+  String m0BaskaUygulamadaAcilir(Object p0) {
+    return '$p0, başka harita uygulamasında açılır';
+  }
 }

@@ -209,4 +209,77 @@ void main() {
       },
     );
   });
+
+  group('birden çok yol', () {
+    const uzun = Yol(noktalar: [a, b], metre: 400, saniye: 320);
+    late _SayanServis servis;
+    late RotaKontrol rota;
+
+    setUp(() async {
+      servis = _SayanServis([yol, uzun, uzun, uzun]);
+      rota = RotaKontrol(servis: servis);
+      await rota.basla(hedef, baslangic: a, uzun: false);
+      await pumpEventQueue();
+    });
+
+    test('en çok üç yol gösterilir ve dokunulan seçilir', () {
+      expect(rota.secenekler, hasLength(3));
+      expect(rota.yol, same(yol));
+      final nesil = rota.yolNesli;
+      rota.yolSec(1);
+      expect(rota.yol!.metre, 400);
+      rota.yolSec(7);
+      rota.yolSec(-1);
+      expect(rota.yol!.metre, 400);
+      // Seçim değişince harita yeniden sığdırılmaz.
+      expect(rota.yolNesli, nesil);
+    });
+
+    test('öbür türlerin süresi hazır durur; tür değişince yol yeniden '
+        'sorulmaz', () async {
+      for (final t in UlasimTuru.values) {
+        expect(rota.dakika(t), isNotNull, reason: t.name);
+      }
+      final once = servis.sayi;
+      // Yürüyüş ve bisiklet; scooter bisikletin yolunu kullanır.
+      expect(once, 2);
+      await rota.basla(
+        hedef,
+        baslangic: a,
+        tur: UlasimTuru.scooter,
+        uzun: false,
+      );
+      await pumpEventQueue();
+      expect(servis.sayi, once);
+      expect(rota.yol, isNotNull);
+    });
+
+    test('başka hedefte eski yollar kullanılmaz', () async {
+      const yeni = RotaHedefi(ad: 'Müze', konum: LatLng(37.07, 37.39));
+      final once = servis.sayi;
+      await rota.basla(yeni, baslangic: a, uzun: false);
+      expect(servis.sayi, greaterThan(once));
+    });
+
+    test('yoldayken seçim değişmez; kalan süre yolla azalır', () {
+      expect(rota.kalan!.metre, yol.metre);
+      rota.tarifeBasla();
+      rota.yolSec(1);
+      expect(rota.yol, same(yol));
+      rota.kapat();
+      expect(rota.kalan, isNull);
+      expect(rota.secenekler, isEmpty);
+    });
+  });
+}
+
+class _SayanServis extends _YollarServisi {
+  _SayanServis(super.yollar);
+  int sayi = 0;
+
+  @override
+  Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) {
+    sayi++;
+    return super.yollarBul(a, b, tur);
+  }
 }

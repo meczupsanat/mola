@@ -200,7 +200,8 @@ void main() {
     // Yine de yürümek isteyen seçer.
     await tester.tap(find.byKey(const ValueKey('ulasim-yuruyus')));
     await tester.pumpAndSettle();
-    expect(yollar.istenenler, [UlasimTuru.yuruyus]);
+    // Yürüyüş önce; öbür türün süresi arkadan sorulur.
+    expect(yollar.istenenler.first, UlasimTuru.yuruyus);
     expect(find.byKey(const ValueKey('uzun-toplu')), findsNothing);
   });
 

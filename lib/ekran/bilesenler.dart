@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../harita/pin_resmi.dart';
 import '../model/mekan.dart';
 import '../model/mekan_fotografi.dart';
 import '../servis/foto_servisi.dart';
@@ -368,32 +369,49 @@ class _NabizNoktaState extends State<NabizNokta>
                 color: MolaRenk.zumrut.withValues(alpha: 0.35 * (1 - t)),
               ),
             ),
-            Container(
-              width: widget.simge == null ? 18 : 32,
-              height: widget.simge == null ? 18 : 32,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: MolaRenk.zumrut,
-                border: Border.all(
-                  color: MolaRenk.metin,
-                  width: widget.simge == null ? 3 : 2,
+            if (widget.simge == null)
+              Container(
+                width: 18,
+                height: 18,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: MolaRenk.zumrut,
+                  border: Border.all(color: MolaRenk.metin, width: 3),
+                  boxShadow: [
+                    BoxShadow(color: MolaRenk.zumrut, blurRadius: 10),
+                  ],
                 ),
-                boxShadow: [BoxShadow(color: MolaRenk.zumrut, blurRadius: 10)],
+              )
+            else
+              CustomPaint(
+                size: const Size.square(44),
+                painter: const _YildizBoyayici(),
+                child: SizedBox.square(
+                  dimension: 44,
+                  child: Icon(
+                    widget.simge,
+                    key: const ValueKey('konum-simgesi'),
+                    size: 21,
+                    color: GeceRenk.zumrut,
+                  ),
+                ),
               ),
-              child: widget.simge == null
-                  ? null
-                  : Icon(
-                      widget.simge,
-                      key: const ValueKey('konum-simgesi'),
-                      size: 20,
-                      color: MolaRenk.metin,
-                    ),
-            ),
           ],
         );
       },
     );
   }
+}
+
+class _YildizBoyayici extends CustomPainter {
+  const _YildizBoyayici();
+
+  @override
+  void paint(Canvas c, Size boyut) =>
+      konumYildiziCiz(c, boyut.center(Offset.zero), boyut.width / 2);
+
+  @override
+  bool shouldRepaint(_YildizBoyayici eski) => false;
 }
 
 /// "MOLA" yazısı: altın, geniş aralıklı, tırnaklı.

@@ -1,10 +1,13 @@
 # MOLA: kararlaştırılan ve bekleyen işler
 
 Tek liste. Her yeni sohbet buradan devam eder; bir iş bitince ✓, başlayınca ✱ olur.
-Son güncelleme: 30 Aralık 2026.
+Son güncelleme: 31 Aralık 2026.
 
 30 Aralık incelemesinin bulguları, çözümleri ve açık işleri:
 [INCELEME_30_ARALIK.md](INCELEME_30_ARALIK.md). Gemini ya da Claude, önce onu oku.
+
+31 Aralık: ✓ Rota ekranı yenilendi (inceleme belgesi, 19. madde).
+○ Gerçek telefonda denenecek: rota iki kutunun arasında görünüyor mu.
 
 ## Kalan işler, sıralı (24 Aralık kontrolü)
 

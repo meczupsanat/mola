@@ -107,6 +107,17 @@ class Yol {
   final double saniye;
 
   int get dakika => (saniye / 60).ceil();
+
+  /// Aynı yol, başka süreyle (bisiklet ve scooter aynı yolu kullanır).
+  Yol sureyle(double s) => Yol(
+    noktalar: noktalar,
+    metre: metre,
+    saniye: s,
+    adimlar: adimlar,
+    yokus: yokus,
+    zemin: zemin,
+    basamaksizDogrulanamadi: basamaksizDogrulanamadi,
+  );
 }
 
 /// MOLA'yı standart harita gibi de kullanmak için: adres arama ve yol tarifi.
@@ -209,13 +220,7 @@ class MapboxYolServisi extends YolServisi {
       final yollar = yollariOku(utf8.decode(c.bodyBytes));
       if (tur.sureCarpani == 1) return yollar;
       return [
-        for (final yol in yollar)
-          Yol(
-            noktalar: yol.noktalar,
-            metre: yol.metre,
-            saniye: yol.saniye * tur.sureCarpani,
-            adimlar: yol.adimlar,
-          ),
+        for (final yol in yollar) yol.sureyle(yol.saniye * tur.sureCarpani),
       ];
     } catch (_) {
       return const [];

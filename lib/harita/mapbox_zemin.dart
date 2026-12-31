@@ -11,6 +11,7 @@ import '../tema.dart';
 import 'gun_isigi.dart';
 import 'harita_gorunumu.dart';
 import 'harita_icerigi.dart';
+import 'kamera_boslugu.dart';
 import 'mola_stili.dart';
 import 'pin_resmi.dart';
 
@@ -34,6 +35,9 @@ class MapboxZemin extends StatefulWidget {
     this.saat = DateTime.now,
     this.gorunum,
     this.logoPayi = 0,
+    this.atifSolda = false,
+    this.pusulaPayi = 150,
+    this.solPay = 0,
   });
 
   final MapboxKamera kamera;
@@ -67,6 +71,17 @@ class MapboxZemin extends StatefulWidget {
   /// düğme kaynak bilgisiyle birlikte veri paylaşımını kapatma ayarını da
   /// açtığı için gizlenmez ve kendi düğmemizle değiştirilmez.
   final double logoPayi;
+
+  /// (i) düğmesi sağ köşe yerine logonun yanında dursun: rota ekranında
+  /// sağda konum ve ses düğmeleri var.
+  final bool atifSolda;
+
+  /// Pusulanın ekranın üstünden uzaklığı; yol tarifinde dönüş şeridinin
+  /// altında kalır.
+  final double pusulaPayi;
+
+  /// Yatay telefonda soldaki pencerenin genişliği; logo onun sağında durur.
+  final double solPay;
 
   @override
   State<MapboxZemin> createState() => _MapboxZeminState();
@@ -130,32 +145,39 @@ class MapboxKamera {
 
   /// Yol tarifinde kamera kullanıcının arkasından, yürüdüğü yöne bakar;
   /// konum noktası ekranın alt kısmında kalır ki önü görünsün.
-  Future<void> takipEt(LatLng nokta, double yon) async {
+  ///
+  /// [ust] ve [alt] ekrandaki dönüş ve süre şeritlerinin kapladığı yer:
+  /// işaret onların arasında kalan haritada durur ([takipBoslugu]).
+  Future<void> takipEt(
+    LatLng nokta,
+    double yon, {
+    required double ust,
+    required double alt,
+    double sol = 0,
+  }) async {
     final h = _harita;
     if (h == null) return;
+    final gorunum = WidgetsBinding.instance.platformDispatcher.views.first;
+    final bosluk = takipBoslugu(
+      gorunum.physicalSize.height / gorunum.devicePixelRatio,
+      ust: ust,
+      alt: alt,
+    );
     await h.easeTo(
       mb.CameraOptions(
         center: _nokta(nokta),
         zoom: mapboxYakinligi(18),
         pitch: 60,
         bearing: yon,
-        // Konum noktası ekranın alt kısmında kalır; boşluk ekranın
-        // yüksekliğine göre (yatay ve küçük ekranda dışarı düşmesin).
         padding: mb.MbxEdgeInsets(
-          top: _takipBoslugu(),
-          left: 0,
-          bottom: 0,
+          top: bosluk.ust,
+          left: sol,
+          bottom: bosluk.alt,
           right: 0,
         ),
       ),
       _sure(900),
     );
-  }
-
-  static double _takipBoslugu() {
-    final gorunum = WidgetsBinding.instance.platformDispatcher.views.first;
-    final yukseklik = gorunum.physicalSize.height / gorunum.devicePixelRatio;
-    return (yukseklik * 0.4).clamp(0, 320).toDouble();
   }
 
   /// Tarif bitince kamera kuzeye döner ve boşluk kalkar.
@@ -181,7 +203,12 @@ class MapboxKamera {
     if (h == null || noktalar.isEmpty) return;
     final kamera = await h.cameraForCoordinatesPadding(
       [for (final p in noktalar) _nokta(p)],
-      mb.CameraOptions(pitch: 0, bearing: 0),
+      // Yol tarifinden kalmış kamera boşluğu hesaba karışmasın.
+      mb.CameraOptions(
+        pitch: 0,
+        bearing: 0,
+        padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
+      ),
       mb.MbxEdgeInsets(
         top: bosluk.top,
         left: bosluk.left,
@@ -295,13 +322,19 @@ class _MapboxZeminState extends State<MapboxZemin> {
     super.dispose();
   }
 
-  /// Logo solda, (i) sağda; ikisi de alt bandın hemen üstünde.
+  /// Logo solda, (i) sağda; ikisi de alt bandın hemen üstünde. Rota
+  /// ekranında sağda düğmeler durduğu için (i) logonun yanına geçer.
   void _susleriYerlestir(mb.MapboxMap h) {
+    unawaited(
+      h.compass.updateSettings(
+        mb.CompassSettings(marginTop: widget.pusulaPayi),
+      ),
+    );
     unawaited(
       h.logo.updateSettings(
         mb.LogoSettings(
           position: mb.OrnamentPosition.BOTTOM_LEFT,
-          marginLeft: 14,
+          marginLeft: 14 + widget.solPay,
           marginBottom: widget.logoPayi,
         ),
       ),
@@ -312,7 +345,10 @@ class _MapboxZeminState extends State<MapboxZemin> {
           // Göze batmasın diye soluk; Mapbox boyutunu değiştirmeye izin
           // vermiyor, yalnız rengi ve yeri ayarlanabiliyor.
           iconColor: etkinPalet.gunduz ? 0xB3092030 : 0x99FFFFFF,
-          position: mb.OrnamentPosition.BOTTOM_RIGHT,
+          position: widget.atifSolda
+              ? mb.OrnamentPosition.BOTTOM_LEFT
+              : mb.OrnamentPosition.BOTTOM_RIGHT,
+          marginLeft: widget.atifSolda ? 106 + widget.solPay : null,
           marginRight: 14,
           marginBottom: widget.logoPayi,
         ),
@@ -324,7 +360,11 @@ class _MapboxZeminState extends State<MapboxZemin> {
   void didUpdateWidget(MapboxZemin eski) {
     super.didUpdateWidget(eski);
     final h = _harita;
-    if (h != null && eski.logoPayi != widget.logoPayi) {
+    if (h != null &&
+        (eski.logoPayi != widget.logoPayi ||
+            eski.atifSolda != widget.atifSolda ||
+            eski.solPay != widget.solPay ||
+            eski.pusulaPayi != widget.pusulaPayi)) {
       _susleriYerlestir(h);
     }
     if (eski.gorunum != widget.gorunum) {
@@ -365,7 +405,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
     if (_gorunum.molaMi) unawaited(_stiliYukle(h));
     // Ölçek çubuğu ve pusula sade dursun; logo ve atıf Mapbox'ın şartı.
     unawaited(h.scaleBar.updateSettings(mb.ScaleBarSettings(enabled: false)));
-    unawaited(h.compass.updateSettings(mb.CompassSettings(marginTop: 150)));
     _susleriYerlestir(h);
     h.addInteraction(
       mb.TapInteraction(mb.FeaturesetDescriptor(layerId: _pinKatmani), (
@@ -651,6 +690,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
       },
     });
     const altin = '#F0B055';
+    // Seçilmeyen yollar gri: gözün ilk gördüğü çizgi seçili yol olsun.
+    const cizgiRengi = [
+      'case',
+      ['get', 'soluk'],
+      '#8E97B8',
+      altin,
+    ];
     await katman({
       'id': 'mola-rota-duz',
       'type': 'line',
@@ -663,8 +709,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
       ],
       'layout': {'line-cap': 'round', 'line-join': 'round'},
       'paint': {
-        'line-color': altin,
-        'line-width': 5,
+        'line-color': cizgiRengi,
+        'line-width': [
+          'case',
+          ['get', 'soluk'],
+          4,
+          5,
+        ],
         'line-emissive-strength': 1,
       },
     });
@@ -680,8 +731,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
       ],
       'layout': {'line-cap': 'round', 'line-join': 'round'},
       'paint': {
-        'line-color': altin,
-        'line-width': 6,
+        'line-color': cizgiRengi,
+        'line-width': [
+          'case',
+          ['get', 'soluk'],
+          4.5,
+          6,
+        ],
         'line-dasharray': [0, 1.8],
         'line-emissive-strength': 1,
       },

@@ -101,7 +101,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('rotama-basla')));
     await tester.pumpAndSettle();
     expect(find.text('Rotam · durak 1/3'), findsOneWidget);
-    expect(find.textContaining('Rota: Mutfak Sanatları'), findsOneWidget);
+    expect(find.textContaining('Mutfak Sanatları'), findsOneWidget);
 
     // Uzun yol: toplu taşıma; ilk durağa yaklaşınca tek bildirim.
     await tester.tap(find.byKey(const ValueKey('dis-toplu')));
@@ -132,7 +132,10 @@ void main() {
 
     await git(tester, m);
     expect(find.text('Rotam · durak 2/3'), findsOneWidget);
-    expect(find.textContaining('Rota: Bayazhan'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('rota-hedefi'))).data,
+      contains('Bayazhan'),
+    );
 
     await tester.tap(find.byKey(const ValueKey('sonraki-durak')));
     await tester.pumpAndSettle();

@@ -247,7 +247,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('panel-gotur')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('rota-karti')), findsOneWidget);
-    expect(find.text('Rota: Zincirli Bedesten'), findsOneWidget);
+    expect(find.widgetWithText(CamKutu, 'Zincirli Bedesten'), findsOneWidget);
     // Kale bildirimi kartın üstünden kalksın.
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 7));
@@ -485,11 +485,17 @@ void main() {
     expect(find.byKey(const ValueKey('adres-karti')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('yol-tarifi')));
     await tester.pumpAndSettle();
-    expect(find.text('Rota: İstiklal Caddesi'), findsOneWidget);
-    expect(find.text('2,6 km · yaklaşık 33 dk yürüme'), findsOneWidget);
+    expect(find.widgetWithText(CamKutu, 'İstiklal Caddesi'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('2,6 km · yaklaşık 33 dk yürüme')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('ulasim-bisiklet')));
     await tester.pumpAndSettle();
-    expect(find.text('2,7 km · yaklaşık 12 dk bisiklet'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('2,7 km · yaklaşık 12 dk bisiklet')),
+      findsOneWidget,
+    );
     expect(servis.istenenler, [UlasimTuru.yuruyus, UlasimTuru.bisiklet]);
     // Araba rotasını MOLA çizmez; ancak telefonun haritasına devredilir.
     expect(find.byKey(const ValueKey('ulasim-araba')), findsNothing);
