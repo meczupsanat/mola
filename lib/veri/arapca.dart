@@ -412,6 +412,32 @@ const Map<String, String> arapcaMetinler = {
   'Meyhane': 'حانة تقليدية',
   'Kahve kavurucu': 'محمصة قهوة',
   'Bozacı': 'محل بوزا',
+  'İçerideki karanlık koridorda çukurlar var; dikkatli yürü.':
+      'توجد حفر في الممر المظلم بالداخل؛ انتبه لخطواتك.',
+  'Askerî bölgenin içinde; ziyarete kapalı.':
+      'داخل منطقة عسكرية؛ مغلقة أمام الزوار.',
+  'OpenStreetMap\'te girişe kapalı diye kayıtlı; dışarıdan bakılabilir.':
+      'مسجّل على OpenStreetMap بأنه مغلق أمام الدخول؛ يمكن رؤيته من الخارج.',
+  'Adaya düzenli şehir hatları vapuru yok; gitmeden önce ulaşımı sor.':
+      'لا توجد عبّارة عامة منتظمة إلى الجزيرة؛ اسأل عن المواصلات قبل الذهاب.',
+  'Okul eğitime kapalı; ziyaret koşulları doğrulanmadı.':
+      'المدرسة متوقفة عن التعليم؛ ولم تتأكد شروط الزيارة.',
+  'Özel arazinin içinde; dışarıdan görülebilir.':
+      'يقع في أرض خاصة؛ يمكن رؤيته من الخارج.',
+  'Özel mülk ve harap; yalnız dışarıdan bak.':
+      'ملكية خاصة وخربة؛ انظر من الخارج فقط.',
+  'Kazı alanı; içeri girilip girilmediği doğrulanmadı.':
+      'موقع تنقيب؛ لم يتأكد السماح بدخول الزوار.',
+  'Pasaport kontrolünden sonra; yalnız dış hat yolcuları gezebilir.':
+      'بعد مراقبة الجوازات؛ لا يزوره إلا المسافرون دوليًا.',
+  'Tarihî lokanta': 'مطعم تاريخي',
+  'Köfteci': 'مطعم كفتة',
+  'Kuru fasulyeci': 'مطعم فاصولياء',
+  'Büryancı': 'مطعم بوريان',
+  'Şekerci': 'محل سكاكر',
+  'Rus lokantası': 'مطعم روسي',
+  'Börekçi': 'محل بوريك',
+  'Kahveci': 'محل قهوة',
   'Sosyal tesis': 'منشأة اجتماعية بلدية',
   'Çay bahçesi': 'حديقة شاي',
   'Başka': 'أخرى',
@@ -600,9 +626,9 @@ const Map<String, String> arapcaMetinler = {
   'Mersin': 'مرسين',
   'Kültür Yolu ve çevresi': 'طريق الثقافة وما حوله',
   'UNESCO Yaratıcı Şehirler Ağı\'nda 2015\'ten beri gastronomi şehri. Kale, hanlar ve bakırcılar çarşısı Kültür Yolu üzerinde yan yana.': 'مدينة فن الطهي في شبكة اليونسكو للمدن المبدعة منذ عام 2015. القلعة والخانات وسوق النحاسين متجاورة على طريق الثقافة.',
-  'Tarihi Yarımada ve Silivri-Moda hattı':
-      'شبه الجزيرة التاريخية وخط سيليفري–مودا',
-  'İstanbul\'un Tarihi Alanları 1985\'ten beri UNESCO Dünya Mirası Listesi\'nde. Silivri Kalesi\'nden Sinan\'ın köprülerine, Yedikule\'den Moda İskelesi\'ne bir kültür hattı.': 'المناطق التاريخية في إسطنبول مدرجة في قائمة التراث العالمي لليونسكو منذ عام 1985. خط ثقافي من قلعة سيليفري إلى جسور سنان، ومن يدي قله إلى رصيف مودا.',
+  'Silivri\'den Şile\'ye bütün şehir ve Adalar':
+      'المدينة كلها من سيليفري إلى شيله، والجزر',
+  'İstanbul\'un Tarihi Alanları 1985\'ten beri UNESCO Dünya Mirası Listesi\'nde. Silivri Kalesi\'nden Yedikule\'ye, Moda İskelesi\'nden Adalar\'a ve Şile Feneri\'ne uzanan bir kültür haritası.': 'المناطق التاريخية في إسطنبول مدرجة في قائمة التراث العالمي لليونسكو منذ عام 1985. خريطة ثقافية تمتد من قلعة سيليفري إلى يدي قله، ومن رصيف مودا إلى جزر الأميرات ومنارة شيله.',
   'Şehir merkezi': 'وسط المدينة',
   'Şehrin ortasında dokuz bin yıllık Yumuktepe Höyüğü, sahile yakın müzeler ve Uray Caddesi\'nin 19. yüzyıl kiliseleri.': 'تل يوموك تبه البالغ عمره تسعة آلاف عام وسط المدينة، ومتاحف قرب الشاطئ، وكنائس شارع أوراي من القرن التاسع عشر.',
   'Keşif': 'استكشاف',
@@ -1340,6 +1366,194 @@ const Map<String, String> arapcaOzetler = {
       'مسجد السلطانة الوالدة في أمينونو، بدأ بناؤه عام 1597.',
   'A aqueduct dating from 1564. Architect: Mimar Sinan.':
       'قناة مياه يعود إلى عام 1564. المعماري: Mimar Sinan.',
+  'A restaurant dating from 1901, known for its turquoise-tiled rooms above the Spice Bazaar.':
+      'مطعم يعود إلى عام 1901، معروف بقاعاته المكسوّة بالقاشاني الفيروزي فوق السوق المصرية.',
+  'A restaurant in Üsküdar run by the same family since 1933, known for its slow-cooked dishes.':
+      'مطعم في أسكودار تديره العائلة نفسها منذ عام 1933، معروف بأطباقه المطهوّة ببطء.',
+  'A restaurant in Kadıköy Market cooking Ottoman dishes since 1919.':
+      'مطعم في سوق قاضي كوي يطهو الأطباق العثمانية منذ عام 1919.',
+  'A restaurant opened in 1888 with the permission of Abdülhamid II, in Beyoğlu since 1958.':
+      'مطعم افتُتح عام 1888 بإذن من السلطان عبد الحميد الثاني، وهو في بيوغلو منذ عام 1958.',
+  'A shop on Divanyolu making köfte and bean salad since 1920.':
+      'محل في شارع الديوان يقدّم الكفتة وسلطة الفاصولياء منذ عام 1920.',
+  'A köfte shop opened in Sirkeci in 1893 by Mehmet Saltuk, who came from Plovdiv.':
+      'محل كفتة في سيركجي افتتحه عام 1893 محمد سالتوك القادم من فيليبه (بلوفديف).',
+  'A restaurant cooking white beans opposite the Süleymaniye Mosque since 1924.':
+      'مطعم يطهو الفاصولياء البيضاء مقابل جامع السليمانية منذ عام 1924.',
+  'A family restaurant in Kadınlar Pazarı serving Siirt-style büryan, with roots going back to 1892.':
+      'مطعم عائلي في سوق النساء يقدّم البوريان على طريقة سعرد، وتعود جذوره إلى عام 1892.',
+  'The Kadıköy shop, opened in 1945, of a family that has made sweets since 1807.':
+      'محل قاضي كوي، المفتوح عام 1945، لعائلة تصنع الحلوى منذ عام 1807.',
+  'A confectioner opened in 1777, still in its original place.':
+      'محل سكاكر افتُتح عام 1777 وما زال في مكانه الأول.',
+  'A shop making sweets in Beyoğlu\'s Fish Market since 1926.':
+      'محل يصنع السكاكر في سوق السمك في بيوغلو منذ عام 1926.',
+  'A small family shop in Bebek making marzipan since 1904.':
+      'محل عائلي صغير في بيبك يصنع عجينة اللوز منذ عام 1904.',
+  'The Kadıköy patisserie of Baylan, a name from 1923; opened in 1961 and known for its Coupe Grillée.':
+      'محل حلويات بايلان في قاضي كوي، الاسم الذي يعود إلى عام 1923؛ افتُتح عام 1961 ويشتهر بحلوى كوب غرييه.',
+  'A Beyoğlu patisserie known for its profiteroles since 1944.':
+      'محل حلويات في بيوغلو معروف بالبروفيترول منذ عام 1944.',
+  'A restaurant that began in Fatih in 1950 and has been in Nişantaşı since 2000.':
+      'مطعم بدأ في الفاتح عام 1950 وهو في نيشانتاشي منذ عام 2000.',
+  'A restaurant in Gümüşsuyu cooking Russian home dishes since 1943.':
+      'مطعم في غوموش صويو يطهو الأطباق الروسية المنزلية منذ عام 1943.',
+  'Russian cooking in the old hall of Rejans, founded by White Russians, in Olivya Passage.':
+      'مطبخ روسي في القاعة القديمة لمطعم ريجانس الذي أسسه الروس البيض، في ممر أوليفيا.',
+  'A baklava shop opened in Istanbul in 1949 by the Güllü family of Gaziantep.':
+      'محل بقلاوة افتتحته في إسطنبول عام 1949 عائلة غوللو من غازي عنتاب.',
+  'A shop making börek in Sarıyer since 1895.':
+      'محل يصنع البوريك في صارير منذ عام 1895.',
+  'Thick-foamed Turkish coffee since 1967 in a narrow passage off İstiklal Avenue.':
+      'قهوة تركية كثيفة الرغوة منذ عام 1967 في ممر ضيق متفرّع من شارع الاستقلال.',
+  'A meyhane opened in Balat by Captain Asteri in 1890.':
+      'حانة تقليدية افتتحها القبطان أستيري في بلاط عام 1890.',
+  'A confectioner in Küçükpazar run by the same family since 1865.':
+      'محل سكاكر في كوتشوك بازار تديره العائلة نفسها منذ عام 1865.',
+  'A coffeehouse by the Kanlıca pier, open since 1870 and known for its yoghurt with icing sugar.':
+      'مقهى بجوار رصيف كانليجا مفتوح منذ عام 1870، معروف باللبن المرشوش بالسكر الناعم.',
+  'An ancient settlement in the Roman province of Europa, on the road between Byzantion and Heraclea.':
+      'مستوطنة قديمة في مقاطعة أوروبا الرومانية، على الطريق بين بيزنطة وهيراقليا.',
+  'A six-column monument built in the sea off Süreyya Beach in 1946 and now on dry land.':
+      'نصب بستة أعمدة بُني في البحر قبالة شاطئ ثريا عام 1946 وأصبح اليوم على اليابسة.',
+  'A watchtower built around 1778 by Baron de Tott for Cezayirli Gazi Hasan Pasha.':
+      'برج مراقبة بناه البارون دو توت نحو عام 1778 للقبطان باشا جزايرلي غازي حسن.',
+  'A 14th-century Genoese castle, repaired in the reign of Mahmud II.':
+      'قلعة بناها الجنويون في القرن الرابع عشر ورُممت في عهد محمود الثاني.',
+  'A monument showing Mustafa Kemal Atatürk beside Salvador Allende, the overthrown president of Chile.':
+      'نصب يُظهر مصطفى كمال أتاتورك إلى جانب سلفادور أليندي، رئيس تشيلي المخلوع.',
+  'A castle on the hill where the Riva stream meets the Black Sea, guarding the river mouth and the coast.':
+      'قلعة على التل الذي يصب عنده نهر ريفا في البحر الأسود، تحرس مصب النهر والساحل.',
+  'The remains of a 6th-century summer and hunting palace of the Byzantine emperors.':
+      'بقايا قصر صيفي وقصر صيد للأباطرة البيزنطيين من القرن السادس.',
+  'The remains of an Ottoman bath house in Kartal.':
+      'بقايا حمّام عثماني في كارتال.',
+  'A show centre that has hosted concerts and plays since 1991.':
+      'مركز عروض يستضيف الحفلات والمسرحيات منذ عام 1991.',
+  'A listed village mosque built in 1925 for people who came with the population exchange.':
+      'مسجد قرية مسجّل بُني عام 1925 لمن قدموا مع التبادل السكاني.',
+  'A monastery thought to date from the 9th century, and the seminary that opened here in 1844.':
+      'دير يُعتقد أنه يعود إلى القرن التاسع، والمدرسة اللاهوتية التي افتُتحت فيه عام 1844.',
+  'A mosque commissioned in 1913 by Fatma Zehra Hanım, who bred silkworms.':
+      'مسجد أمرت ببنائه عام 1913 فاطمة زهراء هانم التي كانت تربي دود القز.',
+  'A mosque from the early 1800s on the Beykoz shore, also known as Beykoz Central Mosque.':
+      'مسجد من أوائل القرن التاسع عشر على ساحل بيكوز، يُعرف أيضًا بمسجد بيكوز المركزي.',
+  'A 1910s mosque that architect Kemaleddin built beside Bostancı station.':
+      'مسجد من العقد الثاني من القرن العشرين بناه المعمار كمال الدين بجوار محطة بوستانجي.',
+  'The 1914 church of Polonezköy, a village founded by Polish settlers.':
+      'كنيسة تعود إلى عام 1914 في بولونيز كوي، القرية التي أسسها مهاجرون بولنديون.',
+  'Pendik\'s first mosque; its construction began in 1908.':
+      'أول مسجد في بنديك؛ بدأ بناؤه عام 1908.',
+  'A mosque commissioned in 1902 by Süleyman Sırrı Efendi, a chief judge under Abdülhamid II.':
+      'مسجد أمر ببنائه عام 1902 سليمان سري أفندي، أحد قضاة العسكر في عهد عبد الحميد الثاني.',
+  'A synagogue built in 1953 for Jewish families who spent their summers on Heybeliada.':
+      'كنيس بُني عام 1953 للعائلات اليهودية التي كانت تقضي الصيف في هيبلي أضه.',
+  'A mosque that remains of the Rufai lodge founded in 1818 by Sheikh Muhammed Maarifî.':
+      'مسجد باقٍ من التكية الرفاعية التي أسسها الشيخ محمد معارفي عام 1818.',
+  'A cemevi founded in 1993, its architecture drawn from Seljuk buildings and Anatolian dervish lodges.':
+      'بيت جمع تأسس عام 1993، تستلهم عمارته الأبنية السلجوقية وتكايا الأناضول.',
+  'A pine-covered headland with an old mill at the northern tip of Heybeliada.':
+      'رأس تغطيه أشجار الصنوبر وفيه طاحونة قديمة في الطرف الشمالي من هيبلي أضه.',
+  'A broad meadow ringed with plane trees, a picnic ground since Ottoman times.':
+      'مرج واسع تحيط به أشجار الدلب، وهو متنزه منذ العهد العثماني.',
+  'A large grove above the centre of Beykoz, looking over the Bosphorus.':
+      'غابة واسعة فوق مركز بيكوز تطل على البوسفور.',
+  'Istanbul\'s first and largest nature park, named after the Polish village founded in 1842.':
+      'أول وأكبر محمية طبيعية في إسطنبول، سُميت على اسم القرية البولندية التي تأسست عام 1842.',
+  'The ruin of a Byzantine castle in the village of Binkılıç, Çatalca.':
+      'أطلال قلعة بيزنطية في قرية بينكيليتش في تشاتالجا.',
+  'A castle that British ambassador Henry Bulwer built on the island he bought in 1858.':
+      'قلعة بناها السفير البريطاني هنري بولوير على الجزيرة التي اشتراها عام 1858.',
+  'The remains of a bridge of the Byzantine water line from Thrace to Constantinople.':
+      'بقايا إحدى قناطر خط المياه البيزنطي الممتد من تراقيا إلى القسطنطينية.',
+  'The remains of the old Greek church of Gümüşdere village.':
+      'بقايا الكنيسة اليونانية القديمة في قرية غوموش دره.',
+  'The remains of an old bath house in the centre of Şile.':
+      'بقايا حمّام قديم في وسط شيله.',
+  'One of the bridges of the Byzantine water line from Thrace to Constantinople.':
+      'إحدى قناطر خط المياه البيزنطي الممتد من تراقيا إلى القسطنطينية.',
+  'The grandest bridge of the Byzantine water line that carried water from Thrace to Constantinople.':
+      'أفخم قناطر خط المياه البيزنطي الذي كان ينقل المياه من تراقيا إلى القسطنطينية.',
+  'The excavation site of an old church in Tuzla.':
+      'موقع تنقيب عن كنيسة قديمة في توزلا.',
+  'Bostancı station on the old suburban line running east from Haydarpaşa.':
+      'محطة بوستانجي على خط الضواحي القديم الممتد شرقًا من حيدر باشا.',
+  'A bridge in İmrahor, Arnavutköy, recorded as dating from the Roman period.':
+      'جسر في حي إمراهور بأرناؤوط كوي مسجّل على أنه من العصر الروماني.',
+  'A culture and art centre made from old fuel silos on the Bosphorus shore.':
+      'مركز ثقافي وفني أُنشئ في صوامع وقود قديمة على ساحل البوسفور.',
+  'An old stone tower in Uskumruköy, linked by name to the Roman poet Ovid.':
+      'برج حجري قديم في أوسكومروكوي يحمل اسم الشاعر الروماني أوفيد.',
+  'A water tower in Kilyos that regulated the pressure of the old water line.':
+      'برج مياه في كيليوس كان ينظم ضغط خط المياه القديم.',
+  'The remains of an old bath house in Uskumruköy.':
+      'بقايا حمّام قديم في أوسكومروكوي.',
+  'A monument to Russian prisoners of war who died on Heybeliada.':
+      'نصب تذكاري لأسرى الحرب الروس الذين ماتوا في هيبلي أضه.',
+  'The mansion, now a ruin, where Leon Trotsky lived in exile between 1929 and 1933.':
+      'القصر، وهو خرب اليوم، الذي عاش فيه ليون تروتسكي في المنفى بين عامي 1929 و1933.',
+  'A small lighthouse on the Ağva shore, facing the Black Sea.':
+      'منارة صغيرة على ساحل آغفا تطل على البحر الأسود.',
+  'An excavation on the Marmara shore with a 6th-century bath and a three-aisled church.':
+      'موقع تنقيب على ساحل مرمرة فيه حمّام من القرن السادس وكنيسة بثلاثة أروقة.',
+  'The old mill that gave Değirmenburnu, Mill Point, its name.':
+      'الطاحونة القديمة التي أعطت رأس الطاحونة (ديغيرمن بورنو) اسمه.',
+  'A museum in the hall where the Yassıada trials were held after the 1960 coup.':
+      'متحف في القاعة التي جرت فيها محاكمات ياسي أضه بعد انقلاب 1960.',
+  'Old underground cells on Yassıada, an island of exile in Byzantine times.':
+      'زنازين قديمة تحت الأرض في ياسي أضه، جزيرة المنفى في العصر البيزنطي.',
+  'A museum named after the painter and journalist Fikret Otyam.':
+      'متحف يحمل اسم الرسام والصحفي فكرت أوتيام.',
+  'The first pumping station, from 1883, that sent water from Lake Terkos to Istanbul; now a museum.':
+      'أول محطة ضخ، من عام 1883، كانت ترسل مياه بحيرة تركوس إلى إسطنبول؛ وهي اليوم متحف.',
+  'A museum in the international departures area of Istanbul Airport, showing works from Türkiye\'s museums.':
+      'متحف في منطقة المغادرة الدولية بمطار إسطنبول يعرض قطعًا من متاحف تركيا.',
+  'A museum in Çekmeköy displaying old and new toys.':
+      'متحف في تشيكمه كوي يعرض ألعابًا قديمة وحديثة.',
+  'Ataşehir Municipality\'s museum of games and play.':
+      'متحف بلدية آتاشهير المخصص لثقافة اللعب.',
+  'A museum for children set up by Ataşehir Municipality.':
+      'متحف للأطفال أنشأته بلدية آتاشهير.',
+  'A museum of digital art shows made with light and projection.':
+      'متحف لعروض الفن الرقمي بالضوء والإسقاط.',
+  'A Greek Orthodox church built in 1856, the seat of the Metropolis of the Princes\' Islands.':
+      'كنيسة أرثوذكسية يونانية بُنيت عام 1856، وهي مقر مطرانية جزر الأميرات.',
+  'An Armenian church opened in 1776 and rebuilt in 1857.':
+      'كنيسة أرمنية افتُتحت عام 1776 وأعيد بناؤها عام 1857.',
+  'A glass terrace reaching out over the Black Sea at Karaburun.':
+      'شرفة زجاجية تمتد فوق البحر الأسود في كارابورون.',
+  'A Roman altar on the legendary clashing rocks at Rumelifeneri.':
+      'مذبح روماني فوق الصخور المتصادمة الأسطورية في روملي فنري.',
+  'The ruin of an old church facing the Black Sea on the Evcik shore.':
+      'أطلال كنيسة قديمة تطل على البحر الأسود على ساحل إفجيك.',
+  'A mosque commissioned in 1588 by Canfeda Hatun, who served the mother of Murad III.':
+      'مسجد أمرت ببنائه عام 1588 جانفدا خاتون التي كانت في خدمة والدة مراد الثالث.',
+  'A mosque built on Büyükada in 1892.':
+      'مسجد بُني في بويوك أضه عام 1892.',
+  'An Ottoman-era mosque in İncirköy, Beykoz.':
+      'مسجد من العهد العثماني في إنجيركوي ببيكوز.',
+  'A working lighthouse that Sultan Abdülmecid had French engineers build in 1859.':
+      'منارة عاملة أمر السلطان عبد المجيد مهندسين فرنسيين ببنائها عام 1859.',
+  'A lighthouse first lit in 1856 that watches the Black Sea mouth of the Bosphorus with Rumeli Feneri.':
+      'منارة أُضيئت عام 1856 تحرس مع منارة روملي مدخل البوسفور من البحر الأسود.',
+  'Türkiye\'s tallest lighthouse, first lit in 1856, with the tomb of Sarı Saltuk inside.':
+      'أعلى منارة في تركيا، أُضيئت عام 1856 وفي داخلها ضريح صاري صالتوق.',
+  'A church on Büyükada\'s highest hill, climbed by tens of thousands on 23 April to make a wish.':
+      'كنيسة على أعلى تلال بويوك أضه يصعد إليها عشرات الآلاف في 23 نيسان لتمنّي أمنية.',
+  'A Greek Orthodox monastery among the pines on Büyükada\'s Hill of Jesus.':
+      'دير أرثوذكسي يوناني بين أشجار الصنوبر على تل عيسى في بويوك أضه.',
+  'A bath house that has stood in Kartal market since 1807.':
+      'حمّام قائم في سوق كارتال منذ عام 1807.',
+  'An old bath house near the shore in the centre of Beykoz.':
+      'حمّام قديم قرب الساحل في مركز بيكوز.',
+  'The tiled pier building that has welcomed visitors to Büyükada since 1915.':
+      'مبنى الرصيف المزيّن بالقاشاني الذي يستقبل زوار بويوك أضه منذ عام 1915.',
+  'A fifty-hectare botanical garden split into islands inside a motorway junction.':
+      'حديقة نباتية مساحتها خمسون هكتارًا موزعة على جزر داخل تقاطع طرق سريعة.',
+  'A waterfall near the wooded village of Hacıllı in Şile.':
+      'شلال قرب قرية حاجيلي المشجّرة في شيله.',
+  'A waterfall on the Kuzuludere stream in the northern forests of Çatalca.':
+      'شلال على جدول قوزولودره في غابات تشاتالجا الشمالية.',
   'A boza shop run by the fourth generation since 1876.':
       'محل بوظة يديره الجيل الرابع منذ عام 1876.',
   'An Ottoman village fountain with a basin, from 1895.':

@@ -4,13 +4,17 @@
 // (16 Aralık 2026).
 
 import '../model/mekan.dart';
+import 'mekanlar/istanbul_koklu_en.dart';
+import 'mekanlar/osm_dogu_en.dart';
 import 'mekanlar/osm_en.dart';
 import 'mekanlar/yemek_en.dart';
 
 const Map<String, MekanCevirisi> mekanCevirileri = {
   ..._elleCevirileri,
   ...osmCevirileri,
+  ...osmDoguCevirileri,
   ...yemekCevirileri,
+  ...kokluCevirileri,
 };
 
 const Map<String, MekanCevirisi> _elleCevirileri = {

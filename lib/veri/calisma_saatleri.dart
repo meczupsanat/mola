@@ -21,6 +21,8 @@ const _googleHaritalar = 'Google Haritalar';
 
 const _tarih23 = '23 Aralık 2026';
 
+const _tarih31 = '31 Aralık 2026';
+
 final Map<String, CalismaSaatleri> calismaSaatleri = {
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
   // turkishmuseums.com: yaz (1 mayıs-1 ekim) 08.30-19.00, gişe 18.30;
@@ -1382,5 +1384,186 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     yaz: herGun([Aralik.saat('11:00', '21:30')]),
     kaynak: _googleHaritalar,
     dogrulandi: '30 Aralık 2026',
+  ),
+  // İstanbul'un köklü yeme içme yerleri (31 Aralık 2026). Kaynakları
+  // çelişen ya da saati bulunamayanlara saat yazılmadı.
+  'pandeli': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:30', '19:00')], kapaliGunler: {7}),
+    kaynak: 'Michelin Rehberi (guide.michelin.com)',
+    dogrulandi: _tarih31,
+  ),
+  'kanaat-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '22:30')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'yanyali-fehmi-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '21:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'sultanahmet-koftecisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:30', '22:30')]),
+    kaynak: 'Habertürk, 21 Eylül 2025',
+    dogrulandi: _tarih31,
+  ),
+  'ali-baba-kuru-fasulye': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:00', '21:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'siirt-seref-buryan': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '22:30')], kapaliGunler: {1}),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'uc-yildiz-sekerleme': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '19:30')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'bebek-badem-ezmesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '21:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'baylan-kadikoy': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '20:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'inci-pastanesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'ayaspasa-rus-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:30', '23:30')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  '1924-istanbul': CalismaSaatleri(
+    kis: herGun([Aralik.saat('16:00', '23:30')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'mandabatmaz': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:30', '00:00')]),
+    kaynak: 'mesprestiges.com',
+    dogrulandi: _tarih31,
+  ),
+  'agora-meyhanesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('13:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'filibe-koftecisi': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('09:00', '21:00')],
+      2: [Aralik.saat('10:30', '21:00')],
+      3: [Aralik.saat('10:30', '21:00')],
+      4: [Aralik.saat('10:30', '21:00')],
+      5: [Aralik.saat('10:30', '22:00')],
+      6: [Aralik.saat('10:30', '22:00')],
+    },
+    kaynak: 'Habertürk, 21 Eylül 2025',
+    dogrulandi: _tarih31,
+  ),
+  'haci-bekir-bahcekapi': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('08:00', '20:00')],
+      2: [Aralik.saat('08:00', '20:00')],
+      3: [Aralik.saat('08:00', '20:00')],
+      4: [Aralik.saat('08:00', '20:00')],
+      5: [Aralik.saat('08:00', '20:00')],
+      6: [Aralik.saat('08:00', '20:00')],
+      7: [Aralik.saat('09:00', '20:00')],
+    },
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'altan-sekerleme': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('08:30', '19:00')],
+      2: [Aralik.saat('08:30', '19:00')],
+      3: [Aralik.saat('08:30', '19:00')],
+      4: [Aralik.saat('08:30', '19:00')],
+      5: [Aralik.saat('08:30', '19:00')],
+      6: [Aralik.saat('08:30', '19:00')],
+      7: [Aralik.saat('10:00', '18:00')],
+    },
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  // İstanbul'un doğusu, kuzeyi ve Adalar (31 Aralık 2026).
+  'osm-r14772149': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')]),
+    kaynak: 'visit.istanbul',
+    dogrulandi: _tarih31,
+  ),
+  'osm-n12312733427': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '18:00')], kapaliGunler: {1}),
+    kaynak: 'İBB Kütüphane ve Müzeler (ataturkkitapligi.ibb.gov.tr)',
+    dogrulandi: _tarih31,
+  ),
+  'osm-w746217504': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '16:00')], kapaliGunler: {7}),
+    kaynak: 'istanbul.com',
+    dogrulandi: _tarih31,
+  ),
+  'osm-n13849744569': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '19:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-n8071687535': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-n13421558723': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '22:00')], kapaliGunler: {2}),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-w957567564': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '22:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-w239828609': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '00:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-n12306783601': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '20:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-n12456058886': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('08:30', '17:00')],
+      3: [Aralik.saat('08:30', '17:00')],
+      4: [Aralik.saat('08:30', '17:00')],
+      5: [Aralik.saat('08:30', '17:00')],
+      6: [Aralik.saat('09:30', '18:00')],
+      7: [Aralik.saat('09:30', '18:00')],
+    },
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'osm-w1120989069': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('08:30', '17:00')],
+      2: [Aralik.saat('08:30', '17:00')],
+      3: [Aralik.saat('08:30', '17:00')],
+      4: [Aralik.saat('08:30', '17:00')],
+      5: [Aralik.saat('08:30', '17:00')],
+      6: [Aralik.saat('09:30', '18:00')],
+      7: [Aralik.saat('09:30', '18:00')],
+    },
+    kaynak: _osm,
+    dogrulandi: _tarih31,
   ),
 };

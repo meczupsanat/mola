@@ -1,3 +1,4 @@
+import 'mekanlar/osm_dogu_vikiveri.dart';
 import 'mekanlar/osm_vikiveri.dart';
 
 /// Tarihî ve kültürel yerlerin Vikiveri (Wikidata) kimlikleri.
@@ -6,7 +7,11 @@ import 'mekanlar/osm_vikiveri.dart';
 /// birlikte uygulama açıkken alınır. Vikiveri kaydının koordinatı yerin
 /// haritadaki konumundan uzaksa fotoğraf gösterilmez; böylece yanlış eşleşen
 /// bir kayıt yanlış fotoğraf göstermez. İşletmeler bu listeye girmez.
-const Map<String, String> mekanVikiveri = {..._elleKimlikler, ...osmVikiveri};
+const Map<String, String> mekanVikiveri = {
+  ..._elleKimlikler,
+  ...osmVikiveri,
+  ...osmDoguVikiveri,
+};
 
 const Map<String, String> _elleKimlikler = {
   'ayasofya': 'Q12506',

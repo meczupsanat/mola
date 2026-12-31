@@ -15,7 +15,8 @@ from cek import indir  # noqa: E402
 
 # (güney, batı, kuzey, doğu)
 ALANLAR = {
-    "istanbul": (40.95, 28.05, 41.20, 29.08),
+    # Bütün il (31 Aralık 2026).
+    "istanbul": (40.78, 27.93, 41.62, 29.98),
     "gaziantep": (36.98, 37.28, 37.15, 37.49),
     "mersin": (36.73, 34.50, 36.86, 34.74),
 }
@@ -31,11 +32,14 @@ def parcalar(g, b, k, d, n=4):
 def main():
     hedef = os.path.join(os.path.dirname(__file__), "aydinlatma")
     os.makedirs(hedef, exist_ok=True)
+    istenen = sys.argv[1:] or list(ALANLAR)
     for bolge, (g, b, k, d) in ALANLAR.items():
+        if bolge not in istenen:
+            continue
         dlo = DLA / math.cos(math.radians((g + k) / 2))
         kolon = int((d - b) / dlo) + 1
         acik, kapali = set(), set()
-        n = 6 if bolge == "istanbul" else 1
+        n = 14 if bolge == "istanbul" else 1
         for pg, pb, pk, pd in parcalar(g, b, k, d, n):
             q = (
                 "[out:json][timeout:300];"

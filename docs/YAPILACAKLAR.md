@@ -647,4 +647,6 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 
 ### Müslüm'ün telefon denemesi (31 Aralık 2026)
 - ✓ Aylık şehrin şarkısı, kâşif adı, kazanınca ne olacağı, Akış'taki +, yeme ve havalimanı simgeleri, kümeye dokununca kayma, tek küre, haritada kasma. Ayrıntı: `INCELEME_30_ARALIK.md`, 14. madde.
-- ○ İstanbul'un doğusu OpenStreetMap'ten; İstanbul'un köklü lokantaları.
+- ✓ İstanbul'un doğusu, kuzeyi ve Adalar (147 yer, 28 belediye tesisi) ile 23 köklü lokanta, şekerci, pastane ve kahve. Ayrıntı: `INCELEME_30_ARALIK.md`, 15. madde.
+- ○ Yeni yerlerin uzun hikâyeleri, saatleri ve ücretleri (veri görevi, yalnız İstanbul). Saati bulunamayanlar: Hacı Abdullah, Cafer Erol, Hünkar, Karaköy Güllüoğlu, Sarıyer Börekçisi, Kanlıca İsmail Ağa.
+- ○ Küçükyalı Arkeopark: kesin konumu bulununca eklenecek.

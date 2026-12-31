@@ -25,21 +25,20 @@ const PilotBolge gaziantep = PilotBolge(
   sinirPayiMetre: 0,
 );
 
-/// İstanbul: Tarihi Yarımada'da yoğun; Silivri'den Moda'ya uzanan hatta
-/// yalnız öne çıkan tarihî ve kültürel yerler var.
+/// İstanbul: bütün il ve Adalar; yerler Tarihi Yarımada'da yoğun.
 const PilotBolge istanbul = PilotBolge(
   id: 'istanbul',
   ad: 'İstanbul',
-  aciklama: 'Tarihi Yarımada ve Silivri-Moda hattı',
-  aciklamaEn: 'Historic Peninsula and the Silivri-Moda line',
+  aciklama: 'Silivri\'den Şile\'ye bütün şehir ve Adalar',
+  aciklamaEn: 'The whole city from Silivri to Şile, and the islands',
   tanitim:
       'İstanbul\'un Tarihi Alanları 1985\'ten beri UNESCO Dünya Mirası '
-      'Listesi\'nde. Silivri Kalesi\'nden Sinan\'ın köprülerine, Yedikule\'den '
-      'Moda İskelesi\'ne bir kültür hattı.',
+      'Listesi\'nde. Silivri Kalesi\'nden Yedikule\'ye, Moda İskelesi\'nden '
+      'Adalar\'a ve Şile Feneri\'ne uzanan bir kültür haritası.',
   tanitimEn:
       'The Historic Areas of Istanbul have been a UNESCO World Heritage site '
-      'since 1985. A culture line runs from Silivri Castle past Sinan\'s '
-      'bridges and Yedikule to Moda Pier.',
+      'since 1985. The culture map runs from Silivri Castle to Yedikule, and '
+      'from Moda Pier to the Princes\' Islands and Şile Lighthouse.',
   merkez: LatLng(41.0082, 28.9784),
   // Çember yalnız kaba elemedir; şehri il sınırı belirler.
   kapsamMetre: 110000,

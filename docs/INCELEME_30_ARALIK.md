@@ -291,9 +291,46 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
 - **"Tümü"nde kasma:** Kümeleme her çizimde bütün yerleri birbiriyle karşılaştırıyordu
   (113 ms); ızgarayla 2 ms, sonuç aynı. Sokak yakınlığında yalnız çevredeki pinler çizilir
   (`pinYaricapi`), 3B haritada fotoğraflı pin en çok 60. Gerçek telefonda ölçülmedi.
-- **İstanbul:** Harita artık bütün şehri göstererek açılır. Doğusu gerçekten boş: 18
-  Aralık'taki OpenStreetMap çekimi 29,08 boylamında bitiyordu. Açık kalan işlerde.
+- **İstanbul:** Harita artık bütün şehri göstererek açılır. Doğusu gerçekten boştu: 18
+  Aralık'taki OpenStreetMap çekimi 29,08 boylamında bitiyordu. 15. maddede dolduruldu.
 - **Eski uygulama** yeni sunucuyla çalışmaya devam eder; hiçbir işlevin imzası değişmedi.
+
+### 15. İstanbul'un geri kalanı ve köklü lezzetler (31 Aralık)
+
+- **Köklü yeme içme:** 23 yer eklendi (`lib/veri/mekanlar/istanbul_koklu.dart`, İngilizcesi
+  `istanbul_koklu_en.dart`): lokanta, köfteci, büryancı, şekerci, pastane, börekçi,
+  kahve ve meyhane. Hepsi en az 50 yıllık; 18'i kriterden 8 ve üstü, 5'i 7 aldı
+  (`elleOnayli`). Yanında türü, yemekleri ve alerjenleri, semti, Arapça özeti var.
+- **Zincirleşenler:** Hacı Bekir (Bahçekapı), Cafer Erol (Kadıköy), Baylan (Kadıköy),
+  Karaköy Güllüoğlu ve Sultanahmet Köftecisi'nin yalnız en eski dükkânı girdi; kural
+  gereği Müslüm'ün onayına sunulur. Yeni şube eklenmez.
+- **Alınmayanlar:** Şahin Lokantası (Beyoğlu) ve Köfteci Arnavut (Balat) kalıcı kapanmış.
+- **Saatler:** Kaynakları çelişen ya da bulunamayan yerlere saat yazılmadı (Hacı Abdullah,
+  Cafer Erol, Hünkar, Karaköy Güllüoğlu, Sarıyer Börekçisi, İsmail Ağa).
+- **Alkol:** Agora, Ayaspaşa Rus Lokantası ve 1924 İstanbul `alkolluYerler` listesinde;
+  "Alkol servis edilen yerleri önerme" seçiliyken önerilmez.
+- **İstanbul'un geri kalanı:** 18 Aralık çekiminin kutusu (40,95-41,20 enlem, 28,05-29,08
+  boylam) dışında kalan her yer: Adalar, Maltepe, Kartal, Pendik, Tuzla, Ataşehir, Ümraniye,
+  Sancaktepe, Çekmeköy, Beykoz, Şile, Sarıyer'in kuzeyi, Arnavutköy, Çatalca. 147 gezi
+  yeri ve 28 belediye tesisi (`lib/veri/mekanlar/osm_dogu.dart`, artık elle tutulur).
+- **Eleme:** `tool/osm/isle.py` ölçüleri, sonra tek tek bakış. Aynı parkın parçaları tek yere
+  indi (Nezahat Gökyiğit'in adacıkları, Tuzla Yaşam Vadisi), site bahçesi ve fidanlık çıktı,
+  tarihi doğrulanan camiler ve kiliseler girdi, geçmişi bilinmeyen yeni camiler girmedi. Su kemerleri, deniz fenerleri, Aya Yorgi,
+  Troçki'nin evi, Riva ve Kilyos kaleleri gibi 60 kadar yerin kendi metni var.
+- **isle.py'de iki hata düzeldi:** Kayıtlı yerleri alanların sırasına bakarak okuyordu, elle
+  yazılan dosyalardaki yerleri atlayabiliyordu. İl sınırı kaba olduğu için kıyı köyleri
+  (Garipçe, Kilyos, Rumelifeneri) dışarıda kalıyordu; artık uygulamadaki 2 km pay var.
+- **Kapalı olanlar:** Kilyos Kalesi askerî bölgede, Damatrys Sarayı girişe kapalı;
+  ikisi de nedeniyle haritada. Yassıada'ya düzenli vapur olmadığı notta yazıyor.
+- **Eşleri:** 172 tuvalet, otogar ve durak, 498 bank ve bütün ilin sokak aydınlatması da
+  eklendi (`hizmet_noktalari.dart`, `assets/aydinlatma/istanbul.json`, 66 KB'tan 155 KB'a).
+- **Bulunamayan:** Küçükyalı Arkeopark'ın kesin konumu; bulununca eklenecek. Uzun hikâyeler
+  (`hikayeler/`) henüz yok; veri görevi tamamlayacak.
+- **Geçici dal:** `osm-istanbul-dogu` yalnız veri çekmek içindi, işi bitti; silinebilir.
+- **Çevrimdışı harita:** İstanbul 1.129 yerle 574 karo (sınır 700), ayrıntı seviyesi
+  değişmedi.
+- **Test:** `test/veri/istanbul_dogu_test.dart`; 360 dp, üç dil ve büyük yazı resimleri
+  `tool/ekran_resimleri/yeni_yerler_test.dart`.
 
 ## Müslüm'ün kararları (30 Aralık)
 
@@ -340,12 +377,7 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
   açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
 - ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
 - ✓ **Geri oku:** Yapıldı, yukarıda 10. madde.
-- ○ **İstanbul'un doğusu:** Maltepe, Kartal, Pendik, Tuzla, Ataşehir, Ümraniye, Şile ve
-  çevresi aynı ölçülerle (7 puan ve üstü) OpenStreetMap'ten çekilecek (`tool/osm/cek.py`
-  kutusu genişler). Müslüm, 31 Aralık: "Yarın ... osm den veri çekme işine geçeriz."
-- ○ **İstanbul'un köklü lokantaları:** 65 yeme içme yerinin 55'i belediye tesisi.
-  Kriterden geçen eski lokanta, pastane ve şekerciler eklenecek (Müslüm: "İstanbul gibi
-  bir yer için bu kabul edilemez").
+- ✓ **İstanbul'un doğusu** ve **köklü lokantaları:** Yapıldı, yukarıda 15. madde.
 - ○ **Kaç kişinin sevdiği:** Yerin sayfasında görünsün (Müslüm, 16 Aralık); henüz yapılmadı.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.

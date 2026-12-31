@@ -3,6 +3,7 @@
 /// OpenStreetMap'te yerin girişi için kayıtlı tekerlekli sandalye bilgisi:
 /// 'yes' uygun, 'limited' kısmen, 'no' uygun değil.
 const Map<String, String> osmTekerlekli = {
+  'osm-n8071687535': 'yes',
   'ayasofya': 'yes',
   'cemberlitas': 'yes',
   'edirnekapi-mihrimah-sultan-camii': 'no',

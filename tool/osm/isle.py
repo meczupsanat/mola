@@ -6,8 +6,41 @@ import json, math, re, sys, glob, os, unicodedata
 HAM, MOLA, CIKTI = sys.argv[1], sys.argv[2], sys.argv[3]
 YIL = 2026
 
+# İl sınırı (lib/veri/sehir_sinirlari.dart); komşu ilin yeri girmez.
+def halkalar(ad):
+    t = open(os.path.join(MOLA, "lib/veri/sehir_sinirlari.dart"), encoding="utf-8").read()
+    g = t[t.index(f"const {ad} ="):]
+    g = g[:g.index("\n];")]
+    return [[(float(a), float(b)) for a, b in re.findall(r"LatLng\(([\d.]+), ([\d.]+)\)", h)]
+            for h in g.split("\n  [")[1:]]
+
+def icinde(hs, la, lo):
+    for h in hs:
+        ic = False
+        for (a, b), (c, d) in zip(h, h[1:] + h[:1]):
+            if (b > lo) != (d > lo) and la < (c - a) * (lo - b) / (d - b) + a:
+                ic = not ic
+        if ic:
+            return True
+    # Sınır çizgisi kabadır; kıyı köyleri (Garipçe, Kilyos, Rumelifeneri)
+    # dışarıda kalmasın diye uygulamadaki pay (PilotBolge.sinirPayiMetre) verilir.
+    kx, ky = 111320 * math.cos(math.radians(la)), 110574
+    for h in hs:
+        for (a, b), (c, d) in zip(h, h[1:] + h[:1]):
+            x1, y1 = (b - lo) * kx, (a - la) * ky
+            dx, dy = (d - b) * kx, (c - a) * ky
+            uz = dx * dx + dy * dy
+            t = 0 if uz == 0 else max(0, min(1, -(x1 * dx + y1 * dy) / uz))
+            if math.hypot(x1 + t * dx, y1 + t * dy) <= 2000:
+                return True
+    return False
+
+ISTANBUL = halkalar("istanbulSiniri")
+# 18 Aralık çekiminin kutusu: içindekiler o gün elendi, yeniden gelmez.
+ESKI_KUTU = (40.95, 28.05, 41.20, 29.08)
+
 BOLGE = {
-    "istanbul": (41.0082, 28.9784, 66000),
+    "istanbul": (41.0082, 28.9784, 110000),
     "gaziantep": (37.0664024, 37.383503, 30000),
     "mersin": (36.7955, 34.62, 15000),
 }
@@ -31,12 +64,16 @@ def sade(s):
 # Mevcut yerler
 mevcut = []
 for f in glob.glob(os.path.join(MOLA, "lib/veri/mekanlar/*.dart")) + [os.path.join(MOLA, "lib/veri/ornek_mekanlar.dart")]:
-    if os.path.basename(f).startswith("osm"):
-        continue  # kendi ürettiğimiz dosya
+    if os.path.basename(f).startswith("osm_dogu"):
+        continue  # bu betikle üretilen dosya
     t = open(f, encoding="utf-8").read()
-    for m in re.finditer(r"id: '([^']+)',\n    ad: '((?:[^'\\]|\\.)*)',\n    tur: MekanTuru\.(\w+),\n    konum: (?:LatLng\(([\d.]+), ([\d.]+)\)|(\w+))", t):
-        if m.group(4):
-            mevcut.append((m.group(1), m.group(2), float(m.group(4)), float(m.group(5))))
+    # Alanların sırası dosyadan dosyaya değişir; her kayıt kendi içinde okunur.
+    for blok in re.split(r"\n  Mekan\(", t)[1:]:
+        i = re.search(r"\bid:\s*'([^']+)'", blok)
+        ad = re.search(r"\bad:\s*'((?:[^'\\]|\\.)*)'", blok)
+        k = re.search(r"\bkonum:\s*(?:const )?LatLng\(\s*([\d.]+),\s*([\d.]+)", blok)
+        if i and ad and k:
+            mevcut.append((i.group(1), ad.group(1).replace("\\'", "'"), float(k.group(1)), float(k.group(2))))
 
 def yil_bul(t):
     for k in ("start_date", "construction_date", "year_of_construction"):
@@ -209,6 +246,9 @@ for b, (la0, lo0, r0) in BOLGE.items():
         else: continue
         if mesafe(la0, lo0, la, lo) > r0:
             say["disarida"] += 1; continue
+        if b == "istanbul" and (not icinde(ISTANBUL, la, lo) or (
+                ESKI_KUTU[0] <= la <= ESKI_KUTU[2] and ESKI_KUTU[1] <= lo <= ESKI_KUTU[3])):
+            say["disarida"] += 1; continue
         if f"{x['type'][0]}{x['id']}" in CIKARILAN:
             say["uymaz"] += 1; continue
         s = sinif(t)
@@ -249,7 +289,7 @@ for b, (la0, lo0, r0) in BOLGE.items():
             "ozet": oz, "en": en, "wikidata": t.get("wikidata"), "wikipedia": t.get("wikipedia"),
             "kapali": bool(re.search(r"disused|abandoned", " ".join(t.keys()))),
             "adres": ", ".join(v for v in [t.get("addr:street", "") + (" " + t["addr:housenumber"] if t.get("addr:housenumber") else ""), t.get("addr:district") or t.get("addr:suburb", ""), t.get("addr:city", "")] if v.strip()),
-            "_n": len(t),
+            "_n": len(t), "etiket": t,
         }
         gorulen.append(k)
         if s[2] == "yemek":

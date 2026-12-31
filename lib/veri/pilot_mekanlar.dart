@@ -3,9 +3,11 @@ import 'package:latlong2/latlong.dart';
 import '../model/mekan.dart';
 import 'mekanlar/gaziantep.dart';
 import 'mekanlar/istanbul_hatti.dart';
+import 'mekanlar/istanbul_koklu.dart';
 import 'mekanlar/mersin.dart';
 import 'mekanlar/mersin_il.dart';
 import 'mekanlar/osm.dart';
+import 'mekanlar/osm_dogu.dart';
 import 'mekanlar/tarihi_yarimada.dart';
 import 'mekanlar/yemek.dart';
 import 'ornek_mekanlar.dart';
@@ -31,8 +33,12 @@ final List<Mekan> pilotMekanlar = [
   ...istanbulHattiMekanlari,
   // OpenStreetMap'ten toplu çekilip ölçülerden geçenler (18 Aralık 2026).
   ...osmMekanlari,
+  // İstanbul'un doğusu, kuzeyi ve Adalar (31 Aralık 2026).
+  ...osmDoguMekanlari,
   // Belediye sosyal tesisleri (27 Aralık 2026).
   ...yemekMekanlari,
+  // Köklü lokanta, şekerci ve kahveler (31 Aralık 2026).
+  ...kokluLezzetler,
 ];
 
 /// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.

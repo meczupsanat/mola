@@ -44,11 +44,41 @@ const Map<String, (String, String)> yemekTurleri = {
     'Municipal gastronomy house',
   ),
   'memos-tantuni-mersin': ('Tantunici', 'Tantuni house'),
+  // İstanbul'un köklü yerleri (31 Aralık 2026).
+  'pandeli': ('Tarihî lokanta', 'Historic restaurant'),
+  'kanaat-lokantasi': ('Esnaf lokantası', 'Tradesmen\'s restaurant'),
+  'yanyali-fehmi-lokantasi': ('Tarihî lokanta', 'Historic restaurant'),
+  'haci-abdullah-lokantasi': ('Tarihî lokanta', 'Historic restaurant'),
+  'sultanahmet-koftecisi': ('Köfteci', 'Köfte house'),
+  'filibe-koftecisi': ('Köfteci', 'Köfte house'),
+  'ali-baba-kuru-fasulye': ('Kuru fasulyeci', 'White bean house'),
+  'siirt-seref-buryan': ('Büryancı', 'Büryan house'),
+  'cafer-erol-kadikoy': ('Şekerci', 'Confectioner'),
+  'haci-bekir-bahcekapi': ('Şekerci', 'Confectioner'),
+  'uc-yildiz-sekerleme': ('Şekerci', 'Confectioner'),
+  'bebek-badem-ezmesi': ('Şekerci', 'Confectioner'),
+  'baylan-kadikoy': ('Pastane', 'Patisserie'),
+  'inci-pastanesi': ('Pastane', 'Patisserie'),
+  'hunkar-nisantasi': ('Tarihî lokanta', 'Historic restaurant'),
+  'ayaspasa-rus-lokantasi': ('Rus lokantası', 'Russian restaurant'),
+  '1924-istanbul': ('Rus lokantası', 'Russian restaurant'),
+  'karakoy-gulluoglu': ('Baklavacı', 'Baklava shop'),
+  'sariyer-borekcisi': ('Börekçi', 'Börek shop'),
+  'mandabatmaz': ('Kahveci', 'Coffee house'),
+  'agora-meyhanesi': ('Meyhane', 'Meyhane'),
+  'altan-sekerleme': ('Şekerci', 'Confectioner'),
+  'kanlica-ismail-aga-kahvesi': ('Tarihî kahvehane', 'Historic coffeehouse'),
 };
 
 /// Alkol servisi işinin merkezinde olan yerler (meyhane, şarap evi).
 /// "Alkol servis edilen yerleri önerme" seçiliyken önerilmez.
-const alkolluYerler = {'osm-n5718234621', 'osm-n2433671856'};
+const alkolluYerler = {
+  'osm-n5718234621',
+  'osm-n2433671856',
+  'agora-meyhanesi',
+  'ayaspasa-rus-lokantasi',
+  '1924-istanbul',
+};
 
 /// Yerin pinde ve pencerede yazan türü. Yeme-içme yerlerinde yerin
 /// kendi türü, öbürlerinde genel tür adı.
