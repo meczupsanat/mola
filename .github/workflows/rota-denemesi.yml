@@ -1,0 +1,17 @@
+# Geçici: yol servislerinin denizden (vapurdan) geçip geçmediğini ölçer.
+name: Rota denemesi
+on:
+  push:
+    branches: [rota-denemesi]
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tool/rota/dene.py
+        env:
+          ORS_KEY: ${{ secrets.ORS_KEY }}
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
