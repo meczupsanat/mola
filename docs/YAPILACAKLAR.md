@@ -10,6 +10,31 @@ Son güncelleme: 31 Aralık 2026.
 ✓ Telefonda görüldü: rota iki kutunun arasında (Müslüm'ün ekran görüntüsü).
 ✓ "Yolda" sırası yalnız çizgiye 100 metreden yakın yerler (20. madde).
 
+## İleri sürüm: Sürüklen (Müslüm, 31 Aralık 2026)
+
+○ Şimdi yapılmayacak. Müslüm: "Süreklen özelliğini ise güzelce kurgulayalım ileri bir
+sürümde güncelleme olarak sunmak üzere hazır tutarız." Kodlamadan önce kurgusu bitecek
+ve ön izlemesi Müslüm'e gösterilecek. Esin: Guy Debord'un "dérive" fikri.
+
+Müslüm'ün kararları:
+- Ayrı bir özellik olur, adı "Sürüklen".
+- Gidilecek her yer sürpriz kalır, varınca açılır.
+- Başlarken kişi sayısı ve süre seçtirilir.
+- Oturunca gelen uyarı olduğu gibi kalır; ikinci haberdeki yön önerisi de
+  (`lib/servis/suruklen.dart`) durur. Yeni özellik onun yerine geçmez.
+
+Claude'un önerileri (kurgu bitince Müslüm'le netleşecek):
+- Menüden başlar; ekrana düğme konmaz.
+- Süre 30 dakika, 1 saat ya da 2 saat; kaç sürpriz çıkacağını belirler, sonunda
+  başlanan yere yakın bitirmeye çalışır.
+- Kişi yalnız, 2 ya da 3 ve üstü. Kalabalıkta oturulacak yerler, gece yalnızken aydınlık
+  yollar öne geçer. Kaç kişilik yer olduğu bilinmez, vaat edilmez.
+- Yolda yalnız yön, uzaklık ve dönüşler görünür; yerin adı ve pinler gizlidir.
+- Varınca yer açılır, hikâyesi ve puanı gelir; "Devam" denirse sıradaki sürpriz.
+- Her adım 200 metre ile 1 km arası, yalnız açık yerler, gece aydınlık yol; istenirse
+  atlanır ya da bitirilir.
+- Açık soru: Pinler gizliyken "Yolda" ve "Hemen yanında" satırları sürprizi bozmasın.
+
 ## Kalan işler, sıralı (24 Aralık kontrolü)
 
 Bütün listeler (19 Aralık listesi, 22 Aralık listesi, bu dosya, kanal notları)
