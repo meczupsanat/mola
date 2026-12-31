@@ -127,6 +127,8 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-n4889959434': MekanCevirisi(
     ozet: 'Museum.',
     hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni:
+        'It is shown as permanently closed on Google Maps (31 December 2026).',
   ),
   'osm-n4977947521': MekanCevirisi(
     ozet: 'Ruin.',
@@ -175,6 +177,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-n5209904925': MekanCevirisi(
     ozet: 'Museum.',
     hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'osm-n5244807623': MekanCevirisi(
     ozet: 'Museum.',
@@ -267,10 +270,13 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-n9217070484': MekanCevirisi(
     ozet: 'Museum.',
     hikaye: 'It is Turkey\'s first museum of the history of pharmacy. Prof. Turhan Baytop founded it in 1960 inside Istanbul University\'s Faculty of Pharmacy; much of the collection comes from his own archive and finds. It was registered as a private museum in 2017 and officially opened in 2018.',
+    kapaliNedeni:
+        'It is shown as permanently closed on Google Maps (31 December 2026).',
   ),
   'osm-n9217099231': MekanCevirisi(
     ozet: 'Museum.',
     hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'osm-n9366981517': MekanCevirisi(
     ozet: 'Viewpoint.',
@@ -1251,6 +1257,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-w401282988': MekanCevirisi(
     ozet: 'Museum.',
     hikaye: 'Museum. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'osm-w403116671': MekanCevirisi(
     ozet: 'Mansion.',
@@ -3269,6 +3276,7 @@ const Map<String, MekanCevirisi> osmCevirileri = {
   'osm-w1144928028': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',
     hikaye: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'osm-w1159054863': MekanCevirisi(
     ozet: 'Run by Beltur, the Istanbul municipality\'s café company; affordable and municipally inspected.',

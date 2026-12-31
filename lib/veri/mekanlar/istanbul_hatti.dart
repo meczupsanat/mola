@@ -827,7 +827,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Heybeliada\'da İsmet İnönü\'nün yazlık evi; eşyaları korunarak müzeye çevrildi.',
     hikaye: 'Heybeliada\'daki bu 19. yüzyıl köşkü bir zamanlar Rum Mavromatis ailesinin evi olarak biliniyordu. İsmet Paşa onu 1924\'te kiraladı, 1925\'ten itibaren ailesiyle yazları burada geçirdi ve 1934\'te satın aldı. Evin mobilyaları Atatürk\'ün hediyesiydi. İnönü 1937\'de başbakanlıktan ayrılınca adada yaşadı; cumhurbaşkanı olunca ev sessizleşti, 1950 seçimlerinden sonra yeniden canlandı. İnönü\'nün 1973\'teki ölümünden sonra aile evi asıl eşyalarıyla bir ev müzesine dönüştürdü.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -835,6 +834,8 @@ final List<Mekan> istanbulHattiMekanlari = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'garipce-kalesi',
@@ -933,7 +934,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Saray için 1890\'larda kurulan, hâlâ üretim yapan Türkiye\'nin en eski porselen fabrikası.',
     hikaye: 'Fabrika, II. Abdülhamid\'in emriyle 1892-1894\'te Yıldız Sarayı\'nın bahçesinde, sarayın çini ihtiyacını karşılamak ve gerileyen çini sanatını canlandırmak için Yıldız Çini Fabrika-i Hümâyûnu adıyla kuruldu. Teknolojisi Fransa\'nın Sèvres ve Limoges fabrikalarından geldi, ustalar ve kalıplar da Fransa\'dan getirildi. 1894 depreminde ağır hasar gördü ve İtalyan mimar Raimondo D\'Aronco onardı. Vazolardan çay takımlarına, aşure tepsilerinden kartvizit tabaklarına pek çok şey üretti. Abdülhamid tahttan inince durdu, 1911\'de yeniden açıldı; Kurtuluş Savaşı\'nda telgraf tellerini bağlamakta kullanılan kaolin fincanlar da burada yapıldı. Türkiye\'de bu alanda hâlâ üretim yapan en eski tesis; bugün Millî Saraylar\'a bağlı bir müze-fabrika ve ilk dönem ürünlerinin benzerlerini de üretiyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -941,6 +941,8 @@ final List<Mekan> istanbulHattiMekanlari = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'fenerbahce-muzesi',
@@ -951,7 +953,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Fenerbahçe Kulübü\'nün kupalarını ve tarihini anlatan spor müzesi.',
     hikaye: 'Kulübün kazandığı 480 kupa, madalya ve plaket burada sergileniyor. Koleksiyon, Fenerbahçe\'nin 5 Haziran 1910\'da İstanbul\'un Rum takımı Stragglers\'ı 3-1 yenerek kazandığı gümüş işlemeli kupayla başladı. 1913\'te kupa sayısı ona ulaşınca Altıyol\'daki lokale küçük bir vitrin alındı; 1914\'te Kuşdili\'ndeki ahşap lokalde ödüllere bir oda ayrıldı. 1932 yazında sayıları 150\'yi geçmişti, ama 5 Haziran\'ı 6 Haziran\'a bağlayan gece çıkan yangında kulüp binasıyla birlikte ilk 25 yılın ödüllerinin çoğu yandı. Bugün görülenlerin çoğu 1932\'den sonra kazanıldı. Bugünkü müze 19 Ekim 2005\'te açıldı; 2018\'den beri stadyum turu da yapılıyor. Kulübün ayrıca Ülker Spor ve Etkinlik Salonu\'nda Türkiye\'nin ilk basketbol müzesi var.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -1000,12 +1001,11 @@ final List<Mekan> istanbulHattiMekanlari = [
     id: 'nakipoglu-kamera-muzesi',
     ad: 'Hilmi Nakipoğlu Fotoğraf Makineleri Müzesi',
     tur: MekanTuru.muze,
-    konum: LatLng(40.99434, 28.878777),
-    adres: 'Osmaniye, Bakırköy',
+    konum: LatLng(40.977465, 28.877801),
+    adres: 'İskele Caddesi No: 25, Sakızağacı, Bakırköy',
     ozet: '1896\'dan bugüne 900 fotoğraf makinesinin sergilendiği özel müze.',
     hikaye: 'Hilmi Nakipoğlu\'nun 1997\'de kurduğu müzede 1896\'dan bugüne yaklaşık 900 fotoğraf makinesi, ekipman ve eski fotoğraf var: stüdyo makinelerinden çift objektifli makinelere, Leica\'lardan Polaroid\'lere.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -1023,7 +1023,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Türkiye\'nin göç temalı ilk müzesi; nüfus mübadelesini anlatıyor.',
     hikaye: 'Lozan Mübadilleri Vakfı\'nın girişimiyle 2010\'da kurulan müze, Türkiye\'nin göç temalı ilk müzesi. 1923 Türk-Yunan nüfus mübadelesiyle yurtlarından ayrılan mübadillerin eşyaları ve mübadeleye dair belgeler sergileniyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Vikipedi\'ye göre pazartesi dışında 10.00-17.00 arası açık; doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1041,7 +1040,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Roma, Bizans ve Osmanlı\'dan İstanbul\'un su ve hamam kültürüne dair 1.500 eser.',
     hikaye: 'Adell fabrikasının Âb-ı Hayat Koleksiyonu, 2021\'de müze izni alarak İstanbul Su Müzesi adını aldı. Yaklaşık bin metrekarelik alanda Roma, Bizans ve Osmanlı dönemlerinden İstanbul\'un su ve hamam kültürüne ait 1.500\'e yakın eser sergileniyor.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1078,7 +1076,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Adını Abdülmecid döneminin cam fabrikasından alan, 2021\'de açılan cam ve kristal müzesi.',
     hikaye: 'Müze adını Abdülmecid döneminde kurulan Beykoz Cam ve Billurat Fabrika-i Hümayunu\'ndan alıyor; bu fabrika Türk cam sanayisinin kilometre taşı sayılır. Bina 19. yüzyılda Abraham Paşa\'nın arazisinde ahır olarak yapılmıştı. Millî Saraylar\'ın restorasyonundan sonra 9 Nisan 2021\'de açıldı. Bahçesinde 117 tür ağaç var.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 2,
@@ -1113,7 +1110,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Polonezköy\'ün en eski evlerinden; Polonya köy evi mimarisini koruyan anı evi.',
     hikaye: 'Ev, Zofia Rizi\'nin babası Wincenty Ryży tarafından 1881-1883\'te yapıldı ve köyün en gösterişli evlerinden biriydi. Dönemin Polonya köy evi mimarisini özgün hâliyle koruyor. İçinde Polonezköy\'ün ve Rizi ailesinin fotoğrafları ve belgeleri sergileniyor; Türk ve Polonyalı devlet temsilcilerinin köy ziyaretlerinde de uğradığı bir yer.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1275,7 +1271,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'III. Mustafa döneminden kalan kışla; yıllarca kuru gıda çarşısıydı, 2023\'te kütüphane oldu.',
     hikaye: 'Rami Kışlası, öteki adıyla Asâkir-i Mansure-i Muhammediye Kışlası, III. Mustafa döneminde yapıldı ve Cumhuriyet döneminde de orduya hizmet etti. 1985\'te İstanbul Belediyesi\'ne geçti; yanına yapılan dükkânlara Eminönü\'ndeki hal taşındı ve uzun yıllar Rami Kuru Gıda Çarşısı olarak kullanıldı. Çarşı 2021\'de Başakşehir\'e taşınınca restore edilen kışla 2023\'te Rami Kütüphanesi olarak açıldı.',
     kaynak: 'Vikipedi; konum Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1913,7 +1908,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Sait Faik\'in ömrünün son yıllarını geçirdiği, 1959\'dan beri müze olan Burgazada köşkü.',
     hikaye: 'Köşk, Sait Faik\'in babası Mehmet Faik Bey 1939\'da ölünce annesi Makbule Hanım\'ın yaşadığı evdir. Yazar kışları Şişli\'de, yazları adada annesinin yanında kalırdı; hastalığı ortaya çıktıktan sonra son on yılının çoğunu burada geçirdi. Sait Faik 1954\'te Darüşşafaka Lisesi\'ndeki bir edebiyat matinesinden çok etkilenince annesine mal varlıklarını bu kuruma bağışlamayı önerdi. Makbule Hanım da vasiyetinde köşkü, müze yapılması şartıyla Darüşşafaka\'ya bıraktı. Müze 22 Ağustos 1959\'da açıldı; 1964\'ten beri Darüşşafaka Cemiyeti\'nin sorumluluğunda. Yazarın eşyaları, fotoğrafları, mektupları ve kartpostalları sergileniyor. Açılışı tartışma da yarattı: Orhan Seyfi Orhon işe Sait Faik\'le başlanmasını eleştirdi, Aziz Nesin ise bu müzenin bir öncü olduğunu yazdı.',
     kaynak: 'Vikipedi (wikipedia.org); konum Vikiveri (wikidata.org) · Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -1989,7 +1983,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Sunay Akın\'ın koleksiyonundan kedi figürleri, oyuncakları ve kitaplarıyla İstanbul\'un ilk hayvan temalı müzesi.',
     hikaye: 'Beşiktaş Belediyesi\'nin Sunay Akın öncülüğünde kurduğu müze 4 Ekim 2023\'te, Dünya Hayvan Hakları Günü\'nde açıldı; İstanbul\'un ilk hayvan temalı müzesi olarak biliniyor. Belediyenin Çırağan Hizmet Binası\'nda. Sunay Akın\'ın koleksiyonundaki kedi figürleri, oyuncaklar, kitaplar, çizgi romanlar ve objeler sergileniyor. "Kaleci" bölümü futbola, "Nuh\'un Gemisi" bölümü doğa korumaya dikkat çekiyor. Vikipedi\'ye göre pazartesi dışında her gün açık ve ücretsiz.',
     kaynak: 'Vikipedi (wikipedia.org); konum Vikiveri (wikidata.org) · Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -2007,7 +2000,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Pop-up kitap biçiminde bir binada eski oyuncaklar ve ilk basım masal kitapları.',
     hikaye: 'Kartal Belediyesi, şair ve yazar Sunay Akın\'ın küratörlüğünde kurdu ve 29 Kasım 2017\'de açıldı. Yakacık\'taki bir koruluğun içinde yıkılmak üzere olan iki katlı bir bina onarıldı; sahne tasarımcısı Ayhan Doğan binayı açılır bir pop-up kitap gibi tasarladı. Bahçede ve içeride Külkedisi\'nden Keloğlan\'a masal kahramanlarının heykelleri var, girişteki bekçi kulübesi Pinokyo\'nun evine benziyor. Girişte "masal okumanın tarihi" bölümü ve bebek evleri, içeride Bremen Mızıkacıları\'ndan Küçük Prens\'e oyuncaklar, illüstrasyonlar ve ilk basım kitaplar sergileniyor. Koleksiyonda 1916\'da Kilisli Muallim Rıfat\'ın Osmanlıca yayımladığı Kitab-ı Dede Korkut ve bilinen en eski Pinokyo oyuncağı da var.',
     kaynak: 'Vikipedi (wikipedia.org); konum Vikiveri (wikidata.org) · Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -2025,7 +2017,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: '19. yüzyıldan bir konakta taş lambalardan Beykoz kandillerine aydınlatma ve ısıtma araçları.',
     hikaye: '1991\'de kurulan müze, Beykoz\'un Çengeldere Mahallesi\'nde, onarılmış 19. yüzyıl konağında. Aydınlatma ve ısıtma araçlarına ayrılmış; eserlerin neredeyse yüzde 90\'ı Anadolu\'da toplanmış. Taş lambalardan kil kandillere, Bizans ve Roma kandillerinden Selçuklu mangallarına, Osmanlı tütsülüklerinden Beykoz kandillerine, gaz lambaları, sobalar, ütüler, avizeler ve farklı çağlardan fenerler sergileniyor.',
     kaynak: 'Vikipedi (wikipedia.org); konum Vikiveri (wikidata.org) · Kahve Tabela · Türkiye Kültürel Miras Atlası',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -2033,6 +2024,8 @@ final List<Mekan> istanbulHattiMekanlari = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'okcular-tekkesi-muzesi',
@@ -2078,7 +2071,6 @@ final List<Mekan> istanbulHattiMekanlari = [
     ozet: 'Musluklardan mutfak eşyalarına mutfak kültürü ve gündelik hayat nesneleri müzesi.',
     hikaye: '2012\'de TURAŞ gaz üretim tesislerinin zemin katında özel koleksiyon müzesi olarak kuruldu. İlk koleksiyonu su musluklarıydı, sonra mutfak eşyalarına genişledi; bugün mutfak kültürüne ait nesneler ve toplumsal hayatı anlatan etnografik eserler sergileniyor. Temeli, 2006\'dan beri Ayasofya\'ya bağlı resmî koleksiyoncular olan Gökhan ve Göksel Turhan\'ın eserleriyle atıldı. 2023\'ten beri Kültür ve Turizm Bakanlığı\'na bağlı, Ayasofya Müzesi\'ne bağlı, halka açık resmî bir müze.',
     kaynak: 'Turhan Müzesi (turhanmuzesi.org); konum Vikiveri (wikidata.org) · Kahve Tabela',
-    not: 'Ziyaret saatleri doğrulanmadı.',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,

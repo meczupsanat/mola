@@ -25,12 +25,13 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'caferaga-medresesi': MekanCevirisi(
     ozet: 'A madrasa built by Mimar Sinan in 1559; a centre for traditional crafts since 1989.',
     hikaye: 'Mimar Sinan built it in 1559 for Cafer Ağa during the reign of Suleiman the Magnificent. In 1989 the Foundation for the Service of Turkish Culture turned it into a crafts centre. In the old madrasa rooms and garden, crafts such as calligraphy, ceramics and jewellery are taught, made and sold. Its courtyard also has a restaurant serving Turkish dishes.',
-    not: 'Opening hours are unverified. The source does not say whether visitors may watch the craftspeople.',
+    not: 'The source does not say whether visitors may watch the craftspeople.',
   ),
   'istanbul-el-sanatlari-carsisi': MekanCevirisi(
     ozet: 'A bazaar in the Cedid Mehmed Efendi Madrasa, with a different traditional art practised in each room.',
     hikaye: 'The Turkish Touring and Automobile Association restored the Cedid Mehmed Efendi Madrasa in Sultanahmet; since 1987 it has been open to visitors as the area\'s culture and art centre. A different art is practised in each room: calligraphy, illumination, paper marbling, tiles, paper filigree, fabric painting, Turkish art dolls and porcelain painting are among them.',
-    not: 'Opening hours are unverified. The source does not say whether visitors may watch the craftspeople.',
+    kapaliNedeni:
+        'It is shown as permanently closed on Google Maps (31 December 2026).',
   ),
   'gaziantep-kalesi': MekanCevirisi(
     ozet: 'A castle rising on the mound in the heart of the city, repaired and enlarged over the centuries.',
@@ -606,6 +607,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A cistern in Binbirdirek; its date and builder are not recorded; there is a light show.',
     hikaye: 'A Byzantine cistern in Binbirdirek. A light show is held inside today.',
     ucret: '1 TL for Turkish citizens on showing ID, every day from 10:00 to 18:00. (News report, September 2026)',
+    kapaliNedeni: 'It is shown as closed on Google Maps and Yandex; the reason is not given (31 December 2026).',
   ),
   'mersin-arkeoloji-muzesi': MekanCevirisi(
     ozet: 'Thousands of years of Mersin\'s finds, from Yumuktepe to Soli, under one roof.',
@@ -1076,7 +1078,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'inonu-evi-heybeliada': MekanCevirisi(
     ozet: 'İsmet İnönü\'s summer house on Heybeliada, turned into a museum with its furniture intact.',
     hikaye: 'This 19th-century mansion on Heybeliada was once known as the house of the Greek Mavromatis family. İsmet Pasha rented it in 1924, spent summers here with his family from 1925 and bought it in 1934. Its furniture was a gift from Atatürk. After leaving the premiership in 1937, İnönü lived on the island; the house went quiet during his presidency and came alive again after the 1950 elections. After his death in 1973 the family turned it into a house museum with its original furnishings.',
-    not: 'Visiting hours are unverified.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'garipce-kalesi': MekanCevirisi(
     ozet: 'An Ottoman fortress on the rocks at the Black Sea mouth of the Bosphorus, built under Mustafa III.',
@@ -1104,12 +1106,11 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'yildiz-porselen-fabrikasi': MekanCevirisi(
     ozet: 'Türkiye\'s oldest porcelain factory, founded for the palace in the 1890s and still producing.',
     hikaye: 'On the orders of Abdülhamid II, the factory was founded in 1892-1894 in the gardens of Yıldız Palace, to supply the palace with tiles and revive the declining art of tile-making. Its technology came from the French factories of Sèvres and Limoges, and craftsmen and moulds were brought from France. It was badly damaged in the 1894 earthquake and repaired by the Italian architect Raimondo D\'Aronco. It made everything from vases and tea sets to ashura trays and calling-card dishes. Production stopped when Abdülhamid was deposed and restarted in 1911; during the War of Independence it also made the kaolin insulator cups used to join telegraph wires. It is the oldest plant in Turkey still making porcelain; today it is a museum and factory run by the National Palaces and also makes copies of its early pieces.',
-    not: 'Visiting hours are unverified.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'fenerbahce-muzesi': MekanCevirisi(
     ozet: 'A sports museum of Fenerbahçe Club\'s trophies and history.',
     hikaye: 'The club\'s 480 cups, medals and plaques are on show here. The collection began with the silver-worked cup Fenerbahçe won on 5 June 1910 by beating the Istanbul Greek team Stragglers 3-1. When the trophies reached ten in 1913, a small display case was bought for the clubhouse at Altıyol; in 1914 a room was set aside for them in the wooden clubhouse at Kuşdili. By summer 1932 there were more than 150, but a fire on the night of 5 to 6 June destroyed the clubhouse and most of the first 25 years\' trophies. Most of what you see today was won after 1932. The present museum opened on 19 October 2005, and stadium tours have run since 2018. The club also has Turkey\'s first basketball museum, at the Ülker Sports and Event Hall.',
-    not: 'Visiting hours are unverified.',
   ),
   'florence-nightingale-muzesi': MekanCevirisi(
     ozet: 'A museum of Florence Nightingale, who nursed here in the Crimean War, in a tower of Selimiye Barracks.',
@@ -1124,18 +1125,15 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'nakipoglu-kamera-muzesi': MekanCevirisi(
     ozet: 'A private museum showing about 900 cameras from 1896 to today.',
     hikaye: 'Founded by Hilmi Nakipoğlu in 1997, the museum holds about 900 cameras, accessories and old photographs from 1896 to the present, from studio cameras to twin-lens models, Leicas and Polaroids.',
-    not: 'Visiting hours are unverified.',
   ),
   'catalca-mubadele-muzesi': MekanCevirisi(
     ozet:
         'Türkiye\'s first museum on migration, about the population exchange.',
     hikaye: 'Founded in 2010 on the initiative of the Lausanne Exchangees Foundation, it is Türkiye\'s first museum devoted to migration. It displays belongings of people uprooted by the 1923 Turkish-Greek population exchange and documents about the exchange.',
-    not: 'According to Wikipedia open 10:00-17:00 except Mondays; unverified.',
   ),
   'istanbul-su-muzesi': MekanCevirisi(
     ozet: 'About 1,500 objects on Istanbul\'s water and bath culture from Roman, Byzantine and Ottoman times.',
     hikaye: 'The Âb-ı Hayat Collection of the Adell factory received a museum licence in 2021 and became the Istanbul Water Museum. In about a thousand square metres it shows nearly 1,500 objects on Istanbul\'s water and bath culture from the Roman, Byzantine and Ottoman periods.',
-    not: 'Visiting hours are unverified.',
   ),
   'cendere-sanat-muzesi': MekanCevirisi(
     ozet: 'A pumping station built in 1902 to send the Hamidiye spring waters to the city, now a museum.',
@@ -1145,7 +1143,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'beykoz-cam-billur-muzesi': MekanCevirisi(
     ozet: 'A glass and crystal museum opened in 2021, named after a glassworks of Abdülmecid\'s reign.',
     hikaye: 'The museum takes its name from the imperial Beykoz glass and crystal factory founded under Sultan Abdülmecid, a milestone of the Turkish glass industry. The building was a stable built in the 19th century on Abraham Pasha\'s estate. Restored by the National Palaces, it opened on 9 April 2021. Its garden has 117 kinds of trees.',
-    not: 'Visiting hours are unverified.',
   ),
   'elgiz-muzesi': MekanCevirisi(
     ozet: 'A private contemporary art museum in Maslak founded by Can Elgiz.',
@@ -1154,7 +1151,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'zofia-rizi-ani-evi': MekanCevirisi(
     ozet: 'One of the oldest houses of Polonezköy, preserving Polish village architecture.',
     hikaye: 'The house was built in 1881-1883 by Wincenty Ryży, Zofia Rizi\'s father, and was one of the finest in the village. It keeps the Polish village architecture of the time in its original form. Inside are photographs and documents of Polonezköy and the Rizi family; Turkish and Polish officials visiting the village also stop here.',
-    not: 'Visiting hours are unverified.',
   ),
   'fildami-sarnici': MekanCevirisi(
     ozet: 'One of the four great open-air Byzantine cisterns, in Bakırköy.',
@@ -1199,7 +1195,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'rami-kislasi': MekanCevirisi(
     ozet: 'Barracks from the reign of Mustafa III; for years a dried-food market, a library since 2023.',
     hikaye: 'Rami Barracks, also called the barracks of the Asâkir-i Mansure-i Muhammediye, was built under Mustafa III and continued to serve the army in the Republican era. It passed to the Istanbul municipality in 1985; the wholesale market of Eminönü moved into shops built beside it, and for years it was the Rami dried-food market. After the market moved to Başakşehir in 2021, the restored barracks opened in 2023 as Rami Library.',
-    not: 'Visiting hours are unverified.',
   ),
   'ayrilik-cesmesi': MekanCevirisi(
     ozet: 'A square fountain where armies and caravans setting off east were seen off.',
@@ -1412,7 +1407,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'sait-faik-muzesi': MekanCevirisi(
     ozet: 'The Burgazada house where Sait Faik spent his last years, a museum since 1959.',
     hikaye: 'This is the house where Sait Faik\'s mother Makbule Hanım lived after his father Mehmet Faik Bey died in 1939. The writer spent winters in Şişli and summers here with his mother; after his illness began he spent most of his last ten years in this house. In 1954, deeply moved by a literary matinee at Darüşşafaka High School, Sait Faik suggested to his mother that they leave their property to the school. In her will Makbule Hanım left the house to Darüşşafaka on condition that it become a museum. It opened on 22 August 1959 and has been looked after by the Darüşşafaka Society since 1964. The writer\'s belongings, photographs, letters and postcards are on show. Its opening caused debate: Orhan Seyfi Orhon objected to starting with Sait Faik, while Aziz Nesin wrote that the museum was a pioneer.',
-    not: 'Visiting hours are unverified.',
   ),
   'huseyin-rahmi-gurpinar-muzesi': MekanCevirisi(
     ozet: 'The Heybeliada house where the writer Hüseyin Rahmi Gürpınar lived from 1912 to 1944.',
@@ -1434,17 +1428,15 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'besiktas-kedi-muzesi': MekanCevirisi(
     ozet: 'Istanbul\'s first animal-themed museum, with cat figures, toys and books from Sunay Akın\'s collection.',
     hikaye: 'Founded by Beşiktaş Municipality with the poet and collector Sunay Akın, the museum opened on 4 October 2023, World Animal Day; it is known as Istanbul\'s first animal-themed museum. It is in the municipality\'s Çırağan service building. Cat figures, toys, books, comics and objects from Sunay Akın\'s collection are on show. A "Goalkeeper" section links to football and a "Noah\'s Ark" section to nature conservation. According to Wikipedia it is open every day except Monday and entry is free.',
-    not: 'Visiting hours are unverified.',
   ),
   'kartal-masal-muzesi': MekanCevirisi(
     ozet: 'Old toys and first-edition fairy-tale books in a building shaped like a pop-up book.',
     hikaye: 'Kartal Municipality founded it with the poet and writer Sunay Akın as curator, and it opened on 29 November 2017. A crumbling two-storey building in a grove at Yakacık was restored, and the stage designer Ayhan Doğan shaped it like a pop-up book. Statues of fairy-tale characters from Cinderella to Keloğlan stand inside and in the garden, and the guard\'s hut at the entrance looks like Pinocchio\'s house. At the entrance a "history of reading fairy tales" section shows dolls\' houses; inside are toys, illustrations and first editions from The Town Musicians of Bremen to The Little Prince. The collection also includes the Book of Dede Korkut published in Ottoman Turkish by Kilisli Muallim Rıfat in 1916, and the oldest known Pinocchio toy.',
-    not: 'Visiting hours are unverified.',
   ),
   'caglar-boyu-aydinlatma-muzesi': MekanCevirisi(
     ozet: 'Lighting and heating objects from stone lamps to Beykoz glass lamps, in a 19th-century mansion.',
     hikaye: 'Founded in 1991, the museum is in a restored 19th-century mansion in Çengeldere, Beykoz. It is devoted to lighting and heating; almost 90 per cent of its pieces were collected in Anatolia. On show are stone lamps and clay oil lamps, Byzantine and Roman lamps, Seljuk braziers, Ottoman censers, Beykoz glass lamps, kerosene lamps, stoves, irons, chandeliers and lanterns from different eras.',
-    not: 'Visiting hours are unverified.',
+    kapaliNedeni: 'It is shown as temporarily closed on Google Maps; the reason is not given (31 December 2026).',
   ),
   'okcular-tekkesi-muzesi': MekanCevirisi(
     ozet: 'A museum of Ottoman archery with original bows, arrows, quivers and thumb rings.',
@@ -1457,7 +1449,6 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'turhan-muzesi': MekanCevirisi(
     ozet: 'A museum of kitchen culture and everyday objects, from water taps to cookware.',
     hikaye: 'It was founded in 2012 as a private collection museum on the ground floor of the TURAŞ gas production plant. Its first collection was water taps, later widened to kitchenware; today it shows objects of kitchen culture and ethnographic pieces about social life. It grew from the pieces of Gökhan and Göksel Turhan, official collectors attached to Hagia Sophia since 2006. Since 2023 it has been an official public museum under the Ministry of Culture and Tourism, attached to the Hagia Sophia Museum.',
-    not: 'Visiting hours are unverified.',
   ),
   'dondurmaci-halil': MekanCevirisi(
     ozet: 'A long-standing Mersin shop on Silifke Street making cezerye, kerebiç and ice cream since 1960.',

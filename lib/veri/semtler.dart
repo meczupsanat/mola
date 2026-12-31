@@ -409,7 +409,7 @@ const Map<String, (String?, String?)> yerSemtleri = {
   'mut-kalesi': ('Kale Mahallesi', 'Mut'),
   'mutfak-sanatlari-merkezi': ('Sarıgüllük Mahallesi', 'Şehitkamil'),
   'naib-hamami': ('Karagöz Mahallesi', 'Şahinbey'),
-  'nakipoglu-kamera-muzesi': ('Osmaniye Mahallesi', 'Bakırköy'),
+  'nakipoglu-kamera-muzesi': ('Sakızağacı Mahallesi', 'Bakırköy'),
   'namrun-kalesi': (null, 'Çamlıyayla'),
   'narlikuyu-mozaik-muzesi': ('Narlıkuyu Mahallesi', 'Silifke'),
   'nefise-hanim-cesmesi': ('Cerrahpaşa Mahallesi', 'Fatih'),

@@ -612,7 +612,6 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w1526122192': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n2401026441': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -622,12 +621,10 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-n4535633095': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n4550664590': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n5217181165': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -637,7 +634,6 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-n5288048362': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n6926861980': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -647,7 +643,8 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-n7575506342': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
+    kapaliNedeni:
+        'It is shown as permanently closed on Google Maps (31 December 2026).',
   ),
   'osm-n9483976741': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -657,7 +654,6 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-n10197481592': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n10918440508': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -672,7 +668,6 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-n12103960362': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n13421558723': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -687,17 +682,14 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w244121058': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w550794811': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w589328110': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w957567564': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -707,32 +699,26 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w957567566': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w976859112': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w1216656156': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n12750032727': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-n12067075329': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w1102509232': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
   'osm-w1446859267': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
@@ -742,7 +728,8 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w1515432062': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-    not: 'Details come from OpenStreetMap; check that it is still open before going.',
+    kapaliNedeni:
+        'It is shown as permanently closed on Google Maps (31 December 2026).',
   ),
   'osm-w1515517238': MekanCevirisi(
     ozet: 'A municipal social facility; affordable and municipally inspected.',

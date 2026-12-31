@@ -31,8 +31,10 @@ void main() {
     expect(_durum('cennet-cehennem-obruklari', kisAksam), Acik.kapali);
   });
 
-  test('iki resmî kaynağın çeliştiği yerde saat verilmez', () {
-    expect(calismaSaatleri['mersin-ataturk-evi'], isNull);
+  test('resmî kaynakların çeliştiği yerde Google kaydı esas alınır', () {
+    final s = calismaSaatleri['mersin-ataturk-evi']!;
+    expect(s.kaynak, 'Google Haritalar');
+    expect(s.kis.containsKey(DateTime.sunday), isFalse);
   });
 
   test('ücretli Mersin müzelerinde ücret yazıyor', () {

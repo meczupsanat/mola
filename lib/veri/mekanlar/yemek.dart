@@ -26,7 +26,6 @@ final List<Mekan> yemekMekanlari = [
     ),
     kamuTesisi: true,
     adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
   ),
   Mekan(
     id: 'osm-n6662592985',
@@ -45,7 +44,6 @@ final List<Mekan> yemekMekanlari = [
     ),
     kamuTesisi: true,
     adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
   ),
   Mekan(
     id: 'osm-n6781245102',
@@ -64,7 +62,6 @@ final List<Mekan> yemekMekanlari = [
     ),
     kamuTesisi: true,
     adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
   ),
   Mekan(
     id: 'osm-n11790117569',
@@ -83,7 +80,6 @@ final List<Mekan> yemekMekanlari = [
     ),
     kamuTesisi: true,
     adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
   ),
   Mekan(
     id: 'osm-n13040486382',
@@ -102,7 +98,6 @@ final List<Mekan> yemekMekanlari = [
     ),
     kamuTesisi: true,
     adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
   ),
   Mekan(
     id: 'osm-n14113954651',
@@ -140,7 +135,6 @@ final List<Mekan> yemekMekanlari = [
     ),
     kamuTesisi: true,
     adres: 'İstanbul',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
   ),
   Mekan(
     id: 'osm-w1304069618',

@@ -610,6 +610,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
       ozgunluk: 1,
     ),
     elleOnayli: true,
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da ve Yandex\'te kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'aya-irini',
@@ -759,7 +761,7 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ozet: 'Mimar Sinan\'ın 1559 medresesi; 1989\'dan beri geleneksel el sanatları merkezi.',
     hikaye: 'Kanuni Sultan Süleyman döneminde Cafer Ağa\'nın isteğiyle Mimar Sinan 1559\'da yaptı. 1989\'da Türk Kültürüne Hizmet Vakfı medreseyi bir el sanatları merkezine dönüştürdü. Eski medrese odalarında ve bahçesinde hat, çini ve takı gibi sanatlar öğretiliyor, yapılıyor ve satılıyor. Avlusunda Türk yemekleri sunan bir lokanta da var.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
-    not: 'Açılış saatleri doğrulanmadı. Ustaları izlemenin serbest olup olmadığı kaynakta yazmıyor.',
+    not: 'Ustaları izlemenin serbest olup olmadığı kaynakta yazmıyor.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -777,7 +779,6 @@ final List<Mekan> tarihiYarimadaMekanlari = [
     ozet: 'Cedid Mehmed Efendi Medresesi\'nde, her odasında başka bir geleneksel sanatın yapıldığı çarşı.',
     hikaye: 'Sultanahmet\'teki Cedid Mehmed Efendi Medresesi\'ni Türkiye Turing ve Otomobil Kurumu onardı; medrese 1987\'den beri bölgenin kültür ve sanat merkezi olarak ziyaretçilere açık. Her odada başka bir sanat yapılıyor: hat, tezhip, ebru, çini, kâğıt telkari, kumaş boyama, Türk sanat bebekleri ve porselen boyama bunlardan bazıları.',
     kaynak: 'Türkiye Turing ve Otomobil Kurumu (turing.tr); OpenStreetMap katkıcıları (openstreetmap.org)',
-    not: 'Açılış saatleri doğrulanmadı. Ustaları izlemenin serbest olup olmadığı kaynakta yazmıyor.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -785,5 +786,8 @@ final List<Mekan> tarihiYarimadaMekanlari = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (31 Aralık 2026).',
   ),
 ];

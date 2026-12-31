@@ -2551,7 +2551,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Karaburun, Arnavutköy',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2589,7 +2588,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Mevlana, Sancaktepe',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2608,7 +2606,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Orhantepe, Kartal',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2646,7 +2643,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Kordonboyu, Kartal',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2684,7 +2680,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Taşdelen, Çekmeköy',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2693,6 +2688,9 @@ final List<Mekan> osmDoguMekanlari = [
       hikayeGucu: 0,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n9483976741',
@@ -2722,7 +2720,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Batı, Pendik',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2779,7 +2776,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Merkez, Beykoz',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2836,7 +2832,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Yukarı Dudullu, Ümraniye',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2855,7 +2850,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Altıntepe, Maltepe',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2874,7 +2868,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Zümrütevler, Maltepe',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2912,7 +2905,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'İdealtepe, Maltepe',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2931,7 +2923,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Küçükyalı Merkez, Maltepe',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2950,7 +2941,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Postane, Tuzla',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2969,7 +2959,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Balibey, Şile',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -2988,7 +2977,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Atatürk, Ümraniye',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -3007,7 +2995,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Evliya Çelebi, Tuzla',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -3045,7 +3032,6 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Belediye sosyal tesisi; uygun fiyatlı ve belediye denetiminde. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Abdurrahmangazi, Sancaktepe',
-    not: 'Bilgileri OpenStreetMap\'ten; hâlâ açık olduğunu gitmeden önce doğrula.',
     kamuTesisi: true,
     puan: KulturPuani(
       derinlik: 0,
@@ -3054,6 +3040,9 @@ final List<Mekan> osmDoguMekanlari = [
       hikayeGucu: 0,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-w1515517238',

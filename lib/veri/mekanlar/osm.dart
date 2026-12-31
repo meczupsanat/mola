@@ -512,6 +512,9 @@ final List<Mekan> osmMekanlari = [
       ozgunluk: 1,
     ),
     adres: 'Balo Sokağı 42, Beyoğlu, İstanbul',
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n4977947521',
@@ -714,6 +717,8 @@ final List<Mekan> osmMekanlari = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n5244807623',
@@ -1087,6 +1092,9 @@ final List<Mekan> osmMekanlari = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni:
+        'Google Haritalar\'da kalıcı olarak kapalı görünüyor (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n9217099231',
@@ -1104,6 +1112,8 @@ final List<Mekan> osmMekanlari = [
       ozgunluk: 1,
     ),
     adres: 'Ordu Caddesi, Fatih, İstanbul',
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-n9366981517',
@@ -5129,6 +5139,8 @@ final List<Mekan> osmMekanlari = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-w403116671',
@@ -13359,6 +13371,8 @@ final List<Mekan> osmMekanlari = [
       ozgunluk: 1,
     ),
     kamuTesisi: true,
+    kapali: true,
+    kapaliNedeni: 'Google Haritalar\'da geçici olarak kapalı görünüyor; nedeni açıklanmamış (31 Aralık 2026).',
   ),
   Mekan(
     id: 'osm-w1159054863',

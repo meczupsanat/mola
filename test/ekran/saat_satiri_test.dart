@@ -58,8 +58,8 @@ void main() {
   });
 
   testWidgets('saati bilinmeyen yerde uydurma saat yok', (t) async {
-    await goster(t, bul('yerebatan-sarnici'), DateTime.utc(2026, 12, 17, 8));
-    expect(find.byKey(const ValueKey('saat-yerebatan-sarnici')), findsNothing);
+    await goster(t, bul('adalar-muzesi'), DateTime.utc(2026, 12, 17, 8));
+    expect(find.byKey(const ValueKey('saat-adalar-muzesi')), findsNothing);
     expect(find.text('Saati bilinmiyor'), findsOneWidget);
   });
 }

@@ -409,6 +409,25 @@ Müslüm: "tamam yapsana bu eksikleri de dostum".
 - ○ Heybeliada Ruhban Okulu'nun eylülde açılıp açılmadığı doğrulanamadı; hikâyede böyle yazıyor.
 - ○ Kaynakları çeliştiği ya da eski olduğu için saat yazılmayanlar `YAPILACAKLAR.md`'de.
 
+### 18. Saatler Google Haritalar'dan (31 Aralık)
+
+Müslüm: "Her şeyi Google üzerinden yürt sen."
+
+- ✓ **98 yerin saati** yerin kendi Google Haritalar kaydından okundu (`_googleHaritalar`).
+  Kayıt, adı ve konumu bizimkiyle karşılaştırılarak kabul edildi; tutmayanlar yazılmadı
+  (ör. Sakıp Usta'nın kaydı başka şubesi, Beltur Harbiye'ninki 400 metre ötede).
+- ✓ **Kalıcı kapalı görünenler** (haritada kapalı, nedeni yazıyor): Doğançay Müzesi, Türk
+  Eczacılık Tarihi Müzesi, İstanbul El Sanatları Çarşısı, Çekmeköy Yeditepe ve Koru Park.
+- ✓ **Geçici kapalı görünenler:** İnönü Evi, Yıldız Porselen, Abdülmecid Efendi Köşkü, Rıdvan
+  Çelikel, Çağlar Boyu Aydınlatma, Sarı Köşk, Beltur Zafer, Şerefiye Sarnıcı.
+- ✓ **Hilmi Nakipoğlu müzesi** taşınmış: konumu ve adresi kendi sitesinden düzeltildi.
+- ✓ Bütün testler: 716'nın hepsi geçti; saati artık bilinen iki yere bakan iki test güncellendi.
+- ○ 31 Aralık'ta bakıldığı için yılbaşı saatleri karışmış olabilir. Odabaşı'nın cuma günü ve
+  Amphora Müzesi'nin günleri bu yüzden kesin değil (ikincisi yazılmadı).
+- ○ **Yayından önce:** Google'ın koşulları bu bilgilerin toplu saklanmasına izin vermiyor.
+  Deneme sürümünde kaynağıyla duruyor; mağazaya çıkmadan işletmelerin kendi sitelerinden ya
+  da kullanıcı bildirimlerinden doğrulanıp kaynağı değiştirilecek.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

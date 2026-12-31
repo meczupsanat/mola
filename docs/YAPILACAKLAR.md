@@ -650,5 +650,7 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ✓ İstanbul'un doğusu, kuzeyi ve Adalar (147 yer, 28 belediye tesisi) ile 23 köklü lokanta, şekerci, pastane ve kahve. Ayrıntı: `INCELEME_30_ARALIK.md`, 15. madde.
 - ✓ Müslüm'ün gönderdiği yedi kaynakla eksikler: 46 simge yer ve Ebristan, 5 yüzyıllık marka, 18 değerli lezzet yeri, Dağpazarı Kilisesi. Sonra 17 yer daha: İstanbul'un dünya mutfakları (11), Gaziantep (3), Mersin (3). Kaledeki müzenin fotoğrafı ile Panorama 25 Aralık ve Havara'nın giriş pinleri düzeltildi. Ayrıntı ve açık adaylar: `INCELEME_30_ARALIK.md`, 16. madde.
 - ✓ Yerin sayfasında kaç kişinin sevdiği; 21 yerin ve 28 açık alanın saati, 12 yerin ücreti, 24 simge yerin uzun hikâyesi. Ayrıntı: `INCELEME_30_ARALIK.md`, 17. madde.
-- ○ Yeni yerlerin kalan saatleri ve ücretleri (veri görevi, yalnız İstanbul). Kaynaklar çeliştiği ya da eski olduğu için yazılmayanlar: Cafer Erol, Sarıyer Börekçisi, Safa Meyhanesi, Nezahat Gökyiğit Botanik Bahçesi. Hiç bulunamayanlar: belediye tesislerinin çoğu, Madam Despina, Kanlıca İsmail Ağa, Ebristan, Süleymaniye ve Hürrem Sultan hamamları.
+- ✓ 98 yerin saati Google Haritalar'dan; 13 yer kapalı işaretlendi. Ayrıntı: `INCELEME_30_ARALIK.md`, 18. madde.
+- ○ Google'da da saati olmayanlar: Florence Nightingale, Adalar Müzesi, Kandilli Rasathanesi Müzesi, Mersin Su Müzesi, Taşucu ve Silifke Atatürk Evleri, Yassıada müzeleri, X Media, birkaç Beltur ve sosyal tesis.
+- ○ Mağazadan önce: Google'dan alınan saatlerin kaynağı işletmelerin kendi bilgisiyle değiştirilecek.
 - ○ Küçükyalı Arkeopark: kesin konumu bulununca eklenecek.
