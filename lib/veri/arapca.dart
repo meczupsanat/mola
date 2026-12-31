@@ -435,6 +435,23 @@ const Map<String, String> arapcaMetinler = {
   'Kuru fasulyeci': 'مطعم فاصولياء',
   'Büryancı': 'مطعم بوريان',
   'Şekerci': 'محل سكاكر',
+  'Girişi yapının dış cephesinde değil, iç avluda: merdivenlerden çık, sağdaki yapıya doğru yaklaşık 50 metre yürü.': 'المدخل ليس في الواجهة الخارجية بل في الفناء الداخلي: اصعد الدرج وامشِ نحو 50 مترًا باتجاه المبنى الذي على اليمين.',
+  'Girişi iç avluda: merdivenlerden çık, sağdaki yapıya doğru yaklaşık 50 metre yürü; Panorama Müzesi\'nin girişine dönükken 20 metre solda. Rezervasyon yalnız telefonla.': 'المدخل في الفناء الداخلي: اصعد الدرج وامشِ نحو 50 مترًا باتجاه المبنى الذي على اليمين؛ وعندما تواجه مدخل متحف البانوراما يكون على بعد 20 مترًا إلى يسارك. الحجز بالهاتف فقط.',
+  'Çiğbörekçi': 'محل تشي بورك',
+  'Girit mutfağı': 'مطبخ كريتي',
+  'Rum meyhanesi': 'حانة رومية',
+  'Ermeni mutfağı': 'مطبخ أرمني',
+  'Hatay mutfağı': 'مطبخ هاتاي',
+  'Gürcü mutfağı': 'مطبخ جورجي',
+  'Hint mutfağı': 'مطبخ هندي',
+  'Tay mutfağı': 'مطبخ تايلاندي',
+  'İtalyan mutfağı': 'مطبخ إيطالي',
+  'Kahve': 'مقهى',
+  'Yeni Anadolu mutfağı': 'مطبخ أناضولي حديث',
+  'Antep ev mutfağı': 'مطبخ عنتابي منزلي',
+  'Beyrancı ve paçacı': 'محل بيران وكوارع',
+  'Kerebiççi': 'محل كرابيج',
+  'Akdeniz mutfağı': 'مطبخ متوسطي',
   'Belediye gastronomi konağı': 'قصر فن الطهو البلدي',
   'Dondurmacı ve cezeryeci': 'محل مثلجات وجزرية',
   'Humusçu': 'مطعم حمص',
@@ -1570,6 +1587,40 @@ const Map<String, String> arapcaOzetler = {
       'مخبز صغير يصنع السميت في جيهانغير منذ عام 1920.',
   'A 5th-century church in the mountains of Mut, from the ancient city of Coropissus.':
       'كنيسة من القرن الخامس في جبال موت، من مدينة كوروبيسوس القديمة.',
+  'The shop of a family from Eskişehir making the çiğbörek of the Crimean Tatars in Şehremini.':
+      'محل لعائلة من أسكي شهير يعدّ فطيرة «تشي بورك» لتتار القرم في شهرميني.',
+  'A restaurant that brings Crete\'s table of herbs, seafood and olive oil to a garden in Ahırkapı.':
+      'مطعم ينقل مائدة كريت من الأعشاب والمأكولات البحرية وزيت الزيتون إلى حديقته في آهر قابي.',
+  'A Rum meyhane of old Tatavla, opened by Despina Kanlı in 1946.':
+      'حانة رومية في حي تاتافلا القديم افتتحتها ديسبينا كانلي عام 1946.',
+  'A restaurant in Cihangir cooking the home dishes of Istanbul\'s Armenians.':
+      'مطعم في جيهانغير يطبخ الأطباق المنزلية لأرمن إسطنبول.',
+  'A restaurant bringing the cooking of Antakya to Asmalımescit, with most ingredients from Hatay.':
+      'مطعم ينقل مطبخ أنطاكية إلى أصمالي مسجد ومعظم مكوناته من هاتاي.',
+  'A small eatery in Hasanpaşa baking the boat-shaped cheese khachapuri of the Georgians.':
+      'مطعم صغير في حسن باشا يخبز «خاتشابوري» الجورجي بالجبن على شكل قارب.',
+  'An Indian restaurant in Sultanahmet cooking the tandoor dishes of northern India.':
+      'مطعم هندي في السلطان أحمد يطبخ أطباق التنّور من شمال الهند.',
+  'A Thai restaurant in Pera run by the Thai chef Khun Nuch.':
+      'مطعم تايلاندي في بيرا تديره الطاهية التايلاندية خون نوتش.',
+  'A small place baking pizza in a wood oven in Pera, the old quarter of the Italians.':
+      'مطعم صغير يخبز البيتزا في فرن حطب في بيرا، حي الإيطاليين القديم.',
+  'A café in Galatasaray with walls covered in Ara Güler\'s photographs of Istanbul.':
+      'مقهى في غلطة سراي تكسو جدرانه صور إسطنبول بعدسة آرا غولر.',
+  'A Michelin-starred restaurant interpreting Anatolian recipes with today\'s techniques.':
+      'مطعم حائز نجمة ميشلان يعيد تقديم وصفات الأناضول بتقنيات اليوم.',
+  'A restaurant in a courtyard mansion cooking Antep recipes left by four women of one family.':
+      'مطعم في قصر ذي فناء حجري يطبخ وصفات عنتاب الموروثة عن أربع نساء من عائلة واحدة.',
+  'The shop of an Antep family that has rolled out katmer for four generations, since 1926.':
+      'محل لعائلة عنتابية تفرد «القطمر» منذ أربعة أجيال، منذ عام 1926.',
+  'A restaurant opened by Sakıp Çadır in 1972 and known for its beyran and trotter soup.':
+      'مطعم افتتحه ساقب تشادر عام 1972 ومعروف بحساء البيران والكوارع.',
+  'A dessert shop that has made Mersin\'s foam-topped kerebiç since 1961.':
+      'محل حلويات يصنع «الكرابيج» المغطّى بالرغوة في مرسين منذ عام 1961.',
+  'A kebab house cooking Tarsus kebab, which has protected geographical status, over a wood fire.':
+      'محل كباب يشوي على الحطب كباب طرسوس المسجّل بمؤشر جغرافي.',
+  'A restaurant keeping up Mersin\'s port-city table in an old stone building.':
+      'مطعم يواصل مائدة مرسين المينائية في مبنى حجري قديم.',
   'An ancient settlement in the Roman province of Europa, on the road between Byzantion and Heraclea.':
       'مستوطنة قديمة في مقاطعة أوروبا الرومانية، على الطريق بين بيزنطة وهيراقليا.',
   'A six-column monument built in the sea off Süreyya Beach in 1946 and now on dry land.':

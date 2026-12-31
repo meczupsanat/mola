@@ -648,6 +648,6 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 ### Müslüm'ün telefon denemesi (31 Aralık 2026)
 - ✓ Aylık şehrin şarkısı, kâşif adı, kazanınca ne olacağı, Akış'taki +, yeme ve havalimanı simgeleri, kümeye dokununca kayma, tek küre, haritada kasma. Ayrıntı: `INCELEME_30_ARALIK.md`, 14. madde.
 - ✓ İstanbul'un doğusu, kuzeyi ve Adalar (147 yer, 28 belediye tesisi) ile 23 köklü lokanta, şekerci, pastane ve kahve. Ayrıntı: `INCELEME_30_ARALIK.md`, 15. madde.
-- ✓ Müslüm'ün gönderdiği yedi kaynakla eksikler: 46 simge yer ve Ebristan, 5 yüzyıllık marka, 18 değerli lezzet yeri, Dağpazarı Kilisesi. Ayrıntı ve açık adaylar: `INCELEME_30_ARALIK.md`, 16. madde.
+- ✓ Müslüm'ün gönderdiği yedi kaynakla eksikler: 46 simge yer ve Ebristan, 5 yüzyıllık marka, 18 değerli lezzet yeri, Dağpazarı Kilisesi. Sonra 17 yer daha: İstanbul'un dünya mutfakları (11), Gaziantep (3), Mersin (3). Kaledeki müzenin fotoğrafı ile Panorama 25 Aralık ve Havara'nın giriş pinleri düzeltildi. Ayrıntı ve açık adaylar: `INCELEME_30_ARALIK.md`, 16. madde.
 - ○ Yeni yerlerin uzun hikâyeleri, saatleri ve ücretleri (veri görevi, yalnız İstanbul). Saati bulunamayanlar: Hacı Abdullah, Cafer Erol, Hünkar, Karaköy Güllüoğlu, Sarıyer Börekçisi, Kanlıca İsmail Ağa.
 - ○ Küçükyalı Arkeopark: kesin konumu bulununca eklenecek.

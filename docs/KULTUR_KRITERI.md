@@ -123,3 +123,9 @@ Veri © OpenStreetMap katkıcıları, ODbL lisansı. Uygulamada bu kaynak yazıl
 - [Karar] Adı OpenStreetMap'te yalnız "Beltur" ya da "Çay bahçesi" diye kayıtlı yerler de girer; aynı tesisin 150 metre içindeki ikinci kaydı alınmaz.
 - [Karar] Kent lokantaları girmez: dar gelirliler için kurulmuş, kuyruğu uzun yerler; kaşifleri oraya yönlendirmek ihtiyacı olanların yerini alır (Müslüm onayladı: "Çıkar", 21 Aralık 2026).
 - [Karar] Zincir kafeler (Kahve Dünyası, Caffè Nero, Espressolab gibi) bu kurala girmez.
+
+## Yaş sınırı ve dünya mutfakları (31 Aralık 2026)
+
+- [Karar] 50 yıl kesin sınır değil: "Ortaya bir değer koyuyorsa 50 yılı esnetebiliriz" (Müslüm). Unutulan bir tarifi yaşatan, yöresini temsil eden ya da üretimini gösteren yer girebilir.
+- [Karar] İstanbul'da dünya ve azınlık mutfakları da şehrin kültürüdür: "İstanbul'un kendi kültürü bu kozmopolit yapısından geliyor zaten" (Müslüm). Köklerinin İstanbul'da olmaması dışarıda bırakma nedeni değildir.
+- [Karar] Abartılmaz: her mutfaktan ve her türden bir iki yer. Zincir şubesi girmez, yalnız ilk dükkân girer.

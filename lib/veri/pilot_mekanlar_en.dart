@@ -100,6 +100,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'A museum on Derekenarı Street telling the defence of Antep through large oil paintings and objects donated by veterans.',
     hikaye: 'It was built in Seferpaşa, on a site that was once a reserve-unit depot and later a gendarmerie area. Fourteen oil paintings by the Russian painter Alexander Samsonov, each showing a different moment of the war, fill four halls. Weapons and clothing donated by veterans and families of the fallen, doors and windows from houses damaged in the fighting, and a map from 1920 are also on display.',
     ucret: 'Paid (Metropolitan Municipality museum); the current price is not verified yet.',
+    not: 'The entrance is not on the outer façade but in the inner courtyard: go up the steps and walk about 50 metres towards the building on the right.',
   ),
   'tahmis-kahvesi': MekanCevirisi(
     ozet: 'A historic 17th-century coffeehouse where people still drink coffee today.',
@@ -288,7 +289,7 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'havara-gogus-mutfagi': MekanCevirisi(
     ozet: 'The Göğüş family\'s seasonal Antep cuisine, in the same building as the Panorama December 25 Museum.',
     hikaye: 'For centuries the Göğüş family\'s dishes were cooked at Antep weddings and in the courtyards of their hosts. Havara is the first attempt to bring this tradition into a restaurant: the menu changes with the seasons, and a dish leaves the menu when its season ends. Run by women, the restaurant has a rooftop garden where it grows its own herbs.',
-    not: 'Reservations by phone only.',
+    not: 'The entrance is in the inner courtyard: go up the steps and walk about 50 metres towards the building on the right; facing the Panorama Museum entrance, it is 20 metres to the left. Reservations by phone only.',
   ),
   'culcuoglu-et-lokantasi': MekanCevirisi(
     ozet: 'A meat restaurant in Suyabatmaz known for its minced-meat and aubergine kebabs.',
@@ -1953,6 +1954,30 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
   'dagpazari-kilisesi': MekanCevirisi(
     ozet: 'A 5th-century church in the mountains of Mut, from the ancient city of Coropissus.',
     hikaye: 'A 5th-century church in the mountains of Mut, from the ancient city of Coropissus. The church of a city on the old road from Karaman down to Silifke was built in 476 to mark the emperor Zeno\'s return to the throne. The west front of the three-aisled basilica has fallen; the apse, part of the walls and capitals with acanthus leaves still stand. There are rock-cut tombs in the valley to the south.',
+  ),
+  'omac-gaziantep': MekanCevirisi(
+    ozet: 'A restaurant in a courtyard mansion cooking Antep recipes left by four women of one family.',
+    hikaye: 'A restaurant in a courtyard mansion cooking Antep recipes left by four women of one family. The recipes come from the family\'s great-grandmother Ayşe, grandmothers Emire and Fitnat, and mother Zeynep. The cheese, clarified butter, pomegranate molasses and pepper paste are made on the family\'s own farm. It serves breakfast and lunch and is closed in the evening.',
+  ),
+  'katmerci-abdo-usta': MekanCevirisi(
+    ozet: 'The shop of an Antep family that has rolled out katmer for four generations, since 1926.',
+    hikaye: 'The shop of an Antep family that has rolled out katmer for four generations, since 1926. Katmer is eaten in the morning in Antep, and a bride and groom\'s first morning begins with it too. The dough is thrown and stretched on marble until it is almost transparent, filled with clotted cream, pistachios and sugar, folded and put in the stone oven. A glass of milk goes with it.',
+  ),
+  'sakip-usta': MekanCevirisi(
+    ozet: 'A restaurant opened by Sakıp Çadır in 1972 and known for its beyran and trotter soup.',
+    hikaye: 'A restaurant opened by Sakıp Çadır in 1972 and known for its beyran and trotter soup. Beyran is a hot, spicy soup made by pouring boiling broth and garlic over long-cooked lamb and rice; in Antep it is eaten early in the morning. Sakıp Usta died in 2019. His sons İbrahim and Ahmet Çadır keep the restaurant going with his recipes.',
+  ),
+  'kerebicci-hayri-usta': MekanCevirisi(
+    ozet: 'A dessert shop that has made Mersin\'s foam-topped kerebiç since 1961.',
+    hikaye: 'A dessert shop that has made Mersin\'s foam-topped kerebiç since 1961. Kerebiç is semolina dough filled with walnuts or pistachios and baked. The snow-white foam on top is not egg: soapwort root is boiled for hours and its water is whipped with sugar. In the 1940s families of Arab origin in Mersin sold it from handcarts during Ramadan; today it has protected geographical status.',
+  ),
+  'bedii-usta-tarsus': MekanCevirisi(
+    ozet: 'A kebab house cooking Tarsus kebab, which has protected geographical status, over a wood fire.',
+    hikaye: 'A kebab house cooking Tarsus kebab, which has protected geographical status, over a wood fire. Tarsus kebab uses beef and lamb together, kneaded with onion, garlic and spices and rested for hours. It received geographical status in 2020, and only kebab made in Tarsus can carry the name. Warm hummus and turnip juice go well with it.',
+  ),
+  'kiremithane-mersin': MekanCevirisi(
+    ozet: 'A restaurant keeping up Mersin\'s port-city table in an old stone building.',
+    hikaye: 'A restaurant keeping up Mersin\'s port-city table in an old stone building. In the 19th century Mersin was a port where Levantine, Greek, Arab and Turkish merchants met. Kiremithane\'s menu likewise sets Lebanese, French and Mediterranean cooking side by side. Fish kibbeh (kıbbe samke) is a dish of the eastern Mediterranean coast found in few places in Türkiye.',
   ),
   'peynirlikonu-magarasi': MekanCevirisi(
     ozet: 'Do not enter, danger to life: Türkiye\'s deepest known cave at 1,429 metres. A caver died here in 2001.',

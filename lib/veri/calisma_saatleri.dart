@@ -1521,6 +1521,102 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: 'KÜRE Ansiklopedi',
     dogrulandi: _tarih31,
   ),
+  'giritli': CalismaSaatleri(
+    kis: herGun([Aralik.saat('13:00', '00:00')]),
+    kaynak: 'Michelin Rehberi',
+    dogrulandi: _tarih31,
+  ),
+  'antiochia': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '23:00')], kapaliGunler: {7}),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'hacapuri-kadikoy': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('10:30', '21:00')],
+      3: [Aralik.saat('10:30', '21:00')],
+      4: [Aralik.saat('10:30', '21:00')],
+      5: [Aralik.saat('10:30', '21:00')],
+      6: [Aralik.saat('10:30', '21:00')],
+      7: [Aralik.saat('09:30', '21:00')],
+    },
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'dubb-indian': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '22:30')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'cok-cok-thai': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '23:00')]),
+    kaynak: 'Michelin Rehberi',
+    dogrulandi: _tarih31,
+  ),
+  'pizzeria-pera': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('12:00', '15:30'), Aralik.saat('17:00', '22:30')],
+      2: [Aralik.saat('12:00', '15:30'), Aralik.saat('17:00', '22:30')],
+      3: [Aralik.saat('12:00', '15:30'), Aralik.saat('17:00', '22:30')],
+      4: [Aralik.saat('12:00', '15:30'), Aralik.saat('17:00', '22:30')],
+      5: [Aralik.saat('12:00', '15:30'), Aralik.saat('17:00', '22:30')],
+      6: [Aralik.saat('12:00', '22:30')],
+    },
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'kafe-ara': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('09:00', '23:30')],
+      2: [Aralik.saat('09:00', '23:30')],
+      3: [Aralik.saat('09:00', '23:30')],
+      4: [Aralik.saat('09:00', '23:30')],
+      5: [Aralik.saat('09:00', '23:30')],
+      6: [Aralik.saat('10:00', '23:30')],
+      7: [Aralik.saat('10:00', '23:30')],
+    },
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'neolokal': CalismaSaatleri(
+    kis: {
+      2: [Aralik.saat('18:00', '01:00')],
+      3: [Aralik.saat('18:00', '01:00')],
+      4: [Aralik.saat('18:00', '01:00')],
+      5: [Aralik.saat('18:00', '01:00')],
+      6: [Aralik.saat('18:00', '01:00')],
+    },
+    kaynak: 'Michelin Rehberi',
+    dogrulandi: _tarih31,
+  ),
+  'omac-gaziantep': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('09:00', '17:00')],
+      2: [Aralik.saat('09:00', '17:00')],
+      3: [Aralik.saat('09:00', '17:00')],
+      4: [Aralik.saat('09:00', '17:00')],
+      5: [Aralik.saat('09:00', '17:00')],
+      6: [Aralik.saat('09:00', '17:00')],
+      7: [Aralik.saat('09:00', '14:00')],
+    },
+    kaynak: 'omacgaziantep.com',
+    dogrulandi: _tarih31,
+  ),
+  'kerebicci-hayri-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:15', '21:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'bedii-usta-tarsus': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '21:00')], kapaliGunler: {7}),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'kiremithane-mersin': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '00:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
   'filibe-koftecisi': CalismaSaatleri(
     kis: {
       1: [Aralik.saat('09:00', '21:00')],

@@ -178,7 +178,7 @@ final List<Mekan> gaziantepEkleri = [
     id: 'panorama-25-aralik-muzesi',
     ad: 'Panorama 25 Aralık Gaziantep Savunması ve Kahramanlık Müzesi',
     tur: MekanTuru.muze,
-    konum: LatLng(37.065962, 37.379319),
+    konum: LatLng(37.065715, 37.379625),
     ozet:
         'Derekenarı Caddesi\'nde, Antep savunmasını büyük yağlıboya '
         'tablolar ve gazilerin bağışladığı eşyalarla anlatan müze.',
@@ -194,6 +194,9 @@ final List<Mekan> gaziantepEkleri = [
     ucret:
         'Ücretli (Büyükşehir Belediyesi müzesi); güncel tutar henüz '
         'doğrulanmadı.',
+    not:
+        'Girişi yapının dış cephesinde değil, iç avluda: merdivenlerden '
+        'çık, sağdaki yapıya doğru yaklaşık 50 metre yürü.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -1085,7 +1088,7 @@ final List<Mekan> gaziantepEkleri = [
     id: 'havara-gogus-mutfagi',
     ad: 'Havara (Göğüş Mutfağı)',
     tur: MekanTuru.molaNoktasi,
-    konum: LatLng(37.066030, 37.379260),
+    konum: LatLng(37.065610, 37.379790),
     ozet:
         'Panorama 25 Aralık Müzesi ile aynı binada, Göğüş ailesinin '
         'mevsimlik Antep mutfağı.',
@@ -1103,7 +1106,10 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 2,
       ozgunluk: 1,
     ),
-    not: 'Rezervasyon yalnız telefonla.',
+    not:
+        'Girişi iç avluda: merdivenlerden çık, sağdaki yapıya doğru '
+        'yaklaşık 50 metre yürü; Panorama Müzesi\'nin girişine dönükken 20 '
+        'metre solda. Rezervasyon yalnız telefonla.',
   ),
   Mekan(
     id: 'culcuoglu-et-lokantasi',
@@ -2594,5 +2600,58 @@ final List<Mekan> gaziantepEkleri = [
       hikayeGucu: 1,
       ozgunluk: 1,
     ),
+  ),
+  Mekan(
+    id: 'omac-gaziantep',
+    ad: 'Omaç Gaziantep Mutfağı',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.06435, 37.382966),
+    ozet: 'Bir ailenin dört kadınından kalan Antep tariflerini taş avlulu konakta pişiren lokanta.',
+    hikaye: 'Bir ailenin dört kadınından kalan Antep tariflerini taş avlulu konakta pişiren lokanta. Tarifler ailenin büyük babaannesi Ayşe, babaannesi Emire, anneannesi Fitnat ve annesi Zeynep Hanım\'dan geliyor. Peynir, sade yağ, nar ekşisi ve salça ailenin kendi çiftliğinde yapılıyor. Kahvaltı ve öğle yemeği veriyor; akşam kapalı.',
+    kaynak: 'Türkiye Kültür Yolu Festivali lezzet noktaları (kulturyolufestivali.com); omacgaziantep.com; OpenStreetMap katkıcıları (openstreetmap.org)',
+    adres: 'Bozağa Sokak No: 14/1, Karagöz, Şahinbey',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 2,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
+    id: 'katmerci-abdo-usta',
+    ad: 'Katmerci Abdo Usta',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.064591, 37.379705),
+    ozet: '1926\'dan beri dört kuşaktır katmer açan Antepli ailenin dükkânı.',
+    hikaye: '1926\'dan beri dört kuşaktır katmer açan Antepli ailenin dükkânı. Katmer Antep\'te sabah yenir; gelinle damadın ilk sabahı da katmerle başlar. Hamur mermerin üstünde savrularak neredeyse saydam olana kadar açılır, içine kaymak, Antep fıstığı ve şeker konur, katlanıp taş fırına verilir. Yanında bir bardak süt içmek âdet.',
+    kaynak: 'Türkiye Kültür Yolu Festivali lezzet noktaları (kulturyolufestivali.com); katmerciabdousta.com; OpenStreetMap katkıcıları (openstreetmap.org)',
+    adres: 'Dayı Ahmet Ağa Sokak No: 42/A, Karagöz, Şahinbey',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
+  Mekan(
+    id: 'sakip-usta',
+    ad: 'Sakıp Usta',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(37.062924, 37.36702),
+    ozet: 'Sakıp Çadır\'ın 1972\'de açtığı, beyranı ve paçasıyla bilinen lokanta.',
+    hikaye: 'Sakıp Çadır\'ın 1972\'de açtığı, beyranı ve paçasıyla bilinen lokanta. Beyran, uzun uzun pişen kuzu eti ve pirincin üstüne kaynar et suyu ve sarımsak dökülerek yapılan acılı çorbadır; Antep\'te sabahın erken saatinde içilir. Sakıp Usta 2019\'da öldü. Oğulları İbrahim ve Ahmet Çadır lokantayı onun tarifleriyle sürdürüyor.',
+    kaynak: 'Türkiye Kültür Yolu Festivali lezzet noktaları (kulturyolufestivali.com); Yeni Birlik Gazetesi (30 Nisan 2026); OpenStreetMap katkıcıları (openstreetmap.org)',
+    adres: 'Kemal Köker Caddesi No: 55, Alleben, Şahinbey',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 0,
+    ),
+    elleOnayli: true,
   ),
 ];

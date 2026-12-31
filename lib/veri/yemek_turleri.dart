@@ -84,6 +84,23 @@ const Map<String, (String, String)> yemekTurleri = {
   'hayvore': ('Karadeniz lokantası', 'Black Sea restaurant'),
   'cengelkoy-cinaralti': ('Çay bahçesi', 'Tea garden'),
   'cihangir-simit-firini': ('Simit fırını', 'Simit bakery'),
+  'odabasi-ciborekcisi': ('Çiğbörekçi', 'Çiğbörek shop'),
+  'giritli': ('Girit mutfağı', 'Cretan cuisine'),
+  'madam-despina': ('Rum meyhanesi', 'Rum meyhane'),
+  'jash': ('Ermeni mutfağı', 'Armenian cuisine'),
+  'antiochia': ('Hatay mutfağı', 'Hatay cuisine'),
+  'hacapuri-kadikoy': ('Gürcü mutfağı', 'Georgian cuisine'),
+  'dubb-indian': ('Hint mutfağı', 'Indian cuisine'),
+  'cok-cok-thai': ('Tay mutfağı', 'Thai cuisine'),
+  'pizzeria-pera': ('İtalyan mutfağı', 'Italian cuisine'),
+  'kafe-ara': ('Kahve', 'Café'),
+  'neolokal': ('Yeni Anadolu mutfağı', 'New Anatolian cuisine'),
+  'omac-gaziantep': ('Antep ev mutfağı', 'Antep home cooking'),
+  'katmerci-abdo-usta': ('Katmerci', 'Katmer shop'),
+  'sakip-usta': ('Beyrancı ve paçacı', 'Beyran and trotter soup house'),
+  'kerebicci-hayri-usta': ('Kerebiççi', 'Kerebiç shop'),
+  'bedii-usta-tarsus': ('Kebapçı', 'Kebab house'),
+  'kiremithane-mersin': ('Akdeniz mutfağı', 'Mediterranean cuisine'),
   'altan-sekerleme': ('Şekerci', 'Confectioner'),
   'beyaz-firin-kadikoy': ('Fırın ve pastane', 'Bakery and patisserie'),
   'hafiz-mustafa-bahcekapi': (
@@ -103,6 +120,8 @@ const alkolluYerler = {
   'ayaspasa-rus-lokantasi',
   '1924-istanbul',
   'safa-meyhanesi',
+  'madam-despina',
+  'jash',
 };
 
 /// Yerin pinde ve pencerede yazan türü. Yeme-içme yerlerinde yerin

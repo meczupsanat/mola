@@ -2,6 +2,23 @@
 /// (Nominatim) tool/osm/semt.py ile bulundu (21 Aralık 2026; eksikler 29 Aralık 2026).
 /// Veri © OpenStreetMap katkıcıları, ODbL lisansı.
 const Map<String, (String?, String?)> yerSemtleri = {
+  'odabasi-ciborekcisi': ('Şehremini Mahallesi', 'Fatih'),
+  'giritli': ('Cankurtaran Mahallesi', 'Fatih'),
+  'madam-despina': ('Feriköy Mahallesi', 'Şişli'),
+  'jash': ('Pürtelaş Hasan Efendi Mahallesi', 'Beyoğlu'),
+  'antiochia': ('Asmalı Mescit Mahallesi', 'Beyoğlu'),
+  'hacapuri-kadikoy': ('Hasanpaşa Mahallesi', 'Kadıköy'),
+  'dubb-indian': ('Alemdar Mahallesi', 'Fatih'),
+  'cok-cok-thai': ('Asmalı Mescit Mahallesi', 'Beyoğlu'),
+  'pizzeria-pera': ('Asmalı Mescit Mahallesi', 'Beyoğlu'),
+  'kafe-ara': ('Tomtom Mahallesi', 'Beyoğlu'),
+  'neolokal': ('Arap Cami Mahallesi', 'Beyoğlu'),
+  'omac-gaziantep': ('Karagöz Mahallesi', 'Şahinbey'),
+  'katmerci-abdo-usta': ('Karagöz Mahallesi', 'Şahinbey'),
+  'sakip-usta': ('Alleben Mahallesi', 'Şahinbey'),
+  'kerebicci-hayri-usta': ('Kiremithane Mahallesi', 'Akdeniz'),
+  'bedii-usta-tarsus': ('Şehitkerim Mahallesi', 'Tarsus'),
+  'kiremithane-mersin': ('Kültür Mahallesi', 'Akdeniz'),
   'dagpazari-kilisesi': ('Dağpazarı Mahallesi', 'Mut'),
   'hasanpasa-firini': ('Sinanpaşa Mahallesi', 'Beşiktaş'),
   'ciya-sofrasi': ('Caferağa Mahallesi', 'Kadıköy'),

@@ -358,21 +358,35 @@ Müslüm yedi kaynak gönderdi: "verdiğim tüm verileri kullan işte, işe yara
 
 - **Denemede yakalanan:** Yeni yer türleri (Turşucu gibi) Arapçada İngilizce görünüyordu;
   çevrildi, testi eklendi. Safa Meyhanesi alkollü yerler listesinde.
+- **İstanbul'un dünya ve azınlık mutfakları:** Müslüm: "İstanbul gibi bir metropolde bu
+  doğru bir bakış açısı değil, İstanbul'un kendi kültürü bu kozmopolit yapısından geliyor
+  zaten." Her mutfaktan bir iki yer, toplam 11: Tarihî Odabaşı Çiğbörekçisi, Giritli,
+  Madam Despina, Jash, Antiochia, Haçapuri, Dubb Indian, Çok Çok Thai, Pizzeria Pera,
+  Kafe Ara, Neolokal.
+- **Gaziantep ve Mersin ("Mersin Antep için de ekle"):** Omaç, Katmerci Abdo Usta,
+  Sakıp Usta; Kerebiççi Hayri Usta, Bedii Usta (Tarsus), Kiremithane.
+- **Kaledeki müzenin fotoğrafı (`panorama-muzesi`):** Müslüm gördü: fotoğraf 25 Aralık
+  Panorama Müzesi'nindi. İki müzenin adı çok benziyor. Yerine kalenin girişini gösteren
+  bir Commons fotoğrafı kondu.
+- **Panorama 25 Aralık ile Havara'nın pinleri:** Dış cephede duruyordu; ikisinin de girişi
+  iç avluda. Müslüm'ün tarifi (merdivenlerden çık, sağdaki yapıya doğru 50 m; müzenin
+  girişine dönükken Havara 20 m solda) OpenStreetMap'teki bina çizgilerine (w1005620789,
+  w1005620787) oturtuldu. Giriş tarifi üç dilde yer sayfasında. Yerinde ölçülmedi, tahmini.
 
 Açık kalanlar:
 
 - ○ Yemek adları (Kazandibi gibi) Arapçada hâlâ İngilizce açıklamayla görünüyor.
-- ○ Konumu bulunamadığı için eklenmeyenler: Tarihî Odabaşı Çibörekçisi (Şehremini), Kök
-  Kardeşler (Beykoz), Paçacı Necip Usta, Sabırtaşı, Tarihî Fener İşkembecisi, Kafe Ara,
+- ○ Konumu bulunamadığı için eklenmeyenler: Kök
+  Kardeşler (Beykoz), Paçacı Necip Usta, Sabırtaşı, Tarihî Fener İşkembecisi,
   Küveloğlu Han Pide Fırını, Avrupa Pasajı, Haliç Tersaneleri, Kristal İstanbul.
 - ○ Adresi doğrulanamayan ustalar: Hüsamettin Yivlik, Mehmet Bülent Fıstıkçı (Gaziantep),
   Mehmet Tamdeğer (Istanbul Mehmet zilleri, Esenyurt; konumu yalnız Google'da).
 - ○ **Gaziantep (Gemini'nin alanı), aday:** Eyüpoğlu Camii (OSM w1143100351, 37.06083,
-  37.378177), Gaziantep Kültür Tarihi Müzesi, Saklı Konak Bakır Eserleri Müzesi, Omaç
-  Gaziantep Mutfağı (OSM n13484766675), Katmerci Abdo Usta, Özen Tahin Helva, Sakıp Usta,
-  Tarihî Hacı Baba Et Lokantası. Bilgileri doğrulanmadan eklenmedi.
+  37.378177), Gaziantep Kültür Tarihi Müzesi, Saklı Konak Bakır Eserleri Müzesi,
+  Özen Tahin Helva (1950; konumu bulunamadı). Bilgileri doğrulanmadan eklenmedi.
+  Tarihî Hacı Baba Et Lokantası Malatya markası olduğu için alınmadı.
 - ○ **Mersin, aday:** Al Oda, Arsinoe, Titiopolis, Sağlıklı Roma Yolu, Ziya Efendi (cezerye),
-  Kerebiççi Oğuz ya da Hayri Usta (kerebiç). Konumları ve geçmişleri doğrulanmalı.
+  Kerebiççi Oğuz. Konumları ve geçmişleri doğrulanmalı.
 
 ## Müslüm'ün kararları (30 Aralık)
 

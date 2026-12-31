@@ -3123,9 +3123,9 @@ const Map<String, MekanFotografi> gomuluFotograflar = {
     lisans: 'CC BY-SA 4.0',
   ),
   'panorama-muzesi': MekanFotografi(
-    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Gaziantep_Savunmas%C4%B1_Ve_Kahramanl%C4%B1k_Panoramas%C4%B1_M%C3%BCzesi_2026-10-22_14.49.01_1792923372.jpg/960px-Gaziantep_Savunmas%C4%B1_Ve_Kahramanl%C4%B1k_Panoramas%C4%B1_M%C3%BCzesi_2026-10-22_14.49.01_1792923372.jpg',
-    dosya: 'Gaziantep Savunması Ve Kahramanlık Panoraması Müzesi 2026-10-22 14.49.01 1792923372.jpg',
-    yazar: 'Tereqeme',
+    adres: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gaziantep_Castle_view_from_outside_in_2019_4472.jpg/960px-Gaziantep_Castle_view_from_outside_in_2019_4472.jpg',
+    dosya: 'Gaziantep Castle view from outside in 2019 4472.jpg',
+    yazar: 'Dosseman',
     lisans: 'CC BY-SA 4.0',
   ),
   'pasa-turbesi': MekanFotografi(

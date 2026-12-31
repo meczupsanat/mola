@@ -74,4 +74,48 @@ const Map<String, MekanCevirisi> degerliLezzetCevirileri = {
     ozet: 'A small neighbourhood bakery that has made simit in Cihangir since 1920.',
     hikaye: 'A small neighbourhood bakery that has made simit in Cihangir since 1920. The bakery\'s past is the subject of a book that bears its name. It is one of the best-known places in the area for a warm simit in the morning, and people take them to the nearby cafés to eat with tea.',
   ),
+  'odabasi-ciborekcisi': MekanCevirisi(
+    ozet: 'The shop of a family from Eskişehir making the çiğbörek of the Crimean Tatars in Şehremini.',
+    hikaye: 'The shop of a family from Eskişehir making the çiğbörek of the Crimean Tatars in Şehremini. Çiğbörek is a dish that Tatars who migrated from Crimea carried to Eskişehir and Istanbul. Raw minced meat and onion go into thinly rolled dough, and when it is fried the inside stays juicy, so take care with the first bite. Traces of the Crimean Tatars can still be seen in Şehremini.',
+  ),
+  'giritli': MekanCevirisi(
+    ozet: 'A restaurant that brings Crete\'s table of herbs, seafood and olive oil to a garden in Ahırkapı.',
+    hikaye: 'A restaurant that brings Crete\'s table of herbs, seafood and olive oil to a garden in Ahırkapı. Ayşe Şensılay runs the kitchen. Cretan cooking, spread to both sides of the Aegean by the population exchange, rests on herbs, olive oil and the sea. The table is laid with meze: thinly sliced raw fish, herb and cheese pide, rice with seafood. You eat outdoors in the garden, and the menu is fixed.',
+  ),
+  'madam-despina': MekanCevirisi(
+    ozet: 'A Rum meyhane of old Tatavla, opened by Despina Kanlı in 1946.',
+    hikaye: 'A Rum meyhane of old Tatavla, opened by Despina Kanlı in 1946. Despina Kanlı is remembered as Turkey\'s first woman to run a meyhane. It is on the edge of old Kurtuluş, which the Rum (Greek) community called Tatavla. Its table of meze, rakı and live music is one of the liveliest traces of the neighbourhood\'s Rum life.',
+  ),
+  'jash': MekanCevirisi(
+    ozet: 'A restaurant in Cihangir cooking the home dishes of Istanbul\'s Armenians.',
+    hikaye: 'A restaurant in Cihangir cooking the home dishes of Istanbul\'s Armenians. The menu sets dishes the whole city shares beside Armenian cooking. There are spleen soup, braised lamb and dishes with family names such as "my yaya\'s potato fritters". Topik, the best-known Armenian meze, is made by filling chickpea paste with tahini, onion and currants.',
+  ),
+  'antiochia': MekanCevirisi(
+    ozet: 'A restaurant bringing the cooking of Antakya to Asmalımescit, with most ingredients from Hatay.',
+    hikaye: 'A restaurant bringing the cooking of Antakya to Asmalımescit, with most ingredients from Hatay. Süleyman Gülüm cooks with olive oil and pomegranate molasses and uses no butter. Muhammara, thyme salad and meat baked in a tray come first on the table. It is a good place in Istanbul to find the flavours of Antakya, which was badly hurt in the 2023 earthquake.',
+  ),
+  'hacapuri-kadikoy': MekanCevirisi(
+    ozet: 'A small eatery in Hasanpaşa baking the boat-shaped cheese khachapuri of the Georgians.',
+    hikaye: 'A small eatery in Hasanpaşa baking the boat-shaped cheese khachapuri of the Georgians. Khachapuri is the Georgian cousin of the Black Sea pide. In the Adjarian style the dough is shaped like a boat, filled with cheese and topped with an egg; you tear off the edge and dip it in. There is a closed version too. Many families of Georgian descent live in Türkiye, so the taste is no stranger to Istanbul.',
+  ),
+  'dubb-indian': MekanCevirisi(
+    ozet: 'An Indian restaurant in Sultanahmet cooking the tandoor dishes of northern India.',
+    hikaye: 'An Indian restaurant in Sultanahmet cooking the tandoor dishes of northern India. The tandoor is not only Anatolia\'s oven but India\'s too. Chicken and bread are baked in it here, and there are many meat-free dishes. The tandoor may rest between 15:30 and 18:00; ask ahead if you are going then.',
+  ),
+  'cok-cok-thai': MekanCevirisi(
+    ozet: 'A Thai restaurant in Pera run by the Thai chef Khun Nuch.',
+    hikaye: 'A Thai restaurant in Pera run by the Thai chef Khun Nuch. Khun Nuch was born in Thailand\'s Isan region, cooked for the Thai royal family and has worked in Istanbul kitchens for nearly twenty years. Galangal, lemongrass and Thai chillies are the base of the dishes. It is listed in the Michelin Guide.',
+  ),
+  'pizzeria-pera': MekanCevirisi(
+    ozet: 'A small place baking pizza in a wood oven in Pera, the old quarter of the Italians.',
+    hikaye: 'A small place baking pizza in a wood oven in Pera, the old quarter of the Italians. For centuries Beyoğlu was home to Genoese, Venetian and Levantine families, and Italian churches and a school are still close by. This small place has baked its pizzas over a wood fire on the same streets since 2013.',
+  ),
+  'kafe-ara': MekanCevirisi(
+    ozet: 'A café in Galatasaray with walls covered in Ara Güler\'s photographs of Istanbul.',
+    hikaye: 'A café in Galatasaray with walls covered in Ara Güler\'s photographs of Istanbul. Ara Güler, the son of an Armenian family who grew up in Beyoğlu, photographed the city\'s fishermen, streets and old Golden Horn for years. In the café on the street that bears his name you can drink tea beneath his pictures. Film people come here too, and some of the furniture is from film sets.',
+  ),
+  'neolokal': MekanCevirisi(
+    ozet: 'A Michelin-starred restaurant interpreting Anatolian recipes with today\'s techniques.',
+    hikaye: 'A Michelin-starred restaurant interpreting Anatolian recipes with today\'s techniques. The chef Maksut Aşkar works with produce from nearby farmers and small producers. It is in Salt Galata, the former Ottoman Bank building, in a room looking over the Golden Horn. It opens in the evenings, and you need to book ahead.',
+  ),
 };
