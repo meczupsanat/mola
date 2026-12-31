@@ -15,3 +15,8 @@ jobs:
         env:
           ORS_KEY: ${{ secrets.ORS_KEY }}
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cikti
+          path: cikti
+          retention-days: 1
