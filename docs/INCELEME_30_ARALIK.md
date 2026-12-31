@@ -388,6 +388,27 @@ Açık kalanlar:
 - ○ **Mersin, aday:** Al Oda, Arsinoe, Titiopolis, Sağlıklı Roma Yolu, Ziya Efendi (cezerye),
   Kerebiççi Oğuz. Konumları ve geçmişleri doğrulanmalı.
 
+### 17. Kaç kişinin sevdiği, saatler, ücretler ve uzun hikâyeler (31 Aralık, `20261231170000_yer_sevenleri.sql`)
+
+Müslüm: "tamam yapsana bu eksikleri de dostum".
+
+- ✓ **Kaç kişi sevdi:** Kalbe basınca adsız hesapla `yer_sevenleri` tablosuna yazılır, geri
+  alınca silinir. Yer sayfasında yalnız sayı görünür, kimin sevdiği hiçbir yerde görünmez;
+  tablo doğrudan okunamaz. Kimse sevmediyse satır çıkmaz. İnternet yoksa sırada bekler
+  (`lib/durum/sevenler.dart`). Bu sürümden önce basılmış kalpler sayılmaz. "Verilerimi sil"
+  bunları da siler. Gizlilik metni uygulamada üç dilde, web sayfasında da güncel.
+- ✓ **Saatler:** 21 yer ve her saat gezilen 28 açık alan (`calisma_saatleri.dart`); kaynağı ve
+  bakıldığı gün yanında yazıyor. **Ücretler:** 12 yer, kaynağı ve ayıyla.
+- ✓ **Uzun hikâyeler:** 24 simge yer (`hikayeler/istanbul_simge.dart`), söylenceler ayrı
+  belirtildi. Uzun hikâyeler yalnız Türkçe; öbür dillerde kısa hikâye okunur.
+- ✓ **Araştırırken çıkan yanlışlar:** Fener Rum Lisesi Temmuz 2026'da Kurtuluş'a taşınmış
+  (Agos); PTT Müzesi onarım için kapalı görünüyor; Beyazıt Devlet Kütüphanesi onarıma
+  giriyor; Perili Köşk yalnız hafta sonu geziliyor. Yarımburgaz'da "400 bin yıl" yerine
+  "yüz binlerce yıl" yazıldı, çünkü kaynaklar farklı tarih veriyor.
+- ✓ Bütün testler: 716'nın hepsi geçti; 360 noktalık ekranda Kız Kulesi sayfasına bakıldı.
+- ○ Heybeliada Ruhban Okulu'nun eylülde açılıp açılmadığı doğrulanamadı; hikâyede böyle yazıyor.
+- ○ Kaynakları çeliştiği ya da eski olduğu için saat yazılmayanlar `YAPILACAKLAR.md`'de.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
@@ -434,7 +455,7 @@ Açık kalanlar:
 - ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
 - ✓ **Geri oku:** Yapıldı, yukarıda 10. madde.
 - ✓ **İstanbul'un doğusu** ve **köklü lokantaları:** Yapıldı, yukarıda 15 ve 16. maddeler.
-- ○ **Kaç kişinin sevdiği:** Yerin sayfasında görünsün (Müslüm, 16 Aralık); henüz yapılmadı.
+- ✓ **Kaç kişinin sevdiği:** Yapıldı, 17. madde.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.
 - ○ **Mersin'in geri kalanı:** Eklenen yaklaşık 100 yerde yalnız konum biçimi, çift kayıt

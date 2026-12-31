@@ -1237,6 +1237,7 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Tabiat alanı. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Maden, Adalar',
+    ucret: 'Kişi başı 60 TL. (blog.tatilsepeti.com, Haziran 2026)',
     puan: KulturPuani(
       derinlik: 0,
       resmiTaninirlik: 0,
@@ -2377,6 +2378,7 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Büyükada\'nın en yüksek tepesinde, 23 Nisan\'da on binlerin dilek için tırmandığı kilise. Kayıtlarda 1751\'den bir kilise geçiyor; bugünkü taş kilise 1905\'te yapıldı, 1909\'da açıldı. 23 Nisan ve 24 Eylül\'de her dinden insan dik yokuşu çıkar; kimi yalınayak ve hiç konuşmadan. Yol boyunca makara ipi çekmek, dilek tutmanın bir parçası. Tepeden Marmara ve öbür adalar görünüyor.',
     kaynak: 'istanbul.com; Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Maden, Adalar',
+    ucret: 'Ücretsiz (istanbul.com, Aralık 2026).',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -2462,7 +2464,7 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Otoyol kavşağının içinde, adacıklara bölünmüş elli hektarlık botanik bahçesi. 1995\'te, otoyolların arasında kalan boş topraklarda kuruldu. Adacıklar tünellerle birbirine bağlı; iki binden çok bitki türü, yürüyüş yolları ve çocuklar için keşif adası var. İçeride satış yok; suyunu yanında getir.',
     kaynak: 'visit.istanbul; timeout.com; OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Çamlık, Ümraniye',
-    ucret: 'Ücretsiz (visit.istanbul, Aralık 2026).',
+    ucret: 'Ücretsiz (wanderlog.com, Aralık 2026).',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,
@@ -2480,6 +2482,7 @@ final List<Mekan> osmDoguMekanlari = [
     hikaye: 'Tabiat alanı. Bilgileri OpenStreetMap katkıcılarından geliyor; hikâyesi henüz yazılmadı.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Göztepe, Beykoz',
+    ucret: 'Araçla giriş 180 TL. (blog.tatilsepeti.com, Haziran 2026)',
     puan: KulturPuani(
       derinlik: 0,
       resmiTaninirlik: 0,

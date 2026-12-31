@@ -6,6 +6,7 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
     ozet: 'The symbol of the city: a tower on a small islet off Üsküdar.',
     hikaye: 'The symbol of the city: a tower on a small islet off Üsküdar. In 408 BC the Athenian general Alcibiades set up a station on this rock to check ships coming from the Black Sea. The Byzantine emperor Alexios I had a wooden tower built in 1110, and an iron chain was stretched from it to the opposite shore. Under the Ottomans it served as a watchtower. The best-known legend tells of a princess shut up here to protect her from a snake bite.',
     not: 'The tower can only be reached by boat; check the crossings before you go.',
+    ucret: 'MüzeKart is valid for Turkish citizens (300 TL); 35 € without it. The boat is 110 TL extra. (Türkiye newspaper, 29 December 2026)',
   ),
   'dolmabahce-saat-kulesi': MekanCevirisi(
     ozet: 'A 27-metre clock tower that Abdülhamid II had built in front of Dolmabahçe Palace in the 1890s.',
@@ -18,7 +19,7 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'fener-rum-lisesi': MekanCevirisi(
     ozet: 'A Greek school founded in 1454, seen from afar in its red-brick building above Fener.',
     hikaye: 'A Greek school founded in 1454, seen from afar in its red-brick building above Fener. The school was founded in 1454, a year after the conquest. Greeks call it the Great School of the Nation. Princes of Wallachia and Moldavia, patriarchs and interpreters of the Ottoman court were educated here. The present red-brick building dates from the late 19th century. It is still a working school.',
-    not: 'A working school; it is not open for visits and can be seen from outside.',
+    not: 'The school has been vacated for earthquake strengthening; it cannot be visited inside, only seen from outside.',
   ),
   'yanbol-sinagogu': MekanCevirisi(
     ozet: 'The synagogue in Balat of Jews who came from Yambol in Bulgaria.',
@@ -28,6 +29,7 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'feshane': MekanCevirisi(
     ozet: 'An arts centre in the factory that once made fezzes and uniforms for the Ottoman army.',
     hikaye: 'An arts centre in the factory that once made fezzes and uniforms for the Ottoman army. After abolishing the Janissaries, Mahmud II founded a factory in 1833 to make uniforms for the new army; in 1839 it moved to this spot on the Golden Horn. Enlarged in 1916, it became the biggest factory in the textile industry. After restoration it opened as a place for exhibitions and events on 22 June 2023.',
+    ucret: 'Free (İBB Libraries and Museums, December 2026).',
   ),
   'cicek-pasaji': MekanCevirisi(
     ozet: 'An ornate arcade from 1876 on İstiklal Avenue, known for its meyhanes.',
@@ -40,14 +42,18 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'cemberlitas-hamami': MekanCevirisi(
     ozet: 'A working double hammam built for Nurbanu Sultan in 1584 and attributed to Sinan.',
     hikaye: 'A working double hammam built for Nurbanu Sultan in 1584 and attributed to Sinan. Nurbanu Sultan, wife of Selim II, had the hammam built to provide income for the Atik Valide complex in Üsküdar. It has separate sections for women and men. Part of it was pulled down when Divanyolu was widened in the 19th century. Inside is a twelve-sided marble slab.',
+    ucret: 'Bath packages start at 50 €. (istanbul.com, 18 December 2026)',
   ),
   'hurrem-sultan-hamami': MekanCevirisi(
     ozet: 'A double hammam Sinan built for Hürrem Sultan opposite Hagia Sophia in 1556-1557.',
     hikaye: 'A double hammam Sinan built for Hürrem Sultan opposite Hagia Sophia in 1556-1557. The hammam stands on the remains of the famous Baths of Zeuxippus. The women\'s and men\'s sections lie end to end on one axis, 75 metres in all. It was used until 1910, then served as a prison, a paper and petrol store and a carpet shop. Today it is a hammam again.',
+    ucret: 'Bath packages start at 120 €. (istanbul.com, 18 December 2026)',
   ),
   'suleymaniye-hamami': MekanCevirisi(
     ozet: 'The hammam of the Süleymaniye complex, built by Sinan in 1557.',
     hikaye: 'The hammam of the Süleymaniye complex, built by Sinan in 1557. The hammam is on the slope of the complex facing the Golden Horn. Workers from the nearby foundries washed here, so it was once known as the Foundrymen\'s Hammam. It has cold, warm and hot rooms and is still in use.',
+    ucret: '90 € per person. (suleymaniyehamami.com.tr, December 2026)',
+    not: 'For couples and families: there are no separate sections for women and men. Booking is required.',
   ),
   'kilic-ali-pasa-hamami': MekanCevirisi(
     ozet: 'A single-domed hammam in Tophane built by Sinan for sailors.',
@@ -74,6 +80,7 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'buyuk-postane': MekanCevirisi(
     ozet: 'Vedat Tek\'s first building, finished in 1909: the largest post office in Türkiye.',
     hikaye: 'Vedat Tek\'s first building, finished in 1909: the largest post office in Türkiye. Work began in 1905 for the Ministry of Posts and Telegraphs. It was the first building of the architect Vedat Tek and one of the first of the First National Architectural Movement. Inside is a bright central hall three storeys high. It is still a post office, and one part houses the free PTT Museum.',
+    not: 'The PTT Museum appears to be temporarily closed for restoration; the building still works as a post office.',
   ),
   'ii-mahmud-turbesi': MekanCevirisi(
     ozet: 'The 1840 tomb on Divanyolu where Mahmud II, Abdülaziz and Abdülhamid II lie.',
@@ -107,14 +114,15 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'belgrad-ormani': MekanCevirisi(
     ozet: 'A wide forest north of the city, full of old dams that once supplied its water.',
     hikaye: 'A wide forest north of the city, full of old dams that once supplied its water. It takes its name from the village of people from Belgrade whom Süleyman the Magnificent settled here on his return from the Serbian campaign. In Byzantine and Ottoman times the city\'s water came from here, and there are still dams and aqueducts among the trees. When the villagers polluted the water, the village was emptied. Today its walking and running tracks are where the city breathes.',
+    ucret: '55 TL on foot; up to 1,050 TL by vehicle type. (blog.tatilsepeti.com, June 2026)',
   ),
   'telli-baba': MekanCevirisi(
     ozet: 'A shrine on the Rumeli Kavağı road where people hoping to marry leave tinsel.',
     hikaye: 'A shrine on the Rumeli Kavağı road where people hoping to marry leave tinsel. No one knows for certain who he was; one story says he was an imam in the army of Mehmed the Conqueror. He is counted among the four spiritual guardians of the Bosphorus. People who hope to marry take a strand of bridal tinsel from the tomb, and those whose wish comes true return to leave one.',
   ),
   'yarimburgaz-magarasi': MekanCevirisi(
-    ozet: 'One of Europe\'s oldest settlements, where people lived about 400,000 years ago.',
-    hikaye: 'One of Europe\'s oldest settlements, where people lived about 400,000 years ago. Traces of Homo erectus, the early humans who spread from Africa to Europe, were found in the cave. Much later, in Byzantine times, a church was carved here. In 2001 it became a first-degree protected archaeological and natural site.',
+    ozet: 'A cave used by people hundreds of thousands of years ago, holding some of Europe\'s oldest human traces.',
+    hikaye: 'A cave used by people hundreds of thousands of years ago, holding some of Europe\'s oldest human traces. Traces of Homo erectus, the early humans who spread from Africa to Europe, were found in the cave. Much later, in Byzantine times, a church was carved here. In 2001 it became a first-degree protected archaeological and natural site.',
     not: 'A protected site with no lighting inside. Do not enter the cave alone or without permission.',
   ),
   'fethipasa-korusu': MekanCevirisi(
@@ -153,7 +161,8 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'perili-kosk': MekanCevirisi(
     ozet: 'A red-brick mansion at Rumelihisarı called "haunted" because its upper floors stood unfinished.',
     hikaye: 'A red-brick mansion at Rumelihisarı called "haunted" because its upper floors stood unfinished. Yusuf Ziya Pasha began building it in the 1910s. When the First World War broke out the workers were called up, and the upper floors stood empty and unglazed for years, so people called it the Haunted Mansion. Today it is an office on weekdays, and its contemporary art collection can be visited at weekends.',
-    not: 'It may be open to visitors only at weekends; check before you go.',
+    not: 'It can be visited only on Saturday and Sunday; it is an office on weekdays.',
+    ucret: 'Adult 350 TL, reduced 100 TL; free up to age 12. (nomadotravel.app, December 2026)',
   ),
   'vezir-hani': MekanCevirisi(
     ozet: 'A han from 1659-1660 at Çemberlitaş, part of the Köprülü complex.',
@@ -194,10 +203,12 @@ const Map<String, MekanCevirisi> simgeCevirileri = {
   'beyazit-devlet-kutuphanesi': MekanCevirisi(
     ozet: 'The first public library founded by the state, in 1884.',
     hikaye: 'The first public library founded by the state, in 1884. The library opened in the former soup kitchen of the Bayezid complex. Today it holds nearly a million items and more than 11,000 manuscripts, and its archive of old newspapers is one of the most important in Türkiye. Remains of a Byzantine church uncovered during restoration can be seen beneath a glass floor.',
+    not: 'The building is due for restoration and earthquake strengthening and the books will be moved (September 2026); ask whether it is open before you go.',
   ),
   'ayasofya-tarih-deneyim-muzesi': MekanCevirisi(
     ozet: 'A museum on Sultanahmet Square telling 1,700 years of Hagia Sophia with light and sound.',
     hikaye: 'A museum on Sultanahmet Square telling 1,700 years of Hagia Sophia with light and sound. The museum is in the former land registry building on the square. The periods of Hagia Sophia as a church, a mosque and a museum are brought to life with projections and narration. It suits anyone who wants to know the story before going into Hagia Sophia.',
+    ucret: 'Turkish citizens 662.50 TL, others 25 €; free under 8. (turkishmuseums.com, December 2026)',
   ),
   'ebristan': MekanCevirisi(
     ozet: 'The marbling workshop of Hikmet Barutçugil, a Living Human Treasure, in a mansion from the 1830s.',

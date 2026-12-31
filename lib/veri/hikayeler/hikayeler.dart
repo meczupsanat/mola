@@ -1,6 +1,7 @@
 import '../../model/uzun_hikaye.dart';
 import 'gaziantep.dart';
 import 'istanbul_hatti.dart';
+import 'istanbul_simge.dart';
 import 'mersin.dart';
 import 'mersin_il.dart';
 import 'osm.dart';
@@ -11,6 +12,7 @@ const Map<String, UzunHikaye> uzunHikayeler = {
   ...gaziantepHikayeleri,
   ...tarihiYarimadaHikayeleri,
   ...istanbulHattiHikayeleri,
+  ...istanbulSimgeHikayeleri,
   ...mersinHikayeleri,
   ...mersinIlHikayeleri,
   ...osmHikayeleri,

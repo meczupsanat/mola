@@ -20,6 +20,7 @@ final List<Mekan> simgeYerler = [
     adres: 'Salacak, Üsküdar',
     not:
         'Kuleye yalnız tekneyle gidiliyor; seferleri gitmeden önce kontrol et.',
+    ucret: 'MüzeKart geçerli (300 TL); kartı olmayana 35 €. Tekne ayrıca 110 TL. (Türkiye Gazetesi, 29 Aralık 2026)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -68,10 +69,10 @@ final List<Mekan> simgeYerler = [
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.029167, 28.949444),
     ozet: 'Fener\'in tepesinde kırmızı tuğlalı binasıyla görünen, 1454\'te kurulan Rum okulu.',
-    hikaye: 'Fener\'in tepesinde kırmızı tuğlalı binasıyla görünen, 1454\'te kurulan Rum okulu. Okul, fetihten bir yıl sonra, 1454\'te kuruldu. Rumlar ona Milletin Büyük Okulu der. Eflak ve Boğdan beyleri, patrikler ve Osmanlı sarayının tercümanları burada yetişti. Bugünkü kırmızı tuğlalı bina 19. yüzyılın sonundan. Okul hâlâ eğitim veriyor.',
+    hikaye: 'Fener\'in tepesinde kırmızı tuğlalı binasıyla görünen, 1454\'te kurulan Rum okulu. Okul, fetihten bir yıl sonra, 1454\'te kuruldu. Rumlar ona Milletin Büyük Okulu der. Eflak ve Boğdan beyleri, patrikler ve Osmanlı sarayının tercümanları burada yetişti. Bugünkü kırmızı tuğlalı bina 19. yüzyılın sonundan. Okul, bina depreme karşı güçlendirilebilsin diye Temmuz 2026\'da Kurtuluş\'taki eski Rum okuluna taşındı.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Balat, Fatih',
-    not: 'Çalışan bir okul; içi gezilmiyor, dışarıdan görülüyor.',
+    not: 'Okul depreme karşı güçlendirme için boşaltıldı; içi gezilmiyor, dışarıdan görülüyor.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -107,6 +108,7 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Osmanlı ordusuna fes ve üniforma dokuyan fabrikadan dönüştürülen sanat merkezi. II. Mahmud, Yeniçeri Ocağı\'nı kaldırdıktan sonra yeni ordunun üniformaları için 1833\'te bir fabrika kurdurdu; fabrika 1839\'da Haliç kıyısındaki bu yere taşındı. 1916\'daki genişletmeyle dokuma sanayisinin en büyük fabrikası oldu. Onarımdan sonra 22 Haziran 2023\'te sergi ve etkinlik yeri olarak açıldı.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Defterdar, Eyüpsultan',
+    ucret: 'Ücretsiz (İBB Kütüphane ve Müzeler, Aralık 2026).',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -158,6 +160,7 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Nurbanu Sultan\'ın 1584\'te yaptırdığı, Mimar Sinan\'a atfedilen ve hâlâ çalışan çifte hamam. II. Selim\'in eşi Nurbanu Sultan hamamı, Üsküdar\'daki Atik Valide Külliyesi\'ne gelir sağlasın diye yaptırdı. Kadınlar ve erkekler için ayrı bölümleri var. 19. yüzyılda Divanyolu genişletilirken bir kısmı yıkıldı. İçeride on iki kenarlı mermer göbek taşı duruyor.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Molla Fenari, Fatih',
+    ucret: 'Hamam 50 €\'dan başlıyor. (istanbul.com, 18 Aralık 2026)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -175,6 +178,7 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Mimar Sinan\'ın Hürrem Sultan için 1556-1557\'de Ayasofya\'nın karşısına yaptığı çifte hamam. Hamam, Bizans\'ın ünlü Zeuksippos Hamamları\'nın kalıntılarının üstünde duruyor. Kadınlar ve erkekler bölümü aynı eksende uç uca, 75 metre boyunca uzanıyor. 1910\'a kadar kullanıldı; sonra cezaevi, kâğıt ve benzin deposu, halı mağazası oldu. Bugün yine hamam.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Cankurtaran, Fatih',
+    ucret: 'Hamam 120 €\'dan başlıyor. (istanbul.com, 18 Aralık 2026)',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -192,6 +196,8 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Süleymaniye Külliyesi\'nin Mimar Sinan yapısı, 1557\'den kalma hamamı. Hamam, külliyenin Haliç\'e bakan yamacında. Yakındaki dökümhanelerin işçileri burada yıkandığı için bir zamanlar Dökmeciler Hamamı diye biliniyordu. Soğukluk, ılıklık ve sıcaklık olarak üç bölümü var ve hâlâ çalışıyor.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Süleymaniye, Fatih',
+    ucret: 'Kişi başı 90 €. (suleymaniyehamami.com.tr, Aralık 2026)',
+    not: 'Çiftler ve aileler için: kadın ve erkek bölümü ayrı değil. Yer ayırtmak gerekiyor.',
     puan: KulturPuani(
       derinlik: 3,
       resmiTaninirlik: 1,
@@ -296,6 +302,7 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Vedat Tek\'in 1909\'da biten ilk eseri; Türkiye\'nin en büyük postane binası. Yapımına 1905\'te Posta ve Telgraf Nezareti için başlandı. Mimar Vedat Tek\'in ilk yapısı ve Birinci Ulusal Mimarlık Akımı\'nın ilk örneklerinden. İçinde üç kat boyunca yükselen aydınlık bir orta salon var. Bina hâlâ postane; bir bölümünde ücretsiz PTT Müzesi bulunuyor.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Hobyar, Fatih',
+    not: 'PTT Müzesi onarım için geçici olarak kapalı görünüyor; bina postane olarak çalışıyor.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -433,6 +440,7 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Şehrin kuzeyinde, eski su bentleriyle dolu geniş orman. Adını, Kanuni\'nin Sırbistan seferinden dönerken getirip yerleştirdiği Belgradlıların köyünden alıyor. Bizans ve Osmanlı döneminde şehrin suyu buradan geliyordu; ağaçların arasında hâlâ bentler ve su kemerleri var. Köylüler suyu kirletince köy boşaltıldı. Bugün yürüyüş ve koşu parkurlarıyla şehrin nefes aldığı yer.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Bahçeköy Merkez, Sarıyer',
+    ucret: 'Yaya 55 TL; araçta türüne göre 1.050 TL\'ye kadar. (blog.tatilsepeti.com, Haziran 2026)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -463,8 +471,8 @@ final List<Mekan> simgeYerler = [
     ad: 'Yarımburgaz Mağarası',
     tur: MekanTuru.tarihiAlan,
     konum: LatLng(41.075381, 28.741493),
-    ozet: 'Yaklaşık 400 bin yıl önce insanların yaşadığı, Avrupa\'nın en eski yerleşimlerinden.',
-    hikaye: 'Yaklaşık 400 bin yıl önce insanların yaşadığı, Avrupa\'nın en eski yerleşimlerinden. Mağarada Afrika\'dan Avrupa\'ya yayılan ilk insanların, Homo erectus\'un izleri bulundu. Çok sonra Bizans döneminde burada bir kilise oyuldu. 2001\'de birinci derece arkeolojik ve doğal sit alanı ilan edildi.',
+    ozet: 'Yüz binlerce yıl önce insanların kullandığı, Avrupa\'nın en eski insan izlerinden bazılarını saklayan mağara.',
+    hikaye: 'Yüz binlerce yıl önce insanların kullandığı, Avrupa\'nın en eski insan izlerinden bazılarını saklayan mağara. Mağarada Afrika\'dan Avrupa\'ya yayılan ilk insanların, Homo erectus\'un izleri bulundu. Çok sonra Bizans döneminde burada bir kilise oyuldu. 2001\'de birinci derece arkeolojik ve doğal sit alanı ilan edildi.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Altınşehir, Başakşehir',
     not:
@@ -622,7 +630,8 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Rumelihisarı\'nda, yarım kalan katları yüzünden "perili" denen kırmızı tuğlalı köşk. Yusuf Ziya Paşa köşkü 1910\'larda yaptırmaya başladı. Birinci Dünya Savaşı çıkınca işçiler askere gitti ve üst katlar uzun yıllar boş, camsız kaldı; halk da köşke Perili dedi. Bugün hafta içi ofis; hafta sonları çağdaş sanat koleksiyonu gezilebiliyor.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Rumeli Hisarı, Sarıyer',
-    not: 'Yalnız hafta sonu ziyarete açık olabilir; gitmeden önce sor.',
+    not: 'Yalnız cumartesi ve pazar gezilir; hafta içi ofis.',
+    ucret: 'Tam 350 TL, indirimli 100 TL; 12 yaşa kadar ücretsiz. (nomadotravel.app, Aralık 2026)',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -779,6 +788,7 @@ final List<Mekan> simgeYerler = [
     hikaye: '1884\'te devlet eliyle kurulan ilk halk kütüphanesi. Kütüphane, Bayezid Külliyesi\'nin eski imaret binasında açıldı. Bugün bir milyona yakın eser ve 11 binden fazla yazma barındırıyor; eski gazete arşivi Türkiye\'nin en önemlilerinden. Onarımda ortaya çıkan Bizans kilisesi kalıntısı cam zeminin altından görülüyor.',
     kaynak: 'Vikipedi (wikipedia.org); OpenStreetMap katkıcıları (openstreetmap.org)',
     adres: 'Beyazıt, Fatih',
+    not: 'Bina onarım ve deprem güçlendirmesine giriyor, kitaplar taşınacak (Eylül 2026); gitmeden önce açık mı diye sor.',
     puan: KulturPuani(
       derinlik: 2,
       resmiTaninirlik: 1,
@@ -796,6 +806,7 @@ final List<Mekan> simgeYerler = [
     hikaye: 'Ayasofya\'nın 1.700 yılını ışık ve sesle anlatan, Sultanahmet Meydanı\'ndaki müze. Müze, meydandaki eski Defter-i Hakanî (tapu) binasında. Ayasofya\'nın kilise, cami ve müze olarak geçirdiği dönemler yansıtma ve sesli anlatımla canlandırılıyor. Ayasofya\'ya girmeden önce öyküsünü öğrenmek isteyenler için uygun.',
     kaynak: 'OpenStreetMap katkıcıları (openstreetmap.org); Vikipedi (wikipedia.org)',
     adres: 'Binbirdirek, Fatih',
+    ucret: 'T.C. vatandaşına 662,50 TL, yabancıya 25 €; 8 yaş altı ücretsiz. (turkishmuseums.com, Aralık 2026)',
     puan: KulturPuani(
       derinlik: 1,
       resmiTaninirlik: 1,

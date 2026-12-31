@@ -296,6 +296,7 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w1551817183': MekanCevirisi(
     ozet: 'Nature area.',
     hikaye: 'Nature area. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    ucret: '60 TL per person. (blog.tatilsepeti.com, June 2026)',
   ),
   'osm-r20303726': MekanCevirisi(
     ozet: 'Park.',
@@ -568,6 +569,7 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-w746217504': MekanCevirisi(
     ozet: 'A church on Büyükada\'s highest hill, climbed by tens of thousands on 23 April to make a wish.',
     hikaye: 'A church on Büyükada\'s highest hill, climbed by tens of thousands on 23 April to make a wish. Records mention a church here in 1751; the present stone church was built in 1905 and opened in 1909. On 23 April and 24 September people of every faith walk up the steep path, some barefoot and in silence. Unwinding a reel of thread along the way is part of making a wish. The hill looks over the Marmara and the other islands.',
+    ucret: 'Free (istanbul.com, December 2026).',
   ),
   'osm-w1019732126': MekanCevirisi(
     ozet: 'A Greek Orthodox monastery among the pines on Büyükada\'s Hill of Jesus.',
@@ -588,11 +590,12 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
   'osm-r14772149': MekanCevirisi(
     ozet: 'A fifty-hectare botanical garden split into islands inside a motorway junction.',
     hikaye: 'A fifty-hectare botanical garden split into islands inside a motorway junction. It was founded in 1995 on empty land left between the motorways. Tunnels link the islands, which hold over two thousand plant species, walking paths and a discovery island for children. Nothing is sold inside, so bring your own water.',
-    ucret: 'Free (visit.istanbul, December 2026).',
+    ucret: 'Free (wanderlog.com, December 2026).',
   ),
   'osm-w1184809110': MekanCevirisi(
     ozet: 'Nature area.',
     hikaye: 'Nature area. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    ucret: '180 TL by car. (blog.tatilsepeti.com, June 2026)',
   ),
   'osm-w626201295': MekanCevirisi(
     ozet: 'Nature area.',

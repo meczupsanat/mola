@@ -435,6 +435,11 @@ const Map<String, String> arapcaMetinler = {
   'Kuru fasulyeci': 'مطعم فاصولياء',
   'Büryancı': 'مطعم بوريان',
   'Şekerci': 'محل سكاكر',
+  'Çiftler ve aileler için: kadın ve erkek bölümü ayrı değil. Yer ayırtmak gerekiyor.': 'للأزواج والعائلات: لا توجد أقسام منفصلة للنساء والرجال. الحجز ضروري.',
+  'PTT Müzesi onarım için geçici olarak kapalı görünüyor; bina postane olarak çalışıyor.': 'يبدو أن متحف البريد مغلق مؤقتًا للترميم؛ والمبنى يعمل مكتب بريد.',
+  'Yalnız cumartesi ve pazar gezilir; hafta içi ofis.': 'يمكن زيارته يومي السبت والأحد فقط؛ وهو مكتب في أيام الأسبوع.',
+  'Bina onarım ve deprem güçlendirmesine giriyor, kitaplar taşınacak (Eylül 2026); gitmeden önce açık mı diye sor.': 'المبنى مقبل على الترميم والتقوية ضد الزلازل وستُنقل الكتب (سبتمبر 2026)؛ اسأل إن كان مفتوحًا قبل الذهاب.',
+  'Okul depreme karşı güçlendirme için boşaltıldı; içi gezilmiyor, dışarıdan görülüyor.': 'أُخليت المدرسة لتقويتها ضد الزلازل؛ لا يمكن زيارتها من الداخل، بل تُرى من الخارج.',
   'Girişi yapının dış cephesinde değil, iç avluda: merdivenlerden çık, sağdaki yapıya doğru yaklaşık 50 metre yürü.': 'المدخل ليس في الواجهة الخارجية بل في الفناء الداخلي: اصعد الدرج وامشِ نحو 50 مترًا باتجاه المبنى الذي على اليمين.',
   'Girişi iç avluda: merdivenlerden çık, sağdaki yapıya doğru yaklaşık 50 metre yürü; Panorama Müzesi\'nin girişine dönükken 20 metre solda. Rezervasyon yalnız telefonla.': 'المدخل في الفناء الداخلي: اصعد الدرج وامشِ نحو 50 مترًا باتجاه المبنى الذي على اليمين؛ وعندما تواجه مدخل متحف البانوراما يكون على بعد 20 مترًا إلى يسارك. الحجز بالهاتف فقط.',
   'Çiğbörekçi': 'محل تشي بورك',
@@ -1507,8 +1512,8 @@ const Map<String, String> arapcaOzetler = {
       'غابة واسعة شمال المدينة، مليئة بسدود قديمة كانت تمدّها بالماء.',
   'A shrine on the Rumeli Kavağı road where people hoping to marry leave tinsel.':
       'ضريح على طريق روملي كفاغي يترك فيه الراغبون في الزواج خيوطًا لامعة.',
-  'One of Europe\'s oldest settlements, where people lived about 400,000 years ago.':
-      'من أقدم المستوطنات في أوروبا، سكنه البشر قبل نحو 400 ألف عام.',
+  'A cave used by people hundreds of thousands of years ago, holding some of Europe\'s oldest human traces.':
+      'مغارة استخدمها البشر قبل مئات آلاف السنين، وفيها بعض أقدم آثار الإنسان في أوروبا.',
   'A wooded park facing the Bosphorus between Kuzguncuk and Sultantepe.':
       'حديقة مشجّرة تطل على البوسفور بين كوزغونجوك وسلطان تبه.',
   'A 35-hectare grove between Koşuyolu and Altunizade, kept in its natural state.':
