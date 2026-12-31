@@ -11,8 +11,8 @@ def al(q):
         time.sleep(8)
     return []
 Q={
-"G":'''[out:json][timeout:60];(nwr["name"~"Abdo|Özen|Helva|Sakıp|Sakip|Çağdaş|Hacı ?[Bb]aba|Şirehan|Kırkayak",i](37.03,37.33,37.10,37.42);way["highway"]["name"~"Dayı Ahmet|Karagöz C|Bozağa|Kemal Köker|Aydınbaba"](37.03,37.33,37.10,37.42););out center tags;''',
-"M":'''[out:json][timeout:60];(nwr["name"~"Kerebi|Hayri|Emin Usta|Mehmet Usta|Bedii|Ada Kebap|Ziya Efendi|Cezerye|İnci|Göksel",i]["highway"!~"."](36.4,34.0,37.0,35.0);way["highway"]["name"~"^(3415|3401)"](36.90,34.87,36.94,34.92););out center tags;'''}
+"I":'''[out:json][timeout:60];(nwr["name"~"Antiochia|Çok ?Çok|Cok ?Cok|Haçapuri|Hacapuri|Jash|Despina|Dubb|Ara Kafe|Kafe Ara|Cafe Ara|Pizzeria Pera|Pera Thai|Neolokal|Asmalı Cavit|Cibalikap|Odabaş|Çiğ ?[Bb]örek|Çibörek|Türk.*Fatih Tutak|Cuma|Tatar",i]["amenity"](40.95,28.88,41.10,29.08););out center tags;''',
+"G":'''[out:json][timeout:60];(way["highway"]["name"~"İnönü Cad"](37.050,37.375,37.065,37.395););out center tags;'''}
 for s,q in Q.items():
     for e in al(q):
         c=e.get("center",e); t=e["tags"]
