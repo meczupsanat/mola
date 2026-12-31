@@ -56,7 +56,7 @@ def iste(q):
 
 def main():
     ad = sys.argv[1]
-    n = 12
+    n = 14
     hepsi, eksik = {}, []
     for i in range(n):
         w, e = B + (D - B) * i / n, B + (D - B) * (i + 1) / n

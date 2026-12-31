@@ -14,10 +14,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ad: [tarihi, tarihi2, tarihi3]
+        ad: [viki, semt0, semt1, adla, adla2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tool/osm/parca.py ${{ matrix.ad }}
+      - run: python tool/osm/zengin.py ${{ matrix.ad }}
