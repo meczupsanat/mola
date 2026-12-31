@@ -1031,6 +1031,18 @@ class Sunucu {
     return c is Map ? Map<String, dynamic>.from(c) : const {};
   }
 
+  /// Kalp: yeri adsız hesapla sever ya da sevgiyi geri alır; yeni sayı.
+  Future<int> yeriSev(String mekanId, bool sev) async =>
+      ((await _rpc('yeri_sev', {'p_mekan_id': mekanId, 'p_sev': sev})) as num?)
+          ?.toInt() ??
+      0;
+
+  /// Yeri seven kişi sayısı.
+  Future<int> yerSevenSayisi(String mekanId) async =>
+      ((await _rpc('yer_seven_sayisi', {'p_mekan_id': mekanId})) as num?)
+          ?.toInt() ??
+      0;
+
   /// Bugün bu yerde duran kişi sayısı; 3'ten azsa 0.
   Future<int> bugunBuradaydilar(String mekanId) async =>
       ((await _rpc('bugun_buradaydilar', {'p_mekan_id': mekanId})) as num?)

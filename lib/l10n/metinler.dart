@@ -4284,6 +4284,12 @@ abstract class Metinler {
   /// **'{p0} kişi katılıyor'**
   String m0KisiKatiliyor(Object p0);
 
+  /// No description provided for @m0KisiSevdi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} kişi sevdi'**
+  String m0KisiSevdi(Object p0);
+
   /// No description provided for @iptalEt.
   ///
   /// In tr, this message translates to:
@@ -4959,7 +4965,7 @@ abstract class Metinler {
   /// No description provided for @sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin.
   ///
   /// In tr, this message translates to:
-  /// **'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.'**
+  /// **'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, kalplerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nBu telefondaki listelerin (Sevdiklerin de), Hassasiyetlerim seçimlerin ve kilon kalır.'**
   String get sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin;
 
   /// No description provided for @kaydinSilindiYenidenKullanirsanYeniBir.
@@ -5025,7 +5031,7 @@ abstract class Metinler {
   /// No description provided for @sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo.
   ///
   /// In tr, this message translates to:
-  /// **'Sevdiklerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.'**
+  /// **'Gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır; uygulamayı silersen silinir. Kalbe dokunduğun yerler, kaç kişinin sevdiği görünsün diye adsız olarak sunucuya da yazılır.'**
   String get sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo;
 
   /// No description provided for @puanlarinSunucudaSaklanir.

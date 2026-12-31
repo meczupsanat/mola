@@ -19,6 +19,7 @@ import 'eski_foto.dart';
 import 'bugun_buradaydilar.dart';
 import 'anlik_notlar.dart';
 import 'degerlendirme.dart';
+import 'kac_kisi_sevdi.dart';
 import '../veri/eski_fotograflar.dart';
 import '../veri/gezgin_notlari.dart';
 import 'sesli_kapsul.dart';
@@ -265,6 +266,7 @@ class MekanDetayBolumleri extends StatelessWidget {
             yakinda: yakinda,
             testNotlari: testNotlari,
           ),
+        KacKisiSevdi(mekanId: mekan.id),
         BugunBuradaydilar(mekanId: mekan.id),
         const SizedBox(height: 4),
         ZiyaretBilgisi(mekan: mekan, kutular: false),

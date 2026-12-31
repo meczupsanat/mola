@@ -1,3 +1,4 @@
+import 'durum/sevenler.dart';
 import 'durum/okuma_hizi.dart';
 
 import 'dart:async';
@@ -247,6 +248,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       uygulamaSunucusu = s;
       ziyaretSayaci = ZiyaretSayaci(s)..yukle();
       degerlendirmeDeposu = DegerlendirmeDeposu(s);
+      sevgiDeposu = SevgiDeposu(s)..yukle();
     }
     _puanlar.yukle().then((_) {
       final s = widget.sunucu;
@@ -272,6 +274,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       _hisler.sifirla();
       ziyaretSayaci?.temizle();
       degerlendirmeDeposu?.temizle();
+      await sevgiDeposu?.temizle();
       await kasifAdiSakla('');
       await _esitleyici?.sifirla();
       await _gonderici?.temizle();

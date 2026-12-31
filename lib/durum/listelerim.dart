@@ -6,6 +6,7 @@ import '../model/kayitli_rota.dart';
 import '../servis/liste_deposu.dart';
 import '../servis/saat.dart';
 import '../veri/yemek_turleri.dart';
+import 'sevenler.dart';
 
 /// Kullanıcının kişisel listeleri: Favorilerim, Radarımdakiler,
 /// Gitmek İstemiyorum, Rotam (sıralı duraklar) ve uğranan yerler. Depo verilirse her değişiklik telefona yazılır ve
@@ -390,6 +391,7 @@ class Listelerim extends ChangeNotifier {
 
   void favoriDegistir(String id) {
     if (!_favori.remove(id)) _favori.add(id);
+    sevgiDeposu?.degistir(id, _favori.contains(id));
     notifyListeners();
   }
 

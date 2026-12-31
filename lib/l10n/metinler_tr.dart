@@ -2604,6 +2604,11 @@ class MetinlerTr extends Metinler {
   }
 
   @override
+  String m0KisiSevdi(Object p0) {
+    return '$p0 kişi sevdi';
+  }
+
+  @override
   String get iptalEt => 'İptal et';
 
   @override
@@ -2976,7 +2981,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin =>
-      'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.';
+      'Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, kalplerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nBu telefondaki listelerin (Sevdiklerin de), Hassasiyetlerim seçimlerin ve kilon kalır.';
 
   @override
   String get kaydinSilindiYenidenKullanirsanYeniBir =>
@@ -3016,7 +3021,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo =>
-      'Sevdiklerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.';
+      'Gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır; uygulamayı silersen silinir. Kalbe dokunduğun yerler, kaç kişinin sevdiği görünsün diye adsız olarak sunucuya da yazılır.';
 
   @override
   String get puanlarinSunucudaSaklanir => 'Puanların sunucuda saklanır';

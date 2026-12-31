@@ -2138,6 +2138,14 @@
       }
     }
   },
+  "m0KisiSevdi": "{p0} kişi sevdi",
+  "@m0KisiSevdi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
   "iptalEt": "İptal et",
   "katiliyorsun": "Katılıyorsun",
   "katil": "Katıl",
@@ -2288,7 +2296,7 @@
   "henuzYokBirYerinSayfasindakiBu": "Henüz yok. Bir yerin sayfasındaki \"Bu yer hakkında\" bölümünden ya da menüden \"Eksik yer bildir\" ile ekleyebilirsin.",
   "buNotuSil": "Bu notu sil",
   "verilerinSilinsinMi": "Verilerin silinsin mi?",
-  "sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin": "Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nSevdiklerin, listelerin, Hassasiyetlerim seçimlerin ve kilon yalnız bu telefonda durur; onlar kalır.",
+  "sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin": "Sunucudaki puanların, uğradığın yerler, değerlendirmelerin, kalplerin, oyların, bildirimlerin ve bildirim fotoğrafların silinir; adsız hesabın kapanır. Telefondaki puanların ve mola cevapların da sıfırlanır. Bu geri alınamaz.\n\nBu telefondaki listelerin (Sevdiklerin de), Hassasiyetlerim seçimlerin ve kilon kalır.",
   "kaydinSilindiYenidenKullanirsanYeniBir": "Kaydın silindi. Yeniden kullanırsan yeni bir adsız hesap açılır.",
   "silinemediInternetiniKontrolEdipYenidenDener": "Silinemedi; internetini kontrol edip yeniden dener misin?",
   "konumunTelefondaIslenir": "Konumun MOLA'da saklanmaz",
@@ -2299,7 +2307,7 @@
   "havaDurumu": "Hava durumu",
   "havaIcinYaklasikKonumunBirKilometre": "Hava için yaklaşık konumun (bir kilometre kadar yuvarlanmış) Open-Meteo hava servisine gider. Kim olduğun gitmez.",
   "listelerin": "Listelerin",
-  "sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo": "Sevdiklerin, gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır. Uygulamayı silersen onlar da silinir.",
+  "sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo": "Gideceklerin, seçtiğin alerjenler, girdiğin kilo ve \"Bu mola nasıl geldi?\" cevapların yalnız bu telefonda saklanır; uygulamayı silersen silinir. Kalbe dokunduğun yerler, kaç kişinin sevdiği görünsün diye adsız olarak sunucuya da yazılır.",
   "puanlarinSunucudaSaklanir": "Puanların sunucuda saklanır",
   "puanlarinKaybolmasinDiyeMolaSanaAdsiz": "Puanların kaybolmasın diye MOLA sana adsız bir misafir hesap açar; adın, e-postan ve telefon numaran istenmez. Sunucuda her puanın türü ve miktarı, uğradığın yer, yürüdüğün mesafe ve günü tutulur.",
   "bugunBuradaydilar": "Bugün buradaydılar",

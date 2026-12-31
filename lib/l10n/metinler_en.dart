@@ -2609,6 +2609,11 @@ class MetinlerEn extends Metinler {
   }
 
   @override
+  String m0KisiSevdi(Object p0) {
+    return 'Loved by $p0';
+  }
+
+  @override
   String get iptalEt => 'Cancel';
 
   @override
@@ -2985,7 +2990,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get sunucudakiPuanlarinUgradiginYerlerDegerlendirmelerinOylarin =>
-      'Your points on the server, the places you stopped at, your ratings, votes, reports and report photos are deleted, and your anonymous account is closed. Your points and break answers on the phone are reset too. This cannot be undone.\n\nYour favourites, lists, Sensitivities choices and weight stay only on this phone; they are kept.';
+      'Your points on the server, the places you stopped at, your ratings, hearts, votes, reports and report photos are deleted, and your anonymous account is closed. Your points and break answers on the phone are reset too. This cannot be undone.\n\nThe lists on this phone (favourites included), your Sensitivities choices and weight are kept.';
 
   @override
   String get kaydinSilindiYenidenKullanirsanYeniBir =>
@@ -3025,7 +3030,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get sevdiklerinGideceklerinSectiginAlerjenlerGirdiginKilo =>
-      'Your favourites, places to go, the allergens you pick, the weight you enter and your answers to \"How was this break?\" are kept only on this phone. If you delete the app, they are deleted too.';
+      'Your places to go, the allergens you pick, the weight you enter and your answers to \"How was this break?\" are kept only on this phone and go when you delete the app. Places you tap the heart on are also recorded anonymously on the server, to show how many people love them.';
 
   @override
   String get puanlarinSunucudaSaklanir => 'Your points are kept on the server';
