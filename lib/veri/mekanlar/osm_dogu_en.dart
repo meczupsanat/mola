@@ -746,4 +746,15 @@ const Map<String, MekanCevirisi> osmDoguCevirileri = {
     hikaye: 'A municipal social facility; affordable and municipally inspected. Its details come from OpenStreetMap contributors; its story has not been written yet.',
     not: 'Details come from OpenStreetMap; check that it is still open before going.',
   ),
+  'yuzyillik-markalar-muzesi': MekanCevirisi(
+    ozet: 'A museum in the Yeşil Ev mansion telling the stories of Turkish brands more than a hundred years old.',
+    hikaye: 'Yeşil Ev (the Green House) is a 19th-century wooden mansion built for Şükrü Bey, minister of the Ottoman tobacco administration. The Touring and Automobile Club of Turkey bought it in 1977 and restored it under Çelik Gülersoy. The Century-Old Brands Association and the club opened a joint museum here. It shows old packaging, advertisements, photographs and portraits of founders, including the past of places on this map such as Hacı Bekir, Pandeli and Güllüoğlu. The Medal of Independence awarded to Eyüp Sabri Tuncer draws the most interest.',
+    not: 'Groups of more than five should contact the museum in advance.',
+    ucret: 'Free (yuzyillikmarkalarmuzesi.com, December 2026).',
+  ),
+  'splendid-palas-buyukada': MekanCevirisi(
+    ozet: 'A twin-domed building on the Büyükada shore, a hotel since the early 1900s.',
+    hikaye: 'Marshal Kazım Pasha of Chios bought the site of the burnt-down Giacomo Hotel and had a hotel built here that resembled the Splendid in Cannes. Its architect was Kaludi Laskaris. Sources give both 1908 and 1911 for the opening. Rooms with balconies are arranged around a glass-covered inner court; it was the first hotel on the island with a lift. In 1920 the British proposed holding talks here to end the Russian Civil War, but they never took place. The hotel still belongs to Kazım Pasha\'s descendants.',
+    not: 'This is a working hotel; ask at reception before looking around inside.',
+  ),
 };

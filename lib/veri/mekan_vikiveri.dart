@@ -1,3 +1,4 @@
+import 'mekanlar/istanbul_simge_vikiveri.dart';
 import 'mekanlar/osm_dogu_vikiveri.dart';
 import 'mekanlar/osm_vikiveri.dart';
 
@@ -11,6 +12,7 @@ const Map<String, String> mekanVikiveri = {
   ..._elleKimlikler,
   ...osmVikiveri,
   ...osmDoguVikiveri,
+  ...simgeVikiveri,
 };
 
 const Map<String, String> _elleKimlikler = {

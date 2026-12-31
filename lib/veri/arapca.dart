@@ -1412,6 +1412,148 @@ const Map<String, String> arapcaOzetler = {
       'محل سكاكر في كوتشوك بازار تديره العائلة نفسها منذ عام 1865.',
   'A coffeehouse by the Kanlıca pier, open since 1870 and known for its yoghurt with icing sugar.':
       'مقهى بجوار رصيف كانليجا مفتوح منذ عام 1870، معروف باللبن المرشوش بالسكر الناعم.',
+  'The Kadıköy Market bakery of a family that began as simit makers in Balat in 1836.':
+      'مخبز في سوق قاضي كوي لعائلة بدأت بصنع السميت في بلاط عام 1836.',
+  'The shop in the original neighbourhood of a confectioner founded in Bahçekapı in 1864.':
+      'محل في الحي الأول لصانع سكاكر تأسس في بهجه قابي عام 1864.',
+  'A confectioner founded in 1883 by the composer and oud player Cemil Bey and still run by his family.':
+      'محل سكاكر أسسه عام 1883 الملحن وعازف العود جميل بك، وما زالت عائلته تديره.',
+  'A museum in the Yeşil Ev mansion telling the stories of Turkish brands more than a hundred years old.':
+      'متحف في قصر يشيل إيف يروي قصص علامات تجارية تركية تجاوز عمرها مئة عام.',
+  'A twin-domed building on the Büyükada shore, a hotel since the early 1900s.':
+      'مبنى ذو قبتين على شاطئ بويوك أدا، وهو فندق منذ أوائل القرن العشرين.',
+  'The symbol of the city: a tower on a small islet off Üsküdar.':
+      'رمز المدينة: برج على جزيرة صغيرة قبالة أسكودار.',
+  'A 27-metre clock tower that Abdülhamid II had built in front of Dolmabahçe Palace in the 1890s.':
+      'برج ساعة بارتفاع 27 مترًا بناه عبد الحميد الثاني أمام قصر دولمه بهجه في تسعينيات القرن التاسع عشر.',
+  'The bridge joining Karaköy and Eminönü across the Golden Horn, known for its anglers.':
+      'جسر يصل بين كاراكوي وأمينونو فوق القرن الذهبي، ومعروف بصيّاديه.',
+  'A Greek school founded in 1454, seen from afar in its red-brick building above Fener.':
+      'مدرسة رومية تأسست عام 1454، تُرى من بعيد بمبناها من الطوب الأحمر فوق حي فنر.',
+  'The synagogue in Balat of Jews who came from Yambol in Bulgaria.':
+      'كنيس في بلاط ليهود قدموا من مدينة يامبول في بلغاريا.',
+  'An arts centre in the factory that once made fezzes and uniforms for the Ottoman army.':
+      'مركز فنون في المصنع الذي كان يصنع الطرابيش والبزّات للجيش العثماني.',
+  'An ornate arcade from 1876 on İstiklal Avenue, known for its meyhanes.':
+      'ممر مزخرف من عام 1876 في شارع الاستقلال، معروف بحاناته.',
+  'A working hammam behind Galatasaray, with a history going back to the 15th century.':
+      'حمّام ما زال يعمل خلف غلطة سراي ويعود تاريخه إلى القرن الخامس عشر.',
+  'A working double hammam built for Nurbanu Sultan in 1584 and attributed to Sinan.':
+      'حمّام مزدوج ما زال يعمل، بُني لنوربانو سلطان عام 1584 ويُنسب إلى المعمار سنان.',
+  'A double hammam Sinan built for Hürrem Sultan opposite Hagia Sophia in 1556-1557.':
+      'حمّام مزدوج بناه سنان لخُرَّم سلطان مقابل آيا صوفيا بين عامي 1556 و1557.',
+  'The hammam of the Süleymaniye complex, built by Sinan in 1557.':
+      'حمّام مجمّع السليمانية، بناه المعمار سنان عام 1557.',
+  'A single-domed hammam in Tophane built by Sinan for sailors.':
+      'حمّام بقبة واحدة في طوبخانة بناه سنان للبحّارة.',
+  'A hammam Barbarossa Hayreddin Pasha commissioned from Sinan, above a Byzantine cistern.':
+      'حمّام كلّف به بربروس خير الدين باشا المعمار سنان، وتحته خزّان ماء بيزنطي.',
+  'The four-towered barracks where Florence Nightingale nursed the wounded in the Crimean War.':
+      'ثكنة بأربعة أبراج عالجت فيها فلورنس نايتنغيل الجرحى في حرب القرم.',
+  'A pavilion built for Mehmed the Conqueror in 1472, famous for its tiled entrance.':
+      'جناح بُني لمحمد الفاتح عام 1472، مشهور بمدخله المكسوّ بالقاشاني.',
+  'A small car-free street of wooden houses between Hagia Sophia and Topkapı Palace.':
+      'شارع صغير للمشاة فيه بيوت خشبية بين آيا صوفيا وقصر طوب قابي.',
+  'Vedat Tek\'s first building, finished in 1909: the largest post office in Türkiye.':
+      'أول أعمال المعمار ودات تك، اكتمل عام 1909، وهو أكبر مبنى بريد في تركيا.',
+  'The 1840 tomb on Divanyolu where Mahmud II, Abdülaziz and Abdülhamid II lie.':
+      'ضريح من عام 1840 في شارع الديوان يرقد فيه محمود الثاني وعبد العزيز وعبد الحميد الثاني.',
+  'Istanbul\'s largest Mevlevi lodge, where Itrî, Dede Efendi and Şeyh Galip were trained.':
+      'أكبر تكية مولوية في إسطنبول، تخرّج فيها عطري ودده أفندي والشيخ غالب.',
+  'The curving stairs on Bankalar Street built by the Camondo banking family.':
+      'الدرج المتعرّج في شارع البنوك الذي بنته عائلة كاموندو المصرفية.',
+  'Istanbul\'s first Art Nouveau building, made for Jean Botter, tailor to Abdülhamid II.':
+      'أول مبنى من طراز الفن الجديد في إسطنبول، بُني لجان بوتر خيّاط عبد الحميد الثاني.',
+  'A courtyard building at Tünel from 1831, once the Russian embassy and later home to artists.':
+      'مبنى بفناء في تونيل من عام 1831، كان سفارة روسية ثم صار مسكنًا للفنانين.',
+  'A 1910 apartment building on İstiklal Avenue where the poet Mehmet Âkif Ersoy spent his last days.':
+      'عمارة من عام 1910 في شارع الاستقلال أمضى فيها الشاعر محمد عاكف أرصوي أيامه الأخيرة.',
+  'The world\'s second-oldest underground line after London, running since 1875.':
+      'ثاني أقدم خط تحت الأرض في العالم بعد لندن، يعمل منذ عام 1875.',
+  'A wide forest north of the city, full of old dams that once supplied its water.':
+      'غابة واسعة شمال المدينة، مليئة بسدود قديمة كانت تمدّها بالماء.',
+  'A shrine on the Rumeli Kavağı road where people hoping to marry leave tinsel.':
+      'ضريح على طريق روملي كفاغي يترك فيه الراغبون في الزواج خيوطًا لامعة.',
+  'One of Europe\'s oldest settlements, where people lived about 400,000 years ago.':
+      'من أقدم المستوطنات في أوروبا، سكنه البشر قبل نحو 400 ألف عام.',
+  'A wooded park facing the Bosphorus between Kuzguncuk and Sultantepe.':
+      'حديقة مشجّرة تطل على البوسفور بين كوزغونجوك وسلطان تبه.',
+  'A 35-hectare grove between Koşuyolu and Altunizade, kept in its natural state.':
+      'بستان مساحته 35 هكتارًا بين قوشويولو وألتوني زاده، محفوظ على حاله الطبيعية.',
+  'A house museum in Cihangir with the typewriter, hat and letters of the writer Orhan Kemal.':
+      'بيت متحف في جيهانغير يضم الآلة الكاتبة والقبعة ورسائل الكاتب أورهان كمال.',
+  'A 19th-century arcade off İstiklal Avenue with tea tables in its courtyard.':
+      'ممر من القرن التاسع عشر متفرّع من شارع الاستقلال تُشرب في فنائه أكواب الشاي.',
+  'One of Beyoğlu\'s oldest and largest arcades, built between 1901 and 1908.':
+      'من أقدم ممرات بيوغلو وأكبرها، بُني بين عامي 1901 و1908.',
+  'A brick mansion on the hill of Cerrahpaşa, now a cultural centre.':
+      'قصر من الطوب على تلة جراح باشا، وهو اليوم مركز ثقافي.',
+  'The oldest large monument in the city, set up at Delphi in 479 BC.':
+      'أقدم نصب كبير في المدينة، أُقيم في دلفي عام 479 قبل الميلاد.',
+  'The surviving piece of the point from which all road distances were measured in Byzantium.':
+      'ما بقي من النقطة التي كانت تُقاس منها مسافات الطرق كلها في بيزنطة.',
+  'A red-brick mansion at Rumelihisarı called "haunted" because its upper floors stood unfinished.':
+      'قصر من الطوب الأحمر في روملي حصار سُمّي «المسكون» لأن طوابقه العليا بقيت غير مكتملة.',
+  'A han from 1659-1660 at Çemberlitaş, part of the Köprülü complex.':
+      'خان من عامي 1659-1660 في تشمبرلي طاش، من مجمّع كوبرولو.',
+  'A tobacco factory opened in 1884 where thousands of women worked; now a university.':
+      'مصنع تبغ افتُتح عام 1884 وعملت فيه آلاف النساء، وهو اليوم جامعة.',
+  'A cross-shaped arcade in Karaköy from 1860.':
+      'ممر على شكل صليب في كاراكوي من عام 1860.',
+  'A red-painted Bosphorus mansion in Kandilli from 1850.':
+      'قصر على البوسفور مطلي بالأحمر في قنديللي من عام 1850.',
+  'One of the best-known buildings on the Bosphorus, with two pointed towers on the Çengelköy shore.':
+      'من أشهر مباني البوسفور ببرجيه المدبّبين على شاطئ تشنغل كوي.',
+  'The 18th-century water distribution building that gave Taksim its name; now the Republic Museum.':
+      'مبنى توزيع المياه من القرن الثامن عشر الذي أعطى تقسيم اسمها، وهو اليوم متحف الجمهورية.',
+  'A clock tower built for Sultan Abdülmecid, now standing in the middle of Galataport.':
+      'برج ساعة بُني للسلطان عبد المجيد، ويقف اليوم وسط غلطة بورت.',
+  'The dungeons of the Blachernae Palace, built against the city walls.':
+      'زنازين قصر بلاخرنا الملاصقة لأسوار المدينة.',
+  'The first public library founded by the state, in 1884.':
+      'أول مكتبة عامة أسستها الدولة عام 1884.',
+  'A museum on Sultanahmet Square telling 1,700 years of Hagia Sophia with light and sound.':
+      'متحف في ميدان السلطان أحمد يروي 1700 عام من تاريخ آيا صوفيا بالضوء والصوت.',
+  'The marbling workshop of Hikmet Barutçugil, a Living Human Treasure, in a mansion from the 1830s.':
+      'ورشة فن الإبرو لحكمت باروتشوغيل، أحد الكنوز البشرية الحية، في قصر من ثلاثينيات القرن التاسع عشر.',
+  'A bakery founded in Beşiktaş Market in 1893 and known for its biscuits.':
+      'مخبز تأسس في سوق بشكتاش عام 1893 ومعروف ببسكويته.',
+  'A restaurant in Kadıköy Market that keeps Anatolia\'s forgotten dishes alive.':
+      'مطعم في سوق قاضي كوي يحيي أطباق الأناضول المنسية.',
+  'The first Istanbul shop of a family of kebab makers that began in Gaziantep in 1912.':
+      'أول محل في إسطنبول لعائلة كباب بدأت في غازي عنتاب عام 1912.',
+  'A small shop that has made syrupy sponge rolls with apricot marmalade for three generations.':
+      'محل صغير يصنع منذ ثلاثة أجيال لفائف الكعك بالقطر ومربى المشمش.',
+  'A coffee roaster on Hasırcılar Street that has roasted over a wood fire since 1890.':
+      'محمصة قهوة في شارع حصرجيلر تحمّص على نار الحطب منذ عام 1890.',
+  'A pickle shop founded in 1913 and remembered from the film Neşeli Günler.':
+      'محل مخللات تأسس عام 1913 واشتهر بظهوره في فيلم «أيام سعيدة» التركي.',
+  'A family shop that has made pickles in Kadıköy Market since 1935.':
+      'محل عائلي يصنع المخللات في سوق قاضي كوي منذ عام 1935.',
+  'A tradesmen\'s eatery in Karaköy named after 1952, the year Türkiye joined NATO.':
+      'مطعم شعبي في كاراكوي سُمّي على عام 1952 حين انضمت تركيا إلى الناتو.',
+  'An old high-ceilinged meyhane in Yedikule from the end of the 19th century.':
+      'حانة قديمة عالية السقف في يديكوله من أواخر القرن التاسع عشر.',
+  'An ice cream shop run by the same family since 1970, part of every Yeşilköy stroll.':
+      'محل مثلجات تديره العائلة نفسها منذ عام 1970 ويرافق نزهات يشيل كوي.',
+  'A milk pudding shop founded in 1915 that makes clotted cream from its own buffaloes\' milk.':
+      'محل حلويات حليب تأسس عام 1915 ويصنع القشطة من حليب جواميسه.',
+  'A restaurant that brings recipes of the Ottoman palace kitchen to today\'s table.':
+      'مطعم ينقل وصفات مطبخ القصر العثماني إلى مائدة اليوم.',
+  'A small shop in Sirkeci that cooks Erzurum\'s cağ kebab over a wood fire.':
+      'محل صغير في سيركجي يشوي كباب «جاغ» الأرضرومي على نار الحطب.',
+  'A neighbourhood bakery working on Kuzguncuk\'s main street since 1929.':
+      'مخبز الحي في الشارع الرئيسي لكوزغونجوك منذ عام 1929.',
+  'A milk pudding shop in Kurtuluş making kazandibi and tavuk göğsü since 1965.':
+      'محل حلويات حليب في كورتولوش منذ عام 1965.',
+  'A Black Sea restaurant whose name means "I am here" in the Laz language.':
+      'مطعم من منطقة البحر الأسود يعني اسمه «أنا هنا» باللغة اللازية.',
+  'A tea garden on the Bosphorus shore beneath a giant plane tree hundreds of years old.':
+      'حديقة شاي على شاطئ البوسفور تحت شجرة دُلب عملاقة عمرها مئات السنين.',
+  'A small neighbourhood bakery that has made simit in Cihangir since 1920.':
+      'مخبز صغير يصنع السميت في جيهانغير منذ عام 1920.',
+  'A 5th-century church in the mountains of Mut, from the ancient city of Coropissus.':
+      'كنيسة من القرن الخامس في جبال موت، من مدينة كوروبيسوس القديمة.',
   'An ancient settlement in the Roman province of Europa, on the road between Byzantion and Heraclea.':
       'مستوطنة قديمة في مقاطعة أوروبا الرومانية، على الطريق بين بيزنطة وهيراقليا.',
   'A six-column monument built in the sea off Süreyya Beach in 1946 and now on dry land.':

@@ -4,6 +4,8 @@ import '../model/mekan.dart';
 import 'mekanlar/gaziantep.dart';
 import 'mekanlar/istanbul_hatti.dart';
 import 'mekanlar/istanbul_koklu.dart';
+import 'mekanlar/istanbul_lezzet.dart';
+import 'mekanlar/istanbul_simge.dart';
 import 'mekanlar/mersin.dart';
 import 'mekanlar/mersin_il.dart';
 import 'mekanlar/osm.dart';
@@ -39,6 +41,8 @@ final List<Mekan> pilotMekanlar = [
   ...yemekMekanlari,
   // Köklü lokanta, şekerci ve kahveler (31 Aralık 2026).
   ...kokluLezzetler,
+  ...degerliLezzetler,
+  ...simgeYerler,
 ];
 
 /// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.

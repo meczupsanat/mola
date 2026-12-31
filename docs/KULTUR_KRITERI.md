@@ -48,6 +48,7 @@ geçerlidir.
 - [Karar] 8–10: girer.
 - [Karar] 6–7: elle bakılır, benzerleriyle kıyaslanır, uygunsa girer.
 - [Öneri] 0–5: girmez.
+- [Karar, 31 Aralık 2026] Yeme içmede 50 yıl kesin sınır değil. Müslüm'ün sözü: "Ortaya bir değer koyuyorsa 50 yılı esnetebiliriz bence." Unutulan bir tarifi yaşatan, yöresini temsil eden ya da üretimini gösteren yer girebilir. Sayı abartılmaz: "Çok da abartıp 50 tane Karadeniz pidecisi, 30 tane Urfa lahmacuncusu falan koyma." Her türden en sağlam bir iki yer.
 - [Karar, 30 Aralık 2026] Köklü olup sonradan zincirleşen yerel markaların (ör. Mersin'de Memoş Tantuni) şubeleri alınmaz; yalnızca kurucu / ilk merkez yeri Kültür Kriteri ve proje sahibi onayıyla alınabilir.
 
 ## Öneri olarak kalanlar

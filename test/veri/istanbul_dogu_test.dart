@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/guvenlik.dart';
 import 'package:mola/veri/mekanlar/istanbul_koklu.dart';
+import 'package:mola/veri/mekanlar/istanbul_simge.dart';
 import 'package:mola/veri/mekanlar/osm_dogu.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 import 'package:mola/veri/pilot_mekanlar_en.dart';
@@ -53,12 +54,45 @@ void main() {
       expect(m.puan!.toplam, greaterThanOrEqualTo(7), reason: m.id);
     }
     // Zincirleşen markanın yalnız en eski dükkânı haritada.
-    for (final marka in ['Hacı Bekir', 'Cafer Erol', 'Baylan', 'Güllüoğlu']) {
+    for (final marka in [
+      'Hacı Bekir',
+      'Cafer Erol',
+      'Baylan',
+      'Güllüoğlu',
+      'Cemilzade',
+      'Hafız Mustafa',
+      'Beyaz Fırın',
+    ]) {
       final sayi = pilotMekanlar
           .where((m) => yerSemtleri[m.id]?.$2 != null)
           .where((m) => m.konum.longitude < 30 && m.ad.contains(marka))
           .length;
       expect(sayi, 1, reason: marka);
+    }
+  });
+
+  test('şehrin simgesi olan yerler haritada', () {
+    final adlar = pilotMekanlar.map((m) => m.ad).join('\n');
+    for (final ad in [
+      'Kız Kulesi',
+      'Galata Kulesi',
+      'Galata Köprüsü',
+      'Yıldız Sarayı',
+      'Dolmabahçe Sarayı',
+      'Topkapı Sarayı',
+      'Ayasofya',
+      'Rumeli Hisarı',
+      'Çiçek Pasajı',
+      'Feshane',
+      'Yerebatan Sarnıcı',
+      'Splendid Palas',
+      'Turing Yüzyıllık Markalar Müzesi',
+    ]) {
+      expect(adlar, contains(ad), reason: ad);
+    }
+    for (final m in simgeYerler) {
+      expect(mekanCevirileri[m.id], isNotNull, reason: m.id);
+      expect(yerSemtleri[m.id], isNotNull, reason: m.id);
     }
   });
 

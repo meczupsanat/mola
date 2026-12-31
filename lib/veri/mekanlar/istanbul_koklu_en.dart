@@ -94,4 +94,16 @@ const Map<String, MekanCevirisi> kokluCevirileri = {
     ozet: 'A coffeehouse by the Kanlıca pier, open since 1870 and known for its yoghurt with icing sugar.',
     hikaye: 'İsmail Ağa from Rize opened the coffeehouse in 1870, and the same family, the Sipahioğlus, still runs it. It became famous for thick Kanlıca yoghurt sprinkled with icing sugar. Atatürk and İsmet İnönü were guests here. Its tables are right on the Bosphorus, next to the ferry pier.',
   ),
+  'beyaz-firin-kadikoy': MekanCevirisi(
+    ozet: 'The Kadıköy Market bakery of a family that began as simit makers in Balat in 1836.',
+    hikaye: 'The Stoyanof family came to Istanbul from Macedonia and opened a simit shop in Balat in 1836. Kosma\'s three sons ran bakeries in Sarıyer, Karaköy and Üsküdar; Dimitri settled in Kadıköy in 1920. When flour ran out in the war years, the family survived on bitter almond cookies, which need little flour. The other old bakeries closed and this shop in the market remained; the fifth generation runs it today. Its dry poğaça and lemonade have long been eaten together.',
+  ),
+  'hafiz-mustafa-bahcekapi': MekanCevirisi(
+    ozet: 'The shop in the original neighbourhood of a confectioner founded in Bahçekapı in 1864.',
+    hikaye: 'Hacı İsmail Hakkı Bey began making hard candy in Bahçekapı in 1864, and the shop became known by the name of his son, Hafız Mustafa. The brand says it won medals at competitions in Europe between 1926 and 1938, and that Hafız Mustafa was the first to make poğaça. The business left the family in the 1990s; another family has run it since 2007 and it has many branches. The map shows only the shop on Hamidiye Street, in the neighbourhood where it was founded.',
+  ),
+  'cemilzade-selamicesme': MekanCevirisi(
+    ozet: 'A confectioner founded in 1883 by the composer and oud player Cemil Bey and still run by his family.',
+    hikaye: 'Cemil Bey opened his first shop in Şehzadebaşı in 1883, when he was a sixteen-year-old music student. He played the oud and composed, and later taught at the imperial band. The family went to Egypt in 1909 and made sweets in Cairo too. His sons returned in 1937 and reopened the shop in Kadıköy. It moved to Selamiçeşme in 1995; as the older shops have closed, this is the oldest one standing. The fourth generation now makes marzipan, pistachio paste and Turkish delight.',
+  ),
 };

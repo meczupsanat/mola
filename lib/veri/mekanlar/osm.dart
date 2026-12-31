@@ -4102,7 +4102,7 @@ final List<Mekan> osmMekanlari = [
   ),
   Mekan(
     id: 'osm-w324022454',
-    ad: 'Büyük Mabeyn Köşkü',
+    ad: 'Yıldız Sarayı (Büyük Mabeyn Köşkü)',
     tur: MekanTuru.muze,
     konum: LatLng(41.0502671, 29.010926),
     ozet: 'Müze.',

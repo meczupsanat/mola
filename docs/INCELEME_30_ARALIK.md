@@ -327,10 +327,48 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
 - **Bulunamayan:** Küçükyalı Arkeopark'ın kesin konumu; bulununca eklenecek. Uzun hikâyeler
   (`hikayeler/`) henüz yok; veri görevi tamamlayacak.
 - **Geçici dal:** `osm-istanbul-dogu` yalnız veri çekmek içindi, işi bitti; silinebilir.
-- **Çevrimdışı harita:** İstanbul 1.129 yerle 574 karo (sınır 700), ayrıntı seviyesi
+- **Çevrimdışı harita:** İstanbul 574 karo (sınır 700), ayrıntı seviyesi
   değişmedi.
 - **Test:** `test/veri/istanbul_dogu_test.dart`; 360 dp, üç dil ve büyük yazı resimleri
   `tool/ekran_resimleri/yeni_yerler_test.dart`.
+
+### 16. Müslüm'ün gönderdiği kaynaklarla eksiklerin tamamlanması (31 Aralık)
+
+Müslüm yedi kaynak gönderdi: "verdiğim tüm verileri kullan işte, işe yarar olan her
+şeyi değerlendirelim". Her biri haritayla karşılaştırıldı.
+
+- **Yüzyıllık Markalar Derneği:** Beyaz Fırın (Kadıköy), Hafız Mustafa (Bahçekapı),
+  Cemilzade (Selamiçeşme), Turing Yüzyıllık Markalar Müzesi, Splendid Palas (Büyükada).
+- **Kültür Portalı:** Sitenin kendisi buradan açılmadı; yer adları arama sonuçlarından
+  karşılaştırıldı. Kız Kulesi, Galata Köprüsü ve Çiçek Pasajı gibi 46 büyük yerin hiç
+  olmadığı görüldü: `istanbul_simge.dart`. OpenStreetMap elemesi bunları, etiketleri
+  farklı olduğu için atlamıştı. "Büyük Mabeyn Köşkü"nün adı artık Yıldız Sarayı ile başlıyor.
+- **UNESCO ve Yaşayan İnsan Hazineleri envanteri:** Sayfalarda atölye adresi yok.
+  Adresi doğrulanan tek yeni atölye Ebristan (Hikmet Barutçugil) eklendi.
+  Abdülkadir Mekki ve Mehmet Orhan Çakıroğlu zaten vardı.
+- **Kültür Yolu Festivali lezzet noktaları (İstanbul 235, Gaziantep 69, Mersin 46):**
+  İstanbul'dan 18 yer seçildi: `istanbul_lezzet.dart`. Kurallar Müslüm'ün sözleri:
+  "Ortaya bir değer koyuyorsa 50 yılı esnetebiliriz" ve "Çok da abartıp 50 tane
+  Karadeniz pidecisi, 30 tane Urfa lahmacuncusu falan koyma". Her türden bir iki yer;
+  zincirlerin yalnız ilk dükkânı.
+- **Odatv lezzet listesi:** Site erişimi engelledi, okunmadı.
+- **Yapay zekâ önerisi (metin):** "Üretimi görülebilen" türler (kurukahveci, turşucu,
+  fırın, muhallebici) seçimde kullanıldı. Google'dan toplu veri çekme önerisi kullanılmadı.
+- **Mersin:** Dağpazarı Kilisesi (Mut) eklendi.
+
+Açık kalanlar:
+
+- ○ Konumu bulunamadığı için eklenmeyenler: Tarihî Odabaşı Çibörekçisi (Şehremini), Kök
+  Kardeşler (Beykoz), Paçacı Necip Usta, Sabırtaşı, Tarihî Fener İşkembecisi, Kafe Ara,
+  Küveloğlu Han Pide Fırını, Avrupa Pasajı, Haliç Tersaneleri, Kristal İstanbul.
+- ○ Adresi doğrulanamayan ustalar: Hüsamettin Yivlik, Mehmet Bülent Fıstıkçı (Gaziantep),
+  Mehmet Tamdeğer (Istanbul Mehmet zilleri, Esenyurt; konumu yalnız Google'da).
+- ○ **Gaziantep (Gemini'nin alanı), aday:** Eyüpoğlu Camii (OSM w1143100351, 37.06083,
+  37.378177), Gaziantep Kültür Tarihi Müzesi, Saklı Konak Bakır Eserleri Müzesi, Omaç
+  Gaziantep Mutfağı (OSM n13484766675), Katmerci Abdo Usta, Özen Tahin Helva, Sakıp Usta,
+  Tarihî Hacı Baba Et Lokantası. Bilgileri doğrulanmadan eklenmedi.
+- ○ **Mersin, aday:** Al Oda, Arsinoe, Titiopolis, Sağlıklı Roma Yolu, Ziya Efendi (cezerye),
+  Kerebiççi Oğuz ya da Hayri Usta (kerebiç). Konumları ve geçmişleri doğrulanmalı.
 
 ## Müslüm'ün kararları (30 Aralık)
 
@@ -377,7 +415,7 @@ Yeni düzen Müslüm'e çizilerek gösterildi, "Evet böyle iyi" dedi. Her yerde
   açılmadan önce uğramayı yerinde doğrulayan bir yol (ör. kasada okutulan kod) gerekir.
 - ✓ **Akış'ta paylaşma anı:** Yapıldı, yukarıda 11. madde.
 - ✓ **Geri oku:** Yapıldı, yukarıda 10. madde.
-- ✓ **İstanbul'un doğusu** ve **köklü lokantaları:** Yapıldı, yukarıda 15. madde.
+- ✓ **İstanbul'un doğusu** ve **köklü lokantaları:** Yapıldı, yukarıda 15 ve 16. maddeler.
 - ○ **Kaç kişinin sevdiği:** Yerin sayfasında görünsün (Müslüm, 16 Aralık); henüz yapılmadı.
 - ○ **Silifke Kalesi:** Temmuz 2026'da açılması bekleniyordu; açıldığı doğrulanamadı.
 - ○ **Göksu Deltası:** Konumu yuvarlak; geniş bir alan olduğu için bırakıldı.

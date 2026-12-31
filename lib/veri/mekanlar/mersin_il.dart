@@ -1979,4 +1979,21 @@ final List<Mekan> mersinIlMekanlari = [
       ozgunluk: 1,
     ),
   ),
+  Mekan(
+    id: 'dagpazari-kilisesi',
+    ad: 'Dağpazarı Kilisesi (Koropissos)',
+    tur: MekanTuru.tarihiAlan,
+    konum: LatLng(36.828747, 33.468469),
+    ozet: 'Mut\'un dağlarında, antik Koropissos kentinden kalan 5. yüzyıl kilisesi.',
+    hikaye: 'Mut\'un dağlarında, antik Koropissos kentinden kalan 5. yüzyıl kilisesi. Karaman\'dan Silifke\'ye inen eski yolun üstündeki kentin kilisesi, 476\'da İmparator Zenon\'un tahta dönüşü anısına yapıldı. Üç nefli bazilikanın batı cephesi yıkılmış; apsisi, bir kısım duvarı ve akanthus yapraklı sütun başlıkları ayakta. Güneydeki vadide kayaya oyulmuş mezarlar var.',
+    kaynak: 'KÜRE Ansiklopedi (kureansiklopedi.com); OpenStreetMap katkıcıları (openstreetmap.org)',
+    adres: 'Dağpazarı, Mut',
+    puan: KulturPuani(
+      derinlik: 3,
+      resmiTaninirlik: 1,
+      yerelKimlik: 1,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+  ),
 ];

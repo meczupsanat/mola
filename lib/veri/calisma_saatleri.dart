@@ -1457,6 +1457,70 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: _google,
     dogrulandi: _tarih31,
   ),
+  'beyaz-firin-kadikoy': CalismaSaatleri(
+    kis: herGun([Aralik.saat('06:45', '23:00')]),
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'cemilzade-selamicesme': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('09:30', '20:00')],
+      2: [Aralik.saat('09:30', '20:00')],
+      3: [Aralik.saat('09:30', '20:00')],
+      4: [Aralik.saat('09:30', '20:00')],
+      5: [Aralik.saat('09:30', '20:00')],
+      6: [Aralik.saat('09:30', '20:00')],
+      7: [Aralik.saat('11:00', '19:00')],
+    },
+    kaynak: _google,
+    dogrulandi: _tarih31,
+  ),
+  'yuzyillik-markalar-muzesi': CalismaSaatleri(
+    kis: herGun(
+      [Aralik.saat('10:00', '13:45'), Aralik.saat('14:45', '18:00')],
+      kapaliGunler: {1, 7},
+    ),
+    kaynak: 'yuzyillikmarkalarmuzesi.com',
+    dogrulandi: _tarih31,
+  ),
+  'hasanpasa-firini': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:30', '21:30')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'ciya-sofrasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:00', '22:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'fatih-sarmacisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '21:00')]),
+    kaynak: 'culinarybackstreets.com',
+    dogrulandi: _tarih31,
+  ),
+  'asri-tursucu': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('10:00', '20:30')],
+      2: [Aralik.saat('10:00', '20:30')],
+      3: [Aralik.saat('10:00', '20:30')],
+      4: [Aralik.saat('10:00', '20:30')],
+      5: [Aralik.saat('10:00', '20:30')],
+      6: [Aralik.saat('10:00', '20:30')],
+      7: [Aralik.saat('12:00', '19:30')],
+    },
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'ozcan-tursu': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '20:00')]),
+    kaynak: _osm,
+    dogrulandi: _tarih31,
+  ),
+  'nato-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:30', '16:00')], kapaliGunler: {6, 7}),
+    kaynak: 'KÜRE Ansiklopedi',
+    dogrulandi: _tarih31,
+  ),
   'filibe-koftecisi': CalismaSaatleri(
     kis: {
       1: [Aralik.saat('09:00', '21:00')],

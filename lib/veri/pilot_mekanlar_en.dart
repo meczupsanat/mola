@@ -5,6 +5,8 @@
 
 import '../model/mekan.dart';
 import 'mekanlar/istanbul_koklu_en.dart';
+import 'mekanlar/istanbul_lezzet_en.dart';
+import 'mekanlar/istanbul_simge_en.dart';
 import 'mekanlar/osm_dogu_en.dart';
 import 'mekanlar/osm_en.dart';
 import 'mekanlar/yemek_en.dart';
@@ -15,6 +17,8 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
   ...osmDoguCevirileri,
   ...yemekCevirileri,
   ...kokluCevirileri,
+  ...degerliLezzetCevirileri,
+  ...simgeCevirileri,
 };
 
 const Map<String, MekanCevirisi> _elleCevirileri = {
@@ -1945,6 +1949,10 @@ const Map<String, MekanCevirisi> _elleCevirileri = {
     ozet: 'Do not enter, danger to life: a 1,196-metre-deep sinkhole that only equipped cavers can descend.',
     hikaye: 'On the Taşeli Plateau about 40 km north of Anamur, this 1,196-metre sinkhole is among Türkiye\'s deepest caves. Cavers from Boğaziçi University explored it between 1989 and 1992. Only equipped cavers can descend.',
     kapaliNedeni: 'A steep, deep sinkhole: only trained, equipped cavers working in a team can enter. In 2001 a flash flood killed a caver in the neighbouring Peynirlikönü sinkhole. Stay away from the opening and do not go in.',
+  ),
+  'dagpazari-kilisesi': MekanCevirisi(
+    ozet: 'A 5th-century church in the mountains of Mut, from the ancient city of Coropissus.',
+    hikaye: 'A 5th-century church in the mountains of Mut, from the ancient city of Coropissus. The church of a city on the old road from Karaman down to Silifke was built in 476 to mark the emperor Zeno\'s return to the throne. The west front of the three-aisled basilica has fallen; the apse, part of the walls and capitals with acanthus leaves still stand. There are rock-cut tombs in the valley to the south.',
   ),
   'peynirlikonu-magarasi': MekanCevirisi(
     ozet: 'Do not enter, danger to life: Türkiye\'s deepest known cave at 1,429 metres. A caver died here in 2001.',

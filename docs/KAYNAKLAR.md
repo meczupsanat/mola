@@ -46,6 +46,12 @@ Kurallar:
 | JewishGen mezarlık veri tabanı, Jewish Heritage Europe | Sinagoglar ve Yahudi mezarlıkları | Bakılacak |
 | Tur Abdin Süryani köy, kilise ve manastır kaynakları | Mardin ve çevresi | Mardin eklenince |
 | Harita Genel Müdürlüğü (HGM) | Resmî yer adları, haritalar | Bakılmadı |
+| Yüzyıllık Markalar Derneği (yuzyillikmarkalar.org/uye-markalarimiz) | Yüz yılı aşmış markalar; kuruluş yılı doğrulamak için | Kullanıldı (Müslüm, 31 Aralık 2026) |
+| Türkiye Kültür Yolu Festivali lezzet noktaları (kulturyolufestivali.com/lezzet-noktalari) | 26 ilde 1.479 yeme içme yeri, ad ve adres | Kullanıldı; öykü ve kuruluş yılı yok, yeni şehir eklerken ilk bakılacak liste |
+| Kültür Portalı (kulturportali.gov.tr) | Bakanlığın gezilecek yerler, müze ve yemek sayfaları | Bu çalışma ortamından açılmıyor; adlar arama sonuçlarından karşılaştırıldı |
+| Yaşayan İnsan Hazineleri Ulusal Envanteri (yakegm.ktb.gov.tr) | 102 usta | Kullanıldı; atölye adresi vermiyor |
+| UNESCO Türkiye Millî Komisyonu (unesco.org.tr/Home/Page/184) | Somut olmayan miras listesi | Kullanıldı; adres vermiyor |
+| Odatv, İstanbul'un lezzet noktaları | Haber listesi | Site erişimi engelledi, okunmadı |
 | UMAY, HistorIQly | | Bu adlarla bir harita bulunamadı; Müslüm'den adres istenebilir |
 | Alevi cemevleri ve ziyaret yerleri haritası | | Bulunamadı; akademik çalışmalar var (ör. İstanbul cemevleri) |
 

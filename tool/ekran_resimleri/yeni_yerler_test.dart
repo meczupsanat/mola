@@ -55,6 +55,9 @@ void main() {
 
   for (final (id, dil, olcek) in [
     ('pandeli', Dil.tr, 1.0),
+    ('kiz-kulesi', Dil.tr, 1.0),
+    ('ciya-sofrasi', Dil.en, 1.6),
+    ('asri-tursucu', Dil.ar, 1.0),
     ('sultanahmet-koftecisi', Dil.en, 1.6),
     ('haci-bekir-bahcekapi', Dil.ar, 1.0),
     ('rumeli-feneri', Dil.tr, 1.0),
