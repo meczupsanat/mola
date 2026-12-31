@@ -5,6 +5,14 @@
 
 /// Yerin kimliği: (Türkçe, İngilizce) ücret yazısı.
 const Map<String, (String, String)> ucretEkleri = {
+  'osm-w324022454': (
+    'Yerli ziyaretçi 175 TL, yabancı 900 TL, 7-25 yaş öğrenci 60 TL. 0-6 yaş ücretsiz. Müzekart Harem, Hasbahçe ve Küçük Mabeyn dışında geçer. (millisaraylar.gov.tr, Aralık 2026)',
+    'Turkish visitors 175 TL, foreign visitors 900 TL, students aged 7-25 60 TL. Free for ages 0-6. Museum Pass valid except in the Harem, Hasbahçe and Küçük Mabeyn. (millisaraylar.gov.tr, December 2026)',
+  ),
+  'yildiz-porselen-fabrikasi': (
+    'El dekor bölümü: yerli ziyaretçi 100 TL, yabancı 300 TL, indirimli 50 TL. (millisaraylar.gov.tr, Aralık 2026)',
+    'Hand-decoration section: Turkish visitors 100 TL, foreign visitors 300 TL, discounted 50 TL. (millisaraylar.gov.tr, December 2026)',
+  ),
   'kandilli-rasathanesi-muzesi': (
     'Ücretsiz; randevuyla ziyaret edilir. (Boğaziçi Üniversitesi, Aralık 2026)',
     'Free; visits by appointment. (Boğaziçi University, December 2026)',

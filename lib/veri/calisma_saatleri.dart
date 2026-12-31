@@ -783,13 +783,17 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     not: 'Pazartesi kapalı.',
     notEn: 'Closed on Mondays.',
   ),
-  // Yıldız Sarayı: çarşamba hariç her gün 09.00-17.30 (Milli Saraylar, Eylül 2024 duyurusu).
+  // Yıldız Sarayı: çarşamba hariç her gün 09.00-17.30 (Milli Saraylar, Eylül 2024
+  // duyurusu); millisaraylar.gov.tr (31 Aralık 2026): gişe 09.00-17.00, çarşamba kapalı.
   'osm-w324022454': CalismaSaatleri(
-    kis: herGun([Aralik.saat('09:00', '17:30')], kapaliGunler: {3}),
+    kis: herGun(
+      [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
+      kapaliGunler: {3},
+    ),
     yazIlkAy: 4,
     yazSonAy: 10,
-    kaynak: 'Milli Saraylar duyurusu (Türkiye gazetesi, Eylül 2024)',
-    dogrulandi: '21 Aralık 2026',
+    kaynak: 'millisaraylar.gov.tr',
+    dogrulandi: '31 Aralık 2026',
     not: 'Çarşamba kapalı.',
     notEn: 'Closed on Wednesdays.',
   ),
