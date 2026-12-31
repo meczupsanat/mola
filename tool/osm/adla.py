@@ -1,14 +1,19 @@
 import json, urllib.parse, urllib.request, time
 UA={"User-Agent":"mola-data/1.0 (github.com/meczupsanat/mola)"}
-W="""Süleymaniye Hamamı|Kılıç Ali Paşa Hamamı|Çinili Hamam|Hürrem Sultan Hamamı|Haseki Hürrem Sultan Hamamı|Selimiye Kışlası|Çinili Köşk|Soğukçeşme Sokağı|Belgrad Ormanı|Telli Baba|Yarımburgaz Mağarası|Fethi Paşa Korusu|Validebağ Korusu|Orhan Kemal Müzesi|Beşiktaş JK Müzesi|İtfaiye Müzesi|Darphane-i Amire|Suriye Pasajı|Avrupa Pasajı|Hazzopulo Pasajı|Atlas Sineması|İstanbul Sinema Müzesi|Rumeli Han|Bulgur Palas|Mermerkule|Anemas Zindanları|Yılanlı Sütun|Milyon Taşı|Uzunkemer|Perili Köşk|Büyük Yeni Han|Vezir Hanı|Cibali Tütün Fabrikası|Fransız Geçidi|Kont Ostrorog Yalısı|Hekimbaşı Salih Efendi Yalısı|Kuleli Askerî Lisesi|Simkeşhane|Bomonti Bira Fabrikası|Meşher|Akaretler Sıraevleri|Tophane-i Amire|Tophane Saat Kulesi|Taksim Maksemi|Özel Fener Rum Lisesi|Fener Rum Erkek Lisesi|Tarihî Galatasaray Hamamı|Yeni Cami Hünkâr Kasrı|Kuleli Vaniköy Camii|Vaniköy Camii|Ayasofya Tarih ve Deneyim Müzesi|Kristal İstanbul|Millet Kütüphanesi|Beyazıt Devlet Kütüphanesi|Şehir Hatları|Haliç Tersanesi|Mimar Sinan Köprüsü|Zeyrek Çinili Hamam|Yıldız Hamidiye Saat Kulesi|Gedikpaşa Hamamı""".split("|")
-def al(p):
-    for i in range(5):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request("https://tr.wikipedia.org/w/api.php?"+urllib.parse.urlencode(p),None,UA),timeout=40))
-        except Exception as x: print("olmadı",x); time.sleep(6+6*i)
-for i in range(0,len(W),20):
-    r=al(dict(action="query",format="json",prop="extracts|coordinates|pageprops",explaintext=1,exintro=1,exlimit=20,colimit=50,redirects=1,titles="|".join(W[i:i+20])))
-    if not r: continue
-    for p in r["query"]["pages"].values():
-        c=(p.get("coordinates") or [{}])[0]
-        print("BUL",json.dumps(["V",p.get("title"),"missing" in p,c.get("lat"),c.get("lon"),p.get("pageprops",{}).get("wikibase_item"),(p.get("extract") or "").replace("\n"," ")[:900]],ensure_ascii=False))
-    time.sleep(3)
+IST="Hasanpaşa|Çiya|Develi|Sarmacı|Fener İşkembe|İşkembeci|Nuri Toplar|Kurukahvecioğlu|Malta Kuru|Küveloğlu|Lades|Kök Kardeş|Nato Lok|Matbah|Deraliye|Özcan Turşu|Petek Turşu|Asri Turşu|Soydan|Yaman Turşu|Paçacı|Sabırtaşı|Sabirtasi|Safa Mey|Şehzade.*Ca[ğg]|Kuzguncuk Fırın|Odabaşı|Ortaköy Helva|Yeniköy Kahve|Roma Dondurma|Yakup|Karaköy Poğaça|Galata Fırın|Galata Simit|Boğazkesen|Cihangir.*Simit|Beşçeşmeler|Özsüt|Eyüp.*Muhallebi|Göreme Muhallebi|Day Day|Kafe Ara|Ara Kafe|Hayvore|Çiğ ?börek|Yeniköy Börek|Giritli|Unkapanı Pilav|Mısır Çarşısı|Barbaros Yoğurt|Kıztaşı Muhallebi|Zeynel Muhallebi|Çengelköy.*Börek|Çınaraltı|Pierre Loti|Piyer Loti|Bambi|Şampiyon Kokoreç|Neolokal|Balkan Lok|Lale İşkembe|Kiva|Tarihi Karadeniz|Konyalı|Borsa Lok|Şahin Lok|Balıkçı Sabahattin|Karaköy Lokantası|Lades|Helvacı|Koska|Bebek Kahve|Saray Muhallebi|Pilavcı|Brezilya|Fazıl Bey|Ali Usta"
+GAZ="Abdo|Bayaz|Hışva|Ömer Güllü|Tahin|Sakıp|Sakıb|Bey Kebap|Hacı Baba|Udma|Çelebioğlu|Çağdaş Tat|Kelebek|Omaç|Katmer|Metanet|Emine Göğüş|Eyüpoğlu|Eyüboğlu|Bakır Eser|Kültür Tarihi|Baydar|Gar "
+MER="Gastronomi|Ziya Efendi|Hasan Usta|Göçtü|Ada Kebap|Bedii|Taarsa|Sarnıç|Yedi Kardeş|Kardeşler|Murat Usta|Balıkçı Kadir|Cezerye|Künefe|Dağpazarı|Al Oda|Alaoda|Arsinoe|Titiopolis|Sağlıklı|Roma Yolu"
+def al(q):
+    for i in range(4):
+        for u in ("https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"):
+            try: return json.load(urllib.request.urlopen(urllib.request.Request(u,urllib.parse.urlencode({"data":q}).encode(),UA),timeout=70))["elements"]
+            except Exception as x: print("olmadı",u,str(x)[:80])
+        time.sleep(8)
+    return []
+F=['["amenity"~"restaurant|cafe|fast_food|bar|pub|ice_cream|marketplace"]','["shop"]','["craft"]']
+G=['["tourism"]','["historic"]','["amenity"~"place_of_worship|restaurant|cafe|fast_food"]','["shop"]']
+for s,ad,bb,fl in (("I",IST,"40.8,28.6,41.25,29.25",F),("G",GAZ,"37.02,37.3,37.12,37.45",G),("M",MER,"36.2,32.8,37.2,35.0",G)):
+    q="[out:json][timeout:60];("+"".join(f'nwr["name"~"{ad}",i]{f}({bb});' for f in fl)+");out center tags;"
+    for e in al(q):
+        c=e.get("center",e); t=e["tags"]
+        print("BUL",json.dumps([s,e["type"][0]+str(e["id"]),round(c["lat"],6),round(c["lon"],6),{k:t[k] for k in t if k in("name","amenity","shop","craft","cuisine","historic","tourism","opening_hours","wheelchair","addr:street","addr:housenumber","start_date","wikidata","website","diet:vegetarian")}],ensure_ascii=False))
