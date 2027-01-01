@@ -672,6 +672,7 @@ Raporun 19 başlığı ve öneriler, her iddia tek tek bugünkü koda karşı ye
 - ✓ 30 Aralık akşam: Kandilli Rasathanesi Müzesi ücretsiz, randevuyla (Boğaziçi Üniversitesi sayfası). Müze Gazhane ve Adalar Müzesi için resmî ücret sayfası bulunamadı.
 - ✓ 31 Aralık: Yıldız Sarayı (Büyük Mabeyn Köşkü) ücreti ve son girişi, Yıldız Çini ve Porselen Fabrikası ücreti (millisaraylar.gov.tr). Doğançay ve Galatasaray müzeleri için resmî sayfa bulunamadı.
 - ✓ 31 Aralık akşam: Adalar Müzesi ve Sepetçiler Kasrı saatleri, Fikret Otyam Müzesi kalıcı kapalı (Google Haritalar). Ayrıntı INCELEME_30_ARALIK.md madde 18.
+- ○ 1 Ocak durumu: İstanbul'da saati bilinmeyen müze ve yeme içme yeri kalmadı denecek kadar az (randevulu Kandilli ve Florence Nightingale, Google'da saatsiz Beltur ve İBB tesisleri). Ücreti bilinmeyen 40 müzenin çoğu belediye ya da özel müze; resmî ücret sayfası olmayanlar her turda yeniden aranmıyor, kullanıcı bildirimiyle tamamlanacak.
 - ○ İstanbul'da ücreti bilinmeyen 40 müze daha var (Galatasaray, Doğançay, Gazhane, Kandilli, Adalar Müzesi gibi); her turda birkaçına bakılıyor.
 
 ### Veri turu (30 Aralık 2026 — Tur 2: Gaziantep)
