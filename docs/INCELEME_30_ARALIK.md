@@ -716,7 +716,7 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
     yol aynı, her yerde yeşil 10 ve gürültü 7 (boş veri). Aynı istek Heidelberg'de
     (Almanya) yolu %70 değiştirdi, yani istek doğru; **Türkiye verisi yok.** Bu iki
     ağırlık ve `extra_info` içindeki `green`/`noise` Türkiye'de kullanılmamalı.
-    - ○ Öneri: kendi ölçümüz. OpenStreetMap'in park ve koru alanlarından aydınlatma
+    - ○ İleri sürüme kaldı (Müslüm): kendi ölçümüz. OpenStreetMap'in park ve koru alanlarından aydınlatma
       ızgarası gibi bir yeşil ızgarası; alternatif yollardan en yeşiline "En yeşil".
     - ○ Rota ekranında yolun kaynağı (OpenRouteService / HeiGIT) yazmalı.
     - Yol servisinin günlük hakkı 2.000 istek (yanıt başlığından okundu).

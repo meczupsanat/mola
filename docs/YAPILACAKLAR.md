@@ -17,6 +17,14 @@ Son güncelleme: 31 Aralık 2026.
 ✓ 1 Ocak akşamı: altın bina boyaması kalktı, bisiklet yolu, rota sığdırma, menü, değerlendirme bilgisi (25. madde).
 - ○ Yayına çıkarken Ayarlar'daki "Haritanın hızını göster" kaldırılacak.
 
+## İleri sürüm: "En yeşil" yürüyüş yolu (Müslüm, 1 Ocak 2027)
+
+○ Müslüm: "ileri sürüme kalsın bununla 3 fikir oluyor sanırım" (öbürleri: konum işareti
+ve Sürüklen). OpenRouteService'in yeşil ve sakin yol verisi Türkiye'de yok
+(INCELEME_30_ARALIK.md, 28. madde). Fikir: OpenStreetMap'in park ve koru alanlarından
+aydınlatma ızgarası gibi bir yeşil ızgarası; çıkan yollardan en yeşiline "En yeşil"
+etiketi ("En kısa", "En düz", "En aydınlık" yanında). Yolu parka doğru uzatmaz.
+
 ## İleri sürüm: konum işareti (Müslüm, 1 Ocak 2027)
 
 ○ Müslüm: "Konum ikonumuz bende daha güzel ve değiştirilebilir yapabiliriz ya da bunuda
