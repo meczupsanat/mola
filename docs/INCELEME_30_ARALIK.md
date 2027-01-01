@@ -741,6 +741,9 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
       Uzaktaki büyük semt (9 yer ve üstü, 80 pikselden uzak) komşusuna katılmaz. Semti
       boş yerleri toplayan pin ilçesinin adını yazar. Adı olan pin yandakinin üstünde
       çizilir, ad örtülmez.
+      Ne ad ada ne bir pin başkasının adına biner: yer bulamayan semt, adının altında
+      kalan yerleri kendine sayar. Testi üç şehirde, üç ekranda her çeyrek yakınlıkta
+      sıfır çakışma arar.
     - **Öncelik:** sevilenler, gidilecekler, fotoğraf, MOLA puanı, tarihî yer. Fotoğrafsız
       yer uzaktayken 80 piksel yakınındaki fotoğraflı pine sayılır, yaklaşınca çıkar;
       yakınında pin yoksa kendi görünür. Hiçbir yer eksilmez, çitte hep pin vardır.

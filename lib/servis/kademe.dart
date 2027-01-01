@@ -176,10 +176,12 @@ class Kademeler<T> {
       ad == null ? yerler.add(g) : birlesik.add(ad);
     }
 
+    final konanSemtler = _semtleriYerlestir(birlesik, yerler, olcek, dikey);
     final dolu = <Rect>[
       for (final y in yerler) ..._kutular(y, y.ekranda(olcek, dikey)),
+      for (final g in konanSemtler)
+        ..._kutular(g, g.ekranda(olcek, dikey) + g.kayma),
     ];
-    final konanSemtler = _semtleriYerlestir(birlesik, dolu, olcek, dikey);
     // Açılışta bütün ilçeler ekranda kalır; kayan pin kenardan taşmaz.
     final cerceve = (yakinlik - acilis.yakinlik).abs() < 0.3
         ? _acilisCercevesi(olcek, dikey)
@@ -292,28 +294,35 @@ class Kademeler<T> {
     );
   }
 
-  /// Semt adları üst üste binmesin diye pinler az kayar; yer bulamayan semt
-  /// yanındakine katılır ve hepsi yeniden yerleşir.
+  /// Ne ad ada ne de ad pine biner (Müslüm, 2 Ocak 2027). Semt pini en yakın
+  /// boşluğa kayar; yer yoksa yanındaki semte katılır. O da yoksa adının
+  /// altında kalan pinler ona sayılır ve hepsi yeniden yerleşir; her turda pin
+  /// azaldığı için sonunda çakışma kalmaz.
   List<_Grup<T>> _semtleriYerlestir(
     List<_Grup<T>> semtler,
-    List<Rect> sabit,
+    List<_Grup<T>> yerler,
     double olcek,
     double dikey,
   ) {
     var kalan = semtler;
-    for (var tur = 0; ; tur++) {
-      final dolu = [...sabit];
+    while (true) {
       final konan = <_Grup<T>>[];
-      final sigmayan = <_Grup<T>>[];
+      final dolu = <(Rect, _Grup<T>)>[
+        for (final y in yerler)
+          for (final k in _kutular(y, y.ekranda(olcek, dikey))) (k, y),
+      ];
+      var degisti = false;
       for (final g in kalan) {
         final p = g.ekranda(olcek, dikey);
         final yakindakiler = [
           for (final d in dolu)
-            if ((d.center - p).distance < _semtKaymasi + 160) d,
+            if ((d.$1.center - p).distance < _ilceKaymasi + 160) d,
         ];
-        final c = _bosYer(g, p, yakindakiler, _semtKaymasi, adim: 7, yon: 16);
-        if (c == null && tur < 4) {
+        final kutular = [for (final d in yakindakiler) d.$1];
+        var c = _bosYer(g, p, kutular, _semtKaymasi, adim: 7, yon: 16);
+        if (c == null) {
           _Grup<T>? yakin;
+          // Uzaktaki büyük semt komşusuna katılmaz, kendi adıyla kalır.
           var enYakin = g.yerler.length > 8 ? 80.0 : 130.0;
           for (final s in konan) {
             if (s.ilce != g.ilce) continue;
@@ -325,19 +334,32 @@ class Kademeler<T> {
           }
           if (yakin != null) {
             yakin.kat(g.yerler, g.adlar);
-            sigmayan.add(g);
+            degisti = true;
             continue;
           }
         }
-        final son = c ?? _enAzOrten(g, p, yakindakiler);
-        g.kayma = son - p;
-        dolu.addAll(_kutular(g, son));
+        if (c == null) {
+          c = _enAzOrten(g, p, kutular);
+          final ortulen = {
+            for (final d in yakindakiler)
+              if (_kutular(g, c).any(d.$1.overlaps)) d.$2,
+          };
+          degisti = true;
+          final semt = ortulen.where(konan.contains).firstOrNull;
+          if (semt != null) {
+            semt.kat(g.yerler, g.adlar);
+            continue;
+          }
+          for (final y in ortulen) {
+            g.kat(y.yerler, const ['']);
+            yerler.remove(y);
+          }
+        }
+        g.kayma = c - p;
+        dolu.addAll([for (final k in _kutular(g, c)) (k, g)]);
         konan.add(g);
       }
-      if (sigmayan.isEmpty) {
-        sabit.addAll(dolu.skip(sabit.length).toList());
-        return konan;
-      }
+      if (!degisti) return konan;
       kalan = konan;
     }
   }

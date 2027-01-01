@@ -71,7 +71,11 @@ Rect? _adKutusu(Kume<Mekan> k, double z) {
   final ad = grupEtiketi(k);
   if (ad == null) return null;
   final (x, y) = _piksel(_yer(k), z);
-  final satir = ad.split('\n');
+  // 24 harften uzun satır ikiye bölünür (haritadaki en geniş yazı 13 em).
+  final satir = [
+    for (final s in ad.split('\n'))
+      if (s.length > 24) ...[s.substring(0, 24), ''] else s,
+  ];
   final en = satir.map((s) => s.length).reduce(math.max) * 6.0;
   return Rect.fromLTWH(x - en / 2, y + 4, en, 13.0 * satir.length);
 }
@@ -186,7 +190,7 @@ void main() {
       });
 
       test('$ad: hiçbir yer eksilmez, fotoğraflılar öndedir, adlar okunur', () {
-        for (var z = 6.0; z <= 17.5; z += 0.5) {
+        for (var z = 6.0; z <= 17.5; z += 0.25) {
           final k = kumele(z);
           expect(
             k.fold<int>(0, (t, k) => t + k.uyeler.length),
@@ -211,13 +215,16 @@ void main() {
               }
             }
             for (final g in k) {
-              if (g != a.$1 && a.$2.overlaps(_pinKutusu(g, z))) pin++;
+              if (g != a.$1 && a.$2.overlaps(_pinKutusu(g, z))) {
+                pin++;
+                orn.add(
+                  '${a.$1.adlar.first}(${a.$1.kademe.name}) < ${g.kademe.name} ${g.adlar.take(1)}',
+                );
+              }
             }
           }
-          // Bütün şehirde, en sık semtlerde bile değen ad bir elin parmağı.
-          expect(ust, lessThanOrEqualTo(4), reason: 'z$z $orn');
-          expect(pin, lessThanOrEqualTo(5), reason: 'z$z');
-          if (z == b.yakinlik) expect(ust + pin, 0, reason: '$orn');
+          // Ne ad ada biner ne de bir pin başkasının adına.
+          expect(ust + pin, 0, reason: 'z$z $orn');
         }
       });
 
