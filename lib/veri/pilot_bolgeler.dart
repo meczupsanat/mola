@@ -10,8 +10,8 @@ import 'ornek_mekanlar.dart';
 const PilotBolge gaziantep = PilotBolge(
   id: 'gaziantep',
   ad: 'Gaziantep',
-  aciklama: 'Kültür Yolu ve çevresi',
-  aciklamaEn: 'Kültür Yolu and around',
+  aciklama: 'İslahiye\'den Karkamış\'a, Rumkale\'den Yesemek\'e bütün il',
+  aciklamaEn: 'The whole province, from İslahiye to Karkamış and Rumkale',
   tanitim:
       'UNESCO Yaratıcı Şehirler Ağı\'nda 2015\'ten beri gastronomi şehri. '
       'Kale, hanlar ve bakırcılar çarşısı Kültür Yolu üzerinde yan yana.',
@@ -23,6 +23,10 @@ const PilotBolge gaziantep = PilotBolge(
   kapsamMetre: 90000,
   sinir: gaziantepSiniri,
   sinirPayiMetre: 0,
+  // Bütün il görünür (Müslüm, 1 Ocak 2027: "Gaziantep'i de diğer şehirler
+  // gibi tam sınırına genişlet").
+  acilisMerkezi: LatLng(37.09, 37.25),
+  yakinlik: 8.25,
 );
 
 /// İstanbul: bütün il ve Adalar; yerler Tarihi Yarımada'da yoğun.
@@ -65,6 +69,8 @@ const PilotBolge mersin = PilotBolge(
   // Çember yalnız kaba elemedir; şehri il sınırı belirler.
   kapsamMetre: 145000,
   sinir: mersinSiniri,
+  acilisMerkezi: LatLng(36.71, 33.83),
+  yakinlik: 7.5,
 );
 
 /// Verisi hazır olan şehirler, sırasıyla.

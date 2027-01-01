@@ -23,6 +23,7 @@ import 'sehrin_nabzi_kuresi.dart';
 import 'oneri_kutusu.dart';
 import 'oneri_oylama.dart';
 import 'onay_ekrani.dart';
+import '../servis/hiz_olcer.dart';
 import '../servis/sunucu.dart';
 import '../veri/muzekart.dart';
 import '../harita/harita_gorunumu.dart';
@@ -1452,6 +1453,18 @@ class TestNotlariEkrani extends StatelessWidget {
                 ceviri.oneriyeGidilen,
                 '${testNotlari.oneriyeGidilen}'
                 '${oneri == null ? '' : '  (%$oneri)'}',
+              ),
+              const SizedBox(height: 12),
+              ListenableBuilder(
+                listenable: hizOlcer,
+                builder: (context, _) => SwitchListTile(
+                  key: const ValueKey('hiz-olc'),
+                  contentPadding: EdgeInsets.zero,
+                  value: hizOlcer.acik,
+                  onChanged: (_) => hizOlcer.degistir(),
+                  title: Text(ceviri.haritaninHiziniGoster),
+                  subtitle: Text(ceviri.haritaninHiziniGosterAciklama),
+                ),
               ),
               const SizedBox(height: 22),
               Text(

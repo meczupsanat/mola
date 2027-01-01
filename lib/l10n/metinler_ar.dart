@@ -3535,4 +3535,55 @@ class MetinlerAr extends Metinler {
   @override
   String get buYoldaVapurVarSeferSaatlerineBak =>
       'يتضمن هذا الطريق عبّارة. راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.';
+
+  @override
+  String get rotayaEkle => 'أضف محطة';
+
+  @override
+  String durak0(Object p0) {
+    return 'محطة: $p0';
+  }
+
+  @override
+  String m0DuragaUgrayarak(Object p0) {
+    return 'مع $p0 محطات';
+  }
+
+  @override
+  String duraginYol0(Object p0) {
+    return 'محطتك: $p0';
+  }
+
+  @override
+  String get duragin => 'محطتك';
+
+  @override
+  String get duragaUgrayanYolYok => 'لم نجد طريقًا يمر بهذه المحطة';
+
+  @override
+  String get haritaninHiziniGoster => 'إظهار سرعة الخريطة';
+
+  @override
+  String get haritaninHiziniGosterAciklama =>
+      'يعرض عدد الإطارات في الثانية فوق الخريطة';
+
+  @override
+  String get haritayiKaydirHizOlculsun => 'حرّك الخريطة لقياس السرعة';
+
+  @override
+  String m0KareSaniyeEnAz1M2Ms(Object p0, Object p1, Object p2, Object p3) {
+    return '$p0 إطار/ث · الأدنى $p1 · $p2 م.ث · الوضع $p3';
+  }
+
+  @override
+  String get henuzPuanYokIlkPuaniSenVer =>
+      'لا يوجد تقييم بعد. كن أول من يقيّم.';
+
+  @override
+  String get puan3KisiDegerlendirinceGorunur =>
+      'يظهر التقييم عندما يقيّم 3 أشخاص.';
+
+  @override
+  String get burayaGidinceDegerlendirebilirsin =>
+      'يمكنك التقييم بعد زيارة هذا المكان، ولديك 7 أيام بعد الزيارة.';
 }

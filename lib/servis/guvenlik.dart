@@ -1,6 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import 'yol_sade.dart';
 
 String _iki(int n) => n.toString().padLeft(2, '0');
 
@@ -138,6 +139,7 @@ AydinlatmaOzeti? aydinlatmaOlc(
   List<AydinlatmaIzgarasi> izgaralar,
 ) {
   if (yol.length < 2 || izgaralar.isEmpty) return null;
+  yol = sadeCizgi(yol);
   final izgara = izgaralar.where((i) => i.iceriyor(yol.first)).firstOrNull;
   if (izgara == null) return null;
   const d = Distance();

@@ -1,12 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mb;
 import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
 import '../durum/gorunum.dart';
+import '../servis/hiz_olcer.dart';
+import '../servis/yol_sade.dart';
 import '../tema.dart';
 import 'bina_hafizasi.dart';
 import 'gun_isigi.dart';
@@ -195,14 +199,17 @@ class MapboxKamera {
     );
   }
 
-  Future<void> sigdir(
+  /// Noktaları [bosluk] dışında kalan haritaya sığdırır; yeni yakınlığı
+  /// döner. [egik] ise harita yaklaşınca alışılan 3B eğimini alır.
+  Future<double?> sigdir(
     List<LatLng> noktalar,
     EdgeInsets bosluk, {
     double enFazla = 17,
+    bool egik = false,
   }) async {
     final h = _harita;
-    if (h == null || noktalar.isEmpty) return;
-    final kamera = await h.cameraForCoordinatesPadding(
+    if (h == null || noktalar.isEmpty) return null;
+    var kamera = await h.cameraForCoordinatesPadding(
       [for (final p in noktalar) _nokta(p)],
       // Yol tarifinden kalmış kamera boşluğu hesaba karışmasın.
       mb.CameraOptions(
@@ -219,7 +226,18 @@ class MapboxKamera {
       mapboxYakinligi(enFazla),
       null,
     );
+    final z = kamera.zoom == null ? null : uygulamaYakinligi(kamera.zoom!);
+    if (egik && z != null) {
+      kamera = mb.CameraOptions(
+        center: kamera.center,
+        zoom: kamera.zoom,
+        padding: kamera.padding,
+        bearing: 0,
+        pitch: egim(z),
+      );
+    }
     await h.easeTo(kamera, _sure(700));
+    return z;
   }
 }
 
@@ -257,6 +275,8 @@ class _MapboxZeminState extends State<MapboxZemin> {
   @override
   void initState() {
     super.initState();
+    unawaited(_baglamayiSec());
+    hizOlcer.addListener(_olcumDegisti);
     _gorunum.addListener(_gorunumDegisti);
     gorunumAyari.addListener(_isigiGuncelleIstegi);
     dilAyari.addListener(_dilDegisti);
@@ -313,6 +333,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
 
   @override
   void dispose() {
+    hizOlcer.removeListener(_olcumDegisti);
     _gorunum.removeListener(_gorunumDegisti);
     gorunumAyari.removeListener(_isigiGuncelleIstegi);
     dilAyari.removeListener(_dilDegisti);
@@ -426,6 +447,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
     if (h == null) return;
     // Yeni stil eski resimleri, kaynakları ve seçili binaları taşımaz.
     _eklenenResimler.clear();
+    _pinResimleri = {};
     _sonVeri.clear();
     _altinBinalar.temizle();
     _binaTuru++; // Süren boyama turu eski stilin binalarını taşır.
@@ -900,16 +922,40 @@ class _MapboxZeminState extends State<MapboxZemin> {
     });
   }
 
-  Future<void> _resimleriEkle(mb.MapboxMap h) async {
+  /// Eksik resimlerden en çok [_resimTakimi] tanesini ekler; daha eksik
+  /// varsa doğru döner.
+  Future<bool> _resimleriEkle(mb.MapboxMap h, Set<String> onceler) async {
     final olcek = MediaQuery.devicePixelRatioOf(context);
-    for (final g in widget.gorunumler.values) {
-      if (_eklenenResimler.contains(g.anahtar)) continue;
-      final png = await g.png(olcek);
-      // Eklenemezse bir sonraki çizimde yeniden denenir.
-      await h.addImage(g.anahtar, olcek, mb.StyleImage.bytes(png));
-      _eklenenResimler.add(g.anahtar);
-    }
+    final eksik = [
+      for (final g in widget.gorunumler.values)
+        if (!_eklenenResimler.contains(g.anahtar)) g,
+    ];
+    // Konum işareti gibi tek işaretler önce gelir.
+    final sirali = [
+      for (final g in eksik)
+        if (onceler.contains(g.anahtar)) g,
+      for (final g in eksik)
+        if (!onceler.contains(g.anahtar)) g,
+    ];
+    await Future.wait([
+      for (final g in sirali.take(_resimTakimi))
+        () async {
+          final png = await g.png(olcek);
+          // Eklenemezse bir sonraki çizimde yeniden denenir.
+          await h.addImage(g.anahtar, olcek, mb.StyleImage.bytes(png));
+          _eklenenResimler.add(g.anahtar);
+        }(),
+    ]);
+    return sirali.length > _resimTakimi;
   }
+
+  static const _resimTakimi = 12;
+
+  /// Çizgilerin yazılmış hâli; uzun yol her yenilemede baştan yazılmaz.
+  final _cizgiVerisi = Bellek<String>();
+
+  /// Her pinin haritada en son görünen resmi.
+  var _pinResimleri = <String, String>{};
 
   /// Kaynaklara en son gönderilen veri. Ekran her yenilendiğinde aynı
   /// veriyi yeniden göndermek haritayı yoruyordu (22 Aralık, kasma);
@@ -938,10 +984,29 @@ class _MapboxZeminState extends State<MapboxZemin> {
       do {
         _yineGuncelle = false;
         final i = widget.icerik;
-        await _resimleriEkle(h);
-        await _gonder(h, _pinKaynagi, i.pinlerGeoJson());
-        await _gonder(h, _isaretKaynagi, i.isaretlerGeoJson());
-        await _gonder(h, _cizgiKaynagi, i.cizgilerGeoJson());
+        // Çizgi resim beklemez; pinler takım takım, hazır oldukça gelir.
+        await _gonder(
+          h,
+          _cizgiKaynagi,
+          _cizgiVerisi.al([
+            for (final c in i.cizgiler) ...[c.noktalar, c.desen, c.soluk],
+          ], i.cizgilerGeoJson),
+        );
+        var eksikVar = true;
+        while (eksikVar && mounted) {
+          eksikVar = await _resimleriEkle(h, {
+            for (final m in i.isaretler) m.gorsel,
+          });
+          final pinler = i.hazirPinler(
+            _eklenenResimler.contains,
+            _pinResimleri,
+          );
+          await _gonder(h, _isaretKaynagi, i.isaretlerGeoJson());
+          await _gonder(h, _pinKaynagi, i.pinlerGeoJson(pinler));
+          _pinResimleri = {for (final p in pinler) p.id: p.gorsel};
+          // Ekran bu arada değiştiyse eski içeriğin kalanı çizilmez.
+          if (_yineGuncelle) break;
+        }
         await _gonder(h, _citKaynagi, i.citGeoJson());
         await _gonder(h, _sisKaynagi, i.sisGeoJson());
         await _gonder(h, _citDisiKaynagi, i.citDisiGeoJson());
@@ -1166,10 +1231,49 @@ class _MapboxZeminState extends State<MapboxZemin> {
     return nokta.take(1).toList();
   }
 
+  bool _olcum = hizOlcer.acik;
+
+  void _olcumDegisti() {
+    if (_olcum != hizOlcer.acik) setState(() => _olcum = hizOlcer.acik);
+  }
+
+  /// Telefon haritayı Android'in kendi katmanlarıyla birleştirebiliyor mu
+  /// (Android 14 ve üstü, Vulkan)? Yanıt gelene kadar boş.
+  bool? _hafifKatman = defaultTargetPlatform == TargetPlatform.android
+      ? null
+      : true;
+
+  /// Haritanın ekrana nasıl bağlanacağını seçer.
+  ///
+  /// Mapbox'ın varsayılanı (HC) Flutter'ın çizim işini Android'in ana
+  /// iş parçacığına taşır: harita açıkken bütün uygulama ağırlaşır, sakin
+  /// yerde de kasar (Müslüm, 1 Ocak 2027). Android 14 ve üstünde
+  /// AndroidManifest'teki EnableHcpp bunu çözer; daha eski telefonda harita
+  /// doku olarak çizilir (TLHC). İkisinde de iş parçacıkları ayrı kalır.
+  Future<void> _baglamayiSec() async {
+    if (_hafifKatman != null) return;
+    var destekli = false;
+    try {
+      destekli = await HybridAndroidViewController.checkIfSupported();
+    } catch (_) {
+      // Sorulamadıysa doku yolu her telefonda çalışır.
+    }
+    hizOlcer.baglama = destekli ? 1 : 2;
+    if (mounted) setState(() => _hafifKatman = destekli);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final hafif = _hafifKatman;
+    if (hafif == null) return ColoredBox(color: MolaRenk.zemin);
     return mb.MapWidget(
       key: const ValueKey('mapbox-harita'),
+      androidHostingMode: hafif
+          // ignore: experimental_member_use
+          ? mb.AndroidPlatformViewHostingMode.HC
+          // ignore: experimental_member_use
+          : mb.AndroidPlatformViewHostingMode.TLHC_HC,
+      textureView: hafif ? null : true,
       styleUri: mb.MapboxStyles.STANDARD,
       onMapCreated: _haritaKuruldu,
       onStyleLoadedListener: _stilYuklendi,
@@ -1184,6 +1288,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
         _binaTuru++;
       },
       onMapIdleListener: (_) => _binalariVurgula(),
+      // Ölçer kapalıyken Mapbox her kare için haber göndermez.
+      onRenderFrameFinishedListener: !_olcum
+          ? null
+          : (k) => hizOlcer.kareBitti(
+              k.timeInterval.begin.microsecondsSinceEpoch,
+              k.timeInterval.end.microsecondsSinceEpoch,
+            ),
     );
   }
 }

@@ -49,6 +49,12 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Harita Android'in kendi katmanıyla birleşir; Flutter'ın çizimi
+             ana iş parçacığına taşınmaz (Android 14 ve üstü). Burada,
+             <application> içinde durmalı: <activity> içinde okunmaz. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableHcpp"
+            android:value="true" />
         <!-- Kurulu bildirimler (yürüyüş hatırlatması); uygulama kapalıyken
              de gelir, telefon yeniden açılınca geri kurulur. -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />

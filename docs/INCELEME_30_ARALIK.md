@@ -562,6 +562,49 @@ sonuç Müslüm'ün telefonunda görülecek.
 - **Değiştirilmeyen:** Pin fotoğrafları. Kümeleme ekranda en çok 50 kadar pin bırakıyor.
 - **Hâlâ kasarsa sıradaki şüpheli:** 3B binalar ve 50 derecelik eğim.
 
+### 24. Telefonda görülen sorunlar, puanlama ve yeni yerler (1 Ocak 2027)
+
+Müslüm d1db77b APK'sını telefonda denedi. Nedenler önce bulundu, kendisine
+anlatıldı, "Başla" dedi; puanlama için ayrıca "Evet, yap" dedi.
+
+- **Genel yavaşlık (sakin yerde, yalnız kaydırırken de):** Dünkü pin azaltma
+  asıl neden değilmiş. En güçlü şüphe haritanın ekrana bağlanma biçimi:
+  MapWidget'ın varsayılanı (Hybrid Composition) Flutter'ın çizim ipliğini ana
+  iplikle birleştiriyor. Manifest'e `EnableHcpp` eklendi; Android 14+ ve
+  Vulkan olan telefonda HCPP, ötekilerde doku (TLHC) kullanılır
+  (`mapbox_zemin.dart`, `_baglamayiSec`). **Bu bir çıkarım; telefonda
+  ölçülmedi.** Kanıt: Flutter belgesi, Esri ve google_mobile_ads kayıtları.
+- **Hız ölçer:** Deneme notlarım > "Haritanın hızını göster". Haritanın solunda
+  kare/sn, en az, kare süresi ve bağlama (1 HCPP, 2 doku) yazar
+  (`lib/servis/hiz_olcer.dart`). Kapalıyken Mapbox kare haberi göndermez.
+- **Pinlerin birden belirmesi:** Resimler 12'lik takımlarla yüklenir, hazır
+  olan pin hemen çizilir; çizgiler pinleri beklemez.
+- **Uzun rotada donma (İstanbul-Mersin):** Binlerce noktalı çizgi her çizimde
+  ve her konumda baştan hesaplanıyordu. `yol_sade.dart` çizgiyi sadeleştirir,
+  sonuçlar saklanır, büyük cevap arka iplikte okunur. 40.000 noktayla bu
+  makinede: rota açılışı 17,1 sn'den 0,8-1,6 sn'ye, pencere 8,2 sn'den
+  0,06-0,13 sn'ye, her konum 262 ms'den 13-19 ms'ye. 80 km üstünde seçenek
+  yol sorulmaz.
+- **Varış günü:** "varış yarın 02:06", "varış pazar 20:32"; 6 günden uzaksa
+  tarih (`varisYazisi`).
+- **Rotaya ekle:** Yer açık rotaya durak olur, yol hemen üstünden çizilir;
+  düğme "Rotadan çıkar"a döner. Hedef ve duraklar kümeye girmez.
+- **Rota ekranı:** Süre ve mesafe tek satır ince şerit, yalnız seçili yolda
+  ikisi birden. Konum işareti yıldızsız, tek çerçeveli daire.
+- **Küme (Yavuzeli):** Dokununca içindeki yerlerin hepsi ekrana sığar; yerler
+  ekrana yayılmışsa küme açılır.
+- **Gaziantep ve Mersin** bütün il görünerek açılır. Böyle uzaktan bakarken
+  "Haritada bir nokta seç" denirse önce şehre yaklaşılır.
+- **Puanlama:** "Burayı değerlendir" her açık yerin sayfasında hep durur
+  (önce yalnız "Uğradım"dan sonra çıkıyordu). Son 7 günde gidilmemişse düğme
+  ne gerektiğini söyler. Puansız işletmede "Henüz puan yok, ilk puanı sen
+  ver." yazar. Google puanları koşulları gereği kopyalanmaz.
+- **27 yeni yeme içme yeri** (`lezzet_2027.dart`): Gaziantep 7, Mersin 6,
+  İstanbul 14; toplam 212. Kapanmış olanlar alınmadı: Topkapı'daki Konyalı,
+  Balat'taki Köfteci Arnavut. Açık olduğu doğrulanamadı: Subaşı, Bankalar,
+  Şahin Lokantası. Saatler Google'dan; mağazadan önce yerlerin kendi
+  bilgisiyle değişmeli.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

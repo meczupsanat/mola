@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/model/pilot_bolge.dart';
+import 'package:mola/servis/kumeleme.dart';
+import 'package:mola/servis/mesafe.dart';
+import 'package:mola/servis/yol_sade.dart';
 import 'package:mola/veri/ornek_mekanlar.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 
@@ -12,6 +15,18 @@ void main() {
     // Kültür Yolu'nun 3 km batısı (MSM) ve üniversite tarafı da içeride.
     expect(gaziantep.iceriyorMu(const LatLng(37.064121, 37.35125)), isTrue);
     expect(gaziantep.iceriyorMu(const LatLng(37.0405, 37.3197)), isTrue);
+  });
+
+  test('Gaziantep ve Mersin bütün il görünerek açılır', () {
+    for (final b in [gaziantep, mersin]) {
+      final k = kutuKoseleri([for (final h in b.sinir!) ...h]);
+      final metre = pikselBasinaMetre(b.acilis.latitude, b.yakinlik);
+      // 360 piksellik telefonda ilin iki ucu da ekranda.
+      for (final n in k) {
+        final yatay = metreArasi(n, LatLng(n.latitude, b.acilis.longitude));
+        expect(yatay / metre, lessThan(180), reason: b.ad);
+      }
+    }
   });
 
   test('İstanbul şehri yarımadayı ve karşı kıyıyı kapsar', () {

@@ -40,6 +40,11 @@ class YolAdimi {
 
   static const vapurTuru = 'ferry';
 
+  /// Yolun üstünde uğranacak durak; [yolAdi] durağın adıdır.
+  bool get durakMi => tur == durakTuru;
+
+  static const durakTuru = 'durak';
+
   /// Yolun adı büyük yazılıp altına "Sola dön" konabilecek hareketler.
   /// Dönel kavşakta kaçıncı çıkış olduğu önemlidir; orada Mapbox'ın cümlesi
   /// olduğu gibi kalır.

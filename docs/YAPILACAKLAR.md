@@ -11,7 +11,8 @@ Son güncelleme: 31 Aralık 2026.
 ✓ "Yolda" sırası yalnız çizgiye 200 metreden yakın yerler (20 ve 21. madde).
 ✓ Yürüyüş yolu denizin üstünden geçmiyor; başka yol yoksa vapur olduğu yazıyor (21. madde).
 ✓ Uzun yolda tırmanış doğru, süreler seçim yapmadan geliyor, "5 sa 52 dk" (22. madde).
-✱ Tarihi Yarımada'da kasma: iki neden düzeltildi, telefonda denenecek (23. madde).
+✱ Haritada kasma: asıl şüphe haritanın ekrana bağlanma biçimi; düzeltildi, hız ölçerle telefonda bakılacak (24. madde).
+✓ 1 Ocak sorunları: uzun rotada donma, durak ekleme, varış günü, sade rota ekranı, Yavuzeli kümesi, puanlama düğmesi, 27 yeni yeme içme yeri (24. madde).
 
 ## İleri sürüm: Sürüklen (Müslüm, 31 Aralık 2026)
 

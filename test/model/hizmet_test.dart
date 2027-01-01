@@ -112,19 +112,10 @@ void main() {
         yol,
         oturmaYerleri: const [(41.0081, 28.9801), (41.05, 29.05)],
         hizmetler: const [_tuvalet, _uzakTuvalet, _otogar],
-        metre: metreArasi,
       ),
       'Yol boyunca 1 oturacak yer ve 1 tuvalet',
     );
-    expect(
-      yolNotu(
-        yol,
-        oturmaYerleri: const [],
-        hizmetler: const [],
-        metre: metreArasi,
-      ),
-      isNull,
-    );
+    expect(yolNotu(yol, oturmaYerleri: const [], hizmetler: const []), isNull);
   });
 
   test('uzaktan bakarken üst üste binen hizmet pinleri seyrelir', () {
@@ -154,7 +145,6 @@ void main() {
       yol,
       oturmaYerleri: const [(41.0081, 28.9801)],
       hizmetler: const [_tuvalet],
-      metre: metreArasi,
     )!;
     expect(not, contains(' و'));
     expect(not, isNot(contains(' ve ')));

@@ -120,4 +120,22 @@ void main() {
     // PNG imzası.
     expect(png!.sublist(0, 4), [0x89, 0x50, 0x4E, 0x47]);
   });
+
+  test('resmi hazır olmayan pin öbürlerini bekletmez', () {
+    const icerik = HaritaIcerigi(
+      pinler: [
+        HaritaPini(id: 'kale', konum: kale, gorsel: 'kale-foto'),
+        HaritaPini(id: 'han', konum: han, gorsel: 'han-simge'),
+        HaritaPini(id: 'yeni', konum: han, gorsel: 'yeni-simge'),
+      ],
+    );
+    final p = icerik.hazirPinler({'kale-simge', 'han-simge'}.contains, {
+      'kale': 'kale-simge',
+    });
+    // Fotoğrafı gelen pin simgesiyle bekler, hiç resmi olmayan atlanır.
+    expect(
+      {for (final x in p) x.id: x.gorsel},
+      {'kale': 'kale-simge', 'han': 'han-simge'},
+    );
+  });
 }

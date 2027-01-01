@@ -109,6 +109,25 @@ void main() {
       expect(k.last.tekMi, isTrue);
     });
 
+    test('ekrana yayılan ilçe dağılır, toplu duran tek pinde kalır', () {
+      // Yavuzeli: yerler 25 kilometreye yayılı.
+      final konumlar = {
+        'rumkale': const LatLng(37.272, 37.838),
+        'kesik-kopru': const LatLng(37.316, 37.683),
+        'saraymagara': const LatLng(37.267, 37.589),
+        'akdegirmen': const LatLng(37.288, 37.550),
+      };
+      List<Kume<String>> yavuzeli(double yakinlik) => semtleKumele<String>(
+        konumlar.keys.toList(),
+        (s) => konumlar[s]!,
+        (s) => (null, 'Yavuzeli'),
+        yakinlik: yakinlik,
+        pikselEsigi: kumeEsigi(yakinlik),
+      );
+      expect(yavuzeli(9).single.uyeler, hasLength(4));
+      expect(yavuzeli(11), hasLength(4));
+    });
+
     test('üst üste binen grup pinleri birleşir', () {
       final k = semtleKumele<String>(
         ['a', 'b'],

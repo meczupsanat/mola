@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
 import 'mesafe.dart';
+import 'yol_sade.dart';
 import 'yol_servisi.dart';
 
 /// Bir yolu öbürlerinden ayıran özellik; haritadaki süre balonunda yazar.
@@ -66,11 +67,35 @@ String yolOzelligiYazisi(YolOzelligi o, Yol y) => switch (o) {
   YolOzelligi.yok => mesafeYazisi(y.metre),
 };
 
-/// Süre balonunun duracağı nokta: yolun, öbür yollardan en uzaklaştığı yer.
-/// Uçlar bütün yollarda ortak olduğundan ilk ve son beşte biri dışarıda
-/// kalır. Başka yol yoksa yolun ortasıdır.
-LatLng balonYeri(Yol yol, Iterable<Yol> digerleri) {
-  final n = yol.noktalar;
+/// Süre şeritlerinin duracağı noktalar, [yollar] sırasıyla: her yolun
+/// öbürlerinden en uzaklaştığı yer. Uçlar bütün yollarda ortak olduğundan
+/// ilk ve son beşte biri dışarıda kalır. Tek yolda yolun ortasıdır.
+///
+/// Yollar birbirine çok yakın gidiyorsa (ör. şehirler arası) şeritler yol
+/// boyunca aralanır; üst üste binip okunmaz olmazlar.
+List<LatLng> balonYerleri(List<Yol> yollar) {
+  final cizgiler = [for (final y in yollar) sadeCizgi(y.noktalar)];
+  final koseler = kutuKoseleri([for (final c in cizgiler) ...c]);
+  final aralik = koseler.isEmpty
+      ? 0.0
+      : metreArasi(koseler.first, koseler[2]) * 0.16;
+  final sonuc = <LatLng>[];
+  for (final (i, n) in cizgiler.indexed) {
+    final obur = [
+      for (final (j, c) in cizgiler.indexed)
+        if (j != i) c,
+    ];
+    sonuc.add(_balonYeri(n, obur, sonuc, aralik));
+  }
+  return sonuc;
+}
+
+LatLng _balonYeri(
+  List<LatLng> n,
+  List<List<LatLng>> obur,
+  List<LatLng> konan,
+  double aralik,
+) {
   final uzunluklar = [0.0];
   for (var i = 1; i < n.length; i++) {
     uzunluklar.add(uzunluklar.last + metreArasi(n[i - 1], n[i]));
@@ -90,18 +115,22 @@ LatLng balonYeri(Yol yol, Iterable<Yol> digerleri) {
     return n.last;
   }
 
-  final obur = [
-    for (final d in digerleri)
-      if (!identical(d, yol)) d.noktalar,
-  ];
   if (obur.isEmpty || toplam == 0) return yer(0.5);
-  // Önce ortaya yakın noktalar denenir: eşitlikte balon ortada kalır.
-  var enIyi = yer(0.5);
+  // Önce ortaya yakın noktalar denenir: eşitlikte şerit ortada kalır.
+  final adaylar = [
+    for (final oran in const [
+      0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, //
+    ])
+      yer(oran),
+  ];
+  final ayrik = [
+    for (final p in adaylar)
+      if (konan.every((k) => metreArasi(k, p) >= aralik)) p,
+  ];
+  final secilecek = ayrik.isEmpty ? adaylar : ayrik;
+  var enIyi = secilecek.first;
   var enUzak = -1.0;
-  for (final oran in const [
-    0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, //
-  ]) {
-    final p = yer(oran);
+  for (final p in secilecek) {
     final uzak = obur.map((c) => cizgiyeUzaklik(p, c).metre).reduce(math.min);
     if (uzak > enUzak + 5) {
       enUzak = uzak;

@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
 import '../model/mekan.dart';
+import 'yol_sade.dart';
 
 const Distance _mesafe = Distance();
 
@@ -69,7 +70,8 @@ String mesafeYazisi(double metre) {
   if (metre < 1000) {
     return arapcaMi ? '${metre.round()} م' : '${metre.round()} m';
   }
-  final km = (metre / 1000).toStringAsFixed(1);
+  // Yüz kilometreden sonra ondalık bir şey söylemez.
+  final km = (metre / 1000).toStringAsFixed(metre < 99950 ? 1 : 0);
   // Arapçada ondalık ayıracı nokta değil "٫".
   if (arapcaMi) return '${km.replaceAll('.', '٫')} كم';
   if (ingilizceMi) return '$km km';
@@ -123,6 +125,8 @@ List<YoldakiYer> yolUstundekiler(
   String? haric,
 }) {
   if (cizgi.isEmpty) return const [];
+  cizgi = sadeCizgi(cizgi);
+  final cevre = YolCevresi(cizgi, esikMetre);
   // Yolun çevresindeki kutunun dışında kalanlar tek tek ölçülmez.
   var enAz = cizgi.first.latitude, enCok = enAz;
   var boyAz = cizgi.first.longitude, boyCok = boyAz;
@@ -145,6 +149,7 @@ List<YoldakiYer> yolUstundekiler(
         k.longitude > boyCok + boyPay) {
       continue;
     }
+    if (!cevre.yakinOlabilir(k)) continue;
     final u = cizgiyeUzaklik(k, cizgi);
     if (u.metre <= esikMetre) {
       bulunan.add(((mekan: m, metre: u.metre), u.sira));

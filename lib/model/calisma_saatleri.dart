@@ -215,41 +215,44 @@ class SaatDurumu {
   };
 
   String _ne() => switch (gunSonra) {
-    1 => arapcaMi ? 'غدًا' : dil('yarın', 'tomorrow'),
-    _ =>
-      arapcaMi
-          ? _gunlerAr[gun! - 1]
-          : dil(_gunler[gun! - 1], _gunlerEn[gun! - 1]),
+    1 => yarinYazisi,
+    _ => gunAdi(gun!),
   };
-
-  static const _gunler = [
-    'pazartesi',
-    'salı',
-    'çarşamba',
-    'perşembe',
-    'cuma',
-    'cumartesi',
-    'pazar',
-  ];
-  static const _gunlerEn = [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
-  ];
-  static const _gunlerAr = [
-    'الاثنين',
-    'الثلاثاء',
-    'الأربعاء',
-    'الخميس',
-    'الجمعة',
-    'السبت',
-    'الأحد',
-  ];
 
   static String _s(int dk) =>
       '${(dk ~/ 60).toString().padLeft(2, '0')}:${(dk % 60).toString().padLeft(2, '0')}';
 }
+
+String get yarinYazisi => arapcaMi ? 'غدًا' : dil('yarın', 'tomorrow');
+
+/// Haftanın günü, cümle içinde: 1 pazartesi … 7 pazar.
+String gunAdi(int gun) =>
+    arapcaMi ? _gunlerAr[gun - 1] : dil(_gunler[gun - 1], _gunlerEn[gun - 1]);
+
+const _gunler = [
+  'pazartesi',
+  'salı',
+  'çarşamba',
+  'perşembe',
+  'cuma',
+  'cumartesi',
+  'pazar',
+];
+const _gunlerEn = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+const _gunlerAr = [
+  'الاثنين',
+  'الثلاثاء',
+  'الأربعاء',
+  'الخميس',
+  'الجمعة',
+  'السبت',
+  'الأحد',
+];

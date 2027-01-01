@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -55,6 +56,20 @@ class _UcYol extends YolServisi {
   /// Süreler bu kadar kat uzar: saatlerce süren yolun yazıları sığıyor mu?
   static double sureKati = 1;
 
+  /// İstanbul-Mersin gibi şehirler arası yol: bu kadar noktadan oluşur.
+  static int nokta = 0;
+
+  /// Durağa giden ve duraktan çıkan parçalar düz bir çizgidir.
+  static bool duz = false;
+
+  static List<LatLng> _uzun(LatLng a, double yay) => [
+    for (var i = 0; i <= nokta; i++)
+      LatLng(
+        a.latitude - 4.2 * i / nokta + yay * math.sin(i / nokta * math.pi),
+        a.longitude + 6 * i / nokta + 0.003 * math.sin(i / 40),
+      ),
+  ];
+
   @override
   Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
 
@@ -100,6 +115,21 @@ class _UcYol extends YolServisi {
         YolAdimi(komut: 'Varış', metre: 0, konum: b, tur: 'arrive'),
       ],
     );
+    if (duz && !(a == _bas && b == _hedef)) {
+      return [
+        yol(metreArasi(a, b), [
+          a,
+          LatLng(
+            (a.latitude + b.latitude) / 2,
+            (a.longitude + b.longitude) / 2,
+          ),
+          b,
+        ]),
+      ];
+    }
+    if (nokta > 0) {
+      return [yol(950000, _uzun(a, 0)), yol(990000, _uzun(a, 0.4))];
+    }
     return [
       yol(902, [a, _ara(0.1, 0.35), _ara(0.6, 0.4), _ara(0.7, 0.9), b]),
       yol(1010, [a, _ara(-0.4, 0.3), _ara(-0.3, 1.2), _ara(0.6, 1.25), b]),
@@ -141,6 +171,17 @@ AydinlatmaIzgarasi _isik() {
 }
 
 void main() {
+  test('varış bugün değilse günüyle yazar', () {
+    final simdi = DateTime(2027, 1, 1, 16, 6);
+    expect(varisYazisi(simdi, const Duration(minutes: 40)), '16:46');
+    expect(varisYazisi(simdi, const Duration(hours: 10)), 'yarın 02:06');
+    expect(
+      varisYazisi(simdi, const Duration(hours: 52, minutes: 26)),
+      'pazar 20:32',
+    );
+    expect(varisYazisi(simdi, const Duration(hours: 211)), '10 Ocak 2027');
+  });
+
   final resimKlasoru = Platform.environment['MOLA_RESIM'];
 
   setUpAll(() async {
@@ -178,6 +219,8 @@ void main() {
     dilAyari.value = Dil.tr;
     _UcYol.vapurlu = false;
     _UcYol.sureKati = 1;
+    _UcYol.nokta = 0;
+    _UcYol.duz = false;
   });
 
   late YuruyusKaynagi kaynak;
@@ -328,7 +371,7 @@ void main() {
       expect(find.byKey(ValueKey('yol-balonu-$i')), findsOneWidget);
     }
     expect(find.byKey(const ValueKey('yol-balonu-3')), findsNothing);
-    expect(find.bySemanticsLabel(RegExp('En kısa')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^13 dk, En kısa')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('En düz')), findsOneWidget);
 
     // Yol bilgileri. Bu yolun yakınında yer yok: "Yolda" sırası da yok.
@@ -353,10 +396,10 @@ void main() {
   testWidgets('balona dokununca o yol seçilir', (t) async {
     await ac(t);
     await rotaAc(t);
-    expect(find.text('902 m · varış 18:37'), findsOneWidget);
+    expect(find.text('902 m · En kısa · varış 18:37'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('yol-balonu-1')));
     await t.pumpAndSettle();
-    expect(find.text('1,0 km · varış 18:38'), findsOneWidget);
+    expect(find.text('1,0 km · En düz · varış 18:38'), findsOneWidget);
     expect(find.text('Düz yol'), findsOneWidget);
     rotaGorunur(t);
     await bitir(t);
@@ -660,20 +703,112 @@ void main() {
     });
   }
 
-  testWidgets('telefondaki harita için yıldız ve süre balonu resim olur', (
+  testWidgets('"Yolda" sırasındaki yer "Rotaya ekle" ile yola durak olur; yol '
+      'hemen üstünden geçer, yine basınca çıkar', (t) async {
+    _UcYol.duz = true;
+    await ac(t);
+    await rotaAc(t);
+    List<LatLng> cizgi() => [
+      for (final c in t.widgetList<PolylineLayer>(find.byType(PolylineLayer)))
+        for (final p in c.polylines) ...p.points,
+    ];
+    // Yolunda yer olan seçenek.
+    for (var i = 1; yoldakiler(t).isEmpty && i < 3; i++) {
+      await t.tap(find.byKey(ValueKey('yol-balonu-$i')));
+      await t.pumpAndSettle();
+    }
+    final id = yoldakiler(t).first;
+    final yer = pilotMekanlar.firstWhere((m) => m.id == id);
+    expect(cizgiyeUzaklik(yer.konum, cizgi()).metre, greaterThan(5));
+
+    Future<void> panelDugmesi(String yazi) async {
+      expect(find.text(yazi), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('panel-rota')));
+      await t.pumpAndSettle();
+    }
+
+    await t.ensureVisible(find.byKey(ValueKey('yol-ustu-$id')));
+    await t.tap(find.byKey(ValueKey('yol-ustu-$id')));
+    await t.pumpAndSettle();
+    await resim(t, 'durak-1');
+    await panelDugmesi('Rotaya ekle');
+    // Pencere kapandı, yol durağın üstünden geçiyor.
+    expect(find.byKey(const ValueKey('panel-rota')), findsNothing);
+    expect(cizgiyeUzaklik(yer.konum, cizgi()).metre, lessThan(1));
+    expect(find.text('Durak: ${yer.ad}'), findsOneWidget);
+    await resim(t, 'durak-2');
+
+    await t.ensureVisible(find.byKey(ValueKey('yol-ustu-$id')));
+    await t.tap(find.byKey(ValueKey('yol-ustu-$id')));
+    await t.pumpAndSettle();
+    await panelDugmesi('Rotadan çıkar');
+    expect(cizgiyeUzaklik(yer.konum, cizgi()).metre, greaterThan(5));
+    expect(find.text('Durak: ${yer.ad}'), findsNothing);
+    await bitir(t);
+  });
+
+  testWidgets('şehirler arası yol: pencere rotayı kapatmaz, yolda da açılır', (
+    t,
+  ) async {
+    _UcYol.nokta = 40000;
+    await ac(t);
+    final ilk = Stopwatch()..start();
+    await rotaAc(t);
+    ilk.stop();
+    await resim(t, 'mersin-1');
+    void sigar() {
+      final ust = t.getRect(find.byKey(const ValueKey('rota-basligi'))).bottom;
+      final alt = t.getRect(find.byKey(const ValueKey('rota-karti'))).top;
+      for (final p in [_bas, LatLng(_bas.latitude - 4.2, _bas.longitude + 6)]) {
+        final o = kamera(t).latLngToScreenOffset(p);
+        expect(o.dy, inInclusiveRange(ust, alt));
+        expect(o.dx, inInclusiveRange(0, 360));
+      }
+    }
+
+    sigar();
+    final pencere = Stopwatch()..start();
+    await t.tap(find.byKey(const ValueKey('rota-tutamac')));
+    await t.pumpAndSettle();
+    pencere.stop();
+    sigar();
+    await resim(t, 'mersin-2');
+    await t.tap(find.text('Yola çık'));
+    await t.pumpAndSettle();
+    final konum = Stopwatch()..start();
+    for (var i = 1; i <= 5; i++) {
+      kaynak.git(LatLng(_bas.latitude - i * 1e-4, _bas.longitude + i * 1e-4));
+      await t.pump();
+    }
+    konum.stop();
+    await resim(t, 'mersin-3');
+    debugPrint(
+      'UZUN ilk=${ilk.elapsedMilliseconds} '
+      'pencere=${pencere.elapsedMilliseconds} '
+      'konum=${konum.elapsedMilliseconds ~/ 5}',
+    );
+    // Her konumda bütün yol baştan hesaplanırsa bu birkaç saniye sürer.
+    expect(konum.elapsed, lessThan(const Duration(seconds: 3)));
+    await bitir(t);
+  });
+
+  testWidgets('telefondaki harita için figür ve süre şeridi resim olur', (
     t,
   ) async {
     await t.runAsync(() async {
       const secili = PinGorunumu.sure(
         balonBaslik: '12 dk',
-        balonMetin: 'En kısa',
+        balonMetin: '902 m',
         secili: true,
       );
-      const oteki = PinGorunumu.sure(
-        balonBaslik: '12 dk',
-        balonMetin: 'En düz',
-      );
+      const oteki = PinGorunumu.sure(balonBaslik: '12 dk');
       expect(secili.anahtar, isNot(oteki.anahtar));
+      // İnce şerit ve tek çerçeveli figür: ikisi de yolu az örter.
+      expect(secili.boyut.height, lessThan(34));
+      expect(
+        const PinGorunumu.konum(simge: Icons.directions_walk).boyut.width,
+        lessThan(40),
+      );
       for (final g in [
         secili,
         oteki,

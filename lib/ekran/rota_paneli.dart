@@ -11,6 +11,24 @@ String _saatDakika(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:'
     '${t.minute.toString().padLeft(2, '0')}';
 
+/// Varış saati; bugün değilse günüyle: "yarın 02:10", "pazar 20:32". Bir
+/// haftadan uzaksa tarih yazar (Müslüm, 1 Ocak 2027: 52 saatlik yolda yalnız
+/// "20:32" yazıyordu).
+String varisYazisi(DateTime simdi, Duration sure) {
+  final v = simdi.add(sure);
+  final gun = DateTime.utc(
+    v.year,
+    v.month,
+    v.day,
+  ).difference(DateTime.utc(simdi.year, simdi.month, simdi.day)).inDays;
+  return switch (gun) {
+    0 => _saatDakika(v),
+    1 => '$yarinYazisi ${_saatDakika(v)}',
+    < 7 => '${gunAdi(v.weekday)} ${_saatDakika(v)}',
+    _ => hatiraTarihi(v),
+  };
+}
+
 /// Şeritte yazan dakika; varış saati de bununla hesaplanır ki tutsun.
 int _dakika(double saniye) => math.max(1, (saniye / 60).ceil());
 
@@ -94,6 +112,8 @@ class _RotaBasligi extends StatelessWidget {
                   Text(
                     durakBilgisi!,
                     key: const ValueKey('durak-bilgisi'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: MolaRenk.altin, fontSize: 13),
                   )
                 else
@@ -182,10 +202,12 @@ class _RotaKarti extends StatefulWidget {
     required this.kusUcusu,
     required this.yol,
     required this.araniyor,
+    this.ozellik,
     required this.ulasim,
     required this.ulasimSec,
     required this.dakika,
     required this.yolUstu,
+    required this.durakMi,
     required this.yolUstuSec,
     required this.disHaritaya,
     required this.varisBekleniyor,
@@ -229,6 +251,9 @@ class _RotaKarti extends StatefulWidget {
   final List<YoldakiYer> yolUstu;
   final ValueChanged<Mekan> yolUstuSec;
 
+  /// Yer bu rotaya durak olarak eklendi mi? Uzaklığı yerine "durağın" yazar.
+  final bool Function(String mekanId) durakMi;
+
   /// Araba ve toplu taşıma; boşsa düğmeler görünmez.
   final ValueChanged<DisUlasim>? disHaritaya;
 
@@ -239,6 +264,9 @@ class _RotaKarti extends StatefulWidget {
   final double? kusUcusu;
   final Yol? yol;
   final bool araniyor;
+
+  /// Yolun ayırt edici yanı, ör. "En kısa".
+  final String? ozellik;
   final UlasimTuru ulasim;
 
   /// Boşsa yol servisi yoktur; yalnız kuş uçuşu yürüyüş gösterilir.
@@ -431,7 +459,6 @@ class _RotaKartiState extends State<_RotaKarti> {
     final y = w.yol;
     final kus = w.kusUcusu;
     if (y != null) {
-      final varis = w.simdi.add(Duration(minutes: y.dakika));
       return Semantics(
         label: ceviri.m0Yaklasik1Dk2(
           mesafeYazisi(y.metre),
@@ -452,7 +479,13 @@ class _RotaKartiState extends State<_RotaKarti> {
               ),
             ),
             Text(
-              '${mesafeYazisi(y.metre)} · ${ceviri.varis0(_saatDakika(varis))}',
+              [
+                mesafeYazisi(y.metre),
+                ?w.ozellik,
+                ceviri.varis0(
+                  varisYazisi(w.simdi, Duration(minutes: y.dakika)),
+                ),
+              ].join(' · '),
               style: TextStyle(color: MolaRenk.metin, fontSize: 15),
             ),
           ],
@@ -655,8 +688,14 @@ class _RotaKartiState extends State<_RotaKarti> {
                       text: mekan.ad,
                       children: [
                         TextSpan(
-                          text: ' · ${mesafeYazisi(metre)}',
-                          style: TextStyle(color: MolaRenk.metinIkincil),
+                          text: w.durakMi(mekan.id)
+                              ? ' · ${ceviri.duragin.toLowerCase()}'
+                              : ' · ${mesafeYazisi(metre)}',
+                          style: TextStyle(
+                            color: w.durakMi(mekan.id)
+                                ? MolaRenk.altin
+                                : MolaRenk.metinIkincil,
+                          ),
                         ),
                       ],
                     ),
@@ -906,6 +945,8 @@ class _YolBilgisi extends StatelessWidget {
 /// "Sola dön", "Düz devam et", "Vapura bin"...
 String hareketYazisi(YolAdimi a) => a.vapurMu
     ? ceviri.vapuraBin
+    : a.durakMi
+    ? ceviri.duragin
     : switch (a.yon) {
         'left' => ceviri.solaDon,
         'right' => ceviri.sagaDon,
@@ -1145,7 +1186,7 @@ class _SureSeridi extends StatelessWidget {
                             ],
                           ),
                           Text(
-                            '${mesafeYazisi(k.metre)} · ${ceviri.varis0(_saatDakika(simdi.add(Duration(minutes: _dakika(k.saniye)))))}',
+                            '${mesafeYazisi(k.metre)} · ${ceviri.varis0(varisYazisi(simdi, Duration(minutes: _dakika(k.saniye))))}',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 14.5,

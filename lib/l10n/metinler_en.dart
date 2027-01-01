@@ -3561,4 +3561,55 @@ class MetinlerEn extends Metinler {
   @override
   String get buYoldaVapurVarSeferSaatlerineBak =>
       'This route includes a ferry. Check the timetable; waiting is not included in the time.';
+
+  @override
+  String get rotayaEkle => 'Add stop';
+
+  @override
+  String durak0(Object p0) {
+    return 'Stop: $p0';
+  }
+
+  @override
+  String m0DuragaUgrayarak(Object p0) {
+    return 'with $p0 stops';
+  }
+
+  @override
+  String duraginYol0(Object p0) {
+    return 'Your stop: $p0';
+  }
+
+  @override
+  String get duragin => 'Your stop';
+
+  @override
+  String get duragaUgrayanYolYok => 'No route found through this stop';
+
+  @override
+  String get haritaninHiziniGoster => 'Show map speed';
+
+  @override
+  String get haritaninHiziniGosterAciklama =>
+      'Shows frames per second over the map';
+
+  @override
+  String get haritayiKaydirHizOlculsun => 'Move the map to measure';
+
+  @override
+  String m0KareSaniyeEnAz1M2Ms(Object p0, Object p1, Object p2, Object p3) {
+    return '$p0 fps · min $p1 · $p2 ms · mode $p3';
+  }
+
+  @override
+  String get henuzPuanYokIlkPuaniSenVer =>
+      'No rating yet. Be the first to rate.';
+
+  @override
+  String get puan3KisiDegerlendirinceGorunur =>
+      'The rating appears once 3 people have rated.';
+
+  @override
+  String get burayaGidinceDegerlendirebilirsin =>
+      'You can rate this place once you visit. You have 7 days after your visit.';
 }

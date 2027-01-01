@@ -3551,4 +3551,54 @@ class MetinlerTr extends Metinler {
   @override
   String get buYoldaVapurVarSeferSaatlerineBak =>
       'Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.';
+
+  @override
+  String get rotayaEkle => 'Rotaya ekle';
+
+  @override
+  String durak0(Object p0) {
+    return 'Durak: $p0';
+  }
+
+  @override
+  String m0DuragaUgrayarak(Object p0) {
+    return '$p0 durağa uğrayarak';
+  }
+
+  @override
+  String duraginYol0(Object p0) {
+    return 'Durağın: $p0';
+  }
+
+  @override
+  String get duragin => 'Durağın';
+
+  @override
+  String get duragaUgrayanYolYok => 'Bu durağa uğrayan bir yol bulunamadı';
+
+  @override
+  String get haritaninHiziniGoster => 'Haritanın hızını göster';
+
+  @override
+  String get haritaninHiziniGosterAciklama =>
+      'Haritanın üstünde saniyede kaç kare çizildiği yazar';
+
+  @override
+  String get haritayiKaydirHizOlculsun => 'Haritayı kaydır, hız ölçülsün';
+
+  @override
+  String m0KareSaniyeEnAz1M2Ms(Object p0, Object p1, Object p2, Object p3) {
+    return '$p0 kare/sn · en az $p1 · $p2 ms · bağlama $p3';
+  }
+
+  @override
+  String get henuzPuanYokIlkPuaniSenVer => 'Henüz puan yok, ilk puanı sen ver.';
+
+  @override
+  String get puan3KisiDegerlendirinceGorunur =>
+      'Puan, 3 kişi değerlendirince görünür.';
+
+  @override
+  String get burayaGidinceDegerlendirebilirsin =>
+      'Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.';
 }

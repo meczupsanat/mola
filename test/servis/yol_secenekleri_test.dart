@@ -66,15 +66,29 @@ void main() {
       metre: 1150,
       saniye: 900,
     );
-    final p = balonYeri(kuzey, [duz, kuzey]);
+    final p = balonYerleri([duz, kuzey])[1];
     expect(cizgiyeUzaklik(p, duz.noktalar).metre, greaterThan(120));
     expect(cizgiyeUzaklik(p, kuzey.noktalar).metre, lessThan(1));
   });
 
   test('başka yol yoksa balon yolun ortasındadır; bozuk yolda çökmez', () {
     final y = _yol(1000);
-    expect(metreArasi(balonYeri(y, [y]), _n(500, 0)), lessThan(3));
+    expect(metreArasi(balonYerleri([y]).single, _n(500, 0)), lessThan(3));
     final bozuk = Yol(noktalar: [_n(0, 0), _n(0, 0)], metre: 0, saniye: 0);
-    expect(balonYeri(bozuk, [y]), _n(0, 0));
+    expect(balonYerleri([bozuk, y]).first, _n(0, 0));
+  });
+
+  test('birbirine yakın giden yolların şeritleri yol boyunca aralanır', () {
+    Yol y(double kuzey) => Yol(
+      noktalar: [_n(0, 0), _n(50000, kuzey), _n(100000, 0)],
+      metre: 100000,
+      saniye: 80000,
+    );
+    final p = balonYerleri([y(0), y(300), y(600)]);
+    for (var i = 0; i < 3; i++) {
+      for (var j = 0; j < i; j++) {
+        expect(metreArasi(p[i], p[j]), greaterThan(15000));
+      }
+    }
   });
 }

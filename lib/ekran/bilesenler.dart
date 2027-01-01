@@ -384,15 +384,15 @@ class _NabizNoktaState extends State<NabizNokta>
               )
             else
               CustomPaint(
-                size: const Size.square(44),
-                painter: const _YildizBoyayici(),
+                size: const Size.square(28),
+                painter: const _DaireBoyayici(),
                 child: SizedBox.square(
-                  dimension: 44,
+                  dimension: 28,
                   child: Icon(
                     widget.simge,
                     key: const ValueKey('konum-simgesi'),
-                    size: 21,
-                    color: GeceRenk.zumrut,
+                    size: 19,
+                    color: konumFiguruRengi,
                   ),
                 ),
               ),
@@ -403,15 +403,15 @@ class _NabizNoktaState extends State<NabizNokta>
   }
 }
 
-class _YildizBoyayici extends CustomPainter {
-  const _YildizBoyayici();
+class _DaireBoyayici extends CustomPainter {
+  const _DaireBoyayici();
 
   @override
   void paint(Canvas c, Size boyut) =>
-      konumYildiziCiz(c, boyut.center(Offset.zero), boyut.width / 2);
+      konumDairesiCiz(c, boyut.center(Offset.zero), boyut.width / 2);
 
   @override
-  bool shouldRepaint(_YildizBoyayici eski) => false;
+  bool shouldRepaint(_DaireBoyayici eski) => false;
 }
 
 /// "MOLA" yazısı: altın, geniş aralıklı, tırnaklı.

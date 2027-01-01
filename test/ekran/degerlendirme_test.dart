@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/durum/degerlendirmeler.dart';
+import 'package:mola/durum/ziyaret_sayaci.dart';
 import 'package:mola/ekran/degerlendirme.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/model/ziyaretci_puani.dart';
@@ -106,7 +107,7 @@ void main() {
           body: Column(
             children: [
               MolaPuanRozeti(mekan: muze, depo: depo),
-              ZiyaretciDegerlendirmesi(mekan: muze, ugrandi: false, depo: depo),
+              ZiyaretciDegerlendirmesi(mekan: muze, depo: depo),
             ],
           ),
         ),
@@ -126,7 +127,7 @@ void main() {
       ),
     )!;
     expect(find.text('MOLA ${p.round()}/10'), findsOneWidget);
-    expect(find.byKey(const ValueKey('degerlendir')), findsNothing);
+    expect(find.byKey(const ValueKey('degerlendir')), findsOneWidget);
   });
 
   testWidgets('uğranan yerde form açılır ve seçim gönderilir', (t) async {
@@ -137,11 +138,7 @@ void main() {
     await t.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: ZiyaretciDegerlendirmesi(
-            mekan: muze,
-            ugrandi: true,
-            depo: depo,
-          ),
+          body: ZiyaretciDegerlendirmesi(mekan: muze, depo: depo),
         ),
       ),
     );
@@ -164,25 +161,43 @@ void main() {
     );
   });
 
-  testWidgets('özet yoksa ve uğranmadıysa bölüm görünmez', (t) async {
+  testWidgets('puansız işletmede düğme ve ilk puan çağrısı durur', (t) async {
     final depo = DegerlendirmeDeposu(
       sunucu({'kisi': 0, 'basliklar': {}, 'benim': {}}),
     );
     await t.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: ZiyaretciDegerlendirmesi(
-            mekan: muze,
-            ugrandi: false,
-            depo: depo,
-          ),
+          body: ZiyaretciDegerlendirmesi(mekan: lokanta, depo: depo),
         ),
       ),
     );
     await bekle(t);
-    expect(
-      find.byKey(const ValueKey('ziyaretci-degerlendirmesi')),
-      findsNothing,
+    expect(find.text('Henüz puan yok, ilk puanı sen ver.'), findsOneWidget);
+    expect(find.text('Burayı değerlendir'), findsOneWidget);
+  });
+
+  testWidgets('gidilmemiş yerde düğme ne gerektiğini söyler', (t) async {
+    ziyaretSayaci = ZiyaretSayaci(sunucu(const {}));
+    addTearDown(() => ziyaretSayaci = null);
+    final depo = DegerlendirmeDeposu(
+      sunucu({'kisi': 1, 'basliklar': {}, 'benim': {}}),
     );
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ZiyaretciDegerlendirmesi(mekan: lokanta, depo: depo),
+        ),
+      ),
+    );
+    await bekle(t);
+    expect(find.text('Puan, 3 kişi değerlendirince görünür.'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('degerlendir')));
+    await t.pumpAndSettle();
+    expect(
+      find.textContaining('Buraya gidince değerlendirebilirsin'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('degerlendirme-gonder')), findsNothing);
   });
 }

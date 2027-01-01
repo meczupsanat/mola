@@ -97,19 +97,11 @@ class _MolaPuanRozetiState extends State<MolaPuanRozeti> {
 }
 
 /// Detay sayfasındaki "Ziyaretçiler" bölümü: en az 3 kişi değerlendirdiyse
-/// başlık başlık özet; yere uğrandıysa "Değerlendir" düğmesi.
+/// başlık başlık özet; altında her açık yerde "Burayı değerlendir" düğmesi.
 class ZiyaretciDegerlendirmesi extends StatefulWidget {
-  const ZiyaretciDegerlendirmesi({
-    super.key,
-    required this.mekan,
-    required this.ugrandi,
-    this.depo,
-  });
+  const ZiyaretciDegerlendirmesi({super.key, required this.mekan, this.depo});
 
   final Mekan mekan;
-
-  /// Bu telefonda yere uğrandı mı; değilse düğme gösterilmez.
-  final bool ugrandi;
 
   final DegerlendirmeDeposu? depo;
 
@@ -155,6 +147,19 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
   Future<void> _degerlendir() async {
     final depo = _depo;
     if (depo == null) return;
+    // Düğme hep görünür; gidilmemiş yerde ne gerektiği söylenir
+    // (Müslüm, 1 Ocak 2027: "nasıl puanlayacağı yok").
+    if (!_yerdeBulunuldu) {
+      ScaffoldMessenger.maybeOf(context)
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            key: const ValueKey('degerlendir-ziyaret-gerek'),
+            content: Text(ceviri.burayaGidinceDegerlendirebilirsin),
+          ),
+        );
+      return;
+    }
     final secim = await showModalBottomSheet<Map<DegerlendirmeBasligi, int>>(
       context: context,
       isScrollControlled: true,
@@ -185,7 +190,7 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
     if (_depo == null) return const SizedBox.shrink();
     final o = _ozet;
     final ozetVar = o != null && o.kisi >= 3 && o.basliklar.isNotEmpty;
-    if (!ozetVar && !widget.ugrandi) return const SizedBox.shrink();
+    if (!ozetVar && widget.mekan.kapali) return const SizedBox.shrink();
     final yazi = Theme.of(context).textTheme;
     final benimVar = (o?.benim ?? const {}).isNotEmpty;
     final askida =
@@ -233,15 +238,17 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
                   ),
                 ),
           ],
-          // Elle "Uğradım" denmiş ama yerde bulunulmamışsa form açılmaz;
-          // sunucu reddederdi. Ne gerektiği yazılır.
-          if (widget.ugrandi && !_yerdeBulunuldu)
+          // İşletmenin başlangıç puanı gösterilmez; puansız kalınca
+          // puanlama yokmuş sanılıyordu.
+          if (!ozetVar && widget.mekan.tur.isletmeMi)
             Text(
-              ceviri.degerlendirmekIcinBuYeriSon7,
-              key: const ValueKey('degerlendir-ziyaret-gerek'),
-              style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 13),
+              (o?.kisi ?? 0) > 0
+                  ? ceviri.puan3KisiDegerlendirinceGorunur
+                  : ceviri.henuzPuanYokIlkPuaniSenVer,
+              key: const ValueKey('puan-yok'),
+              style: yazi.bodyMedium?.copyWith(color: MolaRenk.metinIkincil),
             ),
-          if (widget.ugrandi && _yerdeBulunuldu)
+          if (!widget.mekan.kapali)
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

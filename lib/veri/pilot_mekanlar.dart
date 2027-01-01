@@ -6,6 +6,7 @@ import 'mekanlar/istanbul_hatti.dart';
 import 'mekanlar/istanbul_koklu.dart';
 import 'mekanlar/istanbul_lezzet.dart';
 import 'mekanlar/istanbul_simge.dart';
+import 'mekanlar/lezzet_2027.dart';
 import 'mekanlar/mersin.dart';
 import 'mekanlar/mersin_il.dart';
 import 'mekanlar/osm.dart';
@@ -42,6 +43,7 @@ final List<Mekan> pilotMekanlar = [
   // Köklü lokanta, şekerci ve kahveler (31 Aralık 2026).
   ...kokluLezzetler,
   ...degerliLezzetler,
+  ...lezzet2027,
   ...simgeYerler,
 ];
 

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../dil.dart';
 import '../servis/mesafe.dart';
+import '../servis/yol_sade.dart';
 import '../servis/yol_servisi.dart';
 import '../servis/yol_tarifi.dart';
 import '../servis/yokus.dart';
@@ -72,7 +73,16 @@ class RotaKontrol extends ChangeNotifier {
   /// Hedefe bu kadar yaklaşınca tarif biter.
   static const varisMetresi = 25.0;
 
+  /// Durağa bu kadar yaklaşınca uğranmış sayılır.
+  static const durakMetresi = 40.0;
+
   RotaHedefi? hedef;
+
+  /// Hedefe giderken uğranacak duraklar, yoldaki sırasıyla. "Yolda"
+  /// sırasındaki bir yer rotaya eklenince buraya girer ve yol hemen onun
+  /// üzerinden çizilir (Müslüm, 1 Ocak 2027).
+  List<RotaHedefi> get araDuraklar => _araDuraklar;
+  List<RotaHedefi> _araDuraklar = const [];
   Yol? yol;
   UlasimTuru ulasim = UlasimTuru.yuruyus;
   bool araniyor = false;
@@ -120,6 +130,8 @@ class RotaKontrol extends ChangeNotifier {
     required bool uzun,
   }) async {
     final s = servis;
+    if (hedef != yeni) _araDuraklar = const [];
+    final ara = _araDuraklar;
     // Yeni bir gidiş ya da başka bir başlangıç: eski yollar geçersizdir.
     final bas = _onbellekBasi;
     if (tur == null ||
@@ -142,9 +154,13 @@ class RotaKontrol extends ChangeNotifier {
     notifyListeners();
     if (uzun || s == null || baslangic == null) return null;
     final istenen = ulasim;
-    bool eskidi() => _kapandi || hedef != yeni || ulasim != istenen;
+    bool eskidi() =>
+        _kapandi ||
+        hedef != yeni ||
+        ulasim != istenen ||
+        !identical(ara, _araDuraklar);
     final hazir = _onbellek[istenen];
-    var yollar = hazir ?? await s.yollarBul(baslangic, yeni.konum, istenen);
+    var yollar = hazir ?? await _sor(s, baslangic, yeni, istenen);
     if (eskidi()) return null;
     yollar = yollar.take(enCokYol).toList();
     if (yollar.isNotEmpty) _sakla(istenen, yollar);
@@ -206,6 +222,71 @@ class RotaKontrol extends ChangeNotifier {
     return bulunan;
   }
 
+  /// Hedefe giden yollar; durak varsa her parça ayrı sorulup birleşir.
+  Future<List<Yol>> _sor(
+    YolServisi s,
+    LatLng bas,
+    RotaHedefi h,
+    UlasimTuru t,
+  ) async {
+    final ara = _araDuraklar;
+    if (ara.isEmpty) return s.yollarBul(bas, h.konum, t);
+    final noktalar = [bas, for (final d in ara) d.konum, h.konum];
+    final parcalar = await Future.wait([
+      for (var i = 0; i + 1 < noktalar.length; i++)
+        s.yollarBul(noktalar[i], noktalar[i + 1], t),
+    ]);
+    if (parcalar.any((p) => p.isEmpty)) return const [];
+    return [
+      yollariBirlestir(
+        [for (final p in parcalar) _enAydinlikYol(p)],
+        [for (final d in ara) d.ad],
+      ),
+    ];
+  }
+
+  /// Bu yer yolun üstünde bir durak mı?
+  bool duraktaMi(String mekanId) =>
+      _araDuraklar.any((d) => d.mekanId == mekanId);
+
+  /// Yere uğrar ya da durak olmaktan çıkarır; yol hemen yeniden çizilir.
+  /// Uğrayan bir yol bulunamazsa eski yol kalır ve yanlış döner.
+  Future<bool> durakDegistir(
+    RotaHedefi durak, {
+    required LatLng? baslangic,
+  }) async {
+    final h = hedef;
+    if (h == null || durak.mekanId == h.mekanId) return false;
+    final eski = _araDuraklar;
+    final eskiYol = yol;
+    final eskiSecenekler = _secenekler;
+    final List<RotaHedefi> yeni;
+    if (eski.any((d) => d.mekanId == durak.mekanId)) {
+      yeni = [
+        for (final d in eski)
+          if (d.mekanId != durak.mekanId) d,
+      ];
+    } else {
+      // Duraklar eklenme sırasıyla değil, yolda karşılaşılma sırasıyla.
+      final cizgi = sadeCizgi(yol?.noktalar ?? [?baslangic, h.konum]);
+      double sira(RotaHedefi d) => cizgiyeUzaklik(d.konum, cizgi).sira;
+      yeni = [...eski, durak]..sort((a, b) => sira(a).compareTo(sira(b)));
+    }
+    _araDuraklar = yeni;
+    _onbellek.clear();
+    final y = await basla(h, baslangic: baslangic, tur: ulasim, uzun: false);
+    if (y != null) return true;
+    // Bu arada rota değiştiyse eskisine dönülmez.
+    if (_kapandi || hedef != h || !identical(_araDuraklar, yeni)) return true;
+    _araDuraklar = eski;
+    _onbellek.clear();
+    yol = eskiYol;
+    _secenekler = eskiSecenekler;
+    if (eskiYol != null) _sakla(ulasim, eskiSecenekler);
+    notifyListeners();
+    return false;
+  }
+
   /// [x] yolunun yokuşunu ölçer ve yerine ölçülmüşünü koyar.
   Future<void> _yokusunuOlc(YukseklikServisi y, Yol x) async {
     if (x.yokus != null) return;
@@ -240,8 +321,10 @@ class RotaKontrol extends ChangeNotifier {
     for (final t in UlasimTuru.values) {
       if (_onbellek.containsKey(t)) continue;
       if (_kapandi || hedef != h || _onbellekBasi != bas) return;
-      final y = await s.yollarBul(bas, h.konum, t);
+      final ara = _araDuraklar;
+      final y = await _sor(s, bas, h, t);
       if (_kapandi || hedef != h || _onbellekBasi != bas) return;
+      if (!identical(ara, _araDuraklar)) return;
       if (y.isEmpty || _onbellek.containsKey(t)) continue;
       _sakla(t, y.take(enCokYol).toList());
       notifyListeners();
@@ -311,6 +394,7 @@ class RotaKontrol extends ChangeNotifier {
   /// Hedefi ve yolu bırakır; varış durumuna dokunmaz.
   void hedefiBirak() {
     hedef = null;
+    _araDuraklar = const [];
     yol = null;
     tarif = null;
     tarifSerbest = false;
@@ -320,6 +404,7 @@ class RotaKontrol extends ChangeNotifier {
   /// Rotayı tamamen kapatır (kamera ve ses için ekrandan da bitirilmelidir).
   void kapat() {
     hedef = null;
+    _araDuraklar = const [];
     yol = null;
     tarif = null;
     tarifSerbest = false;
@@ -395,6 +480,11 @@ class RotaKontrol extends ChangeNotifier {
       tarifSonKonum = k;
     }
     final soz = t.konum(k);
+    // Uğranan durak düşer: yol yeniden sorulursa geri dönülmez.
+    if (_araDuraklar.firstOrNull case final d?
+        when metreArasi(k, d.konum) <= durakMetresi) {
+      _araDuraklar = _araDuraklar.sublist(1);
+    }
     notifyListeners();
     return TarifAdimi(soz: soz);
   }

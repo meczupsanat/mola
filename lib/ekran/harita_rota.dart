@@ -62,12 +62,47 @@ extension _HaritaRotasi on _HaritaEkraniState {
       listelerim: widget.listelerim,
       testNotlari: _testNotlari,
       hikayeBitti: _hikayeBitti,
+      durak: _durakSecenegi(y.mekan),
       kesfet: () => _rotayaBasla(
         RotaHedefi(ad: y.mekan.ad, konum: y.mekan.konum, mekanId: y.mekan.id),
       ),
     );
     if (mounted) _yenile(() => _seciliId = null);
   }
+
+  /// Rota açıkken yer penceresindeki "Rotaya ekle"; hedefin kendisinde ve
+  /// yol başka uygulamada açılacak kadar uzunken yok.
+  ({bool ekli, VoidCallback degistir})? _durakSecenegi(Mekan m) {
+    final h = _rota.hedef;
+    if (h == null ||
+        h.mekanId == m.id ||
+        _rota.uzunOneri ||
+        widget.yolServisi == null ||
+        _merkez == null ||
+        m.tehlikeli) {
+      return null;
+    }
+    return (
+      ekli: _rota.duraktaMi(m.id),
+      degistir: () => unawaited(_durakDegistir(m)),
+    );
+  }
+
+  Future<void> _durakDegistir(Mekan m) async {
+    _uyan();
+    _onizlemeElle = false;
+    final oldu = await _rota.durakDegistir(_hedefi(m), baslangic: _merkez);
+    if (oldu || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(ceviri.duragaUgrayanYolYok)));
+  }
+
+  /// Üstteki kutuda "Durak: Haramidere Köprüsü"; durak yoksa boş.
+  String? _araDurakYazisi() => switch (_rota.araDuraklar) {
+    [] => null,
+    [final d] => ceviri.durak0(d.ad),
+    final l => ceviri.m0DuragaUgrayarak(l.length),
+  };
 
   /// Hedefe yol tarifi ister. Yol aranırken çizgi çizilmez; yol
   /// bulunamazsa kuş uçuşu kesik çizgi görünür.
@@ -166,7 +201,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
     if (_rota.yol == null && (_rota.araniyor || merkez == null)) return;
     final noktalar = _rota.yol == null
         ? [merkez!, hedef.konum]
-        : [for (final y in _rota.secenekler) ...y.noktalar];
+        : kutuKoseleri([for (final y in _rota.secenekler) ...y.noktalar]);
     final alan = _rotaAlani;
     final bosluk = rotaBoslugu(
       MediaQuery.sizeOf(context),
@@ -207,27 +242,49 @@ extension _HaritaRotasi on _HaritaEkraniState {
     final k = y.noktalar.first;
     final isik = gunIsigi(uygulamaSaati(), k.latitude, k.longitude);
     if (isik != GunIsigi.aksam && isik != GunIsigi.gece) return null;
-    return aydinlatmaOlc(y.noktalar, widget.aydinlatma.izgaralar);
+    final izgaralar = widget.aydinlatma.izgaralar;
+    return (_aydinlatmaBellegi[y.noktalar] ??= Bellek()).al([
+      izgaralar,
+      izgaralar.length,
+    ], () => aydinlatmaOlc(y.noktalar, izgaralar));
   }
 
   /// Yolların süre balonları; tek yol varken ve yoldayken çıkmaz.
-  List<(LatLng, PinGorunumu)> _sureBalonlari() {
+  /// Son alan ekran okuyucunun söylediği: süre, mesafe ve yolun özelliği.
+  List<(LatLng, PinGorunumu, String)> _sureBalonlari() {
     final yollar = _rota.secenekler;
     if (_rota.tarif != null || yollar.length < 2) return const [];
-    final ozellikler = yolOzellikleri(yollar, [
-      for (final y in yollar) _aydinlatma(y)?.aydinlik,
-    ]);
+    final yerler = _balonYerleri.al([
+      for (final y in yollar) y.noktalar,
+    ], () => balonYerleri(yollar));
+    final ozellikler = _yolOzellikleri(yollar);
     return [
       for (final (i, y) in yollar.indexed)
         (
-          balonYeri(y, yollar),
+          yerler[i],
           PinGorunumu.sure(
             balonBaslik: dakikaYazisi(y.dakika),
-            balonMetin: yolOzelligiYazisi(ozellikler[i], y),
+            balonMetin: identical(y, _rota.yol) ? mesafeYazisi(y.metre) : null,
             secili: identical(y, _rota.yol),
           ),
+          '${dakikaYazisi(y.dakika)}, ${yolOzelligiYazisi(ozellikler[i], y)}',
         ),
     ];
+  }
+
+  List<YolOzelligi> _yolOzellikleri(List<Yol> yollar) => yolOzellikleri(
+    yollar,
+    [for (final y in yollar) _aydinlatma(y)?.aydinlik],
+  );
+
+  /// Seçili yolun ayırt edici yanı ("En kısa"); süre yazısının yanında
+  /// pencerede durur. Tek yol varsa ya da özelliği yoksa boş.
+  String? _seciliOzellik() {
+    final yollar = _rota.secenekler;
+    final i = yollar.indexWhere((y) => identical(y, _rota.yol));
+    if (i < 0 || yollar.length < 2) return null;
+    final o = _yolOzellikleri(yollar)[i];
+    return o == YolOzelligi.yok ? null : yolOzelligiYazisi(o, yollar[i]);
   }
 
   /// Haritanın altında çıkan bildirimler: dinlenen hikâye, ekran okuyucu
@@ -401,6 +458,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
                   ? null
                   : metreArasi(baslangic, rota.konum),
               yol: yol,
+              ozellik: _seciliOzellik(),
               araniyor: _rota.araniyor,
               uzunOneri: _rota.uzunOneri,
               ulasim: _rota.ulasim,
@@ -410,6 +468,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
               dakika: _rota.dakika,
               simdi: uygulamaSaati(),
               yolUstu: yolUstu,
+              durakMi: _rota.duraktaMi,
               yolUstuSec: (m) => _pineDokunuldu(
                 YakinMekan(
                   m,
@@ -426,11 +485,13 @@ extension _HaritaRotasi on _HaritaEkraniState {
               kapaliUyari: _kapaliUyarisi(rota),
               sayilar: yol == null
                   ? (oturma: 0, tuvalet: 0)
-                  : yolSayilari(
-                      yol.noktalar,
-                      oturmaYerleri: oturmaYerleri,
-                      hizmetler: widget.hizmetler,
-                      metre: metreArasi,
+                  : _sayiBellegi.al(
+                      [yol.noktalar, widget.hizmetler],
+                      () => yolSayilari(
+                        yol.noktalar,
+                        oturmaYerleri: oturmaYerleri,
+                        hizmetler: widget.hizmetler,
+                      ),
                     ),
               yolaCik: yol == null ? null : _tarifeBasla,
             ),

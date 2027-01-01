@@ -20,6 +20,7 @@ class PilotBolge {
     this.tanitim,
     this.tanitimEn,
     required this.merkez,
+    this.acilisMerkezi,
     this.kapsamMerkezi,
     this.kapsamMetre = 30000,
     this.sinir,
@@ -32,7 +33,7 @@ class PilotBolge {
   /// Ekranda görünen ad, ör. "Gaziantep".
   final String ad;
 
-  /// Verinin şimdilik yoğunlaştığı yer, ör. "Kültür Yolu ve çevresi".
+  /// Verinin şimdilik yoğunlaştığı yer, ör. "Silivri'den Şile'ye bütün şehir".
   final String aciklama;
   final String? aciklamaEn;
 
@@ -45,8 +46,14 @@ class PilotBolge {
   String? get tanitimYazisi =>
       tanitim == null ? null : dil(tanitim!, tanitimEn ?? tanitim!);
 
-  /// Uzaktan göz atarken haritanın açıldığı nokta.
+  /// Şehrin merkezi; hava durumu ve yakınlık buradan ölçülür.
   final LatLng merkez;
+
+  /// Bütün ilin göründüğü açılışta haritanın ortası; boşsa [merkez].
+  final LatLng? acilisMerkezi;
+
+  /// Uzaktan göz atarken haritanın ortası.
+  LatLng get acilis => acilisMerkezi ?? merkez;
 
   /// Kapsam çemberinin merkezi; boşsa [merkez] kullanılır.
   final LatLng? kapsamMerkezi;

@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -70,11 +69,11 @@ class PinGorunumu {
        foto = null,
        fotoId = null;
 
-  /// Rota seçerken yolun yanında duran süre balonu: üstte "12 dk", altında
-  /// yolu ayıran özellik ("En aydınlık"). Seçili yolunki altın renklidir.
+  /// Rota seçerken yolun yanında duran ince süre şeridi: "12 dk · 1,1 km".
+  /// Seçilmeyen yolda yalnız süre; seçili yolunki altın renklidir.
   const PinGorunumu.sure({
     required String this.balonBaslik,
-    required String this.balonMetin,
+    this.balonMetin,
     this.secili = false,
   }) : tur = PinTuru.sure,
        renk = GeceRenk.altin,
@@ -129,8 +128,7 @@ class PinGorunumu {
       _fotoluMu
           ? (secili ? const Size(96, 96) : const Size(80, 80))
           : (secili ? const Size(76, 76) : const Size(64, 64)),
-    // Ulaşım simgesi sekiz köşeli yıldızın içinde durur; yıldız büyüktür.
-    PinTuru.konum => simge == null ? const Size(48, 48) : const Size(64, 64),
+    PinTuru.konum => simge == null ? const Size(48, 48) : const Size(38, 38),
     PinTuru.igne => const Size(44, 44),
     PinTuru.hizmet => _yalinMi ? const Size(28, 28) : const Size(30, 30),
     PinTuru.balon => _balonDuzeni().boyut,
@@ -177,45 +175,37 @@ class PinGorunumu {
     );
   }
 
-  static const _sureUc = 7.0;
+  /// Şeridin altındaki uç çizgiye değer; şerit yolun üstünde kalır.
+  static const _sureUc = 9.0;
 
-  ({Size boyut, TextPainter baslik, TextPainter metin}) _sureDuzeni() {
-    TextPainter yaz(String s, double boy, FontWeight kalin, Color renk) =>
-        TextPainter(
-          text: TextSpan(
-            text: s,
-            style: TextStyle(
-              fontFamily: molaGovdeYazisi,
-              fontFamilyFallback: molaYaziYedegi,
-              color: renk,
-              fontSize: boy,
-              height: 1.2,
-              fontWeight: kalin,
-            ),
-          ),
-          maxLines: 1,
-          ellipsis: '…',
-          textDirection: s.contains(RegExp('[\u0600-\u06FF]'))
-              ? TextDirection.rtl
-              : TextDirection.ltr,
-        )..layout(maxWidth: 130);
-    final baslik = yaz(
+  /// Tek sıra, ince şerit: "13 dk · 902 m". Seçilmeyen yolda yalnız süre
+  /// yazar (Müslüm, 1 Ocak 2027: iki satırlık kutular yolu kapatıyordu).
+  ({Size boyut, TextPainter yazi}) _sureDuzeni() {
+    final metin = [
       balonBaslik ?? '',
-      14,
-      FontWeight.w700,
-      secili ? const Color(0xFF1A1208) : GeceRenk.metin,
-    );
-    final metin = yaz(
-      balonMetin ?? '',
-      12,
-      FontWeight.w500,
-      secili ? const Color(0xFF3A260C) : const Color(0xFFC4C1D6),
-    );
-    final g = baslik.width > metin.width ? baslik.width : metin.width;
+      if ((balonMetin ?? '').isNotEmpty) balonMetin!,
+    ].join(' · ');
+    final yazi = TextPainter(
+      text: TextSpan(
+        text: metin,
+        style: TextStyle(
+          fontFamily: molaGovdeYazisi,
+          fontFamilyFallback: molaYaziYedegi,
+          color: secili ? const Color(0xFF1A1208) : GeceRenk.metin,
+          fontSize: 12.5,
+          height: 1.2,
+          fontWeight: secili ? FontWeight.w700 : FontWeight.w500,
+        ),
+      ),
+      maxLines: 1,
+      ellipsis: '…',
+      textDirection: metin.contains(RegExp('[\u0600-\u06FF]'))
+          ? TextDirection.rtl
+          : TextDirection.ltr,
+    )..layout(maxWidth: 190);
     return (
-      boyut: Size(g + 20, baslik.height + metin.height + 10 + _sureUc),
-      baslik: baslik,
-      metin: metin,
+      boyut: Size(yazi.width + 16, yazi.height + 6 + _sureUc),
+      yazi: yazi,
     );
   }
 
@@ -227,13 +217,13 @@ class PinGorunumu {
       ..addRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(1, 1, w - 2, h - 1),
-          const Radius.circular(11),
+          Radius.circular(h / 2),
         ),
       );
     final uc = Path()
-      ..moveTo(w / 2 - 6, h - 1)
+      ..moveTo(w / 2 - 4, h - 1)
       ..lineTo(w / 2, h + _sureUc - 1)
-      ..lineTo(w / 2 + 6, h - 1)
+      ..lineTo(w / 2 + 4, h - 1)
       ..close();
     final tam = Path.combine(PathOperation.union, sekil, uc);
     c.drawPath(
@@ -247,10 +237,9 @@ class PinGorunumu {
             ? GeceRenk.zemin
             : GeceRenk.altin.withValues(alpha: 0.7)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
+        ..strokeWidth = 1,
     );
-    d.baslik.paint(c, Offset((w - d.baslik.width) / 2, 6));
-    d.metin.paint(c, Offset((w - d.metin.width) / 2, 6 + d.baslik.height));
+    d.yazi.paint(c, Offset((w - d.yazi.width) / 2, 3.5));
   }
 
   void _balonCiz(Canvas c) {
@@ -473,8 +462,8 @@ class PinGorunumu {
   void _konumCiz(Canvas c) {
     final o = Offset(boyut.width / 2, boyut.height / 2);
     if (simge != null) {
-      konumYildiziCiz(c, o, 22);
-      _simgeCiz(c, simge!, o, 21, GeceRenk.zumrut);
+      konumDairesiCiz(c, o, 14);
+      _simgeCiz(c, simge!, o, 19, konumFiguruRengi);
       return;
     }
     const r = 9.0;
@@ -523,34 +512,28 @@ class PinGorunumu {
 /// Pinin çeşidi.
 enum PinTuru { mekan, konum, igne, hizmet, balon, sure }
 
-/// Rota varken konum işareti: şehrin nabzındaki Selçuklu yıldızı. İki kare
-/// iç içe, çevresinde altın ışık; [r] yıldızın ucuna kadar olan yarıçap.
-void konumYildiziCiz(Canvas c, Offset o, double r) {
+/// Rota varken konum işareti: düz konum noktası gibi zümrüt daire, tek
+/// açık çerçeve; içine ulaşım figürü gelir. Altın çerçeveli koyu yer
+/// pinlerinden rengiyle ayrılır (Müslüm, 1 Ocak 2027: Selçuklu yıldızı çok
+/// yer tutuyordu).
+void konumDairesiCiz(Canvas c, Offset o, double r) {
   c.drawCircle(
     o,
-    r + 4,
+    r + 1,
     Paint()
-      ..color = GeceRenk.altinParlak.withValues(alpha: 0.5)
-      ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 6),
+      ..color = const Color(0x66000000)
+      ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 3),
   );
-  final kare = Rect.fromCenter(
-    center: Offset.zero,
-    width: r * math.sqrt2,
-    height: r * math.sqrt2,
-  );
-  c.save();
-  c.translate(o.dx, o.dy);
-  for (final boya in [
-    Paint()..color = GeceRenk.zemin,
+  c.drawCircle(o, r, Paint()..color = GeceRenk.zumrut);
+  c.drawCircle(
+    o,
+    r - 1,
     Paint()
-      ..color = GeceRenk.altinParlak
+      ..color = GeceRenk.metin
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2,
-  ]) {
-    for (var i = 0; i < 2; i++) {
-      c.drawRect(kare, boya);
-      c.rotate(math.pi / 4);
-    }
-  }
-  c.restore();
+  );
 }
+
+/// Zümrüt dairenin içindeki figürün rengi.
+const konumFiguruRengi = Color(0xFF04231B);

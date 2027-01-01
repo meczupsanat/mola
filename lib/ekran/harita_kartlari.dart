@@ -101,3 +101,29 @@ final ButtonStyle _inceDugme = ButtonStyle(
     EdgeInsets.symmetric(horizontal: 14, vertical: 10),
   ),
 );
+
+/// Deneme notlarımdan açılan hız ölçümü; kapalıyken yer tutmaz.
+class _HizYazisi extends StatelessWidget {
+  const _HizYazisi();
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: hizOlcer,
+    builder: (context, _) => !hizOlcer.acik
+        ? const SizedBox.shrink()
+        : DecoratedBox(
+            key: const ValueKey('hiz-yazisi'),
+            decoration: BoxDecoration(
+              color: GeceRenk.zemin.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Text(
+                hizOlcer.yazi,
+                style: TextStyle(fontSize: 12, color: GeceRenk.metin),
+              ),
+            ),
+          ),
+  );
+}

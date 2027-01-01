@@ -1,6 +1,8 @@
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import '../servis/mesafe.dart';
+import '../servis/yol_sade.dart';
 
 /// Kültür yeri olmayan ama yolda işe yarayan noktalar. MOLA puanı vermez,
 /// hikâyesi yoktur; haritayı kalabalıklaştırmamak için seyrek görünür.
@@ -132,12 +134,10 @@ List<HizmetNoktasi> gorunenHizmetler(
   double rotaEsigi = 150,
   required double Function(LatLng, LatLng) metre,
 }) {
-  bool rotaYakini(LatLng p) {
-    for (var i = 0; i < rota.length; i += 1) {
-      if (metre(rota[i], p) <= rotaEsigi) return true;
-    }
-    return false;
-  }
+  final yol = sadeCizgi(rota);
+  final cevre = YolCevresi(yol, rotaEsigi);
+  bool rotaYakini(LatLng p) =>
+      cevre.yakinOlabilir(p) && cizgiyeUzaklik(p, yol).metre <= rotaEsigi;
 
   return [
     for (final h in tum)
@@ -161,10 +161,11 @@ List<HizmetNoktasi> gorunenHizmetler(
   List<LatLng> yol, {
   required List<(double, double)> oturmaYerleri,
   required List<HizmetNoktasi> hizmetler,
-  required double Function(LatLng, LatLng) metre,
   double esik = 30,
 }) {
   if (yol.length < 2) return (oturma: 0, tuvalet: 0);
+  yol = sadeCizgi(yol);
+  final cevre = YolCevresi(yol, 150);
   // Yolun kapladığı kutunun biraz genişi; uzaktaki noktalar hiç ölçülmez.
   var g = yol.first.latitude, k = g, b = yol.first.longitude, d = b;
   for (final p in yol) {
@@ -178,16 +179,17 @@ List<HizmetNoktasi> gorunenHizmetler(
   const pay = 0.0025;
   bool kutuda(double la, double lo) =>
       la >= g - pay && la <= k + pay && lo >= b - pay && lo <= d + pay;
-  bool yakin(LatLng p) => yol.any((y) => metre(y, p) <= esik);
+  bool yakin(LatLng p, double esik) =>
+      cevre.yakinOlabilir(p) && cizgiyeUzaklik(p, yol).metre <= esik;
   var oturma = 0;
   for (final (la, lo) in oturmaYerleri) {
-    if (kutuda(la, lo) && yakin(LatLng(la, lo))) oturma += 1;
+    if (kutuda(la, lo) && yakin(LatLng(la, lo), esik)) oturma += 1;
   }
   var tuvalet = 0;
   for (final h in hizmetler) {
     if (h.tur != HizmetTuru.tuvalet) continue;
     final p = h.konum;
-    if (kutuda(p.latitude, p.longitude) && yol.any((y) => metre(y, p) <= 150)) {
+    if (kutuda(p.latitude, p.longitude) && yakin(p, 150)) {
       tuvalet += 1;
     }
   }
@@ -200,14 +202,12 @@ String? yolNotu(
   List<LatLng> yol, {
   required List<(double, double)> oturmaYerleri,
   required List<HizmetNoktasi> hizmetler,
-  required double Function(LatLng, LatLng) metre,
   double esik = 30,
 }) => yolNotuYazisi(
   yolSayilari(
     yol,
     oturmaYerleri: oturmaYerleri,
     hizmetler: hizmetler,
-    metre: metre,
     esik: esik,
   ),
 );

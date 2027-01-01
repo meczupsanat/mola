@@ -5885,6 +5885,84 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.'**
   String get buYoldaVapurVarSeferSaatlerineBak;
+
+  /// No description provided for @rotayaEkle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rotaya ekle'**
+  String get rotayaEkle;
+
+  /// No description provided for @durak0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durak: {p0}'**
+  String durak0(Object p0);
+
+  /// No description provided for @m0DuragaUgrayarak.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} durağa uğrayarak'**
+  String m0DuragaUgrayarak(Object p0);
+
+  /// No description provided for @duraginYol0.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durağın: {p0}'**
+  String duraginYol0(Object p0);
+
+  /// No description provided for @duragin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durağın'**
+  String get duragin;
+
+  /// No description provided for @duragaUgrayanYolYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu durağa uğrayan bir yol bulunamadı'**
+  String get duragaUgrayanYolYok;
+
+  /// No description provided for @haritaninHiziniGoster.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritanın hızını göster'**
+  String get haritaninHiziniGoster;
+
+  /// No description provided for @haritaninHiziniGosterAciklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritanın üstünde saniyede kaç kare çizildiği yazar'**
+  String get haritaninHiziniGosterAciklama;
+
+  /// No description provided for @haritayiKaydirHizOlculsun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritayı kaydır, hız ölçülsün'**
+  String get haritayiKaydirHizOlculsun;
+
+  /// No description provided for @m0KareSaniyeEnAz1M2Ms.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} kare/sn · en az {p1} · {p2} ms · bağlama {p3}'**
+  String m0KareSaniyeEnAz1M2Ms(Object p0, Object p1, Object p2, Object p3);
+
+  /// No description provided for @henuzPuanYokIlkPuaniSenVer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz puan yok, ilk puanı sen ver.'**
+  String get henuzPuanYokIlkPuaniSenVer;
+
+  /// No description provided for @puan3KisiDegerlendirinceGorunur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puan, 3 kişi değerlendirince görünür.'**
+  String get puan3KisiDegerlendirinceGorunur;
+
+  /// No description provided for @burayaGidinceDegerlendirebilirsin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.'**
+  String get burayaGidinceDegerlendirebilirsin;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

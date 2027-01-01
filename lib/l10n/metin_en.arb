@@ -962,5 +962,18 @@
   "vapuraBin": "Take the ferry",
   "m0VapurunaBin": "Take the {p0} ferry",
   "buYoldaVapurVar0SeferSaatlerineBak": "This route includes a ferry ({p0}). Check the timetable; waiting is not included in the time.",
-  "buYoldaVapurVarSeferSaatlerineBak": "This route includes a ferry. Check the timetable; waiting is not included in the time."
+  "buYoldaVapurVarSeferSaatlerineBak": "This route includes a ferry. Check the timetable; waiting is not included in the time.",
+  "rotayaEkle": "Add stop",
+  "durak0": "Stop: {p0}",
+  "m0DuragaUgrayarak": "with {p0} stops",
+  "duraginYol0": "Your stop: {p0}",
+  "duragin": "Your stop",
+  "duragaUgrayanYolYok": "No route found through this stop",
+  "haritaninHiziniGoster": "Show map speed",
+  "haritaninHiziniGosterAciklama": "Shows frames per second over the map",
+  "haritayiKaydirHizOlculsun": "Move the map to measure",
+  "m0KareSaniyeEnAz1M2Ms": "{p0} fps · min {p1} · {p2} ms · mode {p3}",
+  "henuzPuanYokIlkPuaniSenVer": "No rating yet. Be the first to rate.",
+  "puan3KisiDegerlendirinceGorunur": "The rating appears once 3 people have rated.",
+  "burayaGidinceDegerlendirebilirsin": "You can rate this place once you visit. You have 7 days after your visit."
 }

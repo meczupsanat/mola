@@ -270,10 +270,7 @@ class MekanDetayBolumleri extends StatelessWidget {
         BugunBuradaydilar(mekanId: mekan.id),
         const SizedBox(height: 4),
         ZiyaretBilgisi(mekan: mekan, kutular: false),
-        ZiyaretciDegerlendirmesi(
-          mekan: mekan,
-          ugrandi: listelerim.ugrananlar.contains(mekan.id),
-        ),
+        ZiyaretciDegerlendirmesi(mekan: mekan),
         const SizedBox(height: 16),
         if (eskiFotograflar[mekan.id] case final ef?)
           EskiFotoKutusu(id: mekan.id, foto: ef, mekan: mekan),

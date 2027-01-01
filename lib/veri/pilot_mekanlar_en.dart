@@ -7,6 +7,7 @@ import '../model/mekan.dart';
 import 'mekanlar/istanbul_koklu_en.dart';
 import 'mekanlar/istanbul_lezzet_en.dart';
 import 'mekanlar/istanbul_simge_en.dart';
+import 'mekanlar/lezzet_2027_en.dart';
 import 'mekanlar/osm_dogu_en.dart';
 import 'mekanlar/osm_en.dart';
 import 'mekanlar/yemek_en.dart';
@@ -18,6 +19,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
   ...yemekCevirileri,
   ...kokluCevirileri,
   ...degerliLezzetCevirileri,
+  ...lezzet2027Cevirileri,
   ...simgeCevirileri,
 };
 

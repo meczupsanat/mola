@@ -2717,5 +2717,55 @@
       }
     }
   },
-  "buYoldaVapurVarSeferSaatlerineBak": "Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi."
+  "buYoldaVapurVarSeferSaatlerineBak": "Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.",
+  "rotayaEkle": "Rotaya ekle",
+  "durak0": "Durak: {p0}",
+  "@durak0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m0DuragaUgrayarak": "{p0} durağa uğrayarak",
+  "@m0DuragaUgrayarak": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "duraginYol0": "Durağın: {p0}",
+  "@duraginYol0": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "duragin": "Durağın",
+  "duragaUgrayanYolYok": "Bu durağa uğrayan bir yol bulunamadı",
+  "haritaninHiziniGoster": "Haritanın hızını göster",
+  "haritaninHiziniGosterAciklama": "Haritanın üstünde saniyede kaç kare çizildiği yazar",
+  "haritayiKaydirHizOlculsun": "Haritayı kaydır, hız ölçülsün",
+  "m0KareSaniyeEnAz1M2Ms": "{p0} kare/sn · en az {p1} · {p2} ms · bağlama {p3}",
+  "@m0KareSaniyeEnAz1M2Ms": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      }
+    }
+  },
+  "henuzPuanYokIlkPuaniSenVer": "Henüz puan yok, ilk puanı sen ver.",
+  "puan3KisiDegerlendirinceGorunur": "Puan, 3 kişi değerlendirince görünür.",
+  "burayaGidinceDegerlendirebilirsin": "Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var."
 }

@@ -67,8 +67,10 @@ import '../veri/sarj_noktalari.dart';
 import '../veri/sarj_noktalari_istanbul.dart';
 import '../veri/semtler.dart';
 import '../veri/yemek_turleri.dart';
+import '../servis/hiz_olcer.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
+import '../servis/yol_sade.dart';
 import '../servis/yol_secenekleri.dart';
 import '../servis/yol_servisi.dart';
 import '../durum/gorunum.dart';
@@ -660,15 +662,26 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     return p;
   }
 
+  /// Penceresi açık olan yer ve yolun durakları büyük pinle görünür.
+  bool _oneCikanMi(String id) => id == _seciliId || _rota.duraktaMi(id);
+
   /// Seçili yer ve yüksek puanlı yerler önce gelir; küme başı olurlar.
   List<Kume<YakinMekan>> _kumeler(List<YakinMekan> liste) {
     final l = widget.listelerim;
     int agirlik(YakinMekan y) =>
-        (y.mekan.id == _seciliId ? 100 : 0) +
+        (_oneCikanMi(y.mekan.id) ? 100 : 0) +
         (l.favorideMi(y.mekan.id) ? 50 : 0) +
         (l.radardaMi(y.mekan.id) ? 40 : 0) +
         _siralamaPuani(y.mekan);
-    final sirali = [...liste]..sort((a, b) => agirlik(b).compareTo(agirlik(a)));
+    // Gidilen yer ve duraklar hiçbir grubun içinde kaybolmaz: yolun ucu
+    // pinsiz kalıyordu.
+    final hedef = _rota.hedef?.mekanId;
+    bool yoldaMi(YakinMekan y) =>
+        y.mekan.id == hedef || _rota.duraktaMi(y.mekan.id);
+    final sirali = [
+      for (final y in liste)
+        if (!yoldaMi(y)) y,
+    ]..sort((a, b) => agirlik(b).compareTo(agirlik(a)));
     // Uzaktayken ilçe, biraz yaklaşınca mahalle grupları; yakında tek tek.
     final kumeler = semtleKumele<YakinMekan>(
       sirali,
@@ -680,7 +693,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       pikselEsigi: kumeEsigi(_yakinlik),
     );
     // Önemli olan en üstte çizilsin diye ters sırada döner.
-    return kumeler.reversed.toList();
+    return [
+      ...kumeler.reversed,
+      for (final y in liste)
+        if (yoldaMi(y)) Kume(y, [y]),
+    ];
   }
 
   /// Ekranda görünen (ya da merkeze en yakın) en çok 130 küme başının
@@ -747,12 +764,31 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _kumeSecimiAc(k);
       return;
     }
-    // Dokunulan pine yaklaşılır. Kümenin ortası (bütün üyelerin ortalaması)
-    // ilçe ölçeğinde pinden kilometrelerce uzakta kalıyor, harita sağa sola
-    // kayıyordu (Müslüm, 31 Aralık 2026).
-    final yeni = (_yakinlik + 2).clamp(0.0, 18.0).toDouble();
-    _tasi(k.bas.mekan.konum, yeni);
-    setState(() => _yakinlik = yeni);
+    // Kümedeki bütün yerler ekrana sığar ve ayrı ayrı görünür. Yalnız
+    // dokunulan pine yaklaşınca öbürleri ekranın dışında kalıyordu (Müslüm,
+    // 1 Ocak 2027: Yavuzeli'nde Rumkale).
+    unawaited(_kumeyiSigdir(k));
+  }
+
+  Future<void> _kumeyiSigdir(Kume<YakinMekan> k) async {
+    final noktalar = kutuKoseleri([for (final u in k.uyeler) u.mekan.konum]);
+    final pay = MediaQuery.viewPaddingOf(context);
+    // Üstte arama çubuğu ve çipler, altta bant.
+    final bosluk = EdgeInsets.fromLTRB(56, pay.top + 130, 56, pay.bottom + 110);
+    double? yeni;
+    if (_ucBoyutlu) {
+      yeni = await _kamera3b.sigdir(noktalar, bosluk, egik: true);
+    } else {
+      _harita.fitCamera(
+        CameraFit.coordinates(
+          coordinates: noktalar,
+          padding: bosluk,
+          maxZoom: 17,
+        ),
+      );
+      yeni = _harita.camera.zoom;
+    }
+    if (yeni != null && mounted) setState(() => _yakinlik = yeni!);
   }
 
   List<YakinMekan> get _gorunenler {
@@ -1440,7 +1476,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   List<HaritaCizgisi> _yolCizgileri(Yol y, {bool soluk = false}) => [
     for (final p in y.parcalar)
       HaritaCizgisi(
-        noktalar: p.noktalar,
+        // Seçilmeyen yolun her kıvrımı gerekmez.
+        noktalar: soluk ? sadeCizgi(p.noktalar) : p.noktalar,
         desen: p.vapur
             ? CizgiDeseni.kesik
             : _rota.ulasim == UlasimTuru.yuruyus
@@ -1449,6 +1486,15 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         soluk: soluk,
       ),
   ];
+
+  // Yol değişmedikçe yeniden yapılmayan hesaplar. Ekran her konumda ve her
+  // harita hareketinde yenilenir; şehirler arası yolda bunların her
+  // seferinde baştan yapılması telefonu donduruyordu (Müslüm, 1 Ocak 2027).
+  final _yoldaBellegi = Bellek<List<YoldakiYer>>();
+  final _cevreBellegi = Bellek<List<YoldakiYer>>();
+  final _balonYerleri = Bellek<List<LatLng>>();
+  final _sayiBellegi = Bellek<({int oturma, int tuvalet})>();
+  final _aydinlatmaBellegi = Expando<Bellek<AydinlatmaOzeti?>>();
 
   /// Aynı çizgi düz haritada (web ve testler).
   Polyline _duzHaritaCizgisi(HaritaCizgisi c) {
@@ -1487,7 +1533,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           ? gorunenler
           : [
               for (final y in gorunenler)
-                if (y.mekan.id == _seciliId ||
+                if (_oneCikanMi(y.mekan.id) ||
                     y.mekan.id == rota?.mekanId ||
                     metreArasi(pinOrtasi, y.mekan.konum) <= pinSiniri)
                   y,
@@ -1512,7 +1558,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             yerSemtleri[k.bas.mekan.id],
             k.uyeler.length,
           ),
-          secili: _seciliId == k.bas.mekan.id,
+          secili: _oneCikanMi(k.bas.mekan.id),
           tarihi: k.bas.mekan.tur.tarihiMi,
           yakin:
               _rota.tarif != null &&
@@ -1525,7 +1571,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             PinGorunumu.mekan(
               renk: turRengi(k.bas.mekan.tur),
               simge: mekanSimgesi(k.bas.mekan),
-              secili: _seciliId == k.bas.mekan.id,
+              secili: _oneCikanMi(k.bas.mekan.id),
               adet: k.uyeler.length,
               foto: _pinFotosu(
                 k.bas.mekan,
@@ -1620,7 +1666,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       label: ceviri.haritaYerleriListeOlarakDinlemekIcin,
       child: MapboxZemin(
         kamera: _kamera3b,
-        baslangic: _bolge.merkez,
+        baslangic: _bolge.acilis,
         yakinlik: _bolge.yakinlik,
         icerik: HaritaIcerigi(
           pinler: pinler,
@@ -1682,7 +1728,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
             return;
           }
           _yakinlikZamanlayici?.cancel();
-          _yakinlikZamanlayici = Timer(const Duration(milliseconds: 220), () {
+          _yakinlikZamanlayici = Timer(const Duration(milliseconds: 120), () {
             if (mounted) setState(() => _yakinlik = yakinlik);
           });
         },
@@ -1712,17 +1758,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // "Yolda" sırası: seçili yolun 200 metre yakınındakiler. Yol henüz
     // bulunmadıysa çizgi kuş uçuşudur; ona bakıp "yolda" denmez.
     final yol = _rota.yol;
+    final istenen = rota == null ? const <Mekan>{} : _istenenler.toSet();
     final yolUstu = rota == null || yol == null
         ? const <YoldakiYer>[]
         // Vapurla geçilen yerin kıyısı "yolda" sayılmaz.
-        : parcalarUstundekiler(
-                [
-                  for (final p in yol.parcalar)
-                    if (!p.vapur) p.noktalar,
-                ],
-                _istenenler,
-                haric: rota.mekanId,
+        : _yoldaBellegi
+              .al(
+                [yol.noktalar, widget.mekanlar, rota.mekanId],
+                () => parcalarUstundekiler(
+                  [
+                    for (final p in yol.parcalar)
+                      if (!p.vapur) p.noktalar,
+                  ],
+                  widget.mekanlar,
+                  haric: rota.mekanId,
+                ),
               )
+              .where((y) => istenen.contains(y.mekan))
               // Rotam'ın kendi durakları da yol üstü listesine girmez.
               .where((y) => !_rotam.iceriyorMu(y.mekan.id))
               .toList();
@@ -1730,12 +1782,23 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     // çit mesafesi kadar çevresindeki yerler çitin dışında olsa da görünür.
     final rotaCevresi = rota == null
         ? const <Mekan>[]
-        : yolUstundekiler(
-            rotaCizgisi,
-            _istenenler,
-            esikMetre: _yaricap,
-            haric: rota.mekanId,
-          ).map((y) => y.mekan).toList();
+        : [
+            for (final y in _cevreBellegi.al(
+              [
+                if (yol == null) ...rotaCizgisi else yol.noktalar,
+                widget.mekanlar,
+                _yaricap,
+                rota.mekanId,
+              ],
+              () => yolUstundekiler(
+                rotaCizgisi,
+                widget.mekanlar,
+                esikMetre: _yaricap,
+                haric: rota.mekanId,
+              ),
+            ))
+              if (istenen.contains(y.mekan)) y.mekan,
+          ];
     final kalanDuraklar = _kalanDuraklar;
     final gorunenler = [
       ...cevredekiler,
@@ -1745,6 +1808,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         // bitiyordu.
         for (final m in [
           if (rota != null) ?_hedefYeri(rota),
+          for (final d in _rota.araDuraklar) ?_hedefYeri(d),
           ...kalanDuraklar,
           ...rotaCevresi,
           for (final y in yolUstu) y.mekan,
@@ -1804,7 +1868,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                     : FlutterMap(
                         mapController: _harita,
                         options: MapOptions(
-                          initialCenter: _bolge.merkez,
+                          initialCenter: _bolge.acilis,
                           initialZoom: _bolge.yakinlik,
                           backgroundColor: MolaRenk.zemin,
                           onPositionChanged: (kamera, elle) {
@@ -1929,9 +1993,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                                 : 1,
                                             child: MolaPini(
                                               tur: k.$1.bas.mekan.tur,
-                                              secili:
-                                                  _seciliId ==
-                                                  k.$1.bas.mekan.id,
+                                              secili: _oneCikanMi(
+                                                k.$1.bas.mekan.id,
+                                              ),
                                               adet: k.$1.uyeler.length,
                                               simge: mekanSimgesi(
                                                 k.$1.bas.mekan,
@@ -2028,8 +2092,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   child: Semantics(
                                     button: true,
                                     selected: b.$2.secili,
-                                    label:
-                                        '${b.$2.balonBaslik}, ${b.$2.balonMetin}',
+                                    label: b.$3,
                                     child: GestureDetector(
                                       key: ValueKey('yol-balonu-$i'),
                                       onTap: () => _rota.yolSec(i),
@@ -2158,6 +2221,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 ),
               ),
             ),
+            const PositionedDirectional(
+              start: 8,
+              top: 0,
+              bottom: 0,
+              child: IgnorePointer(child: Center(child: _HizYazisi())),
+            ),
             if (_noktaSeciliyor)
               Positioned.fill(
                 child: IgnorePointer(
@@ -2200,7 +2269,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                             : turRengi(_hedefYeri(rota)!.tur),
                         kapat: _rotayiKapat,
                         durakBilgisi: !_rotam.suruyor
-                            ? null
+                            ? _araDurakYazisi()
                             : ceviri.rotamDurak01(
                                 _rotam.sira + 1,
                                 _rotam.duraklar.length,

@@ -34,6 +34,7 @@ Future<void> mekanPaneliAc(
   required VoidCallback kesfet,
   TestNotlari? testNotlari,
   ValueChanged<Mekan>? hikayeBitti,
+  ({bool ekli, VoidCallback degistir})? durak,
 }) {
   return molaPaneliAc<void>(
     context,
@@ -47,6 +48,7 @@ Future<void> mekanPaneliAc(
       kesfet: kesfet,
       testNotlari: testNotlari,
       hikayeBitti: hikayeBitti,
+      durak: durak,
     ),
   );
 }
@@ -61,7 +63,11 @@ class _MekanPaneliKabugu extends StatelessWidget {
     required this.kesfet,
     this.testNotlari,
     this.hikayeBitti,
+    this.durak,
   });
+
+  /// Rota açıkken: bu yer yolun durağı mı, nasıl değişir.
+  final ({bool ekli, VoidCallback degistir})? durak;
 
   final BuildContext disBaglam;
   final Mekan mekan;
@@ -98,6 +104,16 @@ class _MekanPaneliKabugu extends StatelessWidget {
           );
         },
         kapat: () => Navigator.of(ctx).pop(),
+        durak: durak == null
+            ? null
+            : (
+                ekli: durak!.ekli,
+                degistir: () {
+                  // Pencere kapanır ki yeni çizilen yol görünsün.
+                  Navigator.of(ctx).pop();
+                  durak!.degistir();
+                },
+              ),
         kesfet: () {
           Navigator.of(ctx).pop();
           kesfet();
@@ -139,6 +155,7 @@ class MekanPaneli extends StatelessWidget {
     required this.listelerim,
     required this.dinle,
     required this.kapat,
+    this.durak,
     required this.kesfet,
     required this.gizle,
     this.orada = false,
@@ -154,6 +171,9 @@ class MekanPaneli extends StatelessWidget {
   final Listelerim listelerim;
   final VoidCallback dinle;
   final VoidCallback kapat;
+
+  /// Haritada bir rota açıksa: yeri çizili yola durak yapan düğme.
+  final ({bool ekli, VoidCallback degistir})? durak;
 
   /// "Beni oraya götür": haritada yürüme rotasını açar.
   final VoidCallback kesfet;
@@ -376,8 +396,10 @@ class MekanPaneli extends StatelessWidget {
               child: _AltDugmeler(
                 gotur: kesfet,
                 dinle: dinle,
-                rotaDegistir: () => listelerim.rotaDegistir(mekan.id),
-                rotada: rotada,
+                rotaDegistir:
+                    durak?.degistir ?? () => listelerim.rotaDegistir(mekan.id),
+                rotada: durak?.ekli ?? rotada,
+                durakMi: durak != null,
                 tehlikeli: mekan.tehlikeli,
               ),
             ),
@@ -397,6 +419,7 @@ class _AltDugmeler extends StatelessWidget {
     required this.dinle,
     required this.rotaDegistir,
     required this.rotada,
+    this.durakMi = false,
     required this.tehlikeli,
   });
 
@@ -404,6 +427,10 @@ class _AltDugmeler extends StatelessWidget {
   final VoidCallback dinle;
   final VoidCallback rotaDegistir;
   final bool rotada;
+
+  /// Haritada bir rota açık: düğme yeri Rotam listesine değil, çizili yola
+  /// durak yapar.
+  final bool durakMi;
   final bool tehlikeli;
 
   Widget _ana(Widget yazi) => FilledButton.icon(
@@ -427,8 +454,16 @@ class _AltDugmeler extends StatelessWidget {
 
   Widget _rota({bool genis = false}) => _KucukDugme(
     anahtar: const ValueKey('panel-rota'),
-    ikon: rotada ? Icons.playlist_add_check : Icons.playlist_add,
-    yazi: rotada ? ceviri.rotamda : ceviri.rotamaEkle,
+    ikon: durakMi
+        ? (rotada ? Icons.wrong_location_outlined : Icons.add_location_alt)
+        : rotada
+        ? Icons.playlist_add_check
+        : Icons.playlist_add,
+    yazi: durakMi
+        ? (rotada ? ceviri.rotadanCikar : ceviri.rotayaEkle)
+        : rotada
+        ? ceviri.rotamda
+        : ceviri.rotamaEkle,
     basildi: rotaDegistir,
     genis: genis,
   );

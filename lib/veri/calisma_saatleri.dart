@@ -18,6 +18,7 @@ const _tarih22 = '22 Aralık 2026';
 
 /// Google Haritalar'da yerin kendi sayfasından okunan saatler.
 const _googleHaritalar = 'Google Haritalar';
+const _tarih01 = '1 Ocak 2027';
 
 const _tarih23 = '23 Aralık 2026';
 
@@ -1659,6 +1660,152 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kis: herGun([Aralik.saat('12:00', '00:00')]),
     kaynak: _google,
     dogrulandi: _tarih31,
+  ),
+  'kelebek-restoran': CalismaSaatleri(
+    kis: herGun([Aralik.saat('05:00', '01:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'kocak-baklava': CalismaSaatleri(
+    kis: {
+      for (var g = 1; g <= 6; g++) g: [Aralik.saat('07:00', '23:00')],
+      7: [Aralik.saat('08:00', '23:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'durumcu-recep-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:00')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'durumcu-habes': CalismaSaatleri(
+    kis: herGun([Aralik.saat('06:30', '19:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'cigerci-ali-haydar': CalismaSaatleri(
+    kis: herGun([Aralik.saat('05:00', '09:30')], kapaliGunler: {1, 7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'kusbeoglu-dukkani': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '18:00')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'sofioglu-tarsus': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('09:00', '22:30')],
+      for (var g = 2; g <= 7; g++) g: [Aralik.saat('08:00', '22:30')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'sekerci-hasan-yozgat': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:30')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'sekerci-akif': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '20:00')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'havana-pasta-gofret': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '23:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'tarsuslu-murat-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('05:00', '18:30')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'yogurtcu-zekeriya': CalismaSaatleri(
+    kis: {
+      for (var g = 1; g <= 5; g++) g: [Aralik.saat('07:00', '20:00')],
+      6: [Aralik.saat('08:00', '20:00')],
+      7: [Aralik.saat('12:00', '18:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'balikci-sabahattin': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '00:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'ali-baba-balik': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '00:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'kor-agop': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:00', '02:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'cumhuriyet-meyhanesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '00:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'donerci-sahin-usta': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:00', '17:00')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'day-day-pastanesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '16:00')], kapaliGunler: {5, 7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'halil-lahmacun': CalismaSaatleri(
+    kis: herGun([Aralik.saat('11:30', '20:30')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'karadeniz-doner': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:30', '18:00')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'petek-tursulari': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '20:30')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'selvi-restoran': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '23:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'emek-kafe': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '23:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'itimat-sekercisi': CalismaSaatleri(
+    kis: {
+      for (var g = 1; g <= 6; g++) g: [Aralik.saat('07:30', '18:30')],
+      7: [Aralik.saat('07:30', '17:30')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'ustun-palmie': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
+  ),
+  'savoy-pastanesi': CalismaSaatleri(
+    kis: {
+      for (var g = 1; g <= 6; g++) g: [Aralik.saat('07:00', '22:00')],
+      7: [Aralik.saat('07:30', '22:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih01,
   ),
   'filibe-koftecisi': CalismaSaatleri(
     kis: {

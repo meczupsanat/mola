@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import 'yol_sade.dart';
 
 /// Haritada birbirine çok yakın düşen pinleri tek bir pinde toplar.
 ///
@@ -182,6 +183,18 @@ List<Kume<T>> semtleKumele<T>(
   final adaylar = <Kume<T>>[];
   for (final uyeler in gruplar.values) {
     final bas = uyeler.first;
+    // İlçenin yerleri ekrana yayılmışsa ("Yavuzeli · 5 yer" kümesine
+    // dokununca olduğu gibi) tek pinde tutulmaz, kendi yerlerinde görünür.
+    if (uyeler.length > 1 &&
+        _ekranaYayilmisMi(
+          uyeler.map(konum),
+          pikselBasinaMetre(konum(bas).latitude, yakinlik),
+        )) {
+      adaylar.addAll(
+        kumele(uyeler, konum, yakinlik: yakinlik, pikselEsigi: pikselEsigi),
+      );
+      continue;
+    }
     if (uyeler.length >= ikinciIcinEnAz) {
       final ikinci = uyeler[1];
       if (piksel(bas, ikinci) > pikselEsigi * 2) {
@@ -226,6 +239,15 @@ List<Kume<T>> semtleKumele<T>(
     }
   }
   return sonuc;
+}
+
+/// Bir ilçenin yerleri telefon ekranını enine ya da boyuna kaplıyorsa grup
+/// dağılır. Kümeye dokununca harita yerleri tam bu kadar geniş gösterir
+/// (en dar telefonda bile).
+bool _ekranaYayilmisMi(Iterable<LatLng> noktalar, double metrePiksel) {
+  const d = Distance();
+  final k = kutuKoseleri(noktalar);
+  return d(k[0], k[3]) > 200 * metrePiksel || d(k[0], k[1]) > 300 * metrePiksel;
 }
 
 /// Grup pininin altına yazılan ad: ilçe ölçeğinde "Fatih · 24 yer",

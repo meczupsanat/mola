@@ -33,6 +33,7 @@ void main() {
     expect(mesafeYazisi(49.6), '50 m');
     expect(mesafeYazisi(999), '999 m');
     expect(mesafeYazisi(1234), '1,2 km');
+    expect(mesafeYazisi(950000), '950 km');
     dilAyari.value = Dil.ar;
     expect(mesafeYazisi(1234), '1٫2 كم');
     expect(mesafeYazisi(350), '350 م');

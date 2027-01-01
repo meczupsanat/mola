@@ -30,8 +30,25 @@ class HaritaIcerigi {
   /// Sisin GeoJSON'u, sis yoksa boş topluluk.
   String sisGeoJson() => sis ?? _topluluk(const []);
 
+  /// Resmi [hazir] olan pinlerle aynı içerik. Resmi daha çizilmemiş pin,
+  /// varsa [onceki] resmiyle durur (ör. fotoğrafı gelen pin simgesiyle
+  /// bekler); hiç resmi yoksa bu turda atlanır. Böylece hazır pinler bütün
+  /// resimleri beklemez, hepsi bir anda belirmez (Müslüm, 1 Ocak 2027).
+  List<HaritaPini> hazirPinler(
+    bool Function(String gorsel) hazir,
+    Map<String, String> onceki,
+  ) => [
+    for (final p in pinler)
+      if (hazir(p.gorsel))
+        p
+      else if (onceki[p.id] case final eski? when hazir(eski))
+        p.gorselle(eski),
+  ];
+
   /// Pinlerin GeoJSON'u; sıra, seçili pinin üstte çizilmesi içindir.
-  String pinlerGeoJson() {
+  /// [hazirlar] verilirse yalnız onlar yazılır.
+  String pinlerGeoJson([List<HaritaPini>? hazirlar]) {
+    final pinler = hazirlar ?? this.pinler;
     // Çizim sırası: kuzeydeki pin önce, güneydeki üstte; böylece bir pinin
     // üstündeki sayı rozeti yandaki pinin altında kalmaz. Hizmet noktaları
     // (şarj, durak) yer pinlerinin altında, seçili pin en üstte.
@@ -179,6 +196,18 @@ class HaritaPini {
 
   /// Grup pininin altındaki ad: "Fatih · 24 yer". Tek yerde boş.
   final String? etiket;
+
+  /// Aynı pin, başka resimle.
+  HaritaPini gorselle(String g) => HaritaPini(
+    id: id,
+    konum: konum,
+    gorsel: g,
+    opaklik: opaklik,
+    secili: secili,
+    tarihi: tarihi,
+    yakin: yakin,
+    etiket: etiket,
+  );
 }
 
 class HaritaIsareti {

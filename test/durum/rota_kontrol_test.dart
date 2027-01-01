@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:mola/durum/rota_kontrol.dart';
 import 'package:mola/servis/yokus.dart';
 import 'package:mola/servis/yol_servisi.dart';
+import 'package:mola/servis/yol_tarifi.dart';
 
 class _BekleyenYol extends YolServisi {
   final istekler = <Completer<Yol?>>[];
@@ -68,6 +69,33 @@ class _SayanArazi implements YukseklikServisi {
   Future<List<double>?> yukseklikler(List<LatLng> n) async {
     sayilar.add(n.length);
     return List.filled(n.length, 10);
+  }
+}
+
+/// Her iki nokta arasına düz yol; sorulanları saklar.
+class _DuzYol extends YolServisi {
+  final sorulan = <(LatLng, LatLng)>[];
+
+  /// Bu noktaya yol yok.
+  LatLng? kapali;
+
+  @override
+  Future<List<Adres>> adresAra(String sorgu, {LatLng? yakin}) async => [];
+
+  @override
+  Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    sorulan.add((a, b));
+    if (a == kapali || b == kapali) return null;
+    return Yol(
+      noktalar: [a, b],
+      metre: 100,
+      saniye: 80,
+      adimlar: [
+        YolAdimi(komut: 'Yola çık', metre: 100, konum: a, tur: 'depart'),
+        YolAdimi(komut: 'Vardın', metre: 0, konum: b, tur: 'arrive'),
+      ],
+      vapurlar: const [VapurParcasi(ad: 'Hat', bas: 0, son: 1, metre: 100)],
+    );
   }
 }
 
@@ -305,6 +333,87 @@ void main() {
     await pumpEventQueue();
     expect(rota.yol!.yokus, isNotNull);
     expect(arazi.sayilar, hasLength(2));
+  });
+
+  group('yola durak ekleme', () {
+    const d1 = RotaHedefi(
+      ad: 'Han',
+      konum: LatLng(37.0605, 37.3805),
+      mekanId: '1',
+    );
+    const d2 = RotaHedefi(
+      ad: 'Çarşı',
+      konum: LatLng(37.0615, 37.3815),
+      mekanId: '2',
+    );
+    const son = RotaHedefi(ad: 'Kale', konum: b, mekanId: 'k');
+
+    test(
+      'yol duraklardan yoldaki sırayla geçer; adımlarda durak yazar',
+      () async {
+        final rota = RotaKontrol(servis: _DuzYol());
+        await rota.basla(son, baslangic: a, uzun: false);
+        expect(await rota.durakDegistir(d2, baslangic: a), isTrue);
+        expect(await rota.durakDegistir(d1, baslangic: a), isTrue);
+        expect([for (final d in rota.araDuraklar) d.ad], ['Han', 'Çarşı']);
+        final y = rota.yol!;
+        expect(y.noktalar, [a, d1.konum, d1.konum, d2.konum, d2.konum, b]);
+        expect(y.metre, 300);
+        expect(y.saniye, 240);
+        expect(
+          [for (final v in y.vapurlar) (v.bas, v.son)],
+          [(0, 1), (2, 3), (4, 5)],
+        );
+        expect(
+          [for (final x in y.adimlar) x.komut],
+          ['Yola çık', 'Durağın: Han', 'Durağın: Çarşı', 'Vardın'],
+        );
+        expect(rota.duraktaMi('1'), isTrue);
+
+        // Yeniden basınca çıkar; yeni hedefte duraklar kalmaz.
+        await rota.durakDegistir(d2, baslangic: a);
+        expect([for (final d in rota.araDuraklar) d.ad], ['Han']);
+        await rota.basla(hedef, baslangic: a, uzun: false);
+        expect(rota.araDuraklar, isEmpty);
+      },
+    );
+
+    test('ulaşım türü değişince duraklar kalır', () async {
+      final rota = RotaKontrol(servis: _DuzYol());
+      await rota.basla(son, baslangic: a, uzun: false);
+      await rota.durakDegistir(d1, baslangic: a);
+      await rota.basla(
+        son,
+        baslangic: a,
+        tur: UlasimTuru.bisiklet,
+        uzun: false,
+      );
+      expect(rota.yol!.noktalar, contains(d1.konum));
+    });
+
+    test('durağa yol yoksa eski yol kalır', () async {
+      final servis = _DuzYol()..kapali = d1.konum;
+      final rota = RotaKontrol(servis: servis);
+      await rota.basla(son, baslangic: a, uzun: false);
+      final once = rota.yol;
+      expect(await rota.durakDegistir(d1, baslangic: a), isFalse);
+      expect(rota.yol, same(once));
+      expect(rota.araDuraklar, isEmpty);
+      expect(rota.araniyor, isFalse);
+    });
+
+    test('yoldayken eklenen durak tarifi sürdürür, uğrayınca düşer', () async {
+      final rota = RotaKontrol(servis: _DuzYol());
+      await rota.basla(son, baslangic: a, uzun: false);
+      rota.tarifeBasla();
+      await rota.durakDegistir(d1, baslangic: a);
+      expect(rota.tarif, isNotNull);
+      rota.konum(a);
+      expect(rota.tarif!.siradaki!.durakMi, isTrue);
+      rota.konum(d1.konum);
+      expect(rota.araDuraklar, isEmpty);
+      expect(rota.yol!.noktalar, contains(d1.konum));
+    });
   });
 }
 

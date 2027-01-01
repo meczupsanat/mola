@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
@@ -134,7 +135,16 @@ class Yol {
 
   /// Yolun parçaları, sırasıyla: karada gidilenler ve vapurla geçilenler.
   /// Vapur yoksa tek parçadır.
-  List<({List<LatLng> noktalar, bool vapur})> get parcalar {
+  ///
+  /// Aynı yol için hep aynı listeler döner: harita değişmeyen çizgiyi
+  /// yeniden çizmez.
+  List<({List<LatLng> noktalar, bool vapur})> get parcalar =>
+      _parcaBellegi[noktalar] ??= _parcala();
+
+  static final _parcaBellegi =
+      Expando<List<({List<LatLng> noktalar, bool vapur})>>();
+
+  List<({List<LatLng> noktalar, bool vapur})> _parcala() {
     if (vapurlar.isEmpty) return [(noktalar: noktalar, vapur: false)];
     final sonuc = <({List<LatLng> noktalar, bool vapur})>[];
     var i = 0;
@@ -152,6 +162,63 @@ class Yol {
     ekle(i, noktalar.length - 1, false);
     return sonuc;
   }
+}
+
+/// Duraklara uğrayan yol: [parcalar] art arda eklenir, aralarındaki uçlar
+/// [duraklar] adıyla birer adım olur. Yokuş bütün yol için yeniden ölçülür.
+Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
+  assert(parcalar.length == duraklar.length + 1);
+  final noktalar = <LatLng>[];
+  final adimlar = <YolAdimi>[];
+  final vapurlar = <VapurParcasi>[];
+  var metre = 0.0, saniye = 0.0;
+  for (final (i, y) in parcalar.indexed) {
+    final kayma = noktalar.length;
+    noktalar.addAll(y.noktalar);
+    for (final v in y.vapurlar) {
+      vapurlar.add(
+        VapurParcasi(
+          ad: v.ad,
+          bas: v.bas + kayma,
+          son: v.son + kayma,
+          metre: v.metre,
+        ),
+      );
+    }
+    metre += y.metre;
+    saniye += y.saniye;
+    for (final (j, a) in y.adimlar.indexed) {
+      // Durağa varış, sonraki parçanın "yola çık" adımında söylenir.
+      if (a.varisMi && i < parcalar.length - 1) continue;
+      adimlar.add(
+        j == 0 && i > 0
+            ? YolAdimi(
+                komut: ceviri.duraginYol0(duraklar[i - 1]),
+                metre: a.metre,
+                konum: a.konum,
+                tur: YolAdimi.durakTuru,
+                yolAdi: duraklar[i - 1],
+              )
+            : a,
+      );
+    }
+  }
+  final zeminler = [for (final y in parcalar) ?y.zemin];
+  return Yol(
+    noktalar: noktalar,
+    metre: metre,
+    saniye: saniye,
+    adimlar: adimlar,
+    vapurlar: vapurlar,
+    zemin: zeminler.length < parcalar.length
+        ? null
+        : YolZemini(
+            basamakMetre: zeminler.fold(0, (t, z) => t + z.basamakMetre),
+            arnavutMetre: zeminler.fold(0, (t, z) => t + z.arnavutMetre),
+            bozukMetre: zeminler.fold(0, (t, z) => t + z.bozukMetre),
+          ),
+    basamaksizDogrulanamadi: parcalar.any((y) => y.basamaksizDogrulanamadi),
+  );
 }
 
 /// Karadan giden yol varken vapurlu yollar elenir (Müslüm, 31 Aralık 2026:
@@ -246,6 +313,9 @@ class MapboxYolServisi extends YolServisi {
     UlasimTuru tur, {
     required bool alternatif,
   }) async {
+    // Şehirler arası yolda seçenekler birkaç megabayt daha indirir; tek yol
+    // yeter.
+    alternatif = alternatif && !_sehirlerArasi(a, b);
     var yollar = await _sor(a, b, tur, alternatif: alternatif);
     if (yollar.isNotEmpty && yollar.every((y) => y.vapurlar.isNotEmpty)) {
       // Karadan yol var mı diye bir kez daha sorulur. Baştan sorulmaz:
@@ -283,13 +353,32 @@ class MapboxYolServisi extends YolServisi {
       },
     );
     try {
-      final c = await _istemci.get(adres).timeout(const Duration(seconds: 8));
+      final c = await _istemci
+          .get(adres)
+          .timeout(Duration(seconds: _sehirlerArasi(a, b) ? 25 : 8));
       if (c.statusCode != 200) return const [];
-      return yollariOku(utf8.decode(c.bodyBytes));
+      return await _yollariArkadaOku(c.bodyBytes);
     } catch (_) {
       return const [];
     }
   }
+}
+
+bool _sehirlerArasi(LatLng a, LatLng b) =>
+    const Distance()(a, b) > sehirlerArasiMetre;
+
+/// Kuş uçuşu bundan uzak yol şehirler arası sayılır (metre).
+const double sehirlerArasiMetre = 80000;
+
+/// Büyük yanıt ayrı bir iş parçacığında okunur; okunurken ekran donmaz.
+Future<List<Yol>> _yollariArkadaOku(Uint8List govde) => govde.length < 200000
+    ? Future.value(yollariOku(utf8.decode(govde)))
+    : compute(_yollariOkuDille, (govde, dilAyari.value));
+
+List<Yol> _yollariOkuDille((Uint8List, Dil) g) {
+  // Ayrı iş parçacığı uygulamanın dilini bilmez; vapur adımı o dilde yazılır.
+  dilAyari.value = g.$2;
+  return yollariOku(utf8.decode(g.$1));
 }
 
 /// Mapbox Search Box ve Geocoding v6 yanıtlarını okur (ikisi de GeoJSON).

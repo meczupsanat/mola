@@ -50,7 +50,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
       _noktaSeciliyor = false;
     });
     if (_konum == null) {
-      _tasi(_bolge.merkez, _bolge.yakinlik);
+      _tasi(_bolge.acilis, _bolge.yakinlik);
       _konumSorununuGider();
       return;
     }
@@ -73,6 +73,8 @@ extension _HaritaCevresi on _HaritaEkraniState {
       _noktaSeciliyor = true;
       _eksikYerIcin = false;
     });
+    // Bütün ile bakarken nişangâh kilometrelerce kayar; şehre yaklaşılır.
+    if (_gozAtilan != null && _bolge.yakinlik < 12) _tasi(_bolge.merkez, 15);
   }
 
   /// Haritanın ortasındaki nişangâhın gösterdiği yeri konum sayar; eksik
@@ -112,7 +114,7 @@ extension _HaritaCevresi on _HaritaEkraniState {
       _gozAtilan = b;
       _seciliId = null;
     });
-    _tasi(b.merkez, b.yakinlik);
+    _tasi(b.acilis, b.yakinlik);
     unawaited(_havaKontrol());
   }
 

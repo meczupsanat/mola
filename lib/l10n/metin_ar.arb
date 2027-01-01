@@ -962,5 +962,18 @@
   "vapuraBin": "اركب العبّارة",
   "m0VapurunaBin": "اركب عبّارة {p0}",
   "buYoldaVapurVar0SeferSaatlerineBak": "يتضمن هذا الطريق عبّارة ({p0}). راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.",
-  "buYoldaVapurVarSeferSaatlerineBak": "يتضمن هذا الطريق عبّارة. راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب."
+  "buYoldaVapurVarSeferSaatlerineBak": "يتضمن هذا الطريق عبّارة. راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.",
+  "rotayaEkle": "أضف محطة",
+  "durak0": "محطة: {p0}",
+  "m0DuragaUgrayarak": "مع {p0} محطات",
+  "duraginYol0": "محطتك: {p0}",
+  "duragin": "محطتك",
+  "duragaUgrayanYolYok": "لم نجد طريقًا يمر بهذه المحطة",
+  "haritaninHiziniGoster": "إظهار سرعة الخريطة",
+  "haritaninHiziniGosterAciklama": "يعرض عدد الإطارات في الثانية فوق الخريطة",
+  "haritayiKaydirHizOlculsun": "حرّك الخريطة لقياس السرعة",
+  "m0KareSaniyeEnAz1M2Ms": "{p0} إطار/ث · الأدنى {p1} · {p2} م.ث · الوضع {p3}",
+  "henuzPuanYokIlkPuaniSenVer": "لا يوجد تقييم بعد. كن أول من يقيّم.",
+  "puan3KisiDegerlendirinceGorunur": "يظهر التقييم عندما يقيّم 3 أشخاص.",
+  "burayaGidinceDegerlendirebilirsin": "يمكنك التقييم بعد زيارة هذا المكان، ولديك 7 أيام بعد الزيارة."
 }
