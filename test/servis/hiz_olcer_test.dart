@@ -22,7 +22,11 @@ void main() {
     oynat(40, 30);
     expect(o.kare, 25);
     expect(o.enAz, 25);
-    expect(o.yazi, '25 kare/sn · en az 25 · 12 ms · bağlama 1');
+    o.pin = 74;
+    expect(o.yazi, '25 kare/sn · en az 25 · 12 ms · bağlama 1\npin 74');
+    // Eski yavaşlık on ölçüm sonra unutulur.
+    oynat(10, 1200);
+    expect(o.enAz, 100);
     o.degistir();
     expect(o.acik, isFalse);
     expect(o.kare, isNull);

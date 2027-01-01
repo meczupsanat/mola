@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mola/dil.dart';
 import 'package:mola/durum/geri_bildirim_gonderici.dart';
@@ -18,7 +17,6 @@ import 'package:mola/ekran/sehir_sarkisi.dart';
 import 'package:mola/ekran/sehrin_nabzi_kuresi.dart';
 import 'package:mola/ekran/yerel_anlatimlar.dart';
 import 'package:mola/model/mekan.dart';
-import 'package:mola/servis/mesafe.dart';
 import 'package:mola/servis/sunucu.dart';
 import 'package:mola/veri/hizmet_noktalari.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
@@ -313,17 +311,5 @@ void main() {
   test('şimdilik tek küre: Selçuklu yıldızı', () {
     expect(acikKureler, [KureGorunumu.fener]);
     expect(KureGorunumu.fener.ad, 'Selçuklu yıldızı');
-  });
-
-  test('yakınken yalnız çevredeki pinler çizilir', () {
-    expect(pinYaricapi(12.9), isNull);
-    expect(pinYaricapi(13), 20000);
-    expect(pinYaricapi(14), 10000);
-    expect(pinYaricapi(15), 5000);
-    expect(pinYaricapi(19), 2000);
-    const a = LatLng(41, 29);
-    expect(pinlerTazelensinMi(null, a, 16), isTrue);
-    expect(pinlerTazelensinMi(a, const LatLng(41.001, 29), 16), isFalse);
-    expect(pinlerTazelensinMi(a, const LatLng(41.02, 29), 16), isTrue);
   });
 }

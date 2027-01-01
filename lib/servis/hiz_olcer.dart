@@ -21,6 +21,13 @@ class HizOlcer extends ChangeNotifier {
   int? enAz;
   int? sureMs;
 
+  /// Haritaya verilen pin sayısı ve en çok vakit alan çizim katmanı.
+  int pin = 0;
+  String? agir;
+
+  /// Son ölçümler: "en az" bütün günün değil, son on saniyenin en yavaşıdır.
+  final _sonlar = <int>[];
+
   int? _bas;
   int? _son;
   var _sayi = 0;
@@ -29,6 +36,8 @@ class HizOlcer extends ChangeNotifier {
   void degistir() {
     _acik = !_acik;
     kare = enAz = sureMs = null;
+    agir = null;
+    _sonlar.clear();
     _sifirla();
     notifyListeners();
   }
@@ -53,7 +62,9 @@ class HizOlcer extends ChangeNotifier {
     if (gecen < 1000000) return;
     final k = ((_sayi - 1) * 1000000 / gecen).round();
     kare = k;
-    enAz = math.min(enAz ?? k, k);
+    _sonlar.add(k);
+    if (_sonlar.length > 10) _sonlar.removeAt(0);
+    enAz = _sonlar.reduce(math.min);
     sureMs = (_toplam / _sayi / 1000).round();
     _bas = bit;
     _sayi = 1;
@@ -63,7 +74,11 @@ class HizOlcer extends ChangeNotifier {
 
   String get yazi => kare == null
       ? ceviri.haritayiKaydirHizOlculsun
-      : ceviri.m0KareSaniyeEnAz1M2Ms(kare!, enAz!, sureMs!, baglama);
+      : [
+          ceviri.m0KareSaniyeEnAz1M2Ms(kare!, enAz!, sureMs!, baglama),
+          // Teknik satır: katman adları Mapbox'ın kendi adlarıdır.
+          'pin $pin${agir == null ? '' : ' · $agir'}',
+        ].join('\n');
 }
 
 /// Uygulamanın tek ölçeri.

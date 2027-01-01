@@ -40,22 +40,6 @@ List<YakinMekan> yakindakiler(
 double metrePiksel(double enlem, double yakinlik) =>
     156543.03 * math.cos(enlem * math.pi / 180) / math.pow(2, yakinlik);
 
-/// 3B haritaya yalnız ekranın çevresindeki pinler verilir, rota açıkken de:
-/// "Tümü" seçiliyken İstanbul'un bin kadar pinini birden çizmek haritayı
-/// kasıyordu (Müslüm, 31 Aralık 2026). Yarıçap ekranın gösterdiği yerin en
-/// az iki katıdır; kaydırınca oradakiler gelir. İlçe ölçeğinde (13'ten
-/// uzak) yerler zaten birkaç grupta toplanır: sınır yok.
-double? pinYaricapi(double yakinlik) => yakinlik < 13
-    ? null
-    : (5000 * math.pow(2, 15 - yakinlik)).clamp(2000, 20000).toDouble();
-
-/// Kamera, pinlerin son seçildiği [eski] noktadan yarıçapın üçte biri kadar
-/// uzaklaştıysa pinler yenilenir; kenardaki pinler görünmeden önce gelir.
-bool pinlerTazelensinMi(LatLng? eski, LatLng yeni, double yakinlik) {
-  final r = pinYaricapi(yakinlik);
-  return r != null && (eski == null || metreArasi(eski, yeni) > r / 3);
-}
-
 /// Ortalama yürüme hızıyla (4,8 km/sa) dakika cinsinden süre.
 int yuruyusDakikasi(double metre) {
   if (metre <= 0) return 0;

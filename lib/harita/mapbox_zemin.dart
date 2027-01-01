@@ -14,6 +14,7 @@ import '../servis/yol_sade.dart';
 import '../tema.dart';
 import 'gun_isigi.dart';
 import 'harita_gorunumu.dart';
+import 'gorunen_alan.dart';
 import 'harita_icerigi.dart';
 import 'kamera_boslugu.dart';
 import 'mola_stili.dart';
@@ -103,6 +104,23 @@ class MapboxKamera {
   mb.MapboxMap? _harita;
   LatLng? _merkez;
   double? _yakinlik;
+  double _yon = 0;
+  double _egim = 0;
+  double _kayma = 0;
+
+  /// Kameranın şu an gördüğü yer.
+  GorunenAlan? alan(Size ekran) {
+    final m = _merkez, y = _yakinlik;
+    if (m == null || y == null || ekran.isEmpty) return null;
+    return GorunenAlan(
+      merkez: m,
+      yakinlik: y,
+      ekran: ekran,
+      yon: _yon,
+      egim: _egim,
+      kayma: _kayma,
+    );
+  }
 
   LatLng? get merkez => _merkez;
   double? get yakinlik => _yakinlik;
@@ -215,6 +233,21 @@ const _citDisiKaynagi = 'mola-cit-disi';
 const _pinKatmani = 'mola-pinler';
 const _sokakKaynagi = 'mola-sokak';
 const _sisKaynagi = 'mola-sis';
+
+/// En yavaş üç katmanı ve telefona yükleme süresini hız ölçere yazar.
+class _AgirKatmanlar implements mb.PerformanceStatisticsListener {
+  @override
+  void onPerformanceStatisticsCollected(mb.PerformanceStatistics s) {
+    final k = s.perFrameStatistics;
+    if (k == null) return;
+    String ms(double d) => d.toStringAsFixed(1);
+    hizOlcer.agir = [
+      for (final g in k.topRenderLayers.take(3))
+        '${g.name} ${ms(g.durationMillis)}',
+      'yükleme ${ms(k.uploadDurationStatistics.maxMillis)}',
+    ].join(' · ');
+  }
+}
 
 class _MapboxZeminState extends State<MapboxZemin> {
   mb.MapboxMap? _harita;
@@ -382,6 +415,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
         ),
       ),
     );
+    if (_olcum) _agirlariOlc();
     if (_gorunum.molaMi) unawaited(_stiliYukle(h));
     // Ölçek çubuğu ve pusula sade dursun; logo ve atıf Mapbox'ın şartı.
     unawaited(h.scaleBar.updateSettings(mb.ScaleBarSettings(enabled: false)));
@@ -527,7 +561,14 @@ class _MapboxZeminState extends State<MapboxZemin> {
     ]) {
       await h.addStyleSource(
         k,
-        jsonEncode({'type': 'geojson', 'data': jsonDecode(bos)}),
+        jsonEncode({
+          'type': 'geojson',
+          'data': jsonDecode(bos),
+          // Pinler 15 km'lik büyük karolarda durur: harita kaydırılınca yeni
+          // karo ve ona ait pin resimleri hazırlanmaz (1 Ocak 2027, kaydırınca
+          // kasma). Bu ölçekte yer hatası 1 metredir.
+          if (k == _pinKaynagi) 'maxzoom': 11,
+        }),
       );
     }
     // MOLA görünümünde "slot" yok: katmanlar yazıların altına, pinler en
@@ -892,16 +933,52 @@ class _MapboxZeminState extends State<MapboxZemin> {
     await Future.wait([
       for (final g in sirali.take(_resimTakimi))
         () async {
-          final png = await g.png(olcek);
+          // PNG'ye çevirip telefonda yeniden açmak haritayı bekletiyordu;
+          // resim olduğu gibi verilir.
+          final r = await g.pikseller(olcek);
           // Eklenemezse bir sonraki çizimde yeniden denenir.
-          await h.addImage(g.anahtar, olcek, mb.StyleImage.bytes(png));
+          await h.addImage(
+            g.anahtar,
+            olcek,
+            mb.StyleImage.rgba(width: r.en, height: r.boy, pixels: r.veri),
+          );
           _eklenenResimler.add(g.anahtar);
         }(),
     ]);
     return sirali.length > _resimTakimi;
   }
 
-  static const _resimTakimi = 12;
+  static const _resimTakimi = 24;
+
+  /// Haritada tutulan en çok pin resmi. Resimler hiç silinmiyordu: şehirde
+  /// gezdikçe bin resim birikip telefonun belleğini dolduruyordu (1 Ocak
+  /// 2027 ölçümü).
+  static const _enFazlaResim = 220;
+
+  /// Haritada artık kullanılmayan en eski resimleri bırakır.
+  Future<void> _eskiResimleriBirak(mb.MapboxMap h) async {
+    final kullanilan = {
+      ...widget.gorunumler.keys,
+      ..._pinResimleri.values,
+      for (final m in widget.icerik.isaretler) m.gorsel,
+    };
+    // Kullanılanlar sıranın sonuna geçer; baştakiler en uzun süredir
+    // görülmeyenlerdir.
+    final hazir = kullanilan.where(_eklenenResimler.contains).toList();
+    _eklenenResimler
+      ..removeAll(hazir)
+      ..addAll(hazir);
+    final fazla = _eklenenResimler.length - _enFazlaResim;
+    if (fazla <= 0) return;
+    for (final ad
+        in _eklenenResimler
+            .where((a) => !kullanilan.contains(a))
+            .take(fazla)
+            .toList()) {
+      _eklenenResimler.remove(ad);
+      await h.removeStyleImage(ad);
+    }
+  }
 
   /// Çizgilerin yazılmış hâli; uzun yol her yenilemede baştan yazılmaz.
   final _cizgiVerisi = Bellek<String>();
@@ -956,12 +1033,14 @@ class _MapboxZeminState extends State<MapboxZemin> {
           await _gonder(h, _isaretKaynagi, i.isaretlerGeoJson());
           await _gonder(h, _pinKaynagi, i.pinlerGeoJson(pinler));
           _pinResimleri = {for (final p in pinler) p.id: p.gorsel};
+          hizOlcer.pin = pinler.length;
           // Ekran bu arada değiştiyse eski içeriğin kalanı çizilmez.
           if (_yineGuncelle) break;
         }
         await _gonder(h, _citKaynagi, i.citGeoJson());
         await _gonder(h, _sisKaynagi, i.sisGeoJson());
         await _gonder(h, _citDisiKaynagi, i.citDisiGeoJson());
+        if (!_yineGuncelle) await _eskiResimleriBirak(h);
       } while (_yineGuncelle && mounted);
     } catch (_) {
       // Stil yeniden yüklenirken gelen güncelleme atlanır; sonraki çizim
@@ -975,7 +1054,33 @@ class _MapboxZeminState extends State<MapboxZemin> {
   bool _olcum = hizOlcer.acik;
 
   void _olcumDegisti() {
-    if (_olcum != hizOlcer.acik) setState(() => _olcum = hizOlcer.acik);
+    if (_olcum == hizOlcer.acik) return;
+    setState(() => _olcum = hizOlcer.acik);
+    _agirlariOlc();
+  }
+
+  /// Hız ölçer açıkken Mapbox saniyede bir en yavaş katmanları söyler;
+  /// kasmanın nedeni tahminle değil adıyla bulunur.
+  void _agirlariOlc() {
+    final h = _harita;
+    if (h == null) return;
+    try {
+      if (!_olcum) {
+        // ignore: experimental_member_use
+        h.stopPerformanceStatisticsCollection();
+        return;
+      }
+      // ignore: experimental_member_use
+      h.startPerformanceStatisticsCollection(
+        mb.PerformanceStatisticsOptions(
+          samplerOptions: [mb.PerformanceSamplerOptions.PER_FRAME],
+          samplingDurationMillis: 1000,
+        ),
+        _AgirKatmanlar(),
+      );
+    } catch (_) {
+      // Ölçüm yoksa yalnız kare sayısı yazar.
+    }
   }
 
   /// Telefon haritayı Android'in kendi katmanlarıyla birleştirebiliyor mu
@@ -1022,8 +1127,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
         final c = olay.cameraState.center.coordinates;
         final merkez = LatLng(c.lat.toDouble(), c.lng.toDouble());
         final yakinlik = uygulamaYakinligi(olay.cameraState.zoom);
-        widget.kamera._merkez = merkez;
-        widget.kamera._yakinlik = yakinlik;
+        final b = olay.cameraState.padding;
+        widget.kamera
+          .._merkez = merkez
+          .._yakinlik = yakinlik
+          .._yon = olay.cameraState.bearing
+          .._egim = olay.cameraState.pitch
+          .._kayma = (b.top - b.bottom) / 2;
         widget.kameraDegisti(merkez, yakinlik);
       },
       // Ölçer kapalıyken Mapbox her kare için haber göndermez.

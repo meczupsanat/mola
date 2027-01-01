@@ -32,6 +32,7 @@ import '../durum/seri.dart';
 import '../veri/ozel_gunler.dart';
 import '../durum/susma.dart';
 import '../durum/rotam_yuruyusu.dart';
+import '../harita/gorunen_alan.dart';
 import '../harita/harita_icerigi.dart';
 import '../harita/kamera_boslugu.dart';
 import '../harita/mapbox_zemin.dart';
@@ -68,6 +69,8 @@ import '../veri/sarj_noktalari_istanbul.dart';
 import '../veri/semtler.dart';
 import '../veri/yemek_turleri.dart';
 import '../servis/hiz_olcer.dart';
+import '../servis/foto_servisi.dart';
+import '../servis/kume_odagi.dart';
 import '../servis/mesafe.dart';
 import '../servis/sesli_tetik.dart';
 import '../servis/yol_sade.dart';
@@ -345,8 +348,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   var _sonKumeler = const <Kume<YakinMekan>>[];
   Timer? _yakinlikZamanlayici;
 
-  /// 3B haritada pinlerin en son çevresine göre seçildiği nokta.
-  LatLng? _pinOrtasi;
+  /// 3B haritada pinlerin en son seçildiği görünen alan ve her kenara
+  /// eklenen pay: kaydırınca kenardaki pinler görünmeden hazır olur.
+  GorunenAlan? _pinAlani;
+  static const _pinPayi = 0.35;
 
   /// Telefonda harita Mapbox'ın 3B motoruyla çizilir; web ve testler düz
   /// karo haritayı kullanır.
@@ -489,7 +494,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   /// Harita parmakla kaydırılırken alt bant saklanır, bırakınca döner
   /// (Müslüm, 28 Aralık 2026: "Bandı saklama fikri güzel evet onu yapalım").
-  bool _haritaKayiyor = false;
+  /// Yalnız bant yeniden çizilir: önceden kaydırmaya her başlayışta ve
+  /// bırakışta bütün ekran, bütün pinlerle baştan kuruluyordu; harita en çok
+  /// kaydırırken kasıyordu (Müslüm, 1 Ocak 2027).
+  final _haritaKayiyor = ValueNotifier(false);
   Offset? _kaymaBasi;
   Timer? _bantDonusu;
 
@@ -500,17 +508,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
 
   void _haritaKaydi(PointerMoveEvent e) {
     final bas = _kaymaBasi;
-    if (_haritaKayiyor || bas == null) return;
+    if (_haritaKayiyor.value || bas == null) return;
     if ((e.position - bas).distance < 14) return;
-    setState(() => _haritaKayiyor = true);
+    _haritaKayiyor.value = true;
   }
 
   void _haritaBirakildi(PointerEvent _) {
     _kaymaBasi = null;
-    if (!_haritaKayiyor) return;
+    if (!_haritaKayiyor.value) return;
     _bantDonusu?.cancel();
     _bantDonusu = Timer(const Duration(milliseconds: 350), () {
-      if (mounted) setState(() => _haritaKayiyor = false);
+      if (mounted) _haritaKayiyor.value = false;
     });
   }
 
@@ -669,28 +677,50 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   List<Kume<YakinMekan>> _kumeler(List<YakinMekan> liste) {
     final l = widget.listelerim;
     int agirlik(YakinMekan y) =>
-        (_oneCikanMi(y.mekan.id) ? 100 : 0) +
-        (l.favorideMi(y.mekan.id) ? 50 : 0) +
-        (l.radardaMi(y.mekan.id) ? 40 : 0) +
-        _siralamaPuani(y.mekan);
+        (_oneCikanMi(y.mekan.id) ? 1000 : 0) +
+        (l.favorideMi(y.mekan.id) ? 500 : 0) +
+        (l.radardaMi(y.mekan.id) ? 400 : 0) +
+        _siralamaPuani(y.mekan) * 10 +
+        // Puanlar eşitse fotoğraflı yer, sonra tarihî yer öne geçer:
+        // Şahinbey'in pininde Kale yerine fotoğrafsız bir atölye duruyordu
+        // (Müslüm, 1 Ocak 2027).
+        (FotoServisi.ortak.varMi(y.mekan) ? 2 : 0) +
+        (y.mekan.tur.tarihiMi ? 1 : 0);
     // Gidilen yer ve duraklar hiçbir grubun içinde kaybolmaz: yolun ucu
     // pinsiz kalıyordu.
     final hedef = _rota.hedef?.mekanId;
     bool yoldaMi(YakinMekan y) =>
         y.mekan.id == hedef || _rota.duraktaMi(y.mekan.id);
-    final sirali = [
+    final agirliklar = {
       for (final y in liste)
-        if (!yoldaMi(y)) y,
-    ]..sort((a, b) => agirlik(b).compareTo(agirlik(a)));
+        if (!yoldaMi(y)) y: agirlik(y),
+    };
     // Uzaktayken ilçe, biraz yaklaşınca mahalle grupları; yakında tek tek.
-    final kumeler = semtleKumele<YakinMekan>(
-      sirali,
-      (y) => y.mekan.konum,
-      (y) => yerSemtleri[y.mekan.id],
-      yakinlik: _yakinlik,
-      // Uzaktayken gruplar büyür: ekranda daha az, daha okunur pin kalır,
-      // harita da daha az şey çizer.
-      pikselEsigi: kumeEsigi(_yakinlik),
+    // Yerler ve ölçek aynı kaldıkça gruplar yeniden hesaplanmaz.
+    final kumeler = _kumeBellegi.al(
+      [
+        _yakinlik,
+        for (final e in agirliklar.entries) ...[
+          e.key.mekan,
+          e.key.metre,
+          e.value,
+        ],
+      ],
+      () {
+        final sira = {for (final (i, y) in agirliklar.keys.indexed) y: i};
+        return semtleKumele<YakinMekan>(
+          agirliklar.keys.toList()..sort((a, b) {
+            final f = agirliklar[b]!.compareTo(agirliklar[a]!);
+            return f != 0 ? f : sira[a]!.compareTo(sira[b]!);
+          }),
+          (y) => y.mekan.konum,
+          (y) => yerSemtleri[y.mekan.id],
+          yakinlik: _yakinlik,
+          // Uzaktayken gruplar büyür: ekranda daha az, daha okunur pin
+          // kalır, harita da daha az şey çizer.
+          pikselEsigi: kumeEsigi(_yakinlik),
+        );
+      },
     );
     // Önemli olan en üstte çizilsin diye ters sırada döner.
     return [
@@ -759,8 +789,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       return;
     }
     // Çok yakından bakarken hâlâ birleşik duran yerler (ör. kalenin içindeki
-    // müze) yaklaşınca da ayrılmaz; bunlar için seçim listesi açılır.
-    if (_yakinlik >= 16.5) {
+    // müze) yaklaşınca da ayrılmaz; bunlar için seçim listesi hemen açılır.
+    if (_yakinlik >= 16.5 ||
+        ayrilmazMi([for (final u in k.uyeler) u.mekan.konum])) {
       _kumeSecimiAc(k);
       return;
     }
@@ -771,10 +802,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   }
 
   Future<void> _kumeyiSigdir(Kume<YakinMekan> k) async {
-    final noktalar = kutuKoseleri([for (final u in k.uyeler) u.mekan.konum]);
     final pay = MediaQuery.viewPaddingOf(context);
     // Üstte arama çubuğu ve çipler, altta bant.
     final bosluk = EdgeInsets.fromLTRB(56, pay.top + 130, 56, pay.bottom + 110);
+    final odak = kumeOdagi<YakinMekan>(
+      k.uyeler,
+      (y) => y.mekan.konum,
+      (y) => yerSemtleri[y.mekan.id],
+      MediaQuery.sizeOf(context),
+      bosluk,
+    );
+    final noktalar = kutuKoseleri([for (final y in odak) y.mekan.konum]);
     double? yeni;
     if (_ucBoyutlu) {
       yeni = await _kamera3b.sigdir(
@@ -1440,6 +1478,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   void dispose() {
     _susma.birak();
     _bantDonusu?.cancel();
+    _haritaKayiyor.dispose();
     PinFotolari.ortak.removeListener(_fotoGeldi);
     kureAyari.removeListener(_kureDegisti);
     _fotoZamanlayici?.cancel();
@@ -1497,6 +1536,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   // seferinde baştan yapılması telefonu donduruyordu (Müslüm, 1 Ocak 2027).
   final _yoldaBellegi = Bellek<List<YoldakiYer>>();
   final _cevreBellegi = Bellek<List<YoldakiYer>>();
+  final _kumeBellegi = Bellek<List<Kume<YakinMekan>>>();
   final _balonYerleri = Bellek<List<LatLng>>();
   final _sayiBellegi = Bellek<({int oturma, int tuvalet})>();
   final _aydinlatmaBellegi = Expando<Bellek<AydinlatmaOzeti?>>();
@@ -1531,19 +1571,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     List<LatLng> rotaCizgisi,
     List<Mekan> kalanDuraklar,
   ) {
-    final pinSiniri = pinYaricapi(_yakinlik);
-    final pinOrtasi = _pinOrtasi = _haritaOrtasi() ?? _bolge.merkez;
-    final kumeler = _kumeler(
-      pinSiniri == null
-          ? gorunenler
-          : [
-              for (final y in gorunenler)
-                if (_oneCikanMi(y.mekan.id) ||
-                    y.mekan.id == rota?.mekanId ||
-                    metreArasi(pinOrtasi, y.mekan.konum) <= pinSiniri)
-                  y,
-            ],
-    );
+    // Önce bütün yerler gruplanır, sonra ekranda ve hemen yakınında olanlar
+    // haritaya verilir: kaydırırken grupların sayısı ve yeri değişmez.
+    final alan = _pinAlani = _kamera3b.alan(MediaQuery.sizeOf(context));
+    final kumeler = [
+      for (final k in _kumeler(gorunenler))
+        if (alan == null ||
+            _oneCikanMi(k.bas.mekan.id) ||
+            k.bas.mekan.id == rota?.mekanId ||
+            alan.iceriyorMu(k.bas.mekan.konum, pay: _pinPayi))
+          k,
+    ];
     _sonKumeler = kumeler;
     final fotoIstenecek = _fotoIstenecekler(kumeler);
     final gorunumler = <String, PinGorunumu>{};
@@ -1725,13 +1763,26 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
           // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
           // kamera kısa bir süre durunca yenilenir.
-          if ((yakinlik - _yakinlik).abs() <= 0.25 &&
-              !pinlerTazelensinMi(_pinOrtasi, merkez, yakinlik)) {
+          if ((yakinlik - _yakinlik).abs() > 0.25) {
+            _yakinlikZamanlayici?.cancel();
+            _yakinlikZamanlayici = Timer(const Duration(milliseconds: 120), () {
+              // Parmak kalkarken ölçek biraz daha değişmiş olabilir.
+              if (!mounted) return;
+              setState(() => _yakinlik = _kamera3b.yakinlik ?? yakinlik);
+            });
             return;
           }
-          _yakinlikZamanlayici?.cancel();
-          _yakinlikZamanlayici = Timer(const Duration(milliseconds: 120), () {
-            if (mounted) setState(() => _yakinlik = yakinlik);
+          // Yana kaydırırken gruplar aynı kalır; yalnız yeni görünecek
+          // pinler, kaydırma sürerken de gelir.
+          if (_yakinlikZamanlayici?.isActive ?? false) return;
+          final yeni = _kamera3b.alan(MediaQuery.sizeOf(context));
+          final eski = _pinAlani;
+          if (yeni == null ||
+              (eski != null && !eski.tasiyorMu(yeni, pay: _pinPayi * 0.6))) {
+            return;
+          }
+          _yakinlikZamanlayici = Timer(const Duration(milliseconds: 150), () {
+            if (mounted) setState(() {});
           });
         },
       ),
@@ -2653,12 +2704,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                 left: 0,
                 right: 0,
                 bottom: 0,
-                child: AnimatedSlide(
-                  offset: _haritaKayiyor ? const Offset(0, 1.3) : Offset.zero,
-                  duration: MediaQuery.disableAnimationsOf(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
+                child: ValueListenableBuilder(
+                  valueListenable: _haritaKayiyor,
+                  builder: (context, kayiyor, bant) => AnimatedSlide(
+                    offset: kayiyor ? const Offset(0, 1.3) : Offset.zero,
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    child: bant,
+                  ),
                   child: AltBant(
                     altDolgu: alt,
                     listelerAc: _listelerimiGoster,

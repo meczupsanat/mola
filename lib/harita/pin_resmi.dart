@@ -286,20 +286,20 @@ class PinGorunumu {
     c.drawCircle(nokta, 4, Paint()..color = GeceRenk.altinParlak);
   }
 
-  Future<Uint8List> png(double olcek) async {
+  /// Resmin ham pikselleri (önceden çarpılmış RGBA).
+  Future<({int en, int boy, Uint8List veri})> pikseller(double olcek) async {
     final kayit = ui.PictureRecorder();
     final tuval = Canvas(kayit);
     tuval.scale(olcek);
     ciz(tuval);
     final cizim = kayit.endRecording();
-    final resim = await cizim.toImage(
-      (boyut.width * olcek).ceil(),
-      (boyut.height * olcek).ceil(),
-    );
+    final en = (boyut.width * olcek).ceil();
+    final boy = (boyut.height * olcek).ceil();
+    final resim = await cizim.toImage(en, boy);
     cizim.dispose();
-    final veri = await resim.toByteData(format: ui.ImageByteFormat.png);
+    final veri = await resim.toByteData(format: ui.ImageByteFormat.rawRgba);
     resim.dispose();
-    return veri!.buffer.asUint8List();
+    return (en: en, boy: boy, veri: veri!.buffer.asUint8List());
   }
 
   /// Resmi tuvale çizer; süre balonunu düz harita da böyle kullanır.

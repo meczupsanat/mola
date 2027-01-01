@@ -119,9 +119,12 @@ class _HizYazisi extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Text(
-                hizOlcer.yazi,
-                style: TextStyle(fontSize: 12, color: GeceRenk.metin),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 300),
+                child: Text(
+                  hizOlcer.yazi,
+                  style: TextStyle(fontSize: 12, color: GeceRenk.metin),
+                ),
               ),
             ),
           ),

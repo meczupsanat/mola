@@ -828,7 +828,7 @@ void main() {
         oteki,
         const PinGorunumu.konum(simge: Icons.directions_walk),
       ]) {
-        expect(await g.png(3), isNotEmpty);
+        expect((await g.pikseller(3)).veri, isNotEmpty);
       }
     });
     await bitir(t);

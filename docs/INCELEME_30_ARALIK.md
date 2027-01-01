@@ -649,6 +649,33 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
 - **Gizlilik metni** üç dilde güncellendi: bisiklet ve scooter rotasının iki ucu da
   OpenRouteService'e gider.
 
+26. **Kalan kasma ve kümelere dokunma (1 Ocak 2027, akşam).** Müslüm hız ölçerin
+    yazısını gönderdi: sakin yerde saniyede 97-115 kare, 3B binalı Gaziantep'te 66,
+    bina görünmeyen Tarihi Yarımada'da 20. Yani yük 3B binalardan değil, pinlerden.
+    Sözü: "kendimizden ödün vermek tek çözüm olmamalı". Haritanın görünüşü aynı kaldı.
+    - **Nedenler.** Ekranda 75 pin varken haritaya 318 pin veriliyordu. Her ölçek
+      adımında 80-190 yeni pin resmi PNG'ye çevrilip telefonda yeniden açılıyor, hiçbiri
+      silinmiyordu (şehirde gezince 1.300). Pin kaynağı küçük karolara bölündüğü için
+      kaydırınca yeni karoların resim dokuları hazırlanıyordu. Alt bandı saklamak için
+      kaydırmanın başında ve sonunda bütün ekran yeniden kuruluyordu.
+    - **Çözüm.** Pinler kameranın gerçekten gördüğü alana ve %35 payına göre seçilir
+      (`lib/harita/gorunen_alan.dart`: eğim, yön ve kenar boşluğu hesaba girer). Önce
+      bütün yerler gruplanır, sonra süzülür; kaydırırken grup sayıları değişmez ve
+      gruplar bellekten gelir. Resimler ham piksel olarak verilir, en çok 220'si tutulur.
+      Pin kaynağının `maxzoom` değeri 11. Bant kendi `ValueNotifier`'ıyla saklanır.
+    - **Sayı rozeti** pin resminin içinde kaldı: ayrı katman olunca arkadaki pinin sayısı
+      öndeki pinin üstünde yüzer, hangi yere ait olduğu karışır.
+    - **Hız ölçer** artık pin sayısını, en yavaş üç harita katmanını ve yükleme süresini
+      de yazar; "en az" son on ölçümün en düşüğüdür.
+    - **Kümeye dokunma** (`lib/servis/kume_odagi.dart`). Gaziantep Kalesi'ne 7 dokunuşla
+      varılıyordu: harita her seferinde ilçenin bütün yerlerini sığdırıyor, pin aynı
+      kalıyordu. Kalabalık grup sığınca dağılmıyorsa doğrudan pindeki yerin çevresine
+      inilir; kale ve içindeki müze gibi hiç ayrılmayan yerlerde seçim listesi hemen
+      açılır. Kale şimdi 3 dokunuş. 12 yere kadar gruplar eskisi gibi bütünüyle sığar.
+    - **Grubun pini.** Puanlar eşitse fotoğraflı yer, sonra tarihî yer öne geçer;
+      Şahinbey'in pininde Kale durur.
+    - Kasmanın geçip geçmediği telefonda ölçülmeden "düzeldi" denmez.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

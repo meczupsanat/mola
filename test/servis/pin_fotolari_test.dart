@@ -34,8 +34,8 @@ void main() {
     expect(fotolu.anahtar, isNot(simgeli.anahtar));
     expect(fotolu.anahtar, contains('ayasofya'));
     expect(fotolu.boyut.width, greaterThan(simgeli.boyut.width));
-    final png = await fotolu.png(2);
-    expect(png.length, greaterThan(100));
+    final r = await fotolu.pikseller(2);
+    expect(r.veri.length, r.en * r.boy * 4);
   });
 
   test('PinFotolari yenilemeden okur ve temiz kapanır', () {
