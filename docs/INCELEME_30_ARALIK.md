@@ -710,6 +710,17 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
     - ○ **Hikâyesi henüz yazılmamış yerler:** İstanbul 455, Gaziantep 24, Mersin 16
       (veri işi, sürüyor).
 
+28. **Yeşil ve sakin yürüyüş yolu denemesi (1 Ocak 2027, gece).** Müslüm heigit.org'u
+    gönderdi, "Evet, dene" dedi. OpenRouteService'in yürüyüşteki `green` ve `quiet`
+    ağırlıkları İstanbul'da 7, Gaziantep'te 2, Mersin'de 2 rotada denendi: üç hâlde de
+    yol aynı, her yerde yeşil 10 ve gürültü 7 (boş veri). Aynı istek Heidelberg'de
+    (Almanya) yolu %70 değiştirdi, yani istek doğru; **Türkiye verisi yok.** Bu iki
+    ağırlık ve `extra_info` içindeki `green`/`noise` Türkiye'de kullanılmamalı.
+    - ○ Öneri: kendi ölçümüz. OpenStreetMap'in park ve koru alanlarından aydınlatma
+      ızgarası gibi bir yeşil ızgarası; alternatif yollardan en yeşiline "En yeşil".
+    - ○ Rota ekranında yolun kaynağı (OpenRouteService / HeiGIT) yazmalı.
+    - Yol servisinin günlük hakkı 2.000 istek (yanıt başlığından okundu).
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."
