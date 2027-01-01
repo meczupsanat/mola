@@ -1620,18 +1620,14 @@ const Map<String, String> arapcaOzetler = {
       'محل كباب يشوي على الحطب كباب طرسوس المسجّل بمؤشر جغرافي.',
   'A restaurant keeping up Mersin\'s port-city table in an old stone building.':
       'مطعم يواصل مائدة مرسين المينائية في مبنى حجري قديم.',
-  'A soup house for beyran and paça that grew out of the shop Mustafa Ramazan Dertli opened in the old market in 1970.':
-      'مطعم لحساء البيران والكوارع نشأ من محل افتتحه مصطفى رمضان درتلي في السوق عام 1970.',
-  'A baklava shop founded in 1993 by the brothers Coşkun and İbrahim Koçak, who rose from apprenticeship.':
-      'محل بقلاوة أسسه عام 1993 الأخوان جوشكون وإبراهيم كوتشاك بعد سنوات من التدرّب.',
+  'A soup house for beyran and paça that grew out of the shop Mustafa Ramazan Dertli opened in the old market in 1970.': 'مطعم لحساء البيران والكوارع نشأ من محل افتتحه مصطفى رمضان درتلي في السوق عام 1970.',
+  'A baklava shop founded in 1993 by the brothers Coşkun and İbrahim Koçak, who rose from apprenticeship.': 'محل بقلاوة أسسه عام 1993 الأخوان جوشكون وإبراهيم كوتشاك بعد سنوات من التدرّب.',
   'A small shop in the market that has been rolling chickpea wraps since 1977.':
       'محل صغير في السوق يلفّ ساندويتش الحمص منذ عام 1977.',
-  'A chickpea wrap shop near Ömeriye Mosque that grew from fifteen square metres to four floors.':
-      'محل لفائف الحمص قرب جامع العمرية كبر من خمسة عشر متراً مربعاً إلى أربعة طوابق.',
+  'A chickpea wrap shop near Ömeriye Mosque that grew from fifteen square metres to four floors.': 'محل لفائف الحمص قرب جامع العمرية كبر من خمسة عشر متراً مربعاً إلى أربعة طوابق.',
   'A liver grill dating from 1968 that is open only in the first hours of the morning.':
       'مشوى كبدة منذ عام 1968 لا يفتح إلا في ساعات الصباح الأولى.',
-  'A ten-square-metre shop at the entrance of Mecidiye Han, run by the same family since 1890.':
-      'دكان مساحته عشرة أمتار مربعة عند مدخل خان المجيدية تديره العائلة نفسها منذ عام 1890.',
+  'A ten-square-metre shop at the entrance of Mecidiye Han, run by the same family since 1890.': 'دكان مساحته عشرة أمتار مربعة عند مدخل خان المجيدية تديره العائلة نفسها منذ عام 1890.',
   'A shop that has baked the bite-sized lahmacun of Tarsus since 1975.':
       'محل يخبز لحم بعجين طرسوس الصغير منذ عام 1975.',
   'A confectioner that has made cezerye, Mersin\'s carrot sweet, since 1963.':
@@ -1652,14 +1648,12 @@ const Map<String, String> arapcaOzetler = {
       'مطعم سمك في كيريتش بورنو نشأ من حديقة حلّاق عام 1920.',
   'A meyhane that the fisherman Agop İnciyan opened in Kumkapı in 1938.':
       'حانة افتتحها الصياد آغوب إنجيان في قوم قابي عام 1938.',
-  'A poets\' meyhane opened in the Beyoğlu fish market in the first years of the Republic.':
-      'حانة الشعراء التي فُتحت في سوق السمك في بي أوغلو في السنوات الأولى للجمهورية.',
+  'A poets\' meyhane opened in the Beyoğlu fish market in the first years of the Republic.': 'حانة الشعراء التي فُتحت في سوق السمك في بي أوغلو في السنوات الأولى للجمهورية.',
   'A small shop beside the Grand Bazaar that has carved döner in the same spot since 1969.':
       'محل صغير بجانب البازار الكبير يقطّع الدونر في المكان نفسه منذ عام 1969.',
   'A bakery at the gate of the Grand Bazaar whose name means "uncle" in Armenian.':
       'مخبز حلويات عند باب البازار الكبير يعني اسمه «الخال» بالأرمنية.',
-  'A lahmacun shop opened in Kadıköy in 1980 by Halil Dörtok of Urfa, who gave up tailoring for it.':
-      'محل لحم بعجين افتتحه خليل دورتوك من أورفة في قاضي كوي عام 1980 بعدما ترك الخياطة.',
+  'A lahmacun shop opened in Kadıköy in 1980 by Halil Dörtok of Urfa, who gave up tailoring for it.': 'محل لحم بعجين افتتحه خليل دورتوك من أورفة في قاضي كوي عام 1980 بعدما ترك الخياطة.',
   'Döner that Asım Usta has been carving in Beşiktaş Market for decades.':
       'دونر يقطّعه المعلّم عاصم في سوق بشكتاش منذ عقود.',
   'A tiny pickle shop in the Beyoğlu fish market with walls lined with jars.':
@@ -1668,10 +1662,8 @@ const Map<String, String> arapcaOzetler = {
       'مطعم شعبي في تقسيم فُتح عام 1950 محلاً للمهلبية.',
   'A waterside café in Yeniköy where fishermen and neighbours have met since 1965.':
       'مقهى على شاطئ يني كوي يلتقي فيه الصيادون وأهل الحي منذ عام 1965.',
-  'A shop in Kantarcılar selling halva, Turkish delight and sweets since the early 1900s.':
-      'محل في قنطارجيلر يبيع الحلاوة والحلقوم والسكاكر منذ أوائل القرن العشرين.',
-  'The patisserie of Fehmi Yıldıran, who learned from Greek masters and is known for his Easter bread.':
-      'محل حلويات فهمي يلدران الذي تعلّم على أيدي معلّمين روم واشتهر بخبز عيد الفصح.',
+  'A shop in Kantarcılar selling halva, Turkish delight and sweets since the early 1900s.': 'محل في قنطارجيلر يبيع الحلاوة والحلقوم والسكاكر منذ أوائل القرن العشرين.',
+  'The patisserie of Fehmi Yıldıran, who learned from Greek masters and is known for his Easter bread.': 'محل حلويات فهمي يلدران الذي تعلّم على أيدي معلّمين روم واشتهر بخبز عيد الفصح.',
   'A neighbourhood patisserie open at the top of Cihangir since 1950.':
       'محل حلويات الحي عند مدخل جيهانغير منذ عام 1950.',
   'An ancient settlement in the Roman province of Europa, on the road between Byzantion and Heraclea.': 'مستوطنة قديمة في مقاطعة أوروبا الرومانية، على الطريق بين بيزنطة وهيراقليا.',

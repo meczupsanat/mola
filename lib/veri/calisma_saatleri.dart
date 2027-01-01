@@ -316,6 +316,11 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     notEn: 'Open only on Tuesdays, Thursdays and Saturdays.',
   ),
   // Google Haritalar'daki haftalık saatler (31 Aralık 2026; ad ve konum bizimkiyle tutuyor).
+  'osm-w303803638': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '19:00')], kapaliGunler: {7}),
+    kaynak: _googleHaritalar,
+    dogrulandi: '1 Ocak 2027',
+  ),
   'adalar-muzesi': CalismaSaatleri(
     kis: herGun([Aralik.saat('10:30', '18:00')], kapaliGunler: {1}),
     kaynak: _googleHaritalar,
