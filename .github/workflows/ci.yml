@@ -105,7 +105,7 @@ jobs:
               "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" > android/key.properties
             echo "RELEASE_SIGNED=true" >> "$GITHUB_ENV"
           else
-            echo "::notice::Android yayın imza anahtarı gizli değerleri eklenmemiş; APK debug anahtarıyla imzalanıyor, Play Store AAB atlanıyor."
+            echo "::notice::Android yayın imza anahtarı gizli değerleri eklenmemiş; APK sabit deneme anahtarıyla imzalanıyor, Play Store AAB atlanıyor."
           fi
       - name: Android APK
         env:
@@ -113,7 +113,16 @@ jobs:
         run: |
           # Test APK'sı Mapbox haritasız çıkmasın: anahtar yoksa derleme durur.
           if [ -z "$MAPBOX_TOKEN" ]; then echo "::error::MAPBOX_TOKEN bulunamadı. Depo > Settings > Secrets and variables > Actions > Repository secrets altına MAPBOX_TOKEN adıyla ekle."; exit 1; fi
-          flutter build apk --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
+          flutter build apk --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY" --dart-define=MOLA_SURUM="${GITHUB_SHA::7}"
+      - name: Deneme imzası hep aynı mı
+        if: env.RELEASE_SIGNED != 'true'
+        run: |
+          # İmza değişirse yeni APK eskisinin üstüne kurulmaz.
+          beklenen=7f1a17d4a84e81d231c1d5c202cea86e4d0f5c329390b45dd5beb2e6a4f62c61
+          imzaci=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          bulunan=$("$imzaci" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | grep -i 'SHA-256 digest' | head -1 | awk '{print $NF}')
+          echo "İmza: $bulunan"
+          [ "$bulunan" = "$beklenen" ] || { echo "::error::APK sabit deneme anahtarıyla imzalanmamış."; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: mola-android
@@ -124,7 +133,7 @@ jobs:
         env:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}
         run: |
-          flutter build appbundle --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
+          flutter build appbundle --release --dart-define=MAPBOX_TOKEN="$MAPBOX_TOKEN" --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_KEY="$SUPABASE_KEY" --dart-define=MOLA_SURUM="${GITHUB_SHA::7}"
       - uses: actions/upload-artifact@v4
         if: env.RELEASE_SIGNED == 'true'
         with:

@@ -980,5 +980,8 @@
   "uskudarIskelesi": "Üsküdar Pier",
   "enAzVapur": "Least ferry",
   "yokusluYol": "Hilly",
-  "yolCizilemedi": "The route could not be drawn. The dashed line only shows the direction; try again in a moment."
+  "yolCizilemedi": "The route could not be drawn. The dashed line only shows the direction; try again in a moment.",
+  "hataKayitlari": "Error log",
+  "hataYok": "No errors recorded.",
+  "hatalariKopyala": "Copy all"
 }

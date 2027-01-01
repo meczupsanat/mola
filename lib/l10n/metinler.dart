@@ -5993,6 +5993,24 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene.'**
   String get yolCizilemedi;
+
+  /// No description provided for @hataKayitlari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata kayıtları'**
+  String get hataKayitlari;
+
+  /// No description provided for @hataYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı hata yok.'**
+  String get hataYok;
+
+  /// No description provided for @hatalariKopyala.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsini kopyala'**
+  String get hatalariKopyala;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

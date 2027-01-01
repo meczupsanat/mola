@@ -52,6 +52,15 @@ android {
     }
 
     signingConfigs {
+        // Deneme APK'ları hep aynı anahtarla imzalanır ki yenisi eskisini
+        // silmeden üstüne kurulsun (Müslüm, 1 Ocak 2027). Bu anahtar herkese
+        // açıktır ve yalnız denemeye aittir; Play Store'a asla bununla çıkılmaz.
+        getByName("debug") {
+            storeFile = file("deneme.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (hasReleaseKeystore) {
             create("release") {
                 storeFile = file(keystoreProperties.getProperty("storeFile"))

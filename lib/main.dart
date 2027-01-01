@@ -32,6 +32,7 @@ import 'servis/konum_kaynagi.dart';
 import 'servis/liste_deposu.dart';
 import 'servis/arka_muzik.dart';
 import 'servis/ors_yol.dart';
+import 'servis/hata_kaydi.dart';
 import 'servis/sunucu.dart';
 import 'servis/yuruyus_hatirlatici.dart';
 import 'durum/degerlendirmeler.dart';
@@ -79,6 +80,15 @@ Future<void> main() async {
     haritaDili();
     dilAyari.addListener(haritaDili);
   }
+  final sunucu = SunucuAyari.derleme.acik
+      ? Sunucu(ayar: SunucuAyari.derleme, depo: CihazOturumDeposu())
+      : null;
+  // Hata olursa ekip haber alsın; kişisel bilgi gitmez (servis/hata_kaydi).
+  if (!kIsWeb && kReleaseMode && sunucu != null) {
+    final h = uygulamaHataKaydi = HataKaydi(gonder: sunucu.hataYaz)
+      ..kancalariTak();
+    unawaited(h.baslat());
+  }
   runApp(
     MolaUygulamasi(
       konumKaynagi: CihazKonumKaynagi(),
@@ -92,9 +102,7 @@ Future<void> main() async {
           : null,
       haberGunlugu: CihazHaberGunlugu(),
       puanDeposu: CihazPuanDeposu(),
-      sunucu: SunucuAyari.derleme.acik
-          ? Sunucu(ayar: SunucuAyari.derleme, depo: CihazOturumDeposu())
-          : null,
+      sunucu: sunucu,
       esitlemeDeposu: CihazEsitlemeDeposu(),
       seriDeposu: CihazSeriDeposu(),
       molaHissiDeposu: CihazMolaHissiDeposu(),
@@ -282,6 +290,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       await kasifAdiSakla('');
       await _esitleyici?.sifirla();
       await _gonderici?.temizle();
+      await uygulamaHataKaydi?.temizle();
     };
     _karsilama.yukle();
     final t = widget.tanitimDeposu;

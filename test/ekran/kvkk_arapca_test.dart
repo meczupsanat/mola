@@ -20,6 +20,7 @@ void main() {
       'Open',
       'Meteo',
       'GitHub',
+      'Android',
       'Wikimedia',
       'Commons',
       'meczup',

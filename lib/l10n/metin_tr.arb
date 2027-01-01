@@ -2772,5 +2772,8 @@
   "uskudarIskelesi": "Üsküdar İskelesi",
   "enAzVapur": "En az vapur",
   "yokusluYol": "Yokuşlu",
-  "yolCizilemedi": "Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene."
+  "yolCizilemedi": "Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene.",
+  "hataKayitlari": "Hata kayıtları",
+  "hataYok": "Kayıtlı hata yok.",
+  "hatalariKopyala": "Hepsini kopyala"
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'tesekkur.dart';
@@ -6,6 +7,7 @@ import '../dil.dart';
 import '../model/oneri.dart';
 import '../model/sikayet.dart';
 import '../model/yerel_yer.dart';
+import '../servis/hata_kaydi.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
@@ -341,8 +343,75 @@ class _OnayEkraniState extends State<OnayEkrani> {
               );
             },
           ),
+          const SizedBox(height: 24),
+          HataKayitlari(sunucu: widget.sunucu),
         ],
       ),
+    );
+  }
+}
+
+/// Uygulamanın verdiği hatalar; kişisel bilgi taşımaz. En yenisi üstte.
+class HataKayitlari extends StatefulWidget {
+  const HataKayitlari({super.key, required this.sunucu});
+
+  final Sunucu sunucu;
+
+  @override
+  State<HataKayitlari> createState() => _HataKayitlariState();
+}
+
+class _HataKayitlariState extends State<HataKayitlari> {
+  late Future<List<HataOzeti>> _liste = _getir();
+
+  Future<List<HataOzeti>> _getir() async => [
+    for (final h in await widget.sunucu.hataOzeti()) HataOzeti.jsondan(h),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final yazi = Theme.of(context).textTheme;
+    return FutureBuilder<List<HataOzeti>>(
+      future: _liste,
+      builder: (context, s) {
+        final l = s.data ?? const <HataOzeti>[];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(ceviri.hataKayitlari, style: yazi.titleMedium),
+            const SizedBox(height: 8),
+            if (s.connectionState != ConnectionState.done)
+              const Center(child: CircularProgressIndicator())
+            else if (s.hasError)
+              YuklenemediSatiri(
+                yenidenDene: () => setState(() => _liste = _getir()),
+              )
+            else if (l.isEmpty)
+              Text(ceviri.hataYok)
+            else ...[
+              TextButton.icon(
+                key: const ValueKey('hatalari-kopyala'),
+                onPressed: () => Clipboard.setData(
+                  ClipboardData(text: l.map((h) => h.yazi).join('\n\n')),
+                ),
+                icon: const Icon(Icons.copy),
+                label: Text(ceviri.hatalariKopyala),
+              ),
+              for (final h in l)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    h.yazi,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: TextDirection.ltr,
+                    style: yazi.bodySmall,
+                  ),
+                ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

@@ -121,6 +121,7 @@ Mekan? _yeniMekan(Map<String, dynamic> j) {
 
 /// {"kis": {"hergun": ["09:00-17:00"], "kapali": [1]} ya da gün gün
 /// {"1": ["09:00-17:00"]}, "yaz": ..., "kaynak", "dogrulandi", "not",
+/// "tatilKapali": ["yilbasi", "ramazanBayrami", "kurbanBayrami", "resmi"],
 /// "herZaman": true}.
 CalismaSaatleri? saatleriCoz(Map<String, dynamic> j) {
   final kaynak = '${j['kaynak'] ?? ''}';
@@ -163,6 +164,10 @@ CalismaSaatleri? saatleriCoz(Map<String, dynamic> j) {
     yaz: hafta(j['yaz']),
     yazIlkAy: (j['yazIlkAy'] as num?)?.toInt() ?? 4,
     yazSonAy: (j['yazSonAy'] as num?)?.toInt() ?? 9,
+    kapaliTatiller: {
+      for (final t in Tatil.values)
+        if ((j['tatilKapali'] as List? ?? const []).contains(t.name)) t,
+    },
     kaynak: kaynak,
     dogrulandi: dogrulandi,
     not: j['not'] as String?,

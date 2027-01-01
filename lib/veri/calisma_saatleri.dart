@@ -37,6 +37,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // günlerinde kapalı.
   'misir-carsisi': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '19:30')]),
+    kapaliTatiller: const {Tatil.ramazanBayrami, Tatil.kurbanBayrami},
     kaynak: 'istanbul.com',
     dogrulandi: '24 Aralık 2026',
     not: 'Dinî bayramların ilk günlerinde kapalı.',
@@ -272,6 +273,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       6: [Aralik.saat('11:00', '19:00')],
       7: [Aralik.saat('11:00', '19:00')],
     },
+    kapaliTatiller: const {Tatil.yilbasi},
     kaynak: 'arter.org.tr',
     dogrulandi: '23 Aralık 2026',
     not: 'Pazartesi ve 1 Ocak kapalı.',
@@ -297,6 +299,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // 1 ocak kapalı.
   'osm-w685291099': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:30', '17:00')]),
+    kapaliTatiller: const {...Tatil.values},
     kaynak: 'santralistanbul.org',
     dogrulandi: '23 Aralık 2026',
     not: 'Resmî tatillerde ve 1 Ocak\'ta kapalı.',
@@ -443,6 +446,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {2},
     ),
+    kapaliTatiller: const {Tatil.yilbasi, Tatil.ramazanBayrami},
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '23 Aralık 2026',
     not: 'Salı, yılbaşı ve Ramazan Bayramı\'nın ilk günü kapalı.',
@@ -454,6 +458,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {2},
     ),
+    kapaliTatiller: const {Tatil.yilbasi, Tatil.ramazanBayrami},
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Salı, yılbaşı ve Ramazan Bayramı\'nın ilk günü kapalı.',
@@ -531,6 +536,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
@@ -542,6 +548,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
@@ -553,6 +560,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
@@ -564,6 +572,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
@@ -575,6 +584,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
@@ -586,6 +596,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('09:00', '17:30', sonGiris: '17:00')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'millisaraylar.gov.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Pazartesi kapalı. Yılbaşı, Ramazan Bayramı ve Kurban Bayramı\'nın ilk günü kapalı.',
@@ -642,6 +653,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       6: [Aralik.saat('10:00', '19:00')],
       7: [Aralik.saat('12:00', '18:00')],
     },
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'peramuzesi.org.tr',
     dogrulandi: '20 Aralık 2026',
     not:
@@ -655,6 +667,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'sakipsabancimuzesi.org',
     dogrulandi: '20 Aralık 2026',
     not:
@@ -668,6 +681,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
       [Aralik.saat('10:00', '18:00', sonGiris: '17:30')],
       kapaliGunler: {1},
     ),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'masumiyetmuzesi.org',
     dogrulandi: '20 Aralık 2026',
     not:
@@ -678,6 +692,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // bayramların ilk günü kapalı.
   'osm-w1112132469': CalismaSaatleri(
     kis: herGun([Aralik.saat('10:00', '17:00')], kapaliGunler: {3}),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'sadberkhanimmuzesi.org.tr',
     dogrulandi: '20 Aralık 2026',
     not: 'Çarşamba, 1 Ocak ve bayramların ilk günü kapalı.',
@@ -687,6 +702,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
   // birinci günü ve 1 ocak kapalı.
   'osm-n5081442512': CalismaSaatleri(
     kis: herGun([Aralik.saat('09:00', '18:00')]),
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'rhm.org.tr',
     dogrulandi: '20 Aralık 2026',
     not: '1 Ocak ve dinî bayramların ilk günü kapalı.',
@@ -748,6 +764,7 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     },
     yazIlkAy: 4,
     yazSonAy: 10,
+    kapaliTatiller: yilbasiVeBayramlar,
     kaynak: 'turkishmuseums.com',
     dogrulandi: '21 Aralık 2026',
     not: 'Pazartesi, 1 Ocak ve dinî bayramların ilk günü kapalı.',

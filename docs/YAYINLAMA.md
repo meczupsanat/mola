@@ -4,7 +4,7 @@ Bu belge, MOLA (`com.meczupsanat.mola`) Android sürümünün Google Play Consol
 
 ## 1. Yayın imza anahtarı (upload keystore) oluşturma ve GitHub Secrets
 
-Depodaki `android/app/build.gradle.kts`, `android/key.properties` dosyası varsa yayın imzasını kullanır; yoksa yerel ve deneme derlemeleri için otomatik olarak debug anahtarına düşer. **Keystore dosyası ve şifreler asla depoya eklenmez** (`.gitignore` ile korunur).
+Depodaki `android/app/build.gradle.kts`, `android/key.properties` dosyası varsa yayın imzasını kullanır; yoksa yerel ve deneme derlemeleri için otomatik olarak debug anahtarına düşer. O debug anahtarı depodaki herkese açık `android/app/deneme.keystore` dosyasıdır; yalnız deneme APK'ları birbirinin üstüne kurulsun diye vardır, Play Store'a onunla çıkılmaz. **Yayın keystore dosyası ve şifreleri asla depoya eklenmez** (`.gitignore` ile korunur).
 
 Bilgisayarınızda bir kez şu komutu çalıştırıp `.jks` dosyasını güvenli bir yerde (parola yöneticisi / çevrimdışı yedek) saklayın:
 
@@ -60,6 +60,7 @@ Play Console → **Uygulama içeriği → Gizlilik politikası** ve **Veri güve
 - **Reklam ve izleme:** Reklam yok, üçüncü taraf reklam SDK'sı yok, pazarlama amaçlı veri satışı/paylaşımı yok.
 - **Üçüncü taraf sağlayıcılar** (`lib/ekran/kvkk.dart` ile birebir):
   - **Supabase (Avrupa):** misafir hesap, puanlar, ziyaretler, değerlendirmeler, bildirimler ve fotoğraflar, paylaşılan rotalar, anlık notlar, birlikte yürüyüşler, öneri kutusu, yerel anlatımlar, ses kayıtları ve şarkılar; yürüyüş tarifi uç noktaları.
+  - **Hata kaydı (Supabase):** hatanın türü, kod satırı, günü, uygulama ve Android sürümü; hesapla eşleştirilmez, 30 günde silinir. Play Console'da "Uygulama bilgileri ve performansı → Kilitlenme günlükleri" toplanıyor olarak işaretlenir.
   - **Mapbox (ABD):** görüntülenen harita bölgesi, teknik kullanım ölçümleri, arama metinleri ve ~1 km yuvarlanmış konum; yol tarifi sunucumuzdan alınamazsa yedek olarak rotanın iki ucu.
   - **OpenRouteService (Almanya):** yürüyüş, bisiklet ve scooter rotasının iki ucu (hesapsız); açık rızayla **Basamaksız yol** açıkken tekerlekli sandalye profili bayrağı.
   - **Open-Meteo:** hava durumu için ~1 km yuvarlanmış konum; yokuş hesabı için rota noktaları.

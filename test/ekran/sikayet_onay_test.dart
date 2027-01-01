@@ -38,6 +38,8 @@ class _Sahte {
   var kodUzun = true;
   var bozuk = false;
 
+  List<Map<String, Object>> hatalar = [];
+
   Sunucu sunucu() => Sunucu(
     ayar: const SunucuAyari(adres: 'https://ornek.supabase.co', anahtar: 'a'),
     istemci: MockClient((r) async {
@@ -63,6 +65,8 @@ class _Sahte {
           kararlar.add(g);
           kuyruk.removeWhere((x) => x['id'] == g['p_id']);
           return http.Response('', 204);
+        case 'hata_ozeti':
+          return json(hatalar);
         case 'koruma_durumu':
           return json({'yayinda': yayinda, 'kod_uzun': kodUzun});
         case 'koruma_ayarla':
@@ -177,4 +181,37 @@ void main() {
     expect(sinirMesaji(const SunucuHatasi(503, 'yok')), isNull);
     expect(sinirMesaji(Exception('x')), isNull);
   });
+
+  for (final d in Dil.values) {
+    testWidgets('hata kayıtları görünür, büyük yazıda taşmaz: ${d.name}', (
+      t,
+    ) async {
+      dilAyari.value = d;
+      t.view.physicalSize = const Size(360, 780);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final s = _Sahte()
+        ..hatalar = [
+          {
+            'tur': 'kapanış: donma',
+            'mesaj': '',
+            'yer': 'at com.mapbox.maps.CokUzunBirSinifAdi.cokUzunBirIslev',
+            'surum': 'abc1234',
+            'sistem': 'Android 16',
+            'adet': 3,
+            'son': '2027-01-01',
+          },
+        ];
+      await ac(t, s, yazi: 2);
+      await t.scrollUntilVisible(
+        find.textContaining('3× kapanış'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('3× kapanış: donma'), findsOneWidget);
+      expect(find.textContaining('abc1234 · Android 16'), findsOneWidget);
+      expect(find.byKey(const ValueKey('hatalari-kopyala')), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  }
 }

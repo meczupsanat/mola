@@ -690,14 +690,23 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
       kare süresini yaklaşık %10 kısaltıyor ama eski telefonda çalışmıyor; kasma
       sürerse bakılacak. Sıradaki şüpheli katman: `mola-yaya-yollari` (ikinci
       `mapbox-streets-v8` kaynağı). Hız ölçer en yavaş katmanı adıyla yazar.
-    - ○ **Tatil günleri (Müslüm'ün onayını bekliyor).** `CalismaSaatleri` tatil
-      bilmiyor; notunda "1 Ocak kapalı" yazan 16 yer 1 Ocak'ta "Açık" görünüyor.
-      Öneri: modele kapalı tatiller (yılbaşı, dinî bayramların ilk günü).
-    - ○ **Her APK'da silip kurma (onay bekliyor).** Deneme derlemeleri her seferinde
-      yeni bir debug anahtarıyla imzalanıyor. Öneri: yalnız denemeye ait sabit anahtar;
-      Play Store anahtarı ayrı kalır.
-    - ○ **Hata kaydı (onay bekliyor).** Uygulama çökünce bize bilgi gelmiyor. Öneri:
-      kişisel bilgi ve konum içermeyen kayıt; gizlilik metnine bir satır eklenir.
+    - Aşağıdaki üç öneriye Müslüm "Üçünü de yap, sonra APK" dedi (1 Ocak, 22.58).
+    - ✓ **Tatil günleri.** `CalismaSaatleri.kapaliTatiller` (yılbaşı, iki bayramın ilk
+      günü, öteki resmî tatiller). Kendi kaynağı kapalı diyen 17 yer o günlerde
+      "Kapalı" görünür; başka yere tahminle tatil yazılmaz. Bayram günleri Diyanet
+      takviminden ve şimdilik yalnız 2027 için (9 Mart, 16 Mayıs): **2028 tarihleri
+      Aralık 2027'de `lib/model/calisma_saatleri.dart` içine eklenmeli.** Uzaktan
+      güncelleme dosyasında alan adı `tatilKapali`.
+    - ✓ **Silmeden kurma.** Deneme APK'ları hep `android/app/deneme.keystore` ile
+      imzalanır, CI imzayı her derlemede denetler. Bu anahtar depoda herkese açıktır ve
+      yalnız deneme içindir; Play Store anahtarı GitHub Secrets'ta ayrı durur. Play
+      sürümüne geçerken deneme sürümü bir kez silinecek.
+    - ✓ **Hata kaydı** (`lib/servis/hata_kaydi.dart`, `hata_kayitlari` tablosu).
+      Yalnız hatanın türü, kod satırı, gün, APK ve Android sürümü gider; hesap, konum,
+      yazılan metin gitmez, kayıt hesapla eşleştirilmez, 30 günde silinir. Android 11
+      ve sonrasında donma ve çökmeler de bir sonraki açılışta bildirilir. Özet Onay
+      ekranında "Hata kayıtları" başlığında. Gizlilik metnine yazıldı; Play Console
+      "Veri güvenliği" formunda kilitlenme günlükleri işaretlenmeli.
     - ○ **Hikâyesi henüz yazılmamış yerler:** İstanbul 455, Gaziantep 24, Mersin 16
       (veri işi, sürüyor).
 

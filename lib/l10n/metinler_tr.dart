@@ -3617,4 +3617,13 @@ class MetinlerTr extends Metinler {
   @override
   String get yolCizilemedi =>
       'Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene.';
+
+  @override
+  String get hataKayitlari => 'Hata kayıtları';
+
+  @override
+  String get hataYok => 'Kayıtlı hata yok.';
+
+  @override
+  String get hatalariKopyala => 'Hepsini kopyala';
 }

@@ -1,3 +1,4 @@
+import 'package:mola/veri/calisma_saatleri.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/dil.dart';
 import 'package:mola/model/calisma_saatleri.dart';
@@ -138,5 +139,58 @@ void main() {
     ).yazi;
     expect(pazartesi, contains('الاثنين'));
     expect(pazartesi, isNot(contains('pazartesi')));
+  });
+
+  group('tatil günleri', () {
+    DateTime tr(int y, int a, int g, int s) => DateTime.utc(y, a, g, s - 3);
+    SaatDurumu? durum(String id, DateTime t) => calismaSaatleri[id]!.durum(t);
+
+    test('1 Ocak kapalı diyen yer o gün kapalı, ertesi gün açık', () {
+      final d = durum('topkapi-sarayi', tr(2027, 1, 1, 12))!;
+      expect(d.acik, Acik.kapali);
+      expect(d.gunSonra, 1);
+      expect(d.saat, 9 * 60);
+      expect(durum('topkapi-sarayi', tr(2027, 1, 2, 12))!.gidilir, isTrue);
+    });
+
+    test('yılbaşından önceki akşam açılış 2 Ocak diye yazar', () {
+      final d = durum('osm-n5081442512', tr(2026, 12, 31, 20))!;
+      expect(d.acik, Acik.kapali);
+      expect(d.gunSonra, 2);
+      expect(d.gunYaz, isTrue);
+    });
+
+    test('bayramın ilk günü kapalı; Topkapı Kurban Bayramı\'nda açık', () {
+      // 9 Mart 2027 salı, 16 Mayıs 2027 pazar.
+      expect(durum('osm-n5081442512', tr(2027, 3, 9, 12))!.acik, Acik.kapali);
+      expect(durum('osm-n5081442512', tr(2027, 5, 16, 12))!.acik, Acik.kapali);
+      expect(durum('topkapi-sarayi', tr(2027, 5, 16, 12))!.gidilir, isTrue);
+      expect(durum('osm-n5081442512', tr(2027, 3, 10, 12))!.gidilir, isTrue);
+    });
+
+    test('resmî tatillerde kapalı yer ulusal günde de kapalı', () {
+      expect(durum('osm-w685291099', tr(2027, 10, 29, 12))!.acik, Acik.kapali);
+      expect(durum('osm-w685291099', tr(2027, 3, 11, 12))!.acik, Acik.kapali);
+      expect(durum('osm-w685291099', tr(2027, 10, 28, 12))!.gidilir, isTrue);
+    });
+
+    test('tatil bilgisi olmayan yerin saati değişmez', () {
+      final s = CalismaSaatleri(
+        kis: herGun([Aralik.saat('09:00', '18:00')]),
+        kaynak: 'x',
+        dogrulandi: 'x',
+      );
+      expect(s.durum(tr(2027, 1, 1, 12))!.gidilir, isTrue);
+    });
+
+    test('notunda yılbaşı ya da 1 Ocak kapalı yazan her yer işaretli', () {
+      for (final MapEntry(:key, :value) in calismaSaatleri.entries) {
+        final n = value.not?.toLowerCase() ?? '';
+        if (n.contains('kapalı') &&
+            (n.contains('1 ocak') || n.contains('yılbaşı'))) {
+          expect(value.kapaliTatiller, contains(Tatil.yilbasi), reason: key);
+        }
+      }
+    });
   });
 }

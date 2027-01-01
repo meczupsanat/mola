@@ -3602,4 +3602,13 @@ class MetinlerAr extends Metinler {
   @override
   String get yolCizilemedi =>
       'تعذّر رسم الطريق. الخط المتقطع يبيّن الاتجاه فقط؛ أعد المحاولة بعد قليل.';
+
+  @override
+  String get hataKayitlari => 'سجل الأخطاء';
+
+  @override
+  String get hataYok => 'لا توجد أخطاء مسجلة.';
+
+  @override
+  String get hatalariKopyala => 'نسخ الكل';
 }

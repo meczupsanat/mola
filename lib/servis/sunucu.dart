@@ -843,6 +843,18 @@ class Sunucu {
     );
   }
 
+  /// Kişisel bilgi taşımayan hata kayıtları.
+  Future<void> hataYaz(List<Map<String, Object>> kayitlar) async {
+    if (!await hazirla()) throw const SunucuHatasi(0, '');
+    await _rpc('hata_yaz', {'p_kayitlar': kayitlar});
+  }
+
+  /// Yalnız yönetici görür.
+  Future<List<Map<String, dynamic>>> hataOzeti() async => [
+    for (final h in (await _rpc('hata_ozeti', const {}) as List? ?? const []))
+      Map<String, dynamic>.from(h as Map),
+  ];
+
   Future<void> korumaAyarla(bool acik) async {
     await _rpc('koruma_ayarla', {'p_acik': acik});
   }

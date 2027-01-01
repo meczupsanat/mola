@@ -3628,4 +3628,13 @@ class MetinlerEn extends Metinler {
   @override
   String get yolCizilemedi =>
       'The route could not be drawn. The dashed line only shows the direction; try again in a moment.';
+
+  @override
+  String get hataKayitlari => 'Error log';
+
+  @override
+  String get hataYok => 'No errors recorded.';
+
+  @override
+  String get hatalariKopyala => 'Copy all';
 }

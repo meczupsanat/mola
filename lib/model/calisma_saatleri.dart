@@ -41,6 +41,55 @@ Hafta herGun(List<Aralik> araliklar, {Set<int> kapaliGunler = const {}}) => {
     if (!kapaliGunler.contains(g)) g: araliklar,
 };
 
+/// Yerin kapalı olabildiği tatiller.
+enum Tatil {
+  yilbasi,
+
+  /// Ramazan Bayramı'nın birinci günü.
+  ramazanBayrami,
+
+  /// Kurban Bayramı'nın birinci günü.
+  kurbanBayrami,
+
+  /// Öteki resmî tatiller: ulusal günler ve bayramların kalan günleri.
+  resmi,
+}
+
+/// "1 Ocak ve dinî bayramların ilk günü kapalı" diyen yerler.
+const yilbasiVeBayramlar = {
+  Tatil.yilbasi,
+  Tatil.ramazanBayrami,
+  Tatil.kurbanBayrami,
+};
+
+/// Bayramların birinci günü (ay, gün) ve kaç gün sürdüğü; Diyanet takviminden
+/// (cnnturk.com, 1 Ocak 2027'de bakıldı). Listede olmayan yılda bayram günü
+/// tahmin edilmez; her aralık ayında sonraki yıl eklenir.
+const _ramazanBayramlari = {2027: (3, 9)};
+const _kurbanBayramlari = {2027: (5, 16)};
+
+/// Günü değişmeyen resmî tatiller, yılbaşı dışında (ay, gün).
+const _ulusalGunler = {(4, 23), (5, 1), (5, 19), (7, 15), (8, 30), (10, 29)};
+
+/// [t] (Türkiye saatiyle) bir tatile denk geliyorsa hangisi.
+Tatil? tatilGunu(DateTime t) {
+  if (t.month == 1 && t.day == 1) return Tatil.yilbasi;
+  final gun = DateTime.utc(t.year, t.month, t.day);
+  int? kacinci((int, int)? ilk) => ilk == null
+      ? null
+      : gun.difference(DateTime.utc(t.year, ilk.$1, ilk.$2)).inDays;
+  final ramazan = kacinci(_ramazanBayramlari[t.year]);
+  if (ramazan == 0) return Tatil.ramazanBayrami;
+  final kurban = kacinci(_kurbanBayramlari[t.year]);
+  if (kurban == 0) return Tatil.kurbanBayrami;
+  if (ramazan != null && ramazan > 0 && ramazan < 3 ||
+      kurban != null && kurban > 0 && kurban < 4 ||
+      _ulusalGunler.contains((t.month, t.day))) {
+    return Tatil.resmi;
+  }
+  return null;
+}
+
 /// Bir yerin resmî kaynaktan doğrulanmış çalışma saatleri.
 class CalismaSaatleri {
   const CalismaSaatleri({
@@ -49,6 +98,7 @@ class CalismaSaatleri {
     this.yazIlkAy = 4,
     this.yazSonAy = 9,
     this.yazBilinmiyor = false,
+    this.kapaliTatiller = const {},
     required this.kaynak,
     required this.dogrulandi,
     this.not,
@@ -67,6 +117,7 @@ class CalismaSaatleri {
        yazIlkAy = 4,
        yazSonAy = 9,
        yazBilinmiyor = false,
+       kapaliTatiller = const {},
        herZaman = true,
        tahmini = false;
 
@@ -81,6 +132,9 @@ class CalismaSaatleri {
   /// Kaynak yalnız kış saatlerini veriyor: yaz aylarında saat bilinmez
   /// sayılır, kış saati yaza taşınmaz.
   final bool yazBilinmiyor;
+
+  /// Kaynağın kapalı dediği tatiller; boşsa tatilde de haftalık saat geçer.
+  final Set<Tatil> kapaliTatiller;
 
   bool _yazMi(DateTime t) => t.month >= yazIlkAy && t.month <= yazSonAy;
 
@@ -107,6 +161,12 @@ class CalismaSaatleri {
     return _yazMi(t) ? y : kis;
   }
 
+  /// [t] gününün aralıkları; yerin kapalı olduğu tatilde boş.
+  List<Aralik> _gun(DateTime t) =>
+      kapaliTatiller.isNotEmpty && kapaliTatiller.contains(tatilGunu(t))
+      ? const []
+      : _hafta(t)[t.weekday] ?? const [];
+
   /// [simdi] cihazın saati; yerler Türkiye'de olduğu için Türkiye saatine
   /// (UTC+3) çevrilerek bakılır. Saat o mevsim için bilinmiyorsa boş.
   SaatDurumu? durum(DateTime simdi) {
@@ -116,30 +176,31 @@ class CalismaSaatleri {
     final dk = t.hour * 60 + t.minute;
     // Dün gece yarısını aşan aralık hâlâ sürüyor olabilir.
     final dun = t.subtract(const Duration(days: 1));
-    for (final a in _hafta(dun)[dun.weekday] ?? const <Aralik>[]) {
+    for (final a in _gun(dun)) {
       if (a.kapanis > 24 * 60 && dk < a.kapanis - 24 * 60) {
         return _acikken(a, dk + 24 * 60);
       }
     }
-    final bugun = _hafta(t)[t.weekday] ?? const <Aralik>[];
+    final bugun = _gun(t);
     for (final a in bugun) {
       if (dk >= a.acilis && dk < a.kapanis) return _acikken(a, dk);
     }
-    // Kapalı: bir sonraki açılışı bul (en çok bir hafta ileri).
+    // Kapalı: bir sonraki açılışı bul (en çok iki hafta ileri).
     for (final a in bugun) {
       if (a.acilis > dk) {
         return SaatDurumu(Acik.kapali, saat: a.acilis);
       }
     }
-    for (var i = 1; i <= 7; i++) {
+    // Haftada bir gün açık yer tatile denk gelirse sıradaki haftaya bakılır.
+    for (var i = 1; i <= 14; i++) {
       final g = t.add(Duration(days: i));
       // Yaz saati bilinmiyorsa yaz ayına düşen günün açılışı da bilinmez;
       // kış saati yazılmaz.
       if (yazBilinmiyor && yaz == null && _yazMi(g)) {
         return const SaatDurumu(Acik.kapali);
       }
-      final ilk = _hafta(g)[g.weekday];
-      if (ilk != null && ilk.isNotEmpty) {
+      final ilk = _gun(g);
+      if (ilk.isNotEmpty) {
         return SaatDurumu(
           Acik.kapali,
           saat: ilk.first.acilis,
