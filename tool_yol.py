@@ -25,3 +25,13 @@ for prof in ('cycling','walking'):
     s('Yenikapi-Mersin',prof,[Y,M])
     s('Yenikapi-Kadikoy',prof,[Y,K]); s('Yenikapi-Kadikoy-BU',prof,[Y,B,U,K],waypoints='0;3')
     s('U-Ankara',prof,[U,(32.86,39.92)]); s('U-Izmit',prof,[U,(29.94,40.765)]); s('U-Bolu',prof,[U,(31.6,40.735)])
+import gzip
+for dil in ('','tr','ar'):
+    for z,x,y in ((4,9,5),(4,9,6),(3,4,3)):
+        u=f'https://api.mapbox.com/v4/mapbox.mapbox-streets-v8/{z}/{x}/{y}.mvt?access_token={T}'+(f'&language={dil}' if dil else '')
+        try:
+            b=urllib.request.urlopen(u,timeout=30).read()
+            if b[:2]==b'\x1f\x8b': b=gzip.decompress(b)
+            t=b.decode('utf8','ignore')
+            print('YOL karo',dil or '-',z,x,y,{k:(k in t) for k in ('Ukraine','Ukrayna','Cyprus','Kıbrıs','Bucharest','Bükreş','Romanya','أوكرانيا')})
+        except urllib.error.HTTPError as e: print('YOL karo',dil,e.code,e.read()[:120])
