@@ -7,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tool_yol.py
-        env: { T: "${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}" }
+        env: { K: "${{ secrets.ORS_KEY }}", ORS: "https://api.heigit.org/openrouteservice/v2/directions" }

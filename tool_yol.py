@@ -1,37 +1,21 @@
-import os,json,urllib.request,urllib.parse,urllib.error
-T=os.environ['T']
+import os,json,urllib.request,urllib.error,time
+from concurrent.futures import ThreadPoolExecutor
+K=os.environ['K']; O=os.environ['ORS']
 Y=(28.950,41.0045); R=(37.8380,37.2720); M=(34.6270,36.7950)
-B=(29.0076,41.0409); U=(29.0155,41.0279); K=(29.0250,40.9910)
-def s(ad,prof,pts,**q):
-    c=';'.join(f'{x},{y}' for x,y in pts)
-    p={'geometries':'geojson','overview':'full','steps':'true','language':'tr','access_token':T,**q}
-    u=f'https://api.mapbox.com/directions/v5/mapbox/{prof}/{c}?'+urllib.parse.urlencode(p)
+B=(29.0076,41.0409); U=(29.0155,41.0279); KD=(29.0250,40.9910)
+def s(a):
+    ad,prof,pts,ek=a; t=time.time()
     try:
-        d=json.loads(urllib.request.urlopen(u,timeout=60).read())
-    except urllib.error.HTTPError as e:
-        print('YOL',ad,prof,e.code,e.read()[:200]); return
-    except Exception as e: print('YOL',ad,prof,type(e).__name__); return
-    if not d.get('routes'): print('YOL',ad,prof,d.get('code'),d.get('message')); return
-    for r in d['routes']:
-        st=[x for l in r['legs'] for x in l['steps']]
-        f=[(x.get('name'),round(x['distance'])) for x in st if x['mode']=='ferry']
-        print('YOL',ad,prof,round(r['distance']/1000,1),'km',round(r['duration']/3600,1),'sa bacak',len(r['legs']),'vapur',f,'nokta',len(r['geometry']['coordinates']),'not',[n.get('subtype') for n in r.get('notifications',[])][:3])
-for prof in ('cycling','walking'):
-    s('Yenikapi-Rumkale',prof,[Y,R])
-    s('ayni-vapursuz',prof,[Y,R],exclude='ferry')
-    s('B-U',prof,[B,U])
-    s('sessiz',prof,[Y,B,U,R],waypoints='0;3')
-    s('U-Rumkale',prof,[U,R]); s('U-Rumkale-vapursuz',prof,[U,R],exclude='ferry')
-    s('Yenikapi-Mersin',prof,[Y,M])
-    s('Yenikapi-Kadikoy',prof,[Y,K]); s('Yenikapi-Kadikoy-BU',prof,[Y,B,U,K],waypoints='0;3')
-    s('U-Ankara',prof,[U,(32.86,39.92)]); s('U-Izmit',prof,[U,(29.94,40.765)]); s('U-Bolu',prof,[U,(31.6,40.735)])
-import gzip
-for dil in ('','tr','ar'):
-    for z,x,y in ((4,9,5),(4,9,6),(3,4,3)):
-        u=f'https://api.mapbox.com/v4/mapbox.mapbox-streets-v8/{z}/{x}/{y}.mvt?access_token={T}'+(f'&language={dil}' if dil else '')
-        try:
-            b=urllib.request.urlopen(u,timeout=30).read()
-            if b[:2]==b'\x1f\x8b': b=gzip.decompress(b)
-            t=b.decode('utf8','ignore')
-            print('YOL karo',dil or '-',z,x,y,{k:(k in t) for k in ('Ukraine','Ukrayna','Cyprus','Kıbrıs','Bucharest','Bükreş','Romanya','أوكرانيا')})
-        except urllib.error.HTTPError as e: print('YOL karo',dil,e.code,e.read()[:120])
+        r=urllib.request.Request(f'{O}/{prof}/geojson',data=json.dumps({'coordinates':pts,'instructions':True,'language':'tr','elevation':True,'extra_info':['waytype'],**ek}).encode(),headers={'Authorization':K,'Content-Type':'application/json'})
+        b=urllib.request.urlopen(r,timeout=60).read(); d=json.loads(b)
+    except urllib.error.HTTPError as e: return f'YOL {ad} {prof} {e.code} {e.read()[:260]}'
+    except Exception as e: return f'YOL {ad} {prof} {type(e).__name__}'
+    f=d['features'][0]; p=f['properties']; w=p['extras']['waytypes']['summary'] if 'waytypes' in p.get('extras',{}) else p['extras'].get('waytype',{}).get('summary')
+    v=[round(x['distance']/1000,1) for x in w if x['value']==9]
+    v2=[x['name'] for g in p['segments'] for x in g['steps'] if 'ap' in x['name'] and ('skel' in x['name'] or 'Vapur' in x['name'] or 'eribot' in x['name'])][:6]
+    return f"YOL {ad} {prof} {p['summary']['distance']/1000:.1f} km {p['summary']['duration']/3600:.1f} sa vapur_km {v} {v2} nokta {len(f['geometry']['coordinates'])} {len(b)//1024}KB {time.time()-t:.1f}sn"
+L=[]
+for p in ('cycling-regular','foot-walking'):
+    L+=[('Y-R',p,[Y,R],{}),('Y-B-U-R',p,[Y,B,U,R],{}),('U-R',p,[U,R],{}),('Y-Kadikoy',p,[Y,KD],{}),('Y-BU-Kadikoy',p,[Y,B,U,KD],{}),('U-Izmit',p,[U,(29.94,40.765)],{}),('U-Izmit-vapursuz',p,[U,(29.94,40.765)],{'options':{'avoid_features':['ferries']}}),('U-R-vapursuz',p,[U,R],{'options':{'avoid_features':['ferries']}})]
+with ThreadPoolExecutor(4) as x:
+    for r in x.map(s,L): print(r)
