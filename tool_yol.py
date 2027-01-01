@@ -1,21 +1,32 @@
-import os,json,urllib.request,urllib.error,time
+import json,os,subprocess,threading,time,urllib.request,urllib.error
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from concurrent.futures import ThreadPoolExecutor
-K=os.environ['K']; O=os.environ['ORS']
-Y=(28.950,41.0045); R=(37.8380,37.2720); M=(34.6270,36.7950)
-B=(29.0076,41.0409); U=(29.0155,41.0279); KD=(29.0250,40.9910)
+class H(BaseHTTPRequestHandler):
+    def do_POST(s):
+        s.send_response(200); s.end_headers(); s.wfile.write(b'1')
+    def log_message(*a): pass
+sv=ThreadingHTTPServer(('127.0.0.1',9001),H); threading.Thread(target=sv.serve_forever,daemon=True).start()
+p=subprocess.Popen(['deno','run','--allow-net','--allow-env','index.ts'],env={**os.environ,'SUPABASE_URL':'http://127.0.0.1:9001','SUPABASE_ANON_KEY':'x'},stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
+time.sleep(4)
+Y=[28.950,41.0045]; R=[37.8380,37.2720]; M=[34.6270,36.7950]; B=[29.0076,41.0409]; U=[29.0155,41.0279]; K=[29.0250,40.9910]; AY=[28.98,41.0086]
 def s(a):
     ad,prof,pts,ek=a; t=time.time()
     try:
-        r=urllib.request.Request(f'{O}/{prof}/geojson',data=json.dumps({'coordinates':pts,'instructions':True,'language':'tr','elevation':True,'extra_info':['waytype'],**ek}).encode(),headers={'Authorization':K,'Content-Type':'application/json'})
+        r=urllib.request.Request('http://127.0.0.1:8000/',data=json.dumps({'profil':prof,'coordinates':pts,'language':'tr',**ek}).encode(),headers={'Authorization':'x','Content-Type':'application/json'})
         b=urllib.request.urlopen(r,timeout=60).read(); d=json.loads(b)
-    except urllib.error.HTTPError as e: return f'YOL {ad} {prof} {e.code} {e.read()[:260]}'
+    except urllib.error.HTTPError as e: return f'YOL {ad} {prof} {e.code} {e.read()[:200]}'
     except Exception as e: return f'YOL {ad} {prof} {type(e).__name__}'
-    f=d['features'][0]; p=f['properties']; w=p['extras']['waytypes']['summary'] if 'waytypes' in p.get('extras',{}) else p['extras'].get('waytype',{}).get('summary')
-    v=[round(x['distance']/1000,1) for x in w if x['value']==9]
-    v2=[x['name'] for g in p['segments'] for x in g['steps'] if 'ap' in x['name'] and ('skel' in x['name'] or 'Vapur' in x['name'] or 'eribot' in x['name'])][:6]
-    return f"YOL {ad} {prof} {p['summary']['distance']/1000:.1f} km {p['summary']['duration']/3600:.1f} sa vapur_km {v} {v2} nokta {len(f['geometry']['coordinates'])} {len(b)//1024}KB {time.time()-t:.1f}sn"
+    o=[]
+    for f in d['features']:
+        q=f['properties']; c=f['geometry']['coordinates']
+        v=sum(x['distance'] for x in q['extras']['waytype']['summary'] if x['value']==9) if 'waytype' in q['extras'] else sum(x['distance'] for x in q['extras'].get('waytypes',{}).get('summary',[]) if x['value']==9)
+        st=[x for g in q['segments'] for x in g['steps']]
+        o.append((round(q['summary']['distance']/1000,1),round(q['summary']['duration']/3600,1),'vapur',round(v/1000,1),'adim',len(st),'nokta',len(c)))
+    return f'YOL {ad} {prof} {o} ek={list(d["features"][0]["properties"]["extras"])} {len(b)//1024}KB {time.time()-t:.1f}sn'
 L=[]
-for p in ('cycling-regular','foot-walking'):
-    L+=[('Y-R',p,[Y,R],{}),('Y-B-U-R',p,[Y,B,U,R],{}),('U-R',p,[U,R],{}),('Y-Kadikoy',p,[Y,KD],{}),('Y-BU-Kadikoy',p,[Y,B,U,KD],{}),('U-Izmit',p,[U,(29.94,40.765)],{}),('U-Izmit-vapursuz',p,[U,(29.94,40.765)],{'options':{'avoid_features':['ferries']}}),('U-R-vapursuz',p,[U,R],{'options':{'avoid_features':['ferries']}})]
+for prof in ('cycling-regular','foot-walking'):
+    L+=[('Y-R',prof,[Y,R],{}),('Y-B kara',prof,[Y,B],{'vapursuz':True}),('B-U',prof,[B,U],{}),('U-R kara',prof,[U,R],{'vapursuz':True}),('U-M kara',prof,[U,M],{'vapursuz':True}),('Y-Ayasofya',prof,[Y,AY],{}),('Y-Kadikoy',prof,[Y,K],{})]
+L+=[('disari','foot-walking',[Y,[10,50]],{}),('profil','driving-car',[Y,AY],{}),('sandalye uzak','wheelchair',[Y,R],{})]
 with ThreadPoolExecutor(4) as x:
-    for r in x.map(s,L): print(r)
+    for r in x.map(s,L): print(r,flush=True)
+p.kill()

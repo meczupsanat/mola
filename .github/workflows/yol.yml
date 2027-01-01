@@ -6,5 +6,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tool_yol.py
-        env: { K: "${{ secrets.ORS_KEY }}", ORS: "https://api.heigit.org/openrouteservice/v2/directions" }
+      - uses: denoland/setup-deno@v2
+      - run: deno check index.ts && python3 tool_yol.py
+        env: { ORS_KEY: "${{ secrets.ORS_KEY }}" }
