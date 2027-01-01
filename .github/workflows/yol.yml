@@ -1,0 +1,10 @@
+name: yol denemesi
+on: { push: { branches: [yol-denemesi] } }
+permissions: { contents: read }
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tool_yol.py
+        env: { T: "${{ secrets.MAPBOX_TOKEN }}" }
