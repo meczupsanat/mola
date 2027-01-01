@@ -210,7 +210,14 @@ class _CipSirasi extends StatelessWidget {
 
 /// Rotam'da durak varken görünen, dokununca Rotam'ı açan düğme.
 /// Ekran okuyucunun bir pin için söylediği cümle.
-String pinEtiketi(YakinMekan y, {int digerSayisi = 0, bool ugrandi = false}) {
+String pinEtiketi(
+  YakinMekan y, {
+  int digerSayisi = 0,
+  bool ugrandi = false,
+  String? grup,
+}) {
+  // İlçe ve semt pini, pindeki yerin değil grubun adıyla okunur.
+  if (grup != null) return grup;
   final m = y.mekan;
   final parca = <String>[m.ad, turYazisi(m)];
   if (y.metre >= 0) {
@@ -287,4 +294,32 @@ class HavaSeridi extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Düz haritada grup pininin altındaki ad ve yer sayısı; 3B haritada aynı
+/// yazıyı Mapbox çizer.
+class GrupAdi extends StatelessWidget {
+  const GrupAdi(this.ad, {super.key});
+
+  final String ad;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    ad,
+    textAlign: TextAlign.center,
+    maxLines: 3,
+    overflow: TextOverflow.ellipsis,
+    textScaler: TextScaler.noScaling,
+    style: const TextStyle(
+      color: Color(0xFFF3F5FA),
+      fontSize: 12,
+      height: 1.15,
+      fontWeight: FontWeight.w600,
+      shadows: [
+        Shadow(color: Color(0xFF03192A), blurRadius: 3),
+        Shadow(color: Color(0xFF03192A), blurRadius: 3),
+        Shadow(color: Color(0xFF03192A), blurRadius: 6),
+      ],
+    ),
+  );
 }

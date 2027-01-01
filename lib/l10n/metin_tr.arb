@@ -617,6 +617,15 @@
     }
   },
   "hikayesiniDinliyorsun": "Hikâyesini dinliyorsun",
+  "yolKaynagi": "Yol: openrouteservice.org, HeiGIT · © OpenStreetMap katkıcıları",
+  "m0Cevresi": "{p0} çevresi",
+  "@m0Cevresi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
   "m01Yer": "{p0} · {p1} yer",
   "@m01Yer": {
     "placeholders": {

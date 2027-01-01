@@ -979,6 +979,18 @@ abstract class Metinler {
   /// **'Hikâyesini dinliyorsun'**
   String get hikayesiniDinliyorsun;
 
+  /// No description provided for @yolKaynagi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol: openrouteservice.org, HeiGIT · © OpenStreetMap katkıcıları'**
+  String get yolKaynagi;
+
+  /// No description provided for @m0Cevresi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} çevresi'**
+  String m0Cevresi(Object p0);
+
   /// No description provided for @m01Yer.
   ///
   /// In tr, this message translates to:

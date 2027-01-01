@@ -73,6 +73,10 @@ class PinFotolari extends ChangeNotifier {
     _silinecek.clear();
   }
 
+  /// Testlerde ağ yerine hazır resim koyar.
+  @visibleForTesting
+  void koy(String id, ui.Image resim) => _resimler[id] = resim;
+
   /// Kullanılan resim [yenile] doğruysa sıranın sonuna geçer; en uzun süre
   /// kullanılmayan bırakılır.
   ui.Image? resim(String id, {bool yenile = true}) {

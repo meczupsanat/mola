@@ -146,6 +146,8 @@
   "yolunBirKismindaAydinlatmaBilinmiyorAydinlik": "الإضاءة غير معروفة في جزء من الطريق؛ الجزء المضاء {p0}٪",
   "uzunZamandirUgramadin01Otende": "لم تزره منذ مدة طويلة. {p0} على بعد {p1} منك.",
   "hikayesiniDinliyorsun": "تستمع إلى حكايته",
+  "yolKaynagi": "الطريق: openrouteservice.org من HeiGIT · © مساهمو OpenStreetMap",
+  "m0Cevresi": "محيط {p0}",
   "m01Yer": "{p0} · {p1} أماكن",
   "basamaksizDuzgunZeminliBirYol": "طريق بلا درجات وأرضيته مستوية",
   "basamaklarVar": "توجد درجات",

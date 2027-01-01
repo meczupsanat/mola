@@ -721,6 +721,39 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
     - ○ Rota ekranında yolun kaynağı (OpenRouteService / HeiGIT) yazmalı.
     - Yol servisinin günlük hakkı 2.000 istek (yanıt başlığından okundu).
 
+29. **Haritada sıra: il, ilçe, semt, sokak (2 Ocak 2027, gece).** Müslüm: "Dostum bu çok
+    sert bir geçiş ... Bu düzende tüm ilçeler belli değil", ardından "İl - ilçe - semt -
+    sokak vs gibi mantıklı bir süsleme oturtalım", "Hesapsız iş yapma" ve "her zaman göz
+    önünde fotoğraflı pinler olsun görseli olmayanlar yaklaştıkça açılan kısımda kalsın".
+    - **Neden sertti:** 25 ve 26. maddedeki dokunuş düzeltmesi kalabalık grupta doğrudan
+      sokağa iniyordu (Mersin'de 7,5'ten 15,8'e). Daha eski düzen de Mersin'de 118 yeri
+      hiç açmıyordu. Ayrıca birleşen pin yalnız bir ilçenin adını yazıyor, sığmayan ad
+      gizleniyordu: "Erdemli · 58 yer"in 36'sı Silifke'deydi.
+    - **Düzen:** `lib/servis/kademe.dart` (`Kademeler`). Kademe yalnız yakınlığa bağlıdır;
+      dokununca ve parmakla aynı pinler çıkar. Her ilçe, yerleri ekrana sığınca
+      semtlerine; her semt aynı kuralla yerlerine ayrılır. 15'ten yakında yerler tek
+      tektir. Açılış görünümü her şehirde ilçe kademesidir, 1,25 ölçek daha uzakta bütün
+      il tek pindir. `kume_odagi.dart`, `semtleKumele` ve `kumeEsigi` kalktı.
+    - **Adlar:** Açılışta 61 ilçenin (İstanbul 39, Gaziantep 9, Mersin 13) hepsi kendi
+      pininde ve adıyladır. Üst üste binen pin en yakın boşluğa kayar, ince altın çizgi
+      (`CizgiDeseni.bag`) asıl yerini gösterir. İlçenin sayısı pinin köşesinde tam yazar.
+      Ekranda iç içe geçen semtler önemli olanın adıyla durur: "Karagöz çevresi".
+      Uzaktaki büyük semt (9 yer ve üstü, 80 pikselden uzak) komşusuna katılmaz. Semti
+      boş yerleri toplayan pin ilçesinin adını yazar. Adı olan pin yandakinin üstünde
+      çizilir, ad örtülmez.
+    - **Öncelik:** sevilenler, gidilecekler, fotoğraf, MOLA puanı, tarihî yer. Fotoğrafsız
+      yer uzaktayken 80 piksel yakınındaki fotoğraflı pine sayılır, yaklaşınca çıkar;
+      yakınında pin yoksa kendi görünür. Hiçbir yer eksilmez, çitte hep pin vardır.
+    - **Dokunuş:** bir kademe, en çok 4 ölçek iner; animasyon uzaklığa göre 0,7-1,3
+      saniyedir. Grup tek kalacaksa bir sonraki kademeye kadar yaklaşır. Geri tuşu bir
+      kademe yukarı çıkar. 360x780'de her yere en çok 7, Gaziantep Kalesi'ne 5 dokunuş.
+    - **Hız:** haritaya verilen pin aynı ya da daha az (İstanbul 13 ölçekte 78 yerine 56).
+      Gruplama en ağır yerde bilgisayarda 5 ms, sonucu saklanır.
+    - **Veri:** ilçesi boş 16 yer yazıldı (Kadıköy 9, Bahçelievler 7).
+    - **Testler:** `test/servis/kademe_test.dart` üç şehir ve üç ekranda bütün yerleri tek
+      tek dener; `test/ekran/kademe_ekrani_test.dart` üç dilde dokunur ve geri çıkar.
+    - **Yol kaynağı:** rota ayrıntılarında openrouteservice.org (HeiGIT) yazıyor.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

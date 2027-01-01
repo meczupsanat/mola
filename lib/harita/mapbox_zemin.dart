@@ -129,7 +129,7 @@ class MapboxKamera {
   static double egim(double uygulamaYakinlik) =>
       uygulamaYakinlik >= 15 ? 50 : (uygulamaYakinlik >= 13 ? 30 : 0);
 
-  Future<void> tasi(LatLng nokta, double yakinlik) async {
+  Future<void> tasi(LatLng nokta, double yakinlik, {int sure = 600}) async {
     final h = _harita;
     if (h == null) return;
     await h.easeTo(
@@ -140,7 +140,7 @@ class MapboxKamera {
         // Rota önizlemesinden kalan boşluk sıfırlanır; harita ortalanır.
         padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
       ),
-      _sure(600),
+      _sure(sure),
     );
   }
 
@@ -196,13 +196,12 @@ class MapboxKamera {
   }
 
   /// Noktaları [ekran]ın [bosluk] dışında kalan parçasına sığdırır; yeni
-  /// yakınlığı döner. [egik] ise harita yaklaşınca alışılan 3B eğimini alır.
+  /// yakınlığı döner.
   Future<double?> sigdir(
     List<LatLng> noktalar,
     Size ekran,
     EdgeInsets bosluk, {
     double enFazla = 17,
-    bool egik = false,
   }) async {
     final h = _harita;
     final k = sigdirmaKamerasi(noktalar, ekran, bosluk, enFazla: enFazla);
@@ -212,7 +211,7 @@ class MapboxKamera {
         center: _nokta(k.merkez),
         zoom: mapboxYakinligi(k.yakinlik),
         bearing: 0,
-        pitch: egik ? egim(k.yakinlik) : 0,
+        pitch: 0,
         // Yol tarifinden kalmış kamera boşluğu hesaba karışmasın.
         padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
       ),
@@ -718,6 +717,24 @@ class _MapboxZeminState extends State<MapboxZemin> {
       altin,
     ];
     await katman({
+      'id': 'mola-bag',
+      'type': 'line',
+      'source': _cizgiKaynagi,
+      'slot': 'middle',
+      'filter': [
+        '==',
+        ['get', 'desen'],
+        'bag',
+      ],
+      'layout': {'line-cap': 'round'},
+      'paint': {
+        'line-color': altin,
+        'line-opacity': 0.75,
+        'line-width': 1.5,
+        'line-emissive-strength': 1,
+      },
+    });
+    await katman({
       'id': 'mola-rota-duz',
       'type': 'line',
       'source': _cizgiKaynagi,
@@ -821,11 +838,13 @@ class _MapboxZeminState extends State<MapboxZemin> {
         'text-anchor': 'top',
         'text-offset': [0, 0.35],
         'text-size': 12,
+        'text-max-width': 13,
         'text-font': _molaStili
             ? ['Noto Sans Regular']
             : ['DIN Pro Medium', 'Arial Unicode MS Regular'],
-        'text-optional': true,
-        'text-allow-overlap': false,
+        // Grup adı hiç gizlenmez; adların üst üste binmemesini [Kademeler]
+        // sağlar. Haritanın kendi yazıları altlarında kalınca gizlenir.
+        'text-allow-overlap': true,
         'symbol-sort-key': ['get', 'sira'],
         'symbol-z-order': 'source',
       },

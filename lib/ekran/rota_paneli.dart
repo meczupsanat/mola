@@ -393,6 +393,18 @@ class _RotaKartiState extends State<_RotaKarti> {
                             for (final (anahtar, ikon, metin, renk)
                                 in ayrintilar)
                               _satir(ikon, metin, renk, anahtar: anahtar),
+                            if (w.yol != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Text(
+                                  ceviri.yolKaynagi,
+                                  key: const ValueKey('rota-kaynak'),
+                                  style: TextStyle(
+                                    color: MolaRenk.metinIkincil,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ),
                           ],
                         ),
                       )

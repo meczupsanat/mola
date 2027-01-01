@@ -146,6 +146,8 @@
   "yolunBirKismindaAydinlatmaBilinmiyorAydinlik": "Lighting is unknown on part of the way; {p0}% is lit",
   "uzunZamandirUgramadin01Otende": "You haven't been by in a long time. {p0} is {p1} away.",
   "hikayesiniDinliyorsun": "Listening to its story",
+  "yolKaynagi": "Route: openrouteservice.org by HeiGIT · © OpenStreetMap contributors",
+  "m0Cevresi": "{p0} area",
   "m01Yer": "{p0} · {p1} places",
   "basamaksizDuzgunZeminliBirYol": "A step-free path with an even surface",
   "basamaklarVar": "there are steps",

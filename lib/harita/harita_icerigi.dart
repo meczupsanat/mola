@@ -51,14 +51,19 @@ class HaritaIcerigi {
     final pinler = hazirlar ?? this.pinler;
     // Çizim sırası: kuzeydeki pin önce, güneydeki üstte; böylece bir pinin
     // üstündeki sayı rozeti yandaki pinin altında kalmaz. Hizmet noktaları
-    // (şarj, durak) yer pinlerinin altında, seçili pin en üstte.
+    // (şarj, durak) yer pinlerinin altında, adı yazan grup pinleri üstünde
+    // (yandaki pin adı örtmesin), seçili pin en üstte.
+    int kat(HaritaPini p) => p.id.startsWith('hizmet:')
+        ? 0
+        : p.etiket == null
+        ? 1
+        : 2;
     final dizili =
         [
           for (final p in pinler)
             if (!p.secili) p,
         ]..sort((a, b) {
-          final ah = a.id.startsWith('hizmet:') ? 0 : 1;
-          final bh = b.id.startsWith('hizmet:') ? 0 : 1;
+          final ah = kat(a), bh = kat(b);
           if (ah != bh) return ah - bh;
           return b.konum.latitude.compareTo(a.konum.latitude);
         });
@@ -222,7 +227,8 @@ class HaritaIsareti {
   final String gorsel;
 }
 
-enum CizgiDeseni { duz, kesik, noktali }
+/// [bag] yana kayan grup pinini asıl yerine bağlayan ince çizgidir.
+enum CizgiDeseni { duz, kesik, noktali, bag }
 
 class HaritaCizgisi {
   const HaritaCizgisi({

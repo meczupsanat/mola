@@ -589,6 +589,15 @@ class MetinlerEn extends Metinler {
   String get hikayesiniDinliyorsun => 'Listening to its story';
 
   @override
+  String get yolKaynagi =>
+      'Route: openrouteservice.org by HeiGIT · © OpenStreetMap contributors';
+
+  @override
+  String m0Cevresi(Object p0) {
+    return '$p0 area';
+  }
+
+  @override
   String m01Yer(Object p0, Object p1) {
     return '$p0 · $p1 places';
   }

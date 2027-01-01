@@ -16,6 +16,7 @@ class PinGorunumu {
     required this.simge,
     this.secili = false,
     this.adet = 1,
+    this.tamSayi = false,
     this.foto,
     this.fotoId,
   }) : tur = PinTuru.mekan,
@@ -30,6 +31,7 @@ class PinGorunumu {
       renk = GeceRenk.zumrut,
       secili = false,
       adet = 1,
+      tamSayi = false,
       foto = null,
       fotoId = null;
 
@@ -41,6 +43,7 @@ class PinGorunumu {
       renk = GeceRenk.bakir,
       secili = false,
       adet = 1,
+      tamSayi = false,
       foto = null,
       fotoId = null;
 
@@ -51,6 +54,7 @@ class PinGorunumu {
       balonMetin = null,
       secili = false,
       adet = 1,
+      tamSayi = false,
       foto = null,
       fotoId = null;
 
@@ -66,6 +70,7 @@ class PinGorunumu {
        simge = null,
        secili = acik,
        adet = 1,
+       tamSayi = false,
        foto = null,
        fotoId = null;
 
@@ -79,6 +84,7 @@ class PinGorunumu {
        renk = GeceRenk.altin,
        simge = null,
        adet = 1,
+       tamSayi = false,
        foto = null,
        fotoId = null;
 
@@ -93,6 +99,12 @@ class PinGorunumu {
   final IconData? simge;
   final bool secili;
   final int adet;
+
+  /// İlçe pininde sayı tam yazar ("36"). Öteki pinlerde 9'dan çoğu "9+"dır:
+  /// yaklaştıkça değişen her sayı için resim baştan çizilmesin.
+  final bool tamSayi;
+
+  String get _adetYazisi => adet > 9 && !tamSayi ? '9+' : '$adet';
 
   /// Yerin küçük fotoğrafı; varsa simgenin yerine çizilir.
   final ui.Image? foto;
@@ -114,7 +126,7 @@ class PinGorunumu {
     renk.toARGB32().toRadixString(16),
     simge?.codePoint ?? 0,
     if (secili) 's',
-    if (adet > 1) (adet > 9 ? '9+' : '$adet'),
+    if (adet > 1) _adetYazisi,
     if (_fotoluMu) 'f:$fotoId',
     if (tur == PinTuru.balon || tur == PinTuru.sure)
       '${Object.hash(balonBaslik, balonMetin)}',
@@ -422,7 +434,7 @@ class PinGorunumu {
       }
     }
     if (adet > 1) {
-      final yazi = adet > 9 ? '9+' : '$adet';
+      final yazi = _adetYazisi;
       final ressam = TextPainter(
         text: TextSpan(
           text: yazi,
