@@ -3005,7 +3005,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get birAdresAradigindaYazdiginKelimelerHarita =>
-      'When you search for an address, the words you type and a location rounded to about a kilometre go to the map service (Mapbox). For walking directions, the two ends of the route go to OpenRouteService; for cycling and scooter directions, and as a fallback for walking, they go to Mapbox. Points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone\'s maps app.';
+      'When you search for an address, the words you type and a location rounded to about a kilometre go to the map service (Mapbox). For walking, cycling and scooter directions, the two ends of the route go to OpenRouteService, or to Mapbox if it does not answer. Points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone\'s maps app.';
 
   @override
   String get havaDurumu => 'Weather';
@@ -3612,4 +3612,20 @@ class MetinlerEn extends Metinler {
   @override
   String get burayaGidinceDegerlendirebilirsin =>
       'You can rate this place once you visit. You have 7 days after your visit.';
+
+  @override
+  String get besiktasIskelesi => 'Beşiktaş Pier';
+
+  @override
+  String get uskudarIskelesi => 'Üsküdar Pier';
+
+  @override
+  String get enAzVapur => 'Least ferry';
+
+  @override
+  String get yokusluYol => 'Hilly';
+
+  @override
+  String get yolCizilemedi =>
+      'The route could not be drawn. The dashed line only shows the direction; try again in a moment.';
 }

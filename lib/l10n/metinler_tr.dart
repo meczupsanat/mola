@@ -2996,7 +2996,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get birAdresAradigindaYazdiginKelimelerHarita =>
-      'Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e; bisiklet ve scooter tarifinde, yürüyüşte de yedek olarak, Mapbox\'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.';
+      'Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş, bisiklet ve scooter tarifinde rotanın iki ucu OpenRouteService\'e, oradan yanıt gelmezse Mapbox\'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.';
 
   @override
   String get havaDurumu => 'Hava durumu';
@@ -3601,4 +3601,20 @@ class MetinlerTr extends Metinler {
   @override
   String get burayaGidinceDegerlendirebilirsin =>
       'Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.';
+
+  @override
+  String get besiktasIskelesi => 'Beşiktaş İskelesi';
+
+  @override
+  String get uskudarIskelesi => 'Üsküdar İskelesi';
+
+  @override
+  String get enAzVapur => 'En az vapur';
+
+  @override
+  String get yokusluYol => 'Yokuşlu';
+
+  @override
+  String get yolCizilemedi =>
+      'Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene.';
 }

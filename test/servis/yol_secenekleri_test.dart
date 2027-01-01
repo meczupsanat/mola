@@ -91,4 +91,34 @@ void main() {
       }
     }
   });
+
+  test('haritada çizgiye dokununca o yol seçilir', () {
+    Yol yol(double kuzey) => Yol(
+      noktalar: [_n(0, 0), _n(200, kuzey), _n(800, kuzey), _n(1000, 0)],
+      metre: 1000,
+      saniye: 700,
+    );
+    final yollar = [yol(0), yol(300)];
+    int? dokun(LatLng k, {int secili = 0}) =>
+        dokunulanYol(yollar, k, secili: secili, esik: 40);
+    expect(dokun(_n(500, 280)), 1);
+    expect(dokun(_n(500, 10)), isNull); // seçili yolun kendisi
+    expect(dokun(_n(500, 10), secili: 1), 0);
+    expect(dokun(_n(500, 150)), isNull); // ikisine de uzak
+    expect(dokun(_n(1, 1), secili: 1), isNull); // ortak başlangıç
+    expect(dokunulanYol([yol(0)], _n(0, 0), secili: 0, esik: 40), isNull);
+  });
+
+  test('vapurla çok daha az giden yol öyle adlandırılır', () {
+    Yol yol(double metre, double vapur) => Yol(
+      noktalar: [_n(0, 0), _n(metre, 0)],
+      metre: metre,
+      saniye: metre,
+      vapurlar: [VapurParcasi(ad: '', bas: 0, son: 1, metre: vapur)],
+    );
+    expect(
+      yolOzellikleri([yol(60000, 1600), yol(50000, 26000)], [null, null]),
+      [YolOzelligi.enAzVapur, YolOzelligi.enKisa],
+    );
+  });
 }

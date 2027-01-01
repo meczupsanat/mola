@@ -141,4 +141,11 @@ void main() {
     expect(dakikaYazisi(60), '1 sa');
     expect(dakikaYazisi(352), '5 sa 52 dk');
   });
+
+  test('binlerce metre tırmanışa hafif denmez', () {
+    const az = YokusOzeti(tirmanis: 40, dikYokusMetre: 0, enDikEgim: 4);
+    const cok = YokusOzeti(tirmanis: 5303, dikYokusMetre: 0, enDikEgim: 5);
+    expect(az.yazi, startsWith('Hafif yokuş'));
+    expect(cok.yazi, startsWith('Yokuşlu'));
+  });
 }

@@ -22,7 +22,7 @@ hesabıyla bir proje açtı.
 | `SUPABASE_PROJECT_ID` | Gizli değil; iş akışlarında `rsdgnraigiamxnkqpeqc` olarak yazılı (Mola projesi, Avrupa). Secret eklenirse o kullanılır. |
 | `SUPABASE_DB_PASSWORD` | Proje açılırken belirlenen veritabanı şifresi (unutulduysa Database > Settings > Reset database password) |
 | `SUPABASE_ACCESS_TOKEN` | supabase.com/dashboard/account/tokens > Generate new token |
-| `ORS_KEY` | OpenRouteService API anahtarı; yürüyüş ve basamaksız yol geçidi (`supabase/functions/yol`) için sunucu sırrı olarak yazılır, uygulamanın içine girmez. |
+| `ORS_KEY` | OpenRouteService API anahtarı; yürüyüş, bisiklet, scooter ve basamaksız yol geçidi (`supabase/functions/yol`) için sunucu sırrı olarak yazılır, uygulamanın içine girmez. |
 | `YONETICI_KODU` | Yönetici onay ekranı kodu; sunucu yalnız şifrelenmiş özetini saklar. |
 
 Bu ayarlarla `Sunucu (Supabase)` işi (`.github/workflows/supabase.yml`) tabloları kurar, misafir girişini açar, yönetici kodunu günceller ve `yol` Edge Function'ını yayınlar. Uygulama derlemesi sunucu adresini ve herkese açık anahtarı kendisi alır.

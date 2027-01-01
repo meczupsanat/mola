@@ -2290,7 +2290,7 @@
   "haritaGoruntusuInternettenGelir": "Harita görüntüsü internetten gelir",
   "haritaParcalariHaritaServisindenIndirilirBu": "Harita parçaları harita servisinden indirilir. Bu yüzden servis, ekranda baktığın bölgeyi görebilir; kim olduğunu bilmez.",
   "aramaVeYolTarifi": "Arama ve yol tarifi",
-  "birAdresAradigindaYazdiginKelimelerHarita": "Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService'e; bisiklet ve scooter tarifinde, yürüyüşte de yedek olarak, Mapbox'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.",
+  "birAdresAradigindaYazdiginKelimelerHarita": "Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş, bisiklet ve scooter tarifinde rotanın iki ucu OpenRouteService'e, oradan yanıt gelmezse Mapbox'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.",
   "havaDurumu": "Hava durumu",
   "havaIcinYaklasikKonumunBirKilometre": "Hava için yaklaşık konumun (bir kilometre kadar yuvarlanmış) Open-Meteo hava servisine gider. Kim olduğun gitmez.",
   "listelerin": "Listelerin",
@@ -2767,5 +2767,10 @@
   },
   "henuzPuanYokIlkPuaniSenVer": "Henüz puan yok, ilk puanı sen ver.",
   "puan3KisiDegerlendirinceGorunur": "Puan, 3 kişi değerlendirince görünür.",
-  "burayaGidinceDegerlendirebilirsin": "Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var."
+  "burayaGidinceDegerlendirebilirsin": "Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.",
+  "besiktasIskelesi": "Beşiktaş İskelesi",
+  "uskudarIskelesi": "Üsküdar İskelesi",
+  "enAzVapur": "En az vapur",
+  "yokusluYol": "Yokuşlu",
+  "yolCizilemedi": "Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene."
 }

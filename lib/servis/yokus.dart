@@ -27,6 +27,10 @@ class YokusOzeti {
   /// Dik yokuşu olmayan, tırmanışı az yol.
   bool get duzMu => dikYokusMetre < 50 && tirmanis < 15;
 
+  /// Dik yeri yok ve toplam tırmanış da az. Şehirler arası yolun 5000 metre
+  /// tırmanışına "hafif" denmez (Müslüm, 1 Ocak 2027).
+  bool get hafifMi => dikYokusMetre < 50 && tirmanis < 300;
+
   /// Rota kartındaki satır.
   String get yazi {
     if (duzMu) {
@@ -39,7 +43,10 @@ class YokusOzeti {
           )
         : null;
     final toplam = ceviri.toplam0MTirmanis(tirmanis.round());
-    return dik == null ? ceviri.hafifYokus0(toplam) : '$dik · $toplam';
+    if (dik != null) return '$dik · $toplam';
+    return hafifMi
+        ? ceviri.hafifYokus0(toplam)
+        : '${ceviri.yokusluYol} · $toplam';
   }
 
   static double _yuvarla(double m) => (m / 10).round() * 10.0;

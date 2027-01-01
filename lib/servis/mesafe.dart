@@ -36,6 +36,10 @@ List<YakinMekan> yakindakiler(
   return sonuc;
 }
 
+/// Bir pikselin yerdeki karşılığı (metre); 256 piksellik karo ölçeği.
+double metrePiksel(double enlem, double yakinlik) =>
+    156543.03 * math.cos(enlem * math.pi / 180) / math.pow(2, yakinlik);
+
 /// 3B haritaya yalnız ekranın çevresindeki pinler verilir, rota açıkken de:
 /// "Tümü" seçiliyken İstanbul'un bin kadar pinini birden çizmek haritayı
 /// kasıyordu (Müslüm, 31 Aralık 2026). Yarıçap ekranın gösterdiği yerin en

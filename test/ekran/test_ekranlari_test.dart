@@ -448,4 +448,58 @@ void main() {
     await acMenu(yonetici: false);
     expect(find.byKey(const ValueKey('menu-test-notlari')), findsOneWidget);
   });
+
+  testWidgets('menüde bölüm açılınca pencere büyümez; hız '
+      'ölçer herkese açık', (tester) async {
+    MenuBolumu.acikBolumler.clear();
+    addTearDown(MenuBolumu.acikBolumler.clear);
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (ctx) => TextButton(
+              key: const ValueKey('menu-ac-test'),
+              onPressed: () => menuAc(
+                ctx,
+                testNotlari: TestNotlari(),
+                bakilanNokta: () => null,
+                paylas: (_) async {},
+                puanlarAc: () {},
+                rotalarimAc: () {},
+                hatiraAc: () {},
+                defterAc: () {},
+                listelerimAc: () {},
+                denemeNotlariGoster: false,
+              ),
+              child: const Text('Aç'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('menu-ac-test')));
+    await tester.pumpAndSettle();
+    final govde = find.byKey(const ValueKey('menu-govdesi'));
+    final boy = tester.getRect(govde);
+    final benim = find.byKey(const ValueKey('menu-bolum-benim'));
+    await tester.ensureVisible(benim);
+    await tester.pumpAndSettle();
+    final yer = tester.getTopLeft(benim);
+    await tester.tap(benim);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 30));
+      expect(tester.getRect(govde), boy);
+      expect(tester.getTopLeft(benim), yer);
+    }
+    final ayarlar = find.byKey(const ValueKey('menu-bolum-ayarlar'));
+    await tester.ensureVisible(ayarlar);
+    await tester.pumpAndSettle();
+    await tester.tap(ayarlar);
+    await tester.pumpAndSettle();
+    final olcer = find.byKey(const ValueKey('menu-hiz-olc'));
+    await tester.ensureVisible(olcer);
+    await tester.pumpAndSettle();
+    expect(olcer, findsOneWidget);
+  });
 }

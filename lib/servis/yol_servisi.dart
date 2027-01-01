@@ -130,6 +130,9 @@ class Yol {
 
   int get dakika => (saniye / 60).ceil();
 
+  /// Vapurla geçilen toplam metre.
+  double get vapurMetre => vapurlar.fold(0, (t, v) => t + v.metre);
+
   /// Aynı yol, başka süreyle (bisiklet ve scooter aynı yolu kullanır).
   Yol sureyle(double s) => _degisik(saniye: s);
 

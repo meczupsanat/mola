@@ -59,6 +59,9 @@ class _UcYol extends YolServisi {
   /// İstanbul-Mersin gibi şehirler arası yol: bu kadar noktadan oluşur.
   static int nokta = 0;
 
+  /// Servis yanıt vermiyor: hiç yol yok.
+  static bool yok = false;
+
   /// Durağa giden ve duraktan çıkan parçalar düz bir çizgidir.
   static bool duz = false;
 
@@ -75,10 +78,11 @@ class _UcYol extends YolServisi {
 
   @override
   Future<Yol?> yolBul(LatLng a, LatLng b, UlasimTuru tur) async =>
-      (await yollarBul(a, b, tur)).first;
+      (await yollarBul(a, b, tur)).firstOrNull;
 
   @override
   Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async {
+    if (yok) return const [];
     final hiz = tur == UlasimTuru.yuruyus ? 1.25 : 4.2;
     Yol yol(double m, List<LatLng> n) => Yol(
       noktalar: n,
@@ -390,6 +394,16 @@ void main() {
     expect(sira, hasLength(1));
     // Küre rotanın üstünde durmaz.
     expect(find.byKey(const ValueKey('sehrin-nabzi')), findsNothing);
+    await bitir(t);
+  });
+
+  testWidgets('yol çizilemeyince düz çizginin ne olduğu yazar', (t) async {
+    _UcYol.yok = true;
+    addTearDown(() => _UcYol.yok = false);
+    await ac(t);
+    await rotaAc(t);
+    await resim(t, 'yol-yok');
+    expect(find.byKey(const ValueKey('yol-cizilemedi')), findsOneWidget);
     await bitir(t);
   });
 

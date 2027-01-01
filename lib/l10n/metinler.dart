@@ -4989,7 +4989,7 @@ abstract class Metinler {
   /// No description provided for @birAdresAradigindaYazdiginKelimelerHarita.
   ///
   /// In tr, this message translates to:
-  /// **'Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş tarifinde rotanın iki ucu OpenRouteService\'e; bisiklet ve scooter tarifinde, yürüyüşte de yedek olarak, Mapbox\'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.'**
+  /// **'Bir adres aradığında yazdığın kelimeler ve yaklaşık bir kilometreye yuvarlanmış konum harita servisine (Mapbox) gider. Yürüyüş, bisiklet ve scooter tarifinde rotanın iki ucu OpenRouteService\'e, oradan yanıt gelmezse Mapbox\'a gider. Yokuş bilgisi için rota üzerindeki noktalar Open-Meteo\'ya gider. Araba ve toplu taşımada rota telefonunun harita uygulamasında açılır.'**
   String get birAdresAradigindaYazdiginKelimelerHarita;
 
   /// No description provided for @havaDurumu.
@@ -5963,6 +5963,36 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.'**
   String get burayaGidinceDegerlendirebilirsin;
+
+  /// No description provided for @besiktasIskelesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beşiktaş İskelesi'**
+  String get besiktasIskelesi;
+
+  /// No description provided for @uskudarIskelesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üsküdar İskelesi'**
+  String get uskudarIskelesi;
+
+  /// No description provided for @enAzVapur.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az vapur'**
+  String get enAzVapur;
+
+  /// No description provided for @yokusluYol.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yokuşlu'**
+  String get yokusluYol;
+
+  /// No description provided for @yolCizilemedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene.'**
+  String get yolCizilemedi;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

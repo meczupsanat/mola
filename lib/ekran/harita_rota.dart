@@ -203,14 +203,15 @@ extension _HaritaRotasi on _HaritaEkraniState {
         ? [merkez!, hedef.konum]
         : kutuKoseleri([for (final y in _rota.secenekler) ...y.noktalar]);
     final alan = _rotaAlani;
+    final ekran = MediaQuery.sizeOf(context);
     final bosluk = rotaBoslugu(
-      MediaQuery.sizeOf(context),
+      ekran,
       ust: alan.ust,
       alt: alan.alt,
       sol: alan.sol,
     );
     if (_ucBoyutlu) {
-      unawaited(_kamera3b.sigdir(noktalar, bosluk));
+      unawaited(_kamera3b.sigdir(noktalar, ekran, bosluk));
       return;
     }
     try {
@@ -226,6 +227,24 @@ extension _HaritaRotasi on _HaritaEkraniState {
     } catch (_) {
       // Harita henüz çizilmediyse kutular ölçülünce yeniden denenir.
     }
+  }
+
+  /// Haritada çizgiye dokunulunca o yol seçilir; süre balonu gibi (Müslüm,
+  /// 1 Ocak 2027: "Alternatif yola tıklıyorum ama hiç bir şey olmuyor").
+  void _yolaDokunuldu(LatLng k) {
+    final yol = _rota.yol;
+    if (yol == null || _rota.tarif != null) return;
+    final yakinlik = _ucBoyutlu
+        ? (_kamera3b.yakinlik ?? _yakinlik)
+        : _harita.camera.zoom;
+    final i = dokunulanYol(
+      _rota.secenekler,
+      k,
+      secili: _rota.secenekler.indexWhere((y) => identical(y, yol)),
+      // Parmağın 24 piksel yakını.
+      esik: 24 * metrePiksel(k.latitude, yakinlik),
+    );
+    if (i != null) _rota.yolSec(i);
   }
 
   /// Hedef bir MOLA yeriyse o yer.

@@ -1,4 +1,8 @@
 import 'package:flutter/widgets.dart';
+
+import 'dart:math' as math;
+
+import 'package:latlong2/latlong.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola/harita/kamera_boslugu.dart';
 
@@ -41,5 +45,47 @@ void main() {
     // Mapbox'ın boşlukla bulduğu merkez aynı yerdir.
     final b = takipBoslugu(boy, ust: ust, alt: alt);
     expect((b.ust + boy - b.alt) / 2, closeTo(y, 0.01));
+  });
+
+  test('uzun rota büyük pencerede de görünen alana sığar', () {
+    // Müslüm'ün ekranı: İstanbul-Rumkale, bisiklet penceresi 465 dp.
+    const ekran = Size(360, 780);
+    const rota = [
+      LatLng(41.02, 28.65),
+      LatLng(40.60, 29.30),
+      LatLng(37.27, 37.84),
+    ];
+    Offset ekranda(LatLng p, LatLng m, double z) {
+      double y(LatLng n) {
+        final s = math.sin(n.latitude * math.pi / 180);
+        return 0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi);
+      }
+
+      final d = 256 * math.pow(2, z);
+      return Offset(
+        ekran.width / 2 + (p.longitude - m.longitude) / 360 * d,
+        ekran.height / 2 + (y(p) - y(m)) * d,
+      );
+    }
+
+    for (final alt in [120.0, 250.0, 465.0]) {
+      final k = sigdirmaKamerasi(
+        rota,
+        ekran,
+        rotaBoslugu(ekran, ust: 104, alt: alt),
+      )!;
+      for (final p in rota) {
+        final o = ekranda(p, k.merkez, k.yakinlik);
+        expect(o.dy, inInclusiveRange(104, ekran.height - alt), reason: '$alt');
+        // Sağdaki yuvarlak düğmeler 68 dp yer kaplar.
+        expect(o.dx, inInclusiveRange(40, ekran.width - 84), reason: '$alt');
+      }
+    }
+    // Tek nokta en yakın ölçekte ortalanır; boş liste hata vermez.
+    expect(
+      sigdirmaKamerasi(rota.take(1).toList(), ekran, EdgeInsets.zero)!.yakinlik,
+      17,
+    );
+    expect(sigdirmaKamerasi(const [], ekran, EdgeInsets.zero), isNull);
   });
 }

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:latlong2/latlong.dart';
 
 /// Rotayı görünen haritaya sığdırırken bırakılacak kenar boşlukları.
 ///
@@ -34,7 +35,7 @@ EdgeInsets rotaBoslugu(
   }
   // Sağdaki yuvarlak düğmeler rotanın ucunu örtmesin.
   final dar = ekran.width - sol < 260;
-  return EdgeInsets.fromLTRB(sol + (dar ? 16 : 56), u, dar ? 16 : 92, a);
+  return EdgeInsets.fromLTRB(sol + (dar ? 16 : 56), u, dar ? 16 : 104, a);
 }
 
 /// Yol tarifinde kameranın üst ve alt boşluğu: konum işareti, üstteki dönüş
@@ -68,3 +69,54 @@ double takipNoktasi(
 /// değmesin diye yukarı kayar, ama ortanın üstüne çıkmaz.
 double _isaretOrani(double gorunen) =>
     gorunen <= 0 ? 0.5 : math.max(0.5, math.min(0.75, 1 - 48 / gorunen));
+
+/// [noktalar]ı ekranın [bosluk] dışında kalan alanına sığdıran kamera: ekranın
+/// ortasına gelecek yer ve yakınlık (256 piksellik karo ölçeği).
+///
+/// Mapbox'ın kendi sığdırması uzun yolda ve büyük pencerede yanıt vermiyor,
+/// harita yerinden kıpırdamadan rota pencerenin altında kalıyordu (Müslüm,
+/// 1 Ocak 2027: Rumkale'ye bisiklet). Hesap bizde olunca iki haritada da
+/// aynı sonuç çıkar.
+({LatLng merkez, double yakinlik})? sigdirmaKamerasi(
+  List<LatLng> noktalar,
+  Size ekran,
+  EdgeInsets bosluk, {
+  double enFazla = 17,
+}) {
+  if (noktalar.isEmpty || ekran.isEmpty) return null;
+  // Dünya 0-1 arası bir kare: Web Mercator.
+  double x(LatLng p) => (p.longitude + 180) / 360;
+  double y(LatLng p) {
+    final s = math.sin(p.latitude.clamp(-85.05, 85.05) * math.pi / 180);
+    return 0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi);
+  }
+
+  var sol = 1.0, sag = 0.0, ust = 1.0, alt = 0.0;
+  for (final p in noktalar) {
+    sol = math.min(sol, x(p));
+    sag = math.max(sag, x(p));
+    ust = math.min(ust, y(p));
+    alt = math.max(alt, y(p));
+  }
+  final en = math.max(40.0, ekran.width - bosluk.horizontal);
+  final boy = math.max(40.0, ekran.height - bosluk.vertical);
+  final buyutme = math.min(
+    sag - sol < 1e-9 ? double.infinity : en / (sag - sol),
+    alt - ust < 1e-9 ? double.infinity : boy / (alt - ust),
+  );
+  final z = buyutme.isInfinite
+      ? enFazla
+      : math.min(enFazla, math.log(buyutme / 256) / math.ln2);
+  final dunya = 256 * math.pow(2, z);
+  // Görünen alanın ortası ekranın ortası değildir; fark kadar kaydırılır.
+  final ox = (sol + sag) / 2 - (bosluk.left - bosluk.right) / 2 / dunya;
+  final oy = (ust + alt) / 2 - (bosluk.top - bosluk.bottom) / 2 / dunya;
+  final e = math.exp((0.5 - oy.clamp(0.0, 1.0)) * 2 * math.pi);
+  return (
+    merkez: LatLng(
+      (2 * math.atan(e) - math.pi / 2) * 180 / math.pi,
+      (ox * 360 - 180).clamp(-180.0, 180.0),
+    ),
+    yakinlik: z,
+  );
+}

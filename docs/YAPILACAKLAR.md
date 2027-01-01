@@ -14,6 +14,16 @@ Son güncelleme: 31 Aralık 2026.
 ✱ Haritada kasma: asıl şüphe haritanın ekrana bağlanma biçimi; düzeltildi, hız ölçerle telefonda bakılacak (24. madde).
 ✓ 1 Ocak sorunları: uzun rotada donma, durak ekleme, varış günü, sade rota ekranı, Yavuzeli kümesi, puanlama düğmesi, 27 yeni yeme içme yeri (24. madde).
 
+✓ 1 Ocak akşamı: altın bina boyaması kalktı, bisiklet yolu, rota sığdırma, menü, değerlendirme bilgisi (25. madde).
+- ○ Yayına çıkarken Ayarlar'daki "Haritanın hızını göster" kaldırılacak.
+
+## İleri sürüm: konum işareti (Müslüm, 1 Ocak 2027)
+
+○ Müslüm: "Konum ikonumuz bende daha güzel ve değiştirilebilir yapabiliriz ya da bunuda
+fikir olarak ileriye bırakabiliriz". Sürüklen gibi ileri sürüme bırakıldı; önce sorunlar
+bitecek. Fikir: birkaç işaret arasından seçim, MOLA'nın kendi çizimi. Selçuklu yıldızı
+istenmiyor (çok yer tutuyor). Çizmeden önce ön izleme gösterilecek.
+
 ## İleri sürüm: Sürüklen (Müslüm, 31 Aralık 2026)
 
 ○ Şimdi yapılmayacak. Müslüm: "Süreklen özelliğini ise güzelce kurgulayalım ileri bir

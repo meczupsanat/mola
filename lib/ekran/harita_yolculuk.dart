@@ -403,6 +403,11 @@ extension _HaritaYolculugu on _HaritaEkraniState {
     // Kullanıcı yalnız kültür/yer kategorisi seçtiyse (ör. Müze + Yeme içme)
     // ve hiçbir hizmet türü seçmediyse haritada şarj/ulaşım pinleri kalmaz.
     if (_kategoriler.isNotEmpty && _seciliHizmetler.isEmpty) return const [];
+    // Rotada uzaklaşınca yol boyundaki bütün tuvaletler pinlerin üstüne
+    // yığılıyordu; yaklaşınca yine görünürler (Müslüm, 1 Ocak 2027).
+    if (_rota.hedef != null && _seciliHizmetler.isEmpty && _yakinlik < 14) {
+      return const [];
+    }
     // Uzaktan bakarken çit yok: ölçü bakılan şehrin ortası, kişinin kendi
     // konumu değil (Müslüm: uzaktan bakınca şarj noktaları hiç çıkmıyordu).
     final merkez = _uzaktan ? _bolge.merkez : (_merkez ?? _bolge.merkez);

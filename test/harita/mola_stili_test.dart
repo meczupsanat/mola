@@ -39,13 +39,4 @@ void main() {
     expect(molaStiliJson(MolaIsik.gece, dilKodu: 'en'), contains('name_en'));
     expect(molaStiliJson(MolaIsik.gece, dilKodu: 'ar'), contains('name:ar'));
   });
-
-  test('altın bina katmanı ışığa göre renk alır', () {
-    final gece = altinBinaKatmani(MolaIsik.gece, 'k');
-    final gunduz = altinBinaKatmani(MolaIsik.gunduz, 'k');
-    expect(
-      (gece['paint']! as Map)['fill-extrusion-color'],
-      isNot((gunduz['paint']! as Map)['fill-extrusion-color']),
-    );
-  });
 }

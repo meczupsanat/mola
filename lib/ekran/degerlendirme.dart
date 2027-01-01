@@ -113,6 +113,11 @@ class ZiyaretciDegerlendirmesi extends StatefulWidget {
 class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
   DegerlendirmeOzeti? _ozet;
 
+  /// Düğmenin altında yazan bilgi: ne gerektiği ya da gönderim sonucu. Yer
+  /// penceresi alttan açıldığı için bildirim şeridi onun arkasında kalıyor,
+  /// düğme hiçbir şey yapmıyor sanılıyordu (Müslüm, 1 Ocak 2027).
+  String? _bilgi;
+
   DegerlendirmeDeposu? get _depo => widget.depo ?? degerlendirmeDeposu;
 
   /// Son 7 günde yerde bulunuldu mu; sayaç yoksa (test, sunucusuz) evet.
@@ -131,6 +136,7 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
     super.didUpdateWidget(eski);
     if (eski.mekan.id != widget.mekan.id) {
       _ozet = null;
+      _bilgi = null;
       _yukle();
     }
   }
@@ -150,14 +156,7 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
     // Düğme hep görünür; gidilmemiş yerde ne gerektiği söylenir
     // (Müslüm, 1 Ocak 2027: "nasıl puanlayacağı yok").
     if (!_yerdeBulunuldu) {
-      ScaffoldMessenger.maybeOf(context)
-        ?..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            key: const ValueKey('degerlendir-ziyaret-gerek'),
-            content: Text(ceviri.burayaGidinceDegerlendirebilirsin),
-          ),
-        );
+      setState(() => _bilgi = ceviri.burayaGidinceDegerlendirebilirsin);
       return;
     }
     final secim = await showModalBottomSheet<Map<DegerlendirmeBasligi, int>>(
@@ -180,8 +179,7 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
       DegerlendirmeSonucu.baglantiYok =>
         ceviri.suAnGonderilemediInternetGelinceYeniden,
     };
-    ScaffoldMessenger.maybeOf(context)
-        ?.showSnackBar(SnackBar(content: Text(mesaj)));
+    setState(() => _bilgi = mesaj);
     if (sonuc == DegerlendirmeSonucu.tamam) _yukle();
   }
 
@@ -259,6 +257,18 @@ class _ZiyaretciDegerlendirmesiState extends State<ZiyaretciDegerlendirmesi> {
                   benimVar
                       ? ceviri.degerlendirmeniDegistir
                       : ceviri.burayiDegerlendir,
+                ),
+              ),
+            ),
+          if (_bilgi case final b?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  b,
+                  key: const ValueKey('degerlendirme-bilgisi'),
+                  style: yazi.bodyMedium?.copyWith(color: MolaRenk.altin),
                 ),
               ),
             ),

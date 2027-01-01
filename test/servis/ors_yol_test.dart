@@ -124,18 +124,21 @@ void main() {
     expect(y!.zemin, isNotNull);
   });
 
-  test('servis hata verirse ya da yürüyüş değilse Mapbox kullanılır', () async {
-    final mapbox = _Mapbox();
-    final s = OrsYolServisi(
-      _gecit,
-      ic: mapbox,
-      basamaksiz: () => false,
-      istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
-    );
-    expect(await s.yolBul(_a, _b, UlasimTuru.yuruyus), isNotNull);
-    expect(await s.yolBul(_a, _b, UlasimTuru.bisiklet), isNotNull);
-    expect(mapbox.cagri, 2);
-  });
+  test(
+    'servis hata verirse yürüyüşte ve bisiklette Mapbox kullanılır',
+    () async {
+      final mapbox = _Mapbox();
+      final s = OrsYolServisi(
+        _gecit,
+        ic: mapbox,
+        basamaksiz: () => false,
+        istemci: MockClient((r) async => http.Response('sınır doldu', 429)),
+      );
+      expect(await s.yolBul(_a, _b, UlasimTuru.yuruyus), isNotNull);
+      expect(await s.yolBul(_a, _b, UlasimTuru.bisiklet), isNotNull);
+      expect(mapbox.cagri, 2);
+    },
+  );
 
   test('basamaksız yol bulunamazsa yedek yol işaretlenir', () async {
     final s = OrsYolServisi(
@@ -386,5 +389,118 @@ void main() {
     ).single;
     expect(o.noktalar, hasLength(5));
     expect(o.yokus!.tirmanis, closeTo(60, 2));
+  });
+
+  test('Boğaz iki yakayı ayırır', () {
+    const bati = {
+      'Yenikapı': LatLng(41.0045, 28.95),
+      'Beşiktaş': besiktasIskelesi,
+      'Sarıyer': LatLng(41.167, 29.050),
+      'Silivri': LatLng(41.073, 28.246),
+      'Tekirdağ': LatLng(40.978, 27.511),
+      'Gelibolu': LatLng(40.411, 26.670),
+      'Edirne': LatLng(41.677, 26.556),
+    };
+    const dogu = {
+      'Üsküdar': uskudarIskelesi,
+      'Kadıköy': LatLng(40.991, 29.025),
+      'Beykoz': LatLng(41.134, 29.092),
+      'Bursa': LatLng(40.183, 29.067),
+      'Çanakkale': LatLng(40.146, 26.408),
+      'Mersin': LatLng(36.795, 34.627),
+      'Rumkale': LatLng(37.272, 37.838),
+    };
+    bati.forEach((ad, k) => expect(bogazinDogusunda(k), isFalse, reason: ad));
+    dogu.forEach((ad, k) => expect(bogazinDogusunda(k), isTrue, reason: ad));
+  });
+
+  test('karşıya uzak yolda en az vapurlu yol önce gelir', () async {
+    final istekler = <Map<String, Object?>>[];
+    OrsYolServisi servis({bool kisaVar = true}) => OrsYolServisi(
+      _gecit,
+      ic: _Mapbox(),
+      basamaksiz: () => false,
+      istemci: MockClient((r) async {
+        final g = (jsonDecode(r.body) as Map).cast<String, Object?>();
+        istekler.add(g);
+        final k = (g['coordinates']! as List).cast<List>();
+        if (g['vapursuz'] == true && !kisaVar) return http.Response('{}', 502);
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'features': [
+                {
+                  'geometry': {'coordinates': k},
+                  'properties': {
+                    'summary': {'distance': 1000.0, 'duration': 600.0},
+                    'segments': [
+                      {
+                        'steps': [
+                          {
+                            'distance': 1000.0,
+                            'duration': 600.0,
+                            'type': 11,
+                            'name': 'Yol',
+                            'instruction': 'Git',
+                            'way_points': [0, 1],
+                          },
+                        ],
+                      },
+                    ],
+                    'extras': {
+                      'waytype': {
+                        'values': [
+                          [0, 1, g['vapursuz'] == true ? 1 : 9],
+                        ],
+                      },
+                    },
+                  },
+                },
+              ],
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    const yenikapi = LatLng(41.0045, 28.95), rumkale = LatLng(37.272, 37.838);
+    final yollar = await servis().yollarBul(
+      yenikapi,
+      rumkale,
+      UlasimTuru.bisiklet,
+    );
+    expect(yollar, hasLength(2));
+    expect(yollar.first.vapurMetre, lessThan(2500));
+    expect(yollar.last.vapurMetre, greaterThan(100000));
+    expect(istekler.map((g) => g['profil']).toSet(), {'cycling-regular'});
+    expect(istekler.where((g) => g['vapursuz'] == true), hasLength(2));
+    // Bisiklette basamak ve zemin anlatılmaz.
+    expect(yollar.every((y) => y.zemin == null), isTrue);
+    // Scooter aynı yolu daha kısa sürede gider.
+    final scooter = await servis().yollarBul(
+      yenikapi,
+      rumkale,
+      UlasimTuru.scooter,
+    );
+    expect(scooter.first.saniye, lessThan(yollar.first.saniye));
+    // Dönüşte iskeleler ters sırada.
+    istekler.clear();
+    await servis().yollarBul(rumkale, yenikapi, UlasimTuru.bisiklet);
+    expect(
+      istekler.any(
+        (g) => ((g['coordinates']! as List).last as List).last == 41.0279,
+      ),
+      isTrue,
+    );
+    // Karadan parça bulunamazsa servisin kendi yolu kalır.
+    expect(
+      await servis(kisaVar: false)
+          .yollarBul(yenikapi, rumkale, UlasimTuru.bisiklet),
+      hasLength(1),
+    );
+    // Aynı yakada ek istek gitmez.
+    istekler.clear();
+    await servis().yollarBul(uskudarIskelesi, rumkale, UlasimTuru.bisiklet);
+    expect(istekler, hasLength(1));
   });
 }

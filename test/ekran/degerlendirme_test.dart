@@ -198,6 +198,13 @@ void main() {
       find.textContaining('Buraya gidince değerlendirebilirsin'),
       findsOneWidget,
     );
+    // Yazı düğmenin hemen altında: alttan açılan yer penceresi örtmez.
+    expect(find.byType(SnackBar), findsNothing);
+    final dugme = t.getRect(find.byKey(const ValueKey('degerlendir')));
+    final bilgi = t.getRect(
+      find.byKey(const ValueKey('degerlendirme-bilgisi')),
+    );
+    expect(bilgi.top - dugme.bottom, inInclusiveRange(-4, 12));
     expect(find.byKey(const ValueKey('degerlendirme-gonder')), findsNothing);
   });
 }

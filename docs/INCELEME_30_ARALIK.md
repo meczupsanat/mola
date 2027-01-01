@@ -606,6 +606,49 @@ anlatıldı, "Başla" dedi; puanlama için ayrıca "Evet, yap" dedi.
   Şahin Lokantası. Saatler Google'dan; mağazadan önce yerlerin kendi
   bilgisiyle değişmeli.
 
+### 25. Yeni APK'da görülen sorunlar (1 Ocak akşamı)
+
+Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önce yazıldı,
+"Başla" dedikten sonra düzeltildi.
+
+- **Altın bina boyaması kaldırıldı.** Müslüm: "Binaları altına boyama işini doğru
+  yapamıyoruz, kapatalım mı?" Boyama ekrandan sorguyla bina tahmin ediyordu: yandaki binayı
+  da boyuyor, tek pinde toplanan yerlerin binaları pinsiz altın kalıyor, harita her
+  durduğunda 40'a kadar sorgu yapıyordu. Tarihî yerlerin yumuşak altın ışığı kaldı. Kendi
+  haritamıza geçince bina kimliğiyle (OSM) yeniden yapılabilir; eski kod 591d546'da.
+- **Harita hafifledi:** 3B ağaçlar kapalı; 3B binalar ve eğik bakış duruyor.
+  Mapbox'ın başarım belgesi 3B binaları, gölgeleri ve eğik bakışı en ağır işler sayıyor.
+  Düz ve 3B'siz bir "Hızlı harita" ayarı denendi, **Müslüm istemedi**: "bizim yaptığımız
+  şeyi sıradanlaştırır o, google haritalar gibi gözükmeyeceğiz değil mi?" Kasma görünüşe
+  dokunmadan çözülecek; kalan neden hız ölçerle aranacak.
+- **Hız ölçer** yalnız yönetici kodu girilince açılan sayfadaydı; Ayarlar'a da kondu.
+  Yayına çıkarken Ayarlar'dan kaldırılacak.
+- **Bisiklet ve scooter yolu artık OpenRouteService'ten** (`supabase/functions/yol`,
+  `lib/servis/ors_yol.dart`), yedeği Mapbox. Ölçüldü: Mapbox bisiklette Üsküdar'dan
+  Ankara'ya ve İzmit'e bile Pendik-Yalova vapuruna bindiriyor, Yenikapı-Kadıköy'e 104 km
+  veriyor ve `exclude=ferry` işe yaramıyor; uzun yürüyüşte "Route exceeds maximum distance"
+  diyor. OpenRouteService Yenikapı-Kadıköy'e 14,5 km, Yenikapı-Rumkale'ye üç türde de yol
+  veriyor. Geçidin 40 km sınırı ülke içi 1700 km oldu, `vapursuz` isteği eklendi.
+- **Boğaz'ı uzak yere geçerken ikinci yol:** karadan Beşiktaş'a, Üsküdar vapuru (1,6 km),
+  gerisi karadan. Önce bu gösterilir ("En az vapur"); servisin kendi bulduğu uzun vapurlu
+  yol ikinci seçenektir. Köprüler yayaya ve bisiklete kapalı olduğu için vapursuz yol yok.
+  Denendi: Üsküdar-Rumkale vapursuz 1240 km bisiklet, 1262 km yürüyüş.
+- **Uzun rota pencerenin altında kalıyordu:** Kamera hesabı artık bizde
+  (`sigdirmaKamerasi`, `lib/harita/kamera_boslugu.dart`); Mapbox'ın sığdırması büyük
+  pencerede haritayı yerinden oynatmıyordu.
+- **Alternatif yol** çizgiye dokununca da seçilir (`dokunulanYol`); önceden yalnız süre balonu
+  dinliyordu.
+- **Menü** baştan tam boyda açılır; bölüme dokununca bütün pencere büyüyüp deseni her karede
+  yeniden çiziyordu. Takılmanın nedeni büyük ihtimalle bu; telefonda görülecek.
+- **"Burayı değerlendir" bilgisi** düğmenin altında yazar; bildirim şeridi alttan açılan yer
+  penceresinin arkasında kalıyordu.
+- **Küçükler:** 300 metreden fazla tırmanışa "Hafif yokuş" denmez; 40 km'den uzun yolda eksik
+  olan oturacak yer ve tuvalet sayısı yazılmaz; rota açıkken uzaktan bakınca hizmet simgeleri
+  gizlenir, yaklaşınca gelir (MOLA pinleri hiç eksilmez); yol çizilemezse pencerede söylenir;
+  haritadaki şehir ve ülke adları uygulamanın dilinde.
+- **Gizlilik metni** üç dilde güncellendi: bisiklet ve scooter rotasının iki ucu da
+  OpenRouteService'e gider.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

@@ -12,7 +12,6 @@ import '../durum/gorunum.dart';
 import '../servis/hiz_olcer.dart';
 import '../servis/yol_sade.dart';
 import '../tema.dart';
-import 'bina_hafizasi.dart';
 import 'gun_isigi.dart';
 import 'harita_gorunumu.dart';
 import 'harita_icerigi.dart';
@@ -36,7 +35,7 @@ class MapboxZemin extends StatefulWidget {
     required this.pineDokunuldu,
     required this.kameraDegisti,
     this.elleOynatildi,
-    this.altinBinalar = const [],
+    this.bosaDokunuldu,
     this.saat = DateTime.now,
     this.gorunum,
     this.logoPayi = 0,
@@ -60,8 +59,8 @@ class MapboxZemin extends StatefulWidget {
   /// Kullanıcı haritayı parmağıyla kaydırdığında ya da yakınlaştırdığında.
   final VoidCallback? elleOynatildi;
 
-  /// Binası altın renkte vurgulanacak MOLA yerleri.
-  final List<AltinBina> altinBinalar;
+  /// Pinlerin dışında bir yere dokunulunca: rotanın öteki yolu seçilir.
+  final ValueChanged<LatLng>? bosaDokunuldu;
 
   /// Işığın seçildiği saat; testlerde sabitlenebilir.
   final DateTime Function() saat;
@@ -90,27 +89,6 @@ class MapboxZemin extends StatefulWidget {
 
   @override
   State<MapboxZemin> createState() => _MapboxZeminState();
-}
-
-/// Adından büyük bir yapı olduğu anlaşılan yer: kale, sur, hisar, saray,
-/// külliye, bedesten, çarşı, han. Bunların binası birkaç parçadan oluşur.
-/// Kelime sınırı Türkçe harflerle (Dart'ta \b "ı"yı harf saymaz): "Surları"
-/// yakalanır, "Hanım" ya da "Kalealtı" yakalanmaz (Gemini raporu).
-bool buyukYapiMi(String ad) => _buyukYapi.hasMatch(ad.toLowerCase());
-
-const _harf = 'a-zçğıöşüâîû';
-final _buyukYapi = RegExp(
-  '(?<![$_harf])(kale(si)?|sur(lar[ıi]|u)?|hisar[ıi]?|saray[ıi]?|'
-  'külliye(si)?|bedesten[ıi]?|kervansaray[ıi]?|han[ıi]?|kastel[ıi]?|'
-  'kışla(sı)?)(?![$_harf])|çarşı',
-);
-
-/// Binası altına boyanacak yer. [genis] kale, sur, saray gibi büyük
-/// yapılardır; bunlarda çevredeki birkaç bina parçası birlikte boyanır.
-class AltinBina {
-  const AltinBina(this.konum, {this.genis = false});
-  final LatLng konum;
-  final bool genis;
 }
 
 /// Harita ekranının kamerayı yönettiği nesne; iki harita motoru için de
@@ -199,45 +177,30 @@ class MapboxKamera {
     );
   }
 
-  /// Noktaları [bosluk] dışında kalan haritaya sığdırır; yeni yakınlığı
-  /// döner. [egik] ise harita yaklaşınca alışılan 3B eğimini alır.
+  /// Noktaları [ekran]ın [bosluk] dışında kalan parçasına sığdırır; yeni
+  /// yakınlığı döner. [egik] ise harita yaklaşınca alışılan 3B eğimini alır.
   Future<double?> sigdir(
     List<LatLng> noktalar,
+    Size ekran,
     EdgeInsets bosluk, {
     double enFazla = 17,
     bool egik = false,
   }) async {
     final h = _harita;
-    if (h == null || noktalar.isEmpty) return null;
-    var kamera = await h.cameraForCoordinatesPadding(
-      [for (final p in noktalar) _nokta(p)],
-      // Yol tarifinden kalmış kamera boşluğu hesaba karışmasın.
+    final k = sigdirmaKamerasi(noktalar, ekran, bosluk, enFazla: enFazla);
+    if (h == null || k == null) return null;
+    await h.easeTo(
       mb.CameraOptions(
-        pitch: 0,
+        center: _nokta(k.merkez),
+        zoom: mapboxYakinligi(k.yakinlik),
         bearing: 0,
+        pitch: egik ? egim(k.yakinlik) : 0,
+        // Yol tarifinden kalmış kamera boşluğu hesaba karışmasın.
         padding: mb.MbxEdgeInsets(top: 0, left: 0, bottom: 0, right: 0),
       ),
-      mb.MbxEdgeInsets(
-        top: bosluk.top,
-        left: bosluk.left,
-        bottom: bosluk.bottom,
-        right: bosluk.right,
-      ),
-      mapboxYakinligi(enFazla),
-      null,
+      _sure(700),
     );
-    final z = kamera.zoom == null ? null : uygulamaYakinligi(kamera.zoom!);
-    if (egik && z != null) {
-      kamera = mb.CameraOptions(
-        center: kamera.center,
-        zoom: kamera.zoom,
-        padding: kamera.padding,
-        bearing: 0,
-        pitch: egim(z),
-      );
-    }
-    await h.easeTo(kamera, _sure(700));
-    return z;
+    return k.yakinlik;
   }
 }
 
@@ -252,20 +215,14 @@ const _citDisiKaynagi = 'mola-cit-disi';
 const _pinKatmani = 'mola-pinler';
 const _sokakKaynagi = 'mola-sokak';
 const _sisKaynagi = 'mola-sis';
-const _altinBinaKaynagi = 'mola-altin-bina';
 
 class _MapboxZeminState extends State<MapboxZemin> {
   mb.MapboxMap? _harita;
   bool _stilHazir = false;
   final _eklenenResimler = <String>{};
-  Timer? _binaZamanlayici;
   Timer? _isikZamanlayici;
   GunIsigi? _isik;
   final _hareketler = <StreamSubscription<Object?>>[];
-  final _altinBinalar = BinaHafizasi<mb.FeaturesetFeature>(
-    (b) => '${b.id?.id}',
-  );
-  int _binaTuru = 0;
 
   HaritaGorunumuAyari get _gorunum => widget.gorunum ?? haritaGorunumuAyari;
 
@@ -337,7 +294,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
     _gorunum.removeListener(_gorunumDegisti);
     gorunumAyari.removeListener(_isigiGuncelleIstegi);
     dilAyari.removeListener(_dilDegisti);
-    _binaZamanlayici?.cancel();
     _isikZamanlayici?.cancel();
     for (final a in _hareketler) {
       unawaited(a.cancel());
@@ -440,6 +396,15 @@ class _MapboxZeminState extends State<MapboxZemin> {
       }),
       interactionID: 'mola-pin-dokunma',
     );
+    // Pine dokunulduysa bu çağrılmaz. Çizgi ince olduğu için parmağın
+    // yakınındaki yola burada değil ekranda bakılır.
+    h.addInteraction(
+      mb.TapInteraction.onMap((yer) {
+        final k = yer.point.coordinates;
+        widget.bosaDokunuldu?.call(LatLng(k.lat.toDouble(), k.lng.toDouble()));
+      }),
+      interactionID: 'mola-bos-dokunma',
+    );
   }
 
   Future<void> _stilYuklendi(mb.StyleLoadedEventData _) async {
@@ -449,8 +414,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
     _eklenenResimler.clear();
     _pinResimleri = {};
     _sonVeri.clear();
-    _altinBinalar.temizle();
-    _binaTuru++; // Süren boyama turu eski stilin binalarını taşır.
     _isik = null;
     _molaStili = false;
     try {
@@ -471,7 +434,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
       await _katmanlariKur(h);
       _stilHazir = true;
       await _icerigiGuncelle();
-      _binalariVurgula();
       return;
     }
     // Sade harita: işletme adları gizli; sokak, semt, park, su ve
@@ -482,8 +444,9 @@ class _MapboxZeminState extends State<MapboxZemin> {
       'showPlaceLabels': true,
       'showRoadLabels': true,
       'show3dObjects': true,
-      'colorBuildingSelect': '#F0B055',
-      'colorBuildingHighlight': '#F0B055',
+      // 3B ağaçlar haritayı yorar, yer bulmaya yaramaz; binalar ve Ayasofya
+      // gibi simge yapılar kalır.
+      'show3dTrees': false,
     };
     for (final a in ayarlar.entries) {
       try {
@@ -497,7 +460,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
     await _katmanlariKur(h);
     _stilHazir = true;
     await _icerigiGuncelle();
-    _binalariVurgula();
   }
 
   void _isikZamanlayiciKur() {
@@ -514,7 +476,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
     final stil = molaStili(_molaIsigi(isik), dilKodu: dilAyari.value.name);
     final katmanlar = [
       ...(stil['layers']! as List).cast<Map<String, Object>>(),
-      altinBinaKatmani(_molaIsigi(isik), _altinBinaKaynagi),
     ];
     for (final k in katmanlar) {
       final boya = k['paint'] as Map<String, Object>?;
@@ -591,15 +552,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
       );
     }
 
-    if (_molaStili) {
-      await h.addStyleSource(
-        _altinBinaKaynagi,
-        jsonEncode({'type': 'geojson', 'data': jsonDecode(bos)}),
-      );
-      await katman(
-        altinBinaKatmani(_molaIsigi(_isik ?? GunIsigi.gece), _altinBinaKaynagi),
-      );
-    }
     // Yürüyen öncelikli yollar: yaya yolları ve patikalar açık altınla
     // çizilir, araç yollarının önüne geçer. MOLA görünümünde bu zaten
     // stilin içinde.
@@ -1020,217 +972,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
     }
   }
 
-  bool _boyaniyor = false;
-  bool _yineBoya = false;
-
-  /// Görünen MOLA yerlerinin binalarını altın renge boyar; harita durunca
-  /// çalışır. Boyamanın kendisi de haritayı yeniden çizdirip "durdu" haberi
-  /// doğurur: süren turun üstüne yenisi başlamaz, tur bitince eksik kalan
-  /// var mı diye bir kez daha bakılır.
-  void _binalariVurgula() {
-    _binaZamanlayici?.cancel();
-    _binaZamanlayici = Timer(const Duration(milliseconds: 400), () async {
-      if (_boyaniyor) {
-        _yineBoya = true;
-        return;
-      }
-      _boyaniyor = true;
-      try {
-        await _binalariBoya(_binaTuru);
-      } finally {
-        _boyaniyor = false;
-        if (_yineBoya && mounted) {
-          _yineBoya = false;
-          _binalariVurgula();
-        }
-      }
-    });
-  }
-
-  Future<void> _binalariBoya(int tur) async {
-    final h = _harita;
-    if (h == null || !_stilHazir || !mounted) return;
-    if (_molaStili) return _molaBinalariniBoya(h, tur);
-    try {
-      // Binalar uzaktan zaten seçilmiyor; şehir ölçeğinde sorgu yapılmaz.
-      final kamera = await h.getCameraState();
-      if (kamera.zoom < 14.5) return;
-      for (final b in _altinBinalar.yalnizBunlarKalsin({
-        for (final y in widget.altinBinalar) y.konum,
-      })) {
-        await _boyayiSil(h, b);
-      }
-      // Yalnız binası henüz bilinmeyen yerler sorulur; hepsi biliniyorsa
-      // haritaya hiç dokunulmaz.
-      final sorulacak = [
-        for (final y in widget.altinBinalar)
-          if (_altinBinalar.sorulsunMu(y.konum, kamera.zoom)) y,
-      ];
-      if (sorulacak.isEmpty) return;
-      final binalar = mb.StandardBuildings();
-      // Ekranın ortasına yakın yerler önce boyanır; çok yer görünürken
-      // sınır yüzünden kenardakiler kalır, ortadakiler değil.
-      final boyut = await h.getSize();
-      final adaylar = await _ekrandakiBinalar(h, kamera, boyut, sorulacak);
-      for (final (yer, p, _) in adaylar.take(40)) {
-        // Harita yeniden kıpırdadıysa bu tur bırakılır; durunca kaldığı
-        // yerden sürer. Eski sorgular kaydırmayı yavaşlatmasın.
-        if (tur != _binaTuru || !mounted) return;
-        final bulunan = await _binaBul(h, binalar, p, genis: yer.genis);
-        // Harita sorgu sırasında kaydıysa nokta başka binaya denk gelmiş
-        // olabilir; sonuç saklanmaz.
-        if (tur != _binaTuru || !mounted) return;
-        final (:boya, :sil) = _altinBinalar.kaydet(
-          yer.konum,
-          kamera.zoom,
-          bulunan,
-        );
-        for (final b in sil) {
-          await _boyayiSil(h, b);
-        }
-        for (final b in boya) {
-          await h.setFeatureStateForFeaturesetFeature(
-            b,
-            mb.StandardBuildingsState(select: true),
-          );
-        }
-      }
-    } catch (_) {
-      // Bina vurgusu süs; olmazsa harita yine çalışır.
-    }
-  }
-
-  Future<void> _boyayiSil(mb.MapboxMap h, mb.FeaturesetFeature b) =>
-      h.removeFeatureStateForFeaturesetFeature(feature: b, stateKey: 'select');
-
-  /// Ekranda görünen altın bina adayları, ekranın ortasına yakın olan önce.
-  /// Kameranın çevresindeki yerler tek bir istekle ekran konumuna çevrilir;
-  /// her yer için ayrı istek kaydırmayı yavaşlatıyordu (Gemini raporu).
-  Future<List<(AltinBina, mb.ScreenCoordinate, double)>> _ekrandakiBinalar(
-    mb.MapboxMap h,
-    mb.CameraState kamera,
-    mb.Size boyut,
-    List<AltinBina> yerler,
-  ) async {
-    final merkez = LatLng(
-      kamera.center.coordinates.lat.toDouble(),
-      kamera.center.coordinates.lng.toDouble(),
-    );
-    // 14,5 yakınlıkta ekran birkaç kilometreyi geçmez.
-    const mesafe = Distance();
-    final yakinlar = [
-      for (final y in yerler)
-        if (mesafe(merkez, y.konum) < 4000) y,
-    ];
-    if (yakinlar.isEmpty) return const [];
-    final noktalar = await h.pixelsForCoordinates([
-      for (final y in yakinlar) _nokta(y.konum),
-    ]);
-    final orta = (boyut.width / 2, boyut.height / 2);
-    final adaylar = <(AltinBina, mb.ScreenCoordinate, double)>[];
-    for (var i = 0; i < yakinlar.length && i < noktalar.length; i++) {
-      final p = noktalar[i];
-      if (p.x < 0 || p.y < 0 || p.x > boyut.width || p.y > boyut.height) {
-        continue;
-      }
-      final dx = p.x - orta.$1, dy = p.y - orta.$2;
-      adaylar.add((yakinlar[i], p, dx * dx + dy * dy));
-    }
-    adaylar.sort((a, b) => a.$3.compareTo(b.$3));
-    return adaylar;
-  }
-
-  /// MOLA görünümünde altın binalar: yerin altındaki 3B binaların şekli
-  /// haritadan sorgulanır ve ayrı bir katmanda altın renkte çizilir.
-  /// Hiçbir harita motoruna özgü "seçili bina" özelliği gerekmez.
-  Future<void> _molaBinalariniBoya(mb.MapboxMap h, int tur) async {
-    try {
-      final kamera = await h.getCameraState();
-      final ozellikler = <Map<String, Object?>>[];
-      if (kamera.zoom >= 14.5) {
-        final boyut = await h.getSize();
-        final adaylar = await _ekrandakiBinalar(
-          h,
-          kamera,
-          boyut,
-          widget.altinBinalar,
-        );
-        final secenek = mb.RenderedQueryOptions(layerIds: [molaBinaKatmani]);
-        final tutulan = <String>{};
-        for (final (yer, p, _) in adaylar.take(40)) {
-          if (tur != _binaTuru || !mounted) return;
-          for (final yaricap
-              in yer.genis ? const [28.0, 56.0] : const [6.0, 18.0]) {
-            final bulunan = await h.queryRenderedFeatures(
-              mb.RenderedQueryGeometry.fromScreenBox(
-                mb.ScreenBox(
-                  min: mb.ScreenCoordinate(x: p.x - yaricap, y: p.y - yaricap),
-                  max: mb.ScreenCoordinate(x: p.x + yaricap, y: p.y + yaricap),
-                ),
-              ),
-              secenek,
-            );
-            final yeni = [
-              for (final b in bulunan)
-                if (b != null) b.queriedFeature.feature,
-            ];
-            if (yeni.isEmpty) continue;
-            for (final o in yeni.take(yer.genis ? 6 : 1)) {
-              final anahtar = jsonEncode(o['geometry']);
-              if (!tutulan.add(anahtar)) continue;
-              ozellikler.add({
-                'type': 'Feature',
-                'geometry': o['geometry'],
-                'properties': o['properties'] ?? const {},
-              });
-            }
-            break;
-          }
-        }
-      }
-      if (tur != _binaTuru || !mounted) return;
-      await _gonder(
-        h,
-        _altinBinaKaynagi,
-        jsonEncode({'type': 'FeatureCollection', 'features': ozellikler}),
-      );
-    } catch (_) {
-      // Bina vurgusu süs; olmazsa harita yine çalışır.
-    }
-  }
-
-  /// Pinin altındaki binayı bulur. Pin binanın avlusuna, sur içine ya da
-  /// kaldırıma düştüyse çevresine bakılır: önce dar, sonra biraz daha geniş
-  /// bir kutu. Kale, sur, saray gibi büyük yapılarda birkaç parça birden
-  /// boyanır, çünkü tek bir parça yapıyı göstermez.
-  Future<List<mb.FeaturesetFeature>> _binaBul(
-    mb.MapboxMap h,
-    mb.FeaturesetDescriptor binalar,
-    mb.ScreenCoordinate p, {
-    required bool genis,
-  }) async {
-    final nokta = await h.queryRenderedFeaturesForFeatureset(
-      featureset: binalar,
-      geometry: mb.RenderedQueryGeometry.fromScreenCoordinate(p),
-    );
-    if (nokta.isNotEmpty && !genis) return nokta.take(1).toList();
-    for (final yaricap in genis ? const [28.0, 56.0] : const [16.0, 32.0]) {
-      final kutu = await h.queryRenderedFeaturesForFeatureset(
-        featureset: binalar,
-        geometry: mb.RenderedQueryGeometry.fromScreenBox(
-          mb.ScreenBox(
-            min: mb.ScreenCoordinate(x: p.x - yaricap, y: p.y - yaricap),
-            max: mb.ScreenCoordinate(x: p.x + yaricap, y: p.y + yaricap),
-          ),
-        ),
-      );
-      if (kutu.isNotEmpty) {
-        return [...nokta, ...kutu].take(genis ? 6 : 1).toList();
-      }
-    }
-    return nokta.take(1).toList();
-  }
-
   bool _olcum = hizOlcer.acik;
 
   void _olcumDegisti() {
@@ -1284,10 +1025,7 @@ class _MapboxZeminState extends State<MapboxZemin> {
         widget.kamera._merkez = merkez;
         widget.kamera._yakinlik = yakinlik;
         widget.kameraDegisti(merkez, yakinlik);
-        // Kamera kıpırdayınca süren altın boyama turu bırakılır.
-        _binaTuru++;
       },
-      onMapIdleListener: (_) => _binalariVurgula(),
       // Ölçer kapalıyken Mapbox her kare için haber göndermez.
       onRenderFrameFinishedListener: !_olcum
           ? null

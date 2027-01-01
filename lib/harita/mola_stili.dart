@@ -41,7 +41,6 @@ class MolaPaleti {
     required this.yaziHale,
     required this.yerAdi,
     required this.suAdi,
-    required this.altinBina,
     required this.binaOpaklik,
   });
 
@@ -70,7 +69,6 @@ class MolaPaleti {
   final String suAdi;
 
   /// MOLA yerlerinin binaları.
-  final String altinBina;
   final double binaOpaklik;
 }
 
@@ -96,7 +94,6 @@ const _gece = MolaPaleti(
   yaziHale: '#03192A',
   yerAdi: '#F7E3A3',
   suAdi: '#5A86AC',
-  altinBina: '#F0B055',
   binaOpaklik: 0.9,
 );
 
@@ -121,7 +118,6 @@ const _aksam = MolaPaleti(
   yaziHale: '#1A1C32',
   yerAdi: '#F7E3A3',
   suAdi: '#7E95C2',
-  altinBina: '#F0B055',
   binaOpaklik: 0.88,
 );
 
@@ -147,7 +143,6 @@ const _gunduz = MolaPaleti(
   yaziHale: '#FBF5E8',
   yerAdi: '#03192A',
   suAdi: '#3D6E8C',
-  altinBina: '#D9963A',
   binaOpaklik: 0.92,
 );
 
@@ -172,7 +167,6 @@ const _safak = MolaPaleti(
   yaziHale: '#F6EEEA',
   yerAdi: '#2A2140',
   suAdi: '#46708C',
-  altinBina: '#D9963A',
   binaOpaklik: 0.92,
 );
 
@@ -711,31 +705,3 @@ Map<String, Object> molaStili(MolaIsik isik, {String dilKodu = 'tr'}) {
 /// [molaStili]'nin JSON metni.
 String molaStiliJson(MolaIsik isik, {String dilKodu = 'tr'}) =>
     jsonEncode(molaStili(isik, dilKodu: dilKodu));
-
-/// MOLA yerlerinin altın binaları için katman. Binaların şekli
-/// [molaBinaKatmani]'ndan sorgulanıp [kaynak]'a GeoJSON olarak konur;
-/// böylece hiçbir harita motoruna özgü "seçili bina" özelliği gerekmez.
-Map<String, Object> altinBinaKatmani(MolaIsik isik, String kaynak) => {
-  'id': 'mola-altin-bina',
-  'type': 'fill-extrusion',
-  'source': kaynak,
-  'paint': {
-    'fill-extrusion-color': molaPaleti(isik).altinBina,
-    'fill-extrusion-height': [
-      '+',
-      [
-        'coalesce',
-        ['get', 'render_height'],
-        6,
-      ],
-      0.4,
-    ],
-    'fill-extrusion-base': [
-      'coalesce',
-      ['get', 'render_min_height'],
-      0,
-    ],
-    'fill-extrusion-opacity': 0.95,
-    'fill-extrusion-vertical-gradient': true,
-  },
-};

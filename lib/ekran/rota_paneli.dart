@@ -537,6 +537,20 @@ class _RotaKartiState extends State<_RotaKarti> {
             anahtar: const ValueKey('rota-basamak-uyari'),
           ),
         ),
+      // Yol bulunamadıysa düz çizginin ne olduğu söylenir.
+      if (y == null &&
+          !w.araniyor &&
+          !w.uzunOneri &&
+          w.kusUcusu != null &&
+          w.ulasimSec != null)
+        pay(
+          _satir(
+            Icons.info_outline,
+            ceviri.yolCizilemedi,
+            MolaRenk.altin,
+            anahtar: const ValueKey('yol-cizilemedi'),
+          ),
+        ),
       if (y != null && y.vapurlar.isNotEmpty)
         pay(
           _satir(
@@ -600,7 +614,9 @@ class _RotaKartiState extends State<_RotaKarti> {
     final w = widget;
     final yk = w.yol?.yokus;
     final a = w.aydinlatma;
-    final (:oturma, :tuvalet) = w.sayilar;
+    // Uzun yolda yalnız bizim şehirlerdekiler sayılır; eksik sayı yazılmaz.
+    final kisa = (w.yol?.metre ?? 0) <= enUzakRotaMetresi;
+    final (:oturma, :tuvalet) = kisa ? w.sayilar : (oturma: 0, tuvalet: 0);
     final liste = [
       if (yk != null)
         _YolBilgisi(
@@ -610,7 +626,9 @@ class _RotaKartiState extends State<_RotaKarti> {
               ? ceviri.duzYol
               : yk.dikYokusMetre >= 50
               ? ceviri.dikYokus
-              : ceviri.hafifYokus,
+              : yk.hafifMi
+              ? ceviri.hafifYokus
+              : ceviri.yokusluYol,
           ad: yk.duzMu
               ? ceviri.yokussuz
               : ceviri.m0MTirmanis(yk.tirmanis.round()),

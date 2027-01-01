@@ -537,687 +537,716 @@ Future<void> menuAc(
   return molaPaneliAc<void>(
     context,
     backgroundColor: MolaRenk.yuzey,
+    // Menü baştan tam boyda açılır. İçerik kadar açılınca bir bölüme
+    // dokunmak bütün pencereyi büyütüyor, arka desen her karede baştan
+    // çiziliyordu; seçenekler takılarak geliyordu (Müslüm, 1 Ocak 2027).
     builder: (ctx) => SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-              child: Material(
-                color: MolaRenk.uyari.withValues(alpha: 0.08),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(
-                    color: MolaRenk.uyari.withValues(alpha: 0.25),
+      child: SizedBox.expand(
+        key: const ValueKey('menu-govdesi'),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                child: Material(
+                  color: MolaRenk.uyari.withValues(alpha: 0.08),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: MolaRenk.uyari.withValues(alpha: 0.25),
+                    ),
                   ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  children: [
-                    ListTile(
-                      key: const ValueKey('menu-112'),
-                      dense: true,
-                      leading: KabarikIkon(
-                        ikon: Icons.emergency_outlined,
-                        renk: MolaRenk.uyari,
-                        boyut: 34,
-                      ),
-                      title: Text(ceviri.acilDurum112),
-                      subtitle: Text(ceviri.aramaEkrani112YaziliAcilirAramayi),
-                      onTap: () {
-                        final haber = ScaffoldMessenger.maybeOf(ctx);
-                        Navigator.of(ctx).pop();
-                        // Arama açılamazsa (bilgisayarda, tablette) ne yapılacağı
-                        // söylenir.
-                        launchUrl(Uri(scheme: 'tel', path: '112'))
-                            .catchError((Object _) => false)
-                            .then((acildi) {
-                              if (!acildi) {
-                                haber?.showSnackBar(
-                                  SnackBar(
-                                    content: Text(ceviri.telefonundan112yiAra),
-                                  ),
-                                );
-                              }
-                            });
-                      },
-                    ),
-                    Divider(
-                      height: 1,
-                      indent: 14,
-                      endIndent: 14,
-                      color: MolaRenk.uyari.withValues(alpha: 0.2),
-                    ),
-                    ListTile(
-                      key: const ValueKey('menu-kades'),
-                      dense: true,
-                      leading: KabarikIkon(
-                        ikon: Icons.shield_outlined,
-                        renk: MolaRenk.uyari,
-                        boyut: 34,
-                      ),
-                      // Yalnız "KADES"; tam adı ekran okuyucuda ve uzun basınca
-                      // (Müslüm: "ismin tam açılımını yazma çok yer tutmuş").
-                      title: Tooltip(
-                        message:
-                            ceviri.kadesKadinDestekUygulamasiYukluyseUygulama,
-                        child: Semantics(
-                          label: ceviri.kadesKadinDestekUygulamasi,
-                          excludeSemantics: true,
-                          child: const Text('KADES'),
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      ListTile(
+                        key: const ValueKey('menu-112'),
+                        dense: true,
+                        leading: KabarikIkon(
+                          ikon: Icons.emergency_outlined,
+                          renk: MolaRenk.uyari,
+                          boyut: 34,
                         ),
+                        title: Text(ceviri.acilDurum112),
+                        subtitle: Text(
+                          ceviri.aramaEkrani112YaziliAcilirAramayi,
+                        ),
+                        onTap: () {
+                          final haber = ScaffoldMessenger.maybeOf(ctx);
+                          Navigator.of(ctx).pop();
+                          // Arama açılamazsa (bilgisayarda, tablette) ne yapılacağı
+                          // söylenir.
+                          launchUrl(
+                            Uri(scheme: 'tel', path: '112'),
+                          ).catchError((Object _) => false).then((acildi) {
+                            if (!acildi) {
+                              haber?.showSnackBar(
+                                SnackBar(
+                                  content: Text(ceviri.telefonundan112yiAra),
+                                ),
+                              );
+                            }
+                          });
+                        },
                       ),
-                      trailing: Icon(
-                        Icons.open_in_new,
-                        color: MolaRenk.metinIkincil,
+                      Divider(
+                        height: 1,
+                        indent: 14,
+                        endIndent: 14,
+                        color: MolaRenk.uyari.withValues(alpha: 0.2),
                       ),
-                      onTap: () {
-                        Navigator.of(ctx).pop();
-                        kadesAc();
-                      },
-                    ),
-                  ],
+                      ListTile(
+                        key: const ValueKey('menu-kades'),
+                        dense: true,
+                        leading: KabarikIkon(
+                          ikon: Icons.shield_outlined,
+                          renk: MolaRenk.uyari,
+                          boyut: 34,
+                        ),
+                        // Yalnız "KADES"; tam adı ekran okuyucuda ve uzun basınca
+                        // (Müslüm: "ismin tam açılımını yazma çok yer tutmuş").
+                        title: Tooltip(
+                          message:
+                              ceviri.kadesKadinDestekUygulamasiYukluyseUygulama,
+                          child: Semantics(
+                            label: ceviri.kadesKadinDestekUygulamasi,
+                            excludeSemantics: true,
+                            child: const Text('KADES'),
+                          ),
+                        ),
+                        trailing: Icon(
+                          Icons.open_in_new,
+                          color: MolaRenk.metinIkincil,
+                        ),
+                        onTap: () {
+                          Navigator.of(ctx).pop();
+                          kadesAc();
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            MenuBolumu(
-              anahtar: 'kesif',
-              baslik: ceviri.kesif,
-              children: [
-                if (sehirAc != null && sehirAdi != null)
-                  ListTile(
-                    key: const ValueKey('menu-sehir'),
-                    leading: KabarikIkon(
-                      ikon: Icons.location_city,
-                      renk: MolaRenk.altin,
-                      boyut: 36,
-                    ),
-                    title: Text(sehirAdi),
-                    subtitle: Text(ceviri.kesfinVeMolaNinRotalari),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      sehirAc();
-                    },
-                  ),
-                if (paylasimlarAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-paylasimlar'),
-                    leading: KabarikIkon(
-                      ikon: Icons.public,
-                      renk: MolaRenk.altin,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.sehrinNabzi),
-                    subtitle: Text(
-                      ceviri.anlikNotlarRotalarYuruyuslerAnlatimlarSarki,
-                    ),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      paylasimlarAc();
-                    },
-                  ),
-                if (havaAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-hava'),
-                    leading: KabarikIkon(
-                      ikon: Icons.wb_sunny_outlined,
-                      renk: MolaRenk.altinParlak,
-                      boyut: 36,
-                    ),
-                    title: Text(dil('Bugünün havası', "Today's weather")),
-                    subtitle: Text(ceviri.cikmadanOnceBilmenGerekenler),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      havaAc();
-                    },
-                  ),
-                if (kacDakikamAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-kac-dakikam'),
-                    leading: KabarikIkon(
-                      ikon: Icons.timer_outlined,
-                      renk: MolaRenk.zumrut,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.kacDakikamVar),
-                    subtitle: Text(ceviri.sureyeSiganYerleriSiraylaRotamA),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      kacDakikamAc();
-                    },
-                  ),
-                if (gosterKartiAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-goster'),
-                    leading: KabarikIkon(
-                      ikon: Icons.record_voice_over_outlined,
-                      renk: MolaRenk.erguvan,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.gosterKarti),
-                    subtitle: Text(ceviri.esnafaYaDaGorevliyeGostereceginHazir),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      gosterKartiAc();
-                    },
-                  ),
-              ],
-            ),
-            // Topluluk: herkesin birlikte büyüttüğü bölüm (Gemini'nin
-            // önerisi, Müslüm 28 Aralık 2026).
-            MenuBolumu(
-              anahtar: 'topluluk',
-              baslik: ceviri.topluluk,
-              children: [
-                if (uygulamaSunucusu case final sunucu?)
-                  ListTile(
-                    key: const ValueKey('menu-oylama'),
-                    leading: KabarikIkon(
-                      ikon: Icons.how_to_vote_outlined,
-                      renk: MolaRenk.gok,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.yerOnerileriniOyla),
-                    subtitle: Text(
-                      ceviri.eksikYerBildirimlerindeOnerilenYerler,
-                    ),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      final k = bakilanNokta();
-                      if (k == null) return;
-                      isaretle();
-                      molaSayfasiAc(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              OneriOylamaEkrani(sunucu: sunucu, konum: k),
-                        ),
-                      );
-                    },
-                  ),
-                if (uygulamaSunucusu case final sunucu?)
-                  ListTile(
-                    key: const ValueKey('menu-oneri-kutusu'),
-                    leading: KabarikIkon(
-                      ikon: Icons.lightbulb_outline,
-                      renk: MolaRenk.altinParlak,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.oneriKutusu),
-                    subtitle: Text(ceviri.molaIcinOnerOnerileriOyla),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      oneriKutusuAc(context, sunucu);
-                    },
-                  ),
-                ListTile(
-                  key: const ValueKey('menu-eksik-yer'),
-                  leading: KabarikIkon(
-                    ikon: Icons.add_location_alt_outlined,
-                    renk: MolaRenk.zumrut,
-                    boyut: 36,
-                  ),
-                  title: Text(ceviri.eksikYerBildir),
-                  subtitle: Text(ceviri.haritadaOlmasiGerekenBirYer),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    if (eksikYerSec != null) {
-                      eksikYerSec();
-                      return;
-                    }
-                    geriBildirimAc(
-                      context,
-                      testNotlari: testNotlari,
-                      tur: GeriBildirimTuru.eksikYer,
-                      konum: bakilanNokta(),
-                    );
-                  },
-                ),
-              ],
-            ),
-            MenuBolumu(
-              anahtar: 'benim',
-              baslik: ceviri.benim,
-              children: [
-                if (puanlarAc != null)
-                  ListTile(
-                    key: const ValueKey('puanlarim'),
-                    leading: KabarikIkon(
-                      ikon: Icons.stars_rounded,
-                      renk: MolaRenk.altin,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.puanlarim),
-                    subtitle: puan == null
-                        ? null
-                        : Text(
-                            dil('$puan puan', sayili(puan, 'point')),
-                            style: const TextStyle(
-                              fontFeatures: [FontFeature.tabularFigures()],
-                            ),
-                          ),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      puanlarAc();
-                    },
-                  ),
-                if (rotalarimAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-rotalarim'),
-                    leading: KabarikIkon(
-                      ikon: Icons.route,
-                      renk: MolaRenk.zumrut,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.rotalarim),
-                    subtitle: Text(ceviri.suAnkiRotanVeKaydettiginRotalar),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      rotalarimAc();
-                    },
-                  ),
-                // Günün hatıra kartı her an açılır; yalnız akşam özetinden
-                // değil (Gemini raporu).
-                if (hatiraAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-hatira'),
-                    leading: KabarikIkon(
-                      ikon: Icons.photo_album_outlined,
-                      renk: MolaRenk.bakir,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.gununHatirasi2),
-                    subtitle: Text(ceviri.bugunUgradiginYerlerinKarti),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      hatiraAc();
-                    },
-                  ),
-                // Alt bant görünmüyorken (yol tarifinde) Şehir defterim ve
-                // Kaydettiğin yerler menüden açılır.
-                if (defterAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-defter'),
-                    leading: KabarikIkon(
-                      ikon: Icons.menu_book_outlined,
-                      renk: MolaRenk.altin,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.sehirDefterim),
-                    subtitle: Text(
-                      ceviri.gezdiginYerlerSemtSemtBulundugunSehir,
-                    ),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      defterAc();
-                    },
-                  ),
-                if (listelerimAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-listelerim'),
-                    leading: KabarikIkon(
-                      ikon: Icons.favorite_border,
-                      renk: MolaRenk.nar,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.sevdiklerimVeGideceklerim),
-                    subtitle: Text(ceviri.kaydettiginYerler),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      listelerimAc();
-                    },
-                  ),
-                if (gizlenenlerAc != null && gizliSayisi > 0)
-                  ListTile(
-                    key: const ValueKey('gizlenenler'),
-                    leading: Badge.count(
-                      count: gizliSayisi,
-                      backgroundColor: MolaRenk.nar,
-                      textColor: MolaRenk.yuzey,
-                      child: const Icon(Icons.visibility_off_outlined),
-                    ),
-                    title: Text(ceviri.gitmekIstemediklerim),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      gizlenenlerAc();
-                    },
-                  ),
-                if (hassasiyetAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-hassasiyet'),
-                    leading: KabarikIkon(
-                      ikon: Icons.no_food_outlined,
-                      renk: MolaRenk.bakir,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.hassasiyetlerim),
-                    subtitle: Text(
-                      ceviri.alerjenleriniSecOnerilerdeDikkateAlalim,
-                    ),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      hassasiyetAc();
-                    },
-                  ),
-              ],
-            ),
-            MenuBolumu(
-              anahtar: 'ayarlar',
-              baslik: ceviri.ayarlar,
-              children: [
-                // Gündüz, gece ya da güneşe göre (Müslüm, 28 Aralık 2026).
-                ValueListenableBuilder<Gorunum>(
-                  valueListenable: gorunumAyari,
-                  builder: (_, secili, _) => ListTile(
-                    key: const ValueKey('menu-gorunum'),
-                    leading: KabarikIkon(
-                      ikon: Icons.brightness_6_outlined,
-                      renk: MolaRenk.altin,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.gorunum),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: SegmentedButton<Gorunum>(
-                        key: const ValueKey('gorunum-secimi'),
-                        showSelectedIcon: false,
-                        style: const ButtonStyle(
-                          padding: WidgetStatePropertyAll(
-                            EdgeInsets.symmetric(horizontal: 6),
-                          ),
-                        ),
-                        segments: [
-                          ButtonSegment(
-                            value: Gorunum.gunduz,
-                            label: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                ceviri.gunduz,
-                                maxLines: 1,
-                                softWrap: false,
-                              ),
-                            ),
-                          ),
-                          ButtonSegment(
-                            value: Gorunum.gece,
-                            label: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                ceviri.gece,
-                                maxLines: 1,
-                                softWrap: false,
-                              ),
-                            ),
-                          ),
-                          ButtonSegment(
-                            value: Gorunum.gunese,
-                            label: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                ceviri.guneseGore,
-                                maxLines: 1,
-                                softWrap: false,
-                              ),
-                            ),
-                          ),
-                        ],
-                        selected: {secili},
-                        onSelectionChanged: (s) => gorunumAyari.sec(s.first),
+              MenuBolumu(
+                anahtar: 'kesif',
+                baslik: ceviri.kesif,
+                children: [
+                  if (sehirAc != null && sehirAdi != null)
+                    ListTile(
+                      key: const ValueKey('menu-sehir'),
+                      leading: KabarikIkon(
+                        ikon: Icons.location_city,
+                        renk: MolaRenk.altin,
+                        boyut: 36,
                       ),
+                      title: Text(sehirAdi),
+                      subtitle: Text(ceviri.kesfinVeMolaNinRotalari),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        sehirAc();
+                      },
                     ),
-                  ),
-                ),
-                // Hikâyelerin okunma hızı (Gemini raporu, 29 Aralık 2026).
-                ValueListenableBuilder<OkumaHizi>(
-                  valueListenable: okumaHiziAyari,
-                  builder: (_, secili, _) => ListTile(
-                    key: const ValueKey('menu-okuma-hizi'),
-                    leading: KabarikIkon(
-                      ikon: Icons.record_voice_over_outlined,
-                      renk: MolaRenk.yaprak,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.okumaHizi),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: SegmentedButton<OkumaHizi>(
-                        key: const ValueKey('okuma-hizi-secimi'),
-                        showSelectedIcon: false,
-                        style: const ButtonStyle(
-                          padding: WidgetStatePropertyAll(
-                            EdgeInsets.symmetric(horizontal: 6),
-                          ),
-                        ),
-                        segments: [
-                          ButtonSegment(
-                            value: OkumaHizi.yavas,
-                            label: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                ceviri.yavas,
-                                maxLines: 1,
-                                softWrap: false,
-                              ),
-                            ),
-                          ),
-                          ButtonSegment(
-                            value: OkumaHizi.normal,
-                            label: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                ceviri.normal,
-                                maxLines: 1,
-                                softWrap: false,
-                              ),
-                            ),
-                          ),
-                          ButtonSegment(
-                            value: OkumaHizi.hizli,
-                            label: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                ceviri.hizli,
-                                maxLines: 1,
-                                softWrap: false,
-                              ),
-                            ),
-                          ),
-                        ],
-                        selected: {secili},
-                        onSelectionChanged: (s) => okumaHiziAyari.sec(s.first),
+                  if (paylasimlarAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-paylasimlar'),
+                      leading: KabarikIkon(
+                        ikon: Icons.public,
+                        renk: MolaRenk.altin,
+                        boyut: 36,
                       ),
+                      title: Text(ceviri.sehrinNabzi),
+                      subtitle: Text(
+                        ceviri.anlikNotlarRotalarYuruyuslerAnlatimlarSarki,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        paylasimlarAc();
+                      },
                     ),
-                  ),
-                ),
-                ListTile(
-                  key: const ValueKey('menu-dil'),
-                  leading: KabarikIkon(
-                    ikon: Icons.translate,
-                    renk: MolaRenk.gok,
-                    boyut: 36,
-                  ),
-                  title: Text(ceviri.dil),
-                  subtitle: Text(switch (dilAyari.value) {
-                    Dil.tr => 'Türkçe',
-                    Dil.en => 'English',
-                    Dil.ar => 'العربية',
-                  }),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    isaretle();
-                    _dilSec(context);
-                  },
-                ),
-                ValueListenableBuilder<bool>(
-                  valueListenable: muzekartAyari,
-                  builder: (_, kartVar, _) => SwitchListTile(
-                    key: const ValueKey('menu-muzekart'),
-                    secondary: KabarikIkon(
-                      ikon: Icons.card_membership_outlined,
-                      renk: MolaRenk.bakir,
-                      boyut: 36,
+                  if (havaAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-hava'),
+                      leading: KabarikIkon(
+                        ikon: Icons.wb_sunny_outlined,
+                        renk: MolaRenk.altinParlak,
+                        boyut: 36,
+                      ),
+                      title: Text(dil('Bugünün havası', "Today's weather")),
+                      subtitle: Text(ceviri.cikmadanOnceBilmenGerekenler),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        havaAc();
+                      },
                     ),
-                    title: Text(ceviri.muzekartImVar),
-                    subtitle: Text(
-                      ceviri.gectigiYerlerdeUcretsizGirisiGosteririm,
+                  if (kacDakikamAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-kac-dakikam'),
+                      leading: KabarikIkon(
+                        ikon: Icons.timer_outlined,
+                        renk: MolaRenk.zumrut,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.kacDakikamVar),
+                      subtitle: Text(ceviri.sureyeSiganYerleriSiraylaRotamA),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        kacDakikamAc();
+                      },
                     ),
-                    value: kartVar,
-                    onChanged: (v) => muzekartAyari.sec(v),
-                  ),
-                ),
-                // Şehrin nabzı küresinin görünümü ve boyu (Müslüm, 27 Aralık).
-                ListTile(
-                  key: const ValueKey('menu-kure'),
-                  leading: KabarikIkon(
-                    ikon: Icons.blur_circular,
-                    renk: MolaRenk.altin,
-                    boyut: 36,
-                  ),
-                  title: Text(ceviri.sehrinNabziKuresi),
-                  subtitle: Text(
-                    '${kureAyari.gorunum.ad} · ${kureAyari.renk.ad} · '
-                    '${kureAyari.buyuk ? ceviri.buyuk : ceviri.kucuk}',
-                  ),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    isaretle();
-                    _kureSec(context);
-                  },
-                ),
-                // Web'de üç boyutlu harita yok; anahtar orada bir şey yapmaz.
-                if (!kIsWeb)
-                  ValueListenableBuilder<bool>(
-                    valueListenable: haritaGorunumuAyari,
-                    builder: (_, mola, _) => SwitchListTile(
-                      key: const ValueKey('menu-harita-gorunumu'),
-                      secondary: KabarikIkon(
-                        ikon: Icons.map_outlined,
+                  if (gosterKartiAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-goster'),
+                      leading: KabarikIkon(
+                        ikon: Icons.record_voice_over_outlined,
+                        renk: MolaRenk.erguvan,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.gosterKarti),
+                      subtitle: Text(
+                        ceviri.esnafaYaDaGorevliyeGostereceginHazir,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        gosterKartiAc();
+                      },
+                    ),
+                ],
+              ),
+              // Topluluk: herkesin birlikte büyüttüğü bölüm (Gemini'nin
+              // önerisi, Müslüm 28 Aralık 2026).
+              MenuBolumu(
+                anahtar: 'topluluk',
+                baslik: ceviri.topluluk,
+                children: [
+                  if (uygulamaSunucusu case final sunucu?)
+                    ListTile(
+                      key: const ValueKey('menu-oylama'),
+                      leading: KabarikIkon(
+                        ikon: Icons.how_to_vote_outlined,
                         renk: MolaRenk.gok,
                         boyut: 36,
                       ),
-                      title: Text(ceviri.molaHaritaGorunumuDeneme),
+                      title: Text(ceviri.yerOnerileriniOyla),
                       subtitle: Text(
-                        ceviri.openstreetmapIleCizilenKendiHaritamiz,
+                        ceviri.eksikYerBildirimlerindeOnerilenYerler,
                       ),
-                      value: mola,
-                      onChanged: (v) => haritaGorunumuAyari.sec(v),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        final k = bakilanNokta();
+                        if (k == null) return;
+                        isaretle();
+                        molaSayfasiAc(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                OneriOylamaEkrani(sunucu: sunucu, konum: k),
+                          ),
+                        );
+                      },
                     ),
-                  ),
-                if (takipDegistir != null)
+                  if (uygulamaSunucusu case final sunucu?)
+                    ListTile(
+                      key: const ValueKey('menu-oneri-kutusu'),
+                      leading: KabarikIkon(
+                        ikon: Icons.lightbulb_outline,
+                        renk: MolaRenk.altinParlak,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.oneriKutusu),
+                      subtitle: Text(ceviri.molaIcinOnerOnerileriOyla),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        oneriKutusuAc(context, sunucu);
+                      },
+                    ),
                   ListTile(
-                    key: const ValueKey('menu-takip'),
+                    key: const ValueKey('menu-eksik-yer'),
                     leading: KabarikIkon(
-                      ikon: takipDuraklatildi
-                          ? Icons.location_on_outlined
-                          : Icons.location_disabled_outlined,
+                      ikon: Icons.add_location_alt_outlined,
                       renk: MolaRenk.zumrut,
                       boyut: 36,
                     ),
-                    title: Text(
-                      takipDuraklatildi
-                          ? ceviri.konumTakibiniSurdur
-                          : ceviri.konumTakibiniDuraklat,
+                    title: Text(ceviri.eksikYerBildir),
+                    subtitle: Text(ceviri.haritadaOlmasiGerekenBirYer),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      if (eksikYerSec != null) {
+                        eksikYerSec();
+                        return;
+                      }
+                      geriBildirimAc(
+                        context,
+                        testNotlari: testNotlari,
+                        tur: GeriBildirimTuru.eksikYer,
+                        konum: bakilanNokta(),
+                      );
+                    },
+                  ),
+                ],
+              ),
+              MenuBolumu(
+                anahtar: 'benim',
+                baslik: ceviri.benim,
+                children: [
+                  if (puanlarAc != null)
+                    ListTile(
+                      key: const ValueKey('puanlarim'),
+                      leading: KabarikIkon(
+                        ikon: Icons.stars_rounded,
+                        renk: MolaRenk.altin,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.puanlarim),
+                      subtitle: puan == null
+                          ? null
+                          : Text(
+                              dil('$puan puan', sayili(puan, 'point')),
+                              style: const TextStyle(
+                                fontFeatures: [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        puanlarAc();
+                      },
                     ),
+                  if (rotalarimAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-rotalarim'),
+                      leading: KabarikIkon(
+                        ikon: Icons.route,
+                        renk: MolaRenk.zumrut,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.rotalarim),
+                      subtitle: Text(ceviri.suAnkiRotanVeKaydettiginRotalar),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        rotalarimAc();
+                      },
+                    ),
+                  // Günün hatıra kartı her an açılır; yalnız akşam özetinden
+                  // değil (Gemini raporu).
+                  if (hatiraAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-hatira'),
+                      leading: KabarikIkon(
+                        ikon: Icons.photo_album_outlined,
+                        renk: MolaRenk.bakir,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.gununHatirasi2),
+                      subtitle: Text(ceviri.bugunUgradiginYerlerinKarti),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        hatiraAc();
+                      },
+                    ),
+                  // Alt bant görünmüyorken (yol tarifinde) Şehir defterim ve
+                  // Kaydettiğin yerler menüden açılır.
+                  if (defterAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-defter'),
+                      leading: KabarikIkon(
+                        ikon: Icons.menu_book_outlined,
+                        renk: MolaRenk.altin,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.sehirDefterim),
+                      subtitle: Text(
+                        ceviri.gezdiginYerlerSemtSemtBulundugunSehir,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        defterAc();
+                      },
+                    ),
+                  if (listelerimAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-listelerim'),
+                      leading: KabarikIkon(
+                        ikon: Icons.favorite_border,
+                        renk: MolaRenk.nar,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.sevdiklerimVeGideceklerim),
+                      subtitle: Text(ceviri.kaydettiginYerler),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        listelerimAc();
+                      },
+                    ),
+                  if (gizlenenlerAc != null && gizliSayisi > 0)
+                    ListTile(
+                      key: const ValueKey('gizlenenler'),
+                      leading: Badge.count(
+                        count: gizliSayisi,
+                        backgroundColor: MolaRenk.nar,
+                        textColor: MolaRenk.yuzey,
+                        child: const Icon(Icons.visibility_off_outlined),
+                      ),
+                      title: Text(ceviri.gitmekIstemediklerim),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        gizlenenlerAc();
+                      },
+                    ),
+                  if (hassasiyetAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-hassasiyet'),
+                      leading: KabarikIkon(
+                        ikon: Icons.no_food_outlined,
+                        renk: MolaRenk.bakir,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.hassasiyetlerim),
+                      subtitle: Text(
+                        ceviri.alerjenleriniSecOnerilerdeDikkateAlalim,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        hassasiyetAc();
+                      },
+                    ),
+                ],
+              ),
+              MenuBolumu(
+                anahtar: 'ayarlar',
+                baslik: ceviri.ayarlar,
+                children: [
+                  // Gündüz, gece ya da güneşe göre (Müslüm, 28 Aralık 2026).
+                  ValueListenableBuilder<Gorunum>(
+                    valueListenable: gorunumAyari,
+                    builder: (_, secili, _) => ListTile(
+                      key: const ValueKey('menu-gorunum'),
+                      leading: KabarikIkon(
+                        ikon: Icons.brightness_6_outlined,
+                        renk: MolaRenk.altin,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.gorunum),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: SegmentedButton<Gorunum>(
+                          key: const ValueKey('gorunum-secimi'),
+                          showSelectedIcon: false,
+                          style: const ButtonStyle(
+                            padding: WidgetStatePropertyAll(
+                              EdgeInsets.symmetric(horizontal: 6),
+                            ),
+                          ),
+                          segments: [
+                            ButtonSegment(
+                              value: Gorunum.gunduz,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  ceviri.gunduz,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                ),
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: Gorunum.gece,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  ceviri.gece,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                ),
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: Gorunum.gunese,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  ceviri.guneseGore,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                ),
+                              ),
+                            ),
+                          ],
+                          selected: {secili},
+                          onSelectionChanged: (s) => gorunumAyari.sec(s.first),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Hikâyelerin okunma hızı (Gemini raporu, 29 Aralık 2026).
+                  ValueListenableBuilder<OkumaHizi>(
+                    valueListenable: okumaHiziAyari,
+                    builder: (_, secili, _) => ListTile(
+                      key: const ValueKey('menu-okuma-hizi'),
+                      leading: KabarikIkon(
+                        ikon: Icons.record_voice_over_outlined,
+                        renk: MolaRenk.yaprak,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.okumaHizi),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: SegmentedButton<OkumaHizi>(
+                          key: const ValueKey('okuma-hizi-secimi'),
+                          showSelectedIcon: false,
+                          style: const ButtonStyle(
+                            padding: WidgetStatePropertyAll(
+                              EdgeInsets.symmetric(horizontal: 6),
+                            ),
+                          ),
+                          segments: [
+                            ButtonSegment(
+                              value: OkumaHizi.yavas,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  ceviri.yavas,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                ),
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: OkumaHizi.normal,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  ceviri.normal,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                ),
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: OkumaHizi.hizli,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  ceviri.hizli,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                ),
+                              ),
+                            ),
+                          ],
+                          selected: {secili},
+                          onSelectionChanged: (s) =>
+                              okumaHiziAyari.sec(s.first),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Kasmanın nerede olduğu sayıyla görülsün (Müslüm, 1 Ocak 2027).
+                  ListenableBuilder(
+                    listenable: hizOlcer,
+                    builder: (_, _) => SwitchListTile(
+                      key: const ValueKey('menu-hiz-olc'),
+                      secondary: KabarikIkon(
+                        ikon: Icons.speed_outlined,
+                        renk: MolaRenk.gok,
+                        boyut: 36,
+                      ),
+                      value: hizOlcer.acik,
+                      onChanged: (_) => hizOlcer.degistir(),
+                      title: Text(ceviri.haritaninHiziniGoster),
+                      subtitle: Text(ceviri.haritaninHiziniGosterAciklama),
+                    ),
+                  ),
+                  ListTile(
+                    key: const ValueKey('menu-dil'),
+                    leading: KabarikIkon(
+                      ikon: Icons.translate,
+                      renk: MolaRenk.gok,
+                      boyut: 36,
+                    ),
+                    title: Text(ceviri.dil),
+                    subtitle: Text(switch (dilAyari.value) {
+                      Dil.tr => 'Türkçe',
+                      Dil.en => 'English',
+                      Dil.ar => 'العربية',
+                    }),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      isaretle();
+                      _dilSec(context);
+                    },
+                  ),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: muzekartAyari,
+                    builder: (_, kartVar, _) => SwitchListTile(
+                      key: const ValueKey('menu-muzekart'),
+                      secondary: KabarikIkon(
+                        ikon: Icons.card_membership_outlined,
+                        renk: MolaRenk.bakir,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.muzekartImVar),
+                      subtitle: Text(
+                        ceviri.gectigiYerlerdeUcretsizGirisiGosteririm,
+                      ),
+                      value: kartVar,
+                      onChanged: (v) => muzekartAyari.sec(v),
+                    ),
+                  ),
+                  // Şehrin nabzı küresinin görünümü ve boyu (Müslüm, 27 Aralık).
+                  ListTile(
+                    key: const ValueKey('menu-kure'),
+                    leading: KabarikIkon(
+                      ikon: Icons.blur_circular,
+                      renk: MolaRenk.altin,
+                      boyut: 36,
+                    ),
+                    title: Text(ceviri.sehrinNabziKuresi),
                     subtitle: Text(
-                      takipDuraklatildi
-                          ? ceviri.yakindakiYerleriYenidenHaberVeririm
-                          : ceviri.pilKorunurBuSiradaYakindakiYerleri,
+                      '${kureAyari.gorunum.ad} · ${kureAyari.renk.ad} · '
+                      '${kureAyari.buyuk ? ceviri.buyuk : ceviri.kucuk}',
                     ),
                     onTap: () {
                       Navigator.of(ctx).pop();
-                      takipDegistir();
+                      isaretle();
+                      _kureSec(context);
                     },
                   ),
-                ListTile(
-                  key: const ValueKey('menu-gizlilik'),
-                  leading: KabarikIkon(
-                    ikon: Icons.lock_outline,
-                    renk: MolaRenk.metinIkincil,
-                    boyut: 36,
-                  ),
-                  title: Text(ceviri.gizlilik),
-                  subtitle: Text(ceviri.konumunVeVerilerinNereyeGider),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    isaretle();
-                    molaSayfasiAc(
-                      context,
-                      MaterialPageRoute<void>(builder: (_) => GizlilikEkrani()),
-                    );
-                  },
-                ),
-                if (tanitimiAc != null)
+                  // Web'de üç boyutlu harita yok; anahtar orada bir şey yapmaz.
+                  if (!kIsWeb)
+                    ValueListenableBuilder<bool>(
+                      valueListenable: haritaGorunumuAyari,
+                      builder: (_, mola, _) => SwitchListTile(
+                        key: const ValueKey('menu-harita-gorunumu'),
+                        secondary: KabarikIkon(
+                          ikon: Icons.map_outlined,
+                          renk: MolaRenk.gok,
+                          boyut: 36,
+                        ),
+                        title: Text(ceviri.molaHaritaGorunumuDeneme),
+                        subtitle: Text(
+                          ceviri.openstreetmapIleCizilenKendiHaritamiz,
+                        ),
+                        value: mola,
+                        onChanged: (v) => haritaGorunumuAyari.sec(v),
+                      ),
+                    ),
+                  if (takipDegistir != null)
+                    ListTile(
+                      key: const ValueKey('menu-takip'),
+                      leading: KabarikIkon(
+                        ikon: takipDuraklatildi
+                            ? Icons.location_on_outlined
+                            : Icons.location_disabled_outlined,
+                        renk: MolaRenk.zumrut,
+                        boyut: 36,
+                      ),
+                      title: Text(
+                        takipDuraklatildi
+                            ? ceviri.konumTakibiniSurdur
+                            : ceviri.konumTakibiniDuraklat,
+                      ),
+                      subtitle: Text(
+                        takipDuraklatildi
+                            ? ceviri.yakindakiYerleriYenidenHaberVeririm
+                            : ceviri.pilKorunurBuSiradaYakindakiYerleri,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        takipDegistir();
+                      },
+                    ),
                   ListTile(
-                    key: const ValueKey('menu-tanitim'),
+                    key: const ValueKey('menu-gizlilik'),
                     leading: KabarikIkon(
-                      ikon: Icons.auto_stories_outlined,
-                      renk: MolaRenk.erguvan,
+                      ikon: Icons.lock_outline,
+                      renk: MolaRenk.metinIkincil,
                       boyut: 36,
                     ),
-                    title: Text(ceviri.molaNedir),
-                    subtitle: Text(ceviri.tanitimiYenidenGor),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      tanitimiAc();
-                    },
-                  ),
-                // Yayın sürümünde yalnız yöneticiye görünür; geliştirme/testte açık.
-                if (denemeNotlariGoster ?? (yonetici || !kReleaseMode))
-                  ListTile(
-                    key: const ValueKey('menu-test-notlari'),
-                    leading: KabarikIkon(
-                      ikon: Icons.fact_check_outlined,
-                      renk: MolaRenk.zumrut,
-                      boyut: 36,
-                    ),
-                    title: Text(ceviri.denemeNotlarim),
-                    subtitle: Text(ceviri.bildirimlerinVeMolaOlcumu),
+                    title: Text(ceviri.gizlilik),
+                    subtitle: Text(ceviri.konumunVeVerilerinNereyeGider),
                     onTap: () {
                       Navigator.of(ctx).pop();
                       isaretle();
                       molaSayfasiAc(
                         context,
                         MaterialPageRoute<void>(
-                          builder: (_) => TestNotlariEkrani(
-                            testNotlari: testNotlari,
-                            paylas: paylas,
-                          ),
+                          builder: (_) => GizlilikEkrani(),
                         ),
                       );
                     },
                   ),
-                if (yonetici && onayAc != null)
-                  ListTile(
-                    key: const ValueKey('menu-onay'),
-                    leading: KabarikIkon(
-                      ikon: Icons.fact_check_outlined,
-                      renk: MolaRenk.zumrut,
-                      boyut: 36,
+                  if (tanitimiAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-tanitim'),
+                      leading: KabarikIkon(
+                        ikon: Icons.auto_stories_outlined,
+                        renk: MolaRenk.erguvan,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.molaNedir),
+                      subtitle: Text(ceviri.tanitimiYenidenGor),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        tanitimiAc();
+                      },
                     ),
-                    title: Text(ceviri.onayBekleyenler),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      isaretle();
-                      onayAc();
-                    },
-                  ),
-              ],
-            ),
-          ],
+                  // Yayın sürümünde yalnız yöneticiye görünür; geliştirme/testte açık.
+                  if (denemeNotlariGoster ?? (yonetici || !kReleaseMode))
+                    ListTile(
+                      key: const ValueKey('menu-test-notlari'),
+                      leading: KabarikIkon(
+                        ikon: Icons.fact_check_outlined,
+                        renk: MolaRenk.zumrut,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.denemeNotlarim),
+                      subtitle: Text(ceviri.bildirimlerinVeMolaOlcumu),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        molaSayfasiAc(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => TestNotlariEkrani(
+                              testNotlari: testNotlari,
+                              paylas: paylas,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  if (yonetici && onayAc != null)
+                    ListTile(
+                      key: const ValueKey('menu-onay'),
+                      leading: KabarikIkon(
+                        ikon: Icons.fact_check_outlined,
+                        renk: MolaRenk.zumrut,
+                        boyut: 36,
+                      ),
+                      title: Text(ceviri.onayBekleyenler),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        isaretle();
+                        onayAc();
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     ),

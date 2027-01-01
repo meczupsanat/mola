@@ -1,14 +1,23 @@
-// Yürüyüş yolu geçidi: uygulama OpenRouteService'e doğrudan değil, buradan
+// Yürüyüş ve bisiklet yolu geçidi: uygulama OpenRouteService'e doğrudan değil, buradan
 // gider. Anahtar yalnız sunucuda durur (Gemini raporu, 28 Aralık 2026).
 // Yalnız oturum açmış (misafir dahil) kullanıcılar, günde sınırlı sayıda
-// ve yalnız kısa yürüyüş yolları için çağırabilir.
+// ve yalnız Türkiye içindeki yollar için çağırabilir.
 
 // Servis Kasım 2026'da bu adrese taşındı; eskisi artık 410 veriyor.
 const ORS = "https://api.heigit.org/openrouteservice/v2/directions";
-const PROFILLER = new Set(["foot-walking", "wheelchair"]);
+const PROFILLER = new Set([
+  "foot-walking",
+  "wheelchair",
+  // Mapbox'ın bisiklet yolu Üsküdar'dan Ankara'ya bile vapura bindiriyordu
+  // (1 Ocak 2027'de ölçüldü); scooter da bu yolu kullanır.
+  "cycling-regular",
+]);
 const GUNLUK_SINIR = 300;
-// İki nokta arası en çok 40 km (uygulama 8 km'den uzununu zaten istemez).
-const EN_COK_METRE = 40000;
+// Edirne'den Hakkâri'ye kuş uçuşu 1600 km; bundan uzağı ülke içinde yoktur.
+const EN_COK_METRE = 1700000;
+// Seçenekli yol ve vapursuz ikinci deneme yalnız yakın yerler için istenir;
+// servis uzun yolda seçenek vermiyor.
+const YAKIN_METRE = 40000;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -80,7 +89,10 @@ Deno.serve(async (istek: Request) => {
   ) {
     return cevap(400, { hata: "bölge dışı" });
   }
-  if (metre(noktalar[0], noktalar[1]) > EN_COK_METRE) {
+  const uzaklik = metre(noktalar[0], noktalar[1]);
+  const yakin = uzaklik <= YAKIN_METRE;
+  const vapursuzIstendi = govde.vapursuz === true;
+  if (uzaklik > EN_COK_METRE) {
     return cevap(400, { hata: "çok uzak" });
   }
   // Günlük sayaç kullanıcının kendi oturumuyla sayılır.
@@ -117,7 +129,7 @@ Deno.serve(async (istek: Request) => {
         elevation: true,
         instructions: true,
         language: dil,
-        ...(profil === "foot-walking"
+        ...(yakin && profil !== "wheelchair"
           ? { alternative_routes: { target_count: 3 } }
           : {}),
         ...(vapursuz ? { options: { avoid_features: ["ferries"] } } : {}),
@@ -126,7 +138,7 @@ Deno.serve(async (istek: Request) => {
     });
   let ors: Response;
   try {
-    ors = await sor(false, 12_000);
+    ors = await sor(vapursuzIstendi, yakin ? 12_000 : 20_000);
   } catch {
     return cevap(502, { hata: "yol servisi yanıt vermedi" });
   }
@@ -137,7 +149,7 @@ Deno.serve(async (istek: Request) => {
     return cevap(ors.status === 429 ? 429 : 502, { hata: "yol bulunamadı" });
   }
   let metin = await ors.text();
-  if (hepsiVapurlu(metin)) {
+  if (yakin && !vapursuzIstendi && hepsiVapurlu(metin)) {
     // Karadan yol varsa o verilir. Deniz aşırı yerde (Kadıköy, Adalar) böyle
     // yol yoktur; servis uzun süre arar, beklemeden vapurlu yolla kalınır.
     try {

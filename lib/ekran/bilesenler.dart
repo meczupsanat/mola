@@ -997,53 +997,56 @@ class DesenliUst extends StatelessWidget {
         ),
         Positioned.fill(
           key: const ValueKey('desenli-ust'),
-          child: IgnorePointer(
-            child: ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (r) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFFFFFFFF),
-                  Color(0x99FFFFFF),
-                  Color(0x33FFFFFF),
-                  Color(0x00FFFFFF),
-                ],
-                stops: [0, 0.3, 0.65, 1],
-              ).createShader(r),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: const Alignment(-0.9, -1),
-                        radius: 1.3,
-                        colors: [
-                          MolaRenk.bakir.withValues(alpha: 0.16),
-                          MolaRenk.bakir.withValues(alpha: 0),
-                        ],
+          // Üstteki içerik kıpırdadıkça desen yeniden çizilmesin.
+          child: RepaintBoundary(
+            child: IgnorePointer(
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFFFFFFFF),
+                    Color(0x99FFFFFF),
+                    Color(0x33FFFFFF),
+                    Color(0x00FFFFFF),
+                  ],
+                  stops: [0, 0.3, 0.65, 1],
+                ).createShader(r),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          center: const Alignment(-0.9, -1),
+                          radius: 1.3,
+                          colors: [
+                            MolaRenk.bakir.withValues(alpha: 0.16),
+                            MolaRenk.bakir.withValues(alpha: 0),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  // Sağdan hafif çam yeşili ışık; logodaki kuşların
-                  // arkasındaki geçişli yeşil gibi.
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: const Alignment(1, -0.2),
-                        radius: 1.1,
-                        colors: [
-                          MolaRenk.camParlak.withValues(alpha: 0.45),
-                          MolaRenk.cam.withValues(alpha: 0.15),
-                          MolaRenk.cam.withValues(alpha: 0),
-                        ],
-                        stops: const [0, 0.5, 1],
+                    // Sağdan hafif çam yeşili ışık; logodaki kuşların
+                    // arkasındaki geçişli yeşil gibi.
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          center: const Alignment(1, -0.2),
+                          radius: 1.1,
+                          colors: [
+                            MolaRenk.camParlak.withValues(alpha: 0.45),
+                            MolaRenk.cam.withValues(alpha: 0.15),
+                            MolaRenk.cam.withValues(alpha: 0),
+                          ],
+                          stops: const [0, 0.5, 1],
+                        ),
                       ),
                     ),
-                  ),
-                  const GirihDeseni(aralik: 56, saydamlik: 0.2),
-                ],
+                    const GirihDeseni(aralik: 56, saydamlik: 0.2),
+                  ],
+                ),
               ),
             ),
           ),

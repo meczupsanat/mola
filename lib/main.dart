@@ -5,7 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
-    show MapboxOptions;
+    show MapboxMapsOptions, MapboxOptions;
 import 'package:material_ui/material_ui.dart';
 
 import 'durum/listelerim.dart';
@@ -74,6 +74,10 @@ Future<void> main() async {
   // Telefondaki 3B harita anahtarı buradan alır.
   if (!kIsWeb && HaritaKaynagi.anahtar.isNotEmpty) {
     MapboxOptions.setAccessToken(HaritaKaynagi.anahtar);
+    // Şehir ve ülke adları uygulamanın dilinde yazılsın ("Kıbrıs").
+    void haritaDili() => MapboxMapsOptions.setLanguage(dilAyari.value.name);
+    haritaDili();
+    dilAyari.addListener(haritaDili);
   }
   runApp(
     MolaUygulamasi(

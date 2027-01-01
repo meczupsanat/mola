@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
+import 'mesafe.dart';
 import 'yokus.dart';
 import 'yol_servisi.dart';
 import 'yol_tarifi.dart';
@@ -54,8 +56,8 @@ class YolGecidi {
   final Future<Map<String, String>?> Function({bool yenile}) basliklar;
 }
 
-/// OpenRouteService ile yürüyüş yolu, MOLA sunucusunun geçidinden. Diğer
-/// her iş (adres arama, bisiklet, toplu taşıma) [ic] servise kalır.
+/// OpenRouteService ile yürüyüş, bisiklet ve scooter yolu, MOLA sunucusunun
+/// geçidinden. Adres arama ve servis yanıt vermeyince yol [ic] servise kalır.
 ///
 /// [basamaksiz] açıkken tekerlekli sandalye profili kullanılır: basamak ve
 /// çok bozuk zemin içeren yollardan kaçınılır.
@@ -84,52 +86,160 @@ class OrsYolServisi extends YolServisi {
 
   @override
   Future<List<Yol>> yollarBul(LatLng a, LatLng b, UlasimTuru tur) async {
-    if (tur != UlasimTuru.yuruyus) return ic.yollarBul(a, b, tur);
-    final istendi = basamaksiz();
-    final profil = istendi ? 'wheelchair' : 'foot-walking';
-    // Basamaksız yol bulunamazsa yedek yol kullanılır ama işaretlenir:
-    // kullanıcı basamak olabileceğini rota kartında görür.
-    Future<List<Yol>> yedek() async {
-      final y = await ic.yollarBul(a, b, tur);
+    final yuruyus = tur == UlasimTuru.yuruyus;
+    final istendi = yuruyus && basamaksiz();
+    final profil = !yuruyus
+        ? 'cycling-regular'
+        : istendi
+        ? 'wheelchair'
+        : 'foot-walking';
+    // Şehirler arası yolda iki yol birden sorulur: servisin bulduğu ve
+    // Boğaz'ı en kısa vapurla geçip gerisini karadan giden.
+    final azVapurlu = metreArasi(a, b) > _uzakMetre && bogaziGeciyor(a, b)
+        ? _enAzVapurla(a, b, profil)
+        : Future<Yol?>.value();
+    final sonuclar = await (_sor(a, b, profil), azVapurlu).wait;
+    var yollar = vapursuzlariSec(sonuclar.$1);
+    if (sonuclar.$2 case final az?) {
+      // Karaya en yakın yol önce gelir (Müslüm, 1 Ocak 2027: "sadece kara
+      // yoluna yönelik alternatif Rota vermiyor").
+      if (yollar.every((y) => y.vapurMetre > az.vapurMetre + 3000)) {
+        yollar = [az, ...yollar];
+      }
+    }
+    if (yollar.isEmpty) {
+      // Sunucuya ulaşılamazsa, sınır dolduysa ya da internet yoksa Mapbox'a
+      // düşer. Basamaksız yol bulunamazsa yedek yol işaretlenir: kullanıcı
+      // basamak olabileceğini rota kartında görür.
+      // Basamaksız profil 300 kilometreden uzağı aramaz; uzakta önce
+      // olağan yürüyüş yolu denenir.
+      var y = istendi && metreArasi(a, b) > _uzakMetre
+          ? vapursuzlariSec(await _sor(a, b, 'foot-walking'))
+          : const <Yol>[];
+      if (y.isEmpty) y = await ic.yollarBul(a, b, tur);
       return istendi ? [for (final e in y) e.basamaksizBulunamadi()] : y;
+    }
+    if (tur.sureCarpani == 1) return yollar;
+    return [for (final y in yollar) y.sureyle(y.saniye * tur.sureCarpani)];
+  }
+
+  /// Karadan iskeleye, Beşiktaş-Üsküdar vapuru, karadan hedefe. Boğaz'ın
+  /// köprüleri yayaya ve bisiklete kapalı olduğu için vapursuz yol yok.
+  Future<Yol?> _enAzVapurla(LatLng a, LatLng b, String profil) async {
+    final dogudan = bogazinDogusunda(a);
+    final bas = dogudan ? uskudarIskelesi : besiktasIskelesi;
+    final son = dogudan ? besiktasIskelesi : uskudarIskelesi;
+    final parcalar = await Future.wait([
+      _sor(a, bas, profil, vapursuz: true),
+      _sor(bas, son, profil),
+      _sor(son, b, profil, vapursuz: true),
+    ]);
+    if (parcalar.any((p) => p.isEmpty)) return null;
+    final adlar = [ceviri.besiktasIskelesi, ceviri.uskudarIskelesi];
+    return yollariBirlestir([
+      for (final p in parcalar) p.first,
+    ], dogudan ? adlar.reversed.toList() : adlar);
+  }
+
+  /// Geçitten yol sorar; yanıt gelmezse boş döner.
+  Future<List<Yol>> _sor(
+    LatLng a,
+    LatLng b,
+    String profil, {
+    bool vapursuz = false,
+  }) async {
+    final uzak = metreArasi(a, b) > _uzakMetre;
+    Future<http.Response?> cagir({bool yenile = false}) async {
+      final basliklar = await gecit.basliklar(yenile: yenile);
+      if (basliklar == null) return null;
+      return _istemci
+          .post(
+            gecit.adres,
+            headers: basliklar,
+            body: jsonEncode({
+              'profil': profil,
+              'coordinates': [
+                [a.longitude, a.latitude],
+                [b.longitude, b.latitude],
+              ],
+              'language': ingilizceMi ? 'en' : 'tr',
+              if (vapursuz) 'vapursuz': true,
+            }),
+          )
+          // Geçit gerekirse vapursuz yolu ikinci kez sorar; uzun yolun
+          // yanıtı bir megabaytı bulur.
+          .timeout(Duration(seconds: uzak ? 30 : 20));
     }
 
     try {
-      Future<http.Response?> cagir({bool yenile = false}) async {
-        final basliklar = await gecit.basliklar(yenile: yenile);
-        if (basliklar == null) return null;
-        return _istemci
-            .post(
-              gecit.adres,
-              headers: basliklar,
-              body: jsonEncode({
-                'profil': profil,
-                'coordinates': [
-                  [a.longitude, a.latitude],
-                  [b.longitude, b.latitude],
-                ],
-                'language': ingilizceMi ? 'en' : 'tr',
-              }),
-            )
-            // Geçit gerekirse vapursuz yolu ikinci kez sorar.
-            .timeout(const Duration(seconds: 20));
-      }
-
       var c = await cagir();
       if (c?.statusCode == 401) c = await cagir(yenile: true);
-      if (c == null || c.statusCode != 200) return await yedek();
-      final yollar = vapursuzlariSec(orsYollariniOku(utf8.decode(c.bodyBytes)));
-      return yollar.isEmpty ? await yedek() : yollar;
+      if (c == null || c.statusCode != 200) return const [];
+      final govde = c.bodyBytes;
+      return govde.length < 200000
+          ? orsYollariniOku(utf8.decode(govde), profil: profil)
+          : await compute(_arkadaOku, (govde, profil, dilAyari.value));
     } catch (_) {
-      // Sunucuya ulaşılamazsa, sınır dolduysa ya da internet yoksa Mapbox'a
-      // düşer.
-      return yedek();
+      return const [];
     }
   }
 }
 
+/// Bundan uzak yerler şehirler arası sayılır; servis seçenek vermez.
+const _uzakMetre = 40000.0;
+
+List<Yol> _arkadaOku((Uint8List, String, Dil) g) {
+  // Ayrı iş parçacığı uygulamanın dilini bilmez.
+  dilAyari.value = g.$3;
+  return orsYollariniOku(utf8.decode(g.$1), profil: g.$2);
+}
+
+/// İki yakanın en kısa vapuru; iskelelerin yeri Google Haritalar'dan
+/// bakıldı (1 Ocak 2027).
+const besiktasIskelesi = LatLng(41.0409, 29.0076);
+const uskudarIskelesi = LatLng(41.0279, 29.0155);
+
+/// Boğaz'ın ortası, güneyden kuzeye: (enlem, boylam).
+const _bogaz = [
+  (40.90, 28.95),
+  (41.00, 28.995),
+  (41.03, 29.012),
+  (41.05, 29.040),
+  (41.085, 29.060),
+  (41.12, 29.075),
+  (41.15, 29.060),
+  (41.18, 29.085),
+  (41.23, 29.130),
+];
+
+/// Nokta Boğaz'ın Anadolu yakasında mı? Marmara'nın güneyi ve ülkenin geri
+/// kalanı da doğu sayılır; Trakya batıdır.
+bool bogazinDogusunda(LatLng p) {
+  // Marmara'nın güneyi doğudadır; Trakya kıyısı ve Gelibolu Yarımadası batıda.
+  if (p.latitude < _bogaz.first.$1) {
+    final trakya =
+        p.latitude > 40.5 && p.longitude < 27.5 ||
+        p.latitude > 40.03 && p.longitude < 26.2 + (p.latitude - 40.03) * 1.45;
+    return !trakya;
+  }
+  for (var i = 1; i < _bogaz.length; i++) {
+    final (e1, b1) = _bogaz[i - 1];
+    final (e2, b2) = _bogaz[i];
+    if (p.latitude <= e2) {
+      return p.longitude > b1 + (b2 - b1) * (p.latitude - e1) / (e2 - e1);
+    }
+  }
+  return p.longitude > _bogaz.last.$2;
+}
+
+/// İki yer Boğaz'ın ayrı yakalarında mı?
+bool bogaziGeciyor(LatLng a, LatLng b) =>
+    bogazinDogusunda(a) != bogazinDogusunda(b);
+
 /// OpenRouteService GeoJSON yanıtındaki yollar.
-List<Yol> orsYollariniOku(String govde) {
+/// Zemin ve basamak bilgisi yalnız yürüyüşte anlatılır.
+List<Yol> orsYollariniOku(String govde, {String profil = 'foot-walking'}) {
+  final bisiklet = profil == 'cycling-regular';
   final veri = jsonDecode(govde);
   if (veri is! Map || veri['features'] is! List) return const [];
   final sonuc = <Yol>[];
@@ -170,7 +280,7 @@ List<Yol> orsYollariniOku(String govde) {
         saniye: _sure(oz, (ozet['duration'] as num? ?? 0).toDouble(), vapurlar),
         adimlar: _adimlar(oz, noktalar, vapurlar),
         vapurlar: vapurlar,
-        zemin: ekKendinin ? _zemin(oz, noktalar) : null,
+        zemin: ekKendinin && !bisiklet ? _zemin(oz, noktalar) : null,
         yokus: _yokus(geo['coordinates'] as List, noktalar),
       ),
     );

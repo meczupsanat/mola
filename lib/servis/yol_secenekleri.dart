@@ -13,6 +13,9 @@ enum YolOzelligi {
   enDuz,
   enAydinlik,
 
+  /// Vapurla öbürlerinden çok daha az gidiyor.
+  enAzVapur,
+
   /// Belirgin bir üstünlüğü yok; balonda uzunluğu yazar.
   yok,
 }
@@ -35,6 +38,13 @@ List<YolOzelligi> yolOzellikleri(List<Yol> yollar, List<double?> aydinlik) {
       if (j != i) j,
   ].every(iyi);
   for (var i = 0; i < yollar.length; i++) {
+    if (oburleri(
+      i,
+      (j) => yollar[j].vapurMetre > yollar[i].vapurMetre + 3000,
+    )) {
+      sonuc[i] = YolOzelligi.enAzVapur;
+      continue;
+    }
     if (i == kisa) continue;
     final a = i < aydinlik.length ? aydinlik[i] : null;
     if (a != null &&
@@ -59,11 +69,34 @@ List<YolOzelligi> yolOzellikleri(List<Yol> yollar, List<double?> aydinlik) {
   return sonuc;
 }
 
+/// Haritada [nokta]ya dokununca seçilecek yolun sırası; dokunulan yerin
+/// [esik] metre yakınında başka yol yoksa boş. Yolların ortak gittiği yerde
+/// [secili] olan kalır.
+int? dokunulanYol(
+  List<Yol> yollar,
+  LatLng nokta, {
+  required int secili,
+  required double esik,
+}) {
+  if (yollar.length < 2) return null;
+  final uzak = [
+    for (final y in yollar) cizgiyeUzaklik(nokta, sadeCizgi(y.noktalar)).metre,
+  ];
+  var yakin = 0;
+  for (var i = 1; i < uzak.length; i++) {
+    if (uzak[i] < uzak[yakin]) yakin = i;
+  }
+  if (uzak[yakin] > esik || yakin == secili) return null;
+  if (secili >= 0 && uzak[secili] <= uzak[yakin] + esik / 4) return null;
+  return yakin;
+}
+
 /// Süre balonunun ikinci satırı.
 String yolOzelligiYazisi(YolOzelligi o, Yol y) => switch (o) {
   YolOzelligi.enKisa => ceviri.enKisa,
   YolOzelligi.enDuz => ceviri.enDuz,
   YolOzelligi.enAydinlik => ceviri.enAydinlik,
+  YolOzelligi.enAzVapur => ceviri.enAzVapur,
   YolOzelligi.yok => mesafeYazisi(y.metre),
 };
 

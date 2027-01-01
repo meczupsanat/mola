@@ -2982,7 +2982,7 @@ class MetinlerAr extends Metinler {
 
   @override
   String get birAdresAradigindaYazdiginKelimelerHarita =>
-      'عندما تبحث عن عنوان تذهب الكلمات التي تكتبها وموقع مقرَّب إلى نحو كيلومتر واحد إلى خدمة الخرائط (Mapbox). في اتجاهات المشي يذهب طرفا المسار إلى OpenRouteService؛ وفي اتجاهات الدراجة والسكوتر، وكبديل للمشي، يذهبان إلى Mapbox. وتذهب نقاط على المسار إلى Open-Meteo لمعرفة المنحدرات. للسيارة والنقل العام يُفتح المسار في تطبيق الخرائط على هاتفك.';
+      'عندما تبحث عن عنوان تذهب الكلمات التي تكتبها وموقع مقرَّب إلى نحو كيلومتر واحد إلى خدمة الخرائط (Mapbox). في اتجاهات المشي والدراجة والسكوتر يذهب طرفا المسار إلى OpenRouteService، أو إلى Mapbox إذا لم يُجب. وتذهب نقاط على المسار إلى Open-Meteo لمعرفة المنحدرات. للسيارة والنقل العام يُفتح المسار في تطبيق الخرائط على هاتفك.';
 
   @override
   String get havaDurumu => 'حالة الطقس';
@@ -3586,4 +3586,20 @@ class MetinlerAr extends Metinler {
   @override
   String get burayaGidinceDegerlendirebilirsin =>
       'يمكنك التقييم بعد زيارة هذا المكان، ولديك 7 أيام بعد الزيارة.';
+
+  @override
+  String get besiktasIskelesi => 'رصيف بشكتاش';
+
+  @override
+  String get uskudarIskelesi => 'رصيف أوسكودار';
+
+  @override
+  String get enAzVapur => 'أقل عبّارة';
+
+  @override
+  String get yokusluYol => 'فيه صعود';
+
+  @override
+  String get yolCizilemedi =>
+      'تعذّر رسم الطريق. الخط المتقطع يبيّن الاتجاه فقط؛ أعد المحاولة بعد قليل.';
 }

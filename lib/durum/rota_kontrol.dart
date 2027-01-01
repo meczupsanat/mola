@@ -382,6 +382,8 @@ class RotaKontrol extends ChangeNotifier {
     var enIyiOran = ilkOran;
     for (final y in yollar.skip(1)) {
       if (y.metre > ilk.metre * 1.3) continue;
+      // Daha aydınlık diye uzun bir vapura bindirilmez.
+      if (y.vapurMetre > ilk.vapurMetre + 3000) continue;
       final o = oran(y);
       if (o != null && o > enIyiOran + 0.1) {
         enIyi = y;

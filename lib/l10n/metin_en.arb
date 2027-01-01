@@ -813,7 +813,7 @@
   "haritaGoruntusuInternettenGelir": "Map images come from the internet",
   "haritaParcalariHaritaServisindenIndirilirBu": "Map tiles are downloaded from the map service. So the service can see the area you are looking at; it does not know who you are.",
   "aramaVeYolTarifi": "Search and directions",
-  "birAdresAradigindaYazdiginKelimelerHarita": "When you search for an address, the words you type and a location rounded to about a kilometre go to the map service (Mapbox). For walking directions, the two ends of the route go to OpenRouteService; for cycling and scooter directions, and as a fallback for walking, they go to Mapbox. Points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone's maps app.",
+  "birAdresAradigindaYazdiginKelimelerHarita": "When you search for an address, the words you type and a location rounded to about a kilometre go to the map service (Mapbox). For walking, cycling and scooter directions, the two ends of the route go to OpenRouteService, or to Mapbox if it does not answer. Points along the route go to Open-Meteo for slope information. For cars and public transport, the route opens in your phone's maps app.",
   "havaDurumu": "Weather",
   "havaIcinYaklasikKonumunBirKilometre": "For the weather, your approximate location (rounded to about a kilometre) goes to the Open-Meteo weather service. Who you are does not.",
   "listelerin": "Your lists",
@@ -975,5 +975,10 @@
   "m0KareSaniyeEnAz1M2Ms": "{p0} fps · min {p1} · {p2} ms · mode {p3}",
   "henuzPuanYokIlkPuaniSenVer": "No rating yet. Be the first to rate.",
   "puan3KisiDegerlendirinceGorunur": "The rating appears once 3 people have rated.",
-  "burayaGidinceDegerlendirebilirsin": "You can rate this place once you visit. You have 7 days after your visit."
+  "burayaGidinceDegerlendirebilirsin": "You can rate this place once you visit. You have 7 days after your visit.",
+  "besiktasIskelesi": "Beşiktaş Pier",
+  "uskudarIskelesi": "Üsküdar Pier",
+  "enAzVapur": "Least ferry",
+  "yokusluYol": "Hilly",
+  "yolCizilemedi": "The route could not be drawn. The dashed line only shows the direction; try again in a moment."
 }

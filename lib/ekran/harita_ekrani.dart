@@ -777,7 +777,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     final bosluk = EdgeInsets.fromLTRB(56, pay.top + 130, 56, pay.bottom + 110);
     double? yeni;
     if (_ucBoyutlu) {
-      yeni = await _kamera3b.sigdir(noktalar, bosluk, egik: true);
+      yeni = await _kamera3b.sigdir(
+        noktalar,
+        MediaQuery.sizeOf(context),
+        bosluk,
+        egik: true,
+      );
     } else {
       _harita.fitCamera(
         CameraFit.coordinates(
@@ -1690,10 +1695,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         atifSolda: rota != null,
         pusulaPayi: rota != null ? _rotaAlani.ust + 10 : 150,
         solPay: rota != null ? _rotaAlani.sol : 0,
-        altinBinalar: [
-          for (final y in gorunenler)
-            AltinBina(y.mekan.konum, genis: buyukYapiMi(y.mekan.ad)),
-        ],
         pineDokunuldu: (id) {
           if (id.startsWith('yol:')) {
             _rota.yolSec(int.tryParse(id.substring(4)) ?? -1);
@@ -1719,6 +1720,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           }
         },
         elleOynatildi: _tarifteKaydirildi,
+        bosaDokunuldu: _yolaDokunuldu,
         kameraDegisti: (merkez, yakinlik) {
           // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
           // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
@@ -1871,6 +1873,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                           initialCenter: _bolge.acilis,
                           initialZoom: _bolge.yakinlik,
                           backgroundColor: MolaRenk.zemin,
+                          onTap: (_, k) => _yolaDokunuldu(k),
                           onPositionChanged: (kamera, elle) {
                             if (elle) _tarifteKaydirildi();
                             if ((kamera.zoom - _yakinlik).abs() > 0.25) {
