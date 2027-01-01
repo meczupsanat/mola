@@ -682,10 +682,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Grove.',
     hikaye: 'Grove. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-w218505568': MekanCevirisi(
-    ozet: 'Grove.',
-    hikaye: 'Grove. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-w218505831': MekanCevirisi(
     ozet: 'Grove.',
     hikaye: 'Grove. Its details come from OpenStreetMap contributors; its story has not been written yet.',
@@ -1968,10 +1964,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     ozet: 'Park.',
     hikaye: 'Park. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
-  'osm-w1143925673': MekanCevirisi(
-    ozet: 'Mosque.',
-    hikaye: 'Mosque. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
   'osm-w1151345518': MekanCevirisi(
     ozet: 'Historic building.',
     hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
@@ -2250,10 +2242,6 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Nature area. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w1356249623': MekanCevirisi(
-    ozet: 'Nature area.',
-    hikaye: 'Nature area. Its details come from OpenStreetMap contributors; its story has not been written yet.',
-  ),
-  'osm-w1356249624': MekanCevirisi(
     ozet: 'Nature area.',
     hikaye: 'Nature area. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),

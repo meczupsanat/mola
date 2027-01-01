@@ -564,10 +564,11 @@ class _MapboxZeminState extends State<MapboxZemin> {
         jsonEncode({
           'type': 'geojson',
           'data': jsonDecode(bos),
-          // Pinler 15 km'lik büyük karolarda durur: harita kaydırılınca yeni
+          // Pinler 7 km'lik büyük karolarda durur: harita kaydırılınca yeni
           // karo ve ona ait pin resimleri hazırlanmaz (1 Ocak 2027, kaydırınca
-          // kasma). Bu ölçekte yer hatası 1 metredir.
-          if (k == _pinKaynagi) 'maxzoom': 11,
+          // kasma). Mapbox da nokta kaynakları için 12 öneriyor; yer hatası
+          // yarım metredir.
+          if (k == _pinKaynagi) 'maxzoom': 12,
         }),
       );
     }

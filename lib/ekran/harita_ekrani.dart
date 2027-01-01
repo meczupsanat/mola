@@ -351,7 +351,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// 3B haritada pinlerin en son seçildiği görünen alan ve her kenara
   /// eklenen pay: kaydırınca kenardaki pinler görünmeden hazır olur.
   GorunenAlan? _pinAlani;
+  double? _pinAlaniOlcegi;
   static const _pinPayi = 0.35;
+
+  /// Ekran bu paya varınca yeni pinler seçilir.
+  static const _tazelemePayi = 0.2;
 
   /// Telefonda harita Mapbox'ın 3B motoruyla çizilir; web ve testler düz
   /// karo haritayı kullanır.
@@ -1573,7 +1577,17 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   ) {
     // Önce bütün yerler gruplanır, sonra ekranda ve hemen yakınında olanlar
     // haritaya verilir: kaydırırken grupların sayısı ve yeri değişmez.
-    final alan = _pinAlani = _kamera3b.alan(MediaQuery.sizeOf(context));
+    // Ekran başka bir nedenle yenilenince (konum, gelen fotoğraf) seçili alan
+    // yerinde kalır; harita aynı pinleri boşuna yeniden hazırlamaz.
+    final simdiki = _kamera3b.alan(MediaQuery.sizeOf(context));
+    if (simdiki == null ||
+        _pinAlani == null ||
+        _pinAlaniOlcegi != _yakinlik ||
+        _pinAlani!.tasiyorMu(simdiki, pay: _tazelemePayi)) {
+      _pinAlani = simdiki;
+      _pinAlaniOlcegi = _yakinlik;
+    }
+    final alan = _pinAlani;
     final kumeler = [
       for (final k in _kumeler(gorunenler))
         if (alan == null ||
@@ -1778,7 +1792,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           final yeni = _kamera3b.alan(MediaQuery.sizeOf(context));
           final eski = _pinAlani;
           if (yeni == null ||
-              (eski != null && !eski.tasiyorMu(yeni, pay: _pinPayi * 0.6))) {
+              (eski != null && !eski.tasiyorMu(yeni, pay: _tazelemePayi))) {
             return;
           }
           _yakinlikZamanlayici = Timer(const Duration(milliseconds: 150), () {

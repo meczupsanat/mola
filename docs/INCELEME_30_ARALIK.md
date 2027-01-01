@@ -662,7 +662,8 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
       (`lib/harita/gorunen_alan.dart`: eğim, yön ve kenar boşluğu hesaba girer). Önce
       bütün yerler gruplanır, sonra süzülür; kaydırırken grup sayıları değişmez ve
       gruplar bellekten gelir. Resimler ham piksel olarak verilir, en çok 220'si tutulur.
-      Pin kaynağının `maxzoom` değeri 11. Bant kendi `ValueNotifier`'ıyla saklanır.
+      Pin kaynağının `maxzoom` değeri 12 (Mapbox'ın nokta
+      kaynakları için önerisi). Bant kendi `ValueNotifier`'ıyla saklanır.
     - **Sayı rozeti** pin resminin içinde kaldı: ayrı katman olunca arkadaki pinin sayısı
       öndeki pinin üstünde yüzer, hangi yere ait olduğu karışır.
     - **Hız ölçer** artık pin sayısını, en yavaş üç harita katmanını ve yükleme süresini
@@ -675,6 +676,30 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
     - **Grubun pini.** Puanlar eşitse fotoğraflı yer, sonra tarihî yer öne geçer;
       Şahinbey'in pininde Kale durur.
     - Kasmanın geçip geçmediği telefonda ölçülmeden "düzeldi" denmez.
+
+27. **Yeni APK'dan önce genel tarama (1 Ocak 2027, gece).** Müslüm istedi: "Bir kontrol
+    et başka sorun var mı diye, geliştirilmesi gereken bir yön var mı diye."
+    - ✓ **Pin alanı boş yere yeniden seçiliyordu.** Konum ya da fotoğraf tazelenince
+      ekran kurulurken pinler baştan seçiliyordu. Alan artık harita gerçekten
+      kayınca değişir (`_pinAlaniOlcegi`, `_tazelemePayi`).
+    - ✓ **İki kez eklenmiş üç yer.** Ertuğrul Tekke Camii, Falih Rıfkı Atay Tabiat
+      Parkı ve Mehmet Akif Ersoy Koruluğu tek kayda indi; `tool/osm/isle.py` ikinci
+      kayıtları artık almaz.
+    - ✓ **Mapbox ve Flutter'ın önerileriyle karşılaştırma.** Az kaynak ve katman, nokta
+      kaynağında `maxzoom` 12, seyrek güncelleme: uyuyoruz. Mapbox'ın Vulkan sürümü
+      kare süresini yaklaşık %10 kısaltıyor ama eski telefonda çalışmıyor; kasma
+      sürerse bakılacak. Sıradaki şüpheli katman: `mola-yaya-yollari` (ikinci
+      `mapbox-streets-v8` kaynağı). Hız ölçer en yavaş katmanı adıyla yazar.
+    - ○ **Tatil günleri (Müslüm'ün onayını bekliyor).** `CalismaSaatleri` tatil
+      bilmiyor; notunda "1 Ocak kapalı" yazan 16 yer 1 Ocak'ta "Açık" görünüyor.
+      Öneri: modele kapalı tatiller (yılbaşı, dinî bayramların ilk günü).
+    - ○ **Her APK'da silip kurma (onay bekliyor).** Deneme derlemeleri her seferinde
+      yeni bir debug anahtarıyla imzalanıyor. Öneri: yalnız denemeye ait sabit anahtar;
+      Play Store anahtarı ayrı kalır.
+    - ○ **Hata kaydı (onay bekliyor).** Uygulama çökünce bize bilgi gelmiyor. Öneri:
+      kişisel bilgi ve konum içermeyen kayıt; gizlilik metnine bir satır eklenir.
+    - ○ **Hikâyesi henüz yazılmamış yerler:** İstanbul 455, Gaziantep 24, Mersin 16
+      (veri işi, sürüyor).
 
 ## Müslüm'ün kararları (30 Aralık)
 
