@@ -4,6 +4,7 @@
 // (16 Aralık 2026).
 
 import '../model/mekan.dart';
+import 'mekanlar/bati_kiyisi_en.dart';
 import 'mekanlar/istanbul_koklu_en.dart';
 import 'mekanlar/istanbul_lezzet_en.dart';
 import 'mekanlar/istanbul_simge_en.dart';
@@ -20,6 +21,7 @@ const Map<String, MekanCevirisi> mekanCevirileri = {
   ...kokluCevirileri,
   ...degerliLezzetCevirileri,
   ...lezzet2027Cevirileri,
+  ...batiKiyisiCevirileri,
   ...simgeCevirileri,
 };
 

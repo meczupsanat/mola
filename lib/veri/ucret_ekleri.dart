@@ -13,6 +13,10 @@ const Map<String, (String, String)> ucretEkleri = {
     'El dekor bölümü: yerli ziyaretçi 100 TL, yabancı 300 TL, indirimli 50 TL. (millisaraylar.gov.tr, Aralık 2026)',
     'Hand-decoration section: Turkish visitors 100 TL, foreign visitors 300 TL, discounted 50 TL. (millisaraylar.gov.tr, December 2026)',
   ),
+  'deniz-canlilari-muzesi': (
+    'Ücretsiz. (Google Haritalar, Ocak 2027)',
+    'Free. (Google Maps, January 2027)',
+  ),
   'kandilli-rasathanesi-muzesi': (
     'Ücretsiz; randevuyla ziyaret edilir. (Boğaziçi Üniversitesi, Aralık 2026)',
     'Free; visits by appointment. (Boğaziçi University, December 2026)',

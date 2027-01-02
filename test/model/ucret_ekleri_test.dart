@@ -8,10 +8,15 @@ void main() {
     final idler = pilotMekanlar.map((m) => m.id).toSet();
     for (final e in ucretEkleri.entries) {
       expect(idler, contains(e.key));
-      expect(e.value.$1, matches(RegExp(r'\((?!.*\().*(Ekim|Aralık) 2026\)')));
+      expect(
+        e.value.$1,
+        matches(RegExp(r'\((?!.*\().*(Ekim 2026|Aralık 2026|Ocak 2027)\)')),
+      );
       expect(
         e.value.$2,
-        matches(RegExp(r'\((?!.*\().*(October|December) 2026\)')),
+        matches(
+          RegExp(r'\((?!.*\().*(October 2026|December 2026|January 2027)\)'),
+        ),
       );
     }
   });

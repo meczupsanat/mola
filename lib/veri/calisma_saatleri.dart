@@ -19,12 +19,123 @@ const _tarih22 = '22 Aralık 2026';
 /// Google Haritalar'da yerin kendi sayfasından okunan saatler.
 const _googleHaritalar = 'Google Haritalar';
 const _tarih01 = '1 Ocak 2027';
+const _tarih02 = '2 Ocak 2027';
 
 const _tarih23 = '23 Aralık 2026';
 
 const _tarih31 = '31 Aralık 2026';
 
 final Map<String, CalismaSaatleri> calismaSaatleri = {
+  'ataturk-devrimleri-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:30', '17:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'bagimsizlik-ve-kurulus-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:30', '17:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'buyukcekmece-kultur-park': CalismaSaatleri.herZamanAcik(
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'deniz-canlilari-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('12:00', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'nostalji-muzesi-beylikduzu': CalismaSaatleri(
+    kis: {
+      for (final g in [2, 3, 5, 7]) g: [Aralik.saat('12:00', '18:00')],
+      4: [Aralik.saat('12:00', '17:00')],
+      6: [Aralik.saat('11:00', '18:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'pelit-cikolata-muzesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('10:00', '17:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'silivri-mubadele-muze-evi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '17:30')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'gurpinar-su-urunleri-hali': const CalismaSaatleri.herZamanAcik(
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+    not: '24 saat açık.',
+    notEn: 'Open 24 hours.',
+  ),
+  'orhan-veli-sosyal-tesisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '22:30')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'kordonboyu-belediye-cay-bahcesi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '00:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'celaliye-sosyal-tesisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '23:00')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'celaliye-camlik-sosyal-tesisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '23:30')], kapaliGunler: {1}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'zulfu-livaneli-sosyal-tesisi': CalismaSaatleri(
+    kis: {
+      for (final g in [1, 2, 3, 5, 6, 7]) g: [Aralik.saat('09:00', '19:30')],
+      4: [Aralik.saat('09:00', '20:30')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'ibb-avcilar-sosyal-tesisi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '23:00')], kapaliGunler: {2}),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'balik-osman': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '00:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'arslan-silivri-yogurdu': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:00', '21:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'kofteci-osman-silivri': CalismaSaatleri(
+    kis: herGun([Aralik.saat('08:30', '22:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'cardak-koftecisi-silivri': CalismaSaatleri(
+    kis: herGun([Aralik.saat('09:00', '21:00')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'ulusar-lokantasi': CalismaSaatleri(
+    kis: herGun([Aralik.saat('07:00', '18:30')]),
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
+  'merkez-lokantasi-silivri': CalismaSaatleri(
+    kis: {
+      1: [Aralik.saat('10:00', '20:00')],
+      for (var g = 2; g <= 7; g++) g: [Aralik.saat('10:00', '21:30')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
   // muze.gov.tr GZN01: her gün 08.30-17.00, gişe 16.30.
   // turkishmuseums.com: yaz (1 mayıs-1 ekim) 08.30-19.00, gişe 18.30;
   // kış 08.00-17.00; pazartesi kapalı.

@@ -1777,8 +1777,8 @@ const Map<String, MekanCevirisi> osmCevirileri = {
     hikaye: 'Historic building. Its details come from OpenStreetMap contributors; its story has not been written yet.',
   ),
   'osm-w892460472': MekanCevirisi(
-    ozet: 'Park.',
-    hikaye: 'Park. Its details come from OpenStreetMap contributors; its story has not been written yet.',
+    ozet: 'The seafront walk of Büyükçekmece for walks and events beside the sea.',
+    hikaye: 'The seafront walk of Büyükçekmece. Holiday parades and summer events gather here, and the district has held an international culture and arts festival since 2000. Along the way are the municipal tea garden and the Orhan Veli café. At the western end stand the Atatürk Reforms Museum and the Founding Museum, and a little further on Mimar Sinan\'s bridge.',
   ),
   'osm-w893930323': MekanCevirisi(
     ozet: 'Park.',

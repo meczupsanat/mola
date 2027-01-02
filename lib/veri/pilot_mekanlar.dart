@@ -1,6 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../model/mekan.dart';
+import 'mekanlar/bati_kiyisi.dart';
 import 'mekanlar/gaziantep.dart';
 import 'mekanlar/istanbul_hatti.dart';
 import 'mekanlar/istanbul_koklu.dart';
@@ -45,6 +46,8 @@ final List<Mekan> pilotMekanlar = [
   ...degerliLezzetler,
   ...lezzet2027,
   ...simgeYerler,
+  // Silivri'den Avcılar'a yeni yerler (2 Ocak 2027).
+  ...batiKiyisiMekanlari,
 ];
 
 /// Kriterden 6-7 alıp henüz karar verilmemiş yerler; haritaya girmez.
