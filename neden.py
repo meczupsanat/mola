@@ -1,9 +1,13 @@
-# İstanbul'daki vapur hatlarının açık haritadaki çizgileri.
-import json,time,urllib.request as u,urllib.parse as q
-o='[out:json][timeout:50];way["route"="ferry"](40.84,28.90,41.20,29.16);out geom tags;'
-for h in ("https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"):
-    try:
-        d=json.load(u.urlopen(u.Request(h,q.urlencode({"data":o}).encode(),{"User-Agent":"osm-count"}),timeout=60)); break
-    except Exception as e: print("hata",h,type(e).__name__,getattr(e,'code','')); time.sleep(3)
-for e in d["elements"]:
-    g=e["geometry"]; print("BUL",e["id"],"|",e["tags"].get("name",""),"|",e["tags"].get("operator",""),"|",' '.join(f"{p['lat']:.4f},{p['lon']:.4f}" for p in g),flush=True)
+# Mersin ve Gaziantep'in bütün ilinden bank, tuvalet ve garaj (açık harita).
+import json,time,zlib,base64,urllib.request as u,urllib.parse as q
+S={"tuvalet":'nwr["amenity"="toilets"](area.a);',"bank":'node["amenity"="bench"](area.a);node["leisure"="picnic_table"](area.a);',"ulasim":'nwr["amenity"="bus_station"](area.a);'}
+for il in ("Mersin","Gaziantep"):
+    c={}
+    for t,s in S.items():
+        o=f'[out:json][timeout:60];area["name"="{il}"]["admin_level"="4"]->.a;({s});out center tags;'
+        for h in ("https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"):
+            try: c[t]=json.load(u.urlopen(u.Request(h,q.urlencode({"data":o}).encode(),{"User-Agent":"osm-count"}),timeout=70))["elements"]; break
+            except Exception as e: print("hata",il,t,type(e).__name__,getattr(e,'code','')); time.sleep(5)
+        print("SAY",il,t,len(c.get(t,[])),flush=True); time.sleep(3)
+    b=base64.b64encode(zlib.compress(json.dumps(c).encode(),9)).decode()
+    for i in range(0,len(b),3000): print("BUL",il,b[i:i+3000],flush=True)
