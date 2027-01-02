@@ -2741,8 +2741,6 @@
   "henuzPuanYokIlkPuaniSenVer": "Henüz puan yok, ilk puanı sen ver.",
   "puan3KisiDegerlendirinceGorunur": "Puan, 3 kişi değerlendirince görünür.",
   "burayaGidinceDegerlendirebilirsin": "Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.",
-  "besiktasIskelesi": "Beşiktaş İskelesi",
-  "uskudarIskelesi": "Üsküdar İskelesi",
   "enAzVapur": "En az vapur",
   "yokusluYol": "Yokuşlu",
   "yolCizilemedi": "Yol çizilemedi. Kesik çizgi yalnız yönü gösteriyor; biraz sonra yeniden dene.",
@@ -2829,5 +2827,13 @@
   },
   "vapurVarSeferSaatlerineBak": "Vapur var (sefer saatlerine bak)",
   "vapurBeklemesiSureyeEklenmedi": "Vapuru bekleme süresi eklenmedi",
-  "ayrintilarIcinDokun": "Ayrıntılar için dokun"
+  "ayrintilarIcinDokun": "Ayrıntılar için dokun",
+  "m0IskelesindeIn": "{p0} İskelesi'nde in, yola devam et",
+  "@m0IskelesindeIn": {
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  }
 }

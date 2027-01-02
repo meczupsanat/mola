@@ -970,8 +970,6 @@
   "henuzPuanYokIlkPuaniSenVer": "لا يوجد تقييم بعد. كن أول من يقيّم.",
   "puan3KisiDegerlendirinceGorunur": "يظهر التقييم عندما يقيّم 3 أشخاص.",
   "burayaGidinceDegerlendirebilirsin": "يمكنك التقييم بعد زيارة هذا المكان، ولديك 7 أيام بعد الزيارة.",
-  "besiktasIskelesi": "رصيف بشكتاش",
-  "uskudarIskelesi": "رصيف أوسكودار",
   "enAzVapur": "أقل عبّارة",
   "yokusluYol": "فيه صعود",
   "yolCizilemedi": "تعذّر رسم الطريق. الخط المتقطع يبيّن الاتجاه فقط؛ أعد المحاولة بعد قليل.",
@@ -989,5 +987,6 @@
   "vapur0SeferSaatlerineBak": "عبّارة: {p0} (راجع مواعيد الرحلات)",
   "vapurVarSeferSaatlerineBak": "تتضمن عبّارة (راجع مواعيد الرحلات)",
   "vapurBeklemesiSureyeEklenmedi": "وقت انتظار العبّارة غير محسوب",
-  "ayrintilarIcinDokun": "اضغط للتفاصيل"
+  "ayrintilarIcinDokun": "اضغط للتفاصيل",
+  "m0IskelesindeIn": "انزل في رصيف {p0} وتابع الطريق"
 }

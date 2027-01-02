@@ -3579,12 +3579,6 @@ class MetinlerTr extends Metinler {
       'Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.';
 
   @override
-  String get besiktasIskelesi => 'Beşiktaş İskelesi';
-
-  @override
-  String get uskudarIskelesi => 'Üsküdar İskelesi';
-
-  @override
   String get enAzVapur => 'En az vapur';
 
   @override
@@ -3656,4 +3650,9 @@ class MetinlerTr extends Metinler {
 
   @override
   String get ayrintilarIcinDokun => 'Ayrıntılar için dokun';
+
+  @override
+  String m0IskelesindeIn(String p0) {
+    return '$p0 İskelesi\'nde in, yola devam et';
+  }
 }

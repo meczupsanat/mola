@@ -310,7 +310,7 @@ class RotaKontrol extends ChangeNotifier {
       if (u == t || u.mapboxAdi != t.mapboxAdi) continue;
       _onbellek[u] = [
         for (final y in yollar)
-          y.sureyle(y.saniye * u.sureCarpani / t.sureCarpani),
+          y.hizla(u.sureCarpani / t.sureCarpani),
       ];
     }
   }

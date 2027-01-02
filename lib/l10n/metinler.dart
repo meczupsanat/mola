@@ -5928,18 +5928,6 @@ abstract class Metinler {
   /// **'Buraya gidince değerlendirebilirsin. Ziyaretinden sonra 7 gün süren var.'**
   String get burayaGidinceDegerlendirebilirsin;
 
-  /// No description provided for @besiktasIskelesi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Beşiktaş İskelesi'**
-  String get besiktasIskelesi;
-
-  /// No description provided for @uskudarIskelesi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Üsküdar İskelesi'**
-  String get uskudarIskelesi;
-
   /// No description provided for @enAzVapur.
   ///
   /// In tr, this message translates to:
@@ -6047,6 +6035,12 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Ayrıntılar için dokun'**
   String get ayrintilarIcinDokun;
+
+  /// No description provided for @m0IskelesindeIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} İskelesi\'nde in, yola devam et'**
+  String m0IskelesindeIn(String p0);
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

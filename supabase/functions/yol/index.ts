@@ -41,6 +41,32 @@ function cevap(durum: number, govde: unknown): Response {
   });
 }
 
+// Boğaz'ın ortası, güneyden kuzeye (enlem, boylam); uygulamadaki
+// vapur_hatlari.dart ile aynı.
+const BOGAZ = [
+  [40.90, 28.95],
+  [41.00, 28.995],
+  [41.03, 29.012],
+  [41.05, 29.040],
+  [41.085, 29.060],
+  [41.12, 29.075],
+  [41.15, 29.060],
+  [41.18, 29.085],
+  [41.23, 29.130],
+];
+
+/// 0 Avrupa, 1 Anadolu, 2 Adalar. Yalnız yakın yollar için sorulur.
+function kara([boy, en]: number[]): number {
+  if (en > 40.84 && en < 40.917 && boy > 29.036 && boy < 29.16) return 2;
+  for (let i = 1; i < BOGAZ.length; i++) {
+    const [e1, b1] = BOGAZ[i - 1], [e2, b2] = BOGAZ[i];
+    if (en >= e1 && en <= e2) {
+      return boy > b1 + (b2 - b1) * (en - e1) / (e2 - e1) ? 1 : 0;
+    }
+  }
+  return 1;
+}
+
 /// Yanıttaki bütün yollar vapura biniyor mu? (waytype 9)
 function hepsiVapurlu(metin: string): boolean {
   try {
@@ -149,9 +175,10 @@ Deno.serve(async (istek: Request) => {
     return cevap(ors.status === 429 ? 429 : 502, { hata: "yol bulunamadı" });
   }
   let metin = await ors.text();
-  if (yakin && !vapursuzIstendi && hepsiVapurlu(metin)) {
-    // Karadan yol varsa o verilir. Deniz aşırı yerde (Kadıköy, Adalar) böyle
-    // yol yoktur; servis uzun süre arar, beklemeden vapurlu yolla kalınır.
+  // Karadan yol varsa o verilir. Karşı yakaya ve Adalar'a böyle yol yoktur:
+  // servis 5 saniye boşuna arıyordu (2 Ocak 2027), orada hiç sorulmaz.
+  const ayniKara = kara(noktalar[0]) === kara(noktalar[1]);
+  if (yakin && ayniKara && !vapursuzIstendi && hepsiVapurlu(metin)) {
     try {
       const kara = await sor(true, 5_000);
       if (kara.ok) metin = await kara.text();

@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/servis/ors_yol.dart';
+import 'package:mola/servis/vapur_hatlari.dart';
 import 'package:mola/servis/yol_servisi.dart';
 
 // Dört noktalı bir yol: ilk parça basamak, son parça Arnavut kaldırımı.
@@ -396,7 +397,7 @@ void main() {
   test('Boğaz iki yakayı ayırır', () {
     const bati = {
       'Yenikapı': LatLng(41.0045, 28.95),
-      'Beşiktaş': besiktasIskelesi,
+      'Beşiktaş': LatLng(41.0409, 29.0076),
       'Sarıyer': LatLng(41.167, 29.050),
       'Silivri': LatLng(41.073, 28.246),
       'Tekirdağ': LatLng(40.978, 27.511),
@@ -404,7 +405,7 @@ void main() {
       'Edirne': LatLng(41.677, 26.556),
     };
     const dogu = {
-      'Üsküdar': uskudarIskelesi,
+      'Üsküdar': LatLng(41.0279, 29.0155),
       'Kadıköy': LatLng(40.991, 29.025),
       'Beykoz': LatLng(41.134, 29.092),
       'Bursa': LatLng(40.183, 29.067),
@@ -490,7 +491,7 @@ void main() {
     await servis().yollarBul(rumkale, yenikapi, UlasimTuru.bisiklet);
     expect(
       istekler.any(
-        (g) => ((g['coordinates']! as List).last as List).last == 41.0279,
+        (g) => ((g['coordinates']! as List).last as List).last == 41.0282,
       ),
       isTrue,
     );
@@ -502,7 +503,136 @@ void main() {
     );
     // Aynı yakada ek istek gitmez.
     istekler.clear();
-    await servis().yollarBul(uskudarIskelesi, rumkale, UlasimTuru.bisiklet);
+    await servis().yollarBul(
+      const LatLng(41.0279, 29.0155),
+      rumkale,
+      UlasimTuru.bisiklet,
+    );
     expect(istekler, hasLength(1));
+  });
+
+  test('karşıya yürüyüşte aktarmasız hat adıyla yazar; servise vapurlu yol '
+      'hiç sorulmaz', () async {
+    final istekler = <Map<String, Object?>>[];
+    OrsYolServisi servis({bool kara = true}) => OrsYolServisi(
+      _gecit,
+      ic: _Mapbox(),
+      basamaksiz: () => false,
+      istemci: MockClient((r) async {
+        final g = (jsonDecode(r.body) as Map).cast<String, Object?>();
+        istekler.add(g);
+        final vapursuz = g['vapursuz'] == true;
+        if (vapursuz && !kara) return http.Response('{}', 502);
+        Map<String, Object?> yol(List<List<int>> turler) => {
+          'geometry': {
+            'coordinates': [
+              for (var i = 0; i < 5; i++)
+                [
+                  for (var k = 0; k < 2; k++)
+                    ((g['coordinates']! as List)[0] as List)[k] as num,
+                  i,
+                ],
+            ],
+          },
+          'properties': {
+            'summary': {'distance': 800.0, 'duration': 600.0},
+            'segments': [
+              {
+                'steps': [
+                  for (final (i, ad) in [
+                    'Yol',
+                    'Uzun Boğaz Turu',
+                    'Ara',
+                    'Kadıköy - Eminönü',
+                  ].indexed)
+                    {
+                      'distance': 200.0,
+                      'duration': 150.0,
+                      'type': i == 0 ? 11 : 6,
+                      'name': ad,
+                      'instruction': 'Git',
+                      'way_points': [i, i + 1],
+                    },
+                  {
+                    'distance': 0.0,
+                    'type': 10,
+                    'instruction': 'Vardınız',
+                    'way_points': [4, 4],
+                  },
+                ],
+              },
+            ],
+            'extras': {
+              'waytype': {'values': turler},
+            },
+          },
+        };
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'features': vapursuz
+                  ? [
+                      yol([
+                        [0, 3, 1],
+                        [3, 4, 8],
+                      ]),
+                    ]
+                  : [
+                      // İki vapur, sonra tek vapur.
+                      yol([
+                        [0, 1, 1],
+                        [1, 2, 9],
+                        [2, 3, 1],
+                        [3, 4, 9],
+                      ]),
+                      yol([
+                        [0, 1, 1],
+                        [1, 2, 9],
+                        [2, 4, 1],
+                      ]),
+                    ],
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    const ayasofya = LatLng(41.00858, 28.98017);
+    const camlica = LatLng(41.01624, 29.06394);
+    final y = await servis().yollarBul(ayasofya, camlica, UlasimTuru.yuruyus);
+    expect(istekler.every((g) => g['vapursuz'] == true), isTrue);
+    expect(y.first.vapurlar.single.ad, 'Eminönü - Üsküdar');
+    expect(y.every((e) => e.vapurlar.length == 1), isTrue);
+    // 600 + 900 + 600 saniye; vapurun süresi hattın kendi süresidir.
+    expect(y.first.saniye, 2100);
+    expect(y.first.adimlar.map((a) => a.komut), [
+      'Git',
+      'Git',
+      'Git',
+      'Git',
+      'Eminönü - Üsküdar vapuruna bin',
+      "Üsküdar İskelesi'nde in, yola devam et",
+      'Git',
+      'Git',
+      'Git',
+      'Vardınız',
+    ]);
+    expect(y.first.yokus, isNotNull);
+    expect(y.first.zemin!.merdiven, 2);
+    expect(y.first.zemin!.ilkMerdiven, lessThan(800));
+    expect(y.first.parcalar.map((p) => p.vapur), [false, true, false]);
+
+    // Bisiklet ve scooter da aynı kuralla; vapur hızlanmaz.
+    final b = await servis().yollarBul(ayasofya, camlica, UlasimTuru.bisiklet);
+    final s = await servis().yollarBul(ayasofya, camlica, UlasimTuru.scooter);
+    expect(b.single.vapurlar.single.ad, isNotEmpty);
+    final vapur = b.single.vapurlar.single.saniye;
+    expect(s.single.saniye, closeTo(1200 * 0.8 + vapur, 1));
+
+    // Karadaki parça bulunamazsa servisin aktarmasız yolu kalır; gezi
+    // turunun adı hat diye yazılmaz.
+    final yedek = await servis(kara: false)
+        .yollarBul(ayasofya, camlica, UlasimTuru.yuruyus);
+    expect(yedek.single.vapurlar.single.ad, '');
   });
 }

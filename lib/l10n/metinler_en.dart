@@ -3596,12 +3596,6 @@ class MetinlerEn extends Metinler {
       'You can rate this place once you visit. You have 7 days after your visit.';
 
   @override
-  String get besiktasIskelesi => 'Beşiktaş Pier';
-
-  @override
-  String get uskudarIskelesi => 'Üsküdar Pier';
-
-  @override
   String get enAzVapur => 'Least ferry';
 
   @override
@@ -3687,4 +3681,9 @@ class MetinlerEn extends Metinler {
 
   @override
   String get ayrintilarIcinDokun => 'Tap for details';
+
+  @override
+  String m0IskelesindeIn(String p0) {
+    return 'Get off at $p0 Pier and continue';
+  }
 }

@@ -970,8 +970,6 @@
   "henuzPuanYokIlkPuaniSenVer": "No rating yet. Be the first to rate.",
   "puan3KisiDegerlendirinceGorunur": "The rating appears once 3 people have rated.",
   "burayaGidinceDegerlendirebilirsin": "You can rate this place once you visit. You have 7 days after your visit.",
-  "besiktasIskelesi": "Beşiktaş Pier",
-  "uskudarIskelesi": "Üsküdar Pier",
   "enAzVapur": "Least ferry",
   "yokusluYol": "Hilly",
   "yolCizilemedi": "The route could not be drawn. The dashed line only shows the direction; try again in a moment.",
@@ -989,5 +987,6 @@
   "vapur0SeferSaatlerineBak": "Ferry: {p0} (check the timetable)",
   "vapurVarSeferSaatlerineBak": "Includes a ferry (check the timetable)",
   "vapurBeklemesiSureyeEklenmedi": "Waiting for the ferry is not included in the time",
-  "ayrintilarIcinDokun": "Tap for details"
+  "ayrintilarIcinDokun": "Tap for details",
+  "m0IskelesindeIn": "Get off at {p0} Pier and continue"
 }

@@ -3572,12 +3572,6 @@ class MetinlerAr extends Metinler {
       'يمكنك التقييم بعد زيارة هذا المكان، ولديك 7 أيام بعد الزيارة.';
 
   @override
-  String get besiktasIskelesi => 'رصيف بشكتاش';
-
-  @override
-  String get uskudarIskelesi => 'رصيف أوسكودار';
-
-  @override
   String get enAzVapur => 'أقل عبّارة';
 
   @override
@@ -3665,4 +3659,9 @@ class MetinlerAr extends Metinler {
 
   @override
   String get ayrintilarIcinDokun => 'اضغط للتفاصيل';
+
+  @override
+  String m0IskelesindeIn(String p0) {
+    return 'انزل في رصيف $p0 وتابع الطريق';
+  }
 }

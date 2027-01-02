@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -6,6 +7,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
 import 'ors_yol.dart';
+import 'vapur_hatlari.dart';
 import 'yol_tarifi.dart';
 import 'yokus.dart';
 
@@ -64,6 +66,7 @@ class VapurParcasi {
     required this.bas,
     required this.son,
     required this.metre,
+    this.sure,
   });
 
   /// Hattın adı, ör. "Kadıköy - Eminönü"; bilinmiyorsa boş.
@@ -71,6 +74,12 @@ class VapurParcasi {
   final int bas;
   final int son;
   final double metre;
+
+  /// Hattın bilinen süresi (saniye).
+  final double? sure;
+
+  /// Yolculuk süresi; hattın süresi bilinmiyorsa saatte 15 kilometreyle.
+  double get saniye => sure ?? metre / (15 / 3.6);
 }
 
 /// A noktasından B noktasına bulunan yol.
@@ -136,6 +145,12 @@ class Yol {
   /// Aynı yol, başka süreyle (bisiklet ve scooter aynı yolu kullanır).
   Yol sureyle(double s) => _degisik(saniye: s);
 
+  /// Karada [carpan] kadar süren aynı yol; vapurun süresi değişmez.
+  Yol hizla(double carpan) {
+    final v = math.min(saniye, vapurlar.fold(0.0, (t, v) => t + v.saniye));
+    return sureyle((saniye - v) * carpan + v);
+  }
+
   /// Yolun parçaları, sırasıyla: karada gidilenler ve vapurla geçilenler.
   /// Vapur yoksa tek parçadır.
   ///
@@ -169,7 +184,11 @@ class Yol {
 
 /// Duraklara uğrayan yol: [parcalar] art arda eklenir, aralarındaki uçlar
 /// [duraklar] adıyla birer adım olur. Yokuş bütün yol için yeniden ölçülür.
-Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
+Yol yollariBirlestir(
+  List<Yol> parcalar,
+  List<String> duraklar, {
+  String? inis,
+}) {
   assert(parcalar.length == duraklar.length + 1);
   final noktalar = <LatLng>[];
   final adimlar = <YolAdimi>[];
@@ -185,6 +204,7 @@ Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
           bas: v.bas + kayma,
           son: v.son + kayma,
           metre: v.metre,
+          sure: v.sure,
         ),
       );
     }
@@ -194,9 +214,9 @@ Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
       // Durağa varış, sonraki parçanın "yola çık" adımında söylenir.
       if (a.varisMi && i < parcalar.length - 1) continue;
       adimlar.add(
-        j == 0 && i > 0
+        j == 0 && i > 0 && !a.vapurMu
             ? YolAdimi(
-                komut: ceviri.duraginYol0(duraklar[i - 1]),
+                komut: inis ?? ceviri.duraginYol0(duraklar[i - 1]),
                 metre: a.metre,
                 konum: a.konum,
                 tur: YolAdimi.durakTuru,
@@ -230,8 +250,94 @@ Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
             merdiven: zeminler.fold(0, (t, z) => t + z.merdiven),
             ilkMerdiven: ilkMerdiven,
           ),
+    yokus: _yokuslariBirlestir(parcalar),
     basamaksizDogrulanamadi: parcalar.any((y) => y.basamaksizDogrulanamadi),
   );
+}
+
+/// Parçaların yokuşu toplanır; birininki bilinmiyorsa boş.
+YokusOzeti? _yokuslariBirlestir(List<Yol> parcalar) {
+  var tirmanis = 0.0, dik = 0.0, enDik = 0.0, tepe = 0.0, gecen = 0.0;
+  double? yer;
+  for (final p in parcalar) {
+    final y = p.yokus;
+    if (y == null) return null;
+    tirmanis += y.tirmanis;
+    dik += y.dikYokusMetre;
+    enDik = math.max(enDik, y.enDikEgim);
+    if (y.tepeYeri case final t? when y.tepeEgim > tepe) {
+      tepe = y.tepeEgim;
+      yer = gecen + t;
+    }
+    gecen += p.metre;
+  }
+  return YokusOzeti(
+    tirmanis: tirmanis,
+    dikYokusMetre: dik,
+    enDikEgim: enDik,
+    tepeEgim: tepe,
+    tepeYeri: yer,
+  );
+}
+
+const _duz = YokusOzeti(tirmanis: 0, dikYokusMetre: 0, enDikEgim: 0);
+
+/// İskeleye giden yol, vapur ve iskeleden sonraki yol tek yol olur.
+Yol vapurlaBirlestir(Yol gidis, VapurHatti h, Yol varis) {
+  final m = h.metre, s = h.dakika * 60.0;
+  final vapur = Yol(
+    noktalar: h.cizgi,
+    metre: m,
+    saniye: s,
+    yokus: _duz,
+    zemin: const YolZemini(),
+    vapurlar: [
+      VapurParcasi(
+        ad: h.ad,
+        bas: 0,
+        son: h.cizgi.length - 1,
+        metre: m,
+        sure: s,
+      ),
+    ],
+    adimlar: [
+      YolAdimi(
+        komut: vapurKomutu(h.ad),
+        metre: m,
+        konum: h.cizgi.first,
+        tur: YolAdimi.vapurTuru,
+        yolAdi: h.ad,
+      ),
+    ],
+  );
+  // İskelenin dibindeki kısa parçanın zemini ve yokuşu yoktur.
+  Yol tam(Yol y) => y.metre >= 40
+      ? y
+      : Yol(
+          noktalar: y.noktalar,
+          metre: y.metre,
+          saniye: y.saniye,
+          adimlar: y.adimlar,
+          yokus: y.yokus ?? _duz,
+          zemin: y.zemin ?? const YolZemini(),
+        );
+  return yollariBirlestir(
+    [tam(gidis), vapur, tam(varis)],
+    [h.bas, h.son],
+    inis: ceviri.m0IskelesindeIn(h.son),
+  );
+}
+
+/// Tek vapurla gidilebiliyorsa aktarmalı yollar elenir (Müslüm, 2 Ocak 2027:
+/// "birinci vapura binip 2. vapurla gidiyor, sonra orada vapur değiştirip
+/// karşıya mı geçiyor").
+List<Yol> aktarmasizlariSec(List<Yol> yollar) {
+  if (yollar.isEmpty) return yollar;
+  final enAz = yollar.map((y) => y.vapurlar.length).reduce(math.min);
+  return [
+    for (final y in yollar)
+      if (y.vapurlar.length == enAz) y,
+  ];
 }
 
 /// Karadan giden yol varken vapurlu yollar elenir (Müslüm, 31 Aralık 2026:
@@ -337,11 +443,9 @@ class MapboxYolServisi extends YolServisi {
       final kara = await _sor(a, b, tur, alternatif: alternatif, kara: true);
       if (kara.any((y) => y.vapurlar.isEmpty)) yollar = kara;
     }
-    yollar = vapursuzlariSec(yollar);
+    yollar = aktarmasizlariSec(vapursuzlariSec(yollar));
     if (tur.sureCarpani == 1) return yollar;
-    return [
-      for (final yol in yollar) yol.sureyle(yol.saniye * tur.sureCarpani),
-    ];
+    return [for (final yol in yollar) yol.hizla(tur.sureCarpani)];
   }
 
   Future<List<Yol>> _sor(

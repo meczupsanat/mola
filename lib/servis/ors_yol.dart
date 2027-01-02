@@ -7,6 +7,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../dil.dart';
 import 'mesafe.dart';
+import 'vapur_hatlari.dart';
 import 'yokus.dart';
 import 'yol_servisi.dart';
 import 'yol_tarifi.dart';
@@ -99,19 +100,33 @@ class OrsYolServisi extends YolServisi {
         : istendi
         ? 'wheelchair'
         : 'foot-walking';
-    // Şehirler arası yolda iki yol birden sorulur: servisin bulduğu ve
-    // Boğaz'ı en kısa vapurla geçip gerisini karadan giden.
-    final azVapurlu = metreArasi(a, b) > _uzakMetre && bogaziGeciyor(a, b)
-        ? _enAzVapurla(a, b, profil)
-        : Future<Yol?>.value();
-    final sonuclar = await (_sor(a, b, profil), azVapurlu).wait;
-    var yollar = vapursuzlariSec(sonuclar.$1);
-    if (sonuclar.$2 case final az?) {
-      // Karaya en yakın yol önce gelir (Müslüm, 1 Ocak 2027: "sadece kara
-      // yoluna yönelik alternatif Rota vermiyor").
-      if (yollar.every((y) => y.vapurMetre > az.vapurMetre + 3000)) {
-        yollar = [az, ...yollar];
+    // Karşıya geçişte vapur kendi listemizden seçilir; servis yalnız karadaki
+    // parçaları bulur. Şehirler arası yolda servisin kendi yolu da sorulur:
+    // Bursa'ya giden Yalova vapurunu kullanabilir.
+    final uzak = metreArasi(a, b) > _uzakMetre;
+    final hatlar = enUygunHatlar(
+      a,
+      b,
+      hiz: yuruyus ? 75 : 250,
+      enFazla: yuruyus ? 2 : 1,
+      enKisa: uzak,
+    );
+    final sonuclar = await (
+      hatlar.isEmpty || uzak ? _sor(a, b, profil) : Future.value(const <Yol>[]),
+      Future.wait([for (final h in hatlar) _vapurla(a, b, h, profil)]),
+    ).wait;
+    var yollar = aktarmasizlariSec(vapursuzlariSec(sonuclar.$1));
+    final karsiya = [for (final y in sonuclar.$2) ?y]
+      ..sort((x, y) => x.saniye.compareTo(y.saniye));
+    if (karsiya.isNotEmpty) {
+      // Uzak yolda karaya en yakın yol önce gelir (Müslüm, 1 Ocak 2027:
+      // "sadece kara yoluna yönelik alternatif Rota vermiyor").
+      if (yollar.every((y) => y.vapurMetre > karsiya.first.vapurMetre + 3000)) {
+        yollar = [...karsiya, ...yollar];
       }
+    } else if (hatlar.isNotEmpty && !uzak) {
+      // Karadaki parça bulunamadı: servisin kendi vapurlu yolu kalır.
+      yollar = aktarmasizlariSec(vapursuzlariSec(await _sor(a, b, profil)));
     }
     if (yollar.isEmpty) {
       // Sunucuya ulaşılamazsa, sınır dolduysa ya da internet yoksa Mapbox'a
@@ -126,25 +141,26 @@ class OrsYolServisi extends YolServisi {
       return istendi ? [for (final e in y) e.basamaksizBulunamadi()] : y;
     }
     if (tur.sureCarpani == 1) return yollar;
-    return [for (final y in yollar) y.sureyle(y.saniye * tur.sureCarpani)];
+    return [for (final y in yollar) y.hizla(tur.sureCarpani)];
   }
 
-  /// Karadan iskeleye, Beşiktaş-Üsküdar vapuru, karadan hedefe. Boğaz'ın
+  /// Karadan iskeleye, [h] vapuruyla karşıya, iskeleden hedefe. Boğaz'ın
   /// köprüleri yayaya ve bisiklete kapalı olduğu için vapursuz yol yok.
-  Future<Yol?> _enAzVapurla(LatLng a, LatLng b, String profil) async {
-    final dogudan = bogazinDogusunda(a);
-    final bas = dogudan ? uskudarIskelesi : besiktasIskelesi;
-    final son = dogudan ? besiktasIskelesi : uskudarIskelesi;
-    final parcalar = await Future.wait([
-      _sor(a, bas, profil, vapursuz: true),
-      _sor(bas, son, profil),
-      _sor(son, b, profil, vapursuz: true),
-    ]);
-    if (parcalar.any((p) => p.isEmpty)) return null;
-    final adlar = [ceviri.besiktasIskelesi, ceviri.uskudarIskelesi];
-    return yollariBirlestir([
-      for (final p in parcalar) p.first,
-    ], dogudan ? adlar.reversed.toList() : adlar);
+  Future<Yol?> _vapurla(LatLng a, LatLng b, VapurHatti h, String profil) async {
+    Future<Yol?> kara(LatLng x, LatLng y) async {
+      final m = metreArasi(x, y);
+      // İskelenin dibinde yol sorulmaz.
+      if (m < 40) return Yol(noktalar: [x, y], metre: m, saniye: m / 1.25);
+      return (await _sor(x, y, profil, vapursuz: true)).firstOrNull;
+    }
+
+    final (gidis, varis) = await (
+      kara(a, h.cizgi.first),
+      kara(h.cizgi.last, b),
+    ).wait;
+    return gidis == null || varis == null
+        ? null
+        : vapurlaBirlestir(gidis, h, varis);
   }
 
   /// Geçitten yol sorar; yanıt gelmezse boş döner.
@@ -172,8 +188,7 @@ class OrsYolServisi extends YolServisi {
               if (vapursuz) 'vapursuz': true,
             }),
           )
-          // Geçit gerekirse vapursuz yolu ikinci kez sorar; uzun yolun
-          // yanıtı bir megabaytı bulur.
+          // Uzun yolun yanıtı bir megabaytı bulur.
           .timeout(Duration(seconds: uzak ? 30 : 20));
     }
 
@@ -199,48 +214,6 @@ List<Yol> _arkadaOku((Uint8List, String, Dil) g) {
   dilAyari.value = g.$3;
   return orsYollariniOku(utf8.decode(g.$1), profil: g.$2);
 }
-
-/// İki yakanın en kısa vapuru; iskelelerin yeri Google Haritalar'dan
-/// bakıldı (1 Ocak 2027).
-const besiktasIskelesi = LatLng(41.0409, 29.0076);
-const uskudarIskelesi = LatLng(41.0279, 29.0155);
-
-/// Boğaz'ın ortası, güneyden kuzeye: (enlem, boylam).
-const _bogaz = [
-  (40.90, 28.95),
-  (41.00, 28.995),
-  (41.03, 29.012),
-  (41.05, 29.040),
-  (41.085, 29.060),
-  (41.12, 29.075),
-  (41.15, 29.060),
-  (41.18, 29.085),
-  (41.23, 29.130),
-];
-
-/// Nokta Boğaz'ın Anadolu yakasında mı? Marmara'nın güneyi ve ülkenin geri
-/// kalanı da doğu sayılır; Trakya batıdır.
-bool bogazinDogusunda(LatLng p) {
-  // Marmara'nın güneyi doğudadır; Trakya kıyısı ve Gelibolu Yarımadası batıda.
-  if (p.latitude < _bogaz.first.$1) {
-    final trakya =
-        p.latitude > 40.5 && p.longitude < 27.5 ||
-        p.latitude > 40.03 && p.longitude < 26.2 + (p.latitude - 40.03) * 1.45;
-    return !trakya;
-  }
-  for (var i = 1; i < _bogaz.length; i++) {
-    final (e1, b1) = _bogaz[i - 1];
-    final (e2, b2) = _bogaz[i];
-    if (p.latitude <= e2) {
-      return p.longitude > b1 + (b2 - b1) * (p.latitude - e1) / (e2 - e1);
-    }
-  }
-  return p.longitude > _bogaz.last.$2;
-}
-
-/// İki yer Boğaz'ın ayrı yakalarında mı?
-bool bogaziGeciyor(LatLng a, LatLng b) =>
-    bogazinDogusunda(a) != bogazinDogusunda(b);
 
 /// OpenRouteService GeoJSON yanıtındaki yollar.
 /// Zemin ve basamak bilgisi yalnız yürüyüşte anlatılır.
@@ -360,7 +333,11 @@ List<VapurParcasi> _vapurlar(Map oz, List<LatLng> noktalar) {
         ad: _adimlarHam(oz)
             .where((a) => _ortusur(a, bas, son))
             .map((a) => yolAdiOku(a['name']))
-            .firstWhere((ad) => ad.isNotEmpty, orElse: () => ''),
+            // Açık haritada gezi turları da vapur hattı diye duruyor.
+            .firstWhere(
+              (ad) => ad.isNotEmpty && !ad.contains('Turu'),
+              orElse: () => '',
+            ),
         bas: bas,
         son: son,
         metre: [for (var i = bas; i < son; i++) d(noktalar[i], noktalar[i + 1])]
@@ -418,7 +395,8 @@ List<YolAdimi> _adimlar(
       final (tur, yon) = _hareket((a['type'] as num? ?? 6).toInt());
       final vapur =
           tur != 'arrive' && vapurlar.any((v) => _ortusur(a, v.bas, v.son));
-      final ad = yolAdiOku(a['name']);
+      var ad = yolAdiOku(a['name']);
+      if (vapur && ad.contains('Turu')) ad = '';
       sonuc.add(
         YolAdimi(
           komut: vapur ? vapurKomutu(ad) : (a['instruction'] ?? '').toString(),
