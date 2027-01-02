@@ -1,3 +1,4 @@
+import 'durum/yer_duzeltmeleri.dart';
 import 'durum/sevenler.dart';
 import 'durum/okuma_hizi.dart';
 
@@ -67,7 +68,9 @@ Future<void> main() async {
   await okumaHiziAyari.yukle();
   // Depodaki yer düzeltmeleri (bir önceki açılışta indirilen); yenisi arka
   // planda iner, bir sonraki açılışta uygulanır.
-  uygulamaMekanlari = await yerGuncellemeleriniUygula(pilotMekanlar);
+  uygulamaMekanlari = await yerGuncellemeleriniUygula(
+    await kayitliNoktalariUygula(pilotMekanlar),
+  );
   // Katılınan yürüyüşlerden 1 saat önce hatırlatma.
   if (!kIsWeb) uygulamaHatirlaticisi = YuruyusHatirlatici();
   // Hikâye ekran kapalıyken de dinlensin: bildirim ve kilit ekranı.
@@ -261,6 +264,7 @@ class _MolaUygulamasiState extends State<MolaUygulamasi> {
       ziyaretSayaci = ZiyaretSayaci(s)..yukle();
       degerlendirmeDeposu = DegerlendirmeDeposu(s);
       sevgiDeposu = SevgiDeposu(s)..yukle();
+      unawaited(onayliNoktalariIndir(s));
     }
     _puanlar.yukle().then((_) {
       final s = widget.sunucu;

@@ -30,6 +30,7 @@ const Map<String, (String?, String?)> yerSemtleri = {
   'arslan-silivri-yogurdu': ('Piri Mehmet Paşa Mahallesi', 'Silivri'),
   'kofteci-osman-silivri': ('Piri Mehmet Paşa Mahallesi', 'Silivri'),
   'cardak-koftecisi-silivri': ('Piri Mehmet Paşa Mahallesi', 'Silivri'),
+  'buyukcekmece-ekmek-ici-koftecisi': ('Dizdariye Mahallesi', 'Büyükçekmece'),
   'ulusar-lokantasi': ('Piri Mehmet Paşa Mahallesi', 'Silivri'),
   'merkez-lokantasi-silivri': ('Piri Mehmet Paşa Mahallesi', 'Silivri'),
   'kelebek-restoran': ('Alleben Mahallesi', 'Şahinbey'),

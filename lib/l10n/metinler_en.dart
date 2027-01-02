@@ -3686,4 +3686,34 @@ class MetinlerEn extends Metinler {
   String m0IskelesindeIn(String p0) {
     return 'Get off at $p0 Pier and continue';
   }
+
+  @override
+  String get buradayimYeriniDuzelt => 'I\'m here, fix its location';
+
+  @override
+  String get buradayimGonder => 'I\'m here, send';
+
+  @override
+  String p0HaritadaSenden1UzaktaGorunuyor(Object p0, Object p1) {
+    return '$p0 appears $p1 away from you on the map. If you are standing at it now, you can suggest this spot as the right location.\n\nOnly this spot is sent. The map does not change until the MOLA team approves it.';
+  }
+
+  @override
+  String get yerDuzeltmeleri => 'Location fixes';
+
+  @override
+  String get onayBekleyenDuzeltmeYok => 'No location fixes waiting.';
+
+  @override
+  String p0Kayacak(Object p0) {
+    return 'Moves $p0';
+  }
+
+  @override
+  String p0KisiOnerdi(Object p0) {
+    return '$p0 people suggested';
+  }
+
+  @override
+  String get haritadaBak => 'See on map';
 }

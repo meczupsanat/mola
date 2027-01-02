@@ -988,5 +988,13 @@
   "vapurVarSeferSaatlerineBak": "Includes a ferry (check the timetable)",
   "vapurBeklemesiSureyeEklenmedi": "Waiting for the ferry is not included in the time",
   "ayrintilarIcinDokun": "Tap for details",
-  "m0IskelesindeIn": "Get off at {p0} Pier and continue"
+  "m0IskelesindeIn": "Get off at {p0} Pier and continue",
+  "buradayimYeriniDuzelt": "I'm here, fix its location",
+  "buradayimGonder": "I'm here, send",
+  "p0HaritadaSenden1UzaktaGorunuyor": "{p0} appears {p1} away from you on the map. If you are standing at it now, you can suggest this spot as the right location.\n\nOnly this spot is sent. The map does not change until the MOLA team approves it.",
+  "yerDuzeltmeleri": "Location fixes",
+  "onayBekleyenDuzeltmeYok": "No location fixes waiting.",
+  "p0Kayacak": "Moves {p0}",
+  "p0KisiOnerdi": "{p0} people suggested",
+  "haritadaBak": "See on map"
 }

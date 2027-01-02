@@ -116,6 +116,10 @@ const Map<String, MekanCevirisi> batiKiyisiCevirileri = {
     ozet: 'A shop in the Silivri market that has grilled Tekirdağ köfte since 1984.',
     hikaye: 'A shop in the Silivri market that has grilled Tekirdağ köfte since 1984. A family köfte house in the middle of the market, near the Piri Mehmed Paşa Mosque. The slim Tekirdağ köfte of Thrace has been grilled here for more than forty years, followed by zerde, a saffron rice dessert.',
   ),
+  'buyukcekmece-ekmek-ici-koftecisi': MekanCevirisi(
+    ozet: 'A Büyükçekmece shop that has sold nothing but köfte in bread since 1992.',
+    hikaye: 'A Büyükçekmece shop that has sold nothing but köfte in bread since 1992. There is no need for a plate: the köfte goes from the grill straight into the bread, with a glass of tea beside it. The neighbourhood knows it well; it stands on Kemal Atatürk Caddesi, the main street of the district centre, within walking distance of the shore.',
+  ),
   'ulusar-lokantasi': MekanCevirisi(
     ozet: 'One of the two old tradesmen\'s restaurants on Silivri\'s market square.',
     hikaye: 'One of the two old tradesmen\'s restaurants on Silivri\'s market square. People in Silivri like to compare the two old restaurants on the square: Uluşar and Merkez right next to it. Uluşar is liked for its rich döner that mixes minced and sliced meat; white beans and rice come out every day too. It is busy at lunch and closes early in the evening.',

@@ -108,6 +108,14 @@ final Map<String, CalismaSaatleri> calismaSaatleri = {
     kaynak: _googleHaritalar,
     dogrulandi: _tarih02,
   ),
+  'buyukcekmece-ekmek-ici-koftecisi': CalismaSaatleri(
+    kis: {
+      ...herGun([Aralik.saat('10:30', '22:00')]),
+      7: [Aralik.saat('11:30', '21:00')],
+    },
+    kaynak: _googleHaritalar,
+    dogrulandi: _tarih02,
+  ),
   'arslan-silivri-yogurdu': CalismaSaatleri(
     kis: herGun([Aralik.saat('08:00', '21:00')]),
     kaynak: _googleHaritalar,

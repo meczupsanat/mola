@@ -194,6 +194,7 @@ Mekan _degistir(Mekan m, Map<String, dynamic> d) {
     kamuTesisi: m.kamuTesisi,
     kapali: d.containsKey('kapali') ? d['kapali'] == true : m.kapali,
     kapaliNedeni: metin('kapaliNedeni', m.kapaliNedeni),
+    tehlikeli: m.tehlikeli,
     gezmeSuresiDk: m.gezmeSuresiDk,
     ucret: metin('ucret', m.ucret),
     erisilebilirlik: m.erisilebilirlik,

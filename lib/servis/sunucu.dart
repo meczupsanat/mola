@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../durum/yer_duzeltmeleri.dart';
 import '../model/katki.dart';
 import '../model/odul.dart';
 import '../model/birlikte_yuruyus.dart';
@@ -852,6 +853,42 @@ class Sunucu {
   /// Yalnız yönetici görür.
   Future<List<Map<String, dynamic>>> hataOzeti() async => [
     for (final h in (await _rpc('hata_ozeti', const {}) as List? ?? const []))
+      Map<String, dynamic>.from(h as Map),
+  ];
+
+  /// Yerin başında duran kullanıcının önerdiği doğru nokta; yönetici
+  /// onaylamadan harita değişmez.
+  Future<void> yerDuzeltOner({
+    required String mekanId,
+    required String mekanAdi,
+    required LatLng yeni,
+    required LatLng eski,
+  }) async {
+    await _rpc('yer_duzelt_oner', {
+      'p_mekan_id': mekanId,
+      'p_mekan_adi': mekanAdi,
+      'p_enlem': yeni.latitude,
+      'p_boylam': yeni.longitude,
+      'p_eski_enlem': eski.latitude,
+      'p_eski_boylam': eski.longitude,
+    });
+  }
+
+  /// Onay bekleyen nokta önerileri; yalnız yönetici görür.
+  Future<List<YerDuzeltmesi>> bekleyenYerDuzeltmeleri() async => [
+    for (final h
+        in (await _rpc('yer_duzeltme_kuyrugu', const {}) as List? ?? const []))
+      YerDuzeltmesi.jsondan(Map<String, dynamic>.from(h as Map)),
+  ];
+
+  Future<void> yerDuzeltmeKarar(int id, bool onay) async {
+    await _rpc('yer_duzeltme_karar', {'p_id': id, 'p_onay': onay});
+  }
+
+  /// Onaylanmış noktalar.
+  Future<List<Map<String, dynamic>>> onayliYerDuzeltmeleri() async => [
+    for (final h
+        in (await _rpc('yer_duzeltmeleri_oku', const {}) as List? ?? const []))
       Map<String, dynamic>.from(h as Map),
   ];
 

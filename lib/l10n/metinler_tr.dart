@@ -3056,7 +3056,7 @@ class MetinlerTr extends Metinler {
 
   @override
   String get eksikYerOnerilerinVeYerlerHakkindaki =>
-      'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.';
+      'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. \"Buradayım, yerini düzelt\" dersen yalnız o anki noktan gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.';
 
   @override
   String get bildirimdekiFotograflar => 'Bildirimdeki fotoğraflar';
@@ -3655,4 +3655,34 @@ class MetinlerTr extends Metinler {
   String m0IskelesindeIn(String p0) {
     return '$p0 İskelesi\'nde in, yola devam et';
   }
+
+  @override
+  String get buradayimYeriniDuzelt => 'Buradayım, yerini düzelt';
+
+  @override
+  String get buradayimGonder => 'Buradayım, gönder';
+
+  @override
+  String p0HaritadaSenden1UzaktaGorunuyor(Object p0, Object p1) {
+    return '$p0 haritada senden $p1 uzakta görünüyor. Şu an başındaysan bulunduğun noktayı doğru yer olarak önerebilirsin.\n\nYalnız bu nokta gönderilir. MOLA ekibi onaylamadan harita değişmez.';
+  }
+
+  @override
+  String get yerDuzeltmeleri => 'Yer düzeltmeleri';
+
+  @override
+  String get onayBekleyenDuzeltmeYok => 'Onay bekleyen yer düzeltmesi yok.';
+
+  @override
+  String p0Kayacak(Object p0) {
+    return '$p0 kayacak';
+  }
+
+  @override
+  String p0KisiOnerdi(Object p0) {
+    return '$p0 kişi önerdi';
+  }
+
+  @override
+  String get haritadaBak => 'Haritada bak';
 }

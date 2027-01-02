@@ -596,6 +596,7 @@ const mekanYemekleri = <String, List<String>>{
   'balik-osman': ['deniz-mezeleri'],
   'kofteci-osman-silivri': ['izgara-kofte', 'piyaz'],
   'cardak-koftecisi-silivri': ['izgara-kofte'],
+  'buyukcekmece-ekmek-ici-koftecisi': ['izgara-kofte'],
   'ulusar-lokantasi': ['doner', 'kuru-fasulye'],
   'merkez-lokantasi-silivri': ['doner'],
   'kelebek-restoran': ['beyran', 'kelle-paca', 'patlican-kebabi'],

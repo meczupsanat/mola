@@ -1340,6 +1340,7 @@ const Map<String, String> arapcaOzetler = {
   'A fish restaurant that began in 1947 in a wooden hut on the Mimarsinan shore.': 'مطعم سمك بدأ سنة 1947 في كوخ خشبي على ساحل معمار سنان.',
   'The town shop of a family that has made Silivri yoghurt since 1940.': 'متجر عائلة تصنع لبن سيليفري منذ سنة 1940.',
   'A köfte house that Osman Yılmazkaya started from a street cart in the 1970s.': 'مطعم كفتة بدأه عثمان يلماز قايا من عربة في الشارع في السبعينيات.',
+  'A Büyükçekmece shop that has sold nothing but köfte in bread since 1992.': 'محل في بويوك تشكمجة لا يبيع إلا الكفتة داخل الخبز منذ سنة 1992.',
   'A shop in the Silivri market that has grilled Tekirdağ köfte since 1984.': 'محل في سوق سيليفري يشوي كفتة تكيرداغ منذ سنة 1984.',
   'One of the two old tradesmen\'s restaurants on Silivri\'s market square.': 'أحد مطعمين قديمين للحرفيين في ساحة سوق سيليفري.',
   'The old restaurant next to Uluşar in the Silivri market, with many regulars.': 'المطعم القديم المجاور لأولوشار في سوق سيليفري، وله زبائن دائمون كثيرون.',

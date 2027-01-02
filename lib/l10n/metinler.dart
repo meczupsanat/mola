@@ -5091,7 +5091,7 @@ abstract class Metinler {
   /// No description provided for @eksikYerOnerilerinVeYerlerHakkindaki.
   ///
   /// In tr, this message translates to:
-  /// **'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.'**
+  /// **'Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. \"Buradayım, yerini düzelt\" dersen yalnız o anki noktan gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.'**
   String get eksikYerOnerilerinVeYerlerHakkindaki;
 
   /// No description provided for @bildirimdekiFotograflar.
@@ -6041,6 +6041,54 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'{p0} İskelesi\'nde in, yola devam et'**
   String m0IskelesindeIn(String p0);
+
+  /// No description provided for @buradayimYeriniDuzelt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buradayım, yerini düzelt'**
+  String get buradayimYeriniDuzelt;
+
+  /// No description provided for @buradayimGonder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buradayım, gönder'**
+  String get buradayimGonder;
+
+  /// No description provided for @p0HaritadaSenden1UzaktaGorunuyor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} haritada senden {p1} uzakta görünüyor. Şu an başındaysan bulunduğun noktayı doğru yer olarak önerebilirsin.\n\nYalnız bu nokta gönderilir. MOLA ekibi onaylamadan harita değişmez.'**
+  String p0HaritadaSenden1UzaktaGorunuyor(Object p0, Object p1);
+
+  /// No description provided for @yerDuzeltmeleri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yer düzeltmeleri'**
+  String get yerDuzeltmeleri;
+
+  /// No description provided for @onayBekleyenDuzeltmeYok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onay bekleyen yer düzeltmesi yok.'**
+  String get onayBekleyenDuzeltmeYok;
+
+  /// No description provided for @p0Kayacak.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} kayacak'**
+  String p0Kayacak(Object p0);
+
+  /// No description provided for @p0KisiOnerdi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} kişi önerdi'**
+  String p0KisiOnerdi(Object p0);
+
+  /// No description provided for @haritadaBak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada bak'**
+  String get haritadaBak;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

@@ -988,5 +988,13 @@
   "vapurVarSeferSaatlerineBak": "تتضمن عبّارة (راجع مواعيد الرحلات)",
   "vapurBeklemesiSureyeEklenmedi": "وقت انتظار العبّارة غير محسوب",
   "ayrintilarIcinDokun": "اضغط للتفاصيل",
-  "m0IskelesindeIn": "انزل في رصيف {p0} وتابع الطريق"
+  "m0IskelesindeIn": "انزل في رصيف {p0} وتابع الطريق",
+  "buradayimYeriniDuzelt": "أنا هنا، صحّح موقعه",
+  "buradayimGonder": "أنا هنا، أرسل",
+  "p0HaritadaSenden1UzaktaGorunuyor": "يظهر {p0} على الخريطة على بُعد {p1} منك. إن كنت عنده الآن يمكنك اقتراح هذه النقطة كموقعه الصحيح.\n\nتُرسل هذه النقطة فقط، ولا تتغير الخريطة قبل موافقة فريق MOLA.",
+  "yerDuzeltmeleri": "تصحيحات المواقع",
+  "onayBekleyenDuzeltmeYok": "لا توجد تصحيحات مواقع بانتظار الموافقة.",
+  "p0Kayacak": "سينتقل {p0}",
+  "p0KisiOnerdi": "اقترحه {p0} أشخاص",
+  "haritadaBak": "انظر على الخريطة"
 }

@@ -4,6 +4,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../servis/konum_kaynagi.dart';
+import '../servis/saat.dart';
+import 'yer_duzeltmeleri.dart';
 
 /// Kullanıcının konumu ve konum akışı.
 ///
@@ -127,6 +129,7 @@ class KonumKontrol extends ChangeNotifier {
   /// Ekran yeni bir konumu işlerken çağırır.
   void guncelle(LatLng k) {
     konum = k;
+    sonGercekKonum = (yer: k, zaman: uygulamaSaati());
     sorun = null;
     araniyor = false;
     notifyListeners();

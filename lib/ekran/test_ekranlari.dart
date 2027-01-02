@@ -23,7 +23,10 @@ import 'sehrin_nabzi_kuresi.dart';
 import 'oneri_kutusu.dart';
 import 'oneri_oylama.dart';
 import 'onay_ekrani.dart';
+import '../durum/yer_duzeltmeleri.dart';
 import '../servis/hiz_olcer.dart';
+import '../servis/saat.dart';
+import '../servis/mesafe.dart';
 import '../servis/sunucu.dart';
 import '../veri/muzekart.dart';
 import '../harita/harita_gorunumu.dart';
@@ -299,6 +302,75 @@ class _GeriBildirimPenceresiState extends State<_GeriBildirimPenceresi> {
   }
 }
 
+/// "Buradayım, yerini düzelt": kullanıcı onaylarsa bulunduğu nokta MOLA
+/// ekibine gider. Yeni konum basıldığı anda alınır.
+Future<void> yerDuzeltAc(BuildContext context, Mekan mekan) async {
+  final yeni = duzeltmeNoktasi(mekan, uygulamaSaati());
+  final sunucu = uygulamaSunucusu;
+  if (yeni == null || sunucu == null) return;
+  final tamam = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      backgroundColor: MolaRenk.yuzey,
+      title: Text(ceviri.buradayimYeriniDuzelt),
+      content: SingleChildScrollView(
+        child: Text(
+          ceviri.p0HaritadaSenden1UzaktaGorunuyor(
+            mekan.ad,
+            mesafeYazisi(metreArasi(yeni, mekan.konum)),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: Text(ceviri.vazgec),
+        ),
+        FilledButton(
+          key: const ValueKey('yerini-duzelt-gonder'),
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(ceviri.buradayimGonder),
+        ),
+      ],
+    ),
+  );
+  if (tamam != true) return;
+  var oldu = false;
+  try {
+    oldu = await sunucu.hazirla();
+    if (oldu) {
+      await sunucu.yerDuzeltOner(
+        mekanId: mekan.id,
+        mekanAdi: mekan.ad,
+        yeni: yeni,
+        eski: mekan.konum,
+      );
+    }
+  } catch (_) {
+    oldu = false;
+  }
+  if (!context.mounted) return;
+  // Alttan çıkan haber yer penceresinin arkasında kalırdı.
+  await showDialog<void>(
+    context: context,
+    builder: (c) => AlertDialog(
+      key: const ValueKey('yerini-duzelt-sonuc'),
+      backgroundColor: MolaRenk.yuzey,
+      content: Text(
+        oldu
+            ? ceviri.tesekkurlerNotunMolaEkibineIletildi
+            : ceviri.sunucuyaUlasilamadi,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c),
+          child: Text(ceviri.tamam),
+        ),
+      ],
+    ),
+  );
+}
+
 /// Yerin sayfasının sonundaki "Bu yer hakkında" bölümü.
 class GeriBildirimBolumu extends StatelessWidget {
   const GeriBildirimBolumu({
@@ -351,6 +423,14 @@ class GeriBildirimBolumu extends StatelessWidget {
               icon: const Icon(Icons.edit_note, size: 18),
               label: Text(ceviri.bilgiYanlis),
             ),
+            if (duzeltmeNoktasi(mekan, uygulamaSaati()) != null &&
+                uygulamaSunucusu != null)
+              TextButton.icon(
+                key: const ValueKey('bildir-yerini-duzelt'),
+                onPressed: () => yerDuzeltAc(context, mekan),
+                icon: const Icon(Icons.edit_location_alt_outlined, size: 18),
+                label: Text(ceviri.buradayimYeriniDuzelt),
+              ),
             if (fotograf)
               TextButton.icon(
                 key: const ValueKey('bildir-fotograf'),

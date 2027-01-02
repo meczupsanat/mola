@@ -3664,4 +3664,35 @@ class MetinlerAr extends Metinler {
   String m0IskelesindeIn(String p0) {
     return 'انزل في رصيف $p0 وتابع الطريق';
   }
+
+  @override
+  String get buradayimYeriniDuzelt => 'أنا هنا، صحّح موقعه';
+
+  @override
+  String get buradayimGonder => 'أنا هنا، أرسل';
+
+  @override
+  String p0HaritadaSenden1UzaktaGorunuyor(Object p0, Object p1) {
+    return 'يظهر $p0 على الخريطة على بُعد $p1 منك. إن كنت عنده الآن يمكنك اقتراح هذه النقطة كموقعه الصحيح.\n\nتُرسل هذه النقطة فقط، ولا تتغير الخريطة قبل موافقة فريق MOLA.';
+  }
+
+  @override
+  String get yerDuzeltmeleri => 'تصحيحات المواقع';
+
+  @override
+  String get onayBekleyenDuzeltmeYok =>
+      'لا توجد تصحيحات مواقع بانتظار الموافقة.';
+
+  @override
+  String p0Kayacak(Object p0) {
+    return 'سينتقل $p0';
+  }
+
+  @override
+  String p0KisiOnerdi(Object p0) {
+    return 'اقترحه $p0 أشخاص';
+  }
+
+  @override
+  String get haritadaBak => 'انظر على الخريطة';
 }

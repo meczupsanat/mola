@@ -77,6 +77,29 @@ class Mekan {
     this.adres,
   }) : assert(!tehlikeli || (kapali && kapaliNedeni != null));
 
+  /// Haritadaki noktası düzeltilmiş aynı yer.
+  Mekan konumla(LatLng yeni) => Mekan(
+    id: id,
+    ad: ad,
+    tur: tur,
+    konum: yeni,
+    ozet: ozet,
+    hikaye: hikaye,
+    kaynak: kaynak,
+    puan: puan,
+    sesYolu: sesYolu,
+    not: not,
+    elleOnayli: elleOnayli,
+    kamuTesisi: kamuTesisi,
+    kapali: kapali,
+    kapaliNedeni: kapaliNedeni,
+    tehlikeli: tehlikeli,
+    gezmeSuresiDk: gezmeSuresiDk,
+    ucret: ucret,
+    erisilebilirlik: erisilebilirlik,
+    adres: adres,
+  );
+
   final String id;
   final String ad;
   final MekanTuru tur;

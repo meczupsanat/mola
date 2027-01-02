@@ -1,13 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'tesekkur.dart';
 
 import '../dil.dart';
+import '../durum/yer_duzeltmeleri.dart';
 import '../model/oneri.dart';
 import '../model/sikayet.dart';
 import '../model/yerel_yer.dart';
+import '../servis/harita_devri.dart';
 import '../servis/hata_kaydi.dart';
+import '../servis/mesafe.dart';
 import '../servis/sunucu.dart';
 import '../tema.dart';
 import 'bilesenler.dart';
@@ -89,7 +95,11 @@ class _OnayEkraniState extends State<OnayEkrani> {
       if (o.durum == 'gecti' || o.durum == 'yapiliyor') o,
   ];
 
+  late Future<List<YerDuzeltmesi>> _noktalar = widget.sunucu
+      .bekleyenYerDuzeltmeleri();
+
   void _yenile() => setState(() {
+    _noktalar = widget.sunucu.bekleyenYerDuzeltmeleri();
     _liste = widget.sunucu.onayBekleyenFotograflar();
     _yerler = widget.sunucu.onayBekleyenYerelYerler();
     _sesler = widget.sunucu.onayBekleyenSesler();
@@ -161,6 +171,34 @@ class _OnayEkraniState extends State<OnayEkrani> {
                     _SikayetKarti(
                       key: ValueKey('sikayet-${x.tur}-${x.id}'),
                       sikayet: x,
+                      sunucu: widget.sunucu,
+                      bitti: _yenile,
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          Text(
+            ceviri.yerDuzeltmeleri,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<List<YerDuzeltmesi>>(
+            future: _noktalar,
+            builder: (context, s) {
+              if (s.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (s.hasError) return Text(ceviri.listeAlinamadi);
+              final l = s.data ?? const <YerDuzeltmesi>[];
+              if (l.isEmpty) return Text(ceviri.onayBekleyenDuzeltmeYok);
+              return Column(
+                children: [
+                  for (final x in l)
+                    _DuzeltmeKarti(
+                      key: ValueKey('duzeltme-${x.id}'),
+                      duzeltme: x,
                       sunucu: widget.sunucu,
                       bitti: _yenile,
                     ),
@@ -1157,6 +1195,85 @@ class _AyinKapagiState extends State<AyinKapagi> {
           errorBuilder: (_, _, _) => widget.yedek,
         );
       },
+    );
+  }
+}
+
+/// Bir kullanıcının önerdiği doğru nokta. Önce haritada bakılır, sonra
+/// onaylanır; onaylanınca herkesin haritasında yer oraya taşınır.
+class _DuzeltmeKarti extends StatefulWidget {
+  const _DuzeltmeKarti({
+    super.key,
+    required this.duzeltme,
+    required this.sunucu,
+    required this.bitti,
+  });
+
+  final YerDuzeltmesi duzeltme;
+  final Sunucu sunucu;
+  final VoidCallback bitti;
+
+  @override
+  State<_DuzeltmeKarti> createState() => _DuzeltmeKartiState();
+}
+
+class _DuzeltmeKartiState extends State<_DuzeltmeKarti> {
+  bool _gonderiliyor = false;
+
+  Future<void> _karar(bool onay) async {
+    setState(() => _gonderiliyor = true);
+    try {
+      await widget.sunucu.yerDuzeltmeKarar(widget.duzeltme.id, onay);
+      widget.bitti();
+    } on Object {
+      if (!mounted) return;
+      setState(() => _gonderiliyor = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(ceviri.sunucuyaUlasilamadi)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final x = widget.duzeltme;
+    final yazi = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(x.mekanAdi, style: yazi.titleSmall),
+          Text(
+            [
+              ceviri.p0Kayacak(mesafeYazisi(x.metre.toDouble())),
+              if (x.kisi > 1) ceviri.p0KisiOnerdi(x.kisi),
+            ].join(' · '),
+          ),
+          Wrap(
+            spacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () => unawaited(
+                  launchUrl(
+                    geoAdresi(x.yeni, ad: x.mekanAdi),
+                    mode: LaunchMode.externalApplication,
+                  ).catchError((Object _) => false),
+                ),
+                child: Text(ceviri.haritadaBak),
+              ),
+              OutlinedButton(
+                onPressed: _gonderiliyor ? null : () => _karar(false),
+                child: Text(ceviri.reddet),
+              ),
+              FilledButton(
+                onPressed: _gonderiliyor ? null : () => _karar(true),
+                child: Text(ceviri.onayla),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

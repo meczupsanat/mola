@@ -503,6 +503,25 @@ final List<Mekan> batiKiyisiMekanlari = [
     elleOnayli: true,
   ),
   Mekan(
+    id: 'buyukcekmece-ekmek-ici-koftecisi',
+    ad: 'Tarihi Büyükçekmece Ekmekiçi Köftecisi',
+    tur: MekanTuru.molaNoktasi,
+    konum: LatLng(41.0200785, 28.57871),
+    ozet:
+        'Büyükçekmece\'de 1992\'den beri yalnız ekmek içi köfte satan dükkân.',
+    hikaye: 'Büyükçekmece\'de 1992\'den beri yalnız ekmek içi köfte satan dükkân. Tabak servisi aranmaz: ızgaradan çıkan köfte ekmeğin arasına konur, yanında çay içilir. Semtin bildiği bu köfteci, ilçe merkezinin ana caddesi Kemal Atatürk Caddesi\'nde, kıyıya yürüme mesafesinde.',
+    kaynak: 'buyukcekmecerehberi.net; Google Haritalar',
+    adres: 'Kemal Atatürk Caddesi, Dizdariye, Büyükçekmece',
+    puan: KulturPuani(
+      derinlik: 1,
+      resmiTaninirlik: 1,
+      yerelKimlik: 2,
+      hikayeGucu: 1,
+      ozgunluk: 1,
+    ),
+    elleOnayli: true,
+  ),
+  Mekan(
     id: 'ulusar-lokantasi',
     ad: 'Uluşar Lokantası',
     tur: MekanTuru.molaNoktasi,

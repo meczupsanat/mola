@@ -2307,7 +2307,7 @@
   "uygulamayiSilersen": "Uygulamayı silersen",
   "uygulamayiSilmekSunucudakiKaydiSilmezSunucudaki": "Uygulamayı silmek sunucudaki kaydı silmez. Sunucudaki kaydını bu ekranın sonundaki \"Verilerimi sil\" düğmesiyle silebilirsin.",
   "denemeNotlarin": "Deneme notların",
-  "eksikYerOnerilerinVeYerlerHakkindaki": "Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.",
+  "eksikYerOnerilerinVeYerlerHakkindaki": "Eksik yer önerilerin ve yerler hakkındaki geri bildirimlerin, MOLA ekibi incelesin diye adsız hesabınla sunucuya gider; seçtiğin nokta ve yazdığın not da gider. \"Buradayım, yerini düzelt\" dersen yalnız o anki noktan gider. Önerdiğin yerin adı ve yaklaşık konumu yakındaki kâşiflere oylama için gösterilir; notun ve kim olduğun gösterilmez. Mola ölçümü telefonda kalır; onu yalnız sen \"Gönder\"e dokunursan paylaşırsın.",
   "bildirimdekiFotograflar": "Bildirimdeki fotoğraflar",
   "bildirimeEklediginFotograflarTelefondaKucultulurKonum": "Bildirime eklediğin fotoğraflar telefonda küçültülür; konum ve cihaz bilgisi silinir. Kapalı bir depoda durur, yalnız MOLA ekibi görür. İzin verdiysen ve ekip onaylarsa yerin sayfasında gösterilebilir; yüz ya da plaka görünen fotoğraflar yayımlanmaz.",
   "adsizHesapNumaran0": "Adsız hesap numaran: {p0}",
@@ -2835,5 +2835,37 @@
         "type": "String"
       }
     }
-  }
+  },
+  "buradayimYeriniDuzelt": "Buradayım, yerini düzelt",
+  "buradayimGonder": "Buradayım, gönder",
+  "p0HaritadaSenden1UzaktaGorunuyor": "{p0} haritada senden {p1} uzakta görünüyor. Şu an başındaysan bulunduğun noktayı doğru yer olarak önerebilirsin.\n\nYalnız bu nokta gönderilir. MOLA ekibi onaylamadan harita değişmez.",
+  "@p0HaritadaSenden1UzaktaGorunuyor": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "yerDuzeltmeleri": "Yer düzeltmeleri",
+  "onayBekleyenDuzeltmeYok": "Onay bekleyen yer düzeltmesi yok.",
+  "p0Kayacak": "{p0} kayacak",
+  "@p0Kayacak": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "p0KisiOnerdi": "{p0} kişi önerdi",
+  "@p0KisiOnerdi": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "haritadaBak": "Haritada bak"
 }
