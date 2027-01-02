@@ -1,29 +1,22 @@
-# Yol boyunca bank, merdiven ve tuvalet sayısı; yalnız herkesin bildiği yerler.
-import json,os,re,math,urllib.request as u,urllib.parse as q,time
+# Boğaz'ı geçen yollarda hangi vapurlar seçiliyor; yalnız herkesin bildiği yerler.
+import json,os,time,urllib.request as u
 K=os.environ['ORS_KEY']
-s=open('hn.txt').read(); i=s.index('oturmaYerleri = [')
-B=[(float(a),float(b)) for a,b in re.findall(r'\(([\d.]+), ([\d.]+)\)',s[i:])]
-T=[tuple(map(float,re.search(r'LatLng\(([\d.]+), ([\d.]+)\)',b).groups())) for b in s[:i].split('HizmetNoktasi(')[1:] if 'HizmetTuru.tuvalet' in b]
-def uz(p,a,b):
-    k=math.cos(math.radians(p[0]))*111320; f=lambda c:((c[1]-p[1])*k,(c[0]-p[0])*110540)
-    (x1,y1),(x2,y2)=f(a),f(b); dx,dy=x2-x1,y2-y1; n=dx*dx+dy*dy
-    t=0 if n==0 else max(0,min(1,-(x1*dx+y1*dy)/n)); return math.hypot(x1+t*dx,y1+t*dy)
-def say(L,c,e): return sum(any(abs(p[0]-c[j][0])<.02 and uz(p,c[j],c[j+1])<=e for j in range(len(c)-1)) for p in L)
-R=[("Ayasofya-Süleymaniye",(41.00858,28.98017),(41.0162,28.9640)),("Ayasofya-Galata",(41.00858,28.98017),(41.0256,28.9742)),("Pierre Loti-Balat",(41.0537,28.9334),(41.0296,28.9480)),("KızKulesi kıyı-Çamlıca",(41.0220,29.0080),(41.01624,29.06394)),("Antep Kale-Zeugma",(37.0664,37.3833),(37.0755,37.3867)),("Antep Kale-Bayazhan",(37.0664,37.3833),(37.0640,37.3770)),("Mersin Atatürk Evi-Deniz Müzesi",(36.79495,34.62661),(36.78104,34.60007))]
-for n,a,b in R:
-    g={"coordinates":[[a[1],a[0]],[b[1],b[0]]],"extra_info":["waytype"],"elevation":True}
-    r=u.Request("https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson",json.dumps(g).encode(),{"Authorization":K,"Content-Type":"application/json"})
+I={'Eminonu-U':(41.0178394,28.9741069),'Eminonu-K':(41.0181646,28.9728493),'Karakoy':(41.0219249,28.9763163),'Kabatas':(41.0341495,28.9931476),'Besiktas':(41.0409,29.0076),'Uskudar':(41.0279,29.0155),'Kadikoy':(40.992824,29.022921),'Cengelkoy':(41.0512812,29.0519581),'Istinye':(41.1133333,29.0613889)}
+Y={'Ayasofya':(41.00858,28.98017),'Galata':(41.0256,28.9742),'Camlica':(41.01624,29.06394),'KizKulesi':(41.0220,29.0080),'ModaSahnesi':(40.9840,29.0265),'Emirgan':(41.1086,29.0540),'AnadoluHisari':(41.0820,29.0670),'Buyukada':(40.8745,29.1290),'Ortakoy':(41.0472,29.0269)}
+def sor(ad,a,b,alt,pr='foot-walking'):
+    g={"coordinates":[[a[1],a[0]],[b[1],b[0]]],"extra_info":["waytype"],"instructions":True}
+    if alt: g["alternative_routes"]={"target_count":3}
+    r=u.Request(f"https://api.heigit.org/openrouteservice/v2/directions/{pr}/geojson",json.dumps(g).encode(),{"Authorization":K,"Content-Type":"application/json"})
+    t=time.time()
     try:
-        f=json.load(u.urlopen(r,timeout=25))["features"][0]; c=[(y,x) for x,y,*_ in f["geometry"]["coordinates"]]
-        m=[v for v in f["properties"]["extras"]["waytype"]["values"] if v[2]==8]
-        print("BUL",n,round(f["properties"]["summary"]["distance"]),"m bank",say(B,c,30),"merdiven",len(m),"tuvalet",say(T,c,150),flush=True)
-    except Exception as e: print("BUL",n,type(e).__name__,e)
-    time.sleep(1.2)
-for il in ("İstanbul","Gaziantep","Mersin"):
-    for ad,sec in (("bank",'node["amenity"="bench"]'),("tuvalet",'nwr["amenity"="toilets"]'),("merdiven",'way["highway"="steps"]')):
-        o=f'[out:json][timeout:60];area["name"="{il}"]["admin_level"="4"]->.a;{sec}(area.a);out count;'
-        for h in ("https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"):
-            try:
-                d=json.load(u.urlopen(u.Request(h,q.urlencode({"data":o}).encode(),{"User-Agent":"osm-count"}),timeout=70)); print("BUL OSM",il,ad,d["elements"][0]["tags"]["total"],flush=True); break
-            except Exception as e: print("hata",il,ad,type(e).__name__,getattr(e,'code',''))
-        time.sleep(3)
+        d=json.load(u.urlopen(r,timeout=25)); o=[]
+        for f in d["features"]:
+            p=f["properties"]; v=[x for x in p["extras"]["waytype"]["values"] if x[2]==9]
+            ads=[s["name"] for s in p["segments"][0]["steps"] if any(x[0]<=s["way_points"][0]<x[1] for x in v)]
+            o.append((round(p["summary"]["distance"]),round(p["summary"]["duration"]/60),len(v),ads))
+        print("BUL",pr[:4],ad,round(time.time()-t,1),o,flush=True)
+    except Exception as e: print("BUL",ad,type(e).__name__,getattr(e,'code',''),round(time.time()-t,1),flush=True)
+    time.sleep(1.5)
+for a,b in [('Eminonu-U','Uskudar'),('Eminonu-K','Kadikoy'),('Karakoy','Kadikoy'),('Karakoy','Uskudar'),('Kabatas','Uskudar'),('Besiktas','Uskudar'),('Besiktas','Kadikoy'),('Uskudar','Eminonu-U'),('Kadikoy','Eminonu-K'),('Kadikoy','Karakoy'),('Kadikoy','Besiktas'),('Istinye','Cengelkoy')]: sor(a+'>'+b,I[a],I[b],False)
+for a,b in [('Ayasofya','Camlica'),('Ayasofya','KizKulesi'),('Ayasofya','ModaSahnesi'),('Galata','KizKulesi'),('Galata','ModaSahnesi'),('Ortakoy','KizKulesi'),('KizKulesi','Ayasofya'),('Emirgan','AnadoluHisari'),('Ayasofya','Buyukada')]: sor(a+'>'+b,Y[a],Y[b],True)
+for a,b in [('Ayasofya','Camlica'),('Galata','ModaSahnesi'),('Ortakoy','KizKulesi')]: sor(a+'>'+b,Y[a],Y[b],True,'cycling-regular')
