@@ -196,6 +196,7 @@ class MolaPini extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final renk = turRengi(tur);
+    final cap = PinGorunumu.yaricap(fotolu: foto != null, secili: false) * 2;
     return Align(
       alignment: Alignment.bottomCenter,
       child: AnimatedScale(
@@ -209,12 +210,16 @@ class MolaPini extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: foto != null ? 52 : 38,
-                  height: foto != null ? 52 : 38,
+                  width: cap,
+                  height: cap,
+                  padding: const EdgeInsets.all(PinGorunumu.cerceve),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: MolaRenk.zemin,
-                    border: Border.all(color: MolaRenk.altin, width: 2),
+                    color: renk,
+                    border: Border.all(
+                      color: MolaRenk.zemin,
+                      width: PinGorunumu.disCizgi,
+                    ),
                     boxShadow: [
                       BoxShadow(
                         color: renk.withValues(alpha: secili ? 0.75 : 0.35),
@@ -223,38 +228,19 @@ class MolaPini extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Center(
-                    child: foto != null
-                        ? Container(
-                            width: 44,
-                            height: 44,
-                            padding: const EdgeInsets.all(2),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: renk,
-                            ),
-                            child: ClipOval(
-                              child: RawImage(
-                                key: const ValueKey('pin-foto'),
-                                image: foto,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          )
-                        : Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: renk,
-                            ),
-                            child: Icon(
-                              simge ?? turIkonu(tur),
-                              size: 16,
-                              color: MolaRenk.altinUstu,
-                            ),
+                  child: foto != null
+                      ? ClipOval(
+                          child: RawImage(
+                            key: const ValueKey('pin-foto'),
+                            image: foto,
+                            fit: BoxFit.cover,
                           ),
-                  ),
+                        )
+                      : Icon(
+                          simge ?? turIkonu(tur),
+                          size: 17,
+                          color: MolaRenk.altinUstu,
+                        ),
                 ),
                 if (adet > 1)
                   Positioned(
@@ -285,10 +271,7 @@ class MolaPini extends StatelessWidget {
                   ),
               ],
             ),
-            CustomPaint(
-              size: const Size(10, 6),
-              painter: _UcBoyayici(MolaRenk.altin),
-            ),
+            CustomPaint(size: const Size(10, 6), painter: _UcBoyayici(renk)),
           ],
         ),
       ),

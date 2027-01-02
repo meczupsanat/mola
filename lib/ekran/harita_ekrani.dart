@@ -60,7 +60,6 @@ import '../servis/hava.dart';
 import 'hassasiyetlerim.dart';
 import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
-import '../servis/kademe.dart';
 import '../servis/kumeleme.dart';
 import '../servis/pin_fotolari.dart';
 import '../servis/yokus.dart';
@@ -347,11 +346,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   /// Son çizimdeki pin kümeleri; 3B haritada dokunulan pini bulmak için.
   var _sonKumeler = const <Kume<YakinMekan>>[];
 
-  /// Haritadaki il, ilçe, semt ve sokak grupları.
-  Kademeler<YakinMekan>? _kademeler;
+  /// Son gruplanan yerler (önem sırasıyla); dokununca ne kadar
+  /// yaklaşılacağı bunlarla hesaplanır.
+  var _siraliYerler = const <YakinMekan>[];
 
-  /// Pinlere dokunarak inilen kademelerin önceki görünümleri.
-  final _ustKademeler = <KademeKamerasi>[];
+  /// Grup pinine dokunarak yaklaşılan yerlerin önceki görünümleri; geri tuşu
+  /// bunlara döner.
+  final _oncekiGorusler = <HaritaGorusu>[];
+
+  /// Grup pinine dokununca harita buraya giderken doğrudur: yoldaki
+  /// ölçekler için pinler boşuna yeniden hazırlanmaz.
+  bool _yaklasiyor = false;
+  Timer? _olcekZamanlayici;
   Timer? _yakinlikZamanlayici;
 
   /// 3B haritada pinlerin en son seçildiği görünen alan ve her kenara
@@ -711,15 +717,11 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       for (final y in liste)
         if (!yoldaMi(y)) y: agirlik(y),
     };
-    // İl, ilçe, semt, sokak. Yerler aynı kaldıkça bölümler, ölçek de aynı
-    // kaldıkça gruplar yeniden hesaplanmaz.
-    final ekran = MediaQuery.sizeOf(context);
-    final bosluk = _kumeBoslugu();
-    final kademeler = _kademeBellegi.al(
+    // Uzaktayken ilçeler, yaklaşınca semtler, sonra sokaktaki yerler. Yerler
+    // ve ölçek aynı kaldıkça gruplar yeniden hesaplanmaz.
+    final kumeler = _kumeBellegi.al(
       [
-        ekran,
-        bosluk,
-        _bolge,
+        _yakinlik,
         for (final e in agirliklar.entries) ...[
           e.key.mekan,
           e.key.metre,
@@ -728,27 +730,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ],
       () {
         final sira = {for (final (i, y) in agirliklar.keys.indexed) y: i};
-        return Kademeler<YakinMekan>(
-          agirliklar.keys.toList()..sort((a, b) {
+        _siraliYerler = agirliklar.keys.toList()
+          ..sort((a, b) {
             final f = agirliklar[b]!.compareTo(agirliklar[a]!);
             return f != 0 ? f : sira[a]!.compareTo(sira[b]!);
-          }),
-          konum: (y) => y.mekan.konum,
-          semt: (y) => yerSemtleri[y.mekan.id],
-          fotoMu: (y) => FotoServisi.ortak.varMi(y.mekan),
-          ekran: ekran,
-          bosluk: bosluk,
-          il: _bolge.ad,
-          acilis: (merkez: _bolge.acilis, yakinlik: _bolge.yakinlik),
-          egim: _ucBoyutlu ? MapboxKamera.egim : _duzEgim,
-        );
+          });
+        return _grupla(_siraliYerler, _yakinlik);
       },
     );
-    _kademeler = kademeler;
-    final kumeler = _kumeBellegi.al([
-      kademeler,
-      _yakinlik,
-    ], () => kademeler.kumele(_yakinlik));
     // Önemli olan en üstte çizilsin diye ters sırada döner.
     return [
       ...kumeler.reversed,
@@ -757,30 +746,34 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     ];
   }
 
-  static double _duzEgim(double _) => 0;
+  static List<Kume<YakinMekan>> _grupla(
+    List<YakinMekan> sirali,
+    double yakinlik,
+  ) => semtleKumele<YakinMekan>(
+    sirali,
+    (y) => y.mekan.konum,
+    _semti,
+    yakinlik: yakinlik,
+    pikselEsigi: kumeEsigi(yakinlik),
+  );
 
-  /// Pinin haritadaki yeri.
-  static LatLng _pinYeri(Kume<YakinMekan> k) => k.konum ?? k.bas.mekan.konum;
+  static (String?, String?)? _semti(YakinMekan y) => yerSemtleri[y.mekan.id];
 
-  /// Adı okunsun diye yana kayan grup pinlerini asıl yerlerine bağlayan ince
-  /// çizgiler. Gruplar aynı kaldıkça aynı listeler döner; harita boşuna
-  /// yeniden yüklemez.
-  List<HaritaCizgisi> _bagCizgileri(List<Kume<YakinMekan>> kumeler) {
-    final bagli = [
-      for (final k in kumeler)
-        if (k.bagliYer != null) k,
-    ];
-    return _bagBellegi.al(
-      bagli,
-      () => [
-        for (final k in bagli)
-          HaritaCizgisi(
-            noktalar: [k.bagliYer!, _pinYeri(k)],
-            desen: CizgiDeseni.bag,
-          ),
-      ],
-    );
-  }
+  /// Grup pinlerinin altında yazan ilçe ve semt adları.
+  Map<Kume<YakinMekan>, String> _grupAdlari(List<Kume<YakinMekan>> kumeler) =>
+      // Önemli grup listenin sonundadır; ad önce onun olur.
+      grupAdlari([...kumeler.reversed], grupOlcegi(_yakinlik), _semti);
+
+  /// Düz haritada (web) boş yere sığan grup adları; 3B haritada bunu Mapbox
+  /// yapar.
+  Map<Kume<YakinMekan>, ({String ad, Offset yer})> _okunanAdlar(
+    List<Kume<YakinMekan>> kumeler,
+  ) => bosaSiganAdlar(
+    kumeler,
+    _grupAdlari(kumeler),
+    (y) => y.mekan.konum,
+    _yakinlik,
+  );
 
   /// Ekranda görünen (ya da merkeze en yakın) en çok 130 küme başının
   /// fotoğrafı istenir; bellek sınırı (150) aşılıp döngüye girilmez. 3B
@@ -795,10 +788,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         const pay = 0.01;
         adaylar = [
           for (final k in kumeler)
-            if (_pinYeri(k).latitude >= sinir.south - pay &&
-                _pinYeri(k).latitude <= sinir.north + pay &&
-                _pinYeri(k).longitude >= sinir.west - pay &&
-                _pinYeri(k).longitude <= sinir.east + pay)
+            if (k.bas.mekan.konum.latitude >= sinir.south - pay &&
+                k.bas.mekan.konum.latitude <= sinir.north + pay &&
+                k.bas.mekan.konum.longitude >= sinir.west - pay &&
+                k.bas.mekan.konum.longitude <= sinir.east + pay)
               k,
         ];
       } catch (_) {}
@@ -811,8 +804,8 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       ..sort(
         (a, b) => metreArasi(
           merkez,
-          _pinYeri(a),
-        ).compareTo(metreArasi(merkez, _pinYeri(b))),
+          a.bas.mekan.konum,
+        ).compareTo(metreArasi(merkez, b.bas.mekan.konum)),
       );
     return {for (final k in sirali.take(enCok)) k.bas.mekan.id};
   }
@@ -840,7 +833,16 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _pineDokunuldu(k.bas);
       return;
     }
-    final g = _kademeler?.dokununca(k, _yakinlik);
+    if (_yaklasiyor) return;
+    final g = kumeyeYaklas<YakinMekan>(
+      k,
+      (y) => y.mekan.konum,
+      _yakinlik,
+      MediaQuery.sizeOf(context),
+      _kumeBoslugu(),
+      kumelet: (z) => _grupla(_siraliYerler, z),
+      egim: _ucBoyutlu ? MapboxKamera.egim : (_) => 0,
+    );
     // Yaklaşınca da ayrılmayan yerler (ör. kalenin içindeki müze) için
     // seçim listesi hemen açılır.
     if (g == null) {
@@ -849,34 +851,48 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     }
     final simdi = _haritaOrtasi();
     if (simdi != null) {
-      _ustKademeler.add((merkez: simdi, yakinlik: _yakinlik));
+      _oncekiGorusler.add((merkez: simdi, yakinlik: _yakinlik));
     }
-    unawaited(_kademeyeGit(g));
+    unawaited(_goruseGit(g));
   }
 
-  /// Parmakla zaten uzaklaşılan kademeler geri tuşunda yeniden sayılmaz.
-  void _gecilenKademeleriUnut() =>
-      _ustKademeler.removeWhere((u) => _yakinlik <= u.yakinlik + 0.3);
+  /// Parmakla zaten uzaklaşılan görüşler geri tuşunda yeniden sayılmaz.
+  void _gecilenGorusleriUnut() =>
+      _oncekiGorusler.removeWhere((u) => _yakinlik <= u.yakinlik + 0.3);
 
-  /// Geri tuşu: dokunarak inilen kademeden bir öncekine çıkar.
-  void _kademedenCik() {
-    if (_ustKademeler.isEmpty) return;
-    unawaited(_kademeyeGit(_ustKademeler.removeLast()));
+  /// Geri tuşu: dokunarak yaklaşılan yerden bir öncekine çıkar.
+  void _oncekiGoruseDon() {
+    if (_oncekiGorusler.isEmpty) return;
+    unawaited(_goruseGit(_oncekiGorusler.removeLast()));
   }
 
-  Future<void> _kademeyeGit(KademeKamerasi g) async {
-    final fark = (g.yakinlik - _yakinlik).abs();
-    if (_ucBoyutlu) {
-      // Çok yaklaşan hareket daha uzun sürer; göz nereye inildiğini izler.
-      await _kamera3b.tasi(
-        g.merkez,
-        g.yakinlik,
-        sure: (600 + 200 * fark).clamp(700, 1300).round(),
-      );
-    } else {
+  Future<void> _goruseGit(HaritaGorusu g) async {
+    if (!_ucBoyutlu) {
       _harita.move(g.merkez, g.yakinlik);
+      setState(() => _yakinlik = g.yakinlik);
+      return;
     }
-    if (mounted) setState(() => _yakinlik = g.yakinlik);
+    final fark = (g.yakinlik - _yakinlik).abs();
+    final sure = (600 + 200 * fark).clamp(700, 1300).round();
+    _yaklasiyor = true;
+    _olcekZamanlayici?.cancel();
+    // Çok yaklaşan hareket daha uzun sürer; göz nereye inildiğini izler.
+    unawaited(_kamera3b.tasi(g.merkez, g.yakinlik, sure: sure));
+    // Mapbox hareketin bittiğini haber vermez, başladığı anda döner.
+    _olcekZamanlayici = Timer(
+      Duration(milliseconds: MapboxKamera.hareketAzalt ? 60 : sure + 60),
+      () {
+        _yaklasiyor = false;
+        _olcegiAl(g.yakinlik);
+      },
+    );
+  }
+
+  /// Kamera durunca pinler haritanın gerçek ölçeğine göre yeniden gruplanır.
+  void _olcegiAl(double yedek) {
+    if (!mounted) return;
+    setState(() => _yakinlik = _kamera3b.yakinlik ?? yedek);
+    _gecilenGorusleriUnut();
   }
 
   List<YakinMekan> get _gorunenler {
@@ -1552,6 +1568,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
     _nabiz?.dispose();
     unawaited(_sensorAkis?.cancel());
     _yakinlikZamanlayici?.cancel();
+    _olcekZamanlayici?.cancel();
     _konumKontrol
       ..removeListener(_kontrolDegisti)
       ..dispose();
@@ -1581,9 +1598,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   // seferinde baştan yapılması telefonu donduruyordu (Müslüm, 1 Ocak 2027).
   final _yoldaBellegi = Bellek<List<YoldakiYer>>();
   final _cevreBellegi = Bellek<List<YoldakiYer>>();
-  final _kademeBellegi = Bellek<Kademeler<YakinMekan>>();
   final _kumeBellegi = Bellek<List<Kume<YakinMekan>>>();
-  final _bagBellegi = Bellek<List<HaritaCizgisi>>();
   final _balonYerleri = Bellek<List<LatLng>>();
   final _sayiBellegi = Bellek<({int oturma, int tuvalet})>();
   final _aydinlatmaBellegi = Expando<Bellek<AydinlatmaOzeti?>>();
@@ -1600,13 +1615,12 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               CizgiDeseni.noktali => 6,
               CizgiDeseni.duz => 5,
               CizgiDeseni.kesik => 4,
-              CizgiDeseni.bag => 1.5,
             },
       borderColor: duz ? MolaRenk.zemin : const Color(0x00000000),
       borderStrokeWidth: duz ? 2 : 0,
       pattern: switch (c.desen) {
         CizgiDeseni.noktali => const StrokePattern.dotted(spacingFactor: 1.6),
-        CizgiDeseni.duz || CizgiDeseni.bag => const StrokePattern.solid(),
+        CizgiDeseni.duz => const StrokePattern.solid(),
         CizgiDeseni.kesik => StrokePattern.dashed(segments: const [10, 8]),
       },
     );
@@ -1632,12 +1646,14 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       _pinAlaniOlcegi = _yakinlik;
     }
     final alan = _pinAlani;
+    final hepsi = _kumeler(gorunenler);
+    final adlar = _grupAdlari(hepsi);
     final kumeler = [
-      for (final k in _kumeler(gorunenler))
+      for (final k in hepsi)
         if (alan == null ||
             _oneCikanMi(k.bas.mekan.id) ||
             k.bas.mekan.id == rota?.mekanId ||
-            alan.iceriyorMu(_pinYeri(k), pay: _pinPayi))
+            alan.iceriyorMu(k.bas.mekan.konum, pay: _pinPayi))
           k,
     ];
     _sonKumeler = kumeler;
@@ -1652,10 +1668,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       for (final k in kumeler)
         HaritaPini(
           id: k.bas.mekan.id,
-          konum: _pinYeri(k),
-          etiket: grupEtiketi(k),
+          konum: k.bas.mekan.konum,
+          etiket: adlar[k],
           secili: _oneCikanMi(k.bas.mekan.id),
-          tarihi: k.bagliYer == null && k.bas.mekan.tur.tarihiMi,
+          tarihi: k.bas.mekan.tur.tarihiMi,
           yakin:
               _rota.tarif != null &&
               _konum != null &&
@@ -1669,7 +1685,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               simge: mekanSimgesi(k.bas.mekan),
               secili: _oneCikanMi(k.bas.mekan.id),
               adet: k.uyeler.length,
-              tamSayi: k.kademe == GrupKademesi.ilce,
+              tamSayi: grupOlcegi(_yakinlik) == GrupOlcegi.ilce,
               foto: _pinFotosu(
                 k.bas.mekan,
                 iste: fotoIstenecek.contains(k.bas.mekan.id),
@@ -1744,7 +1760,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
         ),
     ];
     final cizgiler = [
-      ..._bagCizgileri(kumeler),
       if (rota != null && kalanDuraklar.length > 1)
         HaritaCizgisi(
           noktalar: [for (final m in kalanDuraklar) m.konum],
@@ -1764,7 +1779,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
       label: ceviri.haritaYerleriListeOlarakDinlemekIcin,
       child: MapboxZemin(
         kamera: _kamera3b,
-        baslangic: _bolge.acilis,
+        baslangic: _bolge.merkez,
         yakinlik: _bolge.yakinlik,
         icerik: HaritaIcerigi(
           pinler: pinler,
@@ -1818,14 +1833,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           // Parmakla yakınlaşıp uzaklaşırken ekran her adımda yeniden
           // kurulursa harita kasıyordu (22 Aralık). Pinler ve gruplar
           // kamera kısa bir süre durunca yenilenir.
-          if ((yakinlik - _yakinlik).abs() > 0.25) {
-            _yakinlikZamanlayici?.cancel();
-            _yakinlikZamanlayici = Timer(const Duration(milliseconds: 120), () {
-              // Parmak kalkarken ölçek biraz daha değişmiş olabilir.
-              if (!mounted) return;
-              setState(() => _yakinlik = _kamera3b.yakinlik ?? yakinlik);
-              _gecilenKademeleriUnut();
-            });
+          if (_yaklasiyor) return;
+          if ((yakinlik - _yakinlik).abs() > 0.02) {
+            _olcekZamanlayici?.cancel();
+            _olcekZamanlayici = Timer(
+              const Duration(milliseconds: 120),
+              () => _olcegiAl(yakinlik),
+            );
             return;
           }
           // Yana kaydırırken gruplar aynı kalır; yalnız yeni görünecek
@@ -1956,9 +1970,9 @@ class _HaritaEkraniState extends State<HaritaEkrani>
               ),
             ),
       child: PopScope(
-        canPop: _ustKademeler.isEmpty || rota != null,
+        canPop: _oncekiGorusler.isEmpty || rota != null,
         onPopInvokedWithResult: (cikti, _) {
-          if (!cikti) _kademedenCik();
+          if (!cikti) _oncekiGoruseDon();
         },
         child: Scaffold(
           // Arama yazarken açılan klavye alttaki çubukları yukarı itip arama
@@ -1982,7 +1996,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                       : FlutterMap(
                           mapController: _harita,
                           options: MapOptions(
-                            initialCenter: _bolge.acilis,
+                            initialCenter: _bolge.merkez,
                             initialZoom: _bolge.yakinlik,
                             backgroundColor: MolaRenk.zemin,
                             onTap: (_, k) => _yolaDokunuldu(k),
@@ -1990,7 +2004,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                               if (elle) _tarifteKaydirildi();
                               if ((kamera.zoom - _yakinlik).abs() > 0.25) {
                                 setState(() => _yakinlik = kamera.zoom);
-                                _gecilenKademeleriUnut();
+                                _gecilenGorusleriUnut();
                               }
                             },
                           ),
@@ -2000,13 +2014,6 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                 urlTemplate: _karo.adres,
                                 subdomains: _karo.altAlanlar,
                                 userAgentPackageName: 'com.meczupsanat.mola',
-                              ),
-                            if (_bagCizgileri(_kumeler(gorunenler))
-                                case final bag when bag.isNotEmpty)
-                              PolylineLayer(
-                                polylines: [
-                                  for (final c in bag) _duzHaritaCizgisi(c),
-                                ],
                               ),
                             if (rota != null)
                               PolylineLayer(
@@ -2078,16 +2085,18 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                   final fotoIstenecek = _fotoIstenecekler(
                                     kumeler,
                                   );
+                                  final adlar = _grupAdlari(kumeler);
                                   return [
                                     for (final k in kumeler)
                                       (
                                         k,
                                         fotoIstenecek.contains(k.bas.mekan.id),
+                                        adlar[k],
                                       ),
                                   ];
                                 }())
                                   Marker(
-                                    point: _pinYeri(k.$1),
+                                    point: k.$1.bas.mekan.konum,
                                     width: 56,
                                     height: 60,
                                     alignment: Alignment.topCenter,
@@ -2095,7 +2104,13 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                       button: true,
                                       label: pinEtiketi(
                                         k.$1.bas,
-                                        grup: grupOkunusu(k.$1),
+                                        grup: switch (k.$3) {
+                                          final ad? =>
+                                            ceviri
+                                                .m01Yer(ad, k.$1.uyeler.length)
+                                                .replaceFirst(' · ', ', '),
+                                          _ => null,
+                                        },
                                         digerSayisi: k.$1.uyeler.length - 1,
                                         ugrandi: widget.listelerim.ugradiMi(
                                           k.$1.bas.mekan.id,
@@ -2151,19 +2166,22 @@ class _HaritaEkraniState extends State<HaritaEkrani>
                                     ),
                                   ),
                                 // Adlar pinlerin üstünde: yanındaki pin adı örtmez.
-                                for (final k in _kumeler(gorunenler))
-                                  if (grupEtiketi(k) case final ad?)
-                                    Marker(
-                                      point: _pinYeri(k),
-                                      width: 156,
-                                      height: 46,
-                                      alignment: Alignment.bottomCenter,
+                                for (final MapEntry(key: k, value: ad)
+                                    in _okunanAdlar(_kumeler(gorunenler))
+                                        .entries)
+                                  Marker(
+                                    point: k.bas.mekan.konum,
+                                    width: 200,
+                                    height: 20,
+                                    child: Transform.translate(
+                                      offset: ad.yer,
                                       child: IgnorePointer(
                                         child: ExcludeSemantics(
-                                          child: GrupAdi(ad),
+                                          child: GrupAdi(ad.ad),
                                         ),
                                       ),
                                     ),
+                                  ),
                                 if (_balonGoster)
                                   for (final n in _nabiz!.balonlar)
                                     Marker(

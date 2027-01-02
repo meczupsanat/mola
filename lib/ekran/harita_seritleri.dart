@@ -296,8 +296,8 @@ class HavaSeridi extends StatelessWidget {
   }
 }
 
-/// Düz haritada grup pininin altındaki ad ve yer sayısı; 3B haritada aynı
-/// yazıyı Mapbox çizer.
+/// Düz haritada grup pininin altındaki ad; 3B haritada aynı yazıyı Mapbox
+/// çizer.
 class GrupAdi extends StatelessWidget {
   const GrupAdi(this.ad, {super.key});
 
@@ -307,7 +307,7 @@ class GrupAdi extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     ad,
     textAlign: TextAlign.center,
-    maxLines: 3,
+    maxLines: 1,
     overflow: TextOverflow.ellipsis,
     textScaler: TextScaler.noScaling,
     style: const TextStyle(

@@ -84,20 +84,11 @@ double _isaretOrani(double gorunen) =>
   double enFazla = 17,
 }) {
   if (noktalar.isEmpty || ekran.isEmpty) return null;
-  // Dünya 0-1 arası bir kare: Web Mercator.
-  double x(LatLng p) => (p.longitude + 180) / 360;
-  double y(LatLng p) {
-    final s = math.sin(p.latitude.clamp(-85.05, 85.05) * math.pi / 180);
-    return 0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi);
-  }
-
-  var sol = 1.0, sag = 0.0, ust = 1.0, alt = 0.0;
-  for (final p in noktalar) {
-    sol = math.min(sol, x(p));
-    sag = math.max(sag, x(p));
-    ust = math.min(ust, y(p));
-    alt = math.max(alt, y(p));
-  }
+  final n = [for (final p in noktalar) dunyaNoktasi(p)];
+  final sol = n.map((o) => o.dx).reduce(math.min);
+  final sag = n.map((o) => o.dx).reduce(math.max);
+  final ust = n.map((o) => o.dy).reduce(math.min);
+  final alt = n.map((o) => o.dy).reduce(math.max);
   final en = math.max(40.0, ekran.width - bosluk.horizontal);
   final boy = math.max(40.0, ekran.height - bosluk.vertical);
   final buyutme = math.min(
@@ -111,12 +102,23 @@ double _isaretOrani(double gorunen) =>
   // Görünen alanın ortası ekranın ortası değildir; fark kadar kaydırılır.
   final ox = (sol + sag) / 2 - (bosluk.left - bosluk.right) / 2 / dunya;
   final oy = (ust + alt) / 2 - (bosluk.top - bosluk.bottom) / 2 / dunya;
-  final e = math.exp((0.5 - oy.clamp(0.0, 1.0)) * 2 * math.pi);
-  return (
-    merkez: LatLng(
-      (2 * math.atan(e) - math.pi / 2) * 180 / math.pi,
-      (ox * 360 - 180).clamp(-180.0, 180.0),
-    ),
-    yakinlik: z,
+  return (merkez: yeryuzuNoktasi(Offset(ox, oy)), yakinlik: z);
+}
+
+/// [p]nin Web Mercator'da 0-1 arası bir karedeki yeri.
+Offset dunyaNoktasi(LatLng p) {
+  final s = math.sin(p.latitude.clamp(-85.05, 85.05) * math.pi / 180);
+  return Offset(
+    (p.longitude + 180) / 360,
+    0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi),
+  );
+}
+
+/// [dunyaNoktasi]nın tersi.
+LatLng yeryuzuNoktasi(Offset o) {
+  final e = math.exp((0.5 - o.dy.clamp(0.0, 1.0)) * 2 * math.pi);
+  return LatLng(
+    (2 * math.atan(e) - math.pi / 2) * 180 / math.pi,
+    (o.dx * 360 - 180).clamp(-180.0, 180.0),
   );
 }

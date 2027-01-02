@@ -134,12 +134,13 @@ class PinGorunumu {
 
   /// Mantıksal boyut (dp); resim [olcek] katı piksel olarak çizilir.
   Size get boyut => switch (tur) {
-    // Seçili pin büyür: tuval de büyür ki ışıltı, alt uç ve sayı rozeti
-    // kenardan kesilmesin.
+    // Tuval pinden biraz büyüktür: ışıltı, alt uç ve sayı rozeti kenardan
+    // kesilmez, parmak rahat değer. Boş kenarı geniş tutulmaz; o kenar
+    // yandaki grup adını gizletir ve haritaya boşuna yük olur.
     PinTuru.mekan =>
       _fotoluMu
-          ? (secili ? const Size(96, 96) : const Size(80, 80))
-          : (secili ? const Size(76, 76) : const Size(64, 64)),
+          ? (secili ? const Size(92, 84) : const Size(70, 62))
+          : (secili ? const Size(76, 70) : const Size(58, 50)),
     PinTuru.konum => simge == null ? const Size(48, 48) : const Size(38, 38),
     PinTuru.igne => const Size(44, 44),
     PinTuru.hizmet => _yalinMi ? const Size(28, 28) : const Size(30, 30),
@@ -378,9 +379,22 @@ class PinGorunumu {
     }
   }
 
+  /// Pinin dış yarıçapı. 2 Ocak 2027'de altıda bir küçüldü ve iki kalın
+  /// çerçeve yerine türün renginde tek ince çerçeve kaldı: pin küçülürken
+  /// içindeki fotoğraf eskisinden biraz büyük (Müslüm'ün seçimi).
+  static double yaricap({required bool fotolu, required bool secili}) =>
+      fotolu ? (secili ? 27 : 22) : (secili ? 20 : 16);
+
+  /// Çerçevenin dışındaki kıl kadar koyu çizgi: renk açık haritada, ör.
+  /// yeşil pin yeşil parkta kaybolmasın.
+  static const disCizgi = 0.7;
+
+  /// Türün rengindeki çerçevenin kalınlığı.
+  static const cerceve = 1.7;
+
   void _mekanCiz(Canvas c) {
     final fotolu = _fotoluMu;
-    final dis = fotolu ? (secili ? 30.0 : 26.0) : (secili ? 23.0 : 19.0);
+    final dis = yaricap(fotolu: fotolu, secili: secili);
     // Alt uç (dis + 7) tuvalin tam altına değer; resim alttan bağlanır.
     final o = Offset(boyut.width / 2, boyut.height - dis - 7);
     // Işıltı
@@ -391,26 +405,28 @@ class PinGorunumu {
         ..color = _renk.withValues(alpha: secili ? 0.55 : 0.3)
         ..maskFilter = ui.MaskFilter.blur(BlurStyle.normal, secili ? 8 : 4),
     );
-    // Alttaki küçük sivri uç, pinin yere bastığı nokta.
-    final uc = Path()
-      ..moveTo(o.dx - 6, o.dy + dis - 3)
-      ..lineTo(o.dx + 6, o.dy + dis - 3)
-      ..lineTo(o.dx, o.dy + dis + 7)
-      ..close();
-    c.drawPath(uc, Paint()..color = GeceRenk.altin);
-    c.drawCircle(o, dis, Paint()..color = GeceRenk.zemin);
-    c.drawCircle(
-      o,
-      dis - 1,
-      Paint()
-        ..color = GeceRenk.altin
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
+    // Daire ve yere bastığı sivri uç tek parça.
+    final sekil = Path.combine(
+      PathOperation.union,
+      Path()..addOval(Rect.fromCircle(center: o, radius: dis - disCizgi)),
+      Path()
+        ..moveTo(o.dx - 5.5, o.dy + dis - 3)
+        ..lineTo(o.dx + 5.5, o.dy + dis - 3)
+        ..lineTo(o.dx, o.dy + dis + 6)
+        ..close(),
     );
+    c.drawPath(
+      sekil,
+      Paint()
+        ..color = GeceRenk.zemin
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = disCizgi * 2,
+    );
+    c.drawPath(sekil, Paint()..color = _renk);
     if (fotolu) {
       // Fotoğraf daireye ortadan kırpılır; çevresinde türün rengi kalır.
-      c.drawCircle(o, dis - 4, Paint()..color = _renk);
-      final r = dis - 6.5;
+      final r = dis - disCizgi - cerceve;
       final f = foto!;
       final kenar = f.width < f.height ? f.width : f.height;
       final kaynak = Rect.fromCenter(
@@ -427,11 +443,8 @@ class PinGorunumu {
         Paint()..filterQuality = FilterQuality.medium,
       );
       c.restore();
-    } else {
-      c.drawCircle(o, dis - 5, Paint()..color = _renk);
-      if (simge != null) {
-        _simgeCiz(c, simge!, o, secili ? 20 : 16, GeceRenk.zemin);
-      }
+    } else if (simge != null) {
+      _simgeCiz(c, simge!, o, secili ? 21 : 17, GeceRenk.zemin);
     }
     if (adet > 1) {
       final yazi = _adetYazisi;
@@ -441,20 +454,20 @@ class PinGorunumu {
           style: TextStyle(
             fontFamily: molaGovdeYazisi,
             color: GeceRenk.zemin,
-            fontSize: 11,
+            fontSize: 10.5,
             fontWeight: FontWeight.w700,
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      final g = (ressam.width + 10).clamp(18.0, 30.0);
+      final g = (ressam.width + 9).clamp(16.5, 30.0);
       final kutu = RRect.fromRectAndRadius(
         Rect.fromCenter(
           center: Offset(o.dx + dis - 2, o.dy - dis + 2),
           width: g,
-          height: 18,
+          height: 16.5,
         ),
-        const Radius.circular(9),
+        const Radius.circular(8.25),
       );
       c.drawRRect(kutu, Paint()..color = GeceRenk.altin);
       c.drawRRect(
@@ -462,7 +475,7 @@ class PinGorunumu {
         Paint()
           ..color = GeceRenk.zemin
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5,
+          ..strokeWidth = 1.3,
       );
       ressam.paint(
         c,

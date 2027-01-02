@@ -17,9 +17,9 @@ import 'package:mola/servis/pin_fotolari.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
 
-/// Haritanın kademeleri telefonda: il, ilçe, semt, sokak ve geri tuşu.
+/// Haritanın grupları telefonda: ilçe, semt, sokak ve geri tuşu.
 ///
-/// `MOLA_RESIM=/bir/klasor flutter test test/ekran/kademe_ekrani_test.dart`
+/// `MOLA_RESIM=/bir/klasor flutter test test/ekran/grup_ekrani_test.dart`
 /// ekranların resmini de o klasöre yazar.
 final _klasor = Platform.environment['MOLA_RESIM'];
 final _kok = GlobalKey();
@@ -140,41 +140,28 @@ void main() {
   tearDown(() => dilAyari.value = Dil.tr);
 
   for (final dil in Dil.values) {
-    testWidgets('${dil.name}: her ilçe adıyla durur, dokundukça bir kademe '
-        'inilir, geri tuşu bir kademe çıkar', (t) async {
+    testWidgets('${dil.name}: gruba dokununca yaklaşır, tek yer sayfasını '
+        'açar, geri tuşu geri çıkar', (t) async {
       dilAyari.value = dil;
-      await _ac(t, const Size(360, 780), mersin);
-      for (final ad in const [
-        'Akdeniz', 'Anamur', 'Aydıncık', 'Bozyazı', 'Çamlıyayla', 'Erdemli', //
-        'Gülnar',
-        'Mezitli',
-        'Mut',
-        'Silifke',
-        'Tarsus',
-        'Toroslar',
-        'Yenişehir',
-      ]) {
-        expect(_ad(ad), findsOneWidget, reason: ad);
+      await _ac(t, const Size(360, 780), istanbul);
+      expect(_ad('Fatih'), findsOneWidget);
+      // Kısa ad: ne yer sayısı ne "çevresi".
+      for (final a in t.widgetList<GrupAdi>(find.byType(GrupAdi))) {
+        expect(a.ad, isNot(contains('·')));
+        expect(a.ad, isNot(contains('\n')));
+        expect(a.ad, isNot(contains('çevresi')));
       }
-      await _resim(t, 'mersin-1-il-${dil.name}');
+      await _resim(t, 'istanbul-1-${dil.name}');
       final acilis = _yakinlik(t);
-
-      await _dokun(t, 'silifke-kalesi');
+      await _dokun(t, 'ayasofya');
       final ilce = _yakinlik(t);
       expect(ilce, inExclusiveRange(acilis, acilis + 4.01));
-      expect(find.byType(GrupAdi), findsWidgets);
-      await _resim(t, 'mersin-2-ilce-${dil.name}');
-
-      await _dokun(t, 'silifke-kalesi');
+      await _resim(t, 'istanbul-2-${dil.name}');
+      await _dokun(t, 'ayasofya');
       final semt = _yakinlik(t);
       expect(semt, inExclusiveRange(ilce, ilce + 4.01));
-      await _resim(t, 'mersin-3-semt-${dil.name}');
-
-      await _dokun(t, 'silifke-kalesi');
-      expect(find.byKey(const ValueKey('pin-silifke-kalesi')), findsOneWidget);
-      await _resim(t, 'mersin-4-sokak-${dil.name}');
-
-      for (final z in [semt, ilce, acilis]) {
+      await _resim(t, 'istanbul-3-${dil.name}');
+      for (final z in [ilce, acilis]) {
         await t.binding.handlePopRoute();
         await t.pumpAndSettle();
         expect(_yakinlik(t), closeTo(z, 0.01));
@@ -183,21 +170,19 @@ void main() {
     });
   }
 
-  for (final (b, ekran) in [
-    (gaziantep, const Size(360, 640)),
-    (istanbul, const Size(360, 780)),
-    (istanbul, const Size(800, 1280)),
+  for (final (b, ekran, id) in [
+    (gaziantep, const Size(360, 640), 'gaziantep-kalesi'),
+    (mersin, const Size(360, 780), 'mersin-ataturk-evi'),
+    (istanbul, const Size(800, 1280), 'ayasofya'),
   ]) {
     testWidgets('${b.ad} ${ekran.width.round()}: açılış ve ilk dokunuş', (
       t,
     ) async {
       await _ac(t, ekran, b);
       final ad = '${b.id}-${ekran.width.round()}';
-      await _resim(t, '$ad-1-il');
-      await _dokun(t, b == istanbul ? 'ayasofya' : 'gaziantep-kalesi');
-      await _resim(t, '$ad-2-ilce');
-      await _dokun(t, b == istanbul ? 'ayasofya' : 'gaziantep-kalesi');
-      await _resim(t, '$ad-3-semt');
+      await _resim(t, '$ad-1');
+      await _dokun(t, id);
+      await _resim(t, '$ad-2');
       expect(t.takeException(), isNull);
     });
   }

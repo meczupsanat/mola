@@ -1,12 +1,10 @@
 import 'dart:ui';
 
-import 'package:flutter/widgets.dart' show EdgeInsets;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/harita/gorunen_alan.dart';
 import 'package:mola/model/mekan.dart';
 import 'package:mola/servis/foto_servisi.dart';
-import 'package:mola/servis/kademe.dart';
 import 'package:mola/servis/kumeleme.dart';
 import 'package:mola/servis/mesafe.dart';
 import 'package:mola/veri/pilot_bolgeler.dart';
@@ -53,16 +51,13 @@ List<Mekan> _yerler(bool Function(Mekan) icinde) {
   });
 }
 
-List<Kume<Mekan>> _kumele(List<Mekan> l, double z) => Kademeler<Mekan>(
+List<Kume<Mekan>> _kumele(List<Mekan> l, double z) => semtleKumele<Mekan>(
   l,
-  konum: (m) => m.konum,
-  semt: (m) => yerSemtleri[m.id],
-  fotoMu: FotoServisi.ortak.varMi,
-  ekran: _ekran,
-  bosluk: const EdgeInsets.fromLTRB(56, 154, 56, 158),
-  il: istanbul.ad,
-  acilis: (merkez: istanbul.acilis, yakinlik: istanbul.yakinlik),
-).kumele(z);
+  (m) => m.konum,
+  (m) => yerSemtleri[m.id],
+  yakinlik: z,
+  pikselEsigi: kumeEsigi(z),
+);
 
 void main() {
   test('düz haritada ekranın içi ve dışı', () {
@@ -110,10 +105,10 @@ void main() {
     final a = _alan(egim: 50);
     final hepsi = _kumele(l, 15);
     final verilen = hepsi
-        .where((k) => a.iceriyorMu((k.konum ?? k.bas.konum), pay: 0.35))
+        .where((k) => a.iceriyorMu(k.bas.konum, pay: 0.35))
         .length;
     final eski = hepsi
-        .where((k) => metreArasi(_merkez, (k.konum ?? k.bas.konum)) <= 5000)
+        .where((k) => metreArasi(_merkez, k.bas.konum) <= 5000)
         .length;
     expect(eski, greaterThan(280));
     expect(verilen, lessThan(eski / 2));

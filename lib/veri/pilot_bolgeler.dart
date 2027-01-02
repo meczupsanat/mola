@@ -23,10 +23,8 @@ const PilotBolge gaziantep = PilotBolge(
   kapsamMetre: 90000,
   sinir: gaziantepSiniri,
   sinirPayiMetre: 0,
-  // Bütün il görünür (Müslüm, 1 Ocak 2027: "Gaziantep'i de diğer şehirler
-  // gibi tam sınırına genişlet").
-  acilisMerkezi: LatLng(37.09, 37.25),
-  yakinlik: 8.25,
+  // Sınır bütün ildir ama harita şehrin merkezinden açılır: bütün ilden
+  // açılınca Kale'ye yedi dokunuşla varılıyordu (1-2 Ocak 2027).
 );
 
 /// İstanbul: bütün il ve Adalar; yerler Tarihi Yarımada'da yoğun.
@@ -69,8 +67,6 @@ const PilotBolge mersin = PilotBolge(
   // Çember yalnız kaba elemedir; şehri il sınırı belirler.
   kapsamMetre: 145000,
   sinir: mersinSiniri,
-  acilisMerkezi: LatLng(36.71, 33.83),
-  yakinlik: 7.5,
 );
 
 /// Verisi hazır olan şehirler, sırasıyla.

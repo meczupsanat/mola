@@ -117,8 +117,8 @@ void main() {
       ).pikseller(2),
     );
     // Mapbox tam olarak 4 x en x boy bayt ister.
-    expect((r!.en, r.boy), (128, 128));
-    expect(r.veri.length, 128 * 128 * 4);
+    expect((r!.en, r.boy), (116, 100));
+    expect(r.veri.length, 116 * 100 * 4);
     expect(r.veri.any((b) => b != 0), isTrue);
   });
 

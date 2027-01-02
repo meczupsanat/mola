@@ -717,24 +717,6 @@ class _MapboxZeminState extends State<MapboxZemin> {
       altin,
     ];
     await katman({
-      'id': 'mola-bag',
-      'type': 'line',
-      'source': _cizgiKaynagi,
-      'slot': 'middle',
-      'filter': [
-        '==',
-        ['get', 'desen'],
-        'bag',
-      ],
-      'layout': {'line-cap': 'round'},
-      'paint': {
-        'line-color': altin,
-        'line-opacity': 0.75,
-        'line-width': 1.5,
-        'line-emissive-strength': 1,
-      },
-    });
-    await katman({
       'id': 'mola-rota-duz',
       'type': 'line',
       'source': _cizgiKaynagi,
@@ -828,33 +810,12 @@ class _MapboxZeminState extends State<MapboxZemin> {
         ],
         'icon-allow-overlap': true,
         // Pinler her zaman görünür; haritanın kendi yazılarından yalnız
-        // pinin ya da grup adının altında kalanlar gizlenir, gerisi kalır.
+        // pinin altında kalanlar gizlenir, gerisi kalır.
         'icon-ignore-placement': false,
-        'text-field': [
-          'coalesce',
-          ['get', 'etiket'],
-          '',
-        ],
-        'text-anchor': 'top',
-        'text-offset': [0, 0.35],
-        'text-size': 12,
-        'text-max-width': 13,
-        'text-font': _molaStili
-            ? ['Noto Sans Regular']
-            : ['DIN Pro Medium', 'Arial Unicode MS Regular'],
-        // Grup adı hiç gizlenmez; adların üst üste binmemesini [Kademeler]
-        // sağlar. Haritanın kendi yazıları altlarında kalınca gizlenir.
-        'text-allow-overlap': true,
         'symbol-sort-key': ['get', 'sira'],
         'symbol-z-order': 'source',
       },
-      'paint': {
-        'icon-emissive-strength': 1,
-        'text-color': '#F3F5FA',
-        'text-halo-color': '#03192A',
-        'text-halo-width': 1.6,
-        'text-emissive-strength': 1,
-      },
+      'paint': {'icon-emissive-strength': 1},
     };
     // Yol tarifinde yaklaşılan MOLA yeri parlar.
     await katman({
@@ -915,11 +876,41 @@ class _MapboxZeminState extends State<MapboxZemin> {
         'circle-emissive-strength': 1,
       },
     });
+    // İlçe ve semt adları pinlerin altındaki ayrı katmandadır. Mapbox
+    // yerleştirmeye en üst katmandan başlar: önce bütün pinler durur, sonra
+    // adlardan yalnız boş yere sığanlar yazılır. Harita döndürülse de ad ne
+    // başka bir ada ne bir pine biner (Müslüm, 2 Ocak 2027: "ortalık kaos").
+    await katman({
+      'id': 'mola-grup-adlari',
+      'type': 'symbol',
+      'source': _pinKaynagi,
+      'slot': 'top',
+      'filter': ['has', 'etiket'],
+      'layout': {
+        // Önemli grubun adı önce yer bulur.
+        'symbol-sort-key': ['get', 'adSirasi'],
+        'text-field': ['get', 'etiket'],
+        // Önce pinin tam altı; yanı doluysa ad sağa ya da sola kayar.
+        'text-variable-anchor': ['top', 'top-left', 'top-right'],
+        'text-offset': [0, 0.35],
+        'text-justify': 'auto',
+        'text-size': 12,
+        'text-max-width': 13,
+        'text-font': _molaStili
+            ? ['Noto Sans Regular']
+            : ['DIN Pro Medium', 'Arial Unicode MS Regular'],
+        'text-allow-overlap': false,
+      },
+      'paint': {
+        'text-color': '#F3F5FA',
+        'text-halo-color': '#03192A',
+        'text-halo-width': 1.6,
+        'text-emissive-strength': 1,
+      },
+    });
     final pinler = simgeler(_pinKatmani, _pinKaynagi);
     await katman({
       ...pinler,
-      // Grup adının açık rengi ve koyu halesi de korunur; yalnız opaklık
-      // eklenir (önceden bütün boya değişip yazı siyah kalıyordu).
       'paint': {
         ...(pinler['paint']! as Map<String, Object>),
         'icon-opacity': ['get', 'opaklik'],

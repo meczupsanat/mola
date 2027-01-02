@@ -20,7 +20,6 @@ class PilotBolge {
     this.tanitim,
     this.tanitimEn,
     required this.merkez,
-    this.acilisMerkezi,
     this.kapsamMerkezi,
     this.kapsamMetre = 30000,
     this.sinir,
@@ -48,12 +47,6 @@ class PilotBolge {
 
   /// Şehrin merkezi; hava durumu ve yakınlık buradan ölçülür.
   final LatLng merkez;
-
-  /// Bütün ilin göründüğü açılışta haritanın ortası; boşsa [merkez].
-  final LatLng? acilisMerkezi;
-
-  /// Uzaktan göz atarken haritanın ortası.
-  LatLng get acilis => acilisMerkezi ?? merkez;
 
   /// Kapsam çemberinin merkezi; boşsa [merkez] kullanılır.
   final LatLng? kapsamMerkezi;
