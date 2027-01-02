@@ -1,10 +1,10 @@
-name: Yol ve arama denemesi
+name: Yol suresi denemesi
 on: {push: {branches: [neden-denemesi]}}
 permissions: {contents: read}
 jobs:
   dene:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: python3 neden.py
