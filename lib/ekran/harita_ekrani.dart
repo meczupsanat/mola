@@ -1789,7 +1789,10 @@ class _HaritaEkraniState extends State<HaritaEkrani>
           cit: _merkez != null && _etkinYaricap != null
               ? HaritaCiti(merkez: _merkez!, yaricap: _etkinYaricap!)
               : null,
-          sis: _kesif.sisGeoJson(),
+          // Uzaktan sis görünmez; son gönderilen kalır.
+          sis: _kesif.sisGeoJson(
+            merkez: _yakinlik < 14.5 ? null : _haritaOrtasi(),
+          ),
         ),
         gorunumler: gorunumler,
         logoPayi: _bantGorunur

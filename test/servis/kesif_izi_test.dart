@@ -1,44 +1,13 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mola/servis/kesif_izi.dart';
+import 'package:mola/servis/mesafe.dart';
+import 'package:mola/servis/sis.dart';
 
 void main() {
-  test('tek kare dört köşeli, saat yönünün tersine bir halka', () {
-    final h = kesifSinirlari({(0, 0)});
-    expect(h, hasLength(1));
-    expect(h.single, hasLength(5));
-    expect(halkaAlani(h.single), 1);
-  });
-
-  test('yan yana kareler tek dikdörtgende birleşir', () {
-    final h = kesifSinirlari({(0, 0), (0, 1), (0, 2)});
-    expect(h, hasLength(1));
-    expect(h.single, hasLength(5));
-    expect(halkaAlani(h.single), 3);
-  });
-
-  test('ortası boş halka: dış sınır ve iç boşluk ayrı yönlerde', () {
-    final kareler = <(int, int)>{
-      for (var a = 0; a < 3; a++)
-        for (var b = 0; b < 3; b++)
-          if (!(a == 1 && b == 1)) (a, b),
-    };
-    final h = kesifSinirlari(kareler);
-    expect(h, hasLength(2));
-    final alanlar = h.map(halkaAlani).toList()..sort();
-    expect(alanlar, [-1, 9]);
-  });
-
-  test('köşeden değen iki kare iki ayrı halka olur', () {
-    final h = kesifSinirlari({(0, 0), (1, 1)});
-    expect(h, hasLength(2));
-    for (final r in h) {
-      expect(halkaAlani(r), 1);
-    }
-  });
-
   test('yürüdükçe kareler açılır ve telefonda saklanır', () async {
     final depo = BellekKesifDeposu();
     final iz = KesifIzi(depo: depo);
@@ -59,70 +28,135 @@ void main() {
     expect(yeni.kesfedildiMi(kale), isTrue);
   });
 
-  test('sis dünyayı örter, keşfedilen yerler delik', () async {
+  const sultanahmet = LatLng(41.0082, 28.9784);
+  List<List> tabakalar(String g) => [
+    for (final f in (jsonDecode(g) as Map)['features'] as List)
+      (f['geometry'] as Map)['coordinates'] as List,
+  ];
+  double alan(List h) {
+    var t = 0.0;
+    for (var i = 0; i < h.length - 1; i++) {
+      final p = h[i] as List, q = h[i + 1] as List;
+      t += (p[0] as num) * (q[1] as num) - (q[0] as num) * (p[1] as num);
+    }
+    return t;
+  }
+
+  test('sis dünyayı örter, keşfedilen yer yuvarlak bir delik', () async {
     final iz = KesifIzi();
     await iz.yukle();
-    iz.konum(const LatLng(41.0082, 28.9784));
-    final g = jsonDecode(iz.sisGeoJson()) as Map;
-    final geo = (g['features'] as List).single['geometry'] as Map;
-    expect(geo['type'], 'MultiPolygon');
-    final halkalar = (geo['coordinates'] as List).single as List;
-    expect(halkalar, hasLength(2));
-    // Delik ~90 m genişliğinde, Sultanahmet'in çevresinde.
-    final delik = (halkalar[1] as List).cast<List>();
-    final enlemler = delik.map((p) => p[1] as num);
-    expect(enlemler.reduce((a, b) => a < b ? a : b), closeTo(41.007, 0.002));
+    iz.konum(sultanahmet);
+    final g = tabakalar(iz.sisGeoJson(merkez: sultanahmet));
+    expect(g, hasLength(3));
+    final caplar = <double>[];
+    for (final (i, t) in g.indexed) {
+      final halkalar = t.single as List;
+      expect(halkalar, hasLength(2));
+      // Köşeler merkeze hemen hemen aynı uzaklıkta: kare değil, yuvarlak.
+      final delik = (halkalar[1] as List).cast<List>();
+      expect(delik.first, delik.last);
+      final kose = [for (final p in delik) LatLng(p[1], p[0])];
+      final orta = LatLng(
+        kose.skip(1).map((k) => k.latitude).reduce((a, b) => a + b) /
+            (kose.length - 1),
+        kose.skip(1).map((k) => k.longitude).reduce((a, b) => a + b) /
+            (kose.length - 1),
+      );
+      final r = [for (final k in kose) metreArasi(orta, k)]..sort();
+      expect(r.last / r.first, lessThan(i < 2 ? 1.15 : 1.35));
+      caplar.add(r.last * 2);
+    }
+    // Kenar yumuşak: üç tabakanın deliği gitgide daralır.
+    expect(caplar[0], inInclusiveRange(100, 160));
+    expect(caplar[1], lessThan(caplar[0] - 10));
+    expect(caplar[2], lessThan(caplar[1] - 10));
   });
 
   test(
-    'keşfedilen halkanın içinde kalan yer ayrı bir sis parçası olur',
-    () async {
-      final iz = KesifIzi();
-      await iz.yukle();
-      final (s0, t0) = KesifIzi.kare(const LatLng(41.0, 29.0));
-      LatLng orta(int s, int t) => LatLng(
-        (s0 + s + 0.5) * KesifIzi.enlemAdimi,
-        (t0 + t + 0.5) * KesifIzi.boylamAdimi,
+    'uzaktan bakarken sis yenilenmez; yakında yalnız çevresi gönderilir',
+    () {
+      final iz = KesifIzi()..konum(sultanahmet);
+      // 9 km uzakta gezilmiş bir yer.
+      iz.konum(const LatLng(41.0900, 28.9784));
+      final g = iz.sisGeoJson(merkez: sultanahmet);
+      expect(tabakalar(g).first.single, hasLength(2));
+      expect(identical(iz.sisGeoJson(), g), isTrue);
+      expect(
+        identical(iz.sisGeoJson(merkez: const LatLng(41.0083, 28.9785)), g),
+        isTrue,
       );
-      // Bir adanın çevresinde tur: ortadaki 3x3 kare keşfedilmemiş kalır.
-      for (final (s, t) in [
-        (0, 0),
-        (0, 3),
-        (0, 6),
-        (3, 6),
-        (6, 6),
-        (6, 3),
-        (6, 0),
-        (3, 0),
-      ]) {
-        iz.konum(orta(s, t));
-      }
-      expect(iz.kesfedildiMi(orta(3, 3)), isFalse);
-      final g = jsonDecode(iz.sisGeoJson()) as Map;
-      final cokgenler =
-          (g['features'] as List).single['geometry']['coordinates'] as List;
-      // Dünya (bir delikli) ve ortadaki ada.
-      expect(cokgenler, hasLength(2));
-      expect((cokgenler[0] as List), hasLength(2));
-      expect((cokgenler[1] as List), hasLength(1));
-      // Her çokgenin dışı saat yönünün tersine, delikleri saat yönünde.
-      double alan(List h) {
-        var t = 0.0;
-        for (var i = 0; i < h.length - 1; i++) {
-          final p = h[i] as List, q = h[i + 1] as List;
-          t += (p[0] as num) * (q[1] as num) - (q[0] as num) * (p[1] as num);
-        }
-        return t;
-      }
-
-      for (final c in cokgenler.cast<List>()) {
-        expect(alan(c.first as List), greaterThan(0));
-        for (final d in c.skip(1)) {
-          expect(alan(d as List), lessThan(0));
-        }
-      }
+      // Oraya bakınca oranın deliği gelir.
+      final h = iz.sisGeoJson(merkez: const LatLng(41.0900, 28.9784));
+      expect(h, isNot(g));
+      expect(tabakalar(h).first.single, hasLength(2));
+      // Aynı karede durunca yeni veri üretilmez.
+      iz.konum(const LatLng(41.0900, 28.9784));
+      expect(
+        identical(iz.sisGeoJson(merkez: const LatLng(41.0900, 28.9784)), h),
+        isTrue,
+      );
     },
   );
+
+  test('keşfedilen halkanın içinde kalan yer ayrı bir sis parçası olur', () {
+    final iz = KesifIzi();
+    final (s0, t0) = KesifIzi.kare(const LatLng(41.0, 29.0));
+    LatLng orta(int s, int t) => LatLng(
+      (s0 + s + 0.5) * KesifIzi.enlemAdimi,
+      (t0 + t + 0.5) * KesifIzi.boylamAdimi,
+    );
+    // Büyük bir adanın çevresinde tur: ortası keşfedilmemiş kalır; ortasında
+    // da bir yer açılmıştır.
+    for (var i = 0; i <= 18; i++) {
+      for (final (s, t) in [(0, i), (18, i), (i, 0), (i, 18)]) {
+        iz.konum(orta(s, t));
+      }
+    }
+    iz.konum(orta(9, 9));
+    for (final t in tabakalar(iz.sisGeoJson(merkez: orta(9, 9)))) {
+      // Dünya (bir delikli) ve ortadaki ada (bir delikli).
+      expect(t, hasLength(2));
+      for (final c in t.cast<List>()) {
+        expect(c, hasLength(2));
+        // Her çokgenin dışı saat yönünün tersine, deliği saat yönünde.
+        expect(alan(c.first as List), greaterThan(0));
+        expect(alan(c[1] as List), lessThan(0));
+      }
+    }
+  });
+
+  test('rastgele izde eğriler kapanır, tabakalar iç içe kalır', () {
+    final r = math.Random(7);
+    for (var d = 0; d < 40; d++) {
+      var a = 0, b = 0;
+      final kareler = <(int, int)>{};
+      for (var i = 0; i < 300; i++) {
+        kareler.add((a, b));
+        a += r.nextInt(3) - 1;
+        b += r.nextInt(3) - 1;
+      }
+      double? onceki;
+      for (final t in sisTabakalari(kareler)) {
+        for (final e in t) {
+          expect(e.first, e.last);
+        }
+        final toplam = t.fold(0.0, (s, e) => s + egriAlani(e));
+        if (onceki != null) expect(toplam, lessThan(onceki));
+        onceki = toplam;
+      }
+    }
+  });
+
+  test('tam dolu çevrenin sisi hızlı üretilir', () {
+    final kareler = [
+      for (var a = 0; a < 240; a++)
+        for (var b = 0; b < 240; b++)
+          if ((a ~/ 3 + b ~/ 5) % 4 != 0) (a, b),
+    ];
+    final s = Stopwatch()..start();
+    sisTabakalari(kareler);
+    expect(s.elapsedMilliseconds, lessThan(1500));
+  });
 
   test('yükleme bitmeden gelen konum eski keşifleri silmez', () async {
     final depo = BellekKesifDeposu()..veri = ['10:10', '10:11'];

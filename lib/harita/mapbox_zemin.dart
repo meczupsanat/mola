@@ -642,7 +642,8 @@ class _MapboxZeminState extends State<MapboxZemin> {
     // Keşfedilmemiş yerler hafif bir gölgenin altında; yürüdükçe açılır.
     // Açık renkli sis uzaktan haritayı puslu gösteriyordu (22 Aralık):
     // gölge artık koyu ve ince, şehir ölçeğinde hiç yok; yalnız sokak
-    // ölçeğinde fark edilir.
+    // ölçeğinde fark edilir. Sis üst üste üç tabakadır (bkz. sis.dart);
+    // tabakaların koyuluğu toplanır.
     await katman({
       'id': 'mola-sis',
       'type': 'fill',
@@ -657,9 +658,9 @@ class _MapboxZeminState extends State<MapboxZemin> {
           14,
           0,
           15.5,
-          0.1,
+          0.035,
           17,
-          0.14,
+          0.05,
         ],
       },
     });
