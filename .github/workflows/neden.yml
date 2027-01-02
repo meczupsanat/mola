@@ -1,0 +1,11 @@
+name: Yol ve arama denemesi
+on: {push: {branches: [neden-denemesi]}}
+permissions: {contents: read}
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 neden.py
+        env: {ORS_KEY: "${{ secrets.ORS_KEY }}", MT: "${{ secrets.MAPBOX_TOKEN || secrets.MAOBOX_TOKEN || vars.MAPBOX_TOKEN }}"}
