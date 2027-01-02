@@ -757,6 +757,46 @@ Müslüm APK'yı (591d546) denedi: kasma çok azaldı ama bitmedi. Nedenler önc
       tek dener; `test/ekran/kademe_ekrani_test.dart` üç dilde dokunur ve geri çıkar.
     - **Yol kaynağı:** rota ayrıntılarında openrouteservice.org (HeiGIT) yazıyor.
 
+30. **Harita 30 Aralık düzenine döndü, rota penceresi yenilendi (2 Ocak 2027).** Müslüm:
+    "Yok biz bunu daha doğru bir düzende kullanıyorduk ve daha iyi yapmaya çalışırken bu
+    hale geldi". 29. maddedeki harita düzeninin yerine geçer.
+    - **Neden bozulmuştu:** 1 Ocak'ta çit bütün ile genişletilirken Gaziantep ve Mersin
+      haritası da bütün ili gösterecek kadar uzaktan açılmıştı. Kale'nin 7 dokunuş olması
+      bundandı; sonraki düzeltmeler bunun üstüne yapıldı.
+    - **Düzen:** `lib/servis/kumeleme.dart`; `kademe.dart` kalktı. Uzaktan ilçeler, sonra
+      semtler, sonra yerler. Gaziantep ve Mersin şehir merkezinden açılır, çit bütün ildir.
+      Gruba dokununca içindekiler sığıyorsa hepsi ekrana gelir (Yavuzeli ve Rumkale),
+      sığmıyorsa harita iki ölçek yaklaşır. Tek yerse penceresi açılır. Kale 3, Ayasofya 4,
+      Rumkale 2 dokunuş. Adlar kısadır ("Şahinbey") ve yalnız boş yere yazılır. Testi:
+      `test/servis/grup_dokunusu_test.dart`, `test/ekran/grup_ekrani_test.dart`.
+    - **Pinler:** altıda bir küçüldü; tek ince çerçeve yerin türünün rengindedir, fotoğraf
+      biraz büyüdü. Yakınlaşırken pinler harita durunca bir kez yenilenir.
+    - **Rota penceresi:** ilk açılan yer penceresine dokunulmadı ("İlk açılan pencereye
+      karışma"). Süre, uzunluk, "En kısa" ve varış tek sırada. Altındaki çerçevede yokuş,
+      bank, merdiven ve tuvalet; dokununca en dik yerin eğimi ve yeri ile ilk bankın,
+      merdivenin ve tuvaletin uzaklığı. Yolda olmayan ya da bilinmeyen yazılmaz. İlk üç
+      rotada pencere bir kez kıpırdar. Uzun yürüyüşteki toplu taşıma uyarısı kalktı.
+    - **Vapur:** yol servisi vapur hatlarını birleştirip iki vapurlu yol veriyordu.
+      `lib/servis/vapur_hatlari.dart` aktarmasız hatları tutar; iskeleye kadar ve
+      iskeleden sonra kara yolu çizilir, hattın adı "(sefer saatlerine bak)" notuyla
+      yazar. Yürüyüş, bisiklet ve scooter aynı kuralla çalışır.
+    - **Yavaşlık:** Boğaz'ı geçen yolda sunucu her seferinde var olmayan vapursuz yolu
+      arıyor, 5 saniye bekliyordu. `supabase/functions/yol` bunu yalnız iki uç aynı
+      yakadaysa yapar. **Kurulunca sunucuya da gitmesi gerekir.**
+    - **Sis:** kaldı ("Büyük bir etkisi yoksa kalsın kaldırma"). Kenarı yuvarlak ve
+      yumuşak (`lib/servis/sis.dart`); yalnız bakılan yerin çevresi haritaya gider.
+    - **"Buradayım, yerini düzelt":** yalnız MOLA'nın kendi yerlerinde. Öneri Onay
+      ekranına düşer, onaylanmadan harita değişmez. Yeni göç:
+      `20270102180000_yer_duzeltmeleri.sql`. Gizlilik yazısı üç dilde güncellendi.
+    - **Bulunan hata:** uzaktan gelen yer güncellemesi `tehlikeli` uyarısını siliyordu
+      (iki derin mağara); düzeltildi.
+    - **Yeni yerler:** Silivri'den Avcılar'a 31 yer, 15'i yeme içme
+      (`lib/veri/mekanlar/bati_kiyisi.dart`).
+    - **Bank ve tuvalet:** Mersin ve Gaziantep yalnız şehir merkezinin çevresinden
+      çekilmişti; bütün ilden tamamlandı. 149 bank, 28 tuvalet, 6 ilçe otogarı eklendi.
+      Gaziantep'te açık haritada hâlâ yalnız 10 bank kayıtlı.
+    - ○ Kasmanın geçip geçmediği Müslüm'ün telefonundaki hız yazısıyla görülecek.
+
 ## Müslüm'ün kararları (30 Aralık)
 
 - **Mersin:** "Bütün il kalsın."

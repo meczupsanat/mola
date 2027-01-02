@@ -508,8 +508,8 @@ final List<Mekan> batiKiyisiMekanlari = [
     tur: MekanTuru.molaNoktasi,
     konum: LatLng(41.0200785, 28.57871),
     ozet:
-        'Büyükçekmece\'de 1992\'den beri yalnız ekmek içi köfte satan dükkân.',
-    hikaye: 'Büyükçekmece\'de 1992\'den beri yalnız ekmek içi köfte satan dükkân. Tabak servisi aranmaz: ızgaradan çıkan köfte ekmeğin arasına konur, yanında çay içilir. Semtin bildiği bu köfteci, ilçe merkezinin ana caddesi Kemal Atatürk Caddesi\'nde, kıyıya yürüme mesafesinde.',
+        'Büyükçekmece\'de yalnız ekmek içi köfte satan eski dükkân.',
+    hikaye: 'Büyükçekmece\'de yalnız ekmek içi köfte satan eski dükkân. Dükkândakiler elli yılı aşkın süredir burada olduklarını anlatır; yazılı rehberde 1992 yılı geçer. Tabak servisi aranmaz: ızgaradan çıkan köfte ekmeğin arasına konur, yanında çay içilir. Semtin bildiği bu köfteci, ilçe merkezinin ana caddesi Kemal Atatürk Caddesi\'nde, kıyıya yürüme mesafesinde.',
     kaynak: 'buyukcekmecerehberi.net; Google Haritalar',
     adres: 'Kemal Atatürk Caddesi, Dizdariye, Büyükçekmece',
     puan: KulturPuani(

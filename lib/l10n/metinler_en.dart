@@ -3071,7 +3071,7 @@ class MetinlerEn extends Metinler {
 
   @override
   String get eksikYerOnerilerinVeYerlerHakkindaki =>
-      'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap \"Send\".';
+      'Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. If you tap \"I\'m here, fix its location\", only the point where you are at that moment is sent. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap \"Send\".';
 
   @override
   String get bildirimdekiFotograflar => 'Photos in reports';

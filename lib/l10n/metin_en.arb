@@ -830,7 +830,7 @@
   "uygulamayiSilersen": "If you delete the app",
   "uygulamayiSilmekSunucudakiKaydiSilmezSunucudaki": "Deleting the app does not delete your record on the server. You can delete it with the \"Delete my data\" button at the end of this screen.",
   "denemeNotlarin": "Your test notes",
-  "eksikYerOnerilerinVeYerlerHakkindaki": "Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap \"Send\".",
+  "eksikYerOnerilerinVeYerlerHakkindaki": "Your missing-place suggestions and place reports go to the server with your anonymous account so the MOLA team can review them, including the point you picked and your note. If you tap \"I'm here, fix its location\", only the point where you are at that moment is sent. The name and approximate location of a place you suggest are shown to nearby explorers for voting; your note and who you are are not. The break measurement stays on the phone; it is shared only if you tap \"Send\".",
   "bildirimdekiFotograflar": "Photos in reports",
   "bildirimeEklediginFotograflarTelefondaKucultulurKonum": "Photos you add to a report are shrunk on the phone and their location and device details are removed. They sit in a closed store that only the MOLA team can see. If you gave permission and the team approves, they may be shown on the place page; photos showing faces or number plates are not published.",
   "adsizHesapNumaran0": "Your anonymous account number: {p0}",
