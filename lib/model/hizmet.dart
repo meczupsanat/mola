@@ -156,14 +156,29 @@ List<HizmetNoktasi> gorunenHizmetler(
   ];
 }
 
-/// Yol boyunca oturacak yer ve tuvalet sayısı.
-({int oturma, int tuvalet}) yolSayilari(
+/// Yol boyunca oturacak yer ve tuvalet sayısı; ilklerinin yolun başından
+/// uzaklığı (metre).
+typedef YolSayilari = ({
+  int oturma,
+  int tuvalet,
+  double? ilkOturma,
+  double? ilkTuvalet,
+});
+
+const YolSayilari bosSayilar = (
+  oturma: 0,
+  tuvalet: 0,
+  ilkOturma: null,
+  ilkTuvalet: null,
+);
+
+YolSayilari yolSayilari(
   List<LatLng> yol, {
   required List<(double, double)> oturmaYerleri,
   required List<HizmetNoktasi> hizmetler,
   double esik = 30,
 }) {
-  if (yol.length < 2) return (oturma: 0, tuvalet: 0);
+  if (yol.length < 2) return bosSayilar;
   yol = sadeCizgi(yol);
   final cevre = YolCevresi(yol, 150);
   // Yolun kapladığı kutunun biraz genişi; uzaktaki noktalar hiç ölçülmez.
@@ -179,52 +194,51 @@ List<HizmetNoktasi> gorunenHizmetler(
   const pay = 0.0025;
   bool kutuda(double la, double lo) =>
       la >= g - pay && la <= k + pay && lo >= b - pay && lo <= d + pay;
-  bool yakin(LatLng p, double esik) =>
-      cevre.yakinOlabilir(p) && cizgiyeUzaklik(p, yol).metre <= esik;
+  // Yola yakınsa yolun kaçıncı parçasında olduğu, değilse boş.
+  double? sira(LatLng p, double esik) {
+    if (!cevre.yakinOlabilir(p)) return null;
+    final u = cizgiyeUzaklik(p, yol);
+    return u.metre <= esik ? u.sira : null;
+  }
+
+  double? ilk(double? eski, double yeni) =>
+      eski == null || yeni < eski ? yeni : eski;
+  double? yere(double? s) {
+    if (s == null) return null;
+    var t = 0.0;
+    for (var i = 0; i < s.floor(); i++) {
+      t += metreArasi(yol[i], yol[i + 1]);
+    }
+    final i = s.floor();
+    return i + 1 < yol.length
+        ? t + metreArasi(yol[i], yol[i + 1]) * (s - i)
+        : t;
+  }
+
   var oturma = 0;
+  double? ilkOturma, ilkTuvalet;
   for (final (la, lo) in oturmaYerleri) {
-    if (kutuda(la, lo) && yakin(LatLng(la, lo), esik)) oturma += 1;
+    if (!kutuda(la, lo)) continue;
+    if (sira(LatLng(la, lo), esik) case final s?) {
+      oturma += 1;
+      ilkOturma = ilk(ilkOturma, s);
+    }
   }
   var tuvalet = 0;
   for (final h in hizmetler) {
     if (h.tur != HizmetTuru.tuvalet) continue;
     final p = h.konum;
-    if (kutuda(p.latitude, p.longitude) && yakin(p, 150)) {
+    if (!kutuda(p.latitude, p.longitude)) continue;
+    if (sira(p, 150) case final s?) {
       tuvalet += 1;
+      ilkTuvalet = ilk(ilkTuvalet, s);
     }
   }
-  return (oturma: oturma, tuvalet: tuvalet);
-}
-
-/// Aynı sayılar tek cümleyle: "Yol boyunca 4 oturacak yer ve 1 tuvalet".
-/// İkisi de yoksa boş döner.
-String? yolNotu(
-  List<LatLng> yol, {
-  required List<(double, double)> oturmaYerleri,
-  required List<HizmetNoktasi> hizmetler,
-  double esik = 30,
-}) => yolNotuYazisi(
-  yolSayilari(
-    yol,
-    oturmaYerleri: oturmaYerleri,
-    hizmetler: hizmetler,
-    esik: esik,
-  ),
-);
-
-String? yolNotuYazisi(({int oturma, int tuvalet}) sayi) {
-  final (:oturma, :tuvalet) = sayi;
-  if (oturma == 0 && tuvalet == 0) return null;
-  final parcalar = [
-    if (oturma > 0) ceviri.m0OturacakYer(oturma),
-    if (tuvalet > 0) ceviri.m0Tuvalet(tuvalet),
-  ];
-  if (arapcaMi) {
-    return 'على طول الطريق: ${parcalar.join(' و')}';
-  }
-  return dil(
-    'Yol boyunca ${parcalar.join(' ve ')}',
-    'Along the way: ${parcalar.join(' and ')}',
+  return (
+    oturma: oturma,
+    tuvalet: tuvalet,
+    ilkOturma: yere(ilkOturma),
+    ilkTuvalet: yere(ilkTuvalet),
   );
 }
 

@@ -193,8 +193,9 @@ class _AltPencere extends StatelessWidget {
 }
 
 /// Rota seçerken alttaki pencere: ulaşım türleri, süre, yol bilgileri,
-/// yoldaki MOLA yerleri ve "Yola çık". Yukarı çekilince yol bilgileri
-/// cümle cümle açılır.
+/// yoldaki MOLA yerleri ve "Yola çık". Bilgi çerçevesine dokununca ya da
+/// pencere yukarı çekilince ayrıntı açılır: en dik yer, ilk bank, ilk
+/// merdiven (Müslüm'ün onayladığı ön izleme, 2 Ocak 2027).
 class _RotaKarti extends StatefulWidget {
   const _RotaKarti({
     required this.altPay,
@@ -215,7 +216,7 @@ class _RotaKarti extends StatefulWidget {
     this.sonrakiDurak,
     this.uzunOneri = false,
     this.yolaCik,
-    this.sayilar = (oturma: 0, tuvalet: 0),
+    this.sayilar = bosSayilar,
     this.aydinlatma,
     this.rotamiGonder,
     this.kapaliUyari,
@@ -236,7 +237,7 @@ class _RotaKarti extends StatefulWidget {
   final VoidCallback? rotamiGonder;
 
   /// Yol boyunca oturacak yer ve tuvalet sayısı.
-  final ({int oturma, int tuvalet}) sayilar;
+  final YolSayilari sayilar;
 
   /// Dönüş dönüş yol tarifini başlatır; yol bulunmadıysa boştur.
   final VoidCallback? yolaCik;
@@ -280,51 +281,141 @@ class _RotaKarti extends StatefulWidget {
   State<_RotaKarti> createState() => _RotaKartiState();
 }
 
-class _RotaKartiState extends State<_RotaKarti> {
+class _RotaKartiState extends State<_RotaKarti>
+    with SingleTickerProviderStateMixin {
   bool _acik = false;
 
-  /// Pencere yukarı çekilince okunan tam cümleler.
-  List<(Key, IconData, String, Color)> get _ayrintilar {
-    final y = widget.yol;
-    final not = yolNotuYazisi(widget.sayilar);
+  /// Ayrıntının açıldığını ilk üç rotada küçük bir kıpırtı gösterir.
+  late final AnimationController _kipirti = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  static const _kipirtiAnahtari = 'mola.rota.kipirti';
+  bool _kipirdadi = false;
+
+  @override
+  void dispose() {
+    _kipirti.dispose();
+    super.dispose();
+  }
+
+  Future<void> _kipirdat() async {
+    if (_kipirdadi) return;
+    _kipirdadi = true;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final kac = p.getInt(_kipirtiAnahtari) ?? 0;
+      if (kac >= 3 || !mounted || _acik) return;
+      await p.setInt(_kipirtiAnahtari, kac + 1);
+      if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+      await _kipirti.forward(from: 0);
+    } catch (_) {
+      // Ayar okunamazsa kıpırtı olmaz.
+    }
+  }
+
+  /// Yolun bilinen bilgileri: kısa hâli tek sırada, uzunu ayrıntıda.
+  /// Bilinmeyen ya da yolda olmayan yazılmaz.
+  List<_YolBilgisi> get _bilgiler {
+    final w = widget;
+    final y = w.yol;
+    if (y == null) return const [];
+    final yk = y.yokus;
+    final z = y.zemin;
+    final a = w.aydinlatma;
+    // Uzun yolda yalnız bizim şehirlerdekiler sayılır; eksik sayı yazılmaz.
+    final s = y.metre <= enUzakRotaMetresi ? w.sayilar : bosSayilar;
+    String? ilk(int kac, double? metre) => metre == null
+        ? null
+        : kac == 1
+        ? ceviri.uzaklik0Sonra(mesafeYazisi(_onluk(metre)))
+        : ceviri.ilki0Sonra(mesafeYazisi(_onluk(metre)));
     return [
-      if (y?.yokus case final yk?)
-        (
-          const ValueKey('rota-yokus'),
-          yk.duzMu ? Icons.trending_flat : Icons.trending_up,
-          yk.yazi,
-          yk.duzMu ? MolaRenk.zumrut : MolaRenk.bakir,
+      if (yk != null)
+        _YolBilgisi(
+          ad: 'yokus',
+          ikon: yk.duzMu ? Icons.trending_flat : Icons.trending_up,
+          kisa: yk.duzMu
+              ? ceviri.duzYol
+              : yk.dikYokusMetre >= 50
+              ? ceviri.dikYokus
+              : yk.hafifMi
+              ? ceviri.hafifYokus
+              : ceviri.yokusluYol,
+          uzun: yk.duzMu ? null : _yokusAyrintisi(yk),
+          renk: yk.duzMu ? MolaRenk.zumrut : MolaRenk.bakir,
         ),
-      if (y?.zemin case final z?)
-        (
-          const ValueKey('rota-zemin'),
-          z.temizMi ? Icons.accessible : Icons.stairs,
-          z.yazi,
-          z.temizMi ? MolaRenk.zumrut : MolaRenk.bakir,
+      if (a != null)
+        _YolBilgisi(
+          ad: 'aydinlik',
+          ikon: Icons.light_outlined,
+          kisa:
+              '${ceviri.yuzde0((a.aydinlik * 100).round())} ${ceviri.aydinlik}',
+          acikYazi: a.yazi,
         ),
-      if (widget.aydinlatma case final a?)
-        (
-          const ValueKey('rota-aydinlatma'),
-          Icons.light_outlined,
-          a.yazi,
-          MolaRenk.altinSoluk,
+      if (s.oturma > 0)
+        _YolBilgisi(
+          ad: 'oturma',
+          ikon: Icons.chair_alt_outlined,
+          kisa: ceviri.m0Bank(s.oturma),
+          uzun: ilk(s.oturma, s.ilkOturma),
         ),
-      if (not != null)
-        (
-          const ValueKey('rota-yol-notu'),
-          Icons.event_seat_outlined,
-          not,
-          MolaRenk.metinIkincil,
+      if (z != null && z.merdiven > 0)
+        _YolBilgisi(
+          ad: 'merdiven',
+          ikon: Icons.stairs_outlined,
+          kisa: ceviri.m0Merdiven(z.merdiven),
+          uzun: ilk(z.merdiven, z.ilkMerdiven),
+        ),
+      if (s.tuvalet > 0)
+        _YolBilgisi(
+          ad: 'tuvalet',
+          ikon: Icons.wc,
+          kisa: ceviri.m0Tuvalet(s.tuvalet),
+          uzun: ilk(s.tuvalet, s.ilkTuvalet),
+        ),
+      // Taş, toprak ya da bozuk zemin yalnız ayrıntıda yazar.
+      if (z != null &&
+          (z.temizMi || z.arnavutMetre >= 20 || z.bozukMetre >= 20))
+        _YolBilgisi(
+          ad: 'zemin',
+          ikon: z.temizMi ? Icons.accessible : Icons.texture,
+          acikYazi: z.temizMi
+              ? z.yazi
+              : YolZemini(
+                  arnavutMetre: z.arnavutMetre,
+                  bozukMetre: z.bozukMetre,
+                ).yazi,
         ),
     ];
+  }
+
+  static double _onluk(double m) =>
+      m < 1000 ? math.max(10, (m / 10).round() * 10) : m;
+
+  /// "240 m çıkış · en dik 3. km'de, %7 (4°)"
+  String _yokusAyrintisi(YokusOzeti yk) {
+    final yer = yk.tepeYeri;
+    return [
+      ceviri.m0MCikis(yk.tirmanis.round()),
+      if (yer != null && yk.tepeEgim >= 3)
+        ceviri.enDik0Yuzde1Derece2(
+          yer < 1000
+              ? ceviri.metre0De(_onluk(yer).round())
+              : ceviri.km0De(yer ~/ 1000 + 1),
+          yk.tepeEgim.round(),
+          (math.atan(yk.tepeEgim / 100) * 180 / math.pi).round(),
+        ),
+    ].join(' · ');
   }
 
   @override
   Widget build(BuildContext context) {
     final w = widget;
     final yazi = Theme.of(context).textTheme;
-    final ayrintilar = _ayrintilar;
-    final cekilir = ayrintilar.isNotEmpty;
+    final bilgiler = _bilgiler;
+    final cekilir = bilgiler.isNotEmpty;
+    if (cekilir) unawaited(_kipirdat());
     final acik = _acik && cekilir;
     void ac(bool v) {
       if (cekilir && _acik != v) setState(() => _acik = v);
@@ -335,91 +426,162 @@ class _RotaKartiState extends State<_RotaKarti> {
         final h = d.primaryVelocity ?? 0;
         if (h.abs() > 80) ac(h < 0);
       },
-      child: _AltPencere(
-        key: const ValueKey('rota-karti'),
-        altPay: w.altPay,
-        tutamac: Semantics(
-          button: cekilir,
-          label: !cekilir
-              ? null
-              : acik
-              ? ceviri.yolAyrintilariniKapat
-              : ceviri.yolAyrintilariniAc,
-          child: InkWell(
-            key: const ValueKey('rota-tutamac'),
-            onTap: cekilir ? () => ac(!acik) : null,
-            child: SizedBox(
-              height: 22,
-              child: Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: MolaRenk.altin.withValues(
-                      alpha: cekilir ? 0.7 : 0.3,
+      child: AnimatedBuilder(
+        animation: _kipirti,
+        builder: (_, c) => Transform.translate(
+          // Bir kez hafifçe yükselip yerine oturur.
+          offset: Offset(0, -12 * math.sin(_kipirti.value * math.pi)),
+          child: c,
+        ),
+        child: _AltPencere(
+          key: const ValueKey('rota-karti'),
+          altPay: w.altPay,
+          tutamac: Semantics(
+            button: cekilir,
+            label: !cekilir
+                ? null
+                : acik
+                ? ceviri.yolAyrintilariniKapat
+                : ceviri.yolAyrintilariniAc,
+            child: InkWell(
+              key: const ValueKey('rota-tutamac'),
+              onTap: cekilir ? () => ac(!acik) : null,
+              child: SizedBox(
+                height: 22,
+                child: Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: MolaRenk.altin.withValues(
+                        alpha: cekilir ? 0.7 : 0.3,
+                      ),
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Büyük yazıda pencere haritayı yutmasın: üst kısmı kayar,
-            // düğmeler hep görünür.
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: w.enCok),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (w.ulasimSec != null || w.disHaritaya != null) _turler(),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                      child: _ozet(yazi),
-                    ),
-                    ..._uyarilar(),
-                    if (acik)
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Büyük yazıda pencere haritayı yutmasın: üst kısmı kayar,
+              // düğmeler hep görünür.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: w.enCok),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (w.ulasimSec != null || w.disHaritaya != null)
+                        _turler(),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (final (anahtar, ikon, metin, renk)
-                                in ayrintilar)
-                              _satir(ikon, metin, renk, anahtar: anahtar),
-                            if (w.yol != null)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 6),
-                                child: Text(
-                                  ceviri.yolKaynagi,
-                                  key: const ValueKey('rota-kaynak'),
-                                  style: TextStyle(
-                                    color: MolaRenk.metinIkincil,
-                                    fontSize: 11,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      )
-                    else
-                      _bilgiler(),
-                    if (w.yolUstu.isNotEmpty) _yoldakiler(),
-                  ],
+                        child: _ozet(yazi),
+                      ),
+                      ..._uyarilar(),
+                      if (cekilir) _bilgiCercevesi(bilgiler, acik, ac),
+                      if (w.yolUstu.isNotEmpty) _yoldakiler(),
+                    ],
+                  ),
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                child: _dugmeler(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Çerçeve düğme gibi durur ki ayrıntının açıldığı anlaşılsın; oku kapalıyken
+  /// yukarı, açıkken aşağı bakar.
+  Widget _bilgiCercevesi(
+    List<_YolBilgisi> bilgiler,
+    bool acik,
+    ValueChanged<bool> ac,
+  ) {
+    final buyuk = MediaQuery.textScalerOf(context).scale(1) > 1.2;
+    final kisalar = [
+      for (final b in bilgiler)
+        if (b.kisa != null) b.kisaSatir(),
+    ];
+    final Widget icerik;
+    if (acik) {
+      icerik = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 5,
+        children: [
+          for (final b in bilgiler) b.uzunSatir(),
+          if (widget.yol?.vapurlar.isNotEmpty ?? false)
+            Text(
+              ceviri.vapurBeklemesiSureyeEklenmedi,
+              style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-              child: _dugmeler(),
+          Text(
+            ceviri.yolKaynagi,
+            key: const ValueKey('rota-kaynak'),
+            style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 10.5),
+          ),
+        ],
+      );
+    } else if (kisalar.isEmpty) {
+      icerik = Text(
+        ceviri.ayrintilarIcinDokun,
+        style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 12.5),
+      );
+    } else if (buyuk || kisalar.length > 4) {
+      // Küçültmek yerine ikinci sıraya geçer.
+      icerik = Wrap(spacing: 14, runSpacing: 5, children: kisalar);
+    } else {
+      icerik = FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Row(spacing: 11, children: kisalar),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 0),
+      child: Semantics(
+        button: true,
+        expanded: acik,
+        hint: acik ? ceviri.yolAyrintilariniKapat : ceviri.ayrintilarIcinDokun,
+        child: Material(
+          color: MolaRenk.altin.withValues(alpha: 0.07),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(color: MolaRenk.altin.withValues(alpha: 0.35)),
+          ),
+          child: InkWell(
+            key: const ValueKey('rota-bilgileri'),
+            customBorder: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
-          ],
+            onTap: () => ac(!acik),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(9, 7, 5, 7),
+              child: Row(
+                crossAxisAlignment: acik
+                    ? CrossAxisAlignment.start
+                    : CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: icerik),
+                  const SizedBox(width: 4),
+                  Icon(
+                    acik ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up,
+                    size: 20,
+                    color: MolaRenk.altin,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -437,6 +599,7 @@ class _RotaKartiState extends State<_RotaKarti> {
             if (w.ulasimSec != null)
               for (final t in UlasimTuru.values)
                 Expanded(
+                  flex: 8,
                   child: _TurKutusu(
                     anahtar: ValueKey('ulasim-${t.name}'),
                     ikon: ulasimIkonu(t),
@@ -449,6 +612,7 @@ class _RotaKartiState extends State<_RotaKarti> {
             if (w.disHaritaya != null)
               for (final t in DisUlasim.values)
                 Expanded(
+                  flex: 5,
                   child: _TurKutusu(
                     anahtar: ValueKey('dis-${t.name}'),
                     ikon: t == DisUlasim.toplu
@@ -465,7 +629,8 @@ class _RotaKartiState extends State<_RotaKarti> {
     );
   }
 
-  /// Süre büyük, yanında uzunluk ve varış saati.
+  /// Süre, uzunluk, özellik ve varış saati tek sırada. Dar ekranda biraz
+  /// küçülür; yazı büyükse süre üstte, gerisi altında durur.
   Widget _ozet(TextTheme yazi) {
     final w = widget;
     final y = w.yol;
@@ -477,30 +642,9 @@ class _RotaKartiState extends State<_RotaKarti> {
           dakikaYazisi(y.dakika),
           w.ulasim.kisa,
         ),
-        child: Wrap(
+        child: KeyedSubtree(
           key: const ValueKey('rota-bilgi'),
-          spacing: 10,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(
-              dakikaYazisi(y.dakika),
-              style: yazi.titleLarge?.copyWith(
-                fontSize: 27,
-                height: 1.15,
-                color: MolaRenk.altin,
-              ),
-            ),
-            Text(
-              [
-                mesafeYazisi(y.metre),
-                ?w.ozellik,
-                ceviri.varis0(
-                  varisYazisi(w.simdi, Duration(minutes: y.dakika)),
-                ),
-              ].join(' · '),
-              style: TextStyle(color: MolaRenk.metin, fontSize: 15),
-            ),
-          ],
+          child: _tekSira(yazi, y),
         ),
       );
     }
@@ -521,6 +665,40 @@ class _RotaKartiState extends State<_RotaKarti> {
       bilgi,
       key: const ValueKey('rota-bilgi'),
       style: TextStyle(color: MolaRenk.metinIkincil, fontSize: 15),
+    );
+  }
+
+  Widget _tekSira(TextTheme yazi, Yol y) {
+    final sure = Text(
+      dakikaYazisi(y.dakika),
+      style: yazi.titleLarge?.copyWith(
+        fontSize: 22,
+        height: 1.15,
+        color: MolaRenk.altin,
+      ),
+    );
+    final gerisi = Text(
+      [
+        mesafeYazisi(y.metre),
+        ?widget.ozellik,
+        ceviri.varis0(varisYazisi(widget.simdi, Duration(minutes: y.dakika))),
+      ].join(' · '),
+      style: TextStyle(color: MolaRenk.metin, fontSize: 13.5),
+    );
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.2) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [sure, gerisi],
+      );
+    }
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [sure, const SizedBox(width: 8), gerisi],
+      ),
     );
   }
 
@@ -569,22 +747,11 @@ class _RotaKartiState extends State<_RotaKarti> {
             Icons.directions_boat_outlined,
             switch (y.vapurlar.map((v) => v.ad).where((a) => a.isNotEmpty)) {
               final adlar when adlar.isNotEmpty =>
-                ceviri.buYoldaVapurVar0SeferSaatlerineBak(
-                  adlar.toSet().join(', '),
-                ),
-              _ => ceviri.buYoldaVapurVarSeferSaatlerineBak,
+                ceviri.vapur0SeferSaatlerineBak(adlar.toSet().join(', ')),
+              _ => ceviri.vapurVarSeferSaatlerineBak,
             },
-            MolaRenk.altin,
+            MolaRenk.gok,
             anahtar: const ValueKey('rota-vapur'),
-          ),
-        ),
-      if (y != null && y.metre > uzunYolMetresi && w.disHaritaya != null)
-        pay(
-          _satir(
-            Icons.info_outline,
-            ceviri.buYol0IcinUzun(w.ulasim.kisa),
-            MolaRenk.altin,
-            anahtar: const ValueKey('uzun-yol'),
           ),
         ),
       if (w.varisBekleniyor)
@@ -620,68 +787,6 @@ class _RotaKartiState extends State<_RotaKarti> {
           ],
         ),
       );
-
-  /// Yokuş, aydınlatma, oturacak yer ve tuvalet: bilinenler tek sırada.
-  Widget _bilgiler() {
-    final w = widget;
-    final yk = w.yol?.yokus;
-    final a = w.aydinlatma;
-    // Uzun yolda yalnız bizim şehirlerdekiler sayılır; eksik sayı yazılmaz.
-    final kisa = (w.yol?.metre ?? 0) <= enUzakRotaMetresi;
-    final (:oturma, :tuvalet) = kisa ? w.sayilar : (oturma: 0, tuvalet: 0);
-    final liste = [
-      if (yk != null)
-        _YolBilgisi(
-          anahtar: const ValueKey('bilgi-yokus'),
-          ikon: yk.duzMu ? Icons.trending_flat : Icons.trending_up,
-          deger: yk.duzMu
-              ? ceviri.duzYol
-              : yk.dikYokusMetre >= 50
-              ? ceviri.dikYokus
-              : yk.hafifMi
-              ? ceviri.hafifYokus
-              : ceviri.yokusluYol,
-          ad: yk.duzMu
-              ? ceviri.yokussuz
-              : ceviri.m0MTirmanis(yk.tirmanis.round()),
-          renk: yk.duzMu ? MolaRenk.zumrut : MolaRenk.bakir,
-        ),
-      if (a != null)
-        _YolBilgisi(
-          anahtar: const ValueKey('bilgi-aydinlik'),
-          ikon: Icons.light_outlined,
-          deger: ceviri.yuzde0((a.aydinlik * 100).round()),
-          ad: ceviri.aydinlik,
-          renk: MolaRenk.altin,
-        ),
-      if (oturma > 0)
-        _YolBilgisi(
-          anahtar: const ValueKey('bilgi-oturma'),
-          ikon: Icons.event_seat_outlined,
-          deger: '$oturma',
-          ad: ceviri.oturacakYer,
-          renk: MolaRenk.metin,
-        ),
-      if (tuvalet > 0)
-        _YolBilgisi(
-          anahtar: const ValueKey('bilgi-tuvalet'),
-          ikon: Icons.wc,
-          deger: '$tuvalet',
-          ad: ceviri.tuvalet,
-          renk: MolaRenk.metin,
-        ),
-    ];
-    if (liste.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        spacing: 10,
-        runSpacing: 6,
-        children: liste,
-      ),
-    );
-  }
 
   Widget _yoldakiler() {
     final w = widget;
@@ -864,14 +969,14 @@ class _TurKutusu extends StatelessWidget {
             ),
             onTap: onTap,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 52),
+              constraints: const BoxConstraints(minHeight: 42),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
                   Icon(
                     ikon,
-                    size: 21,
+                    size: 18,
                     color: secili ? MolaRenk.zumrut : MolaRenk.metin,
                   ),
                   const SizedBox(height: 2),
@@ -883,20 +988,16 @@ class _TurKutusu extends StatelessWidget {
                     )
                   else
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          // Dar kutuda saat ve dakika alt alta durur.
-                          d == null
-                              ? '–'
-                              : d > 60 && d % 60 != 0
-                              ? '${ceviri.m0Sa(d ~/ 60)}\n'
-                                    '${ceviri.m0Dk(d % 60)}'
-                              : dakikaYazisi(d),
+                          d == null ? '–' : dakikaYazisi(d),
+                          maxLines: 1,
+                          softWrap: false,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 13,
                             height: 1.2,
                             fontWeight: secili
                                 ? FontWeight.w700
@@ -917,59 +1018,85 @@ class _TurKutusu extends StatelessWidget {
   }
 }
 
-/// Tek bir yol bilgisi: üstte simge ve değer, altta adı.
-class _YolBilgisi extends StatelessWidget {
+/// Tek bir yol bilgisi: sırada kısası, ayrıntıda uzunu yazar.
+class _YolBilgisi {
   const _YolBilgisi({
-    required this.anahtar,
-    required this.ikon,
-    required this.deger,
     required this.ad,
-    required this.renk,
+    required this.ikon,
+    this.kisa,
+    this.uzun,
+    this.acikYazi,
+    this.renk,
   });
 
-  final Key anahtar;
-  final IconData ikon;
-  final String deger;
+  /// Anahtarlarda geçen ad: bilgi-yokus, rota-yokus.
   final String ad;
-  final Color renk;
+  final IconData ikon;
 
-  @override
-  Widget build(BuildContext context) {
-    return MergeSemantics(
-      key: anahtar,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
+  /// "4 bank"; boşsa yalnız ayrıntıda görünür.
+  final String? kisa;
+
+  /// Ayrıntıda kısanın ardına eklenen: "ilki 600 m sonra".
+  final String? uzun;
+
+  /// Ayrıntıda kısanın yerine geçen tam cümle.
+  final String? acikYazi;
+
+  /// Öne çıkan bilgi (yokuş) kendi renginde ve kalın yazılır.
+  final Color? renk;
+
+  Widget kisaSatir() => Row(
+    key: ValueKey('bilgi-$ad'),
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(ikon, size: 15, color: renk ?? MolaRenk.metinIkincil),
+      const SizedBox(width: 4),
+      Flexible(
+        child: Text(
+          kisa!,
+          style: TextStyle(
+            fontSize: 12.5,
+            color: renk ?? MolaRenk.metin,
+            fontWeight: renk == null ? FontWeight.w400 : FontWeight.w600,
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Widget uzunSatir() => Row(
+    key: ValueKey(ad == 'aydinlik' ? 'rota-aydinlatma' : 'rota-$ad'),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 1),
+        child: Icon(ikon, size: 15, color: renk ?? MolaRenk.metinIkincil),
+      ),
+      const SizedBox(width: 6),
+      Expanded(
+        child: Text.rich(
+          TextSpan(
+            text: acikYazi ?? kisa,
+            style: TextStyle(
+              fontWeight: acikYazi == null ? FontWeight.w600 : FontWeight.w400,
+              color: renk ?? MolaRenk.metin,
+            ),
             children: [
-              Icon(ikon, size: 17, color: renk),
-              const SizedBox(width: 4),
-              Flexible(
-                child: Text(
-                  deger,
+              if (uzun != null)
+                TextSpan(
+                  text: ' · $uzun',
                   style: TextStyle(
-                    fontSize: 14,
-                    height: 1.25,
-                    fontWeight: FontWeight.w600,
-                    color: renk,
+                    fontWeight: FontWeight.w400,
+                    color: MolaRenk.metin,
                   ),
                 ),
-              ),
             ],
           ),
-          Text(
-            ad,
-            style: TextStyle(
-              fontSize: 12.5,
-              height: 1.25,
-              color: MolaRenk.metinIkincil,
-            ),
-          ),
-        ],
+          style: const TextStyle(fontSize: 12.5),
+        ),
       ),
-    );
-  }
+    ],
+  );
 }
 
 /// "Sola dön", "Düz devam et", "Vapura bin"...

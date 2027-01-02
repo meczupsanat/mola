@@ -13,6 +13,8 @@ class YokusOzeti {
     required this.tirmanis,
     required this.dikYokusMetre,
     required this.enDikEgim,
+    this.tepeEgim = 0,
+    this.tepeYeri,
   });
 
   /// Toplam tırmanış (metre, yükseklik farkı).
@@ -23,6 +25,11 @@ class YokusOzeti {
 
   /// En dik yokuş yukarı bölümün eğimi (yüzde).
   final double enDikEgim;
+
+  /// Dik sayılmasa da yolun en eğimli çıkışı (yüzde) ve yolun başından
+  /// uzaklığı (metre); rota penceresinin ayrıntısında yazar.
+  final double tepeEgim;
+  final double? tepeYeri;
 
   /// Dik yokuşu olmayan, tırmanışı az yol.
   bool get duzMu => dikYokusMetre < 50 && tirmanis < 15;
@@ -166,7 +173,8 @@ YokusOzeti yokusOzeti(
   List<double> yukseklikler, {
   double pencereMetre = egimPenceresi,
 }) {
-  var tirmanis = 0.0, dik = 0.0, enDik = 0.0;
+  var tirmanis = 0.0, dik = 0.0, enDik = 0.0, tepe = 0.0;
+  double? tepeYeri;
   final n = noktalar.length < yukseklikler.length
       ? noktalar.length
       : yukseklikler.length;
@@ -195,12 +203,22 @@ YokusOzeti yokusOzeti(
     final pencere = birikim.last - birikim[j];
     if (pencere < pencereMetre) continue;
     final egim = (y - yukseklik[j]) / pencere * 100;
+    if (egim > tepe) {
+      tepe = egim;
+      tepeYeri = birikim.last - pencere / 2;
+    }
     if (egim >= dikEgim) {
       dik += yatay;
       if (egim > enDik) enDik = egim;
     }
   }
-  return YokusOzeti(tirmanis: tirmanis, dikYokusMetre: dik, enDikEgim: enDik);
+  return YokusOzeti(
+    tirmanis: tirmanis,
+    dikYokusMetre: dik,
+    enDikEgim: enDik,
+    tepeEgim: tepe,
+    tepeYeri: tepeYeri,
+  );
 }
 
 /// Yollar arasından yokuşu en az olanı seçer. Yokuşsuz yol çok uzunsa

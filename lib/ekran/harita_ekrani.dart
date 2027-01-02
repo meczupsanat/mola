@@ -62,6 +62,7 @@ import '../servis/karsilama.dart';
 import '../servis/konum_kaynagi.dart';
 import '../servis/kumeleme.dart';
 import '../servis/pin_fotolari.dart';
+import '../servis/ors_yol.dart' show YolZemini;
 import '../servis/yokus.dart';
 import '../veri/hizmet_noktalari.dart';
 import '../veri/sarj_noktalari.dart';
@@ -1600,7 +1601,7 @@ class _HaritaEkraniState extends State<HaritaEkrani>
   final _cevreBellegi = Bellek<List<YoldakiYer>>();
   final _kumeBellegi = Bellek<List<Kume<YakinMekan>>>();
   final _balonYerleri = Bellek<List<LatLng>>();
-  final _sayiBellegi = Bellek<({int oturma, int tuvalet})>();
+  final _sayiBellegi = Bellek<YolSayilari>();
   final _aydinlatmaBellegi = Expando<Bellek<AydinlatmaOzeti?>>();
 
   /// Aynı çizgi düz haritada (web ve testler).

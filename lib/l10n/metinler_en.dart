@@ -158,13 +158,14 @@ class MetinlerEn extends Metinler {
   }
 
   @override
-  String m0OturacakYer(Object p0) {
-    return '$p0 places to sit';
-  }
-
-  @override
-  String m0Tuvalet(Object p0) {
-    return '$p0 toilets';
+  String m0Tuvalet(int p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 toilets',
+      one: '1 toilet',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3458,18 +3459,10 @@ class MetinlerEn extends Metinler {
   String get duzYol => 'Flat route';
 
   @override
-  String get yokussuz => 'no hills';
-
-  @override
   String get hafifYokus => 'Gentle climb';
 
   @override
   String get dikYokus => 'Steep climb';
-
-  @override
-  String m0MTirmanis(Object p0) {
-    return '$p0 m climb';
-  }
 
   @override
   String yuzde0(Object p0) {
@@ -3478,12 +3471,6 @@ class MetinlerEn extends Metinler {
 
   @override
   String get aydinlik => 'lit';
-
-  @override
-  String get oturacakYer => 'places to sit';
-
-  @override
-  String get tuvalet => 'toilets';
 
   @override
   String get enKisa => 'Shortest';
@@ -3528,11 +3515,6 @@ class MetinlerEn extends Metinler {
   String get tarifSesiniAc => 'Unmute directions';
 
   @override
-  String buYol0IcinUzun(Object p0) {
-    return 'This is a long way ($p0); public transport or a car is faster.';
-  }
-
-  @override
   String get yolAyrintilariniAc => 'Show route details';
 
   @override
@@ -3561,15 +3543,6 @@ class MetinlerEn extends Metinler {
   String m0VapurunaBin(Object p0) {
     return 'Take the $p0 ferry';
   }
-
-  @override
-  String buYoldaVapurVar0SeferSaatlerineBak(Object p0) {
-    return 'This route includes a ferry ($p0). Check the timetable; waiting is not included in the time.';
-  }
-
-  @override
-  String get buYoldaVapurVarSeferSaatlerineBak =>
-      'This route includes a ferry. Check the timetable; waiting is not included in the time.';
 
   @override
   String get rotayaEkle => 'Add stop';
@@ -3646,4 +3619,72 @@ class MetinlerEn extends Metinler {
 
   @override
   String get hatalariKopyala => 'Copy all';
+
+  @override
+  String m0Bank(int p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 benches',
+      one: '1 bench',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String m0Merdiven(int p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 staircases',
+      one: '1 staircase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ilki0Sonra(Object p0) {
+    return 'the first after $p0';
+  }
+
+  @override
+  String uzaklik0Sonra(Object p0) {
+    return 'after $p0';
+  }
+
+  @override
+  String m0MCikis(Object p0) {
+    return '$p0 m climb';
+  }
+
+  @override
+  String enDik0Yuzde1Derece2(Object p0, Object p1, Object p2) {
+    return 'steepest $p0, $p1% ($p2°)';
+  }
+
+  @override
+  String km0De(Object p0) {
+    return 'in km $p0';
+  }
+
+  @override
+  String metre0De(Object p0) {
+    return 'at $p0 m';
+  }
+
+  @override
+  String vapur0SeferSaatlerineBak(Object p0) {
+    return 'Ferry: $p0 (check the timetable)';
+  }
+
+  @override
+  String get vapurVarSeferSaatlerineBak =>
+      'Includes a ferry (check the timetable)';
+
+  @override
+  String get vapurBeklemesiSureyeEklenmedi =>
+      'Waiting for the ferry is not included in the time';
+
+  @override
+  String get ayrintilarIcinDokun => 'Tap for details';
 }

@@ -116,6 +116,18 @@ void main() {
     expect(iki.dikYokusMetre, 0);
   });
 
+  test('en eğimli yerin eğimi ve yolun neresinde olduğu bilinir', () {
+    // 2 kilometre; 1,0-1,3 km arası %6, gerisi düz.
+    final n = [for (var i = 0; i <= 40; i++) LatLng(41 + i * 0.00045, 29)];
+    final h = [for (var i = 0; i <= 40; i++) (i - 20).clamp(0, 6) * 3.0];
+    final oz = yoldanYokusOzeti(n, h);
+    expect(oz.tepeEgim, closeTo(6, 0.5));
+    expect(oz.tepeYeri, inInclusiveRange(980, 1320));
+    expect(oz.dikYokusMetre, 0);
+    final duz = yoldanYokusOzeti(n, List.filled(41, 5));
+    expect(duz.tepeYeri, isNull);
+  });
+
   test('yükseklik servisi uzun yolu 100 noktalık parçalarla sorar; biri '
       'gelmezse hiç yazmaz', () async {
     final sayilar = <int>[];

@@ -503,7 +503,7 @@ extension _HaritaRotasi on _HaritaEkraniState {
               rotamiGonder: () => _rotamiGonder(rota),
               kapaliUyari: _kapaliUyarisi(rota),
               sayilar: yol == null
-                  ? (oturma: 0, tuvalet: 0)
+                  ? bosSayilar
                   : _sayiBellegi.al(
                       [yol.noktalar, widget.hizmetler],
                       () => yolSayilari(

@@ -160,12 +160,7 @@ class MetinlerTr extends Metinler {
   }
 
   @override
-  String m0OturacakYer(Object p0) {
-    return '$p0 oturacak yer';
-  }
-
-  @override
-  String m0Tuvalet(Object p0) {
+  String m0Tuvalet(int p0) {
     return '$p0 tuvalet';
   }
 
@@ -3448,18 +3443,10 @@ class MetinlerTr extends Metinler {
   String get duzYol => 'Düz yol';
 
   @override
-  String get yokussuz => 'yokuşsuz';
-
-  @override
   String get hafifYokus => 'Hafif yokuş';
 
   @override
   String get dikYokus => 'Dik yokuş';
-
-  @override
-  String m0MTirmanis(Object p0) {
-    return '$p0 m tırmanış';
-  }
 
   @override
   String yuzde0(Object p0) {
@@ -3468,12 +3455,6 @@ class MetinlerTr extends Metinler {
 
   @override
   String get aydinlik => 'aydınlık';
-
-  @override
-  String get oturacakYer => 'oturacak yer';
-
-  @override
-  String get tuvalet => 'tuvalet';
 
   @override
   String get enKisa => 'En kısa';
@@ -3518,11 +3499,6 @@ class MetinlerTr extends Metinler {
   String get tarifSesiniAc => 'Tarifin sesini aç';
 
   @override
-  String buYol0IcinUzun(Object p0) {
-    return 'Bu yol $p0 için uzun; toplu taşıma ya da araba daha hızlı.';
-  }
-
-  @override
   String get yolAyrintilariniAc => 'Yol ayrıntılarını aç';
 
   @override
@@ -3551,15 +3527,6 @@ class MetinlerTr extends Metinler {
   String m0VapurunaBin(Object p0) {
     return '$p0 vapuruna bin';
   }
-
-  @override
-  String buYoldaVapurVar0SeferSaatlerineBak(Object p0) {
-    return 'Bu yolda vapur var ($p0). Sefer saatlerine bak; bekleme süreye eklenmedi.';
-  }
-
-  @override
-  String get buYoldaVapurVarSeferSaatlerineBak =>
-      'Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.';
 
   @override
   String get rotayaEkle => 'Rotaya ekle';
@@ -3635,4 +3602,58 @@ class MetinlerTr extends Metinler {
 
   @override
   String get hatalariKopyala => 'Hepsini kopyala';
+
+  @override
+  String m0Bank(int p0) {
+    return '$p0 bank';
+  }
+
+  @override
+  String m0Merdiven(int p0) {
+    return '$p0 merdiven';
+  }
+
+  @override
+  String ilki0Sonra(Object p0) {
+    return 'ilki $p0 sonra';
+  }
+
+  @override
+  String uzaklik0Sonra(Object p0) {
+    return '$p0 sonra';
+  }
+
+  @override
+  String m0MCikis(Object p0) {
+    return '$p0 m çıkış';
+  }
+
+  @override
+  String enDik0Yuzde1Derece2(Object p0, Object p1, Object p2) {
+    return 'en dik $p0, %$p1 ($p2°)';
+  }
+
+  @override
+  String km0De(Object p0) {
+    return '$p0. km\'de';
+  }
+
+  @override
+  String metre0De(Object p0) {
+    return '$p0. metrede';
+  }
+
+  @override
+  String vapur0SeferSaatlerineBak(Object p0) {
+    return 'Vapur: $p0 (sefer saatlerine bak)';
+  }
+
+  @override
+  String get vapurVarSeferSaatlerineBak => 'Vapur var (sefer saatlerine bak)';
+
+  @override
+  String get vapurBeklemesiSureyeEklenmedi => 'Vapuru bekleme süresi eklenmedi';
+
+  @override
+  String get ayrintilarIcinDokun => 'Ayrıntılar için dokun';
 }

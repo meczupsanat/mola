@@ -207,6 +207,14 @@ Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
     }
   }
   final zeminler = [for (final y in parcalar) ?y.zemin];
+  double? ilkMerdiven;
+  var gecen = 0.0;
+  for (final y in parcalar) {
+    if (y.zemin?.ilkMerdiven case final m? when ilkMerdiven == null) {
+      ilkMerdiven = gecen + m;
+    }
+    gecen += y.metre;
+  }
   return Yol(
     noktalar: noktalar,
     metre: metre,
@@ -219,6 +227,8 @@ Yol yollariBirlestir(List<Yol> parcalar, List<String> duraklar) {
             basamakMetre: zeminler.fold(0, (t, z) => t + z.basamakMetre),
             arnavutMetre: zeminler.fold(0, (t, z) => t + z.arnavutMetre),
             bozukMetre: zeminler.fold(0, (t, z) => t + z.bozukMetre),
+            merdiven: zeminler.fold(0, (t, z) => t + z.merdiven),
+            ilkMerdiven: ilkMerdiven,
           ),
     basamaksizDogrulanamadi: parcalar.any((y) => y.basamaksizDogrulanamadi),
   );

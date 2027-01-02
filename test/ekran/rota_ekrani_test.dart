@@ -21,11 +21,14 @@ import 'package:mola/servis/bildirim.dart';
 import 'package:mola/servis/guvenlik.dart';
 import 'package:mola/servis/saat.dart';
 import 'package:mola/servis/mesafe.dart';
+import 'package:mola/servis/ors_yol.dart' show YolZemini;
 import 'package:mola/servis/yokus.dart';
 import 'package:mola/servis/yol_servisi.dart';
 import 'package:mola/servis/yol_tarifi.dart';
 import 'package:mola/tema.dart';
 import 'package:mola/veri/pilot_mekanlar.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'varis_test.dart' show SahteHaritaDevri;
 import 'yakinlik_haberi_test.dart' show SahteBildirimci, YuruyusKaynagi;
@@ -59,6 +62,9 @@ class _UcYol extends YolServisi {
   /// İstanbul-Mersin gibi şehirler arası yol: bu kadar noktadan oluşur.
   static int nokta = 0;
 
+  /// Yolda iki merdiven ve biraz Arnavut kaldırımı olsun mu?
+  static bool merdivenli = false;
+
   /// Servis yanıt vermiyor: hiç yol yok.
   static bool yok = false;
 
@@ -88,6 +94,14 @@ class _UcYol extends YolServisi {
       noktalar: n,
       metre: m,
       saniye: m / hiz * tur.sureCarpani * sureKati,
+      zemin: merdivenli
+          ? const YolZemini(
+              basamakMetre: 24,
+              arnavutMetre: 60,
+              merdiven: 2,
+              ilkMerdiven: 424,
+            )
+          : null,
       vapurlar: [
         if (vapurlu)
           const VapurParcasi(
@@ -448,6 +462,60 @@ void main() {
     await resim(t, '3-acik-pencere');
     await bitir(t);
   });
+
+  for (final (ad, boy, yazi, dil) in [
+    ('bilgi', const Size(360, 780), 1.0, Dil.tr),
+    ('bilgi-kucuk', const Size(320, 568), 1.0, Dil.en),
+    ('bilgi-buyuk', const Size(360, 780), 1.6, Dil.tr),
+    ('bilgi-arapca', const Size(360, 780), 1.0, Dil.ar),
+  ]) {
+    testWidgets('$ad: çerçeveye dokununca yokuş, bank ve merdivenin yeri '
+        'yazar, yine dokununca kapanır', (t) async {
+      _UcYol.merdivenli = true;
+      addTearDown(() => _UcYol.merdivenli = false);
+      await ac(t, boy: boy, yazi: yazi, dil: dil);
+      await rotaAc(t);
+      final cerceve = find.byKey(const ValueKey('rota-bilgileri'));
+      expect(find.byKey(const ValueKey('bilgi-merdiven')), findsOneWidget);
+      expect(find.byKey(const ValueKey('rota-merdiven')), findsNothing);
+      await resim(t, '$ad-1');
+      await t.ensureVisible(cerceve);
+      await t.tap(find.byIcon(Icons.keyboard_arrow_up));
+      await t.pumpAndSettle();
+      await resim(t, '$ad-2');
+      expect(t.takeException(), isNull);
+      for (final k in ['rota-yokus', 'rota-merdiven', 'rota-zemin']) {
+        expect(find.byKey(ValueKey(k)), findsOneWidget, reason: k);
+      }
+      if (dil == Dil.tr) {
+        expect(
+          find.textContaining('2 merdiven · ilki 420 m sonra'),
+          findsOneWidget,
+        );
+      }
+      expect(find.byKey(const ValueKey('yola-cik')).hitTestable(), findsOne);
+      rotaGorunur(t);
+      await t.ensureVisible(find.byIcon(Icons.keyboard_arrow_down));
+      await t.tap(find.byIcon(Icons.keyboard_arrow_down));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('rota-merdiven')), findsNothing);
+      await bitir(t);
+    });
+  }
+
+  for (final (once, sonra) in [(2, 3), (3, 3)]) {
+    testWidgets('pencere ilk üç rotada bir kez kıpırdar ($once -> $sonra)', (
+      t,
+    ) async {
+      SharedPreferences.setMockInitialValues({'mola.rota.kipirti': once});
+      await ac(t);
+      await rotaAc(t);
+      final p = await SharedPreferences.getInstance();
+      expect(p.getInt('mola.rota.kipirti'), sonra);
+      rotaGorunur(t);
+      await bitir(t);
+    });
+  }
 
   testWidgets('elle kaydırılan harita kendiliğinden geri dönmez; nişangâh '
       'rotanın tamamını gösterir', (t) async {

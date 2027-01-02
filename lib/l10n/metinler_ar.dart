@@ -158,13 +158,16 @@ class MetinlerAr extends Metinler {
   }
 
   @override
-  String m0OturacakYer(Object p0) {
-    return '$p0 أماكن للجلوس';
-  }
-
-  @override
-  String m0Tuvalet(Object p0) {
-    return '$p0 دورات مياه';
+  String m0Tuvalet(int p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 دورة مياه',
+      few: '$p0 دورات مياه',
+      two: 'دورتا مياه',
+      one: 'دورة مياه واحدة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3432,18 +3435,10 @@ class MetinlerAr extends Metinler {
   String get duzYol => 'طريق مستوٍ';
 
   @override
-  String get yokussuz => 'بلا منحدرات';
-
-  @override
   String get hafifYokus => 'صعود خفيف';
 
   @override
   String get dikYokus => 'صعود شديد';
-
-  @override
-  String m0MTirmanis(Object p0) {
-    return 'صعود $p0 م';
-  }
 
   @override
   String yuzde0(Object p0) {
@@ -3452,12 +3447,6 @@ class MetinlerAr extends Metinler {
 
   @override
   String get aydinlik => 'مُضاء';
-
-  @override
-  String get oturacakYer => 'أماكن للجلوس';
-
-  @override
-  String get tuvalet => 'مراحيض';
 
   @override
   String get enKisa => 'الأقصر';
@@ -3502,11 +3491,6 @@ class MetinlerAr extends Metinler {
   String get tarifSesiniAc => 'تشغيل صوت الإرشادات';
 
   @override
-  String buYol0IcinUzun(Object p0) {
-    return 'الطريق طويل ($p0)؛ المواصلات العامة أو السيارة أسرع.';
-  }
-
-  @override
   String get yolAyrintilariniAc => 'عرض تفاصيل الطريق';
 
   @override
@@ -3535,15 +3519,6 @@ class MetinlerAr extends Metinler {
   String m0VapurunaBin(Object p0) {
     return 'اركب عبّارة $p0';
   }
-
-  @override
-  String buYoldaVapurVar0SeferSaatlerineBak(Object p0) {
-    return 'يتضمن هذا الطريق عبّارة ($p0). راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.';
-  }
-
-  @override
-  String get buYoldaVapurVarSeferSaatlerineBak =>
-      'يتضمن هذا الطريق عبّارة. راجع مواعيد الرحلات؛ وقت الانتظار غير محسوب.';
 
   @override
   String get rotayaEkle => 'أضف محطة';
@@ -3620,4 +3595,74 @@ class MetinlerAr extends Metinler {
 
   @override
   String get hatalariKopyala => 'نسخ الكل';
+
+  @override
+  String m0Bank(int p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 مقعدًا',
+      few: '$p0 مقاعد',
+      two: 'مقعدان',
+      one: 'مقعد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String m0Merdiven(int p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 درجًا',
+      few: '$p0 أدراج',
+      two: 'درجان',
+      one: 'درج واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ilki0Sonra(Object p0) {
+    return 'الأول بعد $p0';
+  }
+
+  @override
+  String uzaklik0Sonra(Object p0) {
+    return 'بعد $p0';
+  }
+
+  @override
+  String m0MCikis(Object p0) {
+    return 'صعود $p0 م';
+  }
+
+  @override
+  String enDik0Yuzde1Derece2(Object p0, Object p1, Object p2) {
+    return 'الأشد $p0، $p1٪ ($p2°)';
+  }
+
+  @override
+  String km0De(Object p0) {
+    return 'عند الكيلومتر $p0';
+  }
+
+  @override
+  String metre0De(Object p0) {
+    return 'عند $p0 م';
+  }
+
+  @override
+  String vapur0SeferSaatlerineBak(Object p0) {
+    return 'عبّارة: $p0 (راجع مواعيد الرحلات)';
+  }
+
+  @override
+  String get vapurVarSeferSaatlerineBak => 'تتضمن عبّارة (راجع مواعيد الرحلات)';
+
+  @override
+  String get vapurBeklemesiSureyeEklenmedi => 'وقت انتظار العبّارة غير محسوب';
+
+  @override
+  String get ayrintilarIcinDokun => 'اضغط للتفاصيل';
 }

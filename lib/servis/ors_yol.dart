@@ -18,11 +18,17 @@ class YolZemini {
     this.basamakMetre = 0,
     this.arnavutMetre = 0,
     this.bozukMetre = 0,
+    this.merdiven = 0,
+    this.ilkMerdiven,
   });
 
   final double basamakMetre;
   final double arnavutMetre;
   final double bozukMetre;
+
+  /// Yoldaki merdiven sayısı ve ilkinin yolun başından uzaklığı (metre).
+  final int merdiven;
+  final double? ilkMerdiven;
 
   bool get temizMi => basamakMetre < 1 && arnavutMetre < 20 && bozukMetre < 20;
 
@@ -470,7 +476,21 @@ YolZemini? _zemin(Map oz, List<LatLng> noktalar) {
   }
 
   if (ek['waytype'] == null && ek['surface'] == null) return null;
+  // Aralarında 15 metreden az düzlük olan basamaklar tek merdiven sayılır.
+  var merdiven = 0;
+  double? ilk, sonBitis;
+  if (ek['waytype'] case {'values': final List yerler}) {
+    for (final v in yerler) {
+      if (v is! List || v.length < 3 || (v[2] as num).toInt() != 8) continue;
+      final bas = uzunluk(0, (v[0] as num).toInt());
+      if (sonBitis == null || bas - sonBitis >= 15) merdiven++;
+      ilk ??= bas;
+      sonBitis = bas + uzunluk((v[0] as num).toInt(), (v[1] as num).toInt());
+    }
+  }
   return YolZemini(
+    merdiven: merdiven,
+    ilkMerdiven: ilk,
     // waytype 8: basamak.
     basamakMetre: topla('waytype', (v) => v == 8),
     // surface 5: Arnavut kaldırımı (parke taş).

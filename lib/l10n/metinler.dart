@@ -348,17 +348,11 @@ abstract class Metinler {
   /// **'Kaynak: {p0}'**
   String kaynak0(Object p0);
 
-  /// No description provided for @m0OturacakYer.
-  ///
-  /// In tr, this message translates to:
-  /// **'{p0} oturacak yer'**
-  String m0OturacakYer(Object p0);
-
   /// No description provided for @m0Tuvalet.
   ///
   /// In tr, this message translates to:
   /// **'{p0} tuvalet'**
-  String m0Tuvalet(Object p0);
+  String m0Tuvalet(int p0);
 
   /// No description provided for @hanlar.
   ///
@@ -5700,12 +5694,6 @@ abstract class Metinler {
   /// **'Düz yol'**
   String get duzYol;
 
-  /// No description provided for @yokussuz.
-  ///
-  /// In tr, this message translates to:
-  /// **'yokuşsuz'**
-  String get yokussuz;
-
   /// No description provided for @hafifYokus.
   ///
   /// In tr, this message translates to:
@@ -5718,12 +5706,6 @@ abstract class Metinler {
   /// **'Dik yokuş'**
   String get dikYokus;
 
-  /// No description provided for @m0MTirmanis.
-  ///
-  /// In tr, this message translates to:
-  /// **'{p0} m tırmanış'**
-  String m0MTirmanis(Object p0);
-
   /// No description provided for @yuzde0.
   ///
   /// In tr, this message translates to:
@@ -5735,18 +5717,6 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'aydınlık'**
   String get aydinlik;
-
-  /// No description provided for @oturacakYer.
-  ///
-  /// In tr, this message translates to:
-  /// **'oturacak yer'**
-  String get oturacakYer;
-
-  /// No description provided for @tuvalet.
-  ///
-  /// In tr, this message translates to:
-  /// **'tuvalet'**
-  String get tuvalet;
 
   /// No description provided for @enKisa.
   ///
@@ -5832,12 +5802,6 @@ abstract class Metinler {
   /// **'Tarifin sesini aç'**
   String get tarifSesiniAc;
 
-  /// No description provided for @buYol0IcinUzun.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu yol {p0} için uzun; toplu taşıma ya da araba daha hızlı.'**
-  String buYol0IcinUzun(Object p0);
-
   /// No description provided for @yolAyrintilariniAc.
   ///
   /// In tr, this message translates to:
@@ -5885,18 +5849,6 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'{p0} vapuruna bin'**
   String m0VapurunaBin(Object p0);
-
-  /// No description provided for @buYoldaVapurVar0SeferSaatlerineBak.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu yolda vapur var ({p0}). Sefer saatlerine bak; bekleme süreye eklenmedi.'**
-  String buYoldaVapurVar0SeferSaatlerineBak(Object p0);
-
-  /// No description provided for @buYoldaVapurVarSeferSaatlerineBak.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu yolda vapur var. Sefer saatlerine bak; bekleme süreye eklenmedi.'**
-  String get buYoldaVapurVarSeferSaatlerineBak;
 
   /// No description provided for @rotayaEkle.
   ///
@@ -6023,6 +5975,78 @@ abstract class Metinler {
   /// In tr, this message translates to:
   /// **'Hepsini kopyala'**
   String get hatalariKopyala;
+
+  /// No description provided for @m0Bank.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} bank'**
+  String m0Bank(int p0);
+
+  /// No description provided for @m0Merdiven.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} merdiven'**
+  String m0Merdiven(int p0);
+
+  /// No description provided for @ilki0Sonra.
+  ///
+  /// In tr, this message translates to:
+  /// **'ilki {p0} sonra'**
+  String ilki0Sonra(Object p0);
+
+  /// No description provided for @uzaklik0Sonra.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} sonra'**
+  String uzaklik0Sonra(Object p0);
+
+  /// No description provided for @m0MCikis.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0} m çıkış'**
+  String m0MCikis(Object p0);
+
+  /// No description provided for @enDik0Yuzde1Derece2.
+  ///
+  /// In tr, this message translates to:
+  /// **'en dik {p0}, %{p1} ({p2}°)'**
+  String enDik0Yuzde1Derece2(Object p0, Object p1, Object p2);
+
+  /// No description provided for @km0De.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0}. km\'de'**
+  String km0De(Object p0);
+
+  /// No description provided for @metre0De.
+  ///
+  /// In tr, this message translates to:
+  /// **'{p0}. metrede'**
+  String metre0De(Object p0);
+
+  /// No description provided for @vapur0SeferSaatlerineBak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vapur: {p0} (sefer saatlerine bak)'**
+  String vapur0SeferSaatlerineBak(Object p0);
+
+  /// No description provided for @vapurVarSeferSaatlerineBak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vapur var (sefer saatlerine bak)'**
+  String get vapurVarSeferSaatlerineBak;
+
+  /// No description provided for @vapurBeklemesiSureyeEklenmedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vapuru bekleme süresi eklenmedi'**
+  String get vapurBeklemesiSureyeEklenmedi;
+
+  /// No description provided for @ayrintilarIcinDokun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıntılar için dokun'**
+  String get ayrintilarIcinDokun;
 }
 
 class _MetinlerDelegate extends LocalizationsDelegate<Metinler> {

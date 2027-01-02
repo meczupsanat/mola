@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:mola/dil.dart';
 import 'package:mola/model/hizmet.dart';
 import 'package:mola/servis/mesafe.dart';
 
@@ -107,15 +106,24 @@ void main() {
 
   test('yol boyunca oturacak yer ve tuvalet sayılır', () {
     const yol = [LatLng(41.0080, 28.9800), LatLng(41.0095, 28.9810)];
-    expect(
-      yolNotu(
-        yol,
-        oturmaYerleri: const [(41.0081, 28.9801), (41.05, 29.05)],
-        hizmetler: const [_tuvalet, _uzakTuvalet, _otogar],
-      ),
-      'Yol boyunca 1 oturacak yer ve 1 tuvalet',
+    final s = yolSayilari(
+      yol,
+      oturmaYerleri: const [
+        (41.0094, 28.9809),
+        (41.0081, 28.9801),
+        (41.05, 29.05),
+      ],
+      hizmetler: const [_tuvalet, _uzakTuvalet, _otogar],
     );
-    expect(yolNotu(yol, oturmaYerleri: const [], hizmetler: const []), isNull);
+    expect(s.oturma, 2);
+    expect(s.tuvalet, 1);
+    // Yolun başından ilk banka kadar yaklaşık 14 metre.
+    expect(s.ilkOturma, inInclusiveRange(5, 25));
+    expect(s.ilkTuvalet, isNotNull);
+    expect(
+      yolSayilari(yol, oturmaYerleri: const [], hizmetler: const []),
+      bosSayilar,
+    );
   });
 
   test('uzaktan bakarken üst üste binen hizmet pinleri seyrelir', () {
@@ -135,18 +143,5 @@ void main() {
     final uzak = seyrekHizmetler(liste, yakinlik: 12);
     expect(uzak.map((e) => e.id), ['a', 'c', 'd']);
     expect(seyrekHizmetler(liste, yakinlik: 16).length, 4);
-  });
-
-  test('Arapçada yolNotu Arapça bağlaç kullanır', () {
-    dilAyari.value = Dil.ar;
-    addTearDown(() => dilAyari.value = Dil.tr);
-    const yol = [LatLng(41.0080, 28.9800), LatLng(41.0095, 28.9810)];
-    final not = yolNotu(
-      yol,
-      oturmaYerleri: const [(41.0081, 28.9801)],
-      hizmetler: const [_tuvalet],
-    )!;
-    expect(not, contains(' و'));
-    expect(not, isNot(contains(' ve ')));
   });
 }

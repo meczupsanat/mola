@@ -101,6 +101,8 @@ void main() {
     final z = y.zemin!;
     expect(z.basamakMetre, greaterThan(30));
     expect(z.arnavutMetre, greaterThan(70));
+    expect(z.merdiven, 1);
+    expect(z.ilkMerdiven, 0);
     expect(z.temizMi, isFalse);
     expect(z.yazi, startsWith('Basamaklar var'));
     expect(z.yazi, contains('Arnavut kaldırımı'));
